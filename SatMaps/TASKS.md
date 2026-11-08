@@ -1,3 +1,6 @@
+<!-- SCREEN OWNERSHIP (claim before editing a screen's files; update when done) -->
+SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD=done(local, grammar residue) · TONIGHT=LOCAL-OPUS (running) · MARKET=LOCAL-OPUS (running) · COMMAND, TODAY, MAP, RADAR, FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = free (cloud sessions may claim, one screen per session, Opus model)
+
 # SatMaps task record
 
 - [x] 2026-11-04 Track Record feedback plan added to the canonical graph: TR_CALL_AUDIT → TR_REVIEW / TR_WEAKNESS_DIAGNOSTICS → TR_PATCH_VALIDATION, with desktop recheck/final-audit dependencies. Reuse existing scoring, distinguish published calls/replay and metric denominators, validate hypotheses before authorized adoption. Graph19 tests pass. Implementation remains TODO. Evidence: `design/TRACK_RECORD_FEEDBACK_PLAN_2026-11-04.md`. Attribution-ID: attr-satmaps-parent-track-feedback-plan-20261104-001.
@@ -374,3 +377,4 @@ The default executable queue is now `design/build_graph_v2.json`; `design/build_
 - [x] 2026-11-08 MARKET R2 comprehension fixes: shared Trend label, wider-list breadth caption/hover and own-year VIX explanation. Round 5 all targets pass; runtime 17/17; MARKET/plain Vitest 120/120; tsc passes. Canonical universe is verified 785, correcting the brief's 2,643 premise. Evidence: `design/ux_overhaul/briefs/_UX_MARKET_R2_report.md`. Attribution-ID: attr-satmaps-ux-market-r2-20261108-001.
 
 - [ ] 2026-11-08 OVERHAUL V2 (owner challenge 20:00): state-driven desk + drill-downs, grammar v2, comps first. Doc design/ux_overhaul/OVERHAUL_V2_DIRECTION_2026-11-08.md. Waiting on owner decisions 1-3. FOLLOWUPS_A items 1-16 paused (honesty items -> v2 step 3).
+- [x] 2026-11-08 CLOUD SNAPSHOT: private repo C:/Users/satta/Downloads/satmaps-work pushed to https://github.com/sat10ic/satmaps.git (main = cda4ada); zip C:/Users/satta/Downloads/satmaps_snapshot_2026-11-08.zip for Drive. Owner connects the repo in claude.ai/code. Alternative: Remote Control from the desktop app while the PC stays on. Merge-back = by hand from the snapshot branch.

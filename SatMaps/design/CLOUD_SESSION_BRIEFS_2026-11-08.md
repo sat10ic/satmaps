@@ -1,10 +1,10 @@
 # Cloud session briefs — paste one per session (claude.ai/code → New session → Cloud → repository `sat10ic/satmaps`)
 
-Written 8 Nov 2026 by the local orchestrator. Each brief is self-contained; the knowledge behind it is in the repo (`CLAUDE.md`, `.claude/memory/`, `SatMaps/design/SESSION_HANDOFF_2026-11-08.md`). Start **A** first; **B** can run at the same time (documents only, no code). Do not start two code sessions at once: they would both edit `SatMaps/web/src`.
+Written 8 Nov 2026 by the local orchestrator. Each brief is self-contained; the knowledge behind it is in the repo (`CLAUDE.md`, `.claude/memory/`, `SatMaps/design/SESSION_HANDOFF_2026-11-08.md`). **Owner order 8 Nov 22:50: pick the Opus model for every session.** Brief A (state band on all screens) is withdrawn: the state band is now built per screen inside each screen's v2 pass. Use **C** per screen: before starting, `git pull`, read the `SCREEN OWNERSHIP` block at the top of `SatMaps/TASKS.md`, claim one free screen there (commit the claim), then build it. **B** (briefs) can still run alongside, documents only, but C executors write their own brief if B has not produced one yet.
 
 ---
 
-## A — v2 step 3: state band on all screens (code)
+## A — WITHDRAWN 8 Nov 22:50 (state band is built per screen in C)
 
 ```
 First command: git pull --rebase (the local PC pushes payload and code updates). Then read CLAUDE.md, .claude/memory/MEMORY.md, SatMaps/design/SESSION_HANDOFF_2026-11-08.md (all sections, 1a ownership and 5 local log included) and SatMaps/TASKS.md. Write "CLOUD ACTIVE <date> v2-state-band" at the top of SatMaps/TASKS.md and commit it, so the local session knows you own SatMaps/web/src.
@@ -22,12 +22,12 @@ First command: git pull --rebase. Read CLAUDE.md, .claude/memory/MEMORY.md, SatM
 Task (documents only, no app code; another cloud session owns web/src): write the overhaul v2 step 4 brief for each of the 12 screens, in method order (TONIGHT, MARKET, COMMAND, TODAY, MAP, RADAR, FLOW, EP, IPO, SETUPS, HOLDINGS, LAB), as design/ux_overhaul/briefs/V2_<SCREEN>_2026-11.md. Each brief: the one question the screen answers; the kill list of v1 grammar on that screen (every black bar, chip row, number table, stamp, toggle, with its current file:line); the replacement encoding per block chosen by the question (small multiples for "which of these N", ranked bars for "who is highest", band/strip for "is this unusual vs normal", river/line for "how is it changing", heat strip for "over time, many groups"); an ASCII wireframe at 1600x1000 and the 390 stacking order; the datapoint ledger (every v1 datapoint -> its v2 place: face, hover, drawer, or LAB > Retired; nothing dropped); the element manifest for a verify_<screen>.cjs; the word budget per block; the three-second gate question; and "ASK LOCAL" lines for any payload field the design needs that does not exist (list them also in SatMaps/TASKS.md). Use the DESK (design/screens/overhaul/desk/r5_1600.png) and the round-4 desk comp as the house style. Commit after each brief and push to main; terse commit messages. Reply caveman-terse. Done = 12 briefs pushed, each self-contained enough that a cold executor could build the screen from it.
 ```
 
-## C — later, after A finishes: v2 step 4 build, one screen per session
+## C — v2 build, one screen per session (Opus; claim the screen in TASKS.md first)
 
 ```
 First command: git pull --rebase. Read CLAUDE.md, .claude/memory/MEMORY.md, SatMaps/design/SESSION_HANDOFF_2026-11-08.md, then design/ux_overhaul/briefs/V2_<SCREEN>_2026-11.md for the screen named below. Write "CLOUD ACTIVE <date> v2-<screen>" at the top of SatMaps/TASKS.md and commit.
 
-Build that screen's v2 grammar pass exactly to its brief: kill list applied, replacement encodings, datapoint ledger honoured (nothing dropped; duplicates to drawers or LAB > Retired), verify_<screen>.cjs from the element manifest, checker clean, tsc 0, vitest green (bluelaw included), captures r0 (before) and r<N> (after) at 1600 and 390, three-second gate answered from the capture before reading text, report design/agent_briefs/_V2_<SCREEN>_report.md, work-log line, sign-off row in UI_OVERHAUL_SPEC. Commit and push to main. Screen: <SCREEN>.
+If `design/ux_overhaul/briefs/V2_<SCREEN>_2026-11.md` does not exist yet, write it first (question, kill list with file:line, encodings per block, ASCII wireframe 1600 and 390 order, datapoint ledger, element manifest, word budget, gate question). Then build that screen's v2 grammar pass exactly to its brief, including the 40 px StateRibbon band under the masthead and "in this state / all states" scope words on every list: kill list applied, replacement encodings, datapoint ledger honoured (nothing dropped; duplicates to drawers or LAB > Retired), verify_<screen>.cjs from the element manifest, checker clean, tsc 0, vitest green (bluelaw included), captures r0 (before) and r<N> (after) at 1600 and 390, three-second gate answered from the capture before reading text, report design/agent_briefs/_V2_<SCREEN>_report.md, work-log line, sign-off row in UI_OVERHAUL_SPEC. Commit and push to main. Screen: <SCREEN>.
 ```
 
 ## What the owner checks at each cloud session's end
