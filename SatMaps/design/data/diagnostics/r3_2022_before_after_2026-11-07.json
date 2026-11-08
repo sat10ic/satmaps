@@ -1,0 +1,390 @@
+{
+ "builtAt": "2026-11-07T23:41:17+05:30",
+ "episode": "E4_2022",
+ "notes": "before = existing 2022 reproduction; draft retained separately because its sample counts differ. after = tradeability filters, entry-basis simulator, whole-window CA exclusion and |R| > 60 anomaly guard.",
+ "before": {
+  "A1d": {
+   "source": "current HEAD rerun before this fix (same 2022 slice)",
+   "n": 11309,
+   "meanR": -0.9358030771951542,
+   "minR": -698.6018,
+   "maxR": 9.1939,
+   "excludedCA": 479,
+   "anomalies": 16,
+   "riskPctLt01": 89
+  },
+  "A5a": {
+   "source": "current HEAD rerun before this fix (same 2022 slice)",
+   "n": 487,
+   "meanR": 11.30034271047228,
+   "minR": -13.178,
+   "maxR": 417.6346,
+   "excludedCA": 28,
+   "anomalies": 29,
+   "riskPctLt01": 0
+  },
+  "A5c": {
+   "source": "current HEAD rerun before this fix (same 2022 slice)",
+   "n": 488,
+   "meanR": 9.947560040983607,
+   "minR": -5.6814,
+   "maxR": 473.3602,
+   "excludedCA": 27,
+   "anomalies": 15,
+   "riskPctLt01": 0
+  }
+ },
+ "draft": {
+  "A1d": {
+   "source": "rejected draft (2022-only run, generated 2026-11-05T06:26)",
+   "n": 13994,
+   "meanR": -1.1848321923681577,
+   "minR": -750.996,
+   "maxR": 13.0345,
+   "excludedCA": 1038,
+   "anomalies": null
+  },
+  "A5a": {
+   "source": "rejected draft (2022-only run, generated 2026-11-05T06:26)",
+   "n": 723,
+   "meanR": 13.028208298755187,
+   "minR": -13.178,
+   "maxR": 417.6346,
+   "excludedCA": 52,
+   "anomalies": null
+  },
+  "A5c": {
+   "source": "rejected draft (2022-only run, generated 2026-11-05T06:26)",
+   "n": 696,
+   "meanR": 18.551697701149426,
+   "minR": -19.3935,
+   "maxR": 734.0264,
+   "excludedCA": 79,
+   "anomalies": null
+  }
+ },
+ "after": {
+  "A1d": {
+   "n": 10508,
+   "meanR": -0.35127628473543965,
+   "medianR": -0.42874999999999996,
+   "sdR": 0.7231328248664748,
+   "maxR": 9.1939,
+   "minR": -4.3322,
+   "p99R": 2.1739240000000017,
+   "p01R": -1.41536,
+   "winRate": 0.15673772363913208,
+   "payoff": 1.542911599896169,
+   "expectancyR": -0.35127628473543965,
+   "mfeR": 0.9847076037304912,
+   "maeR": -0.6284131423677198,
+   "holdingDays": 2.4870574800152263,
+   "exitReasons": {
+    "stop": 3478,
+    "ema10": 7013,
+    "ema10_open": 11,
+    "stale": 6
+   },
+   "top5Share": -0.2578461237872274,
+   "riskPct": 5.568707229417775,
+   "equityPctAt03": -0.10538288542063189,
+   "equityPctAt05": -0.17563814236771982,
+   "best5": [
+    {
+     "symbol": "SUPREMEINF",
+     "date": "2022-07-13",
+     "R": 9.1939,
+     "exit": "ema10"
+    },
+    {
+     "symbol": "METROBRAND",
+     "date": "2022-07-27",
+     "R": 7.6317,
+     "exit": "ema10"
+    },
+    {
+     "symbol": "NRAIL",
+     "date": "2022-07-22",
+     "R": 6.3549,
+     "exit": "ema10"
+    },
+    {
+     "symbol": "SUPREMEINF",
+     "date": "2022-07-12",
+     "R": 6.3202,
+     "exit": "ema10"
+    },
+    {
+     "symbol": "MHLXMIRU",
+     "date": "2022-08-12",
+     "R": 6.0322,
+     "exit": "ema10"
+    }
+   ],
+   "worst5": [
+    {
+     "symbol": "RATNAMANI",
+     "date": "2022-06-28",
+     "R": -4.3322,
+     "exit": "stop"
+    },
+    {
+     "symbol": "HBANKETF",
+     "date": "2022-02-10",
+     "R": -3.3341,
+     "exit": "stop"
+    },
+    {
+     "symbol": "HBANKETF",
+     "date": "2022-02-09",
+     "R": -3.2733,
+     "exit": "stop"
+    },
+    {
+     "symbol": "AXISGOLD",
+     "date": "2022-02-08",
+     "R": -3.0082,
+     "exit": "stop"
+    },
+    {
+     "symbol": "CLNINDIA",
+     "date": "2022-02-21",
+     "R": -3.0059,
+     "exit": "stop"
+    }
+   ],
+   "excludedCA": 558,
+   "anomalies": 0,
+   "unfilled": 850,
+   "riskPctLt01": 0,
+   "universeExclusions": {
+    "etf": 627,
+    "adr20_lt_0.5": 65,
+    "listing_mostly_locked": 0,
+    "risk_lt_0.25_adr": 0,
+    "risk_pct_lt_0.1": 0
+   },
+   "absRgt60": 0,
+   "lockedEntries": 0
+  },
+  "A5a": {
+   "n": 98,
+   "meanR": -0.1921581632653061,
+   "medianR": -0.71355,
+   "sdR": 1.2988850420092437,
+   "maxR": 4.2115,
+   "minR": -1.473,
+   "p99R": 3.6675240000000007,
+   "p01R": -1.315181,
+   "winRate": 0.2755102040816326,
+   "payoff": 1.8368347583091171,
+   "expectancyR": -0.1921581632653061,
+   "mfeR": 1.3953510204081634,
+   "maeR": -0.8397214285714285,
+   "holdingDays": 13.040816326530612,
+   "exitReasons": {
+    "stop": 44,
+    "ema21": 54
+   },
+   "top5Share": -0.893518838116985,
+   "riskPct": 7.801011627293492,
+   "equityPctAt03": -0.05764744897959183,
+   "equityPctAt05": -0.09607908163265305,
+   "best5": [
+    {
+     "symbol": "CHOICEIN",
+     "date": "2022-05-24",
+     "R": 4.2115,
+     "exit": "ema21"
+    },
+    {
+     "symbol": "EMUDHRA",
+     "date": "2022-07-26",
+     "R": 3.6507,
+     "exit": "ema21"
+    },
+    {
+     "symbol": "VERANDA",
+     "date": "2022-07-27",
+     "R": 3.0993,
+     "exit": "ema21"
+    },
+    {
+     "symbol": "VERANDA",
+     "date": "2022-07-26",
+     "R": 3.0191,
+     "exit": "ema21"
+    },
+    {
+     "symbol": "HARIOMPIPE",
+     "date": "2022-07-22",
+     "R": 2.8457,
+     "exit": "ema21"
+    }
+   ],
+   "worst5": [
+    {
+     "symbol": "AWL",
+     "date": "2022-05-24",
+     "R": -1.473,
+     "exit": "stop"
+    },
+    {
+     "symbol": "RAMRAT",
+     "date": "2022-09-13",
+     "R": -1.3103,
+     "exit": "stop"
+    },
+    {
+     "symbol": "AWL",
+     "date": "2022-05-23",
+     "R": -1.3075,
+     "exit": "stop"
+    },
+    {
+     "symbol": "RAINBOW",
+     "date": "2022-07-04",
+     "R": -1.2343,
+     "exit": "stop"
+    },
+    {
+     "symbol": "TMB",
+     "date": "2022-12-02",
+     "R": -1.1693,
+     "exit": "stop"
+    }
+   ],
+   "excludedCA": 22,
+   "anomalies": 0,
+   "unfilled": 0,
+   "riskPctLt01": 0,
+   "universeExclusions": {
+    "etf": 0,
+    "adr20_lt_0.5": 0,
+    "listing_mostly_locked": 0,
+    "risk_lt_0.25_adr": 0,
+    "risk_pct_lt_0.1": 0
+   },
+   "absRgt60": 0,
+   "lockedEntries": 0
+  },
+  "A5c": {
+   "n": 115,
+   "meanR": -0.25062521739130433,
+   "medianR": -0.7696,
+   "sdR": 1.2361380825358252,
+   "maxR": 4.0438,
+   "minR": -1.4411,
+   "p99R": 3.590366,
+   "p01R": -1.359688,
+   "winRate": 0.2956521739130435,
+   "payoff": 1.4612531279709413,
+   "expectancyR": -0.25062521739130433,
+   "mfeR": 1.5134052173913044,
+   "maeR": -0.8797904347826088,
+   "holdingDays": 6.48695652173913,
+   "exitReasons": {
+    "ema9": 64,
+    "stop": 51
+   },
+   "top5Share": -0.6746918142107218,
+   "riskPct": 6.480183782576152,
+   "equityPctAt03": -0.0751875652173913,
+   "equityPctAt05": -0.12531260869565217,
+   "best5": [
+    {
+     "symbol": "DELHIVERY",
+     "date": "2022-07-07",
+     "R": 4.0438,
+     "exit": "ema9"
+    },
+    {
+     "symbol": "RAMRAT",
+     "date": "2022-08-29",
+     "R": 3.6139,
+     "exit": "ema9"
+    },
+    {
+     "symbol": "CAMPUS",
+     "date": "2022-07-12",
+     "R": 3.4458,
+     "exit": "ema9"
+    },
+    {
+     "symbol": "MANYAVAR",
+     "date": "2022-03-24",
+     "R": 3.258,
+     "exit": "ema9"
+    },
+    {
+     "symbol": "EMUDHRA",
+     "date": "2022-07-26",
+     "R": 2.5836,
+     "exit": "ema9"
+    }
+   ],
+   "worst5": [
+    {
+     "symbol": "AWL",
+     "date": "2022-05-23",
+     "R": -1.4411,
+     "exit": "stop"
+    },
+    {
+     "symbol": "MSUMI",
+     "date": "2022-07-06",
+     "R": -1.364,
+     "exit": "stop"
+    },
+    {
+     "symbol": "VENUSPIPES",
+     "date": "2022-08-02",
+     "R": -1.3332,
+     "exit": "stop"
+    },
+    {
+     "symbol": "TMB",
+     "date": "2022-12-02",
+     "R": -1.309,
+     "exit": "stop"
+    },
+    {
+     "symbol": "VENUSPIPES",
+     "date": "2022-08-03",
+     "R": -1.2763,
+     "exit": "stop"
+    }
+   ],
+   "excludedCA": 5,
+   "anomalies": 0,
+   "unfilled": 0,
+   "riskPctLt01": 0,
+   "universeExclusions": {
+    "etf": 0,
+    "adr20_lt_0.5": 0,
+    "listing_mostly_locked": 0,
+    "risk_lt_0.25_adr": 0,
+    "risk_pct_lt_0.1": 0
+   },
+   "absRgt60": 0,
+   "lockedEntries": 0
+  }
+ },
+ "anomalies": {
+  "A1d": {
+   "count": 0,
+   "truncated": false,
+   "rows": []
+  },
+  "A5a": {
+   "count": 0,
+   "truncated": false,
+   "rows": []
+  },
+  "A5c": {
+   "count": 0,
+   "truncated": false,
+   "rows": []
+  }
+ }
+}

@@ -1,0 +1,121 @@
+{
+  "artifact": "S-66 choices record - model privacy and spending admission gate",
+  "label": "RECORDED SAFETY DEFAULTS - not account values; not a provider admission; no secrets; no model calls.",
+  "schema_version": "s66-choices-1",
+  "node": "S-66",
+  "attribution_id": "attr-satmaps-s66-privacy-spend-20261004-sub01",
+  "date": "2026-10-04",
+  "authority": "design/BUILD_GRAPH_LIVE_LLM_ANALYST_ADDENDUM_2026-10-04.md (Decision boundaries and unresolved choices)",
+  "generated_by": "tools/s66_privacy_spend_gate.py --emit-choices (deterministic; no model call)",
+  "note": "This update chooses safety defaults, not missing account values. Unresolved numerical limits stay named and refuse execution.",
+  "choices": [
+    {
+      "id": "C1",
+      "choice": "model / privacy class",
+      "status": "recorded_default",
+      "recorded_default": "OFF",
+      "detail": "Default OFF. No paid calls. Remote default public-only: no capital/risk aggregates, positions/tradebook or credentials without separate explicit authorization. Local is not automatically admitted.",
+      "unresolved": false,
+      "unresolved_subitems": [
+        "model identity (unadmitted)",
+        "provider admission (not granted)"
+      ],
+      "requires_owner_decision_to_change": true
+    },
+    {
+      "id": "C2",
+      "choice": "down-only quantity policy",
+      "status": "recorded_default",
+      "recorded_default": "proposed ceiling only (down-only)",
+      "detail": "A proposed quantity is a separate down-only field (multiplier in [0, 1] against the engine's shares): a proposed ceiling only, never a silent engine sizing change.",
+      "unresolved": false,
+      "requires_owner_decision_to_change": true
+    },
+    {
+      "id": "C3",
+      "choice": "sell scope",
+      "status": "recorded_default",
+      "recorded_default": "long-only position review; no short proposals",
+      "detail": "Long-only position review by default. Short/sell ideas require separate explicit authorization (default: no shorts).",
+      "unresolved": false,
+      "requires_owner_decision_to_change": true
+    },
+    {
+      "id": "C4",
+      "choice": "calibration endpoint / horizon / bucket mapping / tolerance",
+      "status": "UNRESOLVED",
+      "recorded_default": null,
+      "unresolved": true,
+      "unresolved_fields": {
+        "endpoint": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "refusal": "calibration endpoint not decided; no fabricated default"
+        },
+        "horizon": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "refusal": "calibration horizon not decided; no fabricated default"
+        },
+        "bucket_mapping": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "refusal": "confidence bucket mapping not decided; no fabricated default"
+        },
+        "tolerance": {
+          "value": null,
+          "status": "UNRESOLVED",
+          "refusal": "calibration tolerance not decided; no fabricated default"
+        }
+      },
+      "detail": "Named refusals only - no fabricated defaults. Until frozen, no numerical confidence is shown or claimed.",
+      "requires_owner_decision_to_change": true
+    },
+    {
+      "id": "C5",
+      "choice": "spend cap",
+      "status": "UNSET",
+      "recorded_default": "UNSET",
+      "unresolved": true,
+      "detail": "No explicit spend cap is authorized. An unknown cap refuses paid calls.",
+      "requires_owner_decision_to_change": true
+    }
+  ],
+  "safety_defaults": {
+    "mode": "off",
+    "paid_calls": false,
+    "remote_input_classes": [
+      "public"
+    ],
+    "local_admitted": false,
+    "short_proposals": false,
+    "numerical_confidence": false,
+    "signal_suppression": false,
+    "credentials_serialization": "never",
+    "budgets": {
+      "spend_cap": null,
+      "timeout_seconds": 10,
+      "max_tokens_per_call": null,
+      "max_calls_per_minute": null
+    }
+  },
+  "unresolved": [
+    "spend cap value",
+    "calibration endpoint",
+    "calibration horizon",
+    "calibration bucket mapping",
+    "calibration tolerance",
+    "model identity (unadmitted)",
+    "provider admission (not granted)"
+  ],
+  "refusal_semantics": {
+    "unknown_spend_cap": "refuses paid calls",
+    "unknown_model_or_prompt": "refuses paid calls",
+    "remote_default": "public-only; non-public classes redacted unless separately authorized",
+    "credentials": "never serialized by this gate",
+    "calibration_unresolved": "no numerical confidence shown or claimed",
+    "shorts": "require separate explicit authorization (default: none)"
+  },
+  "not_account_values": "These are recorded safety defaults from the addendum, not owner account, capital, risk or budget values.",
+  "timeout_default_note": "timeout_seconds 10 is the recorded design default from LLM_ANALYST_DESIGN_2026-10-04.md section 6 (configurable; not a guarantee)."
+}

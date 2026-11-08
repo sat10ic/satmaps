@@ -1,0 +1,132 @@
+{
+ "attribution_id": "attr-satmaps-g3-path-20260926-001",
+ "generated": "2026-09-26T20:43:49.176822+05:30",
+ "method": "PATH RE-SIMULATION (mae_adr from the bounded bar walk), not a fixed exit",
+ "signal_tape_forward_columns_used": false,
+ "risk_floor_adr": 0.1,
+ "min_episodes": 250,
+ "episodes": {
+  "total": 22119111,
+  "admitted_cells": 18967536,
+  "validation_closed": 9384840,
+  "usable_geometry_and_walk": 2576290,
+  "open_excluded": 15558
+ },
+ "published": {
+  "mean_r": 0.006215632356770642,
+  "ci_lo": 0.0036166140578298314,
+  "ci_hi": 0.008764072013182045,
+  "n": 2576290,
+  "median_risk_adr": 2.3729496155458754
+ },
+ "candidates": [
+  {
+   "k_adr": 0.5,
+   "k_effective_median": 0.5,
+   "n_answerable": 2550237,
+   "n_excluded_wider_than_published": 26053,
+   "mean_r": -0.1279904782088954,
+   "ci_lo": -0.1879197102269077,
+   "ci_hi": -0.06470860088242456,
+   "vs_published_mean_r": -0.14064388954787843,
+   "vs_published_ci_lo": -0.2007596666187383,
+   "vs_published_ci_hi": -0.07842863335044305,
+   "beats_published": false,
+   "verdict": "no"
+  },
+  {
+   "k_adr": 0.75,
+   "k_effective_median": 0.75,
+   "n_answerable": 2437114,
+   "n_excluded_wider_than_published": 139176,
+   "mean_r": -0.15194788054864017,
+   "ci_lo": -0.19297441476344945,
+   "ci_hi": -0.10780901066723711,
+   "vs_published_mean_r": -0.17548202744869315,
+   "vs_published_ci_lo": -0.2156091531980529,
+   "vs_published_ci_hi": -0.1322874334055003,
+   "beats_published": false,
+   "verdict": "no"
+  },
+  {
+   "k_adr": 1.0,
+   "k_effective_median": 1.0,
+   "n_answerable": 2227088,
+   "n_excluded_wider_than_published": 349202,
+   "mean_r": -0.14291872123438193,
+   "ci_lo": -0.17861584219828344,
+   "ci_hi": -0.1070888161880084,
+   "vs_published_mean_r": -0.1789133080116275,
+   "vs_published_ci_lo": -0.2139103906763094,
+   "vs_published_ci_hi": -0.1441284884580019,
+   "beats_published": false,
+   "verdict": "no"
+  },
+  {
+   "k_adr": 1.25,
+   "k_effective_median": 1.25,
+   "n_answerable": 2005355,
+   "n_excluded_wider_than_published": 570935,
+   "mean_r": -0.11672782146158993,
+   "ci_lo": -0.1462780605910492,
+   "ci_hi": -0.08477240465372987,
+   "vs_published_mean_r": -0.16422812318707444,
+   "vs_published_ci_lo": -0.1927375651428657,
+   "vs_published_ci_hi": -0.1336567559019858,
+   "beats_published": false,
+   "verdict": "no"
+  },
+  {
+   "k_adr": 1.5,
+   "k_effective_median": 1.5,
+   "n_answerable": 1819391,
+   "n_excluded_wider_than_published": 756899,
+   "mean_r": -0.09669775326405268,
+   "ci_lo": -0.12527318504178042,
+   "ci_hi": -0.06671498273249343,
+   "vs_published_mean_r": -0.15301747277187494,
+   "vs_published_ci_lo": -0.18040435008942787,
+   "vs_published_ci_hi": -0.12402122777157841,
+   "beats_published": false,
+   "verdict": "no"
+  },
+  {
+   "k_adr": 1.75,
+   "k_effective_median": 1.75,
+   "n_answerable": 1661827,
+   "n_excluded_wider_than_published": 914463,
+   "mean_r": -0.07982714534062185,
+   "ci_lo": -0.10659352945525287,
+   "ci_hi": -0.05243441579964419,
+   "vs_published_mean_r": -0.14161729655543306,
+   "vs_published_ci_lo": -0.16725043452625302,
+   "vs_published_ci_hi": -0.11482406690335001,
+   "beats_published": false,
+   "verdict": "no"
+  },
+  {
+   "k_adr": 2.0,
+   "k_effective_median": 2.0,
+   "n_answerable": 1514394,
+   "n_excluded_wider_than_published": 1061896,
+   "mean_r": -0.06903790697652397,
+   "ci_lo": -0.09413267478531362,
+   "ci_hi": -0.04168581246352923,
+   "vs_published_mean_r": -0.1347800346599265,
+   "vs_published_ci_lo": -0.15872513581615788,
+   "vs_published_ci_hi": -0.10927150518328635,
+   "beats_published": false,
+   "verdict": "no"
+  }
+ ],
+ "best_k_by_paired_test": null,
+ "conclusion": "NO_TIGHTER_STOP_BEATS_PUBLISHED",
+ "conclusive": true,
+ "completion_marker": "G3_COMPLETE",
+ "limits": [
+  "Only TIGHTER candidate stops are answerable. The bar walk ends when the PUBLISHED stop is touched, and for a stopped-out trade the recorded exit IS the stop price, so no later resolution is known. Promoting a WIDER stop needs the exit rule re-simulated, which is a different study.",
+  "mae_adr is the max adverse excursion over the hold window, so a candidate is counted as hit when mae_adr >= its distance. Intra-bar order is unknown, so a bar that touches both levels is counted as a hit - the conservative reading.",
+  "A hit is scored as exactly -1R before costs. Real fills slip past the stop, so a real stopped trade averages slightly worse than -1R.",
+  "The 0.10 x ADR risk floor is the declared DEC-031 policy, not a tuned parameter; a floor that binds is reported as k_effective, never hidden."
+ ]
+}

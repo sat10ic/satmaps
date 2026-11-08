@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SatMaps v2.6 — Polymorphic Research Desk Wireframe</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --panel-bg: #1e293b;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-green: #22c55e;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); padding: 16px; font-size: 13px; line-height: 1.4; }
+
+        header { display: flex; justify-content: space-between; align-items: center; background: var(--panel-bg); border: 1px solid var(--border-color); padding: 12px 16px; border-radius: 6px; margin-bottom: 12px; }
+        header h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; color: #38bdf8; }
+        .meta-badges { display: flex; gap: 8px; font-family: var(--font-mono); font-size: 11px; }
+        .badge { background: #0f172a; border: 1px solid var(--border-color); padding: 4px 8px; border-radius: 4px; color: var(--text-muted); }
+        .badge.active { border-color: var(--accent-green); color: var(--accent-green); }
+
+        nav { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; }
+        nav button { background: var(--panel-bg); border: 1px solid var(--border-color); color: var(--text-muted); padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+        nav button.active { background: #0369a1; border-color: #0284c7; color: white; }
+
+        .banner { background: #172554; border: 1px solid #1e40af; color: #93c5fd; padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; font-family: var(--font-mono); font-size: 11px; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .panel { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+        .panel-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.5px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; display: flex; justify-content: space-between; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+        @media(max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; font-family: var(--font-mono); }
+        th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border-color); }
+        th { color: var(--text-muted); font-weight: 600; background: #0f172a; }
+        tr:hover { background: rgba(255,255,255,0.02); }
+
+        .text-green { color: var(--accent-green); }
+        .text-amber { color: var(--accent-amber); }
+        .text-red { color: var(--accent-red); }
+        .text-blue { color: var(--accent-blue); }
+        .mono { font-family: var(--font-mono); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SATMAPS RESEARCH DESK v2.6</h1>
+        <div class="meta-badges">
+            <span class="badge active">RTX 3060: ORNITH-9B Q8_0</span>
+            <span class="badge active">DHAN API: TOKEN OK</span>
+            <span class="badge">ASOF: 2026-11-08 18:30 IST</span>
+        </div>
+    </header>
+
+    <div class="banner">
+        [!] GOVERNANCE BANNER: Context, not a trigger — stamps L0-L2 state vector; never gates or sizes trades automatically without local risk verifier.
+    </div>
+
+    <nav>
+        <button class="active" onclick="switchTab(event, 'tab1')">1. Macro & Flow Dashboard</button>
+        <button onclick="switchTab(event, 'tab2')">2. EOD Graded Funnel & Lanes</button>
+        <button onclick="switchTab(event, 'tab3')">3. Single-Stock Workbench</button>
+        <button onclick="switchTab(event, 'tab4')">4. Live Execution Sentinel</button>
+        <button onclick="switchTab(event, 'tab5')">5. R3 Lab & Rule Audit</button>
+    </nav>
+
+    <!-- TAB 1: MACRO & FLOW DASHBOARD -->
+    <div id="tab1" class="tab-content active">
+        <div class="panel">
+            <div class="panel-title"><span>Macro Regime Master Strip</span><span>regime.py & build_monitor.py</span></div>
+            <div class="grid-3">
+                <div class="badge">Nifty 500 vs 200 SMA: <span class="text-green">BULL</span><br>State: RECOVERY (MBI: GRN)</div>
+                <div class="badge">21-EMA Cycle Switch: <span class="text-green">ON</span><br>Router: CHOPPY_SELECTIVE</div>
+                <div class="badge">India VIX: <span class="text-blue">15.4 (LOW)</span><br>Stop-Trust Band: ACTIVE</div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="panel">
+                <div class="panel-title">FII Index Futures Long Share</div>
+                <p>Current Long %: <span class="text-amber">18.4% [SHADED: BOTTOM DECILE ACTIVE]</span></p>
+                <p>5d Inflection: <span class="text-green">RECOVERING (Short-squeeze zone)</span></p>
+                <p class="mono text-muted" style="margin-top:6px;">Sparkline: . . . \_ / ^</p>
+            </div>
+            <div class="panel">
+                <div class="panel-title">FII vs DII 20-Day Cash Turnover</div>
+                <p>FII 3d Cum: <span class="text-red">-₹1,240 Cr</span> | FII 20d Cum: <span class="text-red">-₹14,200 Cr</span></p>
+                <p>DII 20d Cum: <span class="text-green">+₹18,500 Cr</span> | DII Z60: <span class="text-green">+1.42 (STRONG)</span></p>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="panel">
+                <div class="panel-title">Nifty 50 vs Smallcap 250 (20d Spread)</div>
+                <p>Nifty 50 (20d): <span class="text-green">+4.2%</span> | Smallcap 250 (20d): <span class="text-red">-1.8%</span></p>
+                <p>Spread: <span class="text-blue">+6.0% (LARGECAP_LED_DIVERGENCE)</span></p>
+            </div>
+            <div class="panel">
+                <div class="panel-title">MF / Insurance Block Absorption & Cash Posture</div>
+                <p>Industry Cash: 4.0% | Active Eq Cash: 4.6%</p>
+                <p>Largecap MF Cash: 4.2% | Smallcap MF Cash: <span class="text-amber">14.5%</span></p>
+                <p class="text-muted" style="margin-top:4px;">-> DIIs absorbing Large/Mid blocks via bulk windows</p>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="panel">
+                <div class="panel-title">PCA Absorption Ratio (PC1 Share: \lambda_1 / \Sigma\lambda)</div>
+                <p>PC1 Share (20d): <span class="text-green">31.4% [DISPERSION / STOCK-PICKING MODE]</span></p>
+                <p>Mean Pairwise Corr (\bar{\rho}): 0.38 (Uncoupled)</p>
+            </div>
+            <div class="panel">
+                <div class="panel-title">GARCH(1,1) Conditional Volatility & VCP Dry-Up</div>
+                <p>Mean Cond Vol (\sigma_t): 1.42% | VCP Dry-Up: <span class="text-green">0.64</span></p>
+                <p>Stop Buffer Multiplier (W7.43): 1.12x</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: EOD GRADED FUNNEL & LANES -->
+    <div id="tab2" class="tab-content">
+        <div class="panel">
+            <div class="panel-title"><span>Funnel Pipeline & A/B Paper Tracker</span><span>funnel_graded.py</span></div>
+            <p>Raw NSE Universe: 2,867 -> Hard Fillability Booleans (EQ Series, Non-Circuit, Cap-Tier ADV >= 5/15/30 Cr): 1,140</p>
+            <p style="margin-top:4px;"><strong>Mode: FUNNEL_GRADED (Active A/B)</strong> | Legacy Boolean Survivors: 9 | Graded Top-15 Finalists: 15 (6 Rescued [A/B])</p>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Teacher Engine Lanes & Empirical Verdict Words</div>
+            <div class="grid-2">
+                <div class="badge">CHHIRAG IPO SHALLOW_NARROW:<br><span class="text-green">PROMISING-IN-STATE</span> (+0.68 ADR @ D20, n=183)</div>
+                <div class="badge">UMANG EP GAP 8-12% (CHOPPY):<br><span class="text-green">PROMISING-IN-STATE</span> (+3.9% @ D20, 59%W, n=63)</div>
+                <div class="badge">SAKATA STAGE-2 PIVOT (EXPANDING):<br><span class="text-green">PROMISING-IN-STATE</span> (+0.55 ADR @ D20, n=561)</div>
+                <div class="badge">REG 30 ORDER DRIFT (Ex-Nifty 500):<br><span class="text-amber">STAGE-1 TEST LANE</span> (Shock_Mcap + Sales Ann)</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Top-15 Graded Candidate Ledger</div>
+            <table>
+                <thead>
+                    <tr><th>Symbol</th><th>Score</th><th>Teacher & Subtype</th><th>Lane Verdict</th><th>DVWAP120 Chip</th><th>Base</th><th>Nature</th><th>Ready</th><th>A/B Cohort</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>JYOTICNC</td><td>91.4</td><td>CHHIRAG_IPO (Shallow)</td><td class="text-green">PROMISING</td><td>STEALTH_ACCUM (+1.2%)</td><td>0.92</td><td>0.88</td><td>0.94</td><td>Both (Pass)</td></tr>
+                    <tr><td>QUADFUTR</td><td>86.8</td><td>CHHIRAG_IPO (Deep Wide)</td><td class="text-green">PROMISING</td><td>CONSTRUCTIVE (+3.8%)</td><td>0.85</td><td>0.84</td><td>0.89</td><td><span class="text-blue">RESCUED [A/B]</span></td></tr>
+                    <tr><td>AHLUCONT</td><td>84.2</td><td>UMANG_EP + REG30</td><td class="text-green">PROMISING</td><td>BELOW_COST (-1.4%)</td><td>0.81</td><td>0.79</td><td>0.86</td><td>Both (Shock)</td></tr>
+                    <tr><td>ELECON</td><td>81.5</td><td>SAKATA_HOMMA (TLR)</td><td class="text-amber">WEAK-IN-STATE</td><td>STEALTH_ACCUM (+0.6%)</td><td>0.84</td><td>0.90</td><td>0.76</td><td><span class="text-blue">RESCUED [A/B]</span></td></tr>
+                    <tr><td>PENNARIN</td><td>77.0</td><td>MANAS_PULLBACK</td><td class="text-muted">UNPROVEN</td><td>CONSTRUCTIVE (+4.5%)</td><td>0.78</td><td>0.82</td><td>0.74</td><td><span class="text-blue">RESCUED [A/B]</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TAB 3: SINGLE-STOCK WORKBENCH -->
+    <div id="tab3" class="tab-content">
+        <div class="panel">
+            <div class="panel-title">Single-Stock Deep Dive: QUADFUTR (EQ)</div>
+            <div class="grid-2">
+                <div>
+                    <p><strong>L0-L7 State Vector:</strong> L0:US10Y_Ease | L1:VIX_15.4 | L2:DII_Absorb | L3:CHOPPY_REC | L4:CapGoods_Lead | L5:FPI_Up | L6:Cheat</p>
+                    <p style="margin-top:6px;"><strong>IPO Catalyst:</strong> ₹185 Cr Order (16m tenure) | Shock_Mcap: 14.2% | Shock_Sales_Ann: 21.8%</p>
+                    <p style="margin-top:6px;"><strong>Geometry:</strong> Depth 29.0% x 5W | Low->RHS: 18s | Time-Compression: LOW | 5d Range/ATR10: 0.62</p>
+                </div>
+                <div>
+                    <p><strong>Entry Hierarchy:</strong> [x] Mid-Cheat + Strong Start: ₹428.00 (Active)</p>
+                    <p style="margin-top:6px;"><strong>Immutable Sizing (ULTRA_HIGH):</strong> Qty: 584 sh (Capped 25%) | Risk: 1.20% (₹12,000) | GTT Stop: ₹409.65</p>
+                    <p style="margin-top:6px;" class="text-green"><strong>Status: ALL 5 EX-ANTE FIELDS VERIFIED AT 08:42 IST</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">R3 State-Conditioned Exit Variant Comparator</div>
+            <table>
+                <thead>
+                    <tr><th>Exit Architecture Variant</th><th>N (Neff)</th><th>Exp (R)</th><th>Payoff</th><th>Top-5% Share</th><th>Resid \alpha (OLS)</th><th>In-State Verdict</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>CHOP_HARVEST_1R_BE (Baseline)</td><td>142(98)</td><td>+0.18R</td><td>2.35x</td><td>38%</td><td>+12 bps</td><td>WEAK-IN-STATE</td></tr>
+                    <tr style="background: rgba(34,197,94,0.08);"><td><strong>MANAS_DUAL_TRAIL_20_10_5</strong></td><td>142(98)</td><td><strong>+0.54R</strong></td><td><strong>5.80x</strong></td><td><strong>64%</strong></td><td><strong>+48 bps</strong></td><td><strong class="text-green">PROMISING-IN-STATE</strong></td></tr>
+                    <tr><td>SAKATA_CHHIRAG_DERISK_4R</td><td>142(98)</td><td>+0.49R</td><td>5.45x</td><td>61%</td><td>+41 bps</td><td class="text-green">PROMISING-IN-STATE</td></tr>
+                    <tr><td>PRYZBY_LUK_R81_TRAIL</td><td>142(98)</td><td>+0.44R</td><td>5.10x</td><td>58%</td><td>+36 bps</td><td class="text-green">PROMISING-IN-STATE</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TAB 4: LIVE EXECUTION SENTINEL -->
+    <div id="tab4" class="tab-content">
+        <div class="panel">
+            <div class="panel-title">09:15–09:30 IST Opening Execution Sentinel</div>
+            <table>
+                <thead>
+                    <tr><th>Symbol (Setup)</th><th>Planned Entry & Stop</th><th>09:15-09:30 Open/Low/C</th><th>15m RVOL & Gap</th><th>Trigger Diagnostic</th><th>Sentinel Action & GTT</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>QUADFUTR (MidCheat)</td><td>Piv: ₹428.00<br>Stp: ₹409.65</td><td>O: 426.50<br>L: 425.10<br>C: 428.85</td><td>RVOL: 215%<br>Gap: +0.54%</td><td>Strong Start Pass (Held > Prior Close)</td><td><span class="text-green">[FILLED 584 sh @ ₹428.40]</span></td></tr>
+                    <tr><td>JYOTICNC (IPO)</td><td>Piv: ₹1180.00<br>Stp: ₹1124.65</td><td>O: 1252.00<br>L: 1241.00<br>C: 1248.00</td><td>RVOL: 310%<br>Gap: +6.10%</td><td>Veto: Runaway Gap >5-6% ruins R:R</td><td><span class="text-red">[ORDER BLOCKED — W2.24]</span></td></tr>
+                    <tr><td>AHLUCONT (Busted)</td><td>Lvl: ₹1040.00<br>Stp: ₹1029.65</td><td>O: 1034.00<br>L: 1031.20<br>C: 1041.80</td><td>RVOL: 165%<br>Window: 16m</td><td>Busted Reclaim (Reclaimed in 1 bar)</td><td><span class="text-blue">[ARMED — LIMIT @ ₹1042.50]</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Open-Position Squat, De-Risk & Dual-Trail Monitor</div>
+            <table>
+                <thead>
+                    <tr><th>Symbol (Hold)</th><th>Entry & Risk</th><th>Current P&L</th><th>State & DCR</th><th>Sakata De-Risk Math</th><th>Manas Dual Trail</th><th>Live Directive</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>ELECON (Day 9)</td><td>₹612.00 (₹18)</td><td>+4.02R (+11.8%)</td><td>EXTENDING (DCR 0.78)</td><td>Reached +4.02R (Sell 25% @ +4R)</td><td>Normal 20MA (₹638); GTT @ ₹629</td><td><span class="text-green">[TRIM 25% (120 sh) NOW]</span></td></tr>
+                    <tr><td>PENNARIN (Day 1)</td><td>₹198.00 (₹7)</td><td>-0.45R (-1.6%)</td><td>DAY-1 SQUAT (DCR 0.18)</td><td>Below Entry (Min Derisk: N/A)</td><td>Initial Stop: ₹190.85</td><td><span class="text-amber">[SQUAT ALERT — CUT 50% if < ₹195]</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TAB 5: R3 LAB & RULE AUDIT -->
+    <div id="tab5" class="tab-content">
+        <div class="panel">
+            <div class="panel-title">Forward-Paper A/B Judge & Sample-Size Gates</div>
+            <table>
+                <thead>
+                    <tr><th>Cohort / Lane Stream</th><th>Live N (Gate:100)</th><th>Autocorr Neff</th><th>Exp (R)</th><th>Payoff Ratio</th><th>Vs Matched Random</th><th>BH-FDR q-Value</th><th>Promotion Gate</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Legacy Boolean Funnel</td><td>42 / 100 (42%)</td><td>31.4</td><td>+0.21R</td><td>2.42x</td><td>+0.19R</td><td>q = 0.082</td><td>Paper-Only (Need N>=100)</td></tr>
+                    <tr style="background: rgba(34,197,94,0.08);"><td><strong>FUNNEL_GRADED [A/B]</strong></td><td><strong>68 / 100 (68%)</strong></td><td><strong>52.8</strong></td><td><strong>+0.46R</strong></td><td><strong>4.85x</strong></td><td><strong>+0.44R</strong></td><td><strong>q = 0.018</strong></td><td><strong class="text-green">PROMISING-IN-STATE</strong></td></tr>
+                    <tr><td>Matched Random Control</td><td>68 / 100</td><td>64.1</td><td>+0.02R</td><td>1.04x</td><td>Baseline</td><td>---</td><td>Control Arm</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Operator Debrief Matrix & Friction Leakage (Wright W2.07 / W7.63)</div>
+            <div class="grid-2">
+                <div class="badge">
+                    <strong>2x2 Process x Outcome (Last 30 Trades):</strong><br>
+                    • [Good Process + Win]: 11 (37%) -> Operational Edge<br>
+                    • [Good Process + Loss]: 16 (53%) -> Keep Plan (Variance)<br>
+                    • [Bad Process + Win]: 1 (3%) -> <span class="text-red">FLAGGED TOXIC (W7.33)</span><br>
+                    • [Bad Process + Loss]: 2 (7%) -> Late >1.5% Chases
+                </div>
+                <div class="badge">
+                    <strong>Friction & Hurdle Audit:</strong><br>
+                    • Gross Expectancy: +0.52R | All-In NSE Friction: 0.07R<br>
+                    • Friction / Gross Profit: 13.4% (Cap <= 20% W7.63)<br>
+                    • Annualized Residual Alpha vs Nifty 500: +28.4% (>25% Hurdle)<br>
+                    • Work Log Sync: <span class="mono">design/MODEL_WORK_LOG.jsonl [SYNCED]</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(evt, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

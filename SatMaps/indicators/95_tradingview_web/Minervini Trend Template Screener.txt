@@ -1,0 +1,45 @@
+//@version=6
+indicator("Minervini Trend Template (Pine Screener Safe)", overlay=false)
+
+// --- Inputs
+sma50Len  = input.int(50,  "SMA 50")
+sma150Len = input.int(150, "SMA 150")
+sma200Len = input.int(200, "SMA 200")
+
+minAboveLowPct  = input.float(30.0, "Min % above 52w Low", step=0.5)
+maxFromHighPct  = input.float(25.0, "Max % below 52w High", step=0.5)
+lookback52w     = input.int(252, "52w Lookback (bars)")
+
+// --- MAs
+sma50  = ta.sma(close, sma50Len)
+sma150 = ta.sma(close, sma150Len)
+sma200 = ta.sma(close, sma200Len)
+
+// --- Trend checks
+// 1. Price > 150 and 150 > 200
+// 2. 200 SMA is trending up (at least 1 month)
+priceAboveMAs   = close > sma150 and sma150 > sma200
+sma200Up        = ta.rising(sma200, 20) 
+sma50Above      = close > sma50
+
+// --- 52-week range checks
+low52  = ta.lowest(low,  lookback52w)
+high52 = ta.highest(high, lookback52w)
+
+pctAboveLow  = (close - low52) / low52 * 100.0
+pctFromHigh  = (high52 - close) / high52 * 100.0
+
+rangeOK = pctAboveLow >= minAboveLowPct and pctFromHigh <= maxFromHighPct
+
+// --- Final condition
+minerviniOK = priceAboveMAs and sma200Up and sma50Above and rangeOK
+
+// --- Screener Compatibility Fixes
+// 1. Plotting as a 1 or 0 allows the Screener to filter by 'Value = 1'
+plot(minerviniOK ? 1 : 0, title="Minervini Signal", display=display.none)
+
+// 2. Explicit plot for visual confirmation
+plotchar(minerviniOK, title="Minervini Pass", char="✓", location=location.top, color=color.green)
+
+// 3. Adding an alert condition (often required by the backend)
+alertcondition(minerviniOK, title="Minervini Trend Template Met", message="Stock matches Minervini Trend Template")

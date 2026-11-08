@@ -1,0 +1,14 @@
+/* Evidence badges: ink and outline only. PROVEN = solid ink chip; PROMISING = solid outline; UNPROVEN = dashed outline; UNTESTED = dotted outline. */
+.evb { display: inline-block; font: 700 11px/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; padding: 1px 7px; border: 2px solid var(--text); border-radius: var(--radius-pill); color: var(--text); background: transparent; white-space: nowrap; cursor: help; }
+.evb.is-proven { background: var(--text); color: var(--page); }
+.evb.is-promising { border-style: solid; }
+.evb.is-unproven { border-style: dashed; }
+.evb.is-untested { border-style: dotted; color: var(--text-2); }
+/* on an ink flag bar the colours invert */
+.cm-h .evb, .ed-tile h4 .evb, .mk-ph .evb { border-color: var(--page); color: var(--page); }
+.cm-h .evb.is-proven, .ed-tile h4 .evb.is-proven, .mk-ph .evb.is-proven { background: var(--page); color: var(--text); }
+/* PROVEN · WEAK (live size brake on): dark mode shows an outline in the muted token, not a bright solid pill. Light mode is unchanged. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .evb.is-proven.is-weak { background: transparent; color: var(--text-muted); border-color: var(--text-muted); }
+}
+:root[data-theme="dark"] .evb.is-proven.is-weak { background: transparent; color: var(--text-muted); border-color: var(--text-muted); }

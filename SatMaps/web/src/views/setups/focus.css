@@ -1,0 +1,55 @@
+/* Focus Zone cards + watch next (newsprint + electric blue) */
+.fz2-head { border: 2px solid var(--ink); background: var(--paper); padding: 6px 8px; margin-bottom: 8px; }
+.fz2-h1 { display: flex; justify-content: space-between; align-items: baseline; font: 700 13px var(--font-ui); text-transform: uppercase; letter-spacing: -.02em; }
+.fz2-h1 span { font-weight: 400; color: var(--ink-muted); }
+.fz2-rec { font: 11px/1.35 var(--font-ui); color: var(--ink-2); margin-top: 4px; cursor: help; }
+.fz2-rec small { display: block; font-size: 11px; }
+.fz2-stack { display: flex; height: 7px; background: var(--sunken); margin: 3px 0; } .fz2-stack em { display: block; height: 100%; }
+.fz2-card { border: 2px solid var(--ink); background: var(--paper); padding: 6px 8px 8px; margin-bottom: 10px; border-left-width: 6px; }
+.fz2-card.is-ready { border-left-color: var(--text); } .fz2-card.is-watch { border-left-color: var(--grey-4); } .fz2-card.is-blocked { border-left-color: var(--down); }
+.fz2-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; cursor: pointer; }
+.fz2-rk { font: 800 11px/1 var(--font-ui); background: var(--ink); color: var(--paper); padding: 3px 5px; }
+.fz2-sym { font: 700 16px var(--font-ui); letter-spacing: -.03em; }
+.fz2-light { font: 800 11px/1 var(--font-ui); padding: 3px 5px; border: 2px solid var(--ink); }
+.fz2-light.is-ready { background: var(--text); color: var(--on-solid); border-color: var(--text); } .fz2-light.is-watch { background: var(--sunken); } .fz2-light.is-blocked { background: var(--down); color: var(--on-solid); border-color: var(--down); }
+.fz2-st { font: 11px var(--font-ui); color: var(--ink); white-space: normal; }
+.fz2-day { margin-left: auto; font: 11px var(--font-ui); color: var(--ink-muted); }
+.fz2-type { font: 500 12px/1.3 var(--font-ui); color: var(--text); border-bottom: 1px dotted var(--text); cursor: help; margin: 2px 0 3px; white-space: normal; display: block; }
+.fz2-mini { display: block; cursor: pointer; } .fz2-ml { font: 11px var(--font-ui); }
+.fz2-note { font: 11px var(--font-ui); color: var(--amber); background: var(--amber-tint); padding: 2px 4px; margin: 2px 0; }
+.fz2-dl { display: grid; grid-template-columns: 58px 1fr; gap: 2px 6px; margin: 4px 0 0; font: 11px/1.35 var(--font-ui); }
+.fz2-dl dt { font-weight: 800; color: var(--ink-muted); } .fz2-dl dd { margin: 0; color: var(--ink); }
+.fz2-more { border-top: 1px dashed var(--grey-4); padding-top: 4px; margin-top: 4px; }
+.fz2-btns { display: flex; gap: 6px; margin-top: 6px; }
+.fz2-btn { font: 700 11px var(--font-ui); text-transform: uppercase; border: 2px solid var(--ink); background: var(--paper); padding: 3px 8px; cursor: pointer; }
+.fz2-btn.is-pri { background: var(--ink); color: var(--paper); } .fz2-btn:hover { outline: 2px solid var(--text); }
+.fz2-watch { border: 2px solid var(--ink); background: var(--paper); padding: 4px 6px; }
+.fz2-wr { display: grid; grid-template-columns: 92px 9px 104px 1fr 34px; align-items: center; gap: 5px; padding: 3px 0; border-bottom: 1px solid var(--sunken); cursor: pointer; font: 11px var(--font-ui); }
+.fz2-wr:hover { background: var(--sunken); } .fz2-wr b { overflow: hidden; text-overflow: ellipsis; }
+.fz2-ws { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .fz2-wr-r { text-align: right; font-weight: 700; }
+.fz2-dot { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--ink); } .fz2-dot.is-ready { background: var(--text); border-color: var(--text); } .fz2-dot.is-watch { background: var(--grey-4); } .fz2-dot.is-blocked { background: var(--down); }
+.fz2-wb { position: relative; height: 7px; background: var(--sunken); display: block; } .fz2-wb em { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); } .fz2-wb u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+.fz2-wleg { font: 11px var(--font-ui); color: var(--ink-muted); padding-top: 3px; }
+.fz2-empty { font: 11px var(--font-ui); color: var(--ink-muted); padding: 8px; }
+.shared-selection { display: grid; gap: 2px; padding: 5px 7px; margin: 5px 0; border: 1px solid currentColor; font: 11px/1.35 var(--font-ui); }
+.shared-selection b { letter-spacing: .04em; } .shared-selection span { color: var(--ink-2); }
+.shared-selection.is-ready, .shared-selection.is-qualified { color: var(--text); }
+.shared-selection.is-rejected { color: var(--down); }
+.shared-selection.is-watch, .shared-selection.is-unknown { color: var(--ink-muted); }
+.fz2-sec { font: 700 13px var(--font-ui); letter-spacing: -.02em; text-transform: uppercase; margin: 10px 0 4px; border-bottom: 2px solid var(--ink); }
+.lt-board { border: 2px solid var(--ink); background: var(--paper); margin: 0 0 14px; padding: 8px 10px; }
+.lt-head { display: flex; align-items: baseline; gap: 10px; } .lt-head h2 { font: 700 18px var(--font-ui); margin: 0; text-transform: uppercase; letter-spacing: -.03em; }
+.lt-head p { margin: 0; font: 11px var(--font-ui); color: var(--ink-2); }
+.lt-leg { margin-left: auto; font: 11px var(--font-ui); color: var(--ink-2); white-space: nowrap; }
+.lt-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--ink); margin: 0 3px 0 8px; vertical-align: -1px; }
+
+/* ARMED · UNTESTED (2026-10-26): a legacy READY is an outline, never a filled signal colour. Only the proven leader-pullback ACT may look like a buy.
+   Same outline as the COMMAND archetype stamps (lib/archetypes armedStyle). */
+.fz2-light.is-ready, .sm-root .fz2-light.is-ready { background: transparent; color: var(--text-2); border: 1px solid var(--hair-strong); font-weight: 600; white-space: nowrap; cursor: help; }
+.fz2-dot.is-ready { background: transparent; border: 2px dashed var(--hair-strong); cursor: help; }
+.fz2-card.is-ready { border-left-color: var(--hair-strong); }
+.shared-selection.is-ready { color: var(--text-2); border-style: dashed; cursor: help; }
+.shared-selection.is-ready > b { font-weight: 600; }
+.sel-chip.is-ready { color: var(--text-2); border-color: var(--hair-strong); border-width: 1px; font-weight: 600; }
+.ed-stamp.is-armed { background: transparent; color: var(--text-2); border: 1px solid var(--hair-strong); font-weight: 600; cursor: help; }
+.flush-line { margin: 4px 0; padding: 3px 6px; border: 1px solid var(--hair-strong); border-left: 4px solid var(--down); background: var(--sunken); color: var(--ink); font: 600 12px/1.35 var(--font-ui); }

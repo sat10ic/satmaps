@@ -1,0 +1,438 @@
+{
+ "payload": {
+  "attribution_id": "attr-satmaps-s37-ipo-research-20261004-sub01",
+  "claim_status": "RESEARCH REGISTER ONLY - no validated-edge claim, no promotion",
+  "control_construction": {
+   "detector_parity": "one detector, one parameter set, one purge, applied to both arms; the IPO label enters ONLY the stratifier and the reported arm, never the detector",
+   "gate_a_and_series": "identical -RE and BZ exclusions in both arms",
+   "identity_exclusion": "every symbol present in ipo_identity.json is removed from the control arm (no IPO can be its own control)",
+   "universe": "history/panel_16y.parquet rows with listed_sessions >= 250 on the signal session, restricted to sessions on/after params.control_window_start so controls are contemporaneous with the whole IPO cohort"
+  },
+  "control_window_start": "2025-08-25",
+  "control_window_start_reason": "earliest admitted listing is 2025-09-29; a 20-session lookback before it gives the longest control base window contemporaneous with every IPO breakout session",
+  "created_utc": "2026-10-04T14:40:34Z",
+  "definitions": {
+   "IPO universe": "rows of design/data/ipo_identity.json (199 admitted IPO identities, listing_day 2025-09-29..2026-09-21) that have a dated panel series; independent IPO count = distinct symbols, event count = distinct (symbol, band_arm, breakout session) events after the purge",
+   "MAE/MFE": "min low / max high over the sessions from the fill session to the exit session, in % of the fill and in R of the floored risk",
+   "base breakout event": "a session whose close is strictly above the max high of a trailing base window of L sessions ending the previous session, with the window chosen as the smallest L whose depth falls in the declared band arm",
+   "base depth": "100*(max_high - min_low)/max_high over the trailing window",
+   "breakout-fill": "next session open (S-19 E4); no fill when that open is at/below the raw stop",
+   "censored": "fewer than H sessions after the fill session; excluded from the H statistic and counted, never zero",
+   "control": "a panel symbol with >= 250 listed sessions at the signal and NOT an IPO identity symbol, running the IDENTICAL detector, grid, purge, fill, stop, cost and circuit/CA rules",
+   "cost_frac": "round_trip + slip_sides*slippage_per_side(ADTV Cr bucket of the signal session), exactly as tools/trade_sim.py:655 (1x) and the S-19 2x arm",
+   "failure": "exit rule STOP, GAP_OPEN or ROLL_OPEN before the horizon close",
+   "listing age": "1-based count of the symbol's OWN panel sessions up to and including the breakout session; for the IPO arm the panel series must start at the admitted listing session (PIT identity check, else MISSING)",
+   "net %": "100*((exit/fill) - 1) - 100*cost_frac",
+   "net R": "(exit - fill)/risk - cost_frac*fill/risk with risk floored at 0.10*ATR20"
+  },
+  "engine_traces": {
+   "circuit_and_roll": "S-20 E6 output design/data/S20_CIRCUIT_BZ_2026-10-04.json",
+   "corporate_actions": "S-20 E5 output design/data/S20_CORP_ACTION_QUARANTINE_2026-10-04.json",
+   "cost": "tools/trade_sim.py:58-59 (ROUND_TRIP_COST 0.0035, SLIPPAGE_PER_SIDE buckets) and :655 net_r formula",
+   "era_and_split": "S-21 freeze / S-19 era convention",
+   "keep_rule": "S-21/S-22 Lab rule (ciLo>0 AND n>=250) is NOT applied as a promotion test: this cohort cannot reach n>=250 events, so the rule is reported as UNREACHABLE rather than passed or failed",
+   "membership_caveat": "S-23/S-24: current membership is not point-in-time; this node uses NO industry membership, so no sector label is attached (recorded caveat retained for anything that reads the casebook)",
+   "next_open_fill": "S-19 E4/E2b output design/data/E2B_NEXT_OPEN_2026-10-04.json",
+   "risk_floor": "S-18 receipt net_r_floored (0.10-ADR floor)"
+  },
+  "exclusions_and_missingness": [
+   "symbol absent from the panel (no dated series): counted, excluded",
+   "listing session not in the panel series or later than 3 sessions after (PIT identity): counted as MISSING identity, excluded",
+   "listed_sessions < 250 for a control candidate: counted, excluded",
+   "non-finite close/open/ATR20/ADTV20 at the signal or fill session: counted, excluded",
+   "series BZ: excluded from both arms (S-20 E6)",
+   "symbol ending in -RE: excluded from both arms (DEC-009 gate A)",
+   "no next session after the breakout: CENSORED (no fill), counted",
+   "next open at/below raw stop: NOT FILLED (tradability refusal), counted",
+   "breakout session inside an S-20 E5 +/-60-session quarantine window: excluded, counted",
+   "an event inside the 10-session purge window of a kept event of the same symbol and band arm: purged, counted",
+   "fewer than H sessions after the fill: CENSORED at H, counted, never zero/loss",
+   "regime missing on the signal session: counted, excluded from stratified matching"
+  ],
+  "frozen_inputs": {
+   "config/gates.json": "ecae99a6ff5bd81dd3cd673fac70a15039e79c9a17c365cd31e5d2ad591297c7",
+   "design/data/S20_CORP_ACTION_QUARANTINE_2026-10-04.json": "f84cdf6e7d500239a76aa050d8009d2cc2ca58b4f706568f1be6ec1a6dfbcd47",
+   "design/data/ipo_identity.json": "f1f3bc1ca9e250fbe53d5bf814893bc72258f662f4a4a82a9c8e3831f5045cc9",
+   "design/data/ipo_manual_coverage_manifest.json": "d5b7b54ebae2a94b334456548497b10dd8c0f558e7235f3eb777da31056fb5f3",
+   "design/data/ipo_manual_units.json": "aa7eca92b72c3f69298b42288159d7935129a4e29b541170f9a8254a1b54ce17",
+   "history/panel_16y.parquet": "0e46589dbc509d3f1ce8fde3c34af84c554db7b8f7d781cd65a1552f76f4d143",
+   "history/regime_16y.parquet": "d7e9c968c7241b8f3160aefeaeb41446a1951f0c7bc3c8282e3b9e8ce7e74cec",
+   "manual_manifest_sha256_matches_S48_receipt": true,
+   "manual_manifest_unit_count": 253,
+   "manual_units_declared_sha256": "39DAF4E3DBAA7902E43441BBE17A5184AC2B151474CEF717924469E9454F9862",
+   "manual_units_sha256_matches_S48_receipt": true,
+   "manual_units_unit_count": 253,
+   "tools/trade_sim.py": "5c1a03ed8bdaab45224d73f2146159e98f6e152db3ac1fcd3820f69acf27c3a6"
+  },
+  "generated": "2026-10-04",
+  "hypotheses": [
+   {
+    "arm": "1x_declared costs",
+    "declared": true,
+    "horizon": 20,
+    "id": "H1",
+    "partition": "DEVELOPMENT",
+    "primary_band_arm": "conventional_20_30",
+    "rationale": "the node's central question: does an IPO base breakout behave differently from a matched non-IPO base breakout on the corrected engine?",
+    "statistic": "paired mean net_R difference (IPO event - its matched non-IPO control)"
+   },
+   {
+    "arm": "1x_declared",
+    "declared": true,
+    "horizon": 20,
+    "id": "H2",
+    "partition": "DEVELOPMENT",
+    "primary_band_arm": "conventional_20_30",
+    "rationale": "fresh-versus-later is the register's second pre-declared question",
+    "statistic": "IPO fresh (<=15 sessions) minus IPO later (16-60) mean net_R"
+   },
+   {
+    "arm": "n/a",
+    "declared": true,
+    "horizon": 20,
+    "id": "H3",
+    "partition": "DEVELOPMENT",
+    "primary_band_arm": "conventional_20_30",
+    "rationale": "S1-SEC-12 time-compression failure claim",
+    "statistic": "failure rate (stop-out share of filled events) IPO minus control"
+   },
+   {
+    "arm": "2x_declared",
+    "declared": true,
+    "horizon": 20,
+    "id": "H4",
+    "partition": "DEVELOPMENT",
+    "primary_band_arm": "conventional_20_30",
+    "rationale": "S-19 2x validation arm; also reported for every family cell",
+    "statistic": "H1 recomputed at 2x declared costs"
+   },
+   {
+    "arm": "1x_declared + 2x_declared",
+    "declared": true,
+    "horizon": "all",
+    "id": "H5",
+    "partition": "DEVELOPMENT (BH) then HOLDOUT (single pass)",
+    "primary_band_arm": "see grid",
+    "rationale": "the pre-declared family whose size m is reported for BH accounting",
+    "statistic": "family cells: paired net_R difference by band_arm x L x age_band x horizon"
+   }
+  ],
+  "manual_derived_definitions_and_exceptions": [
+   {
+    "how_used": "age_bands_sessions.later_16_25 ends at the five-week (25-session) boundary; multi-base formation is what the 10-session purge covers.",
+    "layer": "S1",
+    "not_used": "the source's own depth/duration preferences are treated as SOURCE STATEMENTS shown as a frozen grid, never as an admitted filter.",
+    "statement": "A consolidation that begins within the first five weeks of listing qualifies as an IPO base in the conventional framework; a stock can form multiple IPO bases (IPO-base family).",
+    "uid": "S1-SEC-06",
+    "use": "band"
+   },
+   {
+    "how_used": "age band boundary 25 sessions (see S1-SEC-06).",
+    "layer": "S2",
+    "not_used": "'prefer' is a discretionary preference, not an admission rule.",
+    "statement": "Prefer the left-side high to form within the first five weeks of trading.",
+    "uid": "S2-RULE-SETUP-02",
+    "use": "band"
+   },
+   {
+    "how_used": "primary depth band arm conventional_20_30; three wider arms declared for sensitivity.",
+    "layer": "S2",
+    "not_used": "no depth value is promoted to a threshold; the study is conditional on the band and says so.",
+    "statement": "Preferred depth in the original rule set is about 20%-30%.",
+    "uid": "S2-RULE-SETUP-03",
+    "use": "grid_band"
+   },
+   {
+    "how_used": "window grid 10/15/20/25 sessions (2-5 weeks ~ 10-25 sessions).",
+    "layer": "S2",
+    "not_used": "the 'exceptions when supportive action appears' clause is discretionary: Not tested.",
+    "statement": "Preferred duration is about 2-5 weeks, with exceptions when supportive action appears.",
+    "uid": "S2-RULE-SETUP-04",
+    "use": "grid_band"
+   },
+   {
+    "how_used": "event = a session whose CLOSE is strictly above the trailing base high, with the fill at the NEXT session open (S-19 E2b admissibility).",
+    "layer": "S2",
+    "not_used": "no intraday trigger is used: S-51 admits no 15-minute candles (Data needed).",
+    "statement": "Standard entry is the breakout of the left-side high into new-high ground.",
+    "uid": "S2-RULE-TM-01",
+    "use": "event_definition"
+   },
+   {
+    "how_used": "falls inside the fresh (1-15 sessions) band; counted separately in the manual-derived context, not as a separate claim.",
+    "layer": "S1",
+    "not_used": "no J-curve detector is admitted (S-50 states the five broad types stay Not evaluated as name assignments).",
+    "statement": "A J-Curve is described as a rare, very early formation occurring roughly 3-7 days after listing.",
+    "uid": "S1-SEC-08",
+    "use": "age_context"
+   },
+   {
+    "how_used": "inside the fresh band (context only).",
+    "layer": "S1",
+    "not_used": "no flag detector; the flag/advance state stays Not evaluated.",
+    "statement": "IPO Flags can develop during the first 5-7 days after listing and then form a flag for another 5-7 days.",
+    "uid": "S1-SEC-09",
+    "use": "age_context"
+   },
+   {
+    "how_used": "the failure-rate statistic (stop-out share of filled events) is reported per depth band, and the deep/extended arms are declared in the family.",
+    "layer": "S1",
+    "not_used": "'high failure rate' is a source statement, not a numeric threshold.",
+    "statement": "A significantly deep base that approaches the left-side high too quickly is described as having a high failure rate (BLSE, UNIECOM, TRACXN examples).",
+    "uid": "S1-SEC-12",
+    "use": "hypothesis_context"
+   },
+   {
+    "how_used": "depth_bucket very_deep = [40,50] and the extreme_20_50 arm.",
+    "layer": "S1",
+    "not_used": "'required bottom structure' has no admitted detector: Not tested.",
+    "statement": "Bases deeper than roughly 40% encounter substantial overhead supply; a better-developed bottom structure is required.",
+    "uid": "S1-SEC-13",
+    "use": "grid_band"
+   },
+   {
+    "how_used": "NOT applied. Horizons are the frozen session grid 5/10/20/40.",
+    "layer": "S2",
+    "not_used": "conditional on an undefined manual pivot; kept DISTINCT from the S-43 eight-week PIVOT (DEC-072/073: S-43 Definition needed / Not tested).",
+    "statement": "The historical study applies an eight-week hold when the stock sustains above the pivot for about three weeks after breakout, unless the initial stop is hit.",
+    "uid": "S2-RULE-TM-03",
+    "use": "recorded_not_used"
+   },
+   {
+    "how_used": "NOT used. No target, no R multiple and no partial exit is modelled.",
+    "layer": "S4",
+    "not_used": "inventing a 2R or any target here is forbidden by the node acceptance; the statistic is net R of the price path after costs.",
+    "statement": "A 6%-8% stop requires roughly a 20% move to reach about 3R; partial profit at 3R with the rest exiting at breakeven can reduce the realized result to about 1R.",
+    "uid": "S4-CON-11",
+    "use": "recorded_not_used"
+   },
+   {
+    "how_used": "NOT used as a filter.",
+    "layer": "S2",
+    "not_used": "S2-EVO-01 records the source's own conflict: the PSP case softens the premium-listing rule; subscription data is not admitted by S-49.",
+    "statement": "Prefer clear demand for the IPO; the original rule prefers a premium listing and a few days of buying after listing.",
+    "uid": "S2-RULE-SETUP-01",
+    "use": "conflict_not_used"
+   },
+   {
+    "how_used": "NOT testable: issue size / OFS are not admitted data (S-49).",
+    "layer": "S1",
+    "not_used": "Not tested; recorded as a data gap.",
+    "statement": "Very large issue sizes and IPOs dominated by offer-for-sale face similar problems; the source avoids these.",
+    "uid": "S1-SEC-19",
+    "use": "not_admitted"
+   },
+   {
+    "how_used": "every missing identity, ATR, ADTV, regime or forward session is counted in the denominators instead of being defaulted.",
+    "layer": "NOL",
+    "not_used": "n/a.",
+    "statement": "Missing facts stay UNKNOWN; no favorable default and no zero-substitution.",
+    "uid": "NOL-STEP-01",
+    "use": "rule"
+   }
+  ],
+  "matching": {
+   "balance_report": "per-arm ADTV/ATR/depth/age/regime medians are reported so residual imbalance is visible instead of assumed away",
+   "distance": [
+    "abs_adtv20_inr_delta",
+    "abs_atr20_pct_delta"
+   ],
+   "greedy_rule": "IPO events in chronological order; each takes the unused control in its stratum minimizing (|ADTV20 delta|, |ATR20% delta|), earliest date breaking ties; an unmatched IPO event is recorded as UNMATCHED and excluded from the paired statistic, never dropped silently",
+   "keys": [
+    "era_subera",
+    "regime",
+    "adtv_bucket",
+    "atr_band",
+    "window_L",
+    "depth_bucket",
+    "band_arm"
+   ],
+   "partition_rule": "chronological: IPO events sorted by breakout session, first 75% = DEVELOPMENT, last 25% = HOLDOUT. Matching is done inside each partition; the HOLDOUT is scored exactly once with no re-selection and no parameter change",
+   "without_replacement": true
+  },
+  "node": "S-37",
+  "node_title": "G6 - predeclared IPO research register and corrected-engine validation",
+  "not_tested": [
+   {
+    "item": "Premium-listing / demand preference (S2-RULE-SETUP-01, PSP conflict S2-EVO-01)",
+    "why": "subscription/premium data not admitted (S-49) and the source itself softens the rule"
+   },
+   {
+    "item": "J-curve / IPO-flag / shallow / deep / bottom-carving type assignment (S1-SEC-07..13)",
+    "why": "S-50 keeps the five broad types Not evaluated as name assignments; no admitted detector"
+   },
+   {
+    "item": "Cheat / tight-area / PDH-ORB entries (S1-SEC-14, S2-RULE-TM-02, S-51 alternatives)",
+    "why": "discretionary/undefined and S-51 admits no intraday candles (Data needed)"
+   },
+   {
+    "item": "Averaging up, scaling out, 50-EMA decisive exit (S2-RULE-TM-04/05/06)",
+    "why": "trade-management discretionary; would change plan maths (forbidden here)"
+   },
+   {
+    "item": "Historical eight-week hold (S2-RULE-TM-03)",
+    "why": "conditional on an undefined pivot; distinct from the S-43 eight-week PIVOT"
+   },
+   {
+    "item": "Any 2R/target/partial-exit accounting (S4-CON-11)",
+    "why": "inventing an R multiple is forbidden; no admitted target exists"
+   },
+   {
+    "item": "Issue size / OFS / float / institutional ownership (S1-SEC-02, S1-SEC-19)",
+    "why": "not admitted data (S-49 checklist: subscription, result dates, market, theme, float, issue size, listing type all UNKNOWN for every name)"
+   },
+   {
+    "item": "Regime stability / 2020-2022 sub-era evidence for this cohort",
+    "why": "structurally empty: all admitted listings are 2025-09-29..2026-09-21"
+   }
+  ],
+  "order_binding": "This file must exist with a verifying seal before --phase evaluate runs. Evaluate records this file's sha256 and re-verifies the seal afterwards.",
+  "outcome_fields_required": [
+   "independent_ipo_count",
+   "event_count",
+   "eligible_denominator",
+   "exclusions",
+   "missingness",
+   "mature_coverage_per_horizon",
+   "net_returns_after_costs_1x_and_2x",
+   "failure_rate",
+   "mae",
+   "mfe",
+   "horizon_specific_outcomes",
+   "censoring_table",
+   "bh_family_size",
+   "development_holdout_split"
+  ],
+  "parameters": {
+   "atr_bands_pct": {
+    "v_1_2": [
+     1.0,
+     2.0
+    ],
+    "v_2_3": [
+     2.0,
+     3.0
+    ],
+    "v_3_5": [
+     3.0,
+     5.0
+    ],
+    "v_ge_5": [
+     5.0,
+     1000000000.0
+    ],
+    "v_lt_1": [
+     0.0,
+     1.0
+    ]
+   },
+   "base_depth_formula": "100*(max_high-min_low)/max_high over the trailing window",
+   "breakout_rule": "close_strictly_above_trailing_base_high",
+   "breakout_window_priority": "smallest qualifying window length (L ascending)",
+   "censoring_rule": "an event without H sessions after the fill session is CENSORED at H: excluded from the H statistic and counted; never a zero return and never a loss",
+   "circuit_rule": "S-20 E6 - a locked bar (h==l) at or below the executed stop is NOT filled; the exit rolls to the first subsequent tradable open (bound 70 sessions, else unresolved). S-20 E6 gap rule: an open at/below the stop fills at the open.",
+   "control_min_listed_sessions": 250,
+   "control_min_listed_sessions_trace": "declared control rule: a non-IPO arm is a panel symbol with >= 250 listed sessions at the signal, so no IPO-age confound (panel column listed_sessions)",
+   "corporate_action_rule": "S-20 E5 quarantine branch: any event whose breakout session falls in a +/-60-session window of a detected suspect action (open/prev_close-1 <= -0.30) is excluded and counted, never silently unadjusted",
+   "cost_arm_primary": "1x_declared",
+   "cost_arm_validation": "2x_declared",
+   "cost_arms": {
+    "1x_declared": {
+     "round_trip": 0.0035,
+     "slip_sides": 2
+    },
+    "2x_declared": {
+     "round_trip": 0.007,
+     "slip_sides": 4
+    }
+   },
+   "eight_week_hold": "the manual's historical eight-week HOLD (S2-RULE-TM-03) is NOT applied: it is conditional on an undefined manual pivot and is kept distinct from the S-43 eight-week PIVOT (DEC-072/073 keep S-43 'Definition needed' / 'Not tested'). Recorded as Not tested.",
+   "eligibility_adtv_cr": null,
+   "eligibility_adtv_note": "no hard liquidity refusal is applied to either arm: refusing the 0.5-2 Cr bucket would delete most of the admitted IPO cohort. Slippage is charged per the trade_sim bucket for the bucket each event actually sits in; names below 0.5 Cr are charged the 0.5 Cr floor rate exactly as tools/trade_sim.slippage_per_side does.",
+   "era_note": "every admitted IPO listing_day lies in 2025-09-29..2026-09-21, so the frozen sub-era 2020-2022 has ZERO cohort events; era stability cannot be shown and no claim is made (recorded, not smoothed)",
+   "fill_rule": "next session open after the breakout session (S-19 E4 / E2b admissible fill)",
+   "five_week_rule_trace": "S1-SEC-06 / S2-RULE-SETUP-02: a consolidation beginning within the first five weeks (25 sessions) of listing is a conventional IPO base",
+   "fresh_boundary_trace": "build_theme_matrix.py IPO_RADAR_RULES['windowSessions']=15 (age 0-15 post-listing sessions); S-50 receipt: fresh/later boundary at 15/16 sessions",
+   "gate_a_rule": "-RE symbols excluded (tools/trade_sim.load_panel, DEC-009), applied identically to both arms",
+   "grid_base_window_sessions": [
+    10,
+    15,
+    20,
+    25
+   ],
+   "grid_depth_band_pct": {
+    "broad_5_40": [
+     5.0,
+     40.0
+    ],
+    "conventional_20_30": [
+     20.0,
+     30.0
+    ],
+    "extreme_20_50": [
+     20.0,
+     50.0
+    ],
+    "wide_10_30": [
+     10.0,
+     30.0
+    ]
+   },
+   "holdout_rule": "chronological: IPO events sorted by breakout session, first 75% = DEVELOPMENT, last 25% = HOLDOUT. Matching is done inside each partition; the HOLDOUT is scored exactly once with no re-selection and no parameter change",
+   "horizon_primary": 20,
+   "horizons_sessions": [
+    5,
+    10,
+    20,
+    40
+   ],
+   "ipo_age_bands_sessions": {
+    "extended_26_60": [
+     26,
+     60
+    ],
+    "fresh": [
+     1,
+     15
+    ],
+    "later_16_25": [
+     16,
+     25
+    ]
+   },
+   "match_distance": [
+    "abs_adtv20_inr_delta",
+    "abs_atr20_pct_delta"
+   ],
+   "match_keys": [
+    "era_subera",
+    "regime",
+    "adtv_bucket",
+    "atr_band",
+    "window_L",
+    "depth_bucket",
+    "band_arm"
+   ],
+   "match_without_replacement": true,
+   "maturity_rule": "mature coverage is reported per horizon as scored / eligible-filled",
+   "multiplicity": "BH q=0.10 across the declared family (band_arm x window_L x age_band x horizon cells, development partition only), two p routes as in S-19/S-23/S-24 (month-block bootstrap, normal approximation on block SE)",
+   "no_fill_rule": "next open at or below the raw stop -> not filled, counted as a tradability refusal, never scored as zero (S-19 E4)",
+   "no_promotion": "no gate, ranking, plan level, sizing, signal or product surface is written; config/gates.json is read-only",
+   "pit_identity_rule": "listing identity is read from the S-36/S-49 identity register; a cohort symbol whose panel series does not contain its listing session (or 3 sessions after it) is a MISSING identity, counted, never substituted",
+   "primary_band_arm": "conventional_20_30",
+   "purge_rule": "one event per symbol per band_arm: a new breakout within 10 sessions of a kept event is purged (overlapping-event purge, S-18/S-23 discipline)",
+   "purge_sessions": 10,
+   "risk_floor": "risk = max(fill_open - raw_stop, 0.10*atr20) (S-18 net_r_floored 0.10-ADR floor)",
+   "series_rule": "panel series BZ excluded from both arms (S-20 E6); BE kept (S-20 E6)",
+   "stop_rule": "raw stop = min low of the selected base window (mechanical; no discretionary tightening, S4-CON-02/S4-CON-12 keep refinement discretionary)"
+  },
+  "phase": "PHASE-1 PREDECLARATION (written and sealed BEFORE any outcome is computed)",
+  "schema_version": "s37-research-register-v1"
+ },
+ "seal": {
+  "algorithm": "sha256",
+  "canonicalization": "json sort_keys, separators (,:), ensure_ascii, over the payload object only",
+  "payload_sha256": "9a3dee4db8b4ba442ffa18920c21f6532f8117c81e1800aee214728fab11fc04",
+  "sealed_utc": "2026-10-04T14:40:38Z"
+ }
+}

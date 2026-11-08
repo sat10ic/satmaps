@@ -1,0 +1,2304 @@
+{
+ "schema_version": "satmaps.s68-surface-docs.v1",
+ "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+ "generated_by": "tools/s68_explain_surfaces.py (runs the real S-65 validator + S-66 gate; S-67 service helpers reused)",
+ "artifact": "s68_explain_drafting_20261005_hermes_sub02.html",
+ "session": "2026-10-01",
+ "symbol": "AARTIPHARM",
+ "theme": "Telecom - Infrastructure",
+ "ipo_symbol": "MANIKA",
+ "ep_event_id": "EP:MIRCELECTR:2026-08-08:1786217679243",
+ "default_off": {
+  "reason": "off",
+  "detail": "assistant off (default); nothing runs"
+ },
+ "forbidden_scan": [
+  "s65-",
+  "s66-",
+  "satmaps.",
+  "DEC-",
+  "quota-exceeded",
+  "hash-drift",
+  "number-mismatch",
+  "context-changed",
+  "spend-cap-unset",
+  "no-paid-calls"
+ ],
+ "docs": {
+  "explain.stock": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.stock",
+   "symbol": "AARTIPHARM",
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "ready",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "call_result": null,
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Symbol",
+      "value": "AARTIPHARM",
+      "unit": null,
+      "source": "engine",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Session",
+      "value": "2026-10-01",
+      "unit": "date",
+      "source": "bhavcopy",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "Recorded close",
+      "value": 968.5,
+      "unit": "INR",
+      "source": "bhavcopy",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F4",
+      "kind": "fact",
+      "label": "Plan entry (E3 limit)",
+      "value": 894.7,
+      "unit": "INR",
+      "source": "plan",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F5",
+      "kind": "fact",
+      "label": "Plan stop",
+      "value": 765.0,
+      "unit": "INR",
+      "source": "plan",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F6",
+      "kind": "fact",
+      "label": "Plan target",
+      "value": 1137.41,
+      "unit": "INR",
+      "source": "plan",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F7",
+      "kind": "fact",
+      "label": "ATR20 (% of close)",
+      "value": 4.46,
+      "unit": "percent of close",
+      "source": "engine",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F8",
+      "kind": "fact",
+      "label": "ADR20 (% of close)",
+      "value": 4.36,
+      "unit": "percent of close",
+      "source": "engine",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [],
+    "generated_validated": [
+     {
+      "status": "validated",
+      "text": "The recorded close was 968.50, above the frozen plan entry of 894.70.",
+      "cites": [
+       "F3",
+       "F4"
+      ],
+      "ticks": [
+       {
+        "as_written": "968.50",
+        "fact_id": "F3",
+        "rounded": false
+       },
+       {
+        "as_written": "894.70",
+        "fact_id": "F4",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "The frozen stop was 765.00 and the frozen target was 1137.41.",
+      "cites": [
+       "F5",
+       "F6"
+      ],
+      "ticks": [
+       {
+        "as_written": "765.00",
+        "fact_id": "F5",
+        "rounded": false
+       },
+       {
+        "as_written": "1137.41",
+        "fact_id": "F6",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "Volatility (ATR20) was 4.46 percent of close.",
+      "cites": [
+       "F7"
+      ],
+      "ticks": [
+       {
+        "as_written": "4.46",
+        "fact_id": "F7",
+        "rounded": false
+       }
+      ]
+     }
+    ],
+    "generated_withheld": [],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "primary filing text",
+      "reason": "the filing is referenced but its text was not supplied"
+     },
+     {
+      "id": "M2",
+      "kind": "missing",
+      "name": "intraday candles",
+      "reason": "no admitted intraday source; only daily bars are recorded"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 3,
+     "validated": 3,
+     "withheld": 0
+    },
+    "withheld_message": null,
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "explain.theme": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.theme",
+   "symbol": null,
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "ready",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "9d04599661ad81a42dcc8287730dd1968a09e83aff418411cac396ec217d445d",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "annotation": null,
+   "draft": null,
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "9d04599661ad81a42dcc8287730dd1968a09e83aff418411cac396ec217d445d",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Theme",
+      "value": "Telecom - Infrastructure",
+      "unit": null,
+      "source": "theme table",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Members",
+      "value": 5,
+      "unit": "names",
+      "source": "theme table",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "Median relative return (1 session)",
+      "value": 2.05,
+      "unit": "percentage points",
+      "source": "theme table",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F4",
+      "kind": "fact",
+      "label": "Recorded breadth",
+      "value": 60.0,
+      "unit": "percent",
+      "source": "theme table",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F5",
+      "kind": "fact",
+      "label": "Recorded turnover",
+      "value": 1309.0,
+      "unit": "crore rupees",
+      "source": "theme table",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F6",
+      "kind": "fact",
+      "label": "All-theme relative volume",
+      "value": 3.37,
+      "unit": "ratio",
+      "source": "theme table",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [],
+    "generated_validated": [
+     {
+      "status": "validated",
+      "text": "Theme: Telecom - Infrastructure.",
+      "cites": [
+       "F1"
+      ],
+      "ticks": []
+     },
+     {
+      "status": "validated",
+      "text": "Members: 5 names.",
+      "cites": [
+       "F2"
+      ],
+      "ticks": [
+       {
+        "as_written": "5",
+        "fact_id": "F2",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "Recorded breadth: 60.0 percent.",
+      "cites": [
+       "F4"
+      ],
+      "ticks": [
+       {
+        "as_written": "60.0",
+        "fact_id": "F4",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "Recorded turnover: 1309.0 crore rupees.",
+      "cites": [
+       "F5"
+      ],
+      "ticks": [
+       {
+        "as_written": "1309.0",
+        "fact_id": "F5",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "All-theme relative volume: 3.37 ratio.",
+      "cites": [
+       "F6"
+      ],
+      "ticks": [
+       {
+        "as_written": "3.37",
+        "fact_id": "F6",
+        "rounded": false
+       }
+      ]
+     }
+    ],
+    "generated_withheld": [
+     {
+      "status": "withheld",
+      "reasons": [
+       [
+        "undeclared-number",
+        "1"
+       ]
+      ],
+      "text_sha256": "8ab4cfff96a0ce8d66eb0a3e1db64655cc0def776d3f7b56b2b4afe88dca5044"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "intraday observation",
+      "reason": "no admitted intraday source; theme maths stay end-of-day"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 6,
+     "validated": 5,
+     "withheld": 1
+    },
+    "withheld_message": "1 claim withheld: stated number did not match the data",
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "explain.ipo": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.ipo",
+   "symbol": null,
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "ready",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "ef839d1d196f18395dfcdde161c79c91725bcd5b409865115594d09d819fc9f6",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "annotation": null,
+   "draft": null,
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "ef839d1d196f18395dfcdde161c79c91725bcd5b409865115594d09d819fc9f6",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Stock",
+      "value": "MANIKA",
+      "unit": null,
+      "source": "IPO cohort",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Listed",
+      "value": "2026-09-21",
+      "unit": "date",
+      "source": "IPO cohort",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "Stage (source)",
+      "value": "Unsafe",
+      "unit": null,
+      "source": "IPO cohort",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F4",
+      "kind": "fact",
+      "label": "Identity state",
+      "value": "provisional",
+      "unit": null,
+      "source": "IPO identity",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F5",
+      "kind": "fact",
+      "label": "Saved sessions",
+      "value": 9,
+      "unit": "sessions",
+      "source": "IPO position map",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F6",
+      "kind": "fact",
+      "label": "Last saved close",
+      "value": 41.98,
+      "unit": "INR",
+      "source": "IPO position map",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [],
+    "generated_validated": [
+     {
+      "status": "validated",
+      "text": "Stock: MANIKA.",
+      "cites": [
+       "F1"
+      ],
+      "ticks": []
+     },
+     {
+      "status": "validated",
+      "text": "Listed: 2026-09-21.",
+      "cites": [
+       "F2"
+      ],
+      "ticks": [
+       {
+        "as_written": "2026-09-21",
+        "fact_id": "F2",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "Stage (source): Unsafe.",
+      "cites": [
+       "F3"
+      ],
+      "ticks": []
+     },
+     {
+      "status": "validated",
+      "text": "Identity state: provisional.",
+      "cites": [
+       "F4"
+      ],
+      "ticks": []
+     },
+     {
+      "status": "validated",
+      "text": "Saved sessions: 9 sessions.",
+      "cites": [
+       "F5"
+      ],
+      "ticks": [
+       {
+        "as_written": "9",
+        "fact_id": "F5",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "Last saved close: 41.98 INR.",
+      "cites": [
+       "F6"
+      ],
+      "ticks": [
+       {
+        "as_written": "41.98",
+        "fact_id": "F6",
+        "rounded": false
+       }
+      ]
+     }
+    ],
+    "generated_withheld": [],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "certified listing calendar",
+      "reason": "observed sessions only; calendar completeness not certified"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 6,
+     "validated": 6,
+     "withheld": 0
+    },
+    "withheld_message": null,
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "explain.ep": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.ep",
+   "symbol": null,
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "ready",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "18f06d58be397eff9a06bba0e1b62a3c2ae26f0451ee4315243a78e6fb4b131f",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "annotation": null,
+   "draft": null,
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "18f06d58be397eff9a06bba0e1b62a3c2ae26f0451ee4315243a78e6fb4b131f",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Event",
+      "value": "EP:MIRCELECTR:2026-08-08:1786217679243",
+      "unit": null,
+      "source": "EP board",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Stock",
+      "value": "MIRCELECTR",
+      "unit": null,
+      "source": "EP board",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "State",
+      "value": "News candidate \u2014 response not measured yet",
+      "unit": null,
+      "source": "EP board",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F4",
+      "kind": "fact",
+      "label": "Catalyst date (source)",
+      "value": "2026-08-08",
+      "unit": "date",
+      "source": "EP source record",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F5",
+      "kind": "fact",
+      "label": "Timing (source)",
+      "value": "Holiday",
+      "unit": null,
+      "source": "EP source record",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [],
+    "generated_validated": [
+     {
+      "status": "validated",
+      "text": "Stock: MIRCELECTR.",
+      "cites": [
+       "F2"
+      ],
+      "ticks": []
+     },
+     {
+      "status": "validated",
+      "text": "State: News candidate \u2014 response not measured yet.",
+      "cites": [
+       "F3"
+      ],
+      "ticks": []
+     },
+     {
+      "status": "validated",
+      "text": "Catalyst date (source): 2026-08-08.",
+      "cites": [
+       "F4"
+      ],
+      "ticks": [
+       {
+        "as_written": "2026-08-08",
+        "fact_id": "F4",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "Timing (source): Holiday.",
+      "cites": [
+       "F5"
+      ],
+      "ticks": []
+     }
+    ],
+    "generated_withheld": [
+     {
+      "status": "withheld",
+      "reasons": [
+       [
+        "undeclared-number",
+        "2026-08-08"
+       ],
+       [
+        "undeclared-number",
+        "1786217679243"
+       ]
+      ],
+      "text_sha256": "7ed2fd86ba47f8ec63d15e98005202fc19f0820f349fb56c62a812b1a53d681f"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "admitted reaction session",
+      "reason": "no admitted session on or after the filing day"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 5,
+     "validated": 4,
+     "withheld": 1
+    },
+    "withheld_message": "1 claim withheld: stated number did not match the data",
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "explain.record": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.record",
+   "symbol": null,
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "ready",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "4f00f7c7a70da5dd03d06d66e27d09c472253ef7368913fc3ed862d98c9970f3",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "annotation": null,
+   "draft": null,
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "4f00f7c7a70da5dd03d06d66e27d09c472253ef7368913fc3ed862d98c9970f3",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Recorded days",
+      "value": 8,
+      "unit": "days",
+      "source": "track record",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Latest session",
+      "value": "2026-10-01",
+      "unit": "date",
+      "source": "track record",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "Entries (all tiers)",
+      "value": 1659,
+      "unit": "entries",
+      "source": "track record",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F4",
+      "kind": "fact",
+      "label": "First-session measured rows",
+      "value": 1535,
+      "unit": "rows",
+      "source": "track record",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F5",
+      "kind": "fact",
+      "label": "First-session positive share",
+      "value": 44.36,
+      "unit": "percent",
+      "source": "track record",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [],
+    "generated_validated": [
+     {
+      "status": "validated",
+      "text": "Recorded days: 8 days.",
+      "cites": [
+       "F1"
+      ],
+      "ticks": [
+       {
+        "as_written": "8",
+        "fact_id": "F1",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "Latest session: 2026-10-01.",
+      "cites": [
+       "F2"
+      ],
+      "ticks": [
+       {
+        "as_written": "2026-10-01",
+        "fact_id": "F2",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "Entries (all tiers): 1659 entries.",
+      "cites": [
+       "F3"
+      ],
+      "ticks": [
+       {
+        "as_written": "1659",
+        "fact_id": "F3",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "First-session measured rows: 1535 rows.",
+      "cites": [
+       "F4"
+      ],
+      "ticks": [
+       {
+        "as_written": "1535",
+        "fact_id": "F4",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "First-session positive share: 44.36 percent.",
+      "cites": [
+       "F5"
+      ],
+      "ticks": [
+       {
+        "as_written": "44.36",
+        "fact_id": "F5",
+        "rounded": false
+       }
+      ]
+     }
+    ],
+    "generated_withheld": [],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "filled session calendar",
+      "reason": "observed sessions only; a suspended session is not filled"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 5,
+     "validated": 5,
+     "withheld": 0
+    },
+    "withheld_message": null,
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "explain.lab": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.lab",
+   "symbol": null,
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "ready",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "9236591d37ef34f77164c954eaa2e61427e32161bd8111e9efad21c10c916009",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "annotation": null,
+   "draft": null,
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "9236591d37ef34f77164c954eaa2e61427e32161bd8111e9efad21c10c916009",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Result (frozen)",
+      "value": "provisional self-check",
+      "unit": null,
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Verdict (set by the gate)",
+      "value": "NOT SAFE",
+      "unit": null,
+      "source": "gate",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "Reported cells",
+      "value": 630,
+      "unit": "cells",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F4",
+      "kind": "fact",
+      "label": "Cell",
+      "value": "HVC_RECLAIM \u00b7 BEAR \u00b7 E2 \u00b7 P6",
+      "unit": null,
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F5",
+      "kind": "fact",
+      "label": "Eligible entries (n)",
+      "value": 285,
+      "unit": "entries",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F6",
+      "kind": "fact",
+      "label": "Median response (R)",
+      "value": 0.7349,
+      "unit": "R",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F7",
+      "kind": "fact",
+      "label": "Interval low (R)",
+      "value": 0.256,
+      "unit": "R",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F8",
+      "kind": "fact",
+      "label": "Interval high (R)",
+      "value": 1.313,
+      "unit": "R",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F9",
+      "kind": "fact",
+      "label": "Pooled trades (separate scope)",
+      "value": 2971234,
+      "unit": "trades",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F10",
+      "kind": "fact",
+      "label": "Source file",
+      "value": "design/lab/results/row_01.md",
+      "unit": null,
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [],
+    "generated_validated": [
+     {
+      "status": "validated",
+      "text": "Across 285 entries the median response was 0.7349R.",
+      "cites": [
+       "F5",
+       "F6"
+      ],
+      "ticks": [
+       {
+        "as_written": "285",
+        "fact_id": "F5",
+        "rounded": false
+       },
+       {
+        "as_written": "0.7349",
+        "fact_id": "F6",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "The interval runs from 0.256 to 1.313, so it includes zero.",
+      "cites": [
+       "F7",
+       "F8"
+      ],
+      "ticks": [
+       {
+        "as_written": "0.256",
+        "fact_id": "F7",
+        "rounded": false
+       },
+       {
+        "as_written": "1.313",
+        "fact_id": "F8",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "The verdict above was set by the gate and is not changed by this summary.",
+      "cites": [
+       "F2"
+      ],
+      "ticks": []
+     }
+    ],
+    "generated_withheld": [],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "era split",
+      "reason": "the self-check is not split into era-specific estimates"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 3,
+     "validated": 3,
+     "withheld": 0
+    },
+    "withheld_message": null,
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "explain.lab-withheld": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.lab-withheld",
+   "symbol": null,
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "ready",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "5a367522f2d56155b64447b09f5be7c75e476be1249aa11f02f2de4e67716e35",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "annotation": null,
+   "draft": null,
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "5a367522f2d56155b64447b09f5be7c75e476be1249aa11f02f2de4e67716e35",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Result (frozen)",
+      "value": "provisional self-check",
+      "unit": null,
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Verdict (set by the gate)",
+      "value": "NOT SAFE",
+      "unit": null,
+      "source": "gate",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "Reported cells",
+      "value": 630,
+      "unit": "cells",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F4",
+      "kind": "fact",
+      "label": "Cell",
+      "value": "HVC_RECLAIM \u00b7 BEAR \u00b7 E2 \u00b7 P6",
+      "unit": null,
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F5",
+      "kind": "fact",
+      "label": "Eligible entries (n)",
+      "value": 285,
+      "unit": "entries",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F6",
+      "kind": "fact",
+      "label": "Median response (R)",
+      "value": 0.7349,
+      "unit": "R",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F7",
+      "kind": "fact",
+      "label": "Interval low (R)",
+      "value": 0.256,
+      "unit": "R",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F8",
+      "kind": "fact",
+      "label": "Interval high (R)",
+      "value": 1.313,
+      "unit": "R",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F9",
+      "kind": "fact",
+      "label": "Pooled trades (separate scope)",
+      "value": 2971234,
+      "unit": "trades",
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F10",
+      "kind": "fact",
+      "label": "Source file",
+      "value": "design/lab/results/row_01.md",
+      "unit": null,
+      "source": "Lab ledger",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [],
+    "generated_validated": [
+     {
+      "status": "validated",
+      "text": "Across 285 entries the median response was 0.7349R.",
+      "cites": [
+       "F5",
+       "F6"
+      ],
+      "ticks": [
+       {
+        "as_written": "285",
+        "fact_id": "F5",
+        "rounded": false
+       },
+       {
+        "as_written": "0.7349",
+        "fact_id": "F6",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "The interval runs from 0.256 to 1.313, so it includes zero.",
+      "cites": [
+       "F7",
+       "F8"
+      ],
+      "ticks": [
+       {
+        "as_written": "0.256",
+        "fact_id": "F7",
+        "rounded": false
+       },
+       {
+        "as_written": "1.313",
+        "fact_id": "F8",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "The verdict above was set by the gate and is not changed by this summary.",
+      "cites": [
+       "F2"
+      ],
+      "ticks": []
+     }
+    ],
+    "generated_withheld": [
+     {
+      "status": "withheld",
+      "reasons": [
+       [
+        "number-mismatch",
+        "0.9"
+       ]
+      ],
+      "text_sha256": "65d5d0c83b639eebc01d4cb1e30f158199c6101416aeb8fa96ce8d7c4bce0e7b"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "era split",
+      "reason": "the self-check is not split into era-specific estimates"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 4,
+     "validated": 3,
+     "withheld": 1
+    },
+    "withheld_message": "1 claim withheld: stated number did not match the data",
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "explain.ep-annotation": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.ep-annotation",
+   "symbol": null,
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "ready",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "52de0d648f6dbdd796ea571496416dd49a5c2673e34edf0daaa3323526041a95",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "annotation": {
+    "label": "Earnings result",
+    "direction": "not stated",
+    "source_id": "S1",
+    "source_date": "2026-08-08",
+    "review_required": true
+   },
+   "draft": null,
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "52de0d648f6dbdd796ea571496416dd49a5c2673e34edf0daaa3323526041a95",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Event",
+      "value": "EP:MIRCELECTR:2026-08-08:1786217679243",
+      "unit": null,
+      "source": "EP board",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Stock",
+      "value": "MIRCELECTR",
+      "unit": null,
+      "source": "EP board",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "State",
+      "value": "News candidate \u2014 response not measured yet",
+      "unit": null,
+      "source": "EP board",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F4",
+      "kind": "fact",
+      "label": "Quoted source dated",
+      "value": "2026-08-08",
+      "unit": "date",
+      "source": "EP source record",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [
+     {
+      "id": "S1",
+      "kind": "source_claim",
+      "source": "Company filing (labeled test/replay fixture)",
+      "quote": "Net profit for the quarter was above the consensus estimate on higher volumes.",
+      "location": "filing p.1 \u00b6 2 line 3 \u00b7 published 2026-08-08 \u00b7 labeled fixture"
+     }
+    ],
+    "generated_validated": [
+     {
+      "status": "validated",
+      "text": "The quoted source supports the proposed label: Earnings result.",
+      "cites": [
+       "S1"
+      ],
+      "ticks": []
+     },
+     {
+      "status": "validated",
+      "text": "The label is a proposal for your review, not a measured fact.",
+      "cites": [
+       "S1"
+      ],
+      "ticks": []
+     }
+    ],
+    "generated_withheld": [],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "filing text admission",
+      "reason": "the quoted text is a labeled fixture; no filing text admitted"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 2,
+     "validated": 2,
+     "withheld": 0
+    },
+    "withheld_message": null,
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "explain.ep-annotation-withheld": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.ep-annotation-withheld",
+   "symbol": null,
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "withheld",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "25988e95c8a4f4cf7332d0392d35bbf8569657d06cd7d4b0dcaa63b0b55db21b",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "annotation": {
+    "label": "Earnings result",
+    "direction": "not stated",
+    "source_id": "S9",
+    "source_date": "2026-08-08",
+    "review_required": true
+   },
+   "draft": null,
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "withheld",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "25988e95c8a4f4cf7332d0392d35bbf8569657d06cd7d4b0dcaa63b0b55db21b",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Event",
+      "value": "EP:MIRCELECTR:2026-08-08:1786217679243",
+      "unit": null,
+      "source": "EP board",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Stock",
+      "value": "MIRCELECTR",
+      "unit": null,
+      "source": "EP board",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "State",
+      "value": "News candidate \u2014 response not measured yet",
+      "unit": null,
+      "source": "EP board",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F4",
+      "kind": "fact",
+      "label": "Quoted source dated",
+      "value": "2026-08-08",
+      "unit": "date",
+      "source": "EP source record",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [
+     {
+      "id": "S1",
+      "kind": "source_claim",
+      "source": "Company filing (labeled test/replay fixture)",
+      "quote": "Net profit for the quarter was above the consensus estimate on higher volumes.",
+      "location": "filing p.1 \u00b6 2 line 3 \u00b7 published 2026-08-08 \u00b7 labeled fixture"
+     }
+    ],
+    "generated_validated": [],
+    "generated_withheld": [
+     {
+      "status": "withheld",
+      "reasons": [
+       [
+        "unknown-citation",
+        "S9"
+       ]
+      ],
+      "text_sha256": "972e8afa61e6434147aecc674c54a95e0494f429baa8910220bd7fc7a6b9186e"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "filing text admission",
+      "reason": "the quoted text is a labeled fixture; no filing text admitted"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 1,
+     "validated": 0,
+     "withheld": 1
+    },
+    "withheld_message": "1 claim withheld: cited evidence was not found",
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "explain.screener-draft": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.screener-draft",
+   "symbol": null,
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "ready",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "109b0c8992c4e8abafbbb675739ceb103f0ddf89f361f962d40e74cc66f628c3",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "annotation": null,
+   "draft": {
+    "tree": [
+     {
+      "field": "rs63Pctile",
+      "op": ">=",
+      "value": 80
+     },
+     {
+      "field": "rvol20",
+      "op": ">=",
+      "value": 1.2
+     },
+     {
+      "field": "atrp20",
+      "op": "<=",
+      "value": 4.0
+     },
+     {
+      "field": "momentum_quality",
+      "op": ">",
+      "value": 0.7
+     }
+    ],
+    "note": "one chip is outside the controlled catalogue on purpose"
+   },
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "109b0c8992c4e8abafbbb675739ceb103f0ddf89f361f962d40e74cc66f628c3",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Proposed conditions",
+      "value": 4,
+      "unit": "conditions",
+      "source": "test/replay draft",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Catalogue fields",
+      "value": 8,
+      "unit": "fields",
+      "source": "controlled catalogue",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "Catalogue operators",
+      "value": 5,
+      "unit": "operators",
+      "source": "controlled catalogue",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [],
+    "generated_validated": [
+     {
+      "status": "validated",
+      "text": "Proposed conditions: 4 conditions.",
+      "cites": [
+       "F1"
+      ],
+      "ticks": [
+       {
+        "as_written": "4",
+        "fact_id": "F1",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "Catalogue fields: 8 fields.",
+      "cites": [
+       "F2"
+      ],
+      "ticks": [
+       {
+        "as_written": "8",
+        "fact_id": "F2",
+        "rounded": false
+       }
+      ]
+     },
+     {
+      "status": "validated",
+      "text": "Catalogue operators: 5 operators.",
+      "cites": [
+       "F3"
+      ],
+      "ticks": [
+       {
+        "as_written": "5",
+        "fact_id": "F3",
+        "rounded": false
+       }
+      ]
+     }
+    ],
+    "generated_withheld": [],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "admitted futures scan",
+      "reason": "no dated futures universe or 15-minute candle source is admitted"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 3,
+     "validated": 3,
+     "withheld": 0
+    },
+    "withheld_message": null,
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "explain.screener-draft-withheld": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.screener-draft-withheld",
+   "symbol": null,
+   "session": "2026-10-01",
+   "mode": "stub",
+   "ui_state": "ready",
+   "reason": null,
+   "detail": null,
+   "pack_hash": "f0c9895dd5ca66b3955366530f4376b75edc64229ca1cd1545456c31deabdcfd",
+   "response_context_hash": null,
+   "model": {
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "prompt_version": "s65-stub-prompt-1",
+    "generated_at": "2026-10-05T04:30:00Z"
+   },
+   "spend": null,
+   "gate": null,
+   "annotation": null,
+   "draft": {
+    "tree": [
+     {
+      "field": "rs63Pctile",
+      "op": ">=",
+      "value": 80
+     }
+    ]
+   },
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "stub",
+    "status": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "f0c9895dd5ca66b3955366530f4376b75edc64229ca1cd1545456c31deabdcfd",
+    "pack_integrity": true,
+    "context_hash_match": true,
+    "recorded_facts": [
+     {
+      "id": "F1",
+      "kind": "fact",
+      "label": "Proposed conditions",
+      "value": 4,
+      "unit": "conditions",
+      "source": "test/replay draft",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F2",
+      "kind": "fact",
+      "label": "Catalogue fields",
+      "value": 8,
+      "unit": "fields",
+      "source": "controlled catalogue",
+      "session": "2026-10-01",
+      "reason": null
+     },
+     {
+      "id": "F3",
+      "kind": "fact",
+      "label": "Catalogue operators",
+      "value": 5,
+      "unit": "operators",
+      "source": "controlled catalogue",
+      "session": "2026-10-01",
+      "reason": null
+     }
+    ],
+    "source_says": [],
+    "generated_validated": [
+     {
+      "status": "validated",
+      "text": "Proposed conditions: 4.",
+      "cites": [
+       "F1"
+      ],
+      "ticks": [
+       {
+        "as_written": "4",
+        "fact_id": "F1",
+        "rounded": false
+       }
+      ]
+     }
+    ],
+    "generated_withheld": [
+     {
+      "status": "withheld",
+      "reasons": [
+       [
+        "number-mismatch",
+        "700.00"
+       ]
+      ],
+      "text_sha256": "4cd440777d30f0027a7fa3b46d0f37e2c736df7813f9c61aab4709f68acfa593"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "id": "M1",
+      "kind": "missing",
+      "name": "admitted futures scan",
+      "reason": "no dated futures universe or 15-minute candle source is admitted"
+     }
+    ],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 2,
+     "validated": 1,
+     "withheld": 1
+    },
+    "withheld_message": "1 claim withheld: stated number did not match the data",
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  },
+  "off": {
+   "schema_version": "satmaps.explain-doc.v1",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "task": "explain.stock",
+   "symbol": "AARTIPHARM",
+   "session": "2026-10-01",
+   "mode": "off",
+   "ui_state": "unavailable",
+   "reason": "off",
+   "detail": "assistant off (default); nothing runs",
+   "pack_hash": null,
+   "response_context_hash": null,
+   "model": null,
+   "spend": null,
+   "gate": {
+    "schema_version": "s66-gate-decision-1",
+    "contract": "design/S66_PRIVACY_SPEND_GATE_2026-10-04.md",
+    "role": "explain",
+    "mode": "off",
+    "call_class": "none",
+    "status": "refused",
+    "admitted": false,
+    "reason": "off",
+    "detail": "assistant off (default); nothing runs",
+    "model": {
+     "model_id": "unadmitted",
+     "prompt_version": "unadmitted",
+     "admitted": false
+    },
+    "provider_admitted": false,
+    "disclosure": null,
+    "limits": {
+     "spend_cap": null,
+     "timeout_seconds": 10,
+     "max_tokens_per_call": null,
+     "max_calls_per_minute": null
+    },
+    "limitations": [
+     "Deterministic admission logic only; no provider is admitted and no call is made.",
+     "The stub path is labeled test/replay tooling; its outputs are never product data.",
+     "Budgets and the spend cap are recorded safety defaults, not account values.",
+     "This gate records decisions; it cannot enforce a provider's own billing."
+    ]
+   },
+   "annotation": null,
+   "draft": null,
+   "validation": {
+    "schema_version": "s65-explain-validation-1",
+    "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+    "mode": "off",
+    "status": "unavailable",
+    "reason": "off",
+    "detail": null,
+    "pack_hash": null,
+    "pack_integrity": null,
+    "context_hash_match": null,
+    "recorded_facts": [],
+    "source_says": [],
+    "generated_validated": [],
+    "generated_withheld": [],
+    "missing_evidence": [],
+    "missing_unknown": [],
+    "counts": {
+     "claims": 0,
+     "validated": 0,
+     "withheld": 0
+    },
+    "withheld_message": null,
+    "model": null,
+    "limitations": [
+     "Deterministic checks only; a validated response is not a semantic truth check.",
+     "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+     "Source text is inert data; this validator never executes or follows it.",
+     "Stub responses are labeled test/replay artifacts, never product data.",
+     "No network, no model call, no provider admission in this module."
+    ]
+   }
+  }
+ },
+ "expect": {
+  "explain.stock": {
+   "state": "ready",
+   "withheld_message": null,
+   "counts": {
+    "claims": 3,
+    "validated": 3,
+    "withheld": 0
+   },
+   "validated_texts": [
+    "The recorded close was 968.50, above the frozen plan entry of 894.70.",
+    "The frozen stop was 765.00 and the frozen target was 1137.41.",
+    "Volatility (ATR20) was 4.46 percent of close."
+   ],
+   "validated_ticks": [
+    "968.50",
+    "894.70",
+    "765.00",
+    "1137.41",
+    "4.46"
+   ],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022"
+  },
+  "explain.theme": {
+   "state": "ready",
+   "withheld_message": "1 claim withheld: stated number did not match the data",
+   "counts": {
+    "claims": 6,
+    "validated": 5,
+    "withheld": 1
+   },
+   "validated_texts": [
+    "Theme: Telecom - Infrastructure.",
+    "Members: 5 names.",
+    "Recorded breadth: 60.0 percent.",
+    "Recorded turnover: 1309.0 crore rupees.",
+    "All-theme relative volume: 3.37 ratio."
+   ],
+   "validated_ticks": [
+    "5",
+    "60.0",
+    "1309.0",
+    "3.37"
+   ],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "9d04599661ad81a42dcc8287730dd1968a09e83aff418411cac396ec217d445d",
+   "theme": "Telecom - Infrastructure"
+  },
+  "explain.ipo": {
+   "state": "ready",
+   "withheld_message": null,
+   "counts": {
+    "claims": 6,
+    "validated": 6,
+    "withheld": 0
+   },
+   "validated_texts": [
+    "Stock: MANIKA.",
+    "Listed: 2026-09-21.",
+    "Stage (source): Unsafe.",
+    "Identity state: provisional.",
+    "Saved sessions: 9 sessions.",
+    "Last saved close: 41.98 INR."
+   ],
+   "validated_ticks": [
+    "2026-09-21",
+    "9",
+    "41.98"
+   ],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "ef839d1d196f18395dfcdde161c79c91725bcd5b409865115594d09d819fc9f6",
+   "symbol": "MANIKA"
+  },
+  "explain.ep": {
+   "state": "ready",
+   "withheld_message": "1 claim withheld: stated number did not match the data",
+   "counts": {
+    "claims": 5,
+    "validated": 4,
+    "withheld": 1
+   },
+   "validated_texts": [
+    "Stock: MIRCELECTR.",
+    "State: News candidate \u2014 response not measured yet.",
+    "Catalyst date (source): 2026-08-08.",
+    "Timing (source): Holiday."
+   ],
+   "validated_ticks": [
+    "2026-08-08"
+   ],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "18f06d58be397eff9a06bba0e1b62a3c2ae26f0451ee4315243a78e6fb4b131f",
+   "eventId": "EP:MIRCELECTR:2026-08-08:1786217679243"
+  },
+  "explain.record": {
+   "state": "ready",
+   "withheld_message": null,
+   "counts": {
+    "claims": 5,
+    "validated": 5,
+    "withheld": 0
+   },
+   "validated_texts": [
+    "Recorded days: 8 days.",
+    "Latest session: 2026-10-01.",
+    "Entries (all tiers): 1659 entries.",
+    "First-session measured rows: 1535 rows.",
+    "First-session positive share: 44.36 percent."
+   ],
+   "validated_ticks": [
+    "8",
+    "2026-10-01",
+    "1659",
+    "1535",
+    "44.36"
+   ],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "4f00f7c7a70da5dd03d06d66e27d09c472253ef7368913fc3ed862d98c9970f3",
+   "days": 8
+  },
+  "explain.lab": {
+   "state": "ready",
+   "withheld_message": null,
+   "counts": {
+    "claims": 3,
+    "validated": 3,
+    "withheld": 0
+   },
+   "validated_texts": [
+    "Across 285 entries the median response was 0.7349R.",
+    "The interval runs from 0.256 to 1.313, so it includes zero.",
+    "The verdict above was set by the gate and is not changed by this summary."
+   ],
+   "validated_ticks": [
+    "285",
+    "0.7349",
+    "0.256",
+    "1.313"
+   ],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "9236591d37ef34f77164c954eaa2e61427e32161bd8111e9efad21c10c916009"
+  },
+  "explain.lab-withheld": {
+   "state": "ready",
+   "withheld_message": "1 claim withheld: stated number did not match the data",
+   "counts": {
+    "claims": 4,
+    "validated": 3,
+    "withheld": 1
+   },
+   "validated_texts": [
+    "Across 285 entries the median response was 0.7349R.",
+    "The interval runs from 0.256 to 1.313, so it includes zero.",
+    "The verdict above was set by the gate and is not changed by this summary."
+   ],
+   "validated_ticks": [
+    "285",
+    "0.7349",
+    "0.256",
+    "1.313"
+   ],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "5a367522f2d56155b64447b09f5be7c75e476be1249aa11f02f2de4e67716e35",
+   "forbidden_tokens": [
+    "passed with",
+    "median of 0.9"
+   ]
+  },
+  "explain.ep-annotation": {
+   "state": "ready",
+   "withheld_message": null,
+   "counts": {
+    "claims": 2,
+    "validated": 2,
+    "withheld": 0
+   },
+   "validated_texts": [
+    "The quoted source supports the proposed label: Earnings result.",
+    "The label is a proposal for your review, not a measured fact."
+   ],
+   "validated_ticks": [],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "52de0d648f6dbdd796ea571496416dd49a5c2673e34edf0daaa3323526041a95",
+   "eventId": "EP:MIRCELECTR:2026-08-08:1786217679243",
+   "label": "Earnings result"
+  },
+  "explain.ep-annotation-withheld": {
+   "state": "withheld",
+   "withheld_message": "1 claim withheld: cited evidence was not found",
+   "counts": {
+    "claims": 1,
+    "validated": 0,
+    "withheld": 1
+   },
+   "validated_texts": [],
+   "validated_ticks": [],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "25988e95c8a4f4cf7332d0392d35bbf8569657d06cd7d4b0dcaa63b0b55db21b"
+  },
+  "explain.screener-draft": {
+   "state": "ready",
+   "withheld_message": null,
+   "counts": {
+    "claims": 3,
+    "validated": 3,
+    "withheld": 0
+   },
+   "validated_texts": [
+    "Proposed conditions: 4 conditions.",
+    "Catalogue fields: 8 fields.",
+    "Catalogue operators: 5 operators."
+   ],
+   "validated_ticks": [
+    "4",
+    "8",
+    "5"
+   ],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "109b0c8992c4e8abafbbb675739ceb103f0ddf89f361f962d40e74cc66f628c3"
+  },
+  "explain.screener-draft-withheld": {
+   "state": "ready",
+   "withheld_message": "1 claim withheld: stated number did not match the data",
+   "counts": {
+    "claims": 2,
+    "validated": 1,
+    "withheld": 1
+   },
+   "validated_texts": [
+    "Proposed conditions: 4."
+   ],
+   "validated_ticks": [
+    "4"
+   ],
+   "model_id": "stub-echo-1 (test/replay; no model call)",
+   "pack_hash": "f0c9895dd5ca66b3955366530f4376b75edc64229ca1cd1545456c31deabdcfd",
+   "forbidden_tokens": [
+    "700.00",
+    "The stop was"
+   ]
+  },
+  "off": {
+   "state": "unavailable",
+   "reason": "off",
+   "detail": "assistant off (default); nothing runs"
+  }
+ }
+}

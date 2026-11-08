@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "node": "S-60",
+    "label": "DESIGN FIXTURE — NOT PRODUCT DATA",
+    "date": "2026-10-04",
+    "source": "design/DATA_NEEDED_GRAPHIC_2026-10-04.md (owner-approved); node S-60 runbook design/BUILD_GRAPH_LIVE_LLM_ANALYST_ADDENDUM_2026-10-04.md",
+    "note": "Fixture values only. Nothing here becomes product data; the product renders its own flags."
+  },
+  "cases": [
+    {
+      "id": "plan-unavailable",
+      "kind": "render",
+      "shot": "s60_fixture_plan_unavailable_1600.png",
+      "title": "Plan unavailable — 1 present / 3 missing, ghost riskbar",
+      "spec": {
+        "title": "Plan unavailable",
+        "inputs": [
+          { "name": "Saved daily prices", "state": "present", "why": "They anchor every measured level" },
+          { "name": "Admitted engine plan", "state": "missing", "why": "Without it no level is trusted", "unlock": "admitted engine plan" },
+          { "name": "Entry · stop · target", "state": "missing", "why": "These set reward-to-risk", "unlock": "admitted engine plan" },
+          { "name": "Sizing inputs", "state": "missing", "why": "These set share count", "unlock": "owner risk setting" }
+        ],
+        "ghost": "riskbar",
+        "footer": "NOT EVALUATED"
+      },
+      "expect": { "present": 1, "missing": 3, "na": 0, "applicable": 4, "countText": "1 of 4 present", "ghost": "riskbar", "footer": "NOT EVALUATED", "unlockChips": 3, "contains": ["needs: admitted engine plan"] }
+    },
+    {
+      "id": "setup-history-unknown",
+      "kind": "render",
+      "shot": "s60_fixture_setup_history_unknown_1600.png",
+      "title": "Setup history unknown — compact, 1 missing, 'Unknown does not mean no base.'",
+      "spec": {
+        "compact": true,
+        "title": "Setup history unknown",
+        "inputs": [
+          { "name": "Prior base history", "state": "missing", "why": "Needed to name any base", "unlock": "dated source checks" }
+        ],
+        "note": "Unknown does not mean no base.",
+        "footer": "NOT EVALUATED"
+      },
+      "expect": { "present": 0, "missing": 1, "na": 0, "applicable": 1, "countText": "none of 1 present", "ghost": null, "footer": "NOT EVALUATED", "unlockChips": 1, "contains": ["Unknown does not mean no base."] }
+    },
+    {
+      "id": "quant-scan-not-run",
+      "kind": "screener-preset",
+      "shot": "s60_fixture_quant_scan_not_run_1600.png",
+      "title": "Quant scan — Screener variant built from the REAL preset object, footer 'Scan not run'",
+      "expect": { "present": 1, "missing": 3, "na": 0, "applicable": 4, "countText": "1 of 4 present", "ghost": "table", "footer": "Scan not run", "unlockChips": 3, "contains": ["Not run is not a zero-match result."] }
+    },
+    {
+      "id": "stale-source",
+      "kind": "stale-source",
+      "shot": "s60_fixture_stale_source_1600.png",
+      "title": "Source stale — freshness bar, data date vs session (hatched gap), ghost candles",
+      "src": { "dataDate": "2026-09-28", "sessionDate": "2026-10-01" },
+      "expect": { "present": 2, "missing": 1, "na": 0, "applicable": 3, "countText": "2 of 3 present", "ghost": "candles", "footer": "NOT EVALUATED", "unlockChips": 1, "contains": ["Stale data is not current data."] }
+    },
+    {
+      "id": "event-data-missing",
+      "kind": "render",
+      "shot": "s60_fixture_event_data_missing_1600.png",
+      "title": "Event data missing — all inputs missing, ghost timeline",
+      "spec": {
+        "title": "Event data missing",
+        "inputs": [
+          { "name": "Primary filing", "state": "missing", "why": "It names the event and time", "unlock": "dated primary filing" },
+          { "name": "Release time", "state": "missing", "why": "Without it response cannot be timed", "unlock": "source release timestamp" },
+          { "name": "Price-response window", "state": "missing", "why": "It bounds the measured reaction", "unlock": "admitted session candles" }
+        ],
+        "ghost": "timeline",
+        "footer": "NOT EVALUATED"
+      },
+      "expect": { "present": 0, "missing": 3, "na": 0, "applicable": 3, "countText": "none of 3 present", "ghost": "timeline", "footer": "NOT EVALUATED", "unlockChips": 3 }
+    },
+    {
+      "id": "mixed-with-na",
+      "kind": "render",
+      "shot": "s60_fixture_mixed_with_na_1600.png",
+      "title": "Mixed with a not-applicable input — denominator excludes not-applicable",
+      "spec": {
+        "title": "Rule check",
+        "inputs": [
+          { "name": "Saved daily prices", "state": "present", "why": "They anchor the check" },
+          { "name": "Admitted rule text", "state": "missing", "why": "The rule cannot be read without it", "unlock": "a readable rule" },
+          { "name": "Owner decision", "state": "na", "why": "Not required for this panel" },
+          { "name": "Session candles", "state": "missing", "why": "The check reads two candles", "unlock": "admitted session candles" }
+        ],
+        "ghost": "riskbar",
+        "footer": "NOT EVALUATED"
+      },
+      "expect": { "present": 1, "missing": 2, "na": 1, "applicable": 3, "countText": "1 of 3 present", "ghost": "riskbar", "footer": "NOT EVALUATED", "unlockChips": 2 }
+    },
+    {
+      "id": "empty-inputs",
+      "kind": "render",
+      "shot": "s60_fixture_empty_inputs_1600.png",
+      "title": "Empty requirement list — honest minimal state, never '0 of 0'",
+      "spec": {
+        "title": "Panel requirements unknown",
+        "inputs": [],
+        "footer": "NOT EVALUATED"
+      },
+      "expect": { "present": 0, "missing": 0, "na": 0, "applicable": 0, "countText": "", "ghost": null, "footer": "NOT EVALUATED", "unlockChips": 0, "contains": ["No requirement list is available for this panel."] }
+    },
+    {
+      "id": "all-na",
+      "kind": "null-expect",
+      "shot": "s60_fixture_all_na_1600.png",
+      "title": "All inputs not applicable — dataNeeded returns null (nothing is missing)",
+      "inputs": [
+        { "name": "Owner decision", "state": "na", "why": "Not required for this panel" },
+        { "name": "Intraday candles", "state": "na", "why": "Not required for this panel" }
+      ],
+      "expect": { "resolveState": "not-applicable", "nullReason": "every input is not applicable — nothing is missing" }
+    },
+    {
+      "id": "present-only",
+      "kind": "null-expect",
+      "shot": "s60_fixture_present_only_1600.png",
+      "title": "All inputs present — dataNeeded returns null (never impersonates a missing-data state)",
+      "inputs": [
+        { "name": "Saved daily prices", "state": "present", "why": "They anchor the check" },
+        { "name": "Admitted rule text", "state": "present", "why": "The rule is readable" }
+      ],
+      "expect": { "resolveState": "ready", "nullReason": "no input is missing — this is not a data-needed state" }
+    },
+    {
+      "id": "gate-fail-data-present",
+      "kind": "gate-fail",
+      "shot": "s60_fixture_gate_fail_1600.png",
+      "title": "Gate failed with measurements available — NOT this graphic (close-location bar instead)",
+      "required": [
+        { "name": "Saved daily prices", "state": "present", "why": "They anchor the check" },
+        { "name": "Close location", "state": "present", "why": "Measured for this session" },
+        { "name": "Requirement", "state": "present", "why": "55% of range" }
+      ],
+      "gateFailed": true,
+      "measurement": { "label": "Close location", "value": "28% of range", "requirement": "55% of range" },
+      "expect": { "resolveState": "gate-failed-with-measurements", "nullReason": "data is present — the measured close-location bar shows 28% of range vs the 55% requirement; not a data-needed state" }
+    },
+    {
+      "id": "admitted-screener",
+      "kind": "screener-admitted",
+      "shot": "s60_fixture_admitted_screener_1600.png",
+      "title": "Admitted scan — data present, results render; the data-needed graphic is absent",
+      "expect": { "nullReason": "the preset carries an admitted dated result — a scan that ran is a result" }
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+ "changelog": [
+  "Disclosure: v1 outcomes (results_v1.json, report_v1_superseded.md) were computed and read before v2 was written. v2 is a post-hoc re-registration, not a blind test.",
+  "Disclosure: the v1 run used the 250 sessions ending 2026-10-27, which overlap the locked year 2025-11-01..2026-10-31. v2 never loads the locked year.",
+  "Archive: study_catalyst_w5_v1_superseded.py is the script as it stood when this rework began (its sha256 differs from the v1 script_sha256_at_write, which the later edits overwrote).",
+  "1 Stop rule: v1 used max(entry_ref - X*ADR, structural low), a cap on stop width. v2 uses min(...), a floor on stop distance (audit 1.5; EGE plan section M rule 3).",
+  "2 Stop multiples: 1.25, 1.5 and 1.8 ADR, all three kept. ARM3 structural low is min(signal low, day-1 low) under the same min() rule.",
+  "3 Controls: each control takes the paired event's realized 1R in ADR units, planned_risk/ADR, placed below its own fill reference (entry_ref for E2; max(entry_ref, day-1 open) for E1). v1 applied the capped rule to controls, so controls got 0.4 ADR stops (audit 1.5, 1.7).",
+  "4 Controls: names with a signal of any arm on the same session are excluded (v1 excluded nothing). A control with no fill is skipped; v1 appended 0.0 R. The all-tier fallback is removed.",
+  "5 Exits: hold5 dropped (section M rule 4: 10-20 session holds). hold10, hold20, X4 and X5 kept (X5 labelled legacy). EMA21_TRAIL and SWING_LOW_TRAIL added (section M rule 3b): stop = max(stop, EMA21 or lowest low of last 3 completed bars) from day 3, no day-2 choke.",
+  "6 Event source: design/data/feeds/results_backfill.jsonl (40,734 rows, filing days 2021-06..2026-07). Reaction session from published_at (IST), not filing_day and timing. v1 used ep_earnings_merged.jsonl.",
+  "7 Window: discovery 2023-11-01..2025-10-31 only (owner instruction 2026-11-01). Bars and events after 2025-10-31 are never loaded.",
+  "8 APOLLO: sample = positions with a stock 3-session decline of at least 1 ADR (v1 sampled every liquid symbol-session with results 1-2 sessions ahead, including gainers). Hold leg fills a gap through the stop at the open (v1 filled at the stop). Exit-before at the close of the session before results. Re-entry needs close > AVWAP anchored 2 sessions before the decision (v1: close > prior close and open). Every policy in R of the original risk unit (v1 summed two trades in different units). Horizon 10 sessions. Verdict rule registered in the protocol.",
+  "9 Multiple testing: BH q-values over every declared cell (v1: cells with n >= 30 only; APOLLO outside the family).",
+  "10 Ranker: fixed composite (no fitted weights), quartiles on the in-family distribution, Q1 minus unranked with a 2-way CI and halves. Labelled EXPLORATORY (audit 1.14).",
+  "11 Runner: script sha256 checked against script_sha256_at_write before every run; a mismatch refuses unless --allow-code-drift is given, and that is logged. Run start and end appended to runs.log.",
+  "12 Numerics: derived features are float32; prices and adr_rs stay float64 so tick-level fills are exact.",
+  "13 Finding, not a change: the discovery window has no board-meeting intimations before 2025-12 (announcements feed), so the APOLLO sample is empty and its verdict is UNDERPOWERED. The locked year is the only place this rule can be tested, and it is not used for selection.",
+  "14 Not done in this study's files: copilot.py APOLLO wiring and its tests (audit 1.18, item 8, owned by another agent), and build_graph_v2.json status (item 9). Those files were not edited."
+ ],
+ "note": "Registered after v1 outcomes were computed and read. run() recomputes the protocol hash, checks the script hash and appends the run start to runs.log.",
+ "outcomes_seen_before_registration": true,
+ "protocol": {
+  "apollo": {
+   "labels": "Decline label on the 3-session window: BETA_FLUSH if idiosyncratic move > -1 ADR; DISTRIBUTION if >= 33% of down-days are distribution days, or mean dvz >= 1 with ls < 0; RETAIL_SHAKEOUT if mean tz <= 0 and mean dvz < 0.5; else MIXED.",
+   "name": "APOLLO pre-results holding rule (Fable section 1.5 / 6 #8)",
+   "policies": {
+    "EXIT_BEFORE_ALL": "Sell 100% at the close of session t_res - 1 (the session before results). Flat afterwards.",
+    "HOLD_ALL": "Hold the whole position to the horizon close (or the stop).",
+    "SELECTIVE_HOLD_THROUGH": "If label is BETA_FLUSH or RETAIL_SHAKEOUT: sell half at t_res - 1 close, hold half to the horizon (HOLD leg). Otherwise: sell 100% at t_res - 1 close; re-buy the same share count at the open of t_res + 1 if the reaction-session close is above its prior close, above its open, and above the AVWAP anchored 2 sessions before the decision; the re-buy has a stop at 0.9985 * day-1 low and exits as the HOLD leg does."
+   },
+   "position": "Long, entered at the decision close. Stop = close - 1.5 ADR, with a gap through the stop filled at the open. Risk unit = 1.5 ADR per share. Horizon 10 sessions.",
+   "sample": "Liquid symbol-sessions with a board-meeting intimation 1 or 2 sessions ahead (announcements feed, point-in-time), and a stock 3-session decline of at least 1 ADR (close(t)/close(t-3) - 1 <= -ADR%). Decision at the close of session t.",
+   "units": "Every policy's R is in the original risk unit (1.5 ADR per share). No summing across different risk units.",
+   "verdict_rule": "Applied to SELECTIVE_HOLD_THROUGH with the same ladder as the event cells. PROFITABLE AFTER COSTS tests SELECTIVE absolute net R. LIFT ONLY tests SELECTIVE minus HOLD_ALL (paired) and additionally requires SELECTIVE minus EXIT_BEFORE_ALL mean > 0, otherwise NO EDGE SEEN. PROMISING, NO EDGE SEEN and UNDERPOWERED as in the ladder. Expected in this window: UNDERPOWERED, because the discovery window has no intimations."
+  },
+  "catalyst_arms": {
+   "ARM1_EP_GAP": {
+    "entries": [
+     "E2",
+     "E1"
+    ],
+    "exits": [
+     "hold10",
+     "hold20",
+     "X4",
+     "X5",
+     "EMA21_TRAIL",
+     "SWING_LOW_TRAIL"
+    ],
+    "name": "Standard Gap Earnings Pulse",
+    "stops": [
+     "1.25 ADR floor stop (section stop_rule)",
+     "1.5 ADR floor stop (section stop_rule)",
+     "1.8 ADR floor stop (section stop_rule)"
+    ],
+    "trigger": "Reaction session; gap_pct >= 2.5 and gap_pct >= 1.0 * adr_pct; open > prior 10-session high; run10 <= 12.0; close > open; DCR >= 0.65; volume >= 2.5 * vmed; liquid, not locked"
+   },
+   "ARM2_EP_BURST": {
+    "entries": [
+     "E2",
+     "E1"
+    ],
+    "exits": [
+     "hold10",
+     "hold20",
+     "X4",
+     "X5",
+     "EMA21_TRAIL",
+     "SWING_LOW_TRAIL"
+    ],
+    "name": "Day-1 Results Burst EP (DPC 6 / section 5.2)",
+    "stops": [
+     "1.25 ADR floor stop (section stop_rule)",
+     "1.5 ADR floor stop (section stop_rule)",
+     "1.8 ADR floor stop (section stop_rule)"
+    ],
+    "trigger": "Reaction session; gap_pct < 2.5; day-1 move (EGE ret_adr) >= 2.0 ADR; close > open; DCR >= 0.70; volume >= 3.0 * vmed; run10 <= 15.0; liquid, not locked"
+   },
+   "ARM3_DEP": {
+    "entries": [
+     "E2",
+     "E1"
+    ],
+    "exits": [
+     "hold10",
+     "hold20",
+     "X4",
+     "X5",
+     "EMA21_TRAIL",
+     "SWING_LOW_TRAIL"
+    ],
+    "name": "Delayed EP (dEP digestion)",
+    "stops": [
+     "1.25 ADR floor stop with day-1 low (section stop_rule)",
+     "1.5 ADR floor stop with day-1 low (section stop_rule)",
+     "1.8 ADR floor stop with day-1 low (section stop_rule)"
+    ],
+    "trigger": "Sessions 2..8 after a valid ARM1 or ARM2 reaction; low holds above 0.998 * day-1 low; VDU (volume <= 0.60 * day-1 volume, or inside bar, or NR7); close >= 0.995 * day-1 close or close >= day-1 open; reclaim (close > prior high, or DCR >= 0.65 with close > open); liquid, not locked"
+   }
+  },
+  "controls": "Matched random draws, K = 80 (or all eligible if fewer), from liquid, unlocked stock-days on the same session and liquidity tier, excluding every name with a signal of any arm on that session. Each control uses the paired event's stop distance in ADR (stop_rule.control) with the same entry rule and exit rule. Control value per event = mean over filled controls; events with no filled control are excluded from lift only.",
+  "event_source": {
+   "dedupe": "One reaction per symbol per session.",
+   "excluded_rows": "isUpcoming true, quarter_label null, published_at missing, symbol not in the bar universe, reaction after the last session.",
+   "file": "design/data/feeds/results_backfill.jsonl",
+   "pit": "Signal uses the reaction-session close and earlier. E2 fills at the next open; E1 is a buy-stop above the signal high from the next session. Reactions in the warm-up sessions (before the window) are used only as point-in-time context for ARM3 digestion; no signal is taken before the window start.",
+   "reaction_session": "First session whose 15:30 close is at or after published_at (IST, local time as written). Same rule as eff_session()."
+  },
+  "exits": {
+   "EMA21_TRAIL": "stop = max(initial stop, EMA21 at the prior completed close), active from day 3 (no day-2 choke); time exit at session 20",
+   "SWING_LOW_TRAIL": "stop = max(initial stop, lowest low of the last 3 completed bars including the signal bar), active from day 3; time exit at session 20",
+   "X4": "Connors: exit at close when close > SMA5; 20-session horizon",
+   "X5": "legacy half_1r_trail: half off at +1R; remainder to breakeven, then ratchet to prior-day low from the second session after the +1R touch (kept as the v1 comparator); 20-session horizon",
+   "hold10": "time exit at the close of session 10; intrabar stop first each session",
+   "hold20": "time exit at the close of session 20; intrabar stop first each session"
+  },
+  "fills_and_costs": {
+   "auction_break": "F&O stocks on/after 2026-08-03 mask ls and LS-derived features to NaN (no-op inside the discovery window)",
+   "costs": "snipe_ledger.tier_costs per liquidity tier: buy and sell cost fractions plus tier slippage, applied once per side",
+   "fill_rules": "E2: next open. E1: buy-stop at tick_up(signal high), fills on bar 1 if high >= reference, at max(reference, open). Gap through stop fills at open; intrabar touch fills at stop."
+  },
+  "node": "EGE_W5",
+  "pead": "Hold10 vs hold20 at E2 / 1.5 ADR across the three arms (section M rule 4). Descriptive.",
+  "ranker": {
+   "name": "In-family momentum ranker (EGE section M rules 5 and 6), EXPLORATORY",
+   "rule": "Fitted and evaluated strictly within each arm (never pooled). Fixed composite, no fitted weights: z(volume/vmed) + z(dcr) + z(dvz) + z(ret_adr) + z(rs63) - z(fip63). No raw adr_pct.",
+   "test": "Q1 (score >= 75th percentile of the arm's signals) minus all filled events, default cell E2 / 1.5 ADR / hold10. 2-way CI and halves. Not a ladder verdict."
+  },
+  "stats": {
+   "bh_fdr": "Benjamini-Hochberg across every declared cell: net family = event cells + APOLLO policies; lift family = event cells + ranker + APOLLO lifts. Cells with n < 30 get p = 1.",
+   "ci": "2-way clustered bootstrap (signal date + stock), 2000 resamples, Cameron-Gelbach-Miller variance, normal interval",
+   "halves": "Window split at the median signal session; both halves must agree in sign",
+   "p_values": "Normal approximation from the CI width. Undefined below n = 30 (p = 1).",
+   "seed": 20261105
+  },
+  "status": "EXPLORATORY - nothing here is PROVEN or SUPPORTED",
+  "stop_rule": {
+   "control": "stop_control = fill_ref_control - w_event * ADR_control, where w_event = planned_risk_event / ADR_event (the event's realized 1R in ADR units) and fill_ref = entry_ref for E2, max(entry_ref, day-1 open) for E1 (the same fill rule as the event). The control's realized 1R equals the event's in ADR units by construction.",
+   "event": "stop = min(entry_ref - m * ADR, structural low); ARM1/ARM2 structural low = 0.9985 * signal low; ARM3 structural low = min(signal low, day-1 low). The stop distance is never below m * ADR.",
+   "risk_unit": "1R = planned risk (entry_price - stop) of the event; the control uses its own planned risk."
+  },
+  "study": "CATALYST_W5_STUDY",
+  "universe": "Liquid NSE EQ universe: 20-session median turnover >= Rs 5 Cr, close >= Rs 20, no BE/BZ in prior 20 sessions, not ETF, no corporate-action adjustment in prior 130 sessions, not circuit-locked",
+  "verdicts": {
+   "LIFT ONLY": "lift 2-way CI lower bound > 0, q_lift <= 0.1, lift positive in both halves, ADR lift > 0",
+   "NO EDGE SEEN": "mean <= 0 or inconsistent across halves or CI negative (residual)",
+   "PROFITABLE AFTER COSTS": "n >= 30, sessions >= 15, absolute net R 2-way CI lower bound > 0, q_net <= 0.1, positive in both halves",
+   "PROMISING": "lift > 0, both halves positive, but CI crosses zero or n < 100",
+   "UNDERPOWERED": "n < 30 or sessions < 15",
+   "never_used": "PROVEN, SUPPORTED",
+   "precedence": "PROFITABLE AFTER COSTS, then LIFT ONLY, then PROMISING, then NO EDGE SEEN; UNDERPOWERED first"
+  },
+  "version": "v2",
+  "windows": {
+   "discovery_end": "2025-10-31",
+   "discovery_start": "2023-11-01",
+   "locked_year_never_loaded": "2025-11-01..2026-10-31",
+   "max_hold": 20,
+   "rule": "Signal sessions in [discovery_start, discovery_end minus max_hold sessions). Bars are loaded only up to discovery_end.",
+   "warmup_sessions": 140
+  }
+ },
+ "protocol_sha256": "b4f1b679641c212eba9a4c3dcfdcebabe73a0c48b93af3c6a4190b53184c924e",
+ "script_sha256_at_write": "21919718dace9ddbb13bc434513d83f61d182d8873a27a865d503ed83fa11125",
+ "supersedes": "prereg_v1.json (protocol_sha256 834c35edc3359593b9561d88647f5177589492498a575382ab01a4ceac24cfff; script hash at its write 685c27127bbade4838bb332280d1807a1912e16726b09036af81070328f072ac, which no longer exists on disk)",
+ "version": "v2",
+ "written_at": "2026-11-01T06:40:56+05:30"
+}

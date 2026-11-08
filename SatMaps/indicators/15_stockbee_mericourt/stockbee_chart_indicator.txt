@@ -1,0 +1,113 @@
+// Source: https://www.tradingview.com/script/sFJOllC0-Stockbee-Chart-Indicator/
+// Author: mericourt (TradingView). Saved 2026-09-27 for LOCAL STUDY ONLY.
+// TradingView House Rules + author licence apply: do not redistribute; SatMaps reimplements ideas, never copies code.
+/* Author description (excerpt):
+Feb 23
+This is a lightweight chart indicator that displays three simple visual signals in a panel in the chart view, inspired by the Stockbee/Pradeep Bonde's trading method. Together they help you spot stocks that are moving with strength, volume, and momentum. You can also screen watchlists using the criteria below in the Pine Screener.
+
+What's shown:
+
+- TI65 (Trend Intensity): Compares the 7-day average price to the 65-day average price. When the short-term average is more than 5% above the long-term average, the background turns green — the stock has strong upward momentum. When it falls more than 5% below, the background turns red — momentum has shifted down. No colour means the stock is in neutral territory.
+
+- 9M Volume Bars: bars appear whenever daily trading volume reaches 9 million shares or more. These highlight days of heavy activity, which often mark the start of a significant move or signal big-money interest in the stock.
+
+- +/- 4% Change Triangles: Green filled areas mark days where the stock gained 4% or more. Red filled areas mark days where it dropped 4% or more. These flag unusually large single-day moves that may signal breakouts or breakdowns.
+May 27
+Release Notes
+Bug fix to 9M indicator further to clarification made by Stockbee on x.com dated 24-May-2026.
+May 27
+Release Notes
+Uncluttered chart view.
+Jul 4
+Release Notes
+Clarified the volume qualifier for 4% breakout rule.
+Jul 4
+Release Notes
+Toggle-able option added to Settings to display TI65 value.
+*/
+
+//@version=6
+indicator("Stockbee Chart Indicators", overlay=false, max_bars_back=500)
+
+// ===== TOGGLE & COLOR SETTINGS =====
+showTI65       = input.bool(true, "Show TI65 (Trend Intensity)", group="Stockbee Indicators")
+show4Pct       = input.bool(true, "Show 4% B/O & B/D Triangles", group="Stockbee Indicators")
+show9MVol      = input.bool(true, "Show 9M Volume Bars", group="Stockbee Indicators")
+ti65BullColor  = input.color(color.new(color.green, 70), "TI65 Bullish Color", group="Stockbee Indicators")
+ti65BearColor  = input.color(color.new(color.red, 70), "TI65 Bearish Color", group="Stockbee Indicators")
+plus4Color     = input.color(color.green, "4% B/O (up) Color", group="Stockbee Indicators")
+minus4Color    = input.color(color.red, "4% B/D (down) Color", group="Stockbee Indicators")
+vol9MColor     = input.color(color.white, "9M Volume Bar Color", group="Stockbee Indicators")
+
+// ===== TI65 VALUE READOUT SETTINGS =====
+showTI65Value  = input.bool(true, "Show TI65 Value", group="TI65 Value Display")
+ti65ValuePos   = input.string("Top Right", "Position", options=["Top Left", "Top Center", "Top Right", "Middle Left", "Middle Center", "Middle Right", "Bottom Left", "Bottom Center", "Bottom Right"], group="TI65 Value Display", tooltip="Where the TI65 value box sits in the indicator pane.")
+ti65ValueSize  = input.string("Normal", "Text Size", options=["Tiny", "Small", "Normal", "Large", "Huge"], group="TI65 Value Display", tooltip="Font size of the TI65 value text.")
+
+// ===== CALCULATIONS =====
+// Daily % change
+float pctChangeToday = close[1] != 0 ? ((close - close[1]) / close[1]) * 100.0 : na
+
+// SMAs for TI65
+float avg7  = ta.sma(close, 7)
+float avg65 = ta.sma(close, 65)
+
+// TI65: Trend Intensity = avg7 / avg65
+float ti65 = avg7 / avg65
+
+// 9M Vol: Volume >= 9,000,000 AND today's volume > yesterday's AND close up 4%+ vs yesterday
+bool is9mVol = volume >= 9000000 and volume > volume[1] and close >= 1.04 * close[1]
+
+// Stockbee 4% B/O (breakout): close up 4%+ AND today's volume > yesterday's.
+bool isPlus4Breakout = not na(pctChangeToday) and pctChangeToday >= 4.0 and volume > volume[1]
+
+// Stockbee 4% B/D (breakdown): close down 4%+ AND today's volume > yesterday's.
+bool isMinus4Breakdown = not na(pctChangeToday) and pctChangeToday <= -4.0 and volume > volume[1]
+
+// ===== SUB-PANE VISUALS =====
+// TI65: translucent background fill
+bgcolor(showTI65 and ti65 >= 1.05 ? ti65BullColor : na, title="TI65 Bullish")
+bgcolor(showTI65 and ti65 <= 0.95 ? ti65BearColor : na, title="TI65 Bearish")
+
+// Reference zero line
+hline(0, "Zero", color=color.new(color.gray, 80), linestyle=hline.style_dotted)
+
+// 4% B/O & B/D: filled area triangles (volume-confirmed per Stockbee)
+float plus4Val  = show4Pct and isPlus4Breakout   ? 1 : 0
+float minus4Val = show4Pct and isMinus4Breakdown ? 1 : 0
+plot(plus4Val,  "4% B/O", color=plus4Color,  style=plot.style_area, linewidth=1)
+plot(minus4Val, "4% B/D", color=minus4Color, style=plot.style_area, linewidth=1)
+
+// 9M Volume: filled histogram bar (drawn last = on top)
+plot(show9MVol and is9mVol ? 1 : na, "9M Volume", color=vol9MColor, style=plot.style_columns, linewidth=1)
+
+// ===== TI65 VALUE READOUT =====
+// Numeric TI65 to 2 dp in a 1-cell table. Position + text size are user-configurable.
+// Map the input strings to Pine position / size constants.
+ti65PosConst = switch ti65ValuePos
+    "Top Left"      => position.top_left
+    "Top Center"    => position.top_center
+    "Top Right"     => position.top_right
+    "Middle Left"   => position.middle_left
+    "Middle Center" => position.middle_center
+    "Middle Right"  => position.middle_right
+    "Bottom Left"   => position.bottom_left
+    "Bottom Center" => position.bottom_center
+    "Bottom Right"  => position.bottom_right
+    => position.top_right
+
+ti65SizeConst = switch ti65ValueSize
+    "Tiny"   => size.tiny
+    "Small"  => size.small
+    "Normal" => size.normal
+    "Large"  => size.large
+    "Huge"   => size.huge
+    => size.normal
+
+// Table created once; an input change re-runs the script and rebuilds it at the new position.
+var table ti65Table = table.new(ti65PosConst, 1, 1)
+if barstate.islast and showTI65Value
+    string ti65Str = na(ti65) ? "N/A" : str.tostring(ti65, "0.00")
+    // Conditional colour: >=1.05 green, <0.95 red, [0.95,1.05) neutral (theme-adaptive), na neutral.
+    color ti65Color = na(ti65) ? chart.fg_color : ti65 >= 1.05 ? color.green : ti65 < 0.95 ? color.red : chart.fg_color
+    table.cell(ti65Table, 0, 0, "TI = " + ti65Str, text_color=ti65Color, text_size=ti65SizeConst)

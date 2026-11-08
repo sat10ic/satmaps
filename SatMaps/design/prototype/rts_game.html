@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" data-density="pro" data-motion="full" data-fixture="normal" data-screen="stack">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SatMaps desk — 2026-09-18</title>
+<meta name="attribution-id" content="attr-satmaps-rts-prototype-20260919-054">
+<meta name="description" content="SatMaps RTS game layer prototype. Frozen 2026-09-18 session. Composites are labelled fixtures. Not trading advice.">
+<link rel="stylesheet" href="rts_tokens.css">
+<link rel="stylesheet" href="rts_app.css">
+</head>
+<body>
+
+<a class="skiplink" href="#stage">skip to content</a>
+
+<!-- ============================ command bar ============================ -->
+<header class="cmdbar" role="banner">
+  <div class="cmdbar-top" id="topbar">
+    <div class="brand">
+      <h1>SATMAPS <span class="desk-chip">DESK</span></h1>
+      <p class="tagline" id="tagline">frozen tape · 2026-09-18</p>
+    </div>
+
+    <div class="weather" id="weather" data-weather="overcast" title="Regime weather over the whole map">
+      <span class="weather-glyph" aria-hidden="true"></span>
+      <span class="weather-text" id="weather-text">overcast BEAR</span>
+    </div>
+
+    <div class="src" id="src-chip" data-state="ok" data-component="freshness" title="Source as-of">
+      <span class="src-k">source</span>
+      <span class="src-v" id="src-asof">2026-09-18</span>
+    </div>
+
+    <div class="scarcity" id="scarcity" data-component="scarcity"
+         data-supply-state="unavailable" data-heat-state="unavailable"
+         title="Scarcity is UNAVAILABLE: no approved constants exist (build-graph V96, parked). Supply and heat fail closed - no default cap is shipped in their place.">
+      <span class="scarcity-line">SUPPLY <b data-scarcity="supply">&mdash;</b>/<b data-scarcity="supply-cap">&mdash;</b> unavailable
+        &middot; HEAT <b data-scarcity="heat">&mdash;</b>/<b data-scarcity="heat-cap">&mdash;</b> unavailable</span>
+      <span class="scarcity-note" id="scarcity-note">unavailable &mdash; no constants (V96); fail closed</span>
+    </div>
+
+    <span class="honesty-badge" id="honesty-badge" data-component="honesty-badge"
+      title="COIL / ACCUM / THRUST are declared FIXTURE proxies over real inputs, not calibrated (V08-V11 pending) - formulas live in each card's raw-fields tier. Activity (rVol / ACCUM) is a proxy for participation, never institutional intent. Candidate families are declared and uncalibrated.">FIXTURE PROXIES &middot; NOT CALIBRATED</span>
+
+    <div class="cmdbar-ctl">
+      <label class="ctl">
+        <span class="ctl-k">mode</span>
+        <select id="mode-select" aria-label="Professional mode">
+          <option value="eod">EOD Desk (Tonight)</option>
+          <option value="live">Live Monitor (Live Watch)</option>
+          <option value="weekend">Weekend Review</option>
+        </select>
+      </label>
+      <label class="ctl" hidden title="Developer/harness control — not part of the product UI">
+        <span class="ctl-k">fixture</span>
+        <select id="fixture-select" aria-label="Fixture state">
+          <option value="normal">normal</option>
+          <option value="null">null fields</option>
+          <option value="error">source error</option>
+          <option value="overflow">overflow</option>
+          <option value="no_trade">no-trade night</option>
+          <option value="stale_source">stale source</option>
+          <option value="unsafe_candidate">unsafe candidate</option>
+          <option value="missing_history">missing history</option>
+          <option value="wrong_session">wrong session</option>
+          <option value="duplicate_session">duplicate session</option>
+          <option value="build_degraded">build degraded</option>
+          <option value="unavailable_source">unavailable source</option>
+          <option value="gap_through">gap-through (declared)</option>
+          <option value="same_bar_ambiguity">same-bar ambiguity (declared)</option>
+        </select>
+      </label>
+      <button type="button" id="density-toggle" aria-pressed="false" data-density="pro" title="Beginner and pro share the same evidence, policy and route semantics. Density changes presentation only.">pro mode</button>
+      <button type="button" id="motion-toggle" aria-pressed="false" title="Reduced motion: keeps every analytical task, removes motion">reduced motion</button>
+      <button type="button" id="help-toggle" aria-expanded="false" aria-controls="keyhelp" title="Keyboard and pointer grammar">?</button>
+    </div>
+  </div>
+  <p class="density-note" id="density-note"></p>
+  <p class="mode-note" id="mode-note" data-component="mode-note"></p>
+
+  <div class="cmdbar-nav">
+    <nav class="screens" id="screen-nav" role="tablist" aria-label="Game screens">
+      <button type="button" role="tab" data-screen="stack" aria-selected="true">Tonight</button>
+      <button type="button" role="tab" data-screen="map" aria-selected="false">Themes</button>
+      <button type="button" role="tab" data-screen="dossier" aria-selected="false">Name</button>
+      <button type="button" role="tab" data-screen="quadrant" aria-selected="false">Quadrant</button>
+      <button type="button" role="tab" id="nav-guru" data-screen="guru" aria-selected="false">GURU FILE</button>
+      <button type="button" role="tab" id="nav-intraday" data-screen="intraday" aria-selected="false">INTRADAY LANE</button>
+      <button type="button" role="tab" data-screen="events" id="nav-events" aria-selected="false">Events</button>
+      <button type="button" role="tab" data-screen="dispatch" aria-selected="false">Journal</button>
+    </nav>
+    <div class="turnbar" id="turnbar">
+      <button type="button" class="tbtn" id="turn-prev" aria-label="Previous turn">&#9664;</button>
+      <button type="button" class="tbtn" id="turn-play" aria-pressed="false" title="Play the campaign: the map reorders with continuity between observed turns">play</button>
+      <input type="range" id="turn-dial" min="0" max="12" value="12" aria-label="Turn dial: scrub sessions">
+      <button type="button" class="tbtn" id="turn-next" aria-label="Next turn">&#9654;</button>
+      <label class="jump"><span class="ctl-k">jump</span>
+        <select id="turn-jump" aria-label="Jump directly to a session"></select>
+      </label>
+      <span class="turn-label" id="turn-label" aria-live="polite">turn 13 / 13</span>
+      <button type="button" class="tbtn" id="blind-toggle" aria-pressed="false" title="Blind replay: hide the future until you record a decision">blind replay</button>
+    </div>
+  </div>
+
+  <div class="banner" id="banner" role="status" aria-live="polite" hidden></div>
+  <div class="keyhelp" id="keyhelp" hidden>
+    <b>commands</b> <b>W</b> watch &middot; <b>A</b> act (plan type: direct or conditional) &middot;
+    <b>S</b> skip (reason required) &middot;
+    <b>workflow</b> Enter acknowledges the brief, then decide &rarr; reveal &rarr; review &middot;
+    <b>secondary input</b> hover scout &middot; click pin &middot; double-click dossier &middot;
+    right-click radial command &middot; drag unit &rarr; watchlist add &middot; drag unit &rarr; unit compare &middot;
+    <b>Esc</b> close &middot; <b>[</b> / <b>]</b> prev / next turn
+  </div>
+</header>
+
+<!-- ============================ stage ============================ -->
+<main class="stage" id="stage">
+
+  <!-- ---------- 3.2 EOD Desk (home) ---------- -->
+  <section class="screen" id="screen-stack" data-screen="stack" role="tabpanel" aria-labelledby="nav-stack" data-dominant-task="decide tonight’s candidates" data-availability="available">
+    <div class="brief-panel blk" id="brief" data-component="brief-panel" hidden
+         aria-label="Brief: review open plans and the field report before deciding">
+      <h2 class="blk-h">BRIEF</h2>
+      <div class="blk-body">
+      <div class="brief-lines" id="brief-lines"></div>
+      <button type="button" class="tbtn brief-ack" id="brief-ack"
+              title="Acknowledge the brief (Enter). The decide phase does not open until you do.">ACK (Enter)</button>
+      </div>
+    </div>
+
+    <div class="desk-board blk" id="desk-board" data-component="desk-board"
+         aria-label="Tape, breadth, theme ranks from tonight's payload">
+      <h2 class="blk-h">TAPE</h2>
+      <div class="blk-body">
+      <div class="led-bank" id="led-bank"></div>
+      <div class="breadth-meter" id="breadth-meter"></div>
+      <p class="telex-line" id="telex-line"></p>
+      <ol class="rank-board" id="rank-board"></ol>
+      <div class="desk-trays" id="desk-trays"></div>
+      </div>
+    </div>
+
+    <div class="stack-grid">
+      <div class="ladder-col blk">
+        <h2 class="blk-h">FILE</h2>
+        <div class="blk-body">
+        <ol class="ladder" id="ladder"></ol>
+        <p class="ladder-note" id="ladder-note"></p>
+        <p class="weakest" id="weakest-pillar" data-component="weakest-pillar"></p>
+        </div>
+      </div>
+
+      <div class="roster-col blk">
+        <h2 class="blk-h">HAND <span class="hint" id="roster-cap">3</span></h2>
+        <div class="blk-body">
+        <p class="roster-rule" id="roster-rule"></p>
+        <p class="deal-note" id="workflow-note" data-component="workflow-gate"></p>
+        <div class="roster" id="roster" data-dropzone="watchlist" aria-label="Candidates (drop a unit here to watch it)"></div>
+        <div class="roster-empty" id="roster-empty" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="live-watch" id="live-watch" data-component="live-watch" hidden
+         aria-label="Live Watch: predeclared plan monitor. No orders, no fills.">
+      <h2 class="col-h">Live Watch <span class="hint">predeclared plans only &mdash; no orders, no fills</span></h2>
+      <div class="brief-lines" id="live-lines"></div>
+    </div>
+
+    <div class="commandbar blk" id="commandbar" role="group" aria-label="Command panel" data-component="command-panel">
+      <h2 class="blk-h">STAMP</h2>
+      <div class="blk-body">
+      <div class="cmd-who" id="cmd-who">no unit pinned</div>
+      <div class="cmd-state" id="cmd-state" data-component="subject-state"></div>
+      <div class="cmd-decision" id="cmd-decision" data-component="decision-line"></div>
+      <div class="cmd-btns" role="group" aria-label="Commands: WATCH (W), ACT (A), SKIP (S)">
+        <button type="button" class="cmdbtn watch" data-cmd="watch" accesskey="w"><b>W</b> WATCH</button>
+        <button type="button" class="cmdbtn act" data-cmd="act" accesskey="a"><b>A</b> ACT</button>
+        <button type="button" class="cmdbtn skip" data-cmd="skip" accesskey="s"><b>S</b> SKIP</button>
+      </div>
+      <div class="cmd-log" id="cmd-log" aria-live="polite">tonight&rsquo;s decisions land here</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 3.1 Campaign map ---------- -->
+  <section class="screen" id="screen-map" data-screen="map" role="tabpanel" aria-labelledby="nav-map" data-dominant-task="theme geography context" data-availability="available" hidden>
+    <div class="map-grid">
+      <div class="map-col blk">
+        <h2 class="blk-h">THEMES <span class="hint">sectors</span>
+          <span class="lens-switch" role="group" aria-label="Map lens">
+            <button type="button" data-lens="iso" aria-pressed="true" title="Isometric toy-table: extruded platforms on an affine-projected plane">isometric</button>
+            <button type="button" data-lens="plate" aria-pressed="false" title="The flat engraved plate">plate</button>
+          </span>
+        </h2>
+        <div class="blk-body">
+        <nav class="crumbs" id="crumbs" aria-label="Territory level"></nav>
+        <div class="trailbar">
+          <span class="ctl-k">cohort</span>
+          <ul class="trail" id="trail" aria-label="Filter trail" data-component="filter-trail"></ul>
+          <span class="trail-count" id="trail-count"></span>
+        </div>
+        <div class="theme-heat" id="theme-heat" data-component="theme-heat"
+             aria-label="Sub-industry strength heatmap"></div>
+        <div class="map-wrap">
+          <svg id="atlas" class="atlas" role="group"
+               aria-label="Theme territories. Each territory is an industry; its area is cohort weight and its hatch density is relative strength. Each node is a stock."></svg>
+          <div class="weather-layer" id="weather-layer" aria-hidden="true"></div>
+        </div>
+        <div class="legend">
+          <span class="lg"><i class="sw ramp1"></i><i class="sw ramp2"></i><i class="sw ramp3"></i><i class="sw ramp4"></i><i class="sw ramp5"></i> RS63 percentile</span>
+          <span class="lg">area &prop; cohort weight</span>
+          <span class="lg">hatch density &prop; strength</span>
+          <span class="lg"><svg width="13" height="13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.4" fill="none" stroke="var(--hazard)" stroke-width="1.2" stroke-dasharray="2 2"></circle></svg> ineligible</span>
+          <span class="lg"><svg width="13" height="13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="3.4" fill="none" stroke="var(--absent)" stroke-width="1.2" stroke-dasharray="2 3"></circle></svg> no observation</span>
+          <span class="lg"><i class="sw fogsw"></i> unscouted / fog</span>
+          <span class="lg note" id="map-note"></span>
+        </div>
+        </div>
+      </div>
+
+      <aside class="inspector blk" aria-labelledby="insp-h">
+        <h2 class="blk-h" id="insp-h">CARD</h2>
+        <div class="blk-body" id="inspector-body" aria-live="polite"></div>
+      </aside>
+    </div>
+
+    <section class="dock" aria-label="Side-by-side comparison">
+      <h2 class="col-h">Compare <span class="hint">drag a unit onto another unit</span></h2>
+      <div class="dock-grid" id="dock-grid" data-component="comparison">
+        <div class="dock-slot" data-slot="a"><span class="dock-empty">pin A&mdash;click a unit, then drag one unit onto another</span></div>
+        <div class="dock-slot" data-slot="b"><span class="dock-empty">pin B</span></div>
+      </div>
+      <p class="dock-shared" id="dock-shared"></p>
+    </section>
+
+    <section class="candidate-list" data-tier-surface="t2" aria-label="Candidate list">
+      <h2 class="col-h">Candidate list
+        <span class="hint">the precise list behind the map &middot; click a row to pin, double-click for the dossier</span>
+        <span class="hint" id="list-count"></span>
+      </h2>
+      <div class="table-wrap">
+        <table id="cand-table">
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" class="sortbtn" data-sort="symbol">symbol</button></th>
+              <th scope="col"><button type="button" class="sortbtn" data-sort="sub_industry">sub-industry</button></th>
+              <th scope="col"><button type="button" class="sortbtn" data-sort="verdict">verdict</button></th>
+              <th scope="col" class="n"><button type="button" class="sortbtn" data-sort="rs63_pp">RS63 pp</button></th>
+              <th scope="col" class="n"><button type="button" class="sortbtn" data-sort="rs63_pctile">RS63 pctile</button></th>
+              <th scope="col" class="n"><button type="button" class="sortbtn" data-sort="rvol20">rVol</button></th>
+              <th scope="col" class="n"><button type="button" class="sortbtn" data-sort="adtv_cr">turnover Cr</button></th>
+              <th scope="col" class="n"><button type="button" class="sortbtn" data-sort="dist_pivot_pct">to pivot %</button></th>
+              <th scope="col"><button type="button" class="sortbtn" data-sort="evidence">evidence</button></th>
+              <th scope="col">family</th>
+            </tr>
+          </thead>
+          <tbody id="cand-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- ---------- 3.3 Unit card -> Dossier ---------- -->
+  <section class="screen" id="screen-dossier" data-screen="dossier" role="tabpanel" aria-labelledby="nav-dossier" data-dominant-task="audit one candidate’s evidence" data-availability="available" hidden>
+    <div class="dossier-grid">
+      <article class="unit-card" id="dossier-card" aria-label="Unit card"></article>
+      <div class="dossier-evidence" id="dossier-evidence"></div>
+    </div>
+    <!-- V28 GURU FILE: the dossier strip — only tips whose applies_to matches this name's current
+         state (coil / EP / IPO / deal), read from the frozen stores. Nothing here is a trigger. -->
+    <div id="guru-dossier" class="gg-dossier" data-component="guru-dossier"></div>
+    <div id="guru-signals" class="gg-signals" data-component="guru-signals" role="region" aria-label="GURU SIGNALS - compiled from the cited tips; display-only, never a trigger."></div>
+    <p class="gg-stripnote">GURU FILE states are read from the frozen stores only: <b>coil</b> = the desk's declared COIL composite (fixture proxy, not calibrated) &middot; <b>EP</b> / <b>IPO</b> / <b>deal</b> = the E1 event store. display-only, never a trigger.</p>
+  </section>
+
+  <!-- ---------- 3.4 Quadrant ---------- -->
+  <section class="screen" id="screen-quadrant" data-screen="quadrant" role="tabpanel" aria-labelledby="nav-quadrant" data-dominant-task="audit coil × activity placement (fixture)" data-availability="available" hidden>
+      <h2 class="col-h">Quadrant <span class="hint">Coil &times; Activity &mdash; a full fifth screen: a war-room table, not a Board lens, not a chart</span></h2>
+      <p class="fixture-tag">FIXTURE PROXY &mdash; COIL and ACCUM are declared proxies over real inputs. Not calibrated (V08&ndash;V11 pending).</p>
+      <p class="quad-union" id="quad-union"></p>
+    <div class="quad-table" id="quad-table"></div>
+  </section>
+
+  <!-- ---------- 3.7 GURU FILE (V28: cited tips from the vault — a reading layer, never a signal layer) ---------- -->
+  <section class="screen" id="screen-guru" data-screen="guru" role="tabpanel" aria-labelledby="nav-guru" data-dominant-task="read the cited tips — display-only, never a trigger" data-availability="available" hidden>
+    <div id="guru-body" class="gg-screen" tabindex="0" data-focus-anchor="true" role="region"
+         aria-label="GURU FILE — cited tips from the vault, grouped by source. Display-only, never a trigger."></div>
+  </section>
+
+  <!-- ---------- 3.8 INTRADAY LANE (V29: the trigger lane's read-only surface over the frozen fixture store) ---------- -->
+  <section class="screen" id="screen-intraday" data-screen="intraday" role="tabpanel" aria-labelledby="nav-intraday" data-dominant-task="read the intraday trigger lane — display-only, never an order path" data-availability="available" hidden>
+    <div id="intraday-body" class="si-screen" tabindex="0" data-focus-anchor="true" role="region"
+         aria-label="INTRADAY LANE — what the deterministic rule engine decided over the declared synthetic fixture store. LIVE MODE UNAVAILABLE (V95 PARKED). Display-only, never an order path."></div>
+  </section>
+
+  <!-- ---------- 3.6 Events (EVENT BOARD: IPO & EP focus) ---------- -->
+  <section class="screen" id="screen-events" data-screen="events" role="tabpanel" aria-labelledby="nav-events" data-dominant-task="read event-anchored candidates (IPO & EP)" data-availability="available" hidden>
+    <div class="events-board blk" id="events-board" data-component="events-board"
+         aria-label="Event board: EP catalyst tickets and the IPO listing clock, read from the E1 events store">
+      <h2 class="blk-h">EVENTS <span class="hint">event-anchored names &mdash; IPO bases and EPs, the two families the main desk's frame mishandles</span></h2>
+      <div class="blk-body">
+        <div class="events-tabs" id="events-tabs" role="group" aria-label="Event board filters"></div>
+        <p class="events-filter-note" id="events-filter-note" data-component="events-filter-note"></p>
+        <div class="events-wings">
+          <section class="events-wing" id="events-wing-ep" data-wing="ep" aria-label="EP wing: catalyst tickets"></section>
+          <section class="events-wing" id="events-wing-ipo" data-wing="ipo" aria-label="IPO wing: listing clock"></section>
+        </div>
+        <div class="events-foot" id="events-foot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 3.5 Dispatch ---------- -->
+  <section class="screen" id="screen-dispatch" data-screen="dispatch" role="tabpanel" aria-labelledby="nav-dispatch" data-dominant-task="review the ledger and export the night" data-availability="available" hidden>
+    <div class="letter-wrap">
+      <article class="letter" id="letter" aria-label="Scout's dispatch"></article>
+      <div class="letter-side">
+        <button type="button" class="tbtn" id="dispatch-mode" aria-pressed="false">plain mode</button>
+        <div class="side-block" id="passed-block"></div>
+        <div class="side-block" id="rejected-block"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ overlays ============================ -->
+<div class="scout" id="scout" role="tooltip" aria-hidden="true" hidden></div>
+
+<div class="radial" id="radial" role="menu" aria-label="Unit commands (secondary input)" hidden>
+  <button type="button" role="menuitem" data-cmd="watch">Watch</button>
+  <button type="button" role="menuitem" data-cmd="act">Act</button>
+  <button type="button" role="menuitem" data-cmd="skip">Skip</button>
+  <button type="button" role="menuitem" data-cmd="compare">Compare</button>
+  <button type="button" role="menuitem" data-cmd="journal">Journal</button>
+</div>
+
+<div class="radial skip-menu" id="skip-menu" role="menu" aria-label="SKIP reason" data-component="skip-menu" hidden>
+  <p class="radial-h" id="skip-who" aria-hidden="true">skip</p>
+  <button type="button" role="menuitem" data-reason="late">late</button>
+  <button type="button" role="menuitem" data-reason="wide stop">wide stop</button>
+  <button type="button" role="menuitem" data-reason="weak theme">weak theme</button>
+  <button type="button" role="menuitem" data-reason="thin">thin</button>
+  <button type="button" role="menuitem" data-reason="no catalyst">no catalyst</button>
+  <button type="button" role="menuitem" data-reason="regime">regime</button>
+  <button type="button" role="menuitem" data-reason="other">other</button>
+</div>
+
+<div class="radial plantype-menu" id="plantype-menu" role="menu" aria-label="ACT plan type" data-component="plantype-menu" hidden>
+  <p class="radial-h" id="plantype-who" aria-hidden="true">act</p>
+  <button type="button" role="menuitem" data-plantype="DIRECT">DIRECT &mdash; at the stored pivot</button>
+  <button type="button" role="menuitem" data-plantype="CONDITIONAL">CONDITIONAL &mdash; conditional plan at the stored trigger</button>
+</div>
+
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+
+<script src="../../ui/vendor/d3-hierarchy.min.js"></script>
+<script src="../../ui/vendor/lightweight-charts.standalone.production.js"></script>
+<script src="rts_ohlc.js"></script>
+<script src="rts_histories.js"></script>
+<script src="rts_metrics.js"></script>
+<script src="rts_guru.js"></script>
+<script src="rts_guru_signals.js"></script>
+<script src="rts_intraday.js"></script>
+<script src="rts_events.js"></script>
+<script src="modules/desk_contracts.js"></script>
+<script src="modules/desk_analytics.js"></script>
+<script src="modules/desk_tiers.js"></script>
+<script src="modules/desk_chrome.js"></script>
+<script src="modules/desk_gameplay.js"></script>
+<script src="modules/desk_p0.js"></script>
+<script src="modules/desk_events.js"></script>
+<script src="modules/desk_guru.js"></script>
+<script src="modules/desk_intraday_engine.js"></script>
+<script src="modules/desk_intraday.js"></script>
+<script src="rts_data.js"></script>
+<script src="rts_atlas.js"></script>
+<script src="rts_game.js"></script>
+</body>
+</html>

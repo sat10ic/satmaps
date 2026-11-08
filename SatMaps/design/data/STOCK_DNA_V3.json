@@ -1,0 +1,77 @@
+{
+ "attribution_id": "attr-satmaps-g5b-stock-dna-20260926-001",
+ "val_start": "2020-01-01",
+ "min_episodes": 250,
+ "conf_level": 0.9,
+ "k_dna": 20,
+ "k_note": "\u00a74.2 marks k = 20 an Assumption and requires the sensitivity print. k_sensitivity below brackets it; the owner picks.",
+ "k_sensitivity": {
+  "5": 0.18377409807111,
+  "10": 0.18384464961234967,
+  "20": 0.18396721094080384,
+  "40": 0.18416902613560174,
+  "80": 0.18447459559392151
+ },
+ "k_sensitivity_mae_adr": {
+  "5": 3.9744377674713824,
+  "10": 3.8812737913602153,
+  "20": 3.733007175907893,
+  "40": 3.5128374174390937,
+  "80": 3.211785036194769
+ },
+ "dnaMaeAdr": {
+  "status": "AVAILABLE",
+  "why": null,
+  "substituted": false,
+  "with_value": 728017,
+  "mean": 3.733007175907893,
+  "median": 0.9307302915481376
+ },
+ "episodes": {
+  "trades_total": 22119111,
+  "tested_closed_risk_floored": 6007715,
+  "admitted_closed_validation_finite": 728017,
+  "with_dna": 728017,
+  "median_prior_trades": 1939,
+  "mean_prior_trades": 1874.7200601084865,
+  "median_prior_winning_mae_trades": 674
+ },
+ "parent_cells": {
+  "clean_rate": 30,
+  "winning_mae": 30
+ },
+ "dnaCleanRate_overall_mean": 0.18396721094080384,
+ "dnaCleanRate_overall_sd": 0.04957618010298274,
+ "observed_clean_rate_in_window": 0.2564953840363618,
+ "separation_high_vs_low_dna": {
+  "high_dna_n": 364012,
+  "low_dna_n": 364005,
+  "median_split_at": 0.18434134217067108,
+  "mean_r_difference": -0.04242664179569405,
+  "ci_lo": -0.09029748116625423,
+  "ci_hi": 0.0001292584155779608,
+  "ci_excludes_zero": false,
+  "verdict": "NO SEPARATION"
+ },
+ "separation_low_vs_high_dna_mae_adr": {
+  "low_mae_n": 364009,
+  "high_mae_n": 364008,
+  "median_split_at": 0.9307302915481376,
+  "mean_r_difference": -0.16562967487212502,
+  "ci_lo": -0.21724763810532866,
+  "ci_hi": -0.12027299349732065,
+  "ci_excludes_zero": true,
+  "verdict": "SEPARATION"
+ },
+ "r_column_scored": "r_geo_floored",
+ "r_scale_defect": {
+  "status": "CLEAN",
+  "max_abs_r": 798.1599731445312,
+  "non_finite_share": 0.0,
+  "trades_beyond_50R": 170,
+  "assessed_on_column": "r_geo_floored",
+  "note": "Assessed only on admitted finite episodes consumed by this study. The simulator's after-cost net formula is trusted; the declared 0.10-ADR floor controls the collapsing risk unit. Values above 1,000R still fail closed rather than moving the bound."
+ },
+ "conclusive": false,
+ "verdict_withheld": "G5b is PRESENT_BUT_INCONCLUSIVE: the R scale is CLEAN, so the scale is not the blocker - the interval includes zero. The high-vs-low DNA difference is -0.0424R with 90% CI [-0.0903, +0.0001], which straddles 0. The honest reading is that a stock's prior clean rate did not separate outcomes, not that there is a negative effect."
+}

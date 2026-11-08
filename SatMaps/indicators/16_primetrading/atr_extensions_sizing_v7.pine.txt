@@ -1,0 +1,229 @@
+// Source: PrimeTrading gitbook (Alex, TradersLab) — https://traderslab.gitbook.io/primetrading/atr-extensions-tv-script
+// "ALEX - ATR Extensions + ADR + Table + Position Sizing". Page does not state an explicit open-source claim (unlike the 21dma-structure page) but the .txt is offered as a direct download in the same manner. Saved 2026-09-27 for LOCAL STUDY ONLY.
+// TradingView House Rules + author licence apply: do not redistribute; SatMaps reimplements ideas, never copies code.
+// File as downloaded: ATR extensions Sizing TV script_v7.txt
+
+//@version=5
+indicator(title="ALEX - ATR Extensions + ADR + Table + Position Sizing", overlay=true)
+
+// === DISPLAY TOGGLES ===
+show_adrp         = input.bool(false, title="Show ADR%")
+show_atr          = input.bool(true, title="Show ATR %")
+show_daily_atr_ratio  = input.bool(true, title="Show Daily ATR Ratio")
+show_lod_dist     = input.bool(false, title="Show LoD Distance")
+show_lod_price    = input.bool(false, title="Show LoD Price")
+show_atr_21       = input.bool(true, title="Show ATR Distance from Short MA")
+show_atr_10w      = input.bool(true, title="Show ATR Distance from 10 WMA")
+show_21_price     = input.bool(true, title="Show Short MA Price")
+show_10w_price    = input.bool(false, title="Show 10 WMA Price")
+show_ext_levels   = input.bool(false, title="Show ATR Extension Levels in Table")
+show_21_low_price = input.bool(true, title="Show Short MA Low Price")
+show_10w_low_price = input.bool(false, title="Show 10 WMA Low Price")
+show_position_sizing = input.bool(true, title="Show Position Sizing Calculator")
+
+// === MA TYPES & PERIODS ===
+ma_21_type = input.string("EMA", options=["EMA", "SMA"], title="Short MA Type")
+ma_10w_type = input.string("SMA", options=["EMA", "SMA"], title="10 WMA Type")
+p21 = input.int(21, title="Short MA Period")
+p10w = input.int(10, title="10 WMA Period")
+
+// === ADR & ATR ===
+adr_len = input.int(20, title="ADR% Length")
+atr_len = input.int(14, title="ATR Length")
+
+// === POSITION SIZING PARAMETERS ===
+capital_amount = input.float(100000, title="Capital Amount ($)", minval=1000, step=1000, group="Position Sizing")
+risk_level_1 = input.float(0.125, title="Risk Level 1 (%)", minval=0.01, maxval=10, step=0.025, group="Position Sizing") / 100
+risk_level_2 = input.float(0.25, title="Risk Level 2 (%)", minval=0.01, maxval=10, step=0.025, group="Position Sizing") / 100
+risk_level_3 = input.float(0.5, title="Risk Level 3 (%)", minval=0.01, maxval=10, step=0.025, group="Position Sizing") / 100
+stop_loss_type = input.string("Short MA Low", options=["Short MA Low", "10 WMA Low"], title="Stop Loss Reference", group="Position Sizing")
+
+// === COLOR THRESHOLDS ===
+level1_21 = input.float(1.0, title="Short MA - Threshold 1 ($)")
+level2_21 = input.float(2.0, title="Short MA - Threshold 2 ($)")
+color1_21 = input.color(color.yellow, title="Short MA - Color above Threshold 1")
+color2_21 = input.color(color.red, title="Short MA - Color above Threshold 2")
+
+level1_10w = input.float(1.0, title="10 WMA - Threshold 1 ($)")
+level2_10w = input.float(2.0, title="10 WMA - Threshold 2 ($)")
+color1_10w = input.color(color.yellow, title="10 WMA - Color above Threshold 1")
+color2_10w = input.color(color.red, title="10 WMA - Color above Threshold 2")
+
+// === CHAR SYMBOL SETTINGS ===
+show_char_21       = input.bool(true, title="Show Char Symbol for Short MA")
+char_symbol_21     = input.string("●", title="Short MA Symbol")
+char_color_21      = input.color(color.gray, title="Short MA Char Color")
+thresh_char_21     = input.float(1.0, title="Short MA Threshold for Char ($)")
+
+show_char_10w      = input.bool(true, title="Show Char Symbol for 10 WMA")
+char_symbol_10w    = input.string("-", title="10 WMA Symbol")
+char_color_10w     = input.color(color.fuchsia, title="10 WMA Char Color")
+thresh_char_10w    = input.float(1.0, title="10 WMA Threshold for Char ($)")
+
+// === ATR EXTENSION LINES ===
+show_atr_ext_21 = input.bool(false, title="Show ATR Extension Line for Short MA")
+atr_mult_21     = input.float(2.0, title="ATR Multiplier for Short MA")
+atr_ext_color_21 = input.color(color.orange, title="ATR Extension Line Color Short MA")
+
+show_atr_ext_10w = input.bool(false, title="Show ATR Extension Line for 10 WMA")
+atr_mult_10w     = input.float(2.0, title="ATR Multiplier for 10 WMA")
+atr_ext_color_10w = input.color(color.red, title="ATR Extension Line Color 10 WMA")
+
+// === TABLE STYLING ===
+bg_col      = input.color(#00000000, title="Table Background Color")
+default_col = input.color(color.rgb(5, 5, 5), title="Default Text Color")
+font_size   = input.string("small", title="Table Font Size", options=["auto", "tiny", "small", "normal", "large", "huge"])
+
+// === FUNCTION ===
+get_ma(src, len, type) => type == "EMA" ? ta.ema(src, len) : ta.sma(src, len)
+get_color(val, l1, l2, c1, c2) => val >= l2 ? c2 : val >= l1 ? c1 : default_col
+table_size = font_size == "auto" ? size.auto :
+             font_size == "tiny" ? size.tiny :
+             font_size == "small" ? size.small :
+             font_size == "normal" ? size.normal :
+             font_size == "large" ? size.large : size.huge
+
+// === SECURITY ===
+dma_21       = request.security(syminfo.tickerid, "D", get_ma(close, p21, ma_21_type))
+wma_10       = request.security(syminfo.tickerid, "W", get_ma(close, p10w, ma_10w_type))
+dma_21_low   = request.security(syminfo.tickerid, "D", get_ma(low, p21, ma_21_type))
+wma_10_low   = request.security(syminfo.tickerid, "W", get_ma(low, p10w, ma_10w_type))
+lod_price    = request.security(syminfo.tickerid, "D", low)
+prev_close   = request.security(syminfo.tickerid, "D", close[1])
+atr_val      = request.security(syminfo.tickerid, "D", ta.atr(atr_len))
+
+adr_val      = ta.sma(high - low, adr_len)
+adr_pct      = (adr_val / close) * 100
+daily_return = close - prev_close
+daily_atr_ratio = daily_return / atr_val
+lod_dist_pct = ((close - lod_price) / close) * 100
+atr_pct_val = (atr_val / close) * 100
+
+// === $-BASED DISTANCE ===
+dist(x) => (close - x) / atr_val
+dist_21 = dist(dma_21)
+dist_10w = dist(wma_10)
+
+ext_level_21 = dma_21 + (atr_val * atr_mult_21)
+ext_level_10w = wma_10 + (atr_val * atr_mult_10w)
+
+// === POSITION SIZING CALCULATIONS ===
+// Select stop loss reference based on user choice
+stop_loss_reference = stop_loss_type == "Short MA Low" ? dma_21_low : wma_10_low
+
+// Risk per share = current price - stop loss (selected MA low)
+risk_per_share = close - stop_loss_reference
+
+// Calculate position sizes for each risk level
+// Position size = (Capital * Risk %) / Risk per share
+pos_size_1 = risk_per_share > 0 ? math.floor((capital_amount * risk_level_1) / risk_per_share) : 0
+pos_size_2 = risk_per_share > 0 ? math.floor((capital_amount * risk_level_2) / risk_per_share) : 0
+pos_size_3 = risk_per_share > 0 ? math.floor((capital_amount * risk_level_3) / risk_per_share) : 0
+
+// Calculate actual dollar risk amounts for verification
+dollar_risk_1 = pos_size_1 * risk_per_share
+dollar_risk_2 = pos_size_2 * risk_per_share
+dollar_risk_3 = pos_size_3 * risk_per_share
+
+plot(show_atr_ext_21 ? ext_level_21 : na, title="ATR Ext Line Short MA", color=atr_ext_color_21, linewidth=2)
+plot(show_atr_ext_10w ? ext_level_10w : na, title="ATR Ext Line 10 WMA", color=atr_ext_color_10w, linewidth=2)
+
+plotchar(show_char_21 and dist_21 >= thresh_char_21 ? 1 : na, char=char_symbol_21, location=location.abovebar, color=char_color_21, size=size.small)
+plotchar(show_char_10w and dist_10w >= thresh_char_10w ? 1 : na, char=char_symbol_10w, location=location.abovebar, color=char_color_10w, size=size.small)
+
+var table t = table.new(position.top_right, 2, 21, bgcolor=bg_col)
+if barstate.islast and timeframe.period != "1M"
+    row = 0
+    if show_adrp
+        table.cell(t, 0, row, "ADR%:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(adr_pct, "#.##") + "%", text_color=default_col, text_size=table_size)
+        row += 1
+    if show_atr
+        table.cell(t, 0, row, "ATR%:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(atr_pct_val, "#.##") + "%", text_color=default_col, text_size=table_size)
+        row += 1
+    if show_daily_atr_ratio
+        ratio_color = daily_atr_ratio >= 1 ? color.red : daily_atr_ratio <= -1 ? color.black : color.green
+        table.cell(t, 0, row, "Daily ATR Ratio:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(daily_atr_ratio, "#.##"), text_color=ratio_color, text_size=table_size)
+        row += 1
+    if show_lod_dist
+        table.cell(t, 0, row, "LoD dist:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(lod_dist_pct, "#.##") + "%", text_color=default_col, text_size=table_size)
+        row += 1
+    if show_lod_price
+        table.cell(t, 0, row, "LoD Price:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(lod_price, "#.##"), text_color=default_col, text_size=table_size)
+        row += 1
+    if show_atr_21
+        atr_21_color = math.abs(dist_21) <= 1 ? color.green : get_color(math.abs(dist_21), level1_21, level2_21, color1_21, color2_21)
+        table.cell(t, 0, row, "ATR Dist. " + str.tostring(p21) + " " + ma_21_type + ":", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(dist_21, "#.##"), text_color=atr_21_color, text_size=table_size)
+        row += 1
+    if show_atr_10w
+        atr_10w_color = get_color(math.abs(dist_10w), level1_10w, level2_10w, color1_10w, color2_10w)
+        table.cell(t, 0, row, "ATR Dist.10 WMA:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(dist_10w, "#.##"), text_color=atr_10w_color, text_size=table_size)
+        row += 1
+    if show_21_price
+        table.cell(t, 0, row, str.tostring(p21) + " " + ma_21_type + " Price:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(dma_21, "#.##"), text_color=default_col, text_size=table_size)
+        row += 1
+    if show_10w_price
+        table.cell(t, 0, row, "10 " + ma_10w_type + "MA Price:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(wma_10, "#.##"), text_color=default_col, text_size=table_size)
+        row += 1
+    if show_ext_levels
+        table.cell(t, 0, row, "ATR Ext " + str.tostring(p21) + " Target:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(ext_level_21, "#.##"), text_color=atr_ext_color_21, text_size=table_size)
+        row += 1
+        table.cell(t, 0, row, "ATR Ext 10W Target:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(ext_level_10w, "#.##"), text_color=atr_ext_color_10w, text_size=table_size)
+        row += 1
+    if show_21_low_price
+        low_color = close < dma_21_low ? color.red : default_col
+        table.cell(t, 0, row, str.tostring(p21) + " " + ma_21_type + " Low Price:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(dma_21_low, "#.##"), text_color=low_color, text_size=table_size)
+        row += 1
+    if show_10w_low_price
+        low_color_10w = close < wma_10_low ? color.red : default_col
+        table.cell(t, 0, row, "10 WMA Low Price:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, str.tostring(wma_10_low, "#.##"), text_color=low_color_10w, text_size=table_size)
+        row += 1
+    
+    // === POSITION SIZING ROWS ===
+    if show_position_sizing
+        // Calculate position size as % of total capital
+        pos_value_1 = pos_size_1 * close
+        pos_value_2 = pos_size_2 * close
+        pos_value_3 = pos_size_3 * close
+        
+        pos_pct_1 = (pos_value_1 / capital_amount) * 100
+        pos_pct_2 = (pos_value_2 / capital_amount) * 100
+        pos_pct_3 = (pos_value_3 / capital_amount) * 100
+        
+        // Display which stop loss method is being used
+        stop_loss_label = stop_loss_type == "Short MA Low" ? str.tostring(p21) + " " + ma_21_type + " Low" : "10 WMA Low"
+        table.cell(t, 0, row, "Stop Loss:", text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, stop_loss_label, text_color=color.orange, text_size=table_size)
+        row += 1
+        
+        // Row 1: 0.125% risk
+        risk1_pct_str = str.tostring(risk_level_1 * 100, "#.###") + "% Risk:"
+        pos_text_1 = str.tostring(pos_pct_1, "#.#") + "% (" + str.tostring(pos_size_1, "#") + ")"
+        table.cell(t, 0, row, risk1_pct_str, text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, pos_text_1, text_color=default_col, text_size=table_size)
+        row += 1
+        
+        // Row 2: 0.25% risk
+        risk2_pct_str = str.tostring(risk_level_2 * 100, "#.###") + "% Risk:"
+        pos_text_2 = str.tostring(pos_pct_2, "#.#") + "% (" + str.tostring(pos_size_2, "#") + ")"
+        table.cell(t, 0, row, risk2_pct_str, text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, pos_text_2, text_color=default_col, text_size=table_size)
+        row += 1
+        
+        // Row 3: 0.5% risk
+        risk3_pct_str = str.tostring(risk_level_3 * 100, "#.###") + "% Risk:"
+        pos_text_3 = str.tostring(pos_pct_3, "#.#") + "% (" + str.tostring(pos_size_3, "#") + ")"
+        table.cell(t, 0, row, risk3_pct_str, text_color=default_col, text_size=table_size)
+        table.cell(t, 1, row, pos_text_3, text_color=default_col, text_size=table_size)

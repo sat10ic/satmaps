@@ -1,0 +1,826 @@
+/* styles/heat.css - Desk v2 flat heat hero components (build-graph node HEAT_FLAT_HERO).
+   -------------------------------------------------------------------------------------------
+   Ownership: this file is written by the heat-hero slice only (one writer per file,
+   design/DESK_V2_EXECUTION_MAP.md rule 1). It declares no token of its own and no root-level rule:
+   every selector is scoped under `.desk-v2`, so nothing here can leak into another artifact. All
+   colours, spacing, type sizes, the focus ring and the target floor come from the token layer
+   declared in desk_v2.css, and the tile FILL is the colour-scale artifact's own palette stop, handed
+   in as the `--dv2-heat-fill` custom property by the view (with `--dv2-heat-fill-ink` chosen from the
+   stop's luminance by modules/heat_model.js). No raw hex colour and no raw px literal appears here.
+
+   Type rules honoured (SPEC section 2 accessibility binding):
+     * reading copy is 16px (--dv2-text-body) / 18px (--dv2-text-md); the small print on a tile uses
+       --dv2-text-label (13px), the compact-label role the shared token header allows for labels,
+       never for body copy. Numbers on a tile are 18px or larger so a value stays the readable thing;
+     * controls are --dv2-target-min (44px): the seven lens buttons, every tile body, every Inspect
+       control, the breadcrumb crumbs, Back and the constituent Select buttons;
+     * selection is an outline + a text label + aria-selected - never colour alone; the tile also
+       prints its value and its palette band, so the colour never carries a reading by itself;
+     * `prefers-reduced-motion: reduce` removes the movement budget and keeps the persistent outline,
+       the label and the printed band.
+   The flat grid reflows with `minmax(min(var(--dv2-cell-min), 100%), 1fr)`, so it can never overflow
+   its container at any width or zoom.
+*/
+
+/* BLOCK: heat */
+/* ---------------------------------------------------------------- hero frame */
+.desk-v2 .dv2-heat {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-heat-lede {
+  margin: 0 0 var(--dv2-space-4);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-heat-coverage {
+  margin: var(--dv2-space-4) 0 var(--dv2-space-6);
+  max-width: var(--dv2-measure);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-sunken);
+  border-left: var(--dv2-outline-selected) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-heat-band {
+  margin: 0 0 var(--dv2-space-4);
+}
+
+/* F15: the band label and its note share ONE row, so the lens control does not open with two
+   stacked lines of furniture before the buttons. */
+.desk-v2 .dv2-heat-band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-1) var(--dv2-space-3);
+  margin: 0 0 var(--dv2-space-2);
+}
+
+.desk-v2 .dv2-heat-band-title {
+  margin: 0 0 var(--dv2-space-2);
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-body);
+  letter-spacing: var(--dv2-tracking-label);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-heat-band-head .dv2-heat-band-title {
+  margin: 0;
+}
+
+.desk-v2 .dv2-heat-band-note {
+  flex: 1 1 var(--dv2-cell-min);
+  margin: 0;
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+/* ---------------------------------------------------------------- the seven-lens control */
+.desk-v2 .dv2-heat-lenses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dv2-space-2);
+}
+
+.desk-v2 .dv2-heat-lens {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink-muted);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+  transition: color var(--dv2-motion-snap) linear, background var(--dv2-motion-snap) linear;
+}
+
+.desk-v2 .dv2-heat-lens:hover {
+  outline: var(--dv2-outline-hover) solid var(--dv2-rule-strong);
+}
+
+.desk-v2 .dv2-heat-lens[aria-pressed="true"] {
+  background: var(--dv2-state-selected-surface);
+  color: var(--dv2-state-selected-ink);
+  border-color: var(--dv2-state-selected-ink);
+  outline: var(--dv2-outline-selected) solid var(--dv2-state-selected-ink);
+}
+
+/* ---------------------------------------------------------------- fixed colour-scale legend */
+.desk-v2 .dv2-heat-scale {
+  margin: 0 0 var(--dv2-space-6);
+  padding: var(--dv2-space-3) var(--dv2-space-4) var(--dv2-space-4);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-2);
+}
+
+/* F15: the ramp sits on the legend's own heading row; the metadata pairs move into the closed
+   "Scale details" disclosure below the range line. */
+.desk-v2 .dv2-heat-scale-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dv2-space-2) var(--dv2-space-4);
+  margin: 0 0 var(--dv2-space-2);
+}
+
+.desk-v2 .dv2-heat-scale-head .dv2-heat-ramp {
+  flex: 1 1 var(--dv2-cell-min);
+  margin: 0;
+}
+
+.desk-v2 .dv2-heat-scale-disclosures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dv2-space-2) var(--dv2-space-6);
+}
+
+.desk-v2 .dv2-heat-scale-disclosures .dv2-heat-raw {
+  margin: 0;
+}
+
+/* F16: with no usable declared range the ramp is visibly NOT IN EFFECT: the artifact's stops are
+   desaturated, never re-tinted or re-scaled, and the accompanying note says so in words. */
+.desk-v2 .dv2-heat-ramp[data-dv2-scale-live="false"] .dv2-heat-swatch {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.desk-v2 .dv2-heat-ramp-note {
+  margin: 0;
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-heat-ramp-note[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-heat-scale-facts {
+  margin: 0 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-heat-scale-fact {
+  overflow-wrap: anywhere;
+}
+
+.desk-v2 .dv2-heat-scale-key {
+  margin: 0;
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-heat-ramp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dv2-hairline);
+  margin: 0 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+}
+
+.desk-v2 .dv2-heat-swatch {
+  flex: 1 1 var(--dv2-space-8);
+  min-height: var(--dv2-space-6);
+  background: var(--dv2-heat-fill, var(--dv2-paper-sunken));
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-heat-scale-note {
+  margin: 0 0 var(--dv2-space-2);
+  max-width: none;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+}
+
+/* F18: the clarifier line under the legend caption (additive copy only). It reads as body text at
+   the 16px floor - it is a sentence a reader scans, not a compact chrome label - and it keeps the
+   same measure as the rest of the legend so the caption/sentence pair reads as one block. */
+.desk-v2 .dv2-heat-scale-clarify {
+  margin: 0 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-heat-scale-note[data-dv2-scale-reason]:not([data-dv2-scale-reason=""]) {
+  color: var(--dv2-state-missing-ink);
+}
+
+/* ---------------------------------------------------------------- drill path */
+.desk-v2 .dv2-heat-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dv2-space-2);
+  margin: 0 0 var(--dv2-space-3);
+}
+
+/* F15: at the flat root there is no drill path and nothing to go back to, so these rows take no
+   vertical space above the tiles (the elements stay in the DOM for the store-driven states). */
+.desk-v2 .dv2-heat-crumbs[hidden],
+.desk-v2 .dv2-heat-back-row[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-heat-crumb {
+  min-height: var(--dv2-target-min);
+  min-width: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-heat-crumb[aria-current="page"] {
+  background: var(--dv2-state-selected-surface);
+  color: var(--dv2-state-selected-ink);
+  border-color: var(--dv2-state-selected-ink);
+  cursor: default;
+}
+
+.desk-v2 .dv2-heat-crumb-sep {
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-heat-back-row {
+  margin: 0 0 var(--dv2-space-4);
+}
+
+.desk-v2 .dv2-heat-back {
+  min-height: var(--dv2-target-min);
+  min-width: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-heat-back[hidden] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- industry groups + flat tiles */
+.desk-v2 .dv2-heat-body {
+  display: block;
+}
+
+.desk-v2 .dv2-heat-group {
+  margin: 0 0 var(--dv2-space-8);
+}
+
+.desk-v2 .dv2-heat-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2) var(--dv2-space-3);
+  margin: 0 0 var(--dv2-space-3);
+  padding: 0 0 var(--dv2-space-2);
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+.desk-v2 .dv2-heat-group-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-1) var(--dv2-space-3);
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.desk-v2 .dv2-heat-group-name {
+  flex: 0 1 auto;
+  margin: 0;
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+/* F15: the group's declared reading shares the heading line with the industry name (they wrap
+   onto their own lines again as soon as the row runs out of room). */
+.desk-v2 .dv2-heat-group-line {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-heat-group-meta {
+  flex: 1 1 var(--dv2-cell-min);
+  margin: 0;
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-heat-group-open {
+  min-height: var(--dv2-target-min);
+  min-width: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-heat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--dv2-cell-min), 100%), 1fr));
+  gap: var(--dv2-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-v2 .dv2-heat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dv2-space-2);
+  min-width: 0;
+}
+
+.desk-v2 .dv2-heat-tile[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-heat-tile-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dv2-space-1);
+  width: 100%;
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-3);
+  background: var(--dv2-heat-fill, var(--dv2-state-unavailable-surface));
+  color: var(--dv2-heat-fill-ink, var(--dv2-ink));
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  text-align: left;
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+  transition: outline-color var(--dv2-motion-snap) linear;
+}
+
+.desk-v2 .dv2-heat-tile-main:hover {
+  outline: var(--dv2-outline-hover) solid var(--dv2-heat-fill-ink, var(--dv2-ink));
+}
+
+.desk-v2 .dv2-heat-tile-main[aria-selected="true"] {
+  outline: var(--dv2-outline-selected) solid var(--dv2-state-selected-ink);
+  outline-offset: var(--dv2-space-1);
+}
+
+.desk-v2 .dv2-heat-tile-name {
+  font-size: var(--dv2-text-body);
+  font-weight: 600;
+}
+
+.desk-v2 .dv2-heat-tile-label {
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  opacity: 0.85;
+}
+
+.desk-v2 .dv2-heat-tile-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2);
+}
+
+.desk-v2 .dv2-heat-tile-value {
+  font-size: var(--dv2-text-lg);
+  line-height: var(--dv2-leading-tight);
+  font-weight: 600;
+}
+
+.desk-v2 .dv2-heat-tile-unit {
+  font-size: var(--dv2-text-body);
+}
+
+.desk-v2 .dv2-heat-tile-band,
+.desk-v2 .dv2-heat-tile-source,
+.desk-v2 .dv2-heat-tile-cover,
+.desk-v2 .dv2-heat-tile-detect,
+.desk-v2 .dv2-heat-tile-reason {
+  font-size: var(--dv2-text-label);
+  line-height: var(--dv2-leading-body);
+  opacity: 0.9;
+}
+
+.desk-v2 .dv2-heat-tile-reason:empty {
+  display: none;
+}
+
+/* selection is never carried by colour alone: an outline plus this text label */
+.desk-v2 .dv2-heat-tile-selected {
+  align-self: flex-start;
+  padding: 0 var(--dv2-space-2);
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  text-transform: uppercase;
+  color: var(--dv2-state-selected-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-outline-hover) solid var(--dv2-state-selected-ink);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-heat-tile-selected[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-heat-inspect {
+  align-self: flex-start;
+  min-height: var(--dv2-target-min);
+  min-width: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-heat-tile-detail,
+.desk-v2 .dv2-heat-name-detail {
+  padding: var(--dv2-space-3);
+  background: var(--dv2-paper-sunken);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-heat-tile-detail[hidden],
+.desk-v2 .dv2-heat-name-detail[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-heat-detail-note {
+  margin: 0 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-heat-members,
+.desk-v2 .dv2-heat-metric-rows {
+  margin: 0 0 var(--dv2-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.desk-v2 .dv2-heat-member,
+.desk-v2 .dv2-heat-metric-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dv2-space-1) var(--dv2-space-3);
+  padding: var(--dv2-space-1) 0;
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+}
+
+.desk-v2 .dv2-heat-member-sym,
+.desk-v2 .dv2-heat-metric-label {
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  color: var(--dv2-ink-muted);
+}
+
+/* ---------------------------------------------------------------- raw disclosures */
+.desk-v2 .dv2-heat-raw {
+  margin: var(--dv2-space-2) 0 0;
+}
+
+/* A CLOSED disclosure renders NONE of its contents - stated explicitly, because a layout-only rect
+   must never be mistaken for a visible control (test_v2_structure.cjs F9 walks the narrow tab order
+   with getClientRects(), and some engines keep layout rects inside a closed disclosure). This is a
+   no-op for an open disclosure and for engines that already hide closed content. */
+.desk-v2 .dv2-heat details:not([open]) > *:not(summary) {
+  display: none;
+}
+
+.desk-v2 .dv2-heat-raw-summary {
+  display: inline-block;
+  padding: var(--dv2-space-1) var(--dv2-space-2);
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  text-transform: uppercase;
+  color: var(--dv2-ink-muted);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-heat-raw-code {
+  display: block;
+  margin: var(--dv2-space-2) 0 0;
+  padding: var(--dv2-space-2);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink-muted);
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  line-height: var(--dv2-leading-body);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- constituent rows (drill) */
+.desk-v2 .dv2-heat-names {
+  display: block;
+}
+
+.desk-v2 .dv2-heat-names-title {
+  margin: 0 0 var(--dv2-space-3);
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-heat-name-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-v2 .dv2-heat-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dv2-space-2) var(--dv2-space-3);
+  padding: var(--dv2-space-3);
+  margin: 0 0 var(--dv2-space-2);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-heat-name-sym {
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-md);
+  letter-spacing: var(--dv2-tracking-label);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-heat-name-reading {
+  font-size: var(--dv2-text-md);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-heat-name-meta {
+  flex: 1 1 var(--dv2-cell-min);
+  min-width: 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-heat-name-select {
+  min-height: var(--dv2-target-min);
+  min-width: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-accent-quiet);
+  color: var(--dv2-state-selected-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  border: var(--dv2-hairline) solid var(--dv2-state-selected-ink);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-heat-name-detail {
+  flex: 1 1 100%;
+}
+
+/* ---------------------------------------------------------------- display-filter note */
+.desk-v2 .dv2-heat-display {
+  margin: var(--dv2-space-4) 0 0;
+  max-width: var(--dv2-measure);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+  background: var(--dv2-paper-sunken);
+  border-radius: var(--dv2-radius-1);
+}
+
+/* ---------------------------------------------------------------- PROPOSED detector disclosure
+   One closed disclosure per rendered group, placed BELOW that group's tiles (design review F15: the
+   tile surface is never pushed down by it). Reading copy stays at the 16px body floor; the summary
+   is a control, so it keeps the compact-label role the token header allows. */
+.desk-v2 .dv2-heat-detect {
+  margin: var(--dv2-space-4) 0 0;
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-sunken);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-heat-detect-summary {
+  display: inline-block;
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) 0;
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-heat-detect-note,
+.desk-v2 .dv2-heat-detect-boundary {
+  margin: var(--dv2-space-2) 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+/* the detectors' own boundary sentence: display-only evidence, stated in the disclosure itself */
+.desk-v2 .dv2-heat-detect-boundary {
+  color: var(--dv2-ink);
+  border-left: var(--dv2-outline-selected) solid var(--dv2-rule-strong);
+  padding-left: var(--dv2-space-3);
+}
+
+.desk-v2 .dv2-heat-detect-one {
+  margin: var(--dv2-space-3) 0 0;
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-heat-detect-title {
+  margin: 0 0 var(--dv2-space-1);
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-heat-detect-state {
+  margin: 0 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-heat-detect-sub {
+  margin: var(--dv2-space-2) 0 var(--dv2-space-1);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-heat-detect-components,
+.desk-v2 .dv2-heat-detect-misses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-v2 .dv2-heat-detect-component,
+.desk-v2 .dv2-heat-detect-miss {
+  padding: var(--dv2-space-1) 0;
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+  overflow-wrap: anywhere;
+}
+
+/* a component that could not be decided is marked in words as well as in the sentence */
+.desk-v2 .dv2-heat-detect-component[data-dv2-component-holds="undecided"],
+.desk-v2 .dv2-heat-detect-component[data-dv2-component-holds="fails"] {
+  color: var(--dv2-state-missing-ink);
+}
+
+/* ---------------------------------------------------------------- the group's declared metric set
+   Rendered inside a tile's Inspect region: one row per declared metric, with the reducer's own
+   reason where a metric carries no reading (never a zero). */
+.desk-v2 .dv2-heat-metric-set {
+  margin: var(--dv2-space-3) 0 var(--dv2-space-2);
+}
+
+.desk-v2 .dv2-heat-metric-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-v2 .dv2-heat-metric-state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dv2-space-1) var(--dv2-space-3);
+  padding: var(--dv2-space-1) 0;
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+}
+
+.desk-v2 .dv2-heat-metric-state .dv2-heat-metric-label {
+  flex: 1 1 var(--dv2-cell-min);
+  min-width: 0;
+}
+
+.desk-v2 .dv2-heat-metric-reason {
+  flex: 1 1 100%;
+  color: var(--dv2-state-missing-ink);
+}
+
+/* the Tightness reading's declared distribution summary (the reducer's own quantiles) */
+.desk-v2 .dv2-heat-tile-summary {
+  font-size: var(--dv2-text-label);
+  line-height: var(--dv2-leading-body);
+  opacity: 0.9;
+}
+
+/* a declared group median that disagrees with the reduced one: disclosed where it is read */
+.desk-v2 .dv2-heat-tile-reconcile {
+  font-size: var(--dv2-text-label);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-state-missing-ink);
+}
+
+/* ---------------------------------------------------------------- focus rings (every control) */
+.desk-v2 .dv2-heat-lens:focus-visible,
+.desk-v2 .dv2-heat-crumb:focus-visible,
+.desk-v2 .dv2-heat-back:focus-visible,
+.desk-v2 .dv2-heat-group-open:focus-visible,
+.desk-v2 .dv2-heat-tile-main:focus-visible,
+.desk-v2 .dv2-heat-inspect:focus-visible,
+.desk-v2 .dv2-heat-name-select:focus-visible,
+.desk-v2 .dv2-heat-detect-summary:focus-visible,
+.desk-v2 .dv2-heat-raw-summary:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* ---------------------------------------------------------------- reduced motion parity */
+@media (prefers-reduced-motion: reduce) {
+  .desk-v2 .dv2-heat-lens,
+  .desk-v2 .dv2-heat-tile-main {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- narrow reflow */
+@media (max-width: 640px) {
+  .desk-v2 .dv2-heat-scale-facts {
+    gap: var(--dv2-space-1) var(--dv2-space-3);
+  }
+
+  .desk-v2 .dv2-heat-name {
+    align-items: flex-start;
+  }
+}
+/* END BLOCK: heat */

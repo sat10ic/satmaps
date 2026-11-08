@@ -1,0 +1,3303 @@
+{
+  "meta": {
+    "session": "2026-10-26",
+    "generated": "2026-10-27T00:31:30+05:30",
+    "schema": 1,
+    "status": "UNTESTED - every filter and threshold is a PROVISIONAL constant in web/tools/top_movers_audit.py",
+    "sessions_audited": 11,
+    "date_range": [
+      "2026-10-09",
+      "2026-10-26"
+    ],
+    "anti_operator_gates": {
+      "min_med_turnover_lacs": 1000.0,
+      "min_med_trades": 2000,
+      "circuit_max_60d": 3,
+      "wick_noise_ceiling": 0.78,
+      "min_ret_pct": 4.0,
+      "min_ret_adr": 1.75
+    },
+    "summary": {
+      "total_movers": 103,
+      "movers_by_session": {
+        "2026-10-26": 12,
+        "2026-10-23": 4,
+        "2026-10-22": 2,
+        "2026-10-21": 4,
+        "2026-10-19": 5,
+        "2026-10-16": 13,
+        "2026-10-15": 6,
+        "2026-10-14": 17,
+        "2026-10-13": 19,
+        "2026-10-12": 10,
+        "2026-10-09": 11
+      },
+      "by_bucket": {
+        "CAUGHT_ON_T_MINUS_1": 9,
+        "OVERNIGHT_NEWS_SHOCK": 20,
+        "MISSED_SILENT_ACCUM_COIL": 2,
+        "MISSED_DEEP_RUBBER_BAND": 11,
+        "MISSED_NEAR_THRESHOLD": 0,
+        "OTHER_UNCLASSIFIED": 61
+      },
+      "by_catalyst": {
+        "EARNINGS_SURPRISE": 26,
+        "ORDER_OR_CAPEX": 6,
+        "THEME_WAVE": 42,
+        "UNANNOUNCED_INST_ACCUMULATION": 21,
+        "FNO_LONG_SQUEEZE": 8
+      },
+      "top_3_miss_reasons": [
+        {
+          "reason": "Sub-70 RS63 or Trend Chop (OTHER_UNCLASSIFIED)",
+          "count": 61
+        },
+        {
+          "reason": "Overnight News Shock (unpredictable from T-1 chart)",
+          "count": 20
+        },
+        {
+          "reason": "Deep Pullback / Consecutive Down Days into Support",
+          "count": 11
+        }
+      ]
+    }
+  },
+  "sessions": [
+    {
+      "date": "2026-10-26",
+      "movers_count": 12,
+      "movers": [
+        {
+          "symbol": "ATHERENERG",
+          "ret": 14.13,
+          "adr": 3.63,
+          "ret_adr": 3.89,
+          "turnover_lacs": 137226.1,
+          "med_turnover_cr": 445.67,
+          "med_trades": 87142,
+          "wick_noise": 0.6169,
+          "circuit_count_60d": 0,
+          "sub": "2/3 Wheelers",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-26.",
+              "filing_day": "2026-10-26",
+              "timing": "During",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "ORDER_OR_CAPEX",
+              "text": "Announced Capacity addition on 2026-10-26 (14:37).",
+              "category": "Capacity addition",
+              "date": "2026-10-26",
+              "ts": "2026-10-26T14:37:37",
+              "subject": "Ather Energy Limited has informed the Exchange that the Board at the meeting held today has considered and approved proposals for the enhancement of manufacturing capacity at the Companys factories located at Hosur, Tamil Nadu and Chhatrapati Sambhajinagar, Maharashtra (Factory 3.0- under construction)."
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-26 (14:27); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "DRREDDY",
+          "ret": 6.62,
+          "adr": 2.01,
+          "ret_adr": 3.3,
+          "turnover_lacs": 128544.1,
+          "med_turnover_cr": 206.32,
+          "med_trades": 54682,
+          "wick_noise": 0.6518,
+          "circuit_count_60d": 0,
+          "sub": "Pharmaceuticals",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-23.",
+              "filing_day": "2026-10-23",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Pharmaceuticals: 4 liquid peers gained >= +1.5 ADR today (ACUTAAS, CONCORDBIO, DRREDDY, LAURUSLABS).",
+              "theme": "Pharmaceuticals",
+              "peer_count": 4,
+              "peers": [
+                "ACUTAAS",
+                "CONCORDBIO",
+                "DRREDDY",
+                "LAURUSLABS"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-10-23 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "SSWL",
+          "ret": 13.55,
+          "adr": 4.47,
+          "ret_adr": 3.03,
+          "turnover_lacs": 184999.6,
+          "med_turnover_cr": 50.92,
+          "med_trades": 37338,
+          "wick_noise": 0.6093,
+          "circuit_count_60d": 0,
+          "sub": "Auto Components & Equipments",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-23.",
+              "filing_day": "2026-10-23",
+              "timing": "During",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "ORDER_OR_CAPEX",
+              "text": "Announced Capacity addition on 2026-10-23 (12:25).",
+              "category": "Capacity addition",
+              "date": "2026-10-23",
+              "ts": "2026-10-23T12:25:43",
+              "subject": "Steel Strips Wheels Limited has informed the Exchange about Capacity addition"
+            }
+          ],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-10-23 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "MRPL",
+          "ret": 12.55,
+          "adr": 4.59,
+          "ret_adr": 2.73,
+          "turnover_lacs": 204189.5,
+          "med_turnover_cr": 190.65,
+          "med_trades": 69528,
+          "wick_noise": 0.5026,
+          "circuit_count_60d": 0,
+          "sub": "Refineries & Marketing",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-10-23 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "JSWSTEEL",
+          "ret": 6.28,
+          "adr": 2.46,
+          "ret_adr": 2.55,
+          "turnover_lacs": 38049.7,
+          "med_turnover_cr": 167.05,
+          "med_trades": 54694,
+          "wick_noise": 0.4591,
+          "circuit_count_60d": 0,
+          "sub": "Iron & Steel",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-23.",
+              "filing_day": "2026-10-23",
+              "timing": "During",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 3 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "APOLLO",
+          "ret": 9.65,
+          "adr": 4.06,
+          "ret_adr": 2.38,
+          "turnover_lacs": 216881.4,
+          "med_turnover_cr": 241.15,
+          "med_trades": 68816,
+          "wick_noise": 0.4511,
+          "circuit_count_60d": 0,
+          "sub": "Aerospace & Defense",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-24.",
+              "filing_day": "2026-10-24",
+              "timing": "Holiday",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-10-23 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "YASHO",
+          "ret": 13.18,
+          "adr": 5.67,
+          "ret_adr": 2.32,
+          "turnover_lacs": 6607.6,
+          "med_turnover_cr": 12.28,
+          "med_trades": 7702,
+          "wick_noise": 0.3712,
+          "circuit_count_60d": 0,
+          "sub": "Specialty Chemicals",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: Close 3328.7 was below SMA50 4079.8, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "CARBORUNIV",
+          "ret": 9.76,
+          "adr": 4.42,
+          "ret_adr": 2.21,
+          "turnover_lacs": 7136.8,
+          "med_turnover_cr": 21.9,
+          "med_trades": 21369,
+          "wick_noise": 0.5312,
+          "circuit_count_60d": 0,
+          "sub": "Abrasives & Bearings",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 4 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "ACUTAAS",
+          "ret": 6.73,
+          "adr": 3.41,
+          "ret_adr": 1.97,
+          "turnover_lacs": 41129.9,
+          "med_turnover_cr": 104.06,
+          "med_trades": 40212,
+          "wick_noise": 0.4725,
+          "circuit_count_60d": 0,
+          "sub": "Pharmaceuticals",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Pharmaceuticals: 4 liquid peers gained >= +1.5 ADR today (ACUTAAS, CONCORDBIO, DRREDDY, LAURUSLABS).",
+              "theme": "Pharmaceuticals",
+              "peer_count": 4,
+              "peers": [
+                "ACUTAAS",
+                "CONCORDBIO",
+                "DRREDDY",
+                "LAURUSLABS"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-26 with delivery z-score +3.4 and trades z-score +1.3 (no public filings).",
+              "dvz": 3.4,
+              "tz": 1.31,
+              "date": "2026-10-26"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 44.1 (< 70), RS5 was 91.6 (not in pullback), Close 3137.7 was below SMA50 3228.1, SMA50 was declining, No compression (coil 1.7 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "ITCHOTELS",
+          "ret": 5.16,
+          "adr": 2.87,
+          "ret_adr": 1.8,
+          "turnover_lacs": 32646.8,
+          "med_turnover_cr": 21.0,
+          "med_trades": 25464,
+          "wick_noise": 0.4452,
+          "circuit_count_60d": 0,
+          "sub": "Hotels & Resorts",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-26.",
+              "filing_day": "2026-10-26",
+              "timing": "During",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "ORDER_OR_CAPEX",
+              "text": "Announced Acquisition on 2026-10-26 (13:35).",
+              "category": "Acquisition",
+              "date": "2026-10-26",
+              "ts": "2026-10-26T13:35:36",
+              "subject": "ITC Hotels Limited has informed the Exchange about Acquisition of a wholly owned subsidiary to be incorporated."
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-26 (13:31); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "CONCORDBIO",
+          "ret": 6.66,
+          "adr": 3.77,
+          "ret_adr": 1.77,
+          "turnover_lacs": 2394.4,
+          "med_turnover_cr": 11.21,
+          "med_trades": 14947,
+          "wick_noise": 0.4284,
+          "circuit_count_60d": 0,
+          "sub": "Pharmaceuticals",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Pharmaceuticals: 4 liquid peers gained >= +1.5 ADR today (ACUTAAS, CONCORDBIO, DRREDDY, LAURUSLABS).",
+              "theme": "Pharmaceuticals",
+              "peer_count": 4,
+              "peers": [
+                "ACUTAAS",
+                "CONCORDBIO",
+                "DRREDDY",
+                "LAURUSLABS"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 59.1 (< 70), Close 1229.3 was below SMA50 1440.1, SMA50 was declining, No compression (coil 2.0 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "LAURUSLABS",
+          "ret": 4.51,
+          "adr": 2.54,
+          "ret_adr": 1.77,
+          "turnover_lacs": 37492.9,
+          "med_turnover_cr": 282.58,
+          "med_trades": 51580,
+          "wick_noise": 0.6467,
+          "circuit_count_60d": 0,
+          "sub": "Pharmaceuticals",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Pharmaceuticals: 4 liquid peers gained >= +1.5 ADR today (ACUTAAS, CONCORDBIO, DRREDDY, LAURUSLABS).",
+              "theme": "Pharmaceuticals",
+              "peer_count": 4,
+              "peers": [
+                "ACUTAAS",
+                "CONCORDBIO",
+                "DRREDDY",
+                "LAURUSLABS"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-10-23 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "movers_count": 4,
+      "movers": [
+        {
+          "symbol": "SSWL",
+          "ret": 19.99,
+          "adr": 4.24,
+          "ret_adr": 4.72,
+          "turnover_lacs": 88172.2,
+          "med_turnover_cr": 45.04,
+          "med_trades": 35430,
+          "wick_noise": 0.6199,
+          "circuit_count_60d": 0,
+          "sub": "Auto Components & Equipments",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-23.",
+              "filing_day": "2026-10-23",
+              "timing": "During",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "ORDER_OR_CAPEX",
+              "text": "Announced Capacity addition on 2026-10-23 (12:25).",
+              "category": "Capacity addition",
+              "date": "2026-10-23",
+              "ts": "2026-10-23T12:25:43",
+              "subject": "Steel Strips Wheels Limited has informed the Exchange about Capacity addition"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-23 (11:58); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "IGIL",
+          "ret": 7.91,
+          "adr": 2.63,
+          "ret_adr": 3.01,
+          "turnover_lacs": 75907.8,
+          "med_turnover_cr": 14.2,
+          "med_trades": 16887,
+          "wick_noise": 0.5197,
+          "circuit_count_60d": 0,
+          "sub": "Diversified Commercial Services",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-21.",
+              "filing_day": "2026-10-21",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 64.6 (< 70), RS5 was 99.7 (not in pullback), SMA50 was declining, No compression (coil 3.9 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "ANTELOPUS",
+          "ret": 13.0,
+          "adr": 6.37,
+          "ret_adr": 2.04,
+          "turnover_lacs": 35646.7,
+          "med_turnover_cr": 23.72,
+          "med_trades": 15159,
+          "wick_noise": 0.4726,
+          "circuit_count_60d": 0,
+          "sub": "Oil Exploration & Production",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-10-22 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "CYIENT",
+          "ret": 7.81,
+          "adr": 4.08,
+          "ret_adr": 1.91,
+          "turnover_lacs": 245594.6,
+          "med_turnover_cr": 52.21,
+          "med_trades": 37295,
+          "wick_noise": 0.5697,
+          "circuit_count_60d": 0,
+          "sub": "IT Enabled Services",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-22.",
+              "filing_day": "2026-10-22",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-22 (16:26); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-22",
+      "movers_count": 2,
+      "movers": [
+        {
+          "symbol": "IGIL",
+          "ret": 10.0,
+          "adr": 2.69,
+          "ret_adr": 3.72,
+          "turnover_lacs": 26589.1,
+          "med_turnover_cr": 14.2,
+          "med_trades": 16887,
+          "wick_noise": 0.5784,
+          "circuit_count_60d": 0,
+          "sub": "Diversified Commercial Services",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-21.",
+              "filing_day": "2026-10-21",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-21 (16:17); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "OMNI",
+          "ret": 15.54,
+          "adr": 4.65,
+          "ret_adr": 3.34,
+          "turnover_lacs": 139624.0,
+          "med_turnover_cr": 29.24,
+          "med_trades": 27138,
+          "wick_noise": 0.6305,
+          "circuit_count_60d": 0,
+          "sub": "Industrial Products",
+          "catalysts": [
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-22 with delivery z-score +2.4 and trades z-score +2.3 (no public filings).",
+              "dvz": 2.43,
+              "tz": 2.28,
+              "date": "2026-10-22"
+            }
+          ],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 6 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "movers_count": 4,
+      "movers": [
+        {
+          "symbol": "FRACTAL",
+          "ret": 10.15,
+          "adr": 2.7,
+          "ret_adr": 3.77,
+          "turnover_lacs": 104904.6,
+          "med_turnover_cr": 17.22,
+          "med_trades": 15316,
+          "wick_noise": 0.5261,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 3 liquid peers gained >= +1.5 ADR today (FRACTAL, HEXT, WIPRO).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 3,
+              "peers": [
+                "FRACTAL",
+                "HEXT",
+                "WIPRO"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-21 with delivery z-score +3.0 and trades z-score +2.8 (no public filings).",
+              "dvz": 2.95,
+              "tz": 2.78,
+              "date": "2026-10-21"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: Close 713.5 was below SMA50 779.8, SMA50 was declining, No compression (coil 1.6 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "LTTS",
+          "ret": 10.66,
+          "adr": 2.96,
+          "ret_adr": 3.6,
+          "turnover_lacs": 327300.6,
+          "med_turnover_cr": 18.5,
+          "med_trades": 12828,
+          "wick_noise": 0.486,
+          "circuit_count_60d": 0,
+          "sub": "IT Enabled Services",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-19.",
+              "filing_day": "2026-10-19",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-19 (16:03); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "IPCALAB",
+          "ret": 5.75,
+          "adr": 2.97,
+          "ret_adr": 1.94,
+          "turnover_lacs": 9625.2,
+          "med_turnover_cr": 39.3,
+          "med_trades": 25356,
+          "wick_noise": 0.5922,
+          "circuit_count_60d": 0,
+          "sub": "Pharmaceuticals",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 55.2 (< 70), Close 1814.5 was below SMA50 1916.6, No compression (coil 2.3 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "HEXT",
+          "ret": 5.28,
+          "adr": 2.95,
+          "ret_adr": 1.79,
+          "turnover_lacs": 16157.5,
+          "med_turnover_cr": 11.44,
+          "med_trades": 15312,
+          "wick_noise": 0.5903,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 3 liquid peers gained >= +1.5 ADR today (FRACTAL, HEXT, WIPRO).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 3,
+              "peers": [
+                "FRACTAL",
+                "HEXT",
+                "WIPRO"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "MISSED_SILENT_ACCUM_COIL",
+            "reason": "On T-1, stock had tight coil (coil=1.13 ADR, inside=False, nr7=True) and positive delivery/pocket pivot, but was excluded from snipes because RS63 64.2 < 70.",
+            "miss_gate": "rs63_min",
+            "miss_distance": 5.8
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "movers_count": 5,
+      "movers": [
+        {
+          "symbol": "PCJEWELLER",
+          "ret": 11.36,
+          "adr": 4.47,
+          "ret_adr": 2.54,
+          "turnover_lacs": 306366.6,
+          "med_turnover_cr": 577.05,
+          "med_trades": 182203,
+          "wick_noise": 0.4648,
+          "circuit_count_60d": 0,
+          "sub": "Gems, Jewellery And Watches",
+          "catalysts": [
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-19 with delivery z-score +2.4 and trades z-score +2.1 (no public filings).",
+              "dvz": 2.35,
+              "tz": 2.06,
+              "date": "2026-10-19"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: No compression (coil 4.5 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "IXIGO",
+          "ret": 8.74,
+          "adr": 3.7,
+          "ret_adr": 2.36,
+          "turnover_lacs": 130587.5,
+          "med_turnover_cr": 17.64,
+          "med_trades": 21538,
+          "wick_noise": 0.4196,
+          "circuit_count_60d": 0,
+          "sub": "Tour, Travel Related Services",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-17.",
+              "filing_day": "2026-10-17",
+              "timing": "Holiday",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-17 (12:28); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "UNIONBANK",
+          "ret": 5.25,
+          "adr": 2.51,
+          "ret_adr": 2.09,
+          "turnover_lacs": 82184.1,
+          "med_turnover_cr": 133.32,
+          "med_trades": 54048,
+          "wick_noise": 0.6584,
+          "circuit_count_60d": 0,
+          "sub": "Public Sector Bank",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-19.",
+              "filing_day": "2026-10-19",
+              "timing": "During",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Public Sector Bank: 3 liquid peers gained >= +1.5 ADR today (BANKBARODA, PNB, UNIONBANK).",
+              "theme": "Public Sector Bank",
+              "peer_count": 3,
+              "peers": [
+                "BANKBARODA",
+                "PNB",
+                "UNIONBANK"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-19 (12:03); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "PNB",
+          "ret": 4.82,
+          "adr": 2.34,
+          "ret_adr": 2.06,
+          "turnover_lacs": 96093.4,
+          "med_turnover_cr": 149.84,
+          "med_trades": 47569,
+          "wick_noise": 0.5874,
+          "circuit_count_60d": 0,
+          "sub": "Public Sector Bank",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-16.",
+              "filing_day": "2026-10-16",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Public Sector Bank: 3 liquid peers gained >= +1.5 ADR today (BANKBARODA, PNB, UNIONBANK).",
+              "theme": "Public Sector Bank",
+              "peer_count": 3,
+              "peers": [
+                "BANKBARODA",
+                "PNB",
+                "UNIONBANK"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-10-16 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "KROSS",
+          "ret": 9.39,
+          "adr": 5.23,
+          "ret_adr": 1.8,
+          "turnover_lacs": 51260.4,
+          "med_turnover_cr": 25.32,
+          "med_trades": 23628,
+          "wick_noise": 0.5882,
+          "circuit_count_60d": 0,
+          "sub": "Auto Components & Equipments",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-17.",
+              "filing_day": "2026-10-17",
+              "timing": "Holiday",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-17 (18:00); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "movers_count": 13,
+      "movers": [
+        {
+          "symbol": "HBLENGINE",
+          "ret": 17.27,
+          "adr": 3.3,
+          "ret_adr": 5.24,
+          "turnover_lacs": 315738.8,
+          "med_turnover_cr": 98.07,
+          "med_trades": 39458,
+          "wick_noise": 0.4796,
+          "circuit_count_60d": 0,
+          "sub": "Other Industrial Products",
+          "catalysts": [
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-16 with delivery z-score +4.2 and trades z-score +3.5 (no public filings).",
+              "dvz": 4.16,
+              "tz": 3.46,
+              "date": "2026-10-16"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 47.1 (< 70), Close 710.5 was below SMA50 720.4.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TECHM",
+          "ret": 8.48,
+          "adr": 2.21,
+          "ret_adr": 3.84,
+          "turnover_lacs": 365770.9,
+          "med_turnover_cr": 383.59,
+          "med_trades": 71503,
+          "wick_noise": 0.5161,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-15.",
+              "filing_day": "2026-10-15",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "FNO_LONG_SQUEEZE",
+              "text": "Futures OI surged 6.5% (z-score 1.8) with price up on 2026-10-14.",
+              "oi_chg_pct": 6.5,
+              "oi_z": 1.77,
+              "date": "2026-10-14"
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 7 liquid peers gained >= +1.5 ADR today (INFY, KPITTECH, MASTEK, TATAELXSI).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 7,
+              "peers": [
+                "INFY",
+                "KPITTECH",
+                "MASTEK",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-15 (16:57); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "WIPRO",
+          "ret": 5.95,
+          "adr": 1.87,
+          "ret_adr": 3.17,
+          "turnover_lacs": 135535.8,
+          "med_turnover_cr": 229.82,
+          "med_trades": 81763,
+          "wick_noise": 0.6824,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-15.",
+              "filing_day": "2026-10-15",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "ORDER_OR_CAPEX",
+              "text": "Announced Acquisition on 2026-10-16 (08:31).",
+              "category": "Acquisition",
+              "date": "2026-10-16",
+              "ts": "2026-10-16T08:31:42",
+              "subject": "Wipro Limited has informed the Exchange that pursuant to Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 and para 202.05 read with para 202.06 of the NYSE Listed Company Manual, it is hereby informed that Wipro Limited through its step-down subsidiary - Wipro IT Services, LLC has signed a definitive agreement to acquire 20% shareholding in FLARRE.AI, Inc. on October 15, 2026."
+            },
+            {
+              "type": "FNO_LONG_SQUEEZE",
+              "text": "Futures OI surged 9.8% (z-score 2.6) with price up on 2026-10-16.",
+              "oi_chg_pct": 9.8,
+              "oi_z": 2.61,
+              "date": "2026-10-16"
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 7 liquid peers gained >= +1.5 ADR today (INFY, KPITTECH, MASTEK, TATAELXSI).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 7,
+              "peers": [
+                "INFY",
+                "KPITTECH",
+                "MASTEK",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-15 (15:47); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TIPSMUSIC",
+          "ret": 9.13,
+          "adr": 3.21,
+          "ret_adr": 2.84,
+          "turnover_lacs": 32828.1,
+          "med_turnover_cr": 16.38,
+          "med_trades": 14068,
+          "wick_noise": 0.4432,
+          "circuit_count_60d": 0,
+          "sub": "Media & Entertainment",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-15.",
+              "filing_day": "2026-10-15",
+              "timing": "During",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 58.9 (< 70), RS5 was 95.7 (not in pullback), SMA50 was declining, No compression (coil 2.5 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "PCJEWELLER",
+          "ret": 12.66,
+          "adr": 4.52,
+          "ret_adr": 2.8,
+          "turnover_lacs": 301852.7,
+          "med_turnover_cr": 503.96,
+          "med_trades": 171686,
+          "wick_noise": 0.4792,
+          "circuit_count_60d": 0,
+          "sub": "Gems, Jewellery And Watches",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Gems, Jewellery And Watches: 5 liquid peers gained >= +1.5 ADR today (PCJEWELLER, SENCO, SHANTIGOLD, SKYGOLD).",
+              "theme": "Gems, Jewellery And Watches",
+              "peer_count": 5,
+              "peers": [
+                "PCJEWELLER",
+                "SENCO",
+                "SHANTIGOLD",
+                "SKYGOLD",
+                "THANGAMAYL"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-16 with delivery z-score +2.9 and trades z-score +2.1 (no public filings).",
+              "dvz": 2.85,
+              "tz": 2.14,
+              "date": "2026-10-16"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: No compression (coil 1.7 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "ACC",
+          "ret": 4.38,
+          "adr": 1.97,
+          "ret_adr": 2.23,
+          "turnover_lacs": 4578.0,
+          "med_turnover_cr": 10.64,
+          "med_trades": 9964,
+          "wick_noise": 0.5023,
+          "circuit_count_60d": 0,
+          "sub": "Cement & Cement Products",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 12.2 (< 70), Close 1137.4 was below SMA50 1256.7, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "INFY",
+          "ret": 4.61,
+          "adr": 2.09,
+          "ret_adr": 2.2,
+          "turnover_lacs": 294625.0,
+          "med_turnover_cr": 1132.47,
+          "med_trades": 179556,
+          "wick_noise": 0.6268,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 7 liquid peers gained >= +1.5 ADR today (INFY, KPITTECH, MASTEK, TATAELXSI).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 7,
+              "peers": [
+                "INFY",
+                "KPITTECH",
+                "MASTEK",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-16 with delivery z-score +2.1 and trades z-score +1.5 (no public filings).",
+              "dvz": 2.13,
+              "tz": 1.52,
+              "date": "2026-10-16"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 60.9 (< 70), RS5 was 96.4 (not in pullback), SMA50 was declining, No compression (coil 4.1 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "INDHOTEL",
+          "ret": 4.13,
+          "adr": 2.09,
+          "ret_adr": 1.98,
+          "turnover_lacs": 71229.6,
+          "med_turnover_cr": 173.15,
+          "med_trades": 50008,
+          "wick_noise": 0.3537,
+          "circuit_count_60d": 0,
+          "sub": "Hotels & Resorts",
+          "catalysts": [
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-16 with delivery z-score +2.5 and trades z-score +1.4 (no public filings).",
+              "dvz": 2.48,
+              "tz": 1.41,
+              "date": "2026-10-16"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 58.1 (< 70), RS5 was 76.7 (not in pullback), SMA50 was declining, No compression (coil 2.8 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "SHRIPISTON",
+          "ret": 6.85,
+          "adr": 3.49,
+          "ret_adr": 1.96,
+          "turnover_lacs": 7625.1,
+          "med_turnover_cr": 30.97,
+          "med_trades": 16834,
+          "wick_noise": 0.6408,
+          "circuit_count_60d": 0,
+          "sub": "Auto Components & Equipments",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 62.8 (< 70), Close 4333.0 was below SMA50 4483.9.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TCS",
+          "ret": 4.89,
+          "adr": 2.52,
+          "ret_adr": 1.94,
+          "turnover_lacs": 296832.1,
+          "med_turnover_cr": 760.27,
+          "med_trades": 120377,
+          "wick_noise": 0.5018,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 7 liquid peers gained >= +1.5 ADR today (INFY, KPITTECH, MASTEK, TATAELXSI).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 7,
+              "peers": [
+                "INFY",
+                "KPITTECH",
+                "MASTEK",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-16 with delivery z-score +2.8 and trades z-score +2.5 (no public filings).",
+              "dvz": 2.84,
+              "tz": 2.48,
+              "date": "2026-10-16"
+            }
+          ],
+          "hindcast": {
+            "bucket": "MISSED_SILENT_ACCUM_COIL",
+            "reason": "On T-1, stock had tight coil (coil=3.59 ADR, inside=False, nr7=False) and positive delivery/pocket pivot, but was excluded from snipes because RS63 69.0 < 70.",
+            "miss_gate": "rs63_min",
+            "miss_distance": 1.04
+          }
+        },
+        {
+          "symbol": "MOLBIO",
+          "ret": 10.15,
+          "adr": 5.23,
+          "ret_adr": 1.94,
+          "turnover_lacs": 133146.2,
+          "med_turnover_cr": 177.3,
+          "med_trades": 57090,
+          "wick_noise": 0.5276,
+          "circuit_count_60d": 0,
+          "sub": "Medical Equipment & Supplies",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "No clear T-1 setup or edge patterns detected.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "THANGAMAYL",
+          "ret": 6.41,
+          "adr": 3.45,
+          "ret_adr": 1.86,
+          "turnover_lacs": 11477.0,
+          "med_turnover_cr": 24.38,
+          "med_trades": 11034,
+          "wick_noise": 0.3316,
+          "circuit_count_60d": 0,
+          "sub": "Gems, Jewellery And Watches",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Gems, Jewellery And Watches: 5 liquid peers gained >= +1.5 ADR today (PCJEWELLER, SENCO, SHANTIGOLD, SKYGOLD).",
+              "theme": "Gems, Jewellery And Watches",
+              "peer_count": 5,
+              "peers": [
+                "PCJEWELLER",
+                "SENCO",
+                "SHANTIGOLD",
+                "SKYGOLD",
+                "THANGAMAYL"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 3.7 (< 70), Close 4791.0 was below SMA50 5164.1, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "KPITTECH",
+          "ret": 5.51,
+          "adr": 3.02,
+          "ret_adr": 1.83,
+          "turnover_lacs": 28448.5,
+          "med_turnover_cr": 81.99,
+          "med_trades": 34292,
+          "wick_noise": 0.4411,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 7 liquid peers gained >= +1.5 ADR today (INFY, KPITTECH, MASTEK, TATAELXSI).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 7,
+              "peers": [
+                "INFY",
+                "KPITTECH",
+                "MASTEK",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 45.8 (< 70), RS5 was 96.9 (not in pullback), Close 526.0 was below SMA50 558.7, SMA50 was declining, No compression (coil 3.2 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "movers_count": 6,
+      "movers": [
+        {
+          "symbol": "HDFCAMC",
+          "ret": 5.14,
+          "adr": 2.1,
+          "ret_adr": 2.44,
+          "turnover_lacs": 35589.1,
+          "med_turnover_cr": 170.82,
+          "med_trades": 45220,
+          "wick_noise": 0.4842,
+          "circuit_count_60d": 0,
+          "sub": "Asset Management Company",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-15.",
+              "filing_day": "2026-10-15",
+              "timing": "During",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-15 (14:40); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TATACOMM",
+          "ret": 6.32,
+          "adr": 2.82,
+          "ret_adr": 2.24,
+          "turnover_lacs": 91271.4,
+          "med_turnover_cr": 23.67,
+          "med_trades": 19182,
+          "wick_noise": 0.7057,
+          "circuit_count_60d": 0,
+          "sub": "Telecom - Cellular & Fixed line services",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-15.",
+              "filing_day": "2026-10-15",
+              "timing": "During",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Telecom - Cellular & Fixed line services: 3 liquid peers gained >= +1.5 ADR today (BHARTIARTL, BHARTIHEXA, TATACOMM).",
+              "theme": "Telecom - Cellular & Fixed line services",
+              "peer_count": 3,
+              "peers": [
+                "BHARTIARTL",
+                "BHARTIHEXA",
+                "TATACOMM"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-15 (13:59); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "HINDPETRO",
+          "ret": 5.27,
+          "adr": 2.36,
+          "ret_adr": 2.23,
+          "turnover_lacs": 36323.4,
+          "med_turnover_cr": 139.12,
+          "med_trades": 41492,
+          "wick_noise": 0.4927,
+          "circuit_count_60d": 0,
+          "sub": "Refineries & Marketing",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 13.4 (< 70), Close 331.1 was below SMA50 360.3, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TECHM",
+          "ret": 4.75,
+          "adr": 2.36,
+          "ret_adr": 2.01,
+          "turnover_lacs": 141107.8,
+          "med_turnover_cr": 333.52,
+          "med_trades": 68644,
+          "wick_noise": 0.5161,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-15.",
+              "filing_day": "2026-10-15",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "FNO_LONG_SQUEEZE",
+              "text": "Futures OI surged 6.5% (z-score 1.8) with price up on 2026-10-14.",
+              "oi_chg_pct": 6.5,
+              "oi_z": 1.77,
+              "date": "2026-10-14"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-15 (16:57); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "BHARTIHEXA",
+          "ret": 5.11,
+          "adr": 2.65,
+          "ret_adr": 1.93,
+          "turnover_lacs": 7835.5,
+          "med_turnover_cr": 15.78,
+          "med_trades": 14874,
+          "wick_noise": 0.4658,
+          "circuit_count_60d": 0,
+          "sub": "Telecom - Cellular & Fixed line services",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Telecom - Cellular & Fixed line services: 3 liquid peers gained >= +1.5 ADR today (BHARTIARTL, BHARTIHEXA, TATACOMM).",
+              "theme": "Telecom - Cellular & Fixed line services",
+              "peer_count": 3,
+              "peers": [
+                "BHARTIARTL",
+                "BHARTIHEXA",
+                "TATACOMM"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 46.1 (< 70), RS5 was 92.4 (not in pullback), SMA50 was declining, No compression (coil 1.7 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "BAJAJHLDNG",
+          "ret": 4.19,
+          "adr": 2.25,
+          "ret_adr": 1.86,
+          "turnover_lacs": 8941.9,
+          "med_turnover_cr": 42.37,
+          "med_trades": 9354,
+          "wick_noise": 0.5366,
+          "circuit_count_60d": 0,
+          "sub": "Holding Company",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 58.1 (< 70), RS5 was 66.6 (not in pullback), Close 10774.0 was below SMA50 11139.9, SMA50 was declining, No compression (coil 1.6 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "movers_count": 17,
+      "movers": [
+        {
+          "symbol": "TARIL",
+          "ret": 14.97,
+          "adr": 3.17,
+          "ret_adr": 4.72,
+          "turnover_lacs": 241325.7,
+          "med_turnover_cr": 33.92,
+          "med_trades": 27055,
+          "wick_noise": 0.6591,
+          "circuit_count_60d": 0,
+          "sub": "Heavy Electrical Equipment",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-13.",
+              "filing_day": "2026-10-13",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Heavy Electrical Equipment: 3 liquid peers gained >= +1.5 ADR today (BHEL, ELECON, TARIL).",
+              "theme": "Heavy Electrical Equipment",
+              "peer_count": 3,
+              "peers": [
+                "BHEL",
+                "ELECON",
+                "TARIL"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-13 (15:37); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "VEDPOWER",
+          "ret": 12.75,
+          "adr": 3.8,
+          "ret_adr": 3.36,
+          "turnover_lacs": 86312.6,
+          "med_turnover_cr": 39.08,
+          "med_trades": 47076,
+          "wick_noise": 0.4492,
+          "circuit_count_60d": 0,
+          "sub": "Power Generation",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Power Generation: 3 liquid peers gained >= +1.5 ADR today (JSWENERGY, NLCINDIA, VEDPOWER).",
+              "theme": "Power Generation",
+              "peer_count": 3,
+              "peers": [
+                "JSWENERGY",
+                "NLCINDIA",
+                "VEDPOWER"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-14 with delivery z-score +2.8 and trades z-score +1.4 (no public filings).",
+              "dvz": 2.84,
+              "tz": 1.35,
+              "date": "2026-10-14"
+            }
+          ],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 5 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "WSTCSTPAPR",
+          "ret": 13.55,
+          "adr": 4.21,
+          "ret_adr": 3.22,
+          "turnover_lacs": 57067.1,
+          "med_turnover_cr": 15.29,
+          "med_trades": 13097,
+          "wick_noise": 0.4957,
+          "circuit_count_60d": 0,
+          "sub": "Paper & Paper Products",
+          "catalysts": [
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-14 with delivery z-score +3.2 and trades z-score +2.0 (no public filings).",
+              "dvz": 3.24,
+              "tz": 2.04,
+              "date": "2026-10-14"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS5 was 97.3 (not in pullback), No compression (coil 4.2 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "IDBI",
+          "ret": 8.98,
+          "adr": 2.9,
+          "ret_adr": 3.1,
+          "turnover_lacs": 134185.6,
+          "med_turnover_cr": 72.83,
+          "med_trades": 29512,
+          "wick_noise": 0.6885,
+          "circuit_count_60d": 0,
+          "sub": "Private Sector Bank",
+          "catalysts": [
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-14 with delivery z-score +3.3 and trades z-score +1.3 (no public filings).",
+              "dvz": 3.35,
+              "tz": 1.34,
+              "date": "2026-10-14"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 46.2 (< 70), Close 82.9 was below SMA50 85.0, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "MVELECTRO",
+          "ret": 17.23,
+          "adr": 6.06,
+          "ret_adr": 2.84,
+          "turnover_lacs": 159318.9,
+          "med_turnover_cr": 127.4,
+          "med_trades": 43726,
+          "wick_noise": 0.4479,
+          "circuit_count_60d": 0,
+          "sub": "Industrial Products",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Industrial Products: 3 liquid peers gained >= +1.5 ADR today (EIMCOELECO, KENNAMET, MVELECTRO).",
+              "theme": "Industrial Products",
+              "peer_count": 3,
+              "peers": [
+                "EIMCOELECO",
+                "KENNAMET",
+                "MVELECTRO"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "No clear T-1 setup or edge patterns detected.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "V2RETAIL",
+          "ret": 12.67,
+          "adr": 4.51,
+          "ret_adr": 2.81,
+          "turnover_lacs": 49275.6,
+          "med_turnover_cr": 17.17,
+          "med_trades": 16509,
+          "wick_noise": 0.5731,
+          "circuit_count_60d": 0,
+          "sub": "Speciality Retail",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 5 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "ELECON",
+          "ret": 10.66,
+          "adr": 4.05,
+          "ret_adr": 2.63,
+          "turnover_lacs": 111662.5,
+          "med_turnover_cr": 24.89,
+          "med_trades": 21720,
+          "wick_noise": 0.4243,
+          "circuit_count_60d": 0,
+          "sub": "Heavy Electrical Equipment",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-14.",
+              "filing_day": "2026-10-14",
+              "timing": "During",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Heavy Electrical Equipment: 3 liquid peers gained >= +1.5 ADR today (BHEL, ELECON, TARIL).",
+              "theme": "Heavy Electrical Equipment",
+              "peer_count": 3,
+              "peers": [
+                "BHEL",
+                "ELECON",
+                "TARIL"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-14 (13:19); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "JSWENERGY",
+          "ret": 6.47,
+          "adr": 2.47,
+          "ret_adr": 2.62,
+          "turnover_lacs": 38838.6,
+          "med_turnover_cr": 83.87,
+          "med_trades": 34332,
+          "wick_noise": 0.5213,
+          "circuit_count_60d": 0,
+          "sub": "Power Generation",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Power Generation: 3 liquid peers gained >= +1.5 ADR today (JSWENERGY, NLCINDIA, VEDPOWER).",
+              "theme": "Power Generation",
+              "peer_count": 3,
+              "peers": [
+                "JSWENERGY",
+                "NLCINDIA",
+                "VEDPOWER"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-14 with delivery z-score +2.3 and trades z-score +1.5 (no public filings).",
+              "dvz": 2.33,
+              "tz": 1.46,
+              "date": "2026-10-14"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 12.4 (< 70), Close 460.5 was below SMA50 526.5, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TANLA",
+          "ret": 6.16,
+          "adr": 2.62,
+          "ret_adr": 2.35,
+          "turnover_lacs": 7933.1,
+          "med_turnover_cr": 16.61,
+          "med_trades": 12672,
+          "wick_noise": 0.6034,
+          "circuit_count_60d": 0,
+          "sub": "Software Products",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Software Products: 3 liquid peers gained >= +1.5 ADR today (QUICKHEAL, RAMCOSYS, TANLA).",
+              "theme": "Software Products",
+              "peer_count": 3,
+              "peers": [
+                "QUICKHEAL",
+                "RAMCOSYS",
+                "TANLA"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 50.1 (< 70), RS5 was 96.9 (not in pullback), SMA50 was declining, No compression (coil 3.4 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "BHARATCOAL",
+          "ret": 5.27,
+          "adr": 2.35,
+          "ret_adr": 2.24,
+          "turnover_lacs": 13735.4,
+          "med_turnover_cr": 10.93,
+          "med_trades": 14582,
+          "wick_noise": 0.4502,
+          "circuit_count_60d": 0,
+          "sub": "Coal",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: Close 31.1 was below SMA50 33.2, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TATAELXSI",
+          "ret": 5.73,
+          "adr": 2.64,
+          "ret_adr": 2.17,
+          "turnover_lacs": 145399.0,
+          "med_turnover_cr": 86.74,
+          "med_trades": 28553,
+          "wick_noise": 0.5818,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-13.",
+              "filing_day": "2026-10-13",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-13 (17:35); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "KROSS",
+          "ret": 11.67,
+          "adr": 5.46,
+          "ret_adr": 2.14,
+          "turnover_lacs": 28160.8,
+          "med_turnover_cr": 21.97,
+          "med_trades": 19580,
+          "wick_noise": 0.5157,
+          "circuit_count_60d": 0,
+          "sub": "Auto Components & Equipments",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-10-13 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "FEDFINA",
+          "ret": 6.0,
+          "adr": 2.83,
+          "ret_adr": 2.12,
+          "turnover_lacs": 3850.4,
+          "med_turnover_cr": 12.18,
+          "med_trades": 12966,
+          "wick_noise": 0.601,
+          "circuit_count_60d": 0,
+          "sub": "Non Banking Financial Company (NBFC)",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 49.7 (< 70), RS5 was 66.4 (not in pullback), Close 150.9 was below SMA50 153.5, SMA50 was declining, No compression (coil 2.0 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "RAIN",
+          "ret": 7.89,
+          "adr": 3.82,
+          "ret_adr": 2.07,
+          "turnover_lacs": 33536.5,
+          "med_turnover_cr": 71.57,
+          "med_trades": 26253,
+          "wick_noise": 0.5736,
+          "circuit_count_60d": 0,
+          "sub": "Petrochemicals",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 67.7 (< 70), RS5 was 88.0 (not in pullback), SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "VOGL",
+          "ret": 7.35,
+          "adr": 3.74,
+          "ret_adr": 1.97,
+          "turnover_lacs": 16449.5,
+          "med_turnover_cr": 58.94,
+          "med_trades": 44930,
+          "wick_noise": 0.4773,
+          "circuit_count_60d": 0,
+          "sub": "Oil Exploration & Production",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: Close 30.5 was below SMA50 35.9, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "LTTS",
+          "ret": 5.37,
+          "adr": 2.8,
+          "ret_adr": 1.92,
+          "turnover_lacs": 6503.6,
+          "med_turnover_cr": 16.51,
+          "med_trades": 12344,
+          "wick_noise": 0.486,
+          "circuit_count_60d": 0,
+          "sub": "IT Enabled Services",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in IT Enabled Services: 3 liquid peers gained >= +1.5 ADR today (ESDS, LTTS, ONWARDTEC).",
+              "theme": "IT Enabled Services",
+              "peer_count": 3,
+              "peers": [
+                "ESDS",
+                "LTTS",
+                "ONWARDTEC"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 63.7 (< 70), RS5 was 92.9 (not in pullback), SMA50 was declining, No compression (coil 2.8 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "NLCINDIA",
+          "ret": 5.01,
+          "adr": 2.66,
+          "ret_adr": 1.89,
+          "turnover_lacs": 5935.4,
+          "med_turnover_cr": 27.07,
+          "med_trades": 22516,
+          "wick_noise": 0.5605,
+          "circuit_count_60d": 0,
+          "sub": "Power Generation",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Power Generation: 3 liquid peers gained >= +1.5 ADR today (JSWENERGY, NLCINDIA, VEDPOWER).",
+              "theme": "Power Generation",
+              "peer_count": 3,
+              "peers": [
+                "JSWENERGY",
+                "NLCINDIA",
+                "VEDPOWER"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 8.8 (< 70), Close 245.3 was below SMA50 269.5, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "movers_count": 19,
+      "movers": [
+        {
+          "symbol": "HCLTECH",
+          "ret": 8.42,
+          "adr": 2.52,
+          "ret_adr": 3.35,
+          "turnover_lacs": 281802.3,
+          "med_turnover_cr": 341.42,
+          "med_trades": 77712,
+          "wick_noise": 0.6333,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-12.",
+              "filing_day": "2026-10-12",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "FNO_LONG_SQUEEZE",
+              "text": "Futures OI surged 4.5% (z-score 1.9) with price up on 2026-10-09.",
+              "oi_chg_pct": 4.5,
+              "oi_z": 1.89,
+              "date": "2026-10-09"
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-12 (16:58); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "BSOFT",
+          "ret": 8.76,
+          "adr": 2.94,
+          "ret_adr": 2.98,
+          "turnover_lacs": 47715.2,
+          "med_turnover_cr": 35.8,
+          "med_trades": 27005,
+          "wick_noise": 0.5171,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-13 with delivery z-score +2.2 and trades z-score +2.6 (no public filings).",
+              "dvz": 2.22,
+              "tz": 2.64,
+              "date": "2026-10-13"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 37.1 (< 70), Close 272.9 was below SMA50 292.6, SMA50 was declining, No compression (coil 2.4 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TANLA",
+          "ret": 7.24,
+          "adr": 2.51,
+          "ret_adr": 2.88,
+          "turnover_lacs": 9581.2,
+          "med_turnover_cr": 15.93,
+          "med_trades": 12150,
+          "wick_noise": 0.6034,
+          "circuit_count_60d": 0,
+          "sub": "Software Products",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 26.9 (< 70), RS5 was 78.7 (not in pullback), Close 499.0 was below SMA50 535.8, SMA50 was declining, No compression (coil 1.5 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "CMLL",
+          "ret": 10.61,
+          "adr": 3.68,
+          "ret_adr": 2.88,
+          "turnover_lacs": 189918.4,
+          "med_turnover_cr": 15.89,
+          "med_trades": 9220,
+          "wick_noise": 0.5735,
+          "circuit_count_60d": 0,
+          "sub": "Coal",
+          "catalysts": [
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-13 with delivery z-score +2.5 and trades z-score +1.5 (no public filings).",
+              "dvz": 2.47,
+              "tz": 1.54,
+              "date": "2026-10-13"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: SMA50 was declining, No compression (coil 2.9 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "PNCINFRA",
+          "ret": 12.43,
+          "adr": 4.64,
+          "ret_adr": 2.68,
+          "turnover_lacs": 42148.5,
+          "med_turnover_cr": 17.02,
+          "med_trades": 16967,
+          "wick_noise": 0.4994,
+          "circuit_count_60d": 0,
+          "sub": "Civil Construction",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Civil Construction: 3 liquid peers gained >= +1.5 ADR today (BLKASHYAP, PNCINFRA, VIKRAN).",
+              "theme": "Civil Construction",
+              "peer_count": 3,
+              "peers": [
+                "BLKASHYAP",
+                "PNCINFRA",
+                "VIKRAN"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-13 with delivery z-score +2.2 and trades z-score +2.6 (no public filings).",
+              "dvz": 2.2,
+              "tz": 2.58,
+              "date": "2026-10-13"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 0.7 (< 70), RS5 was 69.3 (not in pullback), Close 138.3 was below SMA50 180.6, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "SHRIRAMFIN",
+          "ret": 6.31,
+          "adr": 2.46,
+          "ret_adr": 2.56,
+          "turnover_lacs": 78303.6,
+          "med_turnover_cr": 474.26,
+          "med_trades": 95209,
+          "wick_noise": 0.5606,
+          "circuit_count_60d": 0,
+          "sub": "Non Banking Financial Company (NBFC)",
+          "catalysts": [
+            {
+              "type": "FNO_LONG_SQUEEZE",
+              "text": "Futures OI surged 3.2% (z-score 1.6) with price up on 2026-10-13.",
+              "oi_chg_pct": 3.2,
+              "oi_z": 1.58,
+              "date": "2026-10-13"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 29.8 (< 70), Close 929.4 was below SMA50 1047.7, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TCS",
+          "ret": 6.79,
+          "adr": 2.7,
+          "ret_adr": 2.51,
+          "turnover_lacs": 247350.2,
+          "med_turnover_cr": 717.4,
+          "med_trades": 116330,
+          "wick_noise": 0.5018,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-13 with delivery z-score +2.6 and trades z-score +1.9 (no public filings).",
+              "dvz": 2.56,
+              "tz": 1.91,
+              "date": "2026-10-13"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 53.7 (< 70), RS5 was 65.6 (not in pullback), Close 2125.0 was below SMA50 2248.1, SMA50 was declining, No compression (coil 2.4 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "BANDHANBNK",
+          "ret": 9.21,
+          "adr": 3.8,
+          "ret_adr": 2.42,
+          "turnover_lacs": 87177.7,
+          "med_turnover_cr": 199.0,
+          "med_trades": 63640,
+          "wick_noise": 0.3733,
+          "circuit_count_60d": 0,
+          "sub": "Private Sector Bank",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 3.9 (< 70), Close 157.5 was below SMA50 172.3, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "KPITTECH",
+          "ret": 6.81,
+          "adr": 3.1,
+          "ret_adr": 2.2,
+          "turnover_lacs": 30823.9,
+          "med_turnover_cr": 71.22,
+          "med_trades": 29302,
+          "wick_noise": 0.4617,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 19.2 (< 70), Close 481.0 was below SMA50 564.3, SMA50 was declining, No compression (coil 1.5 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "WIPRO",
+          "ret": 4.45,
+          "adr": 2.03,
+          "ret_adr": 2.19,
+          "turnover_lacs": 32458.3,
+          "med_turnover_cr": 199.81,
+          "med_trades": 80698,
+          "wick_noise": 0.6894,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 35.3 (< 70), RS5 was 56.7 (not in pullback), Close 161.8 was below SMA50 173.5, SMA50 was declining, No compression (coil 1.7 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "63MOONS",
+          "ret": 9.76,
+          "adr": 4.68,
+          "ret_adr": 2.08,
+          "turnover_lacs": 14900.9,
+          "med_turnover_cr": 18.52,
+          "med_trades": 11014,
+          "wick_noise": 0.621,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS5 was 86.5 (not in pullback), Close 824.0 was below SMA50 828.9, No compression (coil 2.4 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TATAELXSI",
+          "ret": 5.21,
+          "adr": 2.57,
+          "ret_adr": 2.02,
+          "turnover_lacs": 34898.3,
+          "med_turnover_cr": 74.1,
+          "med_trades": 26888,
+          "wick_noise": 0.6015,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-10-13.",
+              "filing_day": "2026-10-13",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Q22027 results filed after T-1 close on 2026-10-13 (17:35); routed to DELAYED_EP stalk list for T+2..T+5.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TECHM",
+          "ret": 4.93,
+          "adr": 2.48,
+          "ret_adr": 1.98,
+          "turnover_lacs": 49688.8,
+          "med_turnover_cr": 308.85,
+          "med_trades": 67574,
+          "wick_noise": 0.5848,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "FNO_LONG_SQUEEZE",
+              "text": "Futures OI surged 6.2% (z-score 1.8) with price up on 2026-10-12.",
+              "oi_chg_pct": 6.2,
+              "oi_z": 1.77,
+              "date": "2026-10-12"
+            },
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 54.6 (< 70), Close 1471.0 was below SMA50 1577.8, SMA50 was declining, No compression (coil 2.5 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "INFY",
+          "ret": 4.13,
+          "adr": 2.19,
+          "ret_adr": 1.88,
+          "turnover_lacs": 228291.4,
+          "med_turnover_cr": 909.16,
+          "med_trades": 167827,
+          "wick_noise": 0.6615,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 42.5 (< 70), RS5 was 59.0 (not in pullback), Close 1020.0 was below SMA50 1091.9, SMA50 was declining, No compression (coil 1.8 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "MPHASIS",
+          "ret": 4.79,
+          "adr": 2.59,
+          "ret_adr": 1.85,
+          "turnover_lacs": 26946.1,
+          "med_turnover_cr": 77.2,
+          "med_trades": 22876,
+          "wick_noise": 0.6733,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 55.9 (< 70), RS5 was 79.3 (not in pullback), Close 2353.5 was below SMA50 2375.3, SMA50 was declining, No compression (coil 1.8 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "HDBFS",
+          "ret": 4.69,
+          "adr": 2.56,
+          "ret_adr": 1.83,
+          "turnover_lacs": 9075.0,
+          "med_turnover_cr": 21.31,
+          "med_trades": 19983,
+          "wick_noise": 0.4381,
+          "circuit_count_60d": 0,
+          "sub": "Non Banking Financial Company (NBFC)",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 6.2 (< 70), Close 581.8 was below SMA50 666.7, SMA50 was declining, No compression (coil 1.6 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "NEWGEN",
+          "ret": 6.11,
+          "adr": 3.38,
+          "ret_adr": 1.81,
+          "turnover_lacs": 14660.3,
+          "med_turnover_cr": 23.68,
+          "med_trades": 19694,
+          "wick_noise": 0.6066,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 15 liquid peers gained >= +1.5 ADR today (63MOONS, ACCELYA, BSOFT, COFORGE).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 15,
+              "peers": [
+                "63MOONS",
+                "ACCELYA",
+                "BSOFT",
+                "COFORGE",
+                "HCLTECH",
+                "INFY",
+                "KPITTECH",
+                "LTM",
+                "MPHASIS",
+                "NEWGEN",
+                "TATAELXSI",
+                "TCS",
+                "TECHM",
+                "WIPRO",
+                "ZENSARTECH"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 5.1 (< 70), Close 446.4 was below SMA50 511.3, SMA50 was declining, No compression (coil 1.8 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "ELECON",
+          "ret": 7.62,
+          "adr": 4.24,
+          "ret_adr": 1.8,
+          "turnover_lacs": 6788.4,
+          "med_turnover_cr": 17.68,
+          "med_trades": 18650,
+          "wick_noise": 0.4243,
+          "circuit_count_60d": 0,
+          "sub": "Heavy Electrical Equipment",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 5 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "CROMPTON",
+          "ret": 4.44,
+          "adr": 2.52,
+          "ret_adr": 1.77,
+          "turnover_lacs": 20431.8,
+          "med_turnover_cr": 43.06,
+          "med_trades": 27086,
+          "wick_noise": 0.3964,
+          "circuit_count_60d": 0,
+          "sub": "Household Appliances",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 6.9 (< 70), Close 202.5 was below SMA50 233.2, SMA50 was declining, No compression (coil 1.9 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "movers_count": 10,
+      "movers": [
+        {
+          "symbol": "WSTCSTPAPR",
+          "ret": 20.0,
+          "adr": 3.87,
+          "ret_adr": 5.17,
+          "turnover_lacs": 37974.3,
+          "med_turnover_cr": 15.29,
+          "med_trades": 12964,
+          "wick_noise": 0.5441,
+          "circuit_count_60d": 0,
+          "sub": "Paper & Paper Products",
+          "catalysts": [
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-12 with delivery z-score +3.2 and trades z-score +3.2 (no public filings).",
+              "dvz": 3.19,
+              "tz": 3.19,
+              "date": "2026-10-12"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS5 was 62.3 (not in pullback), No compression (coil 1.7 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "GOODLUCK",
+          "ret": 13.21,
+          "adr": 3.31,
+          "ret_adr": 4.0,
+          "turnover_lacs": 51581.2,
+          "med_turnover_cr": 21.4,
+          "med_trades": 16374,
+          "wick_noise": 0.6769,
+          "circuit_count_60d": 0,
+          "sub": "Iron & Steel Products",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Iron & Steel Products: 4 liquid peers gained >= +1.5 ADR today (AEROENTER, AEROFLEX, GALLANTT, GOODLUCK).",
+              "theme": "Iron & Steel Products",
+              "peer_count": 4,
+              "peers": [
+                "AEROENTER",
+                "AEROFLEX",
+                "GALLANTT",
+                "GOODLUCK"
+              ]
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-12 with delivery z-score +2.8 and trades z-score +1.3 (no public filings).",
+              "dvz": 2.8,
+              "tz": 1.25,
+              "date": "2026-10-12"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 0.3 (< 70), RS5 was 64.1 (not in pullback), Close 500.2 was below SMA50 791.5, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "NIACL",
+          "ret": 15.28,
+          "adr": 4.39,
+          "ret_adr": 3.48,
+          "turnover_lacs": 166176.4,
+          "med_turnover_cr": 48.3,
+          "med_trades": 29797,
+          "wick_noise": 0.4305,
+          "circuit_count_60d": 0,
+          "sub": "General Insurance",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 30.1 (< 70), RS5 was 72.5 (not in pullback), Close 162.2 was below SMA50 183.1, SMA50 was declining.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "SYNGENE",
+          "ret": 7.07,
+          "adr": 2.72,
+          "ret_adr": 2.6,
+          "turnover_lacs": 13673.1,
+          "med_turnover_cr": 12.76,
+          "med_trades": 17774,
+          "wick_noise": 0.5537,
+          "circuit_count_60d": 0,
+          "sub": "Healthcare Research, Analytics & Technology",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 17.4 (< 70), Close 347.4 was below SMA50 389.1, SMA50 was declining, No compression (coil 1.9 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "TIPSMUSIC",
+          "ret": 7.21,
+          "adr": 2.89,
+          "ret_adr": 2.5,
+          "turnover_lacs": 9771.3,
+          "med_turnover_cr": 15.18,
+          "med_trades": 12895,
+          "wick_noise": 0.7163,
+          "circuit_count_60d": 0,
+          "sub": "Media & Entertainment",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 32.6 (< 70), RS5 was 50.4 (not in pullback), Close 636.4 was below SMA50 655.1, SMA50 was declining, No compression (coil 2.1 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "IDEAFORGE",
+          "ret": 10.0,
+          "adr": 4.03,
+          "ret_adr": 2.48,
+          "turnover_lacs": 2914.9,
+          "med_turnover_cr": 16.33,
+          "med_trades": 13018,
+          "wick_noise": 0.5233,
+          "circuit_count_60d": 0,
+          "sub": "Aerospace & Defense",
+          "catalysts": [
+            {
+              "type": "ORDER_OR_CAPEX",
+              "text": "Announced Agreements on 2026-10-09 (19:14).",
+              "category": "Agreements",
+              "date": "2026-10-09",
+              "ts": "2026-10-09T19:14:49",
+              "subject": "Ideaforge Technology Limited has entered into loan agreement dated October 09, 2026, with Technology Development Board for availing loan of Rs. 151 Crores (One Hundred and Fifty-One Crores) in tranches for YETI - Heavy lift long range autonomous aerial logistics vehicle"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OVERNIGHT_NEWS_SHOCK",
+            "reason": "Material order/capex announced after T-1 close (Agreements) on 2026-10-09 (19:14); routed to DELAYED_EP stalk list.",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "NAZARA",
+          "ret": 7.16,
+          "adr": 3.25,
+          "ret_adr": 2.21,
+          "turnover_lacs": 18401.5,
+          "med_turnover_cr": 50.2,
+          "med_trades": 23762,
+          "wick_noise": 0.6667,
+          "circuit_count_60d": 0,
+          "sub": "Digital Entertainment",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-10-09 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "CARTRADE",
+          "ret": 8.14,
+          "adr": 3.82,
+          "ret_adr": 2.13,
+          "turnover_lacs": 43946.0,
+          "med_turnover_cr": 73.69,
+          "med_trades": 30531,
+          "wick_noise": 0.4489,
+          "circuit_count_60d": 0,
+          "sub": "E-Retail/ E-Commerce",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 68.3 (< 70), RS5 was 91.6 (not in pullback).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "UPL",
+          "ret": 5.4,
+          "adr": 2.64,
+          "ret_adr": 2.05,
+          "turnover_lacs": 15562.0,
+          "med_turnover_cr": 110.91,
+          "med_trades": 35298,
+          "wick_noise": 0.5013,
+          "circuit_count_60d": 0,
+          "sub": "Pesticides & Agrochemicals",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 16.2 (< 70), Close 488.4 was below SMA50 561.8, SMA50 was declining, No compression (coil 2.5 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "AEROFLEX",
+          "ret": 9.11,
+          "adr": 4.98,
+          "ret_adr": 1.83,
+          "turnover_lacs": 74501.5,
+          "med_turnover_cr": 57.69,
+          "med_trades": 29260,
+          "wick_noise": 0.5994,
+          "circuit_count_60d": 0,
+          "sub": "Iron & Steel Products",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Iron & Steel Products: 4 liquid peers gained >= +1.5 ADR today (AEROENTER, AEROFLEX, GALLANTT, GOODLUCK).",
+              "theme": "Iron & Steel Products",
+              "peer_count": 4,
+              "peers": [
+                "AEROENTER",
+                "AEROFLEX",
+                "GALLANTT",
+                "GOODLUCK"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS5 was 60.8 (not in pullback), No compression (coil 2.2 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "movers_count": 11,
+      "movers": [
+        {
+          "symbol": "EICHERMOT",
+          "ret": 4.17,
+          "adr": 1.72,
+          "ret_adr": 2.43,
+          "turnover_lacs": 38647.7,
+          "med_turnover_cr": 246.79,
+          "med_trades": 33917,
+          "wick_noise": 0.5197,
+          "circuit_count_60d": 0,
+          "sub": "2/3 Wheelers",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 38.6 (< 70), Close 6767.5 was below SMA50 7695.0, SMA50 was declining, No compression (coil 2.6 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "ITC",
+          "ret": 4.31,
+          "adr": 2.02,
+          "ret_adr": 2.14,
+          "turnover_lacs": 81919.2,
+          "med_turnover_cr": 364.04,
+          "med_trades": 127880,
+          "wick_noise": 0.4581,
+          "circuit_count_60d": 0,
+          "sub": "Diversified FMCG",
+          "catalysts": [
+            {
+              "type": "FNO_LONG_SQUEEZE",
+              "text": "Futures OI surged 13.1% (z-score 5.8) with price up on 2026-10-07.",
+              "oi_chg_pct": 13.1,
+              "oi_z": 5.75,
+              "date": "2026-10-07"
+            }
+          ],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 3 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "PERSISTENT",
+          "ret": 5.52,
+          "adr": 2.58,
+          "ret_adr": 2.14,
+          "turnover_lacs": 43809.0,
+          "med_turnover_cr": 198.13,
+          "med_trades": 31748,
+          "wick_noise": 0.4395,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 6 liquid peers gained >= +1.5 ADR today (BSOFT, EMPOWER, HEXT, INFOBEAN).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 6,
+              "peers": [
+                "BSOFT",
+                "EMPOWER",
+                "HEXT",
+                "INFOBEAN",
+                "PERSISTENT",
+                "TATAELXSI"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 3 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "COLPAL",
+          "ret": 4.73,
+          "adr": 2.26,
+          "ret_adr": 2.09,
+          "turnover_lacs": 66172.8,
+          "med_turnover_cr": 68.05,
+          "med_trades": 20770,
+          "wick_noise": 0.4968,
+          "circuit_count_60d": 0,
+          "sub": "Personal Care",
+          "catalysts": [
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-09 with delivery z-score +3.1 and trades z-score +1.6 (no public filings).",
+              "dvz": 3.08,
+              "tz": 1.61,
+              "date": "2026-10-09"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 19.3 (< 70), RS5 was 62.9 (not in pullback), Close 1735.7 was below SMA50 1893.9, SMA50 was declining, No compression (coil 1.8 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "APOLLOHOSP",
+          "ret": 4.72,
+          "adr": 2.41,
+          "ret_adr": 1.96,
+          "turnover_lacs": 114804.8,
+          "med_turnover_cr": 360.36,
+          "med_trades": 43114,
+          "wick_noise": 0.3911,
+          "circuit_count_60d": 0,
+          "sub": "Hospital",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 25.4 (< 70), Close 7666.0 was below SMA50 8724.2, SMA50 was declining, No compression (coil 2.2 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "INOXGREEN",
+          "ret": 12.03,
+          "adr": 6.26,
+          "ret_adr": 1.92,
+          "turnover_lacs": 94318.9,
+          "med_turnover_cr": 26.63,
+          "med_trades": 14892,
+          "wick_noise": 0.444,
+          "circuit_count_60d": 0,
+          "sub": "Diversified Commercial Services",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 10 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "GMRAIRPORT",
+          "ret": 5.17,
+          "adr": 2.75,
+          "ret_adr": 1.88,
+          "turnover_lacs": 58769.7,
+          "med_turnover_cr": 113.48,
+          "med_trades": 41400,
+          "wick_noise": 0.4308,
+          "circuit_count_60d": 0,
+          "sub": "Airport & Airport services",
+          "catalysts": [
+            {
+              "type": "FNO_LONG_SQUEEZE",
+              "text": "Futures OI surged 3.5% (z-score 1.6) with price up on 2026-10-08.",
+              "oi_chg_pct": 3.5,
+              "oi_z": 1.59,
+              "date": "2026-10-08"
+            },
+            {
+              "type": "UNANNOUNCED_INST_ACCUMULATION",
+              "text": "Pure institutional tape accumulation on 2026-10-09 with delivery z-score +3.2 and trades z-score +3.0 (no public filings).",
+              "dvz": 3.25,
+              "tz": 3.0,
+              "date": "2026-10-09"
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 7.1 (< 70), Close 87.8 was below SMA50 98.9, SMA50 was declining, No compression (coil 2.6 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "BSOFT",
+          "ret": 4.97,
+          "adr": 2.67,
+          "ret_adr": 1.86,
+          "turnover_lacs": 10080.3,
+          "med_turnover_cr": 28.59,
+          "med_trades": 26286,
+          "wick_noise": 0.5813,
+          "circuit_count_60d": 0,
+          "sub": "Computers - Software & Consulting",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in Computers - Software & Consulting: 6 liquid peers gained >= +1.5 ADR today (BSOFT, EMPOWER, HEXT, INFOBEAN).",
+              "theme": "Computers - Software & Consulting",
+              "peer_count": 6,
+              "peers": [
+                "BSOFT",
+                "EMPOWER",
+                "HEXT",
+                "INFOBEAN",
+                "PERSISTENT",
+                "TATAELXSI"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 56.1 (< 70), RS5 was 75.1 (not in pullback), Close 271.8 was below SMA50 293.8, SMA50 was declining, No compression (coil 2.1 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "SHANTIGOLD",
+          "ret": 8.53,
+          "adr": 4.64,
+          "ret_adr": 1.84,
+          "turnover_lacs": 39410.1,
+          "med_turnover_cr": 85.63,
+          "med_trades": 37286,
+          "wick_noise": 0.6214,
+          "circuit_count_60d": 0,
+          "sub": "Gems, Jewellery And Watches",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS5 was 99.2 (not in pullback), No compression (coil 2.5 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "CYIENT",
+          "ret": 6.83,
+          "adr": 3.75,
+          "ret_adr": 1.82,
+          "turnover_lacs": 48809.5,
+          "med_turnover_cr": 41.46,
+          "med_trades": 29622,
+          "wick_noise": 0.6076,
+          "circuit_count_60d": 0,
+          "sub": "IT Enabled Services",
+          "catalysts": [
+            {
+              "type": "THEME_WAVE",
+              "text": "Theme wave in IT Enabled Services: 3 liquid peers gained >= +1.5 ADR today (ADSL, CYIENT, RSYSTEMS).",
+              "theme": "IT Enabled Services",
+              "peer_count": 3,
+              "peers": [
+                "ADSL",
+                "CYIENT",
+                "RSYSTEMS"
+              ]
+            }
+          ],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 3 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "RBLBANK",
+          "ret": 4.32,
+          "adr": 2.39,
+          "ret_adr": 1.81,
+          "turnover_lacs": 15664.2,
+          "med_turnover_cr": 136.57,
+          "med_trades": 37366,
+          "wick_noise": 0.5343,
+          "circuit_count_60d": 0,
+          "sub": "Private Sector Bank",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "MISSED_DEEP_RUBBER_BAND",
+            "reason": "On T-1, stock had 3 consecutive down days into support; mean-reversion rubber band bounce today (captured by Model A).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    }
+  ]
+}

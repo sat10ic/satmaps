@@ -1,0 +1,1103 @@
+{
+ "graph": "SatMaps improvement graph — collated from all review files (REVIEW_COCKPIT_2026-09-16, REVIEW_WAVES_W1-W14_2026-09-17, REVIEW_VISUAL_UX_2026-09-17, REVIEW_TRADER_UX_2026-09-17, GLM_AUDIT_TRADING_CRAFT_2026-09-18, HANDOFF_W15_CONSOLIDATED, IMPROVEMENTS.md, DESIGN_BEGINNER_V3, DESIGN_EARNINGS_AWARE_EP, DESIGN_V2_ADAPTATIONS, HANDOFF_BUILD_BRIEF).",
+ "collated": "2026-09-18",
+ "extraction": "statuses verified against code/built-HTML by three extraction passes (SRC-A/V/C lists); drops each carry a researched justification",
+ "status_values": [
+  "TODO",
+  "DONE",
+  "PARTIAL",
+  "PARKED-OWNER",
+  "DROPPED"
+ ],
+ "nodes": [
+  {
+   "id": "G1",
+   "title": "Base-depth gate on MA_PULLBACK / DELAYED_EP plans",
+   "sources": [
+    "CRAFT 8.1",
+    "REVIEW_TRADER_UX C-finding"
+   ],
+   "deps": [],
+   "priority": 1,
+   "status": "DONE",
+   "acceptance": "A base wider than 2.5x ADR20 gets no plan levels and a 'base too wide for a swing' reason; narrow bases unchanged; DOM-verified on 63MOONS (3.2 ADR) and one narrow base."
+  },
+  {
+   "id": "G2",
+   "title": "Wide-stop plan gate on radar + drawer (same rule, both surfaces)",
+   "sources": [
+    "CRAFT 8.2",
+    "REVIEW_TRADER_UX C3"
+   ],
+   "deps": [
+    "G1"
+   ],
+   "priority": 2,
+   "status": "DONE",
+   "acceptance": "Radar and drawer refuse plans on bases >2.5 ADR; takeability labels show the reason."
+  },
+  {
+   "id": "G3",
+   "title": "Minimum position-viability warning",
+   "sources": [
+    "CRAFT 8.6"
+   ],
+   "deps": [],
+   "priority": 3,
+   "status": "DONE",
+   "acceptance": "When qty x price < 5x round-trip cost floor or stop too wide for the account risk budget, sizing shows a viability warning instead of a micro position."
+  },
+  {
+   "id": "G4",
+   "title": "Gap-past-pivot no-chase rule",
+   "sources": [
+    "CRAFT 8.7",
+    "CALIBRATION 6.1"
+   ],
+   "deps": [],
+   "priority": 4,
+   "status": "DONE",
+   "acceptance": "Plan boxes show 'gapped past pivot — chasing rule' when open/px exceeds pivot by >2%; verified on a gapped name."
+  },
+  {
+   "id": "G5",
+   "title": "Circuit-day volume caveat (rvol lies on locks)",
+   "sources": [
+    "CRAFT 8.3"
+   ],
+   "deps": [],
+   "priority": 5,
+   "status": "DONE",
+   "acceptance": "Rows whose latest bar is O=H=L=C at a limit or circuit-risk flag show 'circuit day — volume not comparable' instead of a raw rvol number."
+  },
+  {
+   "id": "G6",
+   "title": "Circuit-ladder detector (consecutive UC, exit-only)",
+   "sources": [
+    "CRAFT 8.5"
+   ],
+   "deps": [
+    "G5"
+   ],
+   "priority": 6,
+   "status": "DONE",
+   "acceptance": "Consecutive locked/UC sessions with shrinking in-lock volume get a 'circuit ladder — exit-only' hazard; ladder names excluded from candidates, present in payload."
+  },
+  {
+   "id": "G7",
+   "title": "Delivery confirmation into EP/PP detectors",
+   "sources": [
+    "CRAFT 8.4"
+   ],
+   "deps": [],
+   "priority": 7,
+   "status": "DONE",
+   "acceptance": "EP/PP rows carry a delivery-confirmation field from dRatio; delivery-deteriorating candidates flagged; detector gates unchanged (tag-only) pending calibration."
+  },
+  {
+   "id": "G8",
+   "title": "Divergent-strength tag (leader in weak industry)",
+   "sources": [
+    "CRAFT 8.9"
+   ],
+   "deps": [],
+   "priority": 8,
+   "status": "DONE",
+   "acceptance": "Radar/shortlist rows whose industry rank is bottom-quartile while RS is top-decile show 'divergent strength — advanced'."
+  },
+  {
+   "id": "G9",
+   "title": "Exit/management guidance line per plan",
+   "sources": [
+    "CRAFT 8.8"
+   ],
+   "deps": [
+    "G1"
+   ],
+   "priority": 9,
+   "status": "DONE",
+   "acceptance": "Every published plan carries a management line (trail by 2xADR past +1R; sell-into-strength band) computed from the same levels helper."
+  },
+  {
+   "id": "G10",
+   "title": "ASM/GSM + block-deal surfacing on Stock Story",
+   "sources": [
+    "CRAFT 8.10",
+    "evidence store"
+   ],
+   "deps": [],
+   "priority": 10,
+   "status": "DONE",
+   "acceptance": "S3 shows ASM/GSM stage and recent block/bulk-deal prints for the selected symbol when present in the evidence store; absent = absent."
+  },
+  {
+   "id": "G11",
+   "title": "Dedup OHLCV cross-check (sec_bhavdata collision)",
+   "sources": [
+    "WAVES D11",
+    "HANDOFF §7"
+   ],
+   "deps": [],
+   "priority": 11,
+   "status": "DONE",
+   "acceptance": "When both corpora carry the same content-date, the loader compares OHLCV and prefers agreement, warning on mismatch."
+  },
+  {
+   "id": "G12",
+   "title": "Content-date fail-closed",
+   "sources": [
+    "IMPROVEMENTS P0.4"
+   ],
+   "deps": [],
+   "priority": 12,
+   "status": "DONE",
+   "acceptance": "Malformed DATE1 fails the build unless --lenient-dates is passed explicitly."
+  },
+  {
+   "id": "G13",
+   "title": "Session-complete return windows",
+   "sources": [
+    "IMPROVEMENTS P0.2"
+   ],
+   "deps": [
+    "G12"
+   ],
+   "priority": 13,
+   "status": "DONE",
+   "acceptance": "A symbol missing a session inside a window yields null for that window (no substitution), verified against a fixture."
+  },
+  {
+   "id": "G14",
+   "title": "compound_series independent re-derivation",
+   "sources": [
+    "HANDOFF_W15 risks",
+    "HANDOFF_BUILD_BRIEF risks"
+   ],
+   "deps": [
+    "G13"
+   ],
+   "priority": 14,
+   "status": "DONE",
+   "acceptance": "Second-route derivation (pandas, not the builder path) matches builder compounding across 25 sampled sessions."
+  },
+  {
+   "id": "G15",
+   "title": "Bare-except triage (13 sites warn or fail with context)",
+   "sources": [
+    "WAVES D12"
+   ],
+   "deps": [],
+   "priority": 15,
+   "status": "DONE",
+   "acceptance": "Zero bare `except Exception: pass` without at least a stderr warn; each site documented."
+  },
+  {
+   "id": "G16",
+   "title": "AVG_PRICE session-VWAP metrics (close-vs-VWAP conviction)",
+   "sources": [
+    "WAVES 7.4d",
+    "HANDOFF §3 environment"
+   ],
+   "deps": [],
+   "priority": 16,
+   "status": "DONE",
+   "acceptance": "Payload carries close-vs-AVG_PRICE conviction per row; dossier shows it; zero new data sources."
+  },
+  {
+   "id": "G17",
+   "title": "Industry-relative RS metric (industry_rs20_pp)",
+   "sources": [
+    "IMPROVEMENTS 4.3"
+   ],
+   "deps": [],
+   "priority": 17,
+   "status": "DONE",
+   "acceptance": "Payload carries industry-relative RS; dossier + matrix expose it."
+  },
+  {
+   "id": "G18",
+   "title": "52-week high/low distance + efficiency20 metrics",
+   "sources": [
+    "IMPROVEMENTS 4.4"
+   ],
+   "deps": [],
+   "priority": 18,
+   "status": "DONE",
+   "acceptance": "dist_252_high/low_pct and efficiency20 in payload + dossier."
+  },
+  {
+   "id": "G19",
+   "title": "Relative turnover + trade-count metrics (rturn20, trades_rel20)",
+   "sources": [
+    "IMPROVEMENTS 4.2"
+   ],
+   "deps": [],
+   "priority": 19,
+   "status": "DONE",
+   "acceptance": "Both in payload + used in at least one hazard/sort."
+  },
+  {
+   "id": "G20",
+   "title": "Theme leadership persistence + concentration warning",
+   "sources": [
+    "IMPROVEMENTS 5"
+   ],
+   "deps": [],
+   "priority": 20,
+   "status": "DONE",
+   "acceptance": "Themes carry quintile-persistence count; concentration warning renders when led by <=2 members."
+  },
+  {
+   "id": "G21",
+   "title": "Radar filter axes: min price, fresh-listing toggle",
+   "sources": [
+    "IMPROVEMENTS 7"
+   ],
+   "deps": [],
+   "priority": 21,
+   "status": "DONE",
+   "acceptance": "Radar filter bar gains min-price and fresh-listing include/exclude, defaulting safe."
+  },
+  {
+   "id": "G22",
+   "title": "Full aria-live region (filter/view/mode announcements)",
+   "sources": [
+    "VISUAL E8 remainder",
+    "COCKPIT 3.10"
+   ],
+   "deps": [],
+   "priority": 22,
+   "status": "DONE",
+   "acceptance": "Filter/sort/view/mode changes announce via one aria-live region."
+  },
+  {
+   "id": "G23",
+   "title": "Emoji remainder -> aria-hidden/SVG on dynamic badge sites",
+   "sources": [
+    "VISUAL E12 remainder"
+   ],
+   "deps": [],
+   "priority": 23,
+   "status": "DONE",
+   "acceptance": "Dynamic badge emojis on drawer/radar carry aria-hidden; SR noise gone on detail surfaces.",
+   "done_note": "Dynamic badge emojis wrapped aria-hidden."
+  },
+  {
+   "id": "G24",
+   "title": "RRG small multiples (weekly/daily context)",
+   "sources": [
+    "IMPROVEMENTS 6.4 residual"
+   ],
+   "deps": [],
+   "priority": 24,
+   "status": "DONE",
+   "acceptance": "RRG view offers per-sector small-multiple toggles without cluttering default."
+  },
+  {
+   "id": "G25",
+   "title": "RRG full rewrite: legend + robust labels",
+   "sources": [
+    "TRADER_UX F3/F9",
+    "VISUAL 04-pro-rrg"
+   ],
+   "deps": [],
+   "priority": 25,
+   "status": "DONE",
+   "acceptance": "RRG gains a legend and collision-free labelling at 1366; axes crisp at 1920."
+  },
+  {
+   "id": "G26",
+   "title": "Chip auto-width (tickers >10 chars never clip)",
+   "sources": [
+    "TRADER_UX F6 residual"
+   ],
+   "deps": [],
+   "priority": 26,
+   "status": "DONE",
+   "acceptance": "Longest listed ticker renders unclipped at md and lg densities."
+  },
+  {
+   "id": "G27",
+   "title": "Empty-radar-column live verification",
+   "sources": [
+    "TRADER_UX F7 residual"
+   ],
+   "deps": [],
+   "priority": 27,
+   "status": "DONE",
+   "acceptance": "On a session where a family is empty, the column collapses (code exists; needs one live occurrence or a fixture test)."
+  },
+  {
+   "id": "G28",
+   "title": "Session replay scrubber (fixed Flow Replay successor)",
+   "sources": [
+    "COCKPIT 3.8/P successor",
+    "BEGINNER_V3 6.5"
+   ],
+   "deps": [],
+   "priority": 28,
+   "status": "DONE",
+   "acceptance": "Scrubber walks past N sessions updating map + regime strip from history/; replaces Flow Replay button.",
+   "done_note": "Session scrubber in View popover; DATA.replay from history/; replaces Flow Replay period-cycle."
+  },
+  {
+   "id": "G29",
+   "title": "Analog finder (3 closest historical setups per candidate)",
+   "sources": [
+    "BEGINNER_V3 6.3"
+   ],
+   "deps": [],
+   "priority": 29,
+   "status": "DONE",
+   "acceptance": "Stock Story shows 3 analogs with dated outcomes from history/; absent store = absent block.",
+   "done_note": "build_analogs -> DATA.analogs; drawer strip with dated fwd10 outcomes; absent history = hidden."
+  },
+  {
+   "id": "G30",
+   "title": "Scenario cursor on drawer chart (loss-at-stop live)",
+   "sources": [
+    "BEGINNER_V3 6.3"
+   ],
+   "deps": [],
+   "priority": 30,
+   "status": "DONE",
+   "acceptance": "Dragging on the drawer chart shows rupee loss at the stop for the current sizing.",
+   "done_note": "Drawer chart pointermove shows rupee loss-at-stop for current capital/risk sizing."
+  },
+  {
+   "id": "G31",
+   "title": "Session-clock guardrails (IST banners)",
+   "sources": [
+    "BEGINNER_V3 6.4"
+   ],
+   "deps": [],
+   "priority": 31,
+   "status": "DONE",
+   "acceptance": "Time-of-day banners (opening range, 15:00 chase note) render from the viewer clock, charter-safe.",
+   "done_note": "IST session-clock banners from viewer clock (opening range / 15:00 / square-off)."
+  },
+  {
+   "id": "G32",
+   "title": "PNG export of stock-story card",
+   "sources": [
+    "BEGINNER_V3 6.4"
+   ],
+   "deps": [],
+   "priority": 32,
+   "status": "DONE",
+   "acceptance": "S3 exports a PNG via canvas; print path unaffected.",
+   "done_note": "Drawer PNG button exports stock-story card (symbol, plan, analogs) via canvas.toBlob."
+  },
+  {
+   "id": "G33",
+   "title": "Backtest engine (event-driven, NSE fill fantasies refused)",
+   "sources": [
+    "CRAFT §10"
+   ],
+   "deps": [
+    "G1",
+    "G5",
+    "G11",
+    "G13"
+   ],
+   "priority": 33,
+   "status": "DONE",
+   "acceptance": "Reproduces outcome scorecard last-20 within rounding; REJECTS the TBZ ladder fills; regime-conditioned outputs with n. AMENDED per bananapatterns deep-dive: also reproduce the SELECTION-FUNNEL shape for our own families (flagged -> shortlisted -> traded conversion per regime) and publish our book table (trades, win %, multiple, CAGR, max positions, exposure) - the competitor's edge lives entirely in selection (their raw signal wins 12.9%), so the engine must measure our selection layer's edge against the raw baseline, not just detector accuracy."
+  },
+  {
+   "id": "G34",
+   "title": "E4: parallel-run dual tags + recalibration + shortlist flip",
+   "sources": [
+    "EARNINGS_AWARE_EP E4"
+   ],
+   "deps": [],
+   "priority": 99,
+   "status": "TODO",
+   "acceptance": "20 sessions of dual tags accumulated; true-family base rates published; flip in one commit."
+  },
+  {
+   "id": "G35",
+   "title": "Doc consolidation: README/DESIGN/TASKS + archive/",
+   "sources": [
+    "WAVES §5 Level 2"
+   ],
+   "deps": [],
+   "priority": 35,
+   "status": "DONE",
+   "acceptance": "Spent reviews moved to design/archive/; README §1 table matches disk."
+  },
+  {
+   "id": "G36",
+   "title": "No-second-implementation rule codified",
+   "sources": [
+    "WAVES §5"
+   ],
+   "deps": [
+    "G35"
+   ],
+   "priority": 36,
+   "status": "DONE",
+   "acceptance": "Rule added to README canonical constraints."
+  },
+  {
+   "id": "G37",
+   "title": "Screen-reader + colour-blind pass - now also covers the 4 composites + Edge Stack rendering",
+   "sources": [
+    "REVIEW_VISUAL_UX",
+    "FEATURE_MATRIX D1"
+   ],
+   "deps": [],
+   "priority": 56,
+   "status": "TODO",
+   "acceptance": "Original a11y pass + verify the T0 composites and Edge Stack render as text (not colour-only), keyboard-reachable, aria-labelled."
+  },
+  {
+   "id": "G38",
+   "title": "Payload-diet deviation record + IMPROVEMENTS size claim fix",
+   "sources": [
+    "WAVES 3.8"
+   ],
+   "deps": [],
+   "priority": 38,
+   "status": "DONE",
+   "acceptance": "Accepted-deviation note recorded; IMPROVEMENTS 1.97MB claim corrected to 3.95MB."
+  },
+  {
+   "id": "G39",
+   "title": "Divergence between IMPROVEMENTS P0.2/P0.4 'W1 complete' claims and code truth reconciled",
+   "sources": [
+    "IMPROVEMENTS reconciliation conflict"
+   ],
+   "deps": [
+    "G12",
+    "G13"
+   ],
+   "priority": 39,
+   "status": "DONE",
+   "acceptance": "IMPROVEMENTS.md carries corrected status notes."
+  },
+  {
+   "id": "P1",
+   "title": "PARKED-OWNER: E10 controls popover",
+   "sources": [
+    "VISUAL E10",
+    "HANDOFF §12.1"
+   ],
+   "deps": [],
+   "priority": 100,
+   "status": "DONE",
+   "acceptance": "Owner picks which controls move.",
+   "done_note": "View popover declutter shipped 2026-09-18."
+  },
+  {
+   "id": "P2",
+   "title": "PARKED-OWNER: E11 badges off by default",
+   "sources": [
+    "VISUAL E11"
+   ],
+   "deps": [],
+   "priority": 100,
+   "status": "DONE",
+   "acceptance": "Owner decides.",
+   "done_note": "Badges off by default shipped 2026-09-18."
+  },
+  {
+   "id": "P3",
+   "title": "PARKED-OWNER: U4 vision-chain activation (fresh reads)",
+   "sources": [
+    "V2_ADAPTATIONS §5.2"
+   ],
+   "deps": [],
+   "priority": 100,
+   "status": "PARKED-OWNER",
+   "acceptance": "Owner enables nightly chain for shortlist symbols."
+  },
+  {
+   "id": "P4",
+   "title": "PARKED-OWNER: position-sizing rule (cash delivery vs leverage)",
+   "sources": [
+    "HANDOFF_BUILD_BRIEF 9.3"
+   ],
+   "deps": [],
+   "priority": 100,
+   "status": "PARKED-OWNER",
+   "acceptance": "Owner states the rule."
+  },
+  {
+   "id": "P5",
+   "title": "PARKED-OWNER: Band-1 regime position-size multiplier",
+   "sources": [
+    "HANDOFF_BUILD_BRIEF 9.5"
+   ],
+   "deps": [],
+   "priority": 100,
+   "status": "PARKED-OWNER",
+   "acceptance": "Owner decides the design fork."
+  },
+  {
+   "id": "P6",
+   "title": "PARKED-UPSTREAM: intimation route for EP_AHEAD (fresh forward dates)",
+   "sources": [
+    "EARNINGS_AWARE_EP §5"
+   ],
+   "deps": [],
+   "priority": 100,
+   "status": "PARKED-UPSTREAM",
+   "acceptance": "Upstream feed carries intimations."
+  },
+  {
+   "id": "P7",
+   "title": "PARKED-OWNER: deeper filings history backfill",
+   "sources": [
+    "EARNINGS_AWARE_EP §2"
+   ],
+   "deps": [],
+   "priority": 100,
+   "status": "PARKED-OWNER",
+   "acceptance": "Owner approves the heavy backfill."
+  },
+  {
+   "id": "P8",
+   "title": "PARKED-OWNER: live stack adoption + premarket delta + intraday pace (Fyers session required)",
+   "sources": [
+    "WAVES 7.4a/7.4b/7.4c/7.5/7.2"
+   ],
+   "deps": [],
+   "priority": 100,
+   "status": "PARKED-OWNER",
+   "acceptance": "Fyers live session + 4th-stack decision."
+  },
+  {
+   "id": "X1",
+   "title": "DROPPED: nested payload metrics shape (IMPROVEMENTS 8)",
+   "sources": [
+    "IMPROVEMENTS 8"
+   ],
+   "deps": [],
+   "priority": 200,
+   "status": "DROPPED",
+   "justification": "Deliberately superseded by the columnar payload-v2 whose shape is now enforced at build time by ui/payload_schema.json + assert_payload_schema() (U6, 2026-09-18). Re-shaping to nested metrics would break every consumer (drawer/radar/matrix read rows via cols/data) for zero functional gain, and the version+unsupported-schema guard the proposal wanted already ships. Evidence: schema assert passes 12/12 harness builds."
+  },
+  {
+   "id": "X2",
+   "title": "DROPPED: candles-only-for-setup-rows payload diet target",
+   "sources": [
+    "WAVES 3.8/§4 P5 deviation"
+   ],
+   "deps": [],
+   "priority": 200,
+   "status": "DROPPED",
+   "justification": "The universal 40-session candleBuffer is the data source for the drawer/workspace lightweight-charts renders for ALL names (chart_tv renderStock consumes it for any clicked row), not just setups. Restricting candles to setup rows would break the dossier chart for the 2,500 non-setup names the drawer exists to serve. The accepted 3.85 MB size (down from 6.8 MB) is the recorded deviation (G38 tracks the note)."
+  },
+  {
+   "id": "X3",
+   "title": "DROPPED: live-mode charter amendment decision (BEGINNER_V3 9.3)",
+   "sources": [
+    "BEGINNER_V3 9.3",
+    "closeout record"
+   ],
+   "deps": [],
+   "priority": 200,
+   "status": "DROPPED",
+   "justification": "Superseded by shipped reality: W14 built the Fyers live stack, and the offline-charter guard (2026-09-18 closeout) keeps file:// artifacts network-free while http(s) serves may opt in. The amendment question answered itself; the guard is the standing rule."
+  },
+  {
+   "id": "X4",
+   "title": "DROPPED: default risk 1.0% doc value (CALIBRATION §7.1)",
+   "sources": [
+    "CALIBRATION 7.1",
+    "W15-UXFIXES C1"
+   ],
+   "deps": [],
+   "priority": 200,
+   "status": "DROPPED",
+   "justification": "Superseded by the owner's own shipped setting (2% of ₹1.5L, single capital pair verified in DOM). Doc note G39-adjacent; the 1.0% remains only as stale text."
+  },
+  {
+   "id": "G40",
+   "title": "adtvCr=0 defect: names trading today get zero 20-day ADTV",
+   "sources": [
+    "G-cycle verification (ASTAR: adtvCr 0.0, today's turnover ₹1.4Cr, gate printed 'ADTV ₹0.0Cr < ₹3Cr')"
+   ],
+   "deps": [],
+   "priority": 3,
+   "status": "DONE",
+   "acceptance": "Builder median-window for ADTV investigated: adtvCr must be null (unknown) or correct — never 0.0 for a name that traded today; gate reason then reads 'no 20-day ADTV yet'. ASTAR + any similar names verified."
+  },
+  {
+   "id": "G41",
+   "priority": 27.1,
+   "deps": [],
+   "sources": [
+    "REVIEW_GLM_WAVES_2026-09-18 2.1"
+   ],
+   "title": "Chip ink regression: app.css .chip b/.chip span hardcode #fff, defeating inkFor()",
+   "acceptance": "ui/css/app.css:165-166 color -> inherit. DOM contrast read over all chip text: AA failures < 5% (was 5,905/7,291 = 81%). POLYMED (fill rgb(134,239,172)) renders dark ink on <b> and <span>. Measured on the rendered page, not reviewed in source.",
+   "status": "DONE",
+   "done_note": "chip b/span color:inherit; inkFor reaches text."
+  },
+  {
+   "id": "G42",
+   "priority": 27.2,
+   "deps": [],
+   "sources": [
+    "REVIEW_GLM_WAVES_2026-09-18 2.2"
+   ],
+   "title": "G10 surveillance loader returns empty (duckdb not installed) -> pandas + visible source date",
+   "acceptance": "load_market_intel() reads evidence parquets with pd.read_parquet (no duckdb). With dataset=asm present, >=1 row carries an ASM stage hazard (file currently holds 417 symbols). Page shows 'surveillance data as of <date>'; if the file is missing or stale > 5 sessions, a visible 'surveillance data unavailable/stale' banner renders. Note in UI that this source carries LTASM/STASM only, no GSM.",
+   "status": "DONE",
+   "done_note": "pandas loader + meta + surv-banner; LTASM/STASM-only note."
+  },
+  {
+   "id": "G43",
+   "priority": 27.3,
+   "deps": [],
+   "sources": [
+    "REVIEW_GLM_WAVES_2026-09-18 4.5"
+   ],
+   "title": "Strike uncomputed 'r = +0.012' Theme Score claim (or add the script that computes it)",
+   "acceptance": "Either CALIBRATION.md:154 and BUILD_MAP.md:479 no longer state r=+0.012, and X-node justification cites 'uncalibrated opaque composite' instead; OR tools/ contains a script that reproduces the figure from the snapshot store. grep for '0.012' across SatMaps/*.md returns only the corrected wording.",
+   "status": "DONE",
+   "done_note": "Struck r=+0.012; uncalibrated opaque composite wording."
+  },
+  {
+   "id": "G44",
+   "priority": 33.5,
+   "deps": [
+    "G33"
+   ],
+   "sources": [
+    "REVIEW_GLM_WAVES_2026-09-18 4.5",
+    "AUDIT_TRADING_CRAFT_2026-09-18 6"
+   ],
+   "title": "Re-measure the CATALYSED EP with the R harness (Day-1 EP status: not yet measured)",
+   "acceptance": "Until run, UI/doc status for Day-1 EP reads 'not yet measured' (not 'killed by data'). Harness: signal = verified-results EP only; trigger = EP-day high, stop = EP-day low, fills per G33 ladder, full costs. Report expectancy in R with n, split by ADTV cohort (<1 / 1-10 / 10-100 / >100 Cr) and regime. Explicitly test the 1-10 Cr cohort hypothesis. Refuse any stat below n=50.",
+   "status": "DONE"
+  },
+  {
+   "id": "G45",
+   "priority": 40,
+   "deps": [
+    "G13"
+   ],
+   "sources": [
+    "OWNER-REQUEST 2026-09-18: lifecycle/base-box concepts (method only; built on own bhavcopy + snapshot store)",
+    "AUDIT_TRADING_CRAFT_2026-09-18 2.1"
+   ],
+   "title": "Own base-history store: one base definition detected from bhavcopy/snapshots",
+   "acceptance": "New history/bases/ parquet written by the builder: symbol, base_start, base_end, pivot (base high), low, depth_pct, depth_adr (depth / adr20 at base_end), weeks, status (open/broken/failed). Detection uses only data <= base_end (as_of guard). Backfill over held sessions. No third-party data. Fixture: a synthetic 6-week base is detected with correct pivot/low; a V-shape is not.",
+   "status": "DONE"
+  },
+  {
+   "id": "G46",
+   "priority": 41,
+   "deps": [
+    "G45"
+   ],
+   "sources": [
+    "OWNER-REQUEST 2026-09-18: lifecycle/base-box concepts (method only; built on own bhavcopy + snapshot store)",
+    "AUDIT_TRADING_CRAFT_2026-09-18 2.1"
+   ],
+   "title": "Single-definition base box: pivot and stop from the SAME base (replace mixed 10d-high / 5d-low)",
+   "acceptance": "Every setup's baseHi/baseLo come from its current G45 base: floor = pivot x (1 - depth). The MA_PULLBACK recent_10d_hi / min(lows[-5:]) pairing is deleted. Report median stop-in-ADR across the shortlist before/after (was 2.78). 20MICRONS and 63MOONS DOM-verified: box, pivot line and stop line drawn from one base on the drawer chart.",
+   "status": "DONE"
+  },
+  {
+   "id": "G47",
+   "priority": 42,
+   "deps": [
+    "G46"
+   ],
+   "sources": [
+    "OWNER-REQUEST 2026-09-18: lifecycle/base-box concepts (method only; built on own bhavcopy + snapshot store)",
+    "AUDIT_TRADING_CRAFT_2026-09-18 2.1",
+    "REVIEW_GLM_WAVES_2026-09-18 2.3"
+   ],
+   "title": "Base-depth SHORTLIST gate (wideBase flag -> removal, disclosed)",
+   "acceptance": "A setup whose stop exceeds the depth ceiling leaves the shortlist (not just loses plan levels); suppression line reads 'N removed: base too deep (> X ADR)'. Ceiling starts at 1.5 ADR, labelled provisional until G53. Measured: wideBase names remaining in shortlist = 0 (was 309/309).",
+   "status": "DONE"
+  },
+  {
+   "id": "G48",
+   "priority": 43,
+   "deps": [
+    "G45",
+    "G46"
+   ],
+   "sources": [
+    "OWNER-REQUEST 2026-09-18: lifecycle/base-box concepts (method only; built on own bhavcopy + snapshot store)"
+   ],
+   "title": "Setup lifecycle stages: forming -> breaking -> running -> played out (with rebases)",
+   "acceptance": "Each setup row carries stage, derived per session from the snapshot + base stores: forming = inside base, close within X ADR of pivot; breaking = first close above pivot on rVol >= threshold this session; running = above pivot, not yet played; played = exit criterion hit. Rebase handling: a name can be 'forming' a new base while an older breakout is 'running' - both shown, keyed by base_id. 'Played-out criterion' is a selectable setting (close < 10EMA / -1R / N sessions) and changing it migrates names between stages live. Stage history persisted in snapshots.",
+   "status": "DONE"
+  },
+  {
+   "id": "G49",
+   "priority": 44,
+   "deps": [
+    "G48"
+   ],
+   "sources": [
+    "OWNER-REQUEST 2026-09-18: lifecycle/base-box concepts (method only; built on own bhavcopy + snapshot store)"
+   ],
+   "title": "Stage-aware radar: group by stage, played hidden by default, distance-to-pivot on forming",
+   "acceptance": "Radar columns grouped by stage with counts. Played-out hidden behind a toggle (counted). Forming cards show '+x.x% / y.y ADR to pivot'; breaking cards show day-of-breakout rVol and delivery confirmation (G7). DOM-verified counts match payload stage counts exactly.",
+   "status": "DONE"
+  },
+  {
+   "id": "G50",
+   "priority": 45,
+   "deps": [],
+   "sources": [
+    "FEATURE_MATRIX E3"
+   ],
+   "title": "Screen as a predicate over a declared floor (ABSORBED into G66 Edge Stack)",
+   "acceptance": "Absorbed: the Edge Stack (G66) IS the predicate/floor. Do not build a separate screen; the stack checkboxes are the gate. Mark DONE-by-G66 when G66 ships.",
+   "status": "TODO"
+  },
+  {
+   "id": "G51",
+   "priority": 46,
+   "deps": [
+    "G45",
+    "G50"
+   ],
+   "sources": [
+    "OWNER-REQUEST 2026-09-18: lifecycle/base-box concepts (method only; built on own bhavcopy + snapshot store)"
+   ],
+   "title": "Past-base overlay tied to the active predicate",
+   "acceptance": "Drawer/workspace chart draws each historical base from the G45 store that the CURRENT floor would have matched, as a faint box with its outcome (breakout/failed). Moving a dial changes which boxes appear. Uses only own store. Coordinate with G29 (analog finder) so both read the same base store - no second implementation.",
+   "status": "TODO"
+  },
+  {
+   "id": "G52",
+   "priority": 47,
+   "deps": [
+    "G45"
+   ],
+   "sources": [
+    "FEATURE_MATRIX E4",
+    "AUDIT G28-47"
+   ],
+   "title": "Chart event markers - NARROW to breakout + failed-poke only (drop squat/past-base)",
+   "acceptance": "Only breakout + failed-poke (fake-out) markers - the two mechanically-detectable, decision-relevant events. Squat/past-base cut as clutter. Failed-poke = the one legitimately-new detector (negative edge, pillar 3).",
+   "status": "TODO"
+  },
+  {
+   "id": "G53",
+   "priority": 48,
+   "deps": [
+    "G33"
+   ],
+   "sources": [
+    "FEATURE_MATRIX D4",
+    "G33"
+   ],
+   "title": "Calibrate composite + stack constants on own store (VERIFY, dont optimise) - the gate for G62-66",
+   "acceptance": "127-session snapshot store + outcome scorecard. Phase 0 calibrate each composite standalone; kill ~zero-signal ones. Phase 1-3 test H1-H7 + the stack. Shuffle test must return ~0. A composite/stack ships ONLY after clearing this. This node GATES G62-G66.",
+   "status": "TODO"
+  },
+  {
+   "id": "G54",
+   "title": "Port USIC playbook setups (8 detectors) into the builder as evidence tags",
+   "sources": [
+    "OWNER-REQUEST 2026-09-19: 'why don't we have the USIC trader setups and all other setups that were in unidesk'"
+   ],
+   "deps": [],
+   "priority": 40,
+   "status": "DONE",
+   "acceptance": "unidesk/research/usic_setups.py is pure OHLCV(+delivery) functions — import from build_theme_matrix.py and run per symbol/session: HVC_RECLAIM, MA_RECLAIM, FLAT_BASE_CHEAT, UNDERCUT_AND_RALLY (SatMaps has delivery pct), THREE_BAR_RESET, BASE_ON_BASE, D2_INSIDE_DAY_CONTINUATION, AVWAP_POCKET_PIVOT. Present setups append to r.setups as evidence tags (no gates, no ranking — module charter). Card badge + radar lane mapping + payload verified; counts disclosed."
+  },
+  {
+   "id": "G55",
+   "title": "DROP candidate: UniDesk momentum detector menu (power_play, inside_bar, momentum_burst, rs_peer_breakout)",
+   "sources": [
+    "FEATURE_MATRIX E5"
+   ],
+   "deps": [],
+   "priority": 41,
+   "status": "TODO",
+   "acceptance": "DROP unless each detector maps to a PART-E pillar. power_play/momentum_burst/rs_peer_breakout duplicate existing EP/thrust/RS sensors (would be new orphans). inside_bar ALONE survives -> fold into the G62 COIL composite. Drop the other three."
+  },
+  {
+   "id": "G56",
+   "title": "REACTOR_SURGE evidence tag: reactor >=1.8 with direction resolution + spike/streak distinction",
+   "sources": [
+    "OWNER-REQUEST 2026-09-19: reactor scale should be an event layer, not a card-only attribute"
+   ],
+   "deps": [],
+   "priority": 35,
+   "status": "DONE",
+   "acceptance": "Builder emits per row: reactorSurge (score >= 1.8 inherited threshold, provisional), reactorDir = ACCUM/DIST from closeVsVwap + delivery side (UNRESOLVED when circuit-locked/G5), reactorStreak = consecutive sessions with activity >=1.8 (recompute q/d per past session from own series). Tag appended to r.setups (evidence only, never a gate). Card badge shows direction in tooltip; UNRESOLVED disclosed. Payload + DOM verified."
+  },
+  {
+   "id": "G57",
+   "title": "Reactor surge markers on the drawer chart (G52 marker grammar)",
+   "sources": [
+    "OWNER-REQUEST 2026-09-19 (reactor elevation, slice 2)"
+   ],
+   "deps": [
+    "G56"
+   ],
+   "priority": 36,
+   "status": "DONE",
+   "acceptance": "Drawer chart marks past surge sessions (>=1.8) with a text-labelled marker (value + direction colour is secondary, never colour-only) so the quiet-base -> activity -> breakout sequence is visible. Markers derive from own series; aria-labelled; DOM-verified on a symbol with a known surge."
+  },
+  {
+   "id": "G58",
+   "title": "Accumulation composite: multi-day reactor streak inside a forming base (reactor x setup)",
+   "sources": [
+    "OWNER-REQUEST 2026-09-19: 'reactor scale can be combined with some setup to identify potential accumulation over days'"
+   ],
+   "deps": [
+    "G56",
+    "G48"
+   ],
+   "priority": 38,
+   "status": "DONE",
+   "acceptance": "When reactorStreak >= N (default 3, provisional) AND the G48 current-base stage is forming (price inside base), emit ACCUM_IN_BASE evidence tag + distance context (streak length, median streak score, ADR-to-pivot). One-day spikes near results are NOT tagged as accumulation (streak required). Never a gate or ranking; disclosed on card + stage radar. Payload + DOM verified."
+  },
+  {
+   "id": "G59",
+   "title": "Market-level reactor roll-up: S1 abnormal-activity count + industry concentration",
+   "sources": [
+    "OWNER-REQUEST 2026-09-19 (reactor elevation, slice 4)"
+   ],
+   "deps": [
+    "G56"
+   ],
+   "priority": 39,
+   "status": "DONE",
+   "acceptance": "S1/weather panel gains a count line: N symbols in abnormal activity today (>=1.8), split ACCUM/DIST/UNRESOLVED, plus the top industries by reactor median using the G17 industry map. Theme median already feeds Thematic Flow Score - unchanged. Chartered language: 'abnormal activity', never institutional identity or direction claims beyond the ACCUM/DIST resolution. DOM-verified counts match payload."
+  },
+  {
+   "id": "G60",
+   "title": "Breadth hover explanations: substantive plain-English tooltips for every breadth metric + tape row",
+   "sources": [
+    "OWNER-REQUEST 2026-09-19: 'can there be hover explanations (not too brief) for each of the current breadth metric? they are a bit jargony'"
+   ],
+   "deps": [],
+   "priority": 37,
+   "status": "DONE",
+   "acceptance": "All 14 breadth tiles carry multi-sentence hover explanations (what it is, how to read it, when it matters) in BREADTH_HELP; all 13 tape rows (direction/participation/conviction/risk) carry title explanations. DOM-verified: 14/14 tiles + 13/13 rows with substantive titles. Jargon named and explained (Stockbee ratio, Fosback HL Logic, ATRP, dispersion) rather than removed."
+  },
+  {
+   "id": "G61",
+   "title": "Dynamic young-base rule: context requirement scales with listing history",
+   "sources": [
+    "OWNER-REQUEST 2026-09-19: 'we make it dynamic for young stocks, right?' — approves young-base extension"
+   ],
+   "deps": [],
+   "priority": 42,
+   "status": "DONE",
+   "acceptance": "write_base_store.py: for symbols with <50 sessions of history, the minimum-history gate for the trend-context EMA becomes min-hist = max(10, floor(0.4 x n)) instead of 50; EMA definition unchanged (full seeded EMA); all other quality floors unchanged (>=10 sessions, >=2 weeks, <=35% depth, 0.95 trend tolerance). Rows carry a young boolean. Builder passes baseYoung to rows; drawer levels for young bases carry a visible provisional label. Store regenerated; young-base coverage counted and disclosed; DOM-verified on a young symbol that gains levels."
+  },
+  {
+   "id": "G62",
+   "title": "COIL composite: fuse RMV + ChopScore + InsideBar + dry-up + eff20 into one tightness factor",
+   "sources": [
+    "FEATURE_MATRIX F1",
+    "PART D",
+    "PART E"
+   ],
+   "deps": [
+    "G53"
+   ],
+   "priority": 20,
+   "status": "TODO",
+   "acceptance": "One disclosed confFactors term; granular sensors drop to T2. Replaces SQUEEZE/RMV/tight as separate displays. Weight calibrated in G53, never an auto-gate."
+  },
+  {
+   "id": "G63",
+   "title": "ACCUM composite: fuse reactor + reactorStreak + ACCUM_IN_BASE + VSCR + pp/burst + HV1Y",
+   "sources": [
+    "FEATURE_MATRIX F2",
+    "PART D",
+    "PART E"
+   ],
+   "deps": [
+    "G53"
+   ],
+   "priority": 21,
+   "status": "TODO",
+   "acceptance": "One disclosed accumulation factor (short-window reactor + long-window VSCR). The fast-money signal moves from badge to factor. Weight calibrated in G53."
+  },
+  {
+   "id": "G64",
+   "title": "THRUST composite + base-quality score: thrust/burst/ADRMAX(fixed)/gap-hold AND prior-leg%+PB%+depth-tier",
+   "sources": [
+    "FEATURE_MATRIX F3/F4/F11",
+    "PART D",
+    "PART E"
+   ],
+   "deps": [
+    "G53"
+   ],
+   "priority": 22,
+   "status": "TODO",
+   "acceptance": "THRUST = range-expansion-with-participation trigger sensor (needs fixed ADRMAX F11). BASE score replaces the flat depth/35 base_quality curve with structural quality (prior-up-leg%, PB% 8-12% band, depth tiers, stage)."
+  },
+  {
+   "id": "G65",
+   "title": "Progressive disclosure (T0/T1/T2): composites at glance, granular on expand, raw on inspect",
+   "sources": [
+    "FEATURE_MATRIX D1",
+    "REVIEW_VISUAL_UX"
+   ],
+   "deps": [
+    "G62",
+    "G63",
+    "G64"
+   ],
+   "priority": 23,
+   "status": "TODO",
+   "acceptance": "Extend existing <details>/<summary>. T0 = 4 composite badges + 1 action; T1 = composite bars + trade-plan verdict; T2 = raw granular fields. A granular field never shows at T0. Cuts overload for new traders."
+  },
+  {
+   "id": "G66",
+   "title": "Edge Stack T0: 6-checkbox pillar confluence (Environment/Theme/Base/Fresh+Institutional/Trigger/Risk), A+ = 5-6 stacked",
+   "sources": [
+    "FEATURE_MATRIX E3",
+    "PART E"
+   ],
+   "deps": [
+    "G62",
+    "G63",
+    "G64",
+    "G53"
+   ],
+   "priority": 24,
+   "status": "TODO",
+   "acceptance": "Replace the 8-factor conf blend at T0 with an auditable 6-checkbox stack (one per pillar). A+=5-6, B=4, <4 hidden. Resolves 1%-vs-2%: 1% standard, 2% only on A+. THE integration of the whole feature matrix."
+  },
+  {
+   "id": "G67",
+   "title": "Beginner Tonights-Stack tab (renderS0): 6 stacked pillar rows fed by EOD state, drills to existing surfaces",
+   "sources": [
+    "FEATURE_MATRIX PART F"
+   ],
+   "deps": [
+    "G62",
+    "G63"
+   ],
+   "priority": 25,
+   "status": "TODO",
+   "acceptance": "New beginner step 0 = home. 6 rows (status light + plain-English + count), top-down narrowing funnel. Rows 1/2/6 live now; rows 3-5 gated behind G62/G63 (render building-pending, NOT a fabricated proxy). Beginner-mode only."
+  },
+  {
+   "id": "G68",
+   "title": "Sizing liquidity veto: cap shares at 0.5% of ADTV; ADTV into computeLevels; adtv<2.0 => confidence<=40",
+   "sources": [
+    "AUDIT_CHAMPION R1/R2",
+    "FEATURE_MATRIX F6"
+   ],
+   "deps": [
+    "G40"
+   ],
+   "priority": 1,
+   "status": "TODO",
+   "acceptance": "computeLevels never receives adtvCr (verified levels.js:6-15). Add participation cap as third pillar of the min(); surface exceeds-X%-of-ADTV; hard-cap confidence on illiquid. Stops the small-account killer."
+  },
+  {
+   "id": "G69",
+   "title": "GSM/ASM gate: wire the asm evidence store into evaluateStockGates (currently no GSM)",
+   "sources": [
+    "AUDIT_CHAMPION R4",
+    "FEATURE_MATRIX F8"
+   ],
+   "deps": [],
+   "priority": 2,
+   "status": "TODO",
+   "acceptance": "app.js:2196 literally no GSM. GSM Stage-II/III margin-curbed names pass evaluateStockGates. Wire build_theme_matrix.py:900 asm store into the gate engine. Pure safety."
+  },
+  {
+   "id": "G70",
+   "title": "Regime risk governor: BEAR => riskPct=min(riskPct,1.0); regime gates size, not just confidence",
+   "sources": [
+    "AUDIT_CHAMPION R5",
+    "FEATURE_MATRIX F7"
+   ],
+   "deps": [],
+   "priority": 3,
+   "status": "TODO",
+   "acceptance": "Regime currently only scales confidence x0.7 + banner. Pass regime into computeLevels; BEAR forces risk<=1% and shows it. Regime-honesty made real, reversible."
+  },
+  {
+   "id": "G71",
+   "title": "RMV slope/trajectory: 5/10/20-day RMV path -> coiling/loosening, not just the <=15 level",
+   "sources": [
+    "FEATURE_MATRIX G-A1",
+    "PART G"
+   ],
+   "deps": [
+    "G53"
+   ],
+   "priority": 30,
+   "status": "TODO",
+   "acceptance": "Emit rmvSlope5/10/20. Falling=coiling, flat-low=perpetually tight, rising=loosening. Feeds G62 COIL composite. A coil that FELL from 40 must badge differently from a permanently-tight 12."
+  },
+  {
+   "id": "G72",
+   "title": "Reactor divergence detector: activity elevated while price flat/inside base = silent accumulation footprint",
+   "sources": [
+    "FEATURE_MATRIX G-A2",
+    "PART G"
+   ],
+   "deps": [
+    "G53"
+   ],
+   "priority": 31,
+   "status": "TODO",
+   "acceptance": "reactor high AND price inside base/flat range => divergence tag. Catches accumulation EARLIER than ACCUM_IN_BASE 3-day streak. Feeds G63 ACCUM composite. Calibrated in G53."
+  },
+  {
+   "id": "G73",
+   "title": "Net reactor pressure: ACCUM-days minus DIST-days over 10-20 sessions = net institutional direction",
+   "sources": [
+    "FEATURE_MATRIX G-A3",
+    "PART G"
+   ],
+   "deps": [
+    "G53"
+   ],
+   "priority": 32,
+   "status": "TODO",
+   "acceptance": "Net direction over a window, not one-day noise. Feeds G63. Threshold calibrated in G53."
+  },
+  {
+   "id": "G74",
+   "title": "Coil x Activity quadrant (2x2 scatter): X=tight-loose(RMV), Y=quiet-loud(reactor); 4 decision zones",
+   "sources": [
+    "FEATURE_MATRIX G-V1",
+    "PART G"
+   ],
+   "deps": [
+    "G62",
+    "G63"
+   ],
+   "priority": 33,
+   "status": "TODO",
+   "acceptance": "BUILD FIRST of the new visuals. tight+quiet=coiling(watch), tight+loud=footprint(act), loose+loud=extended(avoid), loose+quiet=dead(ignore). Merges the two underused sensors into one decision surface; powers Edge-Stack pillar3 x pillar4. Must clear scorecard before gating."
+  },
+  {
+   "id": "G75",
+   "title": "Drawer: RMV contraction sparkline + reactor net-pressure gauge (coil + direction made visible)",
+   "sources": [
+    "FEATURE_MATRIX G-V2/G-V3",
+    "PART G"
+   ],
+   "deps": [
+    "G71",
+    "G73"
+   ],
+   "priority": 34,
+   "status": "TODO",
+   "acceptance": "Two small drawer visuals: RMV path sparkline, net-pressure gauge. Granular detail at T2 only (owner overload rule)."
+  }
+ ],
+ "collation_notes": [
+  "2026-09-18 minimax reconciliation: MiniMax's 09-15 blueprint review (minimax review.md) was processed after the main collation. Its headline conclusion (SatMaps' real gap was disconnection from unidesk's tested packages, not new math) was already independently implemented via G16-G20 (AVG_PRICE, industry RS, relative turnover/trades, theme persistence computed natively). Its distinctive items map to existing nodes: analogue finder -> G29, walkforward -> G33 backtest, delivery-lag -> adjacent to shipped G7 deliveryConf. No new nodes required; review closed.",
+  "2026-09-18 (claude-opus-5): added G41-G44 (corrections from REVIEW_GLM_WAVES: two DONE nodes measured broken, one uncomputed statistic, one mis-evidenced drop) and G45-G53 (setup-lifecycle / single-definition base / predicate-floor / past-base / event-marker cluster, built only on own bhavcopy + snapshot store; no third-party data).",
+  "2026-09-18 bananapatterns deep-dive integration (Claude analysis + our A/B): (1) Their raw breakout signal is a LOSER (12.9% terminal win, -5% avg) - the published book (37% win, 2.36x, 20.5% CAGR) earns its edge entirely in the SELECTION LAYER: floor -> screens -> funnel (4,645 -> 1,204 -> 293 -> 252 -> <=5 held) -> non-shipped rank -> portfolio construction (1.5% sizing, -8% stop, ratchet, max 5, ~61% exposure). They trade ~0.2% of flagged breakouts. (2) Our outcome scorecard (35% last-20) is the same shape as their raw signal - honest detection, thin raw edge. (3) The annotations (boxes, squat/failed-poke glyphs, screens-as-predicates) are fully computable from data we hold - G45-G52 nodes match their verified architecture 1:1. (4) G33's goal is amended: not just fill-honest backtest, but reproduce the SELECTION-FUNNEL shape for our own families - conversion rates flagged->shortlisted->traded per regime, and a published book table for our selection layer, so our rank can be calibrated on our own store (the one thing they never ship). (5) Our defensible differentiators stay: regime conditioning, earnings-filed catalysts, delivery data, circuit microstructure, beginner funnel."
+ ]
+}

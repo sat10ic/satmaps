@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SatMaps · LLM Analyst artboards</title>
+<link rel="stylesheet" href="newsprint.css"><link rel="stylesheet" href="newsprint_lab.css"><link rel="stylesheet" href="newsprint_needed.css"><link rel="stylesheet" href="newsprint_live.css"><link rel="stylesheet" href="newsprint_analyst.css">
+<style>body{margin:0;padding:24px;min-width:1740px;background:var(--newsprint);color:var(--ink);font-family:var(--font-ui)}
+.pgtitle{font:700 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);width:1680px;margin:0 auto 14px}</style>
+</head><body>
+<div class="pgtitle">LLM Analyst · design preview · every model output, track-record number, confidence figure, spend figure and live sample is a labelled design dummy · proposals are never orders</div>
+
+<div class="lv-flagtitle">26a · Briefing sheet (Explore › Briefing)</div>
+<section class="lv-ab" id="ab-26a"></section>
+<div class="lv-flagtitle">26b · Proposal cards ×5 · BUY · WATCH · SKIP · withheld plan · engine-vs-Analyst conflict</div>
+<section class="lv-ab" id="ab-26b"></section>
+<div class="lv-flagtitle">26c · Stock drawer · Analyst view row under PLAN</div>
+<section class="lv-ab" id="ab-26c"></section>
+<div class="lv-flagtitle">26d · Positions review · HOLD / TRAIL / TRIM / EXIT</div>
+<section class="lv-ab" id="ab-26d"></section>
+<div class="lv-flagtitle">26e · Lab › Analyst ledger / track record</div>
+<section class="lv-ab" id="ab-26e"></section>
+<div class="lv-flagtitle">26f · States</div>
+<section class="lv-ab" id="ab-26f"></section>
+<div class="lv-flagtitle">26g · Live second opinion on an observed-break event</div>
+<section class="lv-ab" id="ab-26g"></section>
+
+<script>
+const $=s=>document.querySelector(s);
+const DUMMY='<span class="lv-dummy">DESIGN DUMMY DATA · NOT REAL VALUES</span>';
+const REAL='<span class="lv-real">Real · frozen plan</span>';
+const PROV='PROVIDER (not admitted)';
+const MODEL='MODEL-ID-PLACEHOLDER';
+const NP='<span class="an-np">PROPOSAL · NOT AN ORDER</span>';
+const GST='<span class="lv-gstamp">GENERATED TEXT</span>';
+const LOCK='<svg viewBox="0 0 11 12" aria-hidden="true"><rect x="0.5" y="5" width="10" height="7" fill="currentColor"/><path d="M2.5 5V3.5a3 3 0 0 1 6 0V5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const ev=(t,h)=>`<span class="ev${h?' is-hover':''}">${t}</span>`;
+const n=(t,ok=true)=>`<span class="n${ok?' ok':''}">${t}</span>`;
+const conf=(sub)=>`<span class="an-conf"><span class="an-cm"><i>Low</i><i>Med</i><i>High</i></span><span class="an-ct"><b>UNCALIBRATED</b> · <em>n=0${sub?' · '+sub:''}</em></span></span>`;
+const chipDelayed=`<span class="lv-chip"><i>DELAYED</i><span>${PROV} · 15 min</span></span>`;
+function mast(active,right){
+  return `<header class="sm-masthead"><div class="sm-brand"><div class="sm-mark">${'<span></span>'.repeat(9)}</div><span class="sm-wordmark">SatMaps</span></div><nav class="sm-nav" aria-label="Product context">${['Today','Map','Flow','Breadth','Explore','Record'].map(t=>`<a${t===active?' class="is-selected"':''}>${t}</a>`).join('')}</nav><div class="sm-masthead-right">${right}</div></header>`;
+}
+const mright=(fresh=true)=>`<span class="sm-status">Ctrl K</span><span class="an-brief${fresh?'':' is-idle'}">Briefing<i></i></span>`;
+function banner(extra){return `<div class="lv-banner">${DUMMY}<span><b>Dummy:</b> every model output, thesis sentence, posture, size multiplier, confidence, track-record number, spend, latency, held position and live sample; model id is a placeholder, provider is “${PROV}”. <b>Real:</b> ${extra}</span></div>`}
+const REALPLAN='the frozen COFORGE plan (E3 limit entry 1803.40, stop 1758.10, 20 sh, risk 906, target 1989.70, 4.1R) and last close 1784.00; regime BEAR since 2026-09-24 (session 2026-09-25, read from the screens payload note).';
+const legendDash='<span class="an-mini">Solid chip = real fact · dashed chip = dummy.</span>';
+
+/* ---- risk/reward bar: real geometry from stop/entry/target ---- */
+function rr({stop,entry,target,last,risk,ghost,rl,wl}){
+  if(ghost) return `<div class="an-rr is-ghost"><div class="bar"><span><b>NO ADMITTED PLAN · NOTHING TO DRAW</b></span></div><div class="lb" style="left:0">ENGINE WITHHELD<small>no stop / entry / target</small></div></div>`;
+  const p=v=>((v-stop)/(target-stop)*100);
+  const e=p(entry), l=p(last), R=(target-entry)/(entry-stop);
+  return `<div class="an-rr"><span class="ml" style="left:calc(${l}% + 12px)">last close ${last.toFixed(2)}</span><span class="mk" style="left:${l}%"></span>
+  <div class="bar"><div class="rk" style="width:${e}%">−₹${risk} · 1R</div><div class="rw" style="width:${100-e}%">+${R.toFixed(1)}R to target</div></div>
+  <span class="tk" style="left:${e}%"></span>
+  <span class="lb" style="left:0">STOP<small>${stop.toFixed(2)}</small></span>
+  <span class="lb" style="left:calc(${e}% + 8px)">ENTRY<small>${entry.toFixed(2)}</small></span>
+  <span class="lb" style="right:0;text-align:right">TARGET<small>${target.toFixed(2)}</small></span></div>`;
+}
+const mrr=(entry,stop,target)=>{const R=(target-entry)/(entry-stop);const t=1+R;return `<div class="an-mrr"><i class="a" style="width:${100/t}%"></i><i class="b" style="width:${100-100/t}%"></i></div>`};
+
+/* ---- size multiplier bar vs the day's remaining budget (down-only) ---- */
+function size({mult,riskFull,sh,rem=3300}){
+  const eng=riskFull/rem*100, fill=eng*mult;
+  const cut=(1-mult)*eng;
+  const shp=Math.round(sh*mult);
+  return `<div class="an-size"><div class="tr">
+   <span class="eng" style="width:calc(${eng}% + 2px)"></span>
+   ${mult<1?`<span class="cut" style="left:${fill}%;width:${cut}%"></span>`:''}
+   <span class="fill" style="width:${fill}%"></span><span class="cap" style="left:100%"></span></div>
+   <div class="lg"><span><i></i>Analyst ×${mult.toFixed(2)} = <b>${shp} sh</b> · risk ₹${Math.round(riskFull*mult)}</span>${mult<1?`<span><i class="h"></i>trimmed vs engine</span>`:''}<span><i class="o"></i>engine plan ${sh} sh · ₹${riskFull}</span><span><em>budget left ₹${rem.toLocaleString('en-IN')} (cap tick →)</em></span></div></div>`;
+}
+const sizeNone=(why)=>`<div class="an-size"><div class="tr"><span class="cap" style="left:100%"></span></div><div class="lg"><span><b>×0.00 · no risk proposed</b></span><span><em>${why}</em></span></div></div>`;
+
+/* ---- full proposal card ---- */
+function card(o){
+  const cls=o.verdict==='BUY'?' is-buy':o.verdict==='SKIP'?' is-skip':'';
+  const vcls=o.verdict.toLowerCase();
+  return `<article class="an-card${cls}"><div class="fl"><span class="rk">#${o.rk}</span><span class="tk">${o.tk}</span><span class="an-v ${vcls}">${o.verdict}</span>${o.flagx||''}<span class="sub">${o.sub||''}</span><div class="r">${NP}</div></div>
+  <div class="bd">
+   <div><div class="an-lab">Engine plan · from planFor()<span class="r">${o.real?REAL:'<span class="lv-dummy">DUMMY PLAN</span>'}</span></div>${o.eng}</div>
+   <div>${o.rrhtml}</div>
+   ${o.reason||''}
+   <div><div class="an-lab">Size multiplier vs today's budget<span class="r"><span class="an-dn">▼ down-only · ceiling ×1.00</span></span></div>${o.sizehtml}</div>
+   <div><div class="an-lab">Analyst thesis · cited<span class="r">${DUMMY}</span></div><div class="lv-gen an-gen">${GST}<ul>${o.thesis.map(t=>`<li>${t}</li>`).join('')}</ul><span class="tm">Timing <span>${o.timing}</span></span></div></div>
+   ${o.conflict||''}
+   <div class="an-inv"><b>Invalidation</b><span>${o.inv}</span></div>
+  </div>
+  <div class="ft">${conf()}<div class="an-sp"><button class="an-btn ${o.acceptDis?'dis':'pri'}">Accept to plan</button><button class="an-btn">Dismiss</button></div></div></article>`;
+}
+const engLine=(style,en,st,tg,sh,risk)=>`<div class="an-eng"><span>${style}</span><b>limit ${en}</b><span>stop</span><b>${st}</b><span>target</span><b>${tg}</b><span>size</span><b>${sh} sh</b><span>risk</span><b>₹${risk}</b></div>`;
+
+/* ======== proposals data (ranked by Analyst) ======== */
+const CARDS=[
+ {rk:1,tk:'COFORGE',verdict:'BUY',real:true,sub:'engine rank #1 · agrees',
+  eng:engLine('E3','1803.40','1758.10','1989.70',20,906),
+  rrhtml:rr({stop:1758.10,entry:1803.40,target:1989.70,last:1784.00,risk:906}),
+  sizehtml:size({mult:.5,riskFull:906,sh:20}),
+  thesis:[`Close 1784.00 sits ${n('19.40')} below the E3 limit ${n('1803.40')}, so the entry has not triggered ${ev('E4')}`,`Stack leans constructive: RS63 high, volatility contraction (dummy values) ${ev('E5')}`,`Regime is BEAR since ${n('2026-09-24')}, so size is halved ${ev('E1')}`],
+  timing:'let the limit come to price; do not chase above 1803.40.',
+  inv:'close below stop 1758.10 before the entry fills (engine stop).'},
+ {rk:2,tk:'SAMPLE-B',verdict:'WATCH',sub:'engine rank #2 · agrees',
+  eng:engLine('E2','436.50','412.00','498.00',14,343),
+  rrhtml:rr({stop:412,entry:436.5,target:498,last:421,risk:343}),
+  sizehtml:sizeNone('WATCH proposes no size'),
+  thesis:[`Pullback is still above the 21-DMA zone but not at the entry level ${ev('E7')}`,`Volume has not dried up yet (dummy) ${ev('E8')}`],
+  timing:'approaching the level; look again after a quieter day.',
+  inv:'close below stop 412.00.'},
+ {rk:3,tk:'SAMPLE-E',verdict:'WATCH',sub:'engine rank #1 · Analyst disagrees',flagx:'<span class="an-cf">CONFLICT</span>',
+  eng:engLine('E1','902.00','861.50','1004.00',6,243),
+  rrhtml:rr({stop:861.5,entry:902,target:1004,last:915,risk:243}),
+  sizehtml:sizeNone('conflict: Analyst proposes no size'),
+  thesis:[`Last close is already above the E1 entry, so a fresh entry is a late one (dummy) ${ev('E9')}`,`Extension above the 21-DMA band is wide (dummy) ${ev('E9')}`],
+  timing:'wait for a pullback toward the band; the engine entry is stale.',
+  conflict:`<div class="an-conflict"><span class="an-cf">ENGINE vs ANALYST</span><span class="rkpair">engine #1 → Analyst #3</span><span>Analyst downgrades a top-ranked name because the entry is late; the engine plan is shown unchanged ${ev('E9')}</span></div>`,
+  inv:'close below stop 861.50.'},
+ {rk:4,tk:'SAMPLE-D',verdict:'WATCH',sub:'engine gate failed',flagx:'<span class="an-wh">PLAN WITHHELD · WATCH ONLY</span>',acceptDis:true,
+  eng:`<div class="an-eng"><b>No plan. The engine refused it.</b></div>`,
+  rrhtml:rr({ghost:true}),
+  reason:`<div class="an-reason"><b>ENGINE REASON</b> · gate failed: close at 28% of the day's range, 55% required.<div class="cl"><i style="width:28%"></i><u style="left:55%"></u></div><span class="an-mini">filled = where it closed (28%) · blue tick = required (55%) · a withheld plan can only be WATCH</span></div>`,
+  sizehtml:sizeNone('a withheld plan cannot be sized'),
+  thesis:[`Strong theme, but the close failed the engine gate, so nothing is proposed ${ev('E10')}`,`Re-check after the next session's close (dummy) ${ev('E10')}`],
+  timing:'watch only; no entry exists to wait for.',
+  inv:'not applicable: there is no stop because there is no plan.'},
+ {rk:5,tk:'SAMPLE-C',verdict:'SKIP',acceptDis:true,sub:'engine rank #4 · agrees on caution',
+  eng:engLine('E2','655.20','629.80','688.00',8,203),
+  rrhtml:rr({stop:629.8,entry:655.2,target:688,last:662,risk:203}),
+  sizehtml:sizeNone('SKIP proposes no size'),
+  thesis:[`Reward to target is only ${n('1.3R')} for a 1R stop (dummy) ${ev('E11')}`,`Price is stretched above the 21-DMA band (dummy) ${ev('E11')}`],
+  timing:'no timing; skip this setup for tomorrow.',
+  inv:'if price closes back inside the band the view is reopened.'}
+];
+
+/* ============================ 26a BRIEFING SHEET ============================ */
+(function(){
+ const post=['Press','Normal','Selective','Defensive','Cash'], sub=['add to winners','standard rules','top setups only','reduced size','no new trades'];
+ const posture=(cur)=>`<div class="an-posture">${post.map((p,i)=>`<div class="nt${i===cur?' is-cur':''}"><b>${p}</b><small>${sub[i]}</small></div>`).join('')}</div>`;
+ window.POSTURE=posture;
+ const prow=(c,i)=>{
+  const sk=c.verdict==='SKIP';
+  const planline=c.rk===4?`<div class="pl"><span>engine:</span> <b>no admitted plan</b> · gate failed (close 28% of range, 55% required)</div><div class="an-mrr is-ghost"></div>`:
+   `${c.eng}${mrr(...c.m)}`;
+  return `<div class="an-prow${sk?' is-skip':''}"><span class="rk">#${c.rk}</span><div class="sy"><b>${c.tk}</b><span class="an-v ${c.verdict.toLowerCase()}">${c.verdict}</span>${c.rk===4?' <span class="an-wh">WITHHELD</span>':''}${c.rk===3?' <span class="an-cf">CONFLICT</span>':''}</div><div>${planline}<div class="lv-gen an-mg" style="margin-top:6px"><span class="lv-gstamp" style="float:none;margin-right:6px">GEN</span>${c.line}</div></div><div class="cn"><span class="an-mini" style="color:var(--ink)">size <b>${c.sz}</b></span>${conf()}<button class="lv-mini-btn">Open card ›</button></div></div>`;
+ };
+ const rows=[
+  {...CARDS[0],m:[1803.4,1758.1,1989.7],sz:'×0.50 · 10 sh',line:`Limit not yet touched; halve size in BEAR ${ev('E1')} ${ev('E4')}`},
+  {...CARDS[1],m:[436.5,412,498],sz:'×0.00 · watch',line:`Near the level but volume not dry ${ev('E7')}`},
+  {...CARDS[2],m:[902,861.5,1004],sz:'×0.00 · watch',line:`Engine #1, Analyst #3: entry is late ${ev('E9')}`},
+  {...CARDS[3],m:[0,0,0],sz:'none · withheld',line:`Gate failed; watch only ${ev('E10')}`},
+  {...CARDS[4],m:[655.2,629.8,688],sz:'×0.00 · skip',line:`1.3R to target; stretched ${ev('E11')}`}];
+ const posrow=(t,v,r,x)=>`<div class="an-ps"><b>${t}</b><span class="an-v ${v.toLowerCase()}">${v}</span><div class="rl"><span>rule:</span> ${r}</div></div>`;
+ const wt=(sy,lv,dir,mu)=>`<div class="an-wt"><span class="an-A">A</span><div><b>${sy}</b> <span class="mu">${lv}</span></div><span class="dir ${dir==='ABOVE'?'bl':''}">${dir}</span></div>`;
+ $('#ab-26a').innerHTML=`${mast('Explore',mright(true))}
+ <div class="lv-sub"><span class="is-selected">Briefing</span><span>Watchlist</span><span>Setups</span><span>Lab</span><span class="crumb">Explore › Briefing · based on session 2026-09-25 · for the next session</span></div>
+ ${banner(REALPLAN)}
+ <div class="an-body">
+  <div class="an-blk" style="margin-bottom:16px"><div class="an-bh">Posture · the Analyst's read of the day<span class="r">${DUMMY}</span></div>
+   <div style="padding:12px 14px 14px">${posture(3)}
+    <div class="an-drivers"><span class="an-mini" style="color:var(--ink)">DRIVERS</span>
+     <span class="an-drv">Regime BEAR since 2026-09-24 ${ev('E1')}</span>
+     <span class="an-drv dm">Breadth thin ${ev('E2')}</span><span class="an-drv dm">Top theme fading ${ev('E3')}</span><span class="an-drv dm">Open heat ₹1,200 ${ev('E6')}</span>
+     <span class="an-sp">${legendDash}</span></div></div></div>
+  <div class="an-sheetgrid">
+   <div class="an-col">
+    <div class="an-blk"><div class="an-bh">Market read<span class="r">${DUMMY}</span></div>
+     <div style="padding:12px 14px"><div class="lv-gen">${GST}<p>The regime is ${n('BEAR')} and has been since ${n('2026-09-24')} ${ev('E1')}, so the Analyst leans to reduced size and fewer names. Participation is narrow and the strongest theme is losing rank ${ev('E2')} ${ev('E3')}. One engine plan is close to its entry and is worth a half-size order if the limit is touched ${ev('E4')}.</p><p>Doing less than the engine allows is a valid outcome today. Nothing here changes a level: entries, stops and targets are the engine's.</p></div></div>
+     <div class="an-evrow"><span>${ev('E1',true)}<em>Regime BEAR since 2026-09-24</em></span><span>${ev('E2')}<em>Breadth (dummy)</em></span><span>${ev('E3')}<em>Theme state (dummy)</em></span><span>${ev('E4')}<em>COFORGE plan snapshot</em></span><span>${ev('E5')}<em>COFORGE indicator stack (dummy)</em></span><span>${ev('E6')}<em>Risk state (dummy)</em></span></div></div>
+    <div class="an-blk"><div class="an-bh">Proposals · ranked by the Analyst · at most 5<span class="r">${NP}${DUMMY}</span></div>${rows.map(prow).join('')}</div>
+   </div>
+   <div class="an-col">
+    <div class="an-blk"><div class="an-bh">Risk budget · next session<span class="r">${DUMMY}</span></div>
+     <div class="an-bud"><span class="an-mini" style="display:block;text-align:right;margin-bottom:6px;color:var(--ink)"><b>CAP ₹4,500</b> · the bar ends at the cap</span><div class="tw"><div class="tr"><i class="u" style="width:26.7%"></i><i class="p" style="width:10.1%"></i><i class="rm" style="width:63.2%"></i></div><span class="cap"></span></div>
+      <div class="lg"><div><em>used (open heat)</em><b>₹1,200</b></div><div><em>proposed</em><b>₹453</b></div><div><em>remaining</em><b>₹2,847</b></div></div>
+      <div class="tl"><span>NEW TRADES LEFT</span><span class="sq"><i></i><i class="o"></i></span><b>1 of 2</b></div>
+      <p class="an-mini" style="margin:8px 0 0">blue = COFORGE at ×0.50 (₹906 × 0.5). Same-theme names ≤ 2: no warning today.</p></div></div>
+    <div class="an-blk"><div class="an-bh">Positions · review<span class="r">${DUMMY}</span></div>
+     ${posrow('SAMPLE-H1','HOLD','no rule fired; stop unchanged')}${posrow('SAMPLE-H2','TRAIL','R3 trail 10-day average; stop raised, never lowered')}${posrow('SAMPLE-H3','TRIM','R1 +1R reached; sell one third')}
+     <div class="an-evrow" style="gap:8px"><span class="an-lock">${LOCK}Stops may only tighten</span><span class="an-mini">Full review ›</span></div></div>
+    <div class="an-blk"><div class="an-bh">Watch triggers to arm<span class="r">${DUMMY}</span></div>
+     ${wt('COFORGE','price at or above 1803.40 (E3 limit entry)','ABOVE')}${wt('SAMPLE-B','price at or above 436.50','ABOVE')}${wt('SAMPLE-E','price below stop 861.50 (invalidation)','BELOW')}
+     <div class="an-evrow"><span class="an-A">A</span><em>analyst-armed trigger · observation only, never a position</em></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="an-sfoot"><span>Session <b>2026-09-25</b></span><span class="mu">· pack hash 7f3a… (dummy)</span><span>· Model ${MODEL}</span><span class="mu">· ${PROV}</span><span>· Prompt v0.0-placeholder</span><span class="mu">· Generated 18:42 (dummy)</span><span class="lv-lock">${LOCK}Public data only</span><span class="an-sp">${NP}</span></div>`;
+})();
+
+/* ============================ 26b PROPOSAL CARDS ============================ */
+(function(){
+ const legend=`<div class="an-blk" style="align-self:stretch"><div class="an-bh">How to read these cards<span class="r">${DUMMY}</span></div><div style="padding:12px 14px" class="an-legend">
+  <div class="lr"><span class="an-v buy">BUY</span><span class="an-v watch">WATCH</span><span class="an-v skip">SKIP</span><span>blue fill · outline · hatched</span></div>
+  <div class="lr"><span class="an-np">PROPOSAL · NOT AN ORDER</span><span>on every card; nothing is placed, ever.</span></div>
+  <div class="lr"><span>Plain mono numbers are the engine's. The hatched block with the <span class="lv-gstamp" style="float:none">GENERATED TEXT</span> stamp is the Analyst's.</span></div>
+  <div class="lr"><span class="an-dn">▼ down-only</span><span>Size multiplier is at most ×1.00: dashed outline = engine plan, blue = Analyst, hatched = trimmed.</span></div>
+  <div class="lr">${conf()}</div>
+  <div class="lr"><span>No model-stated percentage is ever shown as confidence.</span></div>
+  <div class="an-lab" style="margin-top:6px">Validator: what clamps these cards</div>
+  <ul style="margin:0;padding:0 0 0 18px;font:12px/1.6 var(--font-mono);color:var(--ink)"><li>entry, stop, target equal planFor()</li><li>shares ≤ engine shares; multiplier in [0, 1]</li><li>a withheld plan can only be WATCH</li><li>no averaging down, no wider stop, no pyramiding</li><li>every claim cites an evidence id that resolves</li></ul>
+ </div></div>`;
+ $('#ab-26b').innerHTML=`${mast('Explore',mright(true))}
+ <div class="lv-sub"><span class="is-selected">Briefing</span><span>Watchlist</span><span>Setups</span><span>Lab</span><span class="crumb">Proposal cards · ranked by the Analyst</span></div>
+ ${banner(REALPLAN+' Only card #1 carries real plan numbers; SAMPLE-B/C/D/E are dummy names and dummy plans.')}
+ <div class="an-body"><div class="an-grid2">${CARDS.map(card).join('')}${legend}</div></div>
+ <div class="lv-foot">Card order = Analyst rank. #3 shows an engine-vs-Analyst conflict, #4 a plan the engine withheld (WATCH only, with the engine's reason), #5 a SKIP. Accept to plan writes a frozen snapshot to the journal; it never contacts a broker.</div>`;
+})();
+
+/* ============================ 26c STOCK DRAWER ============================ */
+(function(){
+ const c=CARDS[0];
+ const view=`<div class="an-arow"><div class="ah"><b>Analyst view</b><span class="an-v buy">BUY</span>${NP}<span class="an-sp">${DUMMY}</span></div>
+  <div class="ab">
+   <div class="lv-gen an-gen">${GST}<ul>${c.thesis.map(t=>`<li>${t}</li>`).join('')}</ul><span class="tm">Timing <span>${c.timing}</span></span></div>
+   <div class="an-inv"><b>Invalidation</b><span>${c.inv}</span></div>
+   <div class="an-conflict" style="border-color:var(--ink)"><span class="rkpair">engine #1 · Analyst #1</span><span>No conflict: the Analyst agrees with the engine's rank.</span></div>
+   <div><div class="an-lab">Size multiplier vs today's budget<span class="r"><span class="an-dn">▼ down-only</span></span></div>${c.sizehtml}</div>
+  </div>
+  <div class="af">${conf()}<span class="an-sp" style="display:flex;gap:8px"><button class="an-btn pri">Accept to plan</button><button class="an-btn">Dismiss</button></span></div></div>`;
+ const accepted=`<div class="an-arow"><div class="ah"><b>Analyst view</b><span class="an-v buy">BUY</span><span class="an-v trail">ACCEPTED TO PLAN</span><span class="an-sp">${DUMMY}</span></div><div class="ab"><div class="an-mini" style="color:var(--ink)">Frozen plan snapshot written to the journal: E3 limit 1803.40 · stop 1758.10 · 10 sh (Analyst ×0.50). Hash 91c2… (dummy). Nothing was sent to a broker.</div></div><div class="af">${NP}<button class="an-btn">View in journal</button></div></div>`;
+ const dismissed=`<div class="an-arow is-dim"><div class="ah"><b>Analyst view</b><span class="an-v skip">DISMISSED</span><span class="an-sp">${DUMMY}</span></div><div class="ab"><div class="an-mini" style="color:var(--ink)">Dismissed by the owner. Logged as <b>skipped</b>, so its R still counts in the track record's “skipped” row.</div></div><div class="af">${NP}<button class="an-btn">Undo</button></div></div>`;
+ const mhead=t=>`<div class="lv-h" style="margin:0 0 8px">${t}</div>`;
+ $('#ab-26c').innerHTML=`${mast('Today',mright(true))}${banner(REALPLAN)}
+ <div class="an-body"><div class="an-two">
+  <div class="an-col">
+   ${mhead('TODAY · Moves strip · one added line, no new panel')}
+   <div class="an-moves"><div style="padding:16px 14px;font:12px var(--font-mono);color:var(--ink)" class="an-hatch">existing Moves strip (unchanged)</div>
+    <div class="l"><span class="an-A">A</span><b>Analyst: 3 proposals · posture Defensive</b><a>→</a><span class="an-sp">${DUMMY}</span></div></div>
+   ${mhead('Analyst view row · three states')}
+   ${accepted}${dismissed}
+   <p class="an-note"><b>Ready</b> is shown large in the drawer at right. Accept freezes the plan; Dismiss logs a skip. Neither places anything.</p>
+  </div>
+  <div class="lv-drawer"><div class="lv-dhead"><span class="tk">COFORGE</span><span class="pr">₹1,784</span><span class="sub">EOD CLOSE ₹1,784.00 · MA_PULLBACK · ${REAL}</span></div>
+   <div class="lv-dsec"><div class="lv-dflag">Why<span class="r"><button class="lv-mini-btn">Explain</button></span></div><div class="an-mini" style="color:var(--ink)">Setup facts and chart unchanged (see 03_stock_drawer). The Explain panel stays explain-only.</div></div>
+   <div class="lv-dsec"><div class="lv-dflag">Plan</div>
+    <div class="sm-ticket"><div><span class="sm-ticket-label">E3 limit entry</span><span class="sm-ticket-value">₹1803.40</span></div><div><span class="sm-ticket-label">Stop (pivot low)</span><span class="sm-ticket-value down">₹1758.10 · 2.5%</span></div><div><span class="sm-ticket-label">Size</span><span class="sm-ticket-value" style="font-size:18px">20 sh · risk ₹906</span></div><div><span class="sm-ticket-label">Target</span><span class="sm-ticket-value" style="font-size:18px">₹1989.70 · 4.1R</span></div></div>
+    <div style="margin-top:12px">${rr({stop:1758.10,entry:1803.40,target:1989.70,last:1784.00,risk:906})}</div></div>
+   <div class="lv-dsec"><div class="lv-dflag">Analyst view<span class="r">under PLAN</span></div>${view}</div>
+   <div class="lv-dsec" style="display:flex;gap:10px;align-items:center"><button class="sm-btn sm-btn--primary">Log</button><button class="sm-btn sm-btn--secondary">Watch</button><button class="sm-btn sm-btn--secondary">Skip</button><span class="an-mini">existing actions, unchanged</span></div>
+  </div></div></div>
+ <div class="lv-foot">The frozen PLAN block above the Analyst view is untouched. Accept to plan ≠ Log: it only copies the engine plan, scaled down by the multiplier, into the journal as a frozen snapshot.</div>`;
+})();
+
+/* ============================ 26d POSITIONS REVIEW ============================ */
+(function(){
+ function stop({min,max,entry,last,old,nw,lab}){
+  const p=v=>((v-min)/(max-min)*100);
+  const eP=p(entry), lP=p(last), oP=p(old), nP=p(nw);
+  const lo=Math.min(oP,eP), hi=Math.max(oP,eP);
+  const gl=Math.min(eP,lP), gh=Math.max(eP,lP);
+  return `<div class="an-stop"><div class="tr"><i style="width:${lo}%"></i><i class="lo" style="width:${hi-lo}%"></i><i style="width:${Math.max(0,gl-hi)}%"></i><i class="gain${last<entry?' nogain':''}" style="width:${gh-Math.max(gl,hi)>0?gh-Math.max(gl,hi):0}%"></i></div>
+   <span class="mkp" style="left:${lP}%"></span>
+   ${old!==nw?`<span class="tk old" style="left:${oP}%"></span>`:''}<span class="tk" style="left:${nP}%"></span><span class="tk cur" style="left:${eP}%;width:3px"></span>
+   ${lab.map(l=>`<span class="lb ${l.row}" style="left:${p(l.v)}%;${l.right?'transform:translateX(-100%);text-align:right':''}">${l.t}<small>${l.s}</small></span>`).join('')}</div>`;
+ }
+ const pcard=(o)=>`<article class="an-card${o.v==='EXIT'?'':''}"><div class="fl"><span class="tk">${o.tk}</span><span class="an-v ${o.v.toLowerCase()} big" style="${o.v==='TRAIL'?'border-color:var(--newsprint)':''}">${o.v}</span><span class="sub">${o.sub}</span><div class="r">${DUMMY.replace('lv-dummy','lv-dummy" style="background:var(--paper)')}</div></div>
+  <div class="bd"><div>${stop(o.s)}</div>
+   <div class="an-rule"><span class="rc">${o.rule}</span><span>${o.ruletxt}</span></div>
+   ${o.flag?`<div class="lv-gen an-gen">${GST}<span class="tm">Analyst flag <span>${o.flag}</span></span></div>`:''}
+   ${o.wh?`<div class="lv-withheld">${o.wh}</div>`:''}</div>
+  <div class="ft"><span class="an-lock">${LOCK}stop up-only</span><span class="an-mini">flag only: the Analyst cannot add size</span><div class="an-sp"><button class="an-btn">Open position ›</button></div></div></article>`;
+ const P=[
+  {tk:'SAMPLE-H1',v:'HOLD',sub:'entry 250.00 · last 255.50 · +0.4R',rule:'NONE',ruletxt:'no exit-policy rule has fired; the stop stays 236.00.',
+   s:{min:230,max:270,entry:250,last:255.5,old:236,nw:236,lab:[{v:236,row:'up',t:'STOP',s:'236.00'},{v:250,row:'dn',t:'ENTRY',s:'250.00'},{v:255.5,row:'up',t:'LAST',s:'255.50'}]},
+   flag:`Volume dried up on the last two up days; flagged for you, no rule has fired ${ev('E12')}`},
+  {tk:'SAMPLE-H2',v:'TRAIL',sub:'entry 100.00 · last 112.00 · +2.0R',rule:'R3',ruletxt:'trail the 10-day average: stop raised 94.00 → 103.00.',
+   s:{min:90,max:120,entry:100,last:112,old:94,nw:103,lab:[{v:94,row:'up',t:'OLD STOP',s:'94.00'},{v:103,row:'up',t:'NEW STOP ▲',s:'103.00'},{v:100,row:'dn',t:'ENTRY',s:'100.00'},{v:112,row:'dn',t:'LAST',s:'112.00'}]},
+   wh:`1 claim withheld: Analyst proposed stop 90.00, lower than the current 103.00. Stops may only tighten.`},
+  {tk:'SAMPLE-H3',v:'TRIM',sub:'entry 520.00 · last 545.00 · +1.0R',rule:'R1',ruletxt:'+1R reached: sell one third. The stop does not move down.',
+   s:{min:490,max:560,entry:520,last:545,old:496,nw:496,lab:[{v:496,row:'up',t:'STOP',s:'496.00'},{v:520,row:'dn',t:'ENTRY',s:'520.00'},{v:545,row:'up',t:'LAST · +1R',s:'545.00'}]}},
+  {tk:'SAMPLE-H4',v:'EXIT',sub:'entry 330.00 · last 309.50 · −1.1R',rule:'R4',ruletxt:'close below the stop 312.00: exit per the existing policy.',
+   s:{min:300,max:345,entry:330,last:309.5,old:312,nw:312,lab:[{v:312,row:'up',t:'STOP',s:'312.00'},{v:330,row:'up',t:'ENTRY',s:'330.00'},{v:309.5,row:'dn',t:'LAST (below stop)',s:'309.50'}]}}
+ ];
+ $('#ab-26d').innerHTML=`${mast('Explore',mright(true))}
+ <div class="lv-sub"><span>Briefing</span><span class="is-selected">Positions</span><span>Journal</span><span class="crumb">Positions › Analyst review · based on session 2026-09-25</span></div>
+ ${banner('nothing on this board: every position, price and verdict is a dummy. The R1 to R4 wording follows the existing exit policy printed on the real plan card (1/3 at +1R, breakeven after a close above +1R, trail the 10-day average).')}
+ <div class="an-body">
+  <div class="an-sheetgrid" style="grid-template-columns:minmax(0,1fr) 520px;margin-bottom:16px">
+   <div class="an-pol"><div class="an-bh">Existing exit policy · the only rules a verdict may cite<span class="r">${DUMMY}</span></div><ol><li><b>R1</b> one third sold at +1R</li><li><b>R2</b> stop to breakeven after a close above +1R</li><li><b>R3</b> trail the 10-day average (stop only ever rises)</li><li><b>R4</b> a close below the stop is an exit</li></ol></div>
+   <div class="an-blk"><div class="an-bh">What the Analyst may and may not do<span class="r">${DUMMY}</span></div><div style="padding:10px 14px" class="an-legend">
+    <div class="lr"><span class="an-lock">${LOCK}Stops may only tighten</span></div>
+    <div class="lr"><span>Flag deterioration: yes. Move a stop down, add size, average down: never.</span></div>
+    <div class="lr"><span class="lv-lock">${LOCK}Aggregates only</span><span>Remote model sees aggregate risk; position detail only with a local model or owner opt-in.</span></div></div></div>
+  </div>
+  <div class="an-pgrid">${P.map(pcard).join('')}</div>
+ </div>
+ <div class="lv-foot">HOLD = outline · TRAIL = ink fill · TRIM = warn outline · EXIT = red fill. Each verdict names the rule that fired; a flag without a rule stays a flag. Dashed tick = previous stop, solid tick = current stop, grey tick = entry, ▼ = last close.</div>`;
+})();
+</script>
+<script>
+/* ============================ 26e ANALYST LEDGER ============================ */
+(function(){
+ let seed=7; const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+ const gauss=()=>{let s=0;for(let i=0;i<6;i++)s+=rnd();return (s-3)/Math.sqrt(.5)};
+ function sample(k,mix){ // mix: probability of stop-out, then winners
+  const out=[]; for(let i=0;i<k;i++){ const u=rnd(); let r;
+   if(u<mix.stop) r=-1.05+gauss()*.07; else if(u<mix.stop+mix.flat) r=gauss()*.35; else r=1+Math.abs(gauss())*1.0+rnd()*.6;
+   out.push(Math.max(-2,Math.min(4,r))); } return out; }
+ function swarm(vals,x0,x1,y0,r,maxy){ // beeswarm in px
+  const X=v=>x0+(v+2)/6*(x1-x0); const placed=[]; const out=[];
+  vals.slice().sort((a,b)=>a-b).forEach(v=>{ const x=X(v); let y=0,k=0; const d=2*r+1.5;
+   const hit=(yy)=>placed.some(p=>Math.hypot(p.x-x,p.y-yy)<d);
+   while(hit(y)&&k<80){k++;y=(k%2?1:-1)*Math.ceil(k/2)*(d*.62);} if(Math.abs(y)>maxy) return; placed.push({x,y}); out.push({x,y:y0+y,v}); });
+  return out; }
+ const rows=[['Accepted',241,sample(48,{stop:.38,flat:.2}),'+38.4R','dot-a'],['All proposed',640,sample(128,{stop:.41,flat:.22}),'+41.2R','dot-p'],['Skipped (not taken)',399,sample(80,{stop:.43,flat:.23}),'+2.8R','dot-s']];
+ const med=(a)=>{const s=a.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)]};
+ const X0=190,X1=640;
+ let bees=`<svg class="an-svg" viewBox="0 0 700 410" role="img" aria-label="Outcome beeswarm: net R of accepted, all proposed and skipped (dummy)"><rect x="0" y="0" width="700" height="410" fill="var(--paper)"/>`;
+ [-2,-1,0,1,2,3,4].forEach(v=>{const x=X0+(v+2)/6*(X1-X0); bees+=`<line class="gridl" x1="${x}" y1="12" x2="${x}" y2="366"/><text x="${x}" y="388" text-anchor="middle" class="${v===0?'b':'mu'}">${v>0?'+':''}${v}R</text>`;});
+ bees+=`<line class="zero" x1="${X0+2/6*(X1-X0)}" y1="12" x2="${X0+2/6*(X1-X0)}" y2="366"/>`;
+ rows.forEach((r,i)=>{const cy=68+i*120; const pts=swarm(r[2],X0,X1,cy,5,46);
+  bees+=`<text x="8" y="${cy-18}" class="b">${r[0]}</text><text x="8" y="${cy}" >n=${r[1]}</text><text x="8" y="${cy+18}" class="b">net ${r[3]}</text>`;
+  pts.forEach(p=>bees+=`<circle class="${r[4]}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5"/>`);
+  const mx=X0+(med(r[2])+2)/6*(X1-X0); bees+=`<line class="med" x1="${mx}" y1="${cy-46}" x2="${mx}" y2="${cy+46}"/><rect class="lbg" x="${mx+6}" y="${cy-58}" width="50" height="15"/><text x="${mx+9}" y="${cy-46}" class="b">median</text>`;});
+ bees+=`</svg>`;
+ /* reliability */
+ const bk=[['Low',34,412,35],['Med',49,523,48],['High',61,312,62]]; const Y=v=>320-v*2.9; // 0..100 -> 250..20
+ let rel=`<svg class="an-svg" viewBox="0 0 700 420" role="img" aria-label="Reliability diagram by confidence bucket (dummy, future state)"><rect width="700" height="420" fill="var(--paper)"/>`;
+ [0,25,50,75,100].forEach(v=>rel+=`<line class="gridl" x1="64" y1="${Y(v)}" x2="680" y2="${Y(v)}"/><text x="56" y="${Y(v)+4}" text-anchor="end" class="mu">${v}%</text>`);
+ const cx=[160,372,584]; const tol=8;
+ rel+=`<polygon class="band" points="${cx.map((x,i)=>`${x},${Y(bk[i][3]+tol)}`).join(' ')} ${cx.slice().reverse().map((x,i)=>`${x},${Y(bk[2-i][3]-tol)}`).join(' ')}"/>`;
+ bk.forEach((b,i)=>{const h=b[1]*2.9; rel+=`<rect class="bar ${i===2?'hi':''}" x="${cx[i]-60}" y="${Y(b[1])}" width="120" height="${h}"/><text x="${cx[i]}" y="${Y(b[1])+22}" text-anchor="middle" class="big" style="fill:${i===2?'#fff':'var(--newsprint)'}">${b[1]}%</text><text x="${cx[i]}" y="${Y(b[1])+40}" text-anchor="middle" style="fill:${i===2?'#fff':'var(--newsprint)'}">n=${b[2]}</text><text x="${cx[i]}" y="346" text-anchor="middle" class="b">${b[0]}</text>`;});
+ rel+=`<text x="64" y="372" class="mu">y = share that reached +1R before the stop</text><text x="64" y="390" class="mu">band = frozen tolerance (±8 pp) around each bucket's target rate</text><text x="64" y="408" class="mu">bar inside the band = calibrated · ordered buckets, no model-stated percentages</text></svg>`;
+ /* brier */
+ const br=[['Analyst buckets',0.229,0.219,0.239,'dot-a'],['Engine rank order',0.241,0.231,0.251,'dot-p'],['Random pick',0.250,0.240,0.260,'dot-p'],['Take everything',0.248,0.238,0.258,'dot-p']];
+ const BX=v=>230+(v-0.20)/0.07*430;
+ let brs=`<svg class="an-svg" viewBox="0 0 700 250" role="img" aria-label="Brier score vs baselines (dummy)"><rect width="700" height="250" fill="var(--paper)"/>`;
+ [0.20,0.22,0.24,0.26,0.27].forEach(v=>brs+=`<line class="gridl" x1="${BX(v)}" y1="10" x2="${BX(v)}" y2="196"/><text x="${BX(v)}" y="216" text-anchor="middle" class="mu">${v.toFixed(2)}</text>`);
+ br.forEach((b,i)=>{const y=36+i*44; brs+=`<text x="8" y="${y-2}" class="b">${b[0]}</text><text x="8" y="${y+14}" class="mu">${b[1].toFixed(3)} · n=640</text><line class="ci" x1="${BX(b[2])}" y1="${y}" x2="${BX(b[3])}" y2="${y}"/><circle class="${b[4]}" cx="${BX(b[1])}" cy="${y}" r="9"/>`;});
+ brs+=`<text x="230" y="240" class="mu">lower is better · thick bar = 95% interval · dot = score</text></svg>`;
+ /* drift */
+ const dv=[.12,.18,.1,.22,.2,.28,.15,.24,null,null,null,.05,.1,.16,.12,null,null,null,.08,.2,.26,.3]; const mark={8:['MODEL CHANGE','calibration reset'],15:['PROMPT v0.2','calibration reset']};
+ let dr=`<svg class="an-svg" viewBox="0 0 700 300" role="img" aria-label="Drift strip with model and prompt change markers (dummy)"><rect width="700" height="300" fill="var(--paper)"/><line class="zero" x1="20" y1="150" x2="690" y2="150"/><text x="20" y="96" class="mu">+0.4R</text><text x="20" y="214" class="mu">−0.4R</text>`;
+ dv.forEach((v,i)=>{const x=60+i*29; if(v===null){dr+=`<rect class="rc" x="${x}" y="100" width="21" height="100"/>`;} else {dr+=`<rect class="cu" x="${x}" y="${150-v*250}" width="21" height="${v*250}"/>`;}});
+ Object.keys(mark).forEach(k=>{const x=60+k*29-5; dr+=`<line class="mkl" x1="${x}" y1="40" x2="${x}" y2="230"/><rect class="rst" x="${x-4}" y="30" width="150" height="34"/><text x="${x+4}" y="45" class="b" style="fill:var(--warn)">${mark[k][0]}</text><text x="${x+4}" y="59" style="fill:var(--ink)">${mark[k][1]}</text>`;});
+ dr+=`<text x="60" y="270" class="mu">each column = rolling 30 proposals, oldest → newest</text><text x="60" y="264" class="mu" style="opacity:0"> </text></svg>`;
+ const dnote=`<div class="cb"><span class="an-mini" style="color:var(--ink)">Hatched = fewer than 30 proposals since the reset: not shown. Latest window: <b>+0.30R · n=30</b>.</span></div>`;
+
+ const ghost=(t)=>`<div class="an-ghostc"><b>${t}</b><span>PLACEHOLDER · NO VALUES</span><span>n=0 · not evaluated</span></div>`;
+ const tile=(t,v,sub)=>`<div class="an-tile"><span class="t">${t}</span><span class="v z">${v}</span><span class="n">${sub}</span></div>`;
+ $('#ab-26e').innerHTML=`${mast('Explore',mright(false))}
+ <div class="lv-sub"><span>Edge</span><span>Overlays</span><span class="is-selected">Analyst ledger</span><span>Shadow</span><span class="crumb">Lab › Analyst ledger / track record · append-only</span></div>
+ ${banner('nothing. The forward ledger has no records yet, so every figure here is empty or a stamped dummy.')}
+ <div class="an-body">
+  <div class="an-blk" style="margin-bottom:16px"><div class="an-bh">Today · the real state<span class="r"><span class="lv-dummy">n=0 · NOTHING TO DUMMY HERE · EMPTY</span></span></div>
+   <div style="padding:14px;display:flex;flex-direction:column;gap:14px">
+    <div class="an-tiles">${tile('Proposals made','0','n=0')}${tile('Accepted','0','n=0')}${tile('Filled by the engine rules','0','n=0')}${tile('Net R (accepted / all / skipped)','—','n=0 · n=0 · n=0')}</div>
+    <div class="an-empty"><span class="big">n=0 · no forward record yet</span><br><p>The Analyst cannot be backtested: the model has already seen the history. Only a forward, logged paper trail counts.</p><br><p>Confidence stays UNCALIBRATED until a bucket has n ≥ 250 resolved proposals and its error is inside the frozen tolerance.</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+     <div class="an-need"><div class="an-lab" style="margin:0">Unlocks the number<span class="r">${conf('shown everywhere until earned')}</span></div>
+      <div class="rq-t" style="margin-top:6px">Sessions logged <b>0 of 60</b> (needed before any confidence figure)</div><div class="rq"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="rq-t">Resolved proposals in the best bucket <b>0 of 250</b></div><div class="rq"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+     <div><div class="an-lab">Promotion ladder · each step needs the Lab keep rule on net R and the owner's approval</div><div class="an-ladder"><div class="is-cur">Shadow<small>logged only; nothing shown as a call</small></div><div>Advisory<small>shown as a proposal; owner decides</small></div><div>Gate<small>may suppress or require a signal</small></div></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">${ghost('Outcome beeswarm')}${ghost('Reliability diagram')}${ghost('Brier vs baselines')}${ghost('Drift strip')}</div>
+   </div></div>
+  <div class="an-future"><div class="fh"><b>Future state · illustration only</b><span class="lv-dummy">DESIGN DUMMY DATA · NOT REAL VALUES</span><span class="an-mini" style="color:var(--ink)">What this screen shows after ≥ 60 forward sessions. The one frame where a calibrated bucket may appear.</span></div>
+   <div style="padding:14px 14px 0"><div class="an-callout"><span class="an-conf"><span class="an-cm"><i class="f">Low</i><i class="f">Med</i><i class="f b">High</i></span></span><span class="big"><span>High:</span> 61% of 312 reached +1R</span><span class="an-ct"><em>EMPIRICAL rate · n=312 · not the model's own number · calibration error inside the frozen tolerance</em></span><span class="an-sp lv-dummy">DUMMY · FUTURE STATE</span></div></div>
+   <div class="an-fgrid">
+    <div class="an-chart"><div class="ch">Outcome beeswarm · net R<span class="r">1 dot = 5 proposals · n beside each row</span><span class="lv-dummy">DUMMY</span></div>${bees}</div>
+    <div class="an-chart"><div class="ch">Reliability · per confidence bucket<span class="r">n beside each bar</span><span class="lv-dummy">DUMMY</span></div>${rel}</div>
+    <div class="an-chart"><div class="ch">Drift · rolling 30 proposals<span class="r">markers reset calibration</span><span class="lv-dummy">DUMMY</span></div>${dr}${dnote}</div>
+    <div class="an-chart"><div class="ch">Brier score vs baselines<span class="r">n=640 each</span><span class="lv-dummy">DUMMY</span></div>${brs}</div>
+    <div class="wide an-tiles">${['Proposals made|640|n=640','Accepted|241|n=241 · 38% of made','Filled|198|n=198 · 82% of accepted','Net R accepted · all · skipped|+38.4 · +41.2 · +2.8|n=241 · 640 · 399'].map(s=>{const a=s.split('|');return `<div class="an-tile"><span class="t">${a[0]}</span><span class="v">${a[1]}</span><span class="n">${a[2]}</span></div>`}).join('')}</div>
+   </div></div>
+ </div>
+ <div class="lv-foot">A model or prompt change resets calibration: the strip hatches until 30 new proposals exist. No percentage appears without its n. Accepted vs skipped shows whether the owner's selection added or lost R.</div>`;
+ // pattern defined inside the artboard so Night resolves its own tokens
+ $('#ab-26e').insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="an-hatch-e" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--paper)"/><rect width="2" height="6" style="fill:var(--ink-muted)"/></pattern></defs></svg>`);
+})();
+
+/* ============================ 26f STATES ============================ */
+(function(){
+ const fm=(no,title,body,r)=>`<div class="lv-fm"><div class="fh"><span class="no">${String(no).padStart(2,'0')}</span><b>${title}</b><span class="r">${r||''}</span></div><div class="fb">${body}</div><div class="fd">${DUMMY}</div></div>`;
+ const post=(cur)=>window.POSTURE(cur);
+ const brief=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="an-brief" style="padding:8px 14px">Briefing<i></i></span><span class="an-mini" style="color:var(--ink)">fresh report for the current build</span></div>
+  <div class="an-moves"><div class="l"><span class="an-A">A</span><b>Analyst: 3 proposals · posture Defensive</b><a>→</a></div></div>
+  <div class="an-mini">Session 2026-09-25 · hash 7f3a… · Model ${MODEL} · Prompt v0.0-placeholder · Generated 18:42 · ${NP}</div>`;
+ const gen=`<div class="an-steps"><i>1 Pack frozen</i><i class="c">2 Reading charts</i><i class="o">3 Drafting</i><i class="o">4 Validating</i></div>
+  <div class="an-skel"><i class="d"></i><i></i><i></i></div><div class="an-skel"><i class="d"></i><i></i><i></i></div>
+  <div class="lv-gbar" style="margin:0 -10px -10px;border-top:2px solid var(--ink)"><span>Step 2 of 4 · est. cost 0.04 · 5,310 tokens in (dummy)</span><button class="lv-mini-btn" style="margin-left:auto">Cancel</button></div>`;
+ const old=`<div style="position:relative"><div class="an-dim">${post(3)}<div class="lv-gen" style="margin-top:10px">${GST}<p style="margin:0">The regime is BEAR since 2026-09-24 and the Analyst leans to reduced size…</p></div></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><span class="an-oldstamp">OUT OF DATE</span><span class="an-mini" style="color:var(--ink)">pack hash 7f3a… → 91c2… (a newer build exists)</span><button class="an-btn pri an-sp">Refresh</button></div><p class="an-mini" style="margin:6px 0 0">Old text is never reused as current. Nothing on this report can be accepted while stale.</p></div>`;
+ const withheld=`<div class="an-card is-buy" style="box-shadow:none"><div class="fl"><span class="rk">#1</span><span class="tk" style="font-size:16px">COFORGE</span><span class="an-v buy">BUY</span><div class="r">${NP}</div></div><div class="bd" style="gap:8px"><div class="an-eng"><span>E3</span><b>limit 1803.40</b><span>stop</span><b>1758.10</b></div><div class="lv-gen an-gen">${GST}<ul><li>Price is below the limit; the entry has not triggered ${ev('E4')}</li></ul></div><div class="lv-withheld">1 claim withheld: stated entry 1,812.00 did not equal the engine entry 1803.40. The claim is hidden; the rest stands.</div><span class="an-mini">validator rejections on this report: 1 · counted in Health</span></div></div>`;
+ const unav=`<div class="lv-unav"><span class="hd">Briefing unavailable · the tool is unchanged</span><br><p>Reason: the request timed out after 20 s (dummy). EOD plan, setups, journal and positions are intact.</p></div><div class="lv-reasons"><span>OFF</span><span>QUOTA</span><span class="is-on">TIMEOUT</span><span>OFFLINE</span></div><div style="display:flex;gap:10px;align-items:center"><button class="an-btn">Try again</button><span class="an-mini">Masthead Briefing button shows no dot.</span></div>`;
+ const over=`<div class="lv-budget"><div style="display:flex;align-items:center;gap:10px"><b style="font:700 14px var(--font-ui)">Analyst paused · over budget</b><span class="lv-st err" style="margin-left:auto">PAUSED</span></div><div class="an-fillbar" style="margin-top:10px"><i style="width:100%"></i></div><div style="display:flex;justify-content:space-between;font:12px var(--font-mono);color:var(--ink);margin-top:6px"><span>spend today 1.00 of cap 1.00 (dummy)</span><span>18,420 tokens</span></div></div><div class="an-mini">Raise the cap in Health. No call is made while paused; the last report stays dated and unchanged.</div>`;
+ const cash=`${post(4)}<div class="an-empty" style="padding:10px 12px"><span class="big" style="font-size:15px">0 proposals · posture Cash</span><br><p>No new trades is today's answer. This is a valid report, not an error.</p></div><div class="an-bud" style="padding:0"><div class="tr"><i class="u" style="width:26.7%"></i><i class="rm" style="width:73.3%"></i></div><div class="tl"><span>NEW TRADES LEFT</span><span class="sq"><i class="o"></i><i class="o"></i></span><b>0 of 0</b><span class="an-mini">new risk ₹0</span></div></div>`;
+ const unc=`<div class="an-lab" style="margin:0">A · no record yet</div>${conf()}
+  <div class="an-lab" style="margin:6px 0 0">B · some record, still not enough<span class="r"></span></div>${conf('118 of 250 resolved')}<div class="an-fillbar"><i class="b" style="width:47.2%"></i><i class="h" style="width:52.8%"></i></div>
+  <p class="an-lead">Even with <b>n=118</b> no number appears: below 250 resolved proposals the meter stays hatched. Once a bucket qualifies it shows its <b>empirical</b> rate and n, never the model's own percentage. That frame exists once, in 26e, and is stamped future state.</p>`;
+ $('#ab-26f').innerHTML=`${mast('Explore',mright(true))}${banner('nothing on this board; the only strings quoted from the engine are COFORGE E3 limit entry 1803.40 and stop 1758.10 in state 04.')}
+ <div class="an-body"><div class="an-states">
+  ${fm(1,'Report ready',brief)}${fm(2,'Generating',gen,'<span class="lv-st stale">STEPPED · NO SPINNER</span>')}
+  ${fm(3,'Out of date',old,'<span class="an-oldstamp" style="transform:none">HASH CHANGED</span>')}${fm(4,'Claim withheld (validator)',withheld)}
+  ${fm(5,'Unavailable (off · quota · timeout)',unav)}${fm(6,'Over budget',over)}
+  ${fm(7,'Posture = Cash',cash,'<span class="lv-st na">VALID ANSWER</span>')}${fm(8,'Uncalibrated confidence',unc)}
+ </div></div><div class="lv-foot">Also rendered elsewhere: withheld plan shown as WATCH only and engine-vs-Analyst conflict (26b), track-record empty state and the one calibrated frame (26e), second-opinion states (26g).</div>`;
+})();
+
+/* ============================ 26g SECOND OPINION ============================ */
+(function(){
+ const ic={agree:'<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>',
+  dis:'<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>',
+  uns:'<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 6.5a4 4 0 1 1 5.5 3.6c-1 .6-1.5 1.2-1.5 2.4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="7.6" y="14" width="3" height="3" fill="currentColor"/></svg>',
+  none:'<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 3"/></svg>'};
+ const TG=`SatMaps · COFORGE · observed break\nPlan E3 limit 1803.40 · stop 1758.10 · target 1989.70\nTwo recorded prices at or above 1803.40 (11:02 and 11:17 exchange time, delayed 15 min; dummy samples).\nThis is an observation, not an order or a position.`;
+ const so=(o)=>`<article class="an-so"><div class="sh"><span>${o.t}</span><div class="r"><span class="an-shadow" style="background:var(--paper)">SHADOW MODE</span></div></div><div class="sb">
+  <div class="ev-line"><span>EV-0007 (dummy)</span><span><b>COFORGE</b> observed break of the frozen E3 limit 1803.40</span>${chipDelayed}</div>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="an-sig ${o.cls}">${ic[o.cls==='agree'?'agree':o.cls==='dis'?'dis':o.cls==='uns'?'uns':'none']}${o.word}</span>${o.cls==='none'?'':conf()}</div>
+  ${o.reasons?`<div class="lv-gen an-gen">${GST}<ul>${o.reasons.map(r=>`<li>${r}</li>`).join('')}</ul></div>`:`<div class="an-mini" style="color:var(--ink)">No second opinion arrived inside the budget: ${o.why}.</div>`}
+  <div><div class="an-lab">Latency budget 10.0 s · static bar, never a spinner<span class="r">${DUMMY}</span></div><div class="an-lat"><i class="${o.cls==='none'?'h':''}" style="width:${o.lat}%"></i>${o.cls==='none'?'':`<u style="left:${o.lat}%"></u>`}</div><div class="an-latl"><span>0 s</span><span>${o.latl}</span><span>10 s budget</span></div></div>
+  <div><div class="an-lab">Telegram text · preview, dry-run<span class="r">${DUMMY}</span></div><div class="an-tg"><div class="th"><span>1 · Deterministic text, always first</span></div><div class="tb">${TG}</div>${o.tl}</div></div>
+  <p class="an-mini" style="margin:0">Shadow mode: this annotates the alert and writes to the ledger. It suppresses and holds nothing. ${o.foot||''}</p></div></article>`;
+ const tl=(w,t)=>`<div class="tl"><b>2 · Optional, labelled · Analyst second opinion · shadow · UNCALIBRATED</b>${w}: ${t}</div>`;
+ const A=[
+  {t:'Second opinion · AGREE',cls:'agree',word:'AGREE',lat:62,latl:'arrived 6.2 s',reasons:[`Two samples sit above the level and the stack is intact (dummy) ${ev('E4')}`,`Regime caveat: BEAR since 2026-09-24, so size stays reduced ${ev('E1')}`],tl:tl('AGREE',`the observed break fits the frozen plan; regime caution applies ${ev('E4')}`)},
+  {t:'Second opinion · DISAGREE',cls:'dis',word:'DISAGREE',lat:89,latl:'arrived 8.9 s',reasons:[`Both samples are within one tick of the level, not clearly through it (dummy) ${ev('E13')}`,`Volume on the break is below the pack average (dummy) ${ev('E14')}`,`Breadth is narrowing (dummy) ${ev('E2')}`],tl:tl('DISAGREE',`volume and margin look thin ${ev('E13')} ${ev('E14')}`)},
+  {t:'Second opinion · UNSURE',cls:'uns',word:'UNSURE',lat:94,latl:'arrived 9.4 s',reasons:[`Only one recorded sample is above the level; the second is missing (dummy) ${ev('E13')}`,`Not enough evidence either way ${ev('E13')}`],tl:tl('UNSURE','one sample only; no view')},
+  {t:'Second opinion · none (timeout)',cls:'none',word:'no second opinion',lat:100,latl:'10.0 s · timed out',why:'timeout',tl:`<div class="tl is-none"><b>No second opinion</b>no second opinion · signal sent unfiltered</div>`,foot:'The same text goes out for error, quota or UNCALIBRATED.'}
+ ];
+ $('#ab-26g').innerHTML=`${mast('Explore',mright(true))}
+ <div class="lv-sub"><span>Briefing</span><span class="is-selected">Watchlist</span><span class="crumb">Watchlist › Event › Second opinion · later (needs an admitted provider)</span></div>
+ ${banner('the frozen COFORGE E3 limit 1803.40, stop 1758.10 and target 1989.70 inside the Telegram text. The event itself, both samples, times, latency and every model line are dummies; the provider is not admitted.')}
+ <div class="an-body">
+  <div class="an-flow" style="margin-bottom:16px"><div><b>1 · Event</b>Deterministic engine records an observed break against the frozen plan.</div><div class="is-sh"><b>2 · Second opinion, ≤ 10 s</b>Analyst reads the event, frozen plan, samples and day pack. Shadow: annotation only.</div><div><b>3 · Telegram</b>Deterministic text first; the labelled line is optional, never the only content.</div><div class="is-sh"><b>4 · Ledger</b>Opinion and its later outcome are logged. Gating needs 26e's gate step and a Lab win out of sample.</div></div>
+  <div class="an-sogrid">${A.map(so).join('')}</div>
+  <div class="an-rules" style="margin-top:16px"><ul><li>Never blocks: timeout, error, quota or UNCALIBRATED sends the deterministic signal unfiltered, labelled “no second opinion”.</li><li>Calibrated bucket appears only after the gate step; until then every opinion is stamped UNCALIBRATED, n=0.</li><li>A watch is not a position: observation words only, no P&amp;L, no exit language.</li></ul></div>
+ </div>
+ <div class="lv-foot">Shape plus word for every state: check = AGREE, cross = DISAGREE, question = UNSURE, dashed circle = none. Colour is never the only signal. Telegram previews are dry-run, not delivery receipts.</div>`;
+})();
+</script>
+
+</body></html>

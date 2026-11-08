@@ -1,0 +1,3937 @@
+/* V1-A/B · Market Atlas shell and Today canvas. All color is semantic-token driven. */
+.map-header { position:relative; z-index:70; padding:0; border:0; background:var(--surface-1); box-shadow:var(--shadow-1); }
+.satmaps-topbar { min-height:58px; display:flex; align-items:center; gap:clamp(12px,2vw,30px); padding:0 clamp(12px,2vw,28px); border-bottom:1px solid var(--border); background:var(--surface-1); }
+.satmaps-brand { display:flex; align-items:center; gap:9px; flex:0 0 auto; }
+.satmaps-mark { width:24px; height:24px; }
+.mark-tile { fill:var(--neutral); }
+.mark-bull { fill:var(--up); }.mark-chop { fill:var(--warn); }.mark-bear { fill:var(--down); }
+.satmaps-wordmark { color:var(--ink-1); font-size:var(--fs-18); font-weight:800; letter-spacing:-.04em; }
+.satmaps-session { border-left:1px solid var(--border); padding-left:9px; color:var(--ink-2); font:600 var(--fs-11) var(--font-num); white-space:nowrap; }
+.satmaps-primary-nav { position:relative; display:flex; align-items:center; gap:3px; min-width:0; flex:1; height:58px; }
+.satmaps-primary-tabs { display:contents !important; }
+.satmaps-nav-tab { position:relative; z-index:1; display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 12px; border:1px solid transparent; border-radius:var(--radius-1); background:transparent; color:var(--ink-2); font:600 var(--fs-13) var(--font-ui); white-space:nowrap; cursor:pointer; transition:color .16s ease, background-color .16s ease; }
+.satmaps-nav-tab:hover { color:var(--ink-1); background:var(--surface-2); }
+.satmaps-nav-tab.is-active { color:var(--ink-1); background:var(--surface-2); border-color:var(--border); box-shadow:var(--surface-top-highlight); }
+.satmaps-nav-tab:focus-visible,.header-icon-button:focus-visible { outline:2px solid var(--info); outline-offset:2px; }
+.nav-active-pill { display:none; }
+.satmaps-more-wrap { position:relative; }
+.satmaps-more-menu { position:fixed; top:8px; left:8px; z-index:1000; min-width:180px; max-width:min(280px,calc(100vw - 16px)); max-height:calc(100vh - 16px); overflow-y:auto; padding:5px; border:1px solid var(--border); border-radius:var(--radius-2); background:var(--surface-2); box-shadow:var(--shadow-2); }
+.satmaps-more-menu[hidden] { display:none; }
+.satmaps-more-item { display:block; width:100%; padding:9px 10px; border:0; border-radius:var(--radius-1); background:transparent; color:var(--ink-2); text-align:left; font:500 var(--fs-13) var(--font-ui); cursor:pointer; }
+.satmaps-more-item:hover,.satmaps-more-item:focus-visible { color:var(--ink-1); background:var(--surface-3); outline:2px solid var(--info); }
+.satmaps-actions { display:flex; align-items:center; gap:7px; flex:0 0 auto; }
+.header-icon-button { display:inline-flex; align-items:center; gap:7px; min-height:34px; padding:0 9px; border:1px solid var(--border); border-radius:var(--radius-1); background:var(--surface-2); color:var(--ink-2); cursor:pointer; }
+.header-icon-button kbd { color:var(--ink-3); font:500 var(--fs-11) var(--font-num); }
+.satmaps-status { display:flex; align-items:center; gap:6px; min-height:30px; padding:0 8px; border:1px solid var(--border); border-radius:var(--radius-1); color:var(--ink-2); font:700 var(--fs-11) var(--font-num); white-space:nowrap; }
+.satmaps-status .live-dot { animation:none !important; background:var(--neutral); box-shadow:none; }
+.satmaps-stat-slot { min-width:0; }
+.satmaps-stat-slot .pulse-strip { position:relative; top:auto; z-index:auto; height:36px; padding:0 clamp(12px,2vw,28px); background:var(--bg); border-bottom:1px solid var(--border); }
+.satmaps-stat-slot .pulse-item { min-width:max-content; }
+.satmaps-stat-slot .pulse-item:first-child .pulse-k::before { content:""; display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:0; background:currentColor; vertical-align:1px; }
+.header-row-primary,.header-row-map { display:none !important; }
+.today-hero-layout { box-sizing:border-box; }
+.today-hero-layout.is-today { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,370px); gap:var(--sp-4); height:calc(100vh - 94px); min-height:580px; padding:var(--sp-4) clamp(12px,2vw,28px); overflow:hidden; }
+.cards-hero { min-width:0; min-height:0; display:flex; flex-direction:column; border:1px solid var(--border); border-radius:var(--radius-3); background:var(--surface-1); box-shadow:var(--surface-top-highlight),var(--shadow-1); overflow:hidden; }
+.cards-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:var(--sp-2); min-height:54px; padding:8px 12px; border-bottom:1px solid var(--border); background:var(--surface-2); }
+.cards-controls { display:flex; align-items:center; flex-wrap:wrap; gap:var(--sp-2); }
+.cards-toolbar .modes { display:flex; align-items:center; gap:2px; padding:3px; border:1px solid var(--border); border-radius:var(--radius-1); background:var(--bg); }
+.cards-toolbar .modes button { min-height:28px; padding:0 8px; border:0; border-radius:4px; background:transparent; color:var(--ink-2); font:600 var(--fs-11) var(--font-num); }
+.cards-toolbar .modes button.on { background:var(--surface-3); color:var(--ink-1); }
+.cards-toolbar .view-menu-wrap { margin:0; }
+.cards-toolbar .view-menu-wrap > button { min-height:32px; }
+.cards-toolbar .vp-row.filters { display:flex; align-items:center; gap:5px; margin:0; padding:0; border:0; background:transparent; }
+.cards-toolbar .vp-row.filters .muted { display:none; }
+.cards-toolbar select,.cards-toolbar .fb-search-wrap input { min-height:34px; border:1px solid var(--border); border-radius:var(--radius-1); background:var(--bg); color:var(--ink-1); }
+.cards-toolbar .fb-search-wrap { margin-left:auto; }
+.cards-toolbar .fb-search-wrap input { width:min(250px,30vw); padding:0 26px 0 28px; }
+.hero-window-note { margin-left:auto; color:var(--ink-3); font:500 var(--fs-11) var(--font-num); letter-spacing:.02em; }
+.cards-map-slot { min-height:0; flex:1; overflow:auto; overscroll-behavior:contain; scrollbar-color:var(--surface-3) transparent; }
+.cards-map-slot #map { display:block; min-height:100%; padding:var(--sp-3); background-color:var(--surface-1); background-image:linear-gradient(to right,color-mix(in srgb,var(--border) 34%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--border) 34%,transparent) 1px,transparent 1px); background-size:32px 32px; }
+.cards-map-slot .sector { margin:0 0 var(--sp-4); padding:0 0 var(--sp-3); border-bottom:1px solid var(--border); }
+.cards-map-slot .sectorhead { position:relative; top:auto; padding:7px 9px; border-left-color:var(--regime); background:var(--surface-2); }
+.cards-map-slot .group,.cards-map-slot .industry { display:block; margin:var(--sp-2) 0; }
+.cards-map-slot .grouphead { position:relative; top:auto; padding:6px 2px; color:var(--ink-2); }
+.cards-map-slot .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:var(--sp-2); }
+.cards-map-slot .card { width:auto; min-width:0; border-color:var(--border); border-radius:var(--radius-2); background:var(--surface-2); box-shadow:var(--surface-top-highlight); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.cards-map-slot .card:hover,.cards-map-slot .card:focus-within { transform:translateY(-2px); border-color:var(--regime); box-shadow:var(--shadow-1); }
+.cards-map-slot .cardhead { padding:9px 11px; background:var(--surface-3); border-bottom-color:var(--border); }
+.cards-map-slot .cardhead .row1 b { font-size:var(--fs-13); }
+.cards-map-slot .chip { border-radius:var(--radius-1); }
+.today-rail { min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain; border:1px solid var(--border); border-radius:var(--radius-3); background:var(--surface-1); box-shadow:var(--surface-top-highlight),var(--shadow-1); }
+.today-rail #today { display:block; min-height:100%; padding:var(--sp-3); }
+.today-hero-layout.is-explore { display:none; }
+.today-hero-layout.is-explore.is-explore-map { display:flex; flex-direction:column; height:calc(100vh - 88px); min-height:0; padding:8px 12px 12px; }
+.today-hero-layout.is-explore.is-explore-map #cards-hero { display:flex; flex:1; min-height:0; border-radius:0; }
+.today-hero-layout.is-explore.is-explore-map #today-rail { display:none; }
+body:has(.today-hero-layout.is-today) { overflow:hidden; }
+@media (min-width:1500px) { .cards-map-slot .cards { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:1050px) {
+  .satmaps-topbar { gap:10px; padding-inline:12px; }
+  .satmaps-session { display:none; }
+  .satmaps-nav-tab { padding-inline:8px; }
+  .today-hero-layout.is-today { grid-template-columns:minmax(0,1fr) 320px; gap:10px; padding:10px 12px; }
+}
+@media (max-width:760px) {
+  .satmaps-topbar { min-height:52px; flex-wrap:wrap; gap:4px 9px; padding:5px 10px; }
+  .satmaps-wordmark { font-size:var(--fs-15); }
+  .satmaps-primary-nav { order:3; flex-basis:100%; height:38px; overflow-x:auto; }
+  .satmaps-nav-tab { height:32px; padding-inline:9px; font-size:var(--fs-12); }
+  .satmaps-actions { margin-left:auto; }
+  .satmaps-actions .satmaps-status { display:none; }
+  .header-icon-button kbd { display:none; }
+  .satmaps-stat-slot .pulse-strip { height:34px; padding-inline:8px; }
+  .satmaps-stat-slot .pulse-item { padding-inline:7px; }
+  .today-hero-layout.is-today { display:flex; flex-direction:column; height:auto; min-height:calc(100vh - 124px); overflow:visible; padding:8px; }
+  .cards-hero { min-height:65vh; overflow:visible; }
+  .cards-map-slot { min-height:50vh; overflow:visible; }
+  .cards-map-slot .cards { grid-template-columns:minmax(0,1fr); }
+  .cards-toolbar { gap:6px; padding:7px; }
+  .cards-toolbar .modes { max-width:100%; overflow-x:auto; }
+  .cards-toolbar .fb-search-wrap { margin-left:0; flex:1 1 150px; }
+  .cards-toolbar .fb-search-wrap input { width:100%; }
+  .hero-window-note { margin-left:0; }
+  .today-rail { overflow:visible; }
+  body:has(.today-hero-layout.is-today) { overflow:auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .satmaps-nav-tab,.cards-map-slot .card,.satmaps-stat-slot .pulse-item:first-child .pulse-k::before { transition:none !important; animation:none !important; }
+  .cards-map-slot .card:hover,.cards-map-slot .card:focus-within { transform:none; }
+}
+
+/* Focus-only element: ink on the blue accent was 2.79:1 (measured by
+   tools/sb_contrast.cjs). Bone on the same blue is 6.71:1. Scoped here rather than
+   edited into app.css so the change stays in this wave's own file. */
+html[data-theme="signal"] .skip-link { color: var(--sig-bone); }
+html[data-theme="signal"] .drawer-gate-disarmed { color:var(--sig-down); font-weight:700; }
+
+/* Signal Brutalism. Primitive tokens live here; semantic names are the existing
+   --bg/--ink/--up set so Cards, Flow, Breadth and the tables inherit one theme.
+   Category pigments are not up/down. */
+html[data-theme="signal"] {
+  color-scheme: light;
+  --sig-bone: #F4F1EA;
+  --sig-ink: #121212;
+  --sig-paper: #FFFDF7;
+  --sig-cobalt: #1F3BFF;
+  --sig-acid: #121212;
+  --sig-coral: #C8102E;
+  --sig-lime: #007A50;
+  --sig-violet: #6B6558;
+  /* Composite names used by the shared chart/card CSS; bind them to the
+     established Signal primitives so absent aliases cannot erase fills. */
+  --sig-muted: var(--sig-violet);
+  --sig-blue: var(--sig-cobalt);
+  --sig-up: var(--sig-lime);
+  --sig-down: var(--sig-coral);
+  /* S-10 (2026-09-29): the today-rail sheet rows sit on --sig-ink; the light-theme badge
+     colours measured 3.14–3.48 there (contrast audit, 9 nodes: disc-warn/disc-ok/disc-up).
+     Dark-surface brights — every value measured >=4.5 on #121212. */
+  --sig-lime-bright: #2EE59D;
+  --sig-amber-bright: #FFB020;
+  --sig-coral-bright: #FF4058;
+  --sig-cobalt-bright: #7A92FF;
+  --bg: var(--sig-bone);
+  --surface-1: var(--sig-paper);
+  --surface-2: #E8E3D8;
+  --surface-3: #E8E3D8;
+  --border: var(--sig-ink);
+  --border-subtle: #6B655859;
+  --ink-1: var(--sig-ink);
+  --ink-2: #121212;
+  --ink-3: #6B6558;
+  --up: #007A50;
+  --down: #C8102E;
+  --warn: #955300;
+  --info: var(--sig-cobalt);
+  --neutral: #5C564C;
+  --surface-top-highlight: none;
+  --shadow-1: 3px 3px 0 var(--sig-ink);
+  --shadow-2: 6px 6px 0 var(--sig-ink);
+  --shadow-3: 8px 8px 0 var(--sig-cobalt);
+  --radius-1: 0px;
+  --radius-2: 0px;
+  --radius-3: 0px;
+  --radius-card: 0px;
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --ease: steps(4, end);
+}
+html[data-theme="signal"] body {
+  background: var(--sig-bone);
+  color: var(--sig-ink);
+  font-family: var(--font-ui);
+}
+html[data-theme="signal"] :focus-visible {
+  outline: 3px solid var(--sig-cobalt);
+  outline-offset: 2px;
+}
+html[data-theme="signal"] .glass,
+html[data-theme="signal"] .drawer,
+html[data-theme="signal"] [data-satmaps-morph] {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html[data-theme="signal"] .live-dot,
+html[data-theme="signal"] .satmaps-stat-slot .pulse-item:first-child .pulse-k::before {
+  animation: none !important;
+}
+
+html[data-theme="signal"] .satmaps-topbar {
+  min-height: 64px;
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  border-bottom: 3px solid var(--sig-ink);
+}
+html[data-theme="signal"] .satmaps-wordmark { color: var(--sig-bone); font-size: 28px; letter-spacing: -0.05em; text-transform: uppercase; }
+/* Contrast fix (measured 2026-09-27 in the browser, tools/sb_contrast.cjs): the
+   session stamp sits on the ink masthead, so ink text is ink-on-ink. Bone on ink is
+   16.6:1. !important is deliberate: explore.js sets an INLINE colour on this element
+   when it stamps the session, and an inline style beats any selector — a plain rule
+   here measured 2.79:1 even at id specificity, i.e. it silently did nothing. */
+html[data-theme="signal"] .satmaps-session { color: var(--sig-bone) !important; border-left-color: var(--sig-bone); font-size: 13px; }
+html[data-theme="signal"] .satmaps-nav-tab {
+  height: 40px;
+  border-radius: 0;
+  border: 2px solid transparent;
+  color: var(--sig-bone);
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+html[data-theme="signal"] .satmaps-nav-tab:hover { background: #2A2A2A; color: var(--sig-bone); }
+html[data-theme="signal"] .satmaps-nav-tab.is-active {
+  background: var(--sig-cobalt);
+  color: var(--sig-bone);
+  border-color: var(--sig-cobalt);
+  box-shadow: none;
+}
+html[data-theme="signal"] .header-icon-button,
+html[data-theme="signal"] .satmaps-status {
+  border: 2px solid var(--sig-bone);
+  border-radius: 0;
+  background: transparent;
+  color: var(--sig-bone);
+  box-shadow: none;
+}
+html[data-theme="signal"] #today .p-open {
+  color: var(--sig-bone);
+  border-color: var(--sig-bone);
+  background: transparent;
+}
+html[data-theme="signal"] .satmaps-stat-slot .pulse-strip {
+  height: 42px;
+  background: var(--sig-bone);
+  border-bottom: 3px solid var(--sig-ink);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .satmaps-stat-slot .pulse-item:first-child {
+  background: var(--sig-acid);
+  color: var(--sig-ink);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+html[data-theme="signal"] .hero-window-note { display: none; }
+
+html[data-theme="signal"] .today-hero-layout.is-today { gap: 0; padding: 0; height: calc(100vh - 110px); }
+html[data-theme="signal"] .cards-hero,
+html[data-theme="signal"] .today-rail {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-theme="signal"] .cards-hero { border-right: 3px solid var(--sig-ink); background: var(--sig-bone); }
+html[data-theme="signal"] .cards-toolbar {
+  background: var(--sig-paper);
+  border-bottom: 3px solid var(--sig-ink);
+  border-radius: 0;
+}
+html[data-theme="signal"] .cards-toolbar .modes,
+html[data-theme="signal"] .cards-toolbar select,
+html[data-theme="signal"] .cards-toolbar .fb-search-wrap input,
+html[data-theme="signal"] .ctrlbtn {
+  border: 2px solid var(--sig-ink);
+  border-radius: 0;
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .cards-toolbar .modes button.on,
+html[data-theme="signal"] .ctrlbtn.on { background: var(--sig-ink); color: var(--sig-bone); }
+html[data-theme="signal"] .cards-map-slot #map {
+  background-color: var(--sig-bone);
+  background-image: linear-gradient(to right, #14141422 1px, transparent 1px), linear-gradient(to bottom, #14141422 1px, transparent 1px);
+}
+html[data-theme="signal"] .cards-map-slot .sector { border-bottom: 3px solid var(--sig-ink); }
+html[data-theme="signal"] .cards-map-slot .sectorhead {
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  border-left: 8px solid var(--sig-cobalt);
+  border-radius: 0;
+}
+html[data-theme="signal"] .cards-map-slot .sectorhead .muted,
+html[data-theme="signal"] .cards-map-slot .sectorhead .hudpill { color: var(--sig-bone); }
+html[data-theme="signal"] .cards-map-slot .card {
+  border: 2px solid var(--sig-ink);
+  border-radius: 0;
+  background: var(--sig-paper);
+  box-shadow: 4px 4px 0 var(--sig-ink);
+}
+html[data-theme="signal"] .cards-map-slot .card:hover,
+html[data-theme="signal"] .cards-map-slot .card:focus-within {
+  transform: translate(-2px, -2px);
+  border-color: var(--sig-ink);
+  box-shadow: 7px 7px 0 var(--sig-cobalt);
+}
+html[data-theme="signal"] .cards-map-slot .cardhead { background: var(--sig-paper); border-bottom: 2px solid var(--sig-ink); }
+html[data-theme="signal"] .cards-map-slot .rankbadge,
+html[data-theme="signal"] .sec-rank-pill {
+  display: inline-block;
+  background: var(--sig-cobalt);
+  color: var(--sig-bone);
+  border-radius: 0;
+  padding: 1px 6px;
+  font-family: var(--font-num);
+}
+html[data-theme="signal"] .cardhead-mood {
+  border: 2px solid var(--sig-ink);
+  border-radius: 0;
+  padding: 0 6px;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .cardhead-mood.strong { background: var(--sig-cobalt); color: var(--sig-bone); }
+html[data-theme="signal"] .cardhead-mood.fading { background: var(--sig-violet); color: var(--sig-ink); }
+html[data-theme="signal"] .cardhead-mood.mixed { background: var(--sig-acid); color: var(--sig-ink); }
+html[data-theme="signal"] .cards-map-slot .chip { border-radius: 0; border: 1px solid #14141488; }
+
+html[data-theme="signal"] .today-rail { background: var(--sig-ink); color: var(--sig-bone); }
+html[data-theme="signal"] .today-rail #today { background: var(--sig-ink); color: var(--sig-bone); }
+html[data-theme="signal"] .today-rail .muted,
+html[data-theme="signal"] .today-rail h2,
+html[data-theme="signal"] .today-rail h3,
+html[data-theme="signal"] .today-rail p,
+html[data-theme="signal"] .today-rail li,
+html[data-theme="signal"] .today-rail b:not(.up):not(.down) { color: var(--sig-bone); }
+html[data-theme="signal"] .today-rail .up { color: #8EE0B2; }
+html[data-theme="signal"] .today-rail .down { color: #FF9AAB; }
+
+html[data-theme="signal"] #bubblewrap,
+html[data-theme="signal"] #breadthwrap,
+html[data-theme="signal"] #radarwrap,
+html[data-theme="signal"] #trackwrap,
+html[data-theme="signal"] #matrixwrap,
+html[data-theme="signal"] #rrgwrap,
+html[data-theme="signal"] #datahealthwrap {
+  background: var(--sig-bone);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .bc-cell {
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  border: 3px solid var(--sig-ink);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--sig-cobalt);
+}
+html[data-theme="signal"] .bc-cell,
+html[data-theme="signal"] .bc-caption,
+html[data-theme="signal"] .bc-clock-word,
+html[data-theme="signal"] .bc-clock-line,
+html[data-theme="signal"] .bc-k,
+html[data-theme="signal"] .bc-sub,
+html[data-theme="signal"] .bc-window,
+html[data-theme="signal"] .bc-sector-name,
+html[data-theme="signal"] .bc-sector-title,
+html[data-theme="signal"] .bc-sector-val { color: var(--sig-bone); }
+html[data-theme="signal"] .bc-mcc-line { stroke: var(--sig-bone); }
+html[data-theme="signal"] #bubblewrap { border-top: 3px solid var(--sig-ink); }
+html[data-theme="signal"] .bf-card,
+html[data-theme="signal"] .bf-tip,
+html[data-theme="signal"] [class*="bf-"] {
+  border-radius: 0;
+}
+html[data-theme="signal"] #bubblewrap .bf-card {
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+  border-color: var(--sig-ink);
+}
+
+html[data-theme="signal"] .radar-card,
+html[data-theme="signal"] .s1-setup-card {
+  border: 2px solid var(--sig-ink);
+  border-radius: 0;
+  background: var(--sig-paper);
+  box-shadow: 3px 3px 0 var(--sig-ink);
+}
+html[data-theme="signal"] .tr-table,
+html[data-theme="signal"] .matrix-table,
+html[data-theme="signal"] .rrg-table {
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .tr-table td,
+html[data-theme="signal"] .tr-table th,
+html[data-theme="signal"] .matrix-table td,
+html[data-theme="signal"] .matrix-table th {
+  border-bottom: 1px solid #14141433;
+  border-left: 0;
+  border-right: 0;
+}
+html[data-theme="signal"] .drawer {
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+  border-left: 3px solid var(--sig-ink);
+  border-radius: 0;
+  box-shadow: -8px 0 0 var(--sig-cobalt);
+}
+html[data-theme="signal"] [data-satmaps-morph] {
+  border: 3px solid var(--sig-ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--sig-cobalt);
+}
+html[data-theme="signal"] .settings-modal,
+html[data-theme="signal"] #settings-dialog {
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+  border: 3px solid var(--sig-ink);
+  border-radius: 0;
+}
+html[data-theme="signal"] .dh-card,
+html[data-theme="signal"] .explore-purpose {
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+  border: 2px solid var(--sig-ink);
+  border-radius: 0;
+}
+html[data-theme="signal"] .today-p-empty,
+html[data-theme="signal"] .empty,
+html[data-theme="signal"] [data-stale="1"] {
+  border: 2px dashed var(--sig-ink);
+  background: var(--sig-acid);
+  color: var(--sig-ink);
+}
+
+@keyframes sig-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+html[data-theme="signal"] .sig-wipe { animation: sig-wipe 180ms steps(4, end); }
+
+@media (max-width: 1050px) {
+  html[data-theme="signal"] .satmaps-session { display: inline; }
+}
+@media (max-width: 760px) {
+  /* Measured at 390x844 (2026-09-27): this rule used to say display:inline-flex,
+     which overrode the base file's `.satmaps-actions .satmaps-status{display:none}`
+     and pushed the OFF LINE · EOD pill 39px past the right edge (#live-status-pill
+     right=429 on a 390px viewport). The pill is not information the phone loses by
+     hiding it: the session stamp above already reads "<session> · EOD", and the stat
+     row below carries the same EOD date plus the staleness cell. So hide it, as the
+     base stylesheet intended. */
+  html[data-theme="signal"] .satmaps-actions .satmaps-status { display: none; }
+  /* The right cluster must be allowed to shrink; without min-width:0 its min-content
+     width wins and it overflows a narrow bar even after the pill is gone. */
+  html[data-theme="signal"] .satmaps-actions { min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+  html[data-theme="signal"] .today-hero-layout.is-today { display: flex; flex-direction: column; height: auto; overflow: visible; }
+  html[data-theme="signal"] .cards-hero { border-right: 0; border-bottom: 3px solid var(--sig-ink); min-height: 70vh; }
+  html[data-theme="signal"] .today-rail { min-height: 40vh; }
+  html[data-theme="signal"] .satmaps-wordmark { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="signal"] .sig-wipe,
+  html[data-theme="signal"] .cards-map-slot .card,
+  html[data-theme="signal"] .bc-seg-bar,
+  html[data-theme="signal"] [data-satmaps-morph] {
+    animation: none !important;
+    transition: none !important;
+  }
+  html[data-theme="signal"] .cards-map-slot .card:hover,
+  html[data-theme="signal"] .cards-map-slot .card:focus-within { transform: none; }
+}
+
+html[data-theme="signal"],
+html[data-theme="signal"] body { overflow-x: hidden; }
+html[data-theme="signal"] .map-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  width: 100vw;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--sig-bone);
+}
+/* ── MASTHEAD to the reference (owner, 2026-09-28) ────────────────────────────
+   Measured before this block at 1392px: the topbar was inset 14px each side (x=14, w=1364)
+   and the blue brand block started at x=42 with the wordmark at x=89 — the reference has ONE
+   solid blue rectangle flush to the left edge with the wordmark inside it, and the nav tabs
+   butted against it by 2px ink rules. So: strip the bar's side padding, kill the flex gap
+   between brand and nav, and let the brand reach the bar's left edge and full height. */
+html[data-theme="signal"] .satmaps-topbar {
+  padding-left: 0;
+  padding-right: 0;
+  gap: 0;
+}
+/* The offset was NOT the topbar's own padding — it had already been zeroed. It was the
+   HEADER's, measured as `padding: 5px 14px 6px` on `header.map-header.decluttered`, which
+   inset the whole bar to x=14. Reference: the blue brand block is flush to x=0. */
+html[data-theme="signal"] .map-header { padding-left: 0; padding-right: 0; padding-top: 0; }
+html[data-theme="signal"] .satmaps-brand {
+  align-self: stretch;
+  margin-left: 0;
+  padding: 0 18px;
+  border-right: 2px solid var(--sig-ink);
+}
+html[data-theme="signal"] .satmaps-topbar .satmaps-brand:first-child { margin-left: 0; }
+/* The nav starts flush against the brand block. */
+html[data-theme="signal"] .satmaps-primary-nav { margin-left: 0; }
+html[data-theme="signal"] .satmaps-actions { margin-left: auto; padding-right: 18px; }
+html[data-theme="signal"] .satmaps-stat-slot .pulse-strip {
+  width: 100%;
+  max-width: 100vw;
+}
+html[data-theme="signal"] .satmaps-stat-slot { max-width: 100%; }
+/* ── STAT ROW to the reference (owner, 2026-09-28) ────────────────────────────
+   Add-on §5.2: five equal cells split by 2px ink rules with a 3px rule underneath, each
+   cell an 11px mono UPPERCASE label in ink-muted OVER a 22px mono value.
+   Measured before this block: the strip rendered as one inline flex run (all six items on
+   a single 42px line, labels and values side by side at 11px/12px), which is why it read
+   as a cramped caption rather than the reference's bold band.
+   The markup already carries `.pulse-k` (label) and `.pulse-v` (value) spans, so the
+   stacked structure needs CSS only — every value and its source field are unchanged. */
+html[data-theme="signal"] .satmaps-stat-slot .pulse-strip {
+  display: grid;
+  /* S-11 (2026-09-29): SIX items ship in the strip (regime, xp, net, above50, heat,
+     data). A 5-column template pushed pulse-data onto a hidden second row whose
+     laid-out rect ghosted across the toolbar band (measured: pulse-data y122-177
+     over the window chips y142-176; desk_audit E_market 1 -> 6 pairs). The sixth
+     cell keeps its own content-sized column, exactly as the block below documents. */
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, max-content);
+  align-items: stretch;
+  height: 58px;
+  padding: 0;
+  border-bottom: 3px solid var(--sig-ink);
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .satmaps-stat-slot .pulse-item {
+  display: flex;
+  flex-direction: column;   /* S-14e: sg-05 order — the 11px label OVER the 22px value.
+                               The 2026-09-28 `column-reverse` read the DOM backwards and
+                               inverted the artboard (label was already first in DOM). */
+  justify-content: center;
+  gap: 3px;                 /* the artboard's 3px label-to-value step */
+  min-width: 0;
+  height: 55px;                      /* fill the 58px strip minus its 3px rule; items were
+                                        collapsing to their 24px content height */
+  padding: 0 16px;
+  border-right: 2px solid var(--sig-ink);
+  background: transparent;
+  cursor: pointer;
+}
+html[data-theme="signal"] .satmaps-stat-slot .pulse-item:last-child { border-right: 0; }
+html[data-theme="signal"] .satmaps-stat-slot .pulse-k {
+  font: 500 11px var(--font-num);
+  min-width: 0;
+  max-width: 100%;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="signal"] .satmaps-stat-slot .pulse-v {
+  font: 700 22px/1.1 var(--font-num);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;            /* S-14e: the value LINE — value + dot / sub / spark share it */
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+/* sg-05: the band word / sessions count beside a value (13px, muted) — artboard
+   `sm-stat-sub`; and the static regime dot after the word (artboard `sm-dot`). */
+html[data-theme="signal"] .satmaps-stat-slot .pulse-sub {
+  font: 500 13px/1 var(--font-num);
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+html[data-theme="signal"] .satmaps-stat-slot .pulse-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-left: 2px;
+}
+/* sg-05: NET BREADTH is signed and carries its direction — up/down colour + ▲/▼ glyph. */
+html[data-theme="signal"] .satmaps-stat-slot .pulse-v.is-up { color: var(--up); }
+html[data-theme="signal"] .satmaps-stat-slot .pulse-v.is-down { color: var(--down); }
+/* The regime cell keeps its regime colour on the WORD (the value) + the static dot
+   (add-on §5.2). The label is the plain REGIME caption. */
+html[data-theme="signal"] .satmaps-stat-slot .pulse-item:first-child .pulse-k { color: var(--ink-3); }
+html[data-theme="signal"] .satmaps-stat-slot .pulse-item:first-child .pulse-k::before { content: none; }
+html[data-theme="signal"] .satmaps-stat-slot .pulse-dot { flex: 0 0 auto; }
+html[data-theme="signal"] .satmaps-stat-slot .pulse-v .pulse-spark { flex: 0 0 auto; }
+/* S-14e: the sixth cell is the SURV FEED cell, BOXED per sg-05 (`sm-warn-stat`): the
+   warn hue as an 8% ground + the warn value. It replaces the old EOD/date cell — the
+   session date lives in the masthead stamp (satmaps-session-chip), so nothing is lost. */
+html[data-theme="signal"] .satmaps-stat-slot .pulse-data {
+  border-right: 0;
+  background: rgba(149, 83, 0, 0.08);
+}
+html[data-theme="signal"] .satmaps-stat-slot .pulse-data .pulse-v { color: var(--warn); }
+html[data-theme="signal"] .satmaps-stat-slot .pulse-strip {
+  max-width: 100%;
+  overflow-x: auto;
+}
+html[data-theme="signal"] .cards-map-slot .sectorhead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+html[data-theme="signal"] .satmaps-topbar,
+html[data-theme="signal"] .satmaps-primary-nav { max-width: 100%; min-width: 0; }
+html[data-theme="signal"] .map-header,
+html[data-theme="signal"] .satmaps-stat-slot,
+html[data-theme="signal"] .satmaps-stat-slot .pulse-strip,
+html[data-theme="signal"] .satmaps-primary-nav {
+  max-width: 100%;
+  min-width: 0;
+}
+html[data-theme="signal"] .satmaps-primary-nav { overflow-x: auto; }
+@media (max-width: 760px) {
+  html[data-theme="signal"] .today-hero-layout.is-today { padding: 0; width: 100%; }
+  html[data-theme="signal"] .cards-map-slot,
+  html[data-theme="signal"] .cards-hero,
+  html[data-theme="signal"] .today-rail { max-width: 100%; min-width: 0; }
+  html[data-theme="signal"] .cards-map-slot .card { box-shadow: 2px 2px 0 var(--sig-ink); }
+  html[data-theme="signal"] .satmaps-primary-nav { flex: 1 1 100%; height: 40px; }
+}
+
+/* Laptop repair: the card plane fills its row, the rail reads as sentences,
+   and the graph-paper field behind a short row is gone. */
+html[data-theme="signal"] .today-hero-layout.is-today {
+  grid-template-columns: minmax(0, 1fr) 440px;
+  height: calc(100vh - 108px);
+  overflow: hidden;
+}
+html[data-theme="signal"] .cards-hero { min-height: 0; overflow: hidden; }
+html[data-theme="signal"] .cards-map-slot { flex: 1; min-height: 0; overflow: auto; }
+html[data-theme="signal"] .today-rail { min-height: 0; overflow: auto; }
+html[data-theme="signal"] .cards-map-slot #map {
+  background-image: none;
+  background-color: var(--sig-bone);
+  min-height: 0;
+}
+html[data-theme="signal"] .cards-map-slot .sector,
+html[data-theme="signal"] .cards-map-slot .group,
+html[data-theme="signal"] .cards-map-slot .industry { width: 100%; max-width: 100%; box-sizing: border-box; }
+/* .cards is NOT in the group above: it carries its own reference cap (see the
+   reproduction block further down). Listing it here set `max-width:100%` and silently
+   cancelled that cap, which is how the row grew to 1384px inside a 1157px slot. */
+html[data-theme="signal"] .cards-map-slot .cards {
+  /* Newsprint screen 01: two equal cards per row on a laptop, 14px gutter.
+     auto-fill still drops to one column when the slot is narrower than two cards. */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+html[data-theme="signal"] .cards-map-slot .card {
+  min-width: 0;
+  overflow: visible;
+  /* Pin the card to its track. Measured: tracks were 424px but cards computed 448px, so a
+     card overflowed its OWN track and only one landed on the first row. */
+  width: 100%;
+  max-width: 100%;
+  /* Stack the card's parts vertically: flag, then body, then chips. Without this the
+     `.cardhead` and `.chips` children are laid side by side (measured: the flag rendered
+     42px tall but the cardhead measured 83px, with the hero numeral sitting INSIDE the flag
+     row instead of under it). The reference is a single column: bar, body, grid. */
+  display: flex;
+  flex-direction: column;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead,
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 b {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: 16px;
+}
+html[data-theme="signal"] .cardhead-mood { margin-left: auto; position: static; text-transform: uppercase; letter-spacing: .04em; }
+/* Legend `?` (owner defect d, 2026-09-28): replaces the standalone "top: today ·
+   strips: 5 days | 1 month · a green tile with red strips …" banner row + swatch
+   that used to sit above every card's chip grid. A single small round glyph on the
+   flag, tooltip-only — no extra row, no box competing with the hero numeral. */
+html[data-theme="signal"] .cards-map-slot .cardhead .cardhead-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+  white-space: nowrap;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .cardhead-help:hover,
+html[data-theme="signal"] .cards-map-slot .cardhead .cardhead-help:focus-visible {
+  background: var(--sig-bone);
+  color: var(--sig-ink);
+}
+/* strata-legend is now a no-op left-over guard in app.js (paintStrataLegend just
+   removes any prior instance); keep it hidden defensively if one ever lingers. */
+.strata-legend { display: none !important; }
+/* Group-burst stamp (owner request 2026-09-27). Monochrome on purpose: the addon
+   reserves blue for "selected/action" and up/down for price direction, and a burst is
+   neither, so reusing either hue would overload a semantic. The loud version is a
+   bone-bordered bone-text chip on the ink flag; the quiet version is a hairline chip
+   for groups that are firing but below the burst threshold. Not validated — the
+   tooltip and the code both say so. */
+html[data-theme="signal"] .cards-map-slot .cardhead .cardhead-burst {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border: 1px solid rgba(244, 241, 234, .45);
+  color: var(--sig-bone);
+  font: 700 11px var(--font-num);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: help;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .cardhead-burst.is-burst {
+  border-width: 2px;
+  border-color: var(--sig-bone);
+  background: var(--sig-bone);
+  color: var(--sig-ink);
+}
+/* A "section flag" (§3.2) is a FULL-WIDTH ink bar: "every card and panel starts with a
+   full-width black bar". The card carries 8px/10px padding, so the flag measured 12px
+   short of the card's own border (424 vs 448 at 3-up) and read as a broken strip with a
+   notch on the right. Pull it out to the card's border box and put the padding back
+   inside it, so the bar spans edge to edge and the card's paper shows only below it.
+   Left/right/bottom insets only: the card's 2px border stays outside the bar. */
+html[data-theme="signal"] .cards-map-slot .cardhead {
+  margin: -8px -10px 0;
+  padding: 0;
+  box-sizing: border-box;
+  display: block;
+}
+/* ── THE CARD, to the owner's reference (brutal_B_light.png, 2026-09-28) ───────
+   Reference structure, read off the image:
+     FLAG   ink bar, full width: rank stamp + theme name (uppercase) ONLY.
+     BODY   hero numeral (large, up/down colour) on the LEFT;
+            mood stamp + a stacked meta column on the RIGHT.
+     then a 12px two-segment breadth bar, then the 4-up chip grid.
+   app.js now emits `.row1` (flag) / `.cardbody` (hero + `.cardmeta`) / `.row2`, so each
+   part has its own box. Before that split every element was a sibling in one flexbox,
+   which is why the flag measured 97/126/127/147/167px and the mood stamp sat in the bar. */
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 12px;
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 b {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .rankbadge {
+  order: -1;
+  flex: 0 0 auto;
+  border: 2px solid var(--sig-bone);
+  padding: 1px 6px;
+  font: 700 12px var(--font-num);
+  color: var(--sig-bone);
+  background: transparent;
+}
+/* the first-ranked theme's stamp is the one blue fill on the card (add-on §5.5) */
+html[data-theme="signal"] .cards-map-slot .cardhead .rankbadge:where(:not(:only-child)) { background: transparent; }
+html[data-theme="signal"] .cards-map-slot .cardhead .rankbadge.is-lead {
+  background: var(--sig-cobalt);
+  border-color: var(--sig-cobalt);
+  color: #fff;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .cardbody {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .cardbody > .hudpill[data-explain="hudpill-median"] {
+  font: 700 40px/1 var(--font-num);
+  letter-spacing: -0.04em;
+  color: var(--sig-ink);
+  padding: 0;
+  flex: 0 0 auto;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .cardbody > .hudpill[data-explain="hudpill-median"].up { color: var(--up); }
+html[data-theme="signal"] .cards-map-slot .cardhead .cardbody > .hudpill[data-explain="hudpill-median"].down { color: var(--down); }
+/* the meta column: mood stamp first, then one fact per line, right-aligned */
+html[data-theme="signal"] .cards-map-slot .cardhead .cardmeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  width: auto;
+  margin-left: auto;
+  min-width: 0;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .card-meta-line {
+  font: 700 12px/1.35 var(--font-num);
+  color: var(--sig-ink);
+  text-align: right;
+  white-space: nowrap;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .card-meta-line span {
+  color: var(--sig-muted, #5c564c);
+  font-weight: 500;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .cardmeta .hudpill {
+  font: 500 12px var(--font-num);
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+/* The burst stamp sits on PAPER here, not on the ink flag. It inherited the flag's bone
+   text colour, so it rendered bone-on-paper — measured as an almost-invisible chip in the
+   owner's screenshot. Give it the paper-side treatment: ink text, ink hairline border, and
+   a solid ink fill only for the loud BURST state. */
+html[data-theme="signal"] .cards-map-slot .cardhead .cardmeta .cardhead-burst {
+  color: var(--sig-ink);
+  border: 1px solid color-mix(in srgb, var(--sig-ink) 45%, transparent);
+  background: transparent;
+  padding: 1px 5px;
+  margin-top: 2px;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .cardmeta .cardhead-burst.is-burst {
+  background: var(--sig-ink);
+  border-color: var(--sig-ink);
+  color: var(--sig-bone);
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .cardmeta .cardhead-mood {
+  margin-left: 0;
+  align-self: flex-end;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .row2 {
+  display: flex;
+  gap: 10px;
+  padding: 0 12px 8px;
+  background: var(--sig-paper);
+  min-height: 18px;
+}
+/* A breadth bar, as in the reference: a thin two-segment strip under the hero row. The
+   reference shows it as the theme's up/down share. Rendered from the card's own
+   breadth percentage — no new field, and it is decorative-adjacent so it carries the
+   value in its title. */
+html[data-theme="signal"] .cards-map-slot .cardhead .card-breadth {
+  display: flex;
+  height: 12px;
+  margin: 0 12px 8px;
+  border: 2px solid var(--sig-ink);
+  background: var(--sig-paper);
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .card-breadth > i {
+  display: block;
+  height: 100%;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .card-breadth > i.up { background: var(--up); }
+html[data-theme="signal"] .cards-map-slot .cardhead .card-breadth > i.down { background: var(--down); }
+html[data-theme="signal"] .cards-map-slot .cardhead .row2 .hudpill {
+  font: 500 11px var(--font-num);
+  color: var(--ink-3);
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead {
+  margin: -8px -10px 0;
+  padding: 8px 10px;
+}
+/* NOTE (2026-09-28): a `display: contents` + `flex-direction: column` variant was tried
+   here to split the flag from the hero numeral and it made the card WORSE — the name
+   wrapped to three lines, the rank stamp overlapped it, the hero numeral floated right and
+   the HUD pills scattered. Reverted. The .cardhead/.row1 children land in a sensible order
+   under the plain flex rules below; fixing the flag-vs-body split needs a change in
+   app.js's markup, not another CSS layer on top of this one. */
+/* §5.5 hero line: "the median return as the hero numeral — 40px mono, up/down
+   colour … at the right, a stacked mono meta column with the remaining HUD facts".
+   The value is the SAME .hudpill[data-explain="hudpill-median"] element app.js has
+   always written (app.js:5823) — no new field, no recomputation. Presentation only:
+   it is taken to its own full-width row and scaled to the hero size, and the rest of
+   the HUD pills become the stacked meta column beside it. The theme name keeps the
+   ink flag row above via the .row1 b rule (hero.css:654). */
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 .hudpill[data-explain="hudpill-median"] {
+  flex: 0 0 100%;
+  order: 2;
+  font: 700 40px/1 var(--font-num);
+  letter-spacing: -0.04em;
+  color: var(--sig-ink);
+  padding: 6px 0 2px;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 .hudpill[data-explain="hudpill-median"].up { color: var(--up); }
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 .hudpill[data-explain="hudpill-median"].down { color: var(--down); }
+html[data-theme="signal"] .cards-map-slot .cardhead .row2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .row2 .hudpill {
+  font: 500 12px var(--font-num);
+  color: var(--ink-3);
+}
+/* The flag is ink; app.css:317 paints `.cardhead .hudpill` with var(--ink-2), which is
+   #121212 in the signal theme. Measured on card 1: the `b 75%` breadth pill was present
+   at 45x18 with color rgb(18,18,18) on the rgb(18,18,18) flag — an empty-looking box.
+   Bone on ink is 16.61:1. This must NOT hit the row-2 pills, which sit on paper. */
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 > .hudpill { color: var(--sig-bone); }
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 > .hudpill.up { color: var(--up); }
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 > .hudpill.down { color: var(--down); }
+html[data-theme="signal"] .cards-map-slot .sectorhead {
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 6px;
+  column-gap: 16px;
+  width: 100%;
+  font-size: 14px;
+}
+html[data-theme="signal"] .cards-map-slot .sectorhead,
+html[data-theme="signal"] .cards-map-slot .sectorhead b,
+html[data-theme="signal"] .cards-map-slot .sectorhead .rk,
+html[data-theme="signal"] .cards-map-slot .sectorhead .hudpill,
+html[data-theme="signal"] .cards-map-slot .sectorhead .muted {
+  color: var(--sig-bone);
+}
+html[data-theme="signal"] .cards-map-slot .sectorhead .hudpill { white-space: nowrap; }
+html[data-theme="signal"] #today .today-p-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: start;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid #F2EFE533;
+  border-radius: 0;}
+html[data-theme="signal"] #today .p-sym { font-size: 16px; letter-spacing: 0.02em; min-width: 0; }
+html[data-theme="signal"] #today .p-fam,
+html[data-theme="signal"] #today .p-rs,
+html[data-theme="signal"] #today .p-sentence,
+html[data-theme="signal"] #today .p-spark-wrap {
+  grid-column: 1 / -1;
+  white-space: normal;
+  min-width: 0;
+  width: auto;
+  flex: none;
+  font-size: 13px;
+  line-height: 1.35;
+}
+html[data-theme="signal"] #today .p-open { grid-column: 2; grid-row: 1; }
+html[data-theme="signal"] .wtag { line-height: 1; font-size: 11px; opacity: 1; margin-left: 3px; vertical-align: super; }
+html[data-theme="signal"] .bc-mbi-table { font-size: 12px; }
+html[data-theme="signal"] .bc-mbi-table th,
+html[data-theme="signal"] .bc-mbi-table td,
+html[data-theme="signal"] .bc-clock-dates,
+html[data-theme="signal"] .bc-clock-date { font-size: 12px !important; }
+html[data-theme="signal"] .bc-mbi-carried { margin-left: 6px; }
+html[data-theme="signal"] #modestatus { white-space: normal; max-width: 46vw; }
+html[data-theme="signal"] #nav-more { gap: 8px; }
+/* item 8: explicit margin, not reliant on flex `gap` on its own. */
+.nav-more-chevron { margin-left: 6px; display: inline-block; }
+
+/* Newsprint + electric blue. Later rules win over the first Signal pass. */
+html[data-theme="signal"] .satmaps-topbar {
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+  min-height: 60px;
+  border-bottom: 3px solid var(--sig-ink);
+}
+html[data-theme="signal"] .satmaps-brand {
+  background: var(--sig-cobalt);
+  color: #fff;
+  align-self: stretch;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+}
+html[data-theme="signal"] .satmaps-wordmark { color: #fff; font-weight: 800; letter-spacing: -0.03em; font-size: 24px; text-transform: none; }
+html[data-theme="signal"] .satmaps-session { color: var(--sig-ink); border-left: 2px solid var(--sig-ink); font-family: var(--font-num); }
+html[data-theme="signal"] .satmaps-nav-tab {
+  color: var(--sig-ink);
+  background: var(--sig-paper);
+  border-right: 2px solid var(--sig-ink);
+  border-radius: 0;
+  height: 60px;
+}
+html[data-theme="signal"] .satmaps-nav-tab:hover { background: var(--sig-ink); color: var(--sig-bone); }
+html[data-theme="signal"] .satmaps-nav-tab.is-active { background: var(--sig-cobalt); color: #fff; border-color: var(--sig-cobalt); }
+/* item 7: plain mono text, not a bordered pill — the border/background this
+   selector picked up from the shared `.header-icon-button, .satmaps-status` rule
+   above is removed here; the live-dot marker is
+   dropped too (a status WORD carries the state, no separate coloured dot). */
+html[data-theme="signal"] .satmaps-status {
+  border: 0;
+  background: transparent;
+  padding: 0 4px;
+  color: var(--sig-ink);
+  font: 700 11px var(--font-num);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+html[data-theme="signal"] .satmaps-status .live-dot { display: none; }
+html[data-theme="signal"] .satmaps-stat-slot .pulse-strip { background: var(--sig-paper); color: var(--sig-ink); }
+html[data-theme="signal"] .satmaps-stat-slot .pulse-item:first-child { background: transparent; color: var(--down); }
+html[data-theme="signal"] .today-rail,
+html[data-theme="signal"] .today-rail #today { background: var(--sig-bone); color: var(--sig-ink); }
+html[data-theme="signal"] .today-rail .muted,
+html[data-theme="signal"] .today-rail h2,
+html[data-theme="signal"] .today-rail h3,
+html[data-theme="signal"] .today-rail p,
+html[data-theme="signal"] .today-rail li,
+html[data-theme="signal"] .today-rail b:not(.up):not(.down),
+html[data-theme="signal"] #today .p-sym,
+html[data-theme="signal"] #today .p-fam,
+html[data-theme="signal"] #today .p-rs,
+html[data-theme="signal"] #today .p-sentence { color: var(--sig-ink); }
+html[data-theme="signal"] #today .p-open { color: var(--sig-ink); border-color: var(--sig-ink); }
+html[data-theme="signal"] .today-t0-regime { display: block; font-size: 52px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.9; color: var(--warn); }
+html[data-theme="signal"] .today-t0-regime[data-regime="BEAR"] { color: var(--down); }
+html[data-theme="signal"] .today-t0-regime[data-regime="BULL"] { color: var(--up); }
+html[data-theme="signal"] .cards-map-slot .card { background: var(--sig-paper); box-shadow: 8px 8px 0 var(--sig-cobalt); }
+html[data-theme="signal"] .cards-map-slot .card:hover,
+html[data-theme="signal"] .cards-map-slot .card:focus-within { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--sig-cobalt); }
+html[data-theme="signal"] .cards-map-slot .cardhead { background: var(--sig-paper); color: var(--sig-ink); }
+html[data-theme="signal"] .cards-map-slot .cardhead .row1,
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 b { background: var(--sig-ink); color: var(--sig-bone); }
+html[data-theme="signal"] .cardhead-mood.strong { background: var(--up); color: #fff; }
+html[data-theme="signal"] .cardhead-mood.fading { background: var(--down); color: #fff; }
+/* S-10 (2026-09-29): the "mixed" ghost variant shipped bone-on-paper — measured
+   #F4F1EA on #FFFDF7 = 1.11:1 (invisible; found by the light contrast audit, ~14
+   nodes). Ink text+border keeps the ghost look on the paper card. */
+html[data-theme="signal"] .cardhead-mood.mixed { background: transparent; color: var(--sig-ink); border-color: var(--sig-ink); }
+/* S-10 (2026-09-29): the header search button sits on the PAPER topbar (measured bg
+   #FFFDF7); the shared signal rule gave it bone glyph+border (1.11:1, invisible). */
+html[data-theme="signal"] .header-icon-button { border-color: var(--sig-ink); color: var(--sig-ink); }
+html[data-theme="signal"] .cards-map-slot .sectorhead { background: var(--sig-ink); border-left: 0; }
+html[data-theme="signal"] .bc-cell { background: var(--sig-paper); color: var(--sig-ink); box-shadow: none; }
+html[data-theme="signal"] .bc-cell,
+html[data-theme="signal"] .bc-caption,
+html[data-theme="signal"] .bc-k,
+html[data-theme="signal"] .bc-clock-word { color: var(--sig-ink); }
+html[data-theme="signal"] #radarwrap .cr-line2,
+html[data-theme="signal"] #radarwrap .cr-line3,
+html[data-theme="signal"] #radarwrap .cr-line4,
+html[data-theme="signal"] #radarwrap .cr-strength {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+/* ── Setups rows do not fit a phone ───────────────────────────────────────────
+   app.css:2697 defines `.cand-row.beg { grid-template-columns: 28px 160px 104px
+   212px 98px 122px 96px 116px 114px auto auto }` — a fixed 11-track, ~952px row with
+   no narrow-width fallback. Measured at 390x844: 133 elements sat past the right edge
+   and the rows were 980px wide inside a 390px wrapper, so every plan sentence, the
+   distance-to-trigger value and the ACT/WATCH control were clipped and unreachable.
+   Stack the row into one column at phone width and let the parts wrap; no value moves
+   out of the row and no ordering of the fields changes. */
+@media (max-width: 900px) {
+  html[data-theme="signal"] #radarwrap .cand-row,
+  html[data-theme="signal"] #radarwrap .cand-row.beg,
+  html[data-theme="signal"] #radarwrap .cand-row.has-grade {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+    row-gap: 4px;
+    width: 100%;
+    max-width: 100%;
+    /* app.css:2678 sets `min-width:980px` on .cand-row (the desktop one-line row).
+       Without this override the row stays 980px wide inside a 390px screen and the
+       flex wrap above never gets a chance to fire. */
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0;
+  }
+  html[data-theme="signal"] #radarwrap .cand-row > * {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* the plan sentence and its tag list own a full line each */
+  html[data-theme="signal"] #radarwrap .cr-pa { flex: 1 1 100%; flex-wrap: wrap; }
+  html[data-theme="signal"] #radarwrap .cr-sentence { flex: 1 1 100%; }
+  html[data-theme="signal"] #radarwrap .pa-tags { flex: 1 1 100%; flex-wrap: wrap; }
+  /* the spark stays on its own line so it cannot force the row wider than the screen */
+  html[data-theme="signal"] #radarwrap .cr-spark { flex: 0 0 100%; }
+  html[data-theme="signal"] #radarwrap .cr-status { margin-left: auto; }
+}
+html[data-theme="signal"] #breadthwrap { border-top: 3px solid var(--sig-ink); }
+html[data-theme="signal"] .bc-caption,
+html[data-theme="signal"] .bc-k,
+html[data-theme="signal"] .bc-sector-name { font-size: 12px; }
+html[data-theme="signal"] #rrgwrap,
+html[data-theme="signal"] #matrixwrap,
+html[data-theme="signal"] #datahealthwrap {
+  padding: 12px 16px 28px;
+}
+html[data-theme="signal"] #rrgwrap .rrg-legend {
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px;
+  margin:8px 0 12px; color:var(--sig-ink); font-size:11px; line-height:1.3;
+}
+html[data-theme="signal"] #rrgwrap .rrg-legend-item {
+  display:inline-flex; align-items:center; gap:5px; min-width:0; white-space:normal;
+  padding:2px 5px; border:1px solid var(--sig-ink); background:var(--sig-paper);
+}
+html[data-theme="signal"] #rrgwrap .rrg-legend-swatch { flex:0 0 9px; width:9px; height:9px; border:1px solid var(--sig-ink); }
+html[data-theme="signal"] #rrgwrap .rrg-table { color:var(--sig-ink); }
+html[data-theme="signal"] #shortlist-suppression {
+  color:var(--sig-ink); background:var(--sig-paper); border:1px dashed var(--sig-ink);
+  border-radius:0; text-align:left; font:11px/1.35 var(--font-num); padding:7px 9px;
+}
+html[data-theme="signal"] #radarwrap .radar-sizing-details {
+  border:2px solid var(--sig-ink); border-radius:0; padding:0 10px;
+  background:var(--sig-paper); color:var(--sig-ink);
+}
+html[data-theme="signal"] #radarwrap .radar-sizing-details > summary {
+  padding:6px 0; color:var(--sig-ink); font:700 11px/1.25 var(--font-num);
+  text-transform:uppercase; cursor:pointer;
+}
+html[data-theme="signal"] #radarwrap .st-right { padding:8px 0; color:var(--sig-ink); background:var(--sig-paper); }
+html[data-theme="signal"] #radarwrap .st-sizing-label,
+html[data-theme="signal"] #radarwrap .st-field { color:var(--sig-ink); font-size:11px; }
+html[data-theme="signal"] #radarwrap .st-field input { color:var(--sig-ink); background:var(--sig-paper); border:1px solid var(--sig-ink); border-radius:0; }
+html[data-theme="signal"] #radarwrap > .shortlist-toolbar {
+  color:var(--sig-ink); background:var(--sig-paper); border:1px solid var(--sig-ink);
+  border-radius:0; box-shadow:none;
+}
+html[data-theme="signal"] .sig-ruler-host { margin: 0 0 10px; color: var(--sig-ink); }
+html[data-theme="signal"] .cardmeta .card-reactor-score {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:2px 6px;
+  grid-column:1 / -1; width:100%; min-width:0; padding:2px 0; border:0;
+  background:transparent; color:var(--sig-ink); font:11px/1.2 var(--font-num);
+}
+html[data-theme="signal"] .cardmeta .card-reactor-label { font:700 11px/1.2 var(--font-ui); }
+html[data-theme="signal"] .cardmeta .card-reactor-score b { font:700 11px/1.2 var(--font-num); }
+html[data-theme="signal"] .cardmeta .card-reactor-track { grid-column:1; position:relative; display:block; height:5px; border:1px solid var(--sig-ink); background:var(--sig-bone); }
+html[data-theme="signal"] .cardmeta .card-reactor-track i { display:block; height:100%; background:var(--sig-blue); }
+html[data-theme="signal"] .cardmeta .card-reactor-track em { position:absolute; top:-4px; color:var(--sig-ink); font:700 11px/1 var(--font-num); }
+html[data-theme="signal"] .cardmeta .card-reactor-track em.under { left:-5px; }
+html[data-theme="signal"] .cardmeta .card-reactor-track em.over { right:-5px; }
+html[data-theme="signal"] .cardmeta .card-reactor-domain { grid-column:2; grid-row:2; color:var(--sig-muted); font:11px/1 var(--font-num); }
+html[data-theme="signal"] .cardmeta .card-reactor-track.is-unavailable { background:repeating-linear-gradient(135deg,var(--sig-paper),var(--sig-paper) 4px,var(--sig-muted) 4px,var(--sig-muted) 5px); }
+html[data-theme="signal"] .cardmeta .card-reactor-score.is-unavailable { color:var(--sig-muted); }
+html[data-theme="signal"] .cardmeta .card-mini-metric {
+  display:grid; width:100%; min-width:0; grid-template-columns:minmax(0,1fr); gap:2px;
+  padding:2px 0; border:0; background:transparent; color:var(--sig-ink);
+  font:11px/1.2 var(--font-num); white-space:normal;
+}
+html[data-theme="signal"] .cardmeta .card-mini-head,
+html[data-theme="signal"] .cardmeta .card-mini-domain { display:flex; justify-content:space-between; align-items:center; gap:4px; }
+html[data-theme="signal"] .cardmeta .card-mini-head { font:700 11px/1.2 var(--font-num); }
+html[data-theme="signal"] .cardmeta .card-mini-head > span,
+html[data-theme="signal"] .cardmeta .card-mini-domain { color:var(--sig-muted); }
+html[data-theme="signal"] .cardmeta .card-mini-domain { font:11px/1.15 var(--font-num); }
+html[data-theme="signal"] .cardmeta .card-mini-detail { color:var(--sig-muted); font:11px/1.15 var(--font-num); }
+html[data-theme="signal"] .cardmeta .card-mini-track { position:relative; display:block; height:7px; border:1px solid var(--sig-ink); background:var(--sig-bone); }
+html[data-theme="signal"] .cardmeta .card-mini-track > i { position:absolute; top:0; bottom:0; display:block; background:var(--sig-blue); }
+html[data-theme="signal"] .cardmeta .card-mini-track.is-rs.positive > i { background:var(--sig-up); }
+html[data-theme="signal"] .cardmeta .card-mini-track.is-rs.negative > i { background:var(--sig-down); }
+html[data-theme="signal"] .cardmeta .card-mini-track > em.ref { position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:var(--sig-ink); }
+html[data-theme="signal"] .cardmeta .card-mini-track > em.over,
+html[data-theme="signal"] .cardmeta .card-mini-track > em.under { position:absolute; top:-5px; color:var(--sig-ink); background:var(--sig-paper); font:700 11px/1 var(--font-num); }
+html[data-theme="signal"] .cardmeta .card-mini-track > em.over { right:-5px; }
+html[data-theme="signal"] .cardmeta .card-mini-track > em.under { left:-5px; }
+html[data-theme="signal"] .cardmeta .card-mini-track.is-unavailable { background:repeating-linear-gradient(135deg,var(--sig-paper),var(--sig-paper) 4px,var(--sig-muted) 4px,var(--sig-muted) 5px); }
+html[data-theme="signal"] .cardmeta .card-mini-metric.is-unavailable .card-mini-head b { color:var(--sig-muted); }
+/* Risk/reward bar (owner 2026-09-28, spec §6.2 "Chart weight + risk bar"). Replaces
+   the old thin baseline + floating tick labels (which needed a "row2" stacking hack
+   to avoid clipping) with ONE thick bar, stop -> target, in two coloured segments
+   with labels INSIDE the bar. app.js's paintPriceRuler() builds:
+     .sig-ruler > .sig-ruler-close (▼ last-close marker, optional)
+                > .sig-ruler-track > .sig-ruler-seg.sig-ruler-risk (red, stop->entry)
+                                    > .sig-ruler-seg.sig-ruler-reward (green, entry->target)
+                                      OR .sig-ruler-seg.sig-ruler-notarget (hatched)
+                                    > .sig-ruler-entry (2px ink divider)
+                > .sig-ruler-below-label (only when a segment is too narrow for its own label) */
+html[data-theme="signal"] .sig-ruler {
+  position: relative;
+  margin: 34px 4px 4px;
+}
+html[data-theme="signal"] .sig-ruler-track {
+  position: relative;
+  height: 20px;
+  border: 2px solid var(--sig-ink);
+  background: var(--sig-paper);
+  overflow: hidden;
+}
+html[data-theme="signal"] .sig-ruler-seg {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+html[data-theme="signal"] .sig-ruler-seg.sig-ruler-risk { background: color-mix(in srgb, var(--down) 55%, var(--sig-paper)); }
+html[data-theme="signal"] .sig-ruler-seg.sig-ruler-reward { background: color-mix(in srgb, var(--up) 55%, var(--sig-paper)); }
+html[data-theme="signal"] .sig-ruler-seg.is-sizing-withheld,
+html[data-theme="signal"] .p-ruler-host .sig-ruler-seg.is-sizing-withheld {
+  background: repeating-linear-gradient(135deg,
+    color-mix(in srgb, var(--sig-muted) 22%, var(--sig-paper)) 0 4px,
+    var(--sig-paper) 4px 8px);
+  border: 1px dashed var(--sig-muted);
+}
+html[data-theme="signal"] .sig-ruler-seg.sig-ruler-notarget {
+  background: repeating-linear-gradient(45deg,
+    color-mix(in srgb, var(--sig-ink) 18%, transparent),
+    color-mix(in srgb, var(--sig-ink) 18%, transparent) 3px,
+    transparent 3px, transparent 7px);
+}
+html[data-theme="signal"] .sig-ruler-seg-label {
+  font: 700 11px var(--font-num);
+  color: var(--sig-ink);
+  white-space: nowrap;
+  padding: 0 4px;
+}
+/* the entry divider: a 2px ink line through the full track height, always on top */
+html[data-theme="signal"] .sig-ruler-entry {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--sig-ink);
+  transform: translateX(-1px);
+  z-index: 2;
+}
+/* last-close ▼ marker, above the track */
+html[data-theme="signal"] .sig-ruler-close {
+  position: absolute;
+  top: -30px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 700 11px var(--font-num);
+  color: var(--sig-ink);
+  white-space: nowrap;
+}
+html[data-theme="signal"] .sig-ruler-close-tri { font-size: 11px; line-height: 1; color: var(--sig-cobalt); }
+html[data-theme="signal"] .sig-ruler-close-px { line-height: 1.3; }
+/* fallback for a segment too narrow to hold its own label: the label drops below
+   the bar with a short leader line up to the segment's centre, so it never floats
+   free of the geometry it describes. */
+html[data-theme="signal"] .sig-ruler-below-label {
+  position: absolute;
+  top: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 700 11px var(--font-num);
+  white-space: nowrap;
+}
+html[data-theme="signal"] .sig-ruler-below-label .sig-ruler-leader {
+  display: block;
+  width: 2px;
+  height: 6px;
+  background: var(--sig-ink);
+  margin-bottom: 1px;
+}
+html[data-theme="signal"] .sig-ruler-below-label.is-risk { color: var(--down); }
+html[data-theme="signal"] .sig-ruler-below-label.is-reward { color: var(--up); }
+/* item 5: #pulse-regime carries data-regime (app.js pulseItemsHtml) so the regime word
+   itself reads as the signal — no separate colour key needed. S-14e: the word is the
+   cell's VALUE now (sg-05 order), so these rules colour .pulse-v, not the label. */
+html[data-theme="signal"] #pulse-regime[data-regime="BEAR"] .pulse-v { color: var(--sig-coral, #C8102E); }
+html[data-theme="signal"] #pulse-regime[data-regime="BULL"] .pulse-v { color: var(--up); }
+html[data-theme="signal"] #pulse-regime[data-regime="CHOP"] .pulse-v { color: var(--warn); }
+html[data-theme="signal"] .sig-ruler-note { margin: 26px 0 0; font-size: 12px; font-weight: 700; }
+
+/* 7.1 b/c - close-location bar + ATR-extension gauge (drawer context, visual only) */
+html[data-theme="signal"] .sig-gauges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+html[data-theme="signal"] .sig-gauge-host { min-width: 0; }
+html[data-theme="signal"] .sig-gauge-label {
+  font: 700 11px var(--font-num, ui-monospace, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sig-ink);
+  margin: 0 0 6px;
+}
+html[data-theme="signal"] .sig-gauge-unknown,
+html[data-theme="signal"] .sig-gauge-note {
+  font: 600 11px var(--font-ui, system-ui, sans-serif);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .sig-gauge-note { margin-top: 4px; opacity: 0.72; }
+html[data-theme="signal"] .sig-clrange-track,
+html[data-theme="signal"] .sig-atrext-track {
+  position: relative;
+  height: 18px;
+  border: 2px solid var(--sig-ink);
+  background: var(--sig-paper);
+  overflow: hidden;
+}
+html[data-theme="signal"] .sig-clrange-track.is-unknown,
+html[data-theme="signal"] .sig-atrext-track.is-unknown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(45deg,
+    color-mix(in srgb, var(--sig-ink) 14%, transparent),
+    color-mix(in srgb, var(--sig-ink) 14%, transparent) 4px,
+    transparent 4px, transparent 8px);
+}
+html[data-theme="signal"] .sig-clrange-fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  background: color-mix(in srgb, var(--sig-cobalt, #1f3bff) 35%, var(--sig-paper));
+}
+html[data-theme="signal"] .sig-clrange-mark {
+  position: absolute; top: -2px; bottom: -2px; width: 2px;
+  background: var(--sig-ink); transform: translateX(-1px);
+}
+html[data-theme="signal"] .sig-clrange-ends,
+html[data-theme="signal"] .sig-atrext-ends {
+  display: flex; justify-content: space-between; margin-top: 4px;
+  font: 600 11px var(--font-num, ui-monospace, monospace);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .sig-atrext-zero {
+  position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+  background: var(--sig-ink); transform: translateX(-1px); opacity: 0.55;
+}
+html[data-theme="signal"] .sig-atrext-needle {
+  position: absolute; top: 1px; bottom: 1px; width: 8px;
+  border: 2px solid var(--sig-ink); transform: translateX(-4px);
+  background: var(--sig-paper);
+}
+html[data-theme="signal"] .sig-atrext-needle.is-up {
+  background: color-mix(in srgb, var(--up) 65%, var(--sig-paper));
+}
+html[data-theme="signal"] .sig-atrext-needle.is-down {
+  background: color-mix(in srgb, var(--down) 65%, var(--sig-paper));
+}
+html[data-theme="signal"] .sig-atrext-val {
+  margin-top: 4px;
+  font: 700 11px var(--font-num, ui-monospace, monospace);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .p-ruler-host {
+  /* plan-card flex column collapsed the host to ~12px (track 4px wide) — stretch it */
+  width: 100%;
+  align-self: stretch;
+  flex: 0 0 auto;
+  margin: 6px 0 4px;
+  /* clip horizontal spill of long −₹… · 1R labels past the plan card chrome;
+     overflow-x:clip keeps overflow-y visible so stacked labels below the track remain. */
+  overflow-x: clip;
+  overflow-y: visible;
+  max-width: 100%;
+}
+/* Plans tonight narrow column: always drop risk/reward labels BELOW the bar so
+   in-bar strings cannot collide (handoff §14). Prefer CSS-only; paintPriceRuler
+   still builds in-bar labels when segment % width >= 14 — we relocate them here.
+   Reward stacks under risk so the two long rupee strings never share a row.
+   Existing JS below-labels (true narrow segments) get the same stacking.
+   Label left edges are further clamped in paintPriceRuler (attr-satmaps-chip-rail). */
+html[data-theme="signal"] .p-ruler-host .sig-ruler {
+  margin-bottom: 48px;
+  max-width: 100%;
+  position: relative;
+}
+html[data-theme="signal"] .p-ruler-host .sig-ruler-track {
+  /* visible: the risk/reward labels sit BELOW the bar here (see next rule); hidden
+     clipped them away entirely, leaving a blank gap under the bar. */
+  overflow: visible;
+}
+html[data-theme="signal"] .p-ruler-host .sig-ruler-seg {
+  overflow: visible;
+}
+html[data-theme="signal"] .p-ruler-host .sig-ruler-seg-label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 0 2px;
+  pointer-events: none;
+  z-index: 3;
+  max-width: min(220px, 96vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+html[data-theme="signal"] .p-ruler-host .sig-ruler-below-label,
+html[data-theme="signal"] .p-ruler-host .sig-ruler-close {
+  max-width: min(220px, 96%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="signal"] .p-ruler-host .sig-ruler-risk .sig-ruler-seg-label {
+  color: var(--down);
+}
+html[data-theme="signal"] .p-ruler-host .sig-ruler-reward .sig-ruler-seg-label {
+  top: calc(100% + 28px);
+  color: var(--up);
+}
+html[data-theme="signal"] .p-ruler-host .sig-ruler-below-label.is-risk {
+  top: 24px;
+}
+html[data-theme="signal"] .p-ruler-host .sig-ruler-below-label.is-reward {
+  top: 48px;
+}
+
+/* §7.1d — burst-share bar + member count dots (theme / DISCOVERED rows) */
+html[data-theme="signal"] #today .disc-burst-viz {
+  display: flex; flex-direction: column; gap: 4px; margin-top: 6px;
+}
+html[data-theme="signal"] #today .disc-burst-share {
+  position: relative; height: 12px; border: 2px solid var(--sig-ink);
+  background: var(--sig-paper); overflow: hidden;
+}
+html[data-theme="signal"] #today .disc-burst-share-fill {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  background: color-mix(in srgb, var(--sig-cobalt, #1f3bff) 45%, var(--sig-paper));
+}
+html[data-theme="signal"] #today .disc-burst-share-lab {
+  font: 700 11px var(--font-num, ui-monospace, monospace); color: var(--sig-ink);
+}
+html[data-theme="signal"] #today .disc-burst-dots {
+  display: flex; flex-wrap: wrap; gap: 3px; align-items: center;
+}
+html[data-theme="signal"] #today .disc-burst-dot {
+  width: 8px; height: 8px; border: 1px solid var(--sig-ink);
+  background: var(--sig-paper); display: inline-block;
+}
+html[data-theme="signal"] #today .disc-burst-dot.is-on {
+  background: var(--sig-cobalt, #1f3bff);
+}
+html[data-theme="signal"] #today .disc-burst-dots-more {
+  font: 600 11px var(--font-num, ui-monospace, monospace); color: var(--sig-ink);
+}
+
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TODAY defect pass (2026-09-27, evidence design/archive/audit_signal_orch_20260927/TODAY.png).
+   Scope: ui/css/hero.css + ui/js/today.js only — chip DOM (app.js chip()) and
+   the "Answers:" caption / stat-row regime word (app.js) are OUT of scope; see
+   the hand-off report for the exact app.js changes those two still need.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── defect 2: blue offset shadows bleeding between adjacent theme cards ────
+   §2.4 shadow grows 8px -> 11px on hover; 14px was not >= 11 + 8, so the grown
+   shadow could touch the next card. 20px clears the worst case with margin. */
+html[data-theme="signal"] .cards-map-slot .cards { gap: 14px; }
+
+/* ── defect 3: the "Healthcare — 181" group caption was ink-muted (grouphead
+   inherits app.css's --ink-3) on newsprint — restyled as the addon's hairline
+   caption (§3 item 2 fallback): full ink text (16.6:1), uppercase mono, a
+   1px ink rule underneath. No new background flag (§3 item 2's OTHER option)
+   so it stays visually lighter than the section flags above/below it. */
+html[data-theme="signal"] .cards-map-slot .grouphead {
+  color: var(--sig-ink);
+  background: transparent;
+  font: 700 11px var(--font-num);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 7px 2px 6px;
+  border-bottom: 1px solid var(--sig-ink);
+  margin-bottom: 4px;
+}
+
+/* ── Stock chip redesign (owner 2026-09-28, spec §6.2 "Stock chip redesign").
+   PROTECTED structure/data/sorting/click path — this is visual only. The chip
+   DOM is built by app.js chip()/paintChipStrataAndTiers(): row1 (.chip-row1 >
+   .chip-ticker + .thin-tag + .chip-glyphs), the return <span class="chip-ret">,
+   ".badge", and the bottom strip (".chip-days" or ".seq"). This pass replaces
+   the earlier boxed chip-id tags / single magnitude underbar layout, which
+   rendered as full-width rows and put the 5-day strip in the middle of the
+   chip (owner screenshot defects a-c, 2026-09-28 03:22). */
+html[data-theme="signal"] .cards-map-slot .chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  border-top: 2px solid var(--sig-ink);
+}
+@media (max-width: 1050px) {
+  html[data-theme="signal"] .cards-map-slot .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+html[data-theme="signal"] .cards-map-slot .chip {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  height: auto;
+  /* paper chip background, not the saturated diverging-ramp fill app.js sets
+     inline via el.style.background — the addon (§5.5) asks for paper + a
+     coloured underbar instead of a full-bleed fill on theme-card chips
+     (Map's own tiles, §5.7, keep the full ramp — untouched, out of scope). */
+  background: var(--sig-paper) !important;
+  color: var(--sig-ink) !important;
+  border: 0;
+  border-right: 1px solid rgba(18, 18, 18, .15);
+  border-bottom: 1px solid rgba(18, 18, 18, .15);
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 7px 8px 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+/* Row 1: ticker (flex, truncates) + optional thin-dot + up to two glyphs,
+   right-aligned in the same row — no separate boxed rows any more. */
+html[data-theme="signal"] .cards-map-slot .chip .chip-row1 {
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px;
+  min-width: 0;
+  width: 100%;
+  white-space: normal;
+}
+html[data-theme="signal"] .cards-map-slot .chip .chip-ticker {
+  flex: 1 1 64%;
+  min-width: 0;
+  font: 700 12px var(--font-num);
+  color: var(--sig-ink);
+  line-height: 1.25;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+/* the liquidity dot: was a bordered "·thin" box competing for the ticker's own
+   line; now a single muted character inline after the ticker. */
+html[data-theme="signal"] .cards-map-slot .chip .thin-tag {
+  position: static;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 700 12px var(--font-num);
+  line-height: 1;
+  color: var(--sig-ink);
+  opacity: .5;
+  max-height: none;
+  cursor: help;
+}
+/* the two identity glyphs: plain blue mono text, no box/border, max 2, always
+   top-right of row 1 via margin-left:auto on the wrapper. */
+html[data-theme="signal"] .cards-map-slot .chip .chip-glyphs {
+  flex: 0 0 auto;
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+html[data-theme="signal"] .cards-map-slot .chip .chip-glyph {
+  font: 700 11px var(--font-num);
+  letter-spacing: .02em;
+  color: var(--sig-cobalt);
+  cursor: help;
+  white-space: nowrap;
+}
+/* EP is the ONE filled glyph in the system (§6.3): ink knocked out of an
+   electric-blue block, 2px padding, square corners to match the brutalist
+   rules. Specificity is raised with the extra .chip-glyph-ep class on the same
+   element so it beats the plain blue rule above without an !important. */
+html[data-theme="signal"] .cards-map-slot .chip .chip-glyph.chip-glyph-ep {
+  background: var(--sig-cobalt);
+  color: var(--sig-paper);
+  padding: 0 2px;
+  border-radius: 0;
+}
+/* the "·" inside an EP·E pair: a separator, so it must not read as a glyph of
+   its own — muted and unboxed, matching the liquidity dot's treatment. */
+html[data-theme="signal"] .cards-map-slot .chip .chip-glyphs {
+  gap: 3px;
+}
+/* Row 2: the return, always shown (mono, up/down colour). */
+html[data-theme="signal"] .cards-map-slot .chip > .chip-ret {
+  order: 2;
+  font: 700 12px var(--font-num);
+  white-space: nowrap;
+  overflow: visible !important;
+  max-height: none !important;
+  opacity: 1;
+  line-height: 1.3;
+}
+html[data-theme="signal"] .cards-map-slot .chip .chip-ret.up { color: var(--up); }
+html[data-theme="signal"] .cards-map-slot .chip .chip-ret.down { color: var(--down); }
+html[data-theme="signal"] .cards-map-slot .chip .chip-ret.flat { color: var(--sig-ink); }
+/* Row 3 (bottom edge): the 5-segment persistence strip (`.chip-days`), or the
+   window-length `.seq` strip when a longer inset view is selected — see
+   app.js chip(). Always pinned to the bottom via margin-top:auto so it reads
+   as a single strip, never mid-chip. */
+html[data-theme="signal"] .cards-map-slot .chip .chip-days,
+html[data-theme="signal"] .cards-map-slot .chip .seq {
+  order: 3;
+  margin-top: auto;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  width: 100%;
+  height: 4px;
+}
+html[data-theme="signal"] .cards-map-slot .chip .chip-days > i,
+html[data-theme="signal"] .cards-map-slot .chip .seq > i {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  border-radius: 0;
+}
+html[data-theme="signal"] .cards-map-slot .chip .chip-days > i.miss,
+html[data-theme="signal"] .cards-map-slot .chip .seq > i.miss {
+  background: repeating-linear-gradient(45deg,
+    color-mix(in srgb, var(--sig-ink) 22%, transparent),
+    color-mix(in srgb, var(--sig-ink) 22%, transparent) 2px,
+    transparent 2px, transparent 4px);
+}
+html[data-theme="signal"] .cards-map-slot .chip .chip-days > i.flat,
+html[data-theme="signal"] .cards-map-slot .chip .seq > i.flat {
+  background: color-mix(in srgb, var(--sig-ink) 10%, var(--sig-paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sig-ink) 18%, transparent);
+}
+
+/* setup-name chips: app.js chip() now stamps .is-setup directly (r.setups.length>0),
+   so the marker moves off the broader .has-catalyst umbrella (thrust/ss/reactor too)
+   onto this dedicated hook. A small blue ■ before the ticker, no glow. */
+html[data-theme="signal"] .cards-map-slot .chip.is-setup .chip-ticker::before {
+  content: "\25a0 ";
+  color: var(--sig-cobalt);
+}
+/* badges (thrust/reactor/strong-start/UC): flat ink tags, the neon glows and
+   purple/amber fills are banned by the addon's Don'ts (§6 "no glows... no
+   neon"). */
+html[data-theme="signal"] .cards-map-slot .chip .badge {
+  order: 2;
+  background: var(--sig-ink) !important;
+  color: var(--sig-bone) !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  font-weight: 700;
+}
+/* dashed chip outlines already carry meaning here (grep result: z-coil = a
+   tight/coiled Swing-Z reading, z-os = oversold — app.css lines ~290-292).
+   That meaning is kept; only the colour/weight changes for legibility and to
+   drop z-ext's neon cyan (§6 don't: no neon). */
+/* Chip zone marks stay INSIDE the chip box (owner 2026-09-28): outline+offset
+   painted outside the layout box and collided with neighbors / card chrome.
+   Use border (box-sizing:border-box) so the mark is inset; keep dashed for coil/os. */
+html[data-theme="signal"] .cards-map-slot .chip.z-ext {
+  outline: none; outline-offset: 0;
+  border: 2px solid var(--sig-ink);
+  box-sizing: border-box;
+}
+html[data-theme="signal"] .cards-map-slot .chip.z-coil {
+  outline: none; outline-offset: 0;
+  border: 2px dashed var(--up);
+  box-sizing: border-box;
+}
+html[data-theme="signal"] .cards-map-slot .chip.z-os {
+  outline: none; outline-offset: 0;
+  border: 2px dashed var(--down);
+  box-sizing: border-box;
+}
+/* hover/focus: instant colour inversion per the addon's motion grammar (§4
+   "Hover (nav tabs, window buttons, chips, table rows): instant colour
+   inversion... with no movement"), replacing app.css's glow + scale + lift. */
+html[data-theme="signal"] .cards-map-slot .chip:hover,
+html[data-theme="signal"] .cards-map-slot .chip:focus-visible {
+  background: var(--sig-ink) !important;
+  color: var(--sig-bone) !important;
+  transform: none;
+  box-shadow: none;
+  outline: none;
+}
+/* Glyphs on the inverted (ink) chip. Electric blue on ink is only ~2.1:1, so the
+   glyphs would be the least legible text on a hovered chip; the authority
+   stylesheet inverts them to white (newsprint.css:254, :259), and that is also
+   the only way the filled EP stays readable once its blue ground is the same
+   blue as the chip is not — so EP flips to a paper ground with ink text here
+   rather than disappearing into the hover background. */
+html[data-theme="signal"] .cards-map-slot .chip:hover .chip-glyph,
+html[data-theme="signal"] .cards-map-slot .chip:focus-visible .chip-glyph {
+  color: var(--sig-paper);
+}
+html[data-theme="signal"] .cards-map-slot .chip:hover .chip-glyph.chip-glyph-ep,
+html[data-theme="signal"] .cards-map-slot .chip:focus-visible .chip-glyph.chip-glyph-ep {
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] .cards-map-slot .chip:hover .thin-tag,
+html[data-theme="signal"] .cards-map-slot .chip:focus-visible .thin-tag {
+  color: var(--sig-paper);
+  opacity: .75;
+}
+/* app.js's separate hero-map tier system (paintChipStrataAndTiers) still paints
+   chip-spark / chip-strip-week / chip-strip-month / chip-rs-ring / chip-money
+   for larger tiers — out of scope for this pass, data/structure unchanged. The
+   month/week colour strips are hidden here because the bottom edge is now the
+   5-segment persistence strip; keeping both painted the same edge twice. */
+html[data-theme="signal"] .cards-map-slot .chip-spark { display: none !important; }
+html[data-theme="signal"] .cards-map-slot .chip-strip-week { display: none !important; }
+html[data-theme="signal"] .cards-map-slot .chip-strip-month { display: none !important; }
+html[data-theme="signal"] .cards-map-slot .chip-rs-ring { top: 2px; right: 2px; left: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="signal"] .cards-map-slot .chip { transition: none !important; }
+}
+
+/* plain T1 health blocks replaced by §6.2 D bullets (see below) */
+
+
+/* ── "Moves worth inspection" (consolidated spec §4 D1) ───────────────────────
+   The one owner-approved additional TODAY panel, above "Plans tonight". Visually
+   distinct from the plan rows so an OBSERVED move never reads as a PROPOSED plan:
+   plan rows carry the blue action stamp; these rows are ink-on-paper with monochrome
+   reason badges only. Deliberately no blue and no up/down hue on the badges — a badge
+   states a fact (BURST / TREND / T2T / plan withheld), not a direction or an action. */
+html[data-theme="signal"] #today .today-disc-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 3px solid var(--sig-ink);
+}
+html[data-theme="signal"] #today .today-disc-head b {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] #today .today-disc-head .muted {
+  font: 500 11px var(--font-num);
+  color: var(--ink-3);
+}
+html[data-theme="signal"] #today .today-disc-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 10px;
+}
+/* Each observed move is a CARD in the same grammar as the rail's plan card (owner
+   request 2026-09-28: "Moves worth inspection should also get cards like this"):
+   paper ground, 2px ink border, hard ink offset shadow, an ink FLAG bar carrying the
+   identity, then the facts. The one deliberate difference from a plan card: the flag is
+   ink/quiet, never blue, and there is no blue action button — an OBSERVED move must not
+   look like something you can press. Blue stays reserved for the plan's action. */
+html[data-theme="signal"] #today .disc-row {
+  padding: 0;
+  border: 2px solid var(--sig-ink);
+  border-left: 2px solid var(--sig-ink);
+  border-radius: 0;
+  background: var(--sig-paper);
+  box-shadow: 4px 4px 0 var(--sig-ink);
+  cursor: pointer;
+  overflow: hidden;
+}
+html[data-theme="signal"] #today .disc-row:hover {
+  background: var(--sig-paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--sig-ink);
+}
+html[data-theme="signal"] #today .disc-row:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: -2px;
+}
+html[data-theme="signal"] #today .disc-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 5px 8px;
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+}
+html[data-theme="signal"] #today .disc-sym {
+  font: 700 15px var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: var(--sig-bone);
+}
+/* on the ink flag the badges invert: bone text on ink, hairline bone borders */
+html[data-theme="signal"] #today .disc-top .disc-badge {
+  padding: 0 5px;
+  border: 1px solid color-mix(in srgb, var(--sig-bone) 50%, transparent);
+  /* 11px MINIMUM. Add-on §6: "No shrinking labels below 11px to make things fit; hide or
+     truncate with a tooltip instead." These were 10px and the desk audit's `tiny` check
+     went 0 -> 20 on TODAY the moment the strip shipped, every hit a badge. */
+  font: 700 11px/1.6 var(--font-num);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--sig-bone);
+  background: transparent;
+  white-space: nowrap;
+}
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-burst,
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-leader,
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-ipo {
+  background: var(--sig-bone);
+  color: var(--sig-ink);
+  border-color: var(--sig-bone);
+}
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-warn { border-color: var(--sig-amber-bright); color: var(--sig-amber-bright); }
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-dim { color: color-mix(in srgb, var(--sig-bone) 65%, transparent); }
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-ok { border-color: var(--sig-lime-bright); color: var(--sig-lime-bright); }
+html[data-theme="signal"] #today .disc-facts {
+  margin-top: 0;
+  padding: 7px 8px 0;
+  font: 500 12px var(--font-num);
+  color: var(--sig-ink);
+  overflow-wrap: anywhere;
+}
+html[data-theme="signal"] #today .disc-why {
+  margin-top: 0;
+  padding: 2px 8px 7px;
+  font: 500 11px var(--font-num);
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+/* the ordering inputs, shown so the five-slot cut is explainable rather than implied */
+html[data-theme="signal"] #today .disc-ranked {
+  padding: 0 8px 7px;
+  /* 11px, same rule as the badges — this line was 10px and also tripped `tiny`. */
+  font: 500 11px var(--font-num);
+  color: color-mix(in srgb, var(--sig-ink) 55%, transparent);
+  overflow-wrap: anywhere;
+}
+html[data-theme="signal"] #today .disc-more {
+  margin: 8px 0 4px;
+  font: 700 11px var(--font-num);
+  text-transform: uppercase;
+}
+
+/* ── §4 D1 / §01b the multi-clock momentum glyph ───────────────────────────
+   Four vertical bars on a shared zero baseline — c7, c21, c63, c126, always in
+   that order, so a reader learns the axis once. A bar's height is that window's
+   |return| relative to the SAME ROW's largest window, so two rows are never
+   compared on absolute scale. Up bars take --up, down bars --down; the height
+   encodes the magnitude independently of the colour.
+   The baseline is the 2px ink rule under the bars: without it a short bar and a
+   missing bar look alike, which is exactly the confusion the hatch below exists
+   to prevent. */
+html[data-theme="signal"] #today .disc-clocks {
+  display: flex;               /* own row: the glyph reads as a strip ABOVE its numbers */
+  align-items: flex-end;
+  gap: 2px;
+  height: 20px;
+  width: max-content;
+  margin: 0 0 5px;
+  border-bottom: 2px solid var(--sig-ink);
+  cursor: help;
+}
+html[data-theme="signal"] #today .disc-clock {
+  display: block;
+  width: 4px;
+  min-height: 3px;
+  background: var(--ink-3);
+}
+html[data-theme="signal"] #today .disc-clock.up { background: var(--up); }
+html[data-theme="signal"] #today .disc-clock.down { background: var(--down); }
+/* A window the payload does not carry. Deliberately NOT a zero-height bar: 0% is
+   a real return and must not look like missing data (spec D1c, "Missing data are
+   unknown, never counted as passing"). The hatch reads as "no reading". */
+html[data-theme="signal"] #today .disc-clock.na {
+  height: 8px !important;
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--sig-ink) 30%, transparent),
+    color-mix(in srgb, var(--sig-ink) 30%, transparent) 1px,
+    transparent 1px,
+    transparent 3px);
+}
+
+/* ── §01b the lane-state marker: DISCOVERED (a theme surfaced it) vs
+   OBSERVED (the row itself qualified). Plain text, no box — the artboard's
+   `.sm-move-marker` is unboxed, and boxing it would make it compete with the
+   reason badges beside it. 11px is kept because the add-on bars sub-11px labels
+   twice (HANDOFF_..._ADDON §5.7 ":205", §6 ":281"). */
+html[data-theme="signal"] #today .disc-marker {
+  font: 700 11px var(--font-num);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--sig-bone) 70%, transparent);
+  white-space: nowrap;
+  cursor: help;
+}
+
+/* ── S-03/S-05 (2026-09-29): near-filter badge + new/moved arrows ─────────
+   `.disc-near` states a full-list row's own exclusion from the provisional
+   top-strip filter. `.disc-move` prints the delta vs the previous published
+   artifact (DATA.discPrev): NEW / ▲n / ▼n. Both unboxed text like the marker;
+   the 11px floor holds (they inherit `.disc-badge`'s 11px). */
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-near {
+  border: 0;
+  padding: 0 5px 0 2px;
+  color: color-mix(in srgb, var(--sig-bone) 60%, transparent);
+  letter-spacing: .03em;
+}
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-move {
+  border: 0;
+  padding: 0 2px;
+  letter-spacing: .02em;
+}
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-move.disc-up { color: var(--sig-lime-bright); }
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-move.disc-down { color: var(--sig-coral-bright); }
+html[data-theme="signal"] #today .disc-top .disc-badge.disc-move.disc-new { color: var(--sig-cobalt-bright); }
+
+/* ── §5.6 plan cards (P rows) ─────────────────────────────────────────────
+   PROTECTED: data, planFor()/computeLevels reads, sizing, gates — visual only. */
+html[data-theme="signal"] #today .today-p-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  margin: 0 0 10px;
+  background: var(--sig-paper);
+  border: 2px solid var(--sig-ink);
+  box-shadow: 4px 4px 0 var(--sig-ink);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] #today .today-p-row:hover { box-shadow: 4px 4px 0 var(--sig-cobalt); }
+html[data-theme="signal"] #today .p-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+html[data-theme="signal"] #today .p-title-row .p-sym {
+  font: 700 18px var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+html[data-theme="signal"] #today .p-trig-stamp {
+  flex: 0 0 auto;
+  background: var(--sig-cobalt);
+  color: #fff;
+  font: 700 11px var(--font-num);
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+html[data-theme="signal"] #today .p-withheld-stamp {
+  flex: 0 0 auto;
+  color: var(--warn);
+  border: 1px dashed var(--warn);
+  font: 700 11px var(--font-num);
+  padding: 2px 6px;
+  letter-spacing: .05em;
+}
+html[data-theme="signal"] #today .p-meta { font: 500 12px var(--font-num); color: var(--sig-ink); }
+html[data-theme="signal"] #today .p-spark-wrap { width: 100%; margin: 2px 0; }
+html[data-theme="signal"] #today .p-spark-wrap svg.p-chart { display: block; width: 100%; height: 36px; }
+html[data-theme="signal"] #today .p-chart-line { stroke: var(--sig-ink); }
+html[data-theme="signal"] #today .p-chart-trigger { stroke: var(--sig-cobalt); stroke-width: 1.5; stroke-dasharray: 4 3; }
+html[data-theme="signal"] #today .p-chart-stop { stroke: var(--down); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+/* §6.2 thick day-columns + shaded trigger/stop bands on plan-card mini charts.
+   JS (today.js sparklineSvg) already emits .p-chart-col / .p-chart-band; these
+   rules were missing so the rects rendered unstyled. Thin dashed .p-chart-trigger
+   / .p-chart-stop kept as no-ops for any leftover markup. */
+html[data-theme="signal"] #today .p-chart-col-up { fill: var(--up); }
+html[data-theme="signal"] #today .p-chart-col-down { fill: var(--down); }
+html[data-theme="signal"] #today .p-chart-col-flat { fill: color-mix(in srgb, var(--sig-ink) 35%, var(--sig-paper)); }
+html[data-theme="signal"] #today .p-chart-trigger-band { fill: color-mix(in srgb, var(--sig-cobalt) 12%, transparent); }
+html[data-theme="signal"] #today .p-chart-stop-band { fill: color-mix(in srgb, var(--down) 12%, transparent); }
+html[data-theme="signal"] #today .p-chart-trigger-edge { stroke: var(--sig-cobalt); stroke-width: 2; }
+html[data-theme="signal"] #today .p-chart-stop-edge { stroke: var(--down); stroke-width: 2; }
+/* masthead >50DMA pulse spark — thick day-columns */
+html[data-theme="signal"] .pulse-spark-col-up { fill: var(--up); }
+html[data-theme="signal"] .pulse-spark-col-down { fill: var(--down); }
+html[data-theme="signal"] .pulse-spark-col-flat { fill: color-mix(in srgb, var(--sig-ink) 40%, var(--sig-paper)); }
+
+html[data-theme="signal"] #today .p-sentence { font: 500 13px var(--font-ui); line-height: 1.4; color: var(--sig-ink); }
+html[data-theme="signal"] #today .p-sentence-warn { color: var(--warn); }
+html[data-theme="signal"] #today .p-open {
+  align-self: flex-start;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 0;
+  font: 700 12px var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+html[data-theme="signal"] #today .p-open-primary {
+  background: var(--sig-cobalt);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--sig-ink);
+}
+html[data-theme="signal"] #today .p-open-primary:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--sig-ink); }
+html[data-theme="signal"] #today .p-open-secondary {
+  background: transparent;
+  color: var(--sig-ink);
+  border: 1px solid var(--sig-ink);
+  box-shadow: none;
+}
+/* withheld: 60% opacity, dashed border, no shadow — the addon: "never make a
+   withheld plan look actionable". */
+html[data-theme="signal"] #today .today-p-row.p-withheld {
+  opacity: .6;
+  border: 2px dashed var(--sig-ink);
+  box-shadow: none;
+}
+html[data-theme="signal"] #today .today-p-row.p-withheld:hover { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="signal"] #today .today-p-row,
+  html[data-theme="signal"] #today .p-open-primary { transition: none !important; }
+}
+
+
+/* ── §6.2 stock-drawer multi-clock strip ─────────────────────────────────── */
+html[data-theme="signal"] #drawer .drawer-clocks {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 6px 10px 4px;
+  border-bottom: 1px solid var(--sig-ink);
+  margin: 0;
+}
+html[data-theme="signal"] #drawer .drawer-clocks-label {
+  font: 700 11px var(--font-num);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--sig-ink);
+  align-self: center;
+}
+html[data-theme="signal"] #drawer .drawer-clocks-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 28px;
+  border-bottom: 2px solid var(--sig-ink);
+  padding-bottom: 2px;
+  cursor: help;
+}
+html[data-theme="signal"] #drawer .drawer-clock-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 14px;
+}
+html[data-theme="signal"] #drawer .drawer-clock {
+  display: block;
+  width: 5px;
+  min-height: 3px;
+  background: var(--ink-3, #666);
+}
+html[data-theme="signal"] #drawer .drawer-clock.up { background: var(--up); }
+html[data-theme="signal"] #drawer .drawer-clock.down { background: var(--down); }
+html[data-theme="signal"] #drawer .drawer-clock.na {
+  height: 8px !important;
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--sig-ink) 30%, transparent),
+    color-mix(in srgb, var(--sig-ink) 30%, transparent) 1px,
+    transparent 1px,
+    transparent 3px);
+}
+html[data-theme="signal"] #drawer .drawer-clock-lab {
+  font: 700 11px var(--font-num);
+  color: var(--sig-ink);
+  opacity: .7;
+}
+html[data-theme="signal"] #drawer .drawer-clocks-empty {
+  font: 500 11px var(--font-ui);
+}
+
+
+/* ── §6.2 D: MBI bullet charts (replace plain health blocks) ───────────── */
+html[data-theme="signal"] .today-t1-health.today-t1-bullets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin: 8px 0;
+}
+html[data-theme="signal"] .mbi-bullet {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 4px 5px 5px;
+  border: 2px solid var(--sig-bone, #2a2a2a);
+  background: var(--sig-paper, #f4f1ea);
+  cursor: help;
+}
+html[data-theme="signal"] .mbi-bullet.hc-up { border-color: var(--up); }
+html[data-theme="signal"] .mbi-bullet.hc-down { border-color: var(--down); }
+html[data-theme="signal"] .mbi-bullet-lab {
+  font: 700 11px var(--font-num, ui-monospace, monospace);
+  letter-spacing: .04em;
+  color: var(--sig-ink, #111);
+}
+html[data-theme="signal"] .mbi-bullet-track {
+  position: relative;
+  height: 14px;
+  width: 100%;
+  background: color-mix(in srgb, var(--sig-ink) 8%, var(--sig-paper));
+  overflow: hidden;
+}
+html[data-theme="signal"] .mbi-band {
+  position: absolute;
+  top: 0; bottom: 0;
+  display: block;
+  opacity: .35;
+  pointer-events: none;
+}
+html[data-theme="signal"] .mbi-band-red { background: var(--down); }
+html[data-theme="signal"] .mbi-band-white { background: color-mix(in srgb, var(--sig-ink) 18%, transparent); }
+html[data-theme="signal"] .mbi-band-green { background: var(--up); }
+html[data-theme="signal"] .mbi-bullet-fill {
+  position: absolute;
+  left: 0; top: 3px; bottom: 3px;
+  width: 0;
+  background: var(--sig-ink, #111);
+  display: block;
+  animation: mbi-bullet-step 420ms steps(8, end) forwards;
+  animation-delay: calc(var(--mbi-step, 0) * 70ms);
+}
+html[data-theme="signal"] .mbi-bullet-fill[data-step="0"] { --mbi-step: 0; }
+html[data-theme="signal"] .mbi-bullet-fill[data-step="1"] { --mbi-step: 1; }
+html[data-theme="signal"] .mbi-bullet-fill[data-step="2"] { --mbi-step: 2; }
+html[data-theme="signal"] .mbi-bullet-fill[data-step="3"] { --mbi-step: 3; }
+html[data-theme="signal"] .mbi-bullet-fill[data-step="4"] { --mbi-step: 4; }
+html[data-theme="signal"] .mbi-bullet-fill[data-step="5"] { --mbi-step: 5; }
+html[data-theme="signal"] .mbi-bullet-fill.no-motion,
+html[data-theme="signal"] .mbi-bullet-fill[data-step].no-motion {
+  animation: none;
+  width: var(--mbi-fill, 0%);
+}
+@keyframes mbi-bullet-step {
+  from { width: 0; }
+  to { width: var(--mbi-fill, 0%); }
+}
+html[data-theme="signal"] .mbi-bullet-mark {
+  position: absolute;
+  top: -1px; bottom: -1px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--sig-blue, #1a4f8b);
+  display: block;
+  z-index: 2;
+}
+html[data-theme="signal"] .mbi-bullet-val {
+  font: 700 11px var(--font-num, ui-monospace, monospace);
+  color: var(--sig-ink, #111);
+  text-align: right;
+}
+html[data-theme="signal"] .mbi-bullet-miss {
+  background: repeating-linear-gradient(45deg,
+    color-mix(in srgb, var(--sig-ink) 22%, transparent),
+    color-mix(in srgb, var(--sig-ink) 22%, transparent) 2px,
+    transparent 2px, transparent 4px);
+}
+html[data-theme="signal"] .mbi-bullet-miss-lab {
+  font: 700 11px var(--font-num, ui-monospace, monospace);
+  color: var(--sig-ink, #111);
+  opacity: .7;
+  padding: 0 4px;
+}
+
+/* T3 20-day calendar heat — stepped reveal (existing ribbon, not duplicated) */
+html[data-theme="signal"] .today-t3-heat .today-t3-cell {
+  opacity: 0;
+  animation: t3-heat-in 180ms steps(2, end) forwards;
+  animation-delay: var(--t3-delay, 0ms);
+}
+html[data-theme="signal"] .today-t3-heat .today-t3-cell.no-motion {
+  animation: none;
+  opacity: 1;
+}
+@keyframes t3-heat-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── §6.2 F: participation waffle 10×10 ─────────────────────────────────── */
+html[data-theme="signal"] .today-waffles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 6px 0 12px;
+  padding: 8px;
+  border: 1px solid var(--sig-bone, #2a2a2a);
+}
+html[data-theme="signal"] .today-waffle-lab {
+  font: 700 11px var(--font-num, ui-monospace, monospace);
+  margin-bottom: 4px;
+  color: var(--sig-ink, #111);
+}
+html[data-theme="signal"] .today-waffle-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  width: 100%;
+  max-width: 160px;
+}
+html[data-theme="signal"] .today-waffle-grid > i {
+  display: block;
+  aspect-ratio: 1;
+  min-height: 8px;
+  border-radius: 0;
+}
+html[data-theme="signal"] .today-waffle-grid > i.w-on {
+  background: var(--up);
+  opacity: 0;
+  animation: waffle-cell-in 120ms steps(2, end) forwards;
+  animation-delay: var(--w-delay, 0ms);
+}
+html[data-theme="signal"] .today-waffle-grid > i.w-off {
+  background: color-mix(in srgb, var(--sig-ink) 12%, var(--sig-paper));
+}
+html[data-theme="signal"] .today-waffle-grid > i.w-on.no-motion {
+  animation: none;
+  opacity: 1;
+}
+@keyframes waffle-cell-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── §6.2 E: feed freshness timeline ────────────────────────────────────── */
+html[data-theme="signal"] .dh-fresh {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sig-bone, #2a2a2a);
+}
+html[data-theme="signal"] .dh-fresh-title {
+  font: 700 12px var(--font-ui, system-ui, sans-serif);
+  margin: 0 0 4px;
+  color: var(--sig-ink, #111);
+}
+html[data-theme="signal"] .dh-fresh-cap {
+  font: 500 11px var(--font-ui, system-ui, sans-serif);
+  margin: 0 0 8px;
+  color: var(--sig-ink, #111);
+  opacity: .8;
+}
+html[data-theme="signal"] .dh-fresh-axis {
+  display: flex;
+  justify-content: space-between;
+  font: 700 11px var(--font-num, ui-monospace, monospace);
+  margin-bottom: 6px;
+  color: var(--sig-ink, #111);
+}
+html[data-theme="signal"] .dh-fresh-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) minmax(0, 1fr) minmax(140px, 220px);
+  gap: 8px;
+  align-items: center;
+  margin: 4px 0;
+  cursor: help;
+}
+html[data-theme="signal"] .dh-fresh-lab {
+  font: 700 11px var(--font-ui, system-ui, sans-serif);
+  color: var(--sig-ink, #111);
+}
+html[data-theme="signal"] .dh-fresh-track {
+  position: relative;
+  display: flex;
+  height: 12px;
+  background: color-mix(in srgb, var(--sig-ink) 8%, var(--sig-paper));
+  overflow: hidden;
+}
+html[data-theme="signal"] .dh-fresh-bar {
+  display: block;
+  height: 100%;
+  background: var(--sig-ink, #111);
+}
+html[data-theme="signal"] .dh-fresh-stale {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(45deg,
+    color-mix(in srgb, var(--down) 55%, transparent),
+    color-mix(in srgb, var(--down) 55%, transparent) 2px,
+    transparent 2px, transparent 4px);
+}
+html[data-theme="signal"] .dh-fresh-end {
+  position: absolute;
+  top: -2px; bottom: -2px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--sig-blue, #1a4f8b);
+  display: block;
+}
+html[data-theme="signal"] .dh-fresh-val {
+  font: 500 11px var(--font-num, ui-monospace, monospace);
+  color: var(--sig-ink, #111);
+}
+@media (max-width: 900px) {
+  html[data-theme="signal"] .today-t1-health.today-t1-bullets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-theme="signal"] .today-waffles {
+    grid-template-columns: 1fr;
+  }
+  html[data-theme="signal"] .dh-fresh-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── §5.17 / §6.2 Theme analytics drawer ───────────────────────────────── */
+html[data-theme="signal"] .theme-drawer {
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+  border-left: 3px solid var(--sig-ink);
+  box-shadow: -12px 0 0 var(--sig-cobalt);
+  z-index: 85;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+html[data-theme="signal"] .theme-drawer.open {
+  right: 0;
+  visibility: visible;
+}
+html[data-theme="signal"] .theme-drawer[hidden] { display: none !important; }
+html[data-theme="signal"] .theme-drawer:not([hidden]) { display: block; }
+
+html[data-theme="signal"] .theme-drawer .td-head {
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  padding: 12px 16px;
+  margin: 0;
+  border-bottom: 0;
+}
+html[data-theme="signal"] .theme-drawer .td-head .drawer-title {
+  color: var(--sig-bone);
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+html[data-theme="signal"] .theme-drawer .td-head .drawer-close {
+  background: var(--sig-bone);
+  color: var(--sig-ink);
+  border: 2px solid var(--sig-bone);
+}
+html[data-theme="signal"] .theme-drawer .td-meta {
+  color: rgba(244,241,234,0.78);
+  font-size: 11px;
+  margin-top: 4px;
+}
+html[data-theme="signal"] .theme-drawer .td-rankline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  margin-top: 8px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+  font-size: 11px;
+}
+html[data-theme="signal"] .theme-drawer .td-rank {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--sig-cobalt, #1F3BFF);
+  background: var(--sig-bone);
+  padding: 1px 6px;
+}
+html[data-theme="signal"] .theme-drawer .td-rank.is-top { background: var(--sig-cobalt); color: var(--sig-bone); }
+html[data-theme="signal"] .theme-drawer .td-hero {
+  margin-left: auto;
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+}
+html[data-theme="signal"] .theme-drawer .td-stamp {
+  display: inline-block;
+  border: 1.5px solid var(--sig-bone);
+  padding: 1px 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+html[data-theme="signal"] .theme-drawer .td-stamp.up { border-color: var(--up); color: var(--up); }
+html[data-theme="signal"] .theme-drawer .td-stamp.warn {
+  border-style: dashed;
+  border-color: var(--warn, #B45309);
+  color: var(--warn, #B45309);
+}
+
+html[data-theme="signal"] .td-warn {
+  margin: 10px 16px 0;
+  padding: 8px 10px;
+  border: 2px dashed var(--warn, #B45309);
+  color: var(--sig-ink);
+  font-size: 11px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+}
+html[data-theme="signal"] .td-body { padding: 0 0 8px; }
+html[data-theme="signal"] .td-sec {
+  border-bottom: 2px solid var(--sig-ink);
+  padding: 0 0 12px;
+}
+html[data-theme="signal"] .td-sec .td-flag {
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 16px;
+  margin: 0 0 10px;
+}
+html[data-theme="signal"] .td-sec-inner { padding: 0 16px; }
+html[data-theme="signal"] .td-footer {
+  padding: 10px 16px 16px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* Strength strip 1D–63D */
+html[data-theme="signal"] .td-rs-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+html[data-theme="signal"] .td-rs-cell .td-mini-lab {
+  font-size: 11px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+  color: var(--ink-3, #5c5c5c);
+  margin-bottom: 3px;
+}
+html[data-theme="signal"] .td-rs-bar {
+  height: 18px;
+  background: var(--hover, #E8E3D8);
+  border: 1px solid var(--sig-ink);
+  position: relative;
+}
+html[data-theme="signal"] .td-rs-bar > i {
+  display: block;
+  height: 100%;
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+}
+html[data-theme="signal"] .td-rs-bar > i.up { background: var(--up); }
+html[data-theme="signal"] .td-rs-bar > i.down { background: var(--down); }
+html[data-theme="signal"] .td-rs-val {
+  font-size: 12px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+  margin-top: 3px;
+  font-weight: 700;
+}
+html[data-theme="signal"] .td-rs-ranks {
+  margin-top: 8px;
+  font-size: 11px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+}
+html[data-theme="signal"] .td-money-bars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 18px; }
+html[data-theme="signal"] .td-money-row { min-width:0; font:500 12px/1.3 var(--font-num,monospace); }
+html[data-theme="signal"] .td-money-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:4px; }
+html[data-theme="signal"] .td-money-head b { white-space:nowrap; }
+html[data-theme="signal"] .td-money-track { position:relative; height:14px; border:1px solid var(--sig-ink); background:var(--hover); overflow:hidden; }
+html[data-theme="signal"] .td-money-track.is-rvol::after { content:""; position:absolute; top:0; bottom:0; left:50%; border-left:1px dashed var(--sig-ink); opacity:.7; }
+html[data-theme="signal"] .td-money-track > i { display:block; height:100%; background:var(--sig-cobalt); }
+html[data-theme="signal"] .td-money-track > i.over { background:var(--warn); }
+html[data-theme="signal"] .td-money-track > i.na { width:100%; background:repeating-linear-gradient(135deg,transparent 0 4px,var(--sig-ink) 4px 5px); opacity:.55; }
+html[data-theme="signal"] .td-money-row small { display:block; margin-top:3px; color:var(--ink-2); font-size:11px; }
+html[data-theme="signal"] .td-money-scope { grid-column:1/-1; margin:0; font-size:11px; color:var(--ink-2); }
+@media(max-width:520px) { html[data-theme="signal"] .td-money-bars { grid-template-columns:1fr; } }
+
+/* Theme-scoped waffles */
+html[data-theme="signal"] .td-waffles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+html[data-theme="signal"] .td-waffle-lab {
+  font-size: 11px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+  margin-bottom: 4px;
+}
+html[data-theme="signal"] .td-waffle-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 8px);
+  grid-auto-rows: 8px;
+  gap: 2px;
+}
+html[data-theme="signal"] .td-waffle-grid > i {
+  display: block;
+  width: 8px; height: 8px;
+  background: var(--hover, #E8E3D8);
+  border: 1px solid rgba(18,18,18,0.2);
+}
+html[data-theme="signal"] .td-waffle-grid > i.w-on {
+  background: var(--up);
+  border-color: var(--sig-ink);
+  animation: td-waffle-in 160ms steps(2, end) both;
+  animation-delay: var(--w-delay, 0ms);
+}
+html[data-theme="signal"] .td-waffle-grid > i.w-on.no-motion { animation: none; }
+@keyframes td-waffle-in { from { opacity: 0; } to { opacity: 1; } }
+
+html[data-theme="signal"] .td-advdec {
+  margin-top: 8px;
+  font-size: 11px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+}
+html[data-theme="signal"] .td-advdec-bar {
+  height: 12px;
+  border: 2px solid var(--sig-ink);
+  display: flex;
+  width: 220px;
+  margin-top: 4px;
+}
+html[data-theme="signal"] .td-advdec-bar > i.up { background: var(--up); }
+html[data-theme="signal"] .td-advdec-bar > i.down { background: var(--down); }
+
+/* Member return dot strip */
+html[data-theme="signal"] .td-dots {
+  margin-top: 10px;
+}
+html[data-theme="signal"] .td-dots svg { display: block; width: 100%; height: 46px; }
+html[data-theme="signal"] .td-dots-caption { margin-top:3px; font-size:11px; line-height:1.3; color:var(--ink-2); }
+html[data-theme="signal"] .td-member-picker { margin-top:6px; color:var(--sig-muted); font:500 11px/1.3 var(--font-num,monospace); }
+html[data-theme="signal"] .td-member-picker summary { width:fit-content; min-height:28px; padding:5px 0; color:var(--sig-blue); cursor:pointer; }
+html[data-theme="signal"] .td-member-picker summary:focus-visible,
+html[data-theme="signal"] .td-member-picker-option:focus-visible { outline:3px solid var(--sig-cobalt); outline-offset:2px; }
+html[data-theme="signal"] .td-member-picker-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 8px; max-height:180px; overflow:auto; padding:4px; border:1px solid var(--sig-ink); background:var(--sig-paper); }
+html[data-theme="signal"] .td-member-picker-option { min-height:28px; padding:4px 6px; border:0; background:transparent; color:var(--sig-ink); text-align:left; font:500 11px/1.25 var(--font-num,monospace); cursor:pointer; }
+html[data-theme="signal"] .td-member-picker-option:hover { background:var(--surface-2); }
+html[data-theme="signal"] .td-dot {
+  cursor: pointer;
+}
+html[data-theme="signal"] .td-dot:hover,
+html[data-theme="signal"] .td-dot:focus { opacity: 1 !important; stroke: var(--sig-ink); stroke-width: 1.5; outline:none; }
+
+/* Setup family stacked bar */
+html[data-theme="signal"] .td-setup-stack {
+  display: flex;
+  height: 28px;
+  border: 2px solid var(--sig-ink);
+  width: 100%;
+}
+html[data-theme="signal"] .td-setup-stack > i {
+  display: block;
+  height: 100%;
+  min-width: 0;
+}
+html[data-theme="signal"] .td-setup-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 11px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+}
+html[data-theme="signal"] .td-setup-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+html[data-theme="signal"] .td-setup-legend i {
+  width: 10px; height: 10px; display: inline-block;
+  border: 1px solid var(--sig-ink);
+}
+
+/* Leaders/laggards slope */
+html[data-theme="signal"] .td-slope svg { display: block; width: 100%; height: 160px; }
+html[data-theme="signal"] .td-slope-lab {
+  font-size: 11px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+  color: var(--ink-3, #5c5c5c);
+  margin-bottom: 4px;
+}
+
+/* RRG mini */
+html[data-theme="signal"] .td-rrg svg { display: block; width: 100%; max-width: 280px; height: 180px; border: 1px solid var(--sig-ink); }
+html[data-theme="signal"] .td-rrg-cap {
+  font-size: 11px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+  margin-bottom: 4px;
+}
+
+/* Section stagger on open */
+html[data-theme="signal"] .theme-drawer.open.sig-wipe .td-sec {
+  animation: td-sec-in 180ms steps(3, end) both;
+  animation-delay: var(--td-delay, 0ms);
+}
+html[data-theme="signal"] .theme-drawer.open.sig-wipe .td-sec.no-motion,
+html[data-theme="signal"] .theme-drawer.no-motion .td-sec { animation: none; }
+@keyframes td-sec-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html[data-theme="signal"] .d-theme-back {
+  font-size: 11px;
+  font-family: var(--font-num, "IBM Plex Mono", monospace);
+  font-weight: 700;
+  background: var(--sig-cobalt);
+  color: var(--sig-bone);
+  border: 2px solid var(--sig-ink);
+  padding: 4px 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+html[data-theme="signal"] .d-theme-back:hover { filter: brightness(1.08); }
+
+html[data-theme="signal"] .cardhead .row1 {
+  cursor: pointer;
+}
+html[data-theme="signal"] .cardhead .row1:hover b {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="signal"] .td-waffle-grid > i.w-on,
+  html[data-theme="signal"] .theme-drawer.open.sig-wipe .td-sec {
+    animation: none !important;
+  }
+}
+
+
+/* ---- §6.2 Record outcome beeswarm + Setups mini-candle polish (2026-09-28) ---- */
+html[data-theme="signal"] .tr-viz {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  background: var(--paper, #FFFDF7);
+  border: 2px solid var(--ink, #18140C);
+}
+html[data-theme="signal"] .tr-cal-rail {
+  display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+  margin: 0 0 10px; min-height: 28px;
+}
+html[data-theme="signal"] .tr-cal-day {
+  border: 1px solid var(--ink, #18140C);
+  background: #E8E2D6;
+  padding: 0; cursor: pointer;
+  box-sizing: border-box;
+}
+html[data-theme="signal"] .tr-cal-day.tr-cal-pos { background: rgba(31,122,76,0.55); }
+html[data-theme="signal"] .tr-cal-day.tr-cal-neg { background: rgba(139,30,63,0.55); }
+html[data-theme="signal"] .tr-cal-day.tr-cal-flat { background: #E8E2D6; }
+html[data-theme="signal"] .tr-cal-day.on {
+  outline: 2px solid #0B3D91; outline-offset: 1px;
+  background: #0B3D91;
+}
+html[data-theme="signal"] .tr-bee-head {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline;
+  margin: 0 0 6px;
+}
+html[data-theme="signal"] .tr-bee-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink, #18140C);
+}
+html[data-theme="signal"] .tr-bee-axis {
+  font-size: 11px; color: #6B6558; font-family: var(--font-num, ui-monospace, monospace);
+}
+html[data-theme="signal"] .tr-bee {
+  width: 100%; min-height: 168px; border: 1px solid #C9C2B4; background: #FFFDF7;
+  overflow: hidden;
+}
+html[data-theme="signal"] .tr-bee-svg { display: block; width: 100%; height: auto; }
+html[data-theme="signal"] .tr-bee-zero { stroke: #0B3D91; stroke-width: 1; stroke-dasharray: 3 3; }
+html[data-theme="signal"] .tr-bee-lab {
+  font-size: 11px; fill: #6B6558;
+  font-family: var(--font-num, ui-monospace, monospace);
+}
+html[data-theme="signal"] .tr-bee-cap {
+  font-size: 11px; fill: #18140C; font-weight: 700;
+  font-family: var(--font-ui, system-ui, sans-serif);
+}
+html[data-theme="signal"] .tr-bee-dot { stroke: #18140C; stroke-width: 0.75; }
+html[data-theme="signal"] .tr-bee-open {
+  font-size: 11px; color: #6B6558; padding: 2px 6px;
+}
+html[data-theme="signal"] .tr-bee-fams {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px; margin-top: 10px;
+}
+html[data-theme="signal"] .tr-bee-fam {
+  border: 1px solid #C9C2B4; background: #FFFDF7; padding: 4px;
+}
+html[data-theme="signal"] .tr-bee-note {
+  font-size: 11px; color: #6B6558; margin: 8px 0 0; line-height: 1.35;
+}
+
+/* Setups family glyph + hover-expand mini candles */
+html[data-theme="signal"] .sc-fam-glyph {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 16px; padding: 0 4px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+  border: 1px solid #18140C; background: #FFFDF7; color: #18140C;
+  margin: 0 4px 0 0; vertical-align: middle;
+}
+html[data-theme="signal"] .sc-fam-ep { background: #0B3D91; color: #FFFDF7; border-color: #0B3D91; }
+html[data-theme="signal"] .sc-fam-ipo { background: #955300; color: #FFFDF7; border-color: #955300; }
+html[data-theme="signal"] .sc-fam-pb { background: #1F7A4C; color: #FFFDF7; border-color: #1F7A4C; }
+html[data-theme="signal"] .sc-fam-sq { background: #8B1E3F; color: #FFFDF7; border-color: #8B1E3F; }
+html[data-theme="signal"] .sc-fam-sx { background: #FFFDF7; color: #0B3D91; border-color: #0B3D91; }
+/* CARD-04: new identity keys. Kept inside the existing ink/blue/warm-paper
+   family so no new colour family is introduced; each also carries a distinct
+   glyph letter, so identity never depends on colour alone. */
+html[data-theme="signal"] .sc-fam-base { background: #FFFDF7; color: #18140C; border-color: #18140C; }
+html[data-theme="signal"] .sc-fam-act { background: #EFE9DC; color: #18140C; border-color: #18140C; }
+html[data-theme="signal"] .sc-fam-vcp { background: #FFFDF7; color: #8B1E3F; border-color: #8B1E3F; }
+
+html[data-theme="signal"] .radar-card .rc-candles-cv,
+html[data-theme="signal"] .sc-card .rc-candles-cv {
+  transition: height 160ms steps(4);
+}
+html[data-theme="signal"] .radar-card.sc-chart-exp .rc-candles-wrap,
+html[data-theme="signal"] .sc-card.sc-chart-exp .rc-candles-wrap {
+  border-color: #0B3D91;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="signal"] .radar-card .rc-candles-cv,
+  html[data-theme="signal"] .sc-card .rc-candles-cv,
+  html[data-theme="signal"] .tr-bee-dot {
+    transition: none !important;
+  }
+}
+
+/* RRG multiples toggle — ensure visible newsprint control */
+html[data-theme="signal"] #cb-rrg-multiples { accent-color: #0B3D91; }
+html[data-theme="signal"] label.st-label-cb { font-size: 11px; color: #18140C; }
+html[data-theme="signal"] .rrg-multiples { background: #FFFDF7; }
+html[data-theme="signal"] .rrg-mini {
+  border: 2px solid #18140C; background: #FFFDF7; padding: 4px;
+}
+html[data-theme="signal"] .rrg-mini-cap {
+  font-size: 11px; color: #18140C; font-weight: 700; margin-top: 4px;
+}
+html[data-theme="signal"][data-edition="night"] .rrg-multiples,
+html[data-theme="signal"][data-edition="night"] .rrg-mini {
+  background: var(--sig-paper); border-color: var(--sig-ink);
+}
+html[data-theme="signal"][data-edition="night"] .rrg-mini-cap {
+  color: var(--sig-ink);
+}
+
+html[data-theme="signal"] .cand-row .sc-fam-glyph { margin-right: 4px; }
+html[data-theme="signal"] .cand-row.cr-spark-exp canvas.cr-spark {
+  box-shadow: 0 0 0 2px #0B3D91;
+}
+html[data-theme="signal"] .cand-row canvas.cr-spark {
+  transition: height 160ms steps(4), width 160ms steps(4);
+}
+
+
+/* ── Tonight session rail collapse (owner 2026-09-28, visual only) ─────────
+   Default expanded (440px). Collapsed ~32px strip with expand control; cards
+   reclaim width via auto-fill. Preference: localStorage satmaps.todayRailCollapsed.
+   DOM of #today is kept (hidden, not destroyed). Attribution: attr-satmaps-chip-rail-20260928-001 */
+html[data-theme="signal"] .today-hero-layout.is-today {
+  transition: grid-template-columns 160ms steps(4);
+}
+html[data-theme="signal"] .today-hero-layout.is-today.rail-collapsed {
+  grid-template-columns: minmax(0, 1fr) 32px;
+}
+html[data-theme="signal"] .today-rail {
+  position: relative;
+}
+html[data-theme="signal"] .today-rail-toggle {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-bottom: 2px solid var(--sig-ink);
+  border-radius: 0;
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+  font: 700 11px var(--font-ui, system-ui, sans-serif);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+html[data-theme="signal"] .today-rail-toggle:hover,
+html[data-theme="signal"] .today-rail-toggle:focus-visible {
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  outline: none;
+}
+html[data-theme="signal"] .today-hero-layout.rail-collapsed .today-rail {
+  overflow: hidden;
+  border-left: 2px solid var(--sig-ink);
+  background: var(--sig-paper);
+}
+html[data-theme="signal"] .today-hero-layout.rail-collapsed .today-rail #today {
+  /* keep DOM; hide from layout/hit-testing while collapsed */
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+html[data-theme="signal"] .today-hero-layout.rail-collapsed .today-rail-toggle {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  width: 32px;
+  height: 100%;
+  min-height: 120px;
+  padding: 12px 0;
+  border-bottom: 0;
+  border-left: 0;
+  letter-spacing: 0.08em;
+}
+html[data-theme="signal"] .today-hero-layout.rail-collapsed .cards-map-slot .chips {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="signal"] .today-hero-layout.is-today {
+    transition: none !important;
+  }
+}
+
+/* ══ S-14c (2026-09-29) — reference-parity pass CSS ═══════════════════════════
+   1. Moves-row anatomy (screens/01b): right flag group, metric-pills line, dashed
+      OBSERVED · NOT VALIDATED stamp.
+   2. Plan-row metrics line (styleguide 10): RETEST/TRIGGER · STOP · SH · RISK.
+   3. Theme-card flag carries the state badge (styleguide 09 element order).
+   4. Ctrl-K command palette (reference frame 14).
+   Visual only — every selector renders fields that already existed. */
+html[data-theme="signal"] #today .disc-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+html[data-theme="signal"] #today .disc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px 0;
+}
+html[data-theme="signal"] #today .disc-pills .disc-badge {
+  padding: 0 5px;
+  border: 1px solid var(--sig-ink);
+  font: 700 11px/1.6 var(--font-num);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--sig-ink);
+  background: transparent;
+  white-space: nowrap;
+}
+html[data-theme="signal"] #today .disc-stamp {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 6px 8px 8px;
+  padding: 1px 6px;
+  border: 1px dashed color-mix(in srgb, var(--sig-ink) 70%, transparent);
+  font: 700 11px var(--font-num);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--sig-ink) 78%, transparent);
+}
+html[data-theme="signal"] #today .p-metrics {
+  font: 500 12px var(--font-num);
+  color: var(--sig-ink);
+  letter-spacing: .01em;
+  overflow-wrap: anywhere;
+}
+html[data-theme="signal"] .cards-map-slot .cardhead .row1 .cardhead-mood {
+  display: inline-block;
+  order: 3;
+  margin-left: auto;
+  margin-right: 2px;
+  flex: 0 0 auto;
+}
+/* Ctrl-K command palette (reference frame 14): floating panel, no backdrop dim. */
+.cmd-palette {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 92vw);
+  max-height: 60vh;
+  z-index: 4000;
+  background: #FFFDF7;
+  border: 2px solid #121212;
+  box-shadow: 6px 6px 0 #121212;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cmd-palette .cmd-input {
+  border: 0;
+  border-bottom: 2px solid #121212;
+  padding: 10px 12px;
+  font: 600 14px var(--font-num, monospace);
+  background: transparent;
+  color: #121212;
+  outline: none;
+}
+.cmd-palette .cmd-results { overflow: auto; }
+.cmd-palette .cmd-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(18, 18, 18, 0.18);
+  background: transparent;
+  color: #121212;
+  font: 600 13px var(--font-num, monospace);
+  cursor: pointer;
+}
+.cmd-palette .cmd-row.sel { background: #121212; color: #F4F1EA; }
+.cmd-palette .cmd-row.sel .cmd-sub { color: rgba(244, 241, 234, 0.75); }
+.cmd-palette .cmd-sub { font: 500 11px var(--font-num, monospace); color: #6B6558; }
+.cmd-palette .cmd-empty { padding: 10px 12px; font: 500 12px var(--font-num, monospace); }
+
+/* Visual V1 wave 1: keep the operational Settings controls, but give their
+   legacy dark modal a readable paper form in Signal mode. */
+html[data-theme="signal"] .settings-modal {
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+  border: 2px solid var(--sig-ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--sig-ink);
+}
+html[data-theme="signal"] .settings-modal .sm-header,
+html[data-theme="signal"] .settings-modal .sm-body { background: var(--sig-paper); color: var(--sig-ink); }
+html[data-theme="signal"] .settings-modal .sm-header { border-bottom: 2px solid var(--sig-ink); }
+html[data-theme="signal"] .settings-modal .sm-title,
+html[data-theme="signal"] .settings-modal .sm-card-title,
+html[data-theme="signal"] .settings-modal .sm-service-title { color: var(--sig-ink); }
+html[data-theme="signal"] .settings-modal .sm-sub,
+html[data-theme="signal"] .settings-modal .sm-card-desc,
+html[data-theme="signal"] .settings-modal .sm-field label,
+html[data-theme="signal"] .settings-modal .sm-input-group span,
+html[data-theme="signal"] .settings-modal .sm-hint,
+html[data-theme="signal"] .settings-modal .sm-service-tag,
+html[data-theme="signal"] .settings-modal .sm-service-desc { color: var(--ink-3); }
+html[data-theme="signal"] .settings-modal .sm-tabs { background: var(--sig-paper); border: 1px solid var(--sig-ink); border-radius: 0; }
+html[data-theme="signal"] .settings-modal .sm-tab { color: var(--ink-3); border-radius: 0; }
+html[data-theme="signal"] .settings-modal .sm-tab.active { background: var(--sig-ink); color: var(--sig-paper); box-shadow: none; }
+html[data-theme="signal"] .settings-modal .sm-close-btn,
+html[data-theme="signal"] .settings-modal .sm-btn-reset,
+html[data-theme="signal"] .settings-modal .sm-svc-btn { background: var(--sig-paper); color: var(--sig-ink); border: 1px solid var(--sig-ink); border-radius: 0; }
+html[data-theme="signal"] .settings-modal .sm-section-card,
+html[data-theme="signal"] .settings-modal .sm-service-card,
+html[data-theme="signal"] .settings-modal .sm-master-card { background: var(--sig-paper); border: 1px solid var(--sig-ink); border-radius: 0; }
+html[data-theme="signal"] .settings-modal .sm-input-group input { background: var(--sig-paper); color: var(--sig-ink); border: 1px solid var(--sig-ink); border-radius: 0; }
+html[data-theme="signal"] .settings-modal .sm-actions-bar { border-color: var(--sig-ink); }
+html[data-theme="signal"] .settings-modal .sm-btn-save { background: var(--sig-cobalt); color: var(--sig-paper); border-color: var(--sig-cobalt); border-radius: 0; }
+html[data-theme="signal"] .settings-modal .sm-svc-primary { background: var(--sig-ink); color: var(--sig-paper); border-color: var(--sig-ink); border-radius: 0; }
+html[data-theme="signal"] .settings-modal #dr-save { background: var(--sig-cobalt); color: var(--sig-paper); border: 1px solid var(--sig-cobalt); border-radius: 0; }
+html[data-theme="signal"] .settings-modal .sm-svc-link { color: var(--sig-cobalt); }
+html[data-theme="signal"] .settings-modal .sm-impact-pill.total { background: var(--sig-paper); color: var(--sig-ink); border-color: var(--sig-ink); }
+html[data-theme="signal"] .settings-modal .sm-status-badge.online { background: var(--sig-paper); color: var(--up); border-color: var(--up); }
+
+/* A mood flag is printed on the ink title strip; never use ink for its copy. */
+html[data-theme="signal"] .cardhead-mood.mixed {
+  color: var(--sig-paper);
+  background: var(--sig-ink);
+  border: 1px solid var(--sig-paper);
+}
+
+/* TODAY card proportions and chip grammar (visual only; data/order untouched). */
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+html[data-theme="signal"] .td-slope-axis { display:flex; justify-content:space-between; gap:8px; font:500 11px/1.3 var(--font-num,monospace); color:var(--ink-2); }
+html[data-theme="signal"] .td-slope-values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 8px; padding:0; margin:6px 0 0; list-style:none; }
+html[data-theme="signal"] .td-slope-values button { width:100%; min-height:28px; padding:3px 5px; border:1px solid var(--sig-ink); background:var(--sig-paper); color:var(--sig-ink); text-align:left; font:500 11px/1.25 var(--font-num,monospace); cursor:pointer; }
+html[data-theme="signal"] .td-slope-values button:hover { background:var(--sig-bone); }
+
+/* Night edition keeps the Signal layout/data skin and switches its semantic tokens. */
+html[data-theme="signal"][data-edition="night"] {
+  color-scheme: dark;
+  --sig-bone:#121212;
+  --sig-ink:#F4F1EA;
+  --sig-paper:#1D1D1D;
+  --sig-cobalt:#7A92FF;
+  --sig-ink-on-accent:#121212;
+  --sig-acid:#F4F1EA;
+  --sig-coral:#FF4058;
+  --sig-lime:#2EE59D;
+  --sig-violet:#D3CDBF;
+  --sig-muted:var(--sig-violet);
+  --sig-blue:var(--sig-cobalt);
+  --sig-up:var(--sig-lime);
+  --sig-down:var(--sig-coral);
+  --sig-warn-ink:#FFB020;
+  --bg:#121212;
+  --surface-1:#1D1D1D;
+  --surface-2:#292929;
+  --surface-3:#343434;
+  --border:#F4F1EA;
+  --border-subtle:#D3CDBF66;
+  --ink-1:#F4F1EA;
+  --ink-2:#F4F1EA;
+  --ink-3:#D3CDBF;
+  --up:#2EE59D;
+  --down:#FF4058;
+  --warn:#FFB020;
+  --info:#AAB8FF;
+  --neutral:#D3CDBF;
+  --hover:#343434;
+  --shadow-1:3px 3px 0 #F4F1EA;
+  --shadow-2:6px 6px 0 #F4F1EA;
+  --shadow-3:8px 8px 0 #7A92FF;
+}
+html[data-theme="signal"][data-edition="night"] .satmaps-wordmark,
+html[data-theme="signal"][data-edition="night"] .satmaps-nav-tab.is-active {
+  color:var(--sig-ink-on-accent);
+}
+html[data-theme="signal"][data-edition="night"] .drawer-gate-disarmed { color:var(--sig-coral-bright); }
+html[data-theme="signal"][data-edition="night"] .cardhead-mood.strong,
+html[data-theme="signal"][data-edition="night"] .cardhead-mood.fading {
+  color:var(--sig-ink-on-accent);
+}
+html[data-theme="signal"][data-edition="night"] .regimebadge,
+html[data-theme="signal"][data-edition="night"] .state-badge {
+  color:var(--sig-ink);
+}
+html[data-theme="signal"][data-edition="night"] .tr-tech-details > summary {
+  color:var(--sig-muted);
+}
+html[data-theme="signal"][data-edition="night"] .tr-flags-caption { color:var(--sig-muted); }
+html[data-theme="signal"][data-edition="night"] .fb-search-wrap input::placeholder { color:var(--sig-muted); opacity:1; }
+html[data-theme="signal"][data-edition="night"] .st-label-cb { color:var(--sig-ink); }
+html[data-theme="signal"][data-edition="night"] .btn-copy-alerts { color:var(--sig-ink); }
+html[data-theme="signal"][data-edition="night"] .drawer-alerts-lines span { color:var(--sig-ink); }
+html[data-theme="signal"][data-edition="night"] .bc-sub { color:var(--sig-ink); }
+/* Breadth's legacy blocks own opaque light surfaces in app.css. Give every
+   non-MBI block the same Night semantic surface; the MBI table below retains
+   its separate state-colored cell treatment. */
+html[data-theme="signal"][data-edition="night"] .bc-block {
+  color:var(--sig-ink);
+  background:var(--surface-1);
+  border-color:var(--border-subtle);
+}
+html[data-theme="signal"][data-edition="night"] .bc-block .bc-window,
+html[data-theme="signal"][data-edition="night"] .bc-block .bc-sector-n { color:var(--sig-muted); }
+html[data-theme="signal"][data-edition="night"] .bc-block .bc-sector-name,
+html[data-theme="signal"][data-edition="night"] .bc-block .bc-sector-label,
+html[data-theme="signal"][data-edition="night"] .bc-block .bc-sector-val { color:var(--sig-ink); }
+html[data-theme="signal"][data-edition="night"] .drawer-header-row .drawer-meta-line {
+  color:var(--sig-ink-on-accent);
+}
+html[data-theme="signal"][data-edition="night"] .drawer-header-row .drawer-meta-line .d-family,
+html[data-theme="signal"][data-edition="night"] .drawer-header-row .drawer-meta-line .d-rs {
+  color:inherit;
+}
+html[data-theme="signal"][data-edition="night"] .drawer-header-row .theme-state-tok {
+  color:var(--sig-ink-on-accent);
+}
+html[data-theme="signal"][data-edition="night"] .theme-drawer .td-rankline .td-stamp.up,
+html[data-theme="signal"][data-edition="night"] .theme-drawer .td-rankline .td-stamp.warn {
+  color:var(--sig-ink-on-accent);
+}
+/* The legacy MBI table has a paper surface of its own; do not leave Night
+   text tokens on that light surface or inherit white text onto pale fills. */
+html[data-theme="signal"][data-edition="night"] .bc-block-mbi,
+html[data-theme="signal"][data-edition="night"] .bc-mbi-table,
+html[data-theme="signal"][data-edition="night"] .bc-mbi-table-wrap {
+  color:var(--sig-ink);
+  background:var(--sig-paper);
+}
+html[data-theme="signal"][data-edition="night"] .bc-mbi-table th,
+html[data-theme="signal"][data-edition="night"] .bc-mbi-table td,
+html[data-theme="signal"][data-edition="night"] .bc-mbi-daycol-word,
+html[data-theme="signal"][data-edition="night"] .bc-mbi-carried,
+html[data-theme="signal"][data-edition="night"] .bc-mbi-warn {
+  color:var(--sig-ink);
+  background-color:var(--sig-paper);
+}
+html[data-theme="signal"][data-edition="night"] .bc-mbi-table th { background:var(--surface-2); }
+html[data-theme="signal"][data-edition="night"] .bc-mbi-table td.bc-mbi-green,
+html[data-theme="signal"][data-edition="night"] .bc-mbi-daycol-word.bc-mbi-green { color:var(--sig-up); background-color:rgba(46,229,157,.14); }
+html[data-theme="signal"][data-edition="night"] .bc-mbi-warn.is-warn { color:var(--sig-ink); background-color:rgba(255,64,88,.14); }
+html[data-theme="signal"][data-edition="night"] .bc-mbi-table td.bc-mbi-red,
+html[data-theme="signal"][data-edition="night"] .bc-mbi-daycol-word.bc-mbi-red { color:var(--sig-ink); background-color:rgba(255,64,88,.14); }
+html[data-theme="signal"][data-edition="night"] .bc-mbi-table td.bc-mbi-orange { color:var(--sig-warn-ink); background-color:rgba(255,176,32,.14); }
+html[data-theme="signal"][data-edition="night"] .bc-mbi-daycol.bc-mbi-green .bc-mbi-daycol-word { color:var(--sig-up); }
+html[data-theme="signal"][data-edition="night"] .bc-mbi-daycol.bc-mbi-red .bc-mbi-daycol-word { color:var(--sig-ink); }
+html[data-theme="signal"][data-edition="night"] .bc-mbi-daycol.bc-mbi-orange .bc-mbi-daycol-word { color:var(--sig-warn-ink); }
+html[data-theme="signal"][data-edition="night"] .bc-mbi-carried,
+html[data-theme="signal"][data-edition="night"] .bc-mbi-bullet-note,
+html[data-theme="signal"][data-edition="night"] .bc-axis-date { color:var(--sig-muted); }
+.sm-edition-field { grid-column:1/-1; }
+.sm-edition-control { display:flex; align-items:center; gap:8px; min-height:28px; }
+.sm-edition-control input { width:18px; height:18px; accent-color:var(--sig-cobalt); }
+html[data-theme="signal"] .td-rrg svg text { font-size:13px; }
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .card {
+  background: var(--sig-paper);
+  border: 2px solid var(--sig-ink);
+  box-shadow: 8px 8px 0 var(--sig-cobalt);
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .cardhead,
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .cardhead .cardbody,
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .cardhead .row2 {
+  background: var(--sig-paper);
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .cardhead .cardbody > .hudpill[data-explain="hudpill-median"] {
+  display: block;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1;
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chips {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  background: var(--sig-paper);
+  border-top: 2px solid var(--sig-ink);
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chip {
+  border: 0;
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 7px 8px;
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chip:nth-child(4n) { border-right: 0; }
+@media (max-width: 1050px) {
+  html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .cards { grid-template-columns: minmax(0, 1fr); }
+  html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chip:nth-child(3n) { border-right: 1px solid var(--border-subtle); }
+  html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chip:nth-child(2n) { border-right: 0; }
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chip .chip-row1 {
+  align-items: center;
+  line-height: 1.25;
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chip .chip-ticker,
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chip .chip-glyph,
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chip .chip-ret {
+  line-height: 1.25;
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .chip .chip-glyphs { gap: 5px; }
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .cardhead .cardmeta .cardhead-burst,
+html[data-theme="signal"] .cards-map-slot .chip .badge {
+  display: none;
+}
+html[data-theme="signal"] .satmaps-stat-slot .pulse-data .pulse-v {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+html[data-theme="signal"] .today-move-plan-switcher { margin: 6px 0 10px; }
+html[data-theme="signal"] .today-move-plan-tabs {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--sig-ink);
+}
+html[data-theme="signal"] .today-rail-tab {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--sig-ink);
+  border-bottom: 0;
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+  font: 700 11px var(--font-num);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+html[data-theme="signal"] .today-rail-tab + .today-rail-tab { border-left: 0; }
+html[data-theme="signal"] .today-rail-tab[aria-selected="true"] {
+  background: var(--sig-ink);
+  color: var(--sig-paper);
+}
+html[data-theme="signal"] .today-rail-tab:focus-visible,
+html[data-theme="signal"] .today-rail-panel:focus-visible {
+  outline: 3px solid var(--sig-cobalt);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+html[data-theme="signal"] .today-rail-panels { min-width: 0; }
+html[data-theme="signal"] .today-rail-panel[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  /* The sticky session toggle otherwise overlays the rail tabs when the user
+     scrolls the long TODAY page to them (real elementFromPoint hit the toggle
+     instead of Moves at 390px). Keep it in flow on mobile; tabs remain operable. */
+  html[data-theme="signal"] .today-rail-toggle { position: static; top: auto; z-index: auto; }
+}
+
+/* Mobile: keep all six masthead facts visible; the sixth cell must not take a
+   content-sized column away from five essential, independently labelled values. */
+@media (max-width: 760px) {
+  html[data-theme="signal"] .satmaps-stat-slot .pulse-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(54px, auto);
+    height: auto;
+    overflow: visible;
+    padding: 0;
+  }
+  html[data-theme="signal"] .satmaps-stat-slot .pulse-item {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 54px;
+    padding: 7px 9px;
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  html[data-theme="signal"] .satmaps-stat-slot .pulse-item:nth-child(2n) { border-right: 0; }
+  html[data-theme="signal"] .satmaps-stat-slot .pulse-k {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.25;
+    letter-spacing: .06em;
+  }
+  html[data-theme="signal"] .satmaps-stat-slot .pulse-v {
+    min-width: 0;
+    font-size: 18px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+  }
+  html[data-theme="signal"] .satmaps-stat-slot .pulse-data .pulse-v { font-size: 14px; }
+  html[data-theme="signal"] #cards-toolbar,
+  html[data-theme="signal"] #cards-controls { box-sizing: border-box; width: 100%; min-width: 0; }
+  html[data-theme="signal"] #cards-controls { align-items: flex-start; }
+  html[data-theme="signal"] #cards-controls > .modes[aria-label="Period"] {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  html[data-theme="signal"] #cards-controls > .modes[aria-label="Period"] button { flex: 0 0 auto; }
+  html[data-theme="signal"] #cards-controls > .modes[aria-label="Period"] .window-label {
+    flex: 1 0 100%;
+    min-width: 0;
+    margin-left: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  html[data-theme="signal"] .filterbar-details,
+  html[data-theme="signal"] .filterbar,
+  html[data-theme="signal"] #filterbar .fb-left,
+  html[data-theme="signal"] .fb-search-wrap { box-sizing: border-box; max-width: 100%; min-width: 0; }
+  html[data-theme="signal"] #filterbar .fb-left { display: flex; flex-wrap: wrap; width: 100%; }
+  html[data-theme="signal"] #filterbar .fb-search-wrap { width: 100%; flex: 1 1 100%; }
+  html[data-theme="signal"] #filterbar .fb-item { box-sizing: border-box; min-width: 0; flex: 1 1 140px; }
+  html[data-theme="signal"] #filterbar .fb-item select { box-sizing: border-box; max-width: 100%; width: 100%; }
+  html[data-theme="signal"] .fb-search-wrap input { box-sizing: border-box; width: 100%; min-width: 0; }
+}
+
+/* Compact rail annotations retain full source vocabulary in titles, not boxes. */
+html[data-theme="signal"] #today .disc-ipo-status,
+html[data-theme="signal"] #today .disc-warn-line,
+html[data-theme="signal"] #today .disc-compare-unknown {
+  min-width: 0;
+  font: 600 11px/1.35 var(--font-num);
+  overflow-wrap: anywhere;
+}
+html[data-theme="signal"] #today .disc-ipo-status { color: var(--sig-bone); }
+html[data-theme="signal"] #today .disc-warn-line { color: var(--sig-bone); }
+html[data-theme="signal"] #today .disc-compare-unknown { color: color-mix(in srgb, var(--sig-bone) 76%, transparent); }
+
+/* ============================================================================
+   S-14f (2026-10-02) · E10 masthead ticker tape + E12 cross-highlight bus.
+   Inline-only (no CDN); token-driven so both editions (day / night) stay in
+   system; the ticker is a non-interactive ribbon (pause on hover, static under
+   reduced motion); the bus dim is a plain class toggle — instant by
+   construction, identical under reduced motion (see initCrossHighlightBus).
+   ============================================================================ */
+#masthead-ticker.masthead-ticker {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  height: 24px;
+  overflow: hidden;
+  background: var(--surface-1, #f4f1ea);
+  border-bottom: 1px solid var(--border, #121212);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  line-height: 1;
+}
+#masthead-ticker .mtick-label {
+  flex: 0 0 auto;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-right: 1px solid var(--border, #121212);
+  opacity: 0.7;
+}
+#masthead-ticker .mtick-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+#masthead-ticker .mtick-track {
+  display: flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+#masthead-ticker .mtick-dup { display: contents; }
+#masthead-ticker .mtick-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 0 12px;
+  border-right: 1px solid var(--border, #121212);
+  cursor: default;             /* a ribbon, not a click target (DEC-049) */
+}
+#masthead-ticker .mtick-item b { font-weight: 700; }
+#masthead-ticker .mtick-item .up { color: var(--up, #007A50); }
+#masthead-ticker .mtick-item .down { color: var(--down, #C8102E); }
+#masthead-ticker.is-static .mtick-track { transform: none !important; }
+/* E12 (S-14f): the cross-highlight dim — one class, no transition (instant in
+   every motion mode; see initCrossHighlightBus in ui/js/app.js). */
+.xh-dim { opacity: 0.15; }
+
+/* Newsprint screen 01 / 03 / 05. Laptop fidelity only. */
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .cardhead {
+  margin: 0;
+  padding: 0;
+  background: var(--sig-paper);
+  border-bottom: 0;
+  display: block;
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .cardhead .row1 {
+  width: 100%;
+  height: 42px;
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+}
+html[data-theme="signal"] #drawer {
+  width: 560px;
+  right: -580px;
+  padding: 0;
+}
+html[data-theme="signal"] #drawer.open { right: 0; }
+html[data-theme="signal"] #drawer .drawer-header-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title nav" "meta meta";
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--sig-paper);
+  align-items: stretch;
+}
+html[data-theme="signal"] #drawer .drawer-head-main { display: contents; }
+html[data-theme="signal"] #drawer .drawer-title-line { grid-area: title; }
+html[data-theme="signal"] #drawer .drawer-nav { grid-area: nav; align-items: flex-start; }
+html[data-theme="signal"] #drawer .drawer-title-line,
+html[data-theme="signal"] #drawer .drawer-nav {
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  margin: 0;
+  padding: 12px 14px;
+}
+html[data-theme="signal"] #drawer .drawer-meta-line {
+  grid-area: meta;
+  background: var(--sig-paper);
+  color: #5c564c;
+  margin: 0;
+  padding: 6px 14px 8px;
+}
+html[data-theme="signal"] #drawer #d-context-gauges,
+html[data-theme="signal"] #drawer #d-multi-clock,
+html[data-theme="signal"] #drawer .luxhud,
+html[data-theme="signal"] #drawer .ticket-track,
+html[data-theme="signal"] #drawer .ticket-zero,
+html[data-theme="signal"] #drawer .ticket-exit-steps { display: none !important; }
+html[data-theme="signal"] #drawer #lux-chart-container {
+  height: 260px !important;
+  background: var(--sig-paper) !important;
+}
+html[data-theme="signal"] #drawer .drawer-chart-section { margin: 0; }
+html[data-theme="signal"] #drawer .drawer-section { margin: 10px 12px 0; }
+html[data-theme="signal"] #drawer .sig-ruler-caption {
+  margin: 8px 12px 4px;
+  font: 700 10px/1.3 var(--font-num);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] #drawer .sig-ruler-host { margin: 0 12px 8px; }
+html[data-theme="signal"] #drawer .drawer-plan-lines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 2px solid var(--sig-ink);
+  margin: 0 12px 8px;
+  background: var(--sig-paper);
+}
+html[data-theme="signal"] #drawer .d-plan-line {
+  padding: 10px 12px;
+  border-right: 1px solid var(--sig-border, #d8d3c5);
+  border-bottom: 1px solid var(--sig-border, #d8d3c5);
+}
+html[data-theme="signal"] #drawer .d-plan-line:nth-child(2n) {
+  border-right: none;
+}
+html[data-theme="signal"] #drawer .d-plan-line:nth-child(n+3) {
+  border-bottom: none;
+}
+html[data-theme="signal"] #drawer .d-plan-line > b {
+  display: block;
+  font: 700 11px/1.2 var(--font-num);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #5c564c;
+  margin-bottom: 4px;
+}
+html[data-theme="signal"] #drawer .d-plan-line > span {
+  display: block;
+  font: 700 22px/1.15 var(--font-num);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] #drawer #d-plan-exit-val {
+  font: 400 13px/1.4 var(--font-num);
+}
+html[data-theme="signal"] #drawer #d-context-gauges { display: none !important; }
+html[data-theme="signal"] #drawer .ticket-viz { display: none !important; }
+html[data-theme="signal"] #drawer .d-plan-line .tp-bound,
+html[data-theme="signal"] #drawer .d-plan-line .tp-dist,
+html[data-theme="signal"] #drawer .d-plan-line .young-base-pill,
+html[data-theme="signal"] #drawer .ticket-viz-label { display: none !important; }
+html[data-theme="signal"] #drawer .sig-ruler { margin: 8px 12px 4px; }
+html[data-theme="signal"] #drawer .sig-ruler-track { height: 22px; border: 0; }
+html[data-theme="signal"] #drawer .sig-ruler-seg { height: 22px; }
+html[data-theme="signal"] #drawer .sig-ruler-seg.sig-ruler-risk { background: var(--down); }
+html[data-theme="signal"] #drawer .sig-ruler-seg.sig-ruler-reward { background: var(--up); }
+html[data-theme="signal"] #drawer .sig-ruler-seg-label { color: #fff; font-size: 11px; line-height: 22px; }
+html[data-theme="signal"] #drawer .sig-ruler-close-px { display: none !important; }
+html[data-theme="signal"] #drawer .sig-ruler-close { top: -14px; z-index: 3; }
+html[data-theme="signal"] #drawer .sig-ruler-close-tri { font-size: 11px; line-height: 1; color: var(--sig-ink, #121212); }
+html[data-theme="signal"] .hm-root,
+html[data-theme="signal"] .hm-canvas { background: var(--sig-bone); }
+html[data-theme="signal"] .hm-root.hm-overview .hm-legend {
+  position: fixed;
+  top: 132px;
+  right: 16px;
+  left: auto;
+  bottom: auto;
+  z-index: 4;
+  background: var(--sig-paper);
+  border: 2px solid var(--sig-ink);
+  border-radius: 0;
+  padding: 8px 10px;
+  gap: 4px;
+}
+html[data-theme="signal"] .hm-swatch { border-radius: 0; width: 20px; height: 14px; }
+html[data-theme="signal"] .today-hero-layout.is-explore-map #cards-toolbar { display: none; }
+html[data-theme="signal"] .hm-lg-span {
+  font: 700 11px var(--font-num);
+  color: var(--sig-ink);
+  letter-spacing: .02em;
+}
+/* V1-C (2026-10-07, amateur-comprehension pass): this rule used to hide
+   #explore-purpose on the Market map as well. The header used to be one redundant
+   sentence, so hiding it there cost nothing. It now carries the "what to do first"
+   line, the "what this screen cannot tell you" line and the decoder for the words
+   the screen uses — and Market map is the default primary tab in the default
+   (signal) theme, so it is the screen seen most. Keeping the rule would have left
+   the most-used screen the only one without the comprehension layer. The map's own
+   caption is still hidden, because THAT is the genuine duplicate. */
+html[data-theme="signal"] .today-hero-layout.is-explore-map #map > .view-caption {
+  display: none;
+}
+html[data-theme="signal"] .hm-crumb {
+  display: flex;
+  gap: 0;
+  padding: 0 0 8px;
+  font: 700 12px var(--font-num);
+  letter-spacing: .04em;
+}
+html[data-theme="signal"] .hm-crumb b,
+html[data-theme="signal"] .hm-crumb .hm-crumb-all {
+  border: 1px solid var(--sig-ink);
+  border-radius: 0;
+  padding: 3px 10px;
+  background: transparent;
+  color: var(--sig-ink);
+  font: 700 12px var(--font-num);
+  text-transform: uppercase;
+}
+html[data-theme="signal"] .hm-crumb b {
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+}
+html[data-theme="signal"] .hm-crumb-sep { display: none; }
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .sectorhead,
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .grouphead { display: none; }
+html[data-theme="signal"] #masthead-ticker,
+html[data-theme="signal"] #sectorribbon,
+html[data-theme="signal"] .beginner-stepper { display: none !important; }
+html[data-theme="signal"] #band-tape {
+  display: block;
+  background: var(--sig-paper, #F5F1E8);
+  border-bottom: 1px solid var(--sig-ink, #121212);
+  padding: 4px 14px;
+}
+html[data-theme="signal"] #band-tape .regimestrip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+html[data-theme="signal"] #band-tape .tape-badge-card,
+html[data-theme="signal"] #band-tape .tape-more,
+html[data-theme="signal"] #band-tape #flip-consequence,
+html[data-theme="signal"] #band-tape #degraded-banner,
+html[data-theme="signal"] #band-tape #frozen-note {
+  display: none !important;
+}
+html[data-theme="signal"] #band-tape .tape-direction {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font: 500 11px/1.3 var(--font-num, "Space Grotesk", monospace);
+  color: var(--sig-ink, #121212);
+}
+html[data-theme="signal"] #band-tape .tape-direction .tape-block-title {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sig-ink, #121212);
+  margin-right: 4px;
+}
+html[data-theme="signal"] #band-tape .tape-direction .tape-row {
+  display: inline-flex;
+  gap: 4px;
+  align-items: baseline;
+}
+html[data-theme="signal"] #band-tape .tape-direction-source {
+  color: #5c564c;
+  font-size: 10px;
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .sector {
+  border-bottom: 0;
+  margin: 0;
+  padding: 0;
+}
+html[data-theme="signal"] .today-hero-layout.is-today .cards-map-slot .card:has(.rankbadge.is-lead) {
+  border-top: 4px solid var(--sig-cobalt);
+}
+html[data-theme="signal"] .cards-map-slot .chip .chip-days,
+html[data-theme="signal"] .cards-map-slot .chip .seq { height: 5px; }
+html[data-theme="signal"] .cards-map-slot .chip .chip-glyph.chip-glyph-ipo {
+  border: 1px solid var(--sig-cobalt);
+  padding: 0 3px;
+  line-height: 1.3;
+}
+html[data-theme="signal"] #today-rail .today-rail-toggle,
+html[data-theme="signal"] #today-rail .today-waffles,
+html[data-theme="signal"] #today-rail .today-t4-btn,
+html[data-theme="signal"] #today-rail .today-t4-pop,
+html[data-theme="signal"] #today-rail .today-m0,
+html[data-theme="signal"] #today-rail .today-m-row,
+html[data-theme="signal"] #today-rail .today-m-empty,
+html[data-theme="signal"] #today-rail .today-r1,
+html[data-theme="signal"] #today-rail .today-t1-line { display: none !important; }
+html[data-theme="signal"] #today-rail .today-t0 {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+html[data-theme="signal"] #today-rail .today-t0::before {
+  content: "MARKET";
+  display: block;
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  font: 700 12px/1 var(--font-num);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+}
+html[data-theme="signal"] #today-rail .today-t0-regime {
+  display: block;
+  font: 700 52px/0.9 var(--font-ui, "Public Sans", sans-serif);
+  letter-spacing: -.06em;
+  padding: 10px 4px 2px;
+}
+html[data-theme="signal"] #today-rail .today-t0-regime[data-regime="BEAR"] { color: var(--down); }
+html[data-theme="signal"] #today-rail .today-t0-session,
+html[data-theme="signal"] #today-rail .today-t0-mbi,
+html[data-theme="signal"] #today-rail .today-t0-regime-help {
+  display: block;
+  font: 12px/1.35 var(--font-num);
+  color: #5c564c;
+  padding: 0 4px 4px;
+}
+html[data-theme="signal"] #today-rail .today-t1-health {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+}
+html[data-theme="signal"] #today-rail .mbi-bullet {
+  border: 2px solid var(--sig-ink);
+  min-height: 40px;
+  height: auto;
+  margin: 0;
+  padding: 2px;
+  background: var(--sig-paper);
+}
+html[data-theme="signal"] #today-rail .today-t3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 6px 4px;
+}
+html[data-theme="signal"] #today-rail .today-t3-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+}
+html[data-theme="signal"] #today-rail .today-t2 {
+  border-left: 6px solid var(--sig-cobalt);
+  background: var(--sig-paper);
+  padding: 10px 12px;
+  margin: 4px 0 10px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+html[data-theme="signal"] #today-rail .today-disc-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  background: var(--sig-ink);
+  color: var(--sig-bone);
+  font: 700 12px/1.2 var(--font-num);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  margin: 0;
+}
+html[data-theme="signal"] #today-rail .today-disc-head .muted { color: var(--sig-bone); }
+html[data-theme="signal"] .satmaps-actions .satmaps-session {
+  color: var(--sig-ink) !important;
+  border: 0 !important;
+  padding: 0 10px;
+  background: transparent;
+  white-space: nowrap;
+}
+html[data-theme="signal"] .satmaps-topbar { overflow: visible; }
+html[data-theme="signal"] .today-hero-layout.is-today #cards-toolbar {
+  flex-wrap: nowrap;
+  gap: 14px;
+  align-items: center;
+}
+html[data-theme="signal"] .today-hero-layout.is-today #cards-toolbar .modes {
+  gap: 0;
+  padding: 0;
+  border: 2px solid var(--sig-ink);
+}
+html[data-theme="signal"] .today-hero-layout.is-today #cards-toolbar .modes .window-label { display: none; }
+html[data-theme="signal"] .today-hero-layout.is-today #cards-toolbar .modes button {
+  border: 0;
+  border-right: 2px solid var(--sig-ink);
+  border-radius: 0;
+  min-height: 28px;
+  padding: 3px 10px;
+  font: 700 13px var(--font-num);
+}
+html[data-theme="signal"] .today-hero-layout.is-today #cards-toolbar .modes button:last-of-type { border-right: 0; }
+html[data-theme="signal"] .today-hero-layout.is-today #cards-toolbar .view-menu-wrap { display: none; }
+html[data-theme="signal"] .today-hero-layout.is-today #cards-toolbar .fb-search-wrap {
+  order: 2;
+  flex: 0 0 220px;
+  margin-left: 0;
+}
+html[data-theme="signal"] .today-hero-layout.is-today #cards-toolbar .vp-row { order: 3; }
+html[data-theme="signal"] .today-hero-layout.is-today #cards-toolbar #modestatus {
+  order: 4;
+  margin-left: auto;
+  max-width: none;
+  white-space: nowrap;
+  font: 13px var(--font-num);
+  color: #5c564c;
+}
+html[data-theme="signal"] #today-rail .today-t0-mbi { display: none; }
+html[data-theme="signal"] #today-rail .today-move-plan-switcher { margin: 0 0 8px; }
+html[data-theme="signal"] #today-rail .today-move-plan-tabs {
+  border: 0;
+  gap: 14px;
+  background: transparent;
+}
+html[data-theme="signal"] #today-rail .today-rail-tab {
+  min-height: 0;
+  padding: 0 0 3px;
+  border: 0;
+  background: transparent;
+  color: #5c564c;
+  border-bottom: 2px solid transparent;
+}
+html[data-theme="signal"] #today-rail .today-rail-tab[aria-selected="true"] {
+  background: transparent;
+  color: var(--sig-ink);
+  border-bottom-color: var(--sig-ink);
+}
+html[data-theme="signal"] #today-rail .today-disc-list { display: block; }
+html[data-theme="signal"] #today-rail .disc-row {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(18, 18, 18, .15);
+  box-shadow: none;
+  padding: 8px 0;
+  overflow: visible;
+}
+html[data-theme="signal"] #today-rail .disc-row:hover,
+html[data-theme="signal"] #today-rail .disc-row:focus-visible {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
+html[data-theme="signal"] #today-rail .disc-top {
+  background: transparent;
+  color: var(--sig-ink);
+  padding: 0;
+  gap: 6px;
+}
+html[data-theme="signal"] #today-rail .disc-sym {
+  font: 700 12px var(--font-num);
+  color: var(--sig-ink);
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+html[data-theme="signal"] #today-rail .disc-top .disc-badge.disc-burst,
+html[data-theme="signal"] #today-rail .disc-top .disc-badge.disc-leader,
+html[data-theme="signal"] #today-rail .disc-top .disc-badge.disc-ipo {
+  background: var(--sig-cobalt);
+  color: #fff;
+  border-color: var(--sig-cobalt);
+  font-size: 0;
+  line-height: 1.5;
+  padding: 0 5px;
+}
+html[data-theme="signal"] #today-rail .disc-badge.disc-burst::after { content: "BURST"; font: 700 11px/1.5 var(--font-num); }
+html[data-theme="signal"] #today-rail .disc-badge.disc-leader::after { content: "LEADER"; font: 700 11px/1.5 var(--font-num); }
+html[data-theme="signal"] #today-rail .disc-badge.disc-ipo::after { content: "FRESH LISTING"; font: 700 11px/1.5 var(--font-num); }
+html[data-theme="signal"] #today-rail .disc-pills { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 2px; }
+html[data-theme="signal"] #today-rail .disc-pills .disc-badge {
+  border: 1px solid var(--sig-ink);
+  background: transparent;
+  color: var(--sig-ink);
+  font: 700 11px/1.4 var(--font-num);
+  padding: 0 5px;
+}
+html[data-theme="signal"] #today-rail .disc-burst-share { height: 6px; border: 0; background: rgba(18, 18, 18, .12); }
+html[data-theme="signal"] #today-rail .disc-facts {
+  margin: 0;
+  padding: 2px 0 0;
+  background: transparent;
+  color: #5c564c;
+  font: 500 11px/1.35 var(--font-num);
+}
+html[data-theme="signal"] #today-rail .disc-stamp {
+  display: inline-block;
+  margin-top: 3px;
+  border: 1px dashed rgba(18, 18, 18, .45);
+  color: #5c564c;
+  background: transparent;
+  font: 700 10px/1.4 var(--font-num);
+  letter-spacing: .04em;
+  padding: 0 4px;
+}
+html[data-theme="signal"] #today-rail .disc-burst-dots,
+html[data-theme="signal"] #today-rail .disc-burst-share-lab,
+html[data-theme="signal"] #today-rail .disc-clocks,
+html[data-theme="signal"] #today-rail .disc-compare-unknown,
+html[data-theme="signal"] #today-rail .disc-warn-line,
+html[data-theme="signal"] #today-rail .disc-why,
+html[data-theme="signal"] #today-rail .disc-dim,
+html[data-theme="signal"] #today-rail .disc-ipo-status { display: none; }
+html[data-theme="signal"] #drawer {
+  box-shadow: -12px 0 0 var(--sig-cobalt);
+  border-left: 2px solid var(--sig-ink);
+}
+html[data-theme="signal"] #drawer #lux-chart-container {
+  height: 200px !important;
+  overflow: hidden;
+  background: var(--sig-paper) !important;
+}
+html[data-theme="signal"] #drawer #tv-attr-logo { display: none !important; }
+html[data-theme="signal"] #drawer .drawer-section { margin: 0; padding: 8px 14px; }
+html[data-theme="signal"] #drawer #d-plan-exit-val {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+html[data-theme="signal"] #drawer #d-plan-size-val { font-size: 16px; }
+html[data-theme="signal"] #drawer .sig-ruler { margin: 4px 12px 8px; }
+html[data-theme="signal"] #drawer .sig-ruler-track { height: 22px; border: 0; }
+html[data-theme="signal"] #drawer .sig-ruler-close { top: -14px; z-index: 3; }
+html[data-theme="signal"] #drawer .drawer-actions-row {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 14px 16px;
+}
+html[data-theme="signal"] #drawer .btn-drawer-act {
+  flex: 1;
+  min-height: 36px;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 0;
+}
+html[data-theme="signal"] #drawer #btn-drawer-log::after,
+html[data-theme="signal"] #drawer #btn-drawer-watch::after,
+html[data-theme="signal"] #drawer #btn-drawer-skip::after {
+  font: 700 12px var(--font-ui);
+  letter-spacing: .04em;
+}
+html[data-theme="signal"] #drawer #btn-drawer-log::after { content: "LOG"; }
+html[data-theme="signal"] #drawer #btn-drawer-watch::after { content: "WATCH"; }
+html[data-theme="signal"] #drawer #btn-drawer-skip::after { content: "SKIP"; }
+html[data-theme="signal"] #drawer .btn-drawer-act.act-log {
+  background: var(--sig-cobalt);
+  color: #fff;
+  border: 2px solid var(--sig-cobalt);
+}
+html[data-theme="signal"] #drawer .btn-drawer-act.act-watch,
+html[data-theme="signal"] #drawer .btn-drawer-act.act-skip {
+  background: var(--sig-paper);
+  color: var(--sig-ink);
+  border: 2px solid var(--sig-ink);
+}
+html[data-theme="signal"] .hm-root.hm-overview .hm-legend {
+  position: fixed;
+  left: 16px;
+  bottom: 28px;
+  top: auto;
+  right: auto;
+}
+
+
+/* ── S-40 · "Plan comparison" — ONE normalized axis across tonight's plans ──
+   Owner reference: consolidated spec §18.1 Image3 "comparable plan lanes".
+   Presentation only: it reads the plan values the plan rows above already
+   print (window.planFor). One shared axis, unit ADR, reference 0 = tonight's
+   close, denominator = the row's own ADR20; raw ₹ levels stay on every lane;
+   withheld / missing states keep their refusal copy. No new level, band,
+   target, size or rank is created here. */
+html[data-theme="signal"] #today .p-compare {
+  margin: 14px 0 2px;
+  padding: 10px 0 0;
+  border-top: 2px solid var(--sig-ink);
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] #today .p-compare-head { display: flex; flex-direction: column; gap: 3px; margin: 0 0 8px; }
+html[data-theme="signal"] #today .p-compare-head b {
+  font: 700 12px var(--font-num);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+html[data-theme="signal"] #today .p-compare-axis-note { font: 500 11px/1.45 var(--font-num); color: #5c564c; }
+html[data-theme="signal"] #today .p-compare-axis {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0 4px;
+  border-bottom: 1px solid rgba(18, 18, 18, .35);
+  margin: 0 0 8px;
+}
+html[data-theme="signal"] #today .p-compare-axis-end { font: 700 10px var(--font-num); letter-spacing: .03em; white-space: nowrap; }
+html[data-theme="signal"] #today .p-compare-axis-unit { font: 500 10px var(--font-num); color: #5c564c; white-space: nowrap; }
+html[data-theme="signal"] #today .p-compare-axis-empty { font: 500 11px/1.45 var(--font-num); color: #5c564c; }
+html[data-theme="signal"] #today .p-lane { margin: 0 0 10px; padding: 0 0 8px; border-bottom: 1px dashed rgba(18, 18, 18, .28); }
+html[data-theme="signal"] #today .p-lane:last-of-type { border-bottom: 0; }
+html[data-theme="signal"] #today .p-lane.p-lane-withheld { opacity: .6; }
+html[data-theme="signal"] #today .p-lane-head { display: flex; align-items: center; gap: 6px; margin: 0 0 3px; }
+html[data-theme="signal"] #today .p-lane-sym { font: 700 12px var(--font-num); text-transform: uppercase; letter-spacing: .01em; }
+html[data-theme="signal"] #today .p-lane-state {
+  font: 700 10px var(--font-num);
+  letter-spacing: .05em;
+  padding: 0 5px;
+  border: 1px dashed var(--warn);
+  color: var(--warn);
+}
+html[data-theme="signal"] #today .p-lane-track { position: relative; height: 18px; margin: 5px 0 4px; }
+html[data-theme="signal"] #today .p-lane-baseline { position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: rgba(18, 18, 18, .30); }
+html[data-theme="signal"] #today .p-lane-zero { position: absolute; top: 0; height: 18px; width: 0; border-left: 1px dashed rgba(18, 18, 18, .55); }
+html[data-theme="signal"] #today .p-lane-mark { position: absolute; top: 0; width: 2px; height: 18px; margin-left: -1px; }
+html[data-theme="signal"] #today .p-lane-mark-stop { background: var(--down); }
+html[data-theme="signal"] #today .p-lane-mark-entry { background: var(--sig-cobalt); }
+html[data-theme="signal"] #today .p-lane-mark-target { background: var(--up); }
+html[data-theme="signal"] #today .p-lane-mark-target.is-passed { background: transparent; width: 0; border-left: 2px dashed var(--up); }
+html[data-theme="signal"] #today .p-lane-mark-close { width: 0; border-left: 2px solid var(--sig-ink); }
+html[data-theme="signal"] #today .p-lane-mark-close::after {
+  content: "\25BC";
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  font-size: 9px;
+  line-height: 1;
+  color: var(--sig-ink);
+}
+html[data-theme="signal"] #today .p-lane-line { font: 500 11px/1.45 var(--font-num); }
+html[data-theme="signal"] #today .p-lane-line2 { font: 500 11px/1.45 var(--font-num); color: #5c564c; }
+html[data-theme="signal"] #today .p-lane-note { color: var(--warn); }
+html[data-theme="signal"] #today .p-compare-foot { margin: 6px 0 0; font: 500 10px/1.4 var(--font-num); color: #5c564c; }
+
+/* Method-as-disclosure (UX-16 copy contract): the long measurement paragraph used
+   to render as primary content above the chart. The primary line is now one
+   sentence and the exact method sits behind a labelled toggle. Both keyboard and
+   pointer reachable, with aria-expanded reflecting state. */
+.theme-window-bump-how{margin:2px 0 4px;padding:1px 6px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:500 11px var(--font-ui);cursor:pointer}
+.theme-window-bump-how:hover{background:var(--hover)}
+.theme-window-bump-how:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.theme-window-bump-detail{margin:0 0 6px;padding:6px 8px;border-left:2px solid var(--ink-muted);background:var(--surface-1);font:400 12px/1.45 var(--font-ui);color:var(--ink-2)}

@@ -1,0 +1,100 @@
+# PE build task log (append-only)
+
+Format: `YYYY-MM-DD HH:MM IST · <model> · <node> · CLAIM | RESULT | BLOCKED | NOTE · one line · evidence (tests / file:line)`.
+Rules: newest at the bottom; never edit old lines; the canonical status is `design/build_graph_v2.json`. Handoff: `design/handoffs/PE_BUILD_HANDOFF_FOR_OTHER_LLMS_2026-11-01.md`.
+
+2026-11-01 13:00 IST · claude-opus-5-5 (orchestrator) · PLAN · NOTE · Integration plan written; PE_* nodes added · design/POLYMORPHIC_ENGINE_INTEGRATION_PLAN_2026-11-01.md
+2026-11-01 15:00 IST · claude-haiku-5-5 · PE_STATE/PE_FOOTPRINT/PE_SURVIVAL/PE_COMPANION/PE_KALMAN/PE_IPO · RESULT · Wave A + IPO built, orchestrator-verified · MODEL_WORK_LOG attr-satmaps-pe-*
+2026-11-01 16:12 IST · claude-haiku-5-5 · PE_EXITS · RESULT · poly_default = default for new plans; 252 tests pass · attr-satmaps-pe-exits-r2-20261101-001
+2026-11-01 16:40 IST · claude-haiku-5-5 · NIGHTLY WIRING · RESULT · market_state, kalman, india_vix, teachers (after build_setups), decisions wired; india_vix incremental; atomic_io · 203 tests · attr-satmaps-pe-nightly-wiring-r2-20261101-001
+2026-11-01 17:10 IST · claude-haiku-5-5 · PE_TEACHERS · RESULT · r3: grade.py (14 checks), universe 1531, coverage 19.2% code / 34% incl routine · 125 tests · attr-satmaps-pe-teachers-r3-20261101-001
+2026-11-01 17:15 IST · claude-haiku-5-5 · PE_TESTKIT · RESULT · r4: SELECT trail as-of, R1_OR_SUPPLY, causal Kalman, stage joint, matched controls; smoke SAKATA_SHAKEOUT_RECLAIM poly_default CHOPPY n 1478, net −0.156R, lift +0.224R CI [0.08, 0.38] = WEAK-IN-STATE (pipeline check only) · attr-satmaps-pe-testkit-r4-20261101-001
+2026-11-01 17:30 IST · gpt-6.1-terra (codex exec, full access) · REVIEW · RESULT · 4 HIGH + 3 MED verified findings; 435 tests pass · design/agent_briefs/CODEX_PE_ENGINE_REVIEW_report.md
+2026-11-01 17:45 IST · gpt-6.1-terra · PE_REVIEW_FIXES · RESULT (partial) · #1 done; #2 not done; #3/#4/#6/#7 partial; 5 tests failing · design/agent_briefs/CODEX_PE_REVIEW_FIXES_final.md
+2026-11-01 17:50 IST · claude-haiku-5-5 · PE_REVIEW_FIXES · CLAIM · finishing the 7 findings · (paused by owner before reporting)
+2026-11-01 18:00 IST · claude-haiku-5-5 · PE_UI · RESULT · r2: state strip bars, ?eng= filter on COMMAND/RADAR/FLOW, TEACHER lanes EXPERIMENTAL, ExitPlanLine from exit_versions.json, holdings exit/sizing calm states · vitest 411, build OK, pytest 128 · attr-satmaps-pe-ui-r2-20261101-002
+2026-11-01 18:05 IST · claude-haiku-5-5 · PE_TESTKIT · RESULT · r5 kit built (S1–S5 dims, fill audit, ungated flag, state cache to 2026-10-30; router UNKNOWN before 2024-02-22); sprints held for review fixes · attr-satmaps-pe-testkit-r5-20261101-002
+2026-11-01 18:10 IST · claude-opus-5-5 (orchestrator) · PE_UI · NOTE · screenshot gate: MARKET hero fixed (CHOPPY · failed rally); r3 sent (state shown 3×, Hurst wrap, TONIGHT old regime control, old-label consumers, HoverBus on MARKET) · design/data/rb_vision/pe_r2/
+2026-11-01 18:15 IST · claude-opus-5-5 (orchestrator) · EP_HORIZON_LADDER, IPO_OUTCOME_STUDY · NOTE · added from owner questions (EP 30-day checkpoint; no IPO base study)
+2026-11-01 18:20 IST · claude-opus-5-5 (orchestrator) · ALL · NOTE · owner: "pause all work once the handoff is drafted" — running agents stopped; forced nightly 2026-10-30 left to finish
+2026-11-01 · Codex desktop orchestrator · ALL · NOTE · owner resumed build; Luna bulk execution, Terra mid-level engine fixes, parent independent review. No commits or model-funded product calls authorized by this resumption.
+2026-11-01 · gpt-6-luna · PE_UI · CLAIM · resume r3 in web/src only; dedicated report LUNA_PE_UI_RESUME_2026-11-01.md; parent owns shared ledgers.
+2026-11-01 · gpt-6.1-terra · PE_REVIEW_FIXES · CLAIM · complete seven findings and targeted rebuild; report TERRA_PE_REVIEW_FIXES_RESUME_2026-11-01.md; no full nightly.
+2026-11-01 · gpt-6-luna · EP_HORIZON_LADDER · CLAIM · backend study and no-look-ahead tests first; UI deferred until PE_UI releases ownership; report LUNA_EP_HORIZON_RESUME_2026-11-01.md.
+2026-11-01 · Codex desktop orchestrator · NIGHTLY · NOTE · paused run ended BUILD_DEGRADED for 2026-10-30 (lanes, track record); log ends with done marker, not a healthy full integration gate.
+2026-11-01 · Codex desktop orchestrator · PE_UI · NOTE · owner explicitly assigns screenshot inspection and UX/UI/data-viz direction to parent; captured in PE_UI_INTERLINK_SPEC. Parent inspected pe_r3/market_light.png: required full-width switchboard/gutters, single state hierarchy, upfront experimental label, plain setup names, readable router checks and explicit count-bar scale; sent implementation feedback to Luna.
+2026-11-01 · Codex desktop orchestrator · PE_TESTKIT · NOTE · independent baseline: 96 tests pass in 25.92s; source review flags S5 exit-before-open chronology and halving-only survival scope, so tests do not unlock sprint execution.
+2026-11-01 · gpt-6.1-sol · PE_REVIEW_FIXES · RESULT · accepted after independent 289 tests, sizing arithmetic and raw artifact recount; full nightly not verified · design/agent_briefs/PARENT_PE_RESUME_REVIEW_2026-11-01.md
+2026-11-01 · gpt-6.1-sol · PE_TESTKIT · RESULT · causal/censoring/cache repairs independently checked, combined EP/testkit110 pass; S4/S5 full acceptance still blocked · TERRA_PE_TESTKIT_RESUME_2026-11-01.md
+2026-11-01 · gpt-6.1-sol · PE_UI · RESULT (partial) · parent tsc/417 tests/build green; parent screenshots and filtered COMMAND/card/WHY chain verified; brushing/labels/contrast remain · LUNA_PE_UI_RESUME_2026-11-01.md
+2026-11-01 · gpt-6.1-sol · EP_HORIZON_LADDER · RESULT (partial) · corrected canonical ADR target, six tests and three raw arithmetic examples verified; full export/UI incomplete · LUNA_EP_HORIZON_RESUME_2026-11-01.md
+2026-11-01 · gpt-6.1-sol · ALL · BLOCKED · both requested executor models returned usage limits; remaining queue preserved; no fallback model/product call or commit · design/handoffs/PE_BUILD_RESUME_CHECKPOINT_2026-11-01.md
+2026-11-01 · gpt-6.1-sol · ALL · NOTE · owner: keep going; Luna/Terra retries active, previous quota halt superseded; parent resumes screenshot acceptance.
+2026-11-01 · gpt-6.1-sol · EP_HORIZON_LADDER · NOTE · historical caches disagree194/802 sessions; no promotion by agreement alone. Primary persisted-only state export first; root-cause review queued.
+2026-11-02 · gpt-6.1-sol · HANDOVER · RESULT · owner-requested standalone handover saved; emphasizes mandatory visual/UX/interlink acceptance and exact partial restart queue; no all-done claim · design/handoffs/PE_BUILD_HANDOVER_2026-11-02.md
+2026-11-02 · gpt-6.1-sol · ALL · NOTE · owner resumed work after handover; Luna bulk/UI/studies and Terra bounded reviews active; parent retains screenshot acceptance.
+2026-11-02 · gpt-6.1-sol · INTEGRATION · RESULT · independently parsed full staged and canonical schema1/2: both equal except generated_at; no pointless publication or frozen-history rewrite. Original Errno22 remains unreproduced.
+2026-11-02 · gpt-6.1-sol · IPO_OUTCOME_STUDY · NOTE · parent reviewed failed test patch; fresh verified-context task updates explicit dedup0 caller/tests and asof prior-close signal semantics. Raw repeated observations must be disclosed, no invented10-session rule.
+2026-11-02 · gpt-6.1-sol · PE_WRAPPERS_ASOF · NOTE · dependency refined from PE_TESTKIT to completed PE_TEACHERS: forward snapshot/adapter API does not depend on blocked S4/S5 historical simulations; no sprint gate removed. Current21B/2C,11futureA candidates only.
+2026-11-02 · gpt-6.1-sol · PE_WRAPPERS_ASOF · NOTE · source_session(bar date) and recorded_at/known_by(knowledge time) must remain separate; Fridaybars+weekendnews capturedMonday cannot be read as Fridayknowledge. Future-of-capture source stamps refuse; mixed postbar context explicit.
+2026-11-02 · owner / gpt-6.1-sol · PE_UI · CORRECTION · new visual tweaks drift from native brutalist newsprint; harmonize all touched surfaces. Captured as blocking gate in PE_UI_INTERLINK_SPEC; UI executor instructed to pause additions and reuse native composition/styles.
+2026-11-02 · gpt-6.1-sol · PE_WRAPPERS_ASOF · NOTE · scope expands to refresh_all.py and nightlytests after atomicCLIreview; content-addressed immutable snapshotversions avoid same-session forced-build conflicts. Actualcapturetime/known_by remainauthoritative; notfrozenpaper.
+2026-11-02 · gpt-6.1-sol · PE_TEACHER_COVERAGE · CLAIM · Luna approvedpartialUM-061inside-barbranch only; optionalpatternabsence notfailure; PARTIAL excludedfromfullcoveragecounts. OtherNOT_YETrules retainprecisemissinginputreasons.
+2026-11-03 · gpt-6.1-sol / gpt-6.1-terra · IMPECCABLE_AUDIT · RESULT · pinned v4.8.0 method, engine0.1.18 verified; scoped11/20,4P1/3P2; native aesthetics preserved; mobile nav/hero and IPOcontrast independently confirmed; groupkeyboard source-only; no product fixes · design/agent_briefs/TERRA_IMPECCABLE_AUDIT_2026-11-03.md
+2026-11-04 · gpt-6.1-sol · GRAPH_RECONCILIATION · RESULT · canonical124nodes:79DONE/7IN_PROGRESS/24TODO/2BLOCKED/7PARKED/5SUPERSEDED; partial teacher work tracked, stale PE evidence refreshed, completed audit plus7repairs/recheck registered; final audit gated on recheck; BLOCKED enum/tool mismatch repaired;19graph tests pass; PICK UI_MOBILE_NAV. No product repairs or new feature acceptance · design/agent_briefs/BUILD_GRAPH_RECONCILIATION_2026-11-04.md
+2026-11-04 · owner / gpt-6.1-sol · DESKTOP_SCOPE · CORRECTION · mob nav is not important, it is desktop app. Mobile nav/hero PARKED and removed from desktop recheck gate. Desktop1280/1600 light/dark and keyboard evidence remain required; no mobile source edits. UI contrast/group controls partially implemented; subsequent bhavcopy refresh is the active priority, no UI completion claimed.
+2026-11-04 · gpt-6.1-sol · TRACK_RECORD_FEEDBACK · RESULT · owner requested graph addition:4TODO nodes for provenance/metric audit, integrated recent-call review, weakness diagnostics and controlled patch validation; reuse existing scorers/registry, source-backed denominators, no auto trading-policy changes; desktop/final audit dependencies linked. Canonical128nodes,19graph tests pass · design/TRACK_RECORD_FEEDBACK_PLAN_2026-11-04.md
+2026-11-04 · claude-opus-5-5 (orchestrator) · YOUNG_IPO_BLINDSPOTS · NOTE · node + brief added from owner question (Zetwerk/JPL/Tonbo/Rentomojo not top priority: 5 verified young-IPO blind spots) · design/agent_briefs/YOUNG_IPO_BLINDSPOTS_2026-11-04.md
+2026-11-04 · claude-opus-5-5 (orchestrator) · AUDIT · RESULT · functional+visual audit of Codex work since pause: 2 BLOCKER (nightly blocked by stale snapshot; missing positions file refuses all sizing), 4 HIGH, 5 MED, 3 LOW; py 1789 pass/7 fail, fe 426/426 · design/research/AUDIT_LEDGER_CODEX_2026-11-04.md
+2026-11-04 · deepseek-v4.1-flash / claude-opus-5-5 (review) · ROUTER_HISTORY · RESULT · as-of history 742 sessions (390 CHOPPY/184 EXPANDING/168 warm-up), 194 cache disagreements = 53 warm-up + 141 old phase rule, 0 look-ahead; EP known-state 2/706->608/706, IPO 177->20,723; orchestrator 2nd-route SMA200 check 6/6, 165 tests · design/research/ROUTER_HISTORY_DISAGREEMENT_2026-11-04.md
+2026-11-04 · deepseek-v4.1-flash / claude-opus-5-5 (review) · TR_CALL_AUDIT+TR_WEAKNESS_DIAGNOSTICS · RESULT (partial) · snipe ledger n=3,381 filled: selection +0.06R (CI crosses 0), entry -0.093R (62.6% gap-through), costs -0.101R, net -0.155R; orchestrator 2nd route: stops <1 ADR = 56% of trades, net -0.22R / 48% stopped vs 1.5-3 ADR net 0.00R / 9% stopped (observational) · design/research/WHY_NO_EDGE_CALL_AUTOPSY_2026-11-04.md
+
+
+## 2026-11-05 08:30 IST: PAUSED by owner ("pause for now, everything")
+- Stopped: R3 chop studies (opencode PID 30312 + studies_chop.py PID 10588) mid-rerun. Draft outputs kept as-is and NOT accepted: design/research/CHOP_EDGE_STUDIES_2026-11-04.md and design/data/diagnostics/chop_edge_studies_2026-11-04.json (06:26). Red flags: A5 IPO +18.55R pooled, lift +31R, A1d min trade -751R. Suspect a near-zero risk denominator or gap handling in tools/research/alpha/studies_chop.py.
+- Resume order: (1) review studies_chop.py sim/risk math, rerun R3 (brief design/agent_briefs/DS_R3_CHOP_STUDIES_2026-11-04.md); (2) R3b ablation; (3) R4 edge book to lanes. Parallel: AR_FLOW_BACKFILL, UX_P0_IPO_LANE, UX_P1_FLOW_PANEL, UX_P2_POLISH; forward-append mode for market_state_history.py.
+- Done this session (graph DONE with evidence): AR_R0_REGIME_2010, AR_R2_ALPHA_ENGINE, UX_P0_DATA_TRUTH, UX_P0_DECISION_STRIP.
+- Still scheduled (not paused): Windows task SatMaps_Nightly 18:45 (data pipeline + lane freeze), ManasOS-NightlyUpdate 19:15.
+- Nothing committed since 7bf22498f.
+- 2026-11-05 08:40 IST: owner "Pause nightly too": Windows task SatMaps_Nightly DISABLED (schtasks /Change /TN SatMaps_Nightly /DISABLE). Re-enable on resume: schtasks /Change /TN SatMaps_Nightly /ENABLE. Forward-paper lane freezes stop while disabled. ManasOS-NightlyUpdate 19:15 untouched.
+
+## 2026-11-07 18:30 IST: RESUMED by owner ("Resume build")
+- SatMaps_Nightly re-enabled (next 09-11 18:45). Missed sessions 5 Nov + 6 Nov running now (design/agent_briefs/_nightly_20261105.log, _nightly_20261106.log).
+- R3 bug fingerprint confirmed from draft JSON: identical R across dates (A1d -750.996 x5 Jul-2022; A5c 734..730 falling ~1/day Apr-2022), all 2022, best5/worst5 symbol null. Likely a corporate-action scale mismatch in studies_chop._trade_path_hit. DeepSeek R3-fix brief launched: design/agent_briefs/DS_R3_FIX_RERUN_2026-11-07.md (reproduce, fix, 2022 verify, RAM-gated full rerun).
+- DeepSeek Markov transition table + PCA absorption launched: design/agent_briefs/DS_MARKOV_PCA_2026-11-07.md (analysis only, never a gate).
+- v2 doc readiness: design/research/POLYDOC_V2_SECTIONS_9_11_READINESS_2026-11-07.md; +6 graph nodes (PRESENCE_DVWAP120, REGIME_TRANSITION_TABLE, PCA_ABSORPTION, GARCH_VOL_AXIS, FUNNEL_GRADED, PE_LOCAL_HARNESS parked).
+- 2026-11-07 19:45 IST: missed nightlies: 5 Nov FAILED at today base (DEC-090 price join emptied; bhav file intact, 3,568 rows; secondary TypeError in build_today.py:34 fixed with str(E)); 6 Nov PASSED (every screen at 2026-11-06, degraded: wrapper research archive + companion bundle size). Lanes frozen for 2026-11-09 (decisions_2026-11-09.json). Forward-paper gap: no decisions file for 2026-11-06 (5 Nov nightly failed before the freeze); LAB lists it as missing. Not reconstructed (rule: never invent frozen rows).
+
+- 2026-11-07 23:25 IST: routing: DeepSeek stalled (4h no output) -> Grok 4.7 'Insufficient account funds' (Zen balance empty; owner to top up if Grok is wanted) -> GPT Sol 6.1 via desktop codex.exe 0.166 for both R3-fix and Markov/PCA. Codex path: C:/Users/satta/AppData/Local/OpenAI/Codex/bin/a159911ff70742e9/codex.exe (hash folder changes on app update).
+
+- 2026-11-07 23:40 IST: R3 fix verified on 2022 by the orchestrator: extremes gone, anomalies 0; A5 (IPO windows) cohort 487 -> 98 after locked-bar exclusion and its 2022 mean is -0.19R / -0.25R - the draft's +18R IPO result was entirely the bug. Full rerun running on Codex gpt-6.1-sol (RAM-gated).
+
+- 2026-11-08 02:50 IST: Codex R3 receipt accepted for item 4 (2022 table matches mine). Full rerun never started (6 GB gate unmet 3 h; free RAM 3.1-5.4 GB). Gate made env-configurable, relaunched at 4000 MB (child guard 2.8 GB). R3c Phase A (code/tests/prereg only) launched on Codex in parallel; Phase B runs after the rerun.
+
+- 2026-11-08 03:20 IST: R3c Phase A accepted (Codex quota ran out before its report; code complete, 53 tests pass, rules match the review table). Phase B prompt ready (_codex_prompt_r3c_phaseB.md); runs after the R3 full rerun finishes and the Codex quota resets at 04:22.
+
+- 2026-11-08 03:36 IST: R3 rerun attempt 1 died on its own memory guard (private 2.8 GB vs RSS 1.66 GB) before year 1 finished. Profiled: baseline 1.56 GB private for 16-year market data; enrich adds 0.7 GB. Guard switched to RSS >= 3 GB; attempt 2 running; Phase B waiter re-armed (fires after rerun exit + Codex quota reset 04:22).
+
+- 2026-11-08 04:55 IST: author code batch 2 reconciled (adoptable, adapted); three gap briefs written; five graph nodes added. Launch order: REG30 prereqs + R3D on Haiku now (Codex quota reserved for Phase B), P3 product brief queued for Codex.
+
+- 2026-11-08 05:35 IST: R3 rerun attempt 2 was crawling (Kalman trail filter recomputed per trade; py-spy). Cached per symbol, progress prints added, 83 tests pass, attempt 3 running. R3D accepted (Sol via ladder; DeepSeek audit). REG30-P on Sol (PDF downloads 667/884). FLOW-P1 queued. Phase B waiter re-armed.
+
+- 2026-11-08 06:40 IST: REG30-P accepted in part: archive 943k rows + extractor harness + dry run DONE; PIT Nifty 500 chain over-includes (538 on 2022-03-31) and lacks rename mapping -> IN_PROGRESS, proxy coverage primary. R3 rerun attempt 3 past 2013 after 45 min (Kalman cache fix confirmed). FLOW-P1 on Sol.
+
+- 2026-11-08 10:45 IST: R3 rerun attempt 3 killed by RSS guard in year 16/16 (peak 3.09 GB) with nothing written. Per-year checkpoint/resume added to studies_chop.run; guard 4 GB; 83 tests; attempt 4 running. Phase B waiter re-armed behind rerun + FLOW-P1 (Sol quota reset 09:34; FLOW-P1 on DeepSeek re-verification since 07:30).
+
+- 2026-11-08 10:55 IST: Found the RAM thief: the desktop app re-diffs the dirty tree (18,622 entries, 2.4 GB) against the session base with rename detection on every file change -> 28 concurrent git.exe up to 1.6 GB each (10 GB total), 1.5 GB free. This slowed R3 years 2023-2025 3-7x and starved attempt 4 at the gate. Mitigation: .gitignore now excludes agent scratch (_preview_*, _impeccable_*, shards), android build, reg30 pdf_text/sqlite, the 740 MB announcements archive, the 96 MB proxy-rank file, census events, pa_dials cache, r3_year_ckpt pickles, apk. Files stay on disk; they are regenerable or above the GitHub 100 MB limit anyway.
+
+- 2026-11-08 11:00 IST: FLOW-P1 reviewed PARTIAL: OI 2012-2024 + FPI + cash turnover + panel + shots landed; FII/DII cash history MISSING (study INSUFFICIENT-N); panel 20-day bars/tier strip/copy gaps. Finisher brief P1B on the ladder. R3 rerun attempt 4 waiting at a 3.2 GB gate behind the desktop app's git-diff churn; cloud repo staging inventory running (push awaits owner OK).
+
+- 2026-11-08 11:20 IST: 16-route screen snapshot (PNG/MHTML/static HTML + gallery) in design/screens/snapshot_2026-11-08/, 0 console errors. GitHub remote sat10ic/koreanguy is PUBLIC with an April-2026 tip; 1,210 local commits unpushed; owner asked to flip it Private before any push. Kaggle bundle (bars + feeds + code, panel rebuilt there, personal files excluded) building.
+
+- 2026-11-08 12:15 IST: UX director audit of all 16 screens (design/UX_DIRECTOR_AUDIT_2026-11-08.md): research console wearing the newsprint skin; kill list K1-K9 awaits owner OK; node UX_DECLUTTER_WAVE. Kaggle/Colab owner instructions written (SatMaps/KAGGLE_COLAB_INSTRUCTIONS.md). R3 attempt 4 running; FLOW-P1B on Sol; Phase B queued.
+
+- 2026-11-08 12:25 IST: OWNER ORDER: drop all other work, UI/UX overhaul only (DeepSeek/Grok/Sol/Haiku), no datapoint wiped, beginner lens, screenshot loop, token-lean. R3/Phase B/P1B stopped and PARKED. Overhaul node UX_OVERHAUL_2026_11 opened.
+
+- 2026-11-08 13:50 IST: UX overhaul: TONIGHT + MARKET accepted (owner sign-off pending); COMMAND rounds 1-3 by Sol, Sol quota hit until 16:05, Haiku finishing; DeepSeek rung non-functional (0 output x3); Grok no funds. Briefs written for SETUPS, TODAY, MAP, RADAR, FLOW, EP, IPO; SETUPS queued 16:06.
+
+- 2026-11-08 14:40 IST: owner signed off TONIGHT, MARKET, COMMAND, FLOW. IPO on Haiku; SETUPS on Sol at 16:06; then TODAY, MAP, RADAR, EP, stock card, HOLDINGS live, LAB.
+
+- 2026-11-08 16:00 IST: explainer EPUB delivered (design/explainer/, 15 chapters, 39 visuals); thin HTML guide superseded. IPO v2 small-multiples accepted as the visual template; coherence round on Sol at 16:06 then SETUPS v2; data layer 1 still running.

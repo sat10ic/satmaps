@@ -1,0 +1,135 @@
+{
+ "changelog": [
+  "Disclosure: v1 outcomes (results_v1.json, report_v1_superseded.md) were computed and read before v2 was written. v2 is a post-hoc re-registration, not a blind test.",
+  "1 Stop direction: v1 used max(), which caps the stop width and produced tight stops (F04 E2 median 0.48 ADR). v2 uses min() for F04 as its formula is written.",
+  "2 Stop floor: every family's stop distance is at least 1.25 ADR (EGE plan section M rule 3). v1 had no floor.",
+  "3 Structural stops (F11, F12, F17): stop = entry - clamp(entry - S0, 1.25 ADR, 1.5 ADR). The 1.5 ADR cap is kept from the v1 text. F17's v1 0.5 ADR floor is superseded by the section M floor of 1.25 ADR.",
+  "4 F11 structural low: S0 = min(signal low, 0.998 x 5-session low). v1 used a 3-session low minus 0.1 ADR, which the v1 text does not say.",
+  "5 F12 structural low: S0 = min(signal low, deal-day low). v1 used a 3-session low.",
+  "6 Invalid setups (stop >= entry) are counted separately and excluded from the fill-rate denominator. v1 counted them as unfilled (v1 F04 E3 fill rate 16.9% is the wrong basis).",
+  "7 Verdicts: the v1 unregistered slack (lift CI low > -0.05 for PROMISING) is removed. LIFT ONLY uses the ADR-lift point estimate > 0, as written; v1 used its CI low. Precedence is explicit (first match wins). NO EDGE SEEN is the residual rule; the v1 text 'mean <= 0 or ...' overlapped with LIFT ONLY.",
+  "8 n is the filled-trade count. UNDERPOWERED is n < 30. v1 also used sessions < 15 for UNDERPOWERED; v2 applies the sessions test only inside PROFITABLE AFTER COSTS, as the text says.",
+  "9 CI: v1 took the wider of two one-way bootstraps. v2 uses a true two-way cluster bootstrap (independent resampling of signal dates and of stocks).",
+  "10 Controls: the pool excludes every stock that is a signal of any family on the same session (v1 excluded nothing). The fallback to all tiers is removed. A tier with fewer than 3 eligible stocks gives no control for that event.",
+  "11 Theme trigger: top tercile of the cross-sectional 5-day theme median return (v1: median >= 3%).",
+  "12 Theme size: theme_n counts liquid members on the trigger session (v1 counted all members).",
+  "13 Leader control: the #1 RS63 member of the triggered theme with RS63 >= 85, one per theme-session (v1: every RS63 >= 85 member).",
+  "14 Exits: hold15 and hold20 added; X6 (EMA21 trail, no prior-low choke, 20-session horizon) added. hold5, hold10, X4 and X5 are kept with their v1 rules; X4 and X5 keep the 10-session horizon. Forward bars 10 -> 20, so signal sessions in the last 20 sessions are not resolvable.",
+  "15 One stop function serves the LAGGARD and LEADER arms (rule 'F17' in build_cell_specs), so the two arms use the same stop rule.",
+  "16 F18 ranker is reported as a sub-split with its n (the v1 +0.333R figure is n=16 and is not a verdict cell). Added a paired leader-minus-laggard test on the same theme-session, with no verdict label.",
+  "17 Runner: the script SHA-256 is checked against script_sha256_at_write before each run; each run start is appended to runs.log.",
+  "18 Not done (audit items still open): payoff-model ranker (audit 1.13); swing-low trail (audit 1.11); the section M 1.8 ADR upper bound (prereg text says 1.5 for F11, F12, F17 and gives no upper bound for F04); the lower-circuit fill exclusion stated in the v1 fills text."
+ ],
+ "note": "Registered after v1 outcomes were computed and read. run() recomputes the protocol hash, checks the script hash and appends the run start to runs.log.",
+ "outcomes_seen_before_registration": true,
+ "protocol": {
+  "controls": "Matched random draws (K=80) from liquid, unlocked stock-days on the same session and the same liquidity tier that are not a signal of any family on that session. Each control uses the paired event's stop distance in ADR and the same entry and exit. A tier with fewer than 3 eligible stocks gives no control for that event (no cross-tier fallback).",
+  "declared_cells": "see build_cell_specs(): 39 verdict cells (F17 14, F11 6, F12 7, F04 12)",
+  "exits": {
+   "X4": "Connors: exit at close when close > SMA5; 10-session horizon (v1 rule)",
+   "X5": "half_1r_trail (v1 rule): half off at +1R; remainder stop to breakeven, then ratchets to the prior-day low from the 2nd session after the +1R touch; 10-session horizon",
+   "X6": "ema21_trail_1r: as X5, but the remainder ratchets to the prior session's EMA21 (no prior-low choke); 20-session horizon",
+   "holdN (N = 5, 10, 15, 20)": "time exit at the close of session N; intrabar stop first each session"
+  },
+  "families": {
+   "F04_TREND_PULLBACK": {
+    "entries": [
+     "E2 next open",
+     "E3 limit at close - 0.5 ADR (rounded down to tick) with trade-through fill"
+    ],
+    "exits": "see exits",
+    "name": "TREND_PULLBACK (EMA21 Pullback with ADR Stop Floor)",
+    "signal": "Strong trend (RS63 >= 75, close > rising SMA50, close > SMA200); 3-5 day low-volume pullback into EMA21 (low <= EMA21 and close >= EMA21 - 0.5 ADR; volume <= 0.85 x 20-day median)",
+    "stop": "rule F04 (see stops)"
+   },
+   "F11_INSIDER_PROMOTER_BUYS": {
+    "entry": "E2 next open after filing PIT effective session",
+    "exits": "see exits",
+    "name": "INSIDER_PROMOTER_BUYS (Cluster Purchases)",
+    "signal": "SEBI PIT disclosure of open-market acquisition (mode == 'Market Purchase', acq_disp == 'ACQ', non-revision) by promoter group or director; trailing 20 sessions purchase sum >= Rs 0.5 Cr (50 lakh); constructive price structure: close > EMA50 and close > EMA21; liquid, not circuit-locked",
+    "stop": "rule F11 (see stops)",
+    "window": "2026-01-01 onward (strictly non-NaN)"
+   },
+   "F12_DEAL_EVENTS": {
+    "entry": "E2 next open (open at t+2)",
+    "exits": "see exits",
+    "name": "DEAL_EVENTS (Institutional Bulk/Block Follow)",
+    "signal": "NSE bulk/block buy row on date d by client_class in {MF, FPI, INSURANCE} with net buy value >= Rs 5 Cr; at t+1 (session after deal) stock closes >= deal-day VWAP or deal-day low and 3-day prior runup <= 8%",
+    "stop": "rule F12 (see stops)",
+    "window": "2026-01-01 onward (strictly non-NaN)"
+   },
+   "F17_THEME_TRANSMISSION": {
+    "entries": [
+     "E2 next open (laggard and leader)",
+     "E1 buy-stop above signal high (laggard only)"
+    ],
+    "exits": "see exits",
+    "laggard_signal": "Stock in triggered theme, liquid, unlocked, 55 <= RS63 <= 80, close > rising SMA50, coiled near EMA21 (|close/EMA21 - 1| <= 1.5 ADR%)",
+    "leader_control": "The #1 RS63 member of the triggered theme (argmax RS63 among liquid, unlocked members), requiring RS63 >= 85; at most one leader per theme-session",
+    "name": "THEME_TRANSMISSION (Laggard vs Leader Catch-Up)",
+    "stop": "rule F17 (see stops). Identical for the LAGGARD and LEADER arms.",
+    "strata": [
+     "theme_n >= 10 liquid members on the trigger session (primary)",
+     "all themes"
+    ],
+    "theme_trigger": "Sub-industry theme 5-day median return in the top tercile of all themes that session (66.7th percentile of theme medians, themes with >= 3 liquid members) OR >= 2 liquid members with a 20-day breakout on volume (close >= 0.999 x 20-day high and (volz >= 1.0 or volume >= 1.5 x 20-day median))"
+   },
+   "F18_MOMENTUM_RANK_RANKER": {
+    "name": "MOMENTUM_RANK (In-Family Smooth Momentum Ranker)",
+    "quartiles": "Q1 (top 25% smooth momentum) vs Q4 (bottom 25%) and Q1 vs unranked family mean",
+    "rule": "Evaluated strictly WITHIN each family separately (never pooling across opposing families). Sub-split only.",
+    "score": "Composite smooth momentum: z(RS63) - z(FIP63) + z(DVZ). No raw adr_pct as positive ranker"
+   }
+  },
+  "fills_and_costs": {
+   "auction_break": "F&O stocks on/after 2026-08-03 mask ls and LS-derived features to NaN",
+   "costs": "snipe_ledger.tier_costs per liquidity tier: 0.10% buy + 0.15% sell + tier slippage",
+   "fill_trade_through": "E3 limit fills only on trade-through: next open < limit (fill at open) or next low <= limit - 0.05 (fill at limit)",
+   "risk_unit": "1R = planned risk (entry_ref - stop), identical for event and control"
+  },
+  "node": "RB_BATCH1_STUDY",
+  "stats": {
+   "bh_fdr": "Benjamini-Hochberg FDR across the declared verdict cells with q <= 0.1",
+   "ci": "2-way cluster bootstrap over signal dates and stocks (independent resampling of each, observation weight = product of draw counts) with 2000 resamples",
+   "halves": "Window split at the median session; both halves must be positive where the verdict text says so",
+   "n": "n = filled trades in the cell",
+   "seed": 20261102
+  },
+  "status": "EXPLORATORY - nothing here is PROVEN or SUPPORTED",
+  "stops": {
+   "F04": "stop = min(S0, entry_ref - 1.25 ADR) with S0 = signal low - 0.1 ADR. Distance >= 1.25 ADR. The text gives no upper bound, so none is applied.",
+   "F11": "S0 = min(signal low, 0.998 x min(lows of the last 5 sessions incl. signal)); stop = entry_ref - clamp(entry_ref - S0, 1.25 ADR, 1.5 ADR)",
+   "F12": "S0 = min(signal low, deal-day low); stop = entry_ref - clamp(entry_ref - S0, 1.25 ADR, 1.5 ADR)",
+   "F17": "S0 = min(lows of the last 3 sessions incl. signal) - 0.1 ADR; stop = entry_ref - clamp(entry_ref - S0, 1.25 ADR, 1.5 ADR). The v1 0.5 ADR floor is superseded by the 1.25 ADR floor.",
+   "invalid_setup": "stop >= entry_ref. Counted as INVALID SETUP, excluded from the fill-rate denominator, never counted as unfilled.",
+   "units": "ADR = signal-session ADR in rupees; distance = entry_ref - stop"
+  },
+  "study": "BATCH1_CATALOGUE",
+  "sub_analyses": {
+   "F18_RANKER": "Q1 vs unranked family mean and Q1 vs Q4, within each family. Sub-split with n. No verdict label.",
+   "PAIRED_LEADER_MINUS_LAGGARD": "On each theme-session where both LAGGARD_N10 and LEADER_N10 have a filled trade under the same entry and exit, the difference in mean net R (laggard minus leader). 2-way CI over dates and laggard stocks. No verdict label."
+  },
+  "universe": "Liquid NSE EQ universe: 20-session median turnover >= Rs 5 Cr, close >= Rs 20, no BE/BZ in prior 20 sessions, not ETF, no corporate-action adjustment in prior 130 sessions, not circuit-locked",
+  "verdicts": {
+   "LIFT ONLY": "paired lift 2-way CI lower bound > 0, q_lift <= 0.1, lift positive in both halves, ADR-unit lift point estimate > 0",
+   "NO EDGE SEEN": "every declared cell not matched by a rule above",
+   "PROFITABLE AFTER COSTS": "n >= 30, sessions >= 15, absolute net R 2-way CI lower bound > 0, q_abs <= 0.1, absolute net R positive in both halves",
+   "PROMISING": "paired lift point estimate > 0 and lift positive in both halves, and (lift 2-way CI lower bound <= 0 OR n < 100)",
+   "UNDERPOWERED": "n < 30",
+   "never_used": "PROVEN, SUPPORTED",
+   "precedence": "First matching rule wins, in this order: UNDERPOWERED, PROFITABLE AFTER COSTS, LIFT ONLY, PROMISING, NO EDGE SEEN"
+  },
+  "version": 2,
+  "windows": {
+   "feeds_window": "Verified non-NaN feed window from 2026-01-01 onward for F11 (insider) and F12 (deals)",
+   "headline": "250 signal sessions ending 2026-10-27 (warmup 140 sessions)",
+   "max_forward_sessions": 20,
+   "upto": "2026-10-27"
+  }
+ },
+ "protocol_sha256": "45c368a1b773f0aa6e23fe46c9607d4b4b43b71459f40afea4c8cb4a3e9b2c42",
+ "script_sha256_at_write": "6704c7c9dcb18c857400616b7ca183d0755a5cb60d00caea038e2eb77f60ab7a",
+ "supersedes": "prereg_v1.json (protocol_sha256 a709384873fba7dd59943e21ba29e261847af5012838c0b23a0cc1b83e2c59ee; script_sha256_at_write e065388d8a31167a2d1e27bd9179eb55115b1250bd6d222990ce1abaf541143c)",
+ "version": 2,
+ "written_at": "2026-11-01T05:05:02+05:30"
+}

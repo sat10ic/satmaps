@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "note": "Cluster Radar notifications. 'log' is always on (logs/alerts.log) and cannot be disabled. 'telegram' needs enabled=true HERE and TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID in koreanguy/.env; it ships OFF - the owner switches it on. Secrets are only ever read from .env, never stored here. 'policy' decides what becomes a notification; the nightly 'digest' always lists every transition (alerts.json keeps them all). None of this changes the radar's state thresholds or scores. 'merge_jaccard': events of one session+state whose member sets overlap that much (or nest) become ONE story (headline = highest lens priority). 'plain_names' adds or overrides everyday names for taxonomy names (built-in defaults live in notify.py).",
+  "channels": {
+    "log": {"enabled": true},
+    "toast": {"enabled": true},
+    "telegram": {"enabled": true}
+  },
+  "policy": {
+    "notify_states": ["EMERGING", "EXIT_WATCH"],
+    "notify_lenses": ["sub", "super", "emergent"],
+    "emergent_requires_null_pass": true,
+    "max_per_session": 5,
+    "states_first": ["EXIT_WATCH"],
+    "lens_priority": ["super", "sub", "emergent", "industry"],
+    "cooldown_days": 7,
+    "merge_jaccard": 0.5
+  },
+  "digest": {"enabled": true, "channels": ["log", "toast", "telegram"], "max_lines": 40},
+  "plain_names": {},
+  "alerts_file": "web/public/data/alerts.json",
+  "log_file": "logs/alerts.log",
+  "sent_file": "logs/notify_sent.json",
+  "env_file": "../.env"
+}

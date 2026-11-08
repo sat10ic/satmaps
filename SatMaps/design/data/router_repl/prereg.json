@@ -1,0 +1,133 @@
+{
+  "note": "Written before any router or breadth outcome of this replication was computed. The runner verifies protocol_sha256 and protocol == build_protocol().",
+  "protocol": {
+    "claim1": {
+      "also_reported": "lift per signal and per FILLED trade, both OOS halves, ADR units, wider of date- and stock-clustered 95% bootstrap CIs",
+      "baselines": [
+        "always E1_X5",
+        "always E2_X5",
+        "always E2_X6",
+        "always E3_X4",
+        "skip all (0R)"
+      ],
+      "decomposition": {
+        "a_abstention": "routed action did not fill: contribution = -S_i(E2_X5), i.e. the E2_X5 R avoided",
+        "b_fill_selection": "routed to E1_X5 or E3_X4 and filled: contribution = r_i(action) - r_i(E2_X5) (paired on the same event)",
+        "c_per_trade": "routed to E2_X6: contribution = r_i(E2_X6) - r_i(E2_X5) (same entry, stop, fill; only the exit differs)",
+        "identity": "delta_i = S_i(router action) - S_i(E2_X5) = a_i + b_i + c_i exactly",
+        "mechanical_benchmark": "a router that picks each action with the router's own overall action frequencies independently of the features; its expected per-event contribution is computed for each part. skill = actual - mechanical."
+      },
+      "reproduce": "Gemini's pipeline is re-run as-is (SPA.run_study) and compared with its stored number; this script rebuilds the same events and calls SPA.run_walk_forward_study with its evaluator replaced by a recorder (no model or event logic is edited).",
+      "scoring": "signal-level: a non-fill scores 0R / 0 ADR; the fixed baseline E2_X5 always fills. R and ADR units; ADR units are the cross-action comparable unit because R denominators differ (E3 risk = 1.0 ADR, E1/E2 risk = tight stop).",
+      "statement": "ROUTED_ALL4 (walk-forward choice per event among E1_X5, E2_X5, E2_X6, E3_X4; non-fill = 0R) beats FIXED_E2_X5 on the full OOS pool.",
+      "verdict_rules": {
+        "ABSTENTION ONLY": "reproduced but the REAL EDGE bar is not met",
+        "NOT REPRODUCED": "|re-run delta - 0.1002| > 0.005 OR the re-run delta CI-low <= 0",
+        "REAL EDGE": "reproduced AND total skill (beyond the mechanical mix) has CI-low > 0 in R units AND ADR units AND is > 0 in both halves AND the router beats every simple fixed baseline (paired difference CI-low > 0 in R units)"
+      }
+    },
+    "claim2": {
+      "feature_sets": {
+        "G": "Gemini's 36 features + 8 archetype one-hots on its 9,257 candidate events; target = E2_X5 net R (fixed mode)",
+        "P": "the payoff-model study's 92 features on its 204k liquid stock-day pool; target = T15 net R"
+      },
+      "harness": {
+        "ablation": "refit without the group; paired OOS log-loss and top-K (K in [5, 10]) net R with vs without",
+        "axis": "FIXED_E2_X5 OOS events by tercile of breadth_sma50 (expanding cut points from sessions strictly before the event session): mean net R and ADR per tercile, two-way clustered; High minus Low spread with a 10-session moving-block bootstrap",
+        "ci": "2000 resamples, seed 20261101",
+        "folds": "G: blocks of 20 sessions from window-session 80; P: calendar months (make_folds, first 4 months train-only); train rows t <= first_test - 1 - PURGE; PURGE = 10 sessions",
+        "importance_permutation": "OOS permutation of the group inside each test block, 3 repeats; date-level groups are permuted by whole dates (all rows of a date take another date's vector), row-level otherwise; metric = increase in OOS log-loss and fall in top-K net R; date-block bootstrap CI",
+        "importance_split": "split counts and gain of the regressor (what Gemini reported), summed over folds",
+        "models": "LightGBM classifier for win = (net R > 0) -> OOS log-loss; LightGBM regressor on net R -> top-K per date; fixed 80 trees; each study's own tree-shape parameters",
+        "null": "30 random same-size (4) feature groups for permutation; 6 (G) / 4 (P) for ablation",
+        "placebo": "three date-level columns unrelated to outcomes (breadth_sma50 circularly lagged 97 sessions, breadth_ema21 lagged 53, an AR(1) series phi=0.97) are added in one extra fit to show what split counts do to a market-wide series"
+      },
+      "statement": "Breadth (breadth_sma50, breadth_ema21, breadth_thrust_5d, mkt_dispersion) is the top ranker input and matters for ranking.",
+      "verdict_rules": {
+        "ARTIFACT OF IMPORTANCE METHOD": "neither AX nor RF_set(G) AND at least 3 of the 4 G_BREADTH_PRIMARY columns are inside the top 8 split counts of the G regressor (Gemini's observation replicates under split counts)",
+        "AX": "High-minus-Low tercile spread CI (block bootstrap) excludes 0 in R and in ADR units AND the spread has the same sign in both OOS halves",
+        "BREADTH MATTERS (as axis / as ranker feature)": "AX and RF; '(as axis)' if only AX; '(as ranker feature)' if only RF",
+        "INCONCLUSIVE": "otherwise",
+        "RF": "RF_set on both G and P",
+        "RF_set": "permutation (date-level) delta log-loss CI-low > 0 AND ablation (without - with) log-loss CI-low > 0 AND top-K=5 net R with minus without >= 0"
+      }
+    },
+    "constants": {
+      "BLOCK_LEN": 10,
+      "BOOT": 2000,
+      "G_BLOCK_STEP": 20,
+      "G_BREADTH_PRIMARY": [
+        "breadth_ema21",
+        "breadth_sma50",
+        "breadth_thrust_5d",
+        "mkt_dispersion"
+      ],
+      "G_BREADTH_STRICT": [
+        "breadth_ema21",
+        "breadth_sma50",
+        "breadth_thrust_5d",
+        "nh_nl_20d"
+      ],
+      "G_LGB": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_child_samples": 20,
+        "n_estimators": 80,
+        "num_leaves": 7,
+        "subsample": 0.8
+      },
+      "KS": [
+        5,
+        10
+      ],
+      "NULL_GROUPS_ABL_G": 6,
+      "NULL_GROUPS_ABL_P": 4,
+      "NULL_GROUPS_PERM": 30,
+      "NULL_GROUP_SIZE": 4,
+      "PERM_REPEATS": 3,
+      "PURGE": 10,
+      "P_BREADTH": [
+        "breadth50",
+        "breadth50_slope10",
+        "ad_ratio",
+        "ad_z"
+      ],
+      "P_LGB": {
+        "colsample_bytree": 0.7,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_samples": 200,
+        "n_estimators": 80,
+        "num_leaves": 15,
+        "reg_lambda": 10.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "SEED": 20261101,
+      "UPTO": "2026-10-27",
+      "WARMUP": 140,
+      "WINDOW": 250
+    },
+    "forbidden_word": "PROVEN",
+    "frozen_inputs": {
+      "study_payoff_model.py": "a9205ef9fa4ce3bfee7fa305727ffb90eda64c37b54ed24904f54b16bfa60357",
+      "study_polymorphic_ai.py": "dbcc018e32f197a5d0e05490f3c60fc8f1bbf9f878b7a002806679e69a1b6cdf"
+    },
+    "gemini_reference": {
+      "ci95": [
+        0.0394,
+        0.1593
+      ],
+      "delta": 0.1002,
+      "pct_switched": 96.3,
+      "tolerance": 0.005
+    },
+    "node": "RB_ROUTER_REPL",
+    "owner_stance": "Gemini's work is taken seriously: find what is real in it, do not dismiss it.",
+    "study": "router_breadth_replication"
+  },
+  "protocol_sha256": "99950dace483f8d11d8125d6e7fb6a37b3ba6924ba43a8f4c9785459edbdf3fb",
+  "registered_utc": "2026-10-31T19:02:54Z",
+  "schema": "satmaps-router-repl-prereg-1"
+}

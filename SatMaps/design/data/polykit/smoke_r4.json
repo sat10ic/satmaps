@@ -1,0 +1,130 @@
+{
+ "label": "PIPELINE CHECK ONLY - one as-of teacher setup, poly_default exits, matched controls; not a verdict; not a sprint",
+ "setup_id": "SAKATA_SHAKEOUT_RECLAIM",
+ "exit_version": "poly_default",
+ "window": [
+  "2023-11-01",
+  "2025-10-31"
+ ],
+ "subset_stocks": 300,
+ "exit_report": {
+  "setup_id": "SAKATA_SHAKEOUT_RECLAIM",
+  "exit_version": "poly_default",
+  "signals": 1484,
+  "signals_with_fill": 1478,
+  "controls_drawn": 14840,
+  "controls_filled": 14754,
+  "report": [
+   {
+    "setup": "SAKATA_SHAKEOUT_RECLAIM",
+    "exit_version": "poly_default",
+    "state": "ALL",
+    "n": 1478,
+    "sessions": 164,
+    "net_R_mean": -0.1563422111826201,
+    "net_R_ci95": [
+     -0.29344797919928234,
+     -0.025204988989570975
+    ],
+    "win_rate": 0.462787550744249,
+    "n_eff": 473.043354810971,
+    "halves": [
+     -0.3365880366083336,
+     0.027350938773093348
+    ],
+    "control_mean_R": -0.37989354884872173,
+    "lift_n": 1478,
+    "lift_mean_R": 0.2235513376661016,
+    "lift_ci95": [
+     0.0804508248637188,
+     0.3757746735331169
+    ],
+    "lift_p_two_sided": 0.002,
+    "label": "WEAK-IN-STATE",
+    "reasons": []
+   },
+   {
+    "setup": "SAKATA_SHAKEOUT_RECLAIM",
+    "exit_version": "poly_default",
+    "state": "CHOPPY",
+    "n": 1478,
+    "sessions": 164,
+    "net_R_mean": -0.1563422111826201,
+    "net_R_ci95": [
+     -0.29344797919928234,
+     -0.025204988989570975
+    ],
+    "win_rate": 0.462787550744249,
+    "n_eff": 473.043354810971,
+    "halves": [
+     -0.3365880366083336,
+     0.027350938773093348
+    ],
+    "control_mean_R": -0.37989354884872173,
+    "lift_n": 1478,
+    "lift_mean_R": 0.2235513376661016,
+    "lift_ci95": [
+     0.0804508248637188,
+     0.3757746735331169
+    ],
+    "lift_p_two_sided": 0.002,
+    "label": "WEAK-IN-STATE",
+    "reasons": []
+   },
+   {
+    "setup": "SAKATA_SHAKEOUT_RECLAIM",
+    "exit_version": "poly_default",
+    "state": "EXPANDING",
+    "n": 0,
+    "sessions": 0,
+    "net_R_mean": null,
+    "net_R_ci95": [
+     null,
+     null
+    ],
+    "win_rate": null,
+    "n_eff": null,
+    "halves": [
+     null,
+     null
+    ],
+    "control_mean_R": null,
+    "lift_n": 0,
+    "lift_mean_R": null,
+    "lift_ci95": null,
+    "lift_p_two_sided": null,
+    "label": "UNPROVEN (state-conditioned)",
+    "reasons": [
+     "n_filled 0 < 30",
+     "sessions 0 < 15",
+     "no CI or mean"
+    ]
+   }
+  ],
+  "detect_diag": {
+   "detect_calls": 40866,
+   "fired": 3899,
+   "detect_errors": 0,
+   "error_sample": null,
+   "columns": 300
+  },
+  "trial_id": "EXIT_SAKATA_SHAKEOUT_RECLAIM_poly_default-00004",
+  "pipeline_check": true,
+  "exit_kinds": {
+   "1": 887,
+   "2": 85,
+   "4": 333,
+   "6": 173
+  }
+ },
+ "hygiene_prev_close": {
+  "pairs_checked": 1728463,
+  "mismatches_over_tol": 9701,
+  "mismatch_rate": 0.005612500817200021,
+  "tol": 0.001,
+  "small_mismatches": 9294,
+  "jumps_over_5pct": 407,
+  "note": "pairs are consecutive panel rows per stock (a stock's previous traded session); a row with no previous close is not counted. The rate is measured on this panel only."
+ },
+ "survivorship": "Survivorship: the panel is every stock the bhav_store holds bars for inside the window, including names that stopped trading (delisted or suspended) before the last session. Stocks absent from the store are not counted anywhere. The universe is as-of trailing turnover, so no name is admitted from its later history."
+}

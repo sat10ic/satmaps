@@ -1,0 +1,58 @@
+{
+ "generated_at": "2026-11-08T05:30:14+05:30",
+ "slice": [
+  "2025-12-01",
+  "2026-11-07"
+ ],
+ "backend": "regex",
+ "counts": {
+  "filings": 31052,
+  "order_like": 1031,
+  "pdf_text_available": 795,
+  "value_parsed": 188,
+  "proxy_unknown": 90,
+  "ex_nifty500_proxy": 725,
+  "in_nifty500_proxy": 216,
+  "pit_candidate_in": 261,
+  "ex_nifty500_pit_unverified_candidate": 770,
+  "pit_unknown": 1031,
+  "ex_nifty500_pit": null,
+  "eq_series": 935,
+  "fillable": 932,
+  "fillable_with_verified_band": 0,
+  "fillable_without_historical_band": 932,
+  "locked_sessions": 7,
+  "known_band_sessions": 0
+ },
+ "ex_nifty500_pit_count": null,
+ "fill_status": {
+  "fillable": 932,
+  "no_fill_in_5_sessions": 58,
+  "unknown_broadcast_or_session": 23,
+  "right_censored": 18
+ },
+ "first_fillable_delay_sessions": {
+  "1": 928,
+  "4": 1,
+  "2": 2,
+  "5": 1
+ },
+ "definitions": {
+  "filings": "Corporate ANNOUNCEMENT rows within the slice; separate BOARD_MEETING intimation rows are excluded",
+  "proxy": "126 complete market sessions strictly before as_of; alpha/data volume*close/1e7, EQ preferred over BE; rank >500",
+  "pit": "Tri-state; incomplete historical release chain means unknown, including absence",
+  "eq_series": "At least one EQ bar in t0+1..t0+5",
+  "fillable": "EQ positive OHLC/volume and alpha/sim.entry_locked false in t0+1..t0+5; derive limits from dated band and previous close when available; no returns or position-size assumptions"
+ },
+ "limitations": [
+  "Historical Nifty 500 candidates are Unverified; confirmed ex-PIT count is null.",
+  "Absent historical price bands are counted; single-price locks still use the house rule.",
+  "PDF no_text needs OCR outside this brief; absent PDF text uses filing metadata only.",
+  "No turnover sizing floor supplied by this brief; positive turnover only, no trade simulation."
+ ],
+ "session_range": [
+  "2025-01-01",
+  "2026-11-06"
+ ],
+ "event_details": "design/data/reg30/dryrun_event_diagnostics.jsonl"
+}

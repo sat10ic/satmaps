@@ -1,0 +1,262 @@
+{
+ "expected": "2026-10-16",
+ "run_id": "flow-live-20261016",
+ "status": "OK",
+ "error": null,
+ "generated_at": "2026-10-21T07:55:29+05:30",
+ "sessions": [
+  "2026-09-25",
+  "2026-09-28",
+  "2026-09-29",
+  "2026-09-30",
+  "2026-10-01",
+  "2026-10-05",
+  "2026-10-06",
+  "2026-10-07",
+  "2026-10-08",
+  "2026-10-09",
+  "2026-10-12",
+  "2026-10-13",
+  "2026-10-14",
+  "2026-10-15",
+  "2026-10-16"
+ ],
+ "sources": {
+  "bhavcopy": {
+   "label": "NSE bhavcopy",
+   "as_of": "2026-10-20",
+   "max_lag": 0,
+   "lag": 0,
+   "status": "ok"
+  },
+  "prices": {
+   "label": "Prices (chartforge)",
+   "as_of": "2026-10-16",
+   "max_lag": 0,
+   "lag": 0,
+   "status": "ok"
+  },
+  "index": {
+   "label": "Index closes",
+   "as_of": "2026-10-16",
+   "max_lag": 0,
+   "lag": 0,
+   "status": "ok"
+  },
+  "events": {
+   "label": "Results & news",
+   "as_of": "2026-10-18",
+   "max_lag": 0,
+   "lag": 0,
+   "status": "ok"
+  },
+  "earnings": {
+   "label": "Earnings pulse",
+   "as_of": "2026-09-21",
+   "max_lag": 5,
+   "lag": 18,
+   "status": "stale"
+  },
+  "ipoList": {
+   "label": "NSE IPO list",
+   "as_of": "2026-09-21",
+   "max_lag": 5,
+   "lag": 18,
+   "status": "stale"
+  },
+  "deals": {
+   "label": "Bulk/block deals",
+   "as_of": "2026-09-03",
+   "max_lag": 1,
+   "lag": 29,
+   "status": "stale"
+  }
+ },
+ "files": {
+  "today_slice.json": {
+   "as_of": "2026-10-16",
+   "built_at": "2026-10-17T13:08:43+05:30",
+   "builder": "web/tools/build_today.py",
+   "frozen": null,
+   "lag": 0
+  },
+  "edge.json": {
+   "as_of": "2026-10-16",
+   "built_at": "2026-10-17T13:08:43+05:30",
+   "builder": "web/tools/build_edge.py",
+   "frozen": null,
+   "lag": 0
+  },
+  "leaders.json": {
+   "as_of": "2026-10-16",
+   "built_at": "2026-10-17T13:08:43+05:30",
+   "builder": "web/tools/build_leaders.py",
+   "frozen": null,
+   "lag": 0
+  },
+  "monitor.json": {
+   "as_of": "2026-10-16",
+   "built_at": "2026-10-17T13:08:43+05:30",
+   "builder": "web/tools/build_monitor.py",
+   "frozen": null,
+   "lag": 0
+  },
+  "readings.json": {
+   "as_of": "2026-10-16",
+   "built_at": "2026-10-17T13:08:43+05:30",
+   "builder": "web/tools/readings.py",
+   "frozen": null,
+   "lag": 0
+  },
+  "ipo.json": {
+   "as_of": "2026-10-16",
+   "built_at": "2026-10-17T13:08:43+05:30",
+   "builder": "web/tools/build_ipo.py",
+   "frozen": null,
+   "lag": 0
+  },
+  "ipo_casebook.json": {
+   "as_of": null,
+   "built_at": null,
+   "builder": "web/tools/build_ipo.py",
+   "frozen": "static reference cases",
+   "lag": null
+  },
+  "ep.json": {
+   "as_of": "2026-10-16",
+   "built_at": "2026-10-17T13:08:43+05:30",
+   "builder": "web/tools/build_ep.py",
+   "frozen": null,
+   "lag": 0
+  },
+  "setups.json": {
+   "as_of": "2026-10-16",
+   "built_at": null,
+   "builder": "web/tools/build_setups.py",
+   "frozen": null,
+   "lag": 0
+  },
+  "rts_ohlc.json": {
+   "as_of": "2026-10-16",
+   "built_at": "2026-10-17T13:08:43+05:30",
+   "builder": "web/tools/build_rts.py",
+   "frozen": null,
+   "lag": 0
+  },
+  "rts_pack.json": {
+   "as_of": "2026-09-18",
+   "built_at": null,
+   "builder": "design/build/desk.html (v00a prototype)",
+   "frozen": "frozen prototype pack (Flow / Record / Compare tabs only)",
+   "lag": 19
+  },
+  "rts_events.json": {
+   "as_of": "2026-09-18",
+   "built_at": null,
+   "builder": "tools/build_rts_events.py",
+   "frozen": "frozen prototype event board (Record tab only)",
+   "lag": 19
+  },
+  "rts_histories.json": {
+   "as_of": "2026-09-18",
+   "built_at": null,
+   "builder": "tools/build_rts_histories.py",
+   "frozen": "frozen prototype histories (kept for reference; Flow reads setups.json)",
+   "lag": 19
+  },
+  "rts_metrics.json": {
+   "as_of": "2026-09-18",
+   "built_at": null,
+   "builder": "tools/build_rts_metrics.py",
+   "frozen": "frozen prototype metrics (kept for reference; Flow reads setups.json)",
+   "lag": 19
+  }
+ },
+ "screens": {
+  "today": {
+   "as_of": "2026-10-16",
+   "files": [
+    "today_slice.json",
+    "setups.json",
+    "leaders.json",
+    "edge.json",
+    "readings.json"
+   ],
+   "frozen": false,
+   "lag": 0
+  },
+  "market": {
+   "as_of": "2026-10-16",
+   "files": [
+    "monitor.json",
+    "today_slice.json"
+   ],
+   "frozen": false,
+   "lag": 0
+  },
+  "map": {
+   "as_of": "2026-10-16",
+   "files": [
+    "today_slice.json",
+    "edge.json",
+    "readings.json"
+   ],
+   "frozen": false,
+   "lag": 0
+  },
+  "ipo": {
+   "as_of": "2026-10-16",
+   "files": [
+    "ipo.json",
+    "today_slice.json"
+   ],
+   "frozen": false,
+   "lag": 0
+  },
+  "ep": {
+   "as_of": "2026-10-16",
+   "files": [
+    "ep.json",
+    "edge.json"
+   ],
+   "frozen": false,
+   "lag": 0
+  },
+  "setups": {
+   "as_of": "2026-10-16",
+   "files": [
+    "setups.json",
+    "today_slice.json",
+    "leaders.json",
+    "readings.json"
+   ],
+   "frozen": false,
+   "lag": 0
+  },
+  "flow": {
+   "as_of": "2026-10-16",
+   "files": [
+    "setups.json",
+    "today_slice.json"
+   ],
+   "frozen": false,
+   "lag": 0
+  },
+  "record": {
+   "as_of": "2026-09-18",
+   "files": [
+    "rts_events.json"
+   ],
+   "frozen": true,
+   "lag": 19
+  },
+  "compare": {
+   "as_of": "2026-09-18",
+   "files": [
+    "rts_pack.json"
+   ],
+   "frozen": true,
+   "lag": 19
+  }
+ }
+}

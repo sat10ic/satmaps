@@ -1,0 +1,53 @@
+{
+ "attribution_id": "attr-satmaps-g5b-stock-dna-20260926-001",
+ "val_start": "2020-01-01",
+ "min_episodes": 250,
+ "conf_level": 0.9,
+ "k_dna": 20,
+ "k_note": "\u00a74.2 marks k = 20 an Assumption and requires the sensitivity print. k_sensitivity below brackets it; the owner picks.",
+ "k_sensitivity": {
+  "5": 0.12350788107261816,
+  "10": 0.12345689489643841,
+  "20": 0.1233857967724555,
+  "40": 0.12328061459473155,
+  "80": 0.12311103350057175
+ },
+ "dnaMaeAdr": {
+  "status": "UNAVAILABLE",
+  "why": "trades_16y stores no per-trade adverse excursion. The panel's mae21/mae63 are the SIGNAL TAPE's forward columns, and the master spec forbids using them as simulator outcomes. Computing dnaMaeAdr needs a re-simulation that records per-episode MAE.",
+  "substituted": false
+ },
+ "episodes": {
+  "trades_total": 22119111,
+  "usable_long_geometry": 6016913,
+  "admitted_closed_validation": 1457264,
+  "with_dna": 1457264,
+  "median_prior_trades": 1946,
+  "mean_prior_trades": 1893.9510912230041
+ },
+ "parent_cells": 30,
+ "dnaCleanRate_overall_mean": 0.1233857967724555,
+ "dnaCleanRate_overall_sd": 0.043984906610449695,
+ "observed_clean_rate_in_window": 0.017786070334544737,
+ "separation_high_vs_low_dna": {
+  "high_dna_n": 63109,
+  "low_dna_n": 57770,
+  "median_split_at": 0.12126295207996389,
+  "mean_r_difference": 2.661712423298235,
+  "ci_lo": 0.314154383130401,
+  "ci_hi": 7.115735099123121,
+  "ci_excludes_zero": true,
+  "verdict": "SEPARATION"
+ },
+ "r_scale_defect": {
+  "status": "DEFECTIVE",
+  "max_abs_net_r": 23238.69476862027,
+  "non_finite_share_of_split_episodes": 0.7279767256468852,
+  "trades_beyond_50R": 1007,
+  "example": "AQUA fill 582.05 stop 581.95 -> risk \u20b90.10/share, net_r -56.3",
+  "why": "A stop arbitrarily close to entry makes R unbounded, so any mean-based comparison is dominated by a handful of rows. This affects the G1 edge table too, which admits cells on a mean R.",
+  "fix_required": "re-simulate with a minimum risk floor (a stop within some ATR fraction of entry is not a tradeable stop), or define R on a risk measure that cannot collapse"
+ },
+ "conclusive": false,
+ "verdict_withheld": "G5b is PRESENT_BUT_INCONCLUSIVE. The high-vs-low DNA difference is 2.661712423298235 with a 90% CI that excludes zero, but it is measured on an R scale whose maximum is 23,238 and where 64% of episodes have no finite outcome, so the interval is not evidence about stocks. DEC-028."
+}

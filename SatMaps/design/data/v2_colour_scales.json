@@ -1,0 +1,189 @@
+{
+  "attribution_id": "attr-satmaps-desk-v2-colour-scales-20260921",
+  "version": "1.0.0",
+  "paletteVersion": "dv2-seq-1",
+  "asOf": "2026-09-18",
+  "cohortBasis": "top-4 by rs63_pp within 8 of 332 industries, frozen at 2026-09-18 EOD",
+  "cohortDisclosure": "THIS IS NOT A POINT-IN-TIME UNIVERSE. Rank was taken at the final session, so the cohort is selected on an outcome-adjacent quantity and is survivorship-shaped by construction. It exists to exercise the V00A interaction prototype, not to evidence opportunity. Point-in-time membership, delistings, halts and omitted-symbol denominators are V00D/V05 work and are not implemented here.",
+  "cohort": {
+    "source": "design/prototype/rts_data.js :: window.RTS.universe",
+    "symbols_in_cohort": 32,
+    "symbols_excluded": 3045,
+    "industries_covered": 8,
+    "industries_excluded": 324,
+    "pit_membership": false
+  },
+  "palette": {
+    "id": "dv2-seq-1",
+    "stops": [
+      "#f1e8d8",
+      "#d9c9a8",
+      "#b8a077",
+      "#8c7146",
+      "#5b4626",
+      "#2a2013"
+    ]
+  },
+  "metrics": {
+    "rs63_pp": {
+      "domain": [
+        33.4,
+        253.9
+      ],
+      "unit": "percentile points (pp)",
+      "source": "design/prototype/rts_data.js :: window.RTS.units[].rs63_pp (attribution-id attr-satmaps-rts-data-20260919-051)",
+      "window": "per-unit field at the frozen payload session 2026-09-18; rts_data.js declares no window object for it (all 32 cohort units); payload provenance for this field: \"real\" the desk renders a per-group reading for this metric (the median of the group's declared member readings), which always lies inside this declared per-name extent: the scale is fixed and is never re-normalised to the group values on screen",
+      "cohortBasis": "top-4 by rs63_pp within 8 of 332 industries, frozen at 2026-09-18 EOD",
+      "direction": "higher-darker",
+      "transform": "linear",
+      "displayDecimals": null,
+      "version": "1.0.0",
+      "reason": null,
+      "observations": {
+        "values": 32,
+        "missing": 0,
+        "scope": "32 cohort units"
+      }
+    },
+    "rvol20": {
+      "domain": [
+        0.34,
+        17.31
+      ],
+      "unit": "x",
+      "source": "design/prototype/rts_data.js :: window.RTS.units[].rvol20 (attribution-id attr-satmaps-rts-data-20260919-051)",
+      "window": "per-unit field at the frozen payload session 2026-09-18; rts_data.js declares no window object for it (all 32 cohort units); the payload declares no provenance entry for this field (the payload's own rendering of this field is '{rvol20:.2f}x') the desk renders a per-group reading for this metric (the median of the group's declared member readings), which always lies inside this declared per-name extent: the scale is fixed and is never re-normalised to the group values on screen",
+      "cohortBasis": "top-4 by rs63_pp within 8 of 332 industries, frozen at 2026-09-18 EOD",
+      "direction": "higher-darker",
+      "transform": "linear",
+      "displayDecimals": 2,
+      "version": "1.0.0",
+      "reason": null,
+      "observations": {
+        "values": 32,
+        "missing": 0,
+        "scope": "32 cohort units"
+      }
+    },
+    "rmv": {
+      "domain": [
+        0,
+        64.1
+      ],
+      "unit": "index (raw)",
+      "source": "design/prototype/rts_metrics.js :: window.RTS_METRICS.symbols[].rmvByDate[].v (attribution-id attr-satmaps-rts-metrics-20260920-158)",
+      "window": "RTS_METRICS.rmvWindow: 33 sessions 2026-07-31..2026-09-18 · rule: state v<=10 ULTRA, v<=15 TIGHT, else LOOSE; markers are state-change crossings inside this window (first bar entering a state) · raw readings exactly as stored (this tool applies no smoothing); readings outside the declared window are ignored, null readings are missing and are never imputed the desk renders a per-group reading for this metric (the median of the group's declared member readings), which always lies inside this declared per-name extent: the scale is fixed and is never re-normalised to the group values on screen",
+      "cohortBasis": "top-4 by rs63_pp within 8 of 332 industries, frozen at 2026-09-18 EOD",
+      "direction": "lower-darker",
+      "transform": "linear",
+      "displayDecimals": null,
+      "version": "1.0.0",
+      "reason": null,
+      "observations": {
+        "values": 1056,
+        "missing": 0,
+        "scope": "32 symbols x 33 declared window sessions",
+        "outside_declared_window": 0
+      }
+    },
+    "coverage": {
+      "domain": [
+        0,
+        100
+      ],
+      "unit": "%",
+      "source": "fixed by the frozen interface: INTERFACES.md section 4 build-now scope - not store-derived",
+      "window": "fixed [0,100] by definition: cohort coverage is a bounded ratio (eligible/total) so its bound holds for every session and store; the value itself is null when the denominator is unknown, never 0 (INTERFACES.md section 2)",
+      "cohortBasis": "top-4 by rs63_pp within 8 of 332 industries, frozen at 2026-09-18 EOD",
+      "direction": "higher-darker",
+      "transform": "linear",
+      "displayDecimals": null,
+      "version": "1.0.0",
+      "reason": null,
+      "observations": {
+        "values": null,
+        "missing": null,
+        "scope": "fixed bound - no store readings"
+      }
+    },
+    "delta5_median_rs63_pp": {
+      "domain": [
+        -54.67,
+        21.71
+      ],
+      "unit": "percentile points (pp)",
+      "source": "design/prototype/rts_data.js :: window.RTS.units[].rs63_pp minus the same name's window.RTS.units[].replay[].rs63_pp at the declared t-5 session (attribution-id attr-satmaps-rts-data-20260919-051); reduction: the declared five-session change of the group median (build-graph node ANALYTICS_REDUCERS, SPEC section 5; the desk reads the reduced value, never a re-derived one)",
+      "window": "the as-of session 2026-09-18 minus the declared t-5 session 2026-09-10 (five declared sessions back; replay rows are matched by their own declared session label, never by position) · 32 of 32 declared cohort names carry both readings · the desk renders the median of the matched per-name changes within a declared group, which is one of these values, so every rendered reading sits inside this extent",
+      "cohortBasis": "top-4 by rs63_pp within 8 of 332 industries, frozen at 2026-09-18 EOD",
+      "direction": "higher-darker",
+      "transform": "linear",
+      "displayDecimals": 2,
+      "version": "1.0.0",
+      "reason": null,
+      "observations": {
+        "values": 32,
+        "missing": 0,
+        "scope": "32 matched cohort names at 2026-09-18 vs 2026-09-10",
+        "matched_at": "2026-09-10",
+        "raw_endpoints": {
+          "min": {
+            "which": "min",
+            "symbol": "SETL",
+            "as_of_reading": 138.44,
+            "prior_reading": 193.11,
+            "raw_difference": -54.670000000000016,
+            "declared_value": -54.67
+          },
+          "max": {
+            "which": "max",
+            "symbol": "MACPOWER",
+            "as_of_reading": 103.85,
+            "prior_reading": 82.14,
+            "raw_difference": 21.709999999999994,
+            "declared_value": 21.71
+          }
+        },
+        "endpoint_note": "each endpoint is the exact value of the declared reduction for the named unit (its as-of reading minus its own declared t-5 reading); the raw, unrounded arithmetic value is recorded here, the endpoint is written at the metric's declared display precision (2 decimals)"
+      }
+    },
+    "delta5_breadth": {
+      "domain": null,
+      "unit": null,
+      "source": null,
+      "window": null,
+      "cohortBasis": "top-4 by rs63_pp within 8 of 332 industries, frozen at 2026-09-18 EOD",
+      "direction": null,
+      "transform": null,
+      "displayDecimals": null,
+      "version": "1.0.0",
+      "reason": "schema-blocked: the frozen pack's five-session replay rows declare no above-or-below state, so the matched breadth change has no prior reading on this pack. The declared reducer returns null for it, a missing prior state is never imputed and a value is never invented - this desk never substitutes another store, another session or a default range for it",
+      "observations": null
+    },
+    "event_count": {
+      "domain": null,
+      "unit": null,
+      "source": null,
+      "window": null,
+      "cohortBasis": "top-4 by rs63_pp within 8 of 332 industries, frozen at 2026-09-18 EOD",
+      "direction": null,
+      "transform": null,
+      "displayDecimals": null,
+      "version": "1.0.0",
+      "reason": "schema-blocked: the frozen pack's event store declares no event records carrying a stable id, a date and a member link, so a group catalyst count is not countable from this pack. The declared reducer returns null for it, and a count is never inferred from another store - an event is never invented and a proxy count is never substituted for it",
+      "observations": null
+    },
+    "observed_value_concentration": {
+      "domain": null,
+      "unit": null,
+      "source": null,
+      "window": null,
+      "cohortBasis": "top-4 by rs63_pp within 8 of 332 industries, frozen at 2026-09-18 EOD",
+      "direction": null,
+      "transform": null,
+      "displayDecimals": null,
+      "version": "1.0.0",
+      "reason": "schema-blocked: the frozen pack declares no per-member observed traded value, so the concentration ratio has no numerator on this pack. The declared reducer returns null for it, a value is never estimated and the declared average traded value is a different measure that is never substituted for it",
+      "observations": null
+    }
+  }
+}

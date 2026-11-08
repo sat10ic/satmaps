@@ -1,0 +1,32 @@
+{
+ "attribution_id": "attr-satmaps-v05-v1-port-inventory-20260920-107",
+ "purpose": "V05 clause-1 groundwork: the v1 SatMaps build already computes per-session outcomes, levels, theme groups and R-scored scenarios from the same snapshot store. This inventory names the portable functions so V05/V06 port code instead of rewriting it.",
+ "portable": [
+  {
+   "file": "build_theme_matrix.py",
+   "function": "compute_outcome_scorecard",
+   "lines": 97,
+   "what": "Per-candidate outcome scoring in R over the snapshot store (fill-at-open honesty, MAE/MFE) - the V05 replay outcome engine and the D4 backtest engine both key off this.",
+   "feeds": "V05 (replay outcomes), V06 (execution simulator), V26 (scenario bank)"
+  },
+  {
+   "file": "build_theme_matrix.py",
+   "function": "compute_theme_group",
+   "lines": 438,
+   "what": "Theme groups by industry grain from the same parquet - the Campaign map territories already consume its output shape.",
+   "feeds": "V05, V14 context"
+  },
+  {
+   "file": "ui/js/app.js",
+   "function": "loadSession/snapshot walk",
+   "what": "v1 app.js already walks history/snapshots for tape/replay - the multi-session loader pattern V05 needs",
+   "feeds": "V05"
+  },
+  {
+   "file": "ui/js/app.js",
+   "function": "evaluateRules/gates",
+   "what": "surveillance/circuit/ADTV gates already applied per session - availability-time eligibility",
+   "feeds": "V05, V13"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "special_sessions.v1",
+  "updated": "2026-11-08",
+  "rule": "A special session is a trading day outside the regular calendar. Its OHLC and close count for prices. Its volume and turnover are excluded from every 20-session normal (volume_excluded). Calendar-driven: no code reads dates from here except through special_sessions.py.",
+  "not_listed": [
+    {"date": "2016-2025 Muhurat sessions", "reason": "not confirmable in the repo: no bhav row on a holiday-list date in the store, and no NSE circular in the repo"},
+    {"date": "2024-03-02", "reason": "disaster-recovery session named in the brief: no bhav row in the store for that date"},
+    {"date": "2024-05-18", "reason": "Saturday bhav row present in the store, but its purpose is not confirmable in the repo"}
+  ],
+  "sessions": [
+    {"date": "2024-01-20", "kind": "SPECIAL_SESSION", "minutes": null, "volume_excluded": true,
+     "confirmed_by": "store: bhav row exists on a Saturday (store scan 2026-11-08)",
+     "note": "Special Saturday session named in the brief; the session length is not confirmable in the repo, so minutes are null."},
+    {"date": "2026-11-08", "kind": "MUHURAT", "minutes": 60, "volume_excluded": true,
+     "confirmed_by": "owner statement in chat 2026-11-08; no bhav row in the store yet",
+     "note": "Diwali Muhurat trading session, one hour, Sunday 8 Nov 2026."}
+  ]
+}

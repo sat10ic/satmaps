@@ -1,0 +1,239 @@
+/* S-70 — Analyst briefing surfaces (family an-*).
+ * Owner-approved 2026-10-05 (design/LLM_ANALYST_DESIGN_2026-10-04.md §8; preview
+ * design/previews/newsprint_analyst.css). Shared newsprint tokens only, so Night
+ * edition inherits through html[data-theme="signal"][data-edition="night"].
+ * Small-text floor: every visible tier >= 10px (the product's hint tier is 9.5px).
+ * Generated prose sits on the hatched GENERATED TEXT block; engine numbers stay
+ * plain mono. No shadow, 2px ink borders, dashed rules for anything not-a-result. */
+.an-root{color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:12px 14px 14px;margin:0;font:400 13px var(--font-ui)}
+/* V70-01: this is a semantic <header> inside the sheet, so it inherited the GLOBAL
+   masthead ink and rendered dark-on-dark. Colour is scoped here, on the
+   component - the global masthead is deliberately not touched. */
+.an-root-h{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--ink-muted);color:var(--ink)}
+.an-root-h h2{margin:0;font:700 20px var(--font-ui);flex:1}
+.an-lock{font:700 11px var(--font-mono);letter-spacing:.06em;border:2px solid var(--ink);padding:2px 6px;background:var(--ink);color:var(--paper)}
+
+/* ---- states (one stamp + one sentence; never a spinner) ----
+ * V70-01: the sheet's <header> elements (.an-root-h / .an-card-h) were being
+ * caught by the UNSCOPED global `header{...}` rule in app.css (position:sticky,
+ * background:rgba(8,12,16,.95), color inherits from the dark masthead) — the
+ * measured result was dark ink text on a near-black strip, i.e. the "Briefing"
+ * heading and the proposal tickers were invisible. Scoping the component's own
+ * background/foreground together fixes it at the component, per the audit:
+ * global masthead colours are NOT changed to repair this component. */
+.an-root :is(header,footer),.an-root h2,.an-root header,.an-root footer{
+  position:static;top:auto;left:auto;right:auto;z-index:auto;
+  background:var(--paper);color:var(--ink);
+  border:0;backdrop-filter:none;box-shadow:none;
+}
+.an-state{border:2px dashed var(--ink);padding:10px 12px;margin:0 0 10px;background:var(--paper)}
+.an-state .an-stamp{margin:0 0 6px}
+.an-state-body b{display:block;font:700 14px var(--font-ui);margin:0 0 4px}
+.an-state-body p{margin:0 0 4px;font:400 12.5px var(--font-ui);line-height:1.5}
+.an-state .an-none{font-size:11.5px}
+.an-state.is-off .an-stamp,.an-state.is-unavailable .an-stamp{background:var(--ink);color:var(--paper)}
+/* V70-05: the refusal words sat ON the hatch, so CLAIM WITHHELD / UNCALIBRATED
+ * were read through dense diagonal stripes. Hatching stays — outside the text —
+ * as a redundant refusal cue; the word now sits on a solid ink patch. */
+.an-state.is-stale .an-stamp,.an-state.is-withheld .an-stamp{
+  background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 4px,var(--ink-muted) 4px,var(--ink-muted) 6px);
+  color:transparent;padding:0;border:0}
+.an-state.is-stale .an-stamp>span,.an-state.is-withheld .an-stamp>span{
+  background:var(--ink);color:var(--paper);padding:1px 5px;box-decoration-break:clone}
+
+/* ---- posture gauge: 5 notches ---- */
+.an-posture{margin:0 0 10px}
+.an-bh{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}
+.an-lab{font:700 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.an-sub{font:400 11px var(--font-mono);color:var(--ink-muted);margin-left:auto;white-space:nowrap}
+.an-posture-val{font:700 15px var(--font-ui);color:var(--blue);margin-left:auto}
+.an-posture-val.is-unknown{color:var(--ink-muted);font-size:12.5px}
+.an-gauge{display:flex;align-items:stretch;gap:4px}
+.an-notch{flex:1;text-align:center;padding:5px 2px;border:2px solid var(--ink-muted);font:400 11px var(--font-ui);color:var(--ink-muted)}
+.an-notch.is-on{border-color:var(--ink);background:var(--blue);color:var(--paper);font-weight:700}
+.an-notch-ar{align-self:center;color:var(--ink-muted);font-size:12px}
+.an-drivers{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px;background:var(--paper)}
+.an-chip{font:400 11px var(--font-mono);border:1px solid var(--ink-muted);padding:1px 5px;color:var(--ink)}
+.an-chip.is-shadow{border-style:dashed;color:var(--ink-muted)}
+.an-row{background:var(--paper)}
+
+/* ---- blocks ---- */
+.an-blk{border-top:1px solid var(--ink-muted);padding-top:9px;margin:0 0 10px}
+.an-blk:last-of-type{border-top:0}
+.an-gen{position:relative;border:2px dashed var(--ink);padding:8px 10px 9px;margin:0 0 6px;
+  background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 6px,var(--hover) 6px,var(--hover) 7px)}
+.an-stamp{display:inline-block;font:700 10px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);padding:1px 5px;margin:0 0 5px}
+.an-gen p{margin:0;font:400 12.5px var(--font-ui);line-height:1.55}
+.an-thesis{margin:0;padding-left:16px}
+.an-thesis li{font:400 12.5px var(--font-ui);line-height:1.5;margin:0 0 3px}
+.an-ev{display:inline-block;font:700 10px var(--font-mono);border:1px solid var(--ink);padding:0 3px;margin-left:4px;color:var(--ink)}
+.an-none{font:400 12px var(--font-ui);color:var(--ink-muted);margin:0}
+
+/* ---- proposal cards ----
+ * V70-02: the preview's hierarchy is a MAIN COLUMN of compact ranked rows plus a
+ * visible summary RAIL (risk budget / positions / confidence). The old
+ * `.an-cards` auto-fill grid of tall flex-column cards wrapped the fourth card
+ * onto a second row, and because `.an-acts` carries margin-top:auto every short
+ * WATCH card inherited a large blank lower region to match the tallest card.
+ * Restored: one main column + one rail, no equal-height stretching. */
+.an-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}
+.an-main{min-width:0}
+.an-rail{min-width:0;display:flex;flex-direction:column;gap:10px;position:sticky;top:0}
+@media (max-width:1180px){.an-layout{grid-template-columns:minmax(0,1fr)}}
+.an-cards{display:flex;flex-direction:column;gap:6px}
+/* V70-02: the card is now a COMPACT RANKED BAND, one horizontal line per
+   proposal. Border weight drops to 1px, padding tightens, and no block inside is
+   allowed to stretch: the old 2px/tall-card look was what made the main column
+   read as a stack of boxes rather than the preview's ranked list. */
+.an-card{border:1px solid var(--ink);padding:6px 8px 6px;background:var(--paper);display:block}
+.an-band{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.an-band .an-rank{margin-left:0;min-width:22px;color:var(--ink);font-weight:700}
+.an-band .an-flag{font-size:13px}
+.an-band-reason{flex:1 1 220px;min-width:0;font:400 11.5px var(--font-ui);color:var(--ink-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.an-band-uncal{font:400 10px var(--font-mono);letter-spacing:.06em;color:var(--ink-muted);border:1px dashed var(--ink-muted);padding:0 4px;white-space:nowrap}
+.an-band-flag{font:700 10px var(--font-mono);letter-spacing:.06em;color:var(--paper);background:var(--ink);padding:0 4px;white-space:nowrap}
+.an-band-flag.is-withheld{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
+.an-detail{margin:4px 0 0}
+.an-detail>summary{font:400 11px var(--font-mono);color:var(--blue);text-decoration:underline;list-style:revert}
+.an-detail>summary:hover{color:var(--ink)}
+.an-detail-b{display:grid;gap:6px;margin:6px 0 2px;padding:7px 0 2px;border-top:1px dashed var(--ink-muted)}
+.an-detail-b .an-lab{margin:0}
+/* V70-01: same defect as .an-root-h - the proposal card heading. */
+.an-card-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink)}
+.an-flag{font:700 14px var(--font-mono);letter-spacing:.04em}
+.an-verdict{font:700 10px var(--font-mono);letter-spacing:.08em;padding:1px 5px;border:2px solid var(--ink)}
+.an-v-buy .an-verdict{background:var(--blue);color:var(--paper)}
+.an-v-watch .an-verdict{background:var(--paper);color:var(--ink)}
+.an-v-skip .an-verdict{background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 3px,var(--ink-muted) 3px,var(--ink-muted) 4px);color:var(--ink)}
+.an-style,.an-withheld,.an-rank{font:400 10px var(--font-mono);color:var(--ink-muted);border:1px solid var(--ink-muted);padding:0 4px}
+.an-withheld{border-color:var(--ink);color:var(--ink)}
+.an-rank{margin-left:auto}
+
+/* engine plan bar: stop -> entry -> target, matched units */
+.an-planbar.is-empty{border:1px dashed var(--ink-muted);padding:6px}
+/* V70-03: the label gutter. Endpoint labels were pinned to x 6..294 inside a
+   0..300 viewBox and the label class carried the tick's stroke class, so the
+   text rendered visually heavy in stop/target colour. Labels now sit in their
+   own 34px gutters outside the drawn track, and never inherit a stroke class. */
+.an-planbar-svg{display:block;width:100%;height:38px}
+.an-pb-track{stroke:var(--ink-muted);stroke-width:1}
+/* the two filled segments the preview draws: stop->entry is risk, entry->target
+   is reward. Geometry is computed from the supplied levels, not fixture pixels.
+   V70-03 RESIDUAL (2026-10-06): these rules carried `opacity:.20`. The DOM probe
+   still found both rects with real fills (rgb(200,16,46) / rgb(0,122,80)), so the
+   check passed — but sampling the rendered capture found ZERO pixels of either
+   colour: 20% alpha over paper is indistinguishable from the track, and the bar
+   still read as "a line with ticks". DOM presence is not paint (DEC-092). The
+   preview draws these solid (design/previews/newsprint_analyst.css:339-340), so
+   the segments are now solid too; the ticks and labels sit outside the track and
+   stay legible. No label is printed inside a segment, so the preview's
+   white-on-fill text requirement does not apply here. */
+.an-pb-risk{fill:var(--down)}
+.an-pb-reward{fill:var(--up)}
+.an-pb-baseline{stroke:var(--ink-muted);stroke-width:1}
+.an-pb-tick{stroke-width:2}
+.an-pb-stop{stroke:var(--down)}
+.an-pb-entry{stroke:var(--blue)}
+.an-pb-target{stroke:var(--up)}
+.an-pb-lab{font:700 10px var(--font-mono);fill:var(--ink);text-anchor:middle;stroke:none}
+.an-pb-lab.is-edge{text-anchor:start}
+.an-planbar-lg{display:flex;gap:10px;flex-wrap:wrap;font:400 10px var(--font-mono);color:var(--ink-muted);margin-top:2px}
+
+/* V70-03 (paint): on the always-visible band the bar sits directly under the
+   ranked line, as in the reference. Tightened so the row stays a ROW: the svg
+   keeps a 30px box (the 14px track plus both tick rows and the 34px label
+   gutters must not clip) and the two legend rows collapse to 10px text. */
+.an-card>.an-planbar{margin:2px 0 3px}
+.an-card>.an-planbar .an-planbar-svg{height:30px}
+.an-card>.an-planbar .an-planbar-lg{margin-top:1px}
+
+/* size multiplier bar vs the budget */
+.an-sizebar .an-lab{display:block;margin:0 0 3px}
+.an-dn{font:400 10px var(--font-mono);color:var(--ink-muted);margin-left:6px}
+.an-sb-track{position:relative;height:12px;border:2px solid var(--ink);background:var(--paper)}
+.an-sb-full{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--paper),var(--paper) 4px,var(--ink-muted) 4px,var(--ink-muted) 5px)}
+.an-sb-mark{position:absolute;top:-3px;bottom:-3px;width:4px;background:var(--blue)}
+.an-sizebar-lg{display:flex;gap:10px;flex-wrap:wrap;font:400 10px var(--font-mono);color:var(--ink-muted);margin-top:3px}
+.an-h{color:var(--ink)}
+.an-card-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px;align-items:start}
+.an-card-side .an-kv{font:400 11px var(--font-mono);color:var(--ink-muted);margin:0 0 2px}
+.an-invalid,.an-conflict{display:flex;gap:6px;align-items:baseline;border:1px solid var(--ink-muted);padding:4px 6px}
+.an-invalid{border-color:var(--ink);border-style:solid}
+.an-invalid .an-val,.an-conflict .an-val{font:400 11.5px var(--font-ui)}
+.an-conflict{border:2px dashed var(--ink)}
+.an-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;padding-top:5px;border-top:1px solid var(--ink-muted)}
+.an-btn{font:700 11px var(--font-mono);letter-spacing:.04em;padding:3px 8px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.an-btn:hover{background:var(--ink);color:var(--paper)}
+.an-btn-accept{background:var(--ink);color:var(--paper)}
+.an-btn-accept:hover{background:var(--paper);color:var(--ink)}
+.an-btn-cancel{border-style:dashed}
+.an-journal{margin-left:auto;font:400 10px var(--font-mono);color:var(--ink-muted)}
+
+/* ---- risk budget meter: used | proposed | remaining + cap tick ---- */
+.an-budget .an-bh{margin:0 0 5px}
+.an-bm-bar{position:relative;display:flex;height:16px;border:2px solid var(--ink);background:var(--paper)}
+.an-bm-used{background:var(--ink)}
+.an-bm-prop{background:var(--blue)}
+.an-bm-tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-left:1px dashed var(--paper)}
+.an-bm-lg{display:flex;gap:12px;flex-wrap:wrap;font:400 11px var(--font-mono);color:var(--ink-muted);margin-top:4px}
+.an-withheld-block{display:flex;flex-direction:column;gap:2px;border:2px dashed var(--ink);padding:6px 8px}
+.an-withheld-block b{font:700 11px var(--font-mono);letter-spacing:.06em}
+.an-withheld-block span{font:400 11.5px var(--font-ui);color:var(--ink-muted)}
+
+/* ---- confidence: hatched UNCALIBRATED with n; a rate only once earned ---- */
+.an-conf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.an-cm{display:flex;border:2px solid var(--ink)}
+.an-cm i{font:400 10px var(--font-mono);font-style:normal;padding:2px 6px;border-right:1px solid var(--ink-muted);color:var(--ink-muted)}
+.an-cm i:last-child{border-right:0}
+.an-ct{font:400 11.5px var(--font-ui);color:var(--ink-muted)}
+/* V70-05: same repair as the state stamps — solid patch behind the word, hatch
+   retained outside it. Was: hatch applied to the text-bearing surface itself. */
+.an-ct b{font:700 11px var(--font-mono);letter-spacing:.06em;color:var(--paper);
+  background:var(--ink);border:1px solid var(--ink);padding:1px 4px}
+
+/* ---- positions ---- */
+.an-pos{list-style:none;margin:0;padding:0}
+.an-pos li{font:400 12px var(--font-ui);padding:3px 0;border-bottom:1px solid var(--ink-muted)}
+.an-pv{font:700 10px var(--font-mono);letter-spacing:.06em;border:1px solid var(--ink);padding:0 4px;margin-right:6px}
+
+/* ---- footer: session / generated / model / prompt / hash + frozen refusals ---- */
+.an-foot{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--ink-muted);padding-top:7px;margin-top:2px}
+/* V70-04: technical detail belongs in a named, keyboard-reachable disclosure
+   (<details>/<summary>), not as primary prose or hover-only help. */
+.an-disclosure{border:1px dashed var(--ink-muted);padding:4px 7px;margin:4px 0}
+.an-disclosure>summary{cursor:pointer;font:700 11px var(--font-mono);letter-spacing:.04em;color:var(--ink);list-style:revert}
+.an-disclosure>p{margin:4px 0 0;font:400 11.5px var(--font-mono);color:var(--ink-muted);line-height:1.45}
+.an-k{font:400 10px var(--font-mono);color:var(--ink-muted)}
+.an-k.is-refuse{color:var(--ink);border:1px dashed var(--ink);padding:0 4px}
+
+/* ---- drawer row under the unchanged PLAN section ---- */
+.an-drawer-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid var(--ink-muted);padding-top:7px;margin-top:7px}
+.an-drawer-row .an-val{font:400 11.5px var(--font-ui)}
+.an-drawer-row .an-val.is-refuse{font:700 10px var(--font-mono);letter-spacing:.06em;border:1px dashed var(--ink);padding:1px 4px}
+.an-drawer-row .an-val.is-none{color:var(--ink-muted)}
+
+/* ---- masthead button + freshness dot (only when this build has a report) ---- */
+#btn-open-briefing{position:relative}
+.an-dot{position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:var(--blue);border:1px solid var(--paper)}
+
+/* ---- the sheet: full-width overlay over the app, no new nav screen ---- */
+.an-sheet{position:fixed;inset:0;z-index:1200;background:rgba(255,253,247,.94);overflow:auto;padding:18px 22px 40px}
+.an-sheet .an-root{max-width:1180px;margin:0 auto}
+.an-sheet .an-btn-close{margin-left:auto}
+
+/* ---- Moves strip: ONE link, never a new panel ---- */
+.an-moves-link{display:inline-flex;align-items:center;font:700 11px var(--font-mono);letter-spacing:.03em;color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;padding:0}
+.an-moves-link:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ---- Health block ---- */
+.an-health{border:2px solid var(--ink);padding:9px 11px;margin:0 0 10px;background:var(--paper)}
+.an-hl{list-style:none;margin:0;padding:0}
+.an-hl li{font:400 11.5px var(--font-mono);color:var(--ink-muted);padding:2px 0;border-bottom:1px solid var(--ink-muted)}
+.an-hl li.is-refuse{color:var(--ink)}
+.an-hj{margin-top:7px;border-top:1px dashed var(--ink-muted);padding-top:5px}
+/* A refused plan cannot draw a risk/reward bar. Rather than leave a blank region
+   that reads as a broken card, the refusal states its reason and occupies only
+   the space that text needs. */
+.an-planbar.is-empty{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:6px 8px;min-height:0}
+.an-empty-why{margin:0;font:400 12px/1.45 var(--font-ui);color:var(--ink-2)}

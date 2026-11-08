@@ -1,0 +1,1229 @@
+{
+ "generated": "2026-10-26",
+ "canonical": "edge_v1: mean(H-L, prior 20 bars) / close_today * 100; split-guarded; None if < min_bars",
+ "universe_rule": "turnover >= Rs 10 Cr on the as-of session (EQ/BE)",
+ "store": {
+  "store_last": "2026-10-16",
+  "extended_with": [
+   "2026-10-19",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23"
+  ]
+ },
+ "notes": [
+  "wide store is read-only memmap; sessions after its last date are read from the raw bhav files in memory",
+  "EP len>=70 history filter and per-definition callers' extra gates are NOT applied: formulas only"
+ ],
+ "asof_newest_on_disk": {
+  "asof": "2026-10-23",
+  "universe": 974,
+  "canonical_status": {
+   "ok": 958,
+   "ok_split_rescaled": 3,
+   "short_history": 13
+  },
+  "canonical_none": 13,
+  "split_flagged_in_window": 3,
+  "per_definition": {
+   "edge": {
+    "code": "web/tools/build_edge.py:40-42 adr20(): mean(H-L) of 20 bars before today / today close, needs 21 bars",
+    "n_pairs": 958,
+    "current_none": 16,
+    "abs_delta_pct_pts": {
+     "median": 0.0003275961952329265,
+     "p10": -0.004163969386964483,
+     "p90": 0.003967968815242797
+    },
+    "rel_delta_pct": {
+     "median": 0.007950393782962285,
+     "p10": -0.1208636226115553,
+     "p90": 0.11358753977893066
+    },
+    "median_abs_abs_delta": 0.002745539229943361,
+    "p90_abs_abs_delta": 0.004567387616728658,
+    "share_within_10pct_rel": 0.9947807933194155
+   },
+   "ep_prior": {
+    "code": "web/tools/build_ep.py:94-95: per-bar (H-L)/Low, rolling(20).mean().shift(1) (prior 20, need all 20)",
+    "n_pairs": 958,
+    "current_none": 16,
+    "abs_delta_pct_pts": {
+     "median": -0.19541585612930135,
+     "p10": -0.6535898744624001,
+     "p90": 0.09162373883040827
+    },
+    "rel_delta_pct": {
+     "median": -5.685039307393229,
+     "p10": -12.776989290197706,
+     "p90": 3.1720429378169164
+    },
+    "median_abs_abs_delta": 0.23631354204883626,
+    "p90_abs_abs_delta": 0.6811573072575785,
+    "share_within_10pct_rel": 0.7348643006263048
+   },
+   "ep_now": {
+    "code": "web/tools/build_ep.py:147 adrNow: nanmean of last 20 per-bar (H-L)/Low INCLUDING today",
+    "n_pairs": 961,
+    "current_none": 0,
+    "abs_delta_pct_pts": {
+     "median": -0.0745786366076242,
+     "p10": -0.5589357104267965,
+     "p90": 0.2891741091166322
+    },
+    "rel_delta_pct": {
+     "median": -2.2016636234531086,
+     "p10": -10.712355750940535,
+     "p90": 7.77173333333334
+    },
+    "median_abs_abs_delta": 0.1705616630021991,
+    "p90_abs_abs_delta": 0.6472698387481151,
+    "share_within_10pct_rel": 0.8168574401664932
+   },
+   "ipo": {
+    "code": "web/tools/build_ipo.py:280: mean of per-bar (H-L)/close over last 20 bars incl today, shrinking window, \"or 0\"",
+    "n_pairs": 961,
+    "current_none": 0,
+    "abs_delta_pct_pts": {
+     "median": -0.1271371700517996,
+     "p10": -0.6962170890201724,
+     "p90": 0.17779722971484668
+    },
+    "rel_delta_pct": {
+     "median": -3.9003310075698847,
+     "p10": -12.603968245499905,
+     "p90": 5.330778044340737
+    },
+    "median_abs_abs_delta": 0.19230919334634766,
+    "p90_abs_abs_delta": 0.7356460449273436,
+    "share_within_10pct_rel": 0.7752341311134235
+   },
+   "readings": {
+    "code": "web/tools/readings.py:52: (H/L-1)*100 rolling(20, min_periods=15) over the last 20 DATE rows incl today",
+    "n_pairs": 961,
+    "current_none": 12,
+    "abs_delta_pct_pts": {
+     "median": -0.07174309742907647,
+     "p10": -0.5593680248455914,
+     "p90": 0.2903274781427694
+    },
+    "rel_delta_pct": {
+     "median": -2.235964809168054,
+     "p10": -10.72517266979737,
+     "p90": 7.775795241237008
+    },
+    "median_abs_abs_delta": 0.1724832486574872,
+    "p90_abs_abs_delta": 0.6459970133767392,
+    "share_within_10pct_rel": 0.81789802289282
+   },
+   "leaders_rng5": {
+    "code": "web/tools/build_leaders.py:108 rng5: mean per-bar (H-L)/close over the 5 bars before today (a 5-bar range, not an ADR)",
+    "n_pairs": 950,
+    "current_none": 24,
+    "abs_delta_pct_pts": {
+     "median": -0.0898239698703831,
+     "p10": -0.9895344814038859,
+     "p90": 1.010973577362813
+    },
+    "rel_delta_pct": {
+     "median": -2.9934761301724286,
+     "p10": -23.53598258367849,
+     "p90": 27.27916950942916
+    },
+    "median_abs_abs_delta": 0.43871037179009753,
+    "p90_abs_abs_delta": 1.5422341007583324,
+    "share_within_10pct_rel": 0.41368421052631577
+   }
+  },
+  "top25_abs_delta": [
+   {
+    "symbol": "BUILDPRO",
+    "worst_def": "edge",
+    "abs_delta": 7.77,
+    "canonical": 5.76,
+    "current": {
+     "edge": 13.53,
+     "ep_prior": 5.36,
+     "ep_now": 5.88,
+     "ipo": 5.68,
+     "readings": 5.88,
+     "leaders_rng5": 6.94
+    },
+    "split_flagged": true
+   },
+   {
+    "symbol": "CCAVENUE",
+    "worst_def": "edge",
+    "abs_delta": 4.12,
+    "canonical": 5.93,
+    "current": {
+     "edge": 1.81,
+     "ep_prior": 4.83,
+     "ep_now": 4.52,
+     "ipo": 4.44,
+     "readings": 4.78,
+     "leaders_rng5": 7.57
+    },
+    "split_flagged": true
+   },
+   {
+    "symbol": "EMUDHRA",
+    "worst_def": "ipo",
+    "abs_delta": 3.23,
+    "canonical": 9.8,
+    "current": {
+     "edge": 9.8,
+     "ep_prior": 6.6,
+     "ep_now": 6.69,
+     "ipo": 6.58,
+     "readings": 6.69,
+     "leaders_rng5": 10.55
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "HEROMOTORS",
+    "worst_def": "ipo",
+    "abs_delta": 2.87,
+    "canonical": 10.18,
+    "current": {
+     "edge": 10.18,
+     "ep_prior": 8.61,
+     "ep_now": 7.7,
+     "ipo": 7.31,
+     "readings": 7.7,
+     "leaders_rng5": null
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "PASHUPATI",
+    "worst_def": "readings",
+    "abs_delta": 2.55,
+    "canonical": 6.33,
+    "current": {
+     "edge": 6.33,
+     "ep_prior": 8.8,
+     "ep_now": 8.87,
+     "ipo": 8.46,
+     "readings": 8.87,
+     "leaders_rng5": 4.82
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "MPIMANIPAL",
+    "worst_def": "ipo",
+    "abs_delta": 2.26,
+    "canonical": 9.48,
+    "current": {
+     "edge": 9.48,
+     "ep_prior": 8.17,
+     "ep_now": 7.44,
+     "ipo": 7.22,
+     "readings": 7.44,
+     "leaders_rng5": null
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "DCMSRIND",
+    "worst_def": "ep_now",
+    "abs_delta": 2.09,
+    "canonical": 6.66,
+    "current": {
+     "edge": 6.66,
+     "ep_prior": 8.22,
+     "ep_now": 8.75,
+     "ipo": 8.17,
+     "readings": 8.75,
+     "leaders_rng5": 12.71
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "GENESYS",
+    "worst_def": "ep_prior",
+    "abs_delta": 1.98,
+    "canonical": 8.13,
+    "current": {
+     "edge": 8.13,
+     "ep_prior": 6.15,
+     "ep_now": 6.37,
+     "ipo": 6.24,
+     "readings": 6.37,
+     "leaders_rng5": 7.47
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "SSWL",
+    "worst_def": "readings",
+    "abs_delta": 1.89,
+    "canonical": 4.24,
+    "current": {
+     "edge": 4.24,
+     "ep_prior": 5.1,
+     "ep_now": 6.13,
+     "ipo": 5.76,
+     "readings": 6.13,
+     "leaders_rng5": 5.25
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "GLASSWALL",
+    "worst_def": "ipo",
+    "abs_delta": 1.85,
+    "canonical": 8.52,
+    "current": {
+     "edge": 8.52,
+     "ep_prior": 7.18,
+     "ep_now": 6.91,
+     "ipo": 6.67,
+     "readings": 6.91,
+     "leaders_rng5": 5.98
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "ONWARDTEC",
+    "worst_def": "readings",
+    "abs_delta": 1.84,
+    "canonical": 5.26,
+    "current": {
+     "edge": 5.26,
+     "ep_prior": 6.65,
+     "ep_now": 7.09,
+     "ipo": 6.61,
+     "readings": 7.09,
+     "leaders_rng5": 11.95
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "SSRETAIL",
+    "worst_def": "ipo",
+    "abs_delta": 1.75,
+    "canonical": 10.15,
+    "current": {
+     "edge": 10.15,
+     "ep_prior": 9.59,
+     "ep_now": 8.74,
+     "ipo": 8.39,
+     "readings": 8.74,
+     "leaders_rng5": null
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "MANINDS",
+    "worst_def": "ipo",
+    "abs_delta": 1.71,
+    "canonical": 8.3,
+    "current": {
+     "edge": 8.3,
+     "ep_prior": 7.12,
+     "ep_now": 6.79,
+     "ipo": 6.59,
+     "readings": 6.79,
+     "leaders_rng5": 7.35
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "TTML",
+    "worst_def": "ep_now",
+    "abs_delta": 1.69,
+    "canonical": 3.79,
+    "current": {
+     "edge": 3.79,
+     "ep_prior": 4.31,
+     "ep_now": 5.48,
+     "ipo": 5.08,
+     "readings": 5.48,
+     "leaders_rng5": 5.86
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "MOMSBELIEF",
+    "worst_def": "readings",
+    "abs_delta": 1.65,
+    "canonical": 8.26,
+    "current": {
+     "edge": 8.26,
+     "ep_prior": 9.5,
+     "ep_now": 9.91,
+     "ipo": 9.28,
+     "readings": 9.91,
+     "leaders_rng5": 13.84
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "SUBEXLTD",
+    "worst_def": "ipo",
+    "abs_delta": 1.56,
+    "canonical": 7.14,
+    "current": {
+     "edge": 7.14,
+     "ep_prior": 6.25,
+     "ep_now": 5.71,
+     "ipo": 5.58,
+     "readings": 5.71,
+     "leaders_rng5": 5.35
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "SHUKRAPHAR",
+    "worst_def": "ep_now",
+    "abs_delta": 1.5,
+    "canonical": 5.62,
+    "current": {
+     "edge": 5.62,
+     "ep_prior": 5.75,
+     "ep_now": 7.12,
+     "ipo": 6.55,
+     "readings": 7.12,
+     "leaders_rng5": 4.07
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "ARCIL",
+    "worst_def": "ipo",
+    "abs_delta": 1.48,
+    "canonical": 7.13,
+    "current": {
+     "edge": 7.13,
+     "ep_prior": 5.97,
+     "ep_now": 5.78,
+     "ipo": 5.65,
+     "readings": 5.78,
+     "leaders_rng5": null
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "BLSE",
+    "worst_def": "edge",
+    "abs_delta": 1.47,
+    "canonical": 3.96,
+    "current": {
+     "edge": 5.43,
+     "ep_prior": 3.82,
+     "ep_now": 4.02,
+     "ipo": 3.94,
+     "readings": 4.02,
+     "leaders_rng5": 3.34
+    },
+    "split_flagged": true
+   },
+   {
+    "symbol": "KRN",
+    "worst_def": "ipo",
+    "abs_delta": 1.45,
+    "canonical": 6.86,
+    "current": {
+     "edge": 6.86,
+     "ep_prior": 5.47,
+     "ep_now": 5.54,
+     "ipo": 5.42,
+     "readings": 5.54,
+     "leaders_rng5": 7.96
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "FAIRCHEMOR",
+    "worst_def": "readings",
+    "abs_delta": 1.41,
+    "canonical": 5.4,
+    "current": {
+     "edge": 5.4,
+     "ep_prior": 5.69,
+     "ep_now": 6.81,
+     "ipo": 6.47,
+     "readings": 6.81,
+     "leaders_rng5": 6.25
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "OLAELEC",
+    "worst_def": "ipo",
+    "abs_delta": 1.37,
+    "canonical": 6.02,
+    "current": {
+     "edge": 6.02,
+     "ep_prior": 5.02,
+     "ep_now": 4.76,
+     "ipo": 4.66,
+     "readings": 4.76,
+     "leaders_rng5": 3.54
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "JINDALPOLY",
+    "worst_def": "readings",
+    "abs_delta": 1.34,
+    "canonical": 4.27,
+    "current": {
+     "edge": 4.27,
+     "ep_prior": 4.81,
+     "ep_now": 5.61,
+     "ipo": 5.35,
+     "readings": 5.61,
+     "leaders_rng5": 4.54
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "COMSYN",
+    "worst_def": "ep_prior",
+    "abs_delta": 1.32,
+    "canonical": 7.05,
+    "current": {
+     "edge": 7.05,
+     "ep_prior": 5.73,
+     "ep_now": 6.22,
+     "ipo": 6.14,
+     "readings": 6.22,
+     "leaders_rng5": 5.83
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "LCL",
+    "worst_def": "ep_now",
+    "abs_delta": 1.31,
+    "canonical": 4.82,
+    "current": {
+     "edge": 4.82,
+     "ep_prior": 4.94,
+     "ep_now": 6.13,
+     "ipo": 5.85,
+     "readings": 6.13,
+     "leaders_rng5": 4.34
+    },
+    "split_flagged": false
+   }
+  ],
+  "split_flagged_symbols": [
+   {
+    "symbol": "CCAVENUE",
+    "reason": "ok_split_rescaled",
+    "sessions_back": 3,
+    "ratio": 9.4035,
+    "canonical": 5.93,
+    "current": {
+     "edge": 1.81,
+     "ep_prior": 4.83,
+     "ep_now": 4.52,
+     "ipo": 4.44,
+     "readings": 4.78,
+     "leaders_rng5": 7.57
+    }
+   },
+   {
+    "symbol": "BUILDPRO",
+    "reason": "ok_split_rescaled",
+    "sessions_back": 10,
+    "ratio": 0.1922,
+    "canonical": 5.76,
+    "current": {
+     "edge": 13.53,
+     "ep_prior": 5.36,
+     "ep_now": 5.88,
+     "ipo": 5.68,
+     "readings": 5.88,
+     "leaders_rng5": 6.94
+    }
+   },
+   {
+    "symbol": "BLSE",
+    "reason": "ok_split_rescaled",
+    "sessions_back": 12,
+    "ratio": 0.5042,
+    "canonical": 3.96,
+    "current": {
+     "edge": 5.43,
+     "ep_prior": 3.82,
+     "ep_now": 4.02,
+     "ipo": 3.94,
+     "readings": 4.02,
+     "leaders_rng5": 3.34
+    }
+   }
+  ],
+  "gates": {
+   "slice_session": "2026-10-16",
+   "stop_cap_1p5_adr": {
+    "symbols_with_plan_in_universe": 314,
+    "edge": {
+     "compared": 314,
+     "pass_to_fail": 0,
+     "fail_to_pass": 0,
+     "crossing": 0,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    },
+    "ep_prior": {
+     "compared": 314,
+     "pass_to_fail": 2,
+     "fail_to_pass": 12,
+     "crossing": 14,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    },
+    "ep_now": {
+     "compared": 314,
+     "pass_to_fail": 4,
+     "fail_to_pass": 7,
+     "crossing": 11,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    },
+    "ipo": {
+     "compared": 314,
+     "pass_to_fail": 4,
+     "fail_to_pass": 10,
+     "crossing": 14,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    },
+    "readings": {
+     "compared": 314,
+     "pass_to_fail": 4,
+     "fail_to_pass": 7,
+     "crossing": 11,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    },
+    "leaders_rng5": {
+     "compared": 314,
+     "pass_to_fail": 18,
+     "fail_to_pass": 9,
+     "crossing": 27,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    }
+   },
+   "adrmax_floor_6p0": {
+    "note": "focus_rank.ADRMAX_FLOOR gates row[adrmax] = v10_range_eval.adrmax_thrust (mean of the top decile of green-day ranges over <=365 sessions, / PREVIOUS close). None of the five ADR producers feeds it, so swapping the ADR20 definition changes this gate by 0 symbols. Hypothetical only: if the 6.0 floor were applied to ADR20 itself, symbols that would change side:",
+    "hypothetical_adr20_vs_6p0": {
+     "edge": {
+      "compared": 958,
+      "cross_6p0": 1
+     },
+     "ep_prior": {
+      "compared": 958,
+      "cross_6p0": 47
+     },
+     "ep_now": {
+      "compared": 961,
+      "cross_6p0": 54
+     },
+     "ipo": {
+      "compared": 961,
+      "cross_6p0": 58
+     },
+     "readings": {
+      "compared": 961,
+      "cross_6p0": 55
+     },
+     "leaders_rng5": {
+      "compared": 950,
+      "cross_6p0": 81
+     }
+    },
+    "actual_crossings_from_adr_unification": 0
+   }
+  }
+ },
+ "asof_slice_session": {
+  "asof": "2026-10-16",
+  "universe": 851,
+  "canonical_status": {
+   "ok": 840,
+   "short_history": 11
+  },
+  "canonical_none": 11,
+  "split_flagged_in_window": 0,
+  "per_definition": {
+   "edge": {
+    "code": "web/tools/build_edge.py:40-42 adr20(): mean(H-L) of 20 bars before today / today close, needs 21 bars",
+    "n_pairs": 837,
+    "current_none": 14,
+    "abs_delta_pct_pts": {
+     "median": -0.00011485412500711334,
+     "p10": -0.004105307495472576,
+     "p90": 0.004031122687506272
+    },
+    "rel_delta_pct": {
+     "median": -0.004310344827693457,
+     "p10": -0.1351936570787278,
+     "p90": 0.11944717106614161
+    },
+    "median_abs_abs_delta": 0.0026745419167996942,
+    "p90_abs_abs_delta": 0.004532723716077847,
+    "share_within_10pct_rel": 0.997610513739546
+   },
+   "ep_prior": {
+    "code": "web/tools/build_ep.py:94-95: per-bar (H-L)/Low, rolling(20).mean().shift(1) (prior 20, need all 20)",
+    "n_pairs": 837,
+    "current_none": 14,
+    "abs_delta_pct_pts": {
+     "median": 0.017767370334125676,
+     "p10": -0.2034236791189439,
+     "p90": 0.42299636466575685
+    },
+    "rel_delta_pct": {
+     "median": 0.709651339060235,
+     "p10": -5.362820239954757,
+     "p90": 11.09074782077146
+    },
+    "median_abs_abs_delta": 0.10685101580135647,
+    "p90_abs_abs_delta": 0.4964427313562658,
+    "share_within_10pct_rel": 0.8697729988052568
+   },
+   "ep_now": {
+    "code": "web/tools/build_ep.py:147 adrNow: nanmean of last 20 per-bar (H-L)/Low INCLUDING today",
+    "n_pairs": 840,
+    "current_none": 0,
+    "abs_delta_pct_pts": {
+     "median": 0.02038518435075698,
+     "p10": -0.23921614031859856,
+     "p90": 0.5711589468504406
+    },
+    "rel_delta_pct": {
+     "median": 0.8711538723419718,
+     "p10": -6.316410028974488,
+     "p90": 14.365539060842877
+    },
+    "median_abs_abs_delta": 0.15247922740265119,
+    "p90_abs_abs_delta": 0.6350082279354939,
+    "share_within_10pct_rel": 0.7964285714285714
+   },
+   "ipo": {
+    "code": "web/tools/build_ipo.py:280: mean of per-bar (H-L)/close over last 20 bars incl today, shrinking window, \"or 0\"",
+    "n_pairs": 840,
+    "current_none": 0,
+    "abs_delta_pct_pts": {
+     "median": -0.02531576106613026,
+     "p10": -0.34789520979365324,
+     "p90": 0.40080562678100784
+    },
+    "rel_delta_pct": {
+     "median": -0.9812823977410035,
+     "p10": -7.920292557376768,
+     "p90": 11.177471822166266
+    },
+    "median_abs_abs_delta": 0.15592605320678432,
+    "p90_abs_abs_delta": 0.5507460065994306,
+    "share_within_10pct_rel": 0.825
+   },
+   "readings": {
+    "code": "web/tools/readings.py:52: (H/L-1)*100 rolling(20, min_periods=15) over the last 20 DATE rows incl today",
+    "n_pairs": 840,
+    "current_none": 11,
+    "abs_delta_pct_pts": {
+     "median": 0.020017211270336732,
+     "p10": -0.23955089323611636,
+     "p90": 0.5722974351108745
+    },
+    "rel_delta_pct": {
+     "median": 0.8414305129719579,
+     "p10": -6.271022324984833,
+     "p90": 14.382576738177201
+    },
+    "median_abs_abs_delta": 0.15411068829196561,
+    "p90_abs_abs_delta": 0.6332289481401455,
+    "share_within_10pct_rel": 0.7988095238095239
+   },
+   "leaders_rng5": {
+    "code": "web/tools/build_leaders.py:108 rng5: mean per-bar (H-L)/close over the 5 bars before today (a 5-bar range, not an ADR)",
+    "n_pairs": 828,
+    "current_none": 23,
+    "abs_delta_pct_pts": {
+     "median": -0.09862293090679353,
+     "p10": -0.9850810678072737,
+     "p90": 1.1016411310341572
+    },
+    "rel_delta_pct": {
+     "median": -3.625985790292428,
+     "p10": -25.50929332250685,
+     "p90": 30.186890323896872
+    },
+    "median_abs_abs_delta": 0.4478821474947494,
+    "p90_abs_abs_delta": 1.5324572956672529,
+    "share_within_10pct_rel": 0.357487922705314
+   }
+  },
+  "top25_abs_delta": [
+   {
+    "symbol": "MOMSBELIEF",
+    "worst_def": "ep_now",
+    "abs_delta": 2.54,
+    "canonical": 5.71,
+    "current": {
+     "edge": 5.71,
+     "ep_prior": 7.48,
+     "ep_now": 8.25,
+     "ipo": 7.75,
+     "readings": 8.25,
+     "leaders_rng5": 8.69
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "ONWARDTEC",
+    "worst_def": "ep_now",
+    "abs_delta": 2.16,
+    "canonical": 3.25,
+    "current": {
+     "edge": 3.25,
+     "ep_prior": 4.65,
+     "ep_now": 5.41,
+     "ipo": 5.02,
+     "readings": 5.41,
+     "leaders_rng5": 7.05
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "PRIORITY",
+    "worst_def": "ep_now",
+    "abs_delta": 2.16,
+    "canonical": 7.8,
+    "current": {
+     "edge": 7.8,
+     "ep_prior": 9.77,
+     "ep_now": 9.96,
+     "ipo": 9.34,
+     "readings": 9.96,
+     "leaders_rng5": 8.63
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "SHANTIGOLD",
+    "worst_def": "readings",
+    "abs_delta": 2.15,
+    "canonical": 4.81,
+    "current": {
+     "edge": 4.81,
+     "ep_prior": 6.67,
+     "ep_now": 6.95,
+     "ipo": 6.58,
+     "readings": 6.95,
+     "leaders_rng5": 5.97
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "DPABHUSHAN",
+    "worst_def": "readings",
+    "abs_delta": 2.07,
+    "canonical": 6.04,
+    "current": {
+     "edge": 6.04,
+     "ep_prior": 7.77,
+     "ep_now": 8.11,
+     "ipo": 7.5,
+     "readings": 8.11,
+     "leaders_rng5": 5.76
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "DEEPA",
+    "worst_def": "ep_now",
+    "abs_delta": 1.72,
+    "canonical": 6.07,
+    "current": {
+     "edge": 6.07,
+     "ep_prior": 7.51,
+     "ep_now": 7.79,
+     "ipo": 7.41,
+     "readings": 7.79,
+     "leaders_rng5": 6.92
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "ADVANCE",
+    "worst_def": "readings",
+    "abs_delta": 1.67,
+    "canonical": 5.04,
+    "current": {
+     "edge": 5.04,
+     "ep_prior": 6.63,
+     "ep_now": 6.7,
+     "ipo": 6.29,
+     "readings": 6.7,
+     "leaders_rng5": 11.2
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "RAMBHAJO",
+    "worst_def": "ep_prior",
+    "abs_delta": 1.67,
+    "canonical": 5.34,
+    "current": {
+     "edge": 5.34,
+     "ep_prior": 7.01,
+     "ep_now": 6.73,
+     "ipo": 6.43,
+     "readings": 6.73,
+     "leaders_rng5": 5.15
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "SEJALLTD",
+    "worst_def": "readings",
+    "abs_delta": 1.65,
+    "canonical": 5.22,
+    "current": {
+     "edge": 5.22,
+     "ep_prior": 6.52,
+     "ep_now": 6.87,
+     "ipo": 6.58,
+     "readings": 6.87,
+     "leaders_rng5": 8.33
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "SHRINGARMS",
+    "worst_def": "readings",
+    "abs_delta": 1.6,
+    "canonical": 4.21,
+    "current": {
+     "edge": 4.21,
+     "ep_prior": 5.52,
+     "ep_now": 5.81,
+     "ipo": 5.45,
+     "readings": 5.81,
+     "leaders_rng5": 10.69
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "UTTAMSUGAR",
+    "worst_def": "ep_now",
+    "abs_delta": 1.6,
+    "canonical": 5.53,
+    "current": {
+     "edge": 5.53,
+     "ep_prior": 6.94,
+     "ep_now": 7.13,
+     "ipo": 6.73,
+     "readings": 7.13,
+     "leaders_rng5": 9.41
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "GLASSWALL",
+    "worst_def": "ipo",
+    "abs_delta": 1.53,
+    "canonical": 9.43,
+    "current": {
+     "edge": 9.43,
+     "ep_prior": 8.87,
+     "ep_now": 8.27,
+     "ipo": 7.91,
+     "readings": 8.27,
+     "leaders_rng5": null
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "SINGERIND",
+    "worst_def": "ep_now",
+    "abs_delta": 1.45,
+    "canonical": 3.09,
+    "current": {
+     "edge": 3.09,
+     "ep_prior": 3.69,
+     "ep_now": 4.54,
+     "ipo": 4.31,
+     "readings": 4.54,
+     "leaders_rng5": 2.73
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "PCJEWELLER",
+    "worst_def": "ep_now",
+    "abs_delta": 1.45,
+    "canonical": 4.52,
+    "current": {
+     "edge": 4.52,
+     "ep_prior": 5.52,
+     "ep_now": 5.97,
+     "ipo": 5.77,
+     "readings": 5.97,
+     "leaders_rng5": 5.85
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "MOLBIO",
+    "worst_def": "readings",
+    "abs_delta": 1.42,
+    "canonical": 5.23,
+    "current": {
+     "edge": 5.23,
+     "ep_prior": 6.21,
+     "ep_now": 6.65,
+     "ipo": 6.34,
+     "readings": 6.65,
+     "leaders_rng5": 4.34
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "OAL",
+    "worst_def": "readings",
+    "abs_delta": 1.41,
+    "canonical": 4.61,
+    "current": {
+     "edge": 4.61,
+     "ep_prior": 5.63,
+     "ep_now": 6.02,
+     "ipo": 5.74,
+     "readings": 6.02,
+     "leaders_rng5": 6.84
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "PNGSREVA",
+    "worst_def": "readings",
+    "abs_delta": 1.41,
+    "canonical": 5.6,
+    "current": {
+     "edge": 5.6,
+     "ep_prior": 6.72,
+     "ep_now": 7.01,
+     "ipo": 6.66,
+     "readings": 7.01,
+     "leaders_rng5": 7.28
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "PAUSHAKLTD",
+    "worst_def": "readings",
+    "abs_delta": 1.4,
+    "canonical": 4.44,
+    "current": {
+     "edge": 4.44,
+     "ep_prior": 5.35,
+     "ep_now": 5.84,
+     "ipo": 5.63,
+     "readings": 5.84,
+     "leaders_rng5": 7.15
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "DHANBANK",
+    "worst_def": "ep_now",
+    "abs_delta": 1.38,
+    "canonical": 5.25,
+    "current": {
+     "edge": 5.25,
+     "ep_prior": 6.45,
+     "ep_now": 6.63,
+     "ipo": 6.27,
+     "readings": 6.63,
+     "leaders_rng5": 6.48
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "AMAL",
+    "worst_def": "readings",
+    "abs_delta": 1.36,
+    "canonical": 6.73,
+    "current": {
+     "edge": 6.73,
+     "ep_prior": 6.53,
+     "ep_now": 8.09,
+     "ipo": 7.86,
+     "readings": 8.09,
+     "leaders_rng5": 10.17
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "AUGMONT",
+    "worst_def": "ep_now",
+    "abs_delta": 1.36,
+    "canonical": 5.11,
+    "current": {
+     "edge": 5.11,
+     "ep_prior": 6.46,
+     "ep_now": 6.47,
+     "ipo": 6.16,
+     "readings": 6.47,
+     "leaders_rng5": 6.68
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "OCCLLTD",
+    "worst_def": "ep_now",
+    "abs_delta": 1.35,
+    "canonical": 5.92,
+    "current": {
+     "edge": 5.92,
+     "ep_prior": 6.22,
+     "ep_now": 7.27,
+     "ipo": 6.91,
+     "readings": 7.27,
+     "leaders_rng5": 7.54
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "SMCGLOBAL",
+    "worst_def": "readings",
+    "abs_delta": 1.28,
+    "canonical": 7.91,
+    "current": {
+     "edge": 7.91,
+     "ep_prior": 9.0,
+     "ep_now": 9.19,
+     "ipo": 8.64,
+     "readings": 9.19,
+     "leaders_rng5": 9.94
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "TBZ",
+    "worst_def": "readings",
+    "abs_delta": 1.27,
+    "canonical": 4.44,
+    "current": {
+     "edge": 4.44,
+     "ep_prior": 5.58,
+     "ep_now": 5.71,
+     "ipo": 5.45,
+     "readings": 5.71,
+     "leaders_rng5": 4.79
+    },
+    "split_flagged": false
+   },
+   {
+    "symbol": "STEAMHOUSE",
+    "worst_def": "ep_prior",
+    "abs_delta": 1.22,
+    "canonical": 5.85,
+    "current": {
+     "edge": 5.85,
+     "ep_prior": 7.07,
+     "ep_now": 6.83,
+     "ipo": 6.56,
+     "readings": 6.83,
+     "leaders_rng5": null
+    },
+    "split_flagged": false
+   }
+  ],
+  "split_flagged_symbols": [],
+  "gates": {
+   "slice_session": "2026-10-16",
+   "stop_cap_1p5_adr": {
+    "symbols_with_plan_in_universe": 298,
+    "edge": {
+     "compared": 298,
+     "pass_to_fail": 0,
+     "fail_to_pass": 0,
+     "crossing": 0,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    },
+    "ep_prior": {
+     "compared": 298,
+     "pass_to_fail": 3,
+     "fail_to_pass": 2,
+     "crossing": 5,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    },
+    "ep_now": {
+     "compared": 298,
+     "pass_to_fail": 5,
+     "fail_to_pass": 1,
+     "crossing": 6,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    },
+    "ipo": {
+     "compared": 298,
+     "pass_to_fail": 4,
+     "fail_to_pass": 2,
+     "crossing": 6,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    },
+    "readings": {
+     "compared": 298,
+     "pass_to_fail": 5,
+     "fail_to_pass": 1,
+     "crossing": 6,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    },
+    "leaders_rng5": {
+     "compared": 298,
+     "pass_to_fail": 13,
+     "fail_to_pass": 9,
+     "crossing": 22,
+     "of_which_pass_to_fail_because_canonical_none": 0
+    }
+   },
+   "edge_replication_vs_shipped_ind_adr20": {
+    "n": 743,
+    "max_abs_diff": 0.0,
+    "exact_matches": 743
+   },
+   "caSuspect_crosscheck": {
+    "slice_caSuspect_in_universe": 0,
+    "canonical_flagged": 0,
+    "both": 0,
+    "only_canonical": [],
+    "only_slice": []
+   },
+   "adrmax_floor_6p0": {
+    "note": "focus_rank.ADRMAX_FLOOR gates row[adrmax] = v10_range_eval.adrmax_thrust (mean of the top decile of green-day ranges over <=365 sessions, / PREVIOUS close). None of the five ADR producers feeds it, so swapping the ADR20 definition changes this gate by 0 symbols. Hypothetical only: if the 6.0 floor were applied to ADR20 itself, symbols that would change side:",
+    "hypothetical_adr20_vs_6p0": {
+     "edge": {
+      "compared": 837,
+      "cross_6p0": 0
+     },
+     "ep_prior": {
+      "compared": 837,
+      "cross_6p0": 32
+     },
+     "ep_now": {
+      "compared": 840,
+      "cross_6p0": 36
+     },
+     "ipo": {
+      "compared": 840,
+      "cross_6p0": 33
+     },
+     "readings": {
+      "compared": 840,
+      "cross_6p0": 36
+     },
+     "leaders_rng5": {
+      "compared": 828,
+      "cross_6p0": 64
+     }
+    },
+    "actual_crossings_from_adr_unification": 0
+   }
+  }
+ }
+}

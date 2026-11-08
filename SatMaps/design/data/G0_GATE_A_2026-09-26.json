@@ -1,0 +1,49 @@
+{
+ "panel_rows": 6920537,
+ "panel_sessions": 3952,
+ "signals_rows": 4140828,
+ "identity_jump_pp_threshold": 5.0,
+ "spec_identity_rows_reference": 10894,
+ "results": [
+  {
+   "gate": "A2a panel has a session/date column",
+   "status": "PASS",
+   "detail": "date_col=date"
+  },
+  {
+   "gate": "A2b every panel row carries a session",
+   "status": "PASS",
+   "detail": "nulls=0 of 6,920,537"
+  },
+  {
+   "gate": "A2c session count is plausible for 16 years",
+   "status": "PASS",
+   "detail": "3952 sessions"
+  },
+  {
+   "gate": "A1 the 2025-05-06..06-19 hole is absent",
+   "status": "PASS",
+   "detail": "0 sessions inside the hole"
+  },
+  {
+   "gate": "A4 no -RE/-BE/-SM style suffixes in the panel",
+   "status": "FAIL",
+   "detail": "6,920,537 symbols scanned \u00b7 FOUND {'-RE': 1232}"
+  },
+  {
+   "gate": "C2a signals carry a session column",
+   "status": "PASS",
+   "detail": "date_col=date"
+  },
+  {
+   "gate": "C2b signal sessions exist inside the panel's sessions",
+   "status": "PASS",
+   "detail": "3942 signal sessions, 3942 also in the panel"
+  },
+  {
+   "gate": "C2c no signal session outside the panel calendar",
+   "status": "PASS",
+   "detail": "0 orphan signal sessions"
+  }
+ ]
+}

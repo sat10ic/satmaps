@@ -1,0 +1,1684 @@
+{
+ "schema": "satmaps.lab_provenance.v2",
+ "generated": "2026-11-08T10:46:03Z",
+ "note": "Generated from the saved files named in each row. Numbers are read by key_path; verdict_label is the study file's own label.",
+ "studies": [
+  {
+   "id": "WASHOUT_W5A",
+   "name": "WASHOUT W5a",
+   "question": "Does buying dip-washout stocks below EMA10 produce positive expectancy?",
+   "verdict_label": "NO EDGE SEEN",
+   "verdict": "lift didn't replicate 2023–25 (PRE window: NO EDGE SEEN; ALL window: LIFT ONLY on the lift test; net R negative)",
+   "source_file": "SatMaps/design/data/washout_w5a/results.json",
+   "prereg_file": "SatMaps/design/data/washout_w5a/prereg.json",
+   "prereg_sha256": "e278ac9a953e6721a36348184641934a221e873c75c6a9980eee022b431fff1a",
+   "prereg_key": "meta.prereg_sha256",
+   "display": "-0.075R [-0.1785, 0.0438]; PRE lift +0.024R [-0.0365, 0.0845]",
+   "metrics": {
+    "pooled_mean_net_r": -0.0752,
+    "pooled_ci95": [
+     -0.1785,
+     0.0438
+    ],
+    "pooled_n": 3486,
+    "pre_lift": 0.0235,
+    "pre_lift_ci95": [
+     -0.0365,
+     0.0845
+    ]
+   },
+   "key_paths": {
+    "pooled_mean_net_r": "windows.ALL.cells.tt|X4|ALL=all.mean",
+    "pooled_ci95": "windows.ALL.cells.tt|X4|ALL=all.ci95",
+    "pooled_n": "windows.ALL.cells.tt|X4|ALL=all.n",
+    "pre_lift": "windows.PRE.cells.tt|X4|ALL=all.lift",
+    "pre_lift_ci95": "windows.PRE.cells.tt|X4|ALL=all.lift_ci95"
+   },
+   "families": [],
+   "state_used": "pooled"
+  },
+  {
+   "id": "PAYOFF_MODEL",
+   "name": "Payoff model",
+   "question": "Does rank-ordered expected payoff predict forward trade returns better than random?",
+   "verdict_label": "NO CONDITIONAL EDGE SEEN",
+   "verdict": "top-5 net ≈ 0; beats random in the all-rows run, but the exclude-auction run fails the random baseline",
+   "source_file": "SatMaps/design/data/payoff_model/results.json",
+   "prereg_file": "SatMaps/design/data/payoff_model/prereg.json",
+   "prereg_sha256": "8207feee36f28900a0d856ccda0117eeec64a817bc8d00801cd2fd7d2ebde822",
+   "prereg_key": "meta.prereg_file_sha256",
+   "display": "-0.023R [-0.1127, 0.0667]; beats random by +0.105R (CI-low 0.0055)",
+   "metrics": {
+    "model_k5_mean": -0.0229,
+    "model_k5_ci95": [
+     -0.1127,
+     0.0667
+    ],
+    "model_k5_n": 820,
+    "model_k5_diff_random": 0.1055,
+    "model_k5_diff_random_ci95": [
+     0.0055,
+     0.2093
+    ]
+   },
+   "key_paths": {
+    "model_k5_mean": "labels.T15.strategies.model_K5.mean",
+    "model_k5_ci95": "labels.T15.strategies.model_K5.ci95",
+    "model_k5_n": "labels.T15.strategies.model_K5.n",
+    "model_k5_diff_random": "labels.T15.diff.model_K5_minus_d_random.diff",
+    "model_k5_diff_random_ci95": "labels.T15.diff.model_K5_minus_d_random.ci95"
+   },
+   "families": [],
+   "state_used": "pooled"
+  },
+  {
+   "id": "ROUTER_REPL",
+   "name": "Router breadth replication (Gemini)",
+   "question": "Can router regime switching add alpha beyond a mechanical baseline and passive E3?",
+   "verdict_label": "ABSTENTION ONLY",
+   "verdict": "abstention + passive E3 only; the gain over fixed E3 is the mechanical abstention mix, not skill",
+   "source_file": "SatMaps/design/data/router_repl/results.json",
+   "prereg_file": "SatMaps/design/data/router_repl/prereg.json",
+   "prereg_sha256": "de8f169ab978519eb68a344dae3a7c5a125d7bf78dfce04dda394fe1b0d1493a",
+   "prereg_key": "meta.prereg_file_sha256",
+   "display": "skill +0.003R [-0.0108, 0.0166]; mechanical mix +0.098R",
+   "metrics": {
+    "skill_total_mean": 0.0028,
+    "skill_total_ci95": [
+     -0.0108,
+     0.0166
+    ],
+    "mechanical_mix_delta": 0.0979,
+    "mechanical_mix_delta_ci95": [
+     0.0418,
+     0.1537
+    ]
+   },
+   "key_paths": {
+    "skill_total_mean": "claim1.R.skill_total.mean",
+    "skill_total_ci95": "claim1.R.skill_total.ci95",
+    "mechanical_mix_delta": "claim1.R.mechanical_mix_delta.mean",
+    "mechanical_mix_delta_ci95": "claim1.R.mechanical_mix_delta.ci95"
+   },
+   "families": [],
+   "state_used": "pooled"
+  },
+  {
+   "id": "PA_DIALS",
+   "name": "PA dials funnel (Phase B)",
+   "question": "Do price-action dials and multi-stage volume filters isolate tradeable continuation?",
+   "verdict_label": "NO WORKING SETUP",
+   "verdict": "Phase B: 41 candidates, 0 working setups. Phase C (one guarded unlock, design/data/pa_dials/phasec/summary.json): 1 of 41 candidates held on A vs 3.06 expected by chance (binomial tail 0.96), 1 held on B, 0 held on both. The sealed window was read once, at the logged holdout open 2026-11-01T00:36Z (unlock_log.jsonl)",
+   "source_file": "SatMaps/design/data/pa_dials/phaseb/selection.json",
+   "prereg_file": "SatMaps/design/data/pa_dials/prereg.json",
+   "prereg_sha256": "935de9c6a146d17bcdbbdc3a491d0679928feeb7ab60644872d97b100421f33d",
+   "prereg_key": "prereg_sha256",
+   "display": "41 candidates out of 8367 kept versions; 0 working setups",
+   "metrics": {
+    "candidates": 41,
+    "working_setups": 0,
+    "setups_judged": {
+     "bos_continuation": {
+      "versions": 345,
+      "total": -51.81096649169922,
+      "e1_total": -25.840639114379883,
+      "e2_total": -25.970333099365234,
+      "sharpe": -3.9292926562980868,
+      "works": false
+     },
+     "breakout": {
+      "versions": 202,
+      "total": -178.53866577148438,
+      "e1_total": -81.42474365234375,
+      "e2_total": -97.11390686035156,
+      "sharpe": -4.904127047305382,
+      "works": false
+     },
+     "choch_reversal": {
+      "versions": 234,
+      "total": -44.415714263916016,
+      "e1_total": -10.151983261108398,
+      "e2_total": -34.26373291015625,
+      "sharpe": -3.815430639984278,
+      "works": false
+     },
+     "demand_zone": {
+      "versions": 1473,
+      "total": -36.28278350830078,
+      "e1_total": -3.872709035873413,
+      "e2_total": -32.41007614135742,
+      "sharpe": -1.9454567436652639,
+      "works": false
+     },
+     "fair_value_gap": {
+      "versions": 1801,
+      "total": -70.6326904296875,
+      "e1_total": -21.100053787231445,
+      "e2_total": -49.53264236450195,
+      "sharpe": -3.3510879242468588,
+      "works": false
+     },
+     "flip_zone": {
+      "versions": 645,
+      "total": -35.01097106933594,
+      "e1_total": -14.409156799316406,
+      "e2_total": -20.60181427001953,
+      "sharpe": -3.9913350629134037,
+      "works": false
+     },
+     "level_bounce": {
+      "versions": 697,
+      "total": -44.622154235839844,
+      "e1_total": -18.873666763305664,
+      "e2_total": -25.748485565185547,
+      "sharpe": -3.1269790071682535,
+      "works": false
+     },
+     "sweep_reclaim": {
+      "versions": 1121,
+      "total": -58.83001708984375,
+      "e1_total": -18.050630569458008,
+      "e2_total": -40.779380798339844,
+      "sharpe": -2.5284160543031775,
+      "works": false
+     },
+     "trend_line": {
+      "versions": 953,
+      "total": -115.67303466796875,
+      "e1_total": -50.29768753051758,
+      "e2_total": -65.3753433227539,
+      "sharpe": -4.068112691132008,
+      "works": false
+     },
+     "trend_pullback": {
+      "versions": 896,
+      "total": -26.979238510131836,
+      "e1_total": -7.706165313720703,
+      "e2_total": -19.2730712890625,
+      "sharpe": -2.5129443233064004,
+      "works": false
+     }
+    },
+    "versions_kept": 8367,
+    "versions_total": 43226
+   },
+   "key_paths": {
+    "candidates": "candidates.length",
+    "working_setups": "working_setups.length",
+    "setups_judged": "setups_judged",
+    "versions_kept": "n_kept",
+    "versions_total": "n_total"
+   },
+   "families": [],
+   "state_used": "pooled"
+  },
+  {
+   "id": "BATCH1_CATALOGUE",
+   "name": "Batch 1 (F17, F11, F12, F04): catalogue v2",
+   "question": "Do catalogued setup families (laggards, insider buying, block deals, trend pullbacks) show positive expectancy?",
+   "verdict_label": "PROMISING",
+   "verdict": "0 profitable after costs, 0 lift only; 24 PROMISING (a lift flag, 14 of them with negative net R), 15 NO EDGE SEEN, of 39 cells. The leader-beats-laggard claim is not supported",
+   "source_file": "SatMaps/design/data/batch1_catalogue/results_v2.json",
+   "prereg_file": "SatMaps/design/data/batch1_catalogue/prereg_v2.json",
+   "prereg_sha256": "45c368a1b773f0aa6e23fe46c9607d4b4b43b71459f40afea4c8cb4a3e9b2c42",
+   "prereg_key": "meta.prereg_sha256",
+   "display": "24 PROMISING / 15 NO EDGE SEEN, 0 profitable; best cell F04_PULLBACK_E3_HOLD15 +0.177R net, n 250, CI [-0.2568, 0.6338]; v1 superseded",
+   "metrics": {
+    "total_declared_cells": 39,
+    "profitable_after_costs": 0,
+    "lift_only": 0,
+    "promising": 24,
+    "no_edge_seen": 15,
+    "headline_mean_net_r": 0.1773
+   },
+   "key_paths": {
+    "total_declared_cells": "summary.total_declared_cells",
+    "profitable_after_costs": "summary.verdict_counts.PROFITABLE AFTER COSTS",
+    "lift_only": "summary.verdict_counts.LIFT ONLY",
+    "promising": "summary.verdict_counts.PROMISING",
+    "no_edge_seen": "summary.verdict_counts.NO EDGE SEEN",
+    "headline_mean_net_r": "cells.F04_PULLBACK_E3_HOLD15.mean_net_r"
+   },
+   "families": [
+    {
+     "family": "F04",
+     "cells": 12,
+     "cell_id": "F04_PULLBACK_E3_HOLD15",
+     "n": 250,
+     "mean_net_r": 0.1773,
+     "net_r_ci95": [
+      -0.2568,
+      0.6338
+     ],
+     "lift_ci95": [
+      -0.0534,
+      0.8007
+     ],
+     "verdict": "PROMISING",
+     "promising_cells": 9
+    },
+    {
+     "family": "F11",
+     "cells": 6,
+     "cell_id": "F11_INSIDER_E2_X6",
+     "n": 215,
+     "mean_net_r": 0.0529,
+     "net_r_ci95": [
+      -0.2444,
+      0.3516
+     ],
+     "lift_ci95": [
+      -0.1185,
+      0.3734
+     ],
+     "verdict": "PROMISING",
+     "promising_cells": 3
+    },
+    {
+     "family": "F12",
+     "cells": 7,
+     "cell_id": "F12_DEALS_E2_X5",
+     "n": 63,
+     "mean_net_r": 0.113,
+     "net_r_ci95": [
+      -0.3365,
+      0.553
+     ],
+     "lift_ci95": [
+      -0.2255,
+      0.7235
+     ],
+     "verdict": "PROMISING",
+     "promising_cells": 4
+    },
+    {
+     "family": "F17",
+     "cells": 14,
+     "cell_id": "F17_LAGGARD_N10_E2_X4",
+     "n": 1735,
+     "mean_net_r": -0.1044,
+     "net_r_ci95": [
+      -0.1711,
+      -0.0361
+     ],
+     "lift_ci95": [
+      0.0105,
+      0.1179
+     ],
+     "verdict": "NO EDGE SEEN",
+     "promising_cells": 8
+    }
+   ],
+   "headline_cell": "F04_PULLBACK_E3_HOLD15",
+   "state_used": "pooled"
+  },
+  {
+   "id": "BATCH2_STUDY",
+   "name": "Batch 2 (F16 divergence, F10 AV, F22 chooser; locked year)",
+   "question": "Do divergence, anchored-VWAP and chooser rules show edge after costs, and does the locked year agree?",
+   "verdict_label": "NO EDGE SEEN",
+   "verdict": "F16/F10 discovery: NO EDGE SEEN in every cell (answer text, results.json). F22 chooser: LIFT ONLY against fixed E2 on the prereg rule, but negative against fixed E3 (−0.050 ADR). Locked year: 210 of 210 NO EDGE SEEN",
+   "source_file": "SatMaps/design/data/batch2/results.json",
+   "prereg_file": "SatMaps/design/data/batch2/prereg.json",
+   "prereg_sha256": "d8d92aa9c025f067b923c01ad22f557e18e24c7046d687f5dad3a262b6724115",
+   "prereg_key": "prereg_sha256",
+   "display": "F10 best n 111, net R +0.109 [-0.2292, 0.5182]; locked year 210 of 210 NO EDGE SEEN",
+   "metrics": {
+    "locked_no_edge_seen": 210,
+    "f10_best_mean_net_r": 0.109,
+    "f16_best_mean_net_r": 0.0627,
+    "f10_best_n": 111,
+    "f16_best_n": 71
+   },
+   "key_paths": {
+    "locked_no_edge_seen": "locked_exploratory.verdict_counts.NO EDGE SEEN",
+    "f10_best_mean_net_r": "discovery.best.F10.best_by_mean_net_R.mean_net_R",
+    "f16_best_mean_net_r": "discovery.best.F16.best_by_mean_net_R.mean_net_R",
+    "f10_best_n": "discovery.best.F10.best_by_mean_net_R.n_filled",
+    "f16_best_n": "discovery.best.F16.best_by_mean_net_R.n_filled"
+   },
+   "families": [
+    {
+     "family": "F10",
+     "cells": null,
+     "cell_id": "F10_AV|E1|EMA21|SC",
+     "n": 111,
+     "mean_net_r": 0.109,
+     "net_r_ci95": [
+      -0.2292,
+      0.5182
+     ],
+     "lift_ci95": [
+      -0.1809,
+      0.5089
+     ],
+     "verdict": "NO EDGE SEEN",
+     "promising_cells": 0
+    },
+    {
+     "family": "F16",
+     "cells": null,
+     "cell_id": "F16_D0.7_0.1|E2|HOLD10|SC",
+     "n": 71,
+     "mean_net_r": 0.0627,
+     "net_r_ci95": [
+      -0.284,
+      0.3713
+     ],
+     "lift_ci95": [
+      -0.4381,
+      0.0175
+     ],
+     "verdict": "NO EDGE SEEN",
+     "promising_cells": 0
+    }
+   ],
+   "state_used": "pooled"
+  },
+  {
+   "id": "BATCH3_STUDY",
+   "name": "Batch 3 (F14 spike-coil; locked-year confirmation)",
+   "question": "Does the F14 spike-plus-coil signal found in discovery hold in the locked year (2025-11 to 2026-10)?",
+   "verdict_label": "NOT CONFIRMED",
+   "verdict": "Locked-year confirmation NOT CONFIRMED for the primary cell (F14_A3_SPIKE_COIL, E2, EMA21, SC). Discovery LIFT ONLY came from one signal set under 18 exits, not 260 independent tests",
+   "source_file": "SatMaps/design/data/batch3/confirm_results.json",
+   "prereg_file": "SatMaps/design/data/batch3/confirm_prereg.json",
+   "prereg_sha256": "4500143dac5f1c5b3b517eaad144fa5dd4370ed036cc04407ac4b79142534ed5",
+   "prereg_key": "prereg_file_sha256",
+   "display": "locked year n 73, net R -0.143 [-0.4133, 0.1484], lift -0.084 [-0.3536, 0.2364]",
+   "metrics": {
+    "confirm_n": 73,
+    "confirm_mean_net_r": -0.1432,
+    "confirm_net_r_ci95": [
+     -0.4133,
+     0.1484
+    ],
+    "confirm_lift_r": -0.0842,
+    "confirm_lift_r_ci95": [
+     -0.3536,
+     0.2364
+    ],
+    "confirm_verdict": "NOT CONFIRMED"
+   },
+   "key_paths": {
+    "confirm_n": "splits.all_rows.primary.n_filled",
+    "confirm_mean_net_r": "splits.all_rows.primary.mean_net_R",
+    "confirm_net_r_ci95": "splits.all_rows.primary.net_R_ci95",
+    "confirm_lift_r": "splits.all_rows.primary.lift_R",
+    "confirm_lift_r_ci95": "splits.all_rows.primary.lift_R_ci95",
+    "confirm_verdict": "splits.all_rows.primary.verdict"
+   },
+   "families": [],
+   "state_used": "pooled"
+  },
+  {
+   "id": "CATALYST_W5",
+   "name": "CATALYST W5 (DEP locked-year confirmation)",
+   "question": "Does the discovered DEP (results-day drift) arm hold in the locked year (2025-11-01 to 2026-10-27), under the pre-declared rules?",
+   "verdict_label": "NOT CONFIRMED",
+   "verdict": "Locked-year confirmation NOT CONFIRMED for the pooled DEP arm (6 pre-declared cells). Exploratory-to-confirmed label only, not PROVEN. Every one of the 7 declared cells carries NOT CONFIRMED in the study file.",
+   "source_file": "SatMaps/design/data/catalyst_w5/confirm_results.json",
+   "prereg_file": "SatMaps/design/data/catalyst_w5/confirm_prereg.json",
+   "prereg_sha256": "764969b71884d584f66e9db0df433d6b60767c53cd4af963e38917fcf38324c9",
+   "prereg_key": "prereg_file_sha256",
+   "display": "locked year n 106, net R -0.022 [-0.2763, 0.2317], lift +0.131 [-0.0696, 0.3323]",
+   "metrics": {
+    "confirm_n": 106,
+    "confirm_mean_net_r": -0.0223,
+    "confirm_net_r_ci95": [
+     -0.2763,
+     0.2317
+    ],
+    "confirm_lift_r": 0.1314,
+    "confirm_lift_r_ci95": [
+     -0.0696,
+     0.3323
+    ]
+   },
+   "key_paths": {
+    "confirm_n": "splits.all_rows.pool.n",
+    "confirm_mean_net_r": "splits.all_rows.pool.net_R_mean",
+    "confirm_net_r_ci95": "splits.all_rows.pool.net_R_ci95",
+    "confirm_lift_r": "splits.all_rows.pool.lift_R_mean",
+    "confirm_lift_r_ci95": "splits.all_rows.pool.lift_R_ci95"
+   },
+   "families": [],
+   "state_used": "pooled"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "WASHOUT",
+   "name": "Washout / dip-buy",
+   "maturity": "CONTRADICTED",
+   "maturityBasis": "lanes.WASHOUT v1.1.0: maturity CONTRADICTED; W5a: lift did not replicate on 2023-25 (PRE +0.024R, CI crosses 0); live paper ledger -0.58R over last 40; source cell design/data/washout_w5a/results.json::windows.ALL.cells['touch|X4|ALL=all'] (nearest studied cell; E2+X5+h5 was never studied)",
+   "maturitySource": "history",
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.WASHOUT.net_r",
+   "note": "24 frozen, 0 filled, 15 open, 9 unresolvable",
+   "ledger_n_frozen": 24,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 15,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 24
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "LEADER_PULLBACK",
+   "name": "Leader pullback",
+   "maturity": "CONTRADICTED",
+   "maturityBasis": "registry lp_post_flush: UNPROVEN; forward paper ledger: 3691 counted rows, mean net R -0.07 <= 0 (decay)",
+   "maturitySource": "live",
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.F17_LEADER_N10.net_r",
+   "note": "124 frozen, 0 filled, 124 open · ledger F17_LEADER_N10",
+   "ledger_n_frozen": 124,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 124,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 124
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "EARNINGS_REACTION",
+   "name": "Results reaction (EP / dEP)",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "lanes.EP v1.1.0: maturity EXPERIMENTAL; catalyst_w5 ARM1_EP_GAP, nearest studied EP cell; source cell design/data/catalyst_w5/results_v1.json::ARM1_EP_GAP (nearest studied EP cell; E2+X5 was never studied)",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.EP.net_r",
+   "note": "208 frozen, 0 filled, 134 open, 74 unresolvable · ledger EP",
+   "ledger_n_frozen": 208,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 134,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 208
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "PRESENCE",
+   "name": "Unusual buying / presence",
+   "maturity": "CONTRADICTED",
+   "maturityBasis": "EDGE plan section E: CONTRADICTED as an entry (buy-stop -0.07R Phase 1; next-open -0.79% h5 July-Oct); attention only",
+   "maturitySource": "history",
+   "paper_n": null,
+   "mean_r": null,
+   "ci95": null,
+   "source_file": null,
+   "key_path": null,
+   "note": "no lane ledger yet",
+   "ledger_n_frozen": null,
+   "ledger_n_filled": null,
+   "ledger_n_open": null,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": null,
+   "state_used": "pooled"
+  },
+  {
+   "id": "IPO_WINDOW",
+   "name": "IPO window",
+   "maturity": "HISTORICALLY_STUDIED",
+   "maturityBasis": "registry ipo_near_buy_point: UNPROVEN",
+   "maturitySource": null,
+   "paper_n": null,
+   "mean_r": null,
+   "ci95": null,
+   "source_file": null,
+   "key_path": null,
+   "note": "no lane ledger yet",
+   "ledger_n_frozen": null,
+   "ledger_n_filled": null,
+   "ledger_n_open": null,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": null,
+   "state_used": "pooled"
+  },
+  {
+   "id": "THEME_ROTATION",
+   "name": "Theme rotation",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "no registry entry for this lane (never promotes)",
+   "maturitySource": null,
+   "paper_n": null,
+   "mean_r": null,
+   "ci95": null,
+   "source_file": null,
+   "key_path": null,
+   "note": "no lane ledger yet",
+   "ledger_n_frozen": null,
+   "ledger_n_filled": null,
+   "ledger_n_open": null,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": null,
+   "state_used": "pooled"
+  },
+  {
+   "id": "PULLBACK_REACCUM",
+   "name": "Pullback reaccumulation",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "no registry entry for this lane (never promotes)",
+   "maturitySource": null,
+   "paper_n": null,
+   "mean_r": null,
+   "ci95": null,
+   "source_file": null,
+   "key_path": null,
+   "note": "no lane ledger yet",
+   "ledger_n_frozen": null,
+   "ledger_n_filled": null,
+   "ledger_n_open": null,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": null,
+   "state_used": "pooled"
+  },
+  {
+   "id": "SETUP",
+   "name": "Shared setups",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "no registry entry for this lane (never promotes)",
+   "maturitySource": null,
+   "paper_n": null,
+   "mean_r": null,
+   "ci95": null,
+   "source_file": null,
+   "key_path": null,
+   "note": "no lane ledger yet",
+   "ledger_n_frozen": null,
+   "ledger_n_filled": null,
+   "ledger_n_open": null,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": null,
+   "state_used": "pooled"
+  },
+  {
+   "id": "IN_PLAY",
+   "name": "In play",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "registry in_play_score: UNTESTED",
+   "maturitySource": null,
+   "paper_n": null,
+   "mean_r": null,
+   "ci95": null,
+   "source_file": null,
+   "key_path": null,
+   "note": "no lane ledger yet",
+   "ledger_n_frozen": null,
+   "ledger_n_filled": null,
+   "ledger_n_open": null,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": null,
+   "state_used": "pooled"
+  },
+  {
+   "id": "CHHIRAG:CHHIRAG_AVWAP_POCKET_TAG",
+   "name": "CHHIRAG:CHHIRAG_AVWAP_POCKET_TAG",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.CHHIRAG:CHHIRAG_AVWAP_POCKET_TAG.net_r",
+   "note": "46 frozen, 0 filled, 46 open",
+   "ledger_n_frozen": 46,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 46,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 46
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "CHHIRAG:CHHIRAG_DEPTH_DURATION_BREAKOUT",
+   "name": "CHHIRAG:CHHIRAG_DEPTH_DURATION_BREAKOUT",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.CHHIRAG:CHHIRAG_DEPTH_DURATION_BREAKOUT.net_r",
+   "note": "25 frozen, 0 filled, 25 open",
+   "ledger_n_frozen": 25,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 25,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 25
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "CHHIRAG:CHHIRAG_FIRST_POCKET_PIVOT",
+   "name": "CHHIRAG:CHHIRAG_FIRST_POCKET_PIVOT",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.CHHIRAG:CHHIRAG_FIRST_POCKET_PIVOT.net_r",
+   "note": "6 frozen, 0 filled, 6 open",
+   "ledger_n_frozen": 6,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 6,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 6
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "CHHIRAG:CHHIRAG_FLAT_BASE_CHEAT_TAG",
+   "name": "CHHIRAG:CHHIRAG_FLAT_BASE_CHEAT_TAG",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.CHHIRAG:CHHIRAG_FLAT_BASE_CHEAT_TAG.net_r",
+   "note": "55 frozen, 0 filled, 55 open",
+   "ledger_n_frozen": 55,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 55,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 55
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "CHHIRAG:CHHIRAG_IPO_ARCH",
+   "name": "CHHIRAG:CHHIRAG_IPO_ARCH",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.CHHIRAG:CHHIRAG_IPO_ARCH.net_r",
+   "note": "10 frozen, 0 filled, 10 open",
+   "ledger_n_frozen": 10,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 10,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 10
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "CHHIRAG:CHHIRAG_IPO_SETUP_TAG",
+   "name": "CHHIRAG:CHHIRAG_IPO_SETUP_TAG",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.CHHIRAG:CHHIRAG_IPO_SETUP_TAG.net_r",
+   "note": "19 frozen, 0 filled, 19 open",
+   "ledger_n_frozen": 19,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 19,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 19
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "CHHIRAG:CHHIRAG_POWER_PLAY",
+   "name": "CHHIRAG:CHHIRAG_POWER_PLAY",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.CHHIRAG:CHHIRAG_POWER_PLAY.net_r",
+   "note": "7 frozen, 0 filled, 7 open",
+   "ledger_n_frozen": 7,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 7,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 7
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "CHHIRAG:CHHIRAG_SNAPBACK_ARCH",
+   "name": "CHHIRAG:CHHIRAG_SNAPBACK_ARCH",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.CHHIRAG:CHHIRAG_SNAPBACK_ARCH.net_r",
+   "note": "3 frozen, 0 filled, 3 open",
+   "ledger_n_frozen": 3,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 3,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 3
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "CHHIRAG:CHHIRAG_WIB_MOTHER_CHILD",
+   "name": "CHHIRAG:CHHIRAG_WIB_MOTHER_CHILD",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.CHHIRAG:CHHIRAG_WIB_MOTHER_CHILD.net_r",
+   "note": "1 frozen, 0 filled, 1 open",
+   "ledger_n_frozen": 1,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 1,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 1
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "MANAS:MANAS_BASE_ON_BASE",
+   "name": "MANAS:MANAS_BASE_ON_BASE",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.MANAS:MANAS_BASE_ON_BASE.net_r",
+   "note": "298 frozen, 0 filled, 298 open",
+   "ledger_n_frozen": 298,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 298,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 298
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "MANAS:MANAS_BOTTOM_REVERSAL",
+   "name": "MANAS:MANAS_BOTTOM_REVERSAL",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.MANAS:MANAS_BOTTOM_REVERSAL.net_r",
+   "note": "4 frozen, 0 filled, 4 open",
+   "ledger_n_frozen": 4,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 4,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 4
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "MANAS:MANAS_D2_CONTINUATION",
+   "name": "MANAS:MANAS_D2_CONTINUATION",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.MANAS:MANAS_D2_CONTINUATION.net_r",
+   "note": "2 frozen, 0 filled, 2 open",
+   "ledger_n_frozen": 2,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 2,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 2
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "MANAS:MANAS_HVC_RECLAIM",
+   "name": "MANAS:MANAS_HVC_RECLAIM",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.MANAS:MANAS_HVC_RECLAIM.net_r",
+   "note": "554 frozen, 0 filled, 554 open",
+   "ledger_n_frozen": 554,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 554,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 554
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "MANAS:MANAS_INSIDE_WEEK_FRIDAY",
+   "name": "MANAS:MANAS_INSIDE_WEEK_FRIDAY",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.MANAS:MANAS_INSIDE_WEEK_FRIDAY.net_r",
+   "note": "7 frozen, 0 filled, 7 open",
+   "ledger_n_frozen": 7,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 7,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 7
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "MANAS:MANAS_LINEAR_50_PULLBACK",
+   "name": "MANAS:MANAS_LINEAR_50_PULLBACK",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.MANAS:MANAS_LINEAR_50_PULLBACK.net_r",
+   "note": "19 frozen, 0 filled, 19 open",
+   "ledger_n_frozen": 19,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 19,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 19
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "MANAS:MANAS_MA_PULLBACK",
+   "name": "MANAS:MANAS_MA_PULLBACK",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.MANAS:MANAS_MA_PULLBACK.net_r",
+   "note": "211 frozen, 0 filled, 211 open",
+   "ledger_n_frozen": 211,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 211,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 211
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "MANAS:MANAS_SQUEEZE",
+   "name": "MANAS:MANAS_SQUEEZE",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.MANAS:MANAS_SQUEEZE.net_r",
+   "note": "37 frozen, 0 filled, 37 open",
+   "ledger_n_frozen": 37,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 37,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 37
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "MANAS:MANAS_TREND_CONTINUATION",
+   "name": "MANAS:MANAS_TREND_CONTINUATION",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.MANAS:MANAS_TREND_CONTINUATION.net_r",
+   "note": "3 frozen, 0 filled, 3 open",
+   "ledger_n_frozen": 3,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 3,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 3
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:DALTON_3TO1_EOD",
+   "name": "SAKATA_DALTON:DALTON_3TO1_EOD",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:DALTON_3TO1_EOD.net_r",
+   "note": "76 frozen, 0 filled, 76 open",
+   "ledger_n_frozen": 76,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 76,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 76
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:DALTON_ONE_TIMEFRAMING",
+   "name": "SAKATA_DALTON:DALTON_ONE_TIMEFRAMING",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:DALTON_ONE_TIMEFRAMING.net_r",
+   "note": "410 frozen, 0 filled, 410 open",
+   "ledger_n_frozen": 410,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 410,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 410
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:SAKATA_CONTRACTION_PIVOT",
+   "name": "SAKATA_DALTON:SAKATA_CONTRACTION_PIVOT",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:SAKATA_CONTRACTION_PIVOT.net_r",
+   "note": "9 frozen, 0 filled, 9 open",
+   "ledger_n_frozen": 9,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 9,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 9
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:SAKATA_FLAG",
+   "name": "SAKATA_DALTON:SAKATA_FLAG",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:SAKATA_FLAG.net_r",
+   "note": "9 frozen, 0 filled, 9 open",
+   "ledger_n_frozen": 9,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 9,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 9
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:SAKATA_FLUSH_RECLAIM",
+   "name": "SAKATA_DALTON:SAKATA_FLUSH_RECLAIM",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:SAKATA_FLUSH_RECLAIM.net_r",
+   "note": "1 frozen, 0 filled, 1 open",
+   "ledger_n_frozen": 1,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 1,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 1
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:SAKATA_MA_RECLAIM_TAG",
+   "name": "SAKATA_DALTON:SAKATA_MA_RECLAIM_TAG",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:SAKATA_MA_RECLAIM_TAG.net_r",
+   "note": "20 frozen, 0 filled, 20 open",
+   "ledger_n_frozen": 20,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 20,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 20
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:SAKATA_OOPS_REVERSAL",
+   "name": "SAKATA_DALTON:SAKATA_OOPS_REVERSAL",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:SAKATA_OOPS_REVERSAL.net_r",
+   "note": "4 frozen, 0 filled, 4 open",
+   "ledger_n_frozen": 4,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 4,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 4
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:SAKATA_SHAKEOUT_RECLAIM",
+   "name": "SAKATA_DALTON:SAKATA_SHAKEOUT_RECLAIM",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:SAKATA_SHAKEOUT_RECLAIM.net_r",
+   "note": "153 frozen, 0 filled, 153 open",
+   "ledger_n_frozen": 153,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 153,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 153
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:SAKATA_STAGE2_PIVOT",
+   "name": "SAKATA_DALTON:SAKATA_STAGE2_PIVOT",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:SAKATA_STAGE2_PIVOT.net_r",
+   "note": "43 frozen, 0 filled, 43 open",
+   "ledger_n_frozen": 43,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 43,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 43
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:SAKATA_UNDERCUT_RALLY_TAG",
+   "name": "SAKATA_DALTON:SAKATA_UNDERCUT_RALLY_TAG",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:SAKATA_UNDERCUT_RALLY_TAG.net_r",
+   "note": "11 frozen, 0 filled, 11 open",
+   "ledger_n_frozen": 11,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 11,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 11
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "SAKATA_DALTON:SAKATA_UR_ARCH",
+   "name": "SAKATA_DALTON:SAKATA_UR_ARCH",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.SAKATA_DALTON:SAKATA_UR_ARCH.net_r",
+   "note": "69 frozen, 0 filled, 69 open",
+   "ledger_n_frozen": 69,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 69,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 69
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "UMANG:UMANG_DEP_ARCH",
+   "name": "UMANG:UMANG_DEP_ARCH",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.UMANG:UMANG_DEP_ARCH.net_r",
+   "note": "21 frozen, 0 filled, 21 open",
+   "ledger_n_frozen": 21,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 21,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 21
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "UMANG:UMANG_EP_AHEAD_TAG",
+   "name": "UMANG:UMANG_EP_AHEAD_TAG",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.UMANG:UMANG_EP_AHEAD_TAG.net_r",
+   "note": "2 frozen, 0 filled, 2 open",
+   "ledger_n_frozen": 2,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 2,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 2
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "UMANG:UMANG_EP_ARCH",
+   "name": "UMANG:UMANG_EP_ARCH",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.UMANG:UMANG_EP_ARCH.net_r",
+   "note": "24 frozen, 0 filled, 24 open",
+   "ledger_n_frozen": 24,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 24,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 24
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "UMANG:UMANG_EP_SPRING_ARCH",
+   "name": "UMANG:UMANG_EP_SPRING_ARCH",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.UMANG:UMANG_EP_SPRING_ARCH.net_r",
+   "note": "12 frozen, 0 filled, 12 open",
+   "ledger_n_frozen": 12,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 12,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 12
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "UMANG:UMANG_OVERSOLD_UNDERCUT",
+   "name": "UMANG:UMANG_OVERSOLD_UNDERCUT",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.UMANG:UMANG_OVERSOLD_UNDERCUT.net_r",
+   "note": "1 frozen, 0 filled, 1 open",
+   "ledger_n_frozen": 1,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 1,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 1
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "UMANG:UMANG_RECURSION",
+   "name": "UMANG:UMANG_RECURSION",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.UMANG:UMANG_RECURSION.net_r",
+   "note": "148 frozen, 0 filled, 148 open",
+   "ledger_n_frozen": 148,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 148,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 148
+   },
+   "state_used": "pooled"
+  },
+  {
+   "id": "UMANG:UMANG_SPURT",
+   "name": "UMANG:UMANG_SPURT",
+   "maturity": "EXPERIMENTAL",
+   "maturityBasis": "teacher setup (PE_TEACHERS): untested, PROVISIONAL or doc-only parameters; no forward evidence yet; attention only",
+   "maturitySource": null,
+   "paper_n": 0,
+   "mean_r": null,
+   "ci95": null,
+   "median_r": null,
+   "source_file": "SatMaps/web/public/data/lane_ledgers.json",
+   "key_path": "lanes.UMANG:UMANG_SPURT.net_r",
+   "note": "11 frozen, 0 filled, 11 open",
+   "ledger_n_frozen": 11,
+   "ledger_n_filled": 0,
+   "ledger_n_open": 11,
+   "lift_r": null,
+   "lift_ci95": null,
+   "sizing": {
+    "pilot": 0,
+    "attention_only": 11
+   },
+   "state_used": "pooled"
+  }
+ ],
+ "feeds": [
+  {
+   "id": "earnings",
+   "status": "BLOCKED",
+   "reason": "earningspulse.ai has no unattended export: non-browser requests get a Vercel Security Checkpoint (HTTP 429, X-Vercel-Mitigated: challenge) and the old ingester's input is a hand-saved page dump (indicators/90_reference/EP.txt, saved 2026-09-14). No snapshot newer than that exists in design/data/feeds/_snapshots/.",
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.earnings.status"
+  },
+  {
+   "id": "results_nse",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.results_nse.status"
+  },
+  {
+   "id": "deals",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.deals.status"
+  },
+  {
+   "id": "announcements",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.announcements.status"
+  },
+  {
+   "id": "insider",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.insider.status"
+  },
+  {
+   "id": "fo_oi",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.fo_oi.status"
+  },
+  {
+   "id": "ipo_identity",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.ipo_identity.status"
+  },
+  {
+   "id": "deals_short",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.deals_short.status"
+  },
+  {
+   "id": "shareholding",
+   "status": "PARTIAL",
+   "reason": "6 rows are master_only (XBRL not fetched or unreadable)",
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.shareholding.status"
+  },
+  {
+   "id": "pledge",
+   "status": "FAILED",
+   "reason": "NSE serves zero pledged-data rows (corporate-pledgedata csv header only; corporate-pledge-holding says NUMBER_OF_COMPANY='0'); quarter-end promoter pledge is in shareholding.jsonl",
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.pledge.status"
+  },
+  {
+   "id": "sast",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.sast.status"
+  },
+  {
+   "id": "index_history",
+   "status": "PARTIAL",
+   "reason": "0 invalid rows dropped; index dates missing vs union: {'NIFTY 50': 0, 'NIFTY MIDCAP 150': 2141, 'NIFTY SMALLCAP 250': 2141, 'NIFTY 500': 0}",
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.index_history.status"
+  },
+  {
+   "id": "fiidii_cash",
+   "status": "PARTIAL",
+   "reason": "endpoint serves the latest session only; rows are what has been accumulated since the first run",
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.fiidii_cash.status"
+  },
+  {
+   "id": "index_events",
+   "status": "PARTIAL",
+   "reason": "member symbols come from a hand-read seed: 4 of 473 press releases seeded; all other releases carry no symbols (PDF-only)",
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.index_events.status"
+  },
+  {
+   "id": "participant_oi",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.participant_oi.status"
+  },
+  {
+   "id": "fo_ban",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.fo_ban.status"
+  },
+  {
+   "id": "fno_symbols",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.fno_symbols.status"
+  },
+  {
+   "id": "price_bands",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.price_bands.status"
+  },
+  {
+   "id": "corp_actions",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.corp_actions.status"
+  },
+  {
+   "id": "india_vix",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.india_vix.status"
+  },
+  {
+   "id": "nifty500_membership",
+   "status": "PARTIAL",
+   "reason": "Historical ad-hoc, symbol changes and unsupported PDF layouts require source review; absence is unknown.",
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.nifty500_membership.status"
+  },
+  {
+   "id": "announcements_archive",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.announcements_archive.status"
+  },
+  {
+   "id": "nse_cash_turnover",
+   "status": "OK",
+   "reason": null,
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.nse_cash_turnover.status"
+  },
+  {
+   "id": "india_10y_index",
+   "status": "PARTIAL",
+   "reason": "NOT-COVERED: India 10Y yield; index levels cannot form a yield spread",
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.india_10y_index.status"
+  },
+  {
+   "id": "fpi_investment",
+   "status": "PARTIAL",
+   "reason": "Depository equity stock-exchange FPI reporting dates, not NSE FII cash; not substituted into cash axes",
+   "source_file": "SatMaps/design/data/feeds/feed_registry.json",
+   "key_path": "feeds.fpi_investment.status"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "attribution_id": "attr-satmaps-portfolio-v2-20260926-001",
+ "generated": "2026-09-26T22:46:52.726931+05:30",
+ "r_column": "r_geo_floored",
+ "risk_per_trade_rupees": 2000.0,
+ "start_capital_rupees": 100000.0,
+ "max_open_risk_frac": 0.08,
+ "admitted_research_cells": 60,
+ "effective_policy_cells_used": 11,
+ "regime_cell_counts": {
+  "BEAR": {
+   "approved": 13,
+   "evaluated": 210,
+   "f": 0.25
+  },
+  "BULL": {
+   "approved": 31,
+   "evaluated": 210,
+   "f": 0.25
+  },
+  "CHOP": {
+   "approved": 16,
+   "evaluated": 210,
+   "f": 0.25
+  }
+ },
+ "selection_rule": "one policy_matrix cell per family x regime; one family per session x symbol by cell ciLo; then RS63 descending, cell ciLo, stable symbol/family; realised R and exit order are never read during selection",
+ "book": {
+  "rows": 22119111,
+  "bookable_effective_policy_outcomes": 106064,
+  "unique_candidates": 102506,
+  "family_variants_removed": 3553,
+  "selected_in_base_arm": 391,
+  "excluded_exit_day_outside_calendar": 5,
+  "sessions": 3941,
+  "first_session": "2010-06-24",
+  "last_session": "2026-09-18"
+ },
+ "p_and_l_day_inference": "exit day = session + hold_days counted in the artifact's own session calendar. NOT a stored exit date.",
+ "arms": {
+  "A_open_risk_only": {
+   "status": "OK",
+   "n_days": 3942,
+   "ruined": false,
+   "min_equity": 4200.093682796374,
+   "sharpe": 0.11718761749281618,
+   "sortino": 0.11736317920465388,
+   "max_drawdown": 0.9631978320890704,
+   "p90_max_drawdown": 0.9732868992392193,
+   "cagr": -0.042687196133240235,
+   "mar": -0.044318202046464736,
+   "longest_underwater_sessions": 3840,
+   "avg_exposure_rupees": 1902.2367971279666,
+   "turnover_trades_per_session": 0.09921339761481858,
+   "final_equity": 50539.19926331559,
+   "total_r": -49.46080073668442,
+   "trades": 391,
+   "gross_pnl_rupees": -49460.800736684374,
+   "win_rate": 0.36828644501278773,
+   "mean_r": -0.06727041371995607,
+   "dropped_no_headroom": 102115,
+   "dropped_concentration": 0,
+   "resized_for_remaining_headroom": 342,
+   "note": "global open-risk cap only; no concentration layer"
+  },
+  "B_cap2_per_symbol": {
+   "status": "OK",
+   "n_days": 3942,
+   "ruined": false,
+   "min_equity": 4200.093682796374,
+   "sharpe": 0.11718761749281618,
+   "sortino": 0.11736317920465388,
+   "max_drawdown": 0.9631978320890704,
+   "p90_max_drawdown": 0.9732868992392193,
+   "cagr": -0.042687196133240235,
+   "mar": -0.044318202046464736,
+   "longest_underwater_sessions": 3840,
+   "avg_exposure_rupees": 1902.2367971279666,
+   "turnover_trades_per_session": 0.09921339761481858,
+   "final_equity": 50539.19926331559,
+   "total_r": -49.46080073668442,
+   "trades": 391,
+   "gross_pnl_rupees": -49460.800736684374,
+   "win_rate": 0.36828644501278773,
+   "mean_r": -0.06727041371995607,
+   "dropped_no_headroom": 102115,
+   "dropped_concentration": 0,
+   "resized_for_remaining_headroom": 342,
+   "note": "per-symbol stand-in only; the specified industry/theme and 60-session correlation caps remain NOT IMPLEMENTED because the trade artifact carries no taxonomy/history"
+  },
+  "C_cap_plus_regime_scaler": {
+   "status": "OK",
+   "n_days": 3942,
+   "ruined": false,
+   "min_equity": 46687.56925687385,
+   "sharpe": 0.11770601946604414,
+   "sortino": 0.11481416555124127,
+   "max_drawdown": 0.5423496215813043,
+   "p90_max_drawdown": 0.5685054159995834,
+   "cagr": 0.007424540705234017,
+   "mar": 0.013689584005952875,
+   "longest_underwater_sessions": 3574,
+   "avg_exposure_rupees": 1393.4972424968523,
+   "turnover_trades_per_session": 0.06952550114184217,
+   "final_equity": 112267.25014302622,
+   "total_r": 12.26725014302622,
+   "trades": 274,
+   "gross_pnl_rupees": 12267.250143026307,
+   "win_rate": 0.39416058394160586,
+   "mean_r": 0.015468336284894794,
+   "dropped_no_headroom": 102232,
+   "dropped_concentration": 0,
+   "resized_for_remaining_headroom": 260,
+   "f_by_regime": {
+    "BEAR": 0.25,
+    "BULL": 0.25,
+    "CHOP": 0.25
+   },
+   "note": "B plus f(regime)=approved cells / all evaluated cells in that regime, floored at 0.25; denominator comes from the hash-pinned edge-cell sidecar"
+  }
+ },
+ "promotion_rule": "\u00a711.5: promote only if validation Sharpe improves AND p90 max drawdown does not rise",
+ "verdicts": {
+  "B_cap2_per_symbol": "does not meet the \u00a711.5 rule",
+  "C_cap_plus_regime_scaler": "PROMOTE"
+ },
+ "selection_conclusive": true,
+ "full_ablation_complete": false,
+ "completion_marker": "PORTFOLIO_SELECTION_RULE_COMPLETE",
+ "not_run_reason": null,
+ "limits": [
+  "The 60-session correlation rule (>= 0.7 names count as one bet) is NOT IMPLEMENTED: the trade artifact carries no return history. It is reported as absent rather than approximated - an approximate correlation would cap the wrong pairs silently.",
+  "Arm B applies a per-SYMBOL cap as a stand-in for the per-industry cap. It can only bind harder than the spec's rule; it is not the spec's rule.",
+  "The regime exposure scaler uses admitted/all-evaluated cells by regime from the hash-pinned edge sidecar; the 0.25 floor is applied explicitly.",
+  "Risk-free rate is 0, so Sharpe here is a pure-excess figure and is not comparable to a published Sharpe.",
+  "P&L is assigned to the exit session inferred from hold_days. A wrong calendar would reshape the drawdown, which is what the ablation measures."
+ ]
+}

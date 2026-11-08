@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SatMaps · Advanced Effects Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="newsprint.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/Flip.min.js"></script>
+<style>
+  html,body{margin:0;background:var(--newsprint);}
+  body{padding-bottom:80px;}
+  .gallery{max-width:1400px;margin:0 auto;padding:0 16px;}
+  .lib-note{font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);border:1px dashed var(--ink-muted);padding:10px 14px;margin:16px 0;}
+  .lib-note b{color:var(--ink);}
+  .panel{background:var(--paper);border:var(--card-border);box-shadow:6px 6px 0 var(--ink);margin:26px 0;}
+  .panel-flag{background:var(--ink);color:var(--newsprint);display:flex;align-items:baseline;gap:12px;padding:9px 14px;}
+  .panel-flag .pid{font-family:var(--font-mono);font-size:12px;border:1px solid var(--newsprint);padding:1px 6px;}
+  .panel-flag h2{font-family:var(--font-ui);font-weight:700;font-size:17px;text-transform:uppercase;margin:0;}
+  .panel-reveal{padding:8px 14px;border-bottom:var(--rule-inner);font-size:13px;color:var(--ink-muted);font-style:normal;}
+  .panel-reveal b{color:var(--ink);font-weight:700;}
+  .panel-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;border-bottom:var(--rule-hair);}
+  .panel-body{padding:10px 14px 16px;position:relative;}
+  .btn{font-family:var(--font-mono);font-size:12px;font-weight:700;text-transform:uppercase;border:2px solid var(--ink);background:var(--paper);padding:5px 11px;cursor:pointer;}
+  .btn.sel{background:var(--ink);color:var(--newsprint);}
+  .btn.play{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .perf-badge{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);}
+  svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink);}
+  .axis path,.axis line{stroke:var(--ink);}
+  .tt{position:absolute;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-family:var(--font-mono);font-size:11px;padding:6px 8px;pointer-events:none;z-index:200;display:none;max-width:220px;}
+  .xh-dim{opacity:.15!important;}
+  .xh-active{stroke:var(--blue)!important;stroke-width:2px!important;}
+  /* E10 ticker */
+  .ticker-wrap{overflow:hidden;border:2px solid var(--ink);background:var(--newsprint);height:34px;position:relative;}
+  .ticker-track{display:flex;position:absolute;white-space:nowrap;height:34px;align-items:center;will-change:transform;}
+  .ticker-item{font-family:var(--font-mono);font-size:13px;padding:0 18px;border-right:1px solid var(--ink-muted);display:flex;gap:6px;align-items:center;}
+  .ticker-static{display:none;}
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{display:none!important;}
+    .ticker-static{display:flex;flex-wrap:wrap;gap:10px;padding:6px 10px;}
+  }
+  .night-toggle{margin-left:auto;}
+  .badge-lib{font-family:var(--font-mono);font-size:10px;background:var(--blue);color:#fff;padding:1px 6px;}
+  .glow-dot{filter:drop-shadow(0 0 3px var(--blue));}
+  .card-mini{border:2px solid var(--ink);background:var(--paper);padding:8px;font-family:var(--font-mono);font-size:11px;}
+  .flip-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;}
+  .flip-card{border:2px solid var(--ink);background:var(--paper);padding:6px 8px;font-family:var(--font-mono);font-size:11px;box-shadow:3px 3px 0 var(--ink);}
+  .flip-card .fc-rank{font-weight:700;color:var(--blue);}
+  .waffle-grid{display:grid;grid-template-columns:repeat(10,14px);grid-auto-rows:14px;gap:2px;}
+  .waffle-cell{width:14px;height:14px;background:var(--hover);border:1px solid rgba(18,18,18,.15);}
+  .waffle-cell.on{background:var(--up);}
+  .cal-strip{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;}
+  .cal-cell{height:18px;border:1px solid var(--ink);}
+  .drawer-morph{position:fixed;top:0;right:0;width:420px;max-width:90vw;height:100%;background:var(--paper);border-left:2px solid var(--ink);box-shadow:-10px 0 0 var(--blue);z-index:500;overflow-y:auto;display:none;}
+  .drawer-morph.open{display:block;}
+  .drawer-head{background:var(--ink);color:var(--newsprint);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;}
+  .drawer-sec{padding:10px 14px;border-bottom:var(--rule-hair);opacity:0;}
+  .backdrop-morph{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:400;display:none;}
+  .backdrop-morph.open{display:block;}
+  .chip-flow{display:inline-block;border:2px solid var(--ink);background:var(--paper);padding:6px 10px;margin:3px;cursor:pointer;font-family:var(--font-mono);font-size:12px;box-shadow:3px 3px 0 var(--ink);}
+  footer.gal{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);text-align:center;padding:24px;}
+</style>
+</head>
+<body class="sm-root">
+<div class="sm-masthead">
+  <div class="sm-brand"><div class="sm-mark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="sm-wordmark">SatMaps</div></div>
+  <div style="display:flex;align-items:center;padding:0 16px;font-family:var(--font-ui);font-weight:700;text-transform:uppercase;font-size:13px;">Advanced Effects Gallery</div>
+  <div class="sm-masthead-right">
+    <div id="session-stamp">25 SEP 2026 · EOD</div>
+    <div class="night-toggle"><button class="btn" id="theme-toggle">Night</button></div>
+  </div>
+</div>
+
+<div class="gallery">
+  <div class="lib-note">
+    <b>Library decision (preview-only, CDN, not vendored):</b>
+    D3 v7 — ISC license, ~85 KB gz (core+force+hierarchy+shape modules bundled). GSAP 3 + Flip plugin —
+    now fully free (no Club GreenSock paywall since 2025), standard "no-charge" license, ~50 KB gz core + ~8 KB gz Flip.
+    Both loaded here via <span class="badge-lib">cdn.jsdelivr.net</span> script tags for this preview only.
+    If the owner approves, the product build must vendor both inline (base64 or embedded &lt;script&gt;) per the
+    offline single-file rule, and the byte delta (~140 KB gz combined) must be measured against the current
+    build size before adoption.
+  </div>
+  <div id="root"></div>
+</div>
+<footer class="gal">SatMaps Effects Gallery · built 2026-09-28 on real 25-Sep-2026 EOD data (design/previews/effects_data.json) · candle decode skipped this pass (see meta.note in the JSON)</footer>
+
+<div class="tt" id="tooltip"></div>
+<div class="backdrop-morph" id="backdrop"></div>
+<div class="drawer-morph" id="drawer"></div>
+
+<script>
+if (window.gsap && window.Flip) { gsap.registerPlugin(Flip); }
+const TOK = getComputedStyle(document.documentElement);
+function tok(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('theme-toggle').addEventListener('click', ()=>{
+  const root = document.documentElement;
+  const cur = root.getAttribute('data-theme') === 'dark' ? null : 'dark';
+  if (cur) root.setAttribute('data-theme','dark'); else root.removeAttribute('data-theme');
+});
+
+const tt = document.getElementById('tooltip');
+function showTT(html, x, y){ tt.innerHTML = html; tt.style.display='block'; tt.style.left=(x+16)+'px'; tt.style.top=(y+16)+'px'; }
+function hideTT(){ tt.style.display='none'; }
+
+// ---------- cross-highlight bus (E12) ----------
+const xhListeners = [];
+function xhRegister(fn){ xhListeners.push(fn); }
+function xhSet(sym){ xhListeners.forEach(fn=>fn(sym)); }
+document.addEventListener('mouseover', (e)=>{
+  const el = e.target.closest('[data-sym]');
+  if (el) xhSet(el.getAttribute('data-sym'));
+});
+document.addEventListener('mouseout', (e)=>{
+  const el = e.target.closest('[data-sym]');
+  if (el) xhSet(null);
+});
+
+fetch('effects_data.json').then(r=>r.json()).then(boot).catch(err=>{
+  document.getElementById('root').innerHTML = '<div class="sm-empty">Could not load effects_data.json — serve this folder with a local HTTP server. ('+err+')</div>';
+});
+
+function fmtPct(v){ if (v===null||v===undefined||isNaN(v)) return '—'; return (v>0?'+':'')+v.toFixed(2)+'%'; }
+function clr(v){ return v>0 ? tok('--up') : (v<0 ? tok('--down') : tok('--ink-muted')); }
+
+function boot(DATA){
+  window.DATA = DATA;
+  const root = d3.select('#root');
+  buildE10(DATA); // masthead ticker sits at top of gallery
+  buildE01(DATA);
+  buildE02(DATA);
+  buildE03(DATA);
+  buildE04(DATA);
+  buildE05(DATA);
+  buildE06(DATA);
+  buildE07(DATA);
+  buildE08(DATA);
+  buildE09(DATA);
+  buildE11note();
+  buildE12note();
+}
+
+function panel(id, title, reveal){
+  const p = d3.select('#root').append('div').attr('class','panel').attr('id',id);
+  const flag = p.append('div').attr('class','panel-flag');
+  flag.append('span').attr('class','pid').text(id.toUpperCase());
+  flag.append('h2').text(title);
+  p.append('div').attr('class','panel-reveal').html('<b>Reveals:</b> '+reveal);
+  return p;
+}
+
+/* ================= E01 Flow beeswarm ================= */
+function buildE01(DATA){
+  const p = panel('e01','Flow — beeswarm + violin','one dot per stock, grouped by sector, sorted by return; violin shows the density of the move; dot size is turnover; extreme movers stack at the dashed edges.');
+  const ctl = p.append('div').attr('class','panel-controls');
+  const windows = [['c','1D'],['c5','5D'],['c21','21D']];
+  let curWin = 'c';
+  windows.forEach(([k,label])=>{
+    ctl.append('button').attr('class','btn'+(k===curWin?' sel':'')).attr('data-w',k).text(label)
+      .on('click', function(){ curWin = this.getAttribute('data-w'); ctl.selectAll('.btn').classed('sel', function(){return this.getAttribute('data-w')===curWin;}); resort(curWin, true); });
+  });
+  const playBtn = ctl.append('button').attr('class','btn play').text('▶ Play');
+  ctl.append('span').attr('class','perf-badge').attr('id','e01-perf').text('');
+  const countLine = p.append('div').attr('class','panel-reveal').attr('id','e01-counts').style('font-family','var(--font-mono)');
+
+  const body = p.append('div').attr('class','panel-body').style('position','relative');
+  const W = 1320, H = 560, margin = {top:14,right:16,bottom:56,left:44};
+  const edgeBand = 22; // px reserved top+bottom for edge stacks, inside margin.top/bottom
+  const svg = body.append('svg').attr('viewBox',[0,0,W,H]).attr('width','100%').attr('height',H);
+
+  // isNull: stock-level sector lookup failures / unmapped rows -> go to a null tray, not a fake column
+  const isNullSector = s => !s.sector || /^\(.*\)$/.test(String(s.sector).trim());
+  const allStocks = DATA.stocks.filter(s=>s.turnoverCr>0 && typeof s.c === 'number');
+  const stocks = allStocks.filter(s=>!isNullSector(s));
+  const nullStocks = allStocks.filter(isNullSector);
+  const sectors = Array.from(new Set(stocks.map(s=>s.sector))).sort();
+  const x = d3.scalePoint(sectors, [margin.left+70, W-margin.right-20]).padding(0.7);
+  const r = d3.scaleSqrt().domain([0, d3.max(stocks,d=>d.turnoverCr)||1]).range([1.6,9]);
+
+  const violinLayer = svg.append('g').attr('id','violins');
+  const edgeLayer = svg.append('g').attr('id','edges');
+  const dotLayer = svg.append('g').attr('id','dots');
+  const axisLayer = svg.append('g');
+  const footerLayer = svg.append('g').attr('id','footers');
+  const brushLayer = svg.append('g').attr('class','brush');
+
+  const yAxisG = axisLayer.append('g').attr('class','axis').attr('transform',`translate(${margin.left},0)`);
+  const zeroLine = axisLayer.append('line').attr('x1',margin.left).attr('x2',W-margin.right).attr('stroke',tok('--ink')).attr('stroke-width',1);
+  const sectorLabels = axisLayer.append('g');
+  sectors.forEach(sec=>{
+    sectorLabels.append('text').attr('x',x(sec)).attr('y',H-margin.bottom+16).attr('text-anchor','middle').style('font-size','9px').text(sec.length>14? sec.slice(0,13)+'…':sec);
+  });
+
+  function kde(values, bandwidth, ticks){
+    const K = v => Math.abs(v)<=1 ? 0.75*(1-v*v) : 0;
+    return ticks.map(t=>[t, d3.mean(values, v=>K((t-v)/bandwidth))/bandwidth]);
+  }
+
+  // per-window plot domain from real 2nd/98th percentile of THAT window's returns (not a fixed clamp)
+  function windowDomain(winKey){
+    const vals = stocks.map(s=>s[winKey]).filter(v=>typeof v==='number').sort(d3.ascending);
+    const p2 = d3.quantile(vals,0.02), p98 = d3.quantile(vals,0.98);
+    const pad = (p98-p2)*0.06;
+    return [p2-pad, p98+pad];
+  }
+
+  let posMap = new Map(); // symbol -> {x,y} continuity across resorts
+  let nodes = [];
+  let yScale;
+
+  function buildNodes(winKey){
+    const [lo,hi] = windowDomain(winKey);
+    yScale = d3.scaleLinear().domain([lo,hi]).range([H-margin.bottom-edgeBand, margin.top+edgeBand]).clamp(true);
+    return stocks.map(s=>{
+      const val = s[winKey];
+      const edge = val<lo ? 'lo' : (val>hi ? 'hi' : null);
+      const tx = x(s.sector);
+      const ty = edge==='hi' ? margin.top+edgeBand*0.4 : edge==='lo' ? H-margin.bottom-edgeBand*0.4 : yScale(val);
+      const prev = posMap.get(s.s);
+      return {
+        s: s.s, sector: s.sector, val, turnover: s.turnoverCr, edge,
+        tx, ty,
+        x: prev ? prev.x : tx, y: prev ? prev.y : ty
+      };
+    });
+  }
+
+  function drawViolins(winKey, domain){
+    const [lo,hi] = domain;
+    const ticks = d3.range(lo, hi+1e-9, (hi-lo)/40);
+    violinLayer.selectAll('path').remove();
+    sectors.forEach(sec=>{
+      const vals = stocks.filter(s=>s.sector===sec).map(s=>Math.max(lo,Math.min(hi,s[winKey])));
+      if (vals.length<3) return;
+      const dens = kde(vals, (hi-lo)/22, ticks);
+      const maxD = d3.max(dens, d=>d[1]) || 1;
+      const wscale = d3.scaleLinear().domain([0,maxD]).range([0,34]);
+      const area = d3.area().curve(d3.curveBasis)
+        .x0(d=> x(sec) - wscale(d[1]))
+        .x1(d=> x(sec) + wscale(d[1]))
+        .y(d=> yScale(d[0]));
+      violinLayer.append('path').datum(dens).attr('d',area).attr('fill', tok('--hover')).attr('opacity',0.7).attr('stroke',tok('--ink-muted')).attr('stroke-width',0.6);
+    });
+  }
+
+  function drawEdgeBands(){
+    edgeLayer.selectAll('*').remove();
+    edgeLayer.append('line').attr('x1',margin.left).attr('x2',W-margin.right)
+      .attr('y1',margin.top+edgeBand).attr('y2',margin.top+edgeBand)
+      .attr('stroke',tok('--ink-muted')).attr('stroke-dasharray','3,3');
+    edgeLayer.append('line').attr('x1',margin.left).attr('x2',W-margin.right)
+      .attr('y1',H-margin.bottom-edgeBand).attr('y2',H-margin.bottom-edgeBand)
+      .attr('stroke',tok('--ink-muted')).attr('stroke-dasharray','3,3');
+    edgeLayer.append('text').attr('x',margin.left+2).attr('y',margin.top+edgeBand-6).style('font-size','8px').style('fill',tok('--ink-muted')).text('▲ beyond 98th pct');
+    edgeLayer.append('text').attr('x',margin.left+2).attr('y',H-margin.bottom-edgeBand+16).style('font-size','8px').style('fill',tok('--ink-muted')).text('▼ below 2nd pct');
+  }
+
+  function drawFooters(winKey){
+    footerLayer.selectAll('*').remove();
+    sectors.forEach(sec=>{
+      const members = stocks.filter(s=>s.sector===sec);
+      const vals = members.map(s=>s[winKey]).filter(v=>typeof v==='number');
+      const up = vals.filter(v=>v>0).length;
+      const breadthPct = vals.length ? Math.round(100*up/vals.length) : 0;
+      const med = d3.median(vals) || 0;
+      const fy = H-margin.bottom+30;
+      const g = footerLayer.append('g').attr('transform',`translate(${x(sec)},${fy})`);
+      g.append('text').attr('text-anchor','middle').style('font-size','10px').style('font-weight','700')
+        .style('fill', breadthPct>=50? tok('--up'): tok('--down'))
+        .text((breadthPct>=50?'▲ ':'▼ ')+breadthPct+'%');
+      g.append('text').attr('y',13).attr('text-anchor','middle').style('font-size','9px').style('fill', clr(med))
+        .text(fmtPct(med));
+    });
+  }
+
+  function updateCounts(){
+    d3.select('#e01-counts').html(`<b>${allStocks.length}</b> rows &middot; <b>${stocks.length}</b> plotted &middot; <span style="border:1px dashed var(--ink-muted);padding:1px 6px;">null tray: ${nullStocks.length} (unmapped / sector lookup failed)</span>`);
+  }
+  updateCounts();
+
+  function resort(winKey, animate){
+    const domain = windowDomain(winKey);
+    nodes = buildNodes(winKey);
+    drawViolins(winKey, domain);
+    drawEdgeBands();
+    drawFooters(winKey);
+    yAxisG.call(d3.axisLeft(yScale).ticks(6).tickFormat(d=>d.toFixed(1)+'%'));
+    zeroLine.attr('y1', yScale(0)).attr('y2', yScale(0)).attr('opacity', (0>=domain[0]&&0<=domain[1])?1:0);
+
+    const sim = d3.forceSimulation(nodes)
+      .force('x', d3.forceX(d=>d.tx).strength(1))
+      .force('y', d3.forceY(d=>d.ty).strength(1))
+      .force('collide', d3.forceCollide(d=> r(d.turnover)+0.6).iterations(2))
+      .stop();
+
+    const sel = dotLayer.selectAll('circle').data(nodes, d=>d.s);
+    const merged = sel.enter().append('circle')
+      .attr('r', d=>r(d.turnover))
+      .attr('cx', d=>d.x).attr('cy', d=>d.y)
+      .attr('data-sym', d=>d.s)
+      .attr('stroke', d=> d.edge? tok('--ink') : 'none').attr('stroke-width', d=>d.edge?0.6:0).attr('stroke-dasharray', d=>d.edge?'1,1':null)
+      .on('mousemove', function(e,d){ showTT(`<b>${d.s}</b><br>${d.sector}<br>ret ${fmtPct(d.val)}${d.edge?' (edge-clamped)':''}<br>turnover ₹${d.turnover.toFixed(1)}cr`, e.clientX, e.clientY); })
+      .on('mouseleave', hideTT)
+      .merge(sel);
+    merged.attr('fill', d=> d.val>0.05?tok('--up'): (d.val<-0.05?tok('--down'):tok('--ink-muted')))
+      .attr('opacity',0.82);
+    sel.exit().remove();
+
+    const perfEl = d3.select('#e01-perf');
+    if (REDUCED || !animate){
+      // instant: jump straight to target, no per-frame animation
+      sim.stop();
+      for (let i=0;i<60;i++) sim.tick();
+      dotLayer.selectAll('circle').attr('cx',d=>d.x).attr('cy',d=>d.y);
+      nodes.forEach(n=>posMap.set(n.s,{x:n.x,y:n.y}));
+      perfEl.text('instant (reduced motion or first paint)');
+      return;
+    }
+    const maxTicks = 60, ticksPerFrame = 5;
+    let done = 0;
+    const frameTimes = [];
+    const circleSel = dotLayer.selectAll('circle');
+    function frame(){
+      const t0 = performance.now();
+      for (let i=0;i<ticksPerFrame && done<maxTicks; i++, done++) sim.tick();
+      circleSel.attr('cx',d=>d.x).attr('cy',d=>d.y);
+      frameTimes.push(performance.now()-t0);
+      if (done<maxTicks){
+        requestAnimationFrame(frame);
+      } else {
+        nodes.forEach(n=>posMap.set(n.s,{x:n.x,y:n.y}));
+        const avg = d3.mean(frameTimes), max = d3.max(frameTimes);
+        perfEl.text(`sim ${nodes.length} nodes: ${maxTicks} ticks / ${frameTimes.length} frames · avg ${avg.toFixed(2)}ms/frame · worst ${max.toFixed(2)}ms`);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  resort(curWin, false);
+
+  // brush on return axis — visibly styled, fades non-selected dots to 15%
+  const brush = d3.brushY().extent([[margin.left-10, margin.top],[margin.left+10, H-margin.bottom]])
+    .on('start brush', (ev)=>{
+      if (!ev.selection) { dotLayer.selectAll('circle').attr('opacity',0.82); return; }
+      const [y0,y1] = ev.selection.map(yScale.invert).sort((a,b)=>a-b);
+      dotLayer.selectAll('circle').attr('opacity', d=> (d.val>=y0 && d.val<=y1) ? 0.95 : 0.15);
+    })
+    .on('end', (ev)=>{ if(!ev.selection) dotLayer.selectAll('circle').attr('opacity',0.82); });
+  brushLayer.call(brush);
+  brushLayer.selectAll('.selection').attr('fill', tok('--blue')).attr('fill-opacity',0.18).attr('stroke', tok('--blue')).attr('stroke-width',2);
+  brushLayer.selectAll('.handle').attr('fill', tok('--blue'));
+
+  // Play: cycle windows with comet trail
+  playBtn.on('click', ()=>{
+    if (REDUCED) return;
+    const seq = ['c','c5','c21','c'];
+    let i=0;
+    function step(){
+      if (i>=seq.length) return;
+      const prev = nodes.map(d=>({x:d.x,y:d.y,s:d.s}));
+      curWin = seq[i];
+      ctl.selectAll('.btn').classed('sel', function(){ return this.getAttribute && this.getAttribute('data-w')===curWin; });
+      const ghosts = dotLayer.selectAll('.ghost').data(prev, d=>d.s);
+      ghosts.enter().append('circle').attr('class','ghost').attr('r',2.2).attr('fill',tok('--blue')).attr('opacity',0.5)
+        .attr('cx',d=>d.x).attr('cy',d=>d.y)
+        .merge(ghosts)
+        .transition().duration(700).attr('opacity',0).remove();
+      resort(curWin, true);
+      i++;
+      setTimeout(step, 1300);
+    }
+    step();
+  });
+  xhRegister(sym=>{
+    dotLayer.selectAll('circle:not(.ghost)').classed('xh-dim', d=> sym && d.s!==sym);
+  });
+}
+
+/* ================= E02 Treemap ================= */
+function buildE02(DATA){
+  const p = panel('e02','Map — treemap','turnover by sector then theme; tile size = money traded today; colour = return; click a sector to zoom.');
+  const ctl = p.append('div').attr('class','panel-controls');
+  const windows = [['c','1D'],['c5','5D'],['c21','21D']];
+  let curWin='c';
+  windows.forEach(([k,label])=>{
+    ctl.append('button').attr('class','btn'+(k===curWin?' sel':'')).text(label).on('click', function(){ curWin=k; ctl.selectAll('.btn').classed('sel', function(){return this.textContent===label;}); render(root, true); });
+  });
+  const crumb = ctl.append('div').attr('class','sm-crumb').attr('id','e02-crumb');
+  const body = p.append('div').attr('class','panel-body');
+  const W=1320,H=560;
+  const svg = body.append('svg').attr('viewBox',[0,0,W,H]).attr('width','100%').attr('height',H);
+  const g = svg.append('g');
+
+  const stocks = DATA.stocks.filter(s=>s.turnoverCr>0 && s.sector && s.theme);
+  const nested = d3.rollups(stocks, v=>d3.sum(v,d=>d.turnoverCr), d=>d.sector, d=>d.theme);
+  const rootData = { name:'root', children: nested.map(([sector, themes])=>({
+    name: sector, children: themes.map(([theme, val])=>({name:theme, sector, value: Math.max(val,0.01),
+      ret: d3.mean(stocks.filter(s=>s.sector===sector && s.theme===theme), s=>s[curWin])||0 }))
+  })) };
+  let root;
+  function buildRoot(){
+    const nested2 = d3.rollups(stocks, v=>d3.sum(v,d=>d.turnoverCr), d=>d.sector, d=>d.theme);
+    const rd = { name:'root', children: nested2.map(([sector, themes])=>({ name: sector, children: themes.map(([theme, val])=>({name:theme, sector, value: Math.max(val,0.01), ret: d3.mean(stocks.filter(s=>s.sector===sector && s.theme===theme), s=>s[curWin])||0 })) })) };
+    return d3.hierarchy(rd).sum(d=>d.value).sort((a,b)=>b.value-a.value);
+  }
+  root = buildRoot();
+  d3.treemap().size([W,H]).paddingOuter(2).paddingTop(16).paddingInner(2)(root);
+
+  const colorRet = v => v>2?'#004F34':v>0.4?'#007A50':v>0?'#5FB892':v>-0.4?'#ECE8DF':v>-2?'#E8707F':'#C8102E';
+  let zoomed = null;
+  function crumbSet(names){
+    const c = d3.select('#e02-crumb');
+    c.selectAll('span').remove();
+    names.forEach(n=> c.append('span').text(n));
+  }
+
+  function render(rootNode, animate){
+    root = zoomed ? d3.hierarchy(rootData.children.find(c=>c.name===zoomed) || rootData)
+                  : buildRoot();
+    if (zoomed){
+      const sectorNode = buildRoot().children.find(c=>c.data.name===zoomed);
+      root = d3.hierarchy(sectorNode.data).sum(d=>d.value).sort((a,b)=>b.value-a.value);
+      d3.treemap().size([W,H]).paddingOuter(2).paddingTop(16).paddingInner(2)(root);
+      crumbSet(['All', zoomed]);
+    } else {
+      root = buildRoot();
+      d3.treemap().size([W,H]).paddingOuter(2).paddingTop(16).paddingInner(2)(root);
+      crumbSet(['All']);
+    }
+    const leaves = zoomed ? root.leaves() : root.children;
+    const t = animate ? g.transition().duration(REDUCED?0:600).ease(d3.easeCubicInOut) : g;
+
+    const sel = g.selectAll('g.tile').data(leaves, d=> zoomed? d.data.name : d.data.name);
+    const enter = sel.enter().append('g').attr('class','tile').style('cursor','pointer');
+    enter.append('rect').attr('class','bg');
+    enter.append('title');
+    enter.append('text').attr('class','lbl');
+    enter.append('text').attr('class','ret-lbl');
+
+    const merged = enter.merge(sel);
+    merged.select('rect.bg')
+      .attr('x', d=>d.x0).attr('y', d=>d.y0)
+      .attr('width', d=>Math.max(0,d.x1-d.x0)).attr('height', d=>Math.max(0,d.y1-d.y0))
+      .attr('stroke', tok('--ink')).attr('stroke-width',1)
+      .transition(animate?undefined:null).duration(animate?600:0).delay(d=> animate? (d.x0/W)*300 : 0)
+      .attr('fill', d=> colorRet(zoomed ? d.data.ret : d3.mean((d.children||[]), c=>c.data.ret) || 0))
+      .attr('x', d=>d.x0).attr('y', d=>d.y0).attr('width', d=>Math.max(0,d.x1-d.x0)).attr('height', d=>Math.max(0,d.y1-d.y0));
+    merged.select('text.lbl').attr('x', d=>d.x0+5).attr('y', d=>d.y0+13).style('font-size','10px').style('font-weight','700')
+      .text(d=> (d.x1-d.x0)>40 ? d.data.name.slice(0,18) : '');
+    merged.select('text.ret-lbl').attr('x', d=>d.x0+5).attr('y', d=>d.y0+26).style('font-size','9px')
+      .text(d=> (d.x1-d.x0)>50 && (d.y1-d.y0)>30 ? fmtPct(zoomed? d.data.ret : d3.mean((d.children||[]), c=>c.data.ret)||0) : '');
+    merged.on('mousemove', function(e,d){
+      merged.selectAll('rect.bg').attr('stroke-width', dd=>dd===d?2.4:1);
+      showTT(`<b>${d.data.name}</b><br>turnover ₹${d3.sum(d.leaves? d.leaves(): [d],l=>l.data?.value||0).toFixed(0)}cr<br>ret ${fmtPct(zoomed? d.data.ret : d3.mean((d.children||[]), c=>c.data.ret)||0)}`, e.clientX, e.clientY);
+    }).on('mouseleave', ()=>{ merged.selectAll('rect.bg').attr('stroke-width',1); hideTT(); })
+    .on('click', (e,d)=>{
+      if (!zoomed) { zoomed = d.data.name; render(root, true); }
+    });
+    sel.exit().remove();
+  }
+  render(root, false);
+  d3.select('#e02-crumb').on('click', function(e){ if (e.target.tagName==='SPAN'){ zoomed=null; render(root,true);} });
+}
+
+/* ================= E03 Bump chart + Flip cards ================= */
+function buildE03(DATA){
+  const p = panel('e03','Theme rank — bump chart','how each theme'+"'"+'s rank shifts across four windows; lines draw in; click a window to re-rank the cards with a physical glide.');
+  const ctl = p.append('div').attr('class','panel-controls');
+  const wins = [['medianRel1d','1D'],['medianRel5d','5D'],['medianRel20d','20D'],['medianRel63d','63D']];
+  const body = p.append('div').attr('class','panel-body');
+  const W=1320,H=420,margin={top:20,right:140,bottom:20,left:40};
+  const svg = body.append('svg').attr('viewBox',[0,0,W,H]).attr('width','100%').attr('height',H);
+
+  const themes = DATA.themes.slice(0, 14);
+  const ranksByWin = {};
+  wins.forEach(([k])=>{
+    const sorted = [...themes].sort((a,b)=> (b[k]||-999) - (a[k]||-999));
+    ranksByWin[k] = new Map(sorted.map((t,i)=>[t.name, i+1]));
+  });
+  const x = d3.scalePoint(wins.map(w=>w[1]), [margin.left, W-margin.right]);
+  const y = d3.scaleLinear().domain([1, themes.length]).range([margin.top, H-margin.bottom]);
+  const color = d3.scaleOrdinal(d3.schemeTableau10).domain(themes.map(t=>t.name));
+
+  const g = svg.append('g');
+  wins.forEach(([k,label])=> g.append('text').attr('x',x(label)).attr('y',12).attr('text-anchor','middle').style('font-weight','700').text(label));
+
+  const line = d3.line().x((d,i)=>x(wins[i][1])).y(d=>y(d));
+  const paths = g.selectAll('path.bump').data(themes, d=>d.name).enter().append('path')
+    .attr('class','bump').attr('fill','none')
+    .attr('stroke', d=>color(d.name)).attr('stroke-width',2.2)
+    .attr('data-theme', d=>d.name)
+    .attr('d', d=> line(wins.map(([k])=> ranksByWin[k].get(d.name))));
+
+  paths.each(function(){
+    const len = this.getTotalLength();
+    d3.select(this).attr('stroke-dasharray', len+' '+len).attr('stroke-dashoffset', REDUCED?0:len)
+      .transition().duration(REDUCED?0:1400).ease(d3.easeCubicInOut).attr('stroke-dashoffset',0);
+  });
+
+  const labelsG = g.selectAll('text.tlabel').data(themes, d=>d.name).enter().append('text').attr('class','tlabel')
+    .attr('x', W-margin.right+6).attr('y', d=> y(ranksByWin[wins[wins.length-1][0]].get(d.name)))
+    .style('font-size','10px').style('fill', d=>color(d.name)).text(d=> d.name.length>20? d.name.slice(0,19)+'…' : d.name);
+
+  paths.on('mouseenter', function(e,d){
+    paths.classed('xh-dim', dd=>dd.name!==d.name);
+    labelsG.classed('xh-dim', dd=>dd.name!==d.name);
+  }).on('mouseleave', ()=>{ paths.classed('xh-dim',false); labelsG.classed('xh-dim',false); });
+
+  // FLIP cards
+  const cardsWrap = body.append('div').attr('class','flip-cards').attr('id','e03-cards');
+  wins.forEach(([k,label])=> ctl.append('button').attr('class','btn'+(label==='1D'?' sel':'')).text(label)
+    .on('click', function(){ ctl.selectAll('.btn').classed('sel', function(){return this.textContent===label;}); rerank(k); }));
+
+  function rerank(winKey){
+    const state = Flip.getState('#e03-cards .flip-card');
+    const sorted = [...themes].sort((a,b)=>(b[winKey]||-999)-(a[winKey]||-999));
+    const wrap = document.getElementById('e03-cards');
+    sorted.forEach(t=>{
+      const el = wrap.querySelector(`[data-theme="${CSS.escape(t.name)}"]`);
+      if (el) wrap.appendChild(el);
+      const rankEl = el && el.querySelector('.fc-rank');
+      if (rankEl) rankEl.textContent = '#'+(sorted.indexOf(t)+1);
+      const valEl = el && el.querySelector('.fc-val');
+      if (valEl) valEl.textContent = fmtPct(t[winKey]);
+    });
+    Flip.from(state, { duration: REDUCED?0:0.5, ease:'power2.inOut', absolute:true, stagger:0.02 });
+  }
+  const sortedInit = [...themes].sort((a,b)=>(b.medianRel1d||-999)-(a.medianRel1d||-999));
+  sortedInit.forEach((t,i)=>{
+    const c = cardsWrap.append('div').attr('class','flip-card').attr('data-theme', t.name);
+    c.append('div').attr('class','fc-rank').text('#'+(i+1));
+    c.append('div').style('font-weight','700').text(t.name.length>16? t.name.slice(0,15)+'…': t.name);
+    c.append('div').attr('class','fc-val').style('color', clr(t.medianRel1d)).text(fmtPct(t.medianRel1d));
+  });
+}
+
+/* ================= E04 Breadth heartbeat ================= */
+function buildE04(DATA){
+  const p = panel('e04','Breadth — heartbeat','percent of stocks above the 50-day average, drawn as a live pulse; the advance/decline river underneath; a net-breadth oscillator crossing zero.');
+  const body = p.append('div').attr('class','panel-body');
+  const W=1320,H=420,margin={top:20,right:20,bottom:24,left:44};
+  const dates = DATA.breadth.dates;
+  const above50 = DATA.breadth.series.above50dma;
+  const adv = DATA.breadth.series.advances, dec = DATA.breadth.series.declines;
+  const net = DATA.breadth.series.netBreadth;
+
+  const svg = body.append('svg').attr('viewBox',[0,0,W,H]).attr('width','100%').attr('height',H);
+  const x = d3.scalePoint(dates, [margin.left, W-margin.right]);
+  const y = d3.scaleLinear().domain([0,100]).range([H*0.55, margin.top]);
+  const yRiver = d3.scaleLinear().domain([-d3.max(adv), d3.max(adv)]).range([H-margin.bottom, H*0.58]);
+
+  // regime bands (color by above50 threshold)
+  const bandG = svg.append('g');
+  dates.forEach((d,i)=>{
+    if (i===0) return;
+    const v = above50[i];
+    bandG.append('rect').attr('x', x(dates[i-1])).attr('width', x(d)-x(dates[i-1]))
+      .attr('y', margin.top).attr('height', H*0.55-margin.top)
+      .attr('fill', v>60? tok('--up') : v<40? tok('--down') : tok('--warn')).attr('opacity',0.07);
+  });
+
+  const line = d3.line().x((d,i)=>x(dates[i])).y(d=>y(d)).curve(d3.curveMonotoneX);
+  const path = svg.append('path').datum(above50).attr('fill','none').attr('stroke', tok('--blue')).attr('stroke-width',2.4).attr('d', line);
+  const len = path.node().getTotalLength();
+  path.attr('stroke-dasharray', len+' '+len).attr('stroke-dashoffset', REDUCED?0:len)
+    .transition().duration(REDUCED?0:1800).ease(d3.easeLinear).attr('stroke-dashoffset',0)
+    .on('end', ()=>{ if(!REDUCED) leadDot.transition().duration(400).attr('opacity',1); });
+  svg.append('g').attr('class','axis').attr('transform',`translate(${margin.left},0)`).call(d3.axisLeft(y).ticks(5));
+
+  const leadDot = svg.append('circle').attr('class','glow-dot').attr('r',5).attr('fill',tok('--blue'))
+    .attr('cx', x(dates[dates.length-1])).attr('cy', y(above50[above50.length-1])).attr('opacity',0);
+
+  // A/D river
+  const riverUp = d3.area().x((d,i)=>x(dates[i])).y0(yRiver(0)).y1((d,i)=>yRiver(adv[i])).curve(d3.curveMonotoneX);
+  const riverDn = d3.area().x((d,i)=>x(dates[i])).y0(yRiver(0)).y1((d,i)=>yRiver(-dec[i])).curve(d3.curveMonotoneX);
+  svg.append('path').datum(dates).attr('d', riverUp).attr('fill', tok('--up')).attr('opacity',0.55);
+  svg.append('path').datum(dates).attr('d', riverDn).attr('fill', tok('--down')).attr('opacity',0.55);
+  svg.append('line').attr('x1',margin.left).attr('x2',W-margin.right).attr('y1',yRiver(0)).attr('y2',yRiver(0)).attr('stroke',tok('--ink'));
+
+  // net breadth zero-crossing pulses
+  for (let i=1;i<net.length;i++){
+    if ((net[i-1]<0) !== (net[i]<0)){
+      svg.append('circle').attr('cx', x(dates[i])).attr('cy', yRiver(0)).attr('r',3).attr('fill','none')
+        .attr('stroke', tok('--blue')).attr('stroke-width',2)
+        .transition().delay(i*4).duration(REDUCED?0:900).attr('r',14).attr('opacity',0);
+    }
+  }
+
+  // scrubber
+  const scrub = svg.append('line').attr('y1',margin.top).attr('y2',H-margin.bottom).attr('stroke',tok('--ink')).attr('stroke-dasharray','3,3').attr('x1',x(dates[dates.length-1])).attr('x2',x(dates[dates.length-1]));
+  const readout = body.append('div').attr('id','e04-readout').attr('class','card-mini').style('display','inline-block').style('margin-top','6px');
+  function readAt(px){
+    const idx = d3.least(d3.range(dates.length), i=> Math.abs(x(dates[i])-px));
+    scrub.attr('x1', x(dates[idx])).attr('x2', x(dates[idx]));
+    readout.html(`<b>${dates[idx]}</b> · &gt;50DMA ${above50[idx].toFixed(1)}% · adv/dec ${adv[idx]}/${dec[idx]} · net breadth ${net[idx].toFixed(1)}`);
+  }
+  svg.append('rect').attr('x',margin.left).attr('y',margin.top).attr('width',W-margin.left-margin.right).attr('height',H-margin.top-margin.bottom)
+    .attr('fill','transparent').style('cursor','crosshair')
+    .on('mousemove', function(e){ readAt(d3.pointer(e,this)[0]+margin.left); });
+  readAt(x(dates[dates.length-1]));
+}
+
+/* ================= E05 MBI bullets + calendar ================= */
+function buildE05(DATA){
+  const p = panel('e05','MBI — bullet charts + calendar','six market-breadth-index columns vs their qualitative bands, plus 60 sessions of day-colour as a print calendar strip.');
+  const body = p.append('div').attr('class','panel-body');
+  const last = DATA.mbiDays[DATA.mbiDays.length-1];
+  const fields = [
+    ['r10','%>10DMA', [0,100],[30,70]],
+    ['r20','%>20DMA', [0,100],[30,70]],
+    ['r50','%>50DMA', [0,100],[35,65]],
+    ['r200','%>200DMA',[0,100],[40,60]],
+    ['nhnl','NH−NL net', [-100,100],[-20,20]],
+    ['r45','45D thrust', [0,400],[80,200]],
+  ];
+  const W=1320,H=fields.length*46+10, margin={left:150,right:60};
+  const svg = body.append('svg').attr('viewBox',[0,0,W,H]).attr('width','100%').attr('height',H);
+  fields.forEach(([key,label,domain,band],i)=>{
+    const y = 10+i*46;
+    const xScale = d3.scaleLinear().domain(domain).range([margin.left, W-margin.right]);
+    const g = svg.append('g').attr('transform',`translate(0,${y})`);
+    g.append('text').attr('x',10).attr('y',20).style('font-weight','700').text(label);
+    g.append('rect').attr('x', xScale(domain[0])).attr('y',4).attr('width', xScale(domain[1])-xScale(domain[0])).attr('height',28).attr('fill',tok('--hover'));
+    g.append('rect').attr('x', xScale(band[0])).attr('y',10).attr('width', xScale(band[1])-xScale(band[0])).attr('height',16).attr('fill',tok('--ink-muted')).attr('opacity',0.35);
+    const val = last.cols[key];
+    const bar = g.append('rect').attr('x', xScale(domain[0])).attr('y',14).attr('height',8).attr('fill', val>=band[1]?tok('--up'): val<=band[0]?tok('--down'):tok('--ink-muted'))
+      .attr('width',0)
+      .on('mousemove', (e)=> showTT(`<b>${label}</b><br>value ${val}<br>band ${band[0]}–${band[1]}`, e.clientX, e.clientY))
+      .on('mouseleave', hideTT);
+    bar.transition().delay(i*90).duration(REDUCED?0:700).ease(d3.easeCubicOut).attr('width', Math.max(0,xScale(val)-xScale(domain[0])));
+    g.append('line').attr('x1',xScale(val)).attr('x2',xScale(val)).attr('y1',2).attr('y2',34).attr('stroke',tok('--ink')).attr('stroke-width',2);
+    g.append('text').attr('x', W-margin.right+8).attr('y',22).attr('class','num').text(val);
+  });
+
+  const cal = body.append('div').attr('class','cal-strip').style('margin-top','14px');
+  DATA.mbiDays.forEach((d,i)=>{
+    const c = cal.append('div').attr('class','cal-cell').attr('title', d.date+': '+d.dayColour)
+      .style('background', d.dayColour==='GREEN'?tok('--up'): d.dayColour==='RED'?tok('--down'):tok('--paper'))
+      .style('opacity',0)
+      .on('mousemove', (e)=> showTT(`<b>${d.date}</b><br>day colour ${d.dayColour}<br>score ${d.score}`, e.clientX, e.clientY))
+      .on('mouseleave', hideTT);
+    c.transition().delay(i*10).duration(REDUCED?0:200).style('opacity',1);
+  });
+}
+
+/* ================= E06 Participation waffles ================= */
+function buildE06(DATA){
+  const p = panel('e06','Participation — waffles','how much of the market sits above each moving average, as 100 cells filling left-to-right.');
+  const body = p.append('div').attr('class','panel-body').style('display','flex').style('gap','40px');
+  const s = DATA.breadth.series;
+  const last = s.above20dma.length-1;
+  [['above20dma','20DMA'],['above50dma','50DMA'],['above200dma','200DMA']].forEach(([key,label])=>{
+    const pct = Math.round(s[key][last]);
+    const col = body.append('div');
+    col.append('div').style('font-weight','700').style('margin-bottom','6px').text(label+' · '+pct+'%');
+    const grid = col.append('div').attr('class','waffle-grid');
+    const cells = [];
+    for (let i=0;i<100;i++) cells.push(grid.append('div').attr('class','waffle-cell').node());
+    cells.forEach((cell,i)=>{
+      if (i<pct){
+        setTimeout(()=>{ cell.classList.add('on'); }, REDUCED?0:i*6);
+      }
+    });
+  });
+}
+
+/* ================= E07 RRG comet tails ================= */
+function buildE07(DATA){
+  const p = panel('e07','RRG — comet tails','sector rotation vs Nifty 50; play to watch each sector'+"'"+'s last sessions trace a comet across the quadrants.');
+  const ctl = p.append('div').attr('class','panel-controls');
+  const playBtn = ctl.append('button').attr('class','btn play').text('▶ Play');
+  const body = p.append('div').attr('class','panel-body');
+  const W=1320,H=560,margin=40;
+  const svg = body.append('svg').attr('viewBox',[0,0,W,H]).attr('width','100%').attr('height',H);
+  const sectors = DATA.rrg.sectors;
+  const allX = sectors.flatMap(s=>s.tail.map(t=>t.x));
+  const allY = sectors.flatMap(s=>s.tail.map(t=>t.y));
+  const x = d3.scaleLinear().domain(d3.extent(allX)).nice().range([margin, W-margin]);
+  const y = d3.scaleLinear().domain(d3.extent(allY)).nice().range([H-margin, margin]);
+  const quadFill = (qx,qy)=> qx>=100 && qy>=100 ? '#BFE3D2' : qx<100 && qy>=100 ? '#F3C2C8' : qx<100 && qy<100 ? '#E8707F' : '#F3E4B8';
+  ['LL','HL','HH','LH'].forEach(()=>{});
+  [[0,1,'#F3C2C8'],[1,1,'#BFE3D2'],[0,0,'#E8707F'],[1,0,'#F3E4B8']].forEach(([qx,qy,c])=>{
+    svg.append('rect').attr('x', qx? x(100): x(x.domain()[0])).attr('width', qx? x(x.domain()[1])-x(100) : x(100)-x(x.domain()[0]))
+      .attr('y', qy? y(y.domain()[1]) : y(100)).attr('height', qy? y(100)-y(y.domain()[1]) : y(y.domain()[0])-y(100))
+      .attr('fill', c).attr('opacity',0.06);
+  });
+  svg.append('line').attr('x1',x(100)).attr('x2',x(100)).attr('y1',margin).attr('y2',H-margin).attr('stroke',tok('--ink'));
+  svg.append('line').attr('y1',y(100)).attr('y2',y(100)).attr('x1',margin).attr('x2',W-margin).attr('stroke',tok('--ink'));
+  svg.append('text').attr('x',margin+6).attr('y',margin+14).text('IMPROVING');
+  svg.append('text').attr('x',W-margin-70).attr('y',margin+14).text('LEADING');
+  svg.append('text').attr('x',margin+6).attr('y',H-margin-6).text('LAGGING');
+  svg.append('text').attr('x',W-margin-80).attr('y',H-margin-6).text('WEAKENING');
+
+  const color = d3.scaleOrdinal(d3.schemeTableau10).domain(sectors.map(s=>s.sector));
+  const line = d3.line().x(d=>x(d.x)).y(d=>y(d.y)).curve(d3.curveCatmullRom);
+  const g = svg.append('g');
+  sectors.forEach(s=>{
+    g.append('path').attr('data-sec', s.sector).attr('fill','none').attr('stroke', color(s.sector)).attr('stroke-width',1.6).attr('opacity',0.85)
+      .attr('d', line(s.tail));
+    const lastPt = s.tail[s.tail.length-1];
+    g.append('circle').attr('cx', x(lastPt.x)).attr('cy', y(lastPt.y)).attr('r',5).attr('fill', color(s.sector))
+      .on('mousemove',(e)=> showTT(`<b>${s.sector}</b><br>${s.quadrant}<br>members ${s.members}`, e.clientX, e.clientY))
+      .on('mouseleave', hideTT);
+    g.append('text').attr('x', x(lastPt.x)+8).attr('y', y(lastPt.y)+3).style('font-size','10px').text(s.sector.length>16? s.sector.slice(0,15)+'…':s.sector);
+    // heading arrow
+    if (s.tail.length>1){
+      const p1 = s.tail[s.tail.length-2], p2 = lastPt;
+      const ang = Math.atan2(y(p2.y)-y(p1.y), x(p2.x)-x(p1.x));
+      const ax = x(p2.x)+Math.cos(ang)*10, ay = y(p2.y)+Math.sin(ang)*10;
+      g.append('circle').attr('cx',ax).attr('cy',ay).attr('r',2).attr('fill',color(s.sector));
+    }
+  });
+
+  playBtn.on('click', ()=>{
+    if (REDUCED) return;
+    const maxLen = d3.max(sectors, s=>s.tail.length);
+    let step=1;
+    g.selectAll('path').attr('stroke-dasharray',function(){ const l=this.getTotalLength(); return l+' '+l; }).attr('stroke-dashoffset', function(){ return this.getTotalLength(); });
+    function tick(){
+      if (step>maxLen) return;
+      const frac = step/maxLen;
+      g.selectAll('path').attr('stroke-dashoffset', function(){ const l=this.getTotalLength(); return l*(1-frac); });
+      step++;
+      requestAnimationFrame(()=> setTimeout(tick, 90));
+    }
+    tick();
+  });
+}
+
+/* ================= E08 Momentum multi-clock ================= */
+function buildE08(DATA){
+  const p = panel('e08','Momentum — multi-clock glyph','four radial bars per stock (7/21/63/126-session return) morph between the five biggest movers; sparkline freezes the pivot.');
+  const ctl = p.append('div').attr('class','panel-controls');
+  const body = p.append('div').attr('class','panel-body');
+  const leaders = [...DATA.stocks].filter(s=>s.c126!=null && s.turnoverCr>5).sort((a,b)=>(b.c63||-999)-(a.c63||-999)).slice(0,5);
+  let current = 0;
+  const W=420,H=300;
+  const svg = body.append('svg').attr('viewBox',[0,0,W,H]).attr('width',420).attr('height',300);
+  const cx=W/2, cy=H/2-10, maxR=110;
+  const metrics = [['c7','7D'],['c21','21D'],['c63','63D'],['c126','126D']];
+  const rScale = d3.scaleLinear().domain([-20,20]).range([10,maxR]).clamp(true);
+  const angStep = (Math.PI*2)/metrics.length;
+  const arcs = svg.append('g').attr('transform',`translate(${cx},${cy})`);
+  const labelG = svg.append('g');
+  const title = body.append('div').attr('class','card-mini').style('margin-top','8px');
+
+  function render(idx, animate){
+    const s = leaders[idx];
+    const data = metrics.map(([k,label],i)=>({k,label,val:s[k]||0,i}));
+    const arcGen = d3.arc().innerRadius(6).outerRadius(d=> rScale(Math.abs(d.val))).startAngle(d=>d.i*angStep).endAngle(d=>(d.i+0.85)*angStep);
+    const sel = arcs.selectAll('path').data(data, d=>d.k);
+    sel.enter().append('path').attr('fill', d=>d.val>=0?tok('--up'):tok('--down'))
+      .on('mousemove',(e,d)=> showTT(`<b>${d.label}</b><br>${fmtPct(d.val)}`, e.clientX, e.clientY)).on('mouseleave',hideTT)
+      .merge(sel)
+      .transition().duration(animate?(REDUCED?0:700):0).ease(d3.easeCubicInOut)
+      .attr('fill', d=>d.val>=0?tok('--up'):tok('--down'))
+      .attrTween('d', function(d){
+        const prev = d3.select(this).attr('d');
+        return t=> arcGen(d);
+      });
+    const lsel = labelG.selectAll('text').data(data, d=>d.k);
+    lsel.enter().append('text').merge(lsel)
+      .attr('x', d=> cx + Math.cos(d.i*angStep-Math.PI/2)*(maxR+22))
+      .attr('y', d=> cy + Math.sin(d.i*angStep-Math.PI/2)*(maxR+22))
+      .style('font-size','10px').text(d=>d.label);
+    title.html(`<b>${s.s}</b> · ${s.sector} · c63 ${fmtPct(s.c63)} · c126 ${fmtPct(s.c126)}`);
+    // sparkline synthetic from c126->c63->c21->c7->c pivot chain (approx trajectory)
+    drawSpark(s);
+  }
+  function drawSpark(s){
+    body.select('#e08-spark').remove();
+    const pts = [ -Math.abs(s.c126||0), -Math.abs(s.c63||0)*0.6, s.c21||0, s.c7||0, s.c||0 ];
+    const sx = d3.scalePoint(d3.range(pts.length), [10,150]);
+    const sy = d3.scaleLinear().domain(d3.extent(pts)).range([40,4]);
+    const svg2 = body.append('svg').attr('id','e08-spark').attr('width',160).attr('height',44).style('display','block').style('margin-top','4px');
+    svg2.append('path').datum(pts).attr('fill','none').attr('stroke',tok('--blue')).attr('stroke-width',1.6)
+      .attr('d', d3.line().x((d,i)=>sx(i)).y(d=>sy(d)).curve(d3.curveMonotoneX));
+    svg2.append('circle').attr('cx', sx(2)).attr('cy', sy(pts[2])).attr('r',3).attr('fill',tok('--warn'));
+  }
+  render(0, false);
+  ctl.append('span').style('font-family','var(--font-mono)').style('font-size','12px').text('leaders (by 63D):');
+  leaders.forEach((s,i)=> ctl.append('button').attr('class','btn'+(i===0?' sel':'')).text(s.s).on('click', function(){
+    ctl.selectAll('.btn').classed('sel', function(){return this===this;});
+    d3.select(this.parentNode).selectAll('.btn').classed('sel', b=>false);
+    d3.select(this).classed('sel',true);
+    render(i, true);
+  }));
+}
+
+/* ================= E09 Chip -> drawer morph ================= */
+function buildE09(DATA){
+  const p = panel('e09','Theme chip → drawer','click a theme chip; it morphs into a full drawer with staggered sections (shared-element FLIP, not a fresh popup).');
+  const body = p.append('div').attr('class','panel-body');
+  const chips = body.append('div');
+  const drawer = document.getElementById('drawer');
+  const backdrop = document.getElementById('backdrop');
+  DATA.themes.slice(0,16).forEach(t=>{
+    chips.append('span').attr('class','chip-flow').attr('id','chip-'+t.name.replace(/[^a-z0-9]/gi,''))
+      .style('color', clr(t.medianRel1d))
+      .text(t.name.slice(0,18)+' '+fmtPct(t.medianRel1d))
+      .on('click', function(){ openDrawer(t, this); });
+  });
+  function openDrawer(t, el){
+    const state = Flip.getState(el);
+    drawer.innerHTML = `<div class="drawer-head"><div style="font-weight:700;font-size:18px;">${t.name}</div><button class="btn" id="drawer-close">✕</button></div>`;
+    const sections = [
+      `<b>Relative strength</b> 1D ${fmtPct(t.medianRel1d)} · 5D ${fmtPct(t.medianRel5d)} · 20D ${fmtPct(t.medianRel20d)} · 63D ${fmtPct(t.medianRel63d)}`,
+      `<b>Breadth</b> ${t.breadth}% of members up · state ${t.state}`,
+      `<b>Turnover</b> ₹${(t.turnoverCr||0).toFixed(0)}cr · rank RS20 #${t.rankRs20} · RS63 #${t.rankRs63}`,
+      `<b>Burst</b> score ${t.burstScore||0} · ${t.burstState||'none'}`,
+    ];
+    sections.forEach(html=> drawer.insertAdjacentHTML('beforeend', `<div class="drawer-sec">${html}</div>`));
+    drawer.classList.add('open'); backdrop.classList.add('open');
+    document.getElementById('drawer-close').onclick = ()=>{ drawer.classList.remove('open'); backdrop.classList.remove('open'); };
+    backdrop.onclick = ()=>{ drawer.classList.remove('open'); backdrop.classList.remove('open'); };
+    if (!REDUCED){
+      Flip.from(state, { targets: drawer, duration:0.45, ease:'power2.out',
+        onComplete: ()=> gsap.fromTo(drawer.querySelectorAll('.drawer-sec'), {opacity:0,y:10},{opacity:1,y:0,stagger:0.07,duration:0.3}) });
+    } else {
+      gsap.set(drawer.querySelectorAll('.drawer-sec'), {opacity:1});
+    }
+  }
+}
+
+/* ================= E10 Ticker tape ================= */
+function buildE10(DATA){
+  const wrap = d3.select('#root').append('div').attr('class','panel').attr('id','e10');
+  const flag = wrap.append('div').attr('class','panel-flag');
+  flag.append('span').attr('class','pid').text('E10');
+  flag.append('h2').text('Ticker — masthead tape');
+  wrap.append('div').attr('class','panel-reveal').html('<b>Reveals:</b> today\'s biggest movers, scrolling like a newsprint stock ribbon; pauses on hover or offscreen.');
+  const body = wrap.append('div').attr('class','panel-body');
+  const movers = [...DATA.stocks].filter(s=>s.turnoverCr>1).sort((a,b)=>Math.abs(b.c)-Math.abs(a.c)).slice(0,40);
+  const tw = body.append('div').attr('class','ticker-wrap');
+  const track = tw.append('div').attr('class','ticker-track');
+  function item(sel, s){
+    sel.append('span').attr('class','ticker-item').attr('data-sym', s.s)
+      .html(`<b>${s.s}</b> <span style="color:${clr(s.c)}">${fmtPct(s.c)}</span>`);
+  }
+  movers.forEach(s=> item(track, s));
+  movers.forEach(s=> item(track, s)); // duplicate for seamless loop
+  const staticList = body.append('div').attr('class','ticker-static');
+  movers.slice(0,20).forEach(s=> item(staticList, s));
+
+  if (!REDUCED){
+    let x = 0; let paused = false;
+    const totalWidth = ()=> track.node().scrollWidth/2;
+    function anim(){
+      if (!paused){ x -= 0.6; if (-x >= totalWidth()) x = 0; track.style('transform', `translateX(${x}px)`); }
+      requestAnimationFrame(anim);
+    }
+    anim();
+    tw.on('mouseenter', ()=> paused=true).on('mouseleave', ()=> paused=false);
+    document.addEventListener('visibilitychange', ()=>{ paused = document.hidden; });
+    const io = new IntersectionObserver(entries=>{ entries.forEach(e=>{ paused = !e.isIntersecting; }); }, {threshold:0});
+    io.observe(tw.node());
+  }
+  xhRegister(sym=>{
+    document.querySelectorAll('#e10 [data-sym]').forEach(el=> el.classList.toggle('xh-dim', !!sym && el.getAttribute('data-sym')!==sym));
+  });
+}
+
+function buildE11note(){
+  const p = panel('e11','Halftone — newsprint texture','the brutalist signature: area fills rendered as halftone dot-screens, applied to the heartbeat band and offered as a Map shading option.');
+  const body = p.append('div').attr('class','panel-body');
+  body.append('div').style('font-family','var(--font-mono)').style('font-size','12px').html('Toggle halftone rendering on the E04 heartbeat area:');
+  const btn = body.append('button').attr('class','btn').text('Apply halftone to E04');
+  const canvasWrap = body.append('div').style('margin-top','10px');
+  btn.on('click', ()=>{
+    canvasWrap.selectAll('*').remove();
+    const W=1200,H=140;
+    const canvas = canvasWrap.append('canvas').attr('width',W).attr('height',H).style('width','100%').style('border','2px solid var(--ink)').node();
+    const ctx = canvas.getContext('2d');
+    const DATA = window.DATA;
+    const s = DATA.breadth.series.above50dma;
+    ctx.fillStyle = tok('--paper'); ctx.fillRect(0,0,W,H);
+    const step = 6;
+    for (let px=0; px<W; px+=step){
+      const idx = Math.floor(px/W*s.length);
+      const v = s[Math.min(idx, s.length-1)];
+      const h = (v/100)*H;
+      for (let py=H; py>H-h; py-=step){
+        const dotR = step*0.42*(0.4+0.6*(v/100));
+        ctx.beginPath();
+        ctx.fillStyle = tok('--blue');
+        ctx.globalAlpha = 0.85;
+        ctx.arc(px+step/2, py-step/2, dotR, 0, Math.PI*2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha=1;
+  });
+}
+function buildE12note(){
+  const p = panel('e12','Focus + context — cross-highlight bus','hover any stock symbol anywhere on this page (Flow dots, ticker tape) and every other panel dims to show only that name where it appears.');
+  const body = p.append('div').attr('class','panel-body');
+  body.append('div').style('font-family','var(--font-mono)').style('font-size','12px')
+    .text('Try it: hover a Flow (E01) dot or a Ticker (E10) item — the same symbol elsewhere on the page stays lit while the rest dims to 15% opacity. Implemented as a single-page event bus (xhRegister/xhSet), not per-panel logic.');
+}
+</script>
+</body>
+</html>

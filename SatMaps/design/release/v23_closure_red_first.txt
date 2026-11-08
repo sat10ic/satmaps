@@ -1,0 +1,47 @@
+V23 CLOSURE - RED-FIRST RECORD
+attribution-id: attr-satmaps-v23-20260920-187
+tool: tools/test_v23_release_closure.cjs
+matrix: 14 declared states x 5 working surfaces (EOD Desk / V25 Live Monitor / Weekend Research /
+        Risk Review / Replay-AAR)
+
+WHAT IS RECORDED HERE, HONESTLY
+The raw stdout of the FIRST full matrix run was not persisted to a file - that is a named
+absence, stated plainly. What survives verbatim is the failing cell that first run recorded in
+design/release/v23_closure_results.json (fail: 1); this file carries it forward before that
+record was overwritten by the corrected runs.
+
+THE RED CELL (verbatim from the first run's results record)
+  "every clipped element carries its full text accessibly (title / aria-label): 2 clipped,
+   2 unexplained e.g. [{\"tag\":\"span\",\"cls\":\"jt\",\"scroll\":80,\"client\":74,\"title\":\"\",
+   \"aria\":\"\",\"text\":\"KABRAEXTRU\"},{\"tag\":\"span\",\"cls\":\"jt\",\"scroll\":80,
+   \"client\":74,\"title\":\"\",\"aria\":\"\",\"text\":\"SHAREINDIA\"}]"
+
+THE CORRECTION (tool-side; no desk file was edited by this slice - rts_game.html / rts_game.js /
+rts_app.css / desk_gameplay.js belong to the V28 wiring child)
+The first assertion demanded title/aria-label on EVERY box whose scrollWidth exceeded its
+clientWidth. The two boxes in question are span.jt journal symbol labels with overflow: visible
+and text-overflow: clip at the 1440x900 viewport: their text is DRAWN IN FULL, so nothing is
+hidden and no accessible-value requirement is unmet. The assertion was rewritten to test hidden
+text only - a box counts as hiding its text when its computed overflow is hidden/auto/scroll OR
+it ellipsizes AND it carries no title/aria-label - and was then STRENGTHENED again in the final
+run: the vacuous "element has no text" clause from the intermediate revision is gone, so the
+check fires the moment a box actually hides text.
+
+CURRENT STATE (final run, verbatim)
+  [PASS] no clipped element hides its text: every clipped box either draws the full text
+         (overflow visible) or carries the full value accessibly - 2 box overflows, 0 hide text
+    RECORDED (V23-F3): 2 box(es) are narrower than the longest ticker at this viewport - text
+    drawn in full (overflow: visible, text-overflow: clip), no text hidden:
+    jt:KABRAEXTRU 80>74, jt:SHAREINDIA 80>74
+  === V23 CLOSURE: 180 PASSED, 0 FAILED ===
+
+V23-F3 is carried as a RECORDED NIT (boxes narrower than the longest ticker; text drawn in
+full) - not hidden, and not a claim the desk is perfect: widening those boxes or giving them a
+title belongs in a future styling pass on rts_app.css.
+
+THE PAYLOAD RED (separate from this matrix, recorded for the same honesty)
+The 456 KB load.payload_size red against the 400 KB ceiling predates this tool. It is recorded
+as OWNER-GATED in design/REPORT_V23_20260920.md: the owner resolved it with
+attr-satmaps-budget-amend-20260920-188 (400 -> 600 KB, THIRD REVISION). This slice neither
+amended the budget nor trimmed the product; the closure run asserts the amendment is cited in
+design/V00A_RTS_BENCHMARK.json and measures 464 KB <= 600 KB.

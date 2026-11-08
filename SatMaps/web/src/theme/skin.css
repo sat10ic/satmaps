@@ -1,0 +1,92 @@
+/* Component skin (W7-S, brutalist): loaded after every screen stylesheet. The screen stylesheets already carry the newsprint look
+   (blue masthead block, ink flag bars, square corners); this layer adds the rule hierarchy and the pieces added in W7:
+   3px structural rules, 2px ink frame round a section, 1px hairlines inside, square corners, no soft shadows, an 8px rhythm,
+   Space Grotesk for words and IBM Plex Mono (tabular) for numbers. Blue only for selected / the action / the level. */
+
+/* ---- type scale: display / heading / body / meta ---- */
+.sm-root, .sm-root button, .sm-root input, .sm-root select, .satmaps-app { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+.sm-root .mk-head, .sm-root .ep-h2, .sm-root .ip-h2 { font: 700 var(--fs-display)/1.1 var(--font-ui); letter-spacing: -.03em; text-transform: none; }
+.sm-root .cm-h h2, .sm-root .lt-head h2 { font: 700 var(--fs-meta)/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.sm-root .cm-n, .sm-root .cm-rk, .sm-root .cm-th, .sm-root .cm-right, .sm-root .cm-room b, .sm-root .cm-acc b, .sm-root .cm-chip, .sm-root .cm-state, .sm-root .cm-xt, .sm-root .cm-sub, .sm-root .cm-pk, .sm-root .cm-flag,
+.sm-root .rc, .sm-root .rc-say, .sm-root .rc-edge-t, .sm-root .evb, .sm-root .ep-eb, .sm-root .ep-seg b, .sm-root .ep-chip, .sm-root .ip-hc, .sm-root .ipv-chip, .sm-root .mk-plain { font-family: var(--font-mono); }
+.sm-root .rc--full .rc-say { font: 600 var(--fs-body)/1.35 var(--font-ui); }
+.sm-root .rc-edge-t { font-size: var(--fs-meta); }
+
+/* ---- structure: layout shells ---- */
+.sm-root.td-root > :not(.sm-layout) { flex: none; }
+.sm-root.cm-root > :not(.cm-body) { flex: none; }
+.np-scrim { position: fixed; inset: 0; }
+.sm-root .sm-drawer { box-shadow: -12px 0 0 var(--text); border-left: 2px solid var(--text); }
+
+/* ---- sections: 2px ink frame, square, a black flag bar on top ---- */
+.sm-root .cm-card, .sm-root .ep-evid, .sm-root .td-v1, .sm-root .td-rail-clock, .sm-root .td-all, .sm-root .td-themes, .sm-root .mk-lab, .sm-root .ip-chg, .sm-root .ip-more-box {
+  border: var(--rule-frame); border-radius: 0; box-shadow: none; background: var(--card);
+}
+.sm-root .cm-card { padding: 0 var(--sp-3) var(--sp-2); }
+.sm-root .cm-h { background: var(--text); color: var(--page); margin: 0 calc(var(--sp-3) * -1) var(--sp-2); padding: 6px var(--sp-3); min-height: 32px; }
+.sm-root .cm-h h2, .sm-root .cm-h .cm-sub, .sm-root .cm-h .cm-right, .sm-root .cm-h .cm-right b { color: var(--page); }
+.sm-root .cm-regime { padding-top: var(--sp-2); }
+.sm-root .cm-th { border-bottom: var(--rule-frame); color: var(--text-muted); font-size: var(--fs-floor); }
+.sm-root .cm-tr, .sm-root .cm-rr, .sm-root .cm-pr, .sm-root .cm-xr { border-bottom: var(--rule-hair); }
+.sm-root .cm-tr:hover, .sm-root .cm-pr:hover { background: var(--hover); box-shadow: inset 4px 0 0 var(--text); }
+/* the decision element gets the blue hard shadow: the snipe table */
+.sm-root .cm-snipes { box-shadow: var(--shadow-overlay); }
+.sm-root .cm-chip { border: 2px solid var(--text); background: transparent; color: var(--text); text-transform: uppercase; letter-spacing: .04em; }
+.sm-root .cm-chip.is-act { background: var(--text); border-color: var(--text); color: var(--on-solid); }
+.sm-root .cm-chip.is-exit { color: var(--down); border-color: var(--down); }
+.sm-root .cm-chip.is-quiet { border-style: dashed; border-color: var(--text-muted); color: var(--text-muted); }
+.sm-root .cm-state { border: 2px solid var(--text); text-transform: uppercase; letter-spacing: .03em; }
+.sm-root .cm-state.is-up { color: var(--up); border-color: var(--up); } .sm-root .cm-state.is-down { color: var(--down); border-color: var(--down); }
+.sm-root .cm-state.is-amber { color: var(--amber); border-color: var(--amber); } .sm-root .cm-state.is-quiet { color: var(--text-muted); border-style: dashed; border-color: var(--text-muted); }
+.sm-root .cm-room, .sm-root .cm-acc, .sm-root .cm-dist, .sm-root .cm-slip { border-radius: 0; background: var(--sunken); }
+.sm-root .cm-acc i { background: var(--up-mark); opacity: .55; }
+.sm-root .cm-dist i { background: var(--text); }
+.sm-root .cm-lk { color: var(--text); text-decoration-color: var(--text); font-family: var(--font-mono); }
+.sm-root .cm-svg text { font-family: var(--font-mono); }
+
+/* ---- evidence badges: ink and outline only (components/evidence/evidence.css) ---- */
+.sm-root .ed-tile h4 .evb { margin-left: var(--sp-2); vertical-align: middle; }
+.sm-root .td-v1 .evb { margin-left: var(--sp-1); }
+
+/* ---- the one signal colour: selected / the action / the level ---- */
+.sm-root .ipv-chip.is-near, .sm-root .ep-seg.is-hold, .sm-root .ep-st.is-hold { background: var(--text); border-color: var(--text); color: var(--on-solid); }
+.sm-root .ep-seg.is-hold em { color: var(--on-solid); opacity: .85; }
+.sm-root .ep-seg.is-pb { background: var(--sunken); border-color: var(--text); }
+.sm-root .ep-seg.is-brk { background: var(--down-tint); border-color: var(--down); }
+.sm-root .ep-seg.is-on { outline: 3px solid var(--text); }
+.sm-root .ep-seg, .sm-root .ep-chip, .sm-root .ip-hc, .sm-root .ipv-chip, .sm-root .ep-st, .sm-root .td-mchip, .sm-root .td-view button, .sm-root .td-flag-btn { border-radius: 0; border-width: 2px; border-color: var(--text); }
+.sm-root .ep-chip.is-on { background: var(--text); color: var(--page); }
+.sm-root .ipv-chip.is-rest { background: var(--sunken); }
+.sm-root .ep-mv { color: var(--text); }
+/* .fz2-light.is-ready is an outline (ARMED · UNTESTED): see views/setups/focus.css */
+.sm-root .ep-dots i { border-radius: 0; }
+.sm-root .ep-row:hover, .sm-root .ep-row:focus-visible, .sm-root .ep-row.is-sel, .sm-root .ip-row:hover, .sm-root .ip-row:focus-visible, .sm-root .ip-row.is-sel, .sm-root .iv-row:hover, .sm-root .iv-row:focus-visible { outline: 0; box-shadow: inset 4px 0 0 var(--text); background: var(--hover); }
+
+/* ---- TODAY ---- */
+.sm-root .td-row { border-bottom: var(--rule-hair); } .sm-root .td-row:hover { background: var(--hover); box-shadow: inset 4px 0 0 var(--text); }
+.sm-root .td-row.is-rising { box-shadow: inset 4px 0 0 var(--text); }
+.sm-root .td-themes > .sm-flag-bar { border-radius: 0; }
+.sm-root .td-v1 > summary { background: var(--sunken); color: var(--text); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .04em; border-bottom: var(--rule-hair); }
+.sm-root .td-v1:not([open]) > summary { border-bottom: 0; }
+
+/* ---- MARKET ---- */
+.sm-root .mk-banner { border-left-width: 14px; box-shadow: var(--shadow-overlay); }
+.sm-root .mk-pn { background: var(--text); color: var(--on-solid); border-radius: 0; }
+.sm-root .mk-lab > summary { background: var(--sunken); }
+.sm-root .mk-head { margin: 0 0 var(--sp-1); }
+
+/* ---- controls ---- */
+.sm-root .sm-seg { border-radius: 0; }
+.sm-root .sm-btn, .sm-root .sm-input, .sm-root .sm-select { border-radius: 0; }
+.sm-root .sm-nav a { font-family: var(--font-ui); }
+.sm-root .sm-nav .sm-nav-theme { text-transform: uppercase; letter-spacing: .04em; font-weight: 700; color: var(--text); }
+.sm-root .sm-nav .sm-nav-menu { border: var(--rule-frame); box-shadow: var(--shadow-overlay); border-radius: 0; background: var(--card); }
+
+.sm-root .ip-hleg i.is-rest { background: var(--sky); } .sm-root .ip-hleg i.is-up { background: var(--up); } .sm-root .ip-hleg i.is-down { background: var(--down); }
+.sm-root .ed-head h2 { font: 700 24px/1.1 var(--font-ui); letter-spacing: -.03em; text-transform: none; }
+
+/* ---- drawer: footprint under the volume ---- */
+.sm-root .ed-fp-none { margin: 0 0 0 52px; padding: 2px 0 6px; font: var(--fs-floor) var(--font-mono); color: var(--text-muted); border-top: var(--rule-hair); }
+.sm-root .ed-fp-leg { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.sm-root .ed-fp-leg i { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 3px; }
+.sm-root .ed-fx { display: grid; gap: 4px; font: var(--fs-meta) var(--font-mono); } .sm-root .ed-fx b { font: 700 var(--fs-body) var(--font-ui); }

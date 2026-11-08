@@ -1,0 +1,97 @@
+PASS module registers window.SatMapsObsFacet with version s63-1.0
+PASS fixture set covers the twelve designed states (dry-run is a fresh doc + outbox block)
+PASS disabled: no store renders the calm disabled state with a named reason + unlock
+PASS state fixture replay renders the designed state (replay)
+PASS state fixture fresh renders the designed state (fresh)
+PASS state fixture stale renders the designed state (stale)
+PASS state fixture gap renders the designed state (gap)
+PASS state fixture first-above renders the designed state (first-above)
+PASS state fixture break renders the designed state (break)
+PASS state fixture invalidation renders the designed state (invalidation)
+PASS state fixture error renders the designed state (error)
+PASS state fixture missing-identity renders the designed state (missing-identity)
+PASS state fixture closed renders the designed state (closed)
+PASS state fixture dry-run renders the designed state (fresh)
+PASS slots fresh: 24 of 24 valid, missing 0, longest gap 0
+PASS slots stale: 24 of 24 valid, missing 0, longest gap 0
+PASS slots gap: 21 of 24 valid, missing 3, longest gap 3
+PASS slots first-above: 8 of 8 valid, missing 0, longest gap 0
+PASS slots break: 8 of 8 valid, missing 0, longest gap 0
+PASS slots invalidation: 8 of 8 valid, missing 0, longest gap 0
+PASS slots error: 11 of 14 valid, missing 3, longest gap 3
+PASS slots missing-identity: 0 of 0 valid, missing 0, longest gap 0
+PASS slots closed: 5 of 5 valid, missing 0, longest gap 0
+PASS slots dry-run: 14 of 14 valid, missing 0, longest gap 0
+PASS slots replay: 2 of 2 valid, missing 0, longest gap 0
+PASS clock fresh: age 130 s against the 180 s budget
+PASS clock stale: age 425 s against the 180 s budget
+PASS clock gap: age 130 s against the 180 s budget
+PASS clock first-above: age 70 s against the 180 s budget
+PASS clock break: age 70 s against the 180 s budget
+PASS stale flag flips exactly over the exchange-age budget
+PASS classification fresh matches states.evaluate(): []
+PASS classification gap matches states.evaluate(): [OBSERVED_ABOVE,OBSERVED_FAILED]
+PASS classification first-above matches states.evaluate(): [ABOVE_ON_FIRST_OBSERVATION,OBSERVED_HOLD]
+PASS classification break matches states.evaluate(): [OBSERVED_ABOVE,OBSERVED_HOLD]
+PASS classification invalidation matches states.evaluate(): [INVALIDATION_BREACHED]
+PASS first-seen-above vs witnessed crossing are distinguished (and never conflated)
+PASS witnessed crossing is mechanically a straddle of adjacent slots
+PASS a gap breaks pairing: the straddle across missing slots is NOT a witnessed crossing
+PASS invalidation breach is timely (current ribbon segment = Below invalidation)
+PASS ribbon segments: current filled, past outlined, never-visited hatched
+PASS plan conservation fresh: the store document is not mutated
+PASS plan conservation stale: the store document is not mutated
+PASS plan conservation gap: the store document is not mutated
+PASS plan conservation first-above: the store document is not mutated
+PASS plan conservation break: the store document is not mutated
+PASS plan conservation invalidation: the store document is not mutated
+PASS plan conservation error: the store document is not mutated
+PASS plan conservation missing-identity: the store document is not mutated
+PASS plan conservation closed: the store document is not mutated
+PASS plan conservation dry-run: the store document is not mutated
+PASS plan conservation replay: the store document is not mutated
+PASS plan conservation: gauge levels are the frozen plan's own values (never recomputed)
+PASS plan conservation: the facet renders the plan's ₹ levels, not a new one
+PASS gauge: a target beyond the stop->trigger track is named off-scale, never squeezed onto the axis
+PASS stamp: a valid dated observation replaces the EOD stamp with WATCH · distance · age
+PASS stamp: the stale variant keeps the same text and flips to the hatched class
+PASS stamp: no store / no observation / future-dated / wrong session all fall back (null)
+PASS stamp: ATR vs ADR are kept distinct — an ADR-only row is labelled ADR, never ATR
+PASS stamp: a unit-less row names the missing unit in the stamp and the tooltip (never a guess)
+PASS stamp: unknown stays unknown — the EOD fallback keeps its own date in the tooltip
+PASS stamp: never claims P&L, exit or entry language
+PASS copy scan fresh: no global LIVE label, no internal IDs/schema tokens
+PASS copy scan stale: no global LIVE label, no internal IDs/schema tokens
+PASS copy scan gap: no global LIVE label, no internal IDs/schema tokens
+PASS copy scan first-above: no global LIVE label, no internal IDs/schema tokens
+PASS copy scan break: no global LIVE label, no internal IDs/schema tokens
+PASS copy scan invalidation: no global LIVE label, no internal IDs/schema tokens
+PASS copy scan error: no global LIVE label, no internal IDs/schema tokens
+PASS copy scan missing-identity: no global LIVE label, no internal IDs/schema tokens
+PASS copy scan closed: no global LIVE label, no internal IDs/schema tokens
+PASS copy scan dry-run: no global LIVE label, no internal IDs/schema tokens
+PASS copy scan replay: no global LIVE label, no internal IDs/schema tokens
+PASS copy: no dash/zero placeholder stands in for a missing value in the clocks legend
+PASS copy: the facet never prints a bare 0 for a missing count
+PASS fresh: gauge, coverage cells, ribbon, clocks and event strip all render
+PASS fresh: the two not-yet slots are dotted cells, named, and never counted as valid
+PASS gap: the missing slots are hatched cells AND hatched path blocks with the gap count
+PASS first-above: hollow ring + 'first seen above, not a witnessed crossing' callout, no crossing stamp
+PASS break: the witnessed crossing carries a solid stamp with the exchange time
+PASS event strip: store event ids render short; a recomputed event names the missing id (never a dash)
+PASS stale: the gauge is hatched (is-stale) and the age line reads over budget
+PASS error: the source error is shown with the last good sample kept, never filled
+PASS missing-identity: rejected quote, no gauge, named unlock, state unavailable ribbon
+PASS closed: calm closed state with not-yet-free coverage and the EOD record sentence
+PASS dry-run: the outbox strip renders Dry-run with a redacted destination and no sent claim
+PASS replay: the replay stamp is on the facet and the chip says REPLAY · recorded file
+PASS per-panel freshness + source/capability/delay class: chip carries DELAYED + provider + delay; details carry the classes
+PASS the observation facet never claims a global freshness state (no LIVE anywhere)
+PASS reduced motion: the host stamps data-reduced-motion=reduce under the media query
+PASS reduced motion: the module contains no timers or animation calls
+PASS S-60 contract: the disabled state renders the shared data-needed graphic (present/missing flags)
+PASS S-60 contract: missing-identity renders the shared graphic with the named unlock
+PASS render(row, lv) mounts into #d-obs-facet and unhides it
+PASS render() with no store still mounts the calm disabled state
+
+RECEIPT: 95 passed, 0 failed

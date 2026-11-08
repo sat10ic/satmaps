@@ -1,0 +1,34 @@
+{
+ "attribution_id": "attr-satmaps-v23-20260920-187",
+ "record": "post-slice regression sweep (V23 release-closure slice additions: tools/test_v23_release_closure.cjs, tools/v23_migration_check.cjs, tools/v23_rollback_rehearsal.cjs, tools/v23_release_manifest.cjs)",
+ "swept_at": "2026-09-20T23:36+05:30",
+ "revision": {
+  "design/prototype/rts_game.html": "ea4db73b8d9b49d32f696efab8fb696783cc45bc98a0614c06a6578b168446b5",
+  "design/prototype/rts_game.js": "3812bdb76ef9b40ebf16ac1fa209637c302e778df6bb1bddae7e1ea279d6b14e",
+  "design/prototype/rts_app.css": "7569b1e3c57530a461dab48340ddcf5566d530828b1e2ea6fac6bc5bdfaca24e",
+  "design/prototype/modules/desk_gameplay.js": "57a003eeee5cafd7a8328b0bdafa1f421abbc1f4c67d4f6e07b8333d0a1ce6ad",
+  "unchanged_before_and_after_sweep": true,
+  "note": "the V28-owned product files were sha256-identical before and after the whole sweep; no product file was edited by this slice"
+ },
+ "suites": [
+  { "command": "node tools/test_v26_honest_state_matrix.cjs < /dev/null", "summary": "=== V26 MATRIX: 370 PASSED, 0 FAILED ===", "exit": 0 },
+  { "command": "node tools/test_v19_gates.cjs < /dev/null", "summary": "=== V19 GATES COMPLETE: 47 PASSED, 0 FAILED ===", "exit": 0 },
+  { "command": "node tools/test_v18_rmv_activity.cjs < /dev/null", "summary": "=== V18 TESTS COMPLETE: 55 PASSED, 0 FAILED ===", "exit": 0 },
+  { "command": "node tools/test_events_board.cjs < /dev/null", "summary": "EVENTS BOARD E2: 52 PASSED, 0 FAILED", "exit": 0 },
+  { "command": "node tools/test_metric_cards.cjs < /dev/null", "summary": "=== METRIC CARDS: 44 PASSED, 0 FAILED ===", "exit": 0 },
+  { "command": "node tools/test_v20_unify_disclosure.cjs < /dev/null", "summary": "=== V20 TESTS COMPLETE: 141 PASSED, 0 FAILED ===", "exit": 0 },
+  { "command": "node tools/test_v25_live_monitor.cjs < /dev/null", "summary": "=== V25 TESTS COMPLETE: 60 PASSED, 0 FAILED ===", "exit": 0 },
+  { "command": "node tools/test_p0_feedin.cjs < /dev/null", "summary": "=== P0 FEED-IN: 68 PASSED, 0 FAILED ===", "exit": 0 },
+  { "command": "node tools/test_gameplay_mechanics.cjs < /dev/null", "summary": "ALL 13 GAMEPLAY TESTS PASSED CLEANLY!", "exit": 0 },
+  { "command": "node tools/test_v17_chart_events.cjs < /dev/null", "summary": "=== SUMMARY: 28 PASSED, 0 FAILED ===", "exit": 0 },
+  { "command": "\"C:/Users/satta/Downloads/koreanguy/.venv-orderflow/Scripts/python.exe\" tools/test_rts_events.py", "summary": "RTS EVENTS E1: 107 PASSED, 0 FAILED", "exit": 0 },
+  { "command": "node tools/lint_desk.cjs", "summary": "lint pass: true | violations: 0", "exit": 0 },
+  { "command": "node tools/build_desk.cjs --twice < /dev/null", "summary": "build -> design/build/desk.html (1486219 bytes, 20 assets inlined), sha ace899abdfb2f0b7...; determinism: second build byte-identical; smoke network 0 pageErrors 0", "exit": 0 },
+  { "command": "node tools/capture_pixel_desk.cjs < /dev/null", "summary": "{\"errs\":[],\"ready\":true}", "exit": 0 }
+ ],
+ "not_run": [
+  "tools/verify_rts_game.cjs - owned by the sibling lane (the load.payload_size owner-gated red at 456 KB vs the 400 KB ceiling, the map.no_label_collisions red and the known :536 hover harness error are recorded in the report from the reference state, not re-run here)"
+ ],
+ "pass": 14,
+ "fail": 0
+}

@@ -1,0 +1,590 @@
+**//@version=5**
+
+**indicator("Reversal Probability \& Signals", overlay=false)**
+
+**//Please contact the author if you intend to use this script beyond the scope of personal use.**
+
+**// ==========================================**
+
+**// Prediction Target Settings**
+
+**// ==========================================**
+
+**target\_type = input.string("BOTTOM", title="Prediction Target", options=\["BOTTOM", "TOP"], group="General Settings", tooltip="Select the prediction target. BOTTOM predicts the probability of forming a market bottom (Pivot Low), and TOP predicts a market top (Pivot High).")**
+
+
+
+**// ==========================================**
+
+**// Feature Parameters (CCI)**
+
+**// ==========================================**
+
+**len1 = input.int(20, title="CCI Length 1", group="Feature Parameters (CCI)", tooltip="Set the period for the 1st CCI.")**
+
+**len2 = input.int(25, title="CCI Length 2", group="Feature Parameters (CCI)", tooltip="Set the period for the 2nd CCI.")**
+
+**len3 = input.int(30, title="CCI Length 3", group="Feature Parameters (CCI)", tooltip="Set the period for the 3rd CCI.")**
+
+**len4 = input.int(40, title="CCI Length 4", group="Feature Parameters (CCI)", tooltip="Set the period for the 4th CCI.")**
+
+**len5 = input.int(50, title="CCI Length 5", group="Feature Parameters (CCI)", tooltip="Set the period for the 5th CCI.")**
+
+**len6 = input.int(100, title="CCI Length 6", group="Feature Parameters (CCI)", tooltip="Set the period for the 6th CCI.")**
+
+**len7 = input.int(200, title="CCI Length 7", group="Feature Parameters (CCI)", tooltip="Set the period for the 7th CCI.")**
+
+**len8 = input.int(400, title="CCI Length 8", group="Feature Parameters (CCI)", tooltip="Set the period for the 8th CCI. Used to capture long-term trends.")**
+
+
+
+**// KNN Algorithm and Population Settings**
+
+**k\_val = input.int(80, title="KNN K-Value", minval=1, maxval=100, tooltip="Specify the number of nearest neighbors to compare in the KNN algorithm. Odd numbers are recommended to prevent ties.", group="KNN Model Settings")**
+
+**max\_samples = input.int(200, title="Max Samples per Class", minval=10, maxval=1000, tooltip="Set the maximum number of samples to keep per class (target/non-target). Higher values increase computation load but stabilize accuracy.", group="KNN Model Settings")**
+
+
+
+**// Pivot (Swing High/Low) Definition Period**
+
+**left\_bars = input.int(5, title="Pivot Left Bars", group="Pivot Definition", tooltip="Specify the number of past bars to reference for Pivot detection.")**
+
+**right\_bars = input.int(10, title="Pivot Right Bars", group="Pivot Definition", tooltip="Specify the number of future bars to reference for Pivot detection. Detection will be delayed by this amount.")**
+
+
+
+**// ==========================================**
+
+**// Custom CCI Function Definition**
+
+**// ==========================================**
+
+**// Custom function to calculate CCI using Simple Moving Average and Mean Absolute Deviation of Typical Price for a specified period (len).**
+
+**// CCI = (Typical Price - SMA(TP, len)) / (0.015 \* Mean Deviation)**
+
+**custom\_cci(src, len) =>**
+
+&#x20;   **float sma\_val = ta.sma(src\[1], len)**
+
+&#x20;   **float md = ta.dev(src\[1], len) // ta.dev calculates Mean Absolute Deviation**
+
+&#x20;   **float cci\_val = md == 0 ? 0 : (src - sma\_val) / md**
+
+&#x20;   **cci\_val**
+
+
+
+**// ==========================================**
+
+**// Feature Calculation**
+
+**// ==========================================**
+
+**// Switch calculation source based on prediction target**
+
+**// Use low as the base (src) for calculation if the target is BOTTOM, and high if the target is TOP.**
+
+**cci\_src = target\_type == "BOTTOM" ? low : high**
+
+
+
+**c1 = custom\_cci(cci\_src, len1)**
+
+**c2 = custom\_cci(cci\_src, len2)**
+
+**c3 = custom\_cci(cci\_src, len3)**
+
+**c4 = custom\_cci(cci\_src, len4)**
+
+**c5 = custom\_cci(cci\_src, len5)**
+
+**c6 = custom\_cci(cci\_src, len6)**
+
+**c7 = custom\_cci(cci\_src, len7)**
+
+**c8 = custom\_cci(cci\_src, len8)**
+
+
+
+**// Delay features by right\_bars to align with Pivot detection**
+
+**// Since Pivot detection requires future data equivalent to right\_bars, delay (shift) the current CCI values into the past by right\_bars to save features at the moment the detection is confirmed.**
+
+**c1\_d = c1\[right\_bars]**
+
+**c2\_d = c2\[right\_bars]**
+
+**c3\_d = c3\[right\_bars]**
+
+**c4\_d = c4\[right\_bars]**
+
+**c5\_d = c5\[right\_bars]**
+
+**c6\_d = c6\[right\_bars]**
+
+**c7\_d = c7\[right\_bars]**
+
+**c8\_d = c8\[right\_bars]**
+
+
+
+**// ==========================================**
+
+**// Target Detection and Data Storage**
+
+**// ==========================================**
+
+**// Get Pivot Low / High**
+
+**// Detect Pivot Low (valley) and Pivot High (peak) based on the specified left and right bars.**
+
+**float piv\_low = ta.pivotlow(low, left\_bars, right\_bars)**
+
+**float piv\_high = ta.pivothigh(high, left\_bars, right\_bars)**
+
+
+
+**// Variables to store previous Pivot values**
+
+**// Variables to store the previously detected Pivot values. The 'var' keyword retains the values across bars.**
+
+**var float prev\_piv\_low = na**
+
+**var float prev\_piv\_high = na**
+
+
+
+**// Check for LL (Lower Low) / HH (Higher High)**
+
+**bool is\_ll = false**
+
+**bool is\_hh = false**
+
+
+
+**if not na(piv\_low)**
+
+&#x20;   **// If the currently detected Pivot Low is lower than the previous Pivot Low, determine it as a Lower Low (LL).**
+
+&#x20;   **if not na(prev\_piv\_low) and piv\_low < prev\_piv\_low**
+
+&#x20;       **is\_ll := true**
+
+&#x20;   **prev\_piv\_low := piv\_low**
+
+
+
+**if not na(piv\_high)**
+
+&#x20;   **// If the currently detected Pivot High is higher than the previous Pivot High, determine it as a Higher High (HH).**
+
+&#x20;   **if not na(prev\_piv\_high) and piv\_high > prev\_piv\_high**
+
+&#x20;       **is\_hh := true**
+
+&#x20;   **prev\_piv\_high := piv\_high**
+
+
+
+**// Target determination (BOTTOM uses only LL, TOP uses only HH)**
+
+**// Determine the target condition (LL or HH) to save based on the user-set target.**
+
+**bool is\_target = target\_type == "BOTTOM" ? is\_ll : is\_hh**
+
+
+
+**// Array update function**
+
+**// Function to append new data to the feature arrays and remove the oldest data if the maximum sample size (max\_s) is exceeded.**
+
+**f\_update\_arrays(c1\_d, c2\_d, c3\_d, c4\_d, c5\_d, c6\_d, c7\_d, c8\_d, a\_c1, a\_c2, a\_c3, a\_c4, a\_c5, a\_c6, a\_c7, a\_c8, max\_s) =>**
+
+&#x20;   **array.push(a\_c1, c1\_d)**
+
+&#x20;   **array.push(a\_c2, c2\_d)**
+
+&#x20;   **array.push(a\_c3, c3\_d)**
+
+&#x20;   **array.push(a\_c4, c4\_d)**
+
+&#x20;   **array.push(a\_c5, c5\_d)**
+
+&#x20;   **array.push(a\_c6, c6\_d)**
+
+&#x20;   **array.push(a\_c7, c7\_d)**
+
+&#x20;   **array.push(a\_c8, c8\_d)**
+
+&#x20;   **if array.size(a\_c1) > max\_s**
+
+&#x20;       **array.shift(a\_c1)**
+
+&#x20;       **array.shift(a\_c2)**
+
+&#x20;       **array.shift(a\_c3)**
+
+&#x20;       **array.shift(a\_c4)**
+
+&#x20;       **array.shift(a\_c5)**
+
+&#x20;       **array.shift(a\_c6)**
+
+&#x20;       **array.shift(a\_c7)**
+
+&#x20;       **array.shift(a\_c8)**
+
+
+
+**// Arrays for saving samples by class (Target / Non-Target)**
+
+**// Initialize arrays to store features when a target occurs and when it doesn't (non-target).**
+
+**var a\_tgt\_c1 = array.new\_float(0)**
+
+**var a\_tgt\_c2 = array.new\_float(0)**
+
+**var a\_tgt\_c3 = array.new\_float(0)**
+
+**var a\_tgt\_c4 = array.new\_float(0)**
+
+**var a\_tgt\_c5 = array.new\_float(0)**
+
+**var a\_tgt\_c6 = array.new\_float(0)**
+
+**var a\_tgt\_c7 = array.new\_float(0)**
+
+**var a\_tgt\_c8 = array.new\_float(0)**
+
+
+
+**var a\_ntgt\_c1 = array.new\_float(0)**
+
+**var a\_ntgt\_c2 = array.new\_float(0)**
+
+**var a\_ntgt\_c3 = array.new\_float(0)**
+
+**var a\_ntgt\_c4 = array.new\_float(0)**
+
+**var a\_ntgt\_c5 = array.new\_float(0)**
+
+**var a\_ntgt\_c6 = array.new\_float(0)**
+
+**var a\_ntgt\_c7 = array.new\_float(0)**
+
+**var a\_ntgt\_c8 = array.new\_float(0)**
+
+
+
+**// Target Data Collection**
+
+**// Variable to balance target and non-target data.**
+
+**var int pending\_ntgt = 0**
+
+
+
+**if is\_target**
+
+&#x20;   **// If the target condition is met, save the delayed features to the target arrays.**
+
+&#x20;   **f\_update\_arrays(c1\_d, c2\_d, c3\_d, c4\_d, c5\_d, c6\_d, c7\_d, c8\_d, a\_tgt\_c1, a\_tgt\_c2, a\_tgt\_c3, a\_tgt\_c4, a\_tgt\_c5, a\_tgt\_c6, a\_tgt\_c7, a\_tgt\_c8, max\_samples)**
+
+&#x20;   **pending\_ntgt += 1 // Increase the quota for non-target data to be saved.**
+
+**else**
+
+&#x20;   **if pending\_ntgt > 0**
+
+&#x20;       **// Add randomness to prevent saving non-targets in quick succession**
+
+&#x20;       **// To prevent saving only data immediately after a target as non-targets, save them randomly with a 10% probability.**
+
+&#x20;       **if math.random() <= 0.1**
+
+&#x20;           **f\_update\_arrays(c1\_d, c2\_d, c3\_d, c4\_d, c5\_d, c6\_d, c7\_d, c8\_d, a\_ntgt\_c1, a\_ntgt\_c2, a\_ntgt\_c3, a\_ntgt\_c4, a\_ntgt\_c5, a\_ntgt\_c6, a\_ntgt\_c7, a\_ntgt\_c8, max\_samples)**
+
+&#x20;           **pending\_ntgt -= 1**
+
+
+
+**// ==========================================**
+
+**// KNN Probability Calculation (Executed on every bar)**
+
+**// ==========================================**
+
+**// KNN calculation function**
+
+**// Function to calculate the probability that the current features belong to the target class using K-Nearest Neighbors (KNN).**
+
+**f\_knn\_prob(v\_c1, v\_c2, v\_c3, v\_c4, v\_c5, v\_c6, v\_c7, v\_c8, a\_tgt\_c1, a\_tgt\_c2, a\_tgt\_c3, a\_tgt\_c4, a\_tgt\_c5, a\_tgt\_c6, a\_tgt\_c7, a\_tgt\_c8, a\_ntgt\_c1, a\_ntgt\_c2, a\_ntgt\_c3, a\_ntgt\_c4, a\_ntgt\_c5, a\_ntgt\_c6, a\_ntgt\_c7, a\_ntgt\_c8, k, max\_s) =>**
+
+&#x20;   **// To prevent bias from imbalanced sample sizes between classes, use only an equal number of samples (valid\_size) from both classes for comparison.**
+
+&#x20;   **int valid\_size = math.min(array.size(a\_tgt\_c1), array.size(a\_ntgt\_c1))**
+
+&#x20;   **float prob = na**
+
+&#x20;   
+
+&#x20;   **// Start calculation if at least 1 sample is collected.**
+
+&#x20;   **if valid\_size >= 1**
+
+&#x20;       
+
+&#x20;       **// --- Dynamic K calculation logic ---**
+
+&#x20;       **// In the early stages when the sample size hasn't reached the maximum, using the specified K as is would pick up too much broad data.**
+
+&#x20;       **// Dynamically reduce the K value based on the ratio of the current sample size to the maximum sample size.**
+
+&#x20;       **int dynamic\_k = k**
+
+&#x20;       **if valid\_size < max\_s**
+
+&#x20;           **// If current sample size is less than max size, reduce K proportionally**
+
+&#x20;           **float ratio = valid\_size / max\_s**
+
+&#x20;           **dynamic\_k := math.max(1, int(math.round(k \* ratio)))**
+
+&#x20;           **// Force K to be an odd number to prevent tie-breaking ambiguity when distances are equal.**
+
+&#x20;           **if dynamic\_k % 2 == 0**
+
+&#x20;               **dynamic\_k := dynamic\_k + 1**
+
+
+
+&#x20;       **array<float> a\_dist = array.new\_float(0) // Array to store distances.**
+
+&#x20;       **array<int> a\_label = array.new\_int(0)    // Array to store class labels (1: target, 0: non-target).**
+
+&#x20;       
+
+&#x20;       **// Calculate the Euclidean distance between each sample of the target class and the current features.**
+
+&#x20;       **int start\_tgt = array.size(a\_tgt\_c1) - valid\_size**
+
+&#x20;       **for i = start\_tgt to array.size(a\_tgt\_c1) - 1**
+
+&#x20;           **float d = math.sqrt(math.pow(v\_c1 - array.get(a\_tgt\_c1, i), 2) + math.pow(v\_c2 - array.get(a\_tgt\_c2, i), 2) + math.pow(v\_c3 - array.get(a\_tgt\_c3, i), 2) + math.pow(v\_c4 - array.get(a\_tgt\_c4, i), 2) + math.pow(v\_c5 - array.get(a\_tgt\_c5, i), 2) + math.pow(v\_c6 - array.get(a\_tgt\_c6, i), 2) + math.pow(v\_c7 - array.get(a\_tgt\_c7, i), 2) + math.pow(v\_c8 - array.get(a\_tgt\_c8, i), 2))**
+
+&#x20;           **array.push(a\_dist, d)**
+
+&#x20;           **array.push(a\_label, 1)**
+
+&#x20;           
+
+&#x20;       **// Calculate the Euclidean distance between each sample of the non-target class and the current features.**
+
+&#x20;       **int start\_ntgt = array.size(a\_ntgt\_c1) - valid\_size**
+
+&#x20;       **for i = start\_ntgt to array.size(a\_ntgt\_c1) - 1**
+
+&#x20;           **float d = math.sqrt(math.pow(v\_c1 - array.get(a\_ntgt\_c1, i), 2) + math.pow(v\_c2 - array.get(a\_ntgt\_c2, i), 2) + math.pow(v\_c3 - array.get(a\_ntgt\_c3, i), 2) + math.pow(v\_c4 - array.get(a\_ntgt\_c4, i), 2) + math.pow(v\_c5 - array.get(a\_ntgt\_c5, i), 2) + math.pow(v\_c6 - array.get(a\_ntgt\_c6, i), 2) + math.pow(v\_c7 - array.get(a\_ntgt\_c7, i), 2) + math.pow(v\_c8 - array.get(a\_ntgt\_c8, i), 2))**
+
+&#x20;           **array.push(a\_dist, d)**
+
+&#x20;           **array.push(a\_label, 0)**
+
+&#x20;           
+
+&#x20;       **// Get the index array to sort by shortest distance.**
+
+&#x20;       **array<int> indices = array.sort\_indices(a\_dist)**
+
+&#x20;       **int count\_tgt = 0**
+
+&#x20;       **int actual\_k = math.min(dynamic\_k, array.size(indices))**
+
+&#x20;       
+
+&#x20;       **// Check the top actual\_k samples by proximity and count how many belong to the target class (label 1).**
+
+&#x20;       **if actual\_k > 0**
+
+&#x20;           **for i = 0 to actual\_k - 1**
+
+&#x20;               **int idx = array.get(indices, i)**
+
+&#x20;               **if array.get(a\_label, idx) == 1**
+
+&#x20;                   **count\_tgt += 1**
+
+&#x20;           **// Calculate the percentage of the target class as a probability (%).**
+
+&#x20;           **prob := (count\_tgt / actual\_k) \* 100**
+
+&#x20;   **prob**
+
+
+
+**float tgt\_prob = f\_knn\_prob(c1, c2, c3, c4, c5, c6, c7, c8, a\_tgt\_c1, a\_tgt\_c2, a\_tgt\_c3, a\_tgt\_c4, a\_tgt\_c5, a\_tgt\_c6, a\_tgt\_c7, a\_tgt\_c8, a\_ntgt\_c1, a\_ntgt\_c2, a\_ntgt\_c3, a\_ntgt\_c4, a\_ntgt\_c5, a\_ntgt\_c6, a\_ntgt\_c7, a\_ntgt\_c8, k\_val, max\_samples)**
+
+
+
+**// ==========================================**
+
+**// Plot Settings and Drawing**
+
+**// ==========================================**
+
+**grp\_color = "Color Settings"**
+
+**use\_barcolor = input.bool(true, title="Enable Bar Color", group=grp\_color, tooltip="Select whether to change the bar colors based on probability.")**
+
+
+
+**bottom\_c1 = input.color(color.red, "BOTTOM Prob Color (>=80%)", group=grp\_color, tooltip="Set the color when the BOTTOM prediction probability is >= 80%.")**
+
+**bottom\_c2 = input.color(color.new(color.red, 30), "BOTTOM Prob Color (>=50%)", group=grp\_color, tooltip="Set the color when the BOTTOM prediction probability is >= 50%.")**
+
+**bottom\_c3 = input.color(color.new(color.red, 60), "BOTTOM Prob Color (>=20%)", group=grp\_color, tooltip="Set the color when the BOTTOM prediction probability is >= 20%.")**
+
+**bottom\_label = input.color(color.green, "BOTTOM Signal Color", group=grp\_color, tooltip="Set the shape color when a BOTTOM signal occurs.")**
+
+
+
+**top\_c1 = input.color(color.blue, "TOP Prob Color (>=80%)", group=grp\_color, tooltip="Set the color when the TOP prediction probability is >= 80%.")**
+
+**top\_c2 = input.color(color.new(color.blue, 30), "TOP Prob Color (>=50%)", group=grp\_color, tooltip="Set the color when the TOP prediction probability is >= 50%.")**
+
+**top\_c3 = input.color(color.new(color.blue, 60), "TOP Prob Color (>=20%)", group=grp\_color, tooltip="Set the color when the TOP prediction probability is >= 20%.")**
+
+**top\_label = input.color(color.red, "TOP Signal Color", group=grp\_color, tooltip="Set the shape color when a TOP signal occurs.")**
+
+
+
+**color\_gray = input.color(color.new(color.gray, 50), "Low Prob Color (<20%)", group=grp\_color, tooltip="Set the color when the probability is less than 20%.")**
+
+
+
+**// Color switching based on selection**
+
+**c1\_color = target\_type == "BOTTOM" ? bottom\_c1 : top\_c1**
+
+**c2\_color = target\_type == "BOTTOM" ? bottom\_c2 : top\_c2**
+
+**c3\_color = target\_type == "BOTTOM" ? bottom\_c3 : top\_c3**
+
+**lbl\_color = target\_type == "BOTTOM" ? bottom\_label : top\_label**
+
+
+
+**f\_get\_color(prob, c1, c2, c3, c\_gray) =>**
+
+&#x20;   **na(prob) ? na : prob >= 80 ? c1 : prob >= 50 ? c2 : prob >= 20 ? c3 : c\_gray**
+
+
+
+**plot\_color = f\_get\_color(tgt\_prob, c1\_color, c2\_color, c3\_color, color\_gray)**
+
+
+
+**// Plot Histogram**
+
+**plot(tgt\_prob, title="Probability (%)", color=plot\_color, linewidth=2, style=plot.style\_histogram)**
+
+
+
+**hline(50, title="50% Threshold", color=color.new(color.white, 40), linestyle=hline.style\_dashed)**
+
+**hline(80, title="80% Level", color=color.new(color.red, 20), linestyle=hline.style\_dotted)**
+
+**hline(20, title="20% Level", color=color.new(color.green, 20), linestyle=hline.style\_dotted)**
+
+
+
+**// ==========================================**
+
+**// Signal \& Alert Settings**
+
+**// ==========================================**
+
+**grp\_signal = "Signal Settings"**
+
+
+
+**upper\_threshold = input.float(80.0, title="Signal Upper Threshold", group=grp\_signal, tooltip="Set the upper threshold for signal detection. The indicator enters a standby state when the probability exceeds this value.")**
+
+**lower\_threshold = input.float(80.0, title="Signal Lower Threshold", group=grp\_signal, tooltip="Set the lower threshold for signal detection. A signal is triggered when the probability drops below this value after being in a standby state.")**
+
+**atr\_offset = input.float(1.0, title="ATR Offset for Signal Plot", group=grp\_signal, tooltip="Specify how far to display the signal mark from the candlestick, as a multiple of ATR.")**
+
+
+
+**// Variable to track if the probability was above the upper threshold**
+
+**// Flag to remember the state where the probability has once exceeded the upper threshold.**
+
+**var bool was\_above\_upper = false**
+
+
+
+**// Set flag to true if probability exceeds the upper threshold**
+
+**// Turn ON the flag if the probability is equal to or greater than the upper threshold.**
+
+**if tgt\_prob >= upper\_threshold**
+
+&#x20;   **was\_above\_upper := true**
+
+
+
+**// Signal triggers when it crosses under the lower threshold AFTER being above the upper threshold**
+
+**// Trigger the signal condition when the probability crosses under the lower threshold while the flag is ON.**
+
+**signal\_cond = ta.crossunder(tgt\_prob, lower\_threshold) and was\_above\_upper**
+
+
+
+**// Reset the flag once the signal is triggered**
+
+**// Reset the flag for the next detection once a signal is generated.**
+
+**if signal\_cond**
+
+&#x20;   **was\_above\_upper := false**
+
+
+
+**// Draw Signal Shapes**
+
+**// Draw signal shapes where the conditions are met.**
+
+**atr = ta.atr(10)**
+
+**plotshape(target\_type == "BOTTOM" and signal\_cond ? low - atr \* atr\_offset : na, title="Bottom Return Signal", style=shape.triangleup, location=location.absolute, color=lbl\_color, size=size.tiny, force\_overlay=true)**
+
+**plotshape(target\_type == "TOP" and signal\_cond ? high + atr \* atr\_offset : na, title="Top Return Signal", style=shape.triangledown, location=location.absolute, color=lbl\_color, size=size.tiny, force\_overlay=true)**
+
+
+
+**// Alerts**
+
+**if signal\_cond**
+
+&#x20;   **alert\_msg = target\_type == "BOTTOM" ? "CCI KNN Bottom Signal Triggered!" : "CCI KNN Top Signal Triggered!"**
+
+&#x20;   **alert(alert\_msg, alert.freq\_once\_per\_bar\_close)**
+
+
+
+**alertcondition(signal\_cond, title="KNN Probability Signal", message="KNN Probability Signal Triggered!")**
+
+
+
+**// ==========================================**
+
+**// Apply Bar Color**
+
+**// ==========================================**
+
+**barcolor(use\_barcolor ? plot\_color : na)**
+

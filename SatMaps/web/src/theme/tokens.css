@@ -1,0 +1,143 @@
+/* SatMaps design tokens: Signal Brutalism, Newsprint + Electric Blue (owner choice, 2026-09-27; reinstated 2026-10-26).
+   Cream newsprint, solid ink rules, inverted ink flag bars, square corners, ONE signal colour (electric blue) for "selected / the action / the level".
+   Green and red mean up and down, nothing else. Dark is the inverted variant: ink ground, paper text, a brighter blue signal.
+   Every colour, radius, rule, space and type size in the app comes from here (or from theme.ts for chart libraries). */
+
+:root {
+  color-scheme: light;
+  /* surfaces */
+  --page: #f4f1ea;             /* newsprint */
+  --card: #fffdf7;             /* paper */
+  --sunken: #ece7da;           /* wash for bands and tracks */
+  --hair: #d8d2c4;             /* 1px hairlines inside a section */
+  --hair-strong: #8e887c;      /* secondary lines, axes */
+  /* text */
+  --text: #121212;             /* ink: text, rules, flag bars */
+  --text-2: #3b3730;
+  --text-muted: #6b6558;
+  --ink-dim: #8e887c;          /* focus-dimmed text (UX v2 §2.6): 3.46:1 on card */
+  --on-solid: #fffdf7;         /* text on an ink, up or down fill */
+  /* the one signal colour */
+  --signal: #1f3bff;
+  --signal-hover: #1428b8;
+  --signal-tint: #dfe3ff;
+  --on-signal: #ffffff;
+  /* state: up and down are text colours for signed numbers and state words, fills only for stamps and mood blocks */
+  --up: #007a50; --up-mark: #007a50; --up-tint: #d4f0e0;
+  --down: #c8102e; --down-tint: #f8d0da;
+  --amber: #955300; --amber-tint: #f6e4b0;          /* warning only */
+  /* neutral series colours for charts (never an accent) */
+  --sky: #6b6558;              /* generic series */
+  --sky-ink: #1f3bff;          /* links and selected text */
+  --sky-tint: #dfe3ff;
+  --plum: #3b3730; --cactus: #a9a49a; --peach: #cfc8b8;
+  /* grey ladder: lightness = importance */
+  --grey-1: #ece7da; --grey-2: #d8d2c4; --grey-3: #cfc8b8; --grey-4: #a9a49a; --grey-5: #6b6558;
+  /* rules: 3px structural, 2px frame around a section, 1px hairline inside */
+  --rule-structural: 3px solid var(--text); --rule-frame: 2px solid var(--text); --rule-hair: 1px solid var(--hair);
+  /* shape: square. 2px at most on a control. */
+  --radius-card: 0; --radius-ctl: 0; --radius-pill: 0;
+  /* the only shadow: a hard offset on the thing you can act on */
+  --shadow-overlay: 6px 6px 0 var(--text);
+  --shadow-signal: 6px 6px 0 var(--signal);
+  --ease: cubic-bezier(.165, .84, .44, 1);
+  --dur: 160ms;
+  /* space: an 8px rhythm */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 16px; --sp-4: 24px; --sp-5: 32px;
+  /* type: one scale (display / heading / body / meta), tabular numerals */
+  --font-ui: "Space Grotesk", "Public Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --fs-display: 28px; --fs-head: 18px; --fs-body: 14px; --fs-meta: 12px; --fs-floor: 11px;
+  /* answer sentence (UX v2 §2.2): one per screen. Size, line height and weight are split because a CSS custom property cannot hold "20px/1.3" as a font-size.
+     Use: font: var(--fw-answer) var(--fs-answer)/var(--lh-answer) var(--font-ui); */
+  --fs-answer: 20px; --lh-answer: 1.3; --fw-answer: 600;
+  /* texture = data (UX v2 §2.2). Halftone fills what is not yet proven; hatch fills missing data. Never decoration. */
+  --tex-dot: color-mix(in srgb, var(--text) 10%, transparent);
+  --tex-line: var(--text);
+  --tex-halftone: radial-gradient(circle, var(--tex-dot) 0.5px, transparent 0.75px);   /* 1 px dot */
+  --tex-halftone-size: 4px 4px;                                                       /* @ 4 px */
+  --tex-hatch: repeating-linear-gradient(45deg, var(--tex-line) 0 1px, transparent 1px 5px); /* 1 px line @ 5 px, 45 deg */
+  /* focus ring: ink double ring (ink 2 px outline, 2 px paper gap) */
+  --focus-ring: var(--text);
+  --focus-gap: var(--card);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #000000; --card: #0e0e0e; --sunken: #1c1c1c; --hair: #3a3832; --hair-strong: #6b6558; --ink-dim: #6b6558;
+  --text: #f4f1ea; --text-2: #cfc8b8; --text-muted: #9a9486;
+  --on-solid: #121212;
+  --signal: #5a78ff; --signal-hover: #7088ff; --signal-tint: #222f78; --on-signal: #121212;
+  --up: #2ee59d; --up-mark: #2ee59d; --up-tint: #0d2e22;
+  --down: #ff4058; --down-tint: #3a1219;
+  --amber: #ffb020; --amber-tint: #3a2a08;
+  --sky: #9a9486; --sky-ink: #8fa2ff; --sky-tint: #141c4d;
+  --plum: #cfc8b8; --cactus: #6b6558; --peach: #3a3832;
+  --grey-1: #1c1c1c; --grey-2: #3a3832; --grey-3: #4a4740; --grey-4: #6b6558; --grey-5: #9a9486;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #000000; --card: #0e0e0e; --sunken: #1c1c1c; --hair: #3a3832; --hair-strong: #6b6558; --ink-dim: #6b6558;
+    --text: #f4f1ea; --text-2: #cfc8b8; --text-muted: #9a9486;
+    --on-solid: #121212;
+    --signal: #5a78ff; --signal-hover: #7088ff; --signal-tint: #222f78; --on-signal: #121212;
+    --up: #2ee59d; --up-mark: #2ee59d; --up-tint: #0d2e22;
+    --down: #ff4058; --down-tint: #3a1219;
+    --amber: #ffb020; --amber-tint: #3a2a08;
+    --sky: #9a9486; --sky-ink: #8fa2ff; --sky-tint: #141c4d;
+    --plum: #cfc8b8; --cactus: #6b6558; --peach: #3a3832;
+    --grey-1: #1c1c1c; --grey-2: #3a3832; --grey-3: #4a4740; --grey-4: #6b6558; --grey-5: #9a9486;
+  }
+}
+
+/* Aliases: every older variable name in the app resolves to a token above. */
+:root, .sm-root {
+  --newsprint: var(--page); --paper: var(--card); --ink: var(--text); --ink-muted: var(--text-muted); --ink-2: var(--text-2); --hover: var(--sunken);
+  --blue: var(--sky-ink); --blue-fill: var(--signal);
+  --up-fill: var(--up); --down-fill: var(--down); --warn: var(--amber);
+  --rule-inner: var(--rule-frame);
+  --card-bg: var(--card); --card-border: var(--rule-frame); --card-shadow: none; --card-shadow-hover: none;
+  --card-flag-bg: var(--text); --card-flag-fg: var(--page);
+  --font-num: var(--font-mono); --font-display: var(--font-ui); --font-body: var(--font-ui);
+  /* Arc foundation / skin names */
+  --background: var(--page); --surface: var(--card); --surface-raised: var(--card); --surface-muted: var(--sunken);
+  --foreground: var(--text); --text-secondary: var(--text-2);
+  --border: var(--hair); --border-subtle: var(--hair); --border-strong: var(--text);
+  --accent: var(--signal); --accent-strong: var(--signal-hover); --accent-subtle: var(--signal-tint); --accent-foreground: var(--on-signal);
+  --series-1: var(--up-mark); --series-2: var(--down); --series-3: var(--sky); --series-4: var(--grey-5);
+  --success: var(--up); --danger: var(--down); --warning: var(--amber);
+  --radius-control: var(--radius-ctl); --radius-panel: var(--radius-card); --radius-surface: var(--radius-card);
+}
+:root[data-theme="dark"], :root[data-theme="dark"] .sm-root { color-scheme: dark; }
+
+html, body { background: var(--page); color: var(--text); font-family: var(--font-ui); font-size: var(--fs-body); line-height: 1.4; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+
+/* ---- UX v2 utilities (§2.2, §2.4, §2.5). Consumers use these classes; no inline copies. ---- */
+
+/* texture classes: halftone = not yet proven, hatch = no data */
+.tex-halftone { background-image: var(--tex-halftone); background-size: var(--tex-halftone-size); }
+.tex-hatch { background-image: var(--tex-hatch); }
+
+/* hover lift (§2.2 depth cue): -2/-2 plus the ink offset shadow, 160 ms.
+   Under prefers-reduced-motion there is no movement: the border changes to ink instead. */
+.lift { transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.lift:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-overlay); }
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover { transform: none; box-shadow: none; border-color: var(--text); }
+}
+
+/* focus ring: ink 2 px outline, 2 px paper gap (double ring). Selector is html:root so it outranks skin.css
+   `.sm-root :focus-visible` (blue 3 px), which would otherwise win on source order. */
+html:root :focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-gap);
+}
+
+/* FLASH looks (§2.4). FLASH-3: 3 px ink left rule, 700, inverted ink name flag. FLASH-2: 2 px rule, 600. CONTEXT: no class. */
+.flash-3 { border-left: 3px solid var(--text); font-weight: 700; }
+.flash-3 .flash-name { background: var(--text); color: var(--card); }
+.flash-2 { border-left: 2px solid var(--text); font-weight: 600; }

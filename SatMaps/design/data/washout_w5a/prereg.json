@@ -1,0 +1,125 @@
+{
+ "note": "Written before any WASHOUT_W5A outcome was computed; run() recomputes the protocol hash and refuses on mismatch.",
+ "protocol": {
+  "axes_not_gates": {
+   "auction": "F&O name on/after 2026-08-03 (closing-auction close, fno_symbols.json)",
+   "ceiling": "EMA50 ceiling applicable at the signal or not",
+   "chop": "market Kaufman ER15 chop state at the signal (regime.chop_state)",
+   "liq": "20-session median turnover tier ge50cr / 10to50cr / lt10cr",
+   "regime": "regime.py state at the signal",
+   "rs": "RS63 percentile among liquid names: <50, 50-80, >=80 (Model A bar), NA when unranked",
+   "stretch": "stretchEma10Adr = (close - EMA10) / ADR20 in rupees; terciles of the event distribution (cut points recorded, no outcome used)",
+   "themeft": "industry theme_FT (share of the last <=5 known first-day breakouts that held 3 sessions later, study_payoff_model.theme_arrays), terciles + NA"
+  },
+  "best_cells_rule": "the 'best 3 cells' are the primary-fill cells with n >= 100 and the highest absolute mean net R in ALL; reported with their BH q because picking a winner from many cells is a selection",
+  "cells": {
+   "axes": {
+    "auction": [
+     "auction",
+     "regular"
+    ],
+    "ceiling": [
+     "applicable",
+     "not_applicable"
+    ],
+    "chop": [
+     "CHOP",
+     "MIXED",
+     "TRENDING"
+    ],
+    "liq": [
+     "ge50cr",
+     "10to50cr",
+     "lt10cr"
+    ],
+    "regime": [
+     "FLUSH",
+     "STRIKE",
+     "RECOVERY",
+     "NORMAL"
+    ],
+    "rs": [
+     "<50",
+     "50-80",
+     ">=80",
+     "NA"
+    ],
+    "stretch": [
+     "deep",
+     "mid",
+     "shallow"
+    ],
+    "themeft": [
+     "low",
+     "mid",
+     "high",
+     "NA"
+    ]
+   },
+   "exits": [
+    "X4",
+    "X_EMA50",
+    "X10"
+   ],
+   "fills": [
+    "touch",
+    "tt",
+    "tt05"
+   ],
+   "primary_fill": "tt"
+  },
+  "controls": "K=80 random draws per event from liquid non-washout stock-days of the same session and liquidity tier (same session all tiers when < 20 candidates); each gets limit = own close - 0.75 ADR, stop = limit - (event limit-stop distance in ADR), target = limit + (event target distance in ADR) when the event has one, same fill and exit rules; event lift = event net R - mean of the control draws that filled (>= 3 needed)",
+  "costs": "snipe_ledger.tier_costs per liquidity tier: 0.10 % buy + 0.15 % sell = the ~0.24-0.25 % delivery round trip, +0.10 %/side (10-50 Cr) or +0.25 %/side (<10 Cr) slippage; cost stress reported with +0.10 % per side",
+  "exits": {
+   "X10": "X4 capped by the EMA50 ceiling (whichever first)",
+   "X4": "first close > SMA5 (fill bar included), else the close of session 10",
+   "X_EMA50": "take profit at the untapped overhead Daily EMA50 when close < EMA50 and EMA50 flat/falling, else hold to the session-10 close; stop applies",
+   "ema50_ceiling": "applicable at the signal when close < EMA50, (EMA50[t] - EMA50[t-10]) / (10 ADR) < 0.05 (flat or falling, QES 6.6) and max(high, 10 sessions to t) < EMA50[t] (untapped); target = EMA50[t], static (a falling EMA only makes the real target easier)"
+  },
+  "fills": {
+   "limit": "close - 0.75 ADR20, floored to a 0.05 tick (a buy limit rounds DOWN: harder to fill)",
+   "lower_circuit": "no fill on a session that is zero-range or closes on the lower circuit band (5/10/20 %)",
+   "risk_unit": "1R = limit - stop (planned), identical for event and control",
+   "stop": "generic Phase 1 stop min(5-session low x 0.998, close - 1.5 ADR), fixed at the signal; same bar stop+target -> stop; open <= stop after the fill bar -> exit at that open; gap fill with open <= stop -> exit at the fill-day low (worst case, count reported)",
+   "target": "sell limit fills when high >= target + 0.05; open >= target -> sell at the open; never on the fill bar; same bar target and close>SMA5 -> the lower price",
+   "touch": "Phase 1 rule: fills when next low <= limit, at min(limit, open)",
+   "tt": "PRIMARY: fills when next open < limit (at the open) or next low <= limit - 0.05 (at the limit)",
+   "tt05": "fills when next open < limit (at the open) or next low <= limit - max(0.05, 0.05 ADR) (at the limit)",
+   "void": "any non-finite bar in the 10-session window, or a corporate-action price break inside it (event and control alike)"
+  },
+  "node": "EGE_W5A",
+  "replica": "touch fill + 0.01-rounded limit + ledger exits (X4, 5 sessions, stop at the stop price, actual-risk R) on Phase 1's 250-session window, compared with candidate_setups/results.json WASHOUT_RSI2 E3|X4 (n 1085, mean +0.018) as a data-pipeline check",
+  "signal": "Phase 1 WASHOUT_RSI2 unchanged: (close > rising SMA50 or RS63 >= 70) and (RSI2 < 10 or 3 down closes) and |close/EMA21 - 1| <= 1 ADR; liquid universe, signal day not circuit-locked; per-stock cooldown 5 sessions; code reused from study_candidates",
+  "stats": {
+   "adr_units": "net P&L per share / ADR20 in rupees, event and control",
+   "bh": "BH-FDR q <= 0.1 across all (fill, exit, axis level) cells of the window, separately for absolute p and lift p (underpowered cells enter with p=1)",
+   "ci": "absolute net R: bootstrap 2000 resamples clustered by signal date AND by stock; the wider interval and the larger p are used",
+   "halves": "window split at the middle session; both halves must be positive",
+   "min_n_for_stats": 30,
+   "min_n_for_verdict": 100,
+   "min_sessions_for_verdict": 30,
+   "partial_pooling": "cells with n < 100: normal-normal shrinkage toward the window's ALL cell of the same (fill, exit); tau^2 = max(0, var(cell - parent) - mean(se^2)) over the axis' levels",
+   "seed": 20261101
+  },
+  "status": "EXPLORATORY - nothing here is PROVEN or a registry input",
+  "study": "WASHOUT_W5A",
+  "verdict": {
+   "LIFT ONLY": "not the above, n >= 100, lift CI (wider) lower bound > 0, q_lift <= 0.1, lift > 0 in both halves, ADR-unit lift CI lower bound > 0",
+   "NO EDGE SEEN": "everything else (cells below the n floor are NO EDGE SEEN with an underpowered flag)",
+   "PROFITABLE AFTER COSTS": "n >= 100, sessions >= 30, absolute net R CI (wider) lower bound > 0, q_abs <= 0.1, mean > 0 in both halves",
+   "never_used": "PROVEN, SUPPORTED"
+  },
+  "windows": {
+   "ALL": "PRE + P1 (headline window for verdicts and the BH family)",
+   "P1": "signal sessions 2025-10-21 .. last resolvable (Phase 1 window, inside the locked year 2025-11-01..2026-10-27); no new look at the locked year: same signals, same bars Phase 1 already used, only the fill/exit/cost rules and the declared axes differ",
+   "PRE": "signal sessions 2023-11-01 .. day before 2025-10-21 (not in Phase 1; the only fresh evidence)",
+   "censoring": "a signal needs MAX_HOLD full sessions after it; later signals are censored",
+   "hold_max": 10,
+   "upto": "2026-10-27",
+   "warmup_sessions": 140
+  }
+ },
+ "protocol_sha256": "e278ac9a953e6721a36348184641934a221e873c75c6a9980eee022b431fff1a",
+ "script_sha256_at_write": "3c81de2e57e9bb0039c38ade313cf349fdbed9c74aef20a655dc7d05b6b185e8",
+ "written_at": "2026-10-31T23:45:12+05:30"
+}

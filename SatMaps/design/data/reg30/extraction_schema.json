@@ -1,0 +1,72 @@
+{
+ "type": "object",
+ "properties": {
+  "event_class": {
+   "type": "string",
+   "enum": [
+    "ORDER_WIN",
+    "CAPEX",
+    "DEBT_RESOLUTION",
+    "PLEDGE_RELEASE",
+    "OTHER"
+   ]
+  },
+  "is_binding_and_new": {
+   "type": "boolean"
+  },
+  "has_conditional_red_flags": {
+   "type": "boolean"
+  },
+  "order_value_cr": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0
+  },
+  "tax_inclusive_flag": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "execution_months": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "exclusiveMinimum": 0
+  },
+  "counterparty_tier": {
+   "type": "string",
+   "enum": [
+    "GOVERNMENT",
+    "PSU",
+    "PRIVATE",
+    "UNKNOWN"
+   ]
+  },
+  "is_repeat_disclosure": {
+   "type": "boolean"
+  },
+  "broadcast_ts": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "format": "date-time"
+  }
+ },
+ "required": [
+  "event_class",
+  "is_binding_and_new",
+  "has_conditional_red_flags",
+  "order_value_cr",
+  "tax_inclusive_flag",
+  "execution_months",
+  "counterparty_tier",
+  "is_repeat_disclosure",
+  "broadcast_ts"
+ ],
+ "additionalProperties": false
+}

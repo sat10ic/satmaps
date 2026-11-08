@@ -1,0 +1,344 @@
+OpenAI Codex v0.165.0-alpha.1.2
+--------
+workdir: C:\Users\satta\Downloads\koreanguy\SatMaps
+model: gpt-6.1-terra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a196f6-c268-7ce2-81fa-ad7ec80b1206
+--------
+user
+# Brief round 4: heat-table colour fix (small)
+
+File: `C:\Users\satta\Downloads\koreanguy\SatMaps\design\data\smc_poly\deck\SMC_POLY_DECK.html`. Edit only this file.
+
+Problem: on the "Sector and chop" and "Regime and chop" slides, every heat cell gets the same background (`rgb(245,220,224)`). The tables show no gradient, so the owner cannot see where results are better or worse.
+
+Fix:
+1. Use a diverging scale centred at 0 R. Negative cells go from white to `#D7263D`; positive cells go from white to `#1F3BFF`. Intensity = min(|mean_net_r| / 0.5, 1). Keep the text readable: use white text when intensity > 0.6.
+2. Cells with N < 30: grey `#E6E6E6` background with a diagonal hatch (CSS repeating-linear-gradient), and the text "N<30" under the value.
+3. Add a small legend (−0.5R … 0 … +0.5R) on both slides.
+4. Do not change any number, any other slide, or the data source (`deck_data.js`). No hand-typed numbers.
+
+Report in max 5 lines: what changed, line ranges.
+
+warning: loading hooks from both C:\Users\satta\.codex\hooks.json and C:\Users\satta\.codex\config.toml; prefer a single representation for this layer
+hook: SessionStart
+hook: SessionStart Completed
+codex
+I’ll inspect the two heat tables, update their colour rendering and legends, then verify the data and other slides remain unchanged.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 'STANDING_INSTRUCTIONS.md' -TotalCount 120" in C:\Users\satta\Downloads\koreanguy\SatMaps
+codex
+I’m checking the existing rendering and repository constraints before making the targeted edit.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short -- 'design/data/smc_poly/deck/SMC_POLY_DECK.html'; Test-Path .codegraph" in C:\Users\satta\Downloads\koreanguy\SatMaps
+ exited 1 in 38852ms:
+Get-Content : Cannot find path 'C:\Users\satta\Downloads\koreanguy\SatMaps\STANDING_INSTRUCTIONS.md' because it does 
+not exist.
+At line:2 char:1
++ Get-Content 'STANDING_INSTRUCTIONS.md' -TotalCount 120
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\satta\...INSTRUCTIONS.md:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+
+ succeeded in 7868ms:
+warning: unable to access 'C:\Users\satta/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\satta/.config/git/ignore': Permission denied
+?? design/data/smc_poly/deck/SMC_POLY_DECK.html
+False
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content 'C:\\Users\\satta\\.agents\\skills\\git-workflow-and-versioning\\SKILL.md' -TotalCount 100" in C:\Users\satta\Downloads\koreanguy\SatMaps
+ exited 1 in 2484ms:
+Get-Content : Cannot find path 'C:\Users\satta\.agents\skills\git-workflow-and-versioning\SKILL.md' because it does 
+not exist.
+At line:2 char:1
++ Get-Content 'C:\Users\satta\.agents\skills\git-workflow-and-versionin ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\satta\...ioning\SKILL.md:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command "rg -n -i 'heat|sector and chop|regime and chop|mean_net_r' design/data/smc_poly/deck/SMC_POLY_DECK.html" in C:\Users\satta\Downloads\koreanguy\SatMaps
+ exited 1 in 1796ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg -n -i 'heat|sector and chop|regime and chop|mean_net_r' design/dat ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command "Select-String -Path 'design/data/smc_poly/deck/SMC_POLY_DECK.html' -Pattern 'heat|sector and chop|regime and chop|mean_net_r' -Context 3,5" in C:\Users\satta\Downloads\koreanguy\SatMaps
+ succeeded in 6221ms:
+
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:8:#viewport{height:calc(100dvh - 
+58px);display:flex;align-items:center;justify-content:center;padding:12px}.frame{width:calc(1600px * 
+var(--scale));height:calc(900px * 
+var(--scale));position:relative;flex-shrink:0}.slide{display:none;width:1600px;height:900px;padding:48px 70px;backgroun
+d:var(--paper);position:absolute;top:0;left:0;overflow:hidden;transform:scale(var(--scale));transform-origin:top 
+left}.slide.active{display:block}
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:9:h1,p{margin:0}h1{font-size:49px;font-weight:500;letter-spacing:-.05em;
+line-height:1.06;max-width:1450px}.intro{margin-top:13px;font-size:18px;line-height:1.4;color:var(--muted)}.content{pos
+ition:absolute;top:172px;left:70px;right:70px;bottom:76px;overflow:auto}.folio{position:absolute;left:70px;right:70px;b
+ottom:30px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.folio b{color:var(--ink)}
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:10:nav{height:58px;display:flex;align-items:center;justify-content:space
+-between;padding:0 26px;color:var(--paper);font-size:13px}nav 
+button{background:none;border:0;color:inherit;cursor:pointer;padding:8px}nav 
+button[aria-current=true]{text-decoration:underline}nav button:disabled{opacity:.3}.pager{display:flex}
+> design\data\smc_poly\deck\SMC_POLY_DECK.html:11:svg{display:block;width:100%;height:100%;overflow:visible}svg text{fo
+nt-family:Inter,Arial,sans-serif;fill:var(--ink)}.muted{color:var(--muted)}.blue{color:var(--setup)}.neg{color:var(--ne
+gative)}.big{font-size:56px;letter-spacing:-.05em}.metrics{display:flex;gap:55px;border-bottom:1px solid 
+var(--line);padding:8px 0 22px}.metric{min-width:190px}.metric small{display:block;font-size:15px;color:var(--muted);ma
+rgin-bottom:5px}.rows{display:grid;gap:0}.row{border-bottom:1px solid var(--line);padding:12px 
+0;display:grid;align-items:center;gap:16px}.families .row{grid-template-columns:290px 1fr 1fr;font-size:19px}.label{fon
+t-weight:600}.small{font-size:14px;line-height:1.4}.diagram{display:grid;grid-template-columns:1fr 
+1fr;gap:65px}.diagram h2{font-size:25px;font-weight:500}.box{border-top:2px solid var(--ink);padding:16px 0;font-size:2
+0px;line-height:1.5}.steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.step{padding:13px;border:1px solid 
+var(--line);font-size:17px}.funnel .row{grid-template-columns:220px 380px 1fr;font-size:15px;padding:9px 0}.funnel 
+svg{height:62px}.chart-svg{height:590px}.heatgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 
+28px}.heatpanel h2{font-size:18px;margin:0 0 8px}.heatpanel 
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}.heatpanel 
+th{font-weight:500;color:var(--muted);height:25px}.heatpanel td{height:61px;text-align:center;border:3px solid 
+var(--paper);font-size:15px}.heatpanel td small{display:block;font-size:12px}.data-table{width:100%;border-collapse:col
+lapse;font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums}.data-table 
+th{text-align:left;color:var(--muted);font-size:12px;font-weight:600;padding:7px 5px;border-bottom:1px solid 
+var(--ink)}.data-table td{padding:5px;border-bottom:1px solid var(--line)}.data-table 
+tr.promising{background:#dce2ff}.monthly{display:grid;grid-template-columns:repeat(2,1fr);gap:15px 42px}.monthly 
+h2{font-size:17px;margin:0}.monthly 
+svg{height:157px}.exits{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.exits h2{font-size:18px}.exits 
+.data-table{font-size:12px}.exits .data-table td{padding:3px}.caveats{display:grid;grid-template-columns:1.4fr 
+1fr;gap:45px}.caveats li{font-size:17px;line-height:1.32;margin-bottom:11px}.caveats 
+ul{padding-left:22px;margin-top:0}.caveats 
+.data-table{font-size:13px}.footnote{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.4}
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:12:@media print{body{background:var(--paper)}nav{display:none}#viewport{
+display:block;height:auto;padding:0}.frame{display:block;width:1600px;height:auto}.slide,.slide.active{display:block;po
+sition:relative;transform:none;break-after:page}.slide:last-child{break-after:auto}}
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:13:</style></head><body><div id="viewport"><div class="frame" 
+id="frame"></div></div>
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:14:<nav aria-label="Slide navigation"><span>SMC polymorphic 
+study</span><div class="pager" id="pager"></div><div><button id="prev">← Previous</button><button id="next">Next 
+→</button></div></nav>
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:15:<script src="deck_data.js"></script>
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:16:<script>
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:26:add('No cell survived the FDR test','Grid-wide result · family means 
+are pooled; paired delta compares each setup with its random twin.',
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:27:  '<div class="metrics">'+Object.entries(counts).map(([k,v])=>'<div 
+class="metric"><small>'+esc(k)+'</small><span class="big">'+count(v)+'</span></div>').join('')+
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:28:  '<div class="metric"><small>Minimum approximate p / BH rank-one 
+bar</small><span class="big">'+num(d.min_p_approx,4)+' / '+num(d.bh_bar_rank1,4)+'</span></div><div 
+class="metric"><small>Grid q values all one</small><span 
+class="big">'+(d.q_grid_all_one===true?'Yes':d.q_grid_all_one===false?'No':'not in data')+'</span></div></div>'+
+> design\data\smc_poly\deck\SMC_POLY_DECK.html:29:  '<div class="rows families"><div class="row 
+muted"><span>Family</span><span>Setup mean net R</span><span>Mean paired delta R</span></div>'+fam.map(([k,v])=>'<div 
+class="row"><span class="label">'+esc(short(k))+'</span><span>'+value(v.pooled_mean_net_r)+'</span><span>'+value(v.mean
+_paired_delta)+'</span></div>').join('')+'</div>');
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:30:const prior=d.prior_pa_dials||{};
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:31:add('The earlier pooled test asked a narrower question','Old PA 
+dials are pooled outcomes; this study adds conditioned cells and comparison gates.',
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:32: '<div class="diagram"><section><h2>Earlier · PA dials</h2><div 
+class="box">'+Object.entries(prior).filter(([k])=>k!=='source').map(([k,v])=>'<div class="row" 
+style="grid-template-columns:1fr auto auto"><span>'+esc(k.replaceAll('_',' '))+'</span><span>N 
+'+count(v.n)+'</span><span>'+value(v.mean_r)+' R</span></div>').join('')+'</div><p 
+class="footnote">'+esc(prior.source)+'</p></section><section><h2>This study · conditioned comparisons</h2><div 
+class="box"><div class="steps"><span class="step blue">Setup</span><span>→</span><span class="step">Conditioned 
+cells</span><span>→</span><span class="step">Random twin</span><span>→</span><span 
+class="step">FDR</span><span>→</span><span class="step">Holdout gate</span></div></div><p class="footnote">The holdout 
+gate was not opened per cell; see caveats.</p></section></div>');
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:33:const rules=['Sweep an older low and close back above it; enter on a 
+break of the signal high.','A bullish gap with displacement invites a midpoint retrace entry.','A recent sweep and 
+structure shift combine with an overlapping gap and breaker.','A down candle precedes a strong structure-breaking 
+impulse; enter on its body retest.','A wide, high-volume bar closes near its high; enter on a break above it.','The 
+stock makes a higher low while its peer basket makes a lower low.'];
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:34:add('Six setup definitions narrow from signals to scored 
+trades','Raw and fresh counts come from the dry run; filled and scored counts come from the final run. Counts can 
+therefore differ across runs.',
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:35: '<div class="rows funnel">'+fam.map(([k,v],i)=>{const 
+vals=[v.dryrun_raw,v.dryrun_fresh,v.fill_status?.filled,v.scored_n], max=Math.max(...vals.filter(Number.isFinite),1); 
+return '<div class="row"><span class="label">'+esc(short(k))+'</span><span>'+esc(rules[i]||'not in 
+data')+'</span><div><svg viewBox="0 0 720 62" role="img" aria-label="Signal funnel">'+vals.map((n,j)=>'<rect 
+x="'+(j*180)+'" y="'+(30-24*(n||0)/max)+'" width="165" height="'+(48*(n||0)/max)+'" 
+fill="'+(j===3?'#1f3bff':'#aaa9a3')+'"/><text x="'+(j*180+82)+'" y="35" text-anchor="middle" font-size="14" 
+fill="#1c1c1a">'+count(n)+'</text>').join('')+'</svg><div class="small muted">Raw → fresh → filled → 
+scored</div></div></div>'}).join('')+'</div>');
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:36:add('Paired differences are uncertain for most families','Blue dot: 
+setup mean · grey dot: random-twin mean · right: paired delta and its confidence interval, in R.',
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:37: '<svg class="chart-svg" id="comparison" viewBox="0 0 1460 590" 
+role="img" aria-label="Setup, twin, and paired differences"></svg>');
+> design\data\smc_poly\deck\SMC_POLY_DECK.html:38:function heat(which){return '<div 
+class="heatgrid">'+fam.map(([k])=>{const h=d.heat?.[k]?.[which];if(!h)return '<section> '+esc(short(k))+': not in 
+data</section>';return '<section class="heatpanel"><h2>'+esc(short(k))+'</h2><table><tr><th></th>'+h.cols.map(c=>'<th>'
++esc(c)+'</th>').join('')+'</tr>'+h.rows.map((r,i)=>'<tr><th>'+esc(r)+'</th>'+h.cols.map((c,j)=>{const 
+v=h.mean_net_r?.[i]?.[j],n=h.n?.[i]?.[j], bg=n<30?'#d2d1cb':v<0?'#f5dce0':'#dce2ff';return '<td 
+style="background:'+bg+';color:'+(n<30?'#64645f':v<0?'#d7263d':'#1f3bff')+'">'+num(v,2)+'<small>N 
+'+count(n)+'</small></td>'}).join('')+'</tr>').join('')+'</table></section>'}).join('')+'</div><p 
+class="footnote">Mean net R · grey cells have N &lt; 30; values are shown, not suppressed. Primary exits; development 
+and holdout pooled.</p>'}
+> design\data\smc_poly\deck\SMC_POLY_DECK.html:39:add('Sector and chop combinations vary, often with small 
+samples','Each cell shows mean net R and N; grey marks small samples.',heat('sector_state_x_chop_er15'));
+> design\data\smc_poly\deck\SMC_POLY_DECK.html:40:add('Regime and chop combinations vary, often with small 
+samples','Each cell shows mean net R and N; grey marks small samples.',heat('regime_x_chop_er15'));
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:41:const top=[...(d.cells||[])].filter(x=>typeof 
+x.shrunk_r==='number').sort((a,b)=>b.shrunk_r-a.shrunk_r).slice(0,15);
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:42:add('No cell survived FDR, including the highest-ranked cells','Top 
+cells sorted by shrunk R · blue rows are PROMISING, a forward-paper designation rather than proof.',
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:43: '<table 
+class="data-table"><thead><tr><th>Family</th><th>Condition</th><th>N</th><th>Mean R</th><th>95% CI</th><th>Approx. p 
+from 95% CI</th><th>q approx.</th><th>q grid</th><th>Status</th></tr></thead><tbody>'+top.map(c=>'<tr class="'+(c.statu
+s==='PROMISING'?'promising':'')+'"><td>'+esc(short(c.family))+'</td><td>'+esc(c.cond)+'</td><td>'+count(c.n)+'</td><td>
+'+value(c.mean_r)+'</td><td>'+esc(c.ci?c.ci.map(x=>num(x)).join(' to '):'not in data')+'</td><td>'+num(c.p_approx,4)+'<
+/td><td>'+num(c.q_approx,4)+'</td><td>'+num(c.q_grid,4)+'</td><td>'+esc(c.status)+'</td></tr>').join('')+'</tbody></tab
+le>');
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:44:add('Monthly returns vary across the study and holdout','Bars show 
+monthly mean net R, scaled consistently across families; shaded months begin at the holdout window.',
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:45: '<div 
+class="monthly">'+fam.map(([k])=>'<section><h2>'+esc(short(k))+'</h2><svg data-month="'+esc(k)+'" viewBox="0 0 680 
+157" role="img" aria-label="Monthly mean net R"></svg></section>').join('')+'</div>');
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:49: '<div class="caveats"><section><ul>'+(d.gate_findings||['not in 
+data']).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section><section><h2>Delivery 
+coverage</h2><p>'+count(d.delivery_coverage?.finite)+' / '+count(d.delivery_coverage?.total)+' · '+(typeof 
+d.delivery_coverage?.pct==='number'?num(d.delivery_coverage.pct*100,2)+'%':'not in data')+'</p><h2>Missing twins and 
+voids</h2><table class="data-table"><thead><tr><th>Family</th><th>Missing twins</th><th>Void counts</th></tr></thead><t
+body>'+fam.map(([k])=>'<tr><td>'+esc(short(k))+'</td><td>'+count(d.missing_twins_by_family?.[k])+'</td><td>'+esc(Object
+.entries(d.void_counts?.[k]||{}).map(([reason,n])=>reason+': '+count(n)).join('; ')||'not in 
+data')+'</td></tr>').join('')+'</tbody></table></section></div>');
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:50:frame.innerHTML=slides.map((s,i)=>'<section class="slide" 
+aria-label="Slide '+(i+1)+'"><h1>'+esc(s.title)+'</h1><p class="intro">'+s.sub+'</p><div 
+class="content">'+s.html+'</div><div class="folio"><b>SMC / POLYMORPHIC</b><span>Source: 
+deck_data.js</span><span>'+(i+1)+' / '+slides.length+'</span></div></section>').join('');
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:51:const ns='http://www.w3.org/2000/svg';function 
+el(tag,attrs,parent,text){let a=document.createElementNS(ns,tag);for(const [k,v] of 
+Object.entries(attrs))a.setAttribute(k,v);if(text!==undefined)a.textContent=text;parent.appendChild(a);return a}
+> design\data\smc_poly\deck\SMC_POLY_DECK.html:52:const cmp=document.getElementById('comparison'), all=fam.flatMap(([,v
+])=>[v.pooled_mean_net_r,v.pooled_mean_baseline_r,v.mean_paired_delta,...(v.paired_delta_ci95||[])]).filter(Number.isFi
+nite), extent=Math.max(...all.map(Math.abs),.1)*1.15, X=(v,left)=>left+270+(v/extent)*245;
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:53:for(const left of [240,870]){el('line',{x1:X(0,left),x2:X(0,left),y1:
+40,y2:560,stroke:'#1c1c1a','stroke-width':3},cmp);el('text',{x:left+270,y:25,'text-anchor':'middle','font-size':15},cmp
+,'0 R')}
+> design\data\smc_poly\deck\SMC_POLY_DECK.html:54:fam.forEach(([k,v],i)=>{let 
+y=75+i*80;el('text',{x:0,y:y+5,'font-size':17},cmp,short(k));const a=v.pooled_mean_net_r,b=v.pooled_mean_baseline_r;if(
+Number.isFinite(a)&&Number.isFinite(b)){el('line',{x1:X(a,240),x2:X(b,240),y1:y,y2:y,stroke:'#888', 'stroke-width':3},c
+mp);el('circle',{cx:X(b,240),cy:y,r:7,fill:'#888'},cmp);el('circle',{cx:X(a,240),cy:y,r:7,fill:a<0?'#d7263d':'#1f3bff'}
+,cmp)} const ci=v.paired_delta_ci95;if(ci?.length===2&&Number.isFinite(v.mean_paired_delta)){el('line',{x1:X(ci[0],870)
+,x2:X(ci[1],870),y1:y,y2:y,stroke:'#1c1c1a','stroke-width':3},cmp);el('circle',{cx:X(v.mean_paired_delta,870),cy:y,r:7,
+fill:v.mean_paired_delta<0?'#d7263d':'#1f3bff'},cmp);el('text',{x:1455,y:y+5,'text-anchor':'end','font-size':15},cmp,nu
+m(v.mean_paired_delta)+' ['+ci.map(x=>num(x)).join(', ')+']')}});
+> design\data\smc_poly\deck\SMC_POLY_DECK.html:55:const 
+mv=Object.values(d.monthly||{}).flat().map(r=>r.mean_net_r).filter(Number.isFinite), 
+mx=Math.max(...mv.map(Math.abs),.1), hold=d.window?.holdoutStart?.slice(0,7);
+> design\data\smc_poly\deck\SMC_POLY_DECK.html:56:document.querySelectorAll('[data-month]').forEach(svg=>{const 
+rows=d.monthly?.[svg.dataset.month]||[], w=620/Math.max(rows.length,1), 
+zero=74;el('line',{x1:40,x2:670,y1:zero,y2:zero,stroke:'#1c1c1a','stroke-width':2},svg);rows.forEach((r,i)=>{const 
+x=40+i*w, h=Math.abs(r.mean_net_r||0)/mx*61;if(hold&&r.month>=hold)el('rect',{x,y:6,width:w,height:130,fill:'#d5d4ce'},
+svg);el('rect',{x:x+1,y:r.mean_net_r<0?zero:zero-h,width:Math.max(w-2,1),height:h,fill:r.mean_net_r<0?'#d7263d':'#1f3bf
+f'},svg);if(i===0||i===rows.length-1||r.month===hold)el('text',{x,y:153,'font-size':11},svg,r.month)});el('text',{x:0,y
+:78,'font-size':12},svg,'0')});
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:57:let index=0;const 
+pages=[...document.querySelectorAll('.slide')];pager.innerHTML=pages.map((_,i)=>'<button aria-label="Go to slide 
+'+(i+1)+'">'+(i+1)+'</button>').join('');function show(n){index=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p
+,i)=>p.classList.toggle('active',i===index));[...pager.children].forEach((b,i)=>b.setAttribute('aria-current',i===index
+?'true':'false'));document.getElementById('prev').disabled=index===0;document.getElementById('next').disabled=index===p
+ages.length-1} [...pager.children].forEach((b,i)=>b.onclick=()=>show(i));document.getElementById('prev').onclick=()=>sh
+ow(index-1);document.getElementById('next').onclick=()=>show(index+1);window.addEventListener('keydown',e=>{if(['ArrowR
+ight','PageDown'].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preven
+tDefault();show(index-1)}});function resize(){document.documentElement.style.setProperty('--scale',Math.min((innerWidth
+-24)/1600,(innerHeight-70)/900))}window.addEventListener('resize',resize);resize();show(0);
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:58:})();
+  design\data\smc_poly\deck\SMC_POLY_DECK.html:59:</script></body></html>
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command "@'
+from pathlib import Path
+p=Path('design/data/smc_poly/deck/SMC_POLY_DECK.html')
+s=p.read_text(encoding='utf-8')
+Path('C:/Users/satta/AppData/Local/Temp/smc_deck_before.html').write_text(s,encoding='utf-8')
+start=s.index('function heat(which)')
+end=s.index(\"\\nadd('Sector and chop\",start)
+new='''function heat(which){return '<div class=\"heatgrid\">'+fam.map(([k])=>{const h=d.heat?.[k]?.[which];if("'!h)return '"'<section> '+esc(short(k))+': not in data</section>';return '<section class=\"heatpanel\"><h2>'+esc(short(k))+'</h2><table><tr><th></th>'+h.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+h.rows.map((r,i)=>'<tr><th>'+esc(r)+'</th>'+h.cols.map((c,j)=>{const v=h.mean_net_r?.[i]?.[j],n=h.n?.[i]?.[j],low=n<30,intensity=Number.isFinite(v)?Math.min(Math.abs(v)/0.5,1):0,target=v<0?[215,38,61]:[31,59,255],bg=target.map(x=>Math.round(255+(x-255)*intensity));return '<td style=\"background:'+(low?'repeating-linear-gradient(135deg, transparent 0 5px, rgba(0,0,0,.12) 5px 6px), #E6E6E6':'rgb('+bg.join(',')+')')+';color:'+(low?'#1c1c1a':intensity>0.6?'#fff':'#1c1c1a')+'\">'+num(v,2)+(low?'<small>N&lt;30</small>':'')+'<small>N '+count(n)+'</small></td>'}).join('')+'</tr>').join('')+'</table></section>'}).join('')+'</div><div class=\"heatlegend\" aria-label=\"Mean net R colour scale\"><div style=\"width:220px;height:10px;background:linear-gradient(to right,#D7263D,white,#1F3BFF)\"></div><div style=\"width:220px;display:flex;justify-content:space-between;font-size:12px\"><span>−0.5R</span><span>0</span><span>+0.5R</span></div></div><p class=\"footnote\">Mean net R · grey cells have N &lt; 30; values are shown, not suppressed. Primary exits; development and holdout pooled.</p>'}'''
+s=s[:start]+new+s[end:]
+p.write_text(s,encoding='utf-8',newline='')
+'@ | python -" in C:\Users\satta\Downloads\koreanguy\SatMaps
+ exited 1 in 2254ms:
+python : The term 'python' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:12 char:6
++ '@ | python -
++      ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (python:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+codex
+The two slides share one renderer, so the fix can stay confined to that function. I’m applying the scale and checking its output against the existing data.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$p='"'design/data/smc_poly/deck/SMC_POLY_DECK.html'
+"'$s=[IO.File]::ReadAllText((Resolve-Path $p))
+[IO.File]::WriteAllText('"'C:\\Users\\satta\\AppData\\Local\\Temp\\smc_deck_before.html',"'$s)
+$start=$s.IndexOf('"'function heat(which)')
+"'$end=$s.IndexOf("`nadd('"'Sector and chop\","'$start)
+$new=@'"'
+function heat(which){return '<div class=\"heatgrid\">'+fam.map(([k])=>{const h=d.heat?.[k]?.[which];if("'!h)return '"'<section> '+esc(short(k))+': not in data</section>';return '<section class=\"heatpanel\"><h2>'+esc(short(k))+'</h2><table><tr><th></th>'+h.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+h.rows.map((r,i)=>'<tr><th>'+esc(r)+'</th>'+h.cols.map((c,j)=>{const v=h.mean_net_r?.[i]?.[j],n=h.n?.[i]?.[j],low=n<30,intensity=Number.isFinite(v)?Math.min(Math.abs(v)/0.5,1):0,target=v<0?[215,38,61]:[31,59,255],bg=target.map(x=>Math.round(255+(x-255)*intensity));return '<td style=\"background:'+(low?'repeating-linear-gradient(135deg, transparent 0 5px, rgba(0,0,0,.12) 5px 6px), #E6E6E6':'rgb('+bg.join(',')+')')+';color:'+(low?'#1c1c1a':intensity>0.6?'#fff':'#1c1c1a')+'\">'+num(v,2)+(low?'<small>N&lt;30</small>':'')+'<small>N '+count(n)+'</small></td>'}).join('')+'</tr>').join('')+'</table></section>'}).join('')+'</div><div class=\"heatlegend\" aria-label=\"Mean net R colour scale\"><div style=\"width:220px;height:10px;background:linear-gradient(to right,#D7263D,white,#1F3BFF)\"></div><div style=\"width:220px;display:flex;justify-content:space-between;font-size:12px\"><span>−0.5R</span><span>0</span><span>+0.5R</span></div></div><p class=\"footnote\">Mean net R · grey cells have N &lt; 30; values are shown, not suppressed. Primary exits; development and holdout pooled.</p>'}
+'@
+"'$s=$s.Substring(0,$start)+$new+$s.Substring($end)
+[IO.File]::WriteAllText((Resolve-Path $p),$s,[Text.UTF8Encoding]::new($false))' in C:\Users\satta\Downloads\koreanguy\SatMaps
+ succeeded in 1813ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$p='"'design/data/smc_poly/deck/SMC_POLY_DECK.html'
+"'$a=[IO.File]::ReadAllText('"'C:\\Users\\satta\\AppData\\Local\\Temp\\smc_deck_before.html'); "'$b=[IO.File]::ReadAllText((Resolve-Path $p)); $prefix='"'function heat(which)'; "'$suffix="`nadd('"'Sector and chop\"; if ("'$a.Substring(0,$a.IndexOf($prefix)) -eq $b.Substring(0,$b.IndexOf($prefix)) -and $a.Substring($a.IndexOf($suffix)) -eq $b.Substring($b.IndexOf($suffix))) { '"'Only heat function changed' } else { 'Unexpected changes' }; Get-Command node -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source; Select-String -Path "'$p -Pattern '"'"'^function heat|''^add'"\\(''Sector and chop|"'^add'"\\(''Regime and chop' | ForEach-Object { "'$_.LineNumber }' in C:\Users\satta\Downloads\koreanguy\SatMaps
+ succeeded in 2814ms:
+Only heat function changed
+C:\Program Files\nodejs\node.exe
+38
+39
+40
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command "@'
+const fs=require('fs'), vm=require('vm'); const s=fs.readFileSync('design/data/smc_poly/deck/SMC_POLY_DECK.html','utf8'); const f=s.slice(s.indexOf('function heat(which)'),s.indexOf(\"\\nadd('Sector and chop\")); const ctx={fam:[['x']],d:{heat:{x:{test:{cols:['a','b','c','d'],rows:['r'],mean_net_r:[[-.5,0,.5,.4]],n:[[30,30,30,29]]}}}},esc:String,short:String,num:String,count:String}; vm.createContext(ctx); vm.runInContext(f,ctx); const out=ctx.heat('test'); for(const x of ['rgb(215,38,61)','rgb(255,255,255)','rgb(31,59,255)','repeating-linear-gradient','N&lt;30','−0.5R','+0.5R']) if("'!out.includes(x)) throw Error(x); console.log('"'Heat renderer: endpoints, zero, low-N hatch and legend passed');
+'@ | & 'C:\\Program Files\\nodejs\\node.exe' -" in C:\Users\satta\Downloads\koreanguy\SatMaps
+ exited 1 in 2209ms:
+[stdin]:1
+const fs=require('fs'), vm=require('vm'); const s=fs.readFileSync('design/data/smc_poly/deck/SMC_POLY_DECK.html','utf8'); const f=s.slice(s.indexOf('function heat(which)'),s.indexOf("\nadd('Sector and chop")); const ctx={fam:[['x']],d:{heat:{x:{test:{cols:['a','b','c','d'],rows:['r'],mean_net_r:[[-.5,0,.5,.4]],n:[[30,30,30,29]]}}}},esc:String,short:String,num:String,count:String}; vm.createContext(ctx); vm.runInContext(f,ctx); const out=ctx.heat('test'); for(const x of ['rgb(215,38,61)','rgb(255,255,255)','rgb(31,59,255)','repeating-linear-gradient','N&lt;30','?0.5R','+0.5R']) if(!out.includes(x)) throw Error(x); console.log('Heat renderer: endpoints, zero, low-N hatch and legend passed');
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^
+
+Error: ?0.5R
+    at [stdin]:1:612
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [stdin]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_stdin:51:5
+    at Socket.<anonymous> (node:internal/process/execution:205:5)
+    at Socket.emit (node:events:520:35)
+
+Node.js v24.11.0
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command "@'
+const fs=require('fs'),vm=require('vm');const s=fs.readFileSync('design/data/smc_poly/deck/SMC_POLY_DECK.html','utf8');const f=s.slice(s.indexOf('function heat(which)'),s.indexOf(\"\\nadd('Sector and chop\"));const ctx={fam:[['x']],d:{heat:{x:{test:{cols:['a','b','c','d'],rows:['r'],mean_net_r:[[-.5,0,.5,.4]],n:[[30,30,30,29]]}}}},esc:String,short:String,num:String,count:String};vm.createContext(ctx);vm.runInContext(f,ctx);const out=ctx.heat('test');for(const x of ['rgb(215,38,61)','rgb(255,255,255)','rgb(31,59,255)','repeating-linear-gradient','N&lt;30','\\u22120.5R','+0.5R'])if("'!out.includes(x))throw Error(x);console.log('"'Heat renderer checks passed');
+'@ | & 'C:\\Program Files\\nodejs\\node.exe' -" in C:\Users\satta\Downloads\koreanguy\SatMaps
+ succeeded in 2161ms:
+Heat renderer checks passed
+
+codex
+Certain: Updated both heat tables with the diverging scale, low-N hatch and legends in [SMC_POLY_DECK.html](/C:/Users/satta/Downloads/koreanguy/SatMaps/design/data/smc_poly/deck/SMC_POLY_DECK.html:38) (lines 38–40).
+Renderer checks passed; only the shared heat function changed.
+Risks: Browser rendering was not visually checked.
+tokens used
+36,511
+Certain: Updated both heat tables with the diverging scale, low-N hatch and legends in [SMC_POLY_DECK.html](/C:/Users/satta/Downloads/koreanguy/SatMaps/design/data/smc_poly/deck/SMC_POLY_DECK.html:38) (lines 38–40).
+Renderer checks passed; only the shared heat function changed.
+Risks: Browser rendering was not visually checked.

@@ -1,0 +1,192 @@
+# F-6 repo hygiene — keep `git status` readable. Data files are IGNORED, never
+# deleted (manas.db, traderlog/data/*.db and output/ may matter).
+node_modules/
+__pycache__/
+*.pyc
+.venv*/
+
+# logs and throwaway diagnostics
+*.log
+* _err.log
+_agrec_*
+scratch_*
+_diag_*
+tmp_*
+test_out.txt
+tests.log
+playwright-verify-*.txt
+
+# root-level artifacts
+/*.png
+/*.db
+/=
+
+# agent tooling + local state
+.agents/
+.codegraph/
+.codex/
+.opencode/
+.playwright-cli/
+.playwright-mcp/
+.zai/
+.zcode/
+.zcode-cli/
+Claude/
+codebase-memory/
+vendor/open-design/
+
+# test/dead-weight outputs
+_figures_out/
+_frozen/
+deliverables/
+
+# F-6 second pass — scratch, secrets, tooling, data trees (IGNORED, not deleted;
+# anything unsure is left visible and listed in the completion handoff)
+/.claude/
+/.env
+/unidesk/cgpt.txt
+/unidesk/.secrets/
+/unidesk/.code_bridge/
+/_*.py
+/ca_err.txt
+/he_err.txt
+/hist_report.txt
+/glm_task.txt
+/stage_wave_a.txt
+/resume_sessions.txt
+/manas_os.egg-info/
+/manas_os/data/logs/
+/scripts/fyers_*.py
+/constraint-capture/
+/delegation-protocol/
+/hard-task-protocol/
+/pipeline-hygiene/
+/qc-ledger-discipline/
+/session-scope/
+/source-fidelity/
+/data/
+/legacy/
+/tools/
+/SwingEdge/
+/output/
+unidesk/design/controller_bootstrap/controller.db-wal
+unidesk/design/controller_bootstrap/controller.db-shm
+unidesk/design/controller_bootstrap/artifacts/
+unidesk_terminal/junit-*.xml
+unidesk_terminal/test-results/
+
+# W15 §12.5: the map embeds a Fyers client_id and the snapshot store is bulky build output
+SatMaps/market_map_*.html
+SatMaps/history/
+SatMaps/_w15finish.py
+SatMaps/_w15f_extract.py
+
+# ===== W0.1 git-hygiene triage 2026-10-26 (appended; additive only, nothing deleted) =====
+# Scope: BACKUP/SCRATCH and GENERATED only. Never covers SatMaps/web/src or SatMaps/web/tools.
+# Already-tracked files are unaffected by .gitignore; this only hides UNTRACKED noise.
+# Left out on purpose (possible deliverables / tracked siblings): see W0.1 report.
+
+# backup suffixes (30 tracked .bak files stay tracked; only new ones are hidden)
+*.bak
+*.bak_*
+*.bak-*
+*.pre_p8_*
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# pytest temp dirs and scratch dirs
+/.pytest-tmp*/
+/test-results/
+/scratch/
+/chartforge/scratch/
+/SatMaps/tmp/
+/nul
+
+# agent tooling state
+/.freebuff/
+/SatMaps/.claude/
+
+# named scratch prefixes (SatMaps root and SatMaps/tools only; anchored)
+/SatMaps/_c7_*
+/SatMaps/_hb_*
+/SatMaps/_inv_*
+/SatMaps/_probe_*
+/SatMaps/tools/_c7_*
+/SatMaps/tools/_hb_*
+/SatMaps/tools/_inv_*
+/SatMaps/tools/_probe_*
+
+# dated backups / archives of scratch
+/SatMaps/_backup_web_premerge_20261011/
+/SatMaps/archive/root-artifacts-2026-10-02/
+/SatMaps/design/archive/market_map_check_20260921/
+/SatMaps/design/archive/preview_pre_*.html
+/SatMaps/tools/lane_scratch_2026-09-26/
+/_n11_cloud/
+
+# SatMaps caches, QC screenshot dumps and staging map builds (multi-GB, regenerable)
+/SatMaps/.sb_cache/
+/SatMaps/.sb_synccss/
+/SatMaps/views/audit/
+/SatMaps/views/staging/
+/SatMaps/views/build_checkpoints/
+/SatMaps/output/
+/SatMaps/logs/*.exit
+/SatMaps/logs/*.out
+/SatMaps/logs/FAILED_*.html
+
+# large binary data stores (never source)
+/SatMaps/data/*.db
+/SatMaps/deepdive/
+/traderlog/data/*.db
+/bhavcopy_extractor/data/
+/chartforge/data/**/*.parquet
+# ===== end W0.1 =====
+
+# W4a feed HTTP cache (2026-10-26)
+/SatMaps/design/data/feeds/_cache/
+
+# agent working files
+/SatMaps/design/agent_briefs/_pyt*/
+
+# agent scratch (2026-10-26)
+/SatMaps/design/agent_briefs/_pyt*/
+/SatMaps/design/agent_briefs/shots_*/
+/SatMaps/web/public/data/_bakeoff/
+
+# alpha research cache (2026-11-04)
+/SatMaps/design/data/alpha_cache/
+
+# 2026-11-08: large or regenerable research data and agent scratch. The desktop app re-diffs the dirty tree
+# against the session base with rename detection on every file change; with 18,600 dirty entries (2.4 GB) that
+# churn ran 28 concurrent git.exe at up to 1.6 GB each and starved the R3 study of RAM.
+/SatMaps/design/agent_briefs/_preview_*/
+/SatMaps/design/agent_briefs/_impeccable_*/
+/SatMaps/design/agent_briefs/_flowp1_pytest_shards/
+/SatMaps/design/agent_briefs/_track_full_stage_full.json
+/SatMaps/android/app/build/
+/SatMaps/android/.gradle/
+/SatMaps/design/data/reg30/pdf_text/
+/SatMaps/design/data/reg30/price_scratch.sqlite
+/SatMaps/design/data/feeds/announcements_archive.jsonl
+/SatMaps/design/data/feeds/nifty500_covered_proxy_rank.jsonl
+/SatMaps/design/data/diagnostics/r3_year_ckpt/
+/SatMaps/design/data/diagnostics/selection_census_events_2026-11-04.jsonl
+/SatMaps/design/data/pa_dials/_cache/
+/kharcha-offline/*.apk
+/SatMaps/design/agent_briefs/_*.log
+/SatMaps/design/agent_briefs/_*.txt
+/SatMaps/design/agent_briefs/_*_runner.log
+/SatMaps/design/data/cloud_bundle/
+
+# snapshot repo additions (8 Nov 2026)
+*.npz
+*.pkl
+/SatMaps/design/data/pa_dials/
+/SatMaps/web/audit_20261010/
+/SatMaps/design/archive/
+.env
+.env.*
+!.env.example
+**/auth.json

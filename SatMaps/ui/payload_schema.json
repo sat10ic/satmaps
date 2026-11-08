@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "required": {
+  "session": "str",
+  "schemaVersion": "int",
+  "sessionDates": "list",
+  "breadth": "dict",
+  "regime": "dict",
+  "baseRate": "dict",
+  "rrg": "dict",
+  "themes": "list",
+  "industryThemes": "list",
+  "sectorThemes": "list",
+  "rows": "dict",
+  "etfRows": "dict",
+  "traded": "int",
+  "s1": "dict",
+  "featuresDegraded": "bool",
+  "outcomes": "dict"
+ },
+ "regimeRequired": [
+  "regime",
+  "substate",
+  "breadthAbove50dma",
+  "sessionsSinceFlip",
+  "flipSession"
+ ],
+ "invariants": [
+  "etf_rows_have_no_setups",
+  "setups_null_or_string_list",
+  "numeric_fields_null_or_number"
+ ]
+}

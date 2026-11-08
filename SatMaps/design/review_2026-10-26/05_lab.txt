@@ -1,0 +1,282 @@
+- generic: SatMaps
+- navigation "Screens":
+  - button "COMMAND"
+  - button "RADAR"
+  - button "TODAY"
+  - button "MARKET"
+  - button "MAP"
+  - button "IPO"
+  - button "EP"
+  - button "FLOW"
+  - button "SETUPS"
+  - button "LAB"
+  - button "☾ Dark"
+- generic: 2026-10-23 · EOD
+- generic: LAB
+- generic "Data freshness, hover for the 15-session timeline":
+  - generic: Data as of
+  - generic: Fri 23 Oct
+  - 'generic "Prices (chartforge): 2026-10-23 · up to date"': Prices ✓
+  - 'generic "Index closes: 2026-10-23 · up to date"': Index closes ✓
+  - 'generic "Results & news: 2026-10-26 · up to date"': Results & news ✓
+  - generic "Flow, Record and Compare still use the 18 Sep prototype. The live screens match.": live screens aligned
+  - generic: built 15:23 IST 26 Oct
+- region "Live ledger":
+  - 'heading "Live ledger: net R by regime" [level=2]'
+  - 'generic "Evidence: PROVEN, weak lately. Leader pullback after a flush"': PROVEN 2021–26 · weak lately
+  - generic "Net R per trade after 0.10% buy + 0.15% sell; stop = 5-session low, day-3 close < +0.5R exits, else day-5 close; only fresh entries (no entry in the same symbol in the previous 4 sessions) count; CI = date bootstrap, 2000 draws, seed 0": after costs
+  - figure:
+    - heading "Strike-window buys average −0.57R over the last 40 trades, against −0.08R over all history" [level=3]
+    - generic: hollow dot = all history · solid dot = last 40 trades · line = 95 % interval of the last 40 · one bead = 0.05 R · dashed = zero · ▲ better lately, ▼ worse lately
+    - 'img "Dumbbell queue: hollow dot = before, solid dot = after, one bead = 0.05"':
+      - 'generic "Strike window (days 1-2 after a flush) (The tested buy window). All history: 373 trades, mean −0.077R, 95% interval -0.318 to 0.205R. Last 40: 40 trades, mean −0.574R, 17.5% won, interval needs more trades"': STRIKE · 373
+      - 'generic "Strike window (days 1-2 after a flush) (The tested buy window). All history: 373 trades, mean −0.077R, 95% interval -0.318 to 0.205R. Last 40: 40 trades, mean −0.574R, 17.5% won, interval needs more trades"'
+      - generic: −0.08
+      - generic: −0.57
+      - generic: ▼ 0.50R
+      - 'generic "Flush day (Entries are never taken today). All history: 221 trades, mean −0.093R, 95% interval -0.514 to 0.333R. Last 40: 40 trades, mean −0.310R, 25% won, 95% interval -0.896 to 0.725R · 10 still open"': FLUSH DAY · 221
+      - 'generic "Flush day (Entries are never taken today). All history: 221 trades, mean −0.093R, 95% interval -0.514 to 0.333R. Last 40: 40 trades, mean −0.310R, 25% won, 95% interval -0.896 to 0.725R · 10 still open"'
+      - generic: −0.09
+      - generic: −0.31
+      - generic: ▼ 0.22R
+      - 'generic "Recovery (days 3-10) (Rebound phase). All history: 1038 trades, mean −0.034R, 95% interval -0.193 to 0.124R. Last 40: 40 trades, mean −0.877R, 5% won, 95% interval -1.059 to -0.82R · 1 still open"': RECOVERY · 1038
+      - 'generic "Recovery (days 3-10) (Rebound phase). All history: 1038 trades, mean −0.034R, 95% interval -0.193 to 0.124R. Last 40: 40 trades, mean −0.877R, 5% won, 95% interval -1.059 to -0.82R · 1 still open"'
+      - generic: −0.03
+      - generic: −0.88
+      - generic: ▼ 0.84R
+      - 'generic "Normal days (No flush in the last 10 sessions). All history: 2003 trades, mean −0.086R, 95% interval -0.168 to -0.002R. Last 40: 40 trades, mean −0.848R, 7.5% won, 95% interval -1.053 to -0.737R"': NORMAL · 2003
+      - 'generic "Normal days (No flush in the last 10 sessions). All history: 2003 trades, mean −0.086R, 95% interval -0.168 to -0.002R. Last 40: 40 trades, mean −0.848R, 7.5% won, 95% interval -1.053 to -0.737R"'
+      - generic: −0.09
+      - generic: −0.85
+      - generic: ▼ 0.76R
+      - 'generic "All days (Every resolved snipe). All history: 3635 trades, mean −0.071R, 95% interval -0.143 to 0.005R. Last 40: 40 trades, mean −1.022R, 0% won, 95% interval -1.071 to -0.968R · 11 still open"': ALL DAYS · 3635
+      - 'generic "All days (Every resolved snipe). All history: 3635 trades, mean −0.071R, 95% interval -0.143 to 0.005R. Last 40: 40 trades, mean −1.022R, 0% won, 95% interval -1.071 to -0.968R · 11 still open"'
+      - generic: −0.07
+      - generic: −1.02
+      - generic: ▼ 0.95R
+      - generic: −1.0
+      - generic: −0.5
+      - generic: "0.0"
+      - generic: "+0.5"
+      - generic: "+1.0"
+    - generic: Dumbbell queue · live snipe ledger · 2026-10-23
+  - generic: 3635 counted of 7389 records since 2025-10-01 · 12 voided · repeats inside 4 sessions are not counted
+- region "Size brake":
+  - heading "Size brake" [level=2]
+  - generic: ▼ ON
+  - paragraph: Recent snipes have lost (−0.57R avg over 40), so size is halved
+  - paragraph: "Rule: when the last 40 resolved strike buys average below zero, new size in the strike window is cut to ×0.5. It needs at least 20 trades to speak."
+  - figure:
+    - 'heading "The strike-window average is −0.59R: the brake is on" [level=3]'
+    - generic: one line = the rolling average net R of resolved strike buys · dashed = zero · under the dashed line the brake halves new size
+    - generic "Rolling net R of the last strike buys":
+      - img "Rolling net R of the last strike buys":
+        - generic: −0.63
+        - generic: −0.33
+        - generic: −0.02
+        - generic: net R −0.59
+        - generic: Sep
+    - generic: Hairline line · live snipe ledger · 2026-09-30 to 2026-10-13
+- region "Feature registry":
+  - 'heading "Feature registry: what is proven" [level=2]'
+  - generic: 33 analytics · source design/data/feature_registry.json
+  - generic: Analytic
+  - generic: Status
+  - generic: Role
+  - generic: What we know
+  - 'generic "lp_post_flush: Tested on pooled history with a positive net result that holds out of sample."':
+    - generic: Leader pullback after a flush
+    - 'generic "Evidence: PROVEN, weak lately. Leader pullback after a flush"': PROVEN 2021–26 · weak lately
+    - generic: gate+rank
+    - generic: N 2,017 trades, +0.24R average net, 2021-26. 2026 has been weak. (2026 weak)
+  - 'generic "regime_flush_strike: Tested on pooled history with a positive net result that holds out of sample."':
+    - generic: Flush and strike timing
+    - 'generic "Evidence: PROVEN, weak lately. Flush and strike timing"': PROVEN 2021–26 · weak lately
+    - generic: gate
+    - generic: Leader pullbacks bought 1-2 days after a flush beat other days on pooled history.
+  - 'generic "generic_pullback: Tested pooled: about zero or negative. A conditional edge may still exist; not shown as a reason to act."':
+    - generic: Generic pullback
+    - 'generic "Evidence: UNPROVEN. Generic pullback"': UNPROVEN
+    - generic: display
+    - generic: Pooled result about zero. A conditional edge is untested.
+  - 'generic "coil: Tested pooled: about zero or negative. A conditional edge may still exist; not shown as a reason to act."':
+    - generic: Coil / tight base anticipation
+    - 'generic "Evidence: UNPROVEN. Coil / tight base anticipation"': UNPROVEN
+    - generic: display
+    - generic: Pooled result about zero.
+  - 'generic "ep: Tested pooled: about zero or negative. A conditional edge may still exist; not shown as a reason to act."':
+    - generic: Episodic pivot (jump on news)
+    - 'generic "Evidence: UNPROVEN. Episodic pivot (jump on news)"': UNPROVEN
+    - generic: display
+    - generic: Pooled result about zero. Jumps have not paid much lately.
+  - 'generic "dep: Tested pooled: about zero or negative. A conditional edge may still exist; not shown as a reason to act."':
+    - generic: Delayed episodic pivot
+    - 'generic "Evidence: UNPROVEN. Delayed episodic pivot"': UNPROVEN
+    - generic: display
+    - generic: Pooled result about zero.
+  - 'generic "ipo_near_buy_point: Tested pooled: about zero or negative. A conditional edge may still exist; not shown as a reason to act."':
+    - generic: IPO near its buy point
+    - 'generic "Evidence: UNPROVEN. IPO near its buy point"': UNPROVEN
+    - generic: display
+    - generic: Pooled result about zero.
+  - 'generic "snapback: Tested pooled: about zero or negative. A conditional edge may still exist; not shown as a reason to act."':
+    - generic: Snapback
+    - 'generic "Evidence: UNPROVEN. Snapback"': UNPROVEN
+    - generic: display
+    - generic: Pooled result about zero.
+  - 'generic "rs_acceleration: Tested pooled: about zero or negative. A conditional edge may still exist; not shown as a reason to act."':
+    - generic: RS acceleration (momentum fresh or fading)
+    - 'generic "Evidence: UNPROVEN. RS acceleration (momentum fresh or fading)"': UNPROVEN
+    - generic: display
+    - generic: Pooled result about zero or negative.
+  - 'generic "theme_leader: Tested pooled: about zero or negative. A conditional edge may still exist; not shown as a reason to act."':
+    - generic: Theme leader flag
+    - 'generic "Evidence: UNPROVEN. Theme leader flag"': UNPROVEN
+    - generic: display
+    - generic: Pooled result about zero or negative.
+  - 'generic "footprint_classes: Built but not yet put through the test battery."':
+    - generic: Footprint classes (accumulation, absorption, distribution, churn)
+    - 'generic "Evidence: UNTESTED. Footprint classes (accumulation, absorption, distribution, churn)"': UNTESTED
+    - generic: display
+    - generic: Cut-offs are provisional. Test T01-T06 pending.
+  - 'generic "cluster_radar_states: Built but not yet put through the test battery."':
+    - generic: Cluster radar states
+    - 'generic "Evidence: UNTESTED. Cluster radar states"': UNTESTED
+    - generic: display
+    - generic: Thresholds are provisional. Tests T12-T14 and T36-T38 pending.
+  - 'generic "room: Built but not yet put through the test battery."':
+    - generic: Room to first supply
+    - 'generic "Evidence: UNTESTED. Room to first supply"': UNTESTED
+    - generic: warning
+    - generic: Shown as a warning only, never a gate.
+  - 'generic "exit_watch: Built but not yet put through the test battery."':
+    - generic: Cluster exit watch
+    - 'generic "Evidence: UNTESTED. Cluster exit watch"': UNTESTED
+    - generic: display
+    - generic: Leaders slipping from their 10-day high. Tests T39-T44 pending.
+  - 'generic "stretch_fresh_vs_spent: Built but not yet put through the test battery."':
+    - generic: Fresh vs spent (stretch above the 21-day average vs its own history)
+    - 'generic "Evidence: UNTESTED. Fresh vs spent (stretch above the 21-day average vs its own history)"': UNTESTED
+    - generic: display
+    - generic: Replaces RS acceleration in the drawer. Cut-offs (top 20% = spent) are provisional.
+  - 'generic "decline_forensics: Built but not yet put through the test battery."':
+    - generic: Decline forensics (beta flush, retail shakeout, distribution)
+    - 'generic "Evidence: UNTESTED. Decline forensics (beta flush, retail shakeout, distribution)"': UNTESTED
+    - generic: display
+    - generic: Shown when a stock is down 1 ADR in 3 days. Tests T39-T44 pending.
+  - 'generic "avwap_rails: Built but not yet put through the test battery."':
+    - generic: Anchored VWAP rails (event, listing, base low)
+    - 'generic "Evidence: UNTESTED. Anchored VWAP rails (event, listing, base low)"': UNTESTED
+    - generic: display
+    - generic: Exact AVWAP from AVG_PRICE. Shown when the stock's footprint file carries it.
+  - 'generic "rs_fp: Built but not yet put through the test battery."':
+    - generic: RS earned on accumulation days (RS_fp)
+    - 'generic "Evidence: UNTESTED. RS earned on accumulation days (RS_fp)"': UNTESTED
+    - generic: display
+    - generic: Share of 63-day excess return earned on ACCUMULATION / ABSORPTION days. Cut-offs are provisional. Tests T01-T10 pending.
+  - 'generic "rs_cons: Built but not yet put through the test battery."':
+    - generic: RS consistency (weeks ahead of the market, of the last 13)
+    - 'generic "Evidence: UNTESTED. RS consistency (weeks ahead of the market, of the last 13)"': UNTESTED
+    - generic: display
+    - generic: Share of 13 five-session blocks with positive excess. Provisional. Tests pending.
+  - 'generic "rs_stretch_pct: Built but not yet put through the test battery."':
+    - generic: Stretch percentile vs own 250 days
+    - 'generic "Evidence: UNTESTED. Stretch percentile vs own 250 days"': UNTESTED
+    - generic: display
+    - generic: (Close - EMA21) / ADR ranked against the stock's own last 250 sessions. Top 20% counts as stretched (provisional). Tests pending.
+  - 'generic "rs_capture: Built but not yet put through the test battery."':
+    - generic: Up / down capture (beta plus, beta minus)
+    - 'generic "Evidence: UNTESTED. Up / down capture (beta plus, beta minus)"': UNTESTED
+    - generic: display
+    - generic: Mean stock return over mean market return on up days and on down days, 120 sessions. Provisional. Tests pending.
+  - 'generic "rs_state: Built but not yet put through the test battery."':
+    - generic: RS state (fresh-earned, spent, borrowed, laggard)
+    - 'generic "Evidence: UNTESTED. RS state (fresh-earned, spent, borrowed, laggard)"': UNTESTED
+    - generic: display
+    - generic: Rule-based label from RS63, RS_fp, stretch, capture and the last 5 footprint classes. All cut-offs provisional. Tests pending.
+  - 'generic "avwap_pivot_52w: Built but not yet put through the test battery."':
+    - generic: Anchored VWAP from the 52-week high / low pivot
+    - 'generic "Evidence: UNTESTED. Anchored VWAP from the 52-week high / low pivot"': UNTESTED
+    - generic: display
+    - generic: "Exact: sum of AVG_PRICE x quantity over quantity from the pivot day. Not yet tested as support or resistance."
+  - 'generic "in_play_score: Built but not yet put through the test battery."':
+    - generic: Stocks-in-play score
+    - 'generic "Evidence: UNTESTED. Stocks-in-play score"': UNTESTED
+    - generic: display
+    - generic: Catalyst weight x footprint multiplier x liquidity x regime multiplier. All weights provisional. Tests pending; never produces ACT.
+  - 'generic "catalyst_results_after: Built but not yet put through the test battery."':
+    - generic: "Catalyst: results filed after the close"
+    - 'generic "Evidence: UNTESTED. Catalyst: results filed after the close"': UNTESTED
+    - generic: display
+    - generic: Results filed after the close (or on a holiday) are day-1 news for the next session. Weight provisional.
+  - 'generic "catalyst_institution_buy: Built but not yet put through the test battery."':
+    - generic: "Catalyst: bulk / block buy by a fund, insurer or foreign investor"
+    - 'generic "Evidence: UNTESTED. Catalyst: bulk / block buy by a fund, insurer or foreign investor"': UNTESTED
+    - generic: display
+    - generic: Net buy of at least one named institution class in the day's bulk and block deals. Weight provisional.
+  - 'generic "catalyst_insider_buy: Built but not yet put through the test battery."':
+    - generic: "Catalyst: promoter / insider open-market buy or pledge release"
+    - 'generic "Evidence: UNTESTED. Catalyst: promoter / insider open-market buy or pledge release"': UNTESTED
+    - generic: display
+    - generic: SEBI PIT disclosures filed in the last 2 sessions. Weight and materiality floor provisional.
+  - 'generic "catalyst_order_win: Built but not yet put through the test battery."':
+    - generic: "Catalyst: order win, capacity addition or production start"
+    - 'generic "Evidence: UNTESTED. Catalyst: order win, capacity addition or production start"': UNTESTED
+    - generic: display
+    - generic: NSE announcement categories. Weight provisional.
+  - 'generic "catalyst_fno_long_buildup: Built but not yet put through the test battery."':
+    - generic: "Catalyst: futures open interest spike with a price rise"
+    - 'generic "Evidence: UNTESTED. Catalyst: futures open interest spike with a price rise"': UNTESTED
+    - generic: display
+    - generic: Futures OI change z-score against the stock's own last 60 sessions, with a rising price. Weight provisional.
+  - 'generic "catalyst_cluster_accum: Built but not yet put through the test battery."':
+    - generic: "Catalyst: member of an emerging cluster with its own accumulation day"
+    - 'generic "Evidence: UNTESTED. Catalyst: member of an emerging cluster with its own accumulation day"': UNTESTED
+    - generic: display
+    - generic: Stand-in for the theme SILENT_SURGE member until theme lifecycle exists. Weight provisional.
+  - 'generic "catalyst_52wh_accum: Built but not yet put through the test battery."':
+    - generic: "Catalyst: new 52-week high on an accumulation day"
+    - 'generic "Evidence: UNTESTED. Catalyst: new 52-week high on an accumulation day"': UNTESTED
+    - generic: display
+    - generic: Adjusted high above the prior 250-session high, footprint class ACCUMULATION. Weight provisional.
+  - 'generic "event_ahead_results: Built but not yet put through the test battery."':
+    - generic: "Event ahead: results board meeting in the next 1 to 3 sessions"
+    - 'generic "Evidence: UNTESTED. Event ahead: results board meeting in the next 1 to 3 sessions"': UNTESTED
+    - generic: display
+    - generic: Flag only. Not in play until the results are filed.
+  - 'generic "edge_stats: Built but not yet put through the test battery."':
+    - generic: Edge statistics from the snipe ledger
+    - 'generic "Evidence: UNTESTED. Edge statistics from the snipe ledger"': UNTESTED
+    - generic: display
+    - generic: Win %, average win and loss, expectancy, max drawdown in R, longest losing streak and worst 20-trade window per regime and per year. Descriptive; no claim.
+- region "More research":
+  - heading "More research and older screens" [level=2]
+  - generic: kept, not deleted · each opens its screen with the section already open
+  - 'button "Breadth details Six breadth numbers and five breadth charts. Evidence: PROVEN, weak lately. Flush and strike timing"':
+    - generic: Breadth details
+    - generic: Six breadth numbers and five breadth charts.
+    - 'generic "Evidence: PROVEN, weak lately. Flush and strike timing"': PROVEN 2021–26 · weak lately
+  - button "Where the move is Sector breadth heat and the 4% movers by theme.":
+    - generic: Where the move is
+    - generic: Sector breadth heat and the 4% movers by theme.
+  - 'button "EP research The full table: what happened after each kind of jump. Evidence: UNPROVEN. Episodic pivot (jump on news)"':
+    - generic: EP research
+    - generic: "The full table: what happened after each kind of jump."
+    - 'generic "Evidence: UNPROVEN. Episodic pivot (jump on news)"': UNPROVEN
+  - 'button "IPO research IPOs whose RS line led their price. Evidence: UNPROVEN. IPO near its buy point"':
+    - generic: IPO research
+    - generic: IPOs whose RS line led their price.
+    - 'generic "Evidence: UNPROVEN. IPO near its buy point"': UNPROVEN
+  - button "Setup diagnostics Type by theme matrix, funnels, skip reasons, after-trigger paths.":
+    - generic: Setup diagnostics
+    - generic: Type by theme matrix, funnels, skip reasons, after-trigger paths.
+  - 'button "Legacy (v1) Focus zone, Advisor list and the leaders-by-RS plot. Evidence: UNPROVEN. Generic pullback"':
+    - generic: Legacy (v1)
+    - generic: Focus zone, Advisor list and the leaders-by-RS plot.
+    - 'generic "Evidence: UNPROVEN. Generic pullback"': UNPROVEN
+  - button "Record The older record screen, frozen data.":
+    - generic: Record
+    - generic: The older record screen, frozen data.
+  - button "Compare The older compare matrix, frozen data.":
+    - generic: Compare
+    - generic: The older compare matrix, frozen data.

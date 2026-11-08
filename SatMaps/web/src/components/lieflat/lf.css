@@ -1,0 +1,52 @@
+/* Lieflat chart layer: card anatomy (SKILL.md section 2: conclusion title, legend + range subtitle, chart, uppercase source line),
+   motion classes from mono-tokens.js MOTION.css (pop / fade / draw) with quartic-out easing, prefers-reduced-motion degrade.
+   Palette: lieflat custom-palette rule (SKILL.md 6.5) = the brutalist tokens (ink / paper ladder, Electric Blue as the single HERO).
+   Fonts and radius yield to the brutalist identity (square corners, Space Grotesk / IBM Plex Mono). */
+.lf-chart { position: relative; width: 100%; min-width: 0; }
+.lf-chart svg { display: block; overflow: visible; max-width: none; }
+.lf-chart svg text { font-family: var(--font-mono); }
+.lf-chart svg text.lf-ui { font-family: var(--font-ui); }
+.lf-hit { cursor: pointer; }
+.lf-hit:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.lf-fade, .lf-pop, .lf-draw { animation-play-state: paused; }
+.lf-chart.is-in .lf-fade, .lf-chart.is-in .lf-pop, .lf-chart.is-in .lf-draw { animation-play-state: running; }
+.lf-fade { animation: lf-fade .9s cubic-bezier(.165, .84, .44, 1) both; }
+@keyframes lf-fade { from { opacity: 0; } }
+.lf-pop { transform-box: fill-box; transform-origin: center; animation: lf-pop .5s cubic-bezier(.165, .84, .44, 1) both; }
+@keyframes lf-pop { from { transform: scale(0); } to { transform: none; } }
+.lf-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lf-draw 1s cubic-bezier(.165, .84, .44, 1) both; }
+@keyframes lf-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .lf-fade, .lf-pop { animation: none; }
+  .lf-draw { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+/* card anatomy */
+.lf-card { margin: 0; min-width: 0; }
+.lf-title { margin: 0 0 2px; font: 700 14px/1.25 var(--font-ui); letter-spacing: -.01em; color: var(--text); }
+.lf-sub { margin: 0 0 8px; font: 12px/1.35 var(--font-ui); color: var(--text-2); }
+.lf-src { margin-top: 6px; font: 500 11px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.lf-card.is-flush .lf-title { font-size: 12px; font-family: var(--font-mono); }
+/* halo behind text on a busy field (lieflat paint-order stroke) */
+.lf-halo { paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+/* readout (hover / pin) */
+.lf-readout rect { fill: var(--card); stroke: var(--text); stroke-width: 1.5; }
+.lf-readout text { fill: var(--text); font: 600 11px var(--font-mono); }
+/* F13 nested treemap painter: paper gaps, paper parent bands, flat leaves, ink emphasis (basics-gallery C9 grammar) */
+.lf-tm { position: relative; background: var(--card); flex: none; }
+.lf-tm-block { position: absolute; box-sizing: border-box; pointer-events: none; }
+.lf-tm-band { position: absolute; left: 0; right: 0; top: 0; height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 3px; background: var(--card); color: var(--text); font: 700 11px var(--font-ui); letter-spacing: .04em; text-transform: uppercase; overflow: hidden; white-space: nowrap; pointer-events: auto; border-top: 2px solid var(--text); }
+.lf-tm-band.is-thin { height: 17px; }
+.lf-tm-band > span { overflow: hidden; text-overflow: clip; min-width: 0; }
+.lf-tm-band em { font: 11px var(--font-mono); font-style: normal; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.lf-tm-band b { margin-left: auto; font: 700 11px var(--font-mono); letter-spacing: 0; text-transform: none; }
+.lf-tm-band.is-click { cursor: pointer; } .lf-tm-band.is-click:hover > span { text-decoration: underline; }
+.lf-tm-tile { position: absolute; box-sizing: border-box; border: 1.5px solid var(--card); padding: 3px 6px; overflow: hidden; cursor: pointer; color: var(--text); display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.lf-tm-tile.is-dark { color: var(--on-solid); }
+.lf-tm-tile:hover, .lf-tm-tile:focus-visible { outline: 1.5px solid var(--text); outline-offset: -2px; z-index: 2; }
+.lf-tm-tile.is-dim { opacity: .28; }
+.lf-tm-tile.is-more { background: repeating-linear-gradient(135deg, var(--hair) 0 6px, var(--card) 6px 8px); align-items: center; justify-content: center; }
+.lf-tm-name { font: 700 12px/1.1 var(--font-ui); max-width: 100%; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.lf-tm-val { font: 700 11px var(--font-mono); white-space: nowrap; }
+
+/* R4: a tile name is drawn whole or not at all: no ellipsis in the treemap */
+.lf-tm-name { text-overflow: clip; overflow: hidden; }

@@ -1,0 +1,27 @@
+{
+  "row": 83,
+  "idea": "Sector and sub-industry seasonality (PIT sector-month panels; build-graph S-24)",
+  "type": "panel",
+  "study": "seasonality_pit_panels",
+  "descriptive_only": true,
+  "no_gate": true,
+  "hypothesis": "Monthly return distributions may differ by calendar month across sector and sub-industry groups; any observed pattern is descriptive until multiplicity control and an out-of-sample holdout are complete.",
+  "params": {
+    "min_members_group_month": 3,
+    "min_years_cell": 5,
+    "min_years_era": 3,
+    "fdr_q": 0.1,
+    "scan_seeds": [7, 42, 20260926],
+    "era_split": "discovery <= 2019-12 | validation >= 2020-01 (S-21 frozen split boundary)",
+    "levels": ["sub_industry", "sector"],
+    "return_convention": "100*(last close of month / last close of prior month - 1) within the symbol's own panel series; consecutive months only",
+    "multiplicity_rule": "BH q=0.10 NOTE ONLY across testable group-month cells (queue row 83: before any decision use); not a gate"
+  },
+  "inputs": {
+    "panel": "history/panel_16y.parquet",
+    "workbook": "C:/Users/satta/Downloads/Screener - Industry mapping.xlsx",
+    "screener_industries": "C:/Users/satta/Downloads/Tradetm/screener_data/screener_industries.json",
+    "membership_pit": "NOT derivable in checkout (current mapping applied with caveat; listing bounds as-of)"
+  },
+  "annex": "SATMAPS_V1_CONSOLIDATED_SPEC_2026-09-28 §8 row 83; IMPLEMENTATION_GUIDE_VISUAL_V1_2026-09-30 §4.3(c); build-graph S-24; DEC-017 (Lab-only, descriptive)"
+}

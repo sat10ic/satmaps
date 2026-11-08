@@ -1,0 +1,251 @@
+// Source: https://www.tradingview.com/script/AUxuMEu8-Volume-Confirmed-Trend-Thrust-Indicator/
+// Author: mericourt (TradingView). Saved 2026-09-27 for LOCAL STUDY ONLY.
+// TradingView House Rules + author licence apply: do not redistribute; SatMaps reimplements ideas, never copies code.
+/* Author description (excerpt):
+OVERVIEW
+
+This indicator combines trend strength, momentum & volume analysis to generate high-conviction buy and sell signals. It is based on the "Volume Confirmation for a Trend System" (VCTS) by Buff Pelz Dormeier (TASC August 2024), which I have taken the liberty of 'buffing up' (heh!) by swapping out original VPCI component with the ATR-aware Net Accumulation Flow (NAF) indicator derived from Markos Katsanos' VPN indicator (TASC April 2021).
+
+The result is a system that only triggers buy signals when three independent conditions align:
+• A strong trend exists (ADX)
+• Momentum is bullish (TTI)
+• Institutional accumulation is detected (NAF)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COMPONENTS
+
+█ ADX (Average Directional Index)
+Measures trend strength regardless of direction. A reading above 30 indicates a strong trend worth trading. This filter prevents signals during choppy, sideways markets.
+
+█ TTI (Trend Thrust Indicator)
+Dormeier's volume-weighted MACD variant that provides momentum direction. Unlike standard MACD, TTI uses Volume-Weighted Moving Averages (VWMA) and applies a volume multiplier that amplifies signals when volume confirms price movement. When TTI crosses above its signal line, momentum is considered bullish.
+
+█ NAF (Net Accumulation Flow)
+The key enhancement - in my humble opinion - over the original VCTS. NAF classifies each bar's volume as:
+• Accumulation: Price moved UP more than 10% of ATR
+• Distribution: Price moved DOWN more than 10% of ATR
+• Neutral: Price movement too small to be meaningful (filtered as noise)
+
+NAF then calculates the net flow (Accumulation Volume - Distribution Volume) over a 30-bar lookback period, normalized and smoothed. This provides a cleaner read on whether institutions are accumulating or distributing.
+
+Perceived benefits of NAF:
+• ATR-based noise filtering eliminates false readings from small price movements
+• Rolling 30-bar accumulation captures sustained institutional activity
+• Empirically calibrated thresholds based on 717 stocks / 360,000 observations
+• 3-period EMA smoothing reduces whipsaws
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SIGNAL LOGIC
+
+🟢 BUY SIGNAL
+All three conditions must be true simultaneously:
+1. ADX > 30 (strong trend)
+2. TTI > Signal Line (bullish momentum)
+3. NAF > 16 (accumulation)
+
+Signals fire on the first bar where all conditions align, preventing repeated signals during sustained bullish periods.
+
+🔴 SELL SIGNAL
+Exit when volume flow turns negative:
+• NAF < -9 (below neutral zone, indicating distribution).
+
+This indicator retains Dormeier's asymmetric approach (strict entry, quick exit) to help protect profits when institutional support fades.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NAF THRESHOLD REFERENCE
+
+Based on proprietary empirical calibration (717 stocks, 360K observations):
+
+>= +35 │ Strong Accumulation (P95, ~5% of days)
+>= +28 │ Solid Accumulation (P90, ~10% of days)
+>= +16 │ Moderate Accumulation (P75) ← Default Buy Threshold
+-9 to +16 │ Neu
+*/
+
+// Volume-Confirmed Trend Thrust Indicator
+// Based on: TASC August 2024 - Volume Confirmation For A Trend System (Buff Pelz Dormeier)
+// Modified: Replaces VPCI with NAF (Net Accumulation Flow) for volume confirmation
+// NAF based on Katsanos VPN (TASC April 2021)
+
+//@version=6
+indicator("Volume-Confirmed Trend Thrust Indicator", "VCTTI", overlay=true)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INPUTS
+// ═══════════════════════════════════════════════════════════════════════════
+grpADX = "ADX Settings"
+lenADX    = input.int(14, "ADX Length", minval=1, group=grpADX)
+smtADX    = input.int(14, "ADX Smoothing", minval=1, maxval=50, group=grpADX)
+adxThresh = input.int(30, "ADX Threshold", minval=10, maxval=50, group=grpADX)
+
+grpTTI = "TTI Settings"
+fastTTI = input.int(13, "Fast Average", minval=1, group=grpTTI)
+slowTTI = input.int(26, "Slow Average", minval=1, group=grpTTI)
+smtTTI  = input.int(9,  "Signal Length", minval=1, group=grpTTI)
+
+grpNAF = "NAF Settings"
+nafLookback  = input.int(30, "NAF Lookback Period", minval=10, maxval=100, tooltip="Number of bars to calculate net flow. 30 days is standard.", group=grpNAF)
+nafAtrMult   = input.float(0.1, "ATR Threshold Multiplier", minval=0.05, maxval=0.5, step=0.05, tooltip="Minimum price move (as fraction of ATR) to classify volume. 0.1 = 10% of ATR.", group=grpNAF)
+nafBuyThresh = input.float(16, "NAF Buy Threshold", minval=0, maxval=50, step=1, tooltip="NAF must exceed this for buy signal. 16 = P75 (moderate accumulation)", group=grpNAF)
+nafSellThresh = input.float(-9, "NAF Sell Threshold", minval=-50, maxval=0, step=1, tooltip="NAF below this triggers sell. -9 = below neutral zone", group=grpNAF)
+
+grpVis = "Visual Settings"
+showBg     = input.bool(true, "Show Background Color", group=grpVis)
+showBuySignals  = input.bool(true, "Show Buy Signals", group=grpVis)
+showSellSignals = input.bool(true, "Show Sell Signals", group=grpVis)
+showLabels = input.bool(true, "Show Labels on Signals", tooltip="Adds BUY/SELL text labels (only if signal is enabled)", group=grpVis)
+showTable  = input.bool(true, "Show Status Table", group=grpVis)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FUNCTIONS
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ADX Calculation
+adx(len, smooth) =>
+    upDM   =  ta.change(high)
+    dwDM   = -ta.change(low)
+    pDM    = na(upDM) ? na : upDM > dwDM and upDM > 0 ? upDM : 0
+    mDM    = na(dwDM) ? na : dwDM > upDM and dwDM > 0 ? dwDM : 0
+    ATR    = ta.atr(len)
+    pDI    = fixnan(100 * ta.rma(pDM, len) / ATR)
+    mDI    = fixnan(100 * ta.rma(mDM, len) / ATR)
+    ADX    = 100 * ta.rma(math.abs((pDI - mDI) / (pDI + mDI)), smooth)
+    ADX
+
+// TTI (Trend Thrust Indicator) - Volume-weighted MACD variant
+tti(price, fast, slow, sig) =>
+    fastMA = ta.vwma(price, fast)
+    slowMA = ta.vwma(price, slow)
+    vMult  = math.pow((fastMA / slowMA), 2)
+    VEFA   = fastMA * vMult
+    VESA   = slowMA / vMult
+    TTI    = VEFA - VESA
+    signal = ta.sma(TTI, sig)
+    [TTI, signal]
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CALCULATIONS
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ADX
+float ADX = adx(lenADX, smtADX)
+
+// TTI
+[TTI, ttiSignal] = tti(close, fastTTI, slowTTI, smtTTI)
+
+// NAF (Net Accumulation Flow) - Based on Katsanos VPN
+// Classifies volume as accumulation (VP) or distribution (VN) based on
+// whether price moved meaningfully up or down (using ATR threshold)
+float nafAtr = ta.atr(14)
+float nafVP = 0.0
+float nafVN = 0.0
+float nafTotalVol = 0.0
+
+for i = 0 to nafLookback - 1
+    float priceChange = hlc3[i] - hlc3[i + 1]
+    float threshold_i = nz(nafAtr[i], nafAtr) * nafAtrMult
+
+    if priceChange > threshold_i
+        // Accumulation: price moved up meaningfully
+        nafVP := nafVP + volume[i]
+    else if priceChange < -threshold_i
+        // Distribution: price moved down meaningfully
+        nafVN := nafVN + volume[i]
+    // else: neutral (price didn't move enough to classify)
+
+    nafTotalVol := nafTotalVol + volume[i]
+
+// Calculate NAF as normalized net flow
+float nafAvgVol = nafTotalVol / nafLookback
+float nafRaw = nafAvgVol > 0 ? ((nafVP - nafVN) / nafAvgVol / nafLookback * 100) : 0.0
+
+// Smooth with 3-period EMA like VPN does
+float NAF = ta.ema(nafRaw, 3)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SIGNAL CONDITIONS
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Individual conditions
+bool adxStrong  = ADX > adxThresh
+bool ttiBullish = TTI > ttiSignal
+bool nafBullish = NAF > nafBuyThresh
+bool nafBearish = NAF < nafSellThresh
+
+// Combined signals
+bool bullishSetup = adxStrong and ttiBullish and nafBullish
+bool bearishExit  = nafBearish
+
+// Signal triggers (on state change to avoid spam)
+bool buySignal  = bullishSetup and not bullishSetup[1]
+bool sellSignal = bearishExit and not bearishExit[1]
+
+// ═══════════════════════════════════════════════════════════════════════════
+// VISUALIZATION
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Background color for trend state
+bgColor = showBg ? (bullishSetup ? color.new(color.green, 85) : bearishExit ? color.new(color.red, 85) : na) : na
+bgcolor(bgColor)
+
+// Buy/Sell shapes (individually configurable)
+plotshape(showBuySignals and buySignal, "Buy Signal", shape.triangleup, location.belowbar, color.green, size=size.normal)
+plotshape(showSellSignals and sellSignal, "Sell Signal", shape.triangledown, location.abovebar, color.red, size=size.normal)
+
+// Labels (only shown if corresponding signal is enabled)
+if showLabels and showBuySignals and buySignal
+    label.new(bar_index, low, "BUY", style=label.style_label_up, color=color.green, textcolor=color.white, size=size.small)
+
+if showLabels and showSellSignals and sellSignal
+    label.new(bar_index, high, "SELL", style=label.style_label_down, color=color.red, textcolor=color.white, size=size.small)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INFO TABLE
+// ═══════════════════════════════════════════════════════════════════════════
+
+var table infoTable = table.new(position.top_right, 2, 5, bgcolor=color.new(color.black, 80))
+
+if barstate.islast and showTable
+    // ADX row
+    table.cell(infoTable, 0, 0, "ADX", text_color=color.white, text_size=size.small)
+    table.cell(infoTable, 1, 0, str.tostring(ADX, "#.#") + (adxStrong ? " ✓" : " ✗"),
+               text_color=adxStrong ? color.green : color.gray, text_size=size.small)
+
+    // TTI row
+    table.cell(infoTable, 0, 1, "TTI", text_color=color.white, text_size=size.small)
+    table.cell(infoTable, 1, 1, ttiBullish ? "Bullish ✓" : "Bearish ✗",
+               text_color=ttiBullish ? color.green : color.gray, text_size=size.small)
+
+    // NAF row with value
+    string nafStatus = NAF > nafBuyThresh ? "Accum ✓" : NAF < nafSellThresh ? "Distrib ✗" : "Neutral"
+    color nafColor = NAF > nafBuyThresh ? color.green : NAF < nafSellThresh ? color.red : color.yellow
+    table.cell(infoTable, 0, 2, "NAF", text_color=color.white, text_size=size.small)
+    table.cell(infoTable, 1, 2, str.tostring(NAF, "#.#") + " " + nafStatus,
+               text_color=nafColor, text_size=size.small)
+
+    // Signal row
+    table.cell(infoTable, 0, 3, "Signal", text_color=color.white, text_size=size.small)
+    table.cell(infoTable, 1, 3, bullishSetup ? "LONG" : bearishExit ? "EXIT" : "WAIT",
+               text_color=bullishSetup ? color.green : bearishExit ? color.red : color.yellow, text_size=size.small)
+
+    // Thresholds reference
+    table.cell(infoTable, 0, 4, "NAF Thresh", text_color=color.gray, text_size=size.tiny)
+    table.cell(infoTable, 1, 4, ">" + str.tostring(nafBuyThresh) + " / <" + str.tostring(nafSellThresh),
+               text_color=color.gray, text_size=size.tiny)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ALERTS
+// ═══════════════════════════════════════════════════════════════════════════
+
+alertcondition(buySignal, "VCTTI Buy Signal", "VCTTI: Buy - ADX>30, TTI bullish, NAF>16 (accumulation)")
+alertcondition(sellSignal, "VCTTI Sell Signal", "VCTTI: Sell - NAF turned negative (distribution)")
+alertcondition(buySignal or sellSignal, "VCTTI Any Signal", "VCTTI signal triggered")
+
+// Strong accumulation alert (NAF >= 28 = P90)
+alertcondition(NAF >= 28 and NAF[1] < 28, "NAF Strong Accumulation", "VCTTI: NAF crossed 28 - Strong accumulation (P90)")
+
+// Distribution warning
+alertcondition(NAF < -22 and NAF[1] >= -22, "NAF Strong Distribution", "VCTTI: NAF crossed -22 - Strong distribution (P10)")

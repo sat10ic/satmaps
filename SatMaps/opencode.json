@@ -1,0 +1,61 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "openrouter": {
+      "models": {
+        "stealth/crouton-alpha": { "name": "Crouton Alpha (free stealth, $0 verified 2026-11-04)" }
+      }
+    }
+  },
+  "permission": {
+    "*": "deny",
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*auth.json": "deny",
+      "**/.env": "deny",
+      "**/.env.*": "deny",
+      "C:/Users/satta/Downloads/koreanguy/.env": "deny",
+      "C:\\Users\\satta\\Downloads\\koreanguy\\.env": "deny",
+      "**/.local/share/opencode/**": "deny"
+    },
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "edit": "allow",
+    "write": "allow",
+    "patch": "allow",
+    "todowrite": "allow",
+    "todoread": "allow",
+    "webfetch": "deny",
+    "external_directory": "deny",
+    "bash": {
+      "*": "deny",
+      "C:/Users/satta/AppData/Local/Programs/Python/Python314/python.exe *": "allow",
+      "\"C:/Users/satta/AppData/Local/Programs/Python/Python314/python.exe\" *": "allow",
+      "python *": "allow",
+      "py *": "allow",
+      "node *": "allow",
+      "\"C:/Program Files/nodejs/node.exe\" *": "allow",
+      "npx vitest *": "allow",
+      "npx tsc *": "allow",
+      "npm run build*": "allow",
+      "ls*": "allow",
+      "cat *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "wc *": "allow",
+      "grep *": "allow",
+      "rg *": "allow",
+      "find *": "allow",
+      "sed -n *": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git show*": "allow",
+      "cat *.env*": "deny",
+      "*.env*": "deny"
+    }
+  }
+}

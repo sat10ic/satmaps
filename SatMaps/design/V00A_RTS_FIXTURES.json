@@ -1,0 +1,64 @@
+{
+  "attribution_id": "attr-satmaps-rts-fixtures-20260919-052",
+  "purpose": "Eight named fixtures required by V00A acceptance, expressed for the RTS game layer (SPEC_RTS_GAME_2026-09-19.md). Each is a clearly labelled synthetic state layered onto the frozen 2026-09-18 session. A fixture NEVER replaces the real session and NEVER fabricates a value; it removes, blocks or annotates one.",
+  "version": "0.2.0-rts-prototype",
+  "session": "2026-09-18",
+  "fixture_switch_role": "fixture-switch",
+  "fixture_switch_label": "Fixture",
+  "non_color_statuses_required": true,
+  "no_synthesis_required": true,
+  "fixtures": [
+    {
+      "id": "normal",
+      "label": "Normal",
+      "description": "The frozen 2026-09-18 session with all 32 units at their real values, BEAR weather over the map.",
+      "expected_visible": ["all 8 territories", "all 32 unit nodes", "regime weather = overcast BEAR"]
+    },
+    {
+      "id": "null",
+      "label": "Null fields",
+      "description": "Five units have rvol20 / adtv_cr / adr20 removed. Renders as an em-dash with the reason 'field not in source store' on the unit card, the dossier and the roster row.",
+      "expected_visible": ["five units showing em-dash placeholders", "reason text present", "no zero-default values"],
+      "trigger_symbols": ["MENONBE", "SSWL", "VELJAN", "SHARDUL", "SETUINFRA"],
+      "null_fields": ["rvol20", "adtv_cr", "adr20"]
+    },
+    {
+      "id": "error",
+      "label": "Source error",
+      "description": "Source-as-of renders 'STALE — source error' with a hazard banner naming the reason 'bhavcopy checksum mismatch'. No value in the payload changes.",
+      "expected_visible": ["hazard banner in the command bar", "source chip shows STALE", "no row data fabricated"]
+    },
+    {
+      "id": "overflow",
+      "label": "Overflow (long content)",
+      "description": "Longest tickers in the cohort, the largest rupee prices and the largest turnover are forced onto one screen to exercise truncation, wrap rules and right-aligned mono numerics.",
+      "expected_visible": ["wrapped long names", "truncated cells with title attribute", "right-aligned large numbers"]
+    },
+    {
+      "id": "no_trade",
+      "label": "No-trade night",
+      "description": "Every unit's verdict becomes NO-TRADE with a stated reason. The Command/Stack screen renders its intentional empty state; no unit falls through to a top pick.",
+      "expected_visible": ["empty Stack with no-trade explanation", "no unit rendered as top pick", "reason listed per pillar row"]
+    },
+    {
+      "id": "stale_source",
+      "label": "Stale source",
+      "description": "Source as-of is 5 trading sessions old. The command bar renders a stale banner; scouted fields render '— (not refreshed)'; nothing is synthesised forward.",
+      "expected_visible": ["stale banner", "stale reason on fields", "no synthesised values"]
+    },
+    {
+      "id": "unsafe_candidate",
+      "label": "Unsafe candidate",
+      "description": "One unit carries a GSM surveillance fixture state. It renders with a hazard badge and an explicit reason, and it can never be promoted to the roster by rank or composite.",
+      "expected_visible": ["hazard badge on the unit", "unit excluded from the roster", "verdict shows INELIGIBLE with reason"],
+      "trigger_symbols": ["SHAREINDIA"]
+    },
+    {
+      "id": "missing_history",
+      "label": "Missing history",
+      "description": "Two units are forced below 21 sessions of history. RS63 percentile and rank render '— (insufficient history)' rather than zero or a synthesised percentile, and their terrain contribution is withheld.",
+      "expected_visible": ["two units with explicit insufficient-history reason", "no zero-default values", "fog over the affected terrain contribution"],
+      "trigger_symbols": ["VELJAN", "SHARDUL"]
+    }
+  ]
+}

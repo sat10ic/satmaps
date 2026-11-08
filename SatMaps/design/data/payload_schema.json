@@ -1,0 +1,399 @@
+{
+ "attribution_id": "attr-satmaps-rts-data-20260919-051",
+ "schema_id": "satmaps.screen-payload",
+ "version": "1.0.0",
+ "payload_ref": "design/prototype/rts_data.js",
+ "generator": "tools/build_rts_data.py",
+ "null_semantics": {
+  "render": "—",
+  "spoken": "unknown",
+  "rule": "a missing value is never smoothed, filled, zeroed or interpolated (spec §8, §9)"
+ },
+ "provenance_legend": {
+  "real": "copied unchanged from a source file",
+  "derived": "computed by build_rts_data.py from real inputs; formula declared",
+  "fixture": "synthetic prototype state; NOT calibrated; NOT production evidence",
+  "unavailable": "source does not carry it and no approved policy supplies it"
+ },
+ "blocks": {
+  "top": {
+   "attribution_id": {
+    "type": "string"
+   },
+   "dispatch": {
+    "type": "object"
+   },
+   "families": {
+    "type": "object"
+   },
+   "cohort_trail": {
+    "type": "object"
+   },
+   "approved_evidence": {
+    "type": "array"
+   },
+   "composite_registry": {
+    "type": "object"
+   },
+   "generated_from": {
+    "type": "object"
+   },
+   "integrity": {
+    "type": "object"
+   },
+   "null_semantics": {
+    "type": "object"
+   },
+   "provenance_legend": {
+    "type": "object"
+   },
+   "proxy_formulas": {
+    "type": "object"
+   },
+   "regime": {
+    "type": "object"
+   },
+   "regime_series": {
+    "type": "array"
+   },
+   "richness_tiers": {
+    "type": "array"
+   },
+   "roster": {
+    "type": "array"
+   },
+   "roster_rule": {
+    "type": "string"
+   },
+   "schema_id": {
+    "type": "string"
+   },
+   "schema_version": {
+    "type": "string"
+   },
+   "session": {
+    "type": "string"
+   },
+   "sessions": {
+    "type": "array"
+   },
+   "source_disclosure": {
+    "type": "string"
+   },
+   "territories": {
+    "type": "array"
+   },
+   "units": {
+    "type": "array"
+   },
+   "universe": {
+    "type": "object"
+   }
+  },
+  "unit": {
+   "above20": {
+    "type": "boolean",
+    "null_allowed": true,
+    "description": "close above 20EMA; null when history is insufficient"
+   },
+   "above200": {
+    "type": "boolean",
+    "null_allowed": true,
+    "description": "close above 200DMA; null when hist_sessions < 200"
+   },
+   "above50": {
+    "type": "boolean",
+    "null_allowed": true
+   },
+   "accel5": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "pp"
+   },
+   "adr20": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "%"
+   },
+   "adtv_cr": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "crore"
+   },
+   "atrp20": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "%"
+   },
+   "base_depth_pct": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "%"
+   },
+   "base_hi": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "INR"
+   },
+   "base_lo": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "INR"
+   },
+   "c1": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "%"
+   },
+   "composite_state": {
+    "type": "string",
+    "null_allowed": true
+   },
+   "composites": {
+    "type": "object",
+    "null_allowed": true,
+    "description": "COIL/ACCUM/THRUST declared fixture proxies, 0-100 or null"
+   },
+   "dist_hi": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "%"
+   },
+   "dist_pivot_pct": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "%"
+   },
+   "evidence": {
+    "type": "string",
+    "null_allowed": true,
+    "enum": [
+     "full",
+     "partial",
+     "thin",
+     "fogged"
+    ]
+   },
+   "families": {
+    "type": "array",
+    "null_allowed": true
+   },
+   "fogged": {
+    "type": "boolean",
+    "null_allowed": true,
+    "description": "evidence-quality flag: thin/fogged rendering"
+   },
+   "hist_sessions": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "sessions"
+   },
+   "industry": {
+    "type": "string",
+    "null_allowed": true,
+    "description": "industry string from the themes parquet"
+   },
+   "industry_rank": {
+    "type": "object",
+    "null_allowed": true,
+    "description": "rank within industry; null below 21 sessions"
+   },
+   "pillars": {
+    "type": "array",
+    "null_allowed": true,
+    "description": "the six-pillar state array (n, label, lit, value, provenance)"
+   },
+   "provenance": {
+    "type": "object",
+    "null_allowed": true
+   },
+   "px": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "INR"
+   },
+   "rank_in_industry": {
+    "type": "number",
+    "null_allowed": true,
+    "description": "alias of industry rank data"
+   },
+   "replay": {
+    "type": "array",
+    "null_allowed": true,
+    "description": "per-session observations from the frozen store (session, px, rs, rvol, setups)"
+   },
+   "rs20_pctile": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "percentile"
+   },
+   "rs20_pp": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "pp"
+   },
+   "rs63_pctile": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "percentile"
+   },
+   "rs63_pp": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "pp"
+   },
+   "rvol20": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "x"
+   },
+   "setups": {
+    "type": "array",
+    "null_allowed": true,
+    "description": "detector tags fired for this session",
+    "item_enum": [
+     "BASE_ON_BASE",
+     "FLAT_BASE_CHEAT",
+     "HVC_RECLAIM",
+     "IPO_SETUP",
+     "MA_PULLBACK",
+     "MA_RECLAIM",
+     "REACTOR_SURGE",
+     "SQUEEZE",
+     "UNDERCUT_RALLY"
+    ]
+   },
+   "stop_pct": {
+    "type": "number",
+    "null_allowed": true,
+    "unit": "%"
+   },
+   "sub_industry": {
+    "type": "string",
+    "null_allowed": true,
+    "description": "sub-industry string; null when the source does not classify"
+   },
+   "symbol": {
+    "type": "string",
+    "null_allowed": true,
+    "description": "NSE ticker (cohort id)"
+   },
+   "territory": {
+    "type": "string",
+    "null_allowed": true
+   }
+  },
+  "territory": {
+   "formula": {
+    "type": "object",
+    "null_allowed": true
+   },
+   "id": {
+    "type": "string",
+    "null_allowed": true
+   },
+   "level": {
+    "type": "string",
+    "null_allowed": true
+   },
+   "median_rs20_pp": {
+    "type": "number",
+    "null_allowed": true
+   },
+   "median_rs63_pctile": {
+    "type": "number",
+    "null_allowed": true
+   },
+   "median_rs63_pp": {
+    "type": "number",
+    "null_allowed": true
+   },
+   "member_count": {
+    "type": "number",
+    "null_allowed": true
+   },
+   "members": {
+    "type": "array",
+    "null_allowed": true,
+    "item_enum": [
+     "3IINFOLTD",
+     "63MOONS",
+     "ALMONDZ",
+     "BAFNAPH",
+     "BLUESTONE",
+     "CALSOFT",
+     "CYIENTDLM",
+     "DPABHUSHAN",
+     "GCSL",
+     "IL&FSENGG",
+     "INDSWFTLAB",
+     "KABRAEXTRU",
+     "MACPOWER",
+     "MENONBE",
+     "MOREPENLAB",
+     "PAISALO",
+     "SANSERA",
+     "SETL",
+     "SETUINFRA",
+     "SHARDUL",
+     "SHAREINDIA",
+     "SSWL",
+     "SUBEXLTD",
+     "TAMBOLIIN",
+     "TBZ",
+     "TFCILTD",
+     "UNIVASTU",
+     "UNIVPHOTO",
+     "VALIANTLAB",
+     "VELJAN",
+     "VIJIFIN",
+     "WELENT"
+    ]
+   },
+   "name": {
+    "type": "string",
+    "null_allowed": true
+   },
+   "provenance": {
+    "type": "object",
+    "null_allowed": true
+   },
+   "richness": {
+    "type": "number",
+    "null_allowed": true
+   },
+   "sub_territories": {
+    "type": "array",
+    "null_allowed": true
+   },
+   "turnover_cr": {
+    "type": "number",
+    "null_allowed": true
+   },
+   "with_setup": {
+    "type": "number",
+    "null_allowed": true
+   }
+  }
+ },
+ "security": {
+  "ineligible": "surveillance/safety ineligibility reason; unknown required safety data renders the unit ineligible (V00E/V02)",
+  "exchange_segment": {
+   "availability": "not_in_source",
+   "owner": "V00D/V26"
+  },
+  "lot_tick_rules": {
+   "availability": "not_in_source",
+   "owner": "V00D/V26"
+  },
+  "settlement_availability": {
+   "availability": "not_in_source",
+   "owner": "V00D/V26"
+  }
+ },
+ "live_monitor": {
+  "source_contract": "versioned, approved, attributable or UNAVAILABLE (never fabricated)",
+  "monitorable": "predeclared EOD plans only: trigger, gap-through/no-chase, invalidation, safety, data state",
+  "status": "no approved feed; V95 parking"
+ }
+}

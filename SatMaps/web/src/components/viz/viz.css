@@ -1,0 +1,81 @@
+/* Shared viz components (3.1-3.5). Tokens only: newsprint and ink. No blue here: data blue is allowed only inside [data-act="1"] (UX v2 2.3, bluelaw test). Ready is marked with a diamond and an outline. Green and red mean up and down. */
+
+.viz-seg { display: inline-flex; border: 1px solid var(--text); background: var(--card); }
+.viz-seg-opt { font: 700 11px/1 var(--font-ui); letter-spacing: .06em; padding: 5px 9px; cursor: pointer; color: var(--text); user-select: none; }
+.viz-seg-opt + .viz-seg-opt { border-left: 1px solid var(--text); }
+.viz-seg-opt.is-selected { background: var(--text); color: var(--card); }
+.viz-seg-opt:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.viz-swap { width: 100%; }
+
+/* ranked bar list */
+.viz-rbl { display: flex; flex-direction: column; font-size: 12px; }
+.viz-rbl-sort { font-size: 11px; color: var(--text-muted); padding-bottom: 4px; }
+.viz-rbl-row { display: grid; align-items: center; height: 22px; border-bottom: 1px solid var(--hair); cursor: default; }
+.viz-rbl-row[tabindex] { cursor: pointer; }
+.viz-rbl-row.is-hl { background: var(--sunken); }
+.viz-rbl-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: clip; padding-right: 8px; }
+.viz-rbl-track { position: relative; height: 8px; background: var(--sunken); }
+.viz-rbl-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--text); display: block; }
+.viz-rbl-row.is-ready .viz-rbl-bar { background: var(--text); box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 3px var(--text); }
+.viz-rbl-row.is-emph .viz-rbl-name { font-weight: 700; }
+.viz-rbl-val { padding-left: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.viz-rbl-val em { font-style: normal; color: var(--text-muted); }
+.viz-rbl-empty { color: var(--text-muted); padding: 8px 0; }
+
+/* group heat strip */
+.viz-hs { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.viz-hs-sort { font-size: 11px; color: var(--text-muted); padding-bottom: 4px; }
+.viz-hs-row { display: flex; align-items: center; gap: 8px; min-height: 20px; cursor: default; }
+.viz-hs-row[role="row"]:hover, .viz-hs-row.is-on { background: var(--sunken); }
+.viz-hs-row.is-sel { outline: 1px solid var(--text); }
+.viz-hs-name { font-weight: 600; white-space: nowrap; overflow: hidden; display: flex; align-items: center; gap: 6px; }
+.viz-hs-few { font: 400 10px/1 var(--font-ui); font-style: normal; color: var(--text-muted); border: 1px solid var(--hair-strong); padding: 1px 3px; }
+.viz-hs-row.is-few .viz-hs-name { color: var(--text-muted); }
+.viz-hs-cells { position: relative; display: flex; align-items: flex-start; flex: 0 0 auto; }
+.viz-hs-c { display: inline-block; flex: 0 0 auto; box-sizing: border-box; }
+.viz-hs-c.is-today { box-shadow: 0 0 0 1px var(--text); }
+.viz-hs-run { position: absolute; bottom: -3px; height: 2px; background: var(--text); display: block; }
+.viz-hs-run.is-down { background: var(--down); }
+.viz-hs-end { font-variant-numeric: tabular-nums; color: var(--text-2); white-space: nowrap; }
+.viz-hs-axis { position: relative; height: 14px; font-size: 11px; color: var(--text-muted); }
+.viz-hs-axis span { position: absolute; top: 0; transform: translateX(0); }
+.viz-hs-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: var(--text-muted); padding-top: 4px; }
+.viz-hs-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.viz-hs-legend i { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--hair-strong); }
+.viz-hs-calm { font-size: 12px; color: var(--text-muted); padding: 4px 0 6px; }
+
+/* emphasis strip */
+.viz-es { position: relative; width: 100%; }
+.viz-es-caption { font-size: 11px; color: var(--text-muted); padding-bottom: 6px; }
+.viz-es-note { font-size: 11px; color: var(--text-muted); padding-top: 4px; }
+
+/* hover card */
+.viz-hc { position: absolute; z-index: 30; width: 280px; box-sizing: border-box; background: var(--card); border: 2px solid var(--text); box-shadow: var(--shadow-overlay); padding: 10px 12px; font-size: 12px; pointer-events: auto; }
+.viz-hc.is-pinned { box-shadow: var(--shadow-overlay), 0 0 0 2px var(--card); }
+.viz-hc-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.viz-hc-line { color: var(--text-2); line-height: 1.35; }
+.viz-hc-spark { display: block; margin-top: 6px; }
+.viz-hc-foot { margin-top: 6px; font-size: 11px; color: var(--text-muted); }
+
+/* small-multiple frame (3.4) */
+.viz-smf { display: grid; gap: 12px; }
+.viz-smf-panel { min-width: 0; }
+.viz-smf-head { font-size: 11px; font-weight: 700; letter-spacing: .06em; border-bottom: 1px solid var(--text); padding-bottom: 3px; margin-bottom: 6px; }
+
+@media (prefers-reduced-motion: reduce) { .viz-rbl-row, .viz-swap { transition: none !important; } }
+
+/* heat strip overlays (RADAR dots) and the share bar (TODAY) */
+.viz-hs-mark { position: absolute; top: 0; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.viz-hs-dot { position: relative; display: block; width: 5px; height: 5px; background: var(--text); border-radius: 0; }
+.viz-hs-dot.is-peak { width: 9px; height: 9px; box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--text); pointer-events: auto; }
+.viz-hs-dot em { position: absolute; left: 12px; top: -3px; font-style: normal; font-size: 10px; white-space: nowrap; color: var(--text); }
+.viz-share { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.viz-share-track { position: relative; display: block; flex: 1 1 auto; height: 8px; background: var(--sunken); }
+.viz-share-track u { position: absolute; left: 0; top: 0; bottom: 0; background: var(--text); display: block; }
+.viz-share b { font-weight: 600; min-width: 36px; text-align: right; }
+.viz-share em { font-style: normal; }
+.rd-viz { display: flex; flex-direction: column; gap: 6px; }
+.rd-viz-bar { display: flex; justify-content: flex-end; }
+.rd-sec { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.rd-sec-head { display: flex; gap: 8px; align-items: baseline; font-size: 11px; border-bottom: 1px solid var(--hair); padding-bottom: 2px; }
+.rd-sec-head span { color: var(--text-muted); }

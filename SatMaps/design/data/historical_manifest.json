@@ -1,0 +1,232 @@
+{
+ "attribution_id": "attr-satmaps-rts-data-20260919-051",
+ "manifest_id": "satmaps.historical-manifest",
+ "manifest_version": "1.0.0",
+ "session": "2026-09-21",
+ "inputs": {
+  "session_file": "design/archive/v00a_astra_light_2026-09-19/prototype/v00a_frozen_session.json",
+  "regime_file": "history/regime.parquet",
+  "regime_series_rows": 130
+ },
+ "universe": {
+  "stored_candidates": 3078,
+  "cohort": 32,
+  "omitted": 3046,
+  "omitted_reason": "THIS IS NOT A POINT-IN-TIME UNIVERSE. Rank was taken at the final session, so the cohort is selected on an outcome-adjacent quantity and is survivorship-shaped by construction. It exists to exercise the V00A interaction prototype, not to evidence opportunity. Point-in-time membership, delistings, halts and omitted-symbol denominators are V00D/V05 work and are not implemented here.",
+  "industries_covered": 8,
+  "industries_excluded": 324,
+  "membership_basis": "top-4 by rs63_pp within 8 of 332 industries, frozen at 2026-09-18 EOD"
+ },
+ "membership": [
+  {
+   "symbol": "MENONBE",
+   "industry": "Auto Components",
+   "sub_industry": "Auto Components & Equipments"
+  },
+  {
+   "symbol": "SSWL",
+   "industry": "Auto Components",
+   "sub_industry": "Auto Components & Equipments"
+  },
+  {
+   "symbol": "VELJAN",
+   "industry": "Auto Components",
+   "sub_industry": "Auto Components & Equipments"
+  },
+  {
+   "symbol": "SANSERA",
+   "industry": "Auto Components",
+   "sub_industry": "Auto Components & Equipments"
+  },
+  {
+   "symbol": "SHARDUL",
+   "industry": "Capital Markets",
+   "sub_industry": "Stockbroking & Allied"
+  },
+  {
+   "symbol": "SHAREINDIA",
+   "industry": "Capital Markets",
+   "sub_industry": "Stockbroking & Allied"
+  },
+  {
+   "symbol": "ALMONDZ",
+   "industry": "Capital Markets",
+   "sub_industry": "Stockbroking & Allied"
+  },
+  {
+   "symbol": "GCSL",
+   "industry": "Capital Markets",
+   "sub_industry": "Other Capital Market related Services"
+  },
+  {
+   "symbol": "UNIVASTU",
+   "industry": "Construction",
+   "sub_industry": "Civil Construction"
+  },
+  {
+   "symbol": "WELENT",
+   "industry": "Construction",
+   "sub_industry": "Civil Construction"
+  },
+  {
+   "symbol": "SETUINFRA",
+   "industry": "Construction",
+   "sub_industry": "Civil Construction"
+  },
+  {
+   "symbol": "IL&FSENGG",
+   "industry": "Construction",
+   "sub_industry": "Civil Construction"
+  },
+  {
+   "symbol": "TBZ",
+   "industry": "Consumer Durables",
+   "sub_industry": "Gems, Jewellery And Watches"
+  },
+  {
+   "symbol": "BLUESTONE",
+   "industry": "Consumer Durables",
+   "sub_industry": "Gems, Jewellery And Watches"
+  },
+  {
+   "symbol": "UNIVPHOTO",
+   "industry": "Consumer Durables",
+   "sub_industry": "Consumer Electronics"
+  },
+  {
+   "symbol": "DPABHUSHAN",
+   "industry": "Consumer Durables",
+   "sub_industry": "Gems, Jewellery And Watches"
+  },
+  {
+   "symbol": "VIJIFIN",
+   "industry": "Finance",
+   "sub_industry": "Non Banking Financial Company (NBFC)"
+  },
+  {
+   "symbol": "TFCILTD",
+   "industry": "Finance",
+   "sub_industry": "Financial Institution"
+  },
+  {
+   "symbol": "PAISALO",
+   "industry": "Finance",
+   "sub_industry": "Non Banking Financial Company (NBFC)"
+  },
+  {
+   "symbol": "TAMBOLIIN",
+   "industry": "Finance",
+   "sub_industry": "Holding Company"
+  },
+  {
+   "symbol": "CALSOFT",
+   "industry": "IT - Software",
+   "sub_industry": "Computers - Software & Consulting"
+  },
+  {
+   "symbol": "SUBEXLTD",
+   "industry": "IT - Software",
+   "sub_industry": "Software Products"
+  },
+  {
+   "symbol": "3IINFOLTD",
+   "industry": "IT - Software",
+   "sub_industry": "Computers - Software & Consulting"
+  },
+  {
+   "symbol": "63MOONS",
+   "industry": "IT - Software",
+   "sub_industry": "Computers - Software & Consulting"
+  },
+  {
+   "symbol": "KABRAEXTRU",
+   "industry": "Industrial Manufacturing",
+   "sub_industry": "Industrial Products"
+  },
+  {
+   "symbol": "SETL",
+   "industry": "Industrial Manufacturing",
+   "sub_industry": "Industrial Products"
+  },
+  {
+   "symbol": "CYIENTDLM",
+   "industry": "Industrial Manufacturing",
+   "sub_industry": "Industrial Products"
+  },
+  {
+   "symbol": "MACPOWER",
+   "industry": "Industrial Manufacturing",
+   "sub_industry": "Industrial Products"
+  },
+  {
+   "symbol": "INDSWFTLAB",
+   "industry": "Pharmaceuticals & Biotechnology",
+   "sub_industry": "Pharmaceuticals"
+  },
+  {
+   "symbol": "MOREPENLAB",
+   "industry": "Pharmaceuticals & Biotechnology",
+   "sub_industry": "Pharmaceuticals"
+  },
+  {
+   "symbol": "BAFNAPH",
+   "industry": "Pharmaceuticals & Biotechnology",
+   "sub_industry": "Pharmaceuticals"
+  },
+  {
+   "symbol": "VALIANTLAB",
+   "industry": "Pharmaceuticals & Biotechnology",
+   "sub_industry": "Pharmaceuticals"
+  }
+ ],
+ "symbol_changes": {
+  "availability": "not_in_source",
+  "owner": "V00D/V05",
+  "note": "delistings and symbol renames are not derivable from the single-session snapshot"
+ },
+ "delistings": {
+  "availability": "not_in_source",
+  "owner": "V00D/V05"
+ },
+ "halts": {
+  "availability": "partial",
+  "owner": "V02/V26",
+  "note": "circuit/limit-lock days are detectable from OHLC (high == low at band); a dedicated halt ledger is not wired"
+ },
+ "taxonomy": {
+  "availability": "partial",
+  "scheme": "industry + sub_industry strings from the themes parquet",
+  "note": "industry map versions are not stamped in the source; see Screener industry-map memory"
+ },
+ "source_versions": {
+  "availability": "partial",
+  "files": {
+   "session_file": "design/archive/v00a_astra_light_2026-09-19/prototype/v00a_frozen_session.json",
+   "regime_file": "history/regime.parquet",
+   "regime_series_rows": 130
+  },
+  "note": "parquet inputs carry no embedded version stamp; file paths are the provenance"
+ },
+ "surveillance_state": {
+  "availability": "partial",
+  "owner": "V02",
+  "note": "effective-dated eligibility is wired (V01/V02); a full ASM/GSM history ledger is not (V26/V96)"
+ },
+ "sessions_with_candidate_observations": [
+  "2026-09-01",
+  "2026-09-02",
+  "2026-09-03",
+  "2026-09-04",
+  "2026-09-07",
+  "2026-09-08",
+  "2026-09-09",
+  "2026-09-10",
+  "2026-09-11",
+  "2026-09-15",
+  "2026-09-16",
+  "2026-09-17",
+  "2026-09-18",
+  "2026-09-21"
+ ],
+ "payload_ref": "design/prototype/rts_data.js"
+}

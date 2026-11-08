@@ -1,0 +1,486 @@
+// Source: https://www.tradingview.com/script/5kHIEAHc-Industry-Group-Strength-v2/
+// Author: mericourt (TradingView). Saved 2026-09-27 for LOCAL STUDY ONLY.
+// TradingView House Rules + author licence apply: do not redistribute; SatMaps reimplements ideas, never copies code.
+/* Author description (excerpt):
+Jun 1
+Based on Amphibiantrading's Industry Group Strength indicator.
+
+This indicator shows which companies are the strongest and weakest within the same industry as the stock you're currently viewing.
+
+Open any US stock on a daily or weekly chart, and the indicator automatically detects which industry that stock belongs to, then displays the major companies in that same industry as a compact, colour-coded strip. Tickers are ranked from strongest on the left to weakest on the right, and each one is shaded from green (leading its industry) to red (lagging it), so you can read an entire industry's pecking order in about a second.
+
+The stock you currently have open is highlighted in yellow with a dot (●), so you can instantly see how it stacks up against its peers. If it isn't strong enough to appear among the leaders on display, it's added onto the end of the strip anyway — you'll always see where your stock stands.
+
+You decide how strength is measured, using the Data setting:
+- Since the start of the year — how much each company has risen or fallen so far this calendar year.
+- Performance versus a comparison index — how much each company has beaten or lagged the overall market (the S&P 500 by default; you can point it at any symbol) over a time window you choose.
+- Plain price change — how much each company's price has simply moved over that same time window.
+
+The time window applies to the last two options (the start-of-year option always measures from January). By default the window is 90 bars — that's 90 days on a daily chart, or 90 weeks on a weekly chart.
+
+Adjustable settings:
+- which strength measure to use,
+- the length of the time window,
+- how many companies to show (1 to 40),
+- light or dark colour mode,
+- the comparison index,
+- the text size,
+- and whether to print the actual numbers beneath each company.
+
+A few things to know:
+- Use it on a daily or weekly chart. It will ask you to switch if you load it on a shorter timeframe (such as 5-minute or hourly).
+- It works on United States stocks that carry an industry classification. On other symbols — indexes, currencies, and so on — the display will be blank.
+- The company lists hold the larger, more established names in each industry rather than every single stock, so the strip stays readable and quick to load.
+
+Credit & thanks: the original Industry Group Strength concept and script were created by Amphibiantrading, thanks to him for sharing his code. The main changes in this v2 are the UI and a refresh of tickers' industry membership.
+Jun 13
+Release Notes
+(i) Added ranking options in Settings > Data dropdown: Volume Buzz and % Change 1 day/1 week/1 month. (iii) Bug fixes implemented to reduce indicator processing time. (ii) Industry groups refreshed (incl. SPCX added to Speciality Telecommunications).
+Jun 22
+Release Notes
+Positioning settings added.
+Jul 7
+Release Notes
+Industry ticker lists refreshed.
+*/
+
+//@version=6
+indicator('Industry Group Strength', overlay = false, dynamic_requests = true)
+
+if timeframe.isintraday
+    runtime.error('Switch to Daily or Weekly Chart')
+
+//----------settings----------//
+select  = input.string('YTD', 'Data', ['YTD', 'Rel Strength % vs. Benchmark Index', '% Return', '% Change 1 Day', '% Change 1 Week', '% Change 1 Month', 'Volume Buzz'], tooltip = 'The % Change options count trading bars: on a Daily chart 1 Day = 1 bar, 1 Week = 5 bars, 1 Month = 21 bars. On a Weekly chart 1 Day and 1 Week both use 1 bar, 1 Month uses 4 bars.', display = display.none)
+len     = input.int(90, 'Lookback Period', minval = 1, tooltip = 'This is the lookback period for % Return and Rel Strength %', display = display.none)
+buzzLen = input.int(100, 'Volume Buzz Baseline', minval = 20, maxval = 200, tooltip = 'Bars of prior volume averaged for the Volume Buzz baseline (TC2000 uses 100). Volume Buzz compares the current bar volume to this average, as a percentage: +250% = trading 250% above the normal pace; 0% = normal; -50% = half. Counts bars on the chart timeframe. Only used when Data = Volume Buzz.', display = display.none)
+buzzUseUShape = input.bool(false, 'Volume Buzz: use intraday volume curve', tooltip = 'OFF (default) = TC2000-exact: compare today volume to a LINEAR slice of the session (at 14:00 ET you are ~69% through the 6.5-hour day). ON = use the same U-shaped intraday volume curve as the Clean Relative Volume / Proj RVOL indicators, which front- and back-loads volume more realistically but no longer matches TC2000 published method. IMPORTANT: set this to the SAME position as the matching toggle in your Clean Volume indicator, or the two Volume Buzz values will differ during market hours.', display = display.none)
+showMax = input.int(20, 'Number of Stocks to Show', minval = 1, maxval = 40, display = display.none)-1
+theme   = input.string('Dark', 'Color Mode', ['Dark', 'Light'], display = display.none)
+rsIndex = input.symbol('SPX', 'RS Symbol to Compare', display = display.none)
+results = input.bool(true, 'Show Values', display = display.none)
+fontSize = input.string('Small', 'Font Size', ['Tiny', 'Small', 'Normal', 'Large', 'Huge'], display = display.none)
+tablePos = input.string('Top Center', 'Table Placement', ['Top Left', 'Top Center', 'Top Right', 'Middle Left', 'Middle Center', 'Middle Right', 'Bottom Left', 'Bottom Center', 'Bottom Right'], tooltip = 'Which corner or edge of the pane the ribbon anchors to. Use this together with Pad Rows Above / Below to stack this indicator with other table-based indicators at the same corner without overlapping them.', display = display.none)
+padAbove = input.int(0, 'Pad Rows Above', minval = 0, maxval = 20, tooltip = 'Adds this many blank rows ABOVE the ribbon, pushing it down from the top edge so a second table-based indicator can sit above it at the same anchor. 0 = no padding.', display = display.none)
+padBelow = input.int(0, 'Pad Rows Below', minval = 0, maxval = 20, tooltip = 'Adds this many blank rows BELOW the ribbon, lifting it up from the bottom edge so a second table-based indicator can sit below it at the same anchor. 0 = no padding.', display = display.none)
+isRel    = select == 'Rel Strength % vs. Benchmark Index'   // true when the relative-strength mode is selected
+isChg    = select == '% Change 1 Day' or select == '% Change 1 Week' or select == '% Change 1 Month'
+isBuzz   = select == 'Volume Buzz'   // true when the Volume Buzz (relative-volume) mode is selected
+// trading-bar spans for the % Change modes; chart is restricted to Daily/Weekly above
+chgLen   = select == '% Change 1 Day' ? 1 : select == '% Change 1 Week' ? (timeframe.isweekly ? 1 : 5) : timeframe.isweekly ? 4 : 21
+
+//----------industry groups----------//
+// NOTE: This ticker list is a point-in-time snapshot. Run update_industry_groups.py
+//       (in the "Pine Screener Scripts" repo) periodically -- e.g. quarterly -- to
+//       refresh membership from TradingView's live FactSet classification:
+//           python update_industry_groups.py --apply
+//       Keep every group <= 38 tickers: Rel Strength mode spends N+1 of Pine's
+//       40 unique request.security() calls (39-ticker groups sit exactly at the cap).
+type industry 
+    string name
+    string [] symbols
+
+var indArr = array.from(
+     industry.new('Advertising/Marketing Services', array.from('OMC', 'PTRN', 'DJT', 'CCO', 'SBET')),
+     industry.new('Aerospace & Defense', array.from('GE', 'RTX', 'BA', 'LMT', 'HWM', 'GD', 'NOC', 'TDG', 'HON', 'LHX', 'RKLB', 'AXON', 'HEI', 'TDY', 'CW', 'FTAI', 'ARXS', 'BWXT', 'TXT', 'MOG.A', 'CR', 'DRS', 'HII', 'KTOS', 'AVAV', 'JOBY', 'HXL', 'LOAR', 'MRCY', 'KRMN', 'AIR', 'AMTM', 'FLY', 'BETA', 'MIR', 'LUNR', 'ACHR', 'AADX', 'OSIS')),
+     industry.new('Agricultural Commodities/Milling', array.from('CTVA', 'ADM', 'BG', 'PPC', 'SEB', 'CALM', 'TRLV', 'AGRO', 'DMC', 'AVO')),
+     industry.new('Air Freight/Couriers', array.from('UPS', 'DASH', 'FDX', 'CHRW', 'EXPD', 'GRAB', 'CART', 'R', 'GXO', 'HUBG')),
+     industry.new('Airlines', array.from('DAL', 'UAL', 'LUV', 'AAL', 'CPA', 'ALK', 'SKYW', 'ALGT', 'JBLU', 'ULCC', 'VTOL')),
+     industry.new('Alternative Power Generation', array.from('BIP', 'TLN', 'FRVO', 'XIFR', 'RNW')),
+     industry.new('Aluminum', array.from('AA', 'CENX', 'CSTM', 'KALU')),
+     industry.new('Apparel/Footwear', array.from('NKE', 'RL', 'DECK', 'LULU', 'ONON', 'LEVI', 'BIRK', 'VFC', 'CROX', 'ZGN', 'KTB', 'PVH', 'COLM', 'SHOO', 'UA', 'VSTS', 'FIGS', 'GIII', 'WWW')),
+     industry.new('Apparel/Footwear Retail', array.from('TJX', 'ROST', 'TPR', 'BURL', 'GAP', 'VSXY', 'URBN', 'BOOT', 'ANF', 'AEO', 'CPRI', 'BKE', 'WINA', 'CRI')),
+     industry.new('Auto Parts: OEM', array.from('CMI', 'ITW', 'ITT', 'DCI', 'ALSN', 'ALV', 'LEA', 'GTX', 'GNTX', 'ATMU', 'PHIN', 'VC', 'DAN', 'CYD', 'ADNT', 'DCH', 'THRM', 'KDK')),
+     industry.new('Automotive Aftermarket', array.from('LKQ', 'DORM', 'GT', 'XPEL')),
+     industry.new('Beverages: Alcoholic', array.from('STZ', 'BF.A', 'TAP', 'SAM')),
+     industry.new('Beverages: Non-Alcoholic', array.from('KO', 'MNST', 'CCEP', 'KDP', 'COKE', 'PRMB', 'CELH', 'FIZZ')),
+     industry.new('Biotechnology', array.from('AMGN', 'GILD', 'NTRA', 'IQV', 'MRNA', 'UTHR', 'NBIX', 'BBIO', 'ELAN', 'AXSM', 'SMMT', 'ARWR', 'BMRN', 'TECH', 'KRYS', 'APGE', 'HALO', 'KYMR', 'PCVX', 'IMVT', 'COGT', 'SRRK', 'TWST', 'CGON', 'CRSP', 'DNTH', 'TXG', 'CAI', 'TNGX', 'KARD', 'EWTX', 'RLAY', 'DNLI', 'DYN', 'RCUS', 'BEAM', 'ELVN', 'ADPT', 'KLRA')),
+     industry.new('Broadcasting', array.from('FOX', 'SIRI', 'NXST', 'NMAX', 'EVC', 'SBGI')),
+     industry.new('Building Products', array.from('MAS', 'WSO', 'CSL', 'SPXC', 'AOS', 'SSD', 'MHK', 'FBIN', 'GFF', 'TGLS', 'TILE', 'PLPC', 'NPKI')),
+     industry.new('Cable/Satellite TV', array.from('CMCSA', 'WBD', 'CHTR', 'PSKY', 'VSNT')),
+     industry.new('Casinos/Gaming', array.from('LVS', 'FLUT', 'MGM', 'WYNN', 'RSI', 'SGHC', 'BYD', 'CZR', 'PENN', 'BRSL')),
+     industry.new('Chemicals: Agricultural', array.from('CF', 'MOS', 'SMG', 'FMC', 'ODC', 'UAN')),
+     industry.new('Chemicals: Major Diversified', array.from('DD', 'SOLS', 'ESI', 'PRM', 'AVNT', 'NGVT', 'IOSP', 'HUN')),
+     industry.new('Chemicals: Specialty', array.from('LIN', 'ECL', 'APD', 'DOW', 'LYB', 'ALB', 'WLK', 'EMN', 'NEU', 'CE', 'CBT', 'HWKN', 'KWR', 'CC', 'ROG', 'MTX', 'PRLB', 'GEL', 'REX', 'TTI', 'ECVT', 'SCL', 'CMP', 'LWLG', 'GPRE')),
+     industry.new('Coal', array.from('HCC', 'CNR', 'ARLP', 'BTU', 'AMR', 'NRP')),
+     industry.new('Commercial Printing/Forms', array.from('WMG', 'GPGI', 'CMPR', 'DLX')),
+     industry.new('Computer Peripherals', array.from('SNDK', 'ANET', 'WDC', 'STX', 'NTAP', 'P', 'EXTR', 'ADTN')),
+     industry.new('Computer Processing Hardware', array.from('DELL', 'HPE', 'QNT', 'IONQ', 'SMCI', 'ZBRA', 'QBTS', 'RGTI', 'NATL', 'INFQ')),
+     industry.new('Containers/Packaging', array.from('SW', 'PKG', 'AMCR', 'BALL', 'CCK', 'OC', 'ATR', 'SON', 'SLGN', 'GEF', 'GPK', 'AMBP', 'OI', 'TRS')),
+     industry.new('Contract Drilling', array.from('SLB', 'BKR', 'NE', 'RIG', 'VAL', 'PTEN', 'HP', 'SDRL', 'BORR', 'NBR')),
+     industry.new('Construction Materials', array.from('CRH', 'VMC', 'MLM', 'AMRZ', 'JHX', 'ACA', 'EXP', 'KNF', 'TTAM', 'USLM', 'RMIX', 'NWPX')),
+     industry.new('Data Processing Services', array.from('PAYX', 'VRSK', 'AKAM', 'IREN', 'J', 'TYL', 'GDDY', 'WULF', 'APLD', 'CIFR', 'MBGL', 'MARA', 'EXLS', 'BTDR', 'CLSK', 'KEEL', 'SHAZ', 'KD', 'INOD', 'HAWK', 'DXC', 'RXT', 'WYFI')),
+     industry.new('Department Stores', array.from('DDS', 'M', 'OLLI', 'KSS')),
+     industry.new('Discount Stores', array.from('DG', 'DLTR', 'FIVE')),
+     industry.new('Drugstore Chains', array.from('CVS', 'GRDN')),
+     industry.new('Electric Utilities', array.from('NEE', 'SO', 'DUK', 'CEG', 'AEP', 'D', 'VST', 'ETR', 'XEL', 'EXC', 'ED', 'PEG', 'WEC', 'PCG', 'DTE', 'AEE', 'NRG', 'EIX', 'CNP', 'FE', 'ES', 'PPL', 'CMS', 'EVRG', 'LNT', 'PNW', 'AES', 'OGE', 'IDA', 'ORA', 'TXNM', 'POR', 'BEPC', 'NWE', 'OTTR', 'KEN', 'AVA', 'MGEE', 'HE')),
+     industry.new('Electrical Products', array.from('GEV', 'ETN', 'LITE', 'AME', 'ROK', 'INIO', 'HUBB', 'GNRC', 'FPS', 'RRX', 'APTV', 'AYI', 'POWL', 'ENS', 'ENPH', 'QS', 'BDC', 'SMR', 'SEDG', 'FLNC', 'VGNT', 'TE', 'ATKR', 'AMPX', 'AMSC', 'EOSE', 'POET', 'ALNT', 'ENVX', 'ARRY', 'NNE')),
+     industry.new('Electronic Components', array.from('APH', 'GLW', 'NVT', 'TTMI', 'VICR', 'CAMT', 'BELFA', 'KN', 'VPG')),
+     industry.new('Electronic Equipment/Instruments', array.from('EMR', 'KEYS', 'Q', 'FTV', 'NXT', 'ONTO', 'NVMI', 'CGNX', 'ESE', 'RAL', 'ST', 'MSA', 'NOVT', 'MTRN', 'SXI', 'ITRI', 'DBD', 'FCEL', 'BW', 'EVLV', 'UMAC')),
+     industry.new('Electronic Production Equipment', array.from('VRT', 'BE', 'TER', 'FLEX', 'AEIS', 'SANM', 'LFUS', 'PLXS', 'VSH', 'AXTI', 'OLED', 'PLUG', 'VECO', 'BHE', 'AEHR', 'CTS', 'PLAB')),
+     industry.new('Electronics Distributors', array.from('SNX', 'ARW', 'AVT', 'REZI', 'SCSC')),
+     industry.new('Electronics/Appliance Stores', array.from('BBY', 'GME', 'PLBL')),
+     industry.new('Electronics/Appliances', array.from('SN', 'WHR', 'IMAX', 'SPB', 'SONO')),
+     industry.new('Engineering & Construction', array.from('PWR', 'FIX', 'EME', 'MTZ', 'OTIS', 'STRL', 'APG', 'IESC', 'DY', 'AGX', 'ACM', 'LGN', 'TTEK', 'ECG', 'FLR', 'MYRG', 'VSEC', 'MWH', 'GVA', 'ROAD', 'IBP', 'PRIM', 'TPC', 'CDNL', 'EXPO', 'IHS', 'UNIT', 'FBYD', 'AMRC')),
+     industry.new('Environmental Services', array.from('WM', 'RSG', 'CLH', 'CWST', 'PCT')),
+     industry.new('Finance/Rental/Leasing', array.from('V', 'MA', 'AXP', 'URI', 'STT', 'RKT', 'SUNB', 'SYF', 'AER', 'SOFI', 'GPN', 'ALLY', 'UHAL', 'FCFS', 'OMF', 'CACC', 'ENVA', 'CAR', 'NNI', 'SLM', 'OTF', 'WSC', 'HRI', 'PFSI', 'BFH', 'UWMC', 'UPST', 'HTGC', 'MGRC', 'CTOS', 'EZPW', 'AGM', 'ECPG', 'WLFC', 'WD', 'PRG', 'ATLC', 'OPFI', 'UPBD')),
+     industry.new('Financial Conglomerates', array.from('ARCC', 'BMNR', 'OBDC', 'MAIN', 'KYIV', 'GBDC', 'PURR', 'MSDL', 'IGIC', 'JCAP', 'FAC')),
+     industry.new('Financial Publishing/Services', array.from('SPGI', 'MCO', 'MSCI', 'FICO', 'EFX', 'TRU', 'FDS', 'MORN')),
+     industry.new('Food Distributors', array.from('SYY', 'USFD', 'CHEF', 'UNFI', 'DOLE')),
+     industry.new('Food Retail', array.from('KR', 'SFM', 'ACI', 'TBBB', 'WMK', 'IMKTA', 'YSWY', 'GO')),
+     industry.new('Food: Major Diversified', array.from('KHC', 'GIS', 'CAG', 'HLF', 'SMPL')),
+     industry.new('Food: Meat/Fish/Dairy', array.from('TSN', 'HRL', 'JBS', 'SFD')),
+     industry.new('Food: Specialty/Candy', array.from('PEP', 'MDLZ', 'HSY', 'IFF', 'MKC', 'SJM', 'DAR', 'CPB', 'LW', 'INGR', 'BCPC', 'SXT', 'POST', 'COCO', 'MZTI', 'ASH', 'TR', 'FRPT', 'FLO', 'NOMD', 'JJSF', 'SENEA', 'UTZ', 'JBSS')),
+     industry.new('Forest Products', array.from('LPX', 'TREX', 'UFPI')),
+     industry.new('Gas Distributors', array.from('SRE', 'TRGP', 'CQP', 'ATO', 'NI', 'SWX', 'NJR', 'BKH', 'OGS', 'SR', 'EE', 'MDU', 'CPK', 'CTRI', 'NWN')),
+     industry.new('Home Furnishings', array.from('SGI', 'PATK', 'MBC', 'LEG', 'LZB', 'ARHS')),
+     industry.new('Home Improvement Chains', array.from('HD', 'LOW', 'BLDR', 'FND')),
+     industry.new('Homebuilding', array.from('DHI', 'PHM', 'LEN', 'NVR', 'TOL', 'TMHC', 'FTDR', 'SKY', 'CVCO', 'MHO', 'KBH', 'GRBK', 'CCS', 'DFH', 'LGIH')),
+     industry.new('Hospital/Nursing Management', array.from('HCA', 'THC', 'UHS', 'PACS', 'CHE', 'BKD', 'NHC', 'SGRY', 'ARDT')),
+     industry.new('Hotels/Resorts/Cruise lines', array.from('MAR', 'ABNB', 'HLT', 'RCL', 'VIK', 'CCL', 'H', 'NCLH', 'RRR', 'WH', 'MTN', 'CHH', 'TNL', 'MCRI', 'TH', 'LIND')),
+     industry.new('Household/Personal Care', array.from('PG', 'CL', 'KVUE', 'KMB', 'EL', 'CHD', 'CLX', 'REYN', 'ELF', 'IPAR', 'COTY', 'ENR', 'EPC')),
+     industry.new('Industrial Conglomerates', array.from('MMM', 'AIIR')),
+     industry.new('Industrial Machinery', array.from('AMAT', 'LRCX', 'PH', 'TT', 'JCI', 'CARR', 'JBL', 'IR', 'DOV', 'XYL', 'SYM', 'WWD', 'MKSI', 'VLTO', 'ENTG', 'LII', 'MAIR', 'IEX', 'NDSN', 'LECO', 'GGG', 'MOD', 'WTS', 'PNR', 'TKR', 'FLS', 'OKLO', 'AAON', 'ZWS', 'JBTM', 'XE', 'NPO', 'GTES', 'ACMR', 'MIDD', 'KLIC', 'ESAB', 'ALH', 'UCTT')),
+     industry.new('Industrial Specialties', array.from('SHW', 'PPG', 'RPM', 'AXTA', 'AZZ', 'CSW', 'WDFC', 'FUL', 'OLN', 'UFPT')),
+     industry.new('Information Technology Services', array.from('IBM', 'FTNT', 'NET', 'ACN', 'CRDO', 'WDAY', 'HPQ', 'CTSH', 'RBRK', 'CDW', 'BR', 'GWRE', 'CACI', 'VIAV', 'BSY', 'RIOT', 'APPF', 'PSN', 'INGM', 'DOX', 'PEGA', 'XMTR', 'SAIC', 'KBR', 'EPAM', 'BOX', 'NSIT', 'QTWO', 'WK', 'FSLY', 'ATEN', 'PDFS', 'QUBT', 'OMCL', 'VOYG', 'CNXN', 'CNXC', 'GLOB', 'MGRT')),
+     industry.new('Insurance Brokers/Services', array.from('MRSH', 'AON', 'AJG', 'WTW', 'BRO', 'RYAN', 'NP', 'BWIN', 'CRVL', 'GSHD', 'TWFG', 'ROOT')),
+     industry.new('Integrated Oil', array.from('XOM', 'CVX', 'EOG', 'OXY', 'DVN', 'EQT', 'EXE', 'PR', 'OVV', 'APA', 'HESM', 'NFG', 'SM', 'CHRD', 'MTDR', 'CRC', 'CRGY', 'BKV', 'MNR', 'KOS', 'TBN')),
+     industry.new('Internet Retail', array.from('AMZN', 'MELI', 'EBAY', 'CPNG', 'CHWY', 'ETSY', 'GLBE', 'RVLV', 'REAL', 'GIC', 'LQDT', 'GRPN')),
+     industry.new('Internet Software/Services', array.from('GOOG', 'META', 'NFLX', 'SPOT', 'RDDT', 'MSTR', 'FWONA', 'VRSN', 'CHKP', 'PINS', 'CSGP', 'IT', 'MTCH', 'FIGR', 'Z', 'MMYT', 'STUB', 'MRX', 'EQPT', 'PPLI', 'CARG', 'RUM', 'GRND', 'BRZE', 'ZD', 'GENI', 'COUR', 'WBTN', 'TBLA', 'YELP', 'OMDA', 'ACVA', 'PXED', 'LZ', 'FUBO')),
+     industry.new('Investment Banks/Brokers', array.from('GS', 'SCHW', 'IBKR', 'HOOD', 'BNY', 'CME', 'ICE', 'NDAQ', 'COIN', 'CBOE', 'LPLA', 'TW', 'EVR', 'JEF', 'HLI', 'GLXY', 'VIRT', 'SNEX', 'FRHC', 'XP', 'MC', 'BGC', 'PIPR', 'PJT', 'LAZ', 'MKTX', 'MIAX', 'LCLN', 'GOLD', 'OPY')),
+     industry.new('Investment Managers', array.from('MS', 'BLK', 'BX', 'BN', 'KKR', 'BAM', 'APO', 'AMP', 'NTRS', 'RJF', 'ARES', 'TROW', 'PFG', 'BEN', 'TPG', 'CG', 'OWL', 'PS', 'IVZ', 'SF', 'SEIC', 'AMG', 'HQY', 'VCTR', 'STEP', 'HASI', 'HLNE', 'FHI', 'CNS', 'AB', 'DBRG', 'APAM', 'AAMI', 'GCMG', 'PAX', 'PWP', 'ABX', 'VRTS')),
+     industry.new('Investment Trusts/Mutual Funds', array.from('TPL', 'VNOM', 'BXSL', 'PSUS', 'FSK', 'BSM', 'WT', 'KRP', 'TSLX', 'TRIN', 'CSWC', 'DMLP', 'PBT', 'PSEC', 'ASST', 'SBR', 'OCSL', 'GSBD')),
+     industry.new('Life/Health Insurance', array.from('PRU', 'RGA', 'CRBG', 'EQH', 'PRI', 'VOYA', 'JXN', 'BHF', 'PRVA', 'CLOV')),
+     industry.new('Major Banks', array.from('JPM', 'BAC', 'WFC', 'C', 'COF', 'PNC', 'USB', 'HBAN', 'BAP', 'CFG', 'RF', 'KEY', 'UMBF', 'ZION', 'ONB', 'SSB', 'BOKF', 'VLY', 'FNB', 'FLG', 'AX', 'ASB', 'DAVE', 'FFIN', 'FULT', 'TCBI', 'BKU', 'CBU', 'NIC', 'PRK', 'SFNC', 'FBK', 'WAFD', 'FRME', 'NBTB', 'INTR', 'HAPN', 'OFG', 'BLX')),
+     industry.new('Major Telecommunications', array.from('LUMN', 'LBTYA', 'IDT', 'LILA')),
+     industry.new('Managed Health Care', array.from('UNH', 'ELV', 'CI', 'HUM', 'CNC', 'MOH', 'OSCR', 'ALHC')),
+     industry.new('Marine Shipping', array.from('FRO', 'KEX', 'MATX', 'INSW', 'STNG', 'TDW', 'SBLK', 'ZIM', 'DHT', 'TNK', 'DAC', 'NMM', 'ECO', 'CMRE', 'LPG', 'FLNG', 'SFL', 'GSL', 'CCEC', 'NAT', 'NVGS', 'TEN', 'GNK')),
+     industry.new('Media Conglomerates', array.from('SPHR')),
+     industry.new('Medical Distributors', array.from('MCK', 'COR', 'CAH', 'HSIC', 'OLPX')),
+     industry.new('Medical Specialties', array.from('TMO', 'ABT', 'ISRG', 'DHR', 'SYK', 'MDT', 'BSX', 'MDLN', 'EW', 'IDXX', 'BDX', 'WAT', 'A', 'RMD', 'GEHC', 'ILMN', 'DXCM', 'MTD', 'WST', 'GH', 'STE', 'ZBH', 'COO', 'ALGN', 'RVTY', 'PEN', 'BAX', 'PODD', 'GMED', 'BRKR', 'GKOS', 'QGEN', 'BIO', 'AVTR', 'LNTH', 'BLCO', 'TFX', 'CELC', 'STVN')),
+     industry.new('Medical/Nursing Services', array.from('LH', 'DVA', 'BTSG', 'SOLV', 'EHC', 'ENSG', 'HIMS', 'BLLN', 'RDNT', 'LFST', 'CON', 'OPCH', 'ACHC', 'MD', 'AVAH', 'WGS', 'NEO', 'ADUS', 'SNDA', 'AGL', 'TDOC', 'PSNL', 'AHCO', 'PNTG', 'NUTX', 'LMRI', 'AZTA', 'OPK', 'USPH', 'GDRX')),
+     industry.new('Metal Fabrication', array.from('RBC', 'MLI', 'VMI', 'USAR', 'ROCK')),
+     industry.new('Miscellaneous Commercial Services', array.from('SHOP', 'CTAS', 'XYZ', 'PYPL', 'FISV', 'CPAY', 'ROL', 'ULS', 'MEDP', 'WSE', 'ICLR', 'CRL', 'KLAR', 'BAH', 'LB', 'LAUR', 'WEX', 'RELY', 'G', 'FCN', 'ADT', 'BCO', 'FOUR', 'LOPE', 'BFAM', 'GEO', 'PAY', 'EMAT', 'CXW', 'EEFT', 'MMS', 'UTI', 'STNE', 'ABM', 'TNET', 'PAGS', 'PGNY', 'PAYO', 'VVX')),
+     industry.new('Miscellaneous Manufacturing', array.from('WMS', 'AWI', 'BRC', 'YETI', 'LCII', 'MYE')),
+     industry.new('Motor Vehicles', array.from('TSLA', 'GM', 'F', 'RIVN', 'OSK', 'FSS', 'VFS', 'HOG', 'LCID', 'BLBD', 'LIME')),
+     industry.new('Movies/Entertainment', array.from('DIS', 'LYV', 'TKO', 'DKNG', 'LLYVA', 'MSGS', 'CHDN', 'LION', 'MANU', 'MSGE', 'CNK', 'BATRA', 'PRKS', 'FUN', 'AMC', 'PRSU', 'LUCK', 'ACEL')),
+     industry.new('Multi-Line Insurance', array.from('PGR', 'ALL', 'AFL', 'MET', 'AIG', 'ACGL', 'CINF', 'WRB', 'UNM', 'CNA', 'GL', 'AXS', 'KNSL', 'LNC', 'ACT', 'RLI', 'WTM', 'CNO', 'FG', 'GNW', 'HG', 'SKWD', 'PLGO', 'TRUP', 'BOW')),
+     industry.new('Office Equipment/Supplies', array.from('HNI', 'MLKN')),
+     industry.new('Oil & Gas Pipelines', array.from('WMB', 'EPD', 'KMI', 'ET', 'MPLX', 'OKE', 'LNG', 'VG', 'WES', 'PAA', 'DTM', 'AM', 'KNTK', 'GLNG', 'PAGP', 'DKL', 'NGL')),
+     industry.new('Oil & Gas Production', array.from('COP', 'FANG', 'AR', 'RRC', 'MGY', 'CNX', 'MUR', 'CRK', 'GPOR', 'WTTR', 'TALO', 'NEXT', 'NOG', 'XPRO')),
+     industry.new('Oil Refining/Marketing', array.from('VLO', 'MPC', 'PSX', 'DINO', 'PBF', 'IEP', 'DK', 'CLMT', 'PARR', 'CVI')),
+     industry.new('Oilfield Services/Equipment', array.from('HAL', 'FTI', 'KGS', 'AROC', 'NOV', 'WFRD', 'SEI', 'WHD', 'WBI', 'LBRT', 'USAC', 'NESR', 'AESI', 'FLOC', 'INVX', 'PUMP', 'HLX', 'RES')),
+     industry.new('Other Consumer Services', array.from('BKNG', 'EXPE', 'SCI', 'GTLS', 'LTH', 'GHC', 'HRB', 'VVV', 'GBTG', 'UNF', 'CVSA', 'ANDG', 'PLNT', 'LRN', 'VAC', 'OSW', 'PTON', 'DRVN', 'PRDO', 'STRA', 'TRIP', 'AFYA', 'APEI')),
+     industry.new('Other Consumer Specialties', array.from('MSA')),
+     industry.new('Other Metals/Minerals', array.from('SCCO', 'FCX', 'CRS', 'ATI', 'MP', 'AUGO', 'UEC', 'LEU', 'TMC', 'NEXA', 'IE', 'SGML', 'LAC', 'LAR', 'UAMY')),
+     industry.new('Other Transportation', array.from('UBER', 'PFGC', 'SARO', 'LYFT', 'CAAP', 'VNT')),
+     industry.new('Packaged Software', array.from('MSFT', 'ORCL', 'PLTR', 'PANW', 'CRWD', 'APP', 'CRM', 'NOW', 'CDNS', 'ADP', 'DDOG', 'SNOW', 'ADBE', 'SNPS', 'INTU', 'NBIS', 'CBRS', 'EA', 'TTWO', 'CRWV', 'ADSK', 'RBLX', 'ROP', 'TWLO', 'VEEV', 'MDB', 'AFRM', 'OKTA', 'ZM', 'ZS', 'FFIV', 'BSP', 'IOT', 'TEAM', 'FIS', 'ROKU', 'TOST', 'CRCL', 'GEN')),
+     industry.new('Personnel Services', array.from('KFY', 'RHI', 'MAN', 'AMN', 'UPWK')),
+     industry.new('Pharmaceuticals: Major', array.from('LLY', 'JNJ', 'ABBV', 'MRK', 'PFE', 'VRTX', 'BMY', 'REGN', 'ALNY', 'RPRX', 'ZTS', 'BIIB', 'ROIV', 'INSM', 'INCY', 'VTRS', 'ASND', 'JAZZ', 'EXEL', 'IONS', 'MDGL', 'CYTK', 'CORT', 'NUVL', 'IBRX', 'ALKS', 'PRAX', 'TGTX', 'PTGX', 'RGEN', 'SYRE', 'RYTM', 'MIRM', 'PTCT', 'LQDA', 'LGND', 'DFTX', 'ERAS', 'XENE')),
+     industry.new('Pharmaceuticals: Other', array.from('RVMD', 'AVBP', 'BRBR')),
+     industry.new('Precious Metals', array.from('NEM', 'AU', 'CDE', 'RGLD', 'HL', 'EQX', 'SSRM', 'NG', 'NVA', 'HYMC', 'SSMR', 'SIND', 'CRML', 'MUX')),
+     industry.new('Property/Casualty Insurance', array.from('BRK.A', 'CB', 'TRV', 'HIG', 'MKL', 'L', 'EG', 'AIZ', 'RNR', 'ERIE', 'AFG', 'THG', 'MCY', 'LMND', 'MTG', 'SIGI', 'HGTY', 'PLMR', 'NMIH', 'ARX', 'SPNT', 'HCI', 'HMN', 'KMPR', 'PRCH', 'UFCS', 'ASIC', 'UVE', 'SAFT')),
+     industry.new('Publishing: Books/Magazines', array.from('WLY', 'SCHL')),
+     industry.new('Publishing: Newspapers', array.from('NWS', 'NYT', 'TDAY')),
+     industry.new('Pulp & Paper', array.from('IP', 'AVY', 'SLVM')),
+     industry.new('Railroads', array.from('UNP', 'CSX', 'NSC', 'GATX')),
+     industry.new('Real Estate Development', array.from('CBRE', 'JLL', 'COMP', 'DPC', 'MTH', 'OPEN', 'HHH', 'MRP', 'HGV', 'JOE', 'CWK', 'NMRK', 'EROK', 'FOR', 'HBNB', 'MMI')),
+     industry.new('Real Estate Investment Trusts', array.from('WELL', 'PLD', 'EQIX', 'AMT', 'SPG', 'DLR', 'O', 'PSA', 'VTR', 'IRM', 'CCI', 'EXR', 'VICI', 'AVB', 'EQR', 'SBAC', 'ESS', 'INVH', 'KIM', 'WY', 'NLY', 'MAA', 'LAMR', 'HST', 'CPT', 'WPC', 'DOC', 'SUI', 'REG', 'OHI', 'UDR', 'AGNC', 'ELS', 'GLPI', 'AMH', 'EGP', 'AHR', 'BXP', 'FRT')),
+     industry.new('Recreational Products', array.from('AS', 'HAS', 'GOLF', 'THO', 'MAT', 'PII', 'HAYW', 'CALY')),
+     industry.new('Regional Banks', array.from('NU', 'TFC', 'FITB', 'MTB', 'FCNCA', 'EWBC', 'PNFP', 'FHN', 'WTFC', 'BPOP', 'CFR', 'COLB', 'WAL', 'CBSH', 'PB', 'CHYM', 'CBC', 'GBCI', 'IFS', 'UBSI', 'ABCB', 'HWC', 'AUB', 'HOMB', 'OZK', 'EBC', 'SFBS', 'IBOC', 'UCB', 'CATY', 'FBP', 'INDB', 'CVBF', 'RNST', 'WSBC', 'BANF', 'FIBK', 'MCHB', 'XXI')),
+     industry.new('Restaurants', array.from('MCD', 'SBUX', 'YUM', 'CMG', 'QSR', 'DRI', 'YUMC', 'ARMK', 'TXRH', 'BROS', 'DPZ', 'CAVA', 'EAT', 'WING', 'CAKE', 'SHAK', 'ARCO', 'WEN', 'BH', 'BJRI', 'PZZA', 'CBRL')),
+     industry.new('Savings Banks', array.from('WBS', 'TFSL', 'WSFS', 'PFS', 'CLBK', 'NWBI', 'TFIN', 'OCFC', 'CFFN')),
+     industry.new('Semiconductors', array.from('NVDA', 'AVGO', 'MU', 'AMD', 'INTC', 'KLAC', 'TXN', 'MRVL', 'QCOM', 'ADI', 'ALAB', 'NXPI', 'MPWR', 'COHR', 'TEL', 'MCHP', 'GFS', 'ON', 'FSLR', 'MTSI', 'TSEM', 'LSCC', 'FN', 'AMKR', 'SITM', 'SMTC', 'RMBS', 'ALGM', 'AAOI', 'SWKS', 'FORM', 'MXL', 'QRVO', 'CRUS', 'SLAB', 'SYNA', 'PI', 'DIOD', 'IPGP')),
+     industry.new('Services to the Health Industry', array.from('DGX', 'ASTH')),
+     industry.new('Specialty Insurance', array.from('FNF', 'ORI', 'FAF', 'ESNT', 'RDN', 'AGO', 'STC')),
+     industry.new('Specialty Stores', array.from('WMT', 'COST', 'CVNA', 'ORLY', 'TGT', 'AZO', 'CASY', 'CPRT', 'WSM', 'DKS', 'ULTA', 'TSCO', 'W', 'PAG', 'BJ', 'MUSA', 'KMX', 'LAD', 'AN', 'PSMT', 'RUSHA', 'BBWI', 'ABG', 'WRBY', 'GPI', 'AAP', 'SIG', 'RH', 'ASO', 'SAH', 'BOBS', 'EYE', 'SVV', 'SBH')),
+     industry.new('Specialty Telecommunications', array.from('SPCX', 'ASTS', 'ECHO', 'IRDM', 'ITRN')),
+     industry.new('Steel', array.from('NUE', 'STLD', 'RS', 'CMC', 'CLF', 'WS', 'RYZ')),
+     industry.new('Telecommunications Equipment', array.from('AAPL', 'CSCO', 'MSI', 'CIEN', 'GRMN', 'UI', 'VSAT', 'ONDS', 'VISN', 'DGII', 'CALX', 'HLIT', 'ARLO')),
+     industry.new('Textiles', array.from('AIN')),
+     industry.new('Tobacco', array.from('PM', 'MO', 'TPB')),
+     industry.new('Tools & Hardware', array.from('SNA', 'SWK', 'ALLE')),
+     industry.new('Trucking', array.from('ODFL', 'JBHT', 'XPO', 'FDXF', 'KNX', 'SAIA', 'LSTR', 'SNDR', 'ARCB', 'WERN', 'MRTN', 'HTLD', 'CVLG')),
+     industry.new('Trucks/Construction/Farm Machinery', array.from('CAT', 'DE', 'PCAR', 'WAB', 'BWA', 'CNH', 'TTC', 'AGCO', 'TEX', 'BC', 'TRN', 'ALG', 'GBX', 'ASTE', 'LNN', 'PLOW')),
+     industry.new('Water Utilities', array.from('AWK', 'WTRG', 'AWR', 'CWT', 'HTO', 'MSEX')),
+     industry.new('Wholesale Distributors', array.from('GWW', 'FAST', 'FERG', 'GPC', 'QXO', 'WCC', 'SUN', 'AIT', 'CNM', 'POOL', 'UGI', 'MSM', 'SITE', 'SUNC', 'BCC', 'DXPE', 'DNOW', 'WKC', 'GLP', 'HLMN', 'UVV', 'GCT', 'DSGR', 'SPH')),
+     industry.new('Wireless Telecommunications', array.from('TMUS', 'VZ', 'T', 'TIGO', 'GSAT', 'LBRDA', 'TDS', 'AD', 'ATEX'))
+     )
+
+// PERFORMANCE: name -> industry map for O(1) group lookup on the last bar. Built
+// once (var, populated on the first bar) so the realtime tick loop never linear-
+// scans the ~150-entry indArr -- the live bar re-runs the barstate.islast block on
+// EVERY tick, so an O(150) scan per tick was a top profiler cost. Map values may be
+// UDTs that hold arrays (industry.symbols), so the whole industry object is the value.
+var indMap = map.new<string, industry>()
+if barstate.isfirst
+    for ind in indArr
+        indMap.put(ind.name, ind)
+
+
+//----------variables----------//
+tablePosition = switch tablePos
+    'Top Left'      => position.top_left
+    'Top Center'    => position.top_center
+    'Top Right'     => position.top_right
+    'Middle Left'   => position.middle_left
+    'Middle Center' => position.middle_center
+    'Middle Right'  => position.middle_right
+    'Bottom Left'   => position.bottom_left
+    'Bottom Center' => position.bottom_center
+    'Bottom Right'  => position.bottom_right
+    => position.top_center
+nameRow = padAbove          // ribbon name row, shifted down by the blank rows above
+valRow  = padAbove + 1      // ribbon value row, directly under the names
+var table ribbon = table.new(tablePosition, showMax + 3, 2 + padAbove + padBelow)
+outputArr       = array.new<float>()
+nameArr         = array.new<string>()
+txtCol          = theme == 'Dark' ? color.white : color.black
+txtSize         = switch fontSize
+    'Tiny'   => size.tiny
+    'Small'  => size.small
+    'Normal' => size.normal
+    'Large'  => size.large
+    'Huge'   => size.huge
+    => size.small
+
+//----------functions----------//
+f_ytd_change() =>
+    var float start_of_year_price = open
+    float ytd_change = na
+    if timeframe.change('12M')
+        start_of_year_price := open
+    if not na(start_of_year_price) and start_of_year_price != 0
+        ytd_change := ((close - start_of_year_price) / start_of_year_price) * 100
+    ytd_change
+
+// Market-relative RS: stock's return over `length` vs the benchmark's, expressed
+// as % outperformance. Cross-stock comparable (ranks peers correctly) and the
+// value is meaningful: +18 = beat the benchmark by ~18% over the window.
+// ta.roc handles the history buffer safely (like the old ta.highest), so raising
+// the lookback won't trip max_bars_back the way a raw close[length] subscript would.
+f_relative_rs(indexSymbol, length) =>
+    indexClose = request.security(indexSymbol, timeframe.period, close, lookahead = barmerge.lookahead_off, ignore_invalid_symbol = true)
+    stockRet = ta.roc(close, length) / 100        // fractional return over `length`
+    indexRet = ta.roc(indexClose, length) / 100
+    denom = 1 + indexRet
+    (na(stockRet) or na(indexRet) or denom == 0) ? na : ((1 + stockRet) / denom - 1) * 100
+
+// Volume Buzz (TC2000) -- raw volume ratio. Returns the current bar volume / the
+// prior `lookback`-bar average volume; the pace-adjusted % is finished in the main
+// context below (where the session-elapsed fraction lives). Baseline uses
+// volume[1] (anti-leak: excludes the current bar). ta.sma(volume[1], N) is
+// identical to Clean Relative Volume's ta.sma(volume, N)[1]. ratio = 1.0 means a
+// full normal day's volume; the pace divide turns it into TC2000's buzz %.
+f_buzz_ratio(lookback) =>
+    avgVol = ta.sma(volume[1], lookback)
+    (na(avgVol) or avgVol <= 0) ? na : volume / avgVol
+
+// Empirical intraday cumulative-volume curve (U-shape) for Volume Buzz's optional
+// non-linear pace. Piecewise-linear over 30-min bins of the typical US-equity
+// session. PORTED VERBATIM from Clean Relative Volume's getVolumeCurveFactor
+// (itself duplicated in Post Earnings Drift (PEAD) Screener.txt). KEEP ALL THREE
+// IN LOCKSTEP when recalibrating -- if the breakpoints drift, the buzz values stop
+// matching. Continuous-function shape parameters, not verdict thresholds.
+getVolumeCurveFactor(float t) =>
+    float result = 0.0
+    if t <= 0.0
+        result := 0.0
+    else if t <= 0.077  // 9:30 - 10:00
+        result := t / 0.077 * 0.22
+    else if t <= 0.154  // 10:00 - 10:30
+        result := 0.22 + (t - 0.077) / 0.077 * 0.13
+    else if t <= 0.231  // 10:30 - 11:00
+        result := 0.35 + (t - 0.154) / 0.077 * 0.07
+    else if t <= 0.385  // 11:00 - 12:00
+        result := 0.42 + (t - 0.231) / 0.154 * 0.13
+    else if t <= 0.538  // 12:00 - 13:00
+        result := 0.55 + (t - 0.385) / 0.153 * 0.08
+    else if t <= 0.692  // 13:00 - 14:00
+        result := 0.63 + (t - 0.538) / 0.154 * 0.10
+    else if t <= 0.846  // 14:00 - 15:00
+        result := 0.73 + (t - 0.692) / 0.154 * 0.13
+    else if t < 1.0     // 15:00 - 16:00
+        result := 0.86 + (t - 0.846) / 0.154 * 0.14
+    else
+        result := 1.0
+    result
+
+
+//----------data----------//
+// chart symbol's own metric, computed locally every bar -- we ARE this symbol,
+// so no request.security is needed (a self-directed request can return na). The
+// local ta.* metrics run unconditionally so their stateful series stay correct;
+// only selfRel is gated (below) since it carries a per-bar benchmark request.
+selfYtd = f_ytd_change()
+selfRoc = ta.roc(close, len)
+// PERFORMANCE: the RS metric AND the benchmark diagnostic each fire request.security
+// on EVERY bar. Both are read ONLY in Rel Strength mode (selfRel feeds selfVal only
+// when isRel; benchClose only feeds the isRel empty-table message). So compute them
+// only when isRel -- skips a whole benchmark series fetch + per-bar ta.roc in YTD /
+// Buzz / % Change / % Return modes. dynamic_requests allows request.security in this
+// conditional; isRel is constant per run, so the inner ta.roc stays consistent.
+float selfRel    = na
+float benchClose = na
+if isRel
+    selfRel    := f_relative_rs(rsIndex, len)
+    // identical args to the request inside f_relative_rs, so it dedupes -- no extra
+    // request budget. Used only to flag a dead/typo'd benchmark in the empty message.
+    benchClose := request.security(rsIndex, timeframe.period, close, lookahead = barmerge.lookahead_off, ignore_invalid_symbol = true)
+selfChg = ta.roc(close, chgLen)
+// Volume Buzz pace fraction -- ports Clean Relative Volume's fractionOfDay so the
+// displayed buzz % matches the Clean Volume dashboard chip. TC2000 buzz scales the
+// avg-day volume by the fraction of the session elapsed: on a CONFIRMED / closed
+// daily bar the fraction = 1 (buzz = (volume/avg - 1)*100); on the LIVE daily bar
+// during market hours it is minutesIntoSession / 390, so the buzz pace-adjusts
+// intraday and converges to the full-day figure at the close. Two pace shapes,
+// selectable via buzzUseUShape to mirror Clean Vol: linear (TC2000-exact, default)
+// or the U-shaped intraday volume curve (getVolumeCurveFactor) -- set the toggle to
+// match Clean Vol or the live values diverge.
+// timenow affects ONLY the live bar (barstate.islast and buzzMarketOpen) -- the
+// historical series stays deterministic. US RTH (9:30-16:00 ET) is hardcoded:
+// every industry-group member is a US equity, so a configurable session is moot.
+// Weekly charts get fraction = 1 (no intraday pace concept for a weekly bar).
+string buzzTZ        = 'America/New_York'
+int    buzzSessStart = 570    // 9:30 AM ET, minutes from midnight
+int    buzzSessEnd   = 960    // 4:00 PM ET
+float  buzzTotalMins = math.max(1.0, float(buzzSessEnd - buzzSessStart))
+// PERFORMANCE (A5c): the timenow/time timezone decomposition (year/month/dayofmonth/
+// hour/minute) is costly PER BAR, but buzzFraction is only ever READ on the live bar
+// (selfBuzz/selfVal are consumed only inside the barstate.islast render block below).
+// On every historical bar buzzFraction collapsed to 1.0 anyway, so gate the whole tz
+// block behind barstate.islast and default buzzFraction to 1.0 -- identical values,
+// zero tz calls across history. Mirrors Clean Vol commit 227fd44.
+float  buzzFraction  = 1.0
+if barstate.islast
+    int    buzzNowMins   = hour(timenow, buzzTZ) * 60 + minute(timenow, buzzTZ)
+    float  buzzIntoSess  = buzzNowMins - buzzSessStart
+    bool   buzzWithinHrs = buzzNowMins >= buzzSessStart and buzzNowMins <= buzzSessEnd
+    int    buzzTodayDate = year(timenow, buzzTZ) * 10000 + month(timenow, buzzTZ) * 100 + dayofmonth(timenow, buzzTZ)
+    int    buzzBarDate   = year(time, buzzTZ) * 10000 + month(time, buzzTZ) * 100 + dayofmonth(time, buzzTZ)
+    bool   buzzMarketOpen = buzzWithinHrs and buzzTodayDate == buzzBarDate
+    float  buzzElapsed   = buzzMarketOpen ? math.max(0.0, buzzIntoSess) : buzzTotalMins
+    float  buzzFracOfDay = math.min(1.0, buzzElapsed / buzzTotalMins)
+    // U-shape curve factor (matches Clean Vol's volCurveFactor: max(0.05, curve)).
+    float  buzzCurve     = math.max(0.05, getVolumeCurveFactor(buzzFracOfDay))
+    // buzzFraction mirrors Clean Vol line: max(0.05, useUShape ? volCurveFactor : fractionOfDay).
+    // Daily only -- weekly bars have no intraday pace concept, so fraction = 1.
+    buzzFraction := timeframe.isdaily ? math.max(0.05, buzzUseUShape ? buzzCurve : buzzFracOfDay) : 1.0
+// chart symbol's own buzz -- raw ratio computed locally, then pace-divided (mirrors
+// Clean Vol, which also uses the chart symbol's local volume + avg100 for its chip)
+selfRatio = f_buzz_ratio(buzzLen)
+selfBuzz = na(selfRatio) ? na : (selfRatio / buzzFraction - 1.0) * 100.0
+selfVal = isRel ? selfRel : isBuzz ? selfBuzz : select == 'YTD' ? selfYtd : isChg ? selfChg : selfRoc
+
+// PERFORMANCE: cap the history each per-symbol request.security() below pulls. Each
+// member request only needs a short recent window -- buzz = buzzLen, RS / % Return =
+// len, % Change = chgLen bars -- but by default request.security pulls the symbol's
+// ENTIRE chart history (thousands of bars) x ~40 members on the last bar, which is
+// what made the script "heavy". calc_bars_count (simple int) restricts each request
+// to the recent bars actually needed; the +10 margin covers ta.* warmup and the [1]
+// offset in f_buzz_ratio. YTD keeps a full-trading-year floor (~252 daily bars) since
+// it must reach the last year-start. Sized to the selected mode (only that branch
+// runs), so the displayed values are unchanged -- just far less computation per call.
+int calcBars = isRel ? len + 10 : select == '% Return' ? len + 10 : isChg ? chgLen + 10 : isBuzz ? buzzLen + 10 : 370
+
+// COMPUTE ONCE PER CHART LOAD: the barstate.islast block otherwise re-runs on every
+// realtime tick, re-firing ~40 request.security peer fetches each time -- the dominant
+// remaining cost. The ribbon only needs to render once per chart refresh, so gate it
+// behind a one-shot `computed` flag: it fires the first time the last bar is reached
+// (a chart refresh resets the var and recomputes) and is skipped on every later tick.
+// No timenow gate needed -- the block runs once, so it stays deterministic on reload.
+var bool computed = false
+if barstate.islast and not computed
+    computed := true
+    // defensive: clear any cells from a prior partial render before rebuilding
+    ribbon.clear(0, 0, showMax + 2, padAbove + padBelow + 1)
+    // blank spacer rows: a Pine table sizes only to POPULATED cells, so an unset row
+    // reserves no height. Write a single space in column 0 of each pad row to give it
+    // height -- this is what lets padAbove/padBelow offset the ribbon so it can stack
+    // with other table-based indicators. Guards are required: `for 0 to padX-1` would
+    // iterate downward (Pine auto-reverses when from > to) and write a bogus row at -1.
+    if padAbove > 0
+        for sr = 0 to padAbove - 1
+            ribbon.cell(0, sr, ' ', text_size = txtSize)
+    if padBelow > 0
+        for sr = 0 to padBelow - 1
+            ribbon.cell(0, valRow + 1 + sr, ' ', text_size = txtSize)
+    // O(1) group lookup from the prebuilt map -- replaces the per-tick linear scan
+    // of all ~150 industries. matched is na when the chart symbol has no industry or
+    // its industry isn't in the snapshot list; `found` preserves the old semantics.
+    industry matched = na(syminfo.industry) ? na : indMap.get(syminfo.industry)
+    bool found = not na(matched)
+    if found
+        for s in matched.symbols
+            float val = na
+            if s == syminfo.ticker
+                // chart symbol: use the LOCAL metric, never a self-directed
+                // request.security -- that drifts from local (notably realtime
+                // volume, which accumulates intraday) or returns na. selfVal already
+                // holds this mode's local value, so the chart symbol's Volume Buzz
+                // now matches the Clean Volume chip exactly (same local volume).
+                val := selfVal
+            else if isRel
+                val := request.security(s, timeframe.period, f_relative_rs(rsIndex, len), lookahead = barmerge.lookahead_off, ignore_invalid_symbol = true, calc_bars_count = calcBars)
+            else if select == 'YTD'
+                val := request.security(s, timeframe.period, f_ytd_change(), lookahead = barmerge.lookahead_off, ignore_invalid_symbol = true, calc_bars_count = calcBars)
+            else if select == '% Return'
+                val := request.security(s, timeframe.period, ta.roc(close, len), lookahead = barmerge.lookahead_off, ignore_invalid_symbol = true, calc_bars_count = calcBars)
+            else if isChg
+                val := request.security(s, timeframe.period, ta.roc(close, chgLen), lookahead = barmerge.lookahead_off, ignore_invalid_symbol = true, calc_bars_count = calcBars)
+            else if isBuzz
+                rawRatio = request.security(s, timeframe.period, f_buzz_ratio(buzzLen), lookahead = barmerge.lookahead_off, ignore_invalid_symbol = true, calc_bars_count = calcBars)
+                val := na(rawRatio) ? na : (rawRatio / buzzFraction - 1.0) * 100.0
+            if not na(val)
+                outputArr.push(val)
+                nameArr.push(s)
+        // always include the chart's own symbol even when it's missing from
+        // the snapshot list above, so it stays visible for reference. The
+        // root cause of a missing current ticker was list-membership only.
+        // selfVal is the locally-computed metric (see top of data section).
+        bool alreadyIn = false
+        if nameArr.size() > 0
+            for k2 = 0 to nameArr.size() - 1
+                if nameArr.get(k2) == syminfo.ticker
+                    alreadyIn := true
+                    break
+        if not alreadyIn and not na(selfVal)
+            outputArr.push(selfVal)
+            nameArr.push(syminfo.ticker)
+
+    sorted = outputArr.sort_indices(order.descending)
+    
+    if outputArr.size() > 0
+        topIdx = math.min(outputArr.size()-1, showMax)
+        // locate the chart's own symbol in the data (if it's a member with a value)
+        selfIdx = -1
+        for k = 0 to nameArr.size() - 1
+            if nameArr.get(k) == syminfo.ticker
+                selfIdx := k
+                break
+        // horizontal ribbon: industry tickers ranked by selected metric, strongest on left
+        ribbon.cell(0, nameRow, syminfo.industry, text_color = txtCol, text_size = txtSize, text_halign = text.align_right)
+        ribbon.cell(0, valRow, '(' + (isRel ? 'Rel Str %' : select) + ')', text_color = txtCol, text_size = txtSize, text_halign = text.align_right)
+        selfShown = false
+        for i = 0 to topIdx
+            si = sorted.get(i)
+            rank = outputArr.size() == 1 ? 50.0 : outputArr.percentrank(si)
+            col = color.from_gradient(rank, 0, 100, color.red, color.lime)
+            isSelf = si == selfIdx
+            selfShown := selfShown or isSelf
+            tcol = isSelf ? color.yellow : txtCol
+            ribbon.cell(i + 1, nameRow, (isSelf ? '● ' : '') + nameArr.get(si), text_color = tcol, text_size = txtSize, bgcolor = color.new(col, isSelf ? 30 : 60))
+            if results
+                ribbon.cell(i + 1, valRow, str.tostring(outputArr.get(si), '#.#') + '%', text_color = tcol, text_size = txtSize, bgcolor = color.new(col, isSelf ? 55 : 80))
+        // chart symbol ranked outside the shown top-N -> append it so you always see your stock
+        if selfIdx >= 0 and not selfShown
+            appendCol = topIdx + 2
+            srank = outputArr.size() == 1 ? 50.0 : outputArr.percentrank(selfIdx)
+            sgrad = color.from_gradient(srank, 0, 100, color.red, color.lime)
+            ribbon.cell(appendCol, nameRow, '● ' + nameArr.get(selfIdx), text_color = color.yellow, text_size = txtSize, bgcolor = color.new(sgrad, 30))
+            if results
+                ribbon.cell(appendCol, valRow, str.tostring(outputArr.get(selfIdx), '#.#') + '%', text_color = color.yellow, text_size = txtSize, bgcolor = color.new(sgrad, 55))
+    else
+        // empty pane is otherwise indistinguishable from a broken script -- say why
+        string msg = not found ? na(syminfo.industry) ? 'No industry data for this symbol' : 'Industry "' + syminfo.industry + '" not in the snapshot list' : isRel and na(benchClose) ? 'Benchmark "' + rsIndex + '" returned no data' : 'No data returned for industry members'
+        ribbon.cell(0, nameRow, msg, text_color = txtCol, text_size = txtSize)

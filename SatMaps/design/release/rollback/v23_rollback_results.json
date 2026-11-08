@@ -1,0 +1,105 @@
+{
+ "attribution_id": "attr-satmaps-v23-20260920-187",
+ "tool": "tools/v23_rollback_rehearsal.cjs",
+ "taken": "2026-09-20T19:03:27.703Z",
+ "release": {
+  "taken": "2026-09-20T19:03:27.703Z",
+  "artifact": {
+   "path": "design/build/desk.html",
+   "bytes": 1490843,
+   "sha256": "b160c0a5a40c9ee68c80ec93be62c9635bd89c6f7892e78722ae76c488de1313"
+  },
+  "build_manifest": {
+   "path": "design/build/manifest.json",
+   "sha256": "432f0e1efc54f77ba050e59ecddd9e46fb10cd927dab8806d437f1fbe97706bd",
+   "output_sha256": "b160c0a5a40c9ee68c80ec93be62c9635bd89c6f7892e78722ae76c488de1313",
+   "assets": 20
+  },
+  "saved_state": {
+   "schema_id": "satmaps.desk-saved-state",
+   "current_version": 3,
+   "fixtures": {
+    "saved_state_v1.json": {
+     "bytes": 7354,
+     "sha256": "b548601cece06dbbaf8255856c4a283491fa662773b3013b851fdf24eff5636f"
+    },
+    "saved_state_v2.json": {
+     "bytes": 6343,
+     "sha256": "78243982908ecb6b683e94969d1be6002ebb52a7e21febefea98446ea6d491c9"
+    },
+    "saved_state_v3.json": {
+     "bytes": 5421,
+     "sha256": "9257310b0f26b49f705d52a36ad54000160b74a5aa281821407a8b3596bb1d78"
+    },
+    "saved_state_future_v99.json": {
+     "bytes": 5422,
+     "sha256": "e8caaea73f3d9f2af0b307be77d3e72388cdeb82295fe26c37c388b3e9676b47"
+    },
+    "saved_state_v3_captured.json": {
+     "bytes": 5512,
+     "sha256": "26fb36920d6e8f38c726497653fb1e32ba329b0590eca86ac2809a4e633a0144"
+    }
+   }
+  },
+  "code_revision": {
+   "design/prototype/rts_game.html": "ea4db73b8d9b49d32f696efab8fb696783cc45bc98a0614c06a6578b168446b5",
+   "design/prototype/rts_game.js": "d42f779b4afa6583b502b24b729347155ab3bc097385bb28e34a79d63d6f44f1",
+   "design/prototype/rts_app.css": "b8b049ba2e5c4f30249b12f2ffd0b4e09db6d60cc78a07074871f4755c4d0f25",
+   "design/prototype/rts_guru.js": "63d7095530736dce6afa899d0f66c8b295b4bb7619a2bb0a5317665b792d552f"
+  },
+  "note": "V23 is the first release closure: the repo keeps no earlier release artifact (design/build/replay holds DATA snapshots only), so the rollback target is the artifact snapshot taken at the start of this rehearsal. The rehearsal proves the rollback mechanism (swap, drift detection, sha-verified restore, offline boot) and the saved-state schema rollback - it does not claim a historical release was restored."
+ },
+ "candidate": {
+  "bytes": 1490920,
+  "sha256": "da1cf2a7f27793a5bdb0a1fa6908bb34114421f35ff2dbf046c5b2cad95b243e",
+  "marker": "<!-- V23 ROLLBACK REHEARSAL CANDIDATE MARKER - never a release artifact -->"
+ },
+ "restore": {
+  "bytes": 1490843,
+  "sha256": "b160c0a5a40c9ee68c80ec93be62c9635bd89c6f7892e78722ae76c488de1313",
+  "gate_passes": true
+ },
+ "boot": {
+  "ready": true,
+  "boot_ms": 1051,
+  "network": [],
+  "page_errors": []
+ },
+ "schema": {
+  "schema_id": "satmaps.desk-saved-state",
+  "from": 3,
+  "to": 2,
+  "back_ok": true,
+  "lost": [],
+  "round_trip_exact": true,
+  "captured_no_loss": true,
+  "refused_future": true,
+  "fixture": "design/release/rollback/saved_state_at_release_v3.json"
+ },
+ "named_absences": [
+  "[NA-R1] No earlier RELEASE artifact exists in the repo (V23 is the first release closure; design/build/replay holds data snapshots, not artifacts), so the rollback target is the rehearsal-time artifact snapshot - the mechanism is proven, not a historical release restore.",
+  "[NA-R2] The candidate is the release artifact plus one declared rehearsal marker (no product code is edited anywhere by this rehearsal); the desk files belong to the V28 wiring child."
+ ],
+ "failures": [],
+ "proofs": [
+  "the release artifact matches its build manifest before the rehearsal (sha b160c0a5a40c9ee6...)",
+  "the rollback target (design/release/rollback/desk_prior.html) is a byte-identical copy of the release artifact (1490843 B)",
+  "the prior-release record is written (design/release/rollback/release_prior.json)",
+  "the release gate REFUSES the drifted candidate: candidate sha da1cf2a7f27793a5... != manifest b160c0a5a40c9ee6...",
+  "the candidate differs from the release artifact only by the declared rehearsal marker (+77 B)",
+  "the rollback restores the prior artifact BYTE-FOR-BYTE and the release gate passes again (sha b160c0a5a40c9ee6...)",
+  "the release artifact path is left exactly as found after the rehearsal (sha b160c0a5a40c9ee6...)",
+  "the restored artifact boots offline with body[data-ready=true] (1051 ms)",
+  "the restored artifact makes NO network requests (0)",
+  "the restored artifact boots with no page errors (0)",
+  "booting the restored artifact does not mutate it (sha unchanged)",
+  "the saved-state document at release validates as v3",
+  "the schema rollback v3 -> v2 completes and validates as v2",
+  "every field v2 cannot hold is parked VERBATIM in _legacy[\"3->2\"] (declared, not dropped): all 7 declared fields preserved",
+  "re-forwarding after the rollback returns the EXACT v3 document (round trip stable, no silent loss)",
+  "the same rollback + re-forward on the desk's CAPTURED record set loses NOTHING (every captured field returns with its value)",
+  "the schema rollback REFUSES an unknown version (fail closed): unknown schema_version 99"
+ ],
+ "pass": 17,
+ "fail": 0
+}

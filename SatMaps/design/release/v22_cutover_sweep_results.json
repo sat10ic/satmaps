@@ -1,0 +1,129 @@
+{
+ "record_id": "satmaps.sweep.v22-cutover",
+ "attribution_id": "attr-satmaps-v22-20260920-189",
+ "wave": "V22-CUTOVER",
+ "completed_at": "2026-09-21T00:27:15+05:30",
+ "what": "Post-cutover smoke against the release manifest: every suite the V23 sweep named, re-run after the V22 cutover changes, plus the v23 closure/migration/rollback/manifest tools and a full verify_rts_game run TO COMPLETION.",
+ "artifact": {
+  "file": "design/build/desk.html",
+  "bytes": 1490843,
+  "sha256": "b160c0a5a40c9ee68c80ec93be62c9635bd89c6f7892e78722ae76c488de1313"
+ },
+ "artifact_sha_note": "copied from design/build/manifest.json output_sha256, which the build itself wrote; the build printed the same sha as a 24-character prefix",
+ "build_manifest": {
+  "file": "design/build/manifest.json",
+  "assets_inlined": 20,
+  "determinism": "build --twice byte-identical"
+ },
+ "commands": [
+  {
+   "command": "node tools/test_v23_release_closure.cjs",
+   "result": "V23 CLOSURE: 184 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/v23_migration_check.cjs",
+   "result": "V23 MIGRATION: 42 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/v23_rollback_rehearsal.cjs",
+   "result": "V23 ROLLBACK REHEARSAL: 17 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/v23_release_manifest.cjs",
+   "result": "V23 RELEASE MANIFEST: 11 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/verify_rts_game.cjs",
+   "result": "checks: 189, failed: 1 (a11y.size_budget) - ran to completion, no abort"
+  },
+  {
+   "command": "node tools/test_v26_honest_state_matrix.cjs",
+   "result": "370 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_v19_gates.cjs",
+   "result": "47 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_v18_rmv_activity.cjs",
+   "result": "55 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_guru_file.cjs",
+   "result": "74 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_events_board.cjs",
+   "result": "52 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_metric_cards.cjs",
+   "result": "44 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_v20_unify_disclosure.cjs",
+   "result": "141 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_v25_live_monitor.cjs",
+   "result": "60 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_p0_feedin.cjs",
+   "result": "68 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_gameplay_mechanics.cjs",
+   "result": "ALL 13 PASSED"
+  },
+  {
+   "command": "node tools/test_v17_chart_events.cjs",
+   "result": "28 PASSED, 0 FAILED"
+  },
+  {
+   "command": ".venv-orderflow/Scripts/python.exe tools/test_rts_events.py",
+   "result": "RTS EVENTS E1: 107 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/lint_desk.cjs",
+   "result": "lint pass: true | violations: 0"
+  },
+  {
+   "command": "node tools/build_desk.cjs --twice",
+   "result": "1490843 B sha b160c0a5a40c9ee6..., second build byte-identical; smoke network 0 pageErrors 0"
+  },
+  {
+   "command": "node tools/capture_pixel_desk.cjs",
+   "result": "{\"errs\":[],\"ready\":true}"
+  }
+ ],
+ "suites": [
+  "node tools/test_v23_release_closure.cjs",
+  "node tools/v23_migration_check.cjs",
+  "node tools/v23_rollback_rehearsal.cjs",
+  "node tools/v23_release_manifest.cjs",
+  "node tools/verify_rts_game.cjs",
+  "node tools/test_v26_honest_state_matrix.cjs",
+  "node tools/test_v19_gates.cjs",
+  "node tools/test_v18_rmv_activity.cjs",
+  "node tools/test_guru_file.cjs",
+  "node tools/test_events_board.cjs",
+  "node tools/test_metric_cards.cjs",
+  "node tools/test_v20_unify_disclosure.cjs",
+  "node tools/test_v25_live_monitor.cjs",
+  "node tools/test_p0_feedin.cjs",
+  "node tools/test_gameplay_mechanics.cjs",
+  "node tools/test_v17_chart_events.cjs",
+  ".venv-orderflow/Scripts/python.exe tools/test_rts_events.py",
+  "node tools/lint_desk.cjs",
+  "node tools/build_desk.cjs --twice",
+  "node tools/capture_pixel_desk.cjs"
+ ],
+ "fail": 1,
+ "harness_fail_set": [
+  "a11y.size_budget"
+ ],
+ "carried_red": "a11y.size_budget: 97.6% of rendered text below 13px against the owner-declared 0.85 cap (SIZE-BUDGET block, design/prototype/rts_tokens.css), 2.4% at 16px+ against the declared 0.08 minimum. Owner-gated: the desk is an 8px-native pixel desk by owner direction and the declaration lives in a file this slice does not own. Reported, never papered over. It was unmeasured before this slice only because the harness died at :536 and never reached the a11y section.",
+ "note": "Every command was run plain foreground, one per call, with stdin from /dev/null. The two v23 tools whose records this slice extends (closure, migration) were re-run after their edits; the manifest was regenerated last so it pins the final bytes of every record it names.",
+ "suites_count": 20
+}

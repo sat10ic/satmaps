@@ -1,0 +1,788 @@
+{
+ "status": "ok",
+ "reason": null,
+ "rulesVersion": "ep-followthrough-v1.0",
+ "session": "2026-09-22",
+ "rules": {
+  "rulesVersion": "ep-followthrough-v1.0",
+  "scope": "one episode per source event; walked over the name's own dated candles in session order; only observable transitions are recorded; each transition kind is observed at most once per episode in this version",
+  "alignment": {
+   "pre_or_during": "timing Pre or During: the release session is the first own session on or after the filing day (the release-day bar mixes pre-release and post-release action when the filing is During)",
+   "after": "timing After: the release session is the first own session strictly after the filing day when the name traded that day (an after-close release cannot move a session whose close already printed); otherwise the first own session on or after the filing day",
+   "holiday": "timing Holiday: the source labels the filing day a holiday; the release session is the first own session on or after it",
+   "unknown": "timing missing (delayed-EP records carry no event time): the release session is the first own session on or after the filed session; same-day order cannot be established and stays Not evaluated",
+   "surge": "non-earnings records carry no filing: the measured price/volume surge session is the observation; there is no release time to align"
+  },
+  "levels": "edLow = the release candle's low, edHigh = its high, holdLine = edLow + 0.70 * (edHigh - edLow) - the delayed-EP join's 70% line formula; all read from the build's own candles by the name's own session index",
+  "reading": {
+   "holds": "a close at or above holdLine holds the 70% line (the delayed-EP join reading)",
+   "breaks": "a close strictly below edLow breaks the earnings-day low (the K1.1 edLowHeld recompute)",
+   "equality": "equality is never a crossing and never a new high (the delayed-state helper discipline)",
+   "order": "strictly later sessions only - daily bars cannot establish same-day intrabar order"
+  },
+  "states": [
+   {
+    "name": "candidate",
+    "kind": "state",
+    "definition": "the source names a catalyst and the frozen alignment cannot measure a release session for it in the admitted window (the exact reason is on the record); no transition is inferred"
+   },
+   {
+    "name": "first_response",
+    "kind": "transition",
+    "definition": "the release session is measured: the first admitted session the news could move, aligned from the source timing; recorded with the session's candle facts"
+   },
+   {
+    "name": "delayed_response",
+    "kind": "transition",
+    "definition": "the release session did not close above the previous close and a later session is the first to close above its previous close while the episode low still holds; a timing observation, not a score"
+   },
+   {
+    "name": "follow_through",
+    "kind": "transition",
+    "definition": "a later session closes at or above the 70% line and prints a high strictly above every earlier episode high; equality is not a new high"
+   },
+   {
+    "name": "pullback",
+    "kind": "transition",
+    "definition": "a later session closes below the 70% line while the earnings-day low still holds (a close strictly below it would be severe failure)"
+   },
+   {
+    "name": "constructive_reset",
+    "kind": "transition",
+    "definition": "after an observed pullback, a later session closes at or above the 70% line again while the earnings-day low never broke"
+   },
+   {
+    "name": "severe_failure",
+    "kind": "transition",
+    "definition": "a later session closes strictly below the earnings-day low - the episode's structural level (the existing earnings-day-low rule); an entry stop-out alone is not this state"
+   },
+   {
+    "name": "repeated_episode",
+    "kind": "overlay",
+    "definition": "the same stock carries an earlier episode in the register; the later episode links back to it, separate event IDs are kept, and the earlier record is never rewritten"
+   }
+  ],
+  "entryPolicy": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure",
+  "notEvaluated": [
+   "entry trigger, stop-out and fill outcomes - no admitted plan, fill or intraday candles in this build",
+   "same-day intrabar sequence - daily bars cannot order events inside one session",
+   "returns, outcome horizons and success rates - no authorized horizon, cost model or denominator at this node"
+  ]
+ },
+ "episodes": [
+  {
+   "eventId": "EP:ALFA:2026-09-02:1",
+   "symbol": "ALFA",
+   "name": "ALFA Ltd",
+   "cause": "earnings",
+   "boardState": "price_confirmed",
+   "release": {
+    "filingDay": "2026-09-02",
+    "timing": "After",
+    "timingKnown": true,
+    "releaseSession": "2026-09-03",
+    "alignment": "after-close-next-session",
+    "note": "the source times the release after the close of the filing day; the release session is the next session the name traded",
+    "boardReactionSession": null,
+    "sessionsSinceRelease": 13
+   },
+   "levels": {
+    "edLow": 99.0,
+    "edHigh": 101.0,
+    "range": 2.0,
+    "holdLine": 100.4
+   },
+   "path": [
+    {
+     "kind": "first_response",
+     "session": "2026-09-03",
+     "sessionsSinceRelease": 0,
+     "evidence": {
+      "open": 100.0,
+      "high": 101.0,
+      "low": 99.0,
+      "close": 100.0,
+      "previousClose": 99.0,
+      "releaseDayUpClose": true,
+      "closeAtOrAboveHoldLine": false
+     }
+    },
+    {
+     "kind": "follow_through",
+     "session": "2026-09-04",
+     "sessionsSinceRelease": 1,
+     "evidence": {
+      "high": 102.0,
+      "priorEpisodeHigh": 101.0,
+      "close": 101.0,
+      "closeAtOrAboveHoldLine": true
+     }
+    },
+    {
+     "kind": "pullback",
+     "session": "2026-09-09",
+     "sessionsSinceRelease": 4,
+     "evidence": {
+      "close": 100.2,
+      "holdLine": 100.4,
+      "edLow": 99.0,
+      "stillAboveEdLow": true
+     }
+    },
+    {
+     "kind": "constructive_reset",
+     "session": "2026-09-11",
+     "sessionsSinceRelease": 6,
+     "evidence": {
+      "close": 101.5,
+      "holdLine": 100.4,
+      "pullbackSession": "2026-09-09"
+     }
+    }
+   ],
+   "state": "constructive_reset",
+   "episodeOutcome": {
+    "label": "constructive_reset",
+    "labelText": "Constructive reset",
+    "observedTransitions": [
+     "follow_through",
+     "pullback",
+     "constructive_reset"
+    ],
+    "lastTransitionSession": "2026-09-11",
+    "responseTiming": "immediate"
+   },
+   "entryOutcome": {
+    "label": "not_evaluated",
+    "reason": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure"
+   },
+   "repeatedEpisode": null,
+   "untradedSessions": 0,
+   "untradedDates": [],
+   "untradedTruncated": false,
+   "skippedCandles": [],
+   "notEvaluated": [
+    "entry trigger, stop-out and fill outcomes - no admitted plan, fill or intraday candles in this build",
+    "same-day intrabar sequence - daily bars cannot order events inside one session",
+    "returns, outcome horizons and success rates - no authorized horizon, cost model or denominator at this node"
+   ]
+  },
+  {
+   "eventId": "EP:BRAV:2026-09-02:1",
+   "symbol": "BRAV",
+   "name": "BRAV Ltd",
+   "cause": "earnings",
+   "boardState": "price_confirmed",
+   "release": {
+    "filingDay": "2026-09-02",
+    "timing": "After",
+    "timingKnown": true,
+    "releaseSession": "2026-09-03",
+    "alignment": "after-close-next-session",
+    "note": "the source times the release after the close of the filing day; the release session is the next session the name traded",
+    "boardReactionSession": null,
+    "sessionsSinceRelease": 13
+   },
+   "levels": {
+    "edLow": 100.0,
+    "edHigh": 102.0,
+    "range": 2.0,
+    "holdLine": 101.4
+   },
+   "path": [
+    {
+     "kind": "first_response",
+     "session": "2026-09-03",
+     "sessionsSinceRelease": 0,
+     "evidence": {
+      "open": 101.0,
+      "high": 102.0,
+      "low": 100.0,
+      "close": 101.0,
+      "previousClose": 100.0,
+      "releaseDayUpClose": true,
+      "closeAtOrAboveHoldLine": false
+     }
+    },
+    {
+     "kind": "severe_failure",
+     "session": "2026-09-04",
+     "sessionsSinceRelease": 1,
+     "evidence": {
+      "close": 98.5,
+      "edLow": 100.0,
+      "belowBy": 1.5
+     }
+    }
+   ],
+   "state": "severe_failure",
+   "episodeOutcome": {
+    "label": "severe_failure",
+    "labelText": "Severe failure",
+    "observedTransitions": [
+     "severe_failure"
+    ],
+    "lastTransitionSession": "2026-09-04",
+    "responseTiming": "immediate"
+   },
+   "entryOutcome": {
+    "label": "not_evaluated",
+    "reason": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure"
+   },
+   "repeatedEpisode": null,
+   "untradedSessions": 0,
+   "untradedDates": [],
+   "untradedTruncated": false,
+   "skippedCandles": [],
+   "notEvaluated": [
+    "entry trigger, stop-out and fill outcomes - no admitted plan, fill or intraday candles in this build",
+    "same-day intrabar sequence - daily bars cannot order events inside one session",
+    "returns, outcome horizons and success rates - no authorized horizon, cost model or denominator at this node"
+   ]
+  },
+  {
+   "eventId": "EP:CHAR:2026-09-02:1",
+   "symbol": "CHAR",
+   "name": "CHAR Ltd",
+   "cause": "earnings",
+   "boardState": "price_confirmed",
+   "release": {
+    "filingDay": "2026-09-02",
+    "timing": "Pre",
+    "timingKnown": true,
+    "releaseSession": "2026-09-02",
+    "alignment": "pre-or-during",
+    "note": null,
+    "boardReactionSession": null,
+    "sessionsSinceRelease": 14
+   },
+   "levels": {
+    "edLow": 98.5,
+    "edHigh": 99.5,
+    "range": 1.0,
+    "holdLine": 99.2
+   },
+   "path": [
+    {
+     "kind": "first_response",
+     "session": "2026-09-02",
+     "sessionsSinceRelease": 0,
+     "evidence": {
+      "open": 99.0,
+      "high": 99.5,
+      "low": 98.5,
+      "close": 99.0,
+      "previousClose": 100.0,
+      "releaseDayUpClose": false,
+      "closeAtOrAboveHoldLine": false
+     }
+    },
+    {
+     "kind": "delayed_response",
+     "session": "2026-09-03",
+     "sessionsSinceRelease": 1,
+     "evidence": {
+      "close": 99.2,
+      "previousClose": 99.0
+     }
+    }
+   ],
+   "state": "delayed_response",
+   "episodeOutcome": {
+    "label": "delayed_response",
+    "labelText": "Delayed response",
+    "observedTransitions": [
+     "delayed_response"
+    ],
+    "lastTransitionSession": "2026-09-03",
+    "responseTiming": "delayed"
+   },
+   "entryOutcome": {
+    "label": "not_evaluated",
+    "reason": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure"
+   },
+   "repeatedEpisode": null,
+   "untradedSessions": 0,
+   "untradedDates": [],
+   "untradedTruncated": false,
+   "skippedCandles": [],
+   "notEvaluated": [
+    "entry trigger, stop-out and fill outcomes - no admitted plan, fill or intraday candles in this build",
+    "same-day intrabar sequence - daily bars cannot order events inside one session",
+    "returns, outcome horizons and success rates - no authorized horizon, cost model or denominator at this node"
+   ]
+  },
+  {
+   "eventId": "EP:DLTA:2026-09-02:1",
+   "symbol": "DLTA",
+   "name": "DLTA Ltd",
+   "cause": "earnings",
+   "boardState": "price_confirmed",
+   "release": {
+    "filingDay": "2026-09-02",
+    "timing": "Pre",
+    "timingKnown": true,
+    "releaseSession": "2026-09-02",
+    "alignment": "pre-or-during",
+    "note": null,
+    "boardReactionSession": null,
+    "sessionsSinceRelease": 14
+   },
+   "levels": {
+    "edLow": 99.0,
+    "edHigh": 101.0,
+    "range": 2.0,
+    "holdLine": 100.4
+   },
+   "path": [
+    {
+     "kind": "first_response",
+     "session": "2026-09-02",
+     "sessionsSinceRelease": 0,
+     "evidence": {
+      "open": 100.0,
+      "high": 101.0,
+      "low": 99.0,
+      "close": 100.0,
+      "previousClose": 99.0,
+      "releaseDayUpClose": true,
+      "closeAtOrAboveHoldLine": false
+     }
+    }
+   ],
+   "state": "first_response",
+   "episodeOutcome": {
+    "label": "first_response",
+    "labelText": "First response",
+    "observedTransitions": [],
+    "lastTransitionSession": "2026-09-02",
+    "responseTiming": "immediate"
+   },
+   "entryOutcome": {
+    "label": "not_evaluated",
+    "reason": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure"
+   },
+   "repeatedEpisode": null,
+   "untradedSessions": 0,
+   "untradedDates": [],
+   "untradedTruncated": false,
+   "skippedCandles": [],
+   "notEvaluated": [
+    "entry trigger, stop-out and fill outcomes - no admitted plan, fill or intraday candles in this build",
+    "same-day intrabar sequence - daily bars cannot order events inside one session",
+    "returns, outcome horizons and success rates - no authorized horizon, cost model or denominator at this node"
+   ]
+  },
+  {
+   "eventId": "EP:GOLF:2026-09-02:1",
+   "symbol": "GOLF",
+   "name": "GOLF Ltd",
+   "cause": "earnings",
+   "boardState": "price_confirmed",
+   "release": {
+    "filingDay": "2026-09-02",
+    "timing": "After",
+    "timingKnown": true,
+    "releaseSession": "2026-09-03",
+    "alignment": "after-close-next-session",
+    "note": "the source times the release after the close of the filing day; the release session is the next session the name traded",
+    "boardReactionSession": null,
+    "sessionsSinceRelease": 13
+   },
+   "levels": {
+    "edLow": 98.1,
+    "edHigh": 100.1,
+    "range": 2.0,
+    "holdLine": 99.5
+   },
+   "path": [
+    {
+     "kind": "first_response",
+     "session": "2026-09-03",
+     "sessionsSinceRelease": 0,
+     "evidence": {
+      "open": 99.1,
+      "high": 100.1,
+      "low": 98.1,
+      "close": 99.1,
+      "previousClose": 99.05,
+      "releaseDayUpClose": true,
+      "closeAtOrAboveHoldLine": false
+     }
+    },
+    {
+     "kind": "pullback",
+     "session": "2026-09-04",
+     "sessionsSinceRelease": 1,
+     "evidence": {
+      "close": 99.15,
+      "holdLine": 99.5,
+      "edLow": 98.1,
+      "stillAboveEdLow": true
+     }
+    },
+    {
+     "kind": "constructive_reset",
+     "session": "2026-09-15",
+     "sessionsSinceRelease": 8,
+     "evidence": {
+      "close": 99.5,
+      "holdLine": 99.5,
+      "pullbackSession": "2026-09-04"
+     }
+    },
+    {
+     "kind": "follow_through",
+     "session": "2026-09-16",
+     "sessionsSinceRelease": 9,
+     "evidence": {
+      "high": 100.55,
+      "priorEpisodeHigh": 100.5,
+      "close": 99.55,
+      "closeAtOrAboveHoldLine": true
+     }
+    }
+   ],
+   "state": "constructive_reset",
+   "episodeOutcome": {
+    "label": "constructive_reset",
+    "labelText": "Constructive reset",
+    "observedTransitions": [
+     "pullback",
+     "constructive_reset",
+     "follow_through"
+    ],
+    "lastTransitionSession": "2026-09-16",
+    "responseTiming": "immediate"
+   },
+   "entryOutcome": {
+    "label": "not_evaluated",
+    "reason": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure"
+   },
+   "repeatedEpisode": null,
+   "untradedSessions": 0,
+   "untradedDates": [],
+   "untradedTruncated": false,
+   "skippedCandles": [],
+   "notEvaluated": [
+    "entry trigger, stop-out and fill outcomes - no admitted plan, fill or intraday candles in this build",
+    "same-day intrabar sequence - daily bars cannot order events inside one session",
+    "returns, outcome horizons and success rates - no authorized horizon, cost model or denominator at this node"
+   ]
+  },
+  {
+   "eventId": "EP:GOLF:2026-09-09:1",
+   "symbol": "GOLF",
+   "name": "GOLF Ltd",
+   "cause": "earnings",
+   "boardState": "price_confirmed",
+   "release": {
+    "filingDay": "2026-09-09",
+    "timing": "After",
+    "timingKnown": true,
+    "releaseSession": "2026-09-10",
+    "alignment": "after-close-next-session",
+    "note": "the source times the release after the close of the filing day; the release session is the next session the name traded",
+    "boardReactionSession": null,
+    "sessionsSinceRelease": 8
+   },
+   "levels": {
+    "edLow": 98.35,
+    "edHigh": 100.35,
+    "range": 2.0,
+    "holdLine": 99.75
+   },
+   "path": [
+    {
+     "kind": "first_response",
+     "session": "2026-09-10",
+     "sessionsSinceRelease": 0,
+     "evidence": {
+      "open": 99.35,
+      "high": 100.35,
+      "low": 98.35,
+      "close": 99.35,
+      "previousClose": 99.3,
+      "releaseDayUpClose": true,
+      "closeAtOrAboveHoldLine": false
+     }
+    },
+    {
+     "kind": "pullback",
+     "session": "2026-09-11",
+     "sessionsSinceRelease": 1,
+     "evidence": {
+      "close": 99.4,
+      "holdLine": 99.75,
+      "edLow": 98.35,
+      "stillAboveEdLow": true
+     }
+    }
+   ],
+   "state": "pullback",
+   "episodeOutcome": {
+    "label": "pullback",
+    "labelText": "Pullback",
+    "observedTransitions": [
+     "pullback"
+    ],
+    "lastTransitionSession": "2026-09-11",
+    "responseTiming": "immediate"
+   },
+   "entryOutcome": {
+    "label": "not_evaluated",
+    "reason": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure"
+   },
+   "repeatedEpisode": {
+    "priorEventId": "EP:GOLF:2026-09-02:1",
+    "priorFilingDay": "2026-09-02",
+    "priorReleaseSession": "2026-09-03",
+    "priorState": "constructive_reset"
+   },
+   "untradedSessions": 0,
+   "untradedDates": [],
+   "untradedTruncated": false,
+   "skippedCandles": [],
+   "notEvaluated": [
+    "entry trigger, stop-out and fill outcomes - no admitted plan, fill or intraday candles in this build",
+    "same-day intrabar sequence - daily bars cannot order events inside one session",
+    "returns, outcome horizons and success rates - no authorized horizon, cost model or denominator at this node"
+   ]
+  },
+  {
+   "eventId": "EP:HOTL:2026-09-02:1",
+   "symbol": "HOTL",
+   "name": "HOTL Ltd",
+   "cause": "earnings",
+   "boardState": "price_confirmed",
+   "release": {
+    "filingDay": "2026-09-02",
+    "timing": "Pre",
+    "timingKnown": true,
+    "releaseSession": "2026-09-02",
+    "alignment": "pre-or-during",
+    "note": null,
+    "boardReactionSession": null,
+    "sessionsSinceRelease": 14
+   },
+   "levels": {
+    "edLow": 99.0,
+    "edHigh": 101.0,
+    "range": 2.0,
+    "holdLine": 100.4
+   },
+   "path": [
+    {
+     "kind": "first_response",
+     "session": "2026-09-02",
+     "sessionsSinceRelease": 0,
+     "evidence": {
+      "open": 100.0,
+      "high": 101.0,
+      "low": 99.0,
+      "close": 100.0,
+      "previousClose": 99.0,
+      "releaseDayUpClose": true,
+      "closeAtOrAboveHoldLine": false
+     }
+    },
+    {
+     "kind": "pullback",
+     "session": "2026-09-03",
+     "sessionsSinceRelease": 1,
+     "evidence": {
+      "close": 100.2,
+      "holdLine": 100.4,
+      "edLow": 99.0,
+      "stillAboveEdLow": true
+     }
+    }
+   ],
+   "state": "pullback",
+   "episodeOutcome": {
+    "label": "pullback",
+    "labelText": "Pullback",
+    "observedTransitions": [
+     "pullback"
+    ],
+    "lastTransitionSession": "2026-09-03",
+    "responseTiming": "immediate"
+   },
+   "entryOutcome": {
+    "label": "not_evaluated",
+    "reason": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure"
+   },
+   "repeatedEpisode": null,
+   "untradedSessions": 0,
+   "untradedDates": [],
+   "untradedTruncated": false,
+   "skippedCandles": [],
+   "notEvaluated": [
+    "entry trigger, stop-out and fill outcomes - no admitted plan, fill or intraday candles in this build",
+    "same-day intrabar sequence - daily bars cannot order events inside one session",
+    "returns, outcome horizons and success rates - no authorized horizon, cost model or denominator at this node"
+   ]
+  },
+  {
+   "eventId": "EP:JULI:2026-09-02:1",
+   "symbol": "JULI",
+   "name": "JULI Ltd",
+   "cause": "earnings",
+   "boardState": "price_confirmed",
+   "release": {
+    "filingDay": "2026-09-02",
+    "timing": "Pre",
+    "timingKnown": true,
+    "releaseSession": "2026-09-02",
+    "alignment": "pre-or-during",
+    "note": null,
+    "boardReactionSession": null,
+    "sessionsSinceRelease": 14
+   },
+   "levels": {
+    "edLow": 99.0,
+    "edHigh": 101.0,
+    "range": 2.0,
+    "holdLine": 100.4
+   },
+   "path": [
+    {
+     "kind": "first_response",
+     "session": "2026-09-02",
+     "sessionsSinceRelease": 0,
+     "evidence": {
+      "open": 100.0,
+      "high": 101.0,
+      "low": 99.0,
+      "close": 100.0,
+      "previousClose": 99.0,
+      "releaseDayUpClose": true,
+      "closeAtOrAboveHoldLine": false
+     }
+    },
+    {
+     "kind": "follow_through",
+     "session": "2026-09-03",
+     "sessionsSinceRelease": 1,
+     "evidence": {
+      "high": 103.0,
+      "priorEpisodeHigh": 101.0,
+      "close": 102.0,
+      "closeAtOrAboveHoldLine": true
+     }
+    }
+   ],
+   "state": "follow_through",
+   "episodeOutcome": {
+    "label": "follow_through",
+    "labelText": "Follow-through",
+    "observedTransitions": [
+     "follow_through"
+    ],
+    "lastTransitionSession": "2026-09-03",
+    "responseTiming": "immediate"
+   },
+   "entryOutcome": {
+    "label": "not_evaluated",
+    "reason": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure"
+   },
+   "repeatedEpisode": null,
+   "untradedSessions": 0,
+   "untradedDates": [],
+   "untradedTruncated": false,
+   "skippedCandles": [],
+   "notEvaluated": [
+    "entry trigger, stop-out and fill outcomes - no admitted plan, fill or intraday candles in this build",
+    "same-day intrabar sequence - daily bars cannot order events inside one session",
+    "returns, outcome horizons and success rates - no authorized horizon, cost model or denominator at this node"
+   ]
+  }
+ ],
+ "unmeasured": [
+  {
+   "eventId": "EP:ECHO:2026-09-02:1",
+   "symbol": "ECHO",
+   "cause": "earnings",
+   "filingDay": "2026-09-02",
+   "timing": "After",
+   "boardState": "candidate",
+   "state": "candidate",
+   "reason": "no admitted price series for this symbol in this build",
+   "entryOutcome": {
+    "label": "not_evaluated",
+    "reason": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure"
+   },
+   "episodeOutcome": {
+    "label": "candidate",
+    "labelText": "Candidate - waiting for a measurable response",
+    "observedTransitions": [],
+    "lastTransitionSession": null,
+    "responseTiming": "not_evaluated"
+   }
+  },
+  {
+   "eventId": "EP:FOXT:2026-09-18:1",
+   "symbol": "FOXT",
+   "cause": "earnings",
+   "filingDay": "2026-09-18",
+   "timing": "After",
+   "boardState": "price_confirmed",
+   "state": "candidate",
+   "reason": "the release is after the last loaded session: an after-close release cannot be measured on its own session and no later session is loaded yet",
+   "entryOutcome": {
+    "label": "not_evaluated",
+    "reason": "no admitted fill evidence: this build records no fills, orders, stops or intraday candles, so an entry outcome cannot be assigned; a hypothetical stop-out would not be an episode failure"
+   },
+   "episodeOutcome": {
+    "label": "candidate",
+    "labelText": "Candidate - waiting for a measurable response",
+    "observedTransitions": [],
+    "lastTransitionSession": null,
+    "responseTiming": "not_evaluated"
+   }
+  }
+ ],
+ "counts": {
+  "records": 10,
+  "episodes": 8,
+  "unmeasured": 2,
+  "states": {
+   "candidate": 2,
+   "first_response": 1,
+   "delayed_response": 1,
+   "follow_through": 1,
+   "pullback": 2,
+   "constructive_reset": 2,
+   "severe_failure": 1
+  },
+  "entryOutcomes": {
+   "not_evaluated": 10
+  },
+  "repeated": 1,
+  "firstEpisodes": 9,
+  "unknownTiming": 0,
+  "withUntradedSessions": 0,
+  "withSkippedCandles": 0,
+  "pathEntries": 19,
+  "transitionsByKind": {
+   "first_response": 8,
+   "follow_through": 3,
+   "pullback": 4,
+   "constructive_reset": 2,
+   "severe_failure": 1,
+   "delayed_response": 1
+  },
+  "responseTiming": {
+   "immediate": 7,
+   "delayed": 1,
+   "not_yet": 0,
+   "not_evaluated": 0
+  }
+ },
+ "checks": {
+  "countPartition": true,
+  "entryEpisodeLabelsDistinct": true,
+  "pathsChronological": true
+ },
+ "_fixture": "S-56 DOM fixture: output of build_ep_followthrough over the labeled synthetic fixture register in tools/test_s56_ep_followthrough.py (fixture_register). FIXTURE ONLY - never product data."
+}

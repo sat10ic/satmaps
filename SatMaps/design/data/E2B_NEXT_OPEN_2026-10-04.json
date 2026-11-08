@@ -1,0 +1,283 @@
+{
+ "attribution_id": "attr-satmaps-s19-cost-ladder-era-20261004-sub02",
+ "generated": "2026-10-04T15:58:40",
+ "node": "S-19",
+ "step": "E4",
+ "question": "S-02 D1, still OPEN: can the owner buy at the official closing price (NSE post-close session 15:40-16:00, broker Fyers)? E2 pays only if yes. This file reports both arms and promotes neither.",
+ "method": {
+  "e2_close_fill": "tools/trade_sim.py as recorded: fill = signal-day close, entry_idx = -1, stop never checked on an untraded bar; the close arm here reads the recorded net_r_floored for the same (policy, month) keys, skipping and counting non-finite values",
+  "e2b_next_open": "fill = the next session's OPEN after the signal day; the exit is RE-WALKED with tools/trade_sim.run_policy on the forward bars, the stop is checked on the fill bar, risk = next_open - stop, and gross R, cost and the 0.10-ADR floor are all recomputed on that new risk",
+  "stop_unchanged": "the stop is the signal's own plan level; re-anchoring it to the new entry would answer a different question",
+  "costs": "0.35% round trip + 2 x bucket slippage, tools/trade_sim.py:655-656",
+  "risk_floor_adr": 0.1,
+  "horizon_sessions": 70,
+  "exit_engine": "imported from tools/trade_sim.py, not reimplemented",
+  "next_open_gate": "rows whose next open is at or below the stop are DROPPED and counted (the audit dropped 208 the same way); whether the owner could have been filled at all on such a bar is not answered here",
+  "open_rows_excluded": "a trade still open at the horizon carries no exit and no R"
+ },
+ "r_column": "net_r_floored-equivalent (recomputed on the next-open risk)",
+ "split": {
+  "val_start": "2020-01-01",
+  "min_episodes": 250,
+  "conf_level": 0.9,
+  "n_bootstrap": 2000,
+  "seed": 42,
+  "bootstrap_block": "calendar month"
+ },
+ "source": {
+  "trades": "trades_16y_r_clean.parquet",
+  "trades_sha256": "03f301321ac263e8a122590b608fea45fc78929bb2aa7a295be912866a25c839",
+  "panel": "panel_16y.parquet",
+  "panel_sha256": "0e46589dbc509d3f1ce8fde3c34af84c554db7b8f7d781cd65a1552f76f4d143"
+ },
+ "denominators": {
+  "e2_rows_scored_next_open": 301513,
+  "e2_rows_scored_next_open_validation": 149427,
+  "excluded_below_risk_floor": 742,
+  "excluded_open_at_or_below_stop": 6181,
+  "excluded_still_open_at_horizon": 1468,
+  "close_fill_excluded_nonfinite_r": 3463269,
+  "note": "every exclusion is counted, never scored as zero. The close-fill arm is read from the same artifact for the same (policy, month) keys; the artifact stores excluded R values as NaN (not null), so the close read applies the engine's is_finite filter and counts what it skips. The two arms' row counts still differ by the next-open gate drops."
+ },
+ "pooled_P1_P6_P7_validation": {
+  "n_close_fill": 64126,
+  "close_fill_mean_r": -0.004003473284408132,
+  "close_fill_ci": [
+   -0.1236344324867177,
+   0.10573413841416159
+  ],
+  "n_next_open": 63855,
+  "next_open_mean_r": -0.8470324932325609,
+  "next_open_ci": [
+   -1.4537914676402537,
+   -0.3308835729934607
+  ],
+  "delta_r": -0.8430290199481528
+ },
+ "pooled_all_policies_validation": {
+  "n_close_fill": 149914,
+  "close_fill_mean_r": -0.005563692428714286,
+  "close_fill_ci": [
+   -0.07874254395424353,
+   0.06593648406322106
+  ],
+  "n_next_open": 149427,
+  "next_open_mean_r": -0.8510577522155491,
+  "next_open_ci": [
+   -1.2158499597627956,
+   -0.5208338241058388
+  ],
+  "delta_r": -0.8454940597868349
+ },
+ "by_policy": {
+  "P1": {
+   "n_close_fill": 21417,
+   "n_next_open": 21350,
+   "close_fill_mean_r": -0.04114354341073402,
+   "close_fill_ci": [
+    -0.24998059108242038,
+    0.1304500085971624
+   ],
+   "close_fill_p_one_sided": 0.6025,
+   "next_open_mean_r": -0.8868647816264196,
+   "next_open_ci": [
+    -2.0162762376226664,
+    -0.16068592944872098
+   ],
+   "next_open_p_one_sided": 1.0,
+   "delta_r": -0.8457212382156856,
+   "close_fill_keep_ciLo_gt_0": false,
+   "next_open_keep_ciLo_gt_0": false,
+   "next_open_verdict": "REJECT"
+  },
+  "P2": {
+   "n_close_fill": 21428,
+   "n_next_open": 21361,
+   "close_fill_mean_r": 0.027682344560861136,
+   "close_fill_ci": [
+    -0.1859981454182903,
+    0.2014331614594202
+   ],
+   "close_fill_p_one_sided": 0.3915,
+   "next_open_mean_r": -0.8209788864029604,
+   "next_open_ci": [
+    -1.9621004315525448,
+    -0.08770830963882065
+   ],
+   "next_open_p_one_sided": 0.993,
+   "delta_r": -0.8486612309638215,
+   "close_fill_keep_ciLo_gt_0": false,
+   "next_open_keep_ciLo_gt_0": false,
+   "next_open_verdict": "REJECT"
+  },
+  "P3": {
+   "n_close_fill": 21428,
+   "n_next_open": 21361,
+   "close_fill_mean_r": -0.01871537896998597,
+   "close_fill_ci": [
+    -0.2291224845996671,
+    0.15084026528066183
+   ],
+   "close_fill_p_one_sided": 0.535,
+   "next_open_mean_r": -0.8602173348725106,
+   "next_open_ci": [
+    -1.996388567159153,
+    -0.12901723199124038
+   ],
+   "next_open_p_one_sided": 0.9995,
+   "delta_r": -0.8415019559025246,
+   "close_fill_keep_ciLo_gt_0": false,
+   "next_open_keep_ciLo_gt_0": false,
+   "next_open_verdict": "REJECT"
+  },
+  "P4": {
+   "n_close_fill": 21466,
+   "n_next_open": 21425,
+   "close_fill_mean_r": 0.001855973610065028,
+   "close_fill_ci": [
+    -0.20820464215449125,
+    0.16860452435003861
+   ],
+   "close_fill_p_one_sided": 0.4555,
+   "next_open_mean_r": -0.8519513962442898,
+   "next_open_ci": [
+    -1.9808119446714223,
+    -0.12220133034682375
+   ],
+   "next_open_p_one_sided": 1.0,
+   "delta_r": -0.8538073698543549,
+   "close_fill_keep_ciLo_gt_0": false,
+   "next_open_keep_ciLo_gt_0": false,
+   "next_open_verdict": "REJECT"
+  },
+  "P5": {
+   "n_close_fill": 21466,
+   "n_next_open": 21425,
+   "close_fill_mean_r": -0.037703024649084434,
+   "close_fill_ci": [
+    -0.24501867660817542,
+    0.12696763379706352
+   ],
+   "close_fill_p_one_sided": 0.598,
+   "next_open_mean_r": -0.8830177707233812,
+   "next_open_ci": [
+    -2.010880200555836,
+    -0.15150579475027487
+   ],
+   "next_open_p_one_sided": 1.0,
+   "delta_r": -0.8453147460742967,
+   "close_fill_keep_ciLo_gt_0": false,
+   "next_open_keep_ciLo_gt_0": false,
+   "next_open_verdict": "REJECT"
+  },
+  "P6": {
+   "n_close_fill": 21253,
+   "n_next_open": 21135,
+   "close_fill_mean_r": 0.17404037037227277,
+   "close_fill_ci": [
+    -0.054767676428533245,
+    0.3695560086582988
+   ],
+   "close_fill_p_one_sided": 0.101,
+   "next_open_mean_r": -0.6952154214482325,
+   "next_open_ci": [
+    -1.8477618137774279,
+    0.0465531614523502
+   ],
+   "next_open_p_one_sided": 0.9145,
+   "delta_r": -0.8692557918205053,
+   "close_fill_keep_ciLo_gt_0": false,
+   "next_open_keep_ciLo_gt_0": false,
+   "next_open_verdict": "REJECT"
+  },
+  "P7": {
+   "n_close_fill": 21456,
+   "n_next_open": 21370,
+   "close_fill_mean_r": -0.14329024282858774,
+   "close_fill_ci": [
+    -0.34923025539503744,
+    0.020421386367815937
+   ],
+   "close_fill_p_one_sided": 0.9075,
+   "next_open_mean_r": -0.9573850648260518,
+   "next_open_ci": [
+    -2.08706419235537,
+    -0.2328598475398318
+   ],
+   "next_open_p_one_sided": 1.0,
+   "delta_r": -0.8140948219974641,
+   "close_fill_keep_ciLo_gt_0": false,
+   "next_open_keep_ciLo_gt_0": false,
+   "next_open_verdict": "REJECT"
+  }
+ },
+ "by_sub_era_P1_P6_P7": {
+  "validation_2020_2022": {
+   "n_close_fill": 34086,
+   "n_next_open": 33924,
+   "close_fill_mean_r": 0.21736685168082126,
+   "close_fill_ci": [
+    0.12759143665903352,
+    0.30218689046593317
+   ],
+   "next_open_mean_r": 0.01744401923203177,
+   "next_open_ci": [
+    -0.06442101845093166,
+    0.09615105760373319
+   ],
+   "delta_r": -0.1999228324487895,
+   "close_fill_excluded_nonfinite_r": 603147
+  },
+  "validation_2023_2026": {
+   "n_close_fill": 30040,
+   "n_next_open": 29931,
+   "close_fill_mean_r": -0.25518952177857623,
+   "close_fill_ci": [
+    -0.476005291030509,
+    -0.0634485244330967
+   ],
+   "next_open_mean_r": -1.8268360817811842,
+   "next_open_ci": [
+    -3.1186915574932925,
+    -0.8014195909364733
+   ],
+   "delta_r": -1.571646560002608,
+   "close_fill_excluded_nonfinite_r": 881234
+  }
+ },
+ "audit_reconciliation_target": {
+  "source": "design/ENGINE_CORE_AUDIT_2026-09-27.md sec.2 (approximation arm, NOT re-walked)",
+  "UNDERCUT_RALLY_BEAR_P6": {
+   "n": 2222,
+   "net_R_at_close": 0.654,
+   "overnight_R": 0.236,
+   "net_R_at_next_open": 0.458
+  },
+  "BASE_ON_BASE_BULL_P6": {
+   "n": 2227,
+   "net_R_at_close": 0.478,
+   "overnight_R": 0.205,
+   "net_R_at_next_open": 0.247
+  },
+  "EP_BULL_P6": {
+   "n": 2276,
+   "net_R_at_close": 0.304,
+   "overnight_R": 0.51,
+   "net_R_at_next_open": -0.144
+  },
+  "all_E2_KEEP_rows_P1_P6_P7": {
+   "n": 32149,
+   "net_R_at_close": 0.291,
+   "overnight_R": 0.314,
+   "net_R_at_next_open": 0.013
+  },
+  "note": "These are the audit's numbers, kept as the reconciliation target. The pooled next-open mean this tool computes is on its OWN denominator (the rows that survive the next-open gate and the re-walk), so it is compared by direction and order of magnitude, never asserted equal."
+ },
+ "no_promotion": "E2 is NOT promoted. D1 remains an owner question. No gate, ranking, plan, signal or product surface is touched by this file.",
+ "limitations": [
+  "A next-open gap THROUGH the stop is a tradability question, not a fill question; such rows are dropped and counted, not modelled as filled.",
+  "Corporate actions (audit F7), locked-circuit exits (F8) and BZ inclusion (F11) are NOT modelled here; they remain S-20 scope and would move both arms.",
+  "The re-walk uses the same panel prices as every other row, so an unadjusted corporate action contaminates the next-open arm exactly as it does E2.",
+  "The next-open arm's denominator is smaller than E2's by the dropped rows, so the two means are not a like-for-like paired test; the direction is the finding."
+ ]
+}

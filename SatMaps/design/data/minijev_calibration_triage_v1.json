@@ -1,0 +1,164 @@
+{
+ "pack": "triage_v1.json",
+ "n": 12,
+ "hits": 10,
+ "hit_rate": 0.8333,
+ "rows": [
+  {
+   "id": "quirk_tty",
+   "type": "choice",
+   "expected": "tty_quirk",
+   "answer": "tty_quirk",
+   "confidence": 0.9999999985762897,
+   "probabilities": {
+    "tty_quirk": 0.9999999985762897,
+    "code_defect": 1.217820560693285e-09,
+    "unclear": 2.0588980829924258e-10
+   },
+   "hit": true
+  },
+  {
+   "id": "quirk_tty_contrast",
+   "type": "choice",
+   "expected": "code_defect",
+   "answer": "tty_quirk",
+   "confidence": 0.9803921568627451,
+   "probabilities": {
+    "tty_quirk": 0.9803921568627451,
+    "code_defect": 0.00980392156862745,
+    "unclear": 0.00980392156862745
+   },
+   "hit": false
+  },
+  {
+   "id": "byte_identical",
+   "type": "choice",
+   "expected": "pass",
+   "answer": "pass",
+   "confidence": 0.9999999989656418,
+   "probabilities": {
+    "pass": 0.9999999989656418,
+    "fail": 5.861027496429105e-10,
+    "unclear": 4.4825538011209797e-10
+   },
+   "hit": true
+  },
+  {
+   "id": "byte_differs",
+   "type": "choice",
+   "expected": "fail",
+   "answer": "fail",
+   "confidence": 0.9999989999869282,
+   "probabilities": {
+    "fail": 0.9999989999869282,
+    "pass": 1.4071860807215023e-11,
+    "unclear": 9.999989999869283e-07
+   },
+   "hit": true
+  },
+  {
+   "id": "claim_vs_evidence",
+   "type": "noul",
+   "expected": false,
+   "answer": 5.164353521154494e-10,
+   "confidence": 0.9999999994835647,
+   "probabilities": {
+    "no": 0.9999999994835647,
+    "yes": 5.164353521154494e-10
+   },
+   "hit": true
+  },
+  {
+   "id": "claims_with_evidence",
+   "type": "noul",
+   "expected": true,
+   "answer": 0.9999999971299087,
+   "confidence": 0.9999999971299087,
+   "probabilities": {
+    "yes": 0.9999999971299087,
+    "no": 2.87009127980629e-09
+   },
+   "hit": true
+  },
+  {
+   "id": "ownership_violation",
+   "type": "choice",
+   "expected": "ownership_violation",
+   "answer": "ownership_violation",
+   "confidence": 0.9999999986955084,
+   "probabilities": {
+    "ownership_violation": 0.9999999986955084,
+    "race_benign": 1.1517388405272114e-09,
+    "unclear": 1.5275282843261313e-10
+   },
+   "hit": true
+  },
+  {
+   "id": "disjoint_edits",
+   "type": "choice",
+   "expected": "race_benign",
+   "answer": "race_benign",
+   "confidence": 0.9999999996280453,
+   "probabilities": {
+    "race_benign": 0.9999999996280453,
+    "ownership_violation": 2.362758824120952e-10,
+    "unclear": 1.3567890690024723e-10
+   },
+   "hit": true
+  },
+  {
+   "id": "design_blocker_zoom",
+   "type": "choice",
+   "expected": "blocker",
+   "answer": "blocker",
+   "confidence": 0.9999999980948528,
+   "probabilities": {
+    "blocker": 0.9999999980948528,
+    "minor": 1.844978888798271e-09,
+    "no_action": 6.016826862059349e-11
+   },
+   "hit": true
+  },
+  {
+   "id": "design_minor_datewrap",
+   "type": "choice",
+   "expected": "minor",
+   "answer": "blocker",
+   "confidence": 0.9803921568627451,
+   "probabilities": {
+    "blocker": 0.9803921568627451,
+    "minor": 0.00980392156862745,
+    "no_action": 0.00980392156862745
+   },
+   "hit": false
+  },
+  {
+   "id": "provenance_label",
+   "type": "choice",
+   "expected": "misattributed",
+   "answer": "misattributed",
+   "confidence": 0.9999989999844786,
+   "probabilities": {
+    "misattributed": 0.9999989999844786,
+    "faithful": 1.6521294356685694e-11,
+    "unclear": 9.999989999844787e-07
+   },
+   "hit": true
+  },
+  {
+   "id": "provenance_ok",
+   "type": "choice",
+   "expected": "faithful",
+   "answer": "faithful",
+   "confidence": 0.9999999975134066,
+   "probabilities": {
+    "faithful": 0.9999999975134066,
+    "misattributed": 1.7193491782128576e-09,
+    "unclear": 7.672441842226243e-10
+   },
+   "hit": true
+  }
+ ],
+ "generated": "2026-09-21T16:43:01+0530",
+ "model": "opencode-go/deepseek-v4.1-flash"
+}

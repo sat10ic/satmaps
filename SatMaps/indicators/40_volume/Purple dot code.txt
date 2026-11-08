@@ -1,0 +1,14 @@
+//@version=5
+indicator("Combined Up down with volume", overlay=true)
+use = input.bool(true, "Combine the conditions")
+vol = input.float(1000000, "Volume above")
+per = input.float(5, "% check")
+roc = math.abs(ta.roc(close, 1)) >= per
+check = volume >= vol
+plotshape(not use and roc, style=shape.circle, location=location.belowbar)
+plotshape(not use and check)
+plotshape(use and roc and check, style=shape.circle, color=color.purple, location=location.belowbar)
+
+
+
+

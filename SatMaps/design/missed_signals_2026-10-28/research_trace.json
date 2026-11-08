@@ -1,0 +1,113 @@
+{
+  "evidence_scope": "saved Phase D artifacts and source inspection; no study rerun",
+  "window": {
+    "start": "2024-10-28",
+    "end": "2026-10-26",
+    "holdout_start": "2026-06-27",
+    "last12m_cutoff": "2025-10-27"
+  },
+  "edge_map": {
+    "rows": 14280,
+    "rows_by_entry_mode": {
+      "E1": 3570,
+      "E2": 3570,
+      "E3": 3570,
+      "E4": 3570
+    },
+    "status_counts": {
+      "PROMISING": 602,
+      "UNPROVEN": 13678
+    },
+    "unique_q_values": [
+      1.0
+    ],
+    "raw_p_values_serialized": false,
+    "EP_DEP_cells": 0,
+    "EP_DEP_trades_in_saved_study_outputs": 0,
+    "condition_families": [
+      "LP",
+      "UR",
+      "BREAKOUT_CTRL",
+      "SNAPBACK"
+    ],
+    "E1_N30_positive_shrunk_and_last12m_rows": 128,
+    "E1_N30_unique_conditions_ignoring_exit": 39,
+    "E1_N100_positive_shrunk_and_last12m_rows": 103,
+    "E1_N100_max_shrunk_r": 0.20870235137147988,
+    "E1_N100_max_last12m_r": 0.4192,
+    "identical_stat_groups_across_exit_rules": 2043,
+    "duplicate_rows_in_those_groups": 2063
+  },
+  "dryrun_events": {
+    "total": 29925,
+    "fresh": 16961,
+    "by_archetype": {
+      "LP": 6389,
+      "BREAKOUT_CTRL": 6860,
+      "SNAPBACK": 533,
+      "UR": 3179
+    }
+  },
+  "registry_proposal_updates": 0,
+  "files_inspected": [
+    "design/PHASE_D_POLYMORPHIC_REPORT.md",
+    "design/data/phase_d/REPORT.md",
+    "design/data/phase_d/experiment_record.json",
+    "design/data/phase_d/registry_PROPOSAL.json",
+    "design/data/phase_d/edge_map.json",
+    "design/data/phase_d/dryrun.json",
+    "tools/testlab/study_phase_d.py",
+    "tools/testlab/grid.py",
+    "web/tools/snipes.py",
+    "web/tools/archetypes.py",
+    "web/tools/registry.py",
+    "design/data/feature_registry.json"
+  ],
+  "limitations": [
+    "No study rerun; no current live scan or pipeline audit.",
+    "Raw p-values absent from saved edge map, so only the all-one adjusted q-value result is verified.",
+    "EP/dEP event counts refer to saved Phase D output; separate EP/DEP study artifacts were not audited."
+  ],
+  "dep_extraction_defect": {
+    "verified": true,
+    "study_call": "ARCH.classify_day1(ARCH.day1_anchors(b,d1))",
+    "actual_return": "(anchors_dict, None)",
+    "minimal_fixture": {
+      "median_turnover_cr": 30.0,
+      "gap_pct": 10.0,
+      "adr_pct": 2.0,
+      "correct_classification": [
+        "DEP_CAP",
+        null
+      ]
+    },
+    "study_call_exception": "TypeError: tuple indices must be integers or slices, not str",
+    "caught_and_suppressed": true,
+    "latent_second_failure_after_unpack": "KeyError: 'crap' because synthetic S.inv is empty; build_event_candidate expects replay_event initialized flags",
+    "global_local_offset_mismatch_seen": false,
+    "interpretation": "0 Phase D DEP rows are code-path suppression, not an empirical negative result",
+    "separate_ep_dep_source": {
+      "file": "design/data/ep_dep_study_2026-10-26.json",
+      "cell_index": 905,
+      "strategy": "C (dEP-B reclaim)",
+      "sample": "price_only",
+      "period": "A",
+      "exit": "p1_2trail",
+      "dimension": "prerun",
+      "value": ">12%",
+      "N": 122,
+      "meanR": 0.22185945878181523,
+      "ci": [
+        0.028183512722139543,
+        0.41978952157857213
+      ],
+      "rel_ci": [
+        -0.06735388852949802,
+        0.3085704923716025
+      ],
+      "caveat": "about 66 distinct entry dates; full-span N=596 CI spans zero; 2022 bear N=49 is -0.28R; no fillable N>=100 market-relative CI lower bound positive"
+    }
+  },
+  "repro_fixture": "design/missed_signals_2026-10-28/repro_dep_extraction.py",
+  "phase_d_production_relationship": "No promoted Phase D cell is mapped into live decisions; the study imports and calls shared production ARCH.day1_anchors/classify_day1 helpers, so code linkage exists but saved Phase D outputs do not feed production."
+}

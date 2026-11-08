@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="en" data-theme="signal"><head><meta charset="utf-8">
+<script>try{{if(localStorage.getItem("satmaps_edition")==="night")document.documentElement.dataset.edition="night";}}catch(_){{}}</script>
+<title>SatMaps · {session}</title>
+<style>
+__INLINE_CSS__</style>
+
+<body>
+
+<!-- S-63: hatch pattern used by the observation facet's observed-path gap blocks
+     (same construction as the design preview's lv-hatch; tokens resolve at paint). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="obsf-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--paper)"/><rect width="2" height="6" style="fill:var(--ink-muted)"/></pattern>
+</defs></svg>
+
+<header class="map-header decluttered">
+  <div class="satmaps-topbar">
+    <div class="satmaps-brand" aria-label="SatMaps">
+      <svg class="satmaps-mark" viewBox="0 0 24 24" role="img" aria-label="Market tiles">
+        <rect class="mark-tile mark-bull" x="1" y="1" width="6" height="6" rx="1"/><rect class="mark-tile mark-chop" x="9" y="1" width="6" height="6" rx="1"/><rect class="mark-tile mark-bear" x="17" y="1" width="6" height="6" rx="1"/>
+        <rect class="mark-tile mark-bear" x="1" y="9" width="6" height="6" rx="1"/><rect class="mark-tile mark-bull" x="9" y="9" width="6" height="6" rx="1"/><rect class="mark-tile mark-chop" x="17" y="9" width="6" height="6" rx="1"/>
+        <rect class="mark-tile mark-chop" x="1" y="17" width="6" height="6" rx="1"/><rect class="mark-tile mark-bear" x="9" y="17" width="6" height="6" rx="1"/><rect class="mark-tile mark-bull" x="17" y="17" width="6" height="6" rx="1"/>
+      </svg>
+      <span class="satmaps-wordmark">SatMaps</span><span class="satmaps-session" id="satmaps-session-chip">{session} · end-of-day</span>
+    </div>
+    <nav class="satmaps-primary-nav" id="satmaps-primary-nav" aria-label="Primary navigation">
+      <span class="nav-active-pill" aria-hidden="true"></span>
+      <button type="button" class="satmaps-nav-tab is-active" id="nav-today" data-screen="today" aria-current="page">Today</button>
+      <span id="satmaps-view-nav"></span>
+      <!-- item 8: "More" label + chevron relied on a bare space for gap, which flex
+           `gap` alone did not reliably clear at every zoom/theme (audit: chevron
+           overlapping label). .nav-more-chevron gives it an explicit margin as a
+           second, non-flex-dependent guarantee. -->
+      <span class="satmaps-more-wrap"><button type="button" class="satmaps-nav-tab" id="nav-more" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">More <span class="nav-more-chevron" aria-hidden="true">▾</span></button><span id="nav-more-menu" class="satmaps-more-menu" role="menu" hidden></span></span>
+    </nav>
+    <div class="satmaps-actions" id="satmaps-actions">
+      <button type="button" class="header-icon-button" id="header-search-button" title="Search symbols (Ctrl K)" aria-label="Search symbols (Ctrl K)"><span aria-hidden="true">⌕</span><kbd>Ctrl K</kbd></button>
+      <!-- S-64: the FEED cell — monitor status ONLY (provider chip + on/off), never a
+           global freshness claim; the cell links to Health. Filled by feed_health.js
+           (optional by construction: it stays hidden when the module is absent). -->
+      <span id="feed-cell" class="fh-feedcell" hidden></span>
+    </div>
+  </div>
+  <div class="satmaps-stat-slot" id="satmaps-stat-slot"></div>
+  <!-- BUG declutter 2026-09-18 -->
+  <div class="header-row header-row-primary">
+    <h1>SatMaps</h1>
+    <span class="muted header-stats">2926 stocks traded · 2552 stocks mapped · 350 ETFs (exchange-traded funds) · source NSE end-of-day price file (bhavcopy) · session {session}</span>
+      <button type="button" class="ctrlbtn" id="btn-open-settings" onclick="openSettingsModal()" title="Account, risk, and access settings" style="margin-left:auto; background:#1e293b; border:1px solid #f59e0b; color:#fbbf24; font-weight:700; display:inline-flex; align-items:center; gap:5px;"><svg class="ic" width="13" height="13" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 5.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z"/><path d="M8 1.4v1.8M8 12.8v1.8M1.4 8h1.8M12.8 8h1.8M3.3 3.3 4.6 4.6M11.4 11.4l1.3 1.3M12.7 3.3l-1.3 1.3M4.6 11.4l-1.3 1.3"/></svg> Settings</button>
+    <div id="live-status-pill" class="live-pill offline" data-explain="live-pill" title="End-of-day data. No live feed."><span class="live-dot"></span><span id="live-status-text">OFFLINE · END OF DAY</span></div>
+  </div>
+
+  <div class="header-row header-row-map">
+    <span class="modes" role="group" aria-label="Return period">
+      <button type="button" data-period="1" class="on" data-explain="hdr-period">today</button>
+      <button type="button" data-period="3" data-explain="hdr-period">3D</button>
+      <button type="button" data-period="5" data-explain="hdr-period">5D</button>
+      <button type="button" data-period="7" data-explain="hdr-period">7D</button>
+      <button type="button" data-period="14" data-explain="hdr-period">14D</button>
+      <button type="button" data-period="21" data-explain="hdr-period">1M</button>
+      <button type="button" data-period="63" data-explain="hdr-period">3M</button>
+      <button type="button" data-period="126" data-explain="hdr-period">6M</button>
+      <span id="window-label" class="window-label" aria-live="polite"></span>
+      <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
+    </span>
+
+    <span class="modes viewmodes" role="group" aria-label="Screen">
+      <!-- V1 Phase 6 (§6.2): the Breadth Command screen — first after the tape -->
+      <button type="button" data-view="breadth" title="Breadth Command: review 253 sessions. Net breadth = advances minus declines; A/D = advances / declines; NH−NL = new highs minus new lows. Also shows thrust lamps, Stockbee ratios, and the XP breadth-energy dial.">breadth</button>
+      <button type="button" data-view="matrix">matrix</button>
+      <button type="button" data-view="map">map</button>
+      <button type="button" data-view="bubbles">flow</button>
+      <button type="button" data-view="rrg" title="Relative Rotation Graph: compare each sector's strength with its recent change">RRG</button>
+      <button type="button" data-view="radar">radar</button>
+      <button type="button" data-view="track" title="Every past-call day in the record — the published days, the reconstructed one and the 126 snapshots — with each day's entries and signed returns (open horizons read 'open', never 0)">track record</button>
+    </span>
+    <span id="modestatus" class="muted window-label" aria-live="polite"></span>
+
+    <div class="view-menu-wrap">
+      <button type="button" class="ctrlbtn" id="btn-view-menu" aria-haspopup="true" aria-expanded="false" aria-controls="view-popover" title="Theme sort, chip color, density, focus, replay">
+        <svg class="ic" width="13" height="13" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 5.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z"/><path d="M8 1.4v1.8M8 12.8v1.8M1.4 8h1.8M12.8 8h1.8M3.3 3.3 4.6 4.6M11.4 11.4l1.3 1.3M12.7 3.3l-1.3 1.3M4.6 11.4l-1.3 1.3"/></svg> View
+      </button>
+      <div id="view-popover" class="view-popover" role="dialog" aria-label="View options" hidden>
+        <div class="vp-row">
+          <label class="insettoggle"><input type="checkbox" id="inset"> boxes (period insets)</label>
+        </div>
+        <div class="vp-row filters">
+          <span class="muted">theme sort</span>
+          <select id="sort-theme" aria-label="Sort themes">
+            <option value="auto">Top Thematic Flow (Auto)</option>
+            <option value="rs">Highest Group RS</option>
+            <option value="rvol">Turnover Surge (rVol)</option>
+            <option value="breadth">Breadth %</option>
+            <option value="alpha">Alphabetical</option>
+          </select>
+        </div>
+        <div class="vp-row filters">
+          <span class="muted">chip color</span>
+          <select id="color-mode" aria-label="Chip color mode">
+            <option value="return">Nominal Return</option>
+            <option value="rs">Relative Strength (vs Market)</option>
+            <option value="reactor">Reactor Activity</option>
+            <option value="range">Range Util (ADR)</option>
+            <option value="vola">Volume Action (Wealytics Churn/Move)</option>
+          </select>
+        </div>
+        <div class="vp-row density-group">
+          <span class="muted">cards</span>
+          <button type="button" class="ctrlbtn" id="btn-density-compact" title="Compact cards (multi-monitor density)">sm</button>
+          <button type="button" class="ctrlbtn on" id="btn-density-comfy" title="Comfortable cards (default)">md</button>
+          <button type="button" class="ctrlbtn" id="btn-density-large" title="Large cards">lg</button>
+        </div>
+        <div class="vp-row">
+          <button type="button" class="ctrlbtn" id="btn-classic-cards">classic cards</button>
+          <label class="st-label-cb"><input type="checkbox" id="cb-strata" checked> strata</label>
+        </div>
+        <div class="vp-row">
+          <label class="st-label-cb"><input type="checkbox" id="cb-map-halftone" title="Render Map area fills as a halftone dot-screen (newsprint texture)"> map halftone</label>
+        </div>
+        <div class="vp-row vp-legend" data-explain="map-legend">
+          <span class="muted">map colours</span>
+          <span>Green: rose · red: fell · grey: little change · star: held the open · thinly traded: harder to sell</span>
+        </div>
+        <div class="vp-row">
+          <button type="button" class="ctrlbtn" id="btn-focus-mode" title="Highlight catalysts and dim ordinary drift"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 2.4l1.7 3.5 3.9.6-2.8 2.7.7 3.9L8 11.3l-3.5 1.8.7-3.9-2.8-2.7 3.9-.6L8 2.4Z"/></svg> Focus Mode</button>
+          <button type="button" class="ctrlbtn on" id="btn-calm-mode" title="Calm UI across all surfaces" aria-pressed="true">Calm</button>
+          <button type="button" class="ctrlbtn" id="btn-show-badges" title="Show corner badges on chips (off by default)" aria-pressed="false">Show badges</button>
+        </div>
+        <div class="vp-row">
+          <div class="session-scrubber" id="session-scrubber" data-explain="session-replay"><span class="muted">session</span><button type="button" class="ctrlbtn" id="btn-replay-prev" aria-label="Previous session"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Previous session" style="vertical-align:-0.14em;"><path d="M10 3.2 5.2 8l4.8 4.8"/></svg></button><input type="range" id="replay-scrub" min="0" max="0" value="0" aria-label="Session scrubber"><button type="button" class="ctrlbtn" id="btn-replay-next" aria-label="Next session"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Next session" style="vertical-align:-0.14em;"><path d="M6 3.2 10.8 8 6 12.8"/></svg></button><button type="button" class="ctrlbtn" id="btn-replay-play">Play</button><button type="button" class="ctrlbtn" id="btn-replay-live">Live</button><span id="replay-date-label" class="muted window-label"></span></div><button type="button" id="btn-flow-replay" hidden aria-hidden="true" tabindex="-1">Flow Replay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="today-hero-layout" class="today-hero-layout is-today">
+  <section id="cards-hero" class="cards-hero" aria-label="Theme cards">
+    <div id="cards-toolbar" class="cards-toolbar">
+      <div id="cards-controls" class="cards-controls"></div>
+      <span class="hero-window-note" title="Returns and breadth follow this window">returns &amp; breadth follow this window</span>
+    </div>
+    <div id="cards-map-slot" class="cards-map-slot"></div>
+  </section>
+  <aside id="today-rail" class="today-rail" aria-label="Today essentials"></aside>
+</div>
+
+<!-- STEP 3 (Desk V2 handoff 2026-09-26): TODAY is the landing screen, for BOTH
+     modes. It sits immediately after the header, carries data-el-wrap="today" so
+     desk_audit.cjs --manifest can scope the manifest check to it, and holds only
+     the elements named in Desk V2 §3. Every other surface (the 4-step stepper, the
+     Pro view bar, the window buttons) is removed from the daily path in Step 3 and
+     routed from the Explore menu in Step 5. ui/js/today.js renders into it. -->
+<main id="today" data-el-wrap="today"></main>
+
+<!-- I1 (design uplift Part I1): the PULSE STRIP — one 36px sticky row that carries
+     the market pulse on EVERY screen. It is the chrome-budget answer (addendum
+     §4.1): the tape, the sector pills and the legend clutter collapse into this.
+     ADDITIVE, per the owner's DEC-005: the tape STAYS until the strip is built AND
+     gated with no loss — nothing is removed by shipping this. ui/js/app.js owns the
+     items (renderPulseStrip); every value comes from the payload field named in the
+     item's hover copy. -->
+<div class="pulse-strip" id="pulse-strip" role="group" aria-label="Market pulse — regime, breadth energy, net breadth, participation, portfolio risk, surveillance feed"></div>
+
+<!-- Legacy step navigation used only by its explicit detail links. -->
+<nav class="beginner-stepper" data-explain="stepper" id="beginner-stepper">
+  <button type="button" class="step-btn on" data-step="s1" data-explain="stepper"><span class="step-num">1</span> Tonight <span class="step-desc">Market Story</span></button>
+  <button type="button" class="step-btn" data-explain="stepper" data-step="s2"><span class="step-num">2</span> Map <span class="step-desc">Action & Sectors</span></button>
+  <button type="button" class="step-btn" data-explain="stepper" data-step="s3"><span class="step-num">3</span> Stock Story <span class="step-desc">Plan & Risk</span></button>
+  <button type="button" class="step-btn" data-explain="stepper" data-step="s4"><span class="step-num">4</span> Watchlist <span class="step-desc">Pre-Market Plan</span></button>
+  <button type="button" class="step-btn" data-explain="stepper" id="btn-b-settings" onclick="openSettingsModal()" style="margin-left:auto; border-color:#f59e0b; color:#fbbf24;"><span class="step-num" style="background:#f59e0b; color:#000;"><svg class="ic" width="11" height="11" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 5.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z"/><path d="M8 1.4v1.8M8 12.8v1.8M1.4 8h1.8M12.8 8h1.8M3.3 3.3 4.6 4.6M11.4 11.4l1.3 1.3M12.7 3.3l-1.3 1.3M4.6 11.4l-1.3 1.3"/></svg></span> Settings & Gates</button>
+</nav>
+
+<!-- Words-mode filters for the Map step (Step 2) -->
+<div class="beginner-filterbar" data-explain="filterbar" id="beginner-filterbar">
+  <div class="b-fb-item">
+    <span class="muted">Show:</span>
+    <select id="b-filter-show">
+      <option value="all">All Stocks</option>
+      <option value="fno">Futures and options only</option>
+      <option value="coiled">Tight bases (RMV ≤ 15)</option>
+      <option value="rvol">Unusual volume (rVol ≥ 2×)</option>
+    </select>
+  </div>
+  <div class="b-fb-item">
+    <span class="muted">Sector:</span>
+    <select id="b-filter-sector">
+      <option value="">All Sectors</option>
+    </select>
+  </div>
+  <div class="b-fb-item">
+    <span class="muted">Sort:</span>
+    <select id="b-filter-sort">
+      <option value="winners">Biggest Gainers</option>
+      <option value="losers">Biggest Decliners</option>
+      <option value="rvol">Highest volume ratio</option>
+      <option value="rs">Relative strength</option>
+    </select>
+  </div>
+  <button type="button" class="btn-reset" id="b-filter-reset">Reset</button>
+</div>
+
+<!-- S1: Tonight Landing Dashboard -->
+<div id="screen-s1" class="beginner-screen"></div>
+
+<!-- S3: Stock Story (Plan & Risk) -->
+<div id="screen-s3" class="beginner-screen" style="display:none;"></div>
+
+<!-- S4: Watchlist & Position Sizing Calculator -->
+<div id="screen-s4" class="beginner-screen" style="display:none;"></div>
+
+<!-- Sector Leadership Ribbon (Strongest Sectors at a glance) -->
+<div class="sectorribbon" id="sectorribbon">
+  <span class="sec-tagline"><svg class="ic" width="13" height="13" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M1.8 6.2 8 2.4l6.2 3.8"/><path d="M3.4 6.6v6.6M6.6 6.6v6.6M9.4 6.6v6.6M12.6 6.6v6.6"/><path d="M2.2 13.4h11.6"/></svg> Strongest Sectors:</span>
+  <div class="sec-pills" id="sec-pills"></div>
+</div>
+
+<!-- A5: static ranked strips. The scrolling marquee is gone (moving click target).
+     Top 8 by the same rank metric the marquee sorted on, plus a "+N more" expander
+     that reveals the rest of the ranked list. No motion, no duplicated pills. -->
+<div class="rank-strips" data-explain="rank-strip" id="rank-strips" hidden>
+  <div class="rank-strip" id="ind-ticker" role="group" aria-label="Top industries by 20-day group relative strength — static ranked strip" hidden>
+    <span class="rank-strip-label">Top industries</span>
+    <div class="rank-strip-items" id="ind-ticker-track"></div>
+    <button type="button" class="rank-more" id="ind-ticker-more" data-strip="ind-ticker" aria-expanded="false" hidden></button>
+  </div>
+  <div class="rank-strip" id="sub-ticker" role="group" aria-label="Leading sub-industries by 20-day group relative strength — static ranked strip" hidden>
+    <span class="rank-strip-label">Leading sub-industries</span>
+    <div class="rank-strip-items" id="sub-ticker-track"></div>
+    <button type="button" class="rank-more" id="sub-ticker-more" data-strip="sub-ticker" aria-expanded="false" hidden></button>
+  </div>
+</div>
+
+<!-- Band 1 · TAPE -->
+<!-- item 9: pointed at #map, which is hidden by default (Today is the landing
+     screen — see app.css ~L429, "#map is hidden" on first view) so the link
+     looked unclickable: focusing/activating it jumped to a display:none target
+     with nothing visibly happening. Points at the Today hero instead, which is
+     always the first thing rendered. -->
+<a class="skip-link" href="#today">skip to Today</a>
+<div class="tape-wrap" id="band-tape">
+  <h2 class="sr-only">Market tape and regime</h2>
+  <div id="flip-consequence" data-explain="flip-note" class="flip-note" hidden></div>
+  <div id="degraded-banner" hidden><svg class="ic" width="13" height="13" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Caution" style="vertical-align:-0.14em;"><path d="M8 2.4 14.2 13H1.8L8 2.4Z"/><path d="M8 6.4v3.4"/><path d="M8 11.4h.01"/></svg> Some analysis features did not load. Average daily range (ADR), average true range (ATR), relative strength (RS), and Reactor activity values are missing. Rebuild when Unidesk features are available.</div>
+  <div id="frozen-note" data-explain="frozen-note" class="frozen-note" hidden>market stats — always current session (do not follow the timeframe buttons)</div>
+  <div class="regimestrip" id="regimestrip">
+    <div class="tape-badge-card regime-BEAR">
+      <div class="tape-badge-regime">BEAR</div>
+      <div class="tape-badge-slope">stable</div>
+      <span class="regime-sr-text" style="display:none;">REGIME: BEAR (DETERIORATION)</span>
+    </div>
+
+    <details class="tape-more" data-explain="tape-more" id="tape-more">
+      <summary>Market direction and more tape metrics (participation, conviction, liquidity, risk)</summary>
+      <div class="regimestrip-more">
+<div class="tape-block tape-direction">
+      <div class="tape-block-title">MARKET DIRECTION</div>
+      <div class="tape-row" data-explain="tape-median"><span class="tape-k">typical stock return</span> <span class="tape-v num" id="tape-direction-median">Not available</span></div>
+      <div class="tape-row" data-explain="tape-session"><span class="tape-k">session</span> <span class="tape-v num" id="tape-direction-session">Not available</span></div>
+      <div class="tape-row" data-explain="tape-netbreadth"><span class="tape-k">more risers than fallers by</span> <span class="tape-v num" id="tape-direction-net">Not available</span></div>
+      <div class="tape-row" data-explain="tape-advdec"><span class="tape-k">stocks up / stocks down</span> <span class="tape-v num" id="tape-direction-advdec">Not available / Not available</span></div>
+      <div class="tape-row tape-direction-source" id="tape-direction-scope" data-explain="tape-direction-scope">Counts include ETFs · session not reported</div>
+    </div>
+
+<div class="tape-block tape-participation">
+      <div class="tape-block-title">PARTICIPATION</div>
+      <div class="tape-row" data-explain="tape-breadth50"><span class="tape-k">above 50-day average</span> <span class="tape-v num" id="tape-breadth50">37.7%</span></div>
+      <div class="tape-row" data-explain="tape-slope5d"><span class="tape-k">5-day change</span> <span class="tape-v num down">▼0.1pp / 5d</span></div>
+      <div class="tape-row" data-explain="tape-above20200"><span class="tape-k">&gt;20d</span> <span class="tape-v num">35.0%</span> <span class="tape-k" style="margin-left:6px;">&gt;200d</span> <span class="tape-v num">46.6%</span></div>
+      <div class="tape-row" data-explain="tape-nhnnl"><span class="tape-k">net NH-NL</span> <span class="tape-v num">+0.4%</span></div>
+    </div>
+
+    <div class="tape-block tape-conviction">
+      <div class="tape-block-title">CONVICTION</div>
+      <div class="tape-row" data-explain="tape-volratio"><span class="tape-k">market volume ratio</span> <span class="tape-v num" id="tape-volratio">0.85x</span></div>
+      <div class="tape-row" data-explain="tape-medrvol"><span class="tape-k">median relative volume (rVol)</span> <span class="tape-v num">0.57x</span></div>
+      <div class="tape-row" data-explain="tape-surge"><span class="tape-k">volume surge count</span> <span class="tape-v num">257 (rVol&ge;2)</span></div>
+      <div class="tape-row" data-explain="tape-actvsurge"><span class="tape-k">active surges</span> <span class="tape-v num">93 (49A/44D) · busiest: Transport Infrastructure</span></div>
+    </div>
+
+    <div class="tape-block tape-risk">
+      <div class="tape-block-title">RISK</div>
+      <div class="tape-row" data-explain="tape-atrp"><span class="tape-k">median ATR (% of price)</span> <span class="tape-v num">3.9%</span></div>
+      <div class="tape-row" data-explain="tape-dispersion"><span class="tape-k">dispersion</span> <span class="tape-v num">1.86pp</span></div>
+      <div class="tape-row" data-explain="tape-volstate"><span class="tape-k">vol state</span> <span class="tape-v num">wide + falling</span></div>
+    </div>
+  
+      </div>
+    </details>
+    </div>
+
+  <div class="tape-subbar">
+    <div class="tape-spark-section">
+      <svg width="140" height="24" viewBox="0 0 140 24" class="tape-sparkline" aria-hidden="true"><line x1="0" y1="8.2" x2="140" y2="8.2" stroke="#334155" stroke-dasharray="3 2" /><polyline fill="none" stroke="#60a5fa" stroke-width="1.5" points="0.0,4.7 2.4,2.3 4.7,2.0 7.1,2.5 9.5,3.8 11.9,11.3 14.2,7.7 16.6,3.4 19.0,2.2 21.4,5.4 23.7,4.0 26.1,4.7 28.5,6.0 30.8,4.7 33.2,4.4 35.6,7.6 38.0,10.1 40.3,9.8 42.7,7.0 45.1,9.6 47.5,8.1 49.8,10.0 52.2,8.2 54.6,3.7 56.9,4.2 59.3,2.3 61.7,2.4 64.1,2.4 66.4,4.0 68.8,5.0 71.2,6.5 73.6,7.1 75.9,7.3 78.3,8.8 80.7,7.4 83.1,6.7 85.4,8.0 87.8,8.1 90.2,7.0 92.5,8.2 94.9,7.6 97.3,9.7 99.7,11.8 102.0,13.8 104.4,10.9 106.8,9.8 109.2,11.9 111.5,11.7 113.9,12.7 116.3,13.6 118.6,15.6 121.0,22.0 123.4,21.8 125.8,20.6 128.1,16.8 130.5,16.5 132.9,16.5 135.3,13.9 137.6,18.7 140.0,16.9" /></svg>
+      <span class="tape-sub-label" data-explain="tape-spark">Stocks above 50-day average, 60 sessions</span>
+      <span class="tape-sub-sep">·</span>
+      <span class="tape-flip-text" data-explain="tape-flip">flipped BEAR 1 session ago (2026-09-24)</span>
+    </div>
+    <details class="tape-baserate-section">
+      <!-- V1-C (2026-10-07, amateur-comprehension pass): the summary read "EP
+           baseline rate" and the sentence opened on the compound code
+           "BEAR·STABLE". This block sits in the tape band, which is visible on
+           most screens, so both were read far more often than their wording
+           deserved. The acronym is expanded at its first use, the two regime
+           words are joined by English instead of a middle dot, and the two
+           numbers, the 3-day mark and both sample sizes are unchanged. -->
+      <summary><span class="tape-br-bullet">▸</span> Episodic pivot baseline rate <span class="tape-method-btn" data-explain="tape-method">[ method ]</span></summary>
+      <span class="tape-br-text" data-explain="tape-baserate" id="tape-baserate-text">In a BEAR market with a stable breadth reading, over 134 sessions: 40.8% of Episodic Pivot (EP) setups closed above the pivot after 3 days (n=500). Baseline across all states: 66.6% (n=48,152).</span>
+    </details>
+  </div>
+</div>
+
+<!-- Cross-Cutting Global Filter Bar -->
+<details class="filterbar-details" id="filterbar-details">
+  <summary>Map filters (liquidity, universe, sector)</summary>
+<div class="filterbar" data-explain="filterbar" id="filterbar">
+  <div class="fb-left">
+    <div class="fb-search-wrap">
+      <span class="fb-search-icon"><svg class="ic" width="13" height="13" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M7.2 2.8a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8Z"/><path d="M10.6 10.6 14 14"/></svg></span>
+      <input type="text" id="fb-search" placeholder="Find a symbol or industry… (press / to focus)" aria-label="Find a symbol or industry">
+      <button type="button" class="fb-search-clear" id="fb-clear" title="Clear search"><span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="fb-item">
+      <span class="muted">Universe:</span>
+      <select id="filter-universe" aria-label="Filter universe">
+        <option value="all">All Stocks</option>
+        <option value="fno">Futures and options only (210)</option>
+        <option value="cash">Cash Market</option>
+        <option value="ipo">Recent IPOs (1Y)</option>
+      </select>
+    </div>
+    <div class="fb-item">
+      <span class="muted">Average daily traded value ≥</span>
+      <input type="number" id="filter-min-adtv" value="2" min="0" step="0.5" style="width:48px;" aria-label="Minimum average daily traded value (ADTV), in ₹ crore">
+      <span class="muted">₹ crore</span>
+    </div>
+    <div class="fb-item">
+      <span class="muted">Liquidity:</span>
+      <label class="radiotoggle"><input type="radio" name="liqmode" value="dim" checked> Dim</label>
+      <label class="radiotoggle"><input type="radio" name="liqmode" value="hide"> Hide</label>
+    </div>
+    <div class="fb-item">
+      <select id="filter-sector" aria-label="Filter by sector"></select>
+      <select id="filter-industry" aria-label="Filter by industry"></select>
+      <label class="insettoggle"><input type="checkbox" id="showetf"> ETFs</label>
+    </div>
+    <button type="button" class="btn-reset" id="fb-reset" title="Reset all filters">Reset</button>
+  </div>
+  <div class="fb-status" id="fb-status">
+    Active: average daily traded value ≥ ₹2 crore · ETFs hidden
+  </div>
+</div>
+</details>
+
+
+<!-- Hot Themes Ribbon -->
+<div class="themeribbon" data-explain="themepill" id="themeribbon">
+  <canvas id="flowcanvas"></canvas>
+  <span class="tagline"><span aria-hidden="true">●</span> Leading</span>
+  {hot_theme_pills}
+</div>
+
+<div id="summary" style="display:none;"></div>
+
+<!-- Screen 0: Band 2 Breadth Command (V1 Phase 6 — §6.2/§6.3) -->
+<!-- ui/js/breadth_command.js owns this container's DOM: 7 DPR canvases (heartbeat,
+     net-breadth gauge, A/D river, participation ridgeline, NH−NL, Stockbee ratios,
+     XP dial), the thrust-lamp row, the readouts and the scrub/pin affordances. -->
+<div id="breadthwrap" data-explain="view-breadth" style="display:none;"></div>
+
+<!-- Data Health screen (Desk V2 §5.4); S-64 appends the Live inputs section
+     (provider capability / clocks / gaps / rate limits / redacted outbox). -->
+<div id="datahealthwrap" data-explain="view-datahealth" style="display:none;"></div>
+
+<!-- S-64: Explore › Watchlist — the bounded shortlist monitor (gauge rows,
+     proximity/age sort, pause per name; explicit overflow). Rendered from the
+     existing observation store by feed_health.js; off state complete by itself. -->
+<div id="watchlistwrap" style="display:none;"></div>
+
+<!-- Research Lab: source-bound historical studies, no live rankings or recommendations. -->
+<div id="labwrap" data-explain="view-lab" style="display:none;"></div>
+<div id="screenerwrap" data-explain="view-screener" style="display:none;"></div>
+
+<!-- Screen 0: Band 2 Industry Matrix View -->
+<div id="themeswrap" data-explain="view-themes" style="display:none;">
+  <!-- DEC-113 / S-14c (2026-10-10). Themes had no host of its own: SCREENS.themes
+       named #matrixwrap + view "matrix", the same as SCREENS.matrix, so the two routes
+       rendered one screen and their screenshots were byte-identical. This is Themes'
+       own discovery surface - ranked groups with the member count, breadth and movement
+       read as METRICS rather than the Matrix table's full comparator columns. It reuses
+       #matrix-tbody (renderMatrix fills it; dataset.screen === "themes" hides the Matrix
+       --only toolbar affordances) so no second renderer and no changed analytics.
+       Deep Themes rebuild (top/emerging lists, selected history, cohort restore) is
+       S-41; this host only stops the alias. -->
+  <div class="matrix-table-wrap">
+    <table class="matrix-table themes-table" id="themestable">
+      <thead>
+        <tr>
+          <th data-sort="rankRs63">Rank</th>
+          <th data-sort="name">Group</th>
+          <th data-sort="medianRel63d">3-month return vs market median</th>
+          <th data-sort="medianRel5d">5-day return vs market median</th>
+          <th data-sort="breadth">Rising stocks (%)</th>
+          <th data-sort="themeRvol">20-day volume ratio</th>
+          <th data-sort="turnoverCr">Average daily traded value (&#8377; Cr)</th>
+          <th data-sort="setupCount">Setups</th>
+          <th data-explain="matrix-coverage">Eligible / total</th>
+        </tr>
+      </thead>
+      <tbody id="themes-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="matrixwrap" data-explain="view-matrix" style="display:none;">
+  <div class="matrix-toolbar">
+    <div class="matrix-grain-group">
+      <span class="muted">Group level:</span>
+      <button type="button" class="grain-btn" data-grain="sector">Sector</button>
+      <button type="button" class="grain-btn on" data-grain="industry">Industry</button>
+      <button type="button" data-grain="sub" class="grain-btn">Sub-Industry</button>
+    </div>
+    <div class="matrix-sort-group">
+      <span class="muted">Sort by:</span>
+      <select id="matrix-sort-field">
+        <option value="rankRs63">Rank (3M RS)</option>
+        <option value="rankDelta5d">Older rank change · 5 sessions · provisional</option>
+        <option value="name">Theme Name (A-Z)</option>
+        <option value="stateToken">Older movement label · provisional</option>
+        <option value="medianRel1d">1D Relative Return</option>
+        <option value="medianRel5d">5D Relative Return</option>
+        <option value="medianRel20d">20D Relative Return</option>
+        <option value="medianRel63d">63D Relative Return</option>
+        <option value="breadth">Breadth %</option>
+        <option value="themeRvol">20-day volume ratio</option>
+        <option value="turnoverCr">Average daily traded value (₹ Cr)</option>
+        <option value="setupCount"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M9.2 1.6 3.6 9.1h4L6.9 14.4l5.6-7.5h-4l.7-5.3Z"/></svg> Shortlist Setups</option>
+        <option value="score">Combined activity score (experimental)</option>
+      </select>
+    </div>
+    <label>Direction <select id="matrix-direction"><option value="asc">Ascending</option><option value="desc">Descending</option></select></label>
+    <label>Find group <input id="matrix-query" type="search"></label>
+    <button type="button" id="matrix-reset">Reset filters</button>
+    <div class="matrix-actions">
+      <span class="muted" id="matrix-summary-count">Showing themes</span>
+      <button type="button" class="btn" id="btn-export-csv" title="Export current filtered matrix to CSV" style="background:#1e293b; border:1px solid #3b82f6; color:#60a5fa; border-radius:3px; padding:3px 10px; font-size:11px; cursor:pointer; font-weight:700;"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 2v7.4"/><path d="M5.2 6.6 8 9.4l2.8-2.8"/><path d="M2.6 11.6v1.8h10.8v-1.8"/></svg> Export CSV</button>
+    </div>
+    <details class="muted" id="matrix-score-help"><summary>Combined activity score: meaning and formula</summary><p>Experimental index, not a percent, probability, or validated edge. Formula, rounded to 2 decimals: 0.4 × median member RS20 (20-session relative return versus market) + 15 × (median member 20-day volume ratio − 1) + 0.2 × (breadth% − 50) + 10 × (median reactor activity value − 1). Breadth is the percent of group members with a positive session return. Missing inputs default to RS20 0, volume ratio 1, and reactor 1; these contribute zero. If the group has no members, breadth defaults to 0%, so its formula term is −10. Larger scores sort first.</p></details>
+  </div>
+  <div id="matrix-rank-bump" aria-label="Theme cross-window relative-return ranks"></div>
+  <div class="matrix-table-wrap">
+    <table class="matrix-table" id="matrixtable">
+      <thead>
+        <tr>
+          <th data-sort="name">Theme / Industry</th>
+          <th data-sort="stateToken" title="Saved source label is preserved. Its meaning over time has not been checked.">Older movement label · provisional</th>
+          <th data-sort="rankDelta5d" title="Change in the older rank over 5 sessions. Its persistence has not been checked.">Older rank change · 5 sessions · provisional</th>
+          <th data-sort="medianRel1d" title="Median theme return minus the market median return, in percentage points.">1-day return vs market median</th>
+          <th data-sort="medianRel5d" title="Median theme return minus the market median return, in percentage points.">5-day return vs market median</th>
+          <th data-sort="medianRel20d" title="20-day relative-strength measure from the source; the population can differ from other windows.">20-day relative strength</th>
+          <th data-sort="medianRel63d" title="63-day relative-strength measure from the source; the population can differ from other windows.">63-day relative strength</th>
+          <th data-sort="breadth" data-explain="jargon-breadth" title="Share of eligible stocks in the theme that rose in the selected session.">Rising stocks (%)</th>
+          <th data-sort="themeRvol" data-explain="sc-stat-rvol20" title="Median stock volume divided by its 20-day average volume.">20-day volume ratio</th>
+          <th data-sort="turnoverCr" data-explain="sc-stat-adtv20" title="Average daily traded value, in crore rupees.">Average daily traded value (₹ Cr)</th>
+          <th data-sort="setupCount" data-explain="setup-badge"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M9.2 1.6 3.6 9.1h4L6.9 14.4l5.6-7.5h-4l.7-5.3Z"/></svg> Setups</th>
+          <th data-explain="matrix-coverage" title="Eligible stocks with a value / total stocks in this group.">Eligible / total</th>
+        </tr>
+      </thead>
+      <tbody id="matrix-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Screen 1: Cards View -->
+<div id="map-legend" class="map-legend" hidden>
+      <span class="lg-item"><i class="lg-swatch" style="background:#16a34a;"></i>up today (darker = larger rise)</span>
+      <span class="lg-item"><i class="lg-swatch" style="background:#dc2626;"></i>down today</span>
+      <span class="lg-item"><i class="lg-swatch" style="background:#3f3f46;"></i>little change</span>
+      <span class="lg-item"><b><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 2.4l1.7 3.5 3.9.6-2.8 2.7.7 3.9L8 11.3l-3.5 1.8.7-3.9-2.8-2.7 3.9-.6L8 2.4Z"/></svg></b> opened strong and held all day</span>
+      <span class="lg-item"><span class="thin-tag">·thin</span> small, thinly traded name — exit is hard</span>
+      <span class="lg-item"><b>b 77%</b> = share of that group's stocks rising</span>
+      <span class="lg-item"><b>+RS</b> = strength vs the rest of the market</span>
+    </div>
+    <main id="map"></main>
+
+<!-- Screen 2: Breadth Flow (V1 Phase 5 — replaces the old scatter's content) -->
+<div id="bubblewrap" data-explain="view-flow">
+  <!-- ui/js/breadth_flow.js owns this container's DOM (one DPR canvas + DOM
+       column footers + the hover mini-card). The old scatter canvas and its
+       caption were removed in Phase 5; the module clears the container itself. -->
+</div>
+
+<!-- Screen 3: Sector RRG View -->
+<div id="rrgwrap">
+  <div class="rrg-motion-controls">
+    <button type="button" class="ctrlbtn" id="btn-rrg-play" aria-controls="rrg" title="Replay the available 10-session sector-strength history">Replay last 10 sessions</button>
+    <span class="rrg-motion-status muted" id="rrg-play-status" role="status" aria-live="polite">Full tail shown</span>
+  </div>
+  <canvas id="rrg" aria-label="Relative Rotation Graph of Sectors"></canvas>
+    <div id="rrg-legend" class="rrg-legend" aria-hidden="false"></div>
+  <p class="muted" style="margin:6px 2px 0" id="rrgnote"></p>
+  <label class="st-label-cb" style="margin:4px 2px; display:inline-flex;"><input type="checkbox" id="cb-rrg-multiples"> small multiples (one panel per sector)</label>
+  <div id="rrg-multiples" class="rrg-multiples" hidden></div>
+  <div class="rrg-table-wrap">
+    <table class="rrg-table" data-explain="rrg-axes" id="rrgtable">
+      <thead>
+        <tr><th>Sector</th><th>Quadrant</th><th>RS-Ratio (strength vs index)</th><th>RS-Momentum (change in strength)</th><th>Heading angle (direction)</th><th>Members</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Screen 4: Tactical Setup Radar Shortlist View (Band 3) -->
+<div id="radarwrap" data-explain="view-radar">
+  <h2 class="sr-only">Tactical setup shortlist</h2>
+  <div class="shortlist-toolbar">
+    <div class="st-left">
+    </div>
+    <details class="radar-sizing-details" id="radar-sizing-details">
+      <summary>Position sizing</summary>
+<div class="st-right">
+      <span class="st-sizing-label">Position Sizing:</span>
+      <label class="st-field">Capital ₹<input type="number" id="inp-capital" value="150000" step="50000"></label>
+      <label class="st-field">Risk per trade (%)<input type="number" id="inp-risk-pct" value="2.0" step="0.25" min="0.1" max="10"></label>
+      <label class="st-field">Maximum exposure (%)<input type="number" id="inp-max-exp" value="25.0" step="5" min="5" max="100"></label>
+      <span id="sizing-input-status" class="st-sizing-status" role="status" aria-live="polite" style="color:#f87171; font-weight:700;"></span>
+    </div>
+    </details>
+  </div>
+  <div class="radar-viewbar">
+    <label class="st-field" id="lbl-show-played" style="display:none" title="Include names whose base already failed (played out). Hidden by default."><input type="checkbox" id="cb-show-played" data-explain="show-played"> Show played-out (base failed)</label>
+    <span class="st-counts" id="stage-nobase-note" data-explain="brief-shortlist"></span>
+    <!-- PART A / A5 (2026-09-23): the legend strip is REMOVED from the radar.
+         The screen decodes itself now — every column header carries the word
+         version as a hover (the copy registry), the jargon is gone from Words
+         mode, and the family tags carry their own explainers. -->
+  </div>
+  <div class="radar-grid">
+    <div class="radar-col col-ep" id="col-ep">
+      <div class="radar-col-head">
+        <span id="title-ep"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M9.2 1.6 3.6 9.1h4L6.9 14.4l5.6-7.5h-4l.7-5.3Z"/></svg> Earnings & Episodic Catalysts</span>
+        <span class="radar-col-badge" id="badge-ep">0</span>
+      </div>
+      <div class="radar-cards" id="cards-ep"></div>
+      <div class="col-footer" id="foot-ep"></div>
+    </div>
+    <div class="radar-col col-ipo" id="col-ipo">
+      <div class="radar-col-head">
+        <span id="title-ipo"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 1.8c2.4 1.6 3.5 4.2 3.2 7L8 11.8 4.8 8.8C4.5 6 5.6 3.4 8 1.8Z"/><path d="M4.8 9.4 2.6 12M11.2 9.4 13.4 12"/><path d="M8 5.1a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/></svg> IPO Base Breakouts</span>
+        <span class="radar-col-badge" id="badge-ipo">0</span>
+      </div>
+      <div class="radar-cards" id="cards-ipo"></div>
+      <div class="col-footer" id="foot-ipo"></div>
+    </div>
+    <div class="radar-col col-pullback" id="col-pullback">
+      <div class="radar-col-head">
+        <span id="title-pullback"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 2.4a5.6 5.6 0 1 0 0 11.2 5.6 5.6 0 0 0 0-11.2Z"/><path d="M8 5.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z"/><path d="M8 7.3a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Z"/></svg> High-RS MA Pullbacks</span>
+        <span class="radar-col-badge" id="badge-pullback">0</span>
+      </div>
+      <div class="radar-cards" id="cards-pullback"></div>
+      <div class="col-footer" id="foot-pullback"></div>
+    </div>
+    <div class="radar-col col-squeeze" id="col-squeeze">
+      <div class="radar-col-head">
+        <span id="title-squeeze"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M13.6 8A5.6 5.6 0 1 1 8 2.4"/><path d="M11 8a3 3 0 1 1-3-3"/><path d="M8 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg> Coiling Squeezes</span>
+        <span class="radar-col-badge" id="badge-squeeze">0</span>
+      </div>
+      <div class="radar-cards" id="cards-squeeze"></div>
+      <div class="col-footer" id="foot-squeeze"></div>
+    </div>
+  </div>
+  <!-- P3-08 item 5 (IR2-UI lane U1): the `New listings` fresh-IPO SCOUTING strip.
+       It sits ABOVE the Part K Focus Zone (#fz-zone — app.js's renderFocusZone
+       creates that node and inserts it directly above this same #radar-sections
+       line, so the strip stays first) and is never part of the plan cards or the
+       8/5/3 caps. app.js renders into #nl-strip ONLY when payload.ipoRadar exists;
+       without it the node is emptied, hidden and removed (contract §3.7: no
+       shell, no placeholder, no error). Beginner counterpart id: #nl-strip-s1. -->
+  <div class="nl-strip" id="nl-strip" hidden></div>
+  <!-- S-32 live shortlist facet host: ui/js/live_facet.js renders window.LIVE_SHORTLIST
+       when present; otherwise the honest DISABLED state (DEC-064). Additive only. -->
+  <div id="live-facet" class="live-facet" hidden></div>
+  <!-- All setups tabs: Ready · Almost · Not tradeable · Watch · New listings (Desk V2 §5.2) -->
+  <div class="radar-tabs" id="radar-tabs" role="tablist" aria-label="All setups categories">
+    <button type="button" class="radar-tab on" role="tab" aria-selected="true" data-tab="ready">Ready</button>
+    <button type="button" class="radar-tab" role="tab" aria-selected="false" data-tab="almost">Almost</button>
+    <button type="button" class="radar-tab" role="tab" aria-selected="false" data-tab="not-tradeable">Not tradeable</button>
+    <button type="button" class="radar-tab" role="tab" aria-selected="false" data-tab="watch">Watch</button>
+    <button type="button" class="radar-tab" role="tab" aria-selected="false" data-tab="new-listings">New listings</button>
+  </div>
+  <div id="all-setups-nl" class="all-setups-nl" style="display:none;"></div>
+  <div class="radar-sections" id="radar-sections"></div>
+  <div class="shortlist-suppression" id="shortlist-suppression"></div>
+</div>
+
+<!-- Screen 5: Track record (Pro) — the FULL past-call history, decoded once from payload.trackRecordGz -->
+<div id="trackwrap" data-explain="view-track" style="display:none;">
+  <h2 class="sr-only">Track record — full past-call history</h2>
+  <div class="tr-head">
+    <span class="tr-title">Track record</span>
+    <span class="tr-headline" id="tr-headline">—</span>
+    <span class="tr-fresh" id="tr-fresh"></span>
+    <button type="button" class="drawer-explain-open" id="tr-explain-open" aria-expanded="false" aria-controls="tr-explain-panel" title="Optional assistant. Nothing is sent until you press the button.">Explain this day</button>
+  </div>
+  <!-- S-68: the Record screen's inline Explain disclosure host (the SAME service). -->
+  <div id="tr-explain-panel" class="exp-panel" hidden aria-live="polite"></div>
+  <div class="tr-chips" id="tr-chips" role="group" aria-label="Filter days by tier"></div>
+  <div class="tr-body">
+    <div class="tr-daylist" id="tr-days" role="group" aria-label="Track-record days (newest first)"></div>
+    <div class="tr-main">
+      <div class="tr-dayhead" id="tr-dayhead"></div>
+      <div class="tr-agg" id="tr-agg"></div>
+      <div class="tr-table-wrap">
+        <table class="tr-table" id="tr-table">
+          <thead>
+            <tr>
+              <th scope="col">symbol</th>
+              <th scope="col">setup</th>
+              <th scope="col" title="p0 = close on the shortlist session, as stored">p0</th>
+              <th scope="col" title="Return after 1 session, as % of p0 (shortlist-session close)">r1</th>
+              <th scope="col" title="Return after 3 sessions, as % of p0 (shortlist-session close)">r3</th>
+              <th scope="col" title="Return after 5 sessions, as % of p0 (shortlist-session close)">r5</th>
+              <th scope="col" title="Return after 10 sessions, as % of p0 (shortlist-session close)">r10</th>
+              <th scope="col" title="Return after 21 sessions, as % of p0 (shortlist-session close)">r21</th>
+              <th scope="col" title="Return after 63 sessions, as % of p0 (shortlist-session close)">r63</th>
+              <th scope="col" title="MFE = largest rise in the measured window, as % of p0">mfe</th>
+              <th scope="col" title="MAE = largest drop in the measured window, as % of p0">mae</th>
+              <th scope="col">flags</th>
+            </tr>
+          </thead>
+          <tbody id="tr-tbody"></tbody>
+        </table>
+      </div>
+      <p class="tr-note" id="tr-note"><b>Open:</b> the measurement window has not ended. The cell shows the return so far; it is not filled with zero. Hover for elapsed and required sessions.</p>
+      <p class="tr-note">p0 is the close on the shortlist session. MFE is the largest rise; MAE is the largest drop during the measured window. Both are percentages of p0.</p>
+      <p class="tr-note"><b>Basis flagged:</b> a one-session move above 35% appears in the measured window. This may indicate a corporate action. It is flagged but not adjusted; values remain as measured.</p>
+      <p class="tr-note">Original records and rebuilt snapshots are shown separately. Rows stay in their saved order.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Slide-Out Stock Dossier Drawer -->
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-symbol">
+  <!-- 1. Header -->
+  <div class="drawer-header-row">
+    <div class="drawer-head-main">
+      <div class="drawer-title-line">
+        <h2 class="drawer-title" id="d-symbol">RELIANCE</h2>
+        <span class="d-val num" id="d-price">₹2,840.50</span>
+        <span class="d-val num up" id="d-change">+2.40%</span>
+      </div>
+      <div class="drawer-meta-line" id="d-meta-line">
+        <span class="d-family" id="d-family">MA_PULLBACK</span> ·
+        <span class="d-rs" id="d-rs">RS 94</span> ·
+        <span class="d-sub" id="d-sub">Oil &amp; Gas Refining · Petrochemicals</span>
+        <span class="d-in-plan" id="d-in-plan"></span>
+      </div>
+    </div>
+    <div class="drawer-nav">
+      <button type="button" class="d-theme-back" id="d-theme-back" hidden aria-label="Back to theme">&#8249; Theme</button>
+      <button class="drawer-close" id="drawerclose" aria-label="Close drawer"><span aria-hidden="true">✕</span> Close</button>
+    </div>
+  </div>
+
+  <div id="d-hazards-wrap" style="display:none; margin:4px 0;"></div>
+
+  <!-- 2. Chart (120 bars, 10/20 EMA, trigger/stop/target lines, R-ladder rail) -->
+  <div id="d-multi-clock" class="drawer-clocks" data-el="drawer-multi-clock" hidden></div>
+
+  <div class="drawer-chart-section" id="drawer-chart-wrap">
+    <div class="luxhud" id="luxhud">
+      <span class="hud-title">120-bar candles and volume · EMA 10/20</span>
+      <button type="button" class="btn-cw-expand" id="btn-drawer-expand" onclick="openChartWorkspace(STATE.selectedSymbol)"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M2.4 6V2.4H6M10 2.4h3.6V6M13.6 10v3.6H10M6 13.6H2.4V10"/></svg> Expand</button>
+      <div class="bm-hud" id="d-bm-hud" title="63-session excess return vs universe benchmark composite">
+        <span class="bm-hud-metric" id="d-bm-metric">+2.1pp</span>
+      </div>
+    </div>
+    <div id="lux-chart-container" style="width:100%; height:200px; position:relative; background:#080c10;"></div>
+    <div id="d-scenario" class="scenario-readout" hidden role="status"></div>
+  </div>
+
+  <!-- 3. WHY (max 3 bullets) -->
+  <div class="drawer-section drawer-why-section" id="drawer-why">
+    <div class="drawer-section-title drawer-why-title"><span>WHY</span><button type="button" class="drawer-explain-open" id="d-explain-open" aria-expanded="false" aria-controls="d-explain-panel" title="Optional assistant. Nothing is sent until you press the button.">Explain</button></div>
+    <p class="exp-idle-note">Optional assistant. Nothing is sent until you press the button.</p>
+    <ul class="drawer-why-list" id="d-why-list">
+      <li id="d-why-setup">Setup: —</li>
+      <li id="d-why-catalyst">Catalyst: —</li>
+      <li id="d-why-structure">Structure: —</li>
+    </ul>
+    <button type="button" class="drawer-explain-toggle" id="d-setup-explain-toggle"
+            aria-expanded="false" aria-controls="d-setup-explanation" onclick="toggleSetupExplanation()">Explain this setup</button>
+    <div class="drawer-setup-explanation" id="d-setup-explanation" hidden aria-live="polite">
+      <p class="setup-explain-observed" id="d-setup-explain-observed"></p>
+      <p class="setup-explain-status"><b>Detector status:</b> <span id="d-setup-explain-status">Not evaluated</span></p>
+      <p class="setup-explain-status-reason" id="d-setup-explain-status-reason"></p>
+      <div class="setup-explain-concepts" id="d-setup-explain-concepts"></div>
+      <h5 class="setup-explain-subhead">The five source stages - context, setup, trigger, entry, invalidation</h5>
+      <ol class="setup-explain-stages" id="d-setup-explain-stages"></ol>
+      <h5 class="setup-explain-subhead">Entry choices the source lists - none selected for you</h5>
+      <ul class="setup-explain-alternatives" id="d-setup-explain-alternatives"></ul>
+      <h5 class="setup-explain-subhead">Timeframes - daily / 75-minute / 15-minute</h5>
+      <div class="setup-explain-timeframes" id="d-setup-explain-timeframes"></div>
+      <h5 class="setup-explain-subhead">Invalidation, gaps and slippage</h5>
+      <ul class="setup-explain-invalidation" id="d-setup-explain-invalidation"></ul>
+      <h5 class="setup-explain-subhead">Source conflicts kept separate</h5>
+      <ul class="setup-explain-conflicts" id="d-setup-explain-conflicts"></ul>
+      <h5 class="setup-explain-subhead">Management and setup-specific exits - open questions, no answers selected</h5>
+      <p class="setup-explain-status"><b>Management status:</b> <span id="d-mgmt-status">Not evaluated</span></p>
+      <p class="setup-explain-status-reason" id="d-mgmt-status-reason"></p>
+      <ol class="setup-explain-mgmt" id="d-setup-explain-mgmt"></ol>
+      <h5 class="setup-explain-subhead">Structural risk, liquidity, slippage, circuits and events - this row's own measures</h5>
+      <div class="setup-explain-risk" id="d-setup-explain-risk"></div>
+      <h5 class="setup-explain-subhead">Eight-week hold versus the undefined eight-week pivot</h5>
+      <div class="setup-explain-holdpivot" id="d-setup-explain-holdpivot"></div>
+      <h5 class="setup-explain-subhead">Source management examples - attributed, not certified</h5>
+      <ul class="setup-explain-examples" id="d-setup-explain-examples"></ul>
+    </div>
+    <!-- S-67: the inline Explain disclosure (ui/js/explain.js, window.SATMapsAssistant).
+         Opened on demand by #d-explain-open; renders the S-65 evidence contract layers
+         (facts / source / generated / missing) from explain documents produced by the
+         S-65 validator + S-66 gate. With the assistant off it renders the named refusal
+         and NO dummy summary; hidden until the user presses Explain. -->
+    <div id="d-explain-panel" class="exp-panel" hidden aria-live="polite"></div>
+  </div>
+
+  <!-- 4. PLAN (4 lines) -->
+  <div class="drawer-section drawer-plan-section" id="drawer-plan">
+    <div class="drawer-section-title">PLAN</div>
+    <div id="d-price-ruler" class="sig-ruler-host" aria-live="polite"></div>
+    <div id="d-context-gauges" class="sig-gauges" aria-live="polite">
+      <div id="d-clrange" class="sig-gauge-host"></div>
+      <div id="d-atrext" class="sig-gauge-host"></div>
+    </div>
+    <div class="drawer-plan-lines" id="d-plan-lines">
+      <div class="d-plan-line" id="d-plan-entry"><b>Entry:</b> <span id="d-plan-entry-val">—</span></div>
+      <div class="d-plan-line" id="d-plan-stop"><b>Stop:</b> <span id="d-plan-stop-val">—</span></div>
+      <div class="d-plan-line" id="d-plan-size"><b>Size:</b> <span id="d-plan-size-val">—</span></div>
+      <div class="d-plan-line" id="d-plan-exit"><b>Exit:</b> <span id="d-plan-exit-val">⅓ at +1R · breakeven after a close above +1R · trail the 10-day average</span></div>
+    </div>
+  </div>
+
+  <!-- S-63 observation facet host (directly under the unchanged PLAN section):
+       ui/js/obs_facet.js renders the observation facet for the selected symbol from
+       the EXISTING observation store (window.LIVE_SHORTLIST). Hidden until rendered;
+       with no store it shows the calm disabled state. The EOD plan above is complete
+       without the monitor. -->
+  <!-- Essential indicator strip (owner brief 5.D / 6.2: "Essential indicators
+       remain visible or clearly reachable. Removing Reactor, ADR Max or base
+       context is not UX optimisation"). Placed immediately after PLAN so the
+       values are in the first screenful, instead of below WHY/PLAN/OBSERVATION
+       inside a collapsed disclosure. Visual read confirmed the values were
+       present in the DOM but invisible on the opened drawer. -->
+  <div class="drawer-section drawer-key-indicators" id="drawer-key-indicators">
+    <div class="drawer-section-title">KEY MEASURES</div>
+    <div class="d-detail-row"><span>ADR Max <em>(range-expansion limit)</em>:</span> <b id="d-adrmax-visible">—</b></div>
+    <div class="d-detail-row"><span>Reactor Activity:</span> <b id="d-reactor-visible">—</b></div>
+    <div class="d-detail-row"><span>Reactor history:</span> <b id="d-reactor-strip" role="list" aria-label="Past abnormal-activity sessions">—</b></div>
+  </div>
+  <div class="drawer-section drawer-obs-section" id="d-obs-facet" data-el="drawer-observation" hidden></div>
+
+  <!-- 5. Alerts (3 short lines + Copy) -->
+  <div class="drawer-section drawer-alerts-section" id="drawer-alerts">
+    <div class="drawer-section-header">
+      <span class="drawer-section-title">ALERTS</span>
+      <button type="button" class="btn-copy-alerts" id="btn-copy-levels"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M4.8 3.4h-1.4v10.2h9.2V3.4H11.2"/><path d="M6 2.4h4v2.4H6V2.4Z"/><path d="M5.8 7.4h4.4M5.8 9.8h4.4"/></svg> Copy alerts</button>
+    </div>
+    <div class="drawer-alerts-lines" id="d-alerts-lines">
+      <div class="d-alert-line" id="d-alert-1">1. Trigger: —</div>
+      <div class="d-alert-line" id="d-alert-2">2. Stop loss: —</div>
+      <div class="d-alert-line" id="d-alert-3">3. 1R Target: —</div>
+    </div>
+  </div>
+
+  <!-- 6. Drop if (1 line) -->
+  <div class="drawer-section drawer-drop-section" id="drawer-drop">
+    <div class="d-drop-line" id="d-drop-val"><b>Drop if:</b> price closes below stop before triggering</div>
+  </div>
+
+  <!-- 7. Actions (Log trade · Watch · Skip) -->
+  <div class="drawer-actions-row" id="drawer-actions">
+    <button type="button" class="btn-drawer-act act-log" id="btn-drawer-log">Log trade</button>
+    <button type="button" class="btn-drawer-act act-watch" id="btn-drawer-watch">Watch</button>
+    <button type="button" class="btn-drawer-act act-skip" id="btn-drawer-skip">Skip</button>
+  </div>
+
+  <!-- 8. Details ▾ (collapsed) -->
+  <!-- CARD-01/CARD-02 reachability: this list holds ADR Max and the Reactor
+       history, which the owner brief calls essential indicator context. It sat
+       AFTER the WHY / PLAN / OBSERVATION sections inside a collapsed <details>,
+       so a vision read of the open drawer could not see ADR Max or Reactor
+       history at all - the values existed in the DOM but were unreachable in
+       practice. Now open by default. Kept as a <details> so it can still be
+       collapsed; only the default changed. -->
+  <details class="drawer-more" id="drawer-metrics" open>
+    <summary>Details ▾</summary>
+    <div class="drawer-details-content" id="d-details-content">
+      <div class="d-detail-row"><span>Q-Score:</span> <b id="d-qscore">—</b></div>
+      <div class="d-detail-row"><span>Stop room:</span> <b id="d-stop-room">—</b></div>
+      <div class="d-detail-row"><span>20D ADTV:</span> <b id="d-adtv">—</b></div>
+      <div class="d-detail-row"><span>Turnover:</span> <b id="d-turnover">—</b></div>
+      <div class="d-detail-row"><span>20D Volume Ratio:</span> <b id="d-rvol">—</b></div>
+      <div class="d-detail-row"><span>Delivery %:</span> <b id="d-deliv">—</b></div>
+      <div class="d-detail-row"><span>Theme Rank:</span> <b id="d-theme-rank-text">—</b></div>
+      <div class="d-detail-row"><span>Theme:</span> <b id="d-theme-text">—</b></div>
+      <div class="d-detail-row"><span>Setups:</span> <b id="d-setups-text">—</b></div>
+      <div class="d-detail-row"><span>52W Range:</span> <b id="d-52w-range">—</b></div>
+      <div class="d-detail-row"><span>Dist 52W High:</span> <b id="d-disthi">—</b></div>
+      <div class="d-detail-row"><span>Held History:</span> <b id="d-history">—</b></div>
+      <div class="d-detail-row"><span>Listing &amp; Tenure:</span> <b id="d-listed-tenure">—</b></div>
+      <div class="d-detail-row"><span>Quality Gate:</span> <b id="d-tiered-gate">—</b></div>
+      <div class="d-detail-row"><span>Circuit State:</span> <b id="d-circuit">Not known</b></div>
+      <div class="d-detail-row"><span>Derivatives:</span> <b id="d-fno">—</b></div>
+      <div class="d-detail-row"><span>Strong Start:</span> <b id="d-ss">—</b></div>
+      <div class="d-detail-row"><span>Volume Thrust:</span> <b id="d-thrust">—</b></div>
+      <div class="d-detail-row"><span>Reactor Activity:</span> <b id="d-reactor">—</b></div>
+      <!-- CARD-01/CARD-02: these two had real producers and real writers but no
+           VISIBLE host. adrmax lived only in a display:none compat hook, and the
+           reactor history strip painted into an id the shell never defined, so
+           the lookup silently returned null and the history never appeared.
+           Both are essential indicator context (UX plan 5.D/6.2), so they get a
+           named row here rather than being reintroduced into every card. -->
+      <div class="d-detail-row"><span>Swing Z-Score:</span> <b id="d-zscore">—</b></div>
+    </div>
+  </details>
+  <!-- Hidden compatibility hooks for existing script reads -->
+  <div style="display:none;" aria-hidden="true">
+    <div id="tradeplan"><span id="tp-pivot"></span><span id="tp-stop"></span><span id="tp-target"></span></div>
+    <div id="plan-withheld-note"></div>
+    <div id="tp-family-note"></div>
+    <div id="tp-mgmt-note"></div>
+    <div id="tp-size-hud"></div>
+    <div id="d-analogs"><div id="d-analogs-list"></div></div>
+    <div id="d-rs20"></div>
+    <div id="d-rs63pct"></div>
+    <div id="d-accel-state"></div>
+    <div id="d-dma-state"></div>
+    <div id="d-adr"></div>
+    <div id="d-adrmax" data-explain="adr-max"></div>
+    <div id="d-ext10"></div>
+    <div id="d-moveadr"></div>
+    <div id="d-indrs"></div>
+    <div id="d-eff20"></div>
+    <div id="d-rturn"></div>
+    <div id="d-tradesrel"></div>
+    <div id="d-persist"></div>
+    <div id="d-qratio"></div>
+    <div id="d-z-status"></div>
+    <div id="d-z-fill"></div>
+    <button id="btn-prev-sym"></button>
+    <button id="btn-next-sym"></button>
+    <button id="btn-export-story-png"></button>
+  </div>
+</aside>
+
+<!-- Theme analytics drawer (sec 5.17 / 6.2) - opens from card header flag -->
+<aside class="drawer theme-drawer" id="theme-drawer" role="dialog" aria-modal="true" aria-labelledby="td-title" hidden>
+  <div class="drawer-header-row td-head">
+    <div class="drawer-head-main" style="width:100%">
+      <div class="drawer-title-line" style="justify-content:space-between;width:100%">
+        <h2 class="drawer-title" id="td-title">THEME</h2>
+        <span class="td-head-actions"><button type="button" class="drawer-explain-open" id="td-explain-open" aria-expanded="false" aria-controls="td-explain-panel" title="Optional assistant. Nothing is sent until you press the button.">Explain</button>
+        <button type="button" class="drawer-close" id="theme-drawer-close" aria-label="Close theme drawer"><span aria-hidden="true">✕</span> Close</button></span>
+      </div>
+      <div class="td-rankline" id="td-rankline"></div>
+      <div class="drawer-meta-line td-meta" id="td-meta"></div>
+    </div>
+  </div>
+  <div id="td-warn" class="td-warn" hidden></div>
+  <div id="td-body" class="td-body" data-el="theme-drawer-body"></div>
+  <!-- S-68: the theme drawer's inline Explain disclosure host; the SAME service as
+       every other surface. Hidden until its entry button is pressed. -->
+  <div id="td-explain-panel" class="exp-panel" hidden aria-live="polite"></div>
+  <div class="td-footer muted" id="td-footer">Lab studies are not signals. Studies 83 (seasonality) and 84 (risk-adjusted momentum) are queued; neither has a result. Existing KEEP results remain provisional and NOT SAFE.</div>
+</aside>
+
+
+<div id="bubtip" class="bubtip"></div>
+
+<!-- Interactive Chart Workspace (HTML5 Modal Glow-Up) -->
+<dialog id="chart-workspace" class="chart-modal">
+  <div class="cw-header">
+    <div class="cw-stock-info">
+      <span class="cw-ticker" id="cw-sym">STOCK</span>
+      <span class="cw-px" id="cw-px">₹0.00</span>
+      <span class="cw-chg" id="cw-chg">+0.0%</span>
+      <span class="cw-sub" id="cw-sub">—</span>
+      <span id="cw-cat"></span>
+    </div>
+    <div class="cw-layer-pills">
+      <!-- A.1 (hover micro-copy): each pill carries only the registry KEY —
+           ui/js/app.js EXPLAIN owns the sentence and wires title +
+           aria-describedby at boot. No second copy of any sentence here. -->
+      <!-- Master 4.3 (2026-09-22) defaults — ON: ema / base / plan / vol (the
+           engine's activeLayers map is the source of truth; these classes are the
+           pre-boot state). OFF: grid / tightzones / squeezedots / donchian20.
+           C7 (2026-09-23): the RMV-strip pill is DELETED with its strip — the
+           chart annotates the price action instead (ui/js/chart_tv.js).
+           The .active class is the filled+checkmark state, a pill
+           without it renders as an outline (ui/css/app.css .cw-pill rules). -->
+      <button type="button" class="cw-pill active" data-layer="ema" data-explain="pill-ema" onclick="toggleCwLayer('ema')">EMA 10/20</button>
+      <button type="button" class="cw-pill active" data-layer="base" data-explain="pill-base" onclick="toggleCwLayer('base')">Base Box</button>
+      <button type="button" class="cw-pill active" data-layer="plan" data-explain="pill-plan" onclick="toggleCwLayer('plan')">Risk/Reward plan</button>
+      <button type="button" class="cw-pill active" data-layer="vol" data-explain="pill-vol" onclick="toggleCwLayer('vol')">Volume / PP</button>
+      <button type="button" class="cw-pill" data-layer="grid" data-explain="pill-grid" onclick="toggleCwLayer('grid')">Grid</button>
+      <button type="button" class="cw-pill" data-layer="tightzones" data-explain="pill-tightzones" onclick="toggleCwLayer('tightzones')">Tight zones</button>
+      <button type="button" class="cw-pill" data-layer="squeezedots" data-explain="pill-squeezedots" onclick="toggleCwLayer('squeezedots')">Squeeze dots</button>
+      <button type="button" class="cw-pill" data-layer="donchian20" data-explain="pill-donchian20" onclick="toggleCwLayer('donchian20')">Donchian 20</button>
+      <!-- C7 default-on fallback (owner instruction 2026-09-23): only `tight`
+           and `breakout` callouts draw by default; this pill turns the other
+           five kinds on. Flipping the default is one line in chart_tv.js
+           (ANNOT_DEFAULT_ON). -->
+      <button type="button" class="cw-pill" data-layer="annotall" data-explain="pill-annotall" onclick="toggleCwLayer('annotall')">All callouts</button>
+      <!-- Stage (W) + WIB / 3WTC pills hidden 2026-09-22 until their chart layers pass
+           the pixel gate (no dead toggles ship). Re-enable together with the layer draws.
+           A.1: the copy for both is already in the EXPLAIN registry (pill-stagew /
+           pill-wibwtc), so un-commenting these two lines wires the tooltips too.
+      <button type="button" class="cw-pill" data-layer="stagew" data-explain="pill-stagew" title="Stage (W) — Weinstein stage label computed on the weekly timeframe (display-only)" onclick="toggleCwLayer('stagew')">Stage (W)</button>
+      <button type="button" class="cw-pill" data-layer="wibwtc" data-explain="pill-wibwtc" title="WIB / 3WTC — weekly inside bar / three-weeks-tight contraction marker (display-only)" onclick="toggleCwLayer('wibwtc')">WIB / 3WTC</button>
+      -->
+    </div>
+    <div class="cw-actions">
+      <button type="button" class="cw-btn" id="cw-btn-copy" data-explain="cw-copy-plan" onclick="cwCopyPlan()"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M4.8 3.4h-1.4v10.2h9.2V3.4H11.2"/><path d="M6 2.4h4v2.4H6V2.4Z"/><path d="M5.8 7.4h4.4M5.8 9.8h4.4"/></svg> Copy Plan</button>
+      <button type="button" class="cw-btn cw-btn-accent" id="cw-btn-watch" data-explain="sc-btn-watch" onclick="cwToggleWatch()">＋ Watchlist</button>
+      <button type="button" class="cw-btn cw-btn-close" onclick="closeChartWorkspace()" title="Close (Esc)"><span aria-hidden="true">✕</span></button>
+    </div>
+  </div>
+  <div class="cw-body">
+    <div class="cw-chart-pane">
+      <div class="cw-hud" data-explain="cw-hud" id="cw-hud">
+        <span id="cw-hud-date">—</span>
+        <span id="cw-hud-ohlc">O: — H: — L: — C: —</span>
+        <span id="cw-hud-vol">Vol: —</span>
+        <span id="cw-hud-ema">10-EMA: ? ? 20-EMA: ? ? AVWAP: ?</span>
+        <span id="cw-hud-quant" style="margin-left:auto; font-size:var(--fs-micro);"></span>
+      </div>
+      <div class="cw-canvas-wrap" style="position:relative; width:100%; height:calc(100% - 55px);">
+        <div id="cw-tv-container" data-explain="cw-chart" style="width:100%; height:100%; position:absolute; top:0; left:0;"></div>
+      </div>
+      <div class="cw-chart-hint" data-explain="cw-chart-hint">
+        <span><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 2.2a3.8 3.8 0 0 1 2.2 6.9V11H5.8V9.1A3.8 3.8 0 0 1 8 2.2Z"/><path d="M6.4 12.6h3.2M7 14.2h2"/></svg> Hover: Crosshair & HUD · Scroll: Zoom (15–40 bars) · Drag: Pan timeline / Visual Stop & Entry sizing handles</span>
+      </div>
+    </div>
+    <div class="cw-plan-pane">
+      <div class="cw-panel-card">
+        <div class="cw-panel-head" data-explain="cw-panel-head">Computed Levels</div>
+        <div class="cw-levels-list" id="cw-levels-list"></div>
+      </div>
+      <div class="cw-panel-card">
+        <div class="cw-panel-head" data-explain="cw-panel-head">Position Sizing Calculator</div>
+        <div class="cw-calc-inputs">
+          <label>Capital ₹ <input type="number" id="cw-inp-cap" value="150000" step="10000" onchange="calcCwPosition()"></label>
+          <label>Risk % <input type="number" id="cw-inp-risk" value="2" step="0.5" max="5" onchange="calcCwPosition()"></label>
+        </div>
+        <div class="cw-calc-res" id="cw-calc-res"></div>
+      </div>
+      <div class="cw-panel-card" id="cw-catalyst-card">
+        <div class="cw-panel-head" data-explain="cw-panel-head">Catalyst & Microstructure</div>
+        <div class="cw-cat-details" id="cw-cat-details"></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Settings modal: display, risk, quality checks, and services. -->
+<dialog id="settings-dialog" class="settings-modal">
+  <div class="sm-header">
+    <div class="sm-title-wrap">
+      <span class="sm-title"><svg class="ic" width="13" height="13" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 5.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z"/><path d="M8 1.4v1.8M8 12.8v1.8M1.4 8h1.8M12.8 8h1.8M3.3 3.3 4.6 4.6M11.4 11.4l1.3 1.3M12.7 3.3l-1.3 1.3M4.6 11.4l-1.3 1.3"/></svg> Settings</span>
+      <span class="sm-sub">Display, risk, quality checks, and service access</span>
+    </div>
+    <div class="sm-tabs" role="tablist">
+      <button type="button" class="sm-tab active" data-tab="display" onclick="switchSettingsTab('display')"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 5.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z"/><path d="M8 1.4v1.8M8 12.8v1.8M1.4 8h1.8M12.8 8h1.8M3.3 3.3 4.6 4.6M11.4 11.4l1.3 1.3M12.7 3.3l-1.3 1.3M4.6 11.4l-1.3 1.3"/></svg> Display &amp; Risk</button>
+      <button type="button" class="sm-tab" data-tab="gates" onclick="switchSettingsTab('gates')"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 1.8 13.2 3.6v4.2c0 3-2.2 5.4-5.2 6.4-3-1-5.2-3.4-5.2-6.4V3.6L8 1.8Z"/></svg> Quality checks</button>
+      <button type="button" class="sm-tab" data-tab="services" onclick="switchSettingsTab('services')"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M6.6 9.4 9.4 6.6"/><path d="M5.2 5.6H4a3 3 0 0 0 0 6h1.2M10.8 10.4H12a3 3 0 0 0 0-6h-1.2"/></svg> Access &amp; services</button>
+      <button type="button" class="sm-tab" data-tab="info" onclick="switchSettingsTab('info')"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Information" style="vertical-align:-0.14em;"><path d="M8 2.4a5.6 5.6 0 1 0 0 11.2A5.6 5.6 0 0 0 8 2.4Z"/><path d="M8 7.4v4"/><path d="M8 5.2h.01"/></svg> Diagnostics</button>
+    </div>
+    <button type="button" class="sm-close-btn" onclick="closeSettingsModal()" title="Close (Esc)"><span aria-hidden="true">✕</span></button>
+  </div>
+
+  <div class="sm-body">
+    <!-- Tab 0 (S-14c 2026-09-29): Display & Risk — the reference frame-13 surface -->
+    <div class="sm-tab-pane" id="sm-tab-display" style="display:block;">
+      <div class="sm-section-card">
+        <div class="sm-card-head">
+          <div>
+            <div class="sm-card-title">Display &amp; Risk</div>
+            <div class="sm-card-desc">Choose the default ranking period and review the risk limits used by the plan. Changes are saved on this machine.</div>
+          </div>
+        </div>
+        <div class="sm-controls-grid">
+          <div class="sm-field">
+            <label for="dr-window">Default window</label>
+            <select id="dr-window">
+              <option value="1">today</option>
+              <option value="3">3D</option>
+              <option value="5">5D</option>
+              <option value="7">7D</option>
+              <option value="14">14D</option>
+              <option value="21">1M</option>
+              <option value="63">3M</option>
+              <option value="126">6M</option>
+            </select>
+            <span class="sm-hint">Cards use this period for ranking when the app starts.</span>
+          </div>
+        </div>
+        <div class="sm-field sm-edition-field">
+          <label for="dr-night-edition">Night edition</label>
+          <div class="sm-edition-control"><input type="checkbox" id="dr-night-edition"><span>Use the dark canvas and high-contrast chart palette</span></div>
+          <span class="sm-hint">Saved on this machine. Changing edition reloads the current screen so charts repaint from the selected palette.</span>
+        </div>
+      </div>
+      <div class="sm-section-card">
+        <div class="sm-card-head">
+          <div>
+            <div class="sm-card-title">Risk</div>
+            <div class="sm-card-desc">Risk per trade sets position size. The cap limits money in one name. Quality-check limits are in the Quality checks tab; this page does not change them.</div>
+          </div>
+        </div>
+        <div class="sm-controls-grid">
+          <div class="sm-field">
+            <label for="dr-risk-pct">Risk per trade %</label>
+            <div class="sm-input-group">
+              <input type="number" id="dr-risk-pct" value="2.0" step="0.25" min="0.1" max="10">
+              <span>%</span>
+            </div>
+            <span class="sm-hint">The same input the sizing panels expose as "Risk %".</span>
+          </div>
+          <div class="sm-field">
+            <label for="dr-max-exp">Cap per name %</label>
+            <div class="sm-input-group">
+              <input type="number" id="dr-max-exp" value="25.0" step="5" min="5" max="100">
+              <span>%</span>
+            </div>
+            <span class="sm-hint">Maximum position value in one name ("Max Exp %").</span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+          <button type="button" class="ctrlbtn" id="dr-save" style="font-weight:700; padding:8px 16px;">Save</button>
+          <span class="sm-hint" id="dr-saved"></span>
+        </div>
+      </div>
+    </div>
+    <!-- Tab 1: Quality & Anti-Rigging Gates -->
+    <div class="sm-tab-pane" id="sm-tab-gates" style="display:none;">
+      <div class="sm-section-card sm-master-card">
+        <div class="sm-master-row">
+          <div>
+            <div class="sm-card-title">Setup quality checks</div>
+          <div class="sm-card-desc">These rules can exclude names with low traded value, a small average daily price range, or a close far below the day's high. Review each rule and its source before use.</div>
+          </div>
+          <label class="sm-switch">
+            <input type="checkbox" id="gate-master-toggle" onchange="updateGatesFromUI()">
+            <span class="sm-slider"></span>
+          </label>
+        </div>
+        <div class="sm-impact-bar" id="gate-impact-bar">
+          <span class="sm-impact-pill total" id="sm-cnt-total" data-explain="impact-pill">Checking setup candidates...</span>
+          <span class="sm-impact-pill pass" id="sm-cnt-pass" data-explain="impact-pill">0 pass these checks</span>
+          <span class="sm-impact-pill trap" id="sm-cnt-traps" data-explain="impact-pill">0 do not pass these checks</span>
+        </div>
+      </div>
+
+      <div class="sm-grid">
+        <!-- G48: Setup lifecycle played-out criterion -->
+        <div class="sm-section-card">
+          <div class="sm-card-head">
+            <span class="sm-gate-icon"><svg class="ic" width="20" height="20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M13.2 8A5.2 5.2 0 1 1 11.4 4.2"/><path d="M13.4 1.8v2.8h-2.8"/></svg></span>
+            <div>
+              <div class="sm-card-title">Setup lifecycle — when a setup ends</div>
+              <div class="sm-card-desc">Choose when a running breakout counts as ended. This setting applies to each setup status on the Radar screen.</div>
+            </div>
+          </div>
+          <div class="sm-controls-grid">
+            <div class="sm-field">
+              <label for="lc-criterion">Played-out rule</label>
+              <select id="lc-criterion" onchange="updateLifecycleFromUI()">
+                <option value="ema10">Close below 10-session exponential moving average (EMA)</option>
+                <option value="r1">Close below base low (−1R, one initial risk unit)</option>
+                <option value="nsess">N trading sessions since breakout</option>
+              </select>
+              <span class="sm-hint">Base low rule: running breakouts have not closed below their base low yet, so this rule re-classifies nothing until the nightly store records a failure.</span>
+            </div>
+            <div class="sm-field">
+              <label for="lc-nsess-n">N (sessions, for the N-session rule)</label>
+              <input type="number" id="lc-nsess-n" value="10" min="1" max="60" step="1" onchange="updateLifecycleFromUI()">
+              <span class="sm-hint">The nightly source supplies breakout dates. N and the other fixed values are provisional until checked.</span>
+            </div>
+          </div>
+        </div>
+        <!-- Gate 1: Tiered ADR Floor -->
+        <div class="sm-section-card">
+          <div class="sm-card-head">
+            <span class="sm-gate-icon"><svg class="ic" width="20" height="20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M3 13.4V8.4M8 13.4V2.6M13 13.4V6"/></svg></span>
+            <div>
+              <div class="sm-card-title">1. Minimum average daily range (ADR) by traded-value group</div>
+              <div class="sm-card-desc">ADR is the average daily price range as a percent of price. The minimum differs by 20-day traded value.</div>
+            </div>
+            <input type="checkbox" class="sm-gate-cb" id="gate-adr-active" checked onchange="updateGatesFromUI()">
+          </div>
+          <div class="sm-controls-grid">
+            <div class="sm-field">
+              <label>Minimum ADR for turnover below ₹20 Cr</label>
+              <div class="sm-input-group">
+                <input type="number" id="gate-adr-small" value="2.5" step="0.1" min="0.5" max="10" onchange="updateGatesFromUI()">
+                <span>%</span>
+              </div>
+              <span class="sm-hint">Example: CSB Bank at 0.75% is below this setting.</span>
+            </div>
+            <div class="sm-field">
+              <label>Minimum ADR for turnover at least ₹20 Cr</label>
+              <div class="sm-input-group">
+                <input type="number" id="gate-adr-large" value="1.2" step="0.1" min="0.5" max="5" onchange="updateGatesFromUI()">
+                <span>%</span>
+              </div>
+              <span class="sm-hint">Example: Abbott India at 1.6% is above this setting.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gate 2: Absolute Turnover Floor -->
+        <div class="sm-section-card">
+          <div class="sm-card-head">
+            <span class="sm-gate-icon"><svg class="ic" width="20" height="20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M13 4.6c0 1.2-2.2 2.2-5 2.2s-5-1-5-2.2S5.2 2.4 8 2.4s5 1 5 2.2Z"/><path d="M3 4.6v3c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-3"/><path d="M3 7.6v3c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-3"/></svg></span>
+            <div>
+              <div class="sm-card-title">2. Minimum Daily Turnover Floor</div>
+              <div class="sm-card-desc">Exclude names below the minimum 20-day average daily traded value (ADTV). Low traded value can make entry and exit difficult.</div>
+            </div>
+            <input type="checkbox" class="sm-gate-cb" id="gate-turnover-active" checked onchange="updateGatesFromUI()">
+          </div>
+          <div class="sm-controls-grid single">
+            <div class="sm-field">
+              <label>Minimum 20-day average daily traded value (ADTV)</label>
+              <div class="sm-input-group">
+                <input type="number" id="gate-turnover-min" value="3.0" step="0.5" min="0.5" max="50" onchange="updateGatesFromUI()">
+                <span>₹ Crores</span>
+              </div>
+              <span class="sm-hint">Names below this value fail this check. This setting does not guarantee an easy fill.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gate 3: Anti-Rigging Close Range Gate -->
+        <div class="sm-section-card">
+          <div class="sm-card-head">
+            <span class="sm-gate-icon"><svg class="ic" width="20" height="20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M5 2.8v2.2M5 10.8v2.4"/><path d="M3.4 5h3.2v5.8H3.4V5Z"/><path d="M11 2.2v2M11 11.4v2.4"/><path d="M9.4 4.2h3.2v7.2H9.4V4.2Z"/></svg></span>
+            <div>
+              <div class="sm-card-title">3. Closing position within the day's price range</div>
+              <div class="sm-card-desc">Checks where the close falls between that day's low and high. It can exclude a close below the configured range percentage.</div>
+            </div>
+            <input type="checkbox" class="sm-gate-cb" id="gate-clrange-active" checked onchange="updateGatesFromUI()">
+          </div>
+          <div class="sm-controls-grid single">
+            <div class="sm-field">
+              <label>Minimum close position: (close − low) ÷ (high − low)</label>
+              <div class="sm-input-group">
+                <input type="number" id="gate-clrange-min" value="55" step="5" min="20" max="90" onchange="updateGatesFromUI()">
+                <span>%</span>
+              </div>
+              <span class="sm-hint" id="gate-clrange-hint">The close must be at least 55% of the way from the day's low to its high. The percentage remains configurable.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gate 4: Setup-Aware RVOL Conditioning -->
+        <div class="sm-section-card">
+          <div class="sm-card-head">
+            <span class="sm-gate-icon"><svg class="ic" width="20" height="20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M2.4 12.6 6 8.6l2.6 2 4.8-6"/><path d="M10.2 4.6h3.4v3.4"/></svg></span>
+            <div>
+              <div class="sm-card-title">4. Volume check by setup type</div>
+              <div class="sm-card-desc">Relative volume (RVOL) compares volume with its 20-day average. The configured rule differs for breakouts and pullbacks.</div>
+            </div>
+            <input type="checkbox" class="sm-gate-cb" id="gate-vol-active" checked onchange="updateGatesFromUI()">
+          </div>
+          <div class="sm-controls-grid">
+            <div class="sm-field">
+              <label>Minimum breakout relative volume (RVOL)</label>
+              <div class="sm-input-group">
+                <input type="number" id="gate-rvol-breakout" value="1.30" step="0.05" min="1.0" max="5" onchange="updateGatesFromUI()">
+                <span>x 20DMA</span>
+              </div>
+              <span class="sm-hint">Breakouts below this volume-to-average ratio fail this check.</span>
+            </div>
+            <div class="sm-field">
+              <label>Maximum pullback relative volume (RVOL; volume dry-up)</label>
+              <div class="sm-input-group">
+                <input type="number" id="gate-rvol-reversion" value="0.85" step="0.05" min="0.3" max="1.5" onchange="updateGatesFromUI()">
+                <span>x 20DMA</span>
+              </div>
+              <span class="sm-hint">Pullbacks above this ratio fail this check.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gate 5: inferred band rule & T2T -->
+        <div class="sm-section-card">
+          <div class="sm-card-head">
+            <span class="sm-gate-icon"><svg class="ic" width="20" height="20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 2.4a5.6 5.6 0 1 0 0 11.2A5.6 5.6 0 0 0 8 2.4Z"/><path d="M4.4 11.6 11.6 4.4"/></svg></span>
+            <div>
+              <div class="sm-card-title">5. Trade-to-trade (T2T) series and inferred 2% band check</div>
+              <div class="sm-card-desc">Excludes BE/BZ series and the builder's inferred 2% price-band tag. This is a screening proxy, not verified exchange data or proof of an active trading lock.</div>
+            </div>
+            <input type="checkbox" class="sm-gate-cb" id="gate-t2t-active" checked onchange="updateGatesFromUI()">
+          </div>
+          <div class="sm-controls-grid single">
+            <div class="sm-field">
+              <span class="sm-hint" style="margin-top:0;">Applies the current inferred-band rule and excludes BE-settled names. The band source has not been calibrated.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sm-actions-bar">
+        <button type="button" class="sm-btn sm-btn-save" onclick="saveGatesSettings()"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M3.2 2.6h7.2l3 3v7.8H3.2V2.6Z"/><path d="M5.6 2.6v3.4h4.2V2.6"/><path d="M5.6 8.6h4.8v4.8H5.6V8.6Z"/></svg> Save &amp; Apply Filters</button>
+        <button type="button" class="sm-btn sm-btn-reset" onclick="resetGatesSettings()"><span aria-hidden="true">↺</span> Reset to default values</button>
+      </div>
+    </div>
+
+    <!-- Tab 2: Emergency Links & Services -->
+    <div class="sm-tab-pane" id="sm-tab-services" style="display:none;">
+      <div class="sm-services-grid">
+        <!-- Chartsmaze Service Card -->
+        <div class="sm-service-card">
+          <div class="sm-service-head">
+            <div class="sm-service-icon" style="background:rgba(59,130,246,0.2); color:#60a5fa;"><svg class="ic" width="20" height="20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 2.4a5.6 5.6 0 1 0 0 11.2A5.6 5.6 0 0 0 8 2.4Z"/><path d="M2.6 8h10.8"/><path d="M8 2.4c1.6 1.8 2.4 3.7 2.4 5.6S9.6 12 8 13.6C6.4 11.8 5.6 9.9 5.6 8S6.4 4.2 8 2.4Z"/></svg></div>
+            <div>
+              <div class="sm-service-title">Chartsmaze Terminal</div>
+              <div class="sm-service-tag">Web Screener &amp; Thematic Visualizer</div>
+            </div>
+          </div>
+          <div class="sm-service-desc">If Chartsmaze goes down or opening on Chromium hides the login form, use the direct links below or launch in an isolated clean window.</div>
+          <div class="sm-service-actions">
+            <button type="button" class="sm-svc-btn sm-svc-clean" onclick="launchChartsmazeCleanWindow()"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M8 1.8c2.4 1.6 3.5 4.2 3.2 7L8 11.8 4.8 8.8C4.5 6 5.6 3.4 8 1.8Z"/><path d="M4.8 9.4 2.6 12M11.2 9.4 13.4 12"/><path d="M8 5.1a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/></svg> Launch Clean Login Window (Chromium Safe)</button>
+            <a href="https://chartsmaze.com/login" target="_blank" rel="noopener" class="sm-svc-link">Direct Login Page <svg class="ic" width="11" height="11" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Opens externally" style="vertical-align:-0.14em;"><path d="M5.2 10.8 10.8 5.2"/><path d="M6.4 5.2h4.4v4.4"/></svg></a>
+            <a href="https://chartsmaze.com" target="_blank" rel="noopener" class="sm-svc-link">Main Dashboard <svg class="ic" width="11" height="11" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Opens externally" style="vertical-align:-0.14em;"><path d="M5.2 10.8 10.8 5.2"/><path d="M6.4 5.2h4.4v4.4"/></svg></a>
+          </div>
+        </div>
+
+        <!-- FYERS API Gateway Card -->
+        <div class="sm-service-card">
+          <div class="sm-service-head">
+            <div class="sm-service-icon" style="background:rgba(16,185,129,0.2); color:#34d399;"><svg class="ic" width="20" height="20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M6 1.8v3M10 1.8v3"/><path d="M4.2 4.8h7.6v2.6a3.8 3.8 0 0 1-7.6 0V4.8Z"/><path d="M8 11.2v3"/></svg></div>
+            <div>
+              <div class="sm-service-title">FYERS Trading API</div>
+              <div class="sm-service-tag">Live Market Data &amp; Intraday Feeds</div>
+            </div>
+            <span class="sm-status-badge" id="fyers-status-pill" style="background:rgba(148,163,184,0.15); color:#94a3b8; border:1px solid rgba(148,163,184,0.3);"><span aria-hidden="true">●</span> status unknown (offline file)</span>
+          </div>
+          <div class="sm-service-desc">Broker API. Enter your FYERS App ID to enable the daily auth link. If the daily session expires, re-authenticate below.</div>
+          <div class="sm-service-actions">
+            <div style="display:flex; gap:6px; margin-bottom:6px;">
+              <input type="text" id="fyers-appid" placeholder="FYERS App ID" style="flex:1; background:#111822; border:1px solid #1e293b; color:#fff; padding:4px 8px; font-size:11px; border-radius:4px;">
+              <button type="button" class="sm-btn sm-btn-save" onclick="saveFyersAppId()" style="padding:4px 10px; font-size:11px;">Save ID</button>
+            </div>
+            <a href="#" id="fyers-auth-link" target="_blank" rel="noopener" class="sm-svc-btn sm-svc-primary"><svg class="ic" width="12" height="12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M5.6 7.6a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/><path d="M7.6 10.4 13.4 4.6"/><path d="M11 5 12.6 6.6M9.6 6.4 11.2 8"/></svg> 1-Click FYERS Daily Auth Login <svg class="ic" width="11" height="11" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Opens externally" style="vertical-align:-0.14em;"><path d="M5.2 10.8 10.8 5.2"/><path d="M6.4 5.2h4.4v4.4"/></svg></a>
+            <a href="https://trade.fyers.in" target="_blank" rel="noopener" class="sm-svc-link">Web Trading Terminal <svg class="ic" width="11" height="11" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Opens externally" style="vertical-align:-0.14em;"><path d="M5.2 10.8 10.8 5.2"/><path d="M6.4 5.2h4.4v4.4"/></svg></a>
+            <a href="https://myapi.fyers.in/dashboard" target="_blank" rel="noopener" class="sm-svc-link">API Developer Dashboard <svg class="ic" width="11" height="11" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Opens externally" style="vertical-align:-0.14em;"><path d="M5.2 10.8 10.8 5.2"/><path d="M6.4 5.2h4.4v4.4"/></svg></a>
+          </div>
+          <div class="sm-fyers-exchange">
+            <div class="sm-hint" style="margin-bottom:4px;">Paste the sign-in redirect URL or its authorization code (auth_code). This saves the code on this device; it does not complete sign-in.</div>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="inp-fyers-auth-sync" placeholder="Redirect URL or authorization code" style="flex:1; background:#111822; border:1px solid #1e293b; color:#fff; padding:4px 8px; font-size:11px; border-radius:4px;">
+              <button type="button" class="sm-btn sm-btn-save" onclick="syncFyersTokenFromUI()" style="padding:4px 10px; font-size:11px;">Save authorization code</button>
+            </div>
+            <div id="fyers-sync-result" style="font-size:var(--fs-micro); margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <!-- Exchange & Fallback Hub -->
+        <div class="sm-service-card">
+          <div class="sm-service-head">
+            <div class="sm-service-icon" style="background:rgba(245,158,11,0.2); color:#fbbf24;"><svg class="ic" width="20" height="20" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-0.14em;"><path d="M2.4 12.6 6 8.6l2.6 2 4.8-6"/><path d="M10.2 4.6h3.4v3.4"/></svg></div>
+            <div>
+              <div class="sm-service-title">Exchange &amp; Redundant Feeds</div>
+              <div class="sm-service-tag">Official Clearing &amp; TradingView Redundancy</div>
+            </div>
+          </div>
+          <div class="sm-service-desc">Backup chart engines and official regulatory surveillance portals if local caches require reconciliation.</div>
+          <div class="sm-service-actions">
+            <a href="https://in.tradingview.com" target="_blank" rel="noopener" class="sm-svc-link">TradingView India <svg class="ic" width="11" height="11" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Opens externally" style="vertical-align:-0.14em;"><path d="M5.2 10.8 10.8 5.2"/><path d="M6.4 5.2h4.4v4.4"/></svg></a>
+            <a href="https://www.nseindia.com/market-data/live-market-indices" target="_blank" rel="noopener" class="sm-svc-link">NSE Live Market Indices <svg class="ic" width="11" height="11" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Opens externally" style="vertical-align:-0.14em;"><path d="M5.2 10.8 10.8 5.2"/><path d="M6.4 5.2h4.4v4.4"/></svg></a>
+            <a href="https://www.bseindia.com" target="_blank" rel="noopener" class="sm-svc-link">BSE Official Portal <svg class="ic" width="11" height="11" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Opens externally" style="vertical-align:-0.14em;"><path d="M5.2 10.8 10.8 5.2"/><path d="M6.4 5.2h4.4v4.4"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Model Diagnostics -->
+    <div class="sm-tab-pane" id="sm-tab-info" style="display:none;">
+      <div class="sm-section-card">
+        <div class="sm-card-title">Setup Diagnostics &amp; Case Study: CSB Bank vs Abbott India</div>
+        <div style="margin-top:10px; font-size:11.5px; line-height:1.6; color:#cbd5e1;">
+          <p><b>Why did CSB Bank fail?</b> On 16-Sep, CSB Bank surged from ₹320 to ₹337.5 in the final 15 minutes before closing back at ₹328 on heavy volume. Standard EOD scanners saw Volume &gt; 1.5x 20DMA and Close &gt; SMA20, but missed the <b>0.75% daily range</b> (making a 5% move a 6x range overextension) and the <b>rejection wick</b>. Next day, it opened gap-down on light volume (RVOL 4%) and broke down to ₹317.20 (-3.51%).</p>
+          <p><b>Why these examples passed or failed the checks.</b> A flat 2.5% range floor would have excluded large, liquid names like <code>ABBOTINDIA</code> (range 1.6%). The tiered floor allows it at 1.2% because its ₹180 Cr daily turnover clears the ₹20 Cr threshold, while rejecting <code>CSBBANK</code> at ₹1.9 Cr turnover for failing the 2.5% small-cap floor. <i>Example, not proof of performance.</i></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+
+<!-- __INLINE_SCRIPTS__ -->
+
+<script>
+__INLINE_APP_JS__</script>
+  <footer id="compliance-footer">Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels and percentages shown are computed observations from end-of-day public data, not recommendations.</footer>
+</body></html>

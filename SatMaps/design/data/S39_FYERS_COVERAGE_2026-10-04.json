@@ -1,0 +1,1210 @@
+{
+  "artifact": "design/data/S39_FYERS_COVERAGE_2026-10-04.json",
+  "auth": {
+    "auth_ok": true,
+    "credential_metadata": {
+      "empty_keys": [
+        "FYERS_PIN",
+        "FYERS_TOTP_KEY",
+        "FYERS_USER_ID"
+      ],
+      "env_path": "C:\\Users\\satta\\Downloads\\koreanguy\\.env",
+      "env_read_only": true,
+      "key_lengths": {
+        "FYERS_APP_ID": 14,
+        "FYERS_CLIENT_ID": 14,
+        "FYERS_PIN": 0,
+        "FYERS_REDIRECT_URI": 56,
+        "FYERS_REFRESH_TOKEN": 655,
+        "FYERS_SECRET_ID": 10,
+        "FYERS_SECRET_KEY": 10,
+        "FYERS_TOKEN": 653,
+        "FYERS_TOTP_KEY": 0,
+        "FYERS_USER_ID": 0
+      },
+      "keys_present": [
+        "FYERS_APP_ID",
+        "FYERS_CLIENT_ID",
+        "FYERS_PIN",
+        "FYERS_REDIRECT_URI",
+        "FYERS_REFRESH_TOKEN",
+        "FYERS_SECRET_ID",
+        "FYERS_SECRET_KEY",
+        "FYERS_TOKEN",
+        "FYERS_TOTP_KEY",
+        "FYERS_USER_ID"
+      ],
+      "values_emitted": false
+    },
+    "routes": [
+      {
+        "route": "static FYERS_TOKEN -> GET /profile",
+        "status": {
+          "code": 200,
+          "message": "",
+          "s": "ok"
+        },
+        "worked": true
+      }
+    ]
+  },
+  "completion_lane": {
+    "disabled_state_dom_probe": "views/audit/s39/s39_disabled_state_report.json (not re-run in this lane; artifact unchanged, no ui/ edits)",
+    "evaluation_note": "parity evaluations run with gate_on=True INSIDE the probe only (admission evidence); no product code path sets the gate",
+    "lane": "S-39 completion 2026-10-04 (sub01): bounded bar-boundary parity on real candles + stale-section regeneration + symbol-master universe sample + rights observations",
+    "product_gate": "SATMAPS_S39_ADMITTED remains UNSET -> Quant stays disabled; the final flip is owner-recorded and NOT performed by this lane",
+    "supersedes": [
+      "parity",
+      "rights.delay_caveat",
+      "rights.coverage_measured_here",
+      "coverage.unmeasured_questions",
+      "universe"
+    ]
+  },
+  "coverage": {
+    "blocked_reason": null,
+    "candles_measured_total": 2055,
+    "executed": true,
+    "measured_candle_counts": [
+      26,
+      385,
+      26,
+      385,
+      26,
+      385,
+      26,
+      385,
+      26,
+      385
+    ],
+    "plan_size": 8,
+    "refusal": null,
+    "retention_probe": {
+      "attempts": [
+        {
+          "candle_count": 26,
+          "code": 200,
+          "date": "2026-08-03",
+          "first_bar_bounds": [
+            "2026-08-03T09:15:00+05:30",
+            "2026-08-03T09:30:00+05:30"
+          ],
+          "message": "",
+          "s": "ok",
+          "symbol": "NSE:RELIANCE26OCTFUT",
+          "weekday": "Monday",
+          "why": "reach probe (weekday)"
+        },
+        {
+          "candle_count": 25,
+          "code": 200,
+          "date": "2026-06-01",
+          "first_bar_bounds": [
+            "2026-06-01T09:15:00+05:30",
+            "2026-06-01T09:30:00+05:30"
+          ],
+          "message": "",
+          "s": "ok",
+          "symbol": "NSE:RELIANCE26OCTFUT",
+          "weekday": "Monday",
+          "why": "reach probe (weekday, further back)"
+        }
+      ],
+      "note": "reach bracketed for ONE still-listed contract (RELIANCE26OCTFUT) via weekday probes; expired contracts are not addressable at all (-300); the provider's full historical-intraday retention policy remains open",
+      "reachable_dates": [
+        "2026-08-03",
+        "2026-06-01"
+      ],
+      "status": "measured-partial"
+    },
+    "symbol_validation": [
+      {
+        "in_master_now": true,
+        "master_expiry": "2026-10-27",
+        "probe_evidence": [
+          {
+            "candles": 26,
+            "code": 200,
+            "date": "2026-10-01",
+            "s": "ok"
+          },
+          {
+            "candles": 26,
+            "code": 200,
+            "date": "2026-09-01",
+            "s": "ok"
+          }
+        ],
+        "symbol": "NSE:RELIANCE26OCTFUT"
+      },
+      {
+        "in_master_now": true,
+        "master_expiry": "2026-10-27",
+        "probe_evidence": [
+          {
+            "candles": 26,
+            "code": 200,
+            "date": "2026-10-01",
+            "s": "ok"
+          }
+        ],
+        "symbol": "NSE:HDFCBANK26OCTFUT"
+      },
+      {
+        "in_master_now": true,
+        "master_expiry": "2026-10-27",
+        "probe_evidence": [
+          {
+            "candles": 26,
+            "code": 200,
+            "date": "2026-10-01",
+            "s": "ok"
+          }
+        ],
+        "symbol": "NSE:ICICIBANK26OCTFUT"
+      },
+      {
+        "in_master_now": true,
+        "master_expiry": "2026-10-27",
+        "probe_evidence": [
+          {
+            "candles": 26,
+            "code": 200,
+            "date": "2026-10-01",
+            "s": "ok"
+          }
+        ],
+        "symbol": "NSE:INFY26OCTFUT"
+      },
+      {
+        "in_master_now": true,
+        "master_expiry": "2026-10-27",
+        "probe_evidence": [
+          {
+            "candles": 26,
+            "code": 200,
+            "date": "2026-10-01",
+            "s": "ok"
+          }
+        ],
+        "symbol": "NSE:TCS26OCTFUT"
+      },
+      {
+        "in_master_now": false,
+        "probe_evidence": [
+          {
+            "candles": 0,
+            "code": -300,
+            "date": "2026-09-01",
+            "s": "error"
+          }
+        ],
+        "symbol": "NSE:RELIANCE26SEPFUT"
+      },
+      {
+        "in_master_now": false,
+        "probe_evidence": [
+          {
+            "candles": 0,
+            "code": -300,
+            "date": "2025-06-03",
+            "s": "error"
+          }
+        ],
+        "symbol": "NSE:RELIANCE25JUNFUT"
+      },
+      {
+        "in_master_now": false,
+        "probe_evidence": [
+          {
+            "candles": 0,
+            "code": -300,
+            "date": "2024-06-03",
+            "s": "error"
+          }
+        ],
+        "symbol": "NSE:RELIANCE24JUNFUT"
+      }
+    ],
+    "symbols_used": [
+      "NSE:RELIANCE26OCTFUT",
+      "NSE:HDFCBANK26OCTFUT",
+      "NSE:ICICIBANK26OCTFUT",
+      "NSE:INFY26OCTFUT",
+      "NSE:TCS26OCTFUT",
+      "NSE:RELIANCE26SEPFUT",
+      "NSE:RELIANCE25JUNFUT",
+      "NSE:RELIANCE24JUNFUT"
+    ],
+    "unmeasured_questions": [
+      {
+        "evidence": "executed probe: 2055 candles total; 5 symbols x (26 15-min + 385 1-min); see coverage.measured_candle_counts",
+        "question": "15-minute candle coverage for futures-labelled symbols on 2026-10-01",
+        "status": "measured"
+      },
+      {
+        "evidence": "2026-09-01 measurable for the still-listed OCT contract (6 sessions in the bounded parity set); expired-contract symbols return provider -300 'Invalid symbol' (2026-09-01 SEP / 2025-06 / 2024-06 re-tests recorded in parity.details); 2025/2024 sessions are NOT retrievable via /history",
+        "question": "the same on 2026-09-01 and further back (2025, 2024)",
+        "status": "measured-partial"
+      },
+      {
+        "evidence": "bounded parity: first bar 09:15-09:30 IST in every measurable session (boundary_mismatch=0); provider returns 26 bars/session (last bar 15:30-15:45 IST)",
+        "question": "whether the provider's first bar is 09:15-09:30 IST",
+        "status": "measured"
+      },
+      {
+        "evidence": "one non-trading-day /quotes observation (closed-market last-close; see quotes_freshness) \u2014 a live-vs-delayed SLA cannot be established from a non-trading day; remains OPEN pending an in-session observation",
+        "question": "provider delay class (live vs delayed)",
+        "status": "open"
+      },
+      {
+        "evidence": "expired contracts are not addressable (-300); reach for a still-listed contract bracketed: reachable_dates=['2026-08-03', '2026-06-01'] (see coverage.retention_probe); full retention policy remains open",
+        "question": "historical-intraday retention limits",
+        "status": "measured-partial"
+      }
+    ]
+  },
+  "credential_resolution": {
+    "divergent_keys": [
+      "FYERS_TOKEN"
+    ],
+    "inherited_env_present_keys": [
+      "FYERS_APP_ID",
+      "FYERS_CLIENT_ID",
+      "FYERS_SECRET_ID",
+      "FYERS_SECRET_KEY",
+      "FYERS_TOKEN"
+    ],
+    "resolution": "non-empty file value wins for FYERS_* keys; inherited shell value is fallback",
+    "sources_tested": [
+      {
+        "code": 200,
+        "http_status": 200,
+        "s": "ok",
+        "source": "env_file"
+      },
+      {
+        "code": -8,
+        "http_status": 401,
+        "s": "error",
+        "source": "inherited_env"
+      }
+    ],
+    "store_of_record": ".env file (read-only)"
+  },
+  "disabled_state": {
+    "admission_gate_default": "SATMAPS_S39_ADMITTED unset -> disabled",
+    "all_pass": true,
+    "checks": [
+      {
+        "name": "preset_status_unavailable",
+        "present": true
+      },
+      {
+        "name": "reason_cites_intraday_need",
+        "present": true
+      },
+      {
+        "name": "data_through_null",
+        "present": true
+      },
+      {
+        "name": "results_require_admitted_status",
+        "present": true
+      },
+      {
+        "name": "not_a_zero_match_copy",
+        "present": true
+      },
+      {
+        "name": "counts_marked_not_run",
+        "present": true
+      }
+    ],
+    "parity_claims": "bounded bar-boundary parity recorded as admission evidence; PRODUCT parity claims remain WITHHELD until an owner-recorded admission decision",
+    "source": "C:\\Users\\satta\\Downloads\\koreanguy\\SatMaps\\ui\\js\\screener.js",
+    "source_present": true
+  },
+  "generated": "2026-10-04T15:29:33+00:00",
+  "node": "S-39",
+  "parity": {
+    "attempted": true,
+    "bar_grid": {
+      "bars_per_session_observed": 26,
+      "note": "the probed recent sessions return one bar beyond the 25-bar 09:15-15:30 session (last bar 15:30-15:45 IST; the 2026-06-01 retention probe returned 25 bars without it); =1/=2 selection is order-based so an extra bar cannot affect it; recorded as a provider grid observation",
+      "regular_grid_bars": 25
+    },
+    "boundary_mismatch": 0,
+    "details": [
+      {
+        "C1": 1188.7,
+        "C2": 1188.0,
+        "H1": 1188.9,
+        "L1": 1184.2,
+        "O1": 1185.5,
+        "bar1": [
+          "2026-10-01T09:15:00+05:30",
+          "2026-10-01T09:30:00+05:30"
+        ],
+        "bar2": [
+          "2026-10-01T09:30:00+05:30",
+          "2026-10-01T09:45:00+05:30"
+        ],
+        "bar_start_offsets_min": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180,
+          195,
+          210,
+          225,
+          240,
+          255,
+          270,
+          285,
+          300,
+          315,
+          330,
+          345,
+          360,
+          375
+        ],
+        "bars_beyond_25": 1,
+        "bars_on_15min_grid": true,
+        "candle_count": 26,
+        "date": "2026-10-01",
+        "evaluation_possible": true,
+        "first_bar_bounds": [
+          "2026-10-01T09:15:00+05:30",
+          "2026-10-01T09:30:00+05:30"
+        ],
+        "first_bar_is_0915_0930": true,
+        "first_bar_start_ist": "09:15:00",
+        "first_second_gap_seconds": 900,
+        "last_bar_bounds": [
+          "2026-10-01T15:30:00+05:30",
+          "2026-10-01T15:45:00+05:30"
+        ],
+        "last_bar_start_ist": "15:30:00",
+        "outcome": "false",
+        "reason": "definite_false_child",
+        "second_bar_is_0930_0945": true,
+        "sessions_seen": [
+          "2026-10-01"
+        ],
+        "status": "measured",
+        "symbol": "NSE:RELIANCE26OCTFUT",
+        "why": "front-month, recent session"
+      },
+      {
+        "C1": 718.05,
+        "C2": 718.3,
+        "H1": 721.8,
+        "L1": 710.0,
+        "O1": 710.5,
+        "bar1": [
+          "2026-10-01T09:15:00+05:30",
+          "2026-10-01T09:30:00+05:30"
+        ],
+        "bar2": [
+          "2026-10-01T09:30:00+05:30",
+          "2026-10-01T09:45:00+05:30"
+        ],
+        "bar_start_offsets_min": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180,
+          195,
+          210,
+          225,
+          240,
+          255,
+          270,
+          285,
+          300,
+          315,
+          330,
+          345,
+          360,
+          375
+        ],
+        "bars_beyond_25": 1,
+        "bars_on_15min_grid": true,
+        "candle_count": 26,
+        "date": "2026-10-01",
+        "evaluation_possible": true,
+        "first_bar_bounds": [
+          "2026-10-01T09:15:00+05:30",
+          "2026-10-01T09:30:00+05:30"
+        ],
+        "first_bar_is_0915_0930": true,
+        "first_bar_start_ist": "09:15:00",
+        "first_second_gap_seconds": 900,
+        "last_bar_bounds": [
+          "2026-10-01T15:30:00+05:30",
+          "2026-10-01T15:45:00+05:30"
+        ],
+        "last_bar_start_ist": "15:30:00",
+        "outcome": "false",
+        "reason": "definite_false_child",
+        "second_bar_is_0930_0945": true,
+        "sessions_seen": [
+          "2026-10-01"
+        ],
+        "status": "measured",
+        "symbol": "NSE:HDFCBANK26OCTFUT",
+        "why": "front-month, recent session"
+      },
+      {
+        "C1": 1333.0,
+        "C2": 1330.9,
+        "H1": 1333.9,
+        "L1": 1320.0,
+        "O1": 1320.0,
+        "bar1": [
+          "2026-10-01T09:15:00+05:30",
+          "2026-10-01T09:30:00+05:30"
+        ],
+        "bar2": [
+          "2026-10-01T09:30:00+05:30",
+          "2026-10-01T09:45:00+05:30"
+        ],
+        "bar_start_offsets_min": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180,
+          195,
+          210,
+          225,
+          240,
+          255,
+          270,
+          285,
+          300,
+          315,
+          330,
+          345,
+          360,
+          375
+        ],
+        "bars_beyond_25": 1,
+        "bars_on_15min_grid": true,
+        "candle_count": 26,
+        "date": "2026-10-01",
+        "evaluation_possible": true,
+        "first_bar_bounds": [
+          "2026-10-01T09:15:00+05:30",
+          "2026-10-01T09:30:00+05:30"
+        ],
+        "first_bar_is_0915_0930": true,
+        "first_bar_start_ist": "09:15:00",
+        "first_second_gap_seconds": 900,
+        "last_bar_bounds": [
+          "2026-10-01T15:30:00+05:30",
+          "2026-10-01T15:45:00+05:30"
+        ],
+        "last_bar_start_ist": "15:30:00",
+        "outcome": "false",
+        "reason": "definite_false_child",
+        "second_bar_is_0930_0945": true,
+        "sessions_seen": [
+          "2026-10-01"
+        ],
+        "status": "measured",
+        "symbol": "NSE:ICICIBANK26OCTFUT",
+        "why": "front-month, recent session"
+      },
+      {
+        "C1": 1015.5,
+        "C2": 1014.9,
+        "H1": 1025.3,
+        "L1": 1010.05,
+        "O1": 1010.05,
+        "bar1": [
+          "2026-10-01T09:15:00+05:30",
+          "2026-10-01T09:30:00+05:30"
+        ],
+        "bar2": [
+          "2026-10-01T09:30:00+05:30",
+          "2026-10-01T09:45:00+05:30"
+        ],
+        "bar_start_offsets_min": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180,
+          195,
+          210,
+          225,
+          240,
+          255,
+          270,
+          285,
+          300,
+          315,
+          330,
+          345,
+          360,
+          375
+        ],
+        "bars_beyond_25": 1,
+        "bars_on_15min_grid": true,
+        "candle_count": 26,
+        "date": "2026-10-01",
+        "evaluation_possible": true,
+        "first_bar_bounds": [
+          "2026-10-01T09:15:00+05:30",
+          "2026-10-01T09:30:00+05:30"
+        ],
+        "first_bar_is_0915_0930": true,
+        "first_bar_start_ist": "09:15:00",
+        "first_second_gap_seconds": 900,
+        "last_bar_bounds": [
+          "2026-10-01T15:30:00+05:30",
+          "2026-10-01T15:45:00+05:30"
+        ],
+        "last_bar_start_ist": "15:30:00",
+        "outcome": "false",
+        "reason": "definite_false_child",
+        "second_bar_is_0930_0945": true,
+        "sessions_seen": [
+          "2026-10-01"
+        ],
+        "status": "measured",
+        "symbol": "NSE:INFY26OCTFUT",
+        "why": "front-month, recent session"
+      },
+      {
+        "C1": 2072.0,
+        "C2": 2068.0,
+        "H1": 2085.0,
+        "L1": 2051.3,
+        "O1": 2051.3,
+        "bar1": [
+          "2026-10-01T09:15:00+05:30",
+          "2026-10-01T09:30:00+05:30"
+        ],
+        "bar2": [
+          "2026-10-01T09:30:00+05:30",
+          "2026-10-01T09:45:00+05:30"
+        ],
+        "bar_start_offsets_min": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180,
+          195,
+          210,
+          225,
+          240,
+          255,
+          270,
+          285,
+          300,
+          315,
+          330,
+          345,
+          360,
+          375
+        ],
+        "bars_beyond_25": 1,
+        "bars_on_15min_grid": true,
+        "candle_count": 26,
+        "date": "2026-10-01",
+        "evaluation_possible": true,
+        "first_bar_bounds": [
+          "2026-10-01T09:15:00+05:30",
+          "2026-10-01T09:30:00+05:30"
+        ],
+        "first_bar_is_0915_0930": true,
+        "first_bar_start_ist": "09:15:00",
+        "first_second_gap_seconds": 900,
+        "last_bar_bounds": [
+          "2026-10-01T15:30:00+05:30",
+          "2026-10-01T15:45:00+05:30"
+        ],
+        "last_bar_start_ist": "15:30:00",
+        "outcome": "false",
+        "reason": "definite_false_child",
+        "second_bar_is_0930_0945": true,
+        "sessions_seen": [
+          "2026-10-01"
+        ],
+        "status": "measured",
+        "symbol": "NSE:TCS26OCTFUT",
+        "why": "front-month, recent session"
+      },
+      {
+        "C1": 1305.7,
+        "C2": 1307.7,
+        "H1": 1306.0,
+        "L1": 1289.1,
+        "O1": 1295.0,
+        "bar1": [
+          "2026-09-01T09:15:00+05:30",
+          "2026-09-01T09:30:00+05:30"
+        ],
+        "bar2": [
+          "2026-09-01T09:30:00+05:30",
+          "2026-09-01T09:45:00+05:30"
+        ],
+        "bar_start_offsets_min": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180,
+          195,
+          210,
+          225,
+          240,
+          255,
+          270,
+          285,
+          300,
+          315,
+          330,
+          345,
+          360,
+          375
+        ],
+        "bars_beyond_25": 1,
+        "bars_on_15min_grid": true,
+        "candle_count": 26,
+        "date": "2026-09-01",
+        "evaluation_possible": true,
+        "first_bar_bounds": [
+          "2026-09-01T09:15:00+05:30",
+          "2026-09-01T09:30:00+05:30"
+        ],
+        "first_bar_is_0915_0930": true,
+        "first_bar_start_ist": "09:15:00",
+        "first_second_gap_seconds": 900,
+        "last_bar_bounds": [
+          "2026-09-01T15:30:00+05:30",
+          "2026-09-01T15:45:00+05:30"
+        ],
+        "last_bar_start_ist": "15:30:00",
+        "outcome": "false",
+        "reason": "definite_false_child",
+        "second_bar_is_0930_0945": true,
+        "sessions_seen": [
+          "2026-09-01"
+        ],
+        "status": "measured",
+        "symbol": "NSE:RELIANCE26OCTFUT",
+        "why": "same symbol, prior month"
+      },
+      {
+        "candle_count": 0,
+        "code": -300,
+        "date": "2026-09-01",
+        "evaluation_possible": false,
+        "message": "Invalid symbol provided",
+        "reason": "provider returned no candles (symbol rejected or empty)",
+        "s": "error",
+        "status": "not_measurable",
+        "symbol": "NSE:RELIANCE26SEPFUT",
+        "why": "expired-contract symbol re-test"
+      },
+      {
+        "candle_count": 0,
+        "code": -300,
+        "date": "2025-06-03",
+        "evaluation_possible": false,
+        "message": "Invalid symbol provided",
+        "reason": "provider returned no candles (symbol rejected or empty)",
+        "s": "error",
+        "status": "not_measurable",
+        "symbol": "NSE:RELIANCE25JUNFUT",
+        "why": "prior-year symbol re-test"
+      },
+      {
+        "candle_count": 0,
+        "code": -300,
+        "date": "2024-06-03",
+        "evaluation_possible": false,
+        "message": "Invalid symbol provided",
+        "reason": "provider returned no candles (symbol rejected or empty)",
+        "s": "error",
+        "status": "not_measurable",
+        "symbol": "NSE:RELIANCE24JUNFUT",
+        "why": "two-year-back symbol re-test"
+      }
+    ],
+    "first_bar_check": {
+      "expected": "09:15-09:30 IST (source day-ordinal =1 bar)",
+      "mismatches": 0,
+      "note": "provider bars are start-timestamped on the 09:15 grid; a session whose first/second bar is not 09:15-09:30 / 09:30-09:45 IST counts as a mismatch"
+    },
+    "methodology": "15-min candles via FYERS /history (cont_flag=1); =1/=2 selected as the day-ordinal first two bars of each session; the exact source tree is evaluated with gate_on=True INSIDE this probe only (no product path sets the gate); outcomes are admission evidence, never product results",
+    "outcome_counts": {
+      "error": 0,
+      "false": 6,
+      "true": 0,
+      "unavailable": 0
+    },
+    "plan_size": 9,
+    "result": "BOUNDED PARITY CHECKED ON REAL CANDLES: 6 measurable sessions, 6 evaluated, boundary_mismatch=0; outcomes 0 true / 6 false / 0 error. Admission evidence only \u2014 NOT an efficacy claim; product gate stays disabled (owner-recorded flip).",
+    "rows_evaluated": 6,
+    "scope_note": "bar-boundary/selection parity only; NOT efficacy, NOT source parity of undocumented edges",
+    "sessions_measurable": 6,
+    "sessions_not_measurable": 3,
+    "symbols_checked": 6
+  },
+  "profile_recheck": {
+    "call": "GET /profile",
+    "code": 200,
+    "data_field_names": [
+      "PAN",
+      "ddpi_enabled",
+      "display_name",
+      "email_id",
+      "fy_id",
+      "image",
+      "mobile_number",
+      "mtf_enabled",
+      "name",
+      "pin_change_date",
+      "pwd_change_date",
+      "pwd_to_expire",
+      "totp"
+    ],
+    "non_pii_flags": {
+      "ddpi_enabled": false,
+      "mtf_enabled": false,
+      "pwd_to_expire": 90
+    },
+    "note": "PII values (name/email/mobile/PAN/DOB/image) deliberately not emitted; no permission/template field is exposed by /profile",
+    "s": "ok",
+    "values_emitted": false
+  },
+  "provider": "FYERS (owner's own account)",
+  "quotes_freshness": {
+    "call": "GET /quotes NSE:RELIANCE26OCTFUT",
+    "code": 200,
+    "fields_present": [
+      "ask",
+      "atp",
+      "bid",
+      "ch",
+      "chp",
+      "description",
+      "exchange",
+      "fyToken",
+      "high_price",
+      "imbalance",
+      "indicative_price",
+      "low_price",
+      "lp",
+      "mkt_imbalance",
+      "open_price",
+      "original_name",
+      "prev_close_price",
+      "reference_price",
+      "short_name",
+      "spread",
+      "symbol",
+      "tt",
+      "volume"
+    ],
+    "interpretation": "closed-market/last-close response observed; NO delay SLA is inferred from a non-trading-day response; live-vs-delayed class remains OPEN until an in-session observation",
+    "market_context": "Sunday 2026-10-04 \u2014 weekend (non-trading session)",
+    "observed": {
+      "ch": -17.3,
+      "chp": -1.45,
+      "exchange": "NSE",
+      "lp": 1174.5,
+      "prev_close_price": 1175.8,
+      "short_name": "RELIANCE26OCTFUT",
+      "tt": "1791072000",
+      "volume": 9858500
+    },
+    "observed_at_ist": "2026-10-04T20:59:31+05:30",
+    "s": "ok",
+    "symbol": "NSE:RELIANCE26OCTFUT"
+  },
+  "refresh_route": {
+    "attempted": true,
+    "http_status": 400,
+    "message": "Please provide your valid pin",
+    "prereqs": {
+      "app_id_present": true,
+      "pin_present": false,
+      "refresh_token_present": true,
+      "secret_present": true,
+      "user_id_present": false
+    },
+    "route": "POST /api/v3/validate-refresh-token",
+    "status_code": -502,
+    "succeeded": false,
+    "token_written": false
+  },
+  "rights": {
+    "basis": "design/AUTONOMOUS_DECISIONS_2026-09-29.md DEC-058/059/064; S-39 owner override note in design/build_graph_spec_v1.json",
+    "coverage_measured_here": "UPDATED 2026-10-04 (completion lane): 2055 candles measured (5 symbols x 26 15-min + 385 1-min); bounded bar-boundary parity run on real 15-min candles (see parity).",
+    "delay_caveat": "UPDATED 2026-10-04 (completion lane): one observation recorded \u2014 /quotes on a non-trading Sunday returned a closed-market last-close response (see quotes_freshness). This does NOT establish a live-vs-delayed SLA; freshness class remains OPEN until an in-session observation.",
+    "documented_platform_terms": [
+      "FYERS API v3: Individual apps are 'created for your own personal usage ... only by the creator of the app' (myapi.fyers.in/docsv3, App Creation).",
+      "Historical data requires the Market Data permission template; the Standard plan is limited (10 req/s, 200 req/min, 100,000 req/day).",
+      "Data is used for the owner's own analysis. NO redistribution of candles, no resold or shared feed, no third-party distribution."
+    ],
+    "profile_recheck": "GET /profile ok via the .env token; /profile exposes no permission/template field, so the Market Data permission remains not verifiable via this route (see profile_recheck).",
+    "provider": "FYERS (owner's own broker account; Individual app created for personal use)",
+    "secrets": "credentials read READ-ONLY from the workspace .env; no value printed, logged, stored or committed by this lane"
+  },
+  "secret_scan": {
+    "leaked_key_names": [],
+    "log_files": {
+      "fyersApi.log": [],
+      "fyersRequests.log": []
+    },
+    "scanned": [
+      "FYERS_APP_ID",
+      "FYERS_APP_ID [inherited env]",
+      "FYERS_CLIENT_ID",
+      "FYERS_CLIENT_ID [inherited env]",
+      "FYERS_REDIRECT_URI",
+      "FYERS_REFRESH_TOKEN",
+      "FYERS_SECRET_ID",
+      "FYERS_SECRET_ID [inherited env]",
+      "FYERS_SECRET_KEY",
+      "FYERS_SECRET_KEY [inherited env]",
+      "FYERS_TOKEN",
+      "FYERS_TOKEN [inherited env]"
+    ]
+  },
+  "symbol_master": {
+    "admission": {
+      "master_reachable": true,
+      "not_used_for": "historical membership (snapshot has no vintage)",
+      "status": "sample-validated; full universe admission remains false (owner decision pending)",
+      "used_for": "symbol-string validation + real expiry dates for the dated sample"
+    },
+    "fetch": {
+      "attempts": [
+        {
+          "bytes": 14954548,
+          "http_status": 200,
+          "url": "https://public.fyers.in/sym_details/NSE_FO.csv"
+        }
+      ],
+      "reachable": true,
+      "url_used": "https://public.fyers.in/sym_details/NSE_FO.csv"
+    },
+    "fetched_at_ist": "2026-10-04T20:59:33+05:30",
+    "futures_by_underlying": {
+      "HDFCBANK": [
+        {
+          "description": "HDFCBANK 27 Oct 26 FUT",
+          "expiry_epoch": 1793095800,
+          "expiry_ist": "2026-10-27T15:40:00+05:30",
+          "symbol": "NSE:HDFCBANK26OCTFUT"
+        },
+        {
+          "description": "HDFCBANK 23 Nov 26 FUT",
+          "expiry_epoch": 1795428600,
+          "expiry_ist": "2026-11-23T15:40:00+05:30",
+          "symbol": "NSE:HDFCBANK26NOVFUT"
+        },
+        {
+          "description": "HDFCBANK 29 Dec 26 FUT",
+          "expiry_epoch": 1798539000,
+          "expiry_ist": "2026-12-29T15:40:00+05:30",
+          "symbol": "NSE:HDFCBANK26DECFUT"
+        }
+      ],
+      "ICICIBANK": [
+        {
+          "description": "ICICIBANK 27 Oct 26 FUT",
+          "expiry_epoch": 1793095800,
+          "expiry_ist": "2026-10-27T15:40:00+05:30",
+          "symbol": "NSE:ICICIBANK26OCTFUT"
+        },
+        {
+          "description": "ICICIBANK 23 Nov 26 FUT",
+          "expiry_epoch": 1795428600,
+          "expiry_ist": "2026-11-23T15:40:00+05:30",
+          "symbol": "NSE:ICICIBANK26NOVFUT"
+        },
+        {
+          "description": "ICICIBANK 29 Dec 26 FUT",
+          "expiry_epoch": 1798539000,
+          "expiry_ist": "2026-12-29T15:40:00+05:30",
+          "symbol": "NSE:ICICIBANK26DECFUT"
+        }
+      ],
+      "INFY": [
+        {
+          "description": "INFY 27 Oct 26 FUT",
+          "expiry_epoch": 1793095800,
+          "expiry_ist": "2026-10-27T15:40:00+05:30",
+          "symbol": "NSE:INFY26OCTFUT"
+        },
+        {
+          "description": "INFY 23 Nov 26 FUT",
+          "expiry_epoch": 1795428600,
+          "expiry_ist": "2026-11-23T15:40:00+05:30",
+          "symbol": "NSE:INFY26NOVFUT"
+        },
+        {
+          "description": "INFY 29 Dec 26 FUT",
+          "expiry_epoch": 1798539000,
+          "expiry_ist": "2026-12-29T15:40:00+05:30",
+          "symbol": "NSE:INFY26DECFUT"
+        }
+      ],
+      "RELIANCE": [
+        {
+          "description": "RELIANCE 27 Oct 26 FUT",
+          "expiry_epoch": 1793095800,
+          "expiry_ist": "2026-10-27T15:40:00+05:30",
+          "symbol": "NSE:RELIANCE26OCTFUT"
+        },
+        {
+          "description": "RELIANCE 23 Nov 26 FUT",
+          "expiry_epoch": 1795428600,
+          "expiry_ist": "2026-11-23T15:40:00+05:30",
+          "symbol": "NSE:RELIANCE26NOVFUT"
+        },
+        {
+          "description": "RELIANCE 29 Dec 26 FUT",
+          "expiry_epoch": 1798539000,
+          "expiry_ist": "2026-12-29T15:40:00+05:30",
+          "symbol": "NSE:RELIANCE26DECFUT"
+        }
+      ],
+      "TCS": [
+        {
+          "description": "TCS 27 Oct 26 FUT",
+          "expiry_epoch": 1793095800,
+          "expiry_ist": "2026-10-27T15:40:00+05:30",
+          "symbol": "NSE:TCS26OCTFUT"
+        },
+        {
+          "description": "TCS 23 Nov 26 FUT",
+          "expiry_epoch": 1795428600,
+          "expiry_ist": "2026-11-23T15:40:00+05:30",
+          "symbol": "NSE:TCS26NOVFUT"
+        },
+        {
+          "description": "TCS 29 Dec 26 FUT",
+          "expiry_epoch": 1798539000,
+          "expiry_ist": "2026-12-29T15:40:00+05:30",
+          "symbol": "NSE:TCS26DECFUT"
+        }
+      ]
+    },
+    "parse": {
+      "candidates": {
+        "NSE:HDFCBANK26OCTFUT": {
+          "description": "HDFCBANK 27 Oct 26 FUT",
+          "expiry_date": "2026-10-27",
+          "expiry_epoch": 1793095800,
+          "expiry_ist": "2026-10-27T15:40:00+05:30",
+          "in_master": true,
+          "option_type": "XX",
+          "strike": "-1.0",
+          "underlying": "HDFCBANK"
+        },
+        "NSE:ICICIBANK26OCTFUT": {
+          "description": "ICICIBANK 27 Oct 26 FUT",
+          "expiry_date": "2026-10-27",
+          "expiry_epoch": 1793095800,
+          "expiry_ist": "2026-10-27T15:40:00+05:30",
+          "in_master": true,
+          "option_type": "XX",
+          "strike": "-1.0",
+          "underlying": "ICICIBANK"
+        },
+        "NSE:INFY26OCTFUT": {
+          "description": "INFY 27 Oct 26 FUT",
+          "expiry_date": "2026-10-27",
+          "expiry_epoch": 1793095800,
+          "expiry_ist": "2026-10-27T15:40:00+05:30",
+          "in_master": true,
+          "option_type": "XX",
+          "strike": "-1.0",
+          "underlying": "INFY"
+        },
+        "NSE:RELIANCE24JUNFUT": {
+          "in_master": false
+        },
+        "NSE:RELIANCE25JUNFUT": {
+          "in_master": false
+        },
+        "NSE:RELIANCE26OCTFUT": {
+          "description": "RELIANCE 27 Oct 26 FUT",
+          "expiry_date": "2026-10-27",
+          "expiry_epoch": 1793095800,
+          "expiry_ist": "2026-10-27T15:40:00+05:30",
+          "in_master": true,
+          "option_type": "XX",
+          "strike": "-1.0",
+          "underlying": "RELIANCE"
+        },
+        "NSE:RELIANCE26SEPFUT": {
+          "in_master": false
+        },
+        "NSE:TCS26OCTFUT": {
+          "description": "TCS 27 Oct 26 FUT",
+          "expiry_date": "2026-10-27",
+          "expiry_epoch": 1793095800,
+          "expiry_ist": "2026-10-27T15:40:00+05:30",
+          "in_master": true,
+          "option_type": "XX",
+          "strike": "-1.0",
+          "underlying": "TCS"
+        }
+      },
+      "col7_distinct": 1,
+      "col7_observed_values": [
+        "2026-10-01"
+      ],
+      "futures_row_count": 653,
+      "malformed_rows": 0,
+      "row_count": 81280,
+      "sha256": "3acac8779547e7c8a1bd6b1785dce3712fbeb2a18294831b3aa6a635fe6ceafa"
+    }
+  },
+  "universe": {
+    "admitted": false,
+    "as_of": "2026-10-01",
+    "expiry_cross_check": {
+      "convention_date": "2026-10-29",
+      "convention_used_in_code": "last Thursday of month",
+      "finding": "master REAL expiry differs from the code's last-Thursday convention (NSE monthly expiry for 2026-10 stock futures is the last Tuesday) \u2014 convention is stale for current months; recorded, not smoothed",
+      "master_expiry_dates": {
+        "2026-10-27": [
+          "NSE:RELIANCE26OCTFUT",
+          "NSE:HDFCBANK26OCTFUT",
+          "NSE:ICICIBANK26OCTFUT",
+          "NSE:INFY26OCTFUT",
+          "NSE:TCS26OCTFUT"
+        ]
+      },
+      "match": false
+    },
+    "expiry_used": "2026-10-29",
+    "gaps": [
+      "full dated-universe membership (all underlyings, historical vintages) not admitted; sample scope only",
+      "expired contracts are absent from the current master snapshot and return -300 on /history -> past membership (2024/2025) cannot be validated",
+      "the master is a current snapshot with no historical vintage; it cannot date a universe for as_of dates before its earliest listed expiry",
+      "weekly contracts, holiday/short-session expiry shifts beyond the observed 2026 window, and roll semantics are not modelled",
+      "master snapshot is point-in-time (fetched 2026-10-04); symbols/expiries change at each exchange listing cycle"
+    ],
+    "master_fetch": {
+      "attempts": [
+        {
+          "bytes": 14954548,
+          "http_status": 200,
+          "url": "https://public.fyers.in/sym_details/NSE_FO.csv"
+        }
+      ],
+      "reachable": true,
+      "url_used": "https://public.fyers.in/sym_details/NSE_FO.csv"
+    },
+    "member_count": 5,
+    "members": [
+      "NSE:RELIANCE26OCTFUT",
+      "NSE:HDFCBANK26OCTFUT",
+      "NSE:ICICIBANK26OCTFUT",
+      "NSE:INFY26OCTFUT",
+      "NSE:TCS26OCTFUT"
+    ],
+    "method": "front-month-by-date convention (probe) + provider public symbol master cross-check with REAL expiry dates (completion lane)",
+    "sample": {
+      "basis": "each member present in the provider's public NSE_FO symbol master with a real expiry date (fetched 2026-10-04)",
+      "master_validated": true,
+      "members": [
+        {
+          "description": "RELIANCE 27 Oct 26 FUT",
+          "master_expiry": "2026-10-27",
+          "symbol": "NSE:RELIANCE26OCTFUT",
+          "underlying": "RELIANCE"
+        },
+        {
+          "description": "HDFCBANK 27 Oct 26 FUT",
+          "master_expiry": "2026-10-27",
+          "symbol": "NSE:HDFCBANK26OCTFUT",
+          "underlying": "HDFCBANK"
+        },
+        {
+          "description": "ICICIBANK 27 Oct 26 FUT",
+          "master_expiry": "2026-10-27",
+          "symbol": "NSE:ICICIBANK26OCTFUT",
+          "underlying": "ICICIBANK"
+        },
+        {
+          "description": "INFY 27 Oct 26 FUT",
+          "master_expiry": "2026-10-27",
+          "symbol": "NSE:INFY26OCTFUT",
+          "underlying": "INFY"
+        },
+        {
+          "description": "TCS 27 Oct 26 FUT",
+          "master_expiry": "2026-10-27",
+          "symbol": "NSE:TCS26OCTFUT",
+          "underlying": "TCS"
+        }
+      ],
+      "scope": "5 liquid stock futures for as_of 2026-10-01",
+      "validity_note": "valid only when no earlier contract with expiry >= as_of is missing from the snapshot; expired contracts are absent from the current master, so pre-window dates cannot be derived"
+    }
+  }
+}

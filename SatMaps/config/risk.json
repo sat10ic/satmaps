@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "_note": "Owner-set risk numbers for the W6 loss-limit governor (web/tools/risk_limits.py) and the execution guardrails (web/tools/guardrails.py). Design: design/EDGE_ENGINE_DESIGN_2026-10-26.md section 15. EVERY number here is PROVISIONAL and untested: change them freely, nothing is tuned from a backtest. Percentages are of equity at the START of the period (capital plus realised P&L before it). A negative limit is a loss limit.",
+  "capital": 150000,
+  "risk_profile": "ULTRA_HIGH",
+  "risk_per_trade_pct": 1.0,
+  "heat_pct": 5.0,
+  "max_positions": 6,
+  "limits": {
+    "daily_pct": -2.0,
+    "weekly_pct": -4.0,
+    "monthly_pct": -8.0,
+    "account_from_peak_pct": -15.0
+  },
+  "warn_fraction": 0.75,
+  "account_peak_override": null,
+  "_account_peak_override": "Rupee equity peak to measure the -15% limit from. null = the highest equity the trade log and the open positions show. Set a number only to RESET the account limit on purpose after a lock (a conscious owner decision).",
+  "guardrails": {
+    "max_trades_per_day": 3,
+    "max_trades_per_week": 8,
+    "reentry_cooldown_sessions": 3,
+    "strict_cooldown": true,
+    "min_ticket_rs": 10000,
+    "late_exit_escalate_after_sessions": 1
+  },
+  "_profiles": "A profile changes ELIGIBILITY and ALLOCATION only (size, heat, positions, entries, which evidence maturities may be sized, loss locks, capacity); never a call's status and never an exit policy (exits belong to the lane / strategy version). risk_profile selects one: AGGRESSIVE (legacy name) = the top-level numbers above, unchanged, no evidence gating; BALANCED / HIGH / ULTRA_HIGH = the blocks below (web/tools/risk_profile.py). Evidence maturity: SUPPORTED cells use the main budget; EXPERIMENTAL / HISTORICALLY_STUDIED cells are sized ONLY inside the experiment sleeve {heat_pct (carved out of the profile's total heat), risk_mult}; CONTRADICTED = 0. kelly_cap is null and unused (Kelly comes later, only from a full payoff distribution). gap_scenario_pct feeds the reported gapLossRs (not yet a cap). EVERY number is PROVISIONAL - owner-tunable; ULTRA_HIGH risk 2% / heat 12% / 8 positions is the owner's 2026-10-31 decision, the rest derived. Loss locks are percent of equity (negative). BALANCED/HIGH max_pct_of_mdvt 10 is an assumption (today's ADTV cap; the plan states only ULTRA's 2).",
+  "profiles": {
+    "BALANCED": {
+      "risk_per_trade_pct": 0.5, "heat_pct": 4.0, "max_positions": 6, "entries_per_day": 2, "entries_per_week": 6,
+      "experiment": {"heat_pct": 0.5, "risk_mult": 0.25},
+      "kelly_cap": null, "gap_scenario_pct": 8.0,
+      "loss_locks": {"day_pct": -1.0, "week_pct": -2.5, "month_pct": -5.0, "peak_pct": -10.0},
+      "capacity": {"min_mdvt_cr": 20.0, "max_pct_of_mdvt": 10.0},
+      "lanes": "SUPPORTED + sleeve, excl. IPO"
+    },
+    "HIGH": {
+      "risk_per_trade_pct": 1.0, "heat_pct": 6.0, "max_positions": 6, "entries_per_day": 3, "entries_per_week": 8,
+      "experiment": {"heat_pct": 2.0, "risk_mult": 0.25},
+      "kelly_cap": null, "gap_scenario_pct": 12.0,
+      "loss_locks": {"day_pct": -2.0, "week_pct": -4.0, "month_pct": -8.0, "peak_pct": -15.0},
+      "capacity": {"min_mdvt_cr": 5.0, "max_pct_of_mdvt": 10.0},
+      "lanes": "SUPPORTED + sleeve"
+    },
+    "ULTRA_HIGH": {
+      "risk_per_trade_pct": 2.0, "heat_pct": 12.0, "max_positions": 8, "entries_per_day": 4, "entries_per_week": 12,
+      "experiment": {"heat_pct": 4.0, "risk_mult": 0.25},
+      "kelly_cap": null, "gap_scenario_pct": 20.0,
+      "loss_locks": {"day_pct": -4.0, "week_pct": -8.0, "month_pct": -15.0, "peak_pct": -25.0},
+      "capacity": {"min_mdvt_cr": 1.0, "max_pct_of_mdvt": 2.0},
+      "lanes": "SUPPORTED + sleeve, incl. IPO, EP"
+    }
+  }
+}

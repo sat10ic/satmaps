@@ -1,0 +1,1285 @@
+// Source: https://www.tradingview.com/script/SumKeP3R-Clean-Volume-SUV/
+// Author: mericourt (TradingView). Saved 2026-09-27 for LOCAL STUDY ONLY.
+// TradingView House Rules + author licence apply: do not redistribute; SatMaps reimplements ideas, never copies code.
+/* Author description (excerpt):
+Dec 13, 2025
+The Problem with Raw Volume
+
+Traditional volume bars tell you how much traded, but not whether that amount is unusual. This creates noise that misleads traders:
+
+Stock A averages 1M shares with wild daily swings (500K-2M is normal). Today's 2M volume looks like a spike—but it's just a routine high day.
+
+Stock B averages 1M shares with rock-steady volume (950K-1.05M typical). Today's 2M volume is genuinely extraordinary—institutions are clearly active.
+
+Both show identical 200% relative volume. But Stock B's reading is far more significant. Raw volume and simple relative volume (RVol) can't distinguish between these situations, leading to:
+
+- False signals on naturally volatile stocks
+- Missed signals on stable stocks where smaller deviations matter
+- Inconsistent comparisons across different securities
+
+---
+A Solution: Standardized Unexpected Volume (SUV)
+
+SUV applies statistical normalization to volume, measuring how many standard deviations today's volume is from the mean. This z-score approach accounts for each stock's individual volume stability, not just its average.
+
+SUV = (Today's Volume - Average Volume) / Standard Deviation of Volume
+
+Using the examples above:
+- Stock A (high volatility): SUV = 2.0 — elevated but not unusual for this stock
+- Stock B (low volatility): SUV = 10.0 — extremely unusual, demands attention
+
+SUV automatically calibrates to each security's behaviour, making volume readings comparable across any stock, ETF, or timeframe.
+
+---
+What SUV Is Good For
+
+✅ Identifying genuine volume anomalies — separates signal from noise
+✅ Comparing volume across different securities — apples-to-apples z-scores
+✅ Spotting institutional activity — large players create statistically significant footprints
+✅ Confirming breakouts — high SUV validates price moves
+✅ Detecting exhaustion — extreme SUV after extended moves may signal climax
+✅ Finding "dry" setups — negative SUV reveals quiet accumulation periods
+
+---
+Where SUV Has Limitations
+
+⚠️ Earnings/news events — SUV will spike dramatically (by design), but the statistical reading may be less meaningful when fundamentals change
+⚠️ Low-float stocks — extreme volume volatility can produce erratic SUV readings
+⚠️ First 20 bars — needs lookback period to establish baseline; early readings are less reliable
+⚠️ Doesn't predict direction — SUV measures volume intensity, not whether price will rise or fall
+
+---
+How to Read This Indicator
+
+Bar Height
+
+Displays actual volume (like a traditional volume chart) so you can still see absolute levels.
+
+Bar Color (SUV Intensity)
+
+Color intensity reflects the SUV z-score. Brighter = more unusual.
+
+Up Days (Green Gradient):
+| Color | SUV Range | Meaning |
+|--------------|-----------|------------------------------------------|
+| Bright Green | ≥ 3.0 | EXTREME — Highly unusual buying activity |
+| Green | ≥ 2.0 | VERY HIGH — Significant accumulation |
+| Light Green | ≥ 1.5 | HIGH — Above-average interest |
+| Pale Green | ≥ 1.0 | ELEVATED — Moderat
+*/
+
+//@version=6
+indicator("Clean Volume (SUV)", shorttitle="CleanVol", overlay=false, format=format.volume)
+
+// ─────────────────────────────────────────────────────────────
+// WHAT THIS INDICATOR DOES
+// ─────────────────────────────────────────────────────────────
+// Shows SUV (Standardized Unexpected Volume) - a z-score that measures
+// how many standard deviations current volume is from normal.
+//
+// WHY SUV IS BETTER THAN RAW RELATIVE VOLUME:
+//   Stock A: Avg Vol = 1M, StdDev = 500K, Current = 2M → SUV = 2.0
+//   Stock B: Avg Vol = 1M, StdDev = 100K, Current = 2M → SUV = 10.0
+//   Both have 200% RVol, but Stock B's spike is 5x more unusual.
+//   SUV captures this because it accounts for volume STABILITY.
+//
+// COLOR CODING:
+//   Up days: Green gradient (brighter = higher SUV)
+//   Down days: Red gradient (brighter = higher SUV)
+//   Coiled: Muted beige/tan (consolidation, watch for breakout)
+//
+// IFS (Institutional Footprint Score) — Calibrated v2:
+//   Weights from IC analysis on 4,500+ PEAD events (D10-D30 drift):
+//   (SUV 30% + CLV 29% + VWAP Dev 26% + VASUV 15%) × Direction × DeltaMult
+//   Identifies "Efficient Aggression" - institutional buying that is:
+//     - High magnitude (SUV 30%) - big crowd showed up
+//     - Persistent (CLV 29%) - they held gains into the close
+//     - Urgent (VWAP Dev 26%) - buyers paying above average prices
+//     - Unexpected for the move (VASUV 15%) - volume exceeds what price change predicts
+//   DeltaMult (Footprint): ±15% when order flow strongly confirms/contradicts
+//   Direction: Positive for up days (accumulation), Negative for down days (distribution)
+//   Thresholds: >= 3.3 "Whale Chasing", 1.9-3.3 "Smart Accumulation",
+//               0-1.9 "Normal", < 0 "Distribution/Exit"
+//
+// COIL DETECTION (Hybrid Ants TTT + Volume/Volatility):
+//   - SUV < 1.0 for N days in a sliding window (volume compression)
+//   - ATR < 95% of 20-day average ATR (volatility contraction)
+//   - 3-bar price change < 1.5% (price tightness)
+//   - Today's price change < 0.5% (very tight today)
+//
+// POCKET PIVOTS (Morales/Kacher rules):
+//   VOLUME: Up-day volume > highest down-day volume of last 10 bars
+//   PRICE LOCATION (optional filters):
+//     - Near 10-day or 50-day MA (not extended)
+//     - Above 50-day MA (avoid downtrends)
+//     - Not >10% above 10-day MA (avoid climax runs)
+//   Highlighted with blue border regardless of SUV level
+//
+// NAF (Net Accumulation Flow) - Based on Katsanos VPN (TASC April 2021):
+//   Tracks cumulative volume flow direction over N periods (default 30).
+//   Classifies each bar's volume as:
+//     - Accumulation (VP): If price moved up > ATR × 0.1
+//     - Distribution (VN): If price moved down > ATR × 0.1
+//     - Neutral: If price didn't move enough (filters noise)
+//   NAF = (VP - VN) / avgVol, normalized and smoothed.
+//   Positive = net buying pressure, Negative = net selling pressure.
+//
+//   CALIBRATED THRESHOLDS (717 stocks, 360K observations, 2024-12):
+//     >= +35: Strong Accumulation (P95, fires ~5% of days)
+//     >= +28: Solid Accumulation (P90, fires ~10% of days)
+//     >= +16: Moderate Accumulation (P75, fires ~25% of days)
+//     -9 to +16: Neutral zone (~50% of days)
+//     <= -22: Solid Distribution (P10, fires ~10% of days)
+//     <= -29: Strong Distribution (P5, fires ~5% of days)
+//
+//   Use with other metrics:
+//     - SUV spike + NAF positive = confirmed breakout
+//     - SUV spike + NAF negative = potential trap
+//     - Price highs + NAF declining = distribution (divergence)
+//
+// ─────────────────────────────────────────────────────────────
+
+// ─────────────────────────────────────────────────────────────
+// INPUTS
+// ─────────────────────────────────────────────────────────────
+string i_group_suv = "SUV Settings"
+int suvLookback = input.int(30, "SUV Lookback Period", minval=10, maxval=100, tooltip="Number of bars for volume mean and standard deviation. 30 days is optimal for PEAD (avoids capturing multiple earnings events).", group=i_group_suv)
+
+string i_group_coil = "Coil Detection"
+bool showCoil = input.bool(true, "Enable Coil Detection", tooltip="Detect consolidation patterns that may precede breakouts", group=i_group_coil)
+int coilDays = input.int(3, "Consecutive Days for Coil", minval=2, maxval=10, tooltip="Number of consecutive days meeting coil criteria", group=i_group_coil)
+float coilSuvThreshold = input.float(1.0, "SUV Threshold (Coil)", minval=-0.5, maxval=2.0, step=0.1, tooltip="SUV must be below this for coil detection. 1.0 = up to 1 std dev above average.", group=i_group_coil)
+float coilAtrPct = input.float(95.0, "ATR % of Average (Coil)", minval=30.0, maxval=120.0, step=5.0, tooltip="ATR must be below this % of average for coil", group=i_group_coil)
+float coil3BarPct = input.float(1.5, "Max 3-Bar % Change (Coil)", minval=0.5, maxval=5.0, step=0.1, tooltip="Price change over 3 bars must be below this %", group=i_group_coil)
+float coilTodayPct = input.float(0.5, "Max Today % Change (Coil)", minval=0.1, maxval=2.0, step=0.1, tooltip="Today's price change must be below this %", group=i_group_coil)
+float coilMinAvgVol = input.float(100.0, "Min Avg Volume (K)", minval=0.0, maxval=1000.0, step=50.0, tooltip="Minimum average daily volume in thousands. Filters out illiquid stocks where low ATR is due to wide spreads, not genuine consolidation. 0 = no filter.", group=i_group_coil)
+
+string i_group_fp = "Footprint (Premium)"
+bool enableFootprint = input.bool(false, "Enable Footprint Data", tooltip="Requires TradingView Premium/Ultimate. Provides actual buy/sell volume split via request.footprint(). When disabled, all footprint-dependent features gracefully fall back to existing proxy logic.", group=i_group_fp)
+int fpTicksPerRow = input.int(100, "Ticks Per Row", minval=10, maxval=500, step=10, tooltip="Price granularity for footprint aggregation. Lower = finer detail, higher = smoother.", group=i_group_fp)
+float fpValueAreaPct = input.float(70.0, "Value Area %", minval=50.0, maxval=90.0, step=5.0, tooltip="Percentage of volume defining the Value Area (standard = 70%).", group=i_group_fp)
+float fpImbalancePct = input.float(300.0, "Imbalance %", minval=100.0, maxval=500.0, step=50.0, tooltip="Threshold for volume imbalance detection between price levels.", group=i_group_fp)
+bool fpFilterBGU = input.bool(true, "Filter Gap-Ups by Order Flow", tooltip="When enabled, rejects Buyable Gap Ups where sellers dominated the volume (Delta Ratio < 0.45). Disable to see all gap-ups regardless of order flow. Has no effect unless Enable Footprint Data is also on.", group=i_group_fp)
+
+string i_group_pp = "Pocket Pivot"
+bool showPocketPivot = input.bool(true, "Highlight Pocket Pivots", tooltip="Morales/Kacher Pocket Pivot: Up-day volume > highest down-day volume of last 10 bars, with optional MA proximity and trend filters.", group=i_group_pp)
+int ppLookback = input.int(10, "Pocket Pivot Lookback", minval=5, maxval=20, group=i_group_pp)
+
+// Pocket Pivot MA Filters (Morales/Kacher rules)
+string i_group_pp_ma = "Pocket Pivot - MA Filters"
+bool ppRequireMAProximity = input.bool(true, "Require MA Proximity", tooltip="Per Morales/Kacher: Price must be near the 10-day or 50-day MA. Disabling this creates a 'volume-only' detector that may flag extended stocks or falling knives.", group=i_group_pp_ma)
+float ppMAProximityPct = input.float(3.0, "MA Proximity % Threshold", minval=0.5, maxval=10.0, step=0.5, tooltip="Low must be within this % of 10-day or 50-day MA. 2-3% is typical.", group=i_group_pp_ma)
+bool ppRequireAbove50MA = input.bool(true, "Require Above 50-day MA", tooltip="Per Morales/Kacher: Don't buy pocket pivots below the 50-day MA unless constructive pattern.", group=i_group_pp_ma)
+bool ppRequireAbove200MA = input.bool(false, "Require Above 200-day MA", tooltip="Optional: Avoid pocket pivots in long-term downtrends (below 200-day MA).", group=i_group_pp_ma)
+float ppMaxExtensionPct = input.float(10.0, "Max Extension Above 10-day MA %", minval=3.0, maxval=25.0, step=1.0, tooltip="Per Morales/Kacher: If too extended above 10-day MA, it's not a valid pocket pivot. 10% is a reasonable cap.", group=i_group_pp_ma)
+
+// Cumulative SUV (Sustained Accumulation Tracking)
+string i_group_cumsuv = "Cumulative SUV"
+bool showCumSUV = input.bool(true, "Enable Cumulative SUV", tooltip="Track total excess volume since gap day. Distinguishes one-off spikes from sustained institutional accumulation.", group=i_group_cumsuv)
+string gapResetMode = input.string("Simple % Gap", "Gap Reset Mode", options=["Simple % Gap", "BGU (Morales/Kacher)", "Power Gap", "Power Earnings Gap"], tooltip="Simple: Basic % gap. BGU: Institutional-grade (gap >= 0.75×ATR, vol z-score adjusted). Power Gap: Any gap >= 10%, vol >= 2×avg, close near highs. Power Earnings Gap: Same as Power Gap but ONLY on confirmed earnings days.", group=i_group_cumsuv)
+float cumSuvGapThreshold = input.float(2.5, "└ Gap Threshold % (Simple mode)", minval=1.0, maxval=10.0, step=0.5, tooltip="Only used in 'Simple % Gap' mode. Ignored when BGU modes are selected. Gap % that triggers a new accumulation cycle.", group=i_group_cumsuv)
+int cumSuvMaxDays = input.int(40, "Max Days Active", minval=5, maxval=60, step=5, tooltip="CumSUV expires after this many days. 40 days = ~8 weeks, covers extended PEAD window.", group=i_group_cumsuv)
+color colCumSuvReset = input.color(color.new(#ffeb3b, 0), "Reset Marker Color", tooltip="Color of the dot marking gap days (cycle reset)", group=i_group_cumsuv)
+
+string i_group_bgu = "Buyable Gap Up (BGU)"
+float bguVolZThreshold = input.float(1.0, "Volume Z-Score Threshold", minval=0.5, maxval=3.0, step=0.25, tooltip="Minimum volume z-score (standard deviations above 50-day mean) for BGU qualification. Like the gap criterion uses ATR to normalize for price volatility, this normalizes for each stock's volume volatility. 1.0 ≈ 1.5× average for typical stocks, but adapts: tighter on erratic-volume names, looser on stable-volume names.", group=i_group_bgu)
+float bguAtrMult = input.float(0.75, "Gap Above Prior High (ATR mult)", minval=0.25, maxval=2.0, step=0.05, tooltip="Gap (open - prior high) must be >= this × ATR(40). Morales/Kacher BGU canonical = 0.75. Source: CRV_CALIBRATION.md § BGU.", group=i_group_bgu)
+
+// Verdict Thresholds — drive PEG / cumSUV / sustained accumulation logic and alerts.
+// Defaults sourced from CRV_CALIBRATION.md (IBD canonical for PEG; empirical for cumSUV).
+string i_group_verdict = "Verdict Thresholds"
+float pegGapMin = input.float(10.0, "PEG: Min Gap %", minval=3.0, maxval=25.0, step=0.5, tooltip="Min gap % vs prior close for Power Gap qualification. IBD canonical = 10. Source: CRV_CALIBRATION.md § PEG.", group=i_group_verdict)
+float pegVolMult = input.float(2.0, "PEG: Min Volume × 50d Avg", minval=1.0, maxval=5.0, step=0.25, tooltip="Volume must be >= this × 50-day avg. IBD canonical = 2.0×.", group=i_group_verdict)
+float pegClosePosPct = input.float(67.0, "PEG: Min Close Position %", minval=50.0, maxval=90.0, step=1.0, tooltip="Close must be in upper X% of day's range. IBD canonical = 67 (upper third).", group=i_group_verdict)
+float cumSuvNoiseFloor = input.float(0.5, "CumSUV: Noise Floor", minval=0.0, maxval=2.0, step=0.1, tooltip="Only SUV above this contributes to cumulative score. Prevents sideways drift from inflating accumulation. Empirical default 0.5.", group=i_group_verdict)
+float breakdownSuvTrigger = input.float(1.0, "CumSUV: Breakdown SUV Trigger", minval=0.5, maxval=3.0, step=0.1, tooltip="Close below prior LOW with SUV above this triggers breakdown penalty. Empirical default 1.0.", group=i_group_verdict)
+float breakdownPenaltyMult = input.float(0.5, "CumSUV: Breakdown Penalty (× SUV)", minval=0.0, maxval=1.0, step=0.05, tooltip="Penalty applied to cumSUV on breakdown days = SUV × this. 0.5 = half-debit (some volume may be absorption).", group=i_group_verdict)
+float sustainedAccumMin = input.float(3.0, "Sustained Accumulation: Min CumSUV", minval=1.0, maxval=10.0, step=0.5, tooltip="Alert fires when cumSUV reaches this AND days since reset >= min days.", group=i_group_verdict)
+int sustainedAccumDays = input.int(3, "Sustained Accumulation: Min Days", minval=1, maxval=10, tooltip="Min days since gap reset for sustained accumulation alert.", group=i_group_verdict)
+float deltaStrongBuyer = input.float(0.65, "Delta: Strong Buyer Threshold", minval=0.50, maxval=0.90, step=0.01, tooltip="Footprint delta ratio above this with SUV >= 1.5 fires Strong Buyer Dominance alert.", group=i_group_verdict)
+float deltaStrongSeller = input.float(0.35, "Delta: Strong Seller Threshold", minval=0.10, maxval=0.50, step=0.01, tooltip="Footprint delta ratio below this with SUV >= 1.5 fires Strong Seller Dominance alert.", group=i_group_verdict)
+float deltaAlertSuvMin = input.float(1.5, "Delta: Min SUV for Strong Alerts", minval=0.5, maxval=3.0, step=0.1, tooltip="Strong Buyer/Seller delta alerts require SUV at or above this level.", group=i_group_verdict)
+float nafP90Threshold = input.float(28.0, "NAF Alert: Strong Accumulation (P90)", minval=10.0, maxval=50.0, step=1.0, tooltip="NAF must reach this for Strong Accumulation alert. Default 28 = P90 from 717 stocks / 360k obs (CRV_CALIBRATION.md § NAF).", group=i_group_verdict)
+float nafP10Threshold = input.float(-22.0, "NAF Alert: Strong Distribution (P10)", minval=-50.0, maxval=-10.0, step=1.0, tooltip="NAF must reach this for Strong Distribution alert. Default -22 = P10 from 717 stocks / 360k obs.", group=i_group_verdict)
+
+// Net Accumulation Flow (NAF) - Based on Katsanos VPN concept
+string i_group_naf = "Net Accumulation Flow (NAF)"
+bool showNAF = input.bool(true, "Enable NAF", tooltip="Net Accumulation Flow: Tracks cumulative volume flow direction over N periods. Positive = net buying pressure, Negative = net selling pressure. Based on Katsanos VPN (TASC April 2021).", group=i_group_naf)
+int nafLookback = input.int(30, "NAF Lookback Period", minval=10, maxval=100, tooltip="Number of bars to calculate net flow. 30 days matches SUV lookback.", group=i_group_naf)
+float nafAtrMult = input.float(0.1, "ATR Threshold Multiplier", minval=0.05, maxval=0.5, step=0.05, tooltip="Minimum price move (as fraction of ATR) to classify volume as accumulation or distribution. Bars moving less than this are neutral. 0.1 = 10% of ATR.", group=i_group_naf)
+
+string i_group_session = "Market Session"
+string sessionTZ = input.string("America/New_York", "Session Timezone", options=["America/New_York", "Europe/London", "Asia/Tokyo", "Australia/Sydney"], tooltip="Timezone for projected SUV calculation.", group=i_group_session)
+int sessionStartMins = input.int(570, "Session Start (minutes from midnight)", minval=0, maxval=1439, tooltip="9:30 AM = 570 (US), 8:00 AM = 480 (London), etc.", group=i_group_session)
+int sessionEndMins = input.int(960, "Session End (minutes from midnight)", minval=1, maxval=1440, tooltip="4:00 PM = 960 (US), 4:30 PM = 990 (London), etc.", group=i_group_session)
+
+string i_group_display = "Display"
+bool showBaseline = input.bool(true, "Show Average Volume Line", tooltip="Moving average line showing typical volume", group=i_group_display)
+string dashStyle = input.string("Ribbon", "Dashboard Style", options=["Ribbon", "Table"], tooltip="Ribbon = horizontal, Table = vertical", group=i_group_display)
+string dashSize = input.string("Small", "Dashboard Text Size", options=["Tiny", "Small", "Normal", "Large", "Huge"], group=i_group_display)
+string dashPosition = input.string("Top Right", "Dashboard Position", options=["Top Right", "Top Center", "Top Left", "Bottom Right", "Bottom Center", "Bottom Left"], group=i_group_display)
+float glyphRise = input.float(0.04, "Marker Gap Above Bar", minval=0.0, maxval=0.30, step=0.01, tooltip="Gap between a signal bar's tip and its P / C / ● marker, as a fraction of the recent maximum volume — so the gap looks the same on tall and short bars (a per-bar-height gap vanished on short bars). When two markers land on the same bar they stack one gap apart instead of overlapping. 0 = markers sit on the tip. Raise it for more separation.", group=i_group_display)
+float glyphHeadroom = input.float(1.18, "Marker Headroom Multiple", minval=1.0, maxval=2.0, step=0.02, tooltip="Reserves clear space at the top of the pane by scaling to this multiple of the tallest bar currently visible in the chart window, so the tallest signal bar's marker still clears the ribbon. Higher = more clearance but bars render shorter. 1.0 = no reservation. Does not change any value, signal, or relative bar height.", group=i_group_display)
+
+// Dashboard Item Selection
+string i_group_dash_items = "Dashboard Items"
+bool showDashIFS = input.bool(true, "Show IFS", tooltip="Institutional Footprint Score (v2). Weights: SUV 30%, CLV 29%, VWAP Dev 26%, VASUV 15%. Thresholds: 3.3+ Whale Chasing, 1.9-3.3 Smart Accumulation, 0-1.9 Normal, below 0 Distribution. Footprint adds a 15% order flow multiplier.", group=i_group_dash_items)
+bool showDashVASUV = input.bool(true, "Show VASUV", tooltip="Volatility-adjusted SUV isolates true institutional conviction by checking if volume is surprisingly high RELATIVE TO the price move. Filters out expected volume spikes on big moves.", group=i_group_dash_items)
+bool showDashSUV = input.bool(true, "Show SUV", tooltip="Measures if the crowd (participation) is unusually high, regardless of whether the price is skyrocketing or sitting still.", group=i_group_dash_items)
+bool showDashCumSUV = input.bool(true, "Show Cumulative SUV", tooltip="Cumulative SUV and days since gap reset", group=i_group_dash_items)
+bool showDashNAF = input.bool(true, "Show NAF", tooltip="Net Accumulation Flow: Rolling net volume pressure. Positive = accumulation, Negative = distribution.", group=i_group_dash_items)
+bool showDashVol = input.bool(true, "Show Volume", group=i_group_dash_items)
+bool showDashAvgVol = input.bool(false, "Show Avg Volume", tooltip="Average volume over lookback period", group=i_group_dash_items)
+bool showDashBGU = input.bool(true, "Show BGU", tooltip="Buyable Gap Up: Gap >= 0.75×ATR(40) above prior high, Volume z-score >= threshold (volatility-adjusted), above 50-day SMA, green candle.", group=i_group_dash_items)
+bool showDashGreenCandle = input.bool(true, "Show Green Candle", tooltip="Green Candle: close > open (bullish candle). Simple directional filter.", group=i_group_dash_items)
+bool showDashDelta = input.bool(true, "Show Delta Ratio", tooltip="Footprint buy/sell ratio (0.0-1.0). Displays buyVolume / totalVolume from request.footprint(). Color coding: Green (>0.55) = buyer-dominated, Red (<0.45) = seller-dominated, Gray (0.45-0.55) = neutral/balanced. Shows 'N/A' (faded gray) when footprint data is unavailable for the bar. Requires 'Enable Footprint Data' to be on. Alerts fire at >0.65 (Strong Buyer) and <0.35 (Strong Seller) when paired with SUV >= 1.5.", group=i_group_dash_items)
+bool showDashRVOL = input.bool(true, "Show RVOL", tooltip="Relative Volume ratio (current volume / 10-day average). Shows actual accumulated ratio — rises through the day as volume builds. 2.0x = twice normal full-day volume.", group=i_group_dash_items)
+bool showDashProjRVOL = input.bool(true, "Show Proj RVOL", tooltip="Projected end-of-day RVOL based on current volume pace and empirical intraday volume curve. Converges with actual RVOL at market close. Useful early in the session to estimate where RVOL is heading.", group=i_group_dash_items)
+
+// Display Breakpoints — chip color tier cutoffs.
+// Defaults follow z-score convention for SUV/RVOL (>=3 extreme, >=2 very high,
+// >=1.5 high, >=1 elevated). VASUV uses a tighter scale because volume-adjusted
+// residuals have lower variance. IFS thresholds are descriptive labels matching
+// the v2 weight scheme. Source: CRV_CALIBRATION.md.
+// Exposed as inputs so non-equity assets (crypto, FX) with different volume
+// distributions can re-tune without forking.
+string i_group_breakpoints = "Display Breakpoints"
+float bp_suvExtreme = input.float(3.0, "SUV: Extreme (>=)", minval=1.0, maxval=10.0, step=0.1, group=i_group_breakpoints)
+float bp_suvVeryHigh = input.float(2.0, "SUV: Very High (>=)", minval=1.0, maxval=5.0, step=0.1, group=i_group_breakpoints)
+float bp_suvHigh = input.float(1.5, "SUV: High (>=)", minval=0.5, maxval=3.0, step=0.1, group=i_group_breakpoints)
+float bp_suvElevated = input.float(1.0, "SUV: Elevated (>=)", minval=0.0, maxval=2.0, step=0.1, group=i_group_breakpoints)
+float bp_vasuvExtreme = input.float(2.5, "VASUV: Extreme (>=)", minval=1.0, maxval=8.0, step=0.1, group=i_group_breakpoints)
+float bp_vasuvVeryHigh = input.float(1.5, "VASUV: Very High (>=)", minval=0.5, maxval=4.0, step=0.1, group=i_group_breakpoints)
+float bp_vasuvHigh = input.float(1.0, "VASUV: High (>=)", minval=0.3, maxval=3.0, step=0.1, group=i_group_breakpoints)
+float bp_vasuvElevated = input.float(0.5, "VASUV: Elevated (>=)", minval=0.0, maxval=2.0, step=0.1, group=i_group_breakpoints)
+float bp_ifsWhale = input.float(3.3, "IFS: Whale Chasing (>=)", minval=1.0, maxval=10.0, step=0.1, group=i_group_breakpoints)
+float bp_ifsAccum = input.float(1.9, "IFS: Smart Accumulation (>=)", minval=0.5, maxval=5.0, step=0.1, group=i_group_breakpoints)
+float bp_ifsElevated = input.float(0.6, "IFS: Elevated (>=)", minval=0.0, maxval=3.0, step=0.1, group=i_group_breakpoints)
+float bp_deltaBuyChip = input.float(0.55, "Delta Chip: Buyer-dominated (>)", minval=0.50, maxval=0.80, step=0.01, group=i_group_breakpoints)
+float bp_deltaSellChip = input.float(0.45, "Delta Chip: Seller-dominated (<)", minval=0.20, maxval=0.50, step=0.01, group=i_group_breakpoints)
+float bp_cumSuvHi = input.float(6.0, "CumSUV Chip: High Tier (>=)", minval=2.0, maxval=15.0, step=0.5, group=i_group_breakpoints)
+float bp_cumSuvMid = input.float(4.0, "CumSUV Chip: Mid Tier (>=)", minval=1.0, maxval=10.0, step=0.5, group=i_group_breakpoints)
+float bp_cumSuvLow = input.float(2.0, "CumSUV Chip: Low Tier (>=)", minval=0.5, maxval=6.0, step=0.5, group=i_group_breakpoints)
+float bp_nafP95 = input.float(35.0, "NAF Chip: P95 (>=)", minval=20.0, maxval=80.0, step=1.0, tooltip="Chip color tier — strong accumulation cutoff. Source: CRV_CALIBRATION.md § NAF.", group=i_group_breakpoints)
+float bp_nafP75 = input.float(16.0, "NAF Chip: P75 (>=)", minval=5.0, maxval=30.0, step=1.0, tooltip="Chip color tier — moderate accumulation cutoff.", group=i_group_breakpoints)
+float bp_nafP25 = input.float(-9.0, "NAF Chip: P25 (>=)", minval=-20.0, maxval=0.0, step=1.0, tooltip="Chip color tier — neutral zone lower bound.", group=i_group_breakpoints)
+float bp_nafP5 = input.float(-29.0, "NAF Chip: P5 (>)", minval=-60.0, maxval=-15.0, step=1.0, tooltip="Chip color tier — strong distribution cutoff.", group=i_group_breakpoints)
+
+// Color inputs - Up days (green gradient)
+string i_group_up = "Up Day Colors"
+color colUpExtreme = input.color(color.new(#00ff00, 0), "Extreme (SUV >= 3)", group=i_group_up)
+color colUpVeryHigh = input.color(color.new(#00e676, 0), "Very High (SUV >= 2)", group=i_group_up)
+color colUpHigh = input.color(color.new(#69f0ae, 0), "High (SUV >= 1.5)", group=i_group_up)
+color colUpElevated = input.color(color.new(#a5d6a7, 0), "Elevated (SUV >= 1)", group=i_group_up)
+color colUpNormal = input.color(color.new(#5d6d5e, 0), "Normal (SUV 0-1)", group=i_group_up)
+color colUpDry = input.color(color.new(#4a4a4a, 0), "Dry (SUV < 0)", group=i_group_up)
+
+// Color inputs - Down days (red gradient)
+string i_group_down = "Down Day Colors"
+color colDownExtreme = input.color(color.new(#ff1744, 0), "Extreme (SUV >= 3)", group=i_group_down)
+color colDownVeryHigh = input.color(color.new(#ff5252, 0), "Very High (SUV >= 2)", group=i_group_down)
+color colDownHigh = input.color(color.new(#ff8a80, 0), "High (SUV >= 1.5)", group=i_group_down)
+color colDownElevated = input.color(color.new(#ef9a9a, 0), "Elevated (SUV >= 1)", group=i_group_down)
+color colDownNormal = input.color(color.new(#6d5d5d, 0), "Normal (SUV 0-1)", group=i_group_down)
+color colDownDry = input.color(color.new(#4a4a4a, 0), "Dry (SUV < 0)", group=i_group_down)
+
+// Coil color
+color colCoil = input.color(color.new(#d7ccc8, 0), "Coiled State", tooltip="Muted color indicating consolidation", group=i_group_coil)
+color colPocketPivot = input.color(color.new(#2962ff, 0), "Pocket Pivot Border", group=i_group_pp)
+
+// ─────────────────────────────────────────────────────────────
+// SUV CALCULATION
+// ─────────────────────────────────────────────────────────────
+// SUV = (Volume - Average Volume) / StdDev(Volume)
+// This is a z-score: 0 = average, 2 = 2 standard deviations above average
+//
+// We display ACTUAL VOLUME as bar height (like traditional volume chart)
+// but use SUV to determine COLOR INTENSITY
+//
+// IMPORTANT: On intraday charts, we calculate SUV differently to ensure
+// Daily baseline (anti-leakage: uses volume[1] to exclude today's spike).
+// Single tuple request consolidates 3 daily-tickerid pulls (vol baseline,
+// RVOL baseline, prev-day close) into one of the 5 Pine Screener slots.
+// lookahead_off prevents future-bar leak into historical SUV/RVOL.
+// ignore_invalid_symbol prevents runtime crash on illiquid/foreign tickers.
+[dailyAvgVol, dailyStdVol, rvolAvgVol, prevDayClose_D] = request.security(
+     syminfo.tickerid, "D",
+     [ta.sma(volume[1], suvLookback), ta.stdev(volume[1], suvLookback),
+      ta.sma(volume, 10)[1], close[1]],
+     lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+
+// ─────────────────────────────────────────────────────────────
+// FOOTPRINT DATA (Premium/Ultimate only)
+// ─────────────────────────────────────────────────────────────
+// request.footprint() returns an ID used with footprint.*() functions.
+// Returns na on bars without footprint data (older history).
+// NOTE: request.*() must be called at global scope (not inside if/for blocks).
+fpId = request.footprint(fpTicksPerRow, fpValueAreaPct, fpImbalancePct)
+bool fpAvailable = enableFootprint and not na(fpId)
+float fpBuyVol   = fpAvailable ? footprint.buy_volume(fpId)  : na
+float fpSellVol  = fpAvailable ? footprint.sell_volume(fpId) : na
+float fpDelta    = fpAvailable ? footprint.delta(fpId)       : na
+fpPocRow         = fpAvailable ? footprint.poc(fpId)         : na
+float fpPocHi    = fpAvailable and not na(fpPocRow) ? volume_row.up_price(fpPocRow)   : na
+float fpPocLo    = fpAvailable and not na(fpPocRow) ? volume_row.down_price(fpPocRow) : na
+float fpPoc      = not na(fpPocHi) and not na(fpPocLo) ? (fpPocHi + fpPocLo) / 2 : na
+float deltaRatio = fpAvailable and not na(fpBuyVol) and (fpBuyVol + fpSellVol) > 0 ? fpBuyVol / (fpBuyVol + fpSellVol) : na
+// POC location: is the highest-volume price in the upper or lower half of the bar?
+bool pocInUpperHalf = fpAvailable and not na(fpPoc) and fpPoc > (high + low) / 2
+
+// Earnings data for Power Earnings Gap verification.
+// lookahead_off (was lookahead_on): paired with eps[1] reads, lookahead_on
+// would leak future actuals into historical bars. Off is correct here because
+// we use eps only for event-edge detection, not predictive feature lookups.
+eps = request.earnings(syminfo.tickerid, earnings.actual, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+// Event-bar edge detection: fires only on the actual announcement bar
+// (not the day after). C7 canonical form: not na(curr) and na(prev).
+isEarningsGap = not na(eps) and na(eps[1])
+
+float avgVol = dailyAvgVol
+float stdVol = dailyStdVol
+
+// Calculate SUV (z-score) - used for color only
+// Uses current bar's volume against historical daily baseline
+float suv = (stdVol > 0 and not na(avgVol)) ? (volume - avgVol) / stdVol : na
+
+// Display actual volume (traditional bar chart style)
+float volDisplay = volume
+
+// ─────────────────────────────────────────────────────────────
+// PRICE DIRECTION
+// ─────────────────────────────────────────────────────────────
+bool isUp = close >= open
+
+// Get previous day's close from daily timeframe (works on both daily and intraday charts).
+// On daily charts: close[1] is yesterday directly.
+// On intraday charts: prevDayClose_D from the consolidated daily tuple above.
+// Ternary now selects between two pre-computed values — no request.security
+// in either branch (avoids A2 ternary-output trap).
+float prevDayClose = timeframe.isdaily ? close[1] : prevDayClose_D
+
+// ─────────────────────────────────────────────────────────────
+// POCKET PIVOT DETECTION (Morales/Kacher rules - Enhanced)
+// ─────────────────────────────────────────────────────────────
+// VOLUME SIGNATURE (Core requirement):
+// 1. Close > previous close (price trending up)
+// 2. Close > open (positive/green candle)
+// 3. Volume > highest down-day volume in lookback
+//    Down day = close < previous close (NOT candle color)
+//    FIX: If no down-days exist (strong trend), use 50-day avg volume as hurdle
+//
+// PRICE LOCATION FILTERS (Per Morales/Kacher - optional but recommended):
+// 4. Price must be near ("coming up and off") the 10-day or 50-day MA
+//    FIX: Also check if prior day's close was near MA (for gap scenarios)
+// 5. Must not be extended too far above the 10-day MA
+// 6. Should be above the 50-day MA (avoid downtrends)
+// 7. Optionally above 200-day MA (avoid long-term downtrends)
+
+bool priceUp = close > close[1]
+bool positiveClose = close > open
+
+// Find highest down-day volume (down day = close < previous close)
+// FIX 6: Gate loop to skip on intraday charts (isPocketPivot already requires timeframe.isdaily)
+float highestDownVol = 0.0
+int downDayCount = 0
+if showPocketPivot and timeframe.isdaily
+    for i = 1 to ppLookback
+        if close[i] < close[i + 1]  // Down day: close < previous close
+            highestDownVol := math.max(highestDownVol, volume[i])
+            downDayCount += 1
+
+// Calculate moving averages for price location filters
+float ma10 = ta.sma(close, 10)
+float ma50 = ta.sma(close, 50)
+float ma200 = ta.sma(close, 200)
+
+// FIX: If no down-days in lookback (strong trend/"God Candle"), use 50-day avg as hurdle
+// This catches "High Tight Flag" setups where stock consolidates without down days
+float volSma50 = ta.sma(volume, 50)
+float ppVolumeHurdle = (downDayCount > 0) ? highestDownVol : not na(volSma50) ? volSma50 : 0.0
+
+// Volume signature met - now works even with zero down-days
+bool ppVolumeMet = priceUp and positiveClose and volume > ppVolumeHurdle and ppVolumeHurdle > 0
+
+// MA Proximity: Check multiple scenarios to catch gap-and-go setups
+// Original: Low must be within X% of 10-day OR 50-day MA
+float distTo10MA = math.abs(low - ma10) / ma10 * 100
+float distTo50MA = math.abs(low - ma50) / ma50 * 100
+bool lowNearMA = (distTo10MA <= ppMAProximityPct) or (distTo50MA <= ppMAProximityPct)
+
+// FIX: Also check if prior day's close was near MA (handles earnings gaps)
+// In a fast-moving gap, today's low may be stretched but prior close was touching MA
+float priorDistTo10MA = math.abs(close[1] - ma10[1]) / ma10[1] * 100
+float priorDistTo50MA = math.abs(close[1] - ma50[1]) / ma50[1] * 100
+bool priorCloseNearMA = (priorDistTo10MA <= ppMAProximityPct * 1.5) or (priorDistTo50MA <= ppMAProximityPct * 1.5)
+
+// FIX: Check if candle body touches/crosses MA (gap through scenario)
+float bodyTouchFactor = 1.0 + ppMAProximityPct / 100.0
+bool bodyTouchesMA = (open <= ma10 * bodyTouchFactor and close > ma10) or (open <= ma50 * bodyTouchFactor and close > ma50)
+
+// Combined proximity check - any of these scenarios qualifies
+bool nearMA = lowNearMA or priorCloseNearMA or bodyTouchesMA
+
+// Extension filter: Not too far above 10-day MA (climax run avoidance)
+float extensionAbove10MA = (close - ma10) / ma10 * 100
+bool notExtended = extensionAbove10MA <= ppMaxExtensionPct
+
+// Trend filters: Above key moving averages
+bool above50MA = close > ma50
+bool above200MA = close > ma200
+
+// Apply filters based on user settings
+bool ppMAProximityOk = not ppRequireMAProximity or nearMA
+bool ppExtensionOk = not ppRequireMAProximity or notExtended
+bool ppAbove50MAOk = not ppRequireAbove50MA or above50MA
+bool ppAbove200MAOk = not ppRequireAbove200MA or above200MA
+
+// Final Pocket Pivot signal
+bool isPocketPivot = showPocketPivot and timeframe.isdaily and ppVolumeMet and ppMAProximityOk and ppExtensionOk and ppAbove50MAOk and ppAbove200MAOk
+
+// ─────────────────────────────────────────────────────────────
+// COIL DETECTION (Hybrid: SUV + ATR + Ants TTT Price Tightness)
+// ─────────────────────────────────────────────────────────────
+// FIX: Uses sliding window instead of binary reset to prevent
+// one "loose" day from destroying a multi-week consolidation signal.
+// Also uses short-term ATR baseline (20 days) instead of suvLookback
+// to stay relevant for fast-moving growth stocks.
+
+// ATR contraction - FIX: Compare to 20-day average, not suvLookback (could be 100 days)
+// This keeps the volatility comparison relevant to recent price action
+float atr = ta.atr(14)
+float avgAtr = ta.sma(atr, 20)  // Short-term baseline for volatility regime
+// FIX: Sliding window approach - count how many of the last N days were "tight"
+// This prevents brittle resets where missing by 0.01 on one day kills the signal
+int coilWindowSize = coilDays + 2  // Check a slightly larger window
+int tightDaysInWindow = 0
+// FIX 6: Gate loop to skip on intraday charts (isCoiled already requires timeframe.isdaily)
+if showCoil and timeframe.isdaily
+    for i = 0 to coilWindowSize - 1
+        // Check each historical bar's tightness (all four coil criteria)
+        bool histSuvLow = not na(suv[i]) and suv[i] < coilSuvThreshold
+        float histAtr = atr[i]
+        float histAvgAtr = avgAtr[i]
+        bool histAtrContracted = histAvgAtr > 0 and (histAtr / histAvgAtr * 100) < coilAtrPct
+        float histPctChange = close[i+1] != 0 ? math.abs((close[i] - close[i+1]) / close[i+1]) * 100 : na
+        bool histTight = not na(histPctChange) and histPctChange <= coilTodayPct
+        // Add 3-bar tightness check to match full coil criteria
+        float hist3Bar = close[i+3] != 0 ? math.abs((close[i] - close[i+3]) / close[i+3]) * 100 : na
+        bool hist3BarTight = not na(hist3Bar) and hist3Bar <= coil3BarPct
+
+        if histSuvLow and histAtrContracted and histTight and hist3BarTight
+            tightDaysInWindow += 1
+
+// FIX: Coil is active if at least coilDays out of the window were tight
+// This allows one "loose" day without destroying the consolidation signal
+// FIX: Require minimum average volume to filter out illiquid stocks where "tight" ATR is just wide spreads
+bool meetsMinVolume = coilMinAvgVol == 0.0 or (avgVol >= coilMinAvgVol * 1000)
+bool isCoiled = showCoil and timeframe.isdaily and tightDaysInWindow >= coilDays and meetsMinVolume and bar_index >= coilWindowSize + 3
+
+// ─────────────────────────────────────────────────────────────
+// CUMULATIVE SUV (Sustained Accumulation Tracking) - Enhanced
+// ─────────────────────────────────────────────────────────────
+// Tracks total excess volume since a catalyst gap day.
+// Distinguishes one-off spikes from sustained institutional accumulation.
+//
+// FIX: "Catalyst Stacking" - Secondary gaps ADD to the pile instead of resetting.
+// Only resets when price breaks below structural support (20-day MA or gap-day low).
+// Also uses a "Noise Floor" of 0.5 SUV to prevent sideways drift from inflating score.
+
+// === SIMPLE MODE: Basic gap percentage ===
+float gapPct = close[1] != 0 ? (open - close[1]) / close[1] * 100 : 0.0
+bool simpleGapUp = timeframe.isdaily and gapPct >= cumSuvGapThreshold and close > high[1]  // No green candle requirement
+
+// === BGU MODE: Morales/Kacher Buyable Gap Up criteria ===
+// Gap must be >= 0.75 × ATR(40) above prior HIGH (not just prior close)
+float bguAtr40 = ta.atr(40)
+float bguGapSize = open - high[1]  // Gap above prior high
+float bguGapThreshold = nz(bguAtr40[1], 0) * bguAtrMult
+bool bguGapSufficient = bguGapSize >= bguGapThreshold and bguGapThreshold > 0
+
+// Volume z-score: how many std devs above 50-day mean (mirrors ATR-based gap sizing)
+float bguStdVol50 = ta.stdev(volume, 50)
+float bguVolZ = nz(bguStdVol50[1], 0) > 0 ? (volume - nz(volSma50[1], 0)) / nz(bguStdVol50[1], 0) : na
+bool bguVolumeSufficient = not na(bguVolZ) and bguVolZ >= bguVolZThreshold
+
+// Must be above 50-day SMA (reuse ma50 from Pocket Pivot section)
+bool bguAbove50SMA = close > ma50
+
+// Must be a green candle (close > open)
+bool bguGreenCandle = close > open
+
+// Footprint delta filter: reject gap-ups where sellers dominated the tape
+// deltaRatio < 0.45 = seller-dominated, likely gap-and-fade trap
+// When footprint unavailable, passes by default (no change to existing behavior)
+bool bguDeltaOk = not fpFilterBGU or not fpAvailable or na(deltaRatio) or deltaRatio >= bp_deltaSellChip
+
+// Core BGU criteria met
+bool bguCoreMet = timeframe.isdaily and bguGapSufficient and bguVolumeSufficient and bguAbove50SMA and bguGreenCandle and bguDeltaOk
+
+// === PEG MODE: Power Earnings Gap ===
+// Highest conviction - large gap + massive volume + strong close.
+// Source: CRV_CALIBRATION.md § PEG (IBD canonical).
+// 1. Gap >= pegGapMin% (vs prior close, not prior high)
+float pegGapPct = close[1] != 0 ? (open - close[1]) / close[1] * 100 : 0.0
+bool pegGapSufficient = pegGapPct >= pegGapMin
+
+// 2. Volume >= pegVolMult × 50-day average (institutional piling in)
+float pegVolThreshold = nz(volSma50[1], 0) * pegVolMult
+bool pegVolumeSufficient = volume >= pegVolThreshold and pegVolThreshold > 0
+
+// 3. Close near highs (upper portion of day's range = strong close)
+float dayRange = high - low
+float closePosition = dayRange > 0 ? ((close - low) / dayRange) * 100 : 50.0
+bool pegCloseNearHighs = closePosition >= pegClosePosPct
+
+// 4. Green candle (close > open)
+bool pegGreenCandle = close > open
+
+// Core PEG criteria met (now called "Power Gap" - any gap meeting criteria)
+bool pegCoreMet = timeframe.isdaily and pegGapSufficient and pegVolumeSufficient and pegCloseNearHighs and pegGreenCandle
+
+// Power Earnings Gap = Power Gap + earnings verification
+bool powerEarningsGapMet = isEarningsGap and pegCoreMet
+
+// === MODE-BASED GAP UP DETERMINATION ===
+bool isGapUp = switch gapResetMode
+    "Simple % Gap" => simpleGapUp
+    "BGU (Morales/Kacher)" => bguCoreMet
+    "Power Gap" => pegCoreMet
+    "Power Earnings Gap" => powerEarningsGapMet
+    => simpleGapUp  // fallback
+
+// Cumulative SUV state variables (persist across bars)
+var float cumSUV = 0.0
+var int daysSinceReset = 0
+var float anchorLow = na        // FIX: Track the catalyst day's low as support
+var bool hasActiveCycle = false  // FIX: Track if we have an active accumulation cycle
+
+// 20-day MA for structural support detection
+float ma20 = ta.sma(close, 20)
+
+// FIX: Determine if this is a "Primary" catalyst (first gap or trend break recovery)
+// vs a "Secondary" gap (continuation gap in existing trend)
+bool isPrimaryGap = isGapUp and (not hasActiveCycle or close < anchorLow)
+
+// FIX: Trend break detection - if price closes below 20MA, the move is over
+bool trendBroken = hasActiveCycle and close < ma20
+
+// Noise floor: only SUV above cumSuvNoiseFloor contributes to accumulation.
+// Prevents sideways drift on "normal" volume from inflating the score.
+// Source: CRV_CALIBRATION.md § CumSUV.
+float cleanContribution = math.max(0.0, nz(suv, 0.0) - cumSuvNoiseFloor)
+
+// Breakdown penalty: high volume close below prior LOW = genuine distribution.
+// Triggers only when close < prior day's LOW (structural damage, not just prior close)
+// AND SUV >= breakdownSuvTrigger (confirms institutional selling).
+// Penalty = SUV × breakdownPenaltyMult (some volume may still be absorption).
+bool isBreakdownDay = close < low[1] and nz(suv, 0.0) > breakdownSuvTrigger
+float breakdownPenalty = isBreakdownDay ? (nz(suv, 0.0) * breakdownPenaltyMult) : 0.0
+
+// FIX: Enhanced reset/accumulate logic with Catalyst Stacking
+if showCumSUV and (barstate.isconfirmed or not barstate.islast)
+    // FIX 1: Expire stale cycles so the next gap starts fresh
+    if hasActiveCycle and daysSinceReset > cumSuvMaxDays
+        cumSUV := 0.0
+        daysSinceReset := 0
+        anchorLow := na
+        hasActiveCycle := false
+
+    // FIX 6: Check for primary gap first (takes priority over trend break)
+    if isPrimaryGap
+        // Primary catalyst gap - start fresh cycle
+        cumSUV := math.max(0.0, nz(suv, 0.0))
+        daysSinceReset := 1
+        anchorLow := low  // Set structural floor
+        hasActiveCycle := true
+    else if trendBroken
+        // Trend break without a new gap - kill the tracker
+        cumSUV := 0.0
+        daysSinceReset := 0
+        anchorLow := na
+        hasActiveCycle := false
+    else if isGapUp and hasActiveCycle
+        // FIX: Secondary gap in existing trend - STACK instead of reset
+        // This preserves tracking of the original institutional move
+        cumSUV := cumSUV + math.max(0.0, nz(suv, 0.0))
+        daysSinceReset := daysSinceReset + 1
+        // Update anchor low if this gap's low is higher (trailing stop behavior)
+        if low > anchorLow
+            anchorLow := low
+    else if hasActiveCycle
+        // Normal day in active cycle
+        daysSinceReset := daysSinceReset + 1
+        // Only accumulate if within the max days window
+        if daysSinceReset <= cumSuvMaxDays
+            // Net contribution: add clean volume, subtract breakdown penalty
+            // This creates a "Net Flow" metric that penalizes distribution days
+            float netContribution = cleanContribution - breakdownPenalty
+            cumSUV := math.max(0.0, cumSUV + netContribution)  // Floor at 0
+
+// Derive expired state from current values (responds to setting changes)
+bool cumSuvExpired = not hasActiveCycle or daysSinceReset > cumSuvMaxDays
+
+// Sustained accumulation signal (for alerts) - only if not expired.
+// Thresholds via inputs: sustainedAccumMin (default 3.0), sustainedAccumDays (default 3).
+bool sustainedAccumulation = showCumSUV and not cumSuvExpired and cumSUV >= sustainedAccumMin and daysSinceReset >= sustainedAccumDays
+
+// ─────────────────────────────────────────────────────────────
+// NAF (Net Accumulation Flow) - Based on Katsanos VPN
+// ─────────────────────────────────────────────────────────────
+// Classifies volume as accumulation (VP) or distribution (VN) based on
+// whether price moved meaningfully up or down (using ATR threshold).
+// NAF = normalized (VP - VN) over lookback period.
+//
+// Unlike CumSUV (which requires a gap to start), NAF runs continuously
+// and shows the ambient buying/selling pressure over time.
+
+// FIX 7: Per-bar classification + math.sum (O(1) built-in, no var accumulation)
+// Classify current bar's volume direction
+// When footprint is available, use actual buy/sell volume (direct measurement).
+// Otherwise, fall back to price-change heuristic (Katsanos VPN method).
+float nafPriceChange_0 = hlc3 - hlc3[1]
+float nafThreshold_0 = nz(atr, 0) * nafAtrMult
+float nafVP_bar_proxy = nafPriceChange_0 > nafThreshold_0 ? nz(volume, 0.0) : 0.0
+float nafVN_bar_proxy = nafPriceChange_0 < -nafThreshold_0 ? nz(volume, 0.0) : 0.0
+float nafVP_bar = fpAvailable ? nz(fpBuyVol, 0.0) : nafVP_bar_proxy
+float nafVN_bar = fpAvailable ? nz(fpSellVol, 0.0) : nafVN_bar_proxy
+
+// Rolling sums via built-in (correct on both historical and realtime bars)
+float nafRollingVP = showNAF ? math.sum(nafVP_bar, nafLookback) : 0.0
+float nafRollingVN = showNAF ? math.sum(nafVN_bar, nafLookback) : 0.0
+
+// Calculate NAF as normalized net flow
+float nafAvgVol = showNAF ? ta.sma(volume, nafLookback) : 0.0
+float naf = nafAvgVol > 0 ? ((nafRollingVP - nafRollingVN) / nafAvgVol / nafLookback * 100) : 0.0
+
+// Smooth with 3-period EMA like VPN does
+float nafSmoothed = ta.ema(naf, 3)
+
+// ─────────────────────────────────────────────────────────────
+// COLOR LOGIC
+// ─────────────────────────────────────────────────────────────
+// Determine bar color based on direction and SUV intensity
+
+color barColor = na
+
+if isCoiled
+    // Coiled state - muted color regardless of direction
+    barColor := colCoil
+else if isUp
+    // Up day - green gradient by SUV intensity (breakpoints from inputs)
+    if suv >= bp_suvExtreme
+        barColor := colUpExtreme
+    else if suv >= bp_suvVeryHigh
+        barColor := colUpVeryHigh
+    else if suv >= bp_suvHigh
+        barColor := colUpHigh
+    else if suv >= bp_suvElevated
+        barColor := colUpElevated
+    else if suv >= 0
+        barColor := colUpNormal
+    else
+        barColor := colUpDry
+else
+    // Down day - red gradient by SUV intensity (breakpoints from inputs)
+    if suv >= bp_suvExtreme
+        barColor := colDownExtreme
+    else if suv >= bp_suvVeryHigh
+        barColor := colDownVeryHigh
+    else if suv >= bp_suvHigh
+        barColor := colDownHigh
+    else if suv >= bp_suvElevated
+        barColor := colDownElevated
+    else if suv >= 0
+        barColor := colDownNormal
+    else
+        barColor := colDownDry
+
+// ─────────────────────────────────────────────────────────────
+// PLOTTING
+// ─────────────────────────────────────────────────────────────
+
+// Main volume bars + avg volume line: plot() calls moved to end of script
+// to deprioritise in Pine Screener ribbon (screener orders chips by declaration position)
+
+// Markers ride each signal bar's OWN tip (location.absolute), lifted by a
+// CONSISTENT gap = a fraction of the recent max — so the gap looks identical
+// on tall and short bars (a %-of-own-height gap vanished on short bars). P and
+// C are mutually exclusive (C requires not pocket-pivot); ● stacks one gap
+// higher when it shares a bar with a P/C instead of overlapping it.
+// Conditions unchanged — only the render Y changes. na = no marker.
+// Pane auto-scales to the VISIBLE window, not a fixed bar count: track the
+// tallest volume among only the bars on screen right now. chart.*_visible_bar_time
+// re-executes the whole script on every scroll / zoom / window-resize, so this
+// var accumulator resets and the headroom (= the pane's scale ceiling, line ~1209)
+// re-fits to whatever is in view. A fixed-lookback ta.highest let an off-screen
+// spike inside the lookback inflate the ceiling and squash visible bars into stubs.
+var float volHeadMax = na
+// not na(volDisplay): a na-volume bar must NOT wipe the running max —
+// math.max(x, na) returns na in Pine v6, whereas the old ta.highest skipped na.
+bool barInWindow = not na(chart.left_visible_bar_time) and not na(chart.right_visible_bar_time) and time >= chart.left_visible_bar_time and time <= chart.right_visible_bar_time
+if barInWindow and not na(volDisplay)
+    volHeadMax := na(volHeadMax) ? volDisplay : math.max(volHeadMax, volDisplay)
+float mkGap = nz(volHeadMax) * glyphRise
+bool  mkPrimary  = isPocketPivot or (isCoiled and not isPocketPivot)
+plotchar(isPocketPivot ? volDisplay + mkGap : na, title="Pocket Pivot Label", char="P", location=location.absolute, color=colPocketPivot, size=size.tiny, display=display.pane)
+plotchar((isCoiled and not isPocketPivot) ? volDisplay + mkGap : na, title="Coil Label", char="C", location=location.absolute, color=colCoil, size=size.tiny, display=display.pane)
+
+// Cumulative SUV reset marker (gap day = new accumulation cycle) - yellow dot.
+// Stacks one gap above a co-occurring P/C so the two never overlap.
+plotchar((showCumSUV and isGapUp) ? volDisplay + mkGap * (mkPrimary ? 2 : 1) : na, title="CumSUV Reset", char="●", location=location.absolute, color=colCumSuvReset, size=size.tiny, display=display.pane)
+
+// ─────────────────────────────────────────────────────────────
+// INTRADAY VOLUME PROJECTION
+// ─────────────────────────────────────────────────────────────
+// Projects current volume to end-of-day using an empirical intraday volume curve.
+// Used by Proj RVOL (and VASUV during market hours) to estimate final values.
+// Works on both Daily and Intraday charts using timenow for real-time tracking.
+
+// 1. Progress Calculation - Uses configured market session
+float totalTradingMinutes = math.max(1.0, float(sessionEndMins - sessionStartMins))
+
+// Convert current time to minutes into the configured trading session
+int currentHour = hour(timenow, sessionTZ)
+int currentMinute = minute(timenow, sessionTZ)
+int currentTimeMinutes = currentHour * 60 + currentMinute
+float minutesIntoSession = currentTimeMinutes - sessionStartMins
+
+// FIX: Detect if we're outside market hours (before 9:30 AM or after 4:00 PM ET)
+// If outside hours, treat as 100% complete (use prior session's final values)
+// Also check if today is actually a trading day (holidays, weekends)
+bool isWithinTradingHours = currentTimeMinutes >= sessionStartMins and currentTimeMinutes <= sessionEndMins
+
+// Check if the last bar is from today - if not, market is closed (holiday/weekend)
+int todayDate = year(timenow) * 10000 + month(timenow) * 100 + dayofmonth(timenow)
+int lastBarDate = year(time) * 10000 + month(time) * 100 + dayofmonth(time)
+bool isTradingDay = (todayDate == lastBarDate)
+
+// Market is only open if within trading hours AND it's a trading day
+bool isMarketOpen = isWithinTradingHours and isTradingDay
+bool barStillForming = barstate.islast and not barstate.isconfirmed and isMarketOpen
+
+// Use session minutes for the live bar during market hours; assume 100% for history or after-hours
+float elapsedMins = (barstate.islast and isMarketOpen) ? math.max(0.0, minutesIntoSession) : totalTradingMinutes
+float fractionOfDay = math.min(1.0, elapsedMins / totalTradingMinutes)
+
+// 2. Empirical volume curve - piecewise linear interpolation.
+// Breakpoints (0.077, 0.154, ..., 0.846) correspond to 30-min bins of typical
+// US equity intraday cumulative volume distribution (U-shape).
+// Source: CRV_CALIBRATION.md § getVolumeCurveFactor.
+// DUPLICATED IN: Post Earnings Drift (PEAD) Screener.txt — keep in lockstep
+// when recalibrating. Continuous-function shape parameters, not verdict thresholds.
+getVolumeCurveFactor(float t) =>
+    float result = 0.0
+    if t <= 0.0
+        result := 0.0
+    else if t <= 0.077  // 9:30 - 10:00
+        result := t / 0.077 * 0.22
+    else if t <= 0.154  // 10:00 - 10:30
+        result := 0.22 + (t - 0.077) / 0.077 * 0.13
+    else if t <= 0.231  // 10:30 - 11:00
+        result := 0.35 + (t - 0.154) / 0.077 * 0.07
+    else if t <= 0.385  // 11:00 - 12:00
+        result := 0.42 + (t - 0.231) / 0.154 * 0.13
+    else if t <= 0.538  // 12:00 - 13:00
+        result := 0.55 + (t - 0.385) / 0.153 * 0.08
+    else if t <= 0.692  // 13:00 - 14:00
+        result := 0.63 + (t - 0.538) / 0.154 * 0.10
+    else if t <= 0.846  // 14:00 - 15:00
+        result := 0.73 + (t - 0.692) / 0.154 * 0.13
+    else if t < 1.0     // 15:00 - 16:00
+        result := 0.86 + (t - 0.846) / 0.154 * 0.14
+    else
+        result := 1.0
+    result
+
+// 3. Get Volume Curve Factor
+float volCurveFactor = getVolumeCurveFactor(fractionOfDay)
+volCurveFactor := math.max(0.05, volCurveFactor)  // Safety floor at 5% near market open
+
+// 4. Project Volume to EOD
+// On a daily chart, today's current cumulative volume is simply 'volume'
+float projectedEODVol = volume / volCurveFactor
+
+// ─────────────────────────────────────────────────────────────
+// RVOL (Relative Volume)
+// ─────────────────────────────────────────────────────────────
+// Full-day: volume / 10d SMA (matches TradingView screener RVOL exactly)
+// At-time: volume / (10d SMA × volCurveFactor) — normalizes for time of day
+// Raw RVOL: actual accumulated volume / 10-day average (rises through the day)
+float rvol = rvolAvgVol > 0 ? volume / rvolAvgVol : na
+float rvolDisplay = rvol
+
+// Projected RVOL: projects end-of-day RVOL using the empirical volume curve
+// During market hours: projectedEODVol / rvolAvgVol (higher than raw rvol early in day)
+// On completed bars: volCurveFactor = 1.0, so projRvol = rvol (converged)
+float projRvol = rvolAvgVol > 0 ? projectedEODVol / rvolAvgVol : na
+
+// ─────────────────────────────────────────────────────────────
+// VASUV (Volume-Adjusted SUV / Enhanced SUV)
+// ─────────────────────────────────────────────────────────────
+// Regression-based: (log(Vol) - (a + b × |log(return)|)) / σ
+// Adjusts for price movement - high volume on big moves is "expected."
+// Flags when volume EXCEEDS what the price move would predict.
+//
+// Use BOTH SUV and VASUV together:
+//   - SUV high, VASUV low = Large crowd, but expected for the move
+//   - SUV high, VASUV high = Large crowd AND unexpected conviction
+//   - SUV low, VASUV high = Small crowd but unusually heavy for move size
+
+// === BAR-LEVEL VASUV (for daily+ charts, matches SUE Screener's SUV calculation) ===
+// This is calculated directly on bar data without request.security
+// FIX: Added nz() safety for close[1] to handle edge cases (IPOs, splits)
+float x_vol_bar = math.abs(math.log(close / nz(close[1], close)))
+float y_log_bar = volume > 0 ? math.log(volume) : na
+
+float meanX_bar  = ta.sma(x_vol_bar, suvLookback)
+float meanY_bar  = ta.sma(y_log_bar, suvLookback)
+float meanXY_bar = ta.sma(x_vol_bar * y_log_bar, suvLookback)
+float meanXX_bar = ta.sma(x_vol_bar * x_vol_bar, suvLookback)
+
+float covXY_bar = not na(meanXY_bar) and not na(meanX_bar) and not na(meanY_bar) ? (meanXY_bar - meanX_bar * meanY_bar) : na
+float varX_bar  = not na(meanXX_bar) and not na(meanX_bar) ? (meanXX_bar - meanX_bar * meanX_bar) : na
+
+float b_bar     = not na(varX_bar) and varX_bar > 0 ? (covXY_bar / varX_bar) : na
+float a_bar     = not na(b_bar) and not na(meanX_bar) and not na(meanY_bar) ? (meanY_bar - b_bar * meanX_bar) : na
+float y_hat_bar = not na(a_bar) and not na(b_bar) ? (a_bar + b_bar * x_vol_bar) : na
+
+float resid_bar  = not na(y_hat_bar) ? (y_log_bar - y_hat_bar) : na
+float sigma_bar  = ta.stdev(resid_bar, suvLookback)
+float barVasuv   = (not na(sigma_bar) and sigma_bar != 0) ? (resid_bar / sigma_bar) : na
+
+// === INTRADAY PROJECTION (uses request.security for daily baseline) ===
+// Function to calculate regression coefficients on daily bars
+// Uses [1] offsets for anti-leakage (today's data doesn't skew the baseline)
+calcDailyRegression() =>
+    // Use [1] offsets to exclude today from the baseline calculation
+    float xVol = math.abs(math.log(close[1] / close[2]))
+    float yLog = volume[1] > 0 ? math.log(volume[1]) : na
+
+    float mX  = ta.sma(xVol, suvLookback)
+    float mY  = ta.sma(yLog, suvLookback)
+    float mXY = ta.sma(xVol * yLog, suvLookback)
+    float mXX = ta.sma(xVol * xVol, suvLookback)
+
+    float cXY = not na(mXY) and not na(mX) and not na(mY) ? (mXY - mX * mY) : na
+    float vX  = not na(mXX) and not na(mX) ? (mXX - mX * mX) : na
+
+    float regB = not na(vX) and vX > 0 ? (cXY / vX) : na
+    float regA = not na(regB) and not na(mX) and not na(mY) ? (mY - regB * mX) : na
+
+    // Calculate residuals and sigma using historical data
+    float yHat = not na(regA) and not na(regB) ? (regA + regB * xVol) : na
+    float resid = not na(yHat) and not na(yLog) ? (yLog - yHat) : na
+    float regSigma = ta.stdev(resid, suvLookback)
+
+    [regA, regB, regSigma]
+
+// Fetch daily regression coefficients (only used for intraday projection).
+// lookahead_off + ignore_invalid_symbol: same safety contract as the
+// consolidated daily tuple above. Cannot be merged because the inner
+// expression here (regression on volume[1] with daily-resampled state) needs
+// its own request.security context.
+[d_a, d_b, d_sigma] = request.security(syminfo.tickerid, "D", calcDailyRegression(), lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+
+// Sigma clamp for stability (prevents division by near-zero)
+float d_sigma_clamped = math.max(0.2, nz(d_sigma, 0.5))
+
+// Today's price movement (known in real-time, even intraday)
+// FIX 3: On intraday, use prevDayClose (daily) instead of close[1] (prior intraday bar)
+// to match the scale of the daily regression coefficients
+float todayAbsLogRet = timeframe.isdaily ? math.abs(math.log(close / close[1])) : math.abs(math.log(close / prevDayClose))
+
+// VASUV calculation - uses projected EOD volume during market hours
+float vasuv = na
+
+// For the live bar, project volume to EOD; for completed/historical bars, use actual volume
+float vasuvProjVol = barStillForming ? (volume / volCurveFactor) : volume
+float logProjVol = vasuvProjVol > 0 ? math.log(vasuvProjVol) : na
+
+// Apply daily regression: VASUV = (log(projVol) - (a + b × |log(return)|)) / σ
+if not na(logProjVol) and not na(d_a) and not na(d_b)
+    float expectedLogVol = d_a + d_b * todayAbsLogRet
+    float rawVasuv = (logProjVol - expectedLogVol) / d_sigma_clamped
+    // Output clamp for stability
+    vasuv := math.max(-10.0, math.min(20.0, rawVasuv))
+else
+    // Fallback to bar-level VASUV if regression data unavailable
+    vasuv := barVasuv
+
+// ─────────────────────────────────────────────────────────────
+// VWAP DEVIATION (for IFS calculation)
+// ─────────────────────────────────────────────────────────────
+// Measures how far price closed from VWAP - indicates buying urgency
+// Positive = buyers chasing above average price (aggression)
+// Negative = sellers pushing below average price (distribution)
+
+// Calculate VWAP (volume-weighted average price for the day)
+// On daily charts: 5-day VWMA of close (multi-bar approximation, avoids hlc3 period-1 degeneracy)
+// On intraday: use built-in ta.vwap
+float vwapValue = timeframe.isintraday ? ta.vwap(hlc3) : ta.vwma(close, 5)
+
+// VWAP Deviation as percentage
+float vwapDev = vwapValue > 0 ? ((close - vwapValue) / vwapValue) * 100 : 0.0
+
+// Normalize VWAP Deviation to z-score (using same lookback as SUV)
+float vwapDevMean = ta.sma(vwapDev, suvLookback)
+float vwapDevStd = ta.stdev(vwapDev, suvLookback)
+float vwapDev_z = (vwapDevStd > 0 and not na(vwapDevMean)) ? (vwapDev - vwapDevMean) / vwapDevStd : 0.0
+
+// Clamp to prevent extreme outliers from dominating
+vwapDev_z := math.max(-3.0, math.min(3.0, vwapDev_z))
+
+// ─────────────────────────────────────────────────────────────
+// DELTA SUV (Footprint Buy/Sell Imbalance Z-Score)
+// ─────────────────────────────────────────────────────────────
+// Z-score of footprint delta against its rolling mean/stdev.
+// Measures how unusual the buy/sell imbalance is for this stock.
+// Only available when footprint is enabled and data exists.
+// ta.sma/ta.stdev must run at global scope for consistency across bars
+float deltaMean = ta.sma(fpDelta, suvLookback)
+float deltaStd = ta.stdev(fpDelta, suvLookback)
+float deltaSuv_raw = (fpAvailable and not na(deltaStd) and deltaStd > 0 and not na(deltaMean)) ? (fpDelta - deltaMean) / deltaStd : na
+float deltaSuv = not na(deltaSuv_raw) ? math.max(-3.0, math.min(3.0, deltaSuv_raw)) : na
+
+// ─────────────────────────────────────────────────────────────
+// IFS (Institutional Footprint Score) — Calibrated v2
+// ─────────────────────────────────────────────────────────────
+// Composite indicator for institutional activity detection.
+// Weights derived from IC analysis on 4,500+ PEAD events (D10-D30 avg):
+//
+//   SUV     30% - Volume magnitude (is the crowd unusually large?)
+//   CLV     29% - Close location (did buyers hold into the close?)
+//   VWAPDev 26% - Buying urgency (are buyers paying above average?)
+//   VASUV   15% - Volume-adjusted surprise (excess volume for the move)
+//
+// CLV is now a weighted component (z-scored) instead of a binary gatekeeper.
+// This matches the empirical finding that CLV carries ~29% of predictive signal.
+//
+// DeltaSUV (footprint): Applied as a ±15% multiplier when available.
+// No historical data to weight it as a component yet — will recalibrate
+// once 6+ months of footprint data accumulates.
+//
+// Final Score: Raw × Direction × DeltaMult
+//
+// Interpretation:
+//   >= 3.3  : "Whale Chasing" - Extreme institutional urgency
+//   1.9-3.3 : "Smart Accumulation" - Orderly professional buying
+//   0.0-1.9 : "Business as Usual" - No major institutional signature
+//   < 0.0   : "Apathy or Exit" - Lack of support or active selling
+
+// CLV (Close Location Value) - where price closed within day's range
+// 1.0 = closed at high, 0.5 = closed at midpoint, 0.0 = closed at low
+float clv = (high == low) ? 0.5 : (close - low) / (high - low)
+
+// Normalize CLV to z-score (same lookback as SUV) so it's on the same scale
+float clvMean = ta.sma(clv, suvLookback)
+float clvStd = ta.stdev(clv, suvLookback)
+float clv_z = (not na(clvStd) and clvStd > 0 and not na(clvMean)) ? (clv - clvMean) / clvStd : 0.0
+clv_z := math.max(-3.0, math.min(3.0, clv_z))
+
+// Direction sign - positive for accumulation (up day), negative for distribution (down day)
+// Up/down determined by comparing current price to PREVIOUS DAY'S CLOSE (from daily timeframe)
+float directionSign = close >= prevDayClose ? 1.0 : -1.0
+
+// DeltaSUV multiplier: boosts/penalizes IFS when order flow confirms/contradicts
+// DeltaSUV > 1.0 (1+ std dev buyer dominance) → 1.15x boost
+// DeltaSUV < -1.0 (1+ std dev seller dominance) → 0.85x penalty
+// Otherwise → 1.0 (no change)
+float deltaMult = na(deltaSuv) ? 1.0 : deltaSuv > 1.0 ? 1.15 : deltaSuv < -1.0 ? 0.85 : 1.0
+
+// Final IFS = Weighted Components × Direction × DeltaMult
+// Weights from IC analysis: SUV 30%, CLV 29%, VWAPDev 26%, VASUV 15%
+float ifsRaw = (nz(suv, 0.0) * 0.30) + (nz(clv_z, 0.0) * 0.29) + (nz(vwapDev_z, 0.0) * 0.26) + (nz(vasuv, 0.0) * 0.15)
+float ifs = ifsRaw * directionSign * deltaMult
+
+// ─────────────────────────────────────────────────────────────
+// DASHBOARD
+// ─────────────────────────────────────────────────────────────
+
+// Determine text size
+string textSize = dashSize == "Tiny" ? size.tiny : dashSize == "Small" ? size.small : dashSize == "Normal" ? size.normal : dashSize == "Large" ? size.large : size.huge
+
+// Determine position
+string tablePos = switch dashPosition
+    "Top Left"      => position.top_left
+    "Top Center"    => position.top_center
+    "Bottom Right"  => position.bottom_right
+    "Bottom Center" => position.bottom_center
+    "Bottom Left"   => position.bottom_left
+    => position.top_right
+
+// Dashboard layout helper. Ribbon walks chips along columns (one row).
+// Table walks chips down rows (two columns). Single source of truth for chip
+// placement; eliminates the parallel render loops that used to live below.
+bool isRibbon = dashStyle == "Ribbon"
+color labelColor = color.white
+
+// Ribbon legibility: collapse the full tier palette to FOUR inks only —
+// green / amber / red / light-grey-white — so dark tier colours (#4a4a4a,
+// #5d6d5e, #6d5d5d, 50%-transp greys) never render as unreadable value text
+// on the dark plate. Buckets by brightness + dominant channel, so it also
+// auto-handles any future palette change. DISPLAY ONLY — tier logic,
+// thresholds, signals, alerts and bar colours are completely untouched.
+color INK_GREEN = color.new(#82d088, 0)
+color INK_AMBER = color.new(#e8b46b, 0)
+color INK_RED   = color.new(#ef6e6e, 0)
+color INK_LIGHT = color.new(#e8eaed, 0)
+ribbonInk(color c) =>
+    float r = color.r(c)
+    float g = color.g(c)
+    float b = color.b(c)
+    float mx = math.max(r, math.max(g, b))
+    float rng = mx - math.min(r, math.min(g, b))
+    color ink = INK_LIGHT
+    if mx < 120 or rng < 35
+        ink := INK_LIGHT                       // too dark / near-grey → legible neutral
+    else if g >= r and (g > b or b > r)
+        ink := INK_GREEN                       // green / teal / cyan = positive family
+    else if r > g and r > b
+        ink := g > 130 ? INK_AMBER : INK_RED   // bright red+green = amber/yellow, else red
+    ink
+
+// Count active dashboard items
+int itemCount = 0
+if showDashIFS
+    itemCount += 1
+if showDashVASUV
+    itemCount += 1
+if showDashVol
+    itemCount += 1
+if showDashSUV
+    itemCount += 1
+if showDashCumSUV
+    itemCount += 1
+if showDashNAF
+    itemCount += 1
+if showDashAvgVol
+    itemCount += 1
+if showDashBGU
+    itemCount += 1
+if showDashGreenCandle
+    itemCount += 1
+if showDashDelta
+    itemCount += 1
+if showDashRVOL
+    itemCount += 1
+if showDashProjRVOL
+    itemCount += 1
+
+// Create table based on style - dynamically sized
+// Ribbon: (itemCount * 2) columns x 1 row
+// Table: 2 columns x itemCount rows
+var table volTable = na
+
+addChip(int p, string lbl, string val, color valColor) =>
+    table.cell(volTable, isRibbon ? p * 2     : 0, isRibbon ? 0 : p, lbl, text_color=labelColor, text_size=textSize, text_halign=text.align_right)
+    table.cell(volTable, isRibbon ? p * 2 + 1 : 1, isRibbon ? 0 : p, val, text_color=ribbonInk(valColor),   text_size=textSize, text_halign=text.align_left, text_font_family=font.family_monospace)
+    0
+
+if barstate.islast
+    volTable := table.new(tablePos, isRibbon ? itemCount * 2 : 2, isRibbon ? 1 : itemCount, border_width=0, bgcolor=color.new(color.black, 78), frame_color=color.new(color.gray, 70), frame_width=1)
+    // Direction logic: ALWAYS compare current bar's close to previous day's close
+    // On daily chart before market opens: close = yesterday's (Monday) close, prevDayClose = Friday's close
+    // This gives us Monday vs Friday comparison, which is what we want
+    bool dirIsUp = close >= prevDayClose
+
+    // SUV value - always use current bar (correct for completed bars, live for forming)
+    float suvDisplay = nz(suv, 0)
+    string suvStr = str.tostring(math.round(suvDisplay, 2))
+    color suvColor = na
+    if dirIsUp
+        suvColor := suvDisplay >= bp_suvExtreme ? colUpExtreme : suvDisplay >= bp_suvVeryHigh ? colUpVeryHigh : suvDisplay >= bp_suvHigh ? colUpHigh : suvDisplay >= bp_suvElevated ? colUpElevated : suvDisplay >= 0 ? colUpNormal : colUpDry
+    else
+        suvColor := suvDisplay >= bp_suvExtreme ? colDownExtreme : suvDisplay >= bp_suvVeryHigh ? colDownVeryHigh : suvDisplay >= bp_suvHigh ? colDownHigh : suvDisplay >= bp_suvElevated ? colDownElevated : suvDisplay >= 0 ? colDownNormal : colDownDry
+
+    // Volume display
+    string volStr = volume >= 1000000 ? str.tostring(math.round(volume / 1000000, 2)) + "M" : str.tostring(math.round(volume / 1000, 0)) + "K"
+
+    // VASUV (Volume-Adjusted SUV) - always use current bar's value
+    float vasuvDisplay = nz(vasuv, 0)
+    string vasuvStr = str.tostring(math.round(vasuvDisplay, 2))
+    color vasuvColor = na
+    if dirIsUp
+        vasuvColor := vasuvDisplay >= bp_vasuvExtreme ? colUpExtreme : vasuvDisplay >= bp_vasuvVeryHigh ? colUpVeryHigh : vasuvDisplay >= bp_vasuvHigh ? colUpHigh : vasuvDisplay >= bp_vasuvElevated ? colUpElevated : vasuvDisplay >= 0 ? colUpNormal : colUpDry
+    else
+        vasuvColor := vasuvDisplay >= bp_vasuvExtreme ? colDownExtreme : vasuvDisplay >= bp_vasuvVeryHigh ? colDownVeryHigh : vasuvDisplay >= bp_vasuvHigh ? colDownHigh : vasuvDisplay >= bp_vasuvElevated ? colDownElevated : vasuvDisplay >= 0 ? colDownNormal : colDownDry
+
+    // Cumulative SUV
+    string cumSuvStr = cumSuvExpired ? "—" : str.tostring(math.round(cumSUV, 1)) + " (" + str.tostring(daysSinceReset) + "d)"
+    color cumSuvColor = cumSuvExpired ? color.new(#787b86, 50) : cumSUV >= bp_cumSuvHi ? color.new(#4caf50, 0) : cumSUV >= bp_cumSuvMid ? color.new(#00bcd4, 0) : cumSUV >= bp_cumSuvLow ? color.new(#ffffff, 0) : color.new(#787b86, 0)
+
+    // NAF (Net Accumulation Flow)
+    // Positive = accumulation (green), Negative = distribution (red)
+    // Thresholds calibrated from 717 stocks / 360K observations (2024-12)
+    // P95=+35, P90=+28, P75=+16, P50=+2, P25=-9, P10=-22, P5=-29
+    // Neutral zone (P25-P75 = -9 to +16) shown in grey - statistically unremarkable
+    float nafDisplay = showNAF ? nafSmoothed : na
+    string nafStr = showNAF ? str.tostring(math.round(nafDisplay, 1)) : "—"
+    color nafColor = na
+    color nafNeutral = color.new(#787b86, 0)  // Grey for neutral zone
+    if showNAF
+        if nafDisplay >= bp_nafP95
+            nafColor := colUpExtreme        // Strong accumulation (P95)
+        else if nafDisplay >= nafP90Threshold
+            nafColor := colUpVeryHigh       // Solid accumulation (P90)
+        else if nafDisplay >= bp_nafP75
+            nafColor := colUpHigh           // Moderate accumulation (P75)
+        else if nafDisplay >= bp_nafP25
+            nafColor := nafNeutral          // Neutral zone (P25-P75)
+        else if nafDisplay > nafP10Threshold
+            nafColor := colDownHigh         // Moderate distribution (P25-P10)
+        else if nafDisplay > bp_nafP5
+            nafColor := colDownVeryHigh     // Solid distribution (P10)
+        else
+            nafColor := colDownExtreme      // Strong distribution (P5)
+    else
+        nafColor := color.new(#787b86, 50)
+
+    // Average Volume
+    string avgVolStr = avgVol >= 1000000 ? str.tostring(math.round(avgVol / 1000000, 2)) + "M" : str.tostring(math.round(avgVol / 1000, 0)) + "K"
+
+    // IFS display: single source of truth (reuses ifs calculated above)
+    float ifsDisplay = ifs
+
+    string ifsStr = str.tostring(math.round(ifsDisplay, 2))
+    float ifsAbs = math.abs(ifsDisplay)
+    // Color based on direction (dirIsUp), NOT the IFS value sign
+    color ifsColor = na
+    if dirIsUp
+        ifsColor := ifsAbs >= bp_ifsWhale ? colUpExtreme : ifsAbs >= bp_ifsAccum ? colUpVeryHigh : ifsAbs >= bp_ifsElevated ? colUpElevated : colUpNormal
+    else
+        ifsColor := ifsAbs >= bp_ifsWhale ? colDownExtreme : ifsAbs >= bp_ifsAccum ? colDownVeryHigh : ifsAbs >= bp_ifsElevated ? colDownElevated : colDownNormal
+
+    // Unified chip rendering. Single block; addChip() helper resolves Ribbon
+    // vs Table axis via global isRibbon flag. One source of truth.
+    int pos = 0
+
+    color trueGreen = color.new(#00e676, 0)
+    color falseRed  = color.new(#ff5252, 0)
+    color naGrey    = color.new(#787b86, 50)
+    color neutGrey  = color.new(#787b86, 0)
+
+    if showDashIFS
+        addChip(pos, "IFS", ifsStr, ifsColor)
+        pos += 1
+    if showDashVASUV
+        addChip(pos, "VASUV", vasuvStr, vasuvColor)
+        pos += 1
+    if showDashVol
+        addChip(pos, "Vol", volStr, suvColor)
+        pos += 1
+    if showDashSUV
+        addChip(pos, "SUV", suvStr, suvColor)
+        pos += 1
+    if showDashCumSUV
+        addChip(pos, "CumSUV", cumSuvStr, cumSuvColor)
+        pos += 1
+    if showDashNAF
+        addChip(pos, "NAF", nafStr, nafColor)
+        pos += 1
+    if showDashAvgVol
+        addChip(pos, "AvgVol", avgVolStr, labelColor)
+        pos += 1
+    if showDashBGU
+        addChip(pos, "BGU", bguCoreMet ? "✓" : "✗", bguCoreMet ? trueGreen : falseRed)
+        pos += 1
+    if showDashGreenCandle
+        bool gcPass = close > open
+        addChip(pos, "Green", gcPass ? "✓" : "✗", gcPass ? trueGreen : falseRed)
+        pos += 1
+    if showDashDelta
+        string deltaStr = na(deltaRatio) ? "N/A" : str.tostring(math.round(deltaRatio, 3))
+        color deltaColor = na(deltaRatio) ? naGrey : deltaRatio > bp_deltaBuyChip ? colUpHigh : deltaRatio < bp_deltaSellChip ? colDownHigh : neutGrey
+        addChip(pos, "Delta", deltaStr, deltaColor)
+        pos += 1
+    if showDashRVOL
+        float rvolVal = nz(rvolDisplay, 0)
+        string rvolStr = str.tostring(math.round(rvolVal, 2)) + "x"
+        color rvolColor = na(rvolDisplay) ? naGrey : dirIsUp ? (rvolVal >= bp_suvExtreme ? colUpExtreme : rvolVal >= bp_suvVeryHigh ? colUpVeryHigh : rvolVal >= bp_suvHigh ? colUpHigh : rvolVal >= bp_suvElevated ? colUpNormal : colUpDry) : (rvolVal >= bp_suvExtreme ? colDownExtreme : rvolVal >= bp_suvVeryHigh ? colDownVeryHigh : rvolVal >= bp_suvHigh ? colDownHigh : rvolVal >= bp_suvElevated ? colDownNormal : colDownDry)
+        addChip(pos, "RVol", rvolStr, rvolColor)
+        pos += 1
+    if showDashProjRVOL
+        float projRvolVal = nz(projRvol, 0)
+        string projRvolStr = str.tostring(math.round(projRvolVal, 2)) + "x"
+        color projRvolColor = na(projRvol) ? naGrey : dirIsUp ? (projRvolVal >= bp_suvExtreme ? colUpExtreme : projRvolVal >= bp_suvVeryHigh ? colUpVeryHigh : projRvolVal >= bp_suvHigh ? colUpHigh : projRvolVal >= bp_suvElevated ? colUpNormal : colUpDry) : (projRvolVal >= bp_suvExtreme ? colDownExtreme : projRvolVal >= bp_suvVeryHigh ? colDownVeryHigh : projRvolVal >= bp_suvHigh ? colDownHigh : projRvolVal >= bp_suvElevated ? colDownNormal : colDownDry)
+        addChip(pos, "PrRVol", projRvolStr, projRvolColor)
+        pos += 1
+
+// ─────────────────────────────────────────────────────────────
+// ALERTS
+// ─────────────────────────────────────────────────────────────
+
+// BGU (Buyable Gap Up)
+alertcondition(bguCoreMet, title="BGU Pass", message="{{ticker}}: Buyable Gap Up detected - Gap above prior high (per ATR multiplier input) with volatility-adjusted volume surge")
+
+// Coil breakout: Was coiled, now SUV spikes
+// When footprint available, POC in upper half confirms aggressive buying at highs (stronger breakout).
+// POC in lower half suggests volume concentrated at the bottom (potential false breakout).
+bool coilBreakout = isCoiled[1] and suv >= bp_suvHigh
+bool coilBreakoutConfirmed = coilBreakout and (not fpAvailable or pocInUpperHalf)
+alertcondition(coilBreakoutConfirmed, title="Coil Breakout (Confirmed)", message="{{ticker}}: Coil breakout detected - Volume spiked after consolidation with POC confirmation")
+alertcondition(coilBreakout and fpAvailable and not pocInUpperHalf, title="Coil Breakout (Weak POC)", message="{{ticker}}: Coil breakout but POC in lower half - volume at lows, potential false breakout")
+
+// Volume spike alerts
+alertcondition(suv >= bp_suvExtreme, title="Extreme Volume (SUV Extreme)", message="{{ticker}}: Extreme volume detected (SUV at/above Extreme tier)")
+alertcondition(suv >= bp_suvVeryHigh, title="Very High Volume (SUV Very High)", message="{{ticker}}: Very high volume detected (SUV at/above Very High tier)")
+
+// Pocket pivot alert
+alertcondition(isPocketPivot, title="Pocket Pivot", message="{{ticker}}: Pocket Pivot detected (Morales/Kacher) - Volume signature + price location filters passed")
+
+// Coil forming alert
+alertcondition(isCoiled and not isCoiled[1], title="Coil Formed", message="{{ticker}}: Consolidation pattern formed - multiple days of tight volume/price in sliding window")
+
+// Sustained accumulation alert (cumSUV >= sustainedAccumMin AND days >= sustainedAccumDays)
+alertcondition(sustainedAccumulation and not sustainedAccumulation[1], title="Sustained Accumulation", message="{{ticker}}: Sustained accumulation detected - CumSUV at/above min over min days since gap (Late Bloomer signal)")
+
+// Green Candle (close > open)
+alertcondition(close > open, title="Green Candle", message="{{ticker}}: Green candle detected (close > open)")
+
+// IFS (Institutional Footprint Score) alerts
+alertcondition(ifs >= bp_ifsWhale, title="IFS Extreme (Whale Chasing)", message="{{ticker}}: IFS at/above Whale tier - Extreme institutional urgency (empirically tuned v2: SUV 30% + CLV 29% + VWAPDev 26% + VASUV 15%; weights from IC analysis on 4,500+ PEAD events — see CRV_CALIBRATION.md)")
+alertcondition(ifs >= bp_ifsAccum and ifs < bp_ifsWhale, title="IFS High (Smart Accumulation)", message="{{ticker}}: IFS in Smart Accumulation tier - Orderly institutional accumulation detected")
+alertcondition(ifs <= -bp_ifsWhale, title="IFS Extreme Distribution", message="{{ticker}}: IFS at/below negative Whale tier - Extreme institutional selling detected")
+alertcondition(ifs <= -bp_ifsAccum and ifs > -bp_ifsWhale, title="IFS Heavy Distribution", message="{{ticker}}: IFS in negative Accumulation tier - Significant institutional distribution")
+
+// Delta Ratio alerts (Footprint). Thresholds via inputs deltaStrongBuyer / deltaStrongSeller / deltaAlertSuvMin.
+alertcondition(enableFootprint and not na(deltaRatio) and deltaRatio > deltaStrongBuyer and suv >= deltaAlertSuvMin, title="Strong Buyer Dominance", message="{{ticker}}: Delta Ratio above buyer threshold with SUV at/above alert min - Heavy buyer-dominated volume")
+alertcondition(enableFootprint and not na(deltaRatio) and deltaRatio < deltaStrongSeller and suv >= deltaAlertSuvMin, title="Strong Seller Dominance", message="{{ticker}}: Delta Ratio below seller threshold with SUV at/above alert min - Heavy seller-dominated volume")
+
+// NAF (Net Accumulation Flow) alerts - Calibrated thresholds (717 stocks, 360K obs)
+alertcondition(nafSmoothed >= nafP90Threshold, title="NAF Strong Accumulation (P90)", message="{{ticker}}: NAF at/above P90 input - Strong net accumulation pressure (top 10% of readings)")
+alertcondition(nafSmoothed <= nafP10Threshold, title="NAF Strong Distribution (P10)", message="{{ticker}}: NAF at/below P10 input - Strong net distribution pressure (bottom 10% of readings)")
+alertcondition(nafSmoothed > 0 and nafSmoothed[1] <= 0, title="NAF Turned Positive", message="{{ticker}}: NAF crossed above zero - Net flow shifted to accumulation")
+alertcondition(nafSmoothed < 0 and nafSmoothed[1] >= 0, title="NAF Turned Negative", message="{{ticker}}: NAF crossed below zero - Net flow shifted to distribution")
+
+// ─────────────────────────────────────────────────────────────
+// SCREENER PLOTS
+// ─────────────────────────────────────────────────────────────
+// These plots appear as standard columns in TradingView screeners
+// display.all ensures visibility in screener, data window, and status line
+
+plot(nz(math.round(ifs, 2), 0), "IFS", display=display.all, format=format.price)
+plot(nz(math.round(vasuv, 2), 0), "VASUV", display=display.all, format=format.price)
+plot(nz(math.round(suv, 2), 0), "SUV", display=display.all, format=format.price)
+plot(isPocketPivot ? 1 : 0, "Pocket Pivot", display=display.all)
+plot(bguCoreMet ? 1 : 0, "BGU Pass", display=display.all)
+plot(close > open ? 1 : 0, "Green Candle", display=display.all)
+plot(showNAF ? nz(math.round(nafSmoothed, 1), 0) : 0, "NAF", display=display.all, format=format.price)
+plot(showCumSUV ? nz(math.round(cumSUV, 1), 0) : 0, "CumSUV", display=display.all, format=format.price)
+plot(isCoiled ? 1 : 0, "Coiled", display=display.all)
+plot(enableFootprint ? nz(deltaRatio, 0.5) : 0.5, "Delta Ratio", display=display.all, format=format.price)
+plot(showDashRVOL ? nz(math.round(rvolDisplay, 2), 0) : 0, "RVOL", display=display.all, format=format.price)
+plot(showDashProjRVOL ? nz(math.round(projRvol, 2), 0) : 0, "Proj RVOL", display=display.all, format=format.price)
+
+// ─────────────────────────────────────────────────────────────
+// PANE-ONLY PLOTS (deprioritised in Pine Screener ribbon)
+// ─────────────────────────────────────────────────────────────
+plot(volDisplay, "Volume", color=barColor, style=plot.style_columns, linewidth=2, display=display.pane)
+plot(avgVol, "Avg Vol", color=color.new(color.white, 50), linewidth=1, display=showBaseline ? display.pane : display.none)
+
+// Marker headroom: invisible (transparent colour) but kept in display.pane so
+// it still expands the pane scale (scale membership is driven by display.pane,
+// not colour — Pine v6 docs). Reserves clear space so the tallest signal bar's
+// rider marker stays below the ribbon. No value/signal/relative-height change.
+plot(volHeadMax * glyphHeadroom, "Marker headroom", color=color.new(color.black, 100), display=display.pane)

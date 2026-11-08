@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SatMaps Desk v2 — EOD session desk</title>
+<meta name="description" content="Desk v2: readable end-of-day desk. One presentation store, audited adapters, no legacy presentation code.">
+<link rel="stylesheet" href="desk_v2.css">
+<link rel="stylesheet" href="styles/candidate.css">
+<link rel="stylesheet" href="styles/heat.css">
+<!-- the verified overlay ("pop-up") fabric (design/DESIGN_OVERLAYS_20260921.md, law + API contract):
+     inlined after the view stylesheets it layers over, and its tray components after it -->
+<link rel="stylesheet" href="styles/overlay.css">
+<link rel="stylesheet" href="styles/tray.css">
+<link rel="stylesheet" href="styles/quadrant.css">
+</head>
+<body class="desk-v2">
+
+<!--
+  Desk v2 entry (source). tools/build_desk_v2.cjs inlines this file into the self-contained
+  design/desk_v2/desk_v2.html bundle: v2 modules under design/desk_v2/ plus the five audited
+  payload stores, which are read as DATA through design/desk_v2/adapters/payload_adapter.js.
+  No legacy presentation file, stylesheet, renderer or global state is loaded, wrapped or copied.
+-->
+<main id="dv2-root" class="dv2-root" data-desk-v2-app>
+  <!-- The shell mounts here at runtime (views/shell.js). No developer note is rendered into the
+       shipped DOM: opening the page with ?debug=1 adds one debug line, and nothing otherwise. -->
+</main>
+
+<!-- audited payload stores: frozen cohort payload and raw-store data, never presentation code -->
+<script src="../prototype/rts_data.js"></script>
+<script src="../prototype/rts_metrics.js"></script>
+<script src="../prototype/rts_histories.js"></script>
+<script src="../prototype/rts_ohlc.js"></script>
+<script src="../prototype/rts_events.js"></script>
+
+<!-- the FIXED colour-scale artifact, declared once in design/data/v2_colour_scales.json and inlined
+     here verbatim as data (window.DeskV2ColourScales). It is never re-authored or re-derived: the
+     heat hero reads its domains, palette, paletteVersion, cohortBasis and validity window as-is. -->
+<script src="../../data/v2_colour_scales.json" data-dv2-json="DeskV2ColourScales"></script>
+
+<!-- Desk v2 modules: one store owner, pure adapters, view modules -->
+<script src="adapters/payload_adapter.js"></script>
+<script src="adapters/domain_adapter.js"></script>
+<script src="adapters/saved_record_adapter.js"></script>
+<script src="desk_v2.js"></script>
+<!-- the verified overlay fabric: loaded AHEAD of every view that converts a surface (the shell's
+     shortcuts ask it whether a surface is open; the candidate view builds the P1 pin/compare tray),
+     and after the one state owner it never replaces -->
+<script src="views/overlay.js"></script>
+<script src="views/shell.js"></script>
+
+<!-- the verified chart module (structural classes only; colours come from the css tokens) -->
+<script src="modules/chart.js"></script>
+<!-- the pure heat display model: fixed colour-scale metadata, palette band mapping, coverage ratio -->
+<script src="modules/heat_model.js"></script>
+<!-- the pure quadrant display model: raw RMV reversed on x, continuous rvol20 on y, the available
+     domain of the plotted cohort, the Unplaced reasons, and the declared trail/guide state -->
+<script src="modules/quadrant_model.js"></script>
+<!-- the eight declared descriptive reducers (SPEC section 5 table): one pure function per metric key,
+     returning {metricKey,value,unit,formula,window,version,source,cohortBasis,eligible,total,
+     coverage,availability,reason}, plus the PROPOSED / UNCALIBRATED HOT v0 and EMERGING v0
+     component configs (coverageFloor null, so categorical labels are withheld) -->
+<script src="modules/analytics_reducers.js"></script>
+<!-- the candidate workspace view: header strip, chart, three-part evidence rail, coach, W/A/S, inspector -->
+<script src="views/candidate.js"></script>
+<!-- the flat heat hero: industry -> sub-industry tiles, seven lenses, drill/breadcrumb, Inspect -->
+<script src="views/heat_hero.js"></script>
+<!-- the quadrant (Research tab): raw tightness/activity scatter, shared selection, lasso checklist -->
+<script src="views/quadrant.js"></script>
+
+<script>
+  /* boot: mount the v2 shell on the store, then the candidate workspace and the flat heat hero
+     inside the desk panel, then the quadrant inside the Research tab. Nothing here computes a metric. */
+  window.DeskV2.boot();
+  window.DeskV2.views.candidate.install();
+  window.DeskV2.views.heat_hero.install();
+  window.DeskV2.views.quadrant.install();
+</script>
+</body>
+</html>

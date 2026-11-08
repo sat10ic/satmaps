@@ -1,0 +1,1611 @@
+{
+ "attribution_id": "attr-satmaps-v23-20260920-187",
+ "tool": "tools/test_v23_release_closure.cjs",
+ "matrix": {
+  "normal": {
+   "fixture": "normal",
+   "applied": {},
+   "unit": null,
+   "cells": {
+    "eod": {
+     "want": [
+      "AVAILABLE"
+     ],
+     "hit": [
+      "AVAILABLE"
+     ]
+    },
+    "live": {
+     "want": [
+      "AVAILABLE"
+     ],
+     "hit": [
+      "AVAILABLE"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "AVAILABLE"
+     ],
+     "hit": [
+      "AVAILABLE"
+     ]
+    },
+    "risk": {
+     "want": [
+      "AVAILABLE"
+     ],
+     "hit": [
+      "AVAILABLE"
+     ]
+    },
+    "replay": {
+     "want": [
+      "AVAILABLE"
+     ],
+     "hit": [
+      "AVAILABLE"
+     ]
+    }
+   }
+  },
+  "empty": {
+   "fixture": "no_trade",
+   "applied": {},
+   "unit": null,
+   "cells": {
+    "eod": {
+     "want": [
+      "ZERO OPPORTUNITIES"
+     ],
+     "hit": [
+      "ZERO OPPORTUNITIES"
+     ]
+    },
+    "live": {
+     "want": [
+      "NO TRADE",
+      "no predeclared ACT plans are locked"
+     ],
+     "hit": [
+      "NO TRADE",
+      "no predeclared ACT plans are locked"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "ZERO OPPORTUNITIES"
+     ],
+     "hit": [
+      "ZERO OPPORTUNITIES"
+     ]
+    },
+    "risk": {
+     "want": [
+      "NO-TRADE",
+      "NO TRADE"
+     ],
+     "hit": [
+      "NO-TRADE"
+     ]
+    },
+    "replay": {
+     "want": [
+      "NO-TRADE",
+      "NO TRADE"
+     ],
+     "hit": [
+      "NO-TRADE"
+     ]
+    }
+   }
+  },
+  "stale": {
+   "fixture": "stale_source",
+   "applied": {},
+   "unit": {
+    "symbol": "SANSERA",
+    "honest": "stale",
+    "dataState": "STALE",
+    "market_condition": null,
+    "hist_sessions": 253,
+    "above200": true,
+    "ineligible": null
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "STALE"
+     ],
+     "hit": [
+      "STALE"
+     ]
+    },
+    "live": {
+     "want": [
+      "STALE"
+     ],
+     "hit": [
+      "STALE"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "STALE"
+     ],
+     "hit": [
+      "STALE"
+     ]
+    },
+    "risk": {
+     "want": [
+      "STALE"
+     ],
+     "hit": [
+      "STALE"
+     ]
+    },
+    "replay": {
+     "want": [
+      "STALE"
+     ],
+     "hit": [
+      "STALE"
+     ]
+    }
+   }
+  },
+  "missing": {
+   "fixture": "missing_history",
+   "applied": {},
+   "unit": {
+    "symbol": "VELJAN",
+    "honest": "young",
+    "dataState": "MISSING",
+    "market_condition": null,
+    "hist_sessions": 12,
+    "above200": null,
+    "ineligible": null
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "MISSING"
+     ],
+     "hit": [
+      "MISSING"
+     ]
+    },
+    "live": {
+     "want": [
+      "MISSING"
+     ],
+     "hit": [
+      "MISSING"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "MISSING"
+     ],
+     "hit": [
+      "MISSING"
+     ]
+    },
+    "risk": {
+     "want": [
+      "INSUFFICIENT HISTORY",
+      "MISSING"
+     ],
+     "hit": [
+      "INSUFFICIENT HISTORY"
+     ]
+    },
+    "replay": {
+     "want": [
+      "INSUFFICIENT HISTORY",
+      "MISSING"
+     ],
+     "hit": [
+      "INSUFFICIENT HISTORY"
+     ]
+    }
+   }
+  },
+  "unsafe": {
+   "fixture": "unsafe_candidate",
+   "applied": {},
+   "unit": {
+    "symbol": "SHAREINDIA",
+    "honest": "locked",
+    "dataState": "AVAILABLE",
+    "market_condition": null,
+    "hist_sessions": 253,
+    "above200": true,
+    "ineligible": "GSM — Graded Surveillance Measure (fixture state)"
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "GSM",
+      "LOCKED"
+     ],
+     "hit": [
+      "GSM",
+      "LOCKED"
+     ]
+    },
+    "live": {
+     "want": [
+      "LOCKED"
+     ],
+     "hit": [
+      "LOCKED"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "GSM",
+      "LOCKED"
+     ],
+     "hit": [
+      "GSM",
+      "LOCKED"
+     ]
+    },
+    "risk": {
+     "want": [
+      "GSM"
+     ],
+     "hit": [
+      "GSM"
+     ]
+    },
+    "replay": {
+     "want": [
+      "GSM"
+     ],
+     "hit": [
+      "GSM"
+     ]
+    }
+   }
+  },
+  "immature": {
+   "fixture": "normal",
+   "applied": {
+    "lock": true
+   },
+   "unit": {
+    "symbol": "VELJAN",
+    "honest": "young",
+    "dataState": "AVAILABLE",
+    "market_condition": null,
+    "hist_sessions": 103,
+    "above200": null,
+    "ineligible": null
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "YOUNG"
+     ],
+     "hit": [
+      "YOUNG"
+     ]
+    },
+    "live": {
+     "want": [
+      "VELJAN"
+     ],
+     "hit": [
+      "VELJAN"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "YOUNG"
+     ],
+     "hit": [
+      "YOUNG"
+     ]
+    },
+    "risk": {
+     "want": [
+      "VELJAN"
+     ],
+     "hit": [
+      "VELJAN"
+     ]
+    },
+    "replay": {
+     "want": [
+      "VELJAN"
+     ],
+     "hit": [
+      "VELJAN"
+     ]
+    }
+   }
+  },
+  "skipped": {
+   "fixture": "normal",
+   "applied": {
+    "skip": true
+   },
+   "unit": {
+    "symbol": "GCSL",
+    "honest": "none",
+    "dataState": "AVAILABLE",
+    "market_condition": null,
+    "hist_sessions": 252,
+    "above200": true,
+    "ineligible": null
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "SKIP",
+      "SKIPPED"
+     ],
+     "hit": [
+      "SKIP"
+     ]
+    },
+    "live": {
+     "want": [
+      "no predeclared ACT plans are locked"
+     ],
+     "hit": [
+      "no predeclared ACT plans are locked"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "SKIP",
+      "SKIPPED"
+     ],
+     "hit": [
+      "SKIP"
+     ]
+    },
+    "risk": {
+     "want": [
+      "SKIP"
+     ],
+     "hit": [
+      "SKIP"
+     ]
+    },
+    "replay": {
+     "want": [
+      "SKIP"
+     ],
+     "hit": [
+      "SKIP"
+     ]
+    }
+   }
+  },
+  "long-content": {
+   "fixture": "overflow",
+   "applied": {},
+   "unit": {
+    "symbol": "KABRAEXTRU",
+    "honest": "none",
+    "dataState": "AVAILABLE",
+    "market_condition": null,
+    "hist_sessions": 253,
+    "above200": true,
+    "ineligible": null
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "KABRAEXTRU"
+     ],
+     "hit": [
+      "KABRAEXTRU"
+     ]
+    },
+    "live": {
+     "want": [
+      "OVERFLOW"
+     ],
+     "hit": [
+      "OVERFLOW"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "KABRAEXTRU"
+     ],
+     "hit": [
+      "KABRAEXTRU"
+     ]
+    },
+    "risk": {
+     "want": [
+      "KABRAEXTRU"
+     ],
+     "hit": [
+      "KABRAEXTRU"
+     ]
+    },
+    "replay": {
+     "want": [
+      "KABRAEXTRU"
+     ],
+     "hit": [
+      "KABRAEXTRU"
+     ]
+    }
+   },
+   "clipping": {
+    "doc": {
+     "sw": 1440,
+     "cw": 1440
+    },
+    "clipped": [],
+    "hidden": [],
+    "journal_boxes": [
+     {
+      "text": "KABRAEXTRU",
+      "scroll": 80,
+      "client": 80
+     },
+     {
+      "text": "PAISALO",
+      "scroll": 80,
+      "client": 80
+     },
+     {
+      "text": "SHAREINDIA",
+      "scroll": 80,
+      "client": 80
+     },
+     {
+      "text": "SUBEXLTD",
+      "scroll": 80,
+      "client": 80
+     },
+     {
+      "text": "TBZ",
+      "scroll": 80,
+      "client": 80
+     },
+     {
+      "text": "UNIVASTU",
+      "scroll": 80,
+      "client": 80
+     },
+     {
+      "text": "UNIVPHOTO",
+      "scroll": 80,
+      "client": 80
+     }
+    ]
+   }
+  },
+  "offline": {
+   "fixture": "unavailable_source",
+   "applied": {},
+   "unit": null,
+   "cells": {
+    "eod": {
+     "want": [
+      "UNAVAILABLE"
+     ],
+     "hit": [
+      "UNAVAILABLE"
+     ]
+    },
+    "live": {
+     "want": [
+      "UNAVAILABLE"
+     ],
+     "hit": [
+      "UNAVAILABLE"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "UNAVAILABLE"
+     ],
+     "hit": [
+      "UNAVAILABLE"
+     ]
+    },
+    "risk": {
+     "want": [
+      "UNAVAILABLE"
+     ],
+     "hit": [
+      "UNAVAILABLE"
+     ]
+    },
+    "replay": {
+     "want": [
+      "UNAVAILABLE"
+     ],
+     "hit": [
+      "UNAVAILABLE"
+     ]
+    }
+   }
+  },
+  "wrong_session": {
+   "fixture": "wrong_session",
+   "applied": {},
+   "unit": {
+    "symbol": "SANSERA",
+    "honest": "none",
+    "dataState": "WRONG_SESSION",
+    "market_condition": null,
+    "hist_sessions": 253,
+    "above200": true,
+    "ineligible": null
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "WRONG_SESSION"
+     ],
+     "hit": [
+      "WRONG_SESSION"
+     ]
+    },
+    "live": {
+     "want": [
+      "WRONG_SESSION"
+     ],
+     "hit": [
+      "WRONG_SESSION"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "WRONG_SESSION"
+     ],
+     "hit": [
+      "WRONG_SESSION"
+     ]
+    },
+    "risk": {
+     "want": [
+      "WRONG_SESSION"
+     ],
+     "hit": [
+      "WRONG_SESSION"
+     ]
+    },
+    "replay": {
+     "want": [
+      "WRONG_SESSION"
+     ],
+     "hit": [
+      "WRONG_SESSION"
+     ]
+    }
+   }
+  },
+  "duplicate_session": {
+   "fixture": "duplicate_session",
+   "applied": {},
+   "unit": {
+    "symbol": "SANSERA",
+    "honest": "none",
+    "dataState": "DUPLICATE_SESSION",
+    "market_condition": null,
+    "hist_sessions": 253,
+    "above200": true,
+    "ineligible": null
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "DUPLICATE_SESSION"
+     ],
+     "hit": [
+      "DUPLICATE_SESSION"
+     ]
+    },
+    "live": {
+     "want": [
+      "DUPLICATE_SESSION"
+     ],
+     "hit": [
+      "DUPLICATE_SESSION"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "DUPLICATE_SESSION"
+     ],
+     "hit": [
+      "DUPLICATE_SESSION"
+     ]
+    },
+    "risk": {
+     "want": [
+      "DUPLICATE_SESSION"
+     ],
+     "hit": [
+      "DUPLICATE_SESSION"
+     ]
+    },
+    "replay": {
+     "want": [
+      "DUPLICATE_SESSION"
+     ],
+     "hit": [
+      "DUPLICATE_SESSION"
+     ]
+    }
+   }
+  },
+  "build_degraded": {
+   "fixture": "build_degraded",
+   "applied": {},
+   "unit": {
+    "symbol": "SANSERA",
+    "honest": "none",
+    "dataState": "BUILD_DEGRADED",
+    "market_condition": null,
+    "hist_sessions": 253,
+    "above200": true,
+    "ineligible": null
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "BUILD_DEGRADED"
+     ],
+     "hit": [
+      "BUILD_DEGRADED"
+     ]
+    },
+    "live": {
+     "want": [
+      "BUILD_DEGRADED"
+     ],
+     "hit": [
+      "BUILD_DEGRADED"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "BUILD_DEGRADED"
+     ],
+     "hit": [
+      "BUILD_DEGRADED"
+     ]
+    },
+    "risk": {
+     "want": [
+      "BUILD_DEGRADED"
+     ],
+     "hit": [
+      "BUILD_DEGRADED"
+     ]
+    },
+    "replay": {
+     "want": [
+      "BUILD_DEGRADED"
+     ],
+     "hit": [
+      "BUILD_DEGRADED"
+     ]
+    }
+   }
+  },
+  "gap_through": {
+   "fixture": "gap_through",
+   "applied": {},
+   "unit": {
+    "symbol": "SANSERA",
+    "honest": "none",
+    "dataState": "AVAILABLE",
+    "market_condition": "gap_through",
+    "hist_sessions": 253,
+    "above200": true,
+    "ineligible": null
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "RAN AWAY",
+      "NO CHASE",
+      "GAP"
+     ],
+     "hit": [
+      "GAP"
+     ]
+    },
+    "live": {
+     "want": [
+      "GAP THROUGH"
+     ],
+     "hit": [
+      "GAP THROUGH"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "RAN AWAY",
+      "NO CHASE",
+      "GAP"
+     ],
+     "hit": [
+      "GAP"
+     ]
+    },
+    "risk": {
+     "want": [
+      "SANSERA"
+     ],
+     "hit": [
+      "SANSERA"
+     ]
+    },
+    "replay": {
+     "want": [
+      "SANSERA"
+     ],
+     "hit": [
+      "SANSERA"
+     ]
+    }
+   }
+  },
+  "same_bar_ambiguity": {
+   "fixture": "same_bar_ambiguity",
+   "applied": {},
+   "unit": {
+    "symbol": "BAFNAPH",
+    "honest": "none",
+    "dataState": "AVAILABLE",
+    "market_condition": "same_bar_ambiguity",
+    "hist_sessions": 253,
+    "above200": true,
+    "ineligible": null
+   },
+   "cells": {
+    "eod": {
+     "want": [
+      "UNKNOWABLE",
+      "FILL_UNKNOWN",
+      "SAME BAR"
+     ],
+     "hit": [
+      "UNKNOWABLE"
+     ]
+    },
+    "live": {
+     "want": [
+      "SAME BAR AMBIGUITY"
+     ],
+     "hit": [
+      "SAME BAR AMBIGUITY"
+     ]
+    },
+    "weekend": {
+     "want": [
+      "UNKNOWABLE",
+      "FILL_UNKNOWN",
+      "SAME BAR"
+     ],
+     "hit": [
+      "UNKNOWABLE"
+     ]
+    },
+    "risk": {
+     "want": [
+      "BAFNAPH"
+     ],
+     "hit": [
+      "BAFNAPH"
+     ]
+    },
+    "replay": {
+     "want": [
+      "BAFNAPH"
+     ],
+     "hit": [
+      "BAFNAPH"
+     ]
+    }
+   }
+  }
+ },
+ "named_absences": [
+  "[NA-A] No human recognition run: the three-second baseline-screen check is an automated proxy (boot -> one Enter -> decide, three command buttons in the first viewport) and no human timing study was performed or claimed.",
+  "[NA-B] The five honest-state looks without a producer (ranaway, noqualifying, exitblocked, degraded, wrongsession) are defined and tested for their look, but honestStateOf never emits them: their conditions are carried by executionState RAN_AWAY, dataState BUILD_DEGRADED / WRONG_SESSION, the no-qualifying roster and the exit/risk surfaces.",
+  "[NA-C] The desk has no persistence layer: saved-state migration is proven against the product's real in-memory record shapes and pinned fixtures (tools/v23_migration_check.cjs). The product-side schema version now EXISTS (V23-F1 APPLIED, attr-satmaps-v22-20260920-189: state.savedStateSchema = 3, exposed as __RTS_API.savedStateVersion() and read by the capture, so the captured record set carries the product's own version), but nothing writes a saved document yet - the hook is asserted, the writer is still absent.",
+  "[NA-D] Live Monitor records nothing and monitors predeclared ACT plans only, so the empty and skipped rows carry their own live-side statements (no predeclared ACT plans) rather than a per-record state.",
+  "[NA-E] Press Start 2P's licence TEXT now ships beside the font (V23-F2 CLOSED, attr-satmaps-v22-20260920-189: design/prototype/fonts/PressStart2P-OFL.txt, asserted by this closure's licensing check). What remains absent by upstream's design: the project publishes no separate licence file of its own - the notice lived only in the binary's name table - so that file's first section is the name-table text verbatim and its last section is the canonical OFL 1.1 body fetched from https://openfontlicense.org/documents/OFL.txt, whose sha256 the file itself cites.",
+  "[NA-F] The offline artifact parity run compares the built artifact with the prototype at the SAME source revision; the V28 GURU FILE wiring had already landed when this closure ran (the artifact's routes include guru/events), so the closure covers the wired revision."
+ ],
+ "failures": [],
+ "inventory": {
+  "fixtures": [
+   "normal",
+   "null",
+   "error",
+   "overflow",
+   "no_trade",
+   "stale_source",
+   "unsafe_candidate",
+   "missing_history",
+   "wrong_session",
+   "duplicate_session",
+   "build_degraded",
+   "unavailable_source",
+   "gap_through",
+   "same_bar_ambiguity"
+  ],
+  "modes": [
+   "eod",
+   "live",
+   "weekend"
+  ],
+  "routes": [
+   "stack",
+   "map",
+   "dossier",
+   "quadrant",
+   "guru",
+   "intraday",
+   "events",
+   "dispatch"
+  ],
+  "vocab": {
+   "commands": [
+    "WATCH",
+    "ACT",
+    "SKIP"
+   ],
+   "workflowPhase": [
+    "BRIEF",
+    "DECIDE",
+    "REVEAL",
+    "REVIEW"
+   ],
+   "cardLifecycle": [
+    "HAND",
+    "RESERVE",
+    "LOCKED",
+    "RESOLVED",
+    "CRUMBLED"
+   ],
+   "visibility": [
+    "CONCEALED",
+    "REVEALED"
+   ],
+   "executionEvidence": [
+    "UNAVAILABLE",
+    "MODELED",
+    "ACTUAL"
+   ],
+   "executionState": [
+    "PLANNED",
+    "NOT_TRIGGERED",
+    "NO_FILL",
+    "FILL_UNKNOWN",
+    "LOCKED_MARKET",
+    "RESOLVED"
+   ],
+   "dataState": [
+    "AVAILABLE",
+    "MISSING",
+    "STALE",
+    "WRONG_SESSION",
+    "DUPLICATE_SESSION",
+    "BUILD_DEGRADED"
+   ],
+   "reviewState": [
+    "UNREVIEWED",
+    "REVIEWED"
+   ]
+  }
+ },
+ "measures": {
+  "journal_boxes_measured": 7
+ },
+ "skip": {
+  "noReasonRefused": true,
+  "recorded": true,
+  "reason": "wide stop",
+  "uid": "d3",
+  "turn": 0,
+  "journal": [
+   {
+    "action": "skip",
+    "note": "skipped — wide stop"
+   }
+  ],
+  "rowText": "UNREVIEWED turn 1 GCSL — skipped — wide stop SKIP",
+  "rowUid": "d3"
+ },
+ "scan": {
+  "scanned": 26,
+  "colour_only": 0,
+  "no_accessible_text": 0
+ },
+ "honest": {
+  "named": [
+   "null",
+   "stale",
+   "young",
+   "locked",
+   "ranaway",
+   "noqualifying",
+   "exitblocked",
+   "degraded",
+   "wrongsession"
+  ],
+  "looks_defined": [
+   "null",
+   "stale",
+   "young",
+   "locked",
+   "ranaway",
+   "noqualifying",
+   "exitblocked",
+   "degraded",
+   "wrongsession"
+  ],
+  "emitted_by_classifier": [
+   "locked",
+   "stale",
+   "young",
+   "null"
+  ],
+  "reached": {
+   "tape": {
+    "none": 28,
+    "young": 4
+   },
+   "perFixture": {
+    "normal": {
+     "none": 28,
+     "young": 4
+    },
+    "null": {
+     "null": 3,
+     "young": 4,
+     "none": 25
+    },
+    "error": {
+     "none": 28,
+     "young": 4
+    },
+    "overflow": {
+     "none": 28,
+     "young": 4
+    },
+    "no_trade": {
+     "none": 28,
+     "young": 4
+    },
+    "stale_source": {
+     "stale": 32
+    },
+    "unsafe_candidate": {
+     "none": 27,
+     "young": 4,
+     "locked": 1
+    },
+    "missing_history": {
+     "none": 28,
+     "young": 4
+    },
+    "wrong_session": {
+     "none": 28,
+     "young": 4
+    },
+    "duplicate_session": {
+     "none": 28,
+     "young": 4
+    },
+    "build_degraded": {
+     "none": 28,
+     "young": 4
+    },
+    "unavailable_source": {
+     "none": 28,
+     "young": 4
+    },
+    "gap_through": {
+     "none": 28,
+     "young": 4
+    },
+    "same_bar_ambiguity": {
+     "none": 28,
+     "young": 4
+    }
+   }
+  },
+  "unreached": [
+   "ranaway",
+   "noqualifying",
+   "exitblocked",
+   "degraded",
+   "wrongsession"
+  ],
+  "other_dimension_carriers": {
+   "ranaway": true,
+   "degraded": true,
+   "wrongsession": true,
+   "noqualifying": true,
+   "exitblocked": true
+  }
+ },
+ "gating": {
+  "v23_status": "DONE",
+  "deps": [
+   {
+    "id": "V00D",
+    "status": "DONE"
+   },
+   {
+    "id": "V04",
+    "status": "DONE"
+   },
+   {
+    "id": "V05",
+    "status": "DONE"
+   },
+   {
+    "id": "V06",
+    "status": "DONE"
+   },
+   {
+    "id": "V07",
+    "status": "DONE"
+   },
+   {
+    "id": "V12",
+    "status": "DONE"
+   },
+   {
+    "id": "V13",
+    "status": "DONE"
+   },
+   {
+    "id": "V14",
+    "status": "DONE"
+   },
+   {
+    "id": "V15",
+    "status": "DONE"
+   },
+   {
+    "id": "V16",
+    "status": "DONE"
+   },
+   {
+    "id": "V17",
+    "status": "DONE"
+   },
+   {
+    "id": "V18",
+    "status": "DONE"
+   },
+   {
+    "id": "V19",
+    "status": "DONE"
+   },
+   {
+    "id": "V20",
+    "status": "DONE"
+   },
+   {
+    "id": "V25",
+    "status": "DONE"
+   },
+   {
+    "id": "V00E",
+    "status": "DONE"
+   },
+   {
+    "id": "V26",
+    "status": "DONE"
+   }
+  ],
+  "parked": [
+   {
+    "id": "V90",
+    "status": "PARKED"
+   },
+   {
+    "id": "V91",
+    "status": "PARKED"
+   },
+   {
+    "id": "V93",
+    "status": "PARKED"
+   },
+   {
+    "id": "V94",
+    "status": "PARKED"
+   },
+   {
+    "id": "V95",
+    "status": "PARKED"
+   },
+   {
+    "id": "V96",
+    "status": "PARKED"
+   }
+  ],
+  "conditional_earnings": {
+   "id": "V21",
+   "status": "DONE"
+  },
+  "v22_status": "DONE",
+  "rule": "V22 (cutover) is blocked until V23 is DONE; V23 proceeds only when every dependency is DONE"
+ },
+ "licensing": {
+  "assets": [
+   {
+    "asset": "d3-hierarchy",
+    "file": "ui/vendor/d3-hierarchy.min.js",
+    "bytes": 14828,
+    "sha256": "a8771380454be89ec5ffe9a6396ba7c247081e348ae740dc9cb9629abd4c0e43",
+    "licence_file": "ui/vendor/d3-hierarchy.LICENSE",
+    "licence": "ISC",
+    "copyright": "Copyright 2010-2021 Mike Bostock"
+   },
+   {
+    "asset": "lightweight-charts",
+    "file": "ui/vendor/lightweight-charts.standalone.production.js",
+    "bytes": 163684,
+    "sha256": "c7dda807d662a95b3d257119ed315cec669e3bdf5aaece75c480a39307f23540",
+    "licence": "Apache-2.0",
+    "version": "4.2.3",
+    "copyright": "Copyright (c) 2025 TradingView, Inc."
+   },
+   {
+    "asset": "Press Start 2P",
+    "file": "design/prototype/fonts/PressStart2P-Regular.ttf",
+    "bytes": 118204,
+    "sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d",
+    "sfnt_magic": "00010000",
+    "internal_names": [
+     "Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name \"Press Start 2P\"",
+     "Press Start 2P",
+     "3.000;CYRE;PressStart2P-Regular"
+    ],
+    "licence_file": "PressStart2P-OFL.txt",
+    "licence_notice_in_binary": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+    "licence_url_in_binary": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+    "licence": "licence file present (PressStart2P-OFL.txt)",
+    "licence_file_bytes": 6681,
+    "licence_file_sha256": "cf97b8f42a64933afe62a252c673ab17252331efc4619c469db76d063168bdce"
+   }
+  ],
+  "findings": [
+   {
+    "id": "V23-F2",
+    "kind": "licensing-record",
+    "status": "CLOSED 2026-09-20 by attr-satmaps-v22-20260920-189",
+    "asset": "Press Start 2P (design/prototype/fonts/PressStart2P-Regular.ttf, sha 034c77f1f05ec894...)",
+    "detail": "WAS: the font's own name table states its licence and URL, but no standalone licence file shipped with it and no shipped document named the licence. NOW: design/prototype/fonts/PressStart2P-OFL.txt ships beside the font and is asserted above - it carries the name-table OFL notice and URL verbatim, the font's byte count and sha256 as its pin, and the canonical OFL 1.1 body fetched from https://openfontlicense.org/documents/OFL.txt with its own sha256. The file's sha256 is pinned in this closure and in the release manifest.",
+    "also": "design/prototype/assets.manifest.json still declares raster_assets [] and web_fonts [] while tools/build_desk.cjs inlines this font as a base64 data URL: the manifest's 'no binary asset' statement covers raster/icon assets, and the font is the one binary in the shipped prototype."
+   }
+  ]
+ },
+ "recognition": {
+  "proxy": "fresh boot -> one Enter -> decide phase",
+  "ms": 222,
+  "budget_ms": 3000,
+  "detail": {
+   "workflow": "decide",
+   "lineVisible": false,
+   "lineText": null,
+   "namesAllThree": true,
+   "names": [
+    "WATCH",
+    "ACT",
+    "SKIP"
+   ],
+   "buttons": 8,
+   "buttonsInFirstViewport": 3
+  },
+  "human_run": false,
+  "fixture_recognition": [
+   {
+    "fixture": "normal",
+    "body": "normal",
+    "notice": null
+   },
+   {
+    "fixture": "no_trade",
+    "body": "no_trade",
+    "notice": "OFFLINE FIXTURE ACTIVE: NO TRADE (dataState: AVAILABLE). Monitoring reflects declared diagnostic conditions. An absent o"
+   },
+   {
+    "fixture": "stale_source",
+    "body": "stale_source",
+    "notice": "OFFLINE FIXTURE ACTIVE: STALE SOURCE (dataState: STALE). Monitoring reflects declared diagnostic conditions. An absent o"
+   },
+   {
+    "fixture": "missing_history",
+    "body": "missing_history",
+    "notice": "OFFLINE FIXTURE ACTIVE: MISSING HISTORY (dataState: AVAILABLE). Monitoring reflects declared diagnostic conditions. An a"
+   },
+   {
+    "fixture": "unsafe_candidate",
+    "body": "unsafe_candidate",
+    "notice": "OFFLINE FIXTURE ACTIVE: UNSAFE CANDIDATE (dataState: AVAILABLE). Monitoring reflects declared diagnostic conditions. An "
+   },
+   {
+    "fixture": "overflow",
+    "body": "overflow",
+    "notice": "OFFLINE FIXTURE ACTIVE: OVERFLOW (dataState: AVAILABLE). Monitoring reflects declared diagnostic conditions. An absent o"
+   },
+   {
+    "fixture": "unavailable_source",
+    "body": "unavailable_source",
+    "notice": "OFFLINE FIXTURE ACTIVE: UNAVAILABLE SOURCE (dataState: UNAVAILABLE). Monitoring reflects declared diagnostic conditions."
+   },
+   {
+    "fixture": "wrong_session",
+    "body": "wrong_session",
+    "notice": "OFFLINE FIXTURE ACTIVE: WRONG SESSION (dataState: WRONG_SESSION). Monitoring reflects declared diagnostic conditions. An"
+   },
+   {
+    "fixture": "duplicate_session",
+    "body": "duplicate_session",
+    "notice": "OFFLINE FIXTURE ACTIVE: DUPLICATE SESSION (dataState: DUPLICATE_SESSION). Monitoring reflects declared diagnostic condit"
+   },
+   {
+    "fixture": "build_degraded",
+    "body": "build_degraded",
+    "notice": "OFFLINE FIXTURE ACTIVE: BUILD DEGRADED (dataState: BUILD_DEGRADED). Monitoring reflects declared diagnostic conditions. "
+   },
+   {
+    "fixture": "gap_through",
+    "body": "gap_through",
+    "notice": "OFFLINE FIXTURE ACTIVE: GAP THROUGH (dataState: AVAILABLE). Monitoring reflects declared diagnostic conditions. An absen"
+   },
+   {
+    "fixture": "same_bar_ambiguity",
+    "body": "same_bar_ambiguity",
+    "notice": "OFFLINE FIXTURE ACTIVE: SAME BAR AMBIGUITY (dataState: AVAILABLE). Monitoring reflects declared diagnostic conditions. A"
+   }
+  ]
+ },
+ "offline": {
+  "artifact": "design/build/desk.html",
+  "bytes": 1661148,
+  "sha256": "18b0405e76a5beb1b7b36bd809e73b528840c0bfc827a6ee8e25d54349bda6a4",
+  "manifest_output_sha256": "18b0405e76a5beb1b7b36bd809e73b528840c0bfc827a6ee8e25d54349bda6a4",
+  "assets": 24,
+  "parity": {
+   "compared": [
+    "modes",
+    "routes",
+    "fixtures",
+    "roster",
+    "sessions",
+    "units",
+    "session",
+    "turn",
+    "commands",
+    "honestStates",
+    "density"
+   ],
+   "drift": [],
+   "proto": {
+    "modes": [
+     "eod",
+     "live",
+     "weekend"
+    ],
+    "routes": [
+     "stack",
+     "map",
+     "dossier",
+     "quadrant",
+     "guru",
+     "intraday",
+     "events",
+     "dispatch"
+    ],
+    "vocab": {
+     "commands": [
+      "WATCH",
+      "ACT",
+      "SKIP"
+     ],
+     "workflowPhase": [
+      "BRIEF",
+      "DECIDE",
+      "REVEAL",
+      "REVIEW"
+     ],
+     "cardLifecycle": [
+      "HAND",
+      "RESERVE",
+      "LOCKED",
+      "RESOLVED",
+      "CRUMBLED"
+     ],
+     "visibility": [
+      "CONCEALED",
+      "REVEALED"
+     ],
+     "executionEvidence": [
+      "UNAVAILABLE",
+      "MODELED",
+      "ACTUAL"
+     ],
+     "executionState": [
+      "PLANNED",
+      "NOT_TRIGGERED",
+      "NO_FILL",
+      "FILL_UNKNOWN",
+      "LOCKED_MARKET",
+      "RESOLVED"
+     ],
+     "dataState": [
+      "AVAILABLE",
+      "MISSING",
+      "STALE",
+      "WRONG_SESSION",
+      "DUPLICATE_SESSION",
+      "BUILD_DEGRADED"
+     ],
+     "reviewState": [
+      "UNREVIEWED",
+      "REVIEWED"
+     ]
+    },
+    "fixtures": [
+     "normal",
+     "null",
+     "error",
+     "overflow",
+     "no_trade",
+     "stale_source",
+     "unsafe_candidate",
+     "missing_history",
+     "wrong_session",
+     "duplicate_session",
+     "build_degraded",
+     "unavailable_source",
+     "gap_through",
+     "same_bar_ambiguity"
+    ],
+    "roster": 3,
+    "sessions": 13,
+    "units": 32,
+    "session": "2026-09-18",
+    "turn": 12,
+    "commands": 3,
+    "liveSource": {
+     "parked": "v95",
+     "source": "unavailable",
+     "text": "source: UNAVAILABLE — Live-source feed activation is PARKED in V95 and nonblocking for release. Daily OHLC observations provide MODELED outcomes, never ACTUAL f"
+    },
+    "scarcity": {
+     "avail": "UNAVAILABLE",
+     "supply": "unavailable"
+    },
+    "honestStates": [
+     "null",
+     "stale",
+     "young",
+     "locked",
+     "ranaway",
+     "noqualifying",
+     "exitblocked",
+     "degraded",
+     "wrongsession"
+    ],
+    "density": "pro",
+    "parked": true,
+    "orderActions": 0
+   },
+   "artifact": {
+    "modes": [
+     "eod",
+     "live",
+     "weekend"
+    ],
+    "routes": [
+     "stack",
+     "map",
+     "dossier",
+     "quadrant",
+     "guru",
+     "intraday",
+     "events",
+     "dispatch"
+    ],
+    "vocab": {
+     "commands": [
+      "WATCH",
+      "ACT",
+      "SKIP"
+     ],
+     "workflowPhase": [
+      "BRIEF",
+      "DECIDE",
+      "REVEAL",
+      "REVIEW"
+     ],
+     "cardLifecycle": [
+      "HAND",
+      "RESERVE",
+      "LOCKED",
+      "RESOLVED",
+      "CRUMBLED"
+     ],
+     "visibility": [
+      "CONCEALED",
+      "REVEALED"
+     ],
+     "executionEvidence": [
+      "UNAVAILABLE",
+      "MODELED",
+      "ACTUAL"
+     ],
+     "executionState": [
+      "PLANNED",
+      "NOT_TRIGGERED",
+      "NO_FILL",
+      "FILL_UNKNOWN",
+      "LOCKED_MARKET",
+      "RESOLVED"
+     ],
+     "dataState": [
+      "AVAILABLE",
+      "MISSING",
+      "STALE",
+      "WRONG_SESSION",
+      "DUPLICATE_SESSION",
+      "BUILD_DEGRADED"
+     ],
+     "reviewState": [
+      "UNREVIEWED",
+      "REVIEWED"
+     ]
+    },
+    "fixtures": [
+     "normal",
+     "null",
+     "error",
+     "overflow",
+     "no_trade",
+     "stale_source",
+     "unsafe_candidate",
+     "missing_history",
+     "wrong_session",
+     "duplicate_session",
+     "build_degraded",
+     "unavailable_source",
+     "gap_through",
+     "same_bar_ambiguity"
+    ],
+    "roster": 3,
+    "sessions": 13,
+    "units": 32,
+    "session": "2026-09-18",
+    "turn": 12,
+    "commands": 3,
+    "liveSource": {
+     "parked": "v95",
+     "source": "unavailable",
+     "text": "source: UNAVAILABLE — Live-source feed activation is PARKED in V95 and nonblocking for release. Daily OHLC observations provide MODELED outcomes, never ACTUAL f"
+    },
+    "scarcity": {
+     "avail": "UNAVAILABLE",
+     "supply": "unavailable"
+    },
+    "honestStates": [
+     "null",
+     "stale",
+     "young",
+     "locked",
+     "ranaway",
+     "noqualifying",
+     "exitblocked",
+     "degraded",
+     "wrongsession"
+    ],
+    "density": "pro",
+    "parked": true,
+    "orderActions": 0
+   },
+   "boot_ms": 241
+  },
+  "network": [],
+  "page_errors": [],
+  "history": {
+   "sessions": 13,
+   "first": "2026-09-01",
+   "last": "2026-09-18",
+   "units": 32
+  },
+  "external_refs": []
+ },
+ "budgets": {
+  "payload_kb": 1295,
+  "payload_files": [
+   "modules/desk_analytics.js",
+   "modules/desk_chrome.js",
+   "modules/desk_contracts.js",
+   "modules/desk_events.js",
+   "modules/desk_gameplay.js",
+   "modules/desk_guru.js",
+   "modules/desk_intraday.js",
+   "modules/desk_intraday_engine.js",
+   "modules/desk_p0.js",
+   "modules/desk_tiers.js",
+   "rts_app.css",
+   "rts_atlas.js",
+   "rts_data.js",
+   "rts_events.js",
+   "rts_game.html",
+   "rts_game.js",
+   "rts_guru.js",
+   "rts_guru_signals.js",
+   "rts_histories.js",
+   "rts_intraday.js",
+   "rts_metrics.js",
+   "rts_ohlc.js",
+   "rts_tokens.css"
+  ],
+  "budget_kb": 1300,
+  "budget_amendment": "attr-satmaps-budget-amend-20260920-188 (600 KB) + FOURTH REVISION attr-satmaps-v22-20260920-189 (1300 KB)",
+  "amendment_cited_in_benchmark": true,
+  "fourth_revision_cited_in_benchmark": true,
+  "artifact_bytes": 1661148,
+  "perf": {
+   "first_paint_ms": 280,
+   "budget_ms": 1500,
+   "input_latency": [
+    {
+     "action": "setMode:weekend",
+     "ms": 13
+    },
+    {
+     "action": "setScreen:stack",
+     "ms": 15
+    },
+    {
+     "action": "setMode:live",
+     "ms": 17
+    },
+    {
+     "action": "setDensity:beginner",
+     "ms": 28
+    },
+    {
+     "action": "setScreen:dispatch",
+     "ms": 32
+    },
+    {
+     "action": "setScreen:quadrant",
+     "ms": 42
+    },
+    {
+     "action": "setScreen:dossier",
+     "ms": 95
+    },
+    {
+     "action": "setScreen:map",
+     "ms": 130
+    }
+   ],
+   "p95_ms": 130,
+   "p95_budget_ms": 200
+  }
+ },
+ "page_errors": [],
+ "pass": 184,
+ "fail": 0
+}

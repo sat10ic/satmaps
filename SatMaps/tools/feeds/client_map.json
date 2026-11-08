@@ -1,0 +1,58 @@
+{
+  "_readme": "Owner-editable. Deal client names are upper-cased and whitespace-collapsed, then matched: (1) `overrides` by exact normalised name, (2) `rules` top to bottom, first regex hit wins (re.search, case-insensitive). No hit = UNKNOWN. Classes: MF, INSURANCE, FPI, BANK, BROKER_PROP, CORPORATE, INDIVIDUAL, UNKNOWN. Order matters: put specific rules above generic ones. Add a name to `overrides` to pin one client. AIFs / PMS / family-office vehicles are deliberately left UNKNOWN unless you add a rule.",
+  "classes": [
+    "MF",
+    "INSURANCE",
+    "FPI",
+    "BANK",
+    "BROKER_PROP",
+    "CORPORATE",
+    "INDIVIDUAL",
+    "UNKNOWN"
+  ],
+  "overrides": {
+    "LIFE INSURANCE CORPORATION OF INDIA": "INSURANCE"
+  },
+  "rules": [
+    {
+      "regex": "MUTUAL FUND|\\bMF\\b|ASSET MANAGEMENT|\\bAMC\\b|FUND MANAGERS|TRUSTEE (CO|COMPANY|LTD|LIMITED)|\\bTRUSTEE\\b.*\\bA/C\\b|\\bA/C\\b.*\\b(SCHEME|FUND|ETF)\\b",
+      "class": "MF",
+      "note": "Indian mutual funds / AMC trustee accounts"
+    },
+    {
+      "regex": "LIFE INSURANCE|GENERAL INSURANCE|INSURANCE (CO|COMPANY|CORP|CORPORATION)|\\bASSURANCE\\b|\\bLIC\\b OF INDIA|\\bHDFC LIFE\\b|\\bSBI LIFE\\b|\\bMAX LIFE\\b|\\bBAJAJ ALLIANZ\\b|\\bNEW INDIA ASSURANCE\\b",
+      "class": "INSURANCE",
+      "note": "life and general insurers"
+    },
+    {
+      "regex": "\\bPTE\\.? ?LTD\\b|\\bFUND LIMITED\\b|\\bFPI\\b|\\bLLC\\b|\\bPLC\\b|\\bSICAV\\b|\\bMASTER FUND\\b|\\bOFFSHORE\\b|\\bMAURITIUS\\b|\\bSINGAPORE\\b|\\bCAYMAN\\b|\\bLUXEMBOURG\\b|\\bIRELAND\\b|EMERGING MARKETS?|\\bINTERNATIONAL (FUND|EQUITY|SMALL)\\b|\\bGLOBAL (FUND|EQUITY)\\b|\\bINC\\b\\.?$|\\bL\\.P\\.?$|\\bLP$|\\bPCC\\b|\\bVCC\\b|\\bODI\\b|\\bBANK EUROPE\\b|\\bNORGES BANK\\b|\\bGOVERNMENT (PENSION|OF)\\b|\\bSOVEREIGN\\b|\\bVANGUARD\\b|\\bBLACKROCK\\b|\\bISHARES\\b|\\bDIMENSIONAL\\b|\\bFIDELITY\\b|\\bWELLINGTON\\b|\\bT\\.? ?ROWE\\b|\\bAMUNDI\\b|\\bSCHRODER\\b|\\bABERDEEN\\b|\\bABU DHABI\\b|\\bTEMASEK\\b|\\bSTATE STREET\\b|\\bNORTHERN TRUST\\b|\\bINVESCO\\b|\\bPINEBRIDGE\\b|\\bMATTHEWS\\b|\\bASIA (FUND|OPPORTUNITIES)\\b|\\bSMALLCAP WORLD\\b",
+      "class": "FPI",
+      "note": "foreign portfolio investors / offshore funds / sovereign funds / ODI desks; INC and LP suffixes and PCC/VCC cells are foreign by form"
+    },
+    {
+      "regex": "(^|\\s)(CO-?OPERATIVE )?BANK\\b|\\bBANK (OF|LIMITED|LTD)\\b|\\bBANKING (CORP|CORPORATION)\\b",
+      "class": "BANK",
+      "note": "banks (SBI/LIC-type MF accounts are caught by the MF rule above)"
+    },
+    {
+      "regex": "SECURITIES (LIMITED|LTD|PRIVATE|PVT|INDIA)|\\bSECURITIES\\b|BROKING|BROKERS?\\b|STOCK ?BROKING|CAPITAL MARKETS?\\b|SHARE ?(BROKING|BROKERS|TRADING)|\\bRESEARCH CAPITAL\\b|\\bQUANT\\b|\\bALGO\\b|\\bPROP(RIETARY)? TRADING\\b|\\bTRADING (LLP|PRIVATE|PVT|CO|COMPANY)\\b|FINANCIAL SERVICES (PRIVATE|PVT)|\\bNOMURA\\b|\\bGOLDMAN SACHS\\b|\\bMORGAN STANLEY\\b|\\bJPMORGAN\\b|\\bCITIGROUP\\b|\\bBNP PARIBAS\\b|\\bSOCIETE GENERALE\\b|\\bUBS\\b|\\bMERRILL LYNCH\\b|\\bJEFFERIES\\b|\\bBARCLAYS\\b|\\bHSBC\\b|\\bCLSA\\b|\\bJANE STREET\\b|\\bGRAVITON\\b|\\bALPHAGREP\\b|\\bHRT\\b|\\bTOWER RESEARCH\\b|\\bQUADEYE\\b|\\bJUMP TRADING\\b|\\bHRTI\\b|\\bJUNO ?MONETA\\b|\\bRESEARCH (LLP|PRIVATE|PVT)\\b|\\bQUANTS?\\b",
+      "class": "BROKER_PROP",
+      "note": "stock brokers, prop desks and global broker arms"
+    },
+    {
+      "regex": "\\b(LIMITED|LTD|PRIVATE|PVT|LLP|ENTERPRISES?|INDUSTRIES|HOLDINGS?|INVESTMENTS?|FINANCE|FINANCIERS?|TRADING|VENTURES?|CAPITAL|PROPERTIES|ESTATES?|CO|COMPANY|CORPORATION|CORP|TRUST|FOUNDATION|GROUP|SONS|BROTHERS|MERCANTILE|COMMERCIAL|EXPORTS?|IMPORTS?|AGENCIES|ASSOCIATES|SERVICES|PROMOTERS?|DEVELOPERS?|REALTY|INFRA)\\b",
+      "class": "CORPORATE",
+      "note": "any other company-form name"
+    },
+    {
+      "regex": "^(?!.*\\b(LIMITED|LTD|PRIVATE|PVT|LLP|FUND|TRUST|BANK|COMPANY|CORP|INC|ETF|SECURITIES|CAPITAL|HUF)\\b)[A-Z][A-Z.'*-]*( [A-Z.'*-]+){1,5}$",
+      "class": "INDIVIDUAL",
+      "note": "two to six plain words, no company token: a person. HUFs are matched by the next rule."
+    },
+    {
+      "regex": "\\bHUF\\b|\\b(SMT|SHRI|MR|MRS|MS|DR)\\b\\.?",
+      "class": "INDIVIDUAL",
+      "note": "HUF and honorifics"
+    }
+  ]
+}

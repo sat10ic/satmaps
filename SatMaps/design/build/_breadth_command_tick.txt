@@ -1,0 +1,119 @@
+breadth_command_test.cjs — ui/js/breadth_command.js (§6.1–§6.3)
+payload: 253 sessions (2025-09-08 → 2026-09-21) · fixture: 40 sessions
+
+=== §6.2 constants ===
+  ok    heartbeat hero = full width, 180px
+  ok    accent line 1.5px + 12% fill
+  ok    regime bands at 6% opacity
+  ok    band colours BULL/CHOP/BEAR
+  ok    50% reference line
+  ok    net-breadth gauge: last 20 sessions as ticks
+  ok    A/D river window = 60 sessions
+  ok    ridgeline: 4 stacked, 40px each, 10/20/50/200 DMA
+  ok    thrust lamps = the four thrust counts
+  ok    lamp threshold = own p90 (q = 0.90)
+  ok    lamp bloom = one 600ms, then steady
+  ok    Stockbee dial: ratio5 + ratio10 on one dial, 1.0 marked
+  ok    XP history arc = 60 sessions
+
+=== §6.1/§6.2 regime bands — placement ===
+  ok    fixture: segments match the independent segmentation  [["CHOP[6..12]","BULL[13..20]","BEAR[24..30]"]]
+  ok    fixture: 3 known runs, nulls outside them
+  ok    all-null regime series → 0 segments
+  ok    missing regimeSeries → 0 segments
+  ok    a single-session run is a 1-wide segment
+  ok    real-shaped 253-session series: 123 leading nulls, bands start at 123  [81 segments, first at 123, last ends 252]
+
+=== §6.2 heartbeat — drawn bands, 50% line, area + line ===
+  ok    instance built (7 canvases)
+  ok    one band fill per segment  [3 fills for 3 segments]
+  ok    band opacity is 6%
+  ok    band colours follow the segment regime  [#f2b84b #3fbf7f #f0616d]
+  ok    band x-ranges = the segment column spans (independently computed)
+  ok    no band drawn over the leading nulls  [first band x=216.00 (first known session column x=216.00)]
+  ok    no band drawn over the trailing nulls  [last band edge=1116.00]
+  ok    the last session of a run gets a full column (never a zero-width band)
+  ok    50% reference line drawn dashed
+  ok    area fill = --accent at 12%
+  ok    accent line stroked at 1.5px
+
+=== §6.3 cursor line + date on the heartbeat ===
+  ok    vertical cursor line at the scrubbed session  [x=630.00]
+  ok    the scrubbed date is printed on the heartbeat  [2026-01-22]
+  ok    cursor is dashed (a cursor, not a series)
+  ok    release clears the cursor (back to today)
+
+=== §6.2 thrust lamps — lit ⇔ value ≥ own p90 ===
+  ok    module p90 === independent p90 on the fixture
+  ok    module p90 === independent p90 on the REAL 253-session series  [up15in5=100.40 down15in5=33.00 up25in20=152.80 down25in20=56.80]
+  ok    edge: latest == p90 → LIT  [value=105.2 p90=105.2]
+  ok    one below the p90 → not lit
+  ok    the lit lamp carries data-lit=1 and the 600ms bloom class
+  ok    bloom still on mid-flight (300ms)
+  ok    bloom removed after 600ms — steady, not looping
+  ok    no timer left pending after the bloom
+  ok    real payload: all 4 lamps lit ⇔ value ≥ own p90 (and the DOM agrees)  [up15in5 v=52 p90=100.40 lit=N | down15in5 v=19 p90=33.00 lit=N | up25in20 v=113 p90=152.80 lit=N | down25in20 v=30 p90=56.80 lit=N]
+        lamps lit tonight: 0/4
+  ok    every lamp is reachable (lit on ≥1 of the 253 sessions)  [sessions lit per lamp — up15in5:26 down15in5:27 up25in20:26 down25in20:26]
+
+=== §6.3 scrub index → exact series values (10 random indices, real payload) ===
+  ok    10/10 indices: every displayed number === series[key][i]  [10/10]
+  ok    10/10 indices: the DOM text is that exact value (numbers snap)  [10/10]
+  ok    10/10 indices: needle targets are the real values  [10/10]
+  ok    10/10 indices: the 60-session windows end at the scrubbed session  [10/10]
+  ok    after settle the needles sit exactly on the real values  [gauge -7.48 · ratio5 2.57 · xp 250]
+  ok    release → today (index null, date = last session)
+
+=== §6.2 needle target maths (angles) ===
+  ok    gauge: zero at 12 o'clock
+  ok    gauge: +max → 3 o'clock, −max → 9 o'clock
+  ok    gauge: half-scale → 45°
+  ok    gauge: out-of-range clamps
+  ok    ratio dial: 0 → left end, max → right end
+  ok    ratio dial: 1.0 mark sits at half of a 2.0 dial
+  ok    xp dial: 270° sweep, 0 → start, max → end
+  ok    xp dial: start is the lower-left (135° canvas), end the lower-right (45°)
+  ok    dial maxima come from the data with documented floors  [gauge±90 · ratio 0..4 · xp 0..250]
+  ok    x mapping: index 0 → first column centre, last index → last column centre
+  ok    column spans tile the full width with no gap at the edges
+  ok    indexFromX round-trips the column mapping
+
+=== §6.3 pin / release state machine ===
+  ok    starts on today (index null, active = last session)
+  ok    drag selects a session index
+  ok    release without a pin returns to today
+  ok    pin keeps the scrubbed date across a release
+  ok    unpinning while not dragging returns to today
+  ok    pinning mid-drag keeps the index after the release
+  ok    setPin(false) releases
+  ok    out-of-range scrub clamps to 0
+  ok    scrub clamps low
+  ok    scrub clamps high
+  ok    every state change notifies exactly once  [3 notifications for begin+scrub+end]
+
+=== §0.4 motion hygiene ===
+  ok    at most one coalesced paint is queued  [queued=1]
+  ok    the queued paint runs in one frame
+  ok    a 30-step drag schedules one paint per frame, never a backlog  [210 instrument paints for 30 scrub steps (7 per frame)]
+  ok    no spring left moving after settle (motion.js loop stopped)
+  ok    idle frames paint nothing (no looping motion)
+  ok    no timers pending at rest (bloom was one-shot)
+  ok    re-render with the same payload is idempotent (no rebuild)
+  ok    reduced motion: the needle is already on the value in the same frame
+  ok    reduced motion: the numbers still switch to the scrubbed session
+
+=== §6.2 instrument paint smoke (ops counted, not eyeballed) ===
+  ok    gauge: 180° arc + ticks + needle  [ticks=20 ops=98]
+  ok    river: two fills (advances up / declines down) + centre line  [window 193..252]
+  ok    ridge: 4 strips drawn  [ops=1549]
+  ok    NH-NL: bars + net line  [ops=195]
+  ok    ratios: one dial, 1.0 marked, two needles  [dial 0..4]
+  ok    xp: 270° dial + 60-session history arc + needle  [history ticks=60 ops=267]
+  ok    overlapAudit is inert without a layout (Node stub)
+  ok    fmt/parse round-trip is exact for every displayed key (10 random indices)
+  ok    display precision covers the payload's own decimals (payload rounds to 2dp)  [all 253 sessions × every displayed key]
+  ok    null renders as an em dash, never a number
+
+=== summary ===
+checks: 92 passed, 0 failed
+breadth_command_test: PASS

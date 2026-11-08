@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "source": "C:/Users/satta/Downloads/ytd_2026_backtest_proposed_regime_split_strategy_vs_breakout_baseline.md section 7",
+  "checkedAgainst": "data/bhavcopy/sec_bhavdata_full_26102026.csv",
+  "checkedOn": "2026-10-26",
+  "docCountNote": "The doc says 20 symbols but names 18 slots (A5, B4, C4, D3, E2) offering 31 symbols as \"X or Y\" options. Primary pick = first option in each slot (18 symbols). Nothing was invented to reach 20.",
+  "counts": {
+    "slots": 18,
+    "optionSymbols": 31,
+    "renamed": 2,
+    "missing": 0
+  },
+  "notes": [
+    "GUJGASLTD is not in the doc basket and is not in the 26-Oct bhavcopy; GUJENERGY exists but whether it is Gujarat Gas is Unverified, so it was not added."
+  ],
+  "buckets": [
+    {
+      "id": "A",
+      "name": "Gas and energy peer cluster (control group)",
+      "tests": "Stocks from the same gas and energy backdrop as PETRONET but with different speed and liquidity. If the rules only work on a slow PSU utility they will fail here, so this is the like-for-like control.",
+      "slots": [
+        {
+          "role": "Alpha leader, top-decile relative strength",
+          "options": [
+            {
+              "docSymbol": "AEGISLOG",
+              "nseSymbol": "AEGISLOG",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "High-ADR smallcap that prints dump wicks",
+          "options": [
+            {
+              "docSymbol": "CONFIPET",
+              "nseSymbol": "CONFIPET",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Choppy F&O laggard",
+          "options": [
+            {
+              "docSymbol": "IGL",
+              "nseSymbol": "IGL",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Choppy F&O laggard",
+          "options": [
+            {
+              "docSymbol": "MGL",
+              "nseSymbol": "MGL",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Operator-prone, sits dead then spikes then gives it back",
+          "options": [
+            {
+              "docSymbol": "ATGL",
+              "nseSymbol": "ATGL",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        }
+      ],
+      "symbols": [
+        "AEGISLOG",
+        "CONFIPET",
+        "IGL",
+        "MGL",
+        "ATGL"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "High-ADR momentum leaders",
+      "tests": "Fast movers that pass an ADR gate easily and run 15 to 25 percent in a week or so, but also suffer sharp 2-day shakeouts. Checks that the rules hold these through the shakeout and still catch the next leg.",
+      "slots": [
+        {
+          "role": "EMS leader (crash and resume)",
+          "options": [
+            {
+              "docSymbol": "KAYNES",
+              "nseSymbol": "KAYNES",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "PGEL",
+              "nseSymbol": "PGEL",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Power T&D leader",
+          "options": [
+            {
+              "docSymbol": "GEVT&D",
+              "nseSymbol": "GVT&D",
+              "status": "RENAMED",
+              "series": "EQ",
+              "note": "NSE symbol is GVT&D (GE Vernova T&D India); the doc spelling GEVT&D is not in the bhavcopy"
+            },
+            {
+              "docSymbol": "TARIL",
+              "nseSymbol": "TARIL",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "AI / data-centre theme stock",
+          "options": [
+            {
+              "docSymbol": "NETWEB",
+              "nseSymbol": "NETWEB",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "ANANTRAJ",
+              "nseSymbol": "ANANTRAJ",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Liquid F&O exchange stock",
+          "options": [
+            {
+              "docSymbol": "MCX",
+              "nseSymbol": "MCX",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "BSE",
+              "nseSymbol": "BSE",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        }
+      ],
+      "symbols": [
+        "KAYNES",
+        "GVT&D",
+        "NETWEB",
+        "MCX"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "High-ADR choppy and stop-hunt names",
+      "tests": "Stocks that print big breakouts and then reverse by the close, the kind that drain a breakout trader in a choppy market. Checks that the rules keep you out of, or quickly out of, fakeouts and round trips.",
+      "slots": [
+        {
+          "role": "Defence shipbuilder (round-trips after climax runs)",
+          "options": [
+            {
+              "docSymbol": "COCHINSHIP",
+              "nseSymbol": "COCHINSHIP",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "MAZDOCK",
+              "nseSymbol": "MAZDOCK",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Defence / aerospace (order-news fades)",
+          "options": [
+            {
+              "docSymbol": "HAL",
+              "nseSymbol": "HAL",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "BDL",
+              "nseSymbol": "BDL",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Railways (one-day pops that fade)",
+          "options": [
+            {
+              "docSymbol": "RVNL",
+              "nseSymbol": "RVNL",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "TITAGARH",
+              "nseSymbol": "TITAGARH",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Pharma known for breaking base support before the real move",
+          "options": [
+            {
+              "docSymbol": "lauruslabs",
+              "nseSymbol": "LAURUSLABS",
+              "status": "RENAMED",
+              "series": "EQ",
+              "note": "doc wrote the symbol in lowercase"
+            },
+            {
+              "docSymbol": "GRANULES",
+              "nseSymbol": "GRANULES",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        }
+      ],
+      "symbols": [
+        "COCHINSHIP",
+        "HAL",
+        "RVNL",
+        "LAURUSLABS"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "F&O chop and rate-sensitive names",
+      "tests": "Moderate-range stocks that wobble back and forth inside the day and swing on interest-rate news. Checks whether the rules lose money slowly in a market that goes nowhere, and whether a normal-range stock can still trade cleanly.",
+      "slots": [
+        {
+          "role": "PSU lender, rate-sensitive, violent short-covering rallies",
+          "options": [
+            {
+              "docSymbol": "PFC",
+              "nseSymbol": "PFC",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "RECLTD",
+              "nseSymbol": "RECLTD",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Midcap IT / ER&D, wide-loose bases and earnings gaps",
+          "options": [
+            {
+              "docSymbol": "TATAELXSI",
+              "nseSymbol": "TATAELXSI",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "KPITTECH",
+              "nseSymbol": "KPITTECH",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Private bank, steady low-ADR trend",
+          "options": [
+            {
+              "docSymbol": "FEDERALBNK",
+              "nseSymbol": "FEDERALBNK",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "KARURVYSYA",
+              "nseSymbol": "KARURVYSYA",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        }
+      ],
+      "symbols": [
+        "PFC",
+        "TATAELXSI",
+        "FEDERALBNK"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "IPO base and delayed-EP testbed",
+      "tests": "Recent listings, one pair that held up and one pair that de-rated after listing. Checks that the IPO-base and delayed-EP rules keep you in the good ones and out of the hyped ones that break their listing-day level, including around the lock-in expiry dates.",
+      "slots": [
+        {
+          "role": "Strong IPO with a solid institutional book",
+          "options": [
+            {
+              "docSymbol": "PREMIERENE",
+              "nseSymbol": "PREMIERENE",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "WAAREEENER",
+              "nseSymbol": "WAAREEENER",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        },
+        {
+          "role": "Hyped IPO that de-rated (contrarian test)",
+          "options": [
+            {
+              "docSymbol": "BAJAJHFL",
+              "nseSymbol": "BAJAJHFL",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            },
+            {
+              "docSymbol": "OLAELEC",
+              "nseSymbol": "OLAELEC",
+              "status": "OK",
+              "series": "EQ",
+              "note": null
+            }
+          ]
+        }
+      ],
+      "symbols": [
+        "PREMIERENE",
+        "BAJAJHFL"
+      ]
+    }
+  ]
+}

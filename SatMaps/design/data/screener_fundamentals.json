@@ -1,0 +1,708 @@
+{
+  "attribution_id": "attr-satmaps-screener-fundamentals-20260920-161",
+  "cap_tier_rule": "mcap_cr >= 50000 Mega | >= 17000 Large | >= 5000 Mid | >= 1000 Small | else Micro (thresholds are desk convention for the 2026-09-14 snapshot; UNCALIBRATED)",
+  "cohort_size": 32,
+  "matched_count": 29,
+  "notes": [
+    "screener.in market scrape (Tradetm, snapshot 2026-09-14); company NAMES only - no NSE codes, so the join is a normalized-name crosswalk (ALIASES in tools/build_screener_fundamentals.py).",
+    "SOURCE DEFECT: 2,484/5,266 rows pack all 9 values into `cmp` and 517 rows are numerically blank; 9-token packed rows are recovered in documented column order (validated against an independent mcap source), shorter packed rows recover only cmp, blank rows carry nulls - see value_gaps.",
+    "display-only, UNCALIBRATED snapshot; no metric here is a trigger. Universe-wide crosswalk is deferred to the nightly era (needs the full symbol<->name map)."
+  ],
+  "quality_flags": [
+    {
+      "field": "div_yield",
+      "flag": "implausible (>100%) in the source scrape row - passed through verbatim, do not use",
+      "matched_name": "Univastu India",
+      "symbol": "UNIVASTU",
+      "value": 281.61
+    },
+    {
+      "field": "row_alignment",
+      "flag": "source row looks column-shifted (cmp is a single number, downstream fields implausible) - values passed through verbatim; treat this row as low confidence",
+      "matched_name": "Univastu India",
+      "symbol": "UNIVASTU",
+      "value": "pe=0 + div_yield>100%"
+    },
+    {
+      "field": "div_yield",
+      "flag": "implausible (>100%) in the source scrape row - passed through verbatim, do not use",
+      "matched_name": "California Soft.",
+      "symbol": "CALSOFT",
+      "value": 2105.26
+    },
+    {
+      "field": "row_alignment",
+      "flag": "source row looks column-shifted (cmp is a single number, downstream fields implausible) - values passed through verbatim; treat this row as low confidence",
+      "matched_name": "California Soft.",
+      "symbol": "CALSOFT",
+      "value": "pe=0 + div_yield>100%"
+    }
+  ],
+  "row_count": 5266,
+  "snapshot": "2026-09-14",
+  "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+  "source_file": "C:/Users/satta/Downloads/Tradetm/screener_data/screener_all_stocks.json",
+  "status": "snapshot · UNCALIBRATED",
+  "symbols": {
+    "3IINFOLTD": {
+      "cap_tier": "Micro",
+      "cmp": 22.85,
+      "div_yield": 0.0,
+      "eps_ttm": 1.82,
+      "matched_name": "3i Infotech",
+      "mcap_cr": 473.92,
+      "np_qtr_cr": 6.52,
+      "pe": 12.57,
+      "qtr_np_var_pct": -15.22,
+      "qtr_sales_var_pct": 4.33,
+      "roce": 12.99,
+      "sales_qtr_cr": 177.94,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "ALMONDZ": {
+      "cap_tier": "Micro",
+      "cmp": 19.13,
+      "div_yield": 0.0,
+      "eps_ttm": 1.95,
+      "matched_name": "Almondz Global",
+      "mcap_cr": 334.58,
+      "np_qtr_cr": 12.53,
+      "pe": 9.81,
+      "qtr_np_var_pct": 81.59,
+      "qtr_sales_var_pct": 40.69,
+      "roce": 11.74,
+      "sales_qtr_cr": 44.5,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "BAFNAPH": {
+      "cap_tier": "Micro",
+      "cmp": 301.45,
+      "div_yield": 0.0,
+      "eps_ttm": 3.29,
+      "matched_name": "Bafna Pharma.",
+      "mcap_cr": 713.12,
+      "np_qtr_cr": 0.08,
+      "pe": 91.54,
+      "qtr_np_var_pct": -97.64,
+      "qtr_sales_var_pct": -23.22,
+      "roce": 11.87,
+      "sales_qtr_cr": 26.58,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "BLUESTONE": {
+      "cap_tier": null,
+      "cmp": null,
+      "div_yield": null,
+      "eps_ttm": null,
+      "matched_name": "Bluestone Jewel",
+      "mcap_cr": null,
+      "np_qtr_cr": null,
+      "pe": null,
+      "qtr_np_var_pct": null,
+      "qtr_sales_var_pct": null,
+      "roce": null,
+      "sales_qtr_cr": null,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "CALSOFT": {
+      "cap_tier": "Micro",
+      "cmp": 135.73,
+      "div_yield": 2105.26,
+      "eps_ttm": null,
+      "matched_name": "California Soft.",
+      "mcap_cr": 4.19,
+      "np_qtr_cr": 6.63,
+      "pe": 0.0,
+      "qtr_np_var_pct": 327.74,
+      "qtr_sales_var_pct": null,
+      "roce": null,
+      "sales_qtr_cr": 42.02,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "CYIENTDLM": {
+      "cap_tier": "Mid",
+      "cmp": 904.4,
+      "div_yield": 0.0,
+      "eps_ttm": 10.34,
+      "matched_name": "Cyient DLM",
+      "mcap_cr": 7179.43,
+      "np_qtr_cr": 16.29,
+      "pe": 87.44,
+      "qtr_np_var_pct": 118.36,
+      "qtr_sales_var_pct": 34.25,
+      "roce": 9.9,
+      "sales_qtr_cr": 373.8,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "DPABHUSHAN": {
+      "cap_tier": null,
+      "cmp": null,
+      "div_yield": null,
+      "eps_ttm": null,
+      "matched_name": "D.P. Abhushan",
+      "mcap_cr": null,
+      "np_qtr_cr": null,
+      "pe": null,
+      "qtr_np_var_pct": null,
+      "qtr_sales_var_pct": null,
+      "roce": null,
+      "sales_qtr_cr": null,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "GCSL": {
+      "cap_tier": "Small",
+      "cmp": 600.7,
+      "div_yield": 0.12,
+      "eps_ttm": 10.9,
+      "matched_name": "Gretex Corporate",
+      "mcap_cr": 1502.07,
+      "np_qtr_cr": 12.8,
+      "pe": 55.12,
+      "qtr_np_var_pct": 1111.69,
+      "qtr_sales_var_pct": 70.7,
+      "roce": 16.67,
+      "sales_qtr_cr": 37.52,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "INDSWFTLAB": {
+      "cap_tier": "Small",
+      "cmp": 385.35,
+      "div_yield": 0.0,
+      "eps_ttm": 7.48,
+      "matched_name": "Ind-Swift Labs.",
+      "mcap_cr": 3351.06,
+      "np_qtr_cr": 24.68,
+      "pe": 51.49,
+      "qtr_np_var_pct": 183.47,
+      "qtr_sales_var_pct": 25.35,
+      "roce": 4.7,
+      "sales_qtr_cr": 191.45,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "KABRAEXTRU": {
+      "cap_tier": "Small",
+      "cmp": 723.15,
+      "div_yield": 0.35,
+      "eps_ttm": 0.2,
+      "matched_name": "Kabra Extrusion",
+      "mcap_cr": 2529.06,
+      "np_qtr_cr": -1.74,
+      "pe": 3612.94,
+      "qtr_np_var_pct": 77.14,
+      "qtr_sales_var_pct": 44.81,
+      "roce": 0.06,
+      "sales_qtr_cr": 124.49,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "MACPOWER": {
+      "cap_tier": "Small",
+      "cmp": 1843.0,
+      "div_yield": 0.08,
+      "eps_ttm": 38.88,
+      "matched_name": "Macpower CNC",
+      "mcap_cr": 1843.77,
+      "np_qtr_cr": 9.58,
+      "pe": 47.4,
+      "qtr_np_var_pct": 110.09,
+      "qtr_sales_var_pct": 56.05,
+      "roce": 29.11,
+      "sales_qtr_cr": 95.24,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "MENONBE": {
+      "cap_tier": "Small",
+      "cmp": 297.5,
+      "div_yield": 0.67,
+      "eps_ttm": 7.84,
+      "matched_name": "Menon Bearings",
+      "mcap_cr": 1667.19,
+      "np_qtr_cr": 14.11,
+      "pe": 37.95,
+      "qtr_np_var_pct": 67.38,
+      "qtr_sales_var_pct": 36.57,
+      "roce": 25.5,
+      "sales_qtr_cr": 91.79,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "MOREPENLAB": {
+      "cap_tier": "Mid",
+      "cmp": 115.78,
+      "div_yield": 0.17,
+      "eps_ttm": 2.14,
+      "matched_name": "Morepen Labs.",
+      "mcap_cr": 6344.21,
+      "np_qtr_cr": 56.35,
+      "pe": 54.03,
+      "qtr_np_var_pct": 424.65,
+      "qtr_sales_var_pct": 34.07,
+      "roce": 8.05,
+      "sales_qtr_cr": 570.13,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "PAISALO": {
+      "cap_tier": "Mid",
+      "cmp": 84.23,
+      "div_yield": 0.12,
+      "eps_ttm": 2.77,
+      "matched_name": "Paisalo Digital",
+      "mcap_cr": 7660.9,
+      "np_qtr_cr": 61.31,
+      "pe": 30.41,
+      "qtr_np_var_pct": 29.98,
+      "qtr_sales_var_pct": 19.01,
+      "roce": 12.38,
+      "sales_qtr_cr": 260.29,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "SANSERA": {
+      "cap_tier": "Large",
+      "cmp": 4129.9,
+      "div_yield": 0.1,
+      "eps_ttm": 55.88,
+      "matched_name": "Sansera Enginee.",
+      "mcap_cr": 25772.05,
+      "np_qtr_cr": 86.68,
+      "pe": 73.91,
+      "qtr_np_var_pct": 64.54,
+      "qtr_sales_var_pct": 36.43,
+      "roce": 13.69,
+      "sales_qtr_cr": 911.17,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "SETL": {
+      "cap_tier": "Mid",
+      "cmp": 468.15,
+      "div_yield": 0.0,
+      "eps_ttm": 4.29,
+      "matched_name": "Standard Engineering Technology",
+      "mcap_cr": 9339.2,
+      "np_qtr_cr": 26.75,
+      "pe": 109.19,
+      "qtr_np_var_pct": 26.26,
+      "qtr_sales_var_pct": 43.12,
+      "roce": 14.68,
+      "sales_qtr_cr": 247.69,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "SHARDUL": {
+      "cap_tier": "Micro",
+      "cmp": 55.43,
+      "div_yield": 0.0,
+      "eps_ttm": 2.65,
+      "matched_name": "Shardul Sec.",
+      "mcap_cr": 484.97,
+      "np_qtr_cr": 142.67,
+      "pe": 20.93,
+      "qtr_np_var_pct": 102.74,
+      "qtr_sales_var_pct": 101.02,
+      "roce": -5.79,
+      "sales_qtr_cr": 189.26,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "SHAREINDIA": {
+      "cap_tier": "Small",
+      "cmp": 198.93,
+      "div_yield": 0.8,
+      "eps_ttm": 16.61,
+      "matched_name": "Share India Sec.",
+      "mcap_cr": 4353.1,
+      "np_qtr_cr": 124.41,
+      "pe": 11.98,
+      "qtr_np_var_pct": 47.48,
+      "qtr_sales_var_pct": 31.25,
+      "roce": 18.41,
+      "sales_qtr_cr": 448.09,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "SSWL": {
+      "cap_tier": "Mid",
+      "cmp": 370.65,
+      "div_yield": 0.4,
+      "eps_ttm": 14.22,
+      "matched_name": "Steel Str. Wheel",
+      "mcap_cr": 5829.03,
+      "np_qtr_cr": 71.51,
+      "pe": 26.06,
+      "qtr_np_var_pct": 43.19,
+      "qtr_sales_var_pct": 27.22,
+      "roce": 15.92,
+      "sales_qtr_cr": 1509.82,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "SUBEXLTD": {
+      "cap_tier": "Small",
+      "cmp": 20.8,
+      "div_yield": 0.0,
+      "eps_ttm": 0.57,
+      "matched_name": "Subex",
+      "mcap_cr": 1172.46,
+      "np_qtr_cr": 14.22,
+      "pe": 36.24,
+      "qtr_np_var_pct": 11.01,
+      "qtr_sales_var_pct": 19.65,
+      "roce": 12.76,
+      "sales_qtr_cr": 79.45,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "TAMBOLIIN": {
+      "cap_tier": null,
+      "cmp": null,
+      "div_yield": null,
+      "eps_ttm": null,
+      "matched_name": "Tamboli Industri",
+      "mcap_cr": null,
+      "np_qtr_cr": null,
+      "pe": null,
+      "qtr_np_var_pct": null,
+      "qtr_sales_var_pct": null,
+      "roce": null,
+      "sales_qtr_cr": null,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "TBZ": {
+      "cap_tier": null,
+      "cmp": null,
+      "div_yield": null,
+      "eps_ttm": null,
+      "matched_name": "T B Z",
+      "mcap_cr": null,
+      "np_qtr_cr": null,
+      "pe": null,
+      "qtr_np_var_pct": null,
+      "qtr_sales_var_pct": null,
+      "roce": null,
+      "sales_qtr_cr": null,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "TFCILTD": {
+      "cap_tier": null,
+      "cmp": null,
+      "div_yield": null,
+      "eps_ttm": null,
+      "matched_name": "Tour. Fin. Corp.",
+      "mcap_cr": null,
+      "np_qtr_cr": null,
+      "pe": null,
+      "qtr_np_var_pct": null,
+      "qtr_sales_var_pct": null,
+      "roce": null,
+      "sales_qtr_cr": null,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "UNIVASTU": {
+      "cap_tier": "Micro",
+      "cmp": 550.6,
+      "div_yield": 281.61,
+      "eps_ttm": null,
+      "matched_name": "Univastu India",
+      "mcap_cr": 10.06,
+      "np_qtr_cr": 103.72,
+      "pe": 0.0,
+      "qtr_np_var_pct": 252.67,
+      "qtr_sales_var_pct": null,
+      "roce": null,
+      "sales_qtr_cr": 29.96,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "UNIVPHOTO": {
+      "cap_tier": null,
+      "cmp": null,
+      "div_yield": null,
+      "eps_ttm": null,
+      "matched_name": "Universus Photo",
+      "mcap_cr": null,
+      "np_qtr_cr": null,
+      "pe": null,
+      "qtr_np_var_pct": null,
+      "qtr_sales_var_pct": null,
+      "roce": null,
+      "sales_qtr_cr": null,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "VALIANTLAB": {
+      "cap_tier": "Micro",
+      "cmp": 127.91,
+      "div_yield": 0.0,
+      "eps_ttm": 2.95,
+      "matched_name": "Valiant Laborato",
+      "mcap_cr": 694.71,
+      "np_qtr_cr": 21.1,
+      "pe": 43.42,
+      "qtr_np_var_pct": 1059.34,
+      "qtr_sales_var_pct": 146.24,
+      "roce": 0.75,
+      "sales_qtr_cr": 115.29,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "VELJAN": {
+      "cap_tier": "Micro",
+      "cmp": 1890.0,
+      "div_yield": 0.45,
+      "eps_ttm": 56.25,
+      "matched_name": "Veljan Denison",
+      "mcap_cr": 850.5,
+      "np_qtr_cr": 7.46,
+      "pe": 33.6,
+      "qtr_np_var_pct": 4.92,
+      "qtr_sales_var_pct": 1.4,
+      "roce": 14.89,
+      "sales_qtr_cr": 39.07,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "VIJIFIN": {
+      "cap_tier": "Micro",
+      "cmp": 15.62,
+      "div_yield": 0.0,
+      "eps_ttm": 0.18,
+      "matched_name": "Viji Finance",
+      "mcap_cr": 360.82,
+      "np_qtr_cr": 1.14,
+      "pe": 87.37,
+      "qtr_np_var_pct": 445.45,
+      "qtr_sales_var_pct": 56.14,
+      "roce": 10.16,
+      "sales_qtr_cr": 0.89,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    },
+    "WELENT": {
+      "cap_tier": "Mid",
+      "cmp": 786.2,
+      "div_yield": 0.38,
+      "eps_ttm": 25.6,
+      "matched_name": "Welspun Enterp",
+      "mcap_cr": 10882.09,
+      "np_qtr_cr": 56.36,
+      "pe": 30.71,
+      "qtr_np_var_pct": -26.82,
+      "qtr_sales_var_pct": -8.44,
+      "roce": 16.74,
+      "sales_qtr_cr": 773.72,
+      "snapshot": "2026-09-14",
+      "source": "screener.in market scrape (Tradetm) via Tradetm/screener_data",
+      "status": "snapshot · UNCALIBRATED"
+    }
+  },
+  "unmatched": [
+    {
+      "closest": [
+        "Zen Technologies",
+        "N2N Technologies",
+        "CSM Technologies"
+      ],
+      "name": "63 moons technologies limited",
+      "reason": "no screener.in row in the 2026-09-14 scrape (5,266 names) matches this company - absent from the scraped market pages; hand-fill ALIASES if it appears under another name",
+      "symbol": "63MOONS"
+    },
+    {
+      "closest": [
+        "Standard Engineering Technology",
+        "Nila Infrastruct",
+        "Jash Engineering"
+      ],
+      "name": "IL&FS Engineering and Construction Company Limited",
+      "reason": "no screener.in row in the 2026-09-14 scrape (5,266 names) matches this company - absent from the scraped market pages; hand-fill ALIASES if it appears under another name",
+      "symbol": "IL&FSENGG"
+    },
+    {
+      "closest": [
+        "Anna Infrastruct",
+        "Nila Infrastruct",
+        "Tandhan Industries"
+      ],
+      "name": "Setubandhan Infrastructure Limited",
+      "reason": "no screener.in row in the 2026-09-14 scrape (5,266 names) matches this company - absent from the scraped market pages; hand-fill ALIASES if it appears under another name",
+      "symbol": "SETUINFRA"
+    }
+  ],
+  "value_gaps": [
+    {
+      "alignment": "aligned",
+      "matched_name": "Univastu India",
+      "reasons": [
+        "pe = 0 in the scraped row -> eps_ttm not computable (never derived from np_qtr)"
+      ],
+      "symbol": "UNIVASTU"
+    },
+    {
+      "alignment": "blank",
+      "matched_name": "T B Z",
+      "reasons": [
+        "screener row numerically blank (all 9 value fields empty) - no values to carry",
+        "market_cap empty in the 2026-09-14 scrape row - cap_tier not assignable",
+        "cmp empty in the scraped row -> eps_ttm not computable"
+      ],
+      "symbol": "TBZ"
+    },
+    {
+      "alignment": "blank",
+      "matched_name": "Bluestone Jewel",
+      "reasons": [
+        "screener row numerically blank (all 9 value fields empty) - no values to carry",
+        "market_cap empty in the 2026-09-14 scrape row - cap_tier not assignable",
+        "cmp empty in the scraped row -> eps_ttm not computable"
+      ],
+      "symbol": "BLUESTONE"
+    },
+    {
+      "alignment": "blank",
+      "matched_name": "D.P. Abhushan",
+      "reasons": [
+        "screener row numerically blank (all 9 value fields empty) - no values to carry",
+        "market_cap empty in the 2026-09-14 scrape row - cap_tier not assignable",
+        "cmp empty in the scraped row -> eps_ttm not computable"
+      ],
+      "symbol": "DPABHUSHAN"
+    },
+    {
+      "alignment": "blank",
+      "matched_name": "Universus Photo",
+      "reasons": [
+        "screener row numerically blank (all 9 value fields empty) - no values to carry",
+        "market_cap empty in the 2026-09-14 scrape row - cap_tier not assignable",
+        "cmp empty in the scraped row -> eps_ttm not computable"
+      ],
+      "symbol": "UNIVPHOTO"
+    },
+    {
+      "alignment": "packed-9",
+      "matched_name": "Viji Finance",
+      "reasons": [
+        "source scrape packed 9 values into `cmp` (column shift); order recovered as cmp,pe,mcap,div,np,qtr_profit_var,sales,qtr_sales_var,roce (validated vs independent mcap source)"
+      ],
+      "symbol": "VIJIFIN"
+    },
+    {
+      "alignment": "blank",
+      "matched_name": "Tour. Fin. Corp.",
+      "reasons": [
+        "screener row numerically blank (all 9 value fields empty) - no values to carry",
+        "market_cap empty in the 2026-09-14 scrape row - cap_tier not assignable",
+        "cmp empty in the scraped row -> eps_ttm not computable"
+      ],
+      "symbol": "TFCILTD"
+    },
+    {
+      "alignment": "packed-9",
+      "matched_name": "Paisalo Digital",
+      "reasons": [
+        "source scrape packed 9 values into `cmp` (column shift); order recovered as cmp,pe,mcap,div,np,qtr_profit_var,sales,qtr_sales_var,roce (validated vs independent mcap source)"
+      ],
+      "symbol": "PAISALO"
+    },
+    {
+      "alignment": "blank",
+      "matched_name": "Tamboli Industri",
+      "reasons": [
+        "screener row numerically blank (all 9 value fields empty) - no values to carry",
+        "market_cap empty in the 2026-09-14 scrape row - cap_tier not assignable",
+        "cmp empty in the scraped row -> eps_ttm not computable"
+      ],
+      "symbol": "TAMBOLIIN"
+    },
+    {
+      "alignment": "aligned",
+      "matched_name": "California Soft.",
+      "reasons": [
+        "pe = 0 in the scraped row -> eps_ttm not computable (never derived from np_qtr)"
+      ],
+      "symbol": "CALSOFT"
+    },
+    {
+      "alignment": "packed-9",
+      "matched_name": "Subex",
+      "reasons": [
+        "source scrape packed 9 values into `cmp` (column shift); order recovered as cmp,pe,mcap,div,np,qtr_profit_var,sales,qtr_sales_var,roce (validated vs independent mcap source)"
+      ],
+      "symbol": "SUBEXLTD"
+    },
+    {
+      "alignment": "packed-9",
+      "matched_name": "Kabra Extrusion",
+      "reasons": [
+        "source scrape packed 9 values into `cmp` (column shift); order recovered as cmp,pe,mcap,div,np,qtr_profit_var,sales,qtr_sales_var,roce (validated vs independent mcap source)"
+      ],
+      "symbol": "KABRAEXTRU"
+    },
+    {
+      "alignment": "packed-9",
+      "matched_name": "Standard Engineering Technology",
+      "reasons": [
+        "source scrape packed 9 values into `cmp` (column shift); order recovered as cmp,pe,mcap,div,np,qtr_profit_var,sales,qtr_sales_var,roce (validated vs independent mcap source)"
+      ],
+      "symbol": "SETL"
+    },
+    {
+      "alignment": "packed-9",
+      "matched_name": "Macpower CNC",
+      "reasons": [
+        "source scrape packed 9 values into `cmp` (column shift); order recovered as cmp,pe,mcap,div,np,qtr_profit_var,sales,qtr_sales_var,roce (validated vs independent mcap source)"
+      ],
+      "symbol": "MACPOWER"
+    },
+    {
+      "alignment": "packed-9",
+      "matched_name": "Cyient DLM",
+      "reasons": [
+        "source scrape packed 9 values into `cmp` (column shift); order recovered as cmp,pe,mcap,div,np,qtr_profit_var,sales,qtr_sales_var,roce (validated vs independent mcap source)"
+      ],
+      "symbol": "CYIENTDLM"
+    }
+  ],
+  "value_semantics": "eps_ttm = cmp / pe when pe is a non-zero number, else null; EPS is never derived from np_qtr (no share count in this scrape). np_/sales_ values are single quarters in Cr; qtr_*_var_pct are QoQ % from screener.in."
+}

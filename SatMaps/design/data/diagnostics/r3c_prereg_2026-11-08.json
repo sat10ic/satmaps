@@ -1,0 +1,100 @@
+{
+  "schema": "satmaps-r3c-phaseA-prereg-v1",
+  "registered_date": "2026-11-08",
+  "phase": "A: code and synthetic unit tests only; no panel study run",
+  "Attribution-ID": "attr-satmaps-ds-r3c-phaseA-20261108-001",
+  "sources": ["design/agent_briefs/DS_R3C_TEACHER_EXITS_AXES_2026-11-07.md (including addendum)", "design/research/REVIEW_AUTHOR_CODE_REG30_EXITS_2026-11-07.md (exact five-variant table)", "design/research/teachers/umang_rules.md", "design/research/teachers/chhirag_rules.md", "design/research/teachers/sakata_rules.md", "design/research/teachers/manas_rules.md"],
+  "variant_count": 12,
+  "allocation": "Five exact exit arms on accepted A1a mechanics; Manas and Sakata additionally on accepted A2a/A3a/A5a mechanics; one two-tranche A5 starter. This is a deliberately incomplete factorial to respect the 12-new-row cap. Luk and exact chop baseline on A2/A3/A5 are not scheduled grid rows. Existing R3 X-LUK/rule-of-thirds results remain external comparators, not extra new variants.",
+  "fill_conventions": {
+    "scale": "Every price and MA uses adjusted OHLC times the single entry-bar scale; tier_costs unchanged.",
+    "intrabar_trim": "Exact trigger level, including gap bars; no floor and no favourable gap-open substitution.",
+    "exit": "All R3c full exit signals, including stop breaches, realise on the next available non-lower-locked open. Close-triggered Manas/squat trims also fill next open. Stop check precedes new intrabar trims.",
+    "breakeven": "Intrabar +R condition arms breakeven after checking the previously live stop; new breakeven is live from the following bar. Daily OHLC cannot order the high and low within the trigger bar.",
+    "risk": "No risk floor or min_adr stop widening; R3 tradeability checks retained and tiny-risk rows exported as anomalies.",
+    "terminal": "House end-of-data liquidation remains explicitly labelled eod; it is not a next-open signal fill.",
+    "respected_ma": "Pryzby R11 operationalisation: EMA10/EMA21/SMA50 exact low<=MA touches over the last 250 stock sessions through signal day; maximise fraction closing >=MA; freeze at signal. Ties/no touches: EMA21, then EMA10, then SMA50. EMA uses sim seed; SMA requires full span.",
+    "manas": "Vertical climax uses any trailing 1..4 close intervals with >=25% gain, or close>=1.22*EMA5. Gain>=30% is measured by high since entry. Close-derived rising SMA20 and confirmed midpoint-of-three swing lows ratchet for the following bar. MA switch resets consecutive-close counter.",
+    "squat": "Day-1 means the entry stock session. Both trims are fractions of original shares, capped by shares remaining. No breakeven stop in Sakata."
+  },
+  "variants": [
+    {"id":"R3C_A1_CHOP","base_id":"A1a","family":"A1","teacher":"Chop baseline","exit":"CHOP_HARVEST_1R_BE","hypothesis":"Exact +1R harvest and breakeven improve chop survival relative to existing rule of thirds."},
+    {"id":"R3C_A1_R55","base_id":"A1a","family":"A1","teacher":"Pryzby-Luk R11/R55","exit":"PRYZBY_LUK_R55","hypothesis":"A respected-MA two-close exit preserves larger A1 winners than early chop harvesting."},
+    {"id":"R3C_A1_R81","base_id":"A1a","family":"A1","teacher":"Pryzby-Luk R11/R81","exit":"PRYZBY_LUK_R81","hypothesis":"Prior-low confirmation reduces whipsaw relative to R55 at a cost in giveback."},
+    {"id":"R3C_A1_MANAS","base_id":"A1a","family":"A1","teacher":"Manas sections 77-81","exit":"MANAS_DUAL_TRAIL_20_10_5","hypothesis":"Adaptive MA trails retain A1 runners while climax trims and swing stops limit giveback."},
+    {"id":"R3C_A1_SAKATA","base_id":"A1a","family":"A1","teacher":"SK-103/105/106/108; Chhirag +4R review table","exit":"SAKATA_CHHIRAG_DERISK_4R","hypothesis":"Squat de-risk and a +4R trim reduce chop losses without moving the original stop."},
+    {"id":"R3C_A2_MANAS","base_id":"A2a","family":"A2","teacher":"Manas sections 77-81","exit":"MANAS_DUAL_TRAIL_20_10_5","hypothesis":"Adaptive trails allow washout reversals to become runners beyond the native short exit."},
+    {"id":"R3C_A2_SAKATA","base_id":"A2a","family":"A2","teacher":"SK-103/105/106/108; Chhirag +4R review table","exit":"SAKATA_CHHIRAG_DERISK_4R","hypothesis":"Early squat de-risk reduces washout failures while retaining the EMA21 runner."},
+    {"id":"R3C_A3_MANAS","base_id":"A3a","family":"A3","teacher":"Manas sections 77-81","exit":"MANAS_DUAL_TRAIL_20_10_5","hypothesis":"Climax-sensitive trails improve delayed-EP payoff without discarding the runner early."},
+    {"id":"R3C_A3_SAKATA","base_id":"A3a","family":"A3","teacher":"SK-103/105/106/108; Chhirag +4R review table","exit":"SAKATA_CHHIRAG_DERISK_4R","hypothesis":"The original stop plus +4R trim improves delayed-EP positive-tail retention."},
+    {"id":"R3C_A5_MANAS","base_id":"A5a","family":"A5","teacher":"Manas sections 77-81","exit":"MANAS_DUAL_TRAIL_20_10_5","hypothesis":"Adaptive trails retain young IPO trends while de-risking rapid vertical climaxes."},
+    {"id":"R3C_A5_SAKATA","base_id":"A5a","family":"A5","teacher":"SK-103/105/106/108; Chhirag +4R review table","exit":"SAKATA_CHHIRAG_DERISK_4R","hypothesis":"Squat de-risk limits failed IPO breakouts while original-stop holding retains larger winners."},
+    {"id":"R3C_A5_TWO_TRANCHE","base_id":"A5a","family":"A5","teacher":"CK-076/088/089/090; R3c two-tranche specification","exit":"CHOP_HARVEST_1R_BE","two_tranche_ipo":true,"hypothesis":"A half-R shakeout starter followed by a half-R pivot add improves IPO entry efficiency versus single-shot breakout."}
+  ],
+  "entry_operationalisation": "A5a age 15..75 and listing AVWAP context retained. Signal low undercuts prior 10-session low and closes back above it; next-open starter consumes 0.5 planned R, fixed stop 5.5% under shakeout low (midpoint of source 5-6%). Add at the first subsequent prior-10-session-high x1.0005 buy-stop, gap-through at open, never below starter entry, provided original-stop path survived. Quantity sized to at most another 0.5 planned R at current stop, tier costs and portfolio cash/heat/sector limits. Both legs use one Position and one initial planned-R denominator. Single-shot reference is existing A5a; exit differences must be disclosed, not called a pure entry effect.",
+  "axes": {
+    "pct_closes_above_20ema_250d": {"source":"UM-021/022","definition":"100 times share above mean-seeded EMA20 over 250 valid stock sessions; full history required","hypothesis":"Persistent MA respect increases runner payoff."},
+    "count_10pct_thrust_days_250d": {"source":"UM-021","definition":"Count close-to-close gains >=10% over 250 valid returns","hypothesis":"Prior thrust frequency predicts expansion potential."},
+    "failed_pivot_cuts_in_base": {"source":"UM-021/023","status":"NOT-COVERED","reason":"No identified-base pivot/stop-cut lineage in panel.","hypothesis":"Repeated failed pivots reduce subsequent expectancy."},
+    "tightness_duration_bin": {"source":"CK-085; Umang stock-nature R3c specification","definition":"Consecutive sessions with trailing-5 high-low envelope/close <5%; bins 0,1-4,5-9,10-19,20+; research proxy","hypothesis":"Lift follows an inverted U across tightness-duration bins."},
+    "base_vs_prior_weekly_base": {"status":"NOT-COVERED","reason":"No current/prior weekly-base boundaries or supply-repair labels in panel.","hypothesis":"Up bases outperform down bases; prolonged repair weakens supply penalty."},
+    "base_duration_ratio": {"status":"NOT-COVERED","reason":"Rolling baseDuration65 does not identify paired weekly bases.","hypothesis":"Longer repair relative to the prior base improves down-base expectancy."},
+    "MBI_20_ratio": {"source":"UM-072","definition":"100*count above EMA20/count below EMA20, strict comparisons; zero denominator NOT-COVERED","hypothesis":"Higher R20 improves chop entry follow-through."},
+    "MBI_50_ratio": {"source":"UM-073","definition":"100*count above EMA50/count below EMA50; zero denominator NOT-COVERED","hypothesis":"Higher R50 improves runner survival."},
+    "burst_4_5R_ratio": {"source":"UM-075","definition":"100*count returns >=4.5%/count returns <=-4.5%; zero denominator NOT-COVERED","hypothesis":"Positive burst asymmetry raises expansion payoff."},
+    "warning_day": {"source":"UM-079/080/156","status":"NOT-COVERED","reason":"The six scored columns are unidentified in all source material; no invented subset.","hypothesis":"Warning days lower new-entry expectancy."},
+    "pp_kind": {"source":"CK-086","definition":"Context proxy, not pocket-pivot detection: FIRST if full EMA10/EMA20/SMA50 spread/close<=2%; else CONTINUATION if low<=EMA10, close>=EMA20, EMA10>EMA20 and both rising over 5 sessions; else NEITHER. Full SMA50 required.","hypothesis":"First and continuation contexts have distinct state-dependent payoff."},
+    "upward_wedge_penalty": {"source":"CK-086","definition":"OLS slope of close-EMA20 over t-5..t-1, adjusted price units/session; excludes trigger bar","hypothesis":"Greater pre-trigger extension slope lowers pivot-context expectancy."},
+    "tandem_low_range": {"source":"SK-078/079; R3c exact specification","definition":"Two consecutive ranges below Wilder ATR10 and trailing-5 envelope/close<5%","hypothesis":"ATR-relative tandem compression improves follow-through."},
+    "landry_pct": {"source":"SK-015","definition":"100*share with Wilder ADX14>=30 and +DI14>-DI14; only names with complete indicator history","hypothesis":"Higher hard-momentum breadth increases long payoff."},
+    "time_compression_risk": {"source":"CK-250/253; R3c addendum","definition":"A5 only: sessions since lowest low / depth in percentage points in trailing 65-bar base bounded by true listing; zero depth NOT-COVERED","hypothesis":"Short recovery relative to depth increases IPO failure risk."},
+    "right_side_tight_sessions": {"source":"CK-253; R3c addendum","definition":"A5 only: trailing tight-session streak since base low; tight=5-session envelope/close<5%","hypothesis":"More right-side compression mitigates rapid-recovery risk."},
+    "crowding_context": {"source":"CK-237/238/240","definition":"A5 only: raw ofs_pct/subscription_total from ipo_identity with known as_of/asof/listing_day <=signal; either missing or undated =>NOT-COVERED. No invented crowding thresholds.","hypothesis":"OFS and subscription jointly condition IPO-base payoff."}
+  },
+  "breadth_reuse": "market_state._breadth computes SMA breadth, not the required EMA20/50 ratios; reuse market_state.ema_series for as-of mean seeding and compute missing strict-count ratios. Stream per symbol into session counts. Universe EQ/BE non-ETF with trailing-20 median turnover>=5 Cr; only current-session valid indicators. No future members.",
+  "analysis_plan": "Phase B only: same tier costs, payoff/top-5%-share/MAE and portfolio drawdown by state and episode. One signal year per invocation; histories and subsequent exit bars may cross years. No panel study in Phase A. Min cell N=30, date-cluster CIs, shrink K=30 toward family mean; BH-FDR jointly over existing 33 and new 12 variants x episodes when the orchestrator combines runs. Continuous axes remain measurements, never entry gates. Aggregate future years before selecting top axes or claiming inverted U. No inferential claims from a single year.",
+  "portfolio_columns": [{"risk_pct":2,"heat_pct":12,"positions":8,"label":"ULTRA_HIGH"},{"risk_pct":1,"heat_pct":6,"positions":6},{"risk_pct":0.5,"heat_pct":5,"positions":10,"label":"shadow"}],
+  "deferred": ["Chhirag 2-at-2 requires intraday bars: EGE_W9", "Manas Strong Start/Busted requires first-15-minute bars: EGE_W9", "Full cross-family Luk/baseline factorial omitted to keep <=12 new grid rows", "Cross-year combined FDR, top-five axes with CIs and inverted-U verdict belong to Phase B aggregation"],
+  "phaseD": {
+    "registered_date": "2026-11-08",
+    "status": "UNPROVEN",
+    "scope": "Research code and synthetic tests only. No panel studies or inference. Existing Phase A grid remains unchanged.",
+    "variants": [
+      {"id":"SAKATA_LADDER_1R","base_id":"A1a","family":"A1","exit":"SAKATA_LADDER_1R","m":1,"trim_fraction":0.5,"source":"SK-108/109; R3c original brief","hypothesis":"A half trim at +1R reduces chop losses while retaining an EMA21 runner."},
+      {"id":"SAKATA_LADDER_2R","base_id":"A1a","family":"A1","exit":"SAKATA_LADDER_2R","m":2,"trim_fraction":"1/3","source":"SK-108/109; R3c original brief","hypothesis":"A one-third trim at +2R balances early realisation and runner retention."},
+      {"id":"SAKATA_LADDER_3R","base_id":"A1a","family":"A1","exit":"SAKATA_LADDER_3R","m":3,"trim_fraction":0.25,"source":"SK-108/109; R3c original brief","hypothesis":"A quarter trim at +3R preserves the positive tail with partial de-risking."}
+    ],
+    "ladder_conventions": "Exact trigger fill even on gaps, fraction of original shares rounded by Position, original stop retained, no squat trim in ladder arms, remainder after two consecutive closes below EMA21 exits next non-locked open. Shared existing +4R code path.",
+    "weekly_bases": {
+      "source": "UM-007/008/009; UM-021/023",
+      "definition": "Reuse weekly_bars as-of, including provisional current week; strict weekly pivots confirmed with k=1 on both sides. Consolidation starts AFTER pivot week. At least 3 observed weeks and 8% peak-to-low depth. First weekly close above anchor completes consolidation. Current base must start at the latest confirmed weekly pivot high; preceding completed qualifying base must end no later than that pivot. Box midpoint at or above prior midpoint is UP_BASE, otherwise DOWN_BASE.",
+      "duration_ratio": "Observed current weeks after anchor / completed prior weeks after anchor, breakout week excluded. Provisional week counts as one observed week.",
+      "drop_volume": "Mean weekly adjusted volume after current pivot through first confirmed weekly trough, or running low if unconfirmed, divided by mean weekly volume within prior base. Duration-normalised, not a sum divided by a mean. Partial-week observed volume is not extrapolated.",
+      "high_supply": "Down base with drop-volume ratio >=1.5 and peak-to-low depth >=20%; otherwise DOWN_BASE_REPAIRING. Missing volume prevents the down-base split.",
+      "pivot_cuts": "Count stock sessions j within current base with close[j]>fixed anchor high and any close[j+1:j+4]<anchor; require j+3<t. Counts sessions, not distinct attempts. No future windows.",
+      "status": "UNPROVEN; boundary and numeric choices are SatMaps definitions, not teacher-provided thresholds."
+    },
+    "warning_day_satmaps6": {
+      "source": "UM-079/080/156: exact original six remain unidentified",
+      "definition": "At least 3 red of 6, all six finite: MBI_20_ratio<50; MBI_50_ratio<60; burst_4_5R_ratio<100; net new 20-day highs minus lows<0; percent above EMA10<40; up-volume/down-volume<0.8.",
+      "universe": "Same R3c as-of EQ/BE non-ETF trailing-20 median turnover >=5 Cr. New highs/lows compare current close to preceding 20 adjusted highs/lows. Volume is adjusted daily share volume on positive/negative close-change sessions; unchanged closes excluded. Zero denominators NOT-COVERED.",
+      "clear": "Latest warning's Nifty 500 proxy high exceeded by a subsequent CLOSE (UM-080), or burst ratio>400. Store latest warning high; a clearing event is a one-session boolean. Missing proxy, burst or earlier warning-state evidence yields NOT-COVERED when clearing cannot be established. A new fully observed warning reanchors state. Original warning_day stays NOT-COVERED.",
+      "proxy": "Caller-supplied dated market.nifty500_high and nifty500_close; otherwise dated NIFTY 500 index_history high and close. Close-only index data is not silently substituted for a high."
+    },
+    "IPO_EP": {"source":"CK-269/270","definition":"A5 context, true listing age 0..250, 0<=listing_locked_fraction<0.5, and same-session A3-family evidence or 0<=days_since_ep<=min(5,age_true). EP must occur after listing. Missing evidence NOT-COVERED with reason; shared family-less panel evaluated as A5 context."},
+    "garch_qml": {
+      "grid_alpha":[0.05,0.08,0.12,0.16], "grid_beta":[0.80,0.85,0.88,0.91], "constraint":"alpha+beta<0.985",
+      "definition":"Log returns; expanding-window mean and population variance, variance-targeted omega=(1-alpha-beta)*variance; Gaussian QML objective sum(log(h)+residual^2/h), seed h=variance. Minimum 50 returns. Refit every 20 stock sessions using only returns through t-1. Refilter expanding history at each fit; forward variance recursion between fits.",
+      "outputs":"garch_qml_vol=100*sigma_t; garch_qml_dryup=sigma_t/mean(last 50 forecast sigma including t); buffer=1.10+0.10*expanding inclusive empirical percentile of sigma_t. Existing IGARCH proxy columns retained.",
+      "missing":"Nonfinite expanding return history or zero fit variance remains NOT-COVERED, never filled."
+    },
+    "phaseB": {
+      "id":"STOP_BUFFER_GARCH", "base_id":"A1a", "family":"A1", "source":"POLYDOC_V2_AUTHOR_CODE2 section 4; Wright W7.43",
+      "hypothesis":"An as-of volatility-percentile stop buffer reduces gap-through loss share versus fixed 1.15, with identical entries and exits.",
+      "definition":"Widen fill-to-original-stop distance by garch_stop_buffer_mult versus 1.15, after existing ADR bounds. Missing multiplier keeps row explicit NOT-COVERED; no imputation. Sizes recomputed on widened risk. Reuse sim.StopPlan.buffer_mult, not a second simulator.",
+      "outcome":"gap_through_loss_share", "outcome_definition":"Sum(stop-execution tranche shares * max(0, live stop - realised stop fill)) / realised net loss, only when net loss>0; otherwise no denominator. Costs retained; no clipping of share when earlier realised profits offset the gap loss.",
+      "execution":"r3d_axes.phase_d_signals and stamp_phase_d_rows operate on an already enriched single-year frame. Not added to the frozen 12-row Phase A grid. No panel run in this task."
+    }
+  },
+  "verdict": "UNPROVEN"
+}

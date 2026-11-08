@@ -1,0 +1,188 @@
+/* styles/overlay.css - Desk v2 overlay ("pop-up") fabric components.
+   -------------------------------------------------------------------------------------------
+   Owner: the overlay-primitive slice (design/DESIGN_OVERLAYS_20260921.md). One writer per file.
+   This file declares no token of its own and no root-level rule: every selector is scoped under
+   `.desk-v2`, so nothing here can leak into another artifact. All colours, spacing, type sizes, the
+   focus ring and the target floor come from the token layer declared in desk_v2.css, so no raw hex
+   colour and no raw px literal appears in any rule body here.
+
+   What it styles (law numbers from the law note):
+     * law 8 - the paper slip: raised-paper panel, a 4px border (the 4px spacing token), a hard
+       OFFSET shadow (the strong-rule token, no blur), radius 0, and a 16px body floor;
+     * law 9 - the layer is fixed and centred, its z-index (40) sits above the sticky chrome
+       (.dv2-shell-row is z-index 2), the panel never exceeds the viewport, and the body region
+       scrolls INSIDE the panel (`overscroll-behavior: contain` keeps that scroll off the page);
+     * law 6 - the only motion is the open/close state itself: one opacity transition on the panel
+       and one on the backdrop, both on the panel budget token (--dv2-motion-panel, 180ms). The
+       `prefers-reduced-motion: reduce` block at the end removes both entirely - the content then
+       appears and disappears instantly, with the same markup and the same focus behaviour;
+     * law 3/5 - the Close control is a 44px target with the plain-text label the view renders, and
+       it draws the shared focus ring. Nothing here hides, resizes or re-labels a control.
+
+   Closed by default: the layer's closed state is the DECLARED default (`data-dv2-state="closed"`),
+   so even a layer element that somehow existed before the first open() would show nothing. The
+   closed state also gives up the pointer, so a fading-out layer can never eat a click meant for the
+   desk behind it. */
+
+/* BLOCK: overlay */
+/* ---------------------------------------------------------------- the layer itself */
+.desk-v2 .dv2-overlay-host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* law 9: above the sticky chrome (the shell row declares z-index 2) */
+  z-index: 40;
+}
+
+/* the declared display value beats the layout above, exactly as the desk's other [hidden] rules do */
+.desk-v2 .dv2-overlay-host[hidden] {
+  display: none;
+}
+
+/* a closed layer is not a click target: only the open state takes the pointer */
+.desk-v2 .dv2-overlay-host[data-dv2-state="closed"] {
+  pointer-events: none;
+}
+
+.desk-v2 .dv2-overlay-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--dv2-ink);
+  opacity: 0;
+  transition: opacity var(--dv2-motion-panel) linear;
+}
+
+/* the desk dims behind the slip - the ink token at its declared wash strength, never a new colour */
+.desk-v2 .dv2-overlay-host[data-dv2-state="open"] .dv2-overlay-backdrop {
+  opacity: 0.44;
+}
+
+/* ---------------------------------------------------------------- the paper slip (law 8) */
+.desk-v2 .dv2-overlay-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--dv2-content-max);
+  max-height: 84vh;
+  margin: var(--dv2-space-4);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  border: var(--dv2-space-1) solid var(--dv2-rule-strong);
+  border-radius: 0;
+  box-shadow: var(--dv2-space-1) var(--dv2-space-1) 0 0 var(--dv2-rule-strong);
+  opacity: 0;
+  transition: opacity var(--dv2-motion-panel) linear;
+}
+
+.desk-v2 .dv2-overlay-host[data-dv2-state="open"] .dv2-overlay-panel {
+  opacity: 1;
+}
+
+/* law 5: focus lands on the panel itself when a surface has no control of its own */
+.desk-v2 .dv2-overlay-panel:focus {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* ---------------------------------------------------------------- head: title + Close control */
+.desk-v2 .dv2-overlay-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dv2-space-2) var(--dv2-space-4);
+  padding: var(--dv2-space-4) var(--dv2-space-5);
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+.desk-v2 .dv2-overlay-title {
+  margin: 0;
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+/* law 5: a >= 44px plain-text Close control, styled like the desk's other quiet buttons */
+.desk-v2 .dv2-overlay-close {
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+  transition: outline-color var(--dv2-motion-snap) linear;
+}
+
+.desk-v2 .dv2-overlay-close:hover {
+  outline: var(--dv2-outline-hover) solid var(--dv2-rule-strong);
+}
+
+.desk-v2 .dv2-overlay-close:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* ---------------------------------------------------------------- body: the caller's own DOM */
+.desk-v2 .dv2-overlay-body {
+  display: block;
+  flex: 1 1 auto;
+  /* a flex child may only scroll once it is allowed to shrink below its content */
+  min-height: 0;
+  padding: var(--dv2-space-5);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.desk-v2 .dv2-overlay-body > :first-child {
+  margin-top: 0;
+}
+
+.desk-v2 .dv2-overlay-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- narrow desks */
+@media (max-width: 640px) {
+  .desk-v2 .dv2-overlay-panel {
+    max-height: 92vh;
+    margin: var(--dv2-space-2);
+  }
+
+  .desk-v2 .dv2-overlay-head {
+    padding: var(--dv2-space-3) var(--dv2-space-4);
+  }
+
+  .desk-v2 .dv2-overlay-body {
+    padding: var(--dv2-space-4);
+  }
+}
+
+/* ---------------------------------------------------------------- reduced motion (law 6) */
+@media (prefers-reduced-motion: reduce) {
+  .desk-v2 .dv2-overlay-backdrop,
+  .desk-v2 .dv2-overlay-panel,
+  .desk-v2 .dv2-overlay-close {
+    transition: none;
+  }
+}
+/* END BLOCK: overlay */

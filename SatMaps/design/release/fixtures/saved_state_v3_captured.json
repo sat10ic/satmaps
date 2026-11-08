@@ -1,0 +1,215 @@
+{
+ "schema_id": "satmaps.desk-saved-state",
+ "schema_version": 3,
+ "session": "2026-09-02",
+ "turn": 1,
+ "decisions": [
+  {
+   "uid": "d1",
+   "symbol": "BAFNAPH",
+   "command": "watch",
+   "action": "watch",
+   "reason": null,
+   "planType": null,
+   "planVersion": 1,
+   "turn": 0,
+   "session": "2026-09-01",
+   "ts": "2026-09-21T09:02:08.193Z",
+   "sourceMode": "eod-fixture",
+   "stance": "BEAR/AT TRIGGER",
+   "reviewState": "REVIEWED",
+   "revealState": {
+    "turn": 1,
+    "session": "2026-09-02",
+    "executionEvidence": "UNAVAILABLE",
+    "executionState": null,
+    "modelStatus": null,
+    "dataState": "AVAILABLE",
+    "provenance": "UNAVAILABLE — no approved fills source and no complete frozen observation; daily OHLC alone is never an actual fill",
+    "provenanceToken": "UNAVAILABLE-no-approved-source",
+    "reason": "no approved fills source is wired (V96 decision 3, V06); daily OHLC alone is never an actual fill"
+   }
+  },
+  {
+   "uid": "d2",
+   "symbol": "GCSL",
+   "command": "skip",
+   "action": "skip",
+   "reason": "wide stop",
+   "planType": null,
+   "planVersion": 1,
+   "turn": 0,
+   "session": "2026-09-01",
+   "ts": "2026-09-21T09:02:08.213Z",
+   "sourceMode": "eod-fixture",
+   "stance": "BEAR/WATCH",
+   "reviewState": "REVIEWED",
+   "revealState": {
+    "turn": 1,
+    "session": "2026-09-02",
+    "executionEvidence": "UNAVAILABLE",
+    "executionState": null,
+    "modelStatus": null,
+    "dataState": "AVAILABLE",
+    "provenance": "UNAVAILABLE — no approved fills source and no complete frozen observation; daily OHLC alone is never an actual fill",
+    "provenanceToken": "UNAVAILABLE-no-approved-source",
+    "reason": "no approved fills source is wired (V96 decision 3, V06); daily OHLC alone is never an actual fill"
+   }
+  },
+  {
+   "uid": "d3",
+   "symbol": "SANSERA",
+   "command": "act",
+   "action": "act",
+   "reason": null,
+   "planType": "CONDITIONAL",
+   "planVersion": 1,
+   "turn": 0,
+   "session": "2026-09-01",
+   "ts": "2026-09-21T09:02:08.230Z",
+   "sourceMode": "eod-fixture",
+   "stance": "BEAR/WATCH",
+   "reviewState": "REVIEWED",
+   "revealState": {
+    "turn": 1,
+    "session": "2026-09-02",
+    "executionEvidence": "MODELED",
+    "executionState": "NOT_TRIGGERED",
+    "modelStatus": "NOT_TRIGGERED",
+    "dataState": "AVAILABLE",
+    "provenance": "MODELED from the frozen OHLC observation (V06 ladder) — never an actual fill",
+    "provenanceToken": "MODELED-frozen-ohlc-v06",
+    "reason": "high 3925.5 < trigger 4300"
+   }
+  }
+ ],
+ "journal": [
+  {
+   "symbol": "BAFNAPH",
+   "action": "watch",
+   "turn": 0,
+   "note": "watched — held for review"
+  },
+  {
+   "symbol": "GCSL",
+   "action": "skip",
+   "turn": 0,
+   "note": "skipped — wide stop"
+  },
+  {
+   "symbol": "SANSERA",
+   "action": "act",
+   "turn": 0,
+   "note": "plan locked (CONDITIONAL) at 4300; quantity withheld (no approved risk policy)"
+  },
+  {
+   "symbol": "SANSERA",
+   "action": "reveal",
+   "turn": 1,
+   "note": "V16 replay evidence MODELED — high 3925.5 < trigger 4300",
+   "executionState": "NOT_TRIGGERED",
+   "executionEvidence": "MODELED",
+   "provenanceToken": "MODELED-frozen-ohlc-v06"
+  },
+  {
+   "symbol": "BAFNAPH",
+   "action": "reveal",
+   "turn": 1,
+   "uid": "d1",
+   "note": "reveal evidence attached — execution evidence UNAVAILABLE (no approved fills source)",
+   "executionState": null,
+   "executionEvidence": "UNAVAILABLE",
+   "dataState": "AVAILABLE",
+   "provenanceToken": "UNAVAILABLE-no-approved-source"
+  },
+  {
+   "symbol": "GCSL",
+   "action": "reveal",
+   "turn": 1,
+   "uid": "d2",
+   "note": "reveal evidence attached — execution evidence UNAVAILABLE (no approved fills source)",
+   "executionState": null,
+   "executionEvidence": "UNAVAILABLE",
+   "dataState": "AVAILABLE",
+   "provenanceToken": "UNAVAILABLE-no-approved-source"
+  },
+  {
+   "symbol": "SANSERA",
+   "action": "reveal",
+   "turn": 1,
+   "uid": "d3",
+   "note": "reveal evidence attached — execution evidence MODELED (outcome NOT_TRIGGERED from the frozen observation)",
+   "executionState": "NOT_TRIGGERED",
+   "executionEvidence": "MODELED",
+   "dataState": "AVAILABLE",
+   "provenanceToken": "MODELED-frozen-ohlc-v06"
+  }
+ ],
+ "plans": {
+  "SANSERA": {
+   "trigger": 4300,
+   "stop": 3733.7,
+   "status": "PLANNED",
+   "planType": "CONDITIONAL",
+   "replayOutcome": {
+    "turn": 1,
+    "session": "2026-09-02",
+    "executionEvidence": "MODELED",
+    "executionState": "NOT_TRIGGERED",
+    "modelStatus": "NOT_TRIGGERED",
+    "declaredCondition": null,
+    "provenance": "MODELED from the frozen OHLC observation (V06 ladder) — never an actual fill",
+    "provenanceToken": "MODELED-frozen-ohlc-v06",
+    "fillPrice": null,
+    "reason": "high 3925.5 < trigger 4300"
+   }
+  }
+ },
+ "watched": {
+  "BAFNAPH": true
+ },
+ "lifecycle": [
+  {
+   "symbol": "BAFNAPH",
+   "lifecycle": "reserve",
+   "turn": 1
+  },
+  {
+   "symbol": "GCSL",
+   "lifecycle": "hand",
+   "turn": 1
+  },
+  {
+   "symbol": "SANSERA",
+   "lifecycle": "hand",
+   "turn": 1
+  }
+ ],
+ "replay": {
+  "sessions": [
+   "2026-09-01",
+   "2026-09-02",
+   "2026-09-03",
+   "2026-09-04",
+   "2026-09-07",
+   "2026-09-08",
+   "2026-09-09",
+   "2026-09-10",
+   "2026-09-11",
+   "2026-09-15",
+   "2026-09-16",
+   "2026-09-17",
+   "2026-09-18"
+  ],
+  "resolutions": [
+   {
+    "symbol": "SANSERA",
+    "resolvedTurn": 1,
+    "modelStatus": "NOT_TRIGGERED",
+    "executionState": "NOT_TRIGGERED",
+    "executionEvidence": "MODELED",
+    "provenanceToken": "MODELED-frozen-ohlc-v06"
+   }
+  ]
+ }
+}

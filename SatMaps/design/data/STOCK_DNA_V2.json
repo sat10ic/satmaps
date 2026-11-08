@@ -1,0 +1,53 @@
+{
+ "attribution_id": "attr-satmaps-g5b-stock-dna-20260926-001",
+ "val_start": "2020-01-01",
+ "min_episodes": 250,
+ "conf_level": 0.9,
+ "k_dna": 20,
+ "k_note": "\u00a74.2 marks k = 20 an Assumption and requires the sensitivity print. k_sensitivity below brackets it; the owner picks.",
+ "k_sensitivity": {
+  "5": 0.12463497558492236,
+  "10": 0.12452388573582632,
+  "20": 0.12436502460640164,
+  "40": 0.12414321153015423,
+  "80": 0.12383186739327588
+ },
+ "dnaMaeAdr": {
+  "status": "UNAVAILABLE",
+  "why": "trades_16y stores no per-trade adverse excursion. The panel's mae21/mae63 are the SIGNAL TAPE's forward columns, and the master spec forbids using them as simulator outcomes. Computing dnaMaeAdr needs a re-simulation that records per-episode MAE.",
+  "substituted": false
+ },
+ "episodes": {
+  "trades_total": 22119111,
+  "usable_long_geometry": 6016913,
+  "admitted_closed_validation": 2084370,
+  "with_dna": 2084370,
+  "median_prior_trades": 1960,
+  "mean_prior_trades": 1895.401440243335
+ },
+ "parent_cells": 30,
+ "dnaCleanRate_overall_mean": 0.12436502460640164,
+ "dnaCleanRate_overall_sd": 0.044200000652235616,
+ "observed_clean_rate_in_window": 0.021383439600454815,
+ "separation_high_vs_low_dna": {
+  "high_dna_n": 98845,
+  "low_dna_n": 91132,
+  "median_split_at": 0.12178694633454663,
+  "mean_r_difference": 0.25333056154767064,
+  "ci_lo": 0.20031545106794021,
+  "ci_hi": 0.30869391152951153,
+  "ci_excludes_zero": true,
+  "verdict": "SEPARATION"
+ },
+ "r_column_scored": "r_geo_floored",
+ "r_scale_defect": {
+  "status": "DEFECTIVE",
+  "max_abs_r": 798.1599731445312,
+  "non_finite_share": 0.728392565144232,
+  "trades_beyond_50R": 474,
+  "assessed_on_column": "r_geo_floored",
+  "note": "net_r is DEFECTIVE: it matches (exit-fill)/(fill-stop) on 0.014% of rows and its own column reads max ~23,239R with 73% non-finite (DEC-031). These figures are for the column THIS run scored."
+ },
+ "conclusive": false,
+ "verdict_withheld": "G5b is PRESENT_BUT_INCONCLUSIVE. The high-vs-low DNA difference is 0.25333056154767064 but the R scale scored here is still defective (DEFECTIVE: max 798.1599731445312, 73% non-finite). DEC-028/DEC-031."
+}

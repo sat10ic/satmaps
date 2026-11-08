@@ -1,0 +1,106 @@
+/*
+SatMaps web dashboard skin — maps the newsprint-B preview authority
+(design/previews/brutalist_previews.html, variant B) onto Arc foundation tokens.
+Preview palette (verbatim source): --display/--ui: var(--font-ui); numerals: var(--font-ui);
+--bg var(--newsprint) · --paper var(--paper) · --ink var(--ink) · --signal var(--text) · --up var(--up) · --down var(--down).
+Fonts are vendored locally at /fonts (SatMaps ui/fonts, same files the product shell base64-inlines).
+No CDN; no skin decisions beyond this mapping (skin is preview-locked).
+*/
+
+/* Preview skin tokens over Arc defaults. Arc components read semantic tokens only. */
+:root {
+  --font-display: var(--font-ui);
+  --font-body: var(--font-ui);
+  --font-num: var(--font-ui);
+
+  --background: var(--newsprint);
+  --surface: var(--paper);
+  --surface-raised: var(--paper);
+  --surface-muted: var(--sunken);
+  --foreground: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-muted);
+  --border: var(--ink);
+  --border-subtle: var(--hair);
+  --border-strong: var(--ink);
+
+  --series-1: var(--up); /* up / strength */
+  --series-2: var(--down); /* down / weakness */
+  --series-3: var(--text); /* signal accent */
+  --series-4: var(--ink-muted);
+
+  /* signal stays the newsprint electric blue accent for selection/CTA */
+  --accent: var(--text);
+  --accent-strong: var(--text);
+  --accent-subtle: var(--sunken);
+  --accent-foreground: var(--paper);
+
+  --success: var(--up);
+  --danger: var(--down);
+  --warning: var(--amber);
+
+  --radius-control: 0px;
+  --radius-panel: 0px;
+  --radius-surface: 0px;
+}
+
+/* Numerals everywhere data is read: Arc components set tabular-nums via their own CSS;
+   this gives the desk's monospace figure treatment to the shells we write. */
+.satmaps-num,
+.satmaps-stat td,
+.satmaps-mono {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Newsprint brutalist primitives (3px hairline borders, flat paper) — the skin the previews show. */
+.satmaps-app {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+.satmaps-panel {
+  background: var(--surface);
+  border: 3px solid var(--ink, var(--border));
+  border-radius: 0;
+  padding: 16px;
+}
+.satmaps-panel + .satmaps-panel { margin-top: 16px; }
+.satmaps-panel h2 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: .01em;
+  margin: 0 0 10px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+}
+.satmaps-appbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 3px solid var(--border);
+  background: var(--surface);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.satmaps-appbar .brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.satmaps-appbar .session {
+  font-family: var(--font-num);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.satmaps-appbar nav { margin-left: auto; display: flex; gap: 8px; }
+.satmaps-grip {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+.satmaps-grip span { width: 8px; height: 18px; background: var(--foreground); opacity: .85; }
+.satmaps-grip span:nth-child(2) { background: var(--text); }

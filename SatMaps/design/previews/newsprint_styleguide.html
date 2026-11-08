@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SatMaps · Newsprint + Electric Blue Style Guide</title>
+<link rel="stylesheet" href="newsprint.css">
+<link rel="stylesheet" href="newsprint_lab.css">
+<style>
+  html,body{background:var(--newsprint);color:var(--ink);font-family:var(--font-ui);margin:0;padding:0}
+  .sg-wrap{max-width:1520px;margin:0 auto;padding:32px 24px 120px}
+  .sg-top{padding:18px 0 24px;border-bottom:var(--rule-structural);margin-bottom:28px}
+  .sg-top h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}
+  .sg-top p{font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin:0}
+  .sg-section{margin-bottom:56px}
+  .sg-flag{background:var(--ink);color:var(--newsprint);font-family:var(--font-mono);font-weight:700;font-size:14px;letter-spacing:.08em;padding:10px 14px;margin-bottom:2px;text-transform:uppercase}
+  .sg-note{display:flex;gap:18px;font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);padding:8px 14px 18px;border-bottom:var(--rule-inner);margin-bottom:20px;flex-wrap:wrap}
+  .sg-note b{color:var(--ink)}
+  .sg-note .use{color:var(--up)}
+  .sg-note .never{color:var(--down)}
+  .sg-grid{display:grid;gap:18px}
+  .sg-cols-2{grid-template-columns:1fr 1fr}
+  .sg-cols-3{grid-template-columns:repeat(3,1fr)}
+  .sg-cols-4{grid-template-columns:repeat(4,1fr)}
+  .sg-cols-6{grid-template-columns:repeat(6,1fr)}
+  .sg-row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  .sg-card-lite{background:var(--paper);border:2px solid var(--ink);padding:14px}
+  .sg-swatch{border:2px solid var(--ink);background:var(--paper)}
+  .sg-swatch .fill{height:64px}
+  .sg-swatch .meta{padding:8px 10px;font-family:var(--font-mono);font-size:11px;line-height:1.6}
+  .sg-swatch .meta b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  .sg-type-row{display:flex;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid rgba(107,101,88,.25)}
+  .sg-type-row .spec{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);width:220px;flex:0 0 220px}
+  .sg-relative{position:relative}
+  .sg-abs-demo{position:relative;height:180px;background:var(--newsprint);border:2px dashed var(--ink-muted)}
+  .filmstrip{display:flex;gap:0;border:2px solid var(--ink)}
+  .filmstrip .frame{flex:1;padding:18px;display:flex;align-items:center;justify-content:center;border-right:2px solid var(--ink);position:relative;background:var(--newsprint);min-height:110px}
+  .filmstrip .frame:last-child{border-right:none}
+  .filmstrip .frame .fl{position:absolute;top:6px;left:8px;font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);text-transform:uppercase;z-index:5;background:var(--newsprint);padding:1px 3px}
+  .mini-card{width:150px;background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--blue);height:70px}
+  .mini-card.mid{transform:translate(-1.5px,-1.5px);box-shadow:9.5px 9.5px 0 var(--blue)}
+  .mini-card.end{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--blue)}
+  .mini-card.press-mid{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--blue)}
+  .mini-card.press-end{transform:translate(4px,4px);box-shadow:0 0 0 var(--blue)}
+  .sg-hex{font-family:var(--font-mono)}
+  .contrast-demo{display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:13px;font-weight:700;height:100%}
+  code.k{background:var(--hover);padding:1px 5px;font-family:var(--font-mono);font-size:12px}
+  .sg-anchor{position:relative;top:-70px;visibility:hidden;height:0}
+  .viz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .viz-card{border:2px solid var(--ink);background:var(--paper)}
+  .viz-flag{background:var(--ink);color:var(--newsprint);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:6px 10px}
+  .viz-use{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);padding:6px 10px 0}
+  .viz-render{padding:6px 10px}
+  .viz-render svg{display:block;width:100%;height:auto}
+  .viz-film{display:flex;border-top:var(--rule-inner)}
+  .viz-film .vf{flex:1;border-right:1px solid rgba(107,101,88,.35);padding:4px;position:relative}
+  .viz-film .vf:last-child{border-right:none}
+  .viz-film .vf .vfl{position:absolute;top:2px;left:4px;font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);text-transform:uppercase;z-index:2}
+  .viz-film svg{display:block;width:100%;height:auto}
+  .grammar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .grammar-cell{border:2px solid var(--ink);background:var(--paper);padding:10px}
+  .grammar-cell h5{margin:0 0 8px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted)}
+</style>
+</head>
+<body>
+<div class="sg-wrap">
+
+  <div class="sg-top">
+    <h1>SatMaps — Newsprint + Electric Blue</h1>
+    <p>Style guide for coding LLMs · source: HANDOFF_SIGNAL_BRUTALISM_V1_ADDON_NEWSPRINT_BLUE_2026-09-27.md §1–§6, §5.15–5.17 · component library: newsprint.css · reference: brutal_B_light.png / brutal_B_dark.png</p>
+  </div>
+
+  <!-- ============ 01 COLOUR TOKENS ============ -->
+  <div class="sg-section" id="s01">
+    <div class="sg-flag">01 · COLOUR TOKENS</div>
+    <div class="sg-note"><span><b>Use for:</b> <span class="use">exactly these 8 primitives + 9-stop ramp, light and dark.</span></span><span><b>Never for:</b> <span class="never">a second loud hue (no acid yellow / coral / lime / violet); blue never means "up".</span></span></div>
+
+    <h3 style="font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)">Light (default)</h3>
+    <div class="sg-grid sg-cols-4" style="margin-bottom:22px">
+      <div class="sg-swatch"><div class="fill" style="background:#F4F1EA"></div><div class="meta"><b>newsprint</b>#F4F1EA<br>page canvas</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#FFFDF7"></div><div class="meta"><b>paper</b>#FFFDF7<br>cards / rail / inputs</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#121212"></div><div class="meta"><b>ink</b>#121212<br>16.6:1 on newsprint</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#6B6558"></div><div class="meta"><b>ink-muted</b>#6B6558<br>5.13:1 on newsprint</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#1F3BFF"></div><div class="meta" style="color:#fff;background:#1F3BFF"><b>blue</b>#1F3BFF<br>5.95:1 on newsprint</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#007A50"></div><div class="meta" style="color:#fff;background:#007A50"><b>up</b>#007A50<br>4.77:1 on newsprint</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#C8102E"></div><div class="meta" style="color:#fff;background:#C8102E"><b>down</b>#C8102E<br>5.22:1 on newsprint</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#955300"></div><div class="meta" style="color:#fff;background:#955300"><b>warn</b>#955300<br>5.30:1 on newsprint</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#E8E3D8"></div><div class="meta"><b>hover</b>#E8E3D8<br>row / button wash</div></div>
+    </div>
+
+    <h3 style="font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)">Dark — Night Edition</h3>
+    <div data-theme="dark" style="background:var(--newsprint);padding:16px;border:2px solid var(--ink)">
+      <div class="sg-grid sg-cols-4">
+        <div class="sg-swatch"><div class="fill" style="background:#000000"></div><div class="meta" style="background:#0E0E0E;color:#F4F1EA"><b>newsprint</b>#000000</div></div>
+        <div class="sg-swatch"><div class="fill" style="background:#0E0E0E"></div><div class="meta" style="background:#0E0E0E;color:#F4F1EA"><b>paper</b>#0E0E0E</div></div>
+        <div class="sg-swatch"><div class="fill" style="background:#F4F1EA"></div><div class="meta" style="background:#0E0E0E;color:#F4F1EA"><b>ink</b>#F4F1EA · 18.6:1</div></div>
+        <div class="sg-swatch"><div class="fill" style="background:#9A9486"></div><div class="meta" style="background:#0E0E0E;color:#F4F1EA"><b>ink-muted</b>#9A9486 · 6.95:1</div></div>
+        <div class="sg-swatch"><div class="fill" style="background:#4D6BFF"></div><div class="meta" style="background:#0E0E0E;color:#F4F1EA"><b>blue</b>#4D6BFF · black-on-blue 4.86:1</div></div>
+        <div class="sg-swatch"><div class="fill" style="background:#2EE59D"></div><div class="meta" style="background:#0E0E0E;color:#F4F1EA"><b>up</b>#2EE59D · 12.8:1</div></div>
+        <div class="sg-swatch"><div class="fill" style="background:#FF4058"></div><div class="meta" style="background:#0E0E0E;color:#F4F1EA"><b>down</b>#FF4058 · 6.13:1</div></div>
+        <div class="sg-swatch"><div class="fill" style="background:#FFB020"></div><div class="meta" style="background:#0E0E0E;color:#F4F1EA"><b>warn</b>#FFB020 · 11.5:1</div></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin-top:22px">Diverging ramp — 9 stops (returns, chip underbars, heat)</h3>
+    <div class="sg-grid" style="grid-template-columns:repeat(9,1fr)">
+      <div class="sg-swatch"><div class="fill" style="background:#8E0C22"></div><div class="meta" style="color:#fff;background:#8E0C22">#8E0C22</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#C8102E"></div><div class="meta" style="color:#fff;background:#C8102E">#C8102E</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#E8707F"></div><div class="meta">#E8707F</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#F3C2C8"></div><div class="meta">#F3C2C8</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#ECE8DF"></div><div class="meta">#ECE8DF</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#BFE3D2"></div><div class="meta">#BFE3D2</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#5FB892"></div><div class="meta">#5FB892</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#007A50"></div><div class="meta" style="color:#fff;background:#007A50">#007A50</div></div>
+      <div class="sg-swatch"><div class="fill" style="background:#004F34"></div><div class="meta" style="color:#fff;background:#004F34">#004F34</div></div>
+    </div>
+  </div>
+
+  <!-- ============ 02 TYPE SCALE ============ -->
+  <div class="sg-section" id="s02">
+    <div class="sg-flag">02 · TYPE SCALE</div>
+    <div class="sg-note"><span><b>Use for:</b> <span class="use">Space Grotesk (display/UI 700/500/400), IBM Plex Mono (all numbers, tabular-nums always).</span></span><span><b>Never for:</b> <span class="never">mono in sentences; UI font on numbers.</span></span></div>
+    <div class="sg-type-row"><div class="spec">11 · mono uppercase · ls .10–.12em<br>labels</div><div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase">ABOVE 50DMA · NET BREADTH</div></div>
+    <div class="sg-type-row"><div class="spec">12–13 · UI/body</div><div style="font-family:var(--font-ui);font-size:13px">Hold course: normal size, no chasing.</div></div>
+    <div class="sg-type-row"><div class="spec">16 · card titles UPPERCASE (700)</div><div style="font-family:var(--font-ui);font-weight:700;font-size:16px;text-transform:uppercase">Consulting Services</div></div>
+    <div class="sg-type-row"><div class="spec">22 · stat values · mono 700</div><div style="font-family:var(--font-mono);font-size:22px;font-weight:700">₹4,210 Cr</div></div>
+    <div class="sg-type-row"><div class="spec">40 · card hero numeral · mono 700, ls −.04em</div><div style="font-family:var(--font-mono);font-size:40px;font-weight:700;letter-spacing:-.04em" class="up">+2.32%</div></div>
+    <div class="sg-type-row"><div class="spec">52 · regime stamp · display 700, ls −.06em, lh .9</div><div style="font-family:var(--font-ui);font-weight:700;font-size:52px;letter-spacing:-.06em;line-height:.9" class="down">BEAR</div></div>
+    <div class="sg-type-row"><div class="spec">₹ glyph check (IBM Plex Mono)</div><div style="font-family:var(--font-mono);font-size:22px;font-weight:700">₹1,803.40 · ₹14.8 Cr · ₹906</div></div>
+    <div class="sg-type-row"><div class="spec">Space Grotesk weights 400/500/700</div><div><span style="font-family:var(--font-ui);font-weight:400">Regular text 400</span> &nbsp; <span style="font-family:var(--font-ui);font-weight:500">Medium 500</span> &nbsp; <span style="font-family:var(--font-ui);font-weight:700">Bold 700</span></div></div>
+  </div>
+
+  <!-- ============ 03 RULES / SHADOWS / STRUCTURE ============ -->
+  <div class="sg-section" id="s03">
+    <div class="sg-flag">03 · RULES, SHADOWS &amp; STRUCTURE GRAMMAR</div>
+    <div class="sg-note"><span><b>Use for:</b> <span class="use">structural 3px rules between regions, 2px inner rules inside components, 1px hairline in tables only.</span></span><span><b>Never for:</b> <span class="never">radius, gradients, blur, soft shadows, glows.</span></span></div>
+    <div class="sg-row">
+      <div class="sg-card-lite" style="width:220px"><div style="border-bottom:var(--rule-structural);padding-bottom:8px;margin-bottom:8px;font-family:var(--font-mono);font-size:11px">rule-structural 3px</div>SECTION DIVIDER</div>
+      <div class="sg-card-lite" style="width:220px"><div style="border-bottom:var(--rule-inner);padding-bottom:8px;margin-bottom:8px;font-family:var(--font-mono);font-size:11px">rule-inner 2px</div>INSIDE COMPONENT</div>
+      <div class="sg-card-lite" style="width:220px"><div style="border-bottom:var(--rule-hair);padding-bottom:8px;margin-bottom:8px;font-family:var(--font-mono);font-size:11px">rule-hair 1px @35%</div>TABLE ROWS ONLY</div>
+      <div style="width:150px;height:90px;background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px">card-shadow 8px blue</div>
+      <div style="width:150px;height:90px;background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px">input/secondary ink shadow</div>
+    </div>
+  </div>
+
+  <!-- ============ 04 MASTHEAD + NAV ============ -->
+  <div class="sg-section" id="s04">
+    <div class="sg-flag">04 · MASTHEAD + NAV (all tab states)</div>
+    <div class="sg-note"><span><b>Use for:</b> <span class="use">blue brand block, uppercase nav tabs, right cluster mono cells.</span></span><span><b>Never for:</b> <span class="never">underline or pill selection.</span></span></div>
+    <div class="sm-masthead" style="border:2px solid var(--ink)">
+      <div class="sm-brand"><div class="sm-mark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="sm-wordmark">SatMaps</span></div>
+      <div class="sm-nav">
+        <a class="is-selected">Today</a>
+        <a class="is-hover">Map</a>
+        <a>Flow</a>
+        <a class="is-focus">Breadth</a>
+        <a>Setups</a>
+        <a>Record</a>
+        <a>More ▾</a>
+      </div>
+      <div class="sm-masthead-right">
+        <span class="sm-status">28 SEP 2026 · EOD</span>
+        <span class="sm-kbd">Ctrl K</span>
+        <span class="sm-toggle"><span class="is-selected">WORDS</span><span>NUMBERS</span></span>
+        <span class="sm-status">OFFLINE · EOD</span>
+      </div>
+    </div>
+    <p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:8px">left→right: is-selected (blue fill) · is-hover (ink fill) · default · is-focus (blue outline)</p>
+  </div>
+
+  <!-- ============ 05 STAT ROW ============ -->
+  <div class="sg-section" id="s05">
+    <div class="sg-flag">05 · STAT ROW</div>
+    <div class="sg-note"><span><b>Use for:</b> <span class="use">5 equal cells, 11px mono label + 22px mono value; staleness as an extra 6th cell.</span></span></div>
+    <div class="sm-statrow" style="border:2px solid var(--ink);border-top:none">
+      <div class="sm-stat"><small>REGIME</small><strong class="down">BEAR <span class="sm-dot down"></span></strong></div>
+      <div class="sm-stat"><small>XP</small><strong>7.6 <span class="sm-stat-sub">LOW</span></strong></div>
+      <div class="sm-stat"><small>NET BREADTH</small><strong class="up">+120 ▲</strong></div>
+      <div class="sm-stat"><small>ABOVE 50DMA</small><strong>37.7%</strong></div>
+      <div class="sm-stat"><small>RISK / CAP</small><strong>2.8% / 8%</strong></div>
+      <div class="sm-stat sm-warn-stat"><small>SURV FEED</small><strong class="warn" style="font-size:15px">2 SESSIONS BEHIND</strong></div>
+    </div>
+  </div>
+
+  <!-- ============ 06 BUTTONS ============ -->
+  <div class="sg-section" id="s06">
+    <div class="sg-flag">06 · BUTTONS (primary / secondary / ghost × states)</div>
+    <div class="sg-note"><span><b>Use for:</b> <span class="use">primary = blue action; secondary = paper/ink; ghost = text-only.</span></span></div>
+    <div class="sg-grid sg-cols-4">
+      <div><p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">default</p><button class="sm-btn sm-btn--primary">Open Plan</button></div>
+      <div><p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">hover</p><button class="sm-btn sm-btn--primary is-hover">Open Plan</button></div>
+      <div><p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">active/press</p><button class="sm-btn sm-btn--primary is-active">Open Plan</button></div>
+      <div><p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">focus</p><button class="sm-btn sm-btn--primary is-focus">Open Plan</button></div>
+      <div><p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">disabled</p><button class="sm-btn sm-btn--primary is-disabled">Open Plan</button></div>
+
+      <div><button class="sm-btn sm-btn--secondary">Pin Date</button></div>
+      <div><button class="sm-btn sm-btn--secondary is-hover">Pin Date</button></div>
+      <div><button class="sm-btn sm-btn--secondary is-active">Pin Date</button></div>
+      <div><button class="sm-btn sm-btn--secondary is-focus">Pin Date</button></div>
+      <div><button class="sm-btn sm-btn--secondary is-disabled">Pin Date</button></div>
+
+      <div><button class="sm-btn sm-btn--ghost">Skip</button></div>
+      <div><button class="sm-btn sm-btn--ghost is-hover">Skip</button></div>
+      <div><button class="sm-btn sm-btn--ghost is-active">Skip</button></div>
+      <div><button class="sm-btn sm-btn--ghost is-focus">Skip</button></div>
+      <div><button class="sm-btn sm-btn--ghost is-disabled">Skip</button></div>
+    </div>
+  </div>
+
+  <!-- ============ 07 INPUTS / SELECT / TOGGLES / SEGMENTED ============ -->
+  <div class="sg-section" id="s07">
+    <div class="sg-flag">07 · INPUTS, SELECT, TOGGLES, SEGMENTED (states)</div>
+    <div class="sg-row">
+      <div>
+        <p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">input default / focus / disabled</p>
+        <input class="sm-input" placeholder="filter theme / ticker" style="display:block;margin-bottom:8px">
+        <input class="sm-input is-focus" placeholder="filter theme / ticker" style="display:block;margin-bottom:8px">
+        <input class="sm-input is-disabled" placeholder="filter theme / ticker" disabled style="display:block">
+      </div>
+      <div>
+        <p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">select</p>
+        <select class="sm-select" style="display:block;margin-bottom:8px"><option>Top Thematic Flow (Auto)</option></select>
+        <select class="sm-select is-focus" style="display:block"><option>Top Thematic Flow (Auto)</option></select>
+      </div>
+      <div>
+        <p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">two-cell toggle</p>
+        <span class="sm-toggle"><span class="is-selected">WORDS</span><span>NUMBERS</span></span>
+      </div>
+      <div>
+        <p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">segmented window control</p>
+        <span class="sm-seg sm-window">
+          <span class="is-selected">1D</span><span>3D</span><span>5D</span><span>7D</span><span>14D</span><span>1M</span><span>3M</span><span>6M</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 08 STAMPS + CHIPS ============ -->
+  <div class="sg-section" id="s08">
+    <div class="sg-flag">08 · STAMPS + CHIPS (all variants)</div>
+    <div class="sg-row">
+      <span class="sm-stamp sm-stamp--up">READY</span>
+      <span class="sm-stamp sm-stamp--down">FADING</span>
+      <span class="sm-stamp sm-stamp--warn">FORMING</span>
+      <span class="sm-stamp sm-stamp--blue">#1</span>
+      <span class="sm-stamp sm-stamp--outline">MIXED</span>
+      <span class="sm-stamp sm-stamp--dashed">WITHHELD</span>
+      <span class="sm-stamp sm-shadow-stamp">shadow · not validated</span>
+    </div>
+    <p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin:14px 0 6px">chips — §6.2 redesign (2026-09-28): magnitude underbar removed; 5-segment persistence strip (oldest → today) + small text glyphs (E / IPO) + thin-liquidity dot replace it</p>
+    <div class="sg-grid sg-cols-4" style="border:2px solid var(--ink);background:var(--paper)">
+      <div class="sm-chip" title="5/5 up — persistent">
+        <span class="sm-chip-tag is-setup">KAYNES</span><span class="sm-move up">+4.00</span>
+        <div class="sm-persist"><span class="sm-persist-cell up1"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up3"></span></div>
+        <p style="font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);margin:4px 0 0">5/5 up (persistent)</p>
+      </div>
+      <div class="sm-chip" title="mixed">
+        <span class="sm-chip-tag">HAL</span><span class="sm-move up">+0.54</span>
+        <span class="sm-chip-glyphs"><span class="sm-glyph--earn"></span></span>
+        <div class="sm-persist"><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell up1"></span><span class="sm-persist-cell dn2"></span><span class="sm-persist-cell up2"></span></div>
+        <p style="font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);margin:4px 0 0">mixed · E = earnings ≤10d</p>
+      </div>
+      <div class="sm-chip is-hover" title="5/5 down">
+        <span class="sm-chip-tag">DATAPAT</span><span class="sm-move down">-0.88</span>
+        <div class="sm-persist"><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell dn2"></span><span class="sm-persist-cell dn2"></span><span class="sm-persist-cell dn3"></span><span class="sm-persist-cell dn3"></span></div>
+        <p style="font-family:var(--font-mono);font-size:9px;color:var(--newsprint);margin:4px 0 0">5/5 down (hover state)</p>
+      </div>
+      <div class="sm-chip" title="missing day">
+        <span class="sm-chip-tag">EKI</span><span class="sm-move up">+2.00</span>
+        <div class="sm-persist"><span class="sm-persist-cell up1"></span><span class="sm-persist-cell na"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell up1"></span></div>
+        <p style="font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);margin:4px 0 0">day 2 missing (hatched)</p>
+      </div>
+      <div class="sm-chip" title="recent listing">
+        <span class="sm-chip-tag">DIVGIITTS</span><span class="sm-move down">-1.20</span>
+        <span class="sm-chip-glyphs"><span class="sm-glyph--ipo"></span></span>
+        <div class="sm-persist"><span class="sm-persist-cell up1"></span><span class="sm-persist-cell up1"></span><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell dn2"></span><span class="sm-persist-cell dn1"></span></div>
+        <p style="font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);margin:4px 0 0">IPO = listed ≤60 sessions</p>
+      </div>
+      <div class="sm-chip" title="two glyphs, max">
+        <span class="sm-chip-tag is-setup">AAATECH</span><span class="sm-move up">+10.5</span>
+        <span class="sm-chip-glyphs"><span class="sm-glyph--earn"></span><span class="sm-glyph--ipo"></span></span>
+        <div class="sm-persist"><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span></div>
+        <p style="font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);margin:4px 0 0">max 2 glyphs: E + IPO</p>
+      </div>
+      <div class="sm-chip" title="thin liquidity (ADTV below floor)">
+        <span class="sm-chip-tag">MITCON<span class="sm-chip-thin-dot"></span></span><span class="sm-move down">-2.80</span>
+        <div class="sm-persist"><span class="sm-persist-cell flat"></span><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell dn2"></span></div>
+        <p style="font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);margin:4px 0 0">"thin" = dot + tooltip</p>
+      </div>
+      <div class="sm-chip" title="flat / neutral">
+        <span class="sm-chip-tag">DHRUV</span><span class="sm-move">+0.10</span>
+        <div class="sm-persist"><span class="sm-persist-cell flat"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell flat"></span></div>
+        <p style="font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);margin:4px 0 0">flat (|r| &lt; 0.25%)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 09 THEME CARD ============ -->
+  <div class="sg-section" id="s09">
+    <div class="sg-flag">09 · THEME CARD (protected structure) + LEADING</div>
+    <div class="sg-note"><span><b>Order:</b> flag → hero numeral + meta → breadth bar → chip grid → seq strip. Nothing dropped.</span></div>
+    <div class="sg-row">
+      <div class="sm-card" style="width:480px">
+        <div class="sm-card-flag">
+          <span class="sm-rank sm-rank--gold">#1</span>
+          <span class="sm-theme-name">Consulting Services</span>
+          <span class="sm-mood sm-mood--strong">strong</span>
+        </div>
+        <div class="sm-card-hero">
+          <span class="sm-hero-num up">+2.32%</span>
+          <span class="sm-meta"><span>b 75%</span><span>₹14.8 Cr</span><span>RS +16.3pp</span></span>
+        </div>
+        <div class="sm-breadth"><i class="up" style="width:75%"></i><i class="down" style="width:25%"></i></div>
+        <div class="sm-chips">
+          <div class="sm-chip"><span class="sm-chip-tag is-setup">AAATECH</span><span class="sm-move up">+10.5</span><div class="sm-persist"><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span></div></div>
+          <div class="sm-chip"><span class="sm-chip-tag">MITCON<span class="sm-chip-thin-dot" title="thin liquidity (ADTV &lt; floor)"></span></span><span class="sm-move down">-2.8</span><div class="sm-persist"><span class="sm-persist-cell flat"></span><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell dn2"></span></div></div>
+          <div class="sm-chip"><span class="sm-chip-tag">DHRUV</span><span class="sm-move up">+2.7</span><span class="sm-chip-glyphs"><span class="sm-glyph--earn"></span></span><div class="sm-persist"><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell up1"></span><span class="sm-persist-cell up1"></span><span class="sm-persist-cell up2"></span></div></div>
+          <div class="sm-chip"><span class="sm-chip-tag">EKI</span><span class="sm-move up">+2.0</span><div class="sm-persist"><span class="sm-persist-cell up1"></span><span class="sm-persist-cell na"></span><span class="sm-persist-cell up1"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell up2"></span></div></div>
+        </div>
+        <div class="sm-seq">
+          <span style="background:var(--ramp-8)"></span><span style="background:var(--ramp-7)"></span><span style="background:var(--ramp-6)"></span>
+          <span style="background:var(--ramp-8)"></span><span style="background:var(--ramp-9)"></span><span style="background:var(--ramp-3)"></span>
+          <span style="background:var(--ramp-2)" class="is-latest"></span>
+        </div>
+      </div>
+
+      <div class="sm-card sm-leading" style="width:480px">
+        <div class="sm-card-flag">
+          <span class="sm-rank">#4</span>
+          <span class="sm-theme-name">Sugar</span>
+          <span class="sm-mood sm-mood--strong">strong</span>
+        </div>
+        <div class="sm-card-hero">
+          <span class="sm-hero-num up">+4.69%</span>
+          <span class="sm-meta"><span>b 96.4%</span><span>₹884.1 Cr</span><span>RS -3.0pp</span></span>
+        </div>
+        <div class="sm-breadth"><i class="up" style="width:96%"></i><i class="down" style="width:4%"></i></div>
+        <div class="sm-chips">
+          <div class="sm-chip"><span class="sm-chip-tag is-setup">UGARSUGAR</span><span class="sm-move up">+14.8</span><span class="sm-chip-glyphs"><span class="sm-glyph--earn"></span></span><div class="sm-persist"><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up3"></span></div></div>
+          <div class="sm-chip"><span class="sm-chip-tag">MAWANASUG</span><span class="sm-move up">+14.5</span><div class="sm-persist"><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up3"></span></div></div>
+          <div class="sm-chip"><span class="sm-chip-tag">UTTAMSUGAR</span><span class="sm-move up">+12.8</span><span class="sm-chip-glyphs"><span class="sm-glyph--ipo"></span></span><div class="sm-persist"><span class="sm-persist-cell flat"></span><span class="sm-persist-cell up1"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up3"></span></div></div>
+          <div class="sm-chip"><span class="sm-chip-tag">KMSUGAR</span><span class="sm-move up">+11.7</span><div class="sm-persist"><span class="sm-persist-cell up1"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up3"></span></div></div>
+        </div>
+        <div class="sm-seq">
+          <span style="background:var(--ramp-9)" class="is-latest"></span><span style="background:var(--ramp-8)"></span><span style="background:var(--ramp-8)"></span>
+          <span style="background:var(--ramp-7)"></span><span style="background:var(--ramp-6)"></span><span style="background:var(--ramp-5)"></span><span style="background:var(--ramp-6)"></span>
+        </div>
+      </div>
+    </div>
+    <p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:8px">right card: <code class="k">.sm-card.sm-leading</code> — extra 4px blue top rule above the flag, no glow</p>
+  </div>
+
+  <!-- ============ 10 RAIL BLOCKS ============ -->
+  <div class="sg-section" id="s10">
+    <div class="sg-flag">10 · RAIL BLOCKS (regime, health, ribbon, guidance, plan active + withheld)</div>
+    <div style="width:380px;border:2px solid var(--ink);padding:0;background:var(--newsprint)">
+      <div class="sm-rail-block" style="margin:0">
+        <div class="sm-flag-bar">MARKET · SINCE 24 SEP</div>
+        <div class="sm-regime-stamp down">BEAR</div>
+        <div class="sm-health">
+          <div class="g">R10</div><div class="g">R20</div><div class="n">R50</div>
+          <div class="g">R200</div><div class="r">NHNL</div><div class="n">4.5R</div>
+        </div>
+        <div class="sm-ribbon">
+          <span style="background:var(--ramp-8)"></span><span style="background:var(--ramp-7)"></span><span style="background:var(--ramp-6)" class="is-warn"></span>
+          <span style="background:var(--ramp-8)"></span><span style="background:var(--ramp-9)"></span><span style="background:var(--ramp-8)"></span>
+          <span style="background:var(--ramp-7)"></span><span style="background:var(--ramp-6)"></span><span style="background:var(--ramp-3)" class="is-warn"></span>
+          <span style="background:var(--ramp-2)"></span><span style="background:var(--ramp-8)"></span><span style="background:var(--ramp-7)"></span>
+          <span style="background:var(--ramp-6)"></span><span style="background:var(--ramp-8)"></span><span style="background:var(--ramp-9)"></span>
+          <span style="background:var(--ramp-8)"></span><span style="background:var(--ramp-7)"></span><span style="background:var(--ramp-6)"></span>
+          <span style="background:var(--ramp-5)"></span><span style="background:var(--ramp-2)"></span>
+        </div>
+        <div class="sm-say">Hold course: normal size, no chasing.<span class="sm-say-caveat">(rule of thumb · not validated)</span></div>
+      </div>
+      <div class="sm-rail-block" style="margin:0">
+        <div class="sm-flag-bar">PLANS TONIGHT · 1 PLAN · 2 WITHHELD</div>
+        <div style="padding:12px">
+          <div class="sm-plan is-hover">
+            <div class="sm-plan-title"><span>COFORGE</span><span class="sm-dist-stamp">+1.1% TO TRIGGER</span></div>
+            <svg class="sm-mini-chart" viewBox="0 0 280 36"><polyline points="0,8 30,12 60,10 90,18 120,15 150,22 180,20 210,26 240,24 280,28" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="0" y1="20" x2="280" y2="20" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/><line x1="0" y1="32" x2="280" y2="32" stroke="var(--down)" stroke-width="2" stroke-dasharray="6 4"/></svg>
+            <div class="sm-plan-line">RETEST ₹1,803.40 · STOP ₹1,758.10 · 20 SH · RISK ₹906</div>
+            <button class="sm-btn sm-btn--primary">Open Plan</button>
+          </div>
+          <div class="sm-plan is-withheld">
+            <div class="sm-plan-title"><span>DIVGIITTS</span><span class="sm-dist-stamp">WITHHELD</span></div>
+            <div class="sm-plan-reason">Plan withheld — the close finished in the bottom 28% of the day's range.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 11 TABLES ============ -->
+  <div class="sg-section" id="s11">
+    <div class="sg-flag">11 · TABLES (Setups-style, selected row, sort indicator)</div>
+    <table class="sm-table" style="border:2px solid var(--ink)">
+      <thead><tr><th>Ticker</th><th class="is-sorted">RS63 <span class="sm-sort-ind">▼</span></th><th>Family</th><th>rVol</th><th>Readiness</th></tr></thead>
+      <tbody>
+        <tr><td>KAYNES</td><td class="num">96</td><td><span class="sm-stamp sm-stamp--outline">Breakout</span></td><td class="num">2.4×</td><td><span class="sm-stamp sm-stamp--up">READY</span></td></tr>
+        <tr class="is-selected"><td>HAL</td><td class="num">88</td><td><span class="sm-stamp sm-stamp--outline">Pullback</span></td><td class="num">1.1×</td><td><span class="sm-stamp sm-stamp--warn">FORMING</span></td></tr>
+        <tr><td>BEL</td><td class="num">81</td><td><span class="sm-stamp sm-stamp--outline">EP</span></td><td class="num">0.9×</td><td><span class="sm-stamp sm-stamp--up">READY</span></td></tr>
+        <tr><td>DATAPAT</td><td class="num">42</td><td><span class="sm-stamp sm-stamp--outline">IPO</span></td><td class="num">3.7×</td><td><span class="sm-stamp sm-stamp--dashed">WITHHELD</span></td></tr>
+        <tr><td>SUNDRMFAST</td><td class="num">—</td><td><span class="sm-stamp sm-stamp--outline">Breakout</span></td><td class="num">—</td><td style="color:var(--ink-muted)">UNAVAILABLE</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ 12 TOOLTIP / POPOVER / MENU ============ -->
+  <div class="sg-section" id="s12">
+    <div class="sg-flag">12 · TOOLTIP / POPOVER / MENU</div>
+    <div class="sg-row">
+      <div class="sg-abs-demo" style="width:260px">
+        <div class="sm-tooltip" style="position:absolute;top:30px;left:20px">
+          <div class="sm-tooltip-title">R20</div>
+          54 above 20DMA · threshold 50
+        </div>
+      </div>
+      <div class="sg-abs-demo" style="width:260px">
+        <div class="sm-popover" style="position:absolute;top:20px;left:20px;width:200px">
+          <ul class="sm-menu">
+            <li>Explore</li>
+            <li class="is-selected">Watch</li>
+            <li>Export CSV</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sg-abs-demo" style="width:260px">
+        <div class="sm-popover" style="position:absolute;top:20px;left:20px;width:220px">
+          <ul class="sm-menu">
+            <li>Go to Ticker…</li>
+            <li>Toggle Theme</li>
+            <li class="is-hover">Jump to Map</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 13 BANNERS + EMPTY/STALE ============ -->
+  <div class="sg-section" id="s13">
+    <div class="sg-flag">13 · BANNERS + EMPTY / STALE STATES</div>
+    <div class="sm-banner sm-banner--warn"><span class="sm-stamp sm-stamp--warn">STALE</span> SURV feed 2 sessions behind — last update 25 Sep 2026.</div>
+    <div class="sm-banner sm-banner--down"><span class="sm-stamp sm-stamp--down">DEGRADED</span> Bhavcopy ingest failed for NSE_SME — retry scheduled.</div>
+    <div class="sm-empty">No positions. Open a plan and press Log to start a journal.</div>
+  </div>
+
+  <!-- ============ 14 DRAWER + TICKET + RULER ============ -->
+  <div class="sg-section" id="s14">
+    <div class="sg-flag">14 · DRAWER FRAME + DECISION TICKET + RULER</div>
+    <div style="position:relative;width:560px;height:440px;border:2px solid var(--ink);overflow:hidden">
+      <div class="sm-drawer" style="position:absolute;box-shadow:-8px 0 0 var(--blue)">
+        <div class="sm-drawer-head">
+          <span class="sm-ticker">COFORGE</span>
+          <span class="sm-price">₹1,822.10</span>
+          <span class="sm-stamp sm-stamp--up" style="margin-left:auto">+1.05%</span>
+        </div>
+        <div class="sm-drawer-body">
+          <div class="sm-drawer-section">
+            <div class="sm-flag-bar" style="margin:-12px -16px 10px">WHY</div>
+            <div style="font-size:13px;line-height:1.7">■ Retest of the breakout level with rVol 2.1×<br>■ Sector RRG leading, heading NE<br>■ RS63 rank #7, up 5 in 5 sessions</div>
+          </div>
+          <div class="sm-drawer-section">
+            <div class="sm-flag-bar" style="margin:-12px -16px 10px">PLAN</div>
+            <div class="sm-ticket">
+              <div><span class="sm-ticket-label">ENTRY</span><span class="sm-ticket-value">₹1,803.40</span></div>
+              <div><span class="sm-ticket-label">STOP</span><span class="sm-ticket-value down">₹1,758.10</span></div>
+              <div><span class="sm-ticket-label">SIZE</span><span class="sm-ticket-value">20 SH</span></div>
+              <div><span class="sm-ticket-label">EXIT</span><span class="sm-ticket-value is-copied">₹1,993</span></div>
+            </div>
+            <div class="sm-ruler">
+              <div class="sm-ruler-mark" style="left:8%;background:var(--down)"></div>
+              <div class="sm-ruler-mark" style="left:45%;background:var(--blue)"></div>
+              <div class="sm-ruler-mark" style="left:92%;background:var(--up)"></div>
+              <span style="position:absolute;left:6%;top:-18px;font-family:var(--font-mono);font-size:10px">STOP</span>
+              <span style="position:absolute;left:41%;top:-18px;font-family:var(--font-mono);font-size:10px">ENTRY</span>
+              <span style="position:absolute;left:85%;top:-18px;font-family:var(--font-mono);font-size:10px">TARGET</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 15 CHART GRAMMAR ============ -->
+  <div class="sg-section" id="s15">
+    <div class="sg-flag">15 · CHART GRAMMAR (axis, grid, candles, trigger/stop/target, legend)</div>
+    <svg width="720" height="260" viewBox="0 0 720 260" style="border:2px solid var(--ink);background:var(--paper)">
+      <g stroke="var(--ink)" stroke-opacity=".1"><line x1="40" y1="20" x2="700" y2="20"/><line x1="40" y1="70" x2="700" y2="70"/><line x1="40" y1="120" x2="700" y2="120"/><line x1="40" y1="170" x2="700" y2="170"/><line x1="40" y1="220" x2="700" y2="220"/></g>
+      <line x1="40" y1="20" x2="40" y2="220" stroke="var(--ink)" stroke-width="1"/>
+      <line x1="40" y1="220" x2="700" y2="220" stroke="var(--ink)" stroke-width="1"/>
+      <text x="10" y="24" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-muted)">1850</text>
+      <text x="10" y="124" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-muted)">1800</text>
+      <text x="10" y="224" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-muted)">1750</text>
+      <!-- candles: up hollow ink, down filled down-red -->
+      <g stroke="var(--ink)" stroke-width="2">
+        <line x1="80" y1="90" x2="80" y2="150"/><rect x="72" y="100" width="16" height="35" fill="var(--paper)"/>
+        <line x1="130" y1="80" x2="130" y2="140"/><rect x="122" y="88" width="16" height="30" fill="var(--paper)"/>
+        <line x1="180" y1="100" x2="180" y2="170" stroke="var(--down)"/><rect x="172" y="110" width="16" height="40" fill="var(--down)" stroke="var(--down)"/>
+        <line x1="230" y1="70" x2="230" y2="130"/><rect x="222" y="78" width="16" height="30" fill="var(--paper)"/>
+        <line x1="280" y1="60" x2="280" y2="120" stroke="var(--down)"/><rect x="272" y="68" width="16" height="32" fill="var(--down)" stroke="var(--down)"/>
+        <line x1="330" y1="50" x2="330" y2="100"/><rect x="322" y="55" width="16" height="28" fill="var(--paper)"/>
+      </g>
+      <line x1="40" y1="95" x2="700" y2="95" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/>
+      <rect x="600" y="82" width="90" height="18" fill="var(--blue)"/><text x="608" y="95" font-family="IBM Plex Mono" font-size="11" fill="#fff">TRIGGER 1803</text>
+      <line x1="40" y1="175" x2="700" y2="175" stroke="var(--down)" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="600" y="172" font-family="IBM Plex Mono" font-size="11" fill="var(--down)">STOP 1758</text>
+      <line x1="40" y1="45" x2="700" y2="45" stroke="var(--up)" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="600" y="42" font-family="IBM Plex Mono" font-size="11" fill="var(--up)">TARGET 1993</text>
+    </svg>
+    <div style="display:flex;gap:18px;margin-top:8px;font-family:var(--font-mono);font-size:12px;align-items:center">
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--paper);border:2px solid var(--ink);margin-right:4px"></span>up candle (hollow ink)</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--down);margin-right:4px"></span>down candle (filled)</span>
+      <span><span style="display:inline-block;width:14px;height:2px;background:var(--blue);margin-right:4px"></span>trigger</span>
+      <span><span style="display:inline-block;width:14px;height:2px;background:var(--down);margin-right:4px"></span>stop</span>
+      <span><span style="display:inline-block;width:14px;height:2px;background:var(--up);margin-right:4px"></span>target</span>
+    </div>
+  </div>
+
+  <!-- ============ 16 HEAT RAMP ============ -->
+  <div class="sg-section" id="s16">
+    <div class="sg-flag">16 · HEAT RAMP (9 stops, sample tiles, label contrast)</div>
+    <div class="sm-heat" style="grid-template-columns:repeat(9,1fr);border:2px solid var(--ink)">
+      <div class="sm-heat-cell" style="background:var(--ramp-1);color:#fff">-8.4%</div>
+      <div class="sm-heat-cell" style="background:var(--ramp-2);color:#fff">-4.2%</div>
+      <div class="sm-heat-cell" style="background:var(--ramp-3);color:var(--ink)">-1.8%</div>
+      <div class="sm-heat-cell" style="background:var(--ramp-4);color:var(--ink)">-0.6%</div>
+      <div class="sm-heat-cell" style="background:var(--ramp-5);color:var(--ink)">0.0%</div>
+      <div class="sm-heat-cell" style="background:var(--ramp-6);color:var(--ink)">+0.9%</div>
+      <div class="sm-heat-cell" style="background:var(--ramp-7);color:var(--ink)">+2.4%</div>
+      <div class="sm-heat-cell" style="background:var(--ramp-8);color:#fff">+5.1%</div>
+      <div class="sm-heat-cell" style="background:var(--ramp-9);color:#fff">+9.7%</div>
+    </div>
+    <p style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:6px">label switches ink/paper text per stop to keep ≥4.5:1; stops 1-2 and 8-9 use white text, 3-7 use ink text.</p>
+  </div>
+
+  <!-- ============ 17 MOTION ============ -->
+  <div class="sg-section" id="s17">
+    <div class="sg-flag">17 · MOTION (filmstrips + live demo)</div>
+    <div class="sg-note"><span><b>Timing:</b> <span class="use">120–180ms, steps(3), no springs/overshoot. It should feel like a mechanical stamp.</span></span></div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;margin:14px 0 4px">Card hover-lift (rest → mid → end)</p>
+    <div class="filmstrip">
+      <div class="frame"><span class="fl">rest</span><div class="mini-card"></div></div>
+      <div class="frame"><span class="fl">mid</span><div class="mini-card mid"></div></div>
+      <div class="frame"><span class="fl">end</span><div class="mini-card end"></div></div>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;margin:18px 0 4px">Press-sink (rest → mid → end)</p>
+    <div class="filmstrip">
+      <div class="frame"><span class="fl">rest</span><div class="mini-card"></div></div>
+      <div class="frame"><span class="fl">mid</span><div class="mini-card press-mid"></div></div>
+      <div class="frame"><span class="fl">end</span><div class="mini-card press-end"></div></div>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;margin:18px 0 4px">Nav-tab inversion hover (instant, no movement)</p>
+    <div class="filmstrip">
+      <div class="frame"><span class="fl">rest</span><a class="sm-nav-demo" style="padding:8px 16px;border:2px solid var(--ink);font-family:var(--font-ui);font-weight:700;text-transform:uppercase;font-size:13px">Setups</a></div>
+      <div class="frame"><span class="fl">hover</span><a style="padding:8px 16px;border:2px solid var(--ink);font-family:var(--font-ui);font-weight:700;text-transform:uppercase;font-size:13px;background:var(--ink);color:var(--newsprint)">Setups</a></div>
+      <div class="frame"><span class="fl">selected</span><a style="padding:8px 16px;border:2px solid var(--ink);font-family:var(--font-ui);font-weight:700;text-transform:uppercase;font-size:13px;background:var(--blue);color:#fff">Setups</a></div>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;margin:18px 0 4px">Live hover / press demo — interact with the card below</p>
+    <div class="sm-card" style="width:260px" tabindex="0">
+      <div class="sm-card-flag"><span class="sm-rank sm-rank--gold">#1</span><span class="sm-theme-name">Try me</span><span class="sm-mood sm-mood--strong">strong</span></div>
+      <div class="sm-card-hero"><span class="sm-hero-num up">+2.32%</span></div>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;margin:18px 0 4px">Nav wipe sweep (signature motion 1) — static frame reference</p>
+    <div class="filmstrip">
+      <div class="frame" style="overflow:hidden"><span class="fl">t0</span><div style="position:absolute;left:0;top:0;bottom:0;width:20%;background:var(--ink)"></div></div>
+      <div class="frame" style="overflow:hidden"><span class="fl">t/2</span><div style="position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ink)"></div></div>
+      <div class="frame" style="overflow:hidden"><span class="fl">t1 (content underneath revealed)</span><div style="position:absolute;right:0;top:0;bottom:0;width:20%;background:var(--ink)"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ 18 DARK "NIGHT EDITION" (04-10 repeat) ============ -->
+  <div class="sg-section" id="s18" data-theme="dark" style="background:var(--newsprint);border:2px solid var(--ink);padding:20px">
+    <div class="sg-flag">18 · NIGHT EDITION — sections 04–10 repeated in data-theme="dark"</div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin:14px 0 6px">04 masthead + nav</p>
+    <div class="sm-masthead" style="border:2px solid var(--ink)">
+      <div class="sm-brand"><div class="sm-mark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="sm-wordmark">SatMaps</span></div>
+      <div class="sm-nav"><a class="is-selected">Today</a><a class="is-hover">Map</a><a>Flow</a><a>Breadth</a><a>Setups</a><a>Record</a><a>More ▾</a></div>
+      <div class="sm-masthead-right"><span class="sm-status">28 SEP 2026 · EOD</span><span class="sm-kbd">Ctrl K</span><span class="sm-toggle"><span class="is-selected">WORDS</span><span>NUMBERS</span></span><span class="sm-status">OFFLINE · EOD</span></div>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin:16px 0 6px">05 stat row</p>
+    <div class="sm-statrow" style="border:2px solid var(--ink);border-top:none">
+      <div class="sm-stat"><small>REGIME</small><strong class="down">BEAR <span class="sm-dot down"></span></strong></div>
+      <div class="sm-stat"><small>XP</small><strong>7.6 <span class="sm-stat-sub">LOW</span></strong></div>
+      <div class="sm-stat"><small>NET BREADTH</small><strong class="up">+120 ▲</strong></div>
+      <div class="sm-stat"><small>ABOVE 50DMA</small><strong>37.7%</strong></div>
+      <div class="sm-stat"><small>RISK / CAP</small><strong>2.8% / 8%</strong></div>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin:16px 0 6px">06 buttons</p>
+    <div class="sg-row">
+      <button class="sm-btn sm-btn--primary">Open Plan</button>
+      <button class="sm-btn sm-btn--secondary">Pin Date</button>
+      <button class="sm-btn sm-btn--ghost">Skip</button>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin:16px 0 6px">07 inputs / toggle</p>
+    <div class="sg-row">
+      <input class="sm-input" placeholder="filter theme / ticker">
+      <span class="sm-toggle"><span class="is-selected">WORDS</span><span>NUMBERS</span></span>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin:16px 0 6px">08 stamps + chips</p>
+    <div class="sg-row">
+      <span class="sm-stamp sm-stamp--up">READY</span>
+      <span class="sm-stamp sm-stamp--down">FADING</span>
+      <span class="sm-stamp sm-stamp--warn">FORMING</span>
+      <span class="sm-stamp sm-stamp--blue">#1</span>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin:16px 0 6px">09 theme card — flag becomes newsprint bar with black text</p>
+    <div class="sm-card" style="width:480px">
+      <div class="sm-card-flag">
+        <span class="sm-rank sm-rank--gold">#1</span>
+        <span class="sm-theme-name">Consulting Services</span>
+        <span class="sm-mood sm-mood--strong">strong</span>
+      </div>
+      <div class="sm-card-hero">
+        <span class="sm-hero-num up">+2.32%</span>
+        <span class="sm-meta"><span>b 75%</span><span>₹14.8 Cr</span><span>RS +16.3pp</span></span>
+      </div>
+      <div class="sm-breadth"><i class="up" style="width:75%"></i><i class="down" style="width:25%"></i></div>
+      <div class="sm-chips">
+        <div class="sm-chip"><span class="sm-chip-tag is-setup">AAATECH</span><span class="sm-move up">+10.5</span><div class="sm-persist"><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span><span class="sm-persist-cell up2"></span><span class="sm-persist-cell up3"></span></div></div>
+        <div class="sm-chip"><span class="sm-chip-tag">MITCON</span><span class="sm-move down">-2.8</span><div class="sm-persist"><span class="sm-persist-cell flat"></span><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell dn2"></span></div></div>
+        <div class="sm-chip"><span class="sm-chip-tag">DHRUV</span><span class="sm-move up">+2.7</span><span class="sm-chip-glyphs"><span class="sm-glyph--earn"></span></span><div class="sm-persist"><span class="sm-persist-cell dn1"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell up1"></span><span class="sm-persist-cell up1"></span><span class="sm-persist-cell up2"></span></div></div>
+        <div class="sm-chip"><span class="sm-chip-tag">EKI</span><span class="sm-move up">+2.0</span><div class="sm-persist"><span class="sm-persist-cell up1"></span><span class="sm-persist-cell na"></span><span class="sm-persist-cell up1"></span><span class="sm-persist-cell flat"></span><span class="sm-persist-cell up2"></span></div></div>
+      </div>
+    </div>
+
+    <p style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin:16px 0 6px">10 rail — regime + health + plan (active + withheld)</p>
+    <div style="width:380px;border:2px solid var(--ink);background:var(--newsprint)">
+      <div class="sm-rail-block" style="margin:0">
+        <div class="sm-flag-bar">MARKET · SINCE 24 SEP</div>
+        <div class="sm-regime-stamp down">BEAR</div>
+        <div class="sm-health">
+          <div class="g">R10</div><div class="g">R20</div><div class="n">R50</div>
+          <div class="g">R200</div><div class="r">NHNL</div><div class="n">4.5R</div>
+        </div>
+        <div class="sm-say">Hold course: normal size, no chasing.<span class="sm-say-caveat">(rule of thumb · not validated)</span></div>
+      </div>
+      <div class="sm-rail-block" style="margin:0">
+        <div class="sm-flag-bar">PLANS TONIGHT · 1 PLAN · 2 WITHHELD</div>
+        <div style="padding:12px">
+          <div class="sm-plan">
+            <div class="sm-plan-title"><span>COFORGE</span><span class="sm-dist-stamp">+1.1% TO TRIGGER</span></div>
+            <div class="sm-plan-line">RETEST ₹1,803.40 · STOP ₹1,758.10 · 20 SH · RISK ₹906</div>
+            <button class="sm-btn sm-btn--primary">Open Plan</button>
+          </div>
+          <div class="sm-plan is-withheld">
+            <div class="sm-plan-title"><span>DIVGIITTS</span><span class="sm-dist-stamp">WITHHELD</span></div>
+            <div class="sm-plan-reason">Plan withheld — the close finished in the bottom 28% of the day's range.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 19 VISUALIZATION COMPONENTS ============ -->
+  <div class="sg-section" id="s19">
+    <div class="sg-flag">19 · VISUALIZATION COMPONENTS</div>
+    <div class="sg-note"><span><b>Source:</b> SATMAPS_V1_CONSOLIDATED_SPEC_2026-09-28.md §6.2 — advanced visualization contract.</span><span><b>Use for:</b> <span class="use">re-skinned reference of every existing/required advanced visual, newsprint tokens only, motion filmstrip rest→mid→end per item.</span></span><span><b>Never for:</b> <span class="never">flattening to grey; a bare number with no visual form.</span></span></div>
+
+    <h3 style="font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 10px">Visual grammar (shared across all visuals)</h3>
+    <div class="grammar-grid" style="margin-bottom:28px">
+      <div class="grammar-cell"><h5>Axis / gridline</h5><svg viewBox="0 0 200 90"><g stroke="var(--ink)" stroke-opacity=".1"><line x1="30" y1="10" x2="190" y2="10"/><line x1="30" y1="35" x2="190" y2="35"/><line x1="30" y1="60" x2="190" y2="60"/></g><line x1="30" y1="10" x2="30" y2="80" stroke="var(--ink)"/><line x1="30" y1="80" x2="190" y2="80" stroke="var(--ink)"/><text x="4" y="14" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-muted)">10</text><text x="4" y="64" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-muted)">0</text></svg></div>
+      <div class="grammar-cell"><h5>Label (≥11px mono)</h5><svg viewBox="0 0 200 90"><text x="10" y="40" font-family="IBM Plex Mono" font-size="11" fill="var(--ink)">RS63 +6.3pp</text><text x="10" y="60" font-family="IBM Plex Mono" font-size="11" fill="var(--ink-muted)">n=12 · 20D</text></svg></div>
+      <div class="grammar-cell"><h5>Tooltip</h5><svg viewBox="0 0 200 90"><rect x="20" y="15" width="150" height="55" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><rect x="20" y="15" width="150" height="16" fill="var(--ink)"/><text x="26" y="26" font-family="IBM Plex Mono" font-size="10" fill="var(--newsprint)">KAYNES</text><text x="26" y="46" font-family="IBM Plex Mono" font-size="11" fill="var(--up)">+4.00%</text><text x="26" y="62" font-family="IBM Plex Mono" font-size="10" fill="var(--ink-muted)">turnover 12.4 Cr</text></svg></div>
+      <div class="grammar-cell"><h5>Highlight / selection</h5><svg viewBox="0 0 200 90"><circle cx="60" cy="45" r="8" fill="var(--ink-muted)" opacity=".5"/><circle cx="100" cy="30" r="10" fill="var(--blue)" stroke="var(--ink)" stroke-width="2"/><circle cx="140" cy="55" r="8" fill="var(--ink-muted)" opacity=".5"/><text x="86" y="20" font-family="IBM Plex Mono" font-size="10" fill="var(--blue)">selected</text></svg></div>
+      <div class="grammar-cell" style="grid-column:span 2"><h5>Empty / unknown state</h5><svg viewBox="0 0 420 90"><rect x="10" y="10" width="400" height="70" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-dasharray="6 5"/><text x="30" y="50" font-family="Space Grotesk" font-size="13" fill="var(--ink-muted)">n/a — fewer than 5 names with 200-session history</text></svg></div>
+      <div class="grammar-cell" style="grid-column:span 2"><h5>Up/down diverging ramp (for fills)</h5><svg viewBox="0 0 420 60"><g>
+        <rect x="0" y="10" width="46" height="30" fill="var(--ramp-1)"/><rect x="47" y="10" width="46" height="30" fill="var(--ramp-2)"/><rect x="94" y="10" width="46" height="30" fill="var(--ramp-3)"/><rect x="141" y="10" width="46" height="30" fill="var(--ramp-4)"/><rect x="188" y="10" width="46" height="30" fill="var(--ramp-5)"/><rect x="235" y="10" width="46" height="30" fill="var(--ramp-6)"/><rect x="282" y="10" width="46" height="30" fill="var(--ramp-7)"/><rect x="329" y="10" width="46" height="30" fill="var(--ramp-8)"/><rect x="376" y="10" width="46" height="30" fill="var(--ramp-9)"/>
+      </g></svg></div>
+    </div>
+
+    <h3 style="font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 10px">Rendered example + motion filmstrip (rest → mid → end) per visual</h3>
+    <div class="viz-grid" id="viz-grid"><!-- filled by script --></div>
+  </div>
+
+  <!-- ============ 20 IDENTIFIERS ============ -->
+  <div class="sg-section" id="s20">
+    <div class="sg-flag">20 &middot; IDENTIFIERS</div>
+    <div class="sg-note"><span><b>Source:</b> SATMAPS_V1_CONSOLIDATED_SPEC &sect;6.3. Real rows from window.DATA (session 2026-09-28) as rendered: CMLL, AAREYDRUGS, CSM, AGL, ELITECON, 3PLAND, ARE&amp;M. Spec samples (labelled) where no live row qualifies: SME board, EP&middot;E, 4-flag overflow, the drawer example.</span><span><b>Use for:</b> <span class="use">chip (max 2), table ID column, drawer header, Moves-strip row, ? legend popover; light + night.</span></span><span><b>Never for:</b> <span class="never">boxed tags on a chip; inferring a glyph from a missing field.</span></span></div>
+    <div class="id-two" style="max-width:1500px"><div class="id-panel sm-root" data-theme="light"><div class="id-head">Glyph catalogue <small>Day edition</small></div><table class="id-cat"><tr><th>glyph</th><th>meaning</th><th>rule / variants</th></tr><tr><td><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span></span></td><td>Episodic-pivot setup</td><td class="m">EP in setups / planFamily &middot; <b>EP&middot;E</b> = EP coinciding with results &le;10 sessions (earnings EP) &middot; tip: gap %, volume multiple &middot; the only filled glyph</td></tr><tr><td><span class="sm-glyphs"><span class="sm-g sm-g--ipo" title="">IPO</span></span> <span class="sm-glyphs"><span class="sm-g sm-g--ipo" title="">IPO&middot;43</span></span></td><td>Listed recently</td><td class="m">&le;60 sessions &middot; IPO&middot;n where space allows &middot; SME board = outline <b>IPO SME</b> &middot; unverified identity = ink-muted + tip &ldquo;flag only, not in identity file&rdquo;</td></tr><tr><td><span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E</span></span> <span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E&middot;4</span></span></td><td>Results filed recently</td><td class="m">filing &le;10 sessions &middot; E&middot;n in rows/drawer &middot; tip: filing date, feed quality, stale-feed note</td></tr><tr><td><span class="sm-glyphs"><span class="sm-g sm-g--setup" title="">&#9632;</span></span></td><td>Any other setup</td><td class="m">setups.length &gt; 0 and not EP</td></tr><tr><td><span class="sm-glyphs"><span class="sm-g sm-g--dot" title="thin liquidity (ADTV &lt; floor)"></span></span></td><td>Thin liquidity</td><td class="m">ADTV &lt; floor &middot; tip shows ADTV &middot; not counted in the max-2 glyphs</td></tr><tr><td class="m">(none)</td><td>Unknown</td><td class="m">field absent / null &rarr; no glyph, never inferred</td></tr></table><div class="id-head">Surface 1 &middot; stock chip <small>top-right &middot; max 2 &middot; priority EP &gt; IPO &gt; E &gt; &#9632;</small></div><div class="id-chips"><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO</span></span></div><div class="nm">CMLL</div><div class="mv up">+1.54%</div></div><div class="id-cap"><b>CMLL</b> EP + IPO (verified, 44 sess.)</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span></span></div><div class="nm">AAREYDRUGS</div><div class="mv down">-2.01%</div></div><div class="id-cap"><b>AAREYDRUGS</b> EP alone (planFamily EP; no results &le;10)</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ipo" title="">IPO</span></span></div><div class="nm">CSM</div><div class="mv down">-3.95%</div></div><div class="id-cap"><b>CSM</b> IPO verified, 60 sess.</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ipo is-muted" title="flag only, not in identity file">IPO</span></span></div><div class="nm">AGL</div><div class="mv down">-3.79%</div></div><div class="id-cap"><b>AGL</b> IPO unverified (muted), 59 sess.</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E</span></span></div><div class="nm">ELITECON</div><div class="mv down">-4.96%</div></div><div class="id-cap"><b>ELITECON</b> results filed 5 sessions ago</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--setup" title="">&#9632;</span></span></div><div class="nm">3PLAND <span class="sm-g sm-g--dot" title="thin liquidity (ADTV &lt; floor)"></span></div><div class="mv down">-0.52%</div></div><div class="id-cap"><b>3PLAND</b> other setup + thin dot (LOW_LIQUIDITY), ADTV &#8377;0.01 Cr</div></div><div class="id-chipwrap"><div class="id-chip is-empty"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo is-muted" title="flag only, not in identity file">IPO</span></span></div><div class="nm">EP+IPO?</div></div><div class="id-cap"><b>SPEC SAMPLE</b> EP + unverified IPO (muted) &mdash; no live row today</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"></div><div class="nm">ARE&amp;M</div><div class="mv down">-2.15%</div></div><div class="id-cap"><b>ARE&amp;M</b> unknown &rarr; no glyph</div></div><div class="id-chipwrap"><div class="id-chip is-hover"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO</span></span></div><div class="nm">CMLL</div><div class="mv up">+1.54%</div></div><div class="id-cap"><b>CMLL</b> hover: glyphs invert</div></div><div class="id-chipwrap"><div class="id-chip is-empty"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--sme" title="">IPO SME</span></span></div><div class="nm">SME</div></div><div class="id-cap"><b>SPEC SAMPLE</b> SME board outline &mdash; payload has no SME row (ipoOrigin is only &lsquo;mainboard&rsquo;)</div></div><div class="id-chipwrap"><div class="id-chip is-empty"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP&middot;E</span></span></div><div class="nm">EP·E</div></div><div class="id-cap"><b>SPEC SAMPLE</b> earnings EP &mdash; no live row has EP and results &le;10 sessions today</div></div><div class="id-chipwrap"><div class="id-chip is-empty"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO</span></span></div><div class="nm">4 FLAGS</div></div><div class="id-cap"><b>SPEC SAMPLE</b> EP+IPO+E+&#9632; all true &rarr; only EP, IPO shown (max 2)</div></div></div><div class="id-head">Surface 2 &middot; table row <small>dedicated narrow &ldquo;ID&rdquo; column, counts</small></div><table class="id-tbl"><tr><th>ID</th><th>Symbol</th><th style="text-align:right">Day %</th><th style="text-align:right">ADTV Cr</th><th>Setup</th></tr><tr class="sel"><td class="idc"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO&middot;44</span></span></td><td>CMLL</td><td class="r up">+1.54%</td><td class="r">14.88</td><td>EP_DELAYED</td></tr><tr><td class="idc"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span></span></td><td>AAREYDRUGS</td><td class="r down">-2.01%</td><td class="r">2.12</td><td>EP_DELAYED</td></tr><tr><td class="idc"><span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E&middot;5</span></span></td><td>ELITECON</td><td class="r down">-4.96%</td><td class="r">3.89</td><td>&mdash;</td></tr><tr><td class="idc"><span class="sm-glyphs"><span class="sm-g sm-g--ipo is-muted" title="flag only, not in identity file">IPO&middot;59</span></span></td><td>AGL</td><td class="r down">-3.79%</td><td class="r">2.75</td><td>&mdash;</td></tr><tr><td class="idc"><span class="sm-glyphs"><span class="sm-g sm-g--setup" title="">&#9632;</span><span class="sm-g sm-g--dot" title="thin liquidity (ADTV &lt; floor)"></span></span></td><td>3PLAND</td><td class="r down">-0.52%</td><td class="r">0.01</td><td>HVC_RECLAIM</td></tr><tr><td class="idc"></td><td>ARE&amp;M</td><td class="r down">-2.15%</td><td class="r">32.80</td><td>&mdash;</td></tr></table><div class="id-head">Surface 3 &middot; drawer header <small>all glyphs with counts</small></div><div class="id-drawer"><span class="tk">CMLL</span><span class="px">&#8377;524.8</span><span class="gl"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO&middot;44</span></span></div><div style="height:6px"></div><div class="id-drawer"><span class="tk">ELITECON</span><span class="px">&#8377;8.63</span><span class="gl"><span class="sm-g sm-g--e" title="">E&middot;5</span></span></div><div style="height:6px"></div><div class="id-drawer"><span class="tk">SAMPLE</span><span class="px">spec example</span><span class="gl"><span class="sm-g sm-g--ipo" title="">IPO&middot;12</span><span class="sm-g sm-g--e" title="">E&middot;3</span><span class="sm-g sm-g--ep" title="">EP&middot;E</span></span></div><div class="id-cap" style="margin-top:4px">Last drawer is a SPEC SAMPLE (the spec&rsquo;s own example); the first two are real rows.</div><div class="id-head">Surface 4 &middot; Moves-strip row <small>glyphs after the name</small></div><div class="id-mv"><span class="nm">CMLL</span><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO</span></span><span class="why">c7 +8.71% &middot; c21 +2.64%</span></div><div class="id-mv"><span class="nm">ELITECON</span><span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E</span></span><span class="why">c7 +11.36% &middot; c21 -26.73%</span></div><div class="id-head">Surface 5 &middot; &ldquo;?&rdquo; legend popover <small>Cards toolbar</small></div><div class="id-pop"><div style="margin-bottom:6px"><span class="id-qbtn">?</span></div><div class="pop"><div class="top"><span>Identifiers</span><span>esc</span></div><div class="row"><span class="k"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span></span></span><span class="d">Episodic-pivot setup present. EP&middot;E = with results &le;10 sessions.</span></div><div class="row"><span class="k"><span class="sm-glyphs"><span class="sm-g sm-g--ipo" title="">IPO</span><span class="sm-g sm-g--sme" title="">SME</span></span></span><span class="d">Listed &le;60 sessions. Outline = SME board. Muted = flag only, not in identity file.</span></div><div class="row"><span class="k"><span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E</span></span></span><span class="d">Results filed &le;10 sessions ago.</span></div><div class="row"><span class="k"><span class="sm-glyphs"><span class="sm-g sm-g--setup" title="">&#9632;</span></span></span><span class="d">Any other setup present.</span></div><div class="row"><span class="k"><span class="sm-glyphs"><span class="sm-g sm-g--dot" title="thin liquidity (ADTV &lt; floor)"></span></span></span><span class="d">Thin liquidity (ADTV &lt; floor).</span></div></div></div></div><div class="id-panel sm-root" data-theme="dark"><div class="id-head">Glyph catalogue <small>Night edition</small></div><table class="id-cat"><tr><th>glyph</th><th>meaning</th><th>rule / variants</th></tr><tr><td><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span></span></td><td>Episodic-pivot setup</td><td class="m">EP in setups / planFamily &middot; <b>EP&middot;E</b> = EP coinciding with results &le;10 sessions (earnings EP) &middot; tip: gap %, volume multiple &middot; the only filled glyph</td></tr><tr><td><span class="sm-glyphs"><span class="sm-g sm-g--ipo" title="">IPO</span></span> <span class="sm-glyphs"><span class="sm-g sm-g--ipo" title="">IPO&middot;43</span></span></td><td>Listed recently</td><td class="m">&le;60 sessions &middot; IPO&middot;n where space allows &middot; SME board = outline <b>IPO SME</b> &middot; unverified identity = ink-muted + tip &ldquo;flag only, not in identity file&rdquo;</td></tr><tr><td><span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E</span></span> <span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E&middot;4</span></span></td><td>Results filed recently</td><td class="m">filing &le;10 sessions &middot; E&middot;n in rows/drawer &middot; tip: filing date, feed quality, stale-feed note</td></tr><tr><td><span class="sm-glyphs"><span class="sm-g sm-g--setup" title="">&#9632;</span></span></td><td>Any other setup</td><td class="m">setups.length &gt; 0 and not EP</td></tr><tr><td><span class="sm-glyphs"><span class="sm-g sm-g--dot" title="thin liquidity (ADTV &lt; floor)"></span></span></td><td>Thin liquidity</td><td class="m">ADTV &lt; floor &middot; tip shows ADTV &middot; not counted in the max-2 glyphs</td></tr><tr><td class="m">(none)</td><td>Unknown</td><td class="m">field absent / null &rarr; no glyph, never inferred</td></tr></table><div class="id-head">Surface 1 &middot; stock chip <small>top-right &middot; max 2 &middot; priority EP &gt; IPO &gt; E &gt; &#9632;</small></div><div class="id-chips"><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO</span></span></div><div class="nm">CMLL</div><div class="mv up">+1.54%</div></div><div class="id-cap"><b>CMLL</b> EP + IPO (verified, 44 sess.)</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span></span></div><div class="nm">AAREYDRUGS</div><div class="mv down">-2.01%</div></div><div class="id-cap"><b>AAREYDRUGS</b> EP alone (planFamily EP; no results &le;10)</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ipo" title="">IPO</span></span></div><div class="nm">CSM</div><div class="mv down">-3.95%</div></div><div class="id-cap"><b>CSM</b> IPO verified, 60 sess.</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ipo is-muted" title="flag only, not in identity file">IPO</span></span></div><div class="nm">AGL</div><div class="mv down">-3.79%</div></div><div class="id-cap"><b>AGL</b> IPO unverified (muted), 59 sess.</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E</span></span></div><div class="nm">ELITECON</div><div class="mv down">-4.96%</div></div><div class="id-cap"><b>ELITECON</b> results filed 5 sessions ago</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--setup" title="">&#9632;</span></span></div><div class="nm">3PLAND <span class="sm-g sm-g--dot" title="thin liquidity (ADTV &lt; floor)"></span></div><div class="mv down">-0.52%</div></div><div class="id-cap"><b>3PLAND</b> other setup + thin dot (LOW_LIQUIDITY), ADTV &#8377;0.01 Cr</div></div><div class="id-chipwrap"><div class="id-chip is-empty"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo is-muted" title="flag only, not in identity file">IPO</span></span></div><div class="nm">EP+IPO?</div></div><div class="id-cap"><b>SPEC SAMPLE</b> EP + unverified IPO (muted) &mdash; no live row today</div></div><div class="id-chipwrap"><div class="id-chip"><div class="id-glyphs-tr"></div><div class="nm">ARE&amp;M</div><div class="mv down">-2.15%</div></div><div class="id-cap"><b>ARE&amp;M</b> unknown &rarr; no glyph</div></div><div class="id-chipwrap"><div class="id-chip is-hover"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO</span></span></div><div class="nm">CMLL</div><div class="mv up">+1.54%</div></div><div class="id-cap"><b>CMLL</b> hover: glyphs invert</div></div><div class="id-chipwrap"><div class="id-chip is-empty"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--sme" title="">IPO SME</span></span></div><div class="nm">SME</div></div><div class="id-cap"><b>SPEC SAMPLE</b> SME board outline &mdash; payload has no SME row (ipoOrigin is only &lsquo;mainboard&rsquo;)</div></div><div class="id-chipwrap"><div class="id-chip is-empty"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP&middot;E</span></span></div><div class="nm">EP·E</div></div><div class="id-cap"><b>SPEC SAMPLE</b> earnings EP &mdash; no live row has EP and results &le;10 sessions today</div></div><div class="id-chipwrap"><div class="id-chip is-empty"><div class="id-glyphs-tr"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO</span></span></div><div class="nm">4 FLAGS</div></div><div class="id-cap"><b>SPEC SAMPLE</b> EP+IPO+E+&#9632; all true &rarr; only EP, IPO shown (max 2)</div></div></div><div class="id-head">Surface 2 &middot; table row <small>dedicated narrow &ldquo;ID&rdquo; column, counts</small></div><table class="id-tbl"><tr><th>ID</th><th>Symbol</th><th style="text-align:right">Day %</th><th style="text-align:right">ADTV Cr</th><th>Setup</th></tr><tr class="sel"><td class="idc"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO&middot;44</span></span></td><td>CMLL</td><td class="r up">+1.54%</td><td class="r">14.88</td><td>EP_DELAYED</td></tr><tr><td class="idc"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span></span></td><td>AAREYDRUGS</td><td class="r down">-2.01%</td><td class="r">2.12</td><td>EP_DELAYED</td></tr><tr><td class="idc"><span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E&middot;5</span></span></td><td>ELITECON</td><td class="r down">-4.96%</td><td class="r">3.89</td><td>&mdash;</td></tr><tr><td class="idc"><span class="sm-glyphs"><span class="sm-g sm-g--ipo is-muted" title="flag only, not in identity file">IPO&middot;59</span></span></td><td>AGL</td><td class="r down">-3.79%</td><td class="r">2.75</td><td>&mdash;</td></tr><tr><td class="idc"><span class="sm-glyphs"><span class="sm-g sm-g--setup" title="">&#9632;</span><span class="sm-g sm-g--dot" title="thin liquidity (ADTV &lt; floor)"></span></span></td><td>3PLAND</td><td class="r down">-0.52%</td><td class="r">0.01</td><td>HVC_RECLAIM</td></tr><tr><td class="idc"></td><td>ARE&amp;M</td><td class="r down">-2.15%</td><td class="r">32.80</td><td>&mdash;</td></tr></table><div class="id-head">Surface 3 &middot; drawer header <small>all glyphs with counts</small></div><div class="id-drawer"><span class="tk">CMLL</span><span class="px">&#8377;524.8</span><span class="gl"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO&middot;44</span></span></div><div style="height:6px"></div><div class="id-drawer"><span class="tk">ELITECON</span><span class="px">&#8377;8.63</span><span class="gl"><span class="sm-g sm-g--e" title="">E&middot;5</span></span></div><div style="height:6px"></div><div class="id-drawer"><span class="tk">SAMPLE</span><span class="px">spec example</span><span class="gl"><span class="sm-g sm-g--ipo" title="">IPO&middot;12</span><span class="sm-g sm-g--e" title="">E&middot;3</span><span class="sm-g sm-g--ep" title="">EP&middot;E</span></span></div><div class="id-cap" style="margin-top:4px">Last drawer is a SPEC SAMPLE (the spec&rsquo;s own example); the first two are real rows.</div><div class="id-head">Surface 4 &middot; Moves-strip row <small>glyphs after the name</small></div><div class="id-mv"><span class="nm">CMLL</span><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span><span class="sm-g sm-g--ipo" title="">IPO</span></span><span class="why">c7 +8.71% &middot; c21 +2.64%</span></div><div class="id-mv"><span class="nm">ELITECON</span><span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E</span></span><span class="why">c7 +11.36% &middot; c21 -26.73%</span></div><div class="id-head">Surface 5 &middot; &ldquo;?&rdquo; legend popover <small>Cards toolbar</small></div><div class="id-pop"><div style="margin-bottom:6px"><span class="id-qbtn">?</span></div><div class="pop"><div class="top"><span>Identifiers</span><span>esc</span></div><div class="row"><span class="k"><span class="sm-glyphs"><span class="sm-g sm-g--ep" title="">EP</span></span></span><span class="d">Episodic-pivot setup present. EP&middot;E = with results &le;10 sessions.</span></div><div class="row"><span class="k"><span class="sm-glyphs"><span class="sm-g sm-g--ipo" title="">IPO</span><span class="sm-g sm-g--sme" title="">SME</span></span></span><span class="d">Listed &le;60 sessions. Outline = SME board. Muted = flag only, not in identity file.</span></div><div class="row"><span class="k"><span class="sm-glyphs"><span class="sm-g sm-g--e" title="">E</span></span></span><span class="d">Results filed &le;10 sessions ago.</span></div><div class="row"><span class="k"><span class="sm-glyphs"><span class="sm-g sm-g--setup" title="">&#9632;</span></span></span><span class="d">Any other setup present.</span></div><div class="row"><span class="k"><span class="sm-glyphs"><span class="sm-g sm-g--dot" title="thin liquidity (ADTV &lt; floor)"></span></span></span><span class="d">Thin liquidity (ADTV &lt; floor).</span></div></div></div></div></div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const FONT_MONO = "IBM Plex Mono";
+  const FONT_UI = "Space Grotesk";
+
+  // ---- viz inventory: id, title, use-for note, render(w,h) -> inner SVG markup string ----
+  const VIZ = [
+    { id:"beeswarm_violin", title:"Beeswarm + violin (Flow)", use:"per-sector return dispersion; dot r ∝ sqrt(turnover); violin = density", render:(w,h)=>{
+      let s = `<path d="M ${w*0.5-40} ${h*0.85} C ${w*0.5-55} ${h*0.5} ${w*0.5-20} ${h*0.2} ${w*0.5} ${h*0.15} C ${w*0.5+20} ${h*0.2} ${w*0.5+55} ${h*0.5} ${w*0.5+40} ${h*0.85} Z" fill="var(--hover)" stroke="var(--ink-muted)" stroke-width="1"/>`;
+      const pts=[[-30,0.7,'down'],[-18,0.5,'down'],[-8,0.3,'up'],[0,0.2,'up'],[6,0.25,'up'],[14,0.4,'up'],[24,0.6,'down'],[32,0.75,'up']];
+      pts.forEach(([dx,dy,c])=>{ s+=`<circle cx="${w*0.5+dx}" cy="${h*0.85-dy*h*0.65}" r="5" fill="var(--${c})" stroke="var(--ink)" stroke-width="1"/>`; });
+      s += `<line x1="10" y1="${h*0.85}" x2="${w-10}" y2="${h*0.85}" stroke="var(--ink)" stroke-width="1"/>`;
+      s += `<text x="10" y="${h*0.85+14}" font-family="${FONT_MONO}" font-size="10" fill="var(--ink-muted)">return %</text>`;
+      return s;
+    }},
+    { id:"treemap", title:"Treemap tile / flag / zoom", use:"sized by turnover; ink flag per sector; blue outline = zoomed tile", render:(w,h)=>{
+      return `
+      <rect x="4" y="4" width="${w-8}" height="16" fill="var(--ink)"/><text x="10" y="16" font-family="${FONT_MONO}" font-size="10" fill="var(--newsprint)">FINANCIAL SERVICES</text>
+      <rect x="4" y="24" width="${w*0.45}" height="${h-30}" fill="var(--ramp-8)" stroke="var(--newsprint)" stroke-width="1"/>
+      <rect x="${w*0.49+4}" y="24" width="${w*0.28}" height="${(h-30)*0.55}" fill="var(--ramp-6)" stroke="var(--newsprint)" stroke-width="1"/>
+      <rect x="${w*0.49+4}" y="${24+(h-30)*0.58}" width="${w*0.28}" height="${(h-30)*0.42}" fill="var(--ramp-3)" stroke="var(--newsprint)" stroke-width="1"/>
+      <rect x="${w*0.79+2}" y="24" width="${w*0.19}" height="${h-30}" fill="var(--ramp-2)" stroke="var(--blue)" stroke-width="3"/>
+      <text x="10" y="${h-10}" font-family="${FONT_MONO}" font-size="10" fill="#fff">HDFCBANK +2.1</text>`;
+    }},
+    { id:"heartbeat", title:"Heartbeat + regime bands", use:"breadth pulse line over flat regime-colour tints", render:(w,h)=>{
+      return `<rect x="4" y="10" width="${w*0.4}" height="${h-20}" fill="var(--down)" opacity=".08"/><rect x="${4+w*0.4}" y="10" width="${w*0.6-8}" height="${h-20}" fill="var(--up)" opacity=".08"/>
+      <polyline points="10,${h*0.5} 30,${h*0.3} 50,${h*0.7} 70,${h*0.2} 90,${h*0.6} 110,${h*0.4} 130,${h*0.55} 150,${h*0.25} 170,${h*0.5} 190,${h*0.35}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <line x1="${4+w*0.4}" y1="10" x2="${4+w*0.4}" y2="${h-10}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 3"/>`;
+    }},
+    { id:"net_breadth_gauge", title:"Net-breadth 180° gauge", use:"semicircle gauge, blue needle at current reading", render:(w,h)=>{
+      const cx=w/2, cy=h*0.82, r=Math.min(w,h)*0.55;
+      return `<path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx-r*0.33} ${cy-r*0.94}" fill="none" stroke="var(--down)" stroke-width="10"/>
+      <path d="M ${cx-r*0.33} ${cy-r*0.94} A ${r} ${r} 0 0 1 ${cx+r*0.33} ${cy-r*0.94}" fill="none" stroke="var(--ink-muted)" stroke-width="10"/>
+      <path d="M ${cx+r*0.33} ${cy-r*0.94} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="var(--up)" stroke-width="10"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx+r*0.7*Math.cos(-2.0)}" y2="${cy+r*0.7*Math.sin(-2.0)}" stroke="var(--blue)" stroke-width="3"/>
+      <circle cx="${cx}" cy="${cy}" r="5" fill="var(--ink)"/>
+      <text x="${cx-18}" y="${cy+18}" font-family="${FONT_MONO}" font-size="11" fill="var(--ink)">+120</text>`;
+    }},
+    { id:"ad_river", title:"A/D river", use:"opposing advancer/decliner stream, stacked from centreline", render:(w,h)=>{
+      const mid=h*0.5;
+      return `<path d="M10,${mid} C ${w*0.3},${mid-20} ${w*0.6},${mid-35} ${w-10},${mid-15} L ${w-10},${mid} L 10,${mid} Z" fill="var(--up)" opacity=".7"/>
+      <path d="M10,${mid} C ${w*0.3},${mid+15} ${w*0.6},${mid+28} ${w-10},${mid+22} L ${w-10},${mid} L 10,${mid} Z" fill="var(--down)" opacity=".7"/>
+      <line x1="10" y1="${mid}" x2="${w-10}" y2="${mid}" stroke="var(--ink)" stroke-width="1"/>`;
+    }},
+    { id:"ridgeline", title:"Ridgeline (participation)", use:"overlapping smoothed distributions, offset per window", render:(w,h)=>{
+      let s='';
+      [0,1,2].forEach((i)=>{
+        const base=h*0.9-i*18;
+        s+=`<path d="M10,${base} C ${w*0.3},${base-30-i*4} ${w*0.6},${base-40-i*4} ${w-10},${base} L ${w-10},${base} Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5" opacity="${1-i*0.15}"/>`;
+      });
+      return s + `<text x="10" y="${h-4}" font-family="${FONT_MONO}" font-size="10" fill="var(--ink-muted)">20 / 50 / 200 DMA</text>`;
+    }},
+    { id:"nhnl_bars", title:"NH−NL diverging bars + net line", use:"bars from zero baseline, coloured up/down, net line overlay", render:(w,h)=>{
+      const mid=h*0.55, vals=[8,-4,12,-9,3,6,-2,10];
+      let s=`<line x1="10" y1="${mid}" x2="${w-10}" y2="${mid}" stroke="var(--ink)" stroke-width="1"/>`;
+      const bw=(w-20)/vals.length;
+      vals.forEach((v,i)=>{ const x=10+i*bw+2; const bh=v*3; s+=`<rect x="${x}" y="${v>0?mid-bh:mid}" width="${bw-4}" height="${Math.abs(bh)}" fill="${v>0?'var(--up)':'var(--down)'}"/>`; });
+      s+=`<polyline points="${vals.map((v,i)=>`${10+i*bw+bw/2},${mid-v*2}`).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;
+      return s;
+    }},
+    { id:"thrust_lamp", title:"Thrust lamps", use:"row of square lamps, lit ink-bordered on state", render:(w,h)=>{
+      const states=['up','down','n','up','n','down'];
+      const bw=(w-20)/states.length;
+      return states.map((st,i)=>{ const x=10+i*bw; const fill = st==='up'?'var(--up)':st==='down'?'var(--down)':'var(--paper)'; const txt = st==='n'?'var(--ink)':'#fff';
+        return `<rect x="${x}" y="${h*0.25}" width="${bw-6}" height="${h*0.5}" fill="${fill}" stroke="var(--ink)" stroke-width="2"/><text x="${x+6}" y="${h*0.55}" font-family="${FONT_MONO}" font-size="9" fill="${txt}">4.5R</text>`;
+      }).join('');
+    }},
+    { id:"dial", title:"Dial (Stockbee ratio / XP)", use:"circular dial, band arcs, ink needle, blue marker at value", render:(w,h)=>{
+      const cx=w/2, cy=h/2, r=Math.min(w,h)*0.38;
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M ${cx} ${cy} L ${cx+r*0.85*Math.cos(-2.4)} ${cy+r*0.85*Math.sin(-2.4)}" stroke="var(--ink)" stroke-width="2"/>
+      <circle cx="${cx+r*Math.cos(-0.8)}" cy="${cy+r*Math.sin(-0.8)}" r="4" fill="var(--blue)"/>
+      <circle cx="${cx}" cy="${cy}" r="4" fill="var(--ink)"/>
+      <text x="${cx-14}" y="${Math.min(cy+r+16, h-6)}" font-family="${FONT_MONO}" font-size="11" fill="var(--ink)">7.6</text>`;
+    }},
+    { id:"mcclellan", title:"McClellan oscillator", use:"zero-line oscillator, area fill up/down", render:(w,h)=>{
+      const mid=h*0.5;
+      return `<line x1="10" y1="${mid}" x2="${w-10}" y2="${mid}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M10,${mid} 30,${mid-15} 50,${mid-25} 70,${mid-5} 90,${mid+10} 110,${mid+22} 130,${mid+8} 150,${mid-10} 170,${mid-20} 190,${mid-2} L190,${mid} L10,${mid} Z" fill="var(--up)" opacity=".4"/>
+      <polyline points="10,${mid} 30,${mid-15} 50,${mid-25} 70,${mid-5} 90,${mid+10} 110,${mid+22} 130,${mid+8} 150,${mid-10} 170,${mid-20} 190,${mid-2}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+    }},
+    { id:"regime_timeline", title:"Regime timeline ribbon", use:"segmented ribbon by regime colour + flip tick markers", render:(w,h)=>{
+      const segs=[['down',0,0.4],['warn',0.4,0.55],['up',0.55,1]];
+      let s=segs.map(([c,a,b])=>`<rect x="${10+a*(w-20)}" y="${h*0.4}" width="${(b-a)*(w-20)}" height="${h*0.2}" fill="var(--${c})"/>`).join('');
+      s+=`<line x1="${10+0.4*(w-20)}" y1="${h*0.25}" x2="${10+0.4*(w-20)}" y2="${h*0.75}" stroke="var(--ink)" stroke-width="2"/>`;
+      s+=`<line x1="${10+0.55*(w-20)}" y1="${h*0.25}" x2="${10+0.55*(w-20)}" y2="${h*0.75}" stroke="var(--ink)" stroke-width="2"/>`;
+      s+=`<text x="10" y="${h*0.9}" font-family="${FONT_MONO}" font-size="10" fill="var(--ink-muted)">since 24 SEP</text>`;
+      return s;
+    }},
+    { id:"rrg_tail", title:"RRG quadrant tail", use:"quadrant plane, polyline tail with heading arrow", render:(w,h)=>{
+      const cx=w/2, cy=h/2;
+      return `<rect x="10" y="10" width="${w-20}" height="${h-20}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <line x1="${cx}" y1="10" x2="${cx}" y2="${h-10}" stroke="var(--ink)" stroke-width="1"/>
+      <line x1="10" y1="${cy}" x2="${w-10}" y2="${cy}" stroke="var(--ink)" stroke-width="1"/>
+      <text x="${cx+8}" y="24" font-family="${FONT_MONO}" font-size="9" fill="var(--up)">LEADING</text>
+      <text x="16" y="24" font-family="${FONT_MONO}" font-size="9" fill="var(--blue)">IMPROVING</text>
+      <polyline points="${cx-10},${cy+8} ${cx+2},${cy-4} ${cx+16},${cy-14} ${cx+30},${cy-22}" fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#arrow)"/>
+      <circle cx="${cx+30}" cy="${cy-22}" r="4" fill="var(--blue)"/>
+      <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--blue)"/></marker></defs>`;
+    }},
+    { id:"bullet_chart", title:"Bullet chart (MBI vs threshold)", use:"qualitative band + value bar + threshold tick", render:(w,h)=>{
+      const y=h*0.45;
+      return `<rect x="10" y="${y-8}" width="${w-20}" height="16" fill="var(--hover)"/>
+      <rect x="10" y="${y-8}" width="${(w-20)*0.55}" height="16" fill="var(--up)" opacity=".5"/>
+      <rect x="10" y="${y-3}" width="${(w-20)*0.7}" height="6" fill="var(--ink)"/>
+      <line x1="${10+(w-20)*0.6}" y1="${y-14}" x2="${10+(w-20)*0.6}" y2="${y+14}" stroke="var(--blue)" stroke-width="3"/>
+      <text x="10" y="${y+28}" font-family="${FONT_MONO}" font-size="10" fill="var(--ink-muted)">value vs threshold</text>`;
+    }},
+    { id:"waffle", title:"Waffle 10×10", use:"participation % as filled cells, staggered fill", render:(w,h)=>{
+      let s=''; const n=10, cell=Math.min((w-20)/n,(h-20)/n);
+      for(let r=0;r<n;r++) for(let c=0;c<n;c++){ const idx=r*n+c; const on = idx < 67; s+=`<rect x="${10+c*cell}" y="${10+r*cell}" width="${cell-2}" height="${cell-2}" fill="${on?'var(--up)':'var(--hover)'}" stroke="var(--ink)" stroke-width=".5"/>`; }
+      return s;
+    }},
+    { id:"calendar_heat", title:"Calendar heat strip", use:"20-day ramp-coloured cells, warn underline on flagged day", render:(w,h)=>{
+      const n=20; const cw=(w-20)/n;
+      const ramps=['var(--ramp-8)','var(--ramp-7)','var(--ramp-6)','var(--ramp-3)','var(--ramp-2)'];
+      let s='';
+      for(let i=0;i<n;i++){ const c=ramps[i%ramps.length]; s+=`<rect x="${10+i*cw}" y="${h*0.35}" width="${cw-2}" height="${h*0.3}" fill="${c}"/>`; if(i===7) s+=`<rect x="${10+i*cw}" y="${h*0.65}" width="${cw-2}" height="3" fill="var(--warn)"/>`; }
+      return s;
+    }},
+    { id:"multiclock", title:"Multi-clock momentum glyph", use:"4 radial ticks: c7/c21/c63/c126", render:(w,h)=>{
+      const cx=w/2, cy=h/2, r=Math.min(w,h)*0.36;
+      const vals=[0.9,0.6,0.3,-0.4]; const labels=['c7','c21','c63','c126'];
+      let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="2 3"/>`;
+      vals.forEach((v,i)=>{ const ang=-Math.PI/2 + i*(Math.PI/2); const len=r*Math.abs(v); const x=cx+len*Math.cos(ang), y=cy+len*Math.sin(ang);
+        s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${v>=0?'var(--up)':'var(--down)'}" stroke-width="3"/>`;
+        s+=`<text x="${cx+r*1.15*Math.cos(ang)-8}" y="${cy+r*1.15*Math.sin(ang)+4}" font-family="${FONT_MONO}" font-size="9" fill="var(--ink-muted)">${labels[i]}</text>`;
+      });
+      return s;
+    }},
+    { id:"sparkline_pivot", title:"Sparkline w/ frozen-pivot line", use:"20D spark + dashed level frozen at scan time", render:(w,h)=>{
+      return `<polyline points="10,${h*0.6} 30,${h*0.5} 50,${h*0.65} 70,${h*0.4} 90,${h*0.45} 110,${h*0.3} 130,${h*0.35} 150,${h*0.2} 170,${h*0.28} 190,${h*0.18}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <line x1="10" y1="${h*0.42}" x2="${w-10}" y2="${h*0.42}" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <text x="10" y="${h*0.9}" font-family="${FONT_MONO}" font-size="9" fill="var(--ink-muted)">pivot frozen 24 SEP</text>`;
+    }},
+    { id:"rank_bump", title:"Rank bump chart", use:"theme rank across 1D/5D/1M/3M, cross-highlight on hover", render:(w,h)=>{
+      const xs=[10,w*0.37,w*0.63,w-10];
+      const series=[[1,2,1,1,'var(--blue)'],[3,1,3,2,'var(--ink-muted)'],[2,3,2,3,'var(--ink-muted)']];
+      let s=xs.map(x=>`<line x1="${x}" y1="10" x2="${x}" y2="${h-10}" stroke="var(--ink)" stroke-opacity=".15"/>`).join('');
+      series.forEach((ranks)=>{ const color=ranks[4]; const pts=ranks.slice(0,4).map((r,i)=>`${xs[i]},${10+(r-1)*(h-30)/2}`).join(' ');
+        s+=`<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5"/>`;
+        ranks.slice(0,4).forEach((r,i)=>{ s+=`<circle cx="${xs[i]}" cy="${10+(r-1)*(h-30)/2}" r="4" fill="${color}"/>`; });
+      });
+      s+=`<text x="10" y="${h-2}" font-family="${FONT_MONO}" font-size="9" fill="var(--ink-muted)">1D   5D   1M   3M</text>`;
+      return s;
+    }},
+    { id:"slope_chart", title:"Slope chart (leaders/laggards)", use:"two-column before/after dot-line pairs", render:(w,h)=>{
+      const left=30, right=w-30;
+      const pairs=[[0.2,0.1,'up'],[0.4,0.6,'down'],[0.6,0.3,'up'],[0.8,0.85,'down']];
+      let s=`<line x1="${left}" y1="10" x2="${left}" y2="${h-10}" stroke="var(--ink)" stroke-width="1"/><line x1="${right}" y1="10" x2="${right}" y2="${h-10}" stroke="var(--ink)" stroke-width="1"/>`;
+      pairs.forEach(([a,b,c])=>{ const y1=10+a*(h-20), y2=10+b*(h-20); s+=`<line x1="${left}" y1="${y1}" x2="${right}" y2="${y2}" stroke="var(--${c})" stroke-width="2"/><circle cx="${left}" cy="${y1}" r="4" fill="var(--${c})"/><circle cx="${right}" cy="${y2}" r="4" fill="var(--${c})"/>`; });
+      return s;
+    }},
+    { id:"member_dot_strip", title:"Member dot strip (dispersion)", use:"one dot per member, position by return, colour up/down", render:(w,h)=>{
+      const mid=h/2; const vals=[-4,-1,0.5,1,2,3,4.5,-2,6,1.5];
+      let s=`<line x1="10" y1="${mid}" x2="${w-10}" y2="${mid}" stroke="var(--ink)" stroke-width="1"/>`;
+      vals.forEach((v,i)=>{ const x=10+(i+0.5)*(w-20)/vals.length; s+=`<circle cx="${x}" cy="${mid-v*4}" r="4" fill="${v>=0?'var(--up)':'var(--down)'}" stroke="var(--ink)" stroke-width="1"/>`; });
+      return s;
+    }},
+    { id:"outcome_beeswarm", title:"Outcome beeswarm (past calls by R)", use:"each dot = one closed call, x = R multiple", render:(w,h)=>{
+      const mid=h*0.55; const vals=[-1.2,-0.8,-0.4,0.2,0.6,1.1,1.8,2.4,-0.6,0.9,1.5,-1.5];
+      let s=`<line x1="10" y1="${mid}" x2="${w-10}" y2="${mid}" stroke="var(--ink)" stroke-width="1"/>`;
+      vals.forEach((v)=>{ const x=w/2+v*22; const y=mid-8-(Math.abs(v)*3); s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${v>=0?'var(--up)':'var(--down)'}" opacity=".85"/>`; });
+      s+=`<text x="10" y="${h-4}" font-family="${FONT_MONO}" font-size="9" fill="var(--ink-muted)">R multiple</text>`;
+      return s;
+    }},
+    { id:"freshness_timeline", title:"Feed freshness timeline", use:"bars ending at each feed's as-of date vs session; stale = hatched", render:(w,h)=>{
+      const feeds=[['Bhavcopy',0.95,false],['SURV',0.6,true],['Delivery',0.85,false],['IPO ident',0.4,true]];
+      const bh=(h-16)/feeds.length;
+      let s='';
+      feeds.forEach(([name,frac,stale],i)=>{ const y=8+i*bh; s+=`<rect x="10" y="${y}" width="${(w-24)*frac}" height="${bh-6}" fill="${stale?'var(--warn)':'var(--up)'}" opacity="${stale?0.5:0.85}" ${stale?'stroke="var(--warn)" stroke-dasharray="4 2" stroke-width="1"':''}/>`; s+=`<text x="12" y="${y+bh/2-2}" font-family="${FONT_MONO}" font-size="9" fill="var(--ink)">${name}</text>`; });
+      s+=`<line x1="${w-14}" y1="4" x2="${w-14}" y2="${h-4}" stroke="var(--ink)" stroke-width="2"/>`;
+      return s;
+    }},
+    { id:"month_heat_ring", title:"Month heat-ring (seasonality, shadow)", use:"12 arc segments by month, ramp-coloured, shadow item", render:(w,h)=>{
+      const cx=w/2, cy=h/2, r=Math.min(w,h)*0.4, r2=r*0.55;
+      const ramps=['var(--ramp-7)','var(--ramp-8)','var(--ramp-6)','var(--ramp-5)','var(--ramp-4)','var(--ramp-3)','var(--ramp-2)','var(--ramp-3)','var(--ramp-5)','var(--ramp-6)','var(--ramp-7)','var(--ramp-8)'];
+      let s='';
+      for(let i=0;i<12;i++){ const a0=-Math.PI/2+i*(Math.PI*2/12), a1=a0+(Math.PI*2/12)-0.03;
+        const x0=cx+r*Math.cos(a0), y0=cy+r*Math.sin(a0), x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1);
+        const xi0=cx+r2*Math.cos(a1), yi0=cy+r2*Math.sin(a1), xi1=cx+r2*Math.cos(a0), yi1=cy+r2*Math.sin(a0);
+        s+=`<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} L${xi0},${yi0} A${r2},${r2} 0 0 0 ${xi1},${yi1} Z" fill="${ramps[i]}" stroke="var(--paper)" stroke-width="1"/>`;
+      }
+      s+=`<text x="${cx-30}" y="${cy+4}" font-family="${FONT_MONO}" font-size="9" fill="var(--ink-muted)">shadow · not validated</text>`;
+      return s;
+    }},
+  ];
+
+  function svgWrap(w,h,inner,extra){
+    return `<svg viewBox="0 0 ${w} ${h}" ${extra||''}>${inner}</svg>`;
+  }
+
+  function filmFrame(renderFn, w, h, progress){
+    // Render at the SAME internal coordinate space as the main example (240x120) so
+    // shapes/text keep identical proportions and never overlap when the frame is
+    // displayed smaller — only the viewBox's visible width is clipped to simulate a
+    // stepped left-to-right entrance, and opacity ramps rest->mid->end.
+    const baseW = 240, baseH = 120;
+    const clipId = 'clip-' + Math.random().toString(36).slice(2);
+    const visibleW = Math.max(24, baseW*progress);
+    const inner = renderFn(baseW, baseH);
+    const op = 0.4 + 0.6*progress;
+    return `<svg viewBox="0 0 ${baseW} ${baseH}"><defs><clipPath id="${clipId}"><rect x="0" y="0" width="${visibleW}" height="${baseH}"/></clipPath></defs><g opacity="${op}" clip-path="url(#${clipId})">${inner}</g></svg>`;
+  }
+
+  const grid = document.getElementById('viz-grid');
+  VIZ.forEach((v, idx) => {
+    const card = document.createElement('div');
+    card.className = 'viz-card';
+    card.setAttribute('data-viz', v.id);
+    const num = String(idx+1).padStart(2,'0');
+    card.innerHTML = `
+      <div class="viz-flag">19.${num} · ${v.title}</div>
+      <div class="viz-use">${v.use}</div>
+      <div class="viz-render">${svgWrap(240,120,v.render(240,120))}</div>
+      <div class="viz-film">
+        <div class="vf"><span class="vfl">rest</span>${filmFrame(v.render,110,60,0.15)}</div>
+        <div class="vf"><span class="vfl">mid</span>${filmFrame(v.render,110,60,0.55)}</div>
+        <div class="vf"><span class="vfl">end</span>${filmFrame(v.render,110,60,1)}</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>

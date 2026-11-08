@@ -1,0 +1,85 @@
+{
+ "note": "Written before any computation on the locked year for this confirmation. Confirm runs require this file's sha256, the protocol sha, and the code hashes to match.",
+ "protocol": {
+  "attribution_id": "attr-satmaps-f14-confirm-20261101-001",
+  "code": {
+   "discovery_results_sha256": "195a3ddf09f9a065eeeb89ecc0c1f47a08925a1796f3667c06fdf1695cd76692",
+   "study_batch2_sha256": "508a3f2155bcc50aa3118ab4845c25a40dbd0b3182524ef8dbb4456d8bbf6993",
+   "study_batch3_sha256": "49adda6dabcb2d1e2966563dccd6db765caced37892cf77c12e45081f322bb5f",
+   "study_candidates_sha256": "1c104b64193e2e7ec42c6a5a6607ab0d29af5ff0721e6bdc9d42dd7c71927e2f"
+  },
+  "controls": {
+   "draw": "K_CTRL = 60 matched random stocks per (signal session, liquidity tier) from the pool minus the arm's own signal stocks; B2.draw_controls seed",
+   "lift": "event net R minus mean net R of filled controls (>= 3 filled)"
+  },
+  "family_cells": [
+   "F14_A3_SPIKE_COIL|E2|HOLD1|SC",
+   "F14_A3_SPIKE_COIL|E2|HOLD1|NAT",
+   "F14_A3_SPIKE_COIL|E2|HOLD2|SC",
+   "F14_A3_SPIKE_COIL|E2|HOLD2|NAT",
+   "F14_A3_SPIKE_COIL|E2|HOLD3|SC",
+   "F14_A3_SPIKE_COIL|E2|HOLD3|NAT",
+   "F14_A3_SPIKE_COIL|E2|HOLD10|SC",
+   "F14_A3_SPIKE_COIL|E2|HOLD10|NAT",
+   "F14_A3_SPIKE_COIL|E2|EMA10|SC",
+   "F14_A3_SPIKE_COIL|E2|EMA10|NAT",
+   "F14_A3_SPIKE_COIL|E2|EMA21|SC",
+   "F14_A3_SPIKE_COIL|E2|EMA21|NAT",
+   "F14_A3_SPIKE_COIL|E2|SWING|SC",
+   "F14_A3_SPIKE_COIL|E2|SWING|NAT",
+   "F14_A3_SPIKE_COIL|E2|X4|SC",
+   "F14_A3_SPIKE_COIL|E2|X4|NAT",
+   "F14_A3_SPIKE_COIL|E2|X5|SC",
+   "F14_A3_SPIKE_COIL|E2|X5|NAT"
+  ],
+  "fills": {
+   "costs": "snipe_ledger.tier_costs total (buy rate x entry + sell rate x exit), as study_batch2/3",
+   "entry": "E2: open of the session after the signal (B2.simulate)",
+   "exit": "EMA21: close below EMA21 on a session >= 1 exits at the next open; hard close at 20 sessions",
+   "implementation": "S3.event_trades3, S3.eval_cell3, B2.build_event_block, B2.control_means",
+   "stop": "SC: structural 3-session low minus 0.1 ADR, distance clipped to [1.25, 1.8] ADR (S3.stop_levels3)"
+  },
+  "pass_rule": {
+   "confirmed_profitable": "primary_pass AND net_R CI lower bound > 0",
+   "family": "the same two conditions applied to the pooled family result; reported, does not change the primary label",
+   "halves": "both halves of the signal sessions reported; not pass conditions",
+   "label_rule": "CONFIRMED PROFITABLE if confirmed_profitable; else LIFT CONFIRMED if primary_pass; else NOT CONFIRMED",
+   "labels": [
+    "CONFIRMED PROFITABLE",
+    "LIFT CONFIRMED",
+    "NOT CONFIRMED"
+   ],
+   "primary_pass": "lift_R CI lower bound > 0 AND mean net R > 0, on the locked year, per split"
+  },
+  "primary": {
+   "arm": "F14_A3_SPIKE_COIL",
+   "cell_id": "F14_A3_SPIKE_COIL|E2|EMA21|SC",
+   "entry": "E2",
+   "exit": "EMA21",
+   "family": "F14",
+   "stop": "SC"
+  },
+  "residual_exposure": "exit closes of post-switch F&O holdings are not masked; the count of filled primary trades in excl_postswitch_fno whose hold window (entry session through exit session) touches a post-switch F&O stock-day is reported, not removed",
+  "splits": {
+   "all_rows": "every locked-year signal row of the primary arm, with the existing study_batch2 feature masks (ls and dcr NaN for F&O stock-days on/after 2026-08-03)",
+   "excl_postswitch_fno": "drop every signal row whose signal session >= 2026-08-03 and whose stock is in fno_symbols.json; also remove those F&O stock-days from the matched-control pool; halves recomputed on the reduced set"
+  },
+  "stats": {
+   "ci": "wider of date-clustered and stock-clustered bootstrap (B2.two_way_ci, B = 2000); seed 20261101 + 31 * (crc32(cell_id) % 1000) as study_batch3.run_arms3",
+   "family_pool": "per signal event: equal-weight mean of net R over the 18 cells in which it fills; lift = equal-weight mean of (net R minus control mean) over cells with a control mean; date+stock clustered CI with seed 20261102",
+   "multiplicity": "one primary test plus one family pool; no FDR adjustment; discovery q-values are not reused",
+   "p_values": "reported, not used in the pass rule"
+  },
+  "study": "BATCH3_F14_LOCKED_YEAR_CONFIRMATION",
+  "windows": {
+   "auction_switch": "2026-08-03",
+   "fno_list": "fno_symbols.json (today's list, as study_batch2)",
+   "locked_end": "2026-10-27",
+   "locked_start": "2025-11-01",
+   "signal_rule": "signal sessions from 2025-11-01 up to t <= T-1-20 (the locked panel ends 2026-10-27, so the last ~20 sessions cannot be followed to 20 forward sessions)",
+   "warm_from": "2024-10-01"
+  }
+ },
+ "protocol_sha256": "e9797accfeb52e0b593a82d2c783ccae189582e7a8c07e2e6bc6335ea10e0a55",
+ "written_at": "2026-11-01T05:40:14+05:30"
+}

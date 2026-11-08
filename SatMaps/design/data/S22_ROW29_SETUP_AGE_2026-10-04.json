@@ -1,0 +1,159 @@
+{
+ "row": 29,
+ "study": "cell",
+ "generated": "2026-10-04T17:13:42",
+ "engine": "corrected-v2-composite (net_r_floored; ciLo>0 & n>=250; S-19 seed scan; S-20 rules NOT applied)",
+ "banner": "PROVISIONAL - corrected engine (S-18..S-21 composite, net_r_floored); research only, not a promotion",
+ "config_path": "C:\\Users\\satta\\Downloads\\koreanguy\\SatMaps\\design\\lab\\rows\\29.json",
+ "config_hash": "c57061eeae4bdfe9",
+ "split": {
+  "ts": "2026-10-04T17:13:39",
+  "row": 29,
+  "study": "cell",
+  "r_col": "net_r_floored",
+  "val_start": "2020-01-01",
+  "split": "discovery 2010-06-10..2019-12-31 | validation 2020-01-01..data-end",
+  "n_val_scored": 2971234,
+  "trades_sha16": "03f301321ac263e8",
+  "config_hash": "c57061eeae4bdfe9"
+ },
+ "split_reuse_count": 4,
+ "session_min": "2020-01-01",
+ "session_max": "2026-09-18",
+ "n_val_scored": 2971234,
+ "join_stats": {
+  "join_miss": 0,
+  "join_miss_frac": 0.0
+ },
+ "cells": [
+  {
+   "bucket": "d1",
+   "n_val": 2373591,
+   "mean_val": -0.1706564379773066,
+   "ciLo_val": -0.21896732429030202,
+   "ciHi_val": -0.12048968610342425,
+   "positive_share_val": 0.32412113123111774,
+   "verdict": "REJECT",
+   "p_approx": 1.1907446584302761e-08,
+   "bh_reject": true,
+   "bh_verdict": "REJECT"
+  },
+  {
+   "bucket": "d2",
+   "n_val": 498352,
+   "mean_val": -0.05371129480338576,
+   "ciLo_val": -0.09835397413138808,
+   "ciHi_val": -0.0077194182234644505,
+   "positive_share_val": 0.3615897999807365,
+   "verdict": "REJECT",
+   "p_approx": 0.0512260673062237,
+   "bh_reject": true,
+   "bh_verdict": "REJECT"
+  },
+  {
+   "bucket": "d3",
+   "n_val": 99291,
+   "mean_val": -0.3415253395181181,
+   "ciLo_val": -0.9023812750826692,
+   "ciHi_val": -0.03228185152567334,
+   "positive_share_val": 0.35379843087490304,
+   "verdict": "REJECT",
+   "p_approx": 0.19660338495792673,
+   "bh_reject": false,
+   "bh_verdict": "REJECT"
+  }
+ ],
+ "hand_arithmetic": {
+  "kind": "mean_recompute (sum/count, pure Python)",
+  "checked": 3,
+  "max_abs_diff": 2.7755575615628914e-16,
+  "all_match": true,
+  "cells": [
+   {
+    "key": "d1",
+    "n": 2373591,
+    "hand_n": 2373591,
+    "mean": -0.1706564379773066,
+    "hand_mean": -0.1706564379773063,
+    "abs_diff": 2.7755575615628914e-16,
+    "n_match": true
+   },
+   {
+    "key": "d2",
+    "n": 498352,
+    "hand_n": 498352,
+    "mean": -0.05371129480338576,
+    "hand_mean": -0.05371129480338577,
+    "abs_diff": 6.938893903907228e-18,
+    "n_match": true
+   },
+   {
+    "key": "d3",
+    "n": 99291,
+    "hand_n": 99291,
+    "mean": -0.3415253395181181,
+    "hand_mean": -0.3415253395181181,
+    "abs_diff": 0.0,
+    "n_match": true
+   }
+  ]
+ },
+ "seed_scan": {
+  "base_seed": 42,
+  "seeds": [
+   7,
+   42,
+   20260926
+  ],
+  "harness_keep": 0,
+  "base_recompute_keep": 0,
+  "base_recompute_mismatches": [],
+  "keep_counts": {
+   "7": 0,
+   "42": 0,
+   "20260926": 0
+  },
+  "flips_out_vs_base": {
+   "7": [],
+   "20260926": []
+  },
+  "flips_in_vs_base": {
+   "7": [],
+   "20260926": []
+  },
+  "per_cell": [
+   {
+    "key": "d|1",
+    "n": 2373591,
+    "ciLo_7": -0.22161042564409805,
+    "keep_7": false,
+    "ciLo_42": -0.21896732429030202,
+    "keep_42": false,
+    "ciLo_20260926": -0.21992066413188963,
+    "keep_20260926": false
+   },
+   {
+    "key": "d|2",
+    "n": 498352,
+    "ciLo_7": -0.1000217480981514,
+    "keep_7": false,
+    "ciLo_42": -0.09835397413138808,
+    "keep_42": false,
+    "ciLo_20260926": -0.0998391726098614,
+    "keep_20260926": false
+   },
+   {
+    "key": "d|3",
+    "n": 99291,
+    "ciLo_7": -0.8877630585857895,
+    "keep_7": false,
+    "ciLo_42": -0.9023812750826692,
+    "keep_42": false,
+    "ciLo_20260926": -0.915830959158393,
+    "keep_20260926": false
+   }
+  ],
+  "note": "bootstrap CIs are seed-dependent (audit F12); seed 42 is the recorded CI seed; INSUFFICIENT cells (n<250) are excluded"
+ },
+ "no_promotion": "research only; no family/risk/badge promotion"
+}

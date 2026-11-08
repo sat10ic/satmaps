@@ -1,0 +1,200 @@
+{
+  "legacy_be1r": {
+    "label": "Legacy (today): CHOPPY 1/3 at +1R or first supply, stop to entry, 1/3 at 2 ADR stretch, rest on EMA10 closes; EXPANDING 1/3 at +2R, rest on EMA21 closes",
+    "close_rule": "ONE",
+    "CHOPPY": {
+      "partial": "R1_OR_SUPPLY",
+      "frac": 0.3333333333333333,
+      "be": "AFTER_PARTIAL",
+      "trail": "EMA10",
+      "trims": [
+        "ADR_STRETCH"
+      ]
+    },
+    "EXPANDING": {
+      "partial": "R2",
+      "frac": 0.3333333333333333,
+      "be": null,
+      "trail": "EMA21",
+      "trims": []
+    }
+  },
+  "poly_be": {
+    "label": "Polymorphic breakeven, fixed trails: CHOPPY 1/3 at +1R or +5% (whichever first), stop to entry; EXPANDING 1/3 at +2R, original stop until +2.5R; EMA10 / EMA21 closes",
+    "close_rule": "ONE",
+    "CHOPPY": {
+      "partial": "R1_OR_5PCT",
+      "frac": 0.3333333333333333,
+      "be": "AFTER_PARTIAL",
+      "trail": "EMA10",
+      "trims": []
+    },
+    "EXPANDING": {
+      "partial": "R2",
+      "frac": 0.3333333333333333,
+      "be": 2.5,
+      "trail": "EMA21",
+      "trims": []
+    }
+  },
+  "poly_be_r55": {
+    "label": "poly_be with EMA21 trail and the R55 close rule (two consecutive closes under EMA21)",
+    "close_rule": "R55",
+    "CHOPPY": {
+      "partial": "R1_OR_5PCT",
+      "frac": 0.3333333333333333,
+      "be": "AFTER_PARTIAL",
+      "trail": "EMA21",
+      "trims": []
+    },
+    "EXPANDING": {
+      "partial": "R2",
+      "frac": 0.3333333333333333,
+      "be": 2.5,
+      "trail": "EMA21",
+      "trims": []
+    }
+  },
+  "poly_be_r81": {
+    "label": "poly_be with EMA21 trail and the R81 close rule (second close under EMA21 and under the prior low)",
+    "close_rule": "R81",
+    "CHOPPY": {
+      "partial": "R1_OR_5PCT",
+      "frac": 0.3333333333333333,
+      "be": "AFTER_PARTIAL",
+      "trail": "EMA21",
+      "trims": []
+    },
+    "EXPANDING": {
+      "partial": "R2",
+      "frac": 0.3333333333333333,
+      "be": 2.5,
+      "trail": "EMA21",
+      "trims": []
+    }
+  },
+  "poly_be_select_r55": {
+    "label": "poly_be with the R11 per-stock trail (EMA10 / EMA21 / SMA50 / Kalman, by hold rate over 250 sessions) and the R55 close rule",
+    "close_rule": "R55",
+    "CHOPPY": {
+      "partial": "R1_OR_5PCT",
+      "frac": 0.3333333333333333,
+      "be": "AFTER_PARTIAL",
+      "trail": "SELECT",
+      "trims": []
+    },
+    "EXPANDING": {
+      "partial": "R2",
+      "frac": 0.3333333333333333,
+      "be": 2.5,
+      "trail": "SELECT",
+      "trims": []
+    }
+  },
+  "poly_be_select_r81": {
+    "label": "poly_be with the R11 per-stock trail and the R81 close rule",
+    "close_rule": "R81",
+    "CHOPPY": {
+      "partial": "R1_OR_5PCT",
+      "frac": 0.3333333333333333,
+      "be": "AFTER_PARTIAL",
+      "trail": "SELECT",
+      "trims": []
+    },
+    "EXPANDING": {
+      "partial": "R2",
+      "frac": 0.3333333333333333,
+      "be": 2.5,
+      "trail": "SELECT",
+      "trims": []
+    }
+  },
+  "poly_be_kalman": {
+    "label": "poly_be with the regime-adaptive Kalman trail L - k*sqrt(P_L) (kalman.py, gap re-init respected) and a single close",
+    "close_rule": "ONE",
+    "CHOPPY": {
+      "partial": "R1_OR_5PCT",
+      "frac": 0.3333333333333333,
+      "be": "AFTER_PARTIAL",
+      "trail": "KALMAN",
+      "trims": []
+    },
+    "EXPANDING": {
+      "partial": "R2",
+      "frac": 0.3333333333333333,
+      "be": 2.5,
+      "trail": "KALMAN",
+      "trims": []
+    }
+  },
+  "poly_be_trims": {
+    "label": "poly_be with the extension trims: 2 ADR over EMA21, 20% over the 5-EMA, 20% base extension (each once per trade)",
+    "close_rule": "ONE",
+    "CHOPPY": {
+      "partial": "R1_OR_5PCT",
+      "frac": 0.3333333333333333,
+      "be": "AFTER_PARTIAL",
+      "trail": "EMA10",
+      "trims": [
+        "ADR_STRETCH",
+        "EXT5",
+        "BASE_EXT"
+      ]
+    },
+    "EXPANDING": {
+      "partial": "R2",
+      "frac": 0.3333333333333333,
+      "be": 2.5,
+      "trail": "EMA21",
+      "trims": [
+        "ADR_STRETCH",
+        "EXT5",
+        "BASE_EXT"
+      ]
+    }
+  },
+  "poly_default": {
+    "label": "Default for new plans: CHOPPY 1/3 at +1R or +5% then stop to entry; EXPANDING original stop until +2.5R; R11 per-stock trail on R81 closes; extension trims in both states",
+    "close_rule": "R81",
+    "CHOPPY": {
+      "partial": "R1_OR_5PCT",
+      "frac": 0.3333333333333333,
+      "be": "AFTER_PARTIAL",
+      "trail": "SELECT",
+      "trims": [
+        "ADR_STRETCH",
+        "EXT5",
+        "BASE_EXT"
+      ]
+    },
+    "EXPANDING": {
+      "partial": null,
+      "frac": 0.3333333333333333,
+      "be": 2.5,
+      "trail": "SELECT",
+      "trims": [
+        "ADR_STRETCH",
+        "EXT5",
+        "BASE_EXT"
+      ]
+    }
+  },
+  "poly_be_teacher_2r": {
+    "label": "poly_be with the teacher-manual partial (Sakata SK-077 / SK-085): half at +2R, stop to entry after it, EMA10 closes",
+    "close_rule": "ONE",
+    "CHOPPY": {
+      "partial": "R2",
+      "frac": 0.5,
+      "be": "AFTER_PARTIAL",
+      "trail": "EMA10",
+      "trims": []
+    },
+    "EXPANDING": {
+      "partial": "R2",
+      "frac": 0.3333333333333333,
+      "be": 2.5,
+      "trail": "EMA21",
+      "trims": []
+    }
+  }
+}

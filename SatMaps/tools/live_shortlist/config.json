@@ -1,0 +1,35 @@
+{
+  "enabled": false,
+  "source": {
+    "provider": null,
+    "transport": "replay",
+    "delay_seconds": null,
+    "admissibility": "research_only"
+  },
+  "monitored": {
+    "auto": [],
+    "pins": [],
+    "positions": [],
+    "cap": 20
+  },
+  "poll": {
+    "floor_seconds": 60,
+    "cap_seconds": 900,
+    "exchange_age_budget_seconds": 180
+  },
+  "notes": "disabled until a licensed source is admitted (DEC-064). research/replay only.",
+  "delivery": {
+    "enabled": false,
+    "channel": "telegram_bot_api",
+    "cooldown_seconds": 300,
+    "max_age_seconds": 900,
+    "max_attempts": 3,
+    "backoff_seconds": [
+      1,
+      4,
+      16
+    ],
+    "owner_test_authorized": false,
+    "notes": "token/chat from environment only (SATMAPS_TELEGRAM_TOKEN / SATMAPS_TELEGRAM_CHAT); never commit. Real send requires enabled + credentials + explicit owner test authorization (spec S-33)."
+  }
+}

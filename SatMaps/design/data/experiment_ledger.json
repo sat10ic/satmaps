@@ -1,0 +1,686 @@
+{
+ "ledger_id": "satmaps.experiment-ledger",
+ "version": "1.0.0",
+ "entries": [
+  {
+   "experiment_id": "EXP-COIL-PROXY-V1",
+   "title": "COIL fixture proxy",
+   "formula_ref": "payload.proxy_formulas.coil",
+   "code": "build_rts_data.py",
+   "sources": [
+    "history/snapshots"
+   ],
+   "cohort": "frozen 32",
+   "splits": "none",
+   "horizon": "none",
+   "costs": "none",
+   "metrics": null,
+   "status": "EXPERIMENTAL",
+   "decision_note": "declared fixture proxy; NOT calibrated; production renders it FIXTURE/unavailable (V00E/V08-V11 own calibration)",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 1,
+   "prev_hash": "GENESIS",
+   "hash": "90aa91bccc47b018be3d1c4298b23f4f7413740f05481d857bcaa59a8b9fc622"
+  },
+  {
+   "experiment_id": "EXP-ACCUM-PROXY-V1",
+   "title": "ACCUM fixture proxy",
+   "formula_ref": "payload.proxy_formulas.accum",
+   "code": "build_rts_data.py",
+   "sources": [
+    "history/snapshots"
+   ],
+   "cohort": "frozen 32",
+   "splits": "none",
+   "horizon": "none",
+   "costs": "none",
+   "metrics": null,
+   "status": "EXPERIMENTAL",
+   "decision_note": "activity is a proxy for participation, never institutional intent",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 2,
+   "prev_hash": "90aa91bccc47b018be3d1c4298b23f4f7413740f05481d857bcaa59a8b9fc622",
+   "hash": "d22cbecb285c65f7dc7d0a9a25461b9b0a92ab6096e7ab534056f4d5e57aa7af"
+  },
+  {
+   "experiment_id": "EXP-THRUST-PROXY-V1",
+   "title": "THRUST fixture proxy",
+   "formula_ref": "payload.proxy_formulas.thrust",
+   "code": "build_rts_data.py",
+   "sources": [
+    "history/snapshots"
+   ],
+   "cohort": "frozen 32",
+   "splits": "none",
+   "horizon": "none",
+   "costs": "none",
+   "metrics": null,
+   "status": "EXPERIMENTAL",
+   "decision_note": "thrust/range-expansion fixture; awaiting V06 ladder + V11 calibration",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 3,
+   "prev_hash": "d22cbecb285c65f7dc7d0a9a25461b9b0a92ab6096e7ab534056f4d5e57aa7af",
+   "hash": "2424e054c8a460b169b9eb058c021d7f38d50557c12bf7af44a27ad8e7ee3811"
+  },
+  {
+   "experiment_id": "EXP-COIL-PROXY-V1",
+   "event": "promotion",
+   "from": "EXPERIMENTAL",
+   "to": "INSUFFICIENT",
+   "reason": "declared fixture proxy pending V08-V11 calibration; production keeps it FIXTURE/unavailable",
+   "seq": 4,
+   "prev_hash": "2424e054c8a460b169b9eb058c021d7f38d50557c12bf7af44a27ad8e7ee3811",
+   "hash": "d4d80fb8f38a1ae2fd3f546b1710d7d3ecb79699b482226762bc2fb89be072c9"
+  },
+  {
+   "experiment_id": "EXP-RANGE-V1",
+   "title": "Local range gauge v1 (position in 20-session range)",
+   "formula_ref": "tools/v10_range_eval.py:RANGE_V1",
+   "code": "tools/v10_range_eval.py",
+   "sources": [
+    "bhavcopy canonical store"
+   ],
+   "cohort": "frozen 32",
+   "splits": "none",
+   "horizon": "none",
+   "costs": "none",
+   "metrics": null,
+   "status": "EXPERIMENTAL",
+   "decision_note": "UPPER/LOWER are position definitions, never predictions; thresholds pending V11 outcome calibration",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 5,
+   "prev_hash": "d4d80fb8f38a1ae2fd3f546b1710d7d3ecb79699b482226762bc2fb89be072c9",
+   "hash": "528081620bfdfdc4f6a51aa39c7239ae26d4141d8654f29e339323e3b56a0941"
+  },
+  {
+   "experiment_id": "EXP-THRUST-ADRMAX-V1",
+   "title": "ADRMAX range-expansion sensor v1 (to author intent)",
+   "formula_ref": "tools/v10_range_eval.py:THRUST_ADRMAX_V1",
+   "code": "tools/v10_range_eval.py",
+   "sources": [
+    "FEATURE_MATRIX F11 (author-stated intent)"
+   ],
+   "cohort": "frozen 32",
+   "splits": "none",
+   "horizon": "none",
+   "costs": "none",
+   "metrics": null,
+   "status": "EXPERIMENTAL",
+   "decision_note": "replaces the mis-named +/-1.5xADR20 band (renamed 'ADR band' in v1 ui); evidence tag, never an auto-gate until scorecard-calibrated",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 6,
+   "prev_hash": "528081620bfdfdc4f6a51aa39c7239ae26d4141d8654f29e339323e3b56a0941",
+   "hash": "88eb0d7f5efd2c9dc2255cf4d3bace48fa59fe97f4a13ba5ecd6b51e1ef3ed26"
+  },
+  {
+   "experiment_id": "EXP-BASE-RMV-V1",
+   "title": "Base tightness v1 (v1 RMV by import)",
+   "formula_ref": "build_theme_matrix.compute_rmv",
+   "code": "tools/v10_range_eval.py",
+   "sources": [
+    "indicators/30_volatility/rmv.txt via v1 port"
+   ],
+   "cohort": "frozen 32",
+   "splits": "none",
+   "horizon": "none",
+   "costs": "none",
+   "metrics": null,
+   "status": "EXPERIMENTAL",
+   "decision_note": "v1-documented thresholds (<=15 tight Stage II, <=10 ultra-tight Stage I) carried with provenance; calibration check queued",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 7,
+   "prev_hash": "88eb0d7f5efd2c9dc2255cf4d3bace48fa59fe97f4a13ba5ecd6b51e1ef3ed26",
+   "hash": "2c55ba70831dc37f856c9e354f6c90da2b290096cc0640164d650556faf04484"
+  },
+  {
+   "experiment_id": "EXP-H1-V1",
+   "title": "V11 frozen hypothesis H1",
+   "formula_ref": "design/PROTOCOL_V11_H1_H7_20260920.md",
+   "code": "tools/v11_h_eval.py",
+   "sources": [
+    "canonical bhavcopy via frozen V08-V10 sensors"
+   ],
+   "cohort": "frozen 32",
+   "splits": "regime/liquidity where protocol requires",
+   "horizon": "10 sessions",
+   "costs": "none (ATR-relative R)",
+   "metrics": {
+    "n_arm": 0
+   },
+   "status": "INSUFFICIENT",
+   "decision_note": "floor: 0 < 30 events",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 8,
+   "prev_hash": "2c55ba70831dc37f856c9e354f6c90da2b290096cc0640164d650556faf04484",
+   "hash": "375291f1eeefadeaf9551a6d1e85eae95abfad241f253f36dd5260f5e5fcbabe"
+  },
+  {
+   "experiment_id": "EXP-H3-V1",
+   "title": "V11 frozen hypothesis H3",
+   "formula_ref": "design/PROTOCOL_V11_H1_H7_20260920.md",
+   "code": "tools/v11_h_eval.py",
+   "sources": [
+    "canonical bhavcopy via frozen V08-V10 sensors"
+   ],
+   "cohort": "frozen 32",
+   "splits": "regime/liquidity where protocol requires",
+   "horizon": "10 sessions",
+   "costs": "none (ATR-relative R)",
+   "metrics": {
+    "n_arm": 0
+   },
+   "status": "INSUFFICIENT",
+   "decision_note": "conditions on H1's arm, which is structurally empty (no PIT stage source); regime split not computable",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 9,
+   "prev_hash": "375291f1eeefadeaf9551a6d1e85eae95abfad241f253f36dd5260f5e5fcbabe",
+   "hash": "e6ebf6cac3a0bd1b6a0ae4fe47e0f25531e47ec5dc5ae1ea4ee4e205432187e4"
+  },
+  {
+   "experiment_id": "EXP-H7-V1",
+   "title": "V11 frozen hypothesis H7",
+   "formula_ref": "design/PROTOCOL_V11_H1_H7_20260920.md",
+   "code": "tools/v11_h_eval.py",
+   "sources": [
+    "canonical bhavcopy via frozen V08-V10 sensors"
+   ],
+   "cohort": "frozen 32",
+   "splits": "regime/liquidity where protocol requires",
+   "horizon": "10 sessions",
+   "costs": "none (ATR-relative R)",
+   "metrics": {
+    "n_arm": 0
+   },
+   "status": "INSUFFICIENT",
+   "decision_note": "conditions on H1's arm, which is structurally empty (no PIT stage source); liquidity split not computable",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 10,
+   "prev_hash": "e6ebf6cac3a0bd1b6a0ae4fe47e0f25531e47ec5dc5ae1ea4ee4e205432187e4",
+   "hash": "bdb8449d3bc04c3c4f3ff19dcedf6c56d960c99704e63ceb8f00714f0d78019b"
+  },
+  {
+   "experiment_id": "EXP-H2-V1",
+   "title": "V11 frozen hypothesis H2",
+   "formula_ref": "design/PROTOCOL_V11_H1_H7_20260920.md",
+   "code": "tools/v11_h_eval.py",
+   "sources": [
+    "canonical bhavcopy via frozen V08-V10 sensors"
+   ],
+   "cohort": "frozen 32",
+   "splits": "regime/liquidity where protocol requires",
+   "horizon": "10 sessions",
+   "costs": "none (ATR-relative R)",
+   "metrics": {
+    "n_arm": 140,
+    "median_r_arm": 0.899,
+    "increment_vs_best_component": 0.501,
+    "ci95_increment_vs_complement": [
+     0.121,
+     1.1
+    ]
+   },
+   "status": "APPROVED",
+   "decision_note": "95% CI excludes 0 on the positive side",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 11,
+   "prev_hash": "bdb8449d3bc04c3c4f3ff19dcedf6c56d960c99704e63ceb8f00714f0d78019b",
+   "hash": "42c237fd461f3118a05c3a28d779fd35c20300eaa0bd5345a8c730387d864b19"
+  },
+  {
+   "experiment_id": "EXP-H4-V1",
+   "title": "V11 frozen hypothesis H4",
+   "formula_ref": "design/PROTOCOL_V11_H1_H7_20260920.md",
+   "code": "tools/v11_h_eval.py",
+   "sources": [
+    "canonical bhavcopy via frozen V08-V10 sensors"
+   ],
+   "cohort": "frozen 32",
+   "splits": "regime/liquidity where protocol requires",
+   "horizon": "10 sessions",
+   "costs": "none (ATR-relative R)",
+   "metrics": {
+    "n_arm": 2,
+    "median_r_arm": -1.705,
+    "increment_vs_best_component": -2.354
+   },
+   "status": "INSUFFICIENT",
+   "decision_note": "floor: 2 < 30 events",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 12,
+   "prev_hash": "42c237fd461f3118a05c3a28d779fd35c20300eaa0bd5345a8c730387d864b19",
+   "hash": "4c6a02433cc5ace2e49308bcdd9ab5e45dc2d3f2225b3403b0021441315de523"
+  },
+  {
+   "experiment_id": "EXP-H5-V1",
+   "title": "V11 frozen hypothesis H5",
+   "formula_ref": "design/PROTOCOL_V11_H1_H7_20260920.md",
+   "code": "tools/v11_h_eval.py",
+   "sources": [
+    "canonical bhavcopy via frozen V08-V10 sensors"
+   ],
+   "cohort": "frozen 32",
+   "splits": "regime/liquidity where protocol requires",
+   "horizon": "10 sessions",
+   "costs": "none (ATR-relative R)",
+   "metrics": {
+    "n_arm": 6,
+    "median_r_arm": 0.375,
+    "increment_vs_best_component": 0.063,
+    "ci95_increment_vs_complement": [
+     -2.337,
+     6.275
+    ]
+   },
+   "status": "INSUFFICIENT",
+   "decision_note": "floor: 6 < 30 events",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 13,
+   "prev_hash": "4c6a02433cc5ace2e49308bcdd9ab5e45dc2d3f2225b3403b0021441315de523",
+   "hash": "6bbd9fc1530f63dc41f4401e04e8a59b9116732661881ccb24b4f6bd76b0882f"
+  },
+  {
+   "experiment_id": "EXP-H6-V1",
+   "title": "V11 frozen hypothesis H6",
+   "formula_ref": "design/PROTOCOL_V11_H1_H7_20260920.md",
+   "code": "tools/v11_h_eval.py",
+   "sources": [
+    "canonical bhavcopy via frozen V08-V10 sensors"
+   ],
+   "cohort": "frozen 32",
+   "splits": "regime/liquidity where protocol requires",
+   "horizon": "10 sessions",
+   "costs": "none (ATR-relative R)",
+   "metrics": {
+    "n_arm": 0
+   },
+   "status": "INSUFFICIENT-SOURCE",
+   "decision_note": "no point-in-time EPS/sales source with publication timestamps; deferred experiment, no fabricated values, does not block other hypotheses",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 14,
+   "prev_hash": "6bbd9fc1530f63dc41f4401e04e8a59b9116732661881ccb24b4f6bd76b0882f",
+   "hash": "fd5c6b1171f74866aec946a840c1c1adf9aaf7b7db630e62ea44151100623bcd"
+  },
+  {
+   "experiment_id": "EXP-EP-PULLBACK-AVWAP-V1",
+   "title": "EP anchored-AVWAP pullback entry v1 (ED-low stop, void rule)",
+   "formula_ref": "tools/ep_avwap_mini_backtest.py",
+   "code": "tools/ep_avwap_mini_backtest.py",
+   "sources": [
+    "earningspulse.ai EP feed (design/data/ep_earnings.jsonl)",
+    "bhavcopy canonical store"
+   ],
+   "cohort": "12-name earnings-reaction mini-backtest (6 pops / 6 weak, 2026-07..09 filings)",
+   "splits": "none",
+   "horizon": "hold-to-2026-09-18 (no exit rule)",
+   "costs": "none",
+   "metrics": "pops: 4 mechanical entries, median +3.77R hold-to-close; 1 void (retest under ED low); 1 stopped -1R | weak: 4x -1R, 1 void, 1 no-entry",
+   "status": "EXPERIMENTAL",
+   "decision_note": "display-only candidate: anchor=EP reacting session; entry=first AVWAP retest; stop=EP-day low; retest at/below EP-day low = VOID; ED-low held/broken is a read, never a gate; n=12 anecdote - artifact design/data/ep_avwap_backtest_20260920.json",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 15,
+   "prev_hash": "fd5c6b1171f74866aec946a840c1c1adf9aaf7b7db630e62ea44151100623bcd",
+   "hash": "f81737466dbea701ff36170adf2257d4c6e88b4265826aafb5e0580767fe10d9"
+  },
+  {
+   "experiment_id": "EXP-EP-PULLBACK-AVWAP-V1",
+   "event": "promotion",
+   "from": "EXPERIMENTAL",
+   "to": "INSUFFICIENT",
+   "reason": "n=12 earnings-reaction mini-backtest only; below any validated floor; display-only candidate; artifact design/data/ep_avwap_backtest_20260920.json",
+   "seq": 16,
+   "prev_hash": "f81737466dbea701ff36170adf2257d4c6e88b4265826aafb5e0580767fe10d9",
+   "hash": "5ecabf36c95bc7a2a41251bfb4d9dac8da337317817450d5edfb06f29ca1b346"
+  },
+  {
+   "experiment_id": "EXP-LORENTZIAN-V1",
+   "title": "Lorentzian analog classifier v1 (house features, faithful ANN)",
+   "formula_ref": "design/SPEC_LORENTZIAN_20260920_glm.md",
+   "code": "tools/lorentzian_knn_glm.py",
+   "sources": [
+    "manas.db daily_prices 5.2y via frozen V08-V10 sensors"
+   ],
+   "cohort": "cocktail 8 + censoring",
+   "splits": "regime eras",
+   "horizon": "4 sessions (source basis)",
+   "costs": "none",
+   "metrics": {
+    "n": 2816,
+    "hit": 0.4893,
+    "base": 0.4847,
+    "ci_lift": [
+     -0.0135,
+     0.0235
+    ]
+   },
+   "status": "INSUFFICIENT",
+   "decision_note": "CI [-0.0135, 0.0235] straddles base 0.4847; evidence tag only, never a gate (SPEC 8)",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 17,
+   "prev_hash": "5ecabf36c95bc7a2a41251bfb4d9dac8da337317817450d5edfb06f29ca1b346",
+   "hash": "06fc600f57abb02d06aff347ff6789856d90d14d939c7a39b649f60863166454"
+  },
+  {
+   "experiment_id": "EXP-EARNINGS-DUALTAG-V1",
+   "title": "V21 earnings dual-tag observation (v1 signature EP path vs proposed earnings sources)",
+   "formula_ref": "design/BUILD_GRAPH_V2.md V21; design/EXTERNAL_AUDIT_VNEXT_2026-09-19.md item 10",
+   "code": "tools/v21_dual_tag_observation.py",
+   "sources": [
+    "history/snapshots (v1 frozen per-session setups)",
+    "design/data/ep_earnings.jsonl (EP feed)",
+    "data/reference/earnings_events/earnings_events.parquet (PIT filed_session)",
+    "data/market/research/events/date=*/events.parquet (episodic_pivot)"
+   ],
+   "cohort": "20 matured-eligible sessions 2026-08-05..2026-09-03 (canonical store)",
+   "splits": "none",
+   "horizon": "10 sessions (entry=session close, exit=+10 close)",
+   "costs": "none (close-to-close pct)",
+   "metrics": {
+    "sessions": 20,
+    "old_tag_events": 6724,
+    "proposed_tag_events": 5336,
+    "both_events": 691,
+    "old_only_events": 6033,
+    "proposed_only_events": 4645,
+    "pit_fundamental_sources_found": 0,
+    "candidate_stores_checked": 6
+   },
+   "status": "INSUFFICIENT-SOURCE",
+   "decision_note": "no point-in-time EPS/sales source with publication timestamps; flip parks, current acceptance path unchanged, no fabricated values, does not block unrelated release work; flip would require V07 APPROVED evidence plus a rollback artifact",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "artifact": "design/data/v21_dual_tag_observation.json",
+   "seq": 18,
+   "prev_hash": "06fc600f57abb02d06aff347ff6789856d90d14d939c7a39b649f60863166454",
+   "hash": "e13cf08e083c400f9bfc4870b0aafef2d20463e455ad3dd6acf7341f921ec3b7"
+  },
+  {
+   "experiment_id": "EXP-LORENTZIAN-PINE-FRESH",
+   "title": "fresh-cohort retest of the Part 3b APPROVED pine-feature arm",
+   "formula_ref": "design/SPEC_LORENTZIAN_20260920_glm.md",
+   "code": "tools/lorentzian_fresh_glm.py",
+   "sources": [
+    "manas.db daily_prices, fresh cohort (pre-registered)"
+   ],
+   "cohort": "fresh 5 (+HAL probe excluded)",
+   "splits": "none",
+   "horizon": "4 sessions",
+   "costs": "none",
+   "metrics": {
+    "n": 3020,
+    "hit": 0.5007,
+    "base": 0.4959,
+    "ci_lift": [
+     -0.0131,
+     0.0223
+    ]
+   },
+   "status": "INSUFFICIENT",
+   "decision_note": "pre-registered fresh-names rerun; evidence only",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 19,
+   "prev_hash": "e13cf08e083c400f9bfc4870b0aafef2d20463e455ad3dd6acf7341f921ec3b7",
+   "hash": "1d97a7fa59f585c4211a8319c4f0028367d2640cef240e97a247238f4794052f"
+  },
+  {
+   "experiment_id": "EXP-KIMI-ENGINE-ASIS",
+   "title": "Kimi engine + their raw-scale features (documents the normalization gap)",
+   "formula_ref": "design/SPEC_LORENTZIAN_20260920_glm.md",
+   "code": "tools/lorentzian_fresh_glm.py",
+   "sources": [
+    "manas.db daily_prices, fresh cohort (pre-registered)"
+   ],
+   "cohort": "fresh 5 (+HAL probe excluded)",
+   "splits": "none",
+   "horizon": "4 sessions",
+   "costs": "none",
+   "metrics": {
+    "n": 2283,
+    "hit": 0.5826,
+    "base": 0.4959,
+    "ci_lift": [
+     0.0674,
+     0.1059
+    ]
+   },
+   "status": "APPROVED",
+   "decision_note": "pre-registered fresh-names rerun; evidence only",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 20,
+   "prev_hash": "1d97a7fa59f585c4211a8319c4f0028367d2640cef240e97a247238f4794052f",
+   "hash": "c0a1007659f0c48aea0384a813cd3c78dca898a6b468149f0aae2e4886a43667"
+  },
+  {
+   "experiment_id": "EXP-KIMI-ENGINE-NORM",
+   "title": "Kimi engine + fair normalization (isolates engine vs engine)",
+   "formula_ref": "design/SPEC_LORENTZIAN_20260920_glm.md",
+   "code": "tools/lorentzian_fresh_glm.py",
+   "sources": [
+    "manas.db daily_prices, fresh cohort (pre-registered)"
+   ],
+   "cohort": "fresh 5 (+HAL probe excluded)",
+   "splits": "none",
+   "horizon": "4 sessions",
+   "costs": "none",
+   "metrics": {
+    "n": 2364,
+    "hit": 0.6053,
+    "base": 0.4959,
+    "ci_lift": [
+     0.0891,
+     0.1289
+    ]
+   },
+   "status": "APPROVED",
+   "decision_note": "pre-registered fresh-names rerun; evidence only",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 21,
+   "prev_hash": "c0a1007659f0c48aea0384a813cd3c78dca898a6b468149f0aae2e4886a43667",
+   "hash": "b2c83040be918e6402d99ab43d2ee71006d161c741afcf21536f4c988428b28c"
+  },
+  {
+   "experiment_id": "EXP-KIMI-ENGINE-ASIS",
+   "event": "invalidated",
+   "reason": "look-ahead: corpus neighbor labels included post-query dates (t+4 beyond query) inflating lift to +8.7pp; availability-corrected rerun INSUFFICIENT (-0.21pp). attr-satmaps-lorentzian-fresh-20260920-152",
+   "seq": 22,
+   "prev_hash": "b2c83040be918e6402d99ab43d2ee71006d161c741afcf21536f4c988428b28c",
+   "hash": "8080f33ab55763b891ac129af8941b6bfb5d3001288e45d0d1f368ee393d004a"
+  },
+  {
+   "experiment_id": "EXP-KIMI-ENGINE-NORM",
+   "event": "invalidated",
+   "reason": "look-ahead: same corpus label leak inflating lift to +10.9pp; availability-corrected rerun INSUFFICIENT (0.0pp). attr-satmaps-lorentzian-fresh-20260920-152",
+   "seq": 23,
+   "prev_hash": "8080f33ab55763b891ac129af8941b6bfb5d3001288e45d0d1f368ee393d004a",
+   "hash": "4b73ba2f4d8e8ac7c2fd0e8efbdb1f6bd96dde99411f7c60be608c896d211b49"
+  },
+  {
+   "experiment_id": "EXP-BASE-RMV-V1",
+   "event": "promotion",
+   "from": "EXPERIMENTAL",
+   "to": "APPROVED",
+   "reason": "proxy-outcome study attr-satmaps-proxy-outcome-20260921-203: RMV<=10 ultra n=382 win+3d 57.6% (+9.6pp vs 48.0 baseline), +10d 53.7% (+3.6pp). Approval scoped to the ultra band read; the <=15 slice (n=232) is mixed (+4.2/-4.4) and is NOT promoted. Display-only behaviour unchanged.",
+   "seq": 24,
+   "prev_hash": "4b73ba2f4d8e8ac7c2fd0e8efbdb1f6bd96dde99411f7c60be608c896d211b49",
+   "hash": "66611f879490175b20b1d745909605ec960a5ee4fc830d176f4748f446a3dd84"
+  },
+  {
+   "experiment_id": "EXP-ACCUM-PROXY-V1",
+   "event": "promotion",
+   "from": "EXPERIMENTAL",
+   "to": "APPROVED",
+   "reason": "proxy-outcome study -203: ACCUM>=45 loud n=4615 win+3d 50.4% (+2.4pp), +10d 52.9% (+2.8pp); consistent both horizons, above the v11 sample floor.",
+   "seq": 25,
+   "prev_hash": "66611f879490175b20b1d745909605ec960a5ee4fc830d176f4748f446a3dd84",
+   "hash": "19302a09747dc909bf5eea4fbb162766bdff844164151163e820c8599d75db93"
+  },
+  {
+   "experiment_id": "EXP-THRUST-PROXY-V1",
+   "event": "promotion",
+   "from": "EXPERIMENTAL",
+   "to": "APPROVED",
+   "reason": "proxy-outcome study -203: THRUST>=50 n=2211 win+3d 55.2% (+7.2pp, ~6.5 sigma); +10d lift decays to +1.6pp - approval covers the range-expansion read, decay disclosed.",
+   "seq": 26,
+   "prev_hash": "19302a09747dc909bf5eea4fbb162766bdff844164151163e820c8599d75db93",
+   "hash": "22916d377a2e104fe9c7b538e0800a4ce444964d1b65955f2cc2a172df4ec1bc"
+  },
+  {
+   "experiment_id": "EXP-COIL-PROXY-V1",
+   "event": "promotion",
+   "from": null,
+   "to": "INSUFFICIENT",
+   "reason": "proxy-outcome study -203: COIL>=55 n=4594 win+3d 47.3% (-0.7pp vs 48.0 baseline), +10d -0.2pp. No measured separation on the cohort; the 'top 3 coiled' roster rule stands only as a declared prototype rule, never validated by this study.",
+   "seq": 27,
+   "prev_hash": "22916d377a2e104fe9c7b538e0800a4ce444964d1b65955f2cc2a172df4ec1bc",
+   "hash": "d052f939438626a0ff4eada142d741931dd8fab8739b3b66d5331a14c524bd14"
+  },
+  {
+   "experiment_id": "EXP-BASE-RMV-V1",
+   "event": "annotation",
+   "criteria_ref": "design/PROTOCOL_PROXY_OUTCOME_20260921.md",
+   "reason": "predeclared criteria reference recorded (bands, horizons +1/+3/+10, pooled baseline, n>=30 floor, both-horizon lift rule - fixed in tools/proxy_outcome_study.py before its run)",
+   "seq": 28,
+   "prev_hash": "d052f939438626a0ff4eada142d741931dd8fab8739b3b66d5331a14c524bd14",
+   "hash": "c825a2052e9a9ab8f7b3fd61888a17a213a516b96d00ce7dc87bf0bdf305213f"
+  },
+  {
+   "experiment_id": "EXP-ACCUM-PROXY-V1",
+   "event": "annotation",
+   "criteria_ref": "design/PROTOCOL_PROXY_OUTCOME_20260921.md",
+   "reason": "predeclared criteria reference recorded (same protocol as above)",
+   "seq": 29,
+   "prev_hash": "c825a2052e9a9ab8f7b3fd61888a17a213a516b96d00ce7dc87bf0bdf305213f",
+   "hash": "7413331b0c55f67f7a57ae8a4331be06c66936da0baf7697b77be695fe023921"
+  },
+  {
+   "experiment_id": "EXP-THRUST-PROXY-V1",
+   "event": "annotation",
+   "criteria_ref": "design/PROTOCOL_PROXY_OUTCOME_20260921.md",
+   "reason": "predeclared criteria reference recorded (same protocol as above)",
+   "seq": 30,
+   "prev_hash": "7413331b0c55f67f7a57ae8a4331be06c66936da0baf7697b77be695fe023921",
+   "hash": "bc2b88e8b665b0b76bbfd3629b1009250b0ab574a0b96f9085edf99cb4fd9b15"
+  },
+  {
+   "experiment_id": "EXP-EXTENSION-LENS-V1",
+   "title": "V30 extension-risk lens (AVWAP/EMA21 stretch in ADRs) - bucket study",
+   "formula_ref": "tools/v30_extension_eval.py (params + bucket rule)",
+   "code": "tools/extension_bucket_study.py",
+   "sources": [
+    "data/market/research/events (frozen event store)",
+    "data/bhavcopy",
+    "design/prototype/rts_ohlc.js",
+    "design/prototype/rts_events.js",
+    "design/data/ep_earnings.jsonl"
+   ],
+   "cohort": "frozen event store 2024-01-01..2026-08-25 (all symbols; graded 387,460 events)",
+   "splits": "state buckets LOW / ELEVATED / HIGH per the declared bucket rule",
+   "horizon": "+5 / +10 sessions (close-to-close, percent)",
+   "costs": "none",
+   "metrics": {
+    "LOW": {
+     "n": 298112,
+     "win_5": 49.0,
+     "mean_5": 0.26
+    },
+    "ELEVATED": {
+     "n": 42449,
+     "win_5": 46.0,
+     "mean_5": -0.23
+    },
+    "HIGH": {
+     "n": 46899,
+     "win_5": 46.9,
+     "mean_5": -0.22
+    },
+    "monotone_met": false
+   },
+   "status": "EXPERIMENTAL",
+   "decision_note": "promotion bar clause (1) RUN 2026-09-21 (protocol PROTOCOL_V30_BUCKET_20260921.md predeclared): LOW separates from both extended buckets at +5d (49.0% vs 46.0%/46.9% win; +0.26% vs -0.23%/-0.22% mean) but the monotone LOW>=ELEVATED>=HIGH ordering is NOT met - clause (1) not satisfied as stated; the tag stands; a revised two-class bar would need a NEW predeclared study; clause (3) owner gate untouched.",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 31,
+   "prev_hash": "bc2b88e8b665b0b76bbfd3629b1009250b0ab574a0b96f9085edf99cb4fd9b15",
+   "hash": "cf5af82f192be86dc1778ac313aa51c0892325fdfe15d7f4c3ce5277e1f283d4"
+  },
+  {
+   "experiment_id": "EXP-EXTENSION-LENS-V1",
+   "event": "annotation",
+   "criteria_ref": "design/PROTOCOL_V30_BUCKET_20260921.md",
+   "reason": "predeclared criteria reference (bucket rule, EPS floor 30, mono rule fixed in design/PROTOCOL_V30_BUCKET_20260921.md before the run)",
+   "seq": 32,
+   "prev_hash": "cf5af82f192be86dc1778ac313aa51c0892325fdfe15d7f4c3ce5277e1f283d4",
+   "hash": "ed73b438e06e28b0d7e6efe537b13c4474a10f8433c47763c01bb28375df9645"
+  },
+  {
+   "experiment_id": "EXP-FAMILY-RULE-V1",
+   "title": "Candidate-family rule (fresh / proven) calibration",
+   "formula_ref": "build_rts_data.py families.rule",
+   "code": "tools/family_rule_study.py",
+   "sources": [
+    "data/bhavcopy",
+    "design/PROTOCOL_FAMILY_RULE_20260921.md"
+   ],
+   "cohort": "all EQ 2024-01-01..2026-08-25 (window rows 917,711)",
+   "splits": "family arms vs complement vs pooled baseline",
+   "horizon": "+3 / +10 sessions (close-to-close, percent)",
+   "costs": "none",
+   "metrics": {
+    "fresh": {
+     "n": 135824,
+     "win_3": 47.6,
+     "win_10": 47.8
+    },
+    "proven": {
+     "n": 11358,
+     "win_3": 46.8,
+     "win_10": 45.3
+    },
+    "baseline": {
+     "n": 916626,
+     "win_3": 48.7,
+     "win_10": 49.1
+    },
+    "young_alone": {
+     "n": 150182,
+     "win_3": 50.4,
+     "win_10": 51.3
+    },
+    "carries_signal": false
+   },
+   "status": "INSUFFICIENT",
+   "decision_note": "calibrated 2026-09-21 (protocol PROTOCOL_FAMILY_RULE_20260921.md predeclared): membership shows no forward-return edge - fresh / proven / union all below the pooled baseline on +3d and +10d win rate; the dist_hi band condition is the main drag (46.9%/46.3%), accel5>0 is negative (47.8%/47.8%), young alone is the only positive condition (50.4%/51.3%, n=150,182). Deviations declared: young approximation, IPO_SETUP disjunct absent, dist_hi via the trailing-60-session high. Membership remains an evidence tag, never a gate.",
+   "review_state": "REVIEWED",
+   "reveal_state": null,
+   "seq": 33,
+   "prev_hash": "ed73b438e06e28b0d7e6efe537b13c4474a10f8433c47763c01bb28375df9645",
+   "hash": "c1d66fad3bc1fd76f424874e148ac03360d4d268d089dd39667d8456a6c42513"
+  },
+  {
+   "experiment_id": "EXP-FAMILY-RULE-V1",
+   "event": "annotation",
+   "criteria_ref": "design/PROTOCOL_FAMILY_RULE_20260921.md",
+   "reason": "predeclared criteria reference (arms, floor 30, both-horizon rule fixed before the run)",
+   "seq": 34,
+   "prev_hash": "c1d66fad3bc1fd76f424874e148ac03360d4d268d089dd39667d8456a6c42513",
+   "hash": "e1b20eaea2c80e096718df26475649e3bd27f9329f6fed7deb9356be1e23d4f5"
+  }
+ ]
+}

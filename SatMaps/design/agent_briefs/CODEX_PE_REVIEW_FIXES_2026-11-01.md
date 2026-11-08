@@ -1,0 +1,20 @@
+# Codex brief: fix the 7 verified review findings (SatMaps)
+
+Repo root `C:/Users/satta/Downloads/koreanguy/SatMaps`. Full access is granted; rules: no git writes, never read `.env`, never stop processes on ports 8181/4173/5197/5198, don't delete files, edit only the files named below (+ their tests). If apply_patch fails: STOP and report.
+Python `C:/Users/satta/AppData/Local/Programs/Python/Python314/python.exe`; pytest `-p no:cacheprovider --basetemp design/agent_briefs/_pyt_codex_fix`.
+Findings source (read): `design/agent_briefs/CODEX_PE_ENGINE_REVIEW_report.md`.
+
+## Orchestrator rulings per finding
+1. **HIGH zero RC still sizes** (`web/tools/pe_survival.py`): when RC_t ≤ 0, new risk = 0 shares, and the sizing output carries `binding_rule="RC_EXHAUSTED"` with a plain note "risk capital for the year is used up — no new risk until profits rebuild it". Keep the 0.5 floor only for 0 < RC_t < 0.5·RC_0. Fix the docstrings so they agree. Test both.
+2. **HIGH theme cap ignores open book** (`snipes.py:841`, `build_setups.py:752`, `pe_survival.py:422`): build the theme book from real open positions (`design/data/positions/positions.json` via the existing positions loader — find it, don't invent a format) plus allocations already made earlier in the same build loop; one shared helper in `pe_survival.py` used by both callers. Test: ₹2,500 existing theme risk → next candidate headroom ₹500 under ULTRA (RC_t ₹30,000, 10% theme cap).
+3. **HIGH dispatcher reads non-as-of artifacts for historical runs** (`web/tools/teachers/dispatcher.py:426`): every loaded artifact's session must equal the requested session; on mismatch, for a historical run raise/mark `inputs_mismatch` and skip that input (setups depending on it are `missing_input`, never fired on tomorrow's data). Nightly (same session) unchanged. Test with a fake 2026-10-30 artifact and requested 2026-10-29.
+4. **HIGH universal gates block instead of grade** (`dispatcher.py:161`, `:285`): owner rule = grade, don't block, except explicit manual "never". Convert NO_CHASE_FOUR_DAY_RUN, STOP_WIDTH_VALIDITY and LIQUIDITY_FLOOR into grade components in `web/tools/teachers/grade.py` (failed rule ids + note, score penalty). A hard veto remains only where the cited rule text says never/avoid absolutely — quote that text in a code comment; if none qualifies, none stays hard. Also fix MA-179 direction (the manual tests stop TOO TIGHT vs normal noise): grade a stop narrower than ~1× ADR noise as failing MA-179; wide stops stay a size issue, not a gate. Keep `gated_by` diagnostics counts but as `graded_down_by`.
+5. **MED wrappers labelled MANUAL / not provisional** (`teachers/base.py:162,178`, `umang.py:167`): wrapped builder setups carry `params_status="BUILDER"` and `provisional=true` unless the builder's thresholds are manual-sourced; distinguish `cites_manual` from `calibrated_to_manual`.
+6. **MED SK-089 cited but not tested** (`sakata_dalton.py:164`): implement the SK-089 rejection-candle families as a grade check (read the rule text in `design/research/teachers/sakata_rules.json`); remove SK-089 from passed evidence when the candle doesn't match.
+7. **MED missing liquidity counted as passed** (`dispatcher.py:191,454`): keep `missing` separate from `passed`; never cite missing gates as evidence.
+
+## After fixing
+- Rebuild: `python web/tools/teachers/dispatcher.py --session 2026-10-30` (check its CLI) then decisions (`web/tools/decisions.py`, check CLI) so `teachers.json` / `decisions.json` reflect the fixes. Report fire counts before → after per teacher.
+- Tests: teachers tests, `web/tools/test_decisions.py`, pe_survival tests, snipes/build_setups tests that touch sizing, `web/tools/test_refresh_w2.py`. All green.
+- Append ONE line to `design/MODEL_WORK_LOG.jsonl`: attribution_id `attr-satmaps-pe-review-fixes-20261101-001`, model `gpt-6.1-terra`, host `codex exec (danger-full-access, owner-approved)`.
+Final message ≤120 words: per finding fixed/not with file:line, fire counts before→after, test counts.

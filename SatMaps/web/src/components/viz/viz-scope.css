@@ -1,0 +1,26 @@
+/* Shared hover layer (VizScope, VISUAL_REDESIGN_SPEC 3.6: M1 focus + context, M2 group brushing, M4 floating card).
+   Ink only: the lift is a ring and the dim is 30 % opacity. No blue here (blue is ACT only). Reduced motion: no transitions. */
+
+.viz-scope { display: contents; }
+
+/* M1: every mark can take focus; the hovered one lifts, the others in the same scope dim to 30 % */
+[data-viz-mark] { transform-box: fill-box; transform-origin: center; transition: opacity 160ms ease, transform 160ms ease, box-shadow 160ms ease; }
+/* focus: VizScope sets data-viz-focus on the hovered mark's chart and data-viz-on on the hovered mark and its group row's marks */
+[data-viz-focus] [data-viz-mark]:not([data-viz-on]) { opacity: 0.3; }
+[data-viz-focus] [data-viz-mark][data-viz-on] { opacity: 1; }
+[data-viz-mark]:hover:not(.viz-rbl-row):not(.mp-smf-cell):not(.viz-share) { transform: scale(1.15); box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--text); z-index: 2; }
+[data-viz-mark]:hover.viz-rbl-row, [data-viz-mark]:hover.mp-smf-cell, [data-viz-mark]:hover.viz-share { box-shadow: inset 0 0 0 2px var(--text); }
+
+/* M2: a group that is not the hovered one (set by VizScope on the bus) */
+[data-viz-gx] { opacity: 0.3; }
+
+/* M4: the floating card (position fixed at the mark, 280 px, ink frame) */
+.viz-float { position: fixed; z-index: 60; width: 280px; box-sizing: border-box; background: var(--card); border: 2px solid var(--text); box-shadow: var(--shadow-overlay); padding: 10px 12px; font-size: 12px; pointer-events: none; animation: viz-float-in 120ms ease-out; }
+.viz-float.is-pinned { pointer-events: auto; }
+.viz-float .viz-hc-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.viz-float .viz-hc-line { color: var(--text-2); line-height: 1.35; }
+@keyframes viz-float-in { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-viz-mark], .viz-float { transition: none !important; animation: none !important; }
+}

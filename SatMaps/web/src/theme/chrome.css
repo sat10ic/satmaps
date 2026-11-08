@@ -1,0 +1,8 @@
+/* CHROME BLUE (UX v2 section 2.3). Blue outside the data area is allowed in exactly three places, and only this file may name a blue token for them:
+   1. the brand block   2. the 4 px underline under the active nav item   3. the current-step marker in the TONIGHT spine.
+   Nothing else in the app uses --signal; test src/theme/bluelaw.test.ts pins that. */
+.sm-root .sm-brand, .satmaps-app .brand { background: var(--signal); color: var(--on-solid); }
+.sm-root .sm-brand .sm-wordmark { color: var(--on-solid); }
+.sm-root .sm-nav a.is-selected { background: transparent; color: var(--text); box-shadow: inset 0 -4px 0 var(--signal); }
+.sm-root .sm-nav a.is-selected:hover { background: var(--text); color: var(--page); box-shadow: inset 0 -4px 0 var(--signal); }
+.tn-mark.is-current { background: var(--signal); border-color: var(--signal); }

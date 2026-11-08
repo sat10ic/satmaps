@@ -1,0 +1,26 @@
+AGENT REPORT (candidate workspace node, excerpt, faithful):
+
+files: views/candidate.js (NEW 1384 lines) - candidate workspace view: header strip, chart via modules/chart.js,
+three-part evidence rail, Context Coach, W/A/S footer with append-only records, inspector summary, blocked-name
+disabling. styles/candidate.css (NEW 960 lines). tests/test_v2_e2e.cjs (NEW 865 lines) - candidate subset e2e.
+desk_v2.src.html (MODIFIED) - added script/link tags and install() call. tools/build_desk_v2.cjs (MODIFIED,
+inliner/manifest only) - linked v2 stylesheets concatenated into ONE style element; modules/ dir ban now applies
+only outside design/desk_v2/. Rebuilt artifacts.
+
+green: node design/desk_v2/tests/test_v2_e2e.cjs -> test_v2_e2e (candidate subset): 100 PASSED, 0 FAILED (exit 0).
+Sibling gates green afterwards: test_v2_structure.cjs 158 PASSED/0 FAILED (not touched by me), test_chart_module.cjs
+152/0, test_v2_payload_parity.cjs 42/0, test_desk_presentation_state.cjs 69/0. node tools/build_desk_v2.cjs --twice
+-> 804692 bytes, 14 files inlined, byte-identical, smoke ready/network 0/pageErrors 0/1 stylesheet/16px body.
+
+build: sha256(desk_v2.html) = 9dfad75b4b7e74116f842f245fbc3311c415c027ecc705e2a6f21b1e89bba0ed; manifest sha256
+f63f167ac74579800112faceb780ec5a9df436572cc549e6f821aa7805338dab; determinism YES.
+
+red_evidence: the same test ran before candidate.js existed -> exit 1, 28 PASSED, 67 FAILED. Three product bugs
+surfaced by the loop were fixed in my code. The shared test was never edited.
+
+deviations: DECLARED E2E SHORTFALL: the hero -> constituent entry leg (clicking a heat tile or the candidate
+queue to OPEN the workspace) is NOT covered - it belongs to EOD_THEME_HERO and extends this same file. CSS
+location: rules live in styles/candidate.css (one writer per file preserved). Builder change beyond adding files:
+stylesheets concatenated into one style element. Chart fed only the events pack's declared per-name AVWAP; no MA
+overlay drawn and no AVWAP invented. Raw drills hold technical ids inside closed details. Extra review images
+09..15 are my captures of the selected state (additive evidence, not the orchestrator matrix).

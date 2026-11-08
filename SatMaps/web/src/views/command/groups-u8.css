@@ -1,0 +1,13 @@
+/* U8 (COMMAND groups card): one share column that stacks the k/n bar and the 10-session strip; the header keeps its badge inside the card;
+   the NEW | CLASSIC toggle reads the same on the card header as anywhere else (selected = ink fill, never inverted). Ink only. */
+.cm-gshare { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cm-groups .cm-h { flex-wrap: nowrap; overflow: visible; }
+.cm-groups .cm-h .evb, .cm-groups .cm-h .ubadge { margin-right: 8px; flex: none; }
+.cm-groups .viz-seg { background: var(--card); border-color: var(--text); color: var(--text); }
+.cm-groups .viz-seg-opt { color: var(--text); background: var(--card); }
+.cm-groups .viz-seg-opt.is-selected { background: var(--text); color: var(--card); }
+/* the card header is dark (ink ground, card-coloured text): the toggle takes the inverse, so the selected option is a light fill */
+.cm-groups .cm-h .viz-seg { background: transparent; border-color: var(--card); }
+.cm-groups .cm-h .viz-seg-opt { color: var(--card); background: transparent; }
+.cm-groups .cm-h .viz-seg-opt.is-selected { background: var(--card); color: var(--text); }
+.cm-groups .cm-h { flex-wrap: wrap; row-gap: 4px; }

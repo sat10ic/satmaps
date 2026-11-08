@@ -1,0 +1,193 @@
+/* styles/tray.css - Desk v2 pin / compare tray components (build-graph node SELECTION_FABRIC).
+   -------------------------------------------------------------------------------------------
+   Owner: the selection-fabric slice (one writer per file). This file declares no token of its own and
+   no root-level rule: every selector is scoped under `.desk-v2`, so nothing here can leak into
+   another artifact. Colours, spacing, type sizes, the focus ring and the target floor all come from
+   the token layer declared in desk_v2.css, so no raw hex colour and no raw px literal appears in any
+   rule body here.
+
+   What it styles (design/DESIGN_OVERLAYS_20260921.md law 8: desk tokens only, 16px body floor):
+     * the inspector's pin control, the tray's own visible opener and the decision footer's P2
+       "Decisions" drawer opener - all >= 44px targets in the desk's quiet-button language. The tray
+       opener sits exactly where the compare line always sat, so the declared comparison text the e2e
+       suite reads did not move; the drawer opener sits in the records box it opens from;
+     * the tray body the fabric renders (views/candidate.js builds the DOM, tokens only): the
+       pinned-name section and the compared-name cards, each a paper slip inside the overlay panel with
+       its declared reading line, its source/session line and its own Remove control; the standing
+       declaration lines stay at the 16px floor. The P2 drawer's body is the in-flow records list
+       node itself, so its records keep the styles the decision footer already declares - the only
+       drawer-only rule is the list's own absence row (`.dv2-record-none`).
+   The tray adds NO motion of its own: the only transition on this surface is the fabric's own
+   open/close opacity (styles/overlay.css), which its reduced-motion block removes entirely. */
+
+/* BLOCK: tray */
+/* ---------------------------------------------------------------- inspector controls */
+.desk-v2 .dv2-cand-pin-line {
+  margin: var(--dv2-space-3) 0 0;
+}
+
+.desk-v2 .dv2-cand-pin,
+.desk-v2 .dv2-cand-tray-open,
+.desk-v2 .dv2-cand-records-open {
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-4);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-cand-pin:hover,
+.desk-v2 .dv2-cand-tray-open:hover,
+.desk-v2 .dv2-cand-records-open:hover {
+  border-color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-pin:focus-visible,
+.desk-v2 .dv2-cand-tray-open:focus-visible,
+.desk-v2 .dv2-cand-records-open:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* the pinned state is carried by the control's own word ("Unpin this name") and its aria-pressed
+   value; the border only echoes it, it never carries the state alone */
+.desk-v2 .dv2-cand-pin[aria-pressed="true"] {
+  border-color: var(--dv2-state-selected-ink);
+  background: var(--dv2-accent-quiet);
+}
+
+.desk-v2 .dv2-cand-pin[disabled] {
+  color: var(--dv2-ink-faint);
+  cursor: not-allowed;
+}
+
+.desk-v2 .dv2-cand-compare-line {
+  margin: 0;
+}
+
+.desk-v2 .dv2-cand-compare-note,
+.desk-v2 .dv2-cand-records-note {
+  margin: var(--dv2-space-2) 0 0;
+  color: var(--dv2-ink-muted);
+}
+
+/* ---------------------------------------------------------------- the drawer body (P2)
+   The drawer's body is the in-flow list node itself, so nothing here restyles a record: the list and
+   its rows keep the styling the decision footer already declared. The one drawer-only case is the
+   list's own absence statement, which the list carries while it is inside the panel (a sibling line
+   would stay behind in the footer): it is the same 16px muted line, rendered as the list's own row. */
+.desk-v2 .dv2-record-none {
+  list-style: none;
+}
+
+/* ---------------------------------------------------------------- the tray body */
+.desk-v2 .dv2-tray {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dv2-space-4);
+  max-width: var(--dv2-measure);
+}
+
+.desk-v2 .dv2-tray-note {
+  margin: 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-tray-sec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dv2-space-2);
+  margin: 0;
+  padding: var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-tray-heading {
+  margin: 0;
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-tray-count,
+.desk-v2 .dv2-tray-line {
+  margin: 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-tray-sym {
+  font-family: var(--dv2-font-ui);
+  font-weight: 600;
+}
+
+.desk-v2 .dv2-tray-later,
+.desk-v2 .dv2-tray-empty-line,
+.desk-v2 .dv2-tray-empty {
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-tray-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dv2-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-v2 .dv2-tray-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dv2-space-2);
+  margin: 0;
+  padding: var(--dv2-space-3);
+  background: var(--dv2-paper-sunken);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-tray-clear,
+.desk-v2 .dv2-tray-remove {
+  align-self: flex-start;
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-4);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-tray-clear:hover,
+.desk-v2 .dv2-tray-remove:hover {
+  border-color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-tray-clear:focus-visible,
+.desk-v2 .dv2-tray-remove:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+.desk-v2 .dv2-tray-clear[disabled] {
+  color: var(--dv2-ink-faint);
+  cursor: not-allowed;
+}
+/* END BLOCK: tray */

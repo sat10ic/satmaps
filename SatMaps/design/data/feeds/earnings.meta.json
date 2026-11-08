@@ -1,0 +1,25 @@
+{
+ "feed": "earnings",
+ "status": "BLOCKED",
+ "reason": "earningspulse.ai has no unattended export: non-browser requests get a Vercel Security Checkpoint (HTTP 429, X-Vercel-Mitigated: challenge) and the old ingester's input is a hand-saved page dump (indicators/90_reference/EP.txt, saved 2026-09-14). No snapshot newer than that exists in design/data/feeds/_snapshots/.",
+ "asof": null,
+ "fetched_at": "2026-11-08T15:16:47+05:30",
+ "source_urls": [
+  "https://earningspulse.ai/earnings"
+ ],
+ "row_count": 0,
+ "since": "2026-09-21",
+ "until": "2026-11-08",
+ "data_file": "design/data/feeds/ep_earnings_new.jsonl",
+ "owner_steps": [
+  "Open https://earningspulse.ai/earnings in Chrome and wait for it to load (no login needed). Previous month: the left arrow, i.e. https://earningspulse.ai/earnings?week=-6.",
+  "F12 -> Console -> paste the contents of SatMaps/tools/feeds/ep_snapshot_snippet.js -> Enter. The browser downloads ep_page_<date>_<view>.txt.",
+  "Move the file(s) into SatMaps/design/data/feeds/_snapshots/ (create the folder if missing).",
+  "Run: python tools/feeds/earnings_restore.py  (then python tools/feeds/check_feeds.py)."
+ ],
+ "snapshot_dir": "design/data/feeds/_snapshots/",
+ "probe": null,
+ "last_success": null,
+ "previous_asof": null,
+ "previous_data_retained": false
+}

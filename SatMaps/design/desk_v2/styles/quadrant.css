@@ -1,0 +1,388 @@
+/* styles/quadrant.css - Desk v2 raw tightness/activity quadrant components (build-graph node
+   QUADRANT_SEMANTICS).
+   -------------------------------------------------------------------------------------------
+   Ownership: this file is written by the quadrant slice only (one writer per file,
+   design/DESK_V2_EXECUTION_MAP.md rule 1). It declares no token of its own and no root-level rule:
+   every selector is scoped under `.desk-v2`, so nothing here can leak into another artifact. All
+   colours, spacing, type sizes, the focus ring and the target floor come from the token layer
+   declared in desk_v2.css, so no raw hex colour and no raw px literal appears in any rule body.
+
+   What it styles (SPEC section 5 quadrant element + section 4.2 shared interaction):
+     * the surface frame: title, the boundary sentence, the two axis declarations and the visible
+       exact range line - reading copy at the 16px floor (--dv2-text-body), never smaller;
+     * the plot: an svg grid/frame/tick surface with a DOM layer of real >=44px point controls above
+       it. Hover is a 1px outline on the control, selection is a 2px outline, a mark is a 3px double
+       outline and focus draws the shared focus ring - so every state is outline-shaped and the
+       colour never carries one alone (the label, the readout line, the aria attributes and the
+       printed count carry it too);
+     * the lasso controls, the search-to-focus control and the pop-up rows: quiet paper buttons at
+       the declared target floor;
+     * the Unplaced list: plain rows, one per name, each with its metric-specific reason.
+   This file declares NO motion: no transition, no animation and no auto-play exists on this
+   surface, so `prefers-reduced-motion: reduce` has nothing to remove and parity is structural
+   (the persistent outlines, the label and the state words survive by construction).
+*/
+
+/* BLOCK: quadrant */
+/* ---------------------------------------------------------------- frame + reading copy */
+.desk-v2 .dv2-quadrant {
+  display: block;
+}
+
+.desk-v2 .dv2-quad {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-quad-title {
+  margin: 0 0 var(--dv2-space-2);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-quad-lede,
+.desk-v2 .dv2-quad-range {
+  margin: 0 0 var(--dv2-space-3);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-quad-range {
+  color: var(--dv2-ink);
+}
+
+/* ---------------------------------------------------------------- axis declarations */
+.desk-v2 .dv2-quad-axes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dv2-space-4);
+  margin: 0 0 var(--dv2-space-4);
+}
+
+.desk-v2 .dv2-quad-axis {
+  flex: 1 1 var(--dv2-cell-min);
+  min-width: 0;
+  padding: var(--dv2-space-3) var(--dv2-space-4);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-quad-axis-title {
+  margin: 0 0 var(--dv2-space-2);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-quad-axis-def,
+.desk-v2 .dv2-quad-axis-meta {
+  margin: 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-quad-axis-meta {
+  margin-top: var(--dv2-space-2);
+}
+
+/* ---------------------------------------------------------------- the plot */
+.desk-v2 .dv2-quad-plot {
+  position: relative;
+  display: block;
+  margin: 0 0 var(--dv2-space-3);
+  padding: 0;
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-quad-svg-host {
+  display: block;
+}
+
+.desk-v2 .dv2-quad-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-quad-frame {
+  stroke: var(--dv2-rule-strong);
+}
+
+.desk-v2 .dv2-quad-gridline {
+  stroke: var(--dv2-rule);
+}
+
+.desk-v2 .dv2-quad-tick {
+  fill: var(--dv2-ink-muted);
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-body);
+}
+
+.desk-v2 .dv2-quad-caption {
+  fill: var(--dv2-ink-faint);
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-body);
+}
+
+.desk-v2 .dv2-quad-mark {
+  fill: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-quad-point-label {
+  fill: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+}
+
+/* the point layer: real controls at the declared target floor, above the svg */
+.desk-v2 .dv2-quad-points {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.desk-v2 .dv2-quad-point {
+  position: absolute;
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--dv2-radius-2);
+  color: var(--dv2-ink);
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+/* hover: 1px outline only (SPEC 4.2) */
+.desk-v2 .dv2-quad-point[data-dv2-hover="true"] {
+  outline: var(--dv2-outline-hover) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* a marked name: a 3px double outline - a shape, not just a colour */
+.desk-v2 .dv2-quad-point[data-dv2-marked="true"] {
+  outline: var(--dv2-focus-width) double var(--dv2-ink-muted);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* selection: 2px outline + the label (drawn in the svg) + aria-selected */
+.desk-v2 .dv2-quad-point[aria-selected="true"] {
+  outline: var(--dv2-outline-selected) solid var(--dv2-state-selected-ink);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+.desk-v2 .dv2-quad-point:focus,
+.desk-v2 .dv2-quad-point:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* ---------------------------------------------------------------- readout, notes, controls */
+.desk-v2 .dv2-quad-readout {
+  margin: 0 0 var(--dv2-space-3);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-4);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-sunken);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-quad-notes {
+  display: block;
+  margin: 0 0 var(--dv2-space-4);
+}
+
+.desk-v2 .dv2-quad-note {
+  margin: 0 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-quad-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dv2-space-2) var(--dv2-space-4);
+  margin: 0 0 var(--dv2-space-3);
+}
+
+.desk-v2 .dv2-quad-search-label {
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-quad-search {
+  min-width: var(--dv2-cell-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-quad-search:focus,
+.desk-v2 .dv2-quad-search:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+.desk-v2 .dv2-quad-search-note {
+  flex: 1 1 var(--dv2-cell-min);
+  min-width: 0;
+  margin: 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-quad-lasso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dv2-space-2) var(--dv2-space-4);
+  margin: 0 0 var(--dv2-space-3);
+}
+
+.desk-v2 .dv2-quad-lasso-status {
+  flex: 1 1 var(--dv2-cell-min);
+  min-width: 0;
+  margin: 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-quad-btn {
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-4);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-quad-btn:hover {
+  border-color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-quad-btn:focus,
+.desk-v2 .dv2-quad-btn:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* ---------------------------------------------------------------- the pop-up body */
+.desk-v2 .dv2-quad-marked-intro,
+.desk-v2 .dv2-quad-marked-empty,
+.desk-v2 .dv2-quad-marked-reading {
+  margin: 0 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-quad-marked-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dv2-space-2) var(--dv2-space-4);
+  padding: var(--dv2-space-3) 0;
+  border-top: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+.desk-v2 .dv2-quad-marked-reading {
+  flex: 1 1 var(--dv2-cell-min);
+  min-width: 0;
+  margin: 0;
+  color: var(--dv2-ink);
+}
+
+/* ---------------------------------------------------------------- the unplaced list */
+.desk-v2 .dv2-quad-unplaced {
+  display: block;
+  margin: 0 0 var(--dv2-space-4);
+  padding: var(--dv2-space-3) var(--dv2-space-4);
+  background: var(--dv2-paper-sunken);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-quad-unplaced-title {
+  margin: 0 0 var(--dv2-space-2);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-quad-unplaced-list {
+  margin: 0;
+  padding: 0 0 0 var(--dv2-space-6);
+}
+
+.desk-v2 .dv2-quad-unplaced-row,
+.desk-v2 .dv2-quad-unplaced-empty,
+.desk-v2 .dv2-quad-unplaced-symbol {
+  margin: 0 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+}
+
+/* ---------------------------------------------------------------- the raw drill */
+.desk-v2 .dv2-quad-raw {
+  margin: 0;
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-quad-raw-summary {
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) 0;
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-muted);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-quad-raw-code {
+  display: block;
+  margin: var(--dv2-space-2) 0 0;
+  padding: var(--dv2-space-3);
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+  overflow-wrap: break-word;
+}
+/* END BLOCK: quadrant */

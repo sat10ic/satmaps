@@ -1,0 +1,356 @@
+{
+ "attribution_id": "attr-satmaps-s20-ca-circuits-20261004-sub01",
+ "node": "S-20",
+ "step": "E6",
+ "generated": "2026-10-04T16:25:54",
+ "lane": "engine only; no product build; no promotion; canonical artifacts read-only",
+ "spec_refs": [
+  "design/ENGINE_CORE_AUDIT_2026-09-27.md sec.9 fix list #6 (rule, verbatim)",
+  "design/ENGINE_CORE_AUDIT_2026-09-27.md F8 (sec.0/5), F11 (sec.5)",
+  "design/SATMAPS_V1_CONSOLIDATED_SPEC_2026-09-28.md sec.5 (E6)"
+ ],
+ "rule": {
+  "quote": "Circuit rule: when the exit bar has h==l and is at or below the stop, roll the exit to the next tradable open. Exclude the BZ series.",
+  "locked_bar": "h == l, both finite",
+  "applies_when": "exit bar locked; for a STOP exit the locked price is at or below the executed stop by construction (gap-through: l == o == exit; stop-traded-into: l <= live stop == exit), so the rule applies to every locked stop-exit bar; the plan-stop subset is a diagnostic only (moved stops: BE P2-P5, higher-lows trail P6)",
+  "roll": "skip subsequent bars that are themselves locked at/below the executed stop (not tradable for an exit); fill at the first subsequent bar's open; bounded by ROLL_HORIZON = 70 sessions, else censored (no fill)",
+  "bz_exclusion": "series == 'BZ' excluded (case-insensitive); EQ/BE/other kept",
+  "trade_sim_touched": false,
+  "contradiction_recorded": "master spec sec.11.3 claims 'the existing conservative gap and circuit fills'; audit F8 finds no circuit logic in tools/trade_sim.py - recorded, not smoothed; this tool does not modify trade_sim.py"
+ },
+ "impact_sample": {
+  "population": "E2 filled trades with exit_rule == 'STOP' (audit's 111,074 population)",
+  "exit_bar_derivation": "exit bar = signal session + hold_days in the symbol's own session sequence (trade_sim.py:657 hold_days = final_idx - entry_idx; entry_idx = -1 for E2)",
+  "n_e2_stop_exits": 110660,
+  "n_exit_bars_checked": 110660,
+  "exit_check_mismatches": 0,
+  "exit_check_skips": {
+   "no_panel_map": 0,
+   "hold_days_missing": 0,
+   "signal_session_not_in_panel": 0,
+   "exit_bar_past_data_end": 0
+  },
+  "exit_check_mismatch_examples": [],
+  "n_locked": 9075,
+  "locked_pct": 0.08200795228628231,
+  "n_locked_plan_stop_subset": 5541,
+  "n_locked_above_plan_stop": 3534,
+  "rule_applied_to_all_locked": true,
+  "audit_crosscheck": {
+   "audit_n_total": 111074,
+   "audit_n_locked": 9181,
+   "audit_locked_pct": 0.0827
+  },
+  "rolled": {
+   "n_rolled": 9014,
+   "n_censored": 61,
+   "mean_recorded_net_r": -0.004694981270549929,
+   "mean_rolled_net_r": -1.211815088367609,
+   "delta_net_r": -1.2071201070970592,
+   "sessions_delayed_min": 1,
+   "sessions_delayed_median": 1,
+   "sessions_delayed_max": 32
+  },
+  "sample_rows": [
+   {
+    "sym": "3IINFOTECH",
+    "session": "2021-01-07",
+    "exit_date": "2021-01-14",
+    "recorded_net_r": -0.19783576785038764,
+    "recorded_gross_r": 0.16666401757302757,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -1.5311669819088096,
+    "new_gross_r": -1.1666671964853945
+   },
+   {
+    "sym": "AARVEEDEN",
+    "session": "2020-12-15",
+    "exit_date": "2020-12-22",
+    "recorded_net_r": -0.1814346724583742,
+    "recorded_gross_r": -0.06521724708134098,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -0.5944777901617266,
+    "new_gross_r": -0.4782603647846934
+   },
+   {
+    "sym": "AARVEEDEN",
+    "session": "2020-12-15",
+    "exit_date": "2020-12-22",
+    "recorded_net_r": -0.1814346724583742,
+    "recorded_gross_r": -0.06521724708134098,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -0.5944777901617266,
+    "new_gross_r": -0.4782603647846934
+   },
+   {
+    "sym": "AARVEEDEN",
+    "session": "2020-12-15",
+    "exit_date": "2020-12-22",
+    "recorded_net_r": -0.1814346724583742,
+    "recorded_gross_r": -0.06521724708134098,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -0.5944777901617266,
+    "new_gross_r": -0.4782603647846934
+   },
+   {
+    "sym": "AARVEEDEN",
+    "session": "2020-12-15",
+    "exit_date": "2020-12-22",
+    "recorded_net_r": -0.1814346724583742,
+    "recorded_gross_r": -0.06521724708134098,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -0.5944777901617266,
+    "new_gross_r": -0.4782603647846934
+   },
+   {
+    "sym": "AARVEEDEN",
+    "session": "2020-12-15",
+    "exit_date": "2020-12-22",
+    "recorded_net_r": -0.1814346724583742,
+    "recorded_gross_r": -0.06521724708134098,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -0.5944777901617266,
+    "new_gross_r": -0.4782603647846934
+   },
+   {
+    "sym": "ABAN",
+    "session": "2019-03-06",
+    "exit_date": "2019-03-19",
+    "recorded_net_r": -1.1046567205433422,
+    "recorded_gross_r": -1.0466101078492573,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -1.350419577609536,
+    "new_gross_r": -1.2923729649154512
+   },
+   {
+    "sym": "ABAN",
+    "session": "2019-03-06",
+    "exit_date": "2019-03-19",
+    "recorded_net_r": -1.1046567205433422,
+    "recorded_gross_r": -1.0466101078492573,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -1.350419577609536,
+    "new_gross_r": -1.2923729649154512
+   },
+   {
+    "sym": "ABAN",
+    "session": "2019-03-06",
+    "exit_date": "2019-03-19",
+    "recorded_net_r": -1.1046567205433422,
+    "recorded_gross_r": -1.0466101078492573,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -1.350419577609536,
+    "new_gross_r": -1.2923729649154512
+   },
+   {
+    "sym": "ABAN",
+    "session": "2024-08-13",
+    "exit_date": "2024-08-26",
+    "recorded_net_r": 0.9581044571999495,
+    "recorded_gross_r": 1.1134529635940518,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": 0.5156402485922094,
+    "new_gross_r": 0.6709887549863116
+   },
+   {
+    "sym": "ABAN",
+    "session": "2024-08-13",
+    "exit_date": "2024-08-26",
+    "recorded_net_r": 0.7501906021944189,
+    "recorded_gross_r": 0.8718276415443713,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": 0.40374352264007995,
+    "new_gross_r": 0.5253805619900324
+   },
+   {
+    "sym": "ABAN",
+    "session": "2024-08-13",
+    "exit_date": "2024-08-26",
+    "recorded_net_r": 0.7501906021944189,
+    "recorded_gross_r": 0.8718276415443713,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": 0.40374352264007995,
+    "new_gross_r": 0.5253805619900324
+   },
+   {
+    "sym": "ABGSHIP",
+    "session": "2019-05-06",
+    "exit_date": "2019-05-10",
+    "recorded_net_r": -1.1350000214576754,
+    "recorded_gross_r": -1.0,
+    "rolled": true,
+    "sessions_delayed": 2,
+    "new_net_r": -1.468333884610158,
+    "new_gross_r": -1.3333338631524823
+   },
+   {
+    "sym": "ABGSHIP",
+    "session": "2019-05-06",
+    "exit_date": "2019-05-10",
+    "recorded_net_r": -1.1350000214576754,
+    "recorded_gross_r": -1.0,
+    "rolled": true,
+    "sessions_delayed": 2,
+    "new_net_r": -1.468333884610158,
+    "new_gross_r": -1.3333338631524823
+   },
+   {
+    "sym": "ABGSHIP",
+    "session": "2019-05-06",
+    "exit_date": "2019-05-10",
+    "recorded_net_r": -1.1350000214576754,
+    "recorded_gross_r": -1.0,
+    "rolled": true,
+    "sessions_delayed": 2,
+    "new_net_r": -1.468333884610158,
+    "new_gross_r": -1.3333338631524823
+   },
+   {
+    "sym": "ADANIPOWER",
+    "session": "2021-06-07",
+    "exit_date": "2021-06-17",
+    "recorded_net_r": -0.415010183558827,
+    "recorded_gross_r": -0.38338654408936484,
+    "rolled": true,
+    "sessions_delayed": 2,
+    "new_net_r": -1.1626142370338088,
+    "new_gross_r": -1.1309905975643466
+   },
+   {
+    "sym": "ADANIPOWER",
+    "session": "2021-06-07",
+    "exit_date": "2021-06-17",
+    "recorded_net_r": 0.3794519978042945,
+    "recorded_gross_r": 0.4110756372737567,
+    "rolled": true,
+    "sessions_delayed": 2,
+    "new_net_r": -1.1626142370338088,
+    "new_gross_r": -1.1309905975643466
+   },
+   {
+    "sym": "ADANIPOWER",
+    "session": "2021-06-07",
+    "exit_date": "2021-06-17",
+    "recorded_net_r": -0.415010183558827,
+    "recorded_gross_r": -0.38338654408936484,
+    "rolled": true,
+    "sessions_delayed": 2,
+    "new_net_r": -1.1626142370338088,
+    "new_gross_r": -1.1309905975643466
+   },
+   {
+    "sym": "ADANIPOWER",
+    "session": "2021-06-07",
+    "exit_date": "2021-06-17",
+    "recorded_net_r": 0.3794519978042945,
+    "recorded_gross_r": 0.4110756372737567,
+    "rolled": true,
+    "sessions_delayed": 2,
+    "new_net_r": -1.1626142370338088,
+    "new_gross_r": -1.1309905975643466
+   },
+   {
+    "sym": "ADSL",
+    "session": "2021-04-08",
+    "exit_date": "2021-06-01",
+    "recorded_net_r": 1.1445121305200117,
+    "recorded_gross_r": 1.2254341148687236,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": 0.8034714896507016,
+    "new_gross_r": 0.8843934739994135
+   },
+   {
+    "sym": "ADSL",
+    "session": "2021-04-08",
+    "exit_date": "2021-06-01",
+    "recorded_net_r": 1.1445121305200117,
+    "recorded_gross_r": 1.2254341148687236,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": 0.8034714896507016,
+    "new_gross_r": 0.8843934739994135
+   },
+   {
+    "sym": "ADSL",
+    "session": "2021-05-10",
+    "exit_date": "2021-06-01",
+    "recorded_net_r": 0.5129173748549478,
+    "recorded_gross_r": 0.5803571033234526,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": 0.2495244675347146,
+    "new_gross_r": 0.31696419600321935
+   },
+   {
+    "sym": "ADSL",
+    "session": "2021-05-25",
+    "exit_date": "2021-06-01",
+    "recorded_net_r": -0.5723427888292689,
+    "recorded_gross_r": -0.4237283313796472,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -1.0723431121088236,
+    "new_gross_r": -0.923728654659202
+   },
+   {
+    "sym": "ADSL",
+    "session": "2021-05-25",
+    "exit_date": "2021-06-01",
+    "recorded_net_r": -0.5723427888292689,
+    "recorded_gross_r": -0.4237283313796472,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -1.0723431121088236,
+    "new_gross_r": -0.923728654659202
+   },
+   {
+    "sym": "ADSL",
+    "session": "2021-05-25",
+    "exit_date": "2021-06-01",
+    "recorded_net_r": -0.5723427888292689,
+    "recorded_gross_r": -0.4237283313796472,
+    "rolled": true,
+    "sessions_delayed": 1,
+    "new_net_r": -1.0723431121088236,
+    "new_gross_r": -0.923728654659202
+   }
+  ]
+ },
+ "bz_exclusion": {
+  "series_counts_filled_trades": {
+   "BE": 417298,
+   "EQ": 5575101,
+   "BZ": 38311
+  },
+  "n_filled_trades": 6030710,
+  "bz_excluded_filled_trades": 38311,
+  "audit_crosscheck": {
+   "audit_EQ": "5.58M",
+   "audit_BE": 419664,
+   "audit_BZ": 38367
+  },
+  "note": "exclusion reported as counts; canonical artifacts not rewritten; BE (T2T) stays, per audit sec.5"
+ },
+ "unit_tests": "pure rule functions are unit-tested with synthetic bars in tools/test_s20_corporate_actions_circuits.py (locked-at-stop roll, upper-lock no-roll, consecutive locks, horizon censoring, BZ case rules)",
+ "no_promotion": "No promotion: not referenced by config/gates.json; canonical cells, net-R sidecars and ui/ untouched.",
+ "limitations": [
+  "E1/E3 exit bars are not derivable from the trade record (barwalk receipt: 'The artifact carries no exit-session column, so hold_days is the only record of where a trade ended'); the impact sample is E2-only, exactly like the audit's figure.",
+  "The roll fills at the next tradable open regardless of its level; a fill below the stop is a real (worse) fill, not an error.",
+  "Censored trades (no tradable bar within 70 sessions) carry no R; counted, not force-filled.",
+  "Slippage/cost term unchanged from the recorded cost_frac; rolling only moves the exit.",
+  "Disclosed fix: the first run conflated the trades and panel symbol-code mappings (independent dicts) in the exit-bar lookup and the series join, producing nonsense (BE 90,195 / BZ 14, 82% exit mismatches). Fixed by name-keyed mapping; the prior console is kept beside this artifact and the corrected numbers are the ones recorded here."
+ ]
+}

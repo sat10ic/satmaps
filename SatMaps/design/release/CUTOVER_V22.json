@@ -1,0 +1,302 @@
+{
+ "record_id": "satmaps.cutover.v22",
+ "attribution_id": "attr-satmaps-v22-20260920-189",
+ "wave": "V22-CUTOVER",
+ "node_id": "V22",
+ "completed_at": "2026-09-21T00:27:15+05:30",
+ "status": "DONE - cutover record written and the post-cutover smoke is green except one carried, owner-gated red (see carried_reds). The build-graph node itself is flipped by the parent, not by this slice.",
+ "cutover_rule_applied": "'old surfaces removed only after V23 evidence archived' - the V23 evidence (closure 184/0, migration 42/0, rollback 17/0, manifest 11/0) is archived in design/release/ before any surface question was asked; nothing was removed (see legacy_surface_audit), so nothing was removed ahead of its evidence either.",
+ "artifact": {
+  "path": "design/build/desk.html",
+  "bytes": 1490843,
+  "sha256": "b160c0a5a40c9ee68c80ec93be62c9635bd89c6f7892e78722ae76c488de1313",
+  "determinism": "tools/build_desk.cjs --twice: the second build was byte-identical to the first (the same sha), 20 assets inlined, smoke 0 network / 0 page errors"
+ },
+ "build_manifest": {
+  "path": "design/build/manifest.json",
+  "bytes": 3312,
+  "sha256": "432f0e1efc54f77ba050e59ecddd9e46fb10cd927dab8806d437f1fbe97706bd",
+  "output_sha256": "b160c0a5a40c9ee68c80ec93be62c9635bd89c6f7892e78722ae76c488de1313",
+  "assets_inlined": 20
+ },
+ "release_manifest": {
+  "path": "design/release/RELEASE_MANIFEST_V23.json",
+  "note": "regenerated AFTER this record by tools/v23_release_manifest.cjs (11 PASSED, 0 FAILED). It does not pin this record, so this record can name it without a cycle; the manifest's own bytes are the authority for its sha256."
+ },
+ "findings_closed": [
+  {
+   "id": "V23-F1",
+   "what": "saved-state schema-version hook",
+   "applied_in": [
+    "design/prototype/rts_game.js"
+   ],
+   "anchors": [
+    "state.savedStateSchema = 3, beside plans: {} (the anchor the V23 report proposed)",
+    "window.__RTS_API.savedStateVersion(), beside honestStates/density (the anchor the V23 report proposed)"
+   ],
+   "proof": [
+    "node tools/v23_migration_check.cjs -> V23 MIGRATION: 42 PASSED, 0 FAILED (was 40/0; +2 assertions)",
+    "the product's own hook reports the schema version the record set is written in (__RTS_API.savedStateVersion() -> 3)",
+    "the CAPTURED record set carries that same version (design/release/fixtures/saved_state_v3_captured.json schema_version 3) - docFromCapture now takes the version from the PRODUCT, not from the tool's constant",
+    "the captured record set still round-trips: 'the SAME round trip on the desk's captured records loses NOTHING' and 'the round trip's only additions are the resolved journal uids, and every addition is declared in _migrated'",
+    "node tools/v23_rollback_rehearsal.cjs -> 17 PASSED, 0 FAILED, including 'the same rollback + re-forward on the desk's CAPTURED record set loses NOTHING'"
+   ],
+   "named_absence": "the desk still has no persistence layer: the version hook is applied and asserted, but nothing writes a saved document yet (recorded in the closure as NA-C)."
+  },
+  {
+   "id": "V23-F2",
+   "what": "the vendored Press Start 2P font shipped without its OFL text",
+   "applied_in": [
+    "design/prototype/fonts/PressStart2P-OFL.txt"
+   ],
+   "file": {
+    "path": "design/prototype/fonts/PressStart2P-OFL.txt",
+    "bytes": 6681,
+    "sha256": "cf97b8f42a64933afe62a252c673ab17252331efc4619c469db76d063168bdce"
+   },
+   "font_pin": {
+    "path": "design/prototype/fonts/PressStart2P-Regular.ttf",
+    "bytes": 118204,
+    "sha256": "034c77f1f05ec89421e4a63f0e3a4ca1ecf852cc6d2bf611f126f275728e017d"
+   },
+   "content": [
+    "section 1: the OFL text the font itself carries, extracted VERBATIM from its own `name` table - name ID 0 (copyright), ID 13 (License Description), ID 14 (License Info URL: http://scripts.sil.org/OFL)",
+    "section 2: the pin - the font's byte count and sha256, so the licence is provably FOR this binary",
+    "section 3: the canonical OFL 1.1 body, verbatim, with its source URL (https://openfontlicense.org/documents/OFL.txt), the fetch date and the sha256 of the fetched bytes (1d361a8f8e8ce6e68457dcd93fb56e162e6baa3bbb7e7573a290d44399f6b57e)"
+   ],
+   "proof": [
+    "node tools/test_v23_release_closure.cjs -> 184 PASSED, 0 FAILED (was 180/0; +4 assertions)",
+    "'Press Start 2P ships its OFL 1.1 text beside the font: PressStart2P-OFL.txt (6681 B, sha cf97b8f42a64933a...) carries the name table's own notice and URL verbatim, the font pin (sha 034c77f1f05ec894..., 118204 B) and the canonical licence body'",
+    "the release manifest pins the licence file itself (assets.vendored[2].licence_file_pin) and records V23-F2 as CLOSED"
+   ]
+  },
+  {
+   "id": "V23-F3",
+   "what": "the 2 journal symbol boxes span.jt were narrower than the longest ticker at 1440x900 (jt:KABRAEXTRU 80>74, jt:SHAREINDIA 80>74)",
+   "applied_in": [
+    "design/prototype/rts_app.css"
+   ],
+   "change": ".journal-entry's first grid column was the literal 74px; it is now minmax(80px, max-content), so the track takes the longest ticker (10 glyphs at --fs-sm 8px in the pixel face = 80px) and can never be narrower than its own content.",
+   "proof": [
+    "node tools/test_v23_release_closure.cjs -> 184 PASSED, 0 FAILED, including 'every journal symbol/turn box fits its own text at 1440x900 (V23-F3, closed): N box(es) on this surface, widest text 80px inside 80px'",
+    "'the V23-F3 journal-box measurement was not vacuous: N span.jt box(es) were measured at 1440x900 across the matrix, and none was narrower than its own text'"
+   ]
+  }
+ ],
+ "reconciliation_in_verify_rts_game": [
+  {
+   "item": "payload metric",
+   "before": "6 hand-listed files, 464 KB",
+   "after": "the AUTHORED INLINED SET: the 18 authored assets design/build/manifest.json inlines plus the page (19 files), cross-checked against that manifest by load.payload_metric_covers_the_inlined_set",
+   "measured": "1128 KB"
+  },
+  {
+   "item": "payload budget",
+   "before": "600 KB (third revision)",
+   "after": "1300 KB - FOURTH REVISION, dated, owner-approved, citing the owner's standing words 'yes, you can increase payload size' and the reason (the metric was widened FIRST; the ceiling follows the honest number). Nothing was trimmed and no file was dropped from the metric to fit the number.",
+   "reference": "design/V00A_RTS_BENCHMARK.json predeclared_budgets.payload_size (fourth revision, attr-satmaps-v22-20260920-189)"
+  },
+  {
+   "item": "FROZEN_ROUTES contract",
+   "before": "a 5-item snapshot; density.same_route_semantics_in_both asserted routes() === 5",
+   "after": "the LIVE route list read from the product (7: stack,map,dossier,quadrant,guru,events,dispatch) for the route contract, with the five frozen routes still asserted by name and required to be present; the TIER contract stays scoped to those five because the guru/events surfaces carry no [data-tier] slots at all (measured 0/0/0). Disclosed and dated in the harness."
+  },
+  {
+   "item": "hover harness error at :536",
+   "before": "locator.hover TimeoutError - the MENONBE node was outside the viewport and unreachable; every section behind :536 had never run",
+   "after": "the atlas is laid out at its AUTHORED scale for the interaction block and the node is scrolled into view BEFORE the timer starts; the shipped sr-only class is restored (and the scroll reset) afterwards. All sections behind :536 ran for the first time."
+  },
+  {
+   "item": "map.no_label_collisions",
+   "before": "RED: 34 labels, 561/561 pairs 'colliding'",
+   "after": "GREEN with the check UNCHANGED in what it asserts (zero overlapping label pairs): (a) the product's label culling now reserves the DRAWN text advance (canvas measureText, cached, re-measured when the font loads) instead of a 0.5/0.64 em-per-glyph estimate that under-reserved by ~2x - this removed 3 real overlaps at the authored scale (Consumer Durables ^ MOREPENLAB, Auto Components ^ TFCILTD, Capital Markets ^ SSWL); (b) the harness measures the atlas at its authored scale, because on the shipped sr-only 1px surface Chrome inflates SVG text boxes ~11x and every pair 'collides' (a measurement of nothing); (c) the reported text is the label's own text node, not textContent (which includes the <title> child and printed every territory name twice)."
+  },
+  {
+   "item": "focus order / focus return / review hotkey / recognition carrier",
+   "before": "5 checks red for stale premises exposed by the first complete run",
+   "after": "ORDER_PROBES.map re-pointed at the realigned map route (the two old probes matched nothing: index -1); the two focus-return checks use the roster row, the live visible invoker (the candidate list is hidden by the style contract AND lives inside the map section, so its rows are never laid out); the review hotkey is read from ROUTES (dispatch = key 7, the literal 5 opened the GURU FILE); the recognition proxy asserts the VISIBLE carrier (all three command buttons with their keys in the first viewport) instead of the .deal-note the style contract hides. Each change is dated and disclosed in the harness with its measured reason."
+  }
+ ],
+ "legacy_surface_audit": {
+  "question": "is any legacy/old surface still shipped or referenced, and should it be removed or deprecated?",
+  "method": "read the shipped prototype + the built artifact for surfaces hidden by the V00F style contract and for files the build inlines; then check every candidate against the frozen harnesses and the release manifest before touching anything",
+  "findings": [
+   "the campaign atlas (#atlas) ships inside .map-wrap.atlas-keep (1px, clipped, pointer-events none) - it is referenced by 20+ frozen checks in tools/verify_rts_game.cjs (map.*, drill.*, anim.*, linked.*, grammar.*) and by the app's own keyboard/pointer grammar, so it stays. Recorded, not removed.",
+   "the candidate list (#cand-body / .candidate-list) is hidden on the map route and lives inside the map screen section; it is referenced by the frozen list.* / trail.* / focus.* checks and by the app's command routing, so it stays. Recorded, not removed.",
+   "the legend, trailbar, dock, roster-rule, deal-note, telex-line, desk-trays, ladder-note, weakest, family-split, cohort-sheet, roster-mid and roster-right are hidden by the style contract; each is either referenced by a frozen check or carries accessible text that a screen reader still reads, so none was removed. Recorded.",
+   "no unreferenced legacy file is inlined by the build: the build's 20 assets are exactly the 18 authored sources + the 2 pinned vendored runtimes, and the harness now cross-checks its payload metric against that list."
+  ],
+  "decision": "NOTHING REMOVED OR ARCHIVED IN THIS SLICE. The rule was applied literally: a surface that a test or the manifest still references is not removed, and no surface was removed without evidence that it is unreferenced. The audit is recorded here so the next slice can act on it with the same evidence.",
+  "named_absence": "no removal was performed and therefore no removal evidence exists - the audit found no surface that is both unreferenced and safe to delete."
+ },
+ "removed_or_archived": [],
+ "checks_run": [
+  {
+   "command": "node tools/test_v23_release_closure.cjs",
+   "result": "V23 CLOSURE: 184 PASSED, 0 FAILED (exit 0)"
+  },
+  {
+   "command": "node tools/v23_migration_check.cjs",
+   "result": "V23 MIGRATION: 42 PASSED, 0 FAILED (exit 0)"
+  },
+  {
+   "command": "node tools/v23_rollback_rehearsal.cjs",
+   "result": "V23 ROLLBACK REHEARSAL: 17 PASSED, 0 FAILED (exit 0)"
+  },
+  {
+   "command": "node tools/v23_release_manifest.cjs",
+   "result": "V23 RELEASE MANIFEST: 11 PASSED, 0 FAILED -> design/release/RELEASE_MANIFEST_V23.json (regenerated after this record)"
+  },
+  {
+   "command": "node tools/verify_rts_game.cjs",
+   "result": "checks: 189, failed: 1 -> [\"a11y.size_budget\"] (ran TO COMPLETION: no abort, no harness error)"
+  },
+  {
+   "command": "node tools/test_v26_honest_state_matrix.cjs",
+   "result": "370 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_v19_gates.cjs",
+   "result": "47 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_v18_rmv_activity.cjs",
+   "result": "55 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_guru_file.cjs",
+   "result": "74 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_events_board.cjs",
+   "result": "52 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_metric_cards.cjs",
+   "result": "44 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_v20_unify_disclosure.cjs",
+   "result": "141 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_v25_live_monitor.cjs",
+   "result": "60 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_p0_feedin.cjs",
+   "result": "68 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/test_gameplay_mechanics.cjs",
+   "result": "ALL 13 PASSED"
+  },
+  {
+   "command": "node tools/test_v17_chart_events.cjs",
+   "result": "28 PASSED, 0 FAILED"
+  },
+  {
+   "command": ".venv-orderflow/python tools/test_rts_events.py",
+   "result": "RTS EVENTS E1: 107 PASSED, 0 FAILED"
+  },
+  {
+   "command": "node tools/lint_desk.cjs",
+   "result": "lint pass: true | violations: 0"
+  },
+  {
+   "command": "node tools/build_desk.cjs --twice",
+   "result": "1490843 bytes, 20 assets inlined, sha b160c0a5a40c9ee6...; second build byte-identical; smoke network 0 pageErrors 0"
+  },
+  {
+   "command": "node tools/capture_pixel_desk.cjs",
+   "result": "{\"errs\":[],\"ready\":true}"
+  }
+ ],
+ "carried_reds": [
+  {
+   "check": "a11y.size_budget (tools/verify_rts_game.cjs)",
+   "measured": {
+    "share_below_13px": 0.976,
+    "share_16px_plus": 0.024,
+    "distinct_sizes": 5,
+    "min_px": 8,
+    "total_text_nodes": 1597,
+    "histogram": {
+     "8px": 1488,
+     "10px": 6,
+     "12px": 64,
+     "16px": 37,
+     "24px": 2
+    }
+   },
+   "declared_in": "design/prototype/rts_tokens.css SIZE-BUDGET block (owner declaration: max_share_below_13px 0.85, min_share_16px_or_larger 0.08, min_size_px 8, 'Press Start 2P is native at 8px')",
+   "why_it_is_reported_not_fixed": "the desk is an 8px-native pixel desk by owner direction: 1488 of 1597 measured text nodes are 8px. The declaration is the owner's, in rts_tokens.css - a file this slice does not own - and re-typographising the desk is not a cutover action. The red was never measured before because the harness died at :536; it is measured now. The harness note that used to claim 'passes with a thin margin ... against a 35% cap' was stale and has been corrected in place.",
+   "status": "owner-gated; carried in the FAIL-set of this slice (the only FAIL in the 189-check harness)"
+  }
+ ],
+ "named_absences": [
+  "The V22 cutover is a RECORD plus reconciliations: no product surface was deleted, so there is no removal evidence to show (see legacy_surface_audit.named_absence).",
+  "The saved-state schema version hook is applied but nothing writes a saved document: the desk still has no persistence layer (NA-C in the closure).",
+  "The canonical OFL 1.1 body in the new licence file was fetched from https://openfontlicense.org/documents/OFL.txt during this slice; the font's own name table names the older http://scripts.sil.org/OFL address. Both are cited in the file; the fetched bytes' sha256 is recorded there so the copy can be checked without network access.",
+  "verify_rts_game.cjs was run in this slice (unlike the V23 slice, which left it to its owner): the atlas interaction and geometry checks run with the atlas laid out at its authored scale, because the shipped sr-only 1px surface cannot receive a real pointer. Disclosed in the harness and in its results notes.",
+  "The a11y size-budget scan still aggregates the five TIERED routes; the guru/events text is not in that aggregate (disclosed in the harness notes).",
+  "No human recognition run was performed in this slice either; the recognition proxy remains scripted (NA-A in the closure)."
+ ],
+ "changed_files": [
+  {
+   "path": "design/prototype/rts_game.js",
+   "bytes": 172755,
+   "sha256": "d42f779b4afa6583b502b24b729347155ab3bc097385bb28e34a79d63d6f44f1"
+  },
+  {
+   "path": "design/prototype/rts_app.css",
+   "bytes": 95754,
+   "sha256": "b8b049ba2e5c4f30249b12f2ffd0b4e09db6d60cc78a07074871f4755c4d0f25"
+  },
+  {
+   "path": "design/prototype/rts_atlas.js",
+   "bytes": 30683,
+   "sha256": "bf12e058fa96cf8aaa5e140f890a08c62545224ab11d03451e1571e87e7b18a6"
+  },
+  {
+   "path": "design/prototype/fonts/PressStart2P-OFL.txt",
+   "bytes": 6681,
+   "sha256": "cf97b8f42a64933afe62a252c673ab17252331efc4619c469db76d063168bdce"
+  },
+  {
+   "path": "tools/verify_rts_game.cjs",
+   "bytes": 150552,
+   "sha256": "b757d02a165a5ff8f8c53a08be5c97e962c8d46f2a8314bfb81b34d6497ff95d"
+  },
+  {
+   "path": "tools/test_v23_release_closure.cjs",
+   "bytes": 58126,
+   "sha256": "ff539d0fa1114b5eb94a14fb868f6bae0518756e01e950704a46a33343435e31"
+  },
+  {
+   "path": "tools/v23_migration_check.cjs",
+   "bytes": 46482,
+   "sha256": "e5180983b00ff3b70ec4f570ade517e2586bae16621cea4139bd26e6d0e474a5"
+  },
+  {
+   "path": "tools/v23_release_manifest.cjs",
+   "bytes": 14010,
+   "sha256": "99a26f9dc64d7b0df7d13c5517e8da98cea0d3652c8a223e5ed95d3d73a9a017"
+  },
+  {
+   "path": "design/V00A_RTS_BENCHMARK.json",
+   "bytes": 10661,
+   "sha256": "58fe4e186639b6c15ce59e4be1933bc35819a9a4077e80eee37287327112bd11"
+  },
+  {
+   "path": "design/build/desk.html",
+   "bytes": 1490843,
+   "sha256": "b160c0a5a40c9ee68c80ec93be62c9635bd89c6f7892e78722ae76c488de1313"
+  },
+  {
+   "path": "design/build/manifest.json",
+   "bytes": 3312,
+   "sha256": "432f0e1efc54f77ba050e59ecddd9e46fb10cd927dab8806d437f1fbe97706bd"
+  }
+ ]
+}

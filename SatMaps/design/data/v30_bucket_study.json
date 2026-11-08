@@ -1,0 +1,71 @@
+{
+ "attribution_id": "attr-satmaps-v30-bucket-20260921-205",
+ "generated_by": "tools/extension_bucket_study.py",
+ "protocol": "design/PROTOCOL_V30_BUCKET_20260921.md",
+ "population": {
+  "events_rows": 566592,
+  "dropped": {
+   "no_symbol_series": 131,
+   "no_index": 178555,
+   "no_forward_5": 446,
+   "no_forward_10": 869
+  },
+  "avwap_axis_null_events": 373204
+ },
+ "floor": 30,
+ "buckets": {
+  "LOW": {
+   "+5d": {
+    "n": 298112,
+    "win_rate": 49.0,
+    "mean": 0.26,
+    "median": -0.1
+   },
+   "+10d": {
+    "n": 297873,
+    "win_rate": 48.2,
+    "mean": 0.3,
+    "median": -0.29
+   }
+  },
+  "ELEVATED": {
+   "+5d": {
+    "n": 42449,
+    "win_rate": 46.0,
+    "mean": -0.23,
+    "median": -0.47
+   },
+   "+10d": {
+    "n": 42382,
+    "win_rate": 46.4,
+    "mean": -0.28,
+    "median": -0.63
+   }
+  },
+  "HIGH": {
+   "+5d": {
+    "n": 46899,
+    "win_rate": 46.9,
+    "mean": -0.22,
+    "median": -0.42
+   },
+   "+10d": {
+    "n": 46782,
+    "win_rate": 48.7,
+    "mean": -0.02,
+    "median": -0.25
+   }
+  }
+ },
+ "monotone": {
+  "+5d": [
+   false,
+   false
+  ],
+  "+10d": [
+   false,
+   false
+  ],
+  "rule": "bar clause (1): win rate AND mean degrade LOW >= ELEVATED >= HIGH at n>=30/bucket"
+ }
+}

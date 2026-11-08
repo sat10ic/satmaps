@@ -1,0 +1,1463 @@
+{
+  "schema": "satmaps-feature-registry-1",
+  "updated": "2026-10-26",
+  "statusKey": {
+    "PROVEN": "Tested on pooled history with a positive net result that holds out of sample.",
+    "PROMISING": "Positive so far, not yet confirmed.",
+    "UNPROVEN": "Tested pooled: about zero or negative. A conditional edge may still exist; not shown as a reason to act.",
+    "UNTESTED": "Built but not yet put through the test battery."
+  },
+  "features": [
+    {
+      "id": "market_weather_display_zones",
+      "name": "MARKET weather display zones",
+      "status": "UNTESTED",
+      "role": "display",
+      "source": "design/ux_overhaul/briefs/UX_MARKET_2026-11-08.md sections A-C; AUTHOR_P1_FLOW_LAYMAN_2026-11-08.md section 6",
+      "parameters": {
+        "percentile_display_edges": [
+          33,
+          67
+        ],
+        "hurst_near_random_display": "round H to 2 decimals equals 0.50",
+        "cash_usual_band": "second through nineteenth ordered observation of the latest 20 paired sessions, per participant and unit",
+        "spread_visual_saturation_pp": 50
+      },
+      "evidence": "Presentation choices only, not empirically calibrated trading thresholds. VIX uses its own last-year percentile; breadth uses existing 40/60 zones. Cash bands describe the displayed sample, not a prediction.",
+      "notes_limitations": "Never gates, sizes or selects trades. PCA, GARCH and stop-trust remain absent from the nightly payload; Hurst and correlation never substitute for those fields. No new producer or research model added."
+    },
+    {
+      "id": "flow_context_cuts",
+      "name": "FLOW-P1 macro and flow conditioning cuts",
+      "status": "UNTESTED",
+      "role": "conditioning-axis-only",
+      "source": "POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08 sections 6-7; POLYDOC_V2_AUTHOR_REPLY_RECONCILED_2026-11-07 section 1; author source section 9.2c",
+      "plannedTest": "State-matched streak cohorts; 5/10/20-session returns; session-grid Newey-West and BH-FDR 10%; forward paper required before any action use.",
+      "parameters": {
+        "z_window": 60,
+        "min_periods": 20,
+        "p10_quantile": 0.1,
+        "cash_window": 20,
+        "cover_window": 5,
+        "us_mean_window": 20,
+        "spread_bps": 240,
+        "cover_z": 0.5,
+        "sell_z": -1,
+        "dii_z": 1,
+        "event_z": 1,
+        "sell_bucket_edges": [
+          0,
+          3,
+          6
+        ],
+        "extended_prior_buy": 4,
+        "preference_pp": 3,
+        "turnover_tier_cr": [
+          10,
+          50
+        ],
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "fdr_alpha": 0.1,
+        "study_min_n": 30
+      },
+      "notes_limitations": "Extended buy arm is day 5 onward (prior buy streak >=4) from author's Day 5 example. Min N=30 is a provisional reporting guard, not a trading gate. India 10Y index points cannot substitute for yield. All cuts remain UNTESTED."
+    },
+    {
+      "id": "lp_reclaim_entry",
+      "name": "Leader pullback reclaim trigger",
+      "status": "UNTESTED",
+      "role": "display",
+      "hypothesis": "A close above the open with DCR >= 0.55, or a later buy-stop above the signal high, improves LP entry quality without changing the PROVEN close-entry rule.",
+      "plannedTest": "Compare close-entry vs reclaim-entry with identical risk, costs and exits, including skipped and unfilled signals. Under section 16, pre-register cells and pass bars in tools/experiment_ledger.py; condition on regime and breadth, archetype, F&O/cash, liquidity, ADR, circuit band, wick noise/shakeout, signal/5-day footprint, theme state/breadth and catalyst. Report 2- and 3-way interactions, shrunk net R, CI, N and CVaR; require N >= 100 for ACT (30-99 thin), walk-forward with the latest 4 months held out, BH FDR 10%, and the same sign in both halves and holdout after broker costs.",
+      "source": "web/tools/snipes.py; design/EDGE_ENGINE_DESIGN_2026-10-26.md section 16"
+    },
+    {
+      "id": "lp_supply_wall_demote",
+      "name": "Leader pullback supply-wall ranking tier",
+      "status": "UNTESTED",
+      "role": "rank",
+      "hypothesis": "Demoting firstSupplyR < 1.0 improves ranked LP outcomes; firstSupplyR < 0.5 may prevent the day-3 hurdle from being reached before supply. Neither condition excludes a candidate.",
+      "plannedTest": "Compare the original order vs supply-wall demotion, within close-entry vs reclaim-entry, keeping ER60 and subsequent keys unchanged. Under section 16, pre-register cells and pass bars in tools/experiment_ledger.py; condition on regime and breadth, archetype, F&O/cash, liquidity, ADR, circuit band, wick noise/shakeout, signal/5-day footprint, theme state/breadth and catalyst. Test supply below 0.5R, 0.5-1R, >= 1R and open sky, including rank selection effects. Report 2- and 3-way interactions, shrunk net R, CI, N and CVaR; require N >= 100 for ACT (30-99 thin), walk-forward with the latest 4 months held out, BH FDR 10%, and the same sign in both halves and holdout after broker costs.",
+      "source": "web/tools/snipes.py; design/EDGE_ENGINE_DESIGN_2026-10-26.md section 16"
+    },
+    {
+      "id": "lp_gave_it_back_demote",
+      "name": "Leader pullback gave-it-back ranking tier",
+      "status": "UNTESTED",
+      "role": "rank",
+      "hypothesis": "A close below the low of a >= 8% jump day within 40 sessions marks weaker LP follow-through; demoting it after the supply-wall tier improves selection without exclusion.",
+      "plannedTest": "Compare the original order vs gave-it-back demotion after the supply-wall tier, within close-entry vs reclaim-entry; derive jump history from contemporaneous bhavcopy bars only. Under section 16, pre-register cells and pass bars in tools/experiment_ledger.py; condition on regime and breadth, archetype, F&O/cash, liquidity, ADR, circuit band, wick noise/shakeout, signal/5-day footprint, theme state/breadth and catalyst. Report 2- and 3-way interactions, shrunk net R, CI, N and CVaR; require N >= 100 for ACT (30-99 thin), walk-forward with the latest 4 months held out, BH FDR 10%, and the same sign in both halves and holdout after broker costs.",
+      "source": "web/tools/snipes.py; design/EDGE_ENGINE_DESIGN_2026-10-26.md section 16"
+    },
+    {
+      "id": "impulse_er_prior_leg",
+      "name": "Prior impulse-leg efficiency",
+      "status": "UNTESTED",
+      "role": "rank",
+      "hypothesis": "ER from the lowest close in the 40 sessions before the highest close of the last 15 sessions measures the prior advance better than the last 20 changes, which include the pullback. Require at least 10 complete leg bars; retain ER60 first within tiers.",
+      "plannedTest": "Compare last-20-change ER vs prior-leg ER as the final numeric rank key, within close-entry vs reclaim-entry, holding all other keys and entry gates fixed. Under section 16, pre-register cells and pass bars in tools/experiment_ledger.py; condition on regime and breadth, archetype, F&O/cash, liquidity, ADR, circuit band, wick noise/shakeout, signal/5-day footprint, theme state/breadth and catalyst. Report 2- and 3-way interactions, shrunk net R, CI, N and CVaR; require N >= 100 for ACT (30-99 thin), walk-forward with the latest 4 months held out, BH FDR 10%, and the same sign in both halves and holdout after broker costs.",
+      "source": "web/tools/snipes.py; design/EDGE_ENGINE_DESIGN_2026-10-26.md section 16"
+    },
+    {
+      "id": "lp_post_flush",
+      "name": "Leader pullback after a flush",
+      "status": "UNPROVEN",
+      "role": "gate+rank",
+      "evidence": "replay N 2,017 at +0.24R 2021-26, from BUILD_GRAPH §11 (no study file contains it); last-12-month ledger -0.07R N 3,637; fillable reclaim variant -0.098R (snipe_stack v2).",
+      "n": 2017,
+      "meanR": 0.24,
+      "ciLow": -0.18,
+      "last12mMeanR": -0.07,
+      "period": "2021-26",
+      "caveat": "2026 weak",
+      "source": "design/BUILD_GRAPH_POLYMORPHIC_OVERHAUL_2026-10-26.md; web/public/data/snipe_ledger_summary.json; design/data/snipe_stack_2026-10-26_v2.md"
+    },
+    {
+      "id": "regime_flush_strike",
+      "name": "Flush and strike timing",
+      "status": "UNPROVEN",
+      "role": "gate",
+      "evidence": "Leader pullbacks bought 1-2 days after a flush beat other days on pooled history.",
+      "period": "2021-26",
+      "source": "design/data/regime_cells_2026-10-26",
+      "caveat": "no n/CI or last-12m; never passed can_act (the pooled evidence is a directory, not a machine-checked result); not PROVEN"
+    },
+    {
+      "id": "generic_pullback",
+      "name": "Generic pullback",
+      "status": "UNPROVEN",
+      "role": "display",
+      "evidence": "Pooled result about zero. A conditional edge is untested.",
+      "source": "W3 spec"
+    },
+    {
+      "id": "coil",
+      "name": "Coil / tight base anticipation",
+      "status": "UNPROVEN",
+      "role": "display",
+      "evidence": "Pooled result about zero.",
+      "source": "W3 spec"
+    },
+    {
+      "id": "ep",
+      "name": "Episodic pivot (jump on news)",
+      "status": "UNPROVEN",
+      "role": "display",
+      "evidence": "Pooled result about zero. Jumps have not paid much lately.",
+      "source": "design/data/ep_dep_study_2026-10-26"
+    },
+    {
+      "id": "dep",
+      "name": "Delayed episodic pivot",
+      "status": "UNPROVEN",
+      "role": "display",
+      "evidence": "Pooled result about zero.",
+      "source": "design/data/ep_dep_study_2026-10-26"
+    },
+    {
+      "id": "ipo_near_buy_point",
+      "name": "IPO near its buy point",
+      "status": "UNPROVEN",
+      "role": "display",
+      "evidence": "Pooled result about zero.",
+      "source": "W3 spec"
+    },
+    {
+      "id": "snapback",
+      "name": "Snapback",
+      "status": "UNPROVEN",
+      "role": "display",
+      "evidence": "Pooled result about zero.",
+      "source": "W3 spec"
+    },
+    {
+      "id": "rs_acceleration",
+      "name": "RS acceleration (momentum fresh or fading)",
+      "status": "UNPROVEN",
+      "role": "display",
+      "evidence": "Pooled result about zero or negative.",
+      "source": "W3 spec"
+    },
+    {
+      "id": "theme_leader",
+      "name": "Theme leader flag",
+      "status": "UNPROVEN",
+      "role": "display",
+      "evidence": "Pooled result about zero or negative.",
+      "source": "W3 spec"
+    },
+    {
+      "id": "footprint_classes",
+      "name": "Footprint classes (accumulation, absorption, distribution, churn)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Cut-offs are provisional. Test T01-T06 pending.",
+      "source": "web/tools/footprint.py"
+    },
+    {
+      "id": "cluster_radar_states",
+      "name": "Cluster radar states",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Thresholds are provisional. Tests T12-T14 and T36-T38 pending.",
+      "source": "web/tools/cluster_radar.py"
+    },
+    {
+      "id": "room",
+      "name": "Room to first supply",
+      "status": "UNTESTED",
+      "role": "warning",
+      "evidence": "Shown as a warning only, never a gate.",
+      "source": "web/tools/snipes.py"
+    },
+    {
+      "id": "exit_watch",
+      "name": "Cluster exit watch",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Leaders slipping from their 10-day high. Tests T39-T44 pending.",
+      "source": "web/tools/cluster_radar.py"
+    },
+    {
+      "id": "stretch_fresh_vs_spent",
+      "name": "Fresh vs spent (stretch above the 21-day average vs its own history)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Replaces RS acceleration in the drawer. Cut-offs (top 20% = spent) are provisional.",
+      "source": "web/src/views/today/edge/footprint.tsx"
+    },
+    {
+      "id": "decline_forensics",
+      "name": "Decline forensics (beta flush, retail shakeout, distribution)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Shown when a stock is down 1 ADR in 3 days. Tests T39-T44 pending.",
+      "source": "web/tools/footprint.py decline_forensics"
+    },
+    {
+      "id": "avwap_rails",
+      "name": "Anchored VWAP rails (event, listing, base low)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Exact AVWAP from AVG_PRICE. Shown when the stock's footprint file carries it.",
+      "source": "web/tools/footprint.py"
+    },
+    {
+      "id": "rs_fp",
+      "name": "RS earned on accumulation days (RS_fp)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Share of 63-day excess return earned on ACCUMULATION / ABSORPTION days. Cut-offs are provisional. Tests T01-T10 pending.",
+      "source": "web/tools/rs_quality.py"
+    },
+    {
+      "id": "rs_cons",
+      "name": "RS consistency (weeks ahead of the market, of the last 13)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Share of 13 five-session blocks with positive excess. Provisional. Tests pending.",
+      "source": "web/tools/rs_quality.py"
+    },
+    {
+      "id": "rs_stretch_pct",
+      "name": "Stretch percentile vs own 250 days",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "(Close - EMA21) / ADR ranked against the stock's own last 250 sessions. Top 20% counts as stretched (provisional). Tests pending.",
+      "source": "web/tools/rs_quality.py"
+    },
+    {
+      "id": "rs_capture",
+      "name": "Up / down capture (beta plus, beta minus)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Mean stock return over mean market return on up days and on down days, 120 sessions. Provisional. Tests pending.",
+      "source": "web/tools/rs_quality.py"
+    },
+    {
+      "id": "rs_state",
+      "name": "RS state (fresh-earned, spent, borrowed, laggard)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Rule-based label from RS63, RS_fp, stretch, capture and the last 5 footprint classes. All cut-offs provisional. Tests pending.",
+      "source": "web/tools/rs_quality.py"
+    },
+    {
+      "id": "avwap_pivot_52w",
+      "name": "Anchored VWAP from the 52-week high / low pivot",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Exact: sum of AVG_PRICE x quantity over quantity from the pivot day. Not yet tested as support or resistance.",
+      "source": "web/tools/footprint_build.py"
+    },
+    {
+      "id": "in_play_score",
+      "name": "Stocks-in-play score",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Catalyst weight x footprint multiplier x liquidity x regime multiplier. All weights provisional. Tests pending; never produces ACT.",
+      "source": "web/tools/in_play.py"
+    },
+    {
+      "id": "catalyst_results_after",
+      "name": "Catalyst: results filed after the close",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Results filed after the close (or on a holiday) are day-1 news for the next session. Weight provisional.",
+      "source": "web/tools/in_play.py"
+    },
+    {
+      "id": "catalyst_institution_buy",
+      "name": "Catalyst: bulk / block buy by a fund, insurer or foreign investor",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Net buy of at least one named institution class in the day's bulk and block deals. Weight provisional.",
+      "source": "web/tools/in_play.py"
+    },
+    {
+      "id": "catalyst_insider_buy",
+      "name": "Catalyst: promoter / insider open-market buy or pledge release",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "SEBI PIT disclosures filed in the last 2 sessions. Weight and materiality floor provisional.",
+      "source": "web/tools/in_play.py"
+    },
+    {
+      "id": "catalyst_order_win",
+      "name": "Catalyst: order win, capacity addition or production start",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "NSE announcement categories. Weight provisional.",
+      "source": "web/tools/in_play.py"
+    },
+    {
+      "id": "catalyst_fno_long_buildup",
+      "name": "Catalyst: futures open interest spike with a price rise",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Futures OI change z-score against the stock's own last 60 sessions, with a rising price. Weight provisional.",
+      "source": "web/tools/in_play.py"
+    },
+    {
+      "id": "catalyst_cluster_accum",
+      "name": "Catalyst: member of an emerging cluster with its own accumulation day",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Stand-in for the theme SILENT_SURGE member until theme lifecycle exists. Weight provisional.",
+      "source": "web/tools/in_play.py"
+    },
+    {
+      "id": "catalyst_52wh_accum",
+      "name": "Catalyst: new 52-week high on an accumulation day",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Adjusted high above the prior 250-session high, footprint class ACCUMULATION. Weight provisional.",
+      "source": "web/tools/in_play.py"
+    },
+    {
+      "id": "event_ahead_results",
+      "name": "Event ahead: results board meeting in the next 1 to 3 sessions",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Flag only. Not in play until the results are filed.",
+      "source": "web/tools/in_play.py"
+    },
+    {
+      "id": "edge_stats",
+      "name": "Edge statistics from the snipe ledger",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Win %, average win and loss, expectancy, max drawdown in R, longest losing streak and worst 20-trade window per regime and per year. Descriptive; no claim.",
+      "source": "web/tools/edge_stats.py"
+    },
+    {
+      "id": "sas10",
+      "name": "10-session Silent Accumulation Score (SAS10)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Count of 4 institutional footprint gates met: ticket size, delivery spread, closing lift, and pocket pivot / dry-up. Tests pending.",
+      "source": "web/tools/footprint.py; web/tools/features.py"
+    },
+    {
+      "id": "clenow_slope_r2",
+      "name": "Clenow momentum (Slope x R2)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Annualized OLS slope of ln(adjusted close) over 63 sessions multiplied by R-squared. Rewards smooth compounders. Tests pending.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "fip63",
+      "name": "Frog-in-the-Pan score (FIP63)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Gray & Vogel information discreteness over 63 sessions: sign(ret63) * (down days - up days) / valid days. Tests pending.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "smooth_up_share",
+      "name": "Smooth up days share (63d)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Share of positive-return days over the last 63 sessions (up days / valid days). Steady accumulation measure. Tests pending.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "top3_concentration",
+      "name": "Top-3 daily return concentration",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Sum of top 3 daily returns divided by 63-session cumulative return when ret63 > 0. Lottery risk measure. Tests pending.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "max20_adr",
+      "name": "MAX20 / ADR lottery spike metric",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Maximum single-day return over prior 20 sessions divided by ADR percent. Lottery spike penalty. Tests pending.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "ivol20",
+      "name": "Idiosyncratic volatility (IVOL20)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Standard deviation of residuals from OLS regression of stock return on market return over 20 sessions. Tests pending.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "connors_rsi2",
+      "name": "Connors 2-period RSI",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Larry Connors 2-period Wilder smoothed RSI on adjusted close (0 to 100). Extreme low (< 10) flags stretch. Tests pending.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "consec_down",
+      "name": "Consecutive down closes",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Count of consecutive down closes ending today (capped at 10). Mean-reversion stretch indicator. Tests pending.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "bandy_limit_price",
+      "name": "Bandy mean-reversion limit price",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Bandy absorption limit buy price: today close minus 0.80 times ADR20 in rupees. Tests pending.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "stock_er15",
+      "name": "Stock Kaufman Efficiency Ratio (ER15)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Perry Kaufman 15-session Efficiency Ratio for individual stock: net price change over sum of absolute daily changes. Tests pending.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "market_er15",
+      "name": "Market Kaufman Efficiency Ratio (ER15)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Perry Kaufman 15-session Efficiency Ratio for the market index: net index change over sum of absolute daily index changes. Tests pending.",
+      "source": "web/tools/regime.py"
+    },
+    {
+      "id": "fo_arb_discount",
+      "name": "F&O cash-futures arbitrage discount",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Discounts delivery value z-score when futures basis > +0.6% and OI spikes during expiry week. Tests pending.",
+      "source": "web/tools/footprint.py"
+    },
+    {
+      "id": "theme_ls_breadth",
+      "name": "Theme afternoon VWAP lift breadth",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Share of liquid theme members with DCR >= 0.65, late strength >= +0.15 ADR, and delivery z >= +0.5. Tests pending.",
+      "source": "web/tools/theme_tells.py"
+    },
+    {
+      "id": "basket_ignition",
+      "name": "Theme basket ignition signal",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Theme ignition flag: theme_ls_breadth >= 0.50 indicating institutional multi-member basket execution. Tests pending.",
+      "source": "web/tools/theme_tells.py"
+    },
+    {
+      "id": "leader_fired_peers_coiled",
+      "name": "Leader fired peers coiled handshake",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Leader-to-laggard coiled handshake: #1 liquid leader breaks out while >= 2 liquid peers remain coiled. Tests pending.",
+      "source": "web/tools/theme_tells.py"
+    },
+    {
+      "id": "top_movers_audit",
+      "name": "Daily top movers audit",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Audits top percentage movers against liquidity/operator filters, joins catalysts, and checks T-1 catch. Tests pending.",
+      "source": "web/tools/top_movers_audit.py"
+    },
+    {
+      "id": "presence_score",
+      "name": "Presence score (smart-money signature rank)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Exception count across 10 existing metrics (delivery z, ticket z, late lift, close position, volume z, pocket pivot, return vs ADR, RS21, compression, coil) plus delivery / ticket z, late lift, close position, 5-day persistence and a results-window boost. Every weight provisional. Tests pending; a display lane, never produces ACT.",
+      "source": "web/tools/presence.py"
+    },
+    {
+      "id": "presence_exception_count",
+      "name": "Presence exception count (0-10)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "How many of 10 existing metrics sit at an unusual level today. The primary term of the Presence score. Cut-offs provisional. Tests pending; never produces ACT.",
+      "source": "web/tools/presence.py"
+    },
+    {
+      "id": "struct_flag",
+      "name": "Bull flag",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "A strong pole (3+ ADR in at most 8 sessions on above-normal delivery) followed by a 3-12 session flag at most half as deep as the pole on quiet volume. Trigger: above the flag high. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_pennant",
+      "name": "Pennant",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "The same pole followed by 5-12 sessions of lower highs and higher lows whose span shrinks by 40% or more. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_cup_handle",
+      "name": "Cup with handle",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "A 30-150 session cup 12-35% deep, then a 5-15 session handle whose low sits in the upper third of the cup on handle volume no heavier than normal. Trigger: above the rim. v2 (default, 2026-11-01): spec gates only, VDU <= 1.00; U-shape, rim-80 and handle-high are flags. v1: those three were filters and VDU <= 0.65. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_inside_cluster",
+      "name": "Inside-day cluster with NR7",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Two inside days in a row (or three of the last five) with today the narrowest range of seven. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_ma50_pullback",
+      "name": "Pullback to a rising 50 EMA (determination zone)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Pullback to a rising 50 EMA in its determination zone (slope 0.08 ADR/day or more, at most one cross in 20 sessions), weekly trend up, close within 2 ADR above the EMA50 after a 3 ADR pullback, pullback volume at most 0.9 of normal, reclaim candle closing in its top 60%. v2 (default, 2026-11-01). v1: within 0.5 ADR, VDU 0.65, reclaim DCR 0.60. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_three_weeks_tight",
+      "name": "Three weeks tight",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Three weekly closes within 1.5% of each other. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_gap_go_eod",
+      "name": "Gap-and-go (end-of-day read)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Opened half an ADR or more above the prior high, never filled the gap, closed in the top 30% of the range on volume 2 z-scores above normal. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_breakout_confirmed",
+      "name": "Breakout confirmed (BO100 confirmation bar)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "BO100: skip the breakout bar; fire on the first confirmation bar 1-3 sessions later (hammer, engulfing after a narrow day, held gap-up, first bounce off a rising 10/20/50 EMA) that holds the breakout level. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_ma_reclaim_after_failed_bo",
+      "name": "MA reclaim after a failed breakout (BO100 A6)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "BO100 A6: a breakout bar failed (closed back under the breakout level or the 20 EMA) and today is the first close back above both, inside 3 sessions of the breakout bar. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_bos",
+      "name": "Break of structure (BOS)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Break of structure: first close above the last confirmed swing high while highs and lows were both rising (a breakout; harmful in chop). UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_choch",
+      "name": "Change of character (CHoCH)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Change of character: first close above the last LOWER high after lower highs and lower lows - the trend may be turning (the one new hypothesis). UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_choch_down",
+      "name": "Bearish CHoCH (long structure exit)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Bearish character change: first close under the last confirmed swing low during an uptrend - a long position structure exit. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_order_block",
+      "name": "Order block, first touch",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Last down candle before a 2+ ADR impulse that broke structure; fires on the FIRST return into the candle zone (touched 3+ times = depleted support, no fire). UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_fvg",
+      "name": "Fair-value gap, first touch",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Bullish fair-value gap of 0.3+ ADR; fires on the first return into the gap that holds above its bottom. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_ema50_break_retest",
+      "name": "EMA50 break-and-retest trend shift",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Three-step trend shift: a displacement bar closing above the daily 50 EMA from below with at least half its body above it on delivery z 0.5+, the EMA stops falling (flat allowed), then the FIRST retest from above within 0.8 ADR of the EMA50 on volume at most 0.8 of normal, 2-8 sessions later. v2 (default, 2026-11-01). v1: bend >= 0, retest within 0.4 ADR, DCR 0.60, VDU 0.65, body 75%, delivery z 1.0. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_ema50_overhead_ceiling",
+      "name": "EMA50 overhead ceiling (washout take-profit)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "After a washout, the untapped flat/falling daily 50 EMA overhead is the take-profit ceiling for the bounce. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_ema50_extension_veto",
+      "name": "EMA50 extension veto (> 3.5 ADR)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Close more than 3.5 ADR above the daily 50 EMA: do not chase a breakout from here. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_volume_profile",
+      "name": "Estimated volume profile (POC / value area)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "ESTIMATED 60-session volume profile (point of control, value area): fires when price is accepted above the value area after sitting inside it, or pulls back to the point of control in an uptrend. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_t1_late_lift_deliv",
+      "name": "T1 late lift on delivery",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "T1: close 1+ ADR above the day VWAP on delivery z 1+ and a close in the top 30% - the last half hour lifted price. Not available for F&O stocks after 3 Aug 2026. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_t1b_nav_fix_post_rms_sweep",
+      "name": "T1b NAV-fix window lift then sweep",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "T1b: close 0.35+ ADR over the day VWAP and the last print 0.15+ ADR over the close (NAV-fixing window lift, then a sweep after MIS square-off). Cash-only stocks. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_t2_washout_absorb",
+      "name": "T2 washout absorbed",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "T2: a down day in a washout on heavy delivery (z 1.5+) and big tickets (z 1.2+) that closed above the day VWAP - selling absorbed. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_t3_coil_tickets",
+      "name": "T3 coil with big tickets",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "T3: narrow-range or inside day inside a 2.0 ADR three-day span with ticket z 1.2+ and delivery z 1.5+, and a move under half an ADR. v2 (default, 2026-11-01). v1: span 1.1 ADR, ticket z 1.5. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_t3_kyle_inverse",
+      "name": "T3 Kyle-inverse absorption",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "T3 (Kyle inverse): delivery z 1.5+, tickets z 1.2+, range 0.45 ADR or less, sitting on a rising 21 or 50 EMA - volume absorbed with almost no price impact. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_t4_deal_day",
+      "name": "T4 institutional deal day",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "T4: mutual funds, insurers or FPIs net bought in today's bulk/block deals and the close is at or above the deal VWAP in the top 40% of the range. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_t5_short_cover",
+      "name": "T5b short cover (F&O)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "T5b (F&O): up 1+ ADR while futures open interest fell 1.5+ z, basis compressed, after a week of above-normal cash delivery; not banned. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_t5a_short_build",
+      "name": "T5a short build into delivery (F&O)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "T5a (F&O, measure only): futures open interest jumped 1.5+ z with the basis compressing against its own history and cash delivery z 1+. UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "struct_ema50_zone",
+      "name": "EMA50 determination zone (slope in ADR, crosses in 20 sessions)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "TREND when (EMA50[t]-EMA50[t-10])/(10 ADR) >= 0.08 and at most one close across the EMA50 in 20 sessions; CHOP when the slope is under 0.05 ADR or there are 2+ crosses. State, not a signal. UNTESTED: display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "stretch_ema10_adr",
+      "name": "Bandy stretch (close minus EMA10, in ADR)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "(Adjusted close - EMA10) / ADR in rupees: how far below its 10-day average a washout closed, in typical-day units. UNTESTED: display only.",
+      "source": "web/tools/features.py"
+    },
+    {
+      "id": "flow_fund_footprint",
+      "name": "Disclosed fund adds",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "DISCLOSED fund adds: quarterly change in mutual-fund + insurer + FPI holding as % of the free float (cross-sectional z), plus the last 20 sessions of net bulk/block buying by those classes as a multiple of the stock's median daily traded value, plus how long delivery has been above normal (INFERRED, own z over 10 sessions). AMC scheme-adder counts are not available yet (no AMC feed). UNTESTED: not a validated edge.",
+      "source": "web/tools/flow.py"
+    },
+    {
+      "id": "flow_promoter_conviction",
+      "name": "Promoter open-market buys",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "DISCLOSED promoter open-market buys: promoter market purchases in SEBI PIT filings and open-market SAST acquisitions (the larger of the two - the same trade can sit in both) minus any rise in pledged shares, over 60 sessions, as a multiple of median daily traded value. ESOP, gifts, inter-se transfers and preferential offers are not purchases. UNTESTED: not a validated edge.",
+      "source": "web/tools/flow.py"
+    },
+    {
+      "id": "flow_short_covering",
+      "name": "Short covering (F&O)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "INFERRED short covering (F&O): the T5b tell today (up 1+ ADR while futures open interest fell) AND a short-sale quantity spike (z >= 2 against the stock's own 60 sessions) in one of the prior 5 sessions. UNTESTED: not a validated edge.",
+      "source": "web/tools/flow.py"
+    },
+    {
+      "id": "struct_mtf_ladder",
+      "name": "MTF 5x ladder (weekly / daily legs)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "MTF 5x ladder: weekly close above a rising 20 EMA and daily close above a rising 50 EMA. The 75-minute and 15-minute legs are not evaluated (no intraday bars yet). UNTESTED: pre-registered, never backtested; display only.",
+      "source": "web/tools/structure.py"
+    },
+    {
+      "id": "flow_fpi_rotation",
+      "name": "FPI sector rotation (NSDL)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "DISCLOSED FPI sector rotation from the NSDL FPI holding feed. NOT COMPUTED: the feed is absent, so the score is None with the reason. UNTESTED: not a validated edge.",
+      "source": "web/tools/flow.py"
+    },
+    {
+      "id": "flow_slb_squeeze",
+      "name": "SLB squeeze (long side)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "INFERRED SLB squeeze: fee percent at or above the 90th pct, lending OI rising, at a 20-session high. NOT COMPUTED: the SLB feed is absent, so the score is None with the reason. UNTESTED: not a validated edge.",
+      "source": "web/tools/flow.py"
+    },
+    {
+      "id": "f17_leader_n10",
+      "name": "Lane F17_LEADER_N10 (theme leader catch-up)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Lane feature id for the F17 leader lane (shadow only). The round-2 audit found its historical study invalid (design/AUDIT_OTHER_SESSION_ROUND2_2026-11-01.md). Never ACT until PROVEN with machine checks.",
+      "source": "web/tools/lanes.py"
+    },
+    {
+      "id": "f11_insider",
+      "name": "Lane F11_INSIDER (insider open-market buys)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Lane feature id for the F11 insider lane (shadow only). Not through the test battery. Never ACT until PROVEN with machine checks.",
+      "source": "web/tools/lanes.py"
+    },
+    {
+      "id": "f12_deals",
+      "name": "Lane F12_DEALS (bulk / block deal follow-through)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Lane feature id for the F12 deals lane (shadow only). Not through the test battery. Never ACT until PROVEN with machine checks.",
+      "source": "web/tools/lanes.py"
+    },
+    {
+      "id": "washout",
+      "name": "Lane WASHOUT (capitulation snapback)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Lane feature id for the washout lane (shadow only). Not through the test battery. Never ACT until PROVEN with machine checks.",
+      "source": "web/tools/lanes.py"
+    },
+    {
+      "id": "lp_reclaim_add_back",
+      "name": "Copilot ADD_BACK / RE_ENTER on a LEADER_PULLBACK reclaim",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Gate id for the copilot add-back of a trimmed LEADER_PULLBACK position on a reclaim. Not tested. Until PROVEN the copilot holds and does not re-enter.",
+      "source": "web/tools/copilot.py"
+    },
+    {
+      "id": "pre_results_two_way",
+      "name": "APOLLO pre-results rule (hold through a noise decline into results)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "NOT PROVEN. Advisory text only in the copilot: no action or size change, and a stop hit is always an exit. Round-2 audit found no valid evidence. UNTESTED.",
+      "source": "web/tools/copilot.py"
+    },
+    {
+      "id": "flush_stop_exemption",
+      "name": "Flush stop exemption (copilot)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "The copilot may hold through a broken trading stop only inside a FLUSH regime, for a BETA_FLUSH or RETAIL_SHAKEOUT decline, within the time box. Not tested. Until PROVEN with machine checks a broken stop is an EXIT; the exemption is note text only.",
+      "source": "web/tools/copilot.py"
+    },
+    {
+      "id": "struct_pe_hv1",
+      "name": "HV1: volume above the 250-session max",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Split-adjusted volume above the highest prior 250-session volume (doc s3, R23). Tests pending.",
+      "source": "web/tools/footprint.py:hv1_at"
+    },
+    {
+      "id": "struct_pe_hve",
+      "name": "HVE: volume above the all-time max",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Raw volume above every raw bhav-store volume before today; None across a corporate action in the window. Tests pending.",
+      "source": "web/tools/footprint.py:hve_at"
+    },
+    {
+      "id": "struct_pe_hvipo",
+      "name": "HVIPO: volume above the listing-week max",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Raw volume above the first five sessions after listing, once that week has closed. Tests pending.",
+      "source": "web/tools/footprint.py:hvipo_at"
+    },
+    {
+      "id": "struct_pe_volstep50",
+      "name": "50-day volume step-up (R14)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "SMA50 of volume today over SMA50 sixty sessions ago, at 1.5 or more. Tests pending.",
+      "source": "web/tools/footprint.py:volstep50_at"
+    },
+    {
+      "id": "struct_pe_accdist",
+      "name": "Accumulation day today (20-session delta in output)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Volume above its 30-session SMA, up close, delivery 50 % or more, DCR above 0.5. Output carries the net delta over 20 sessions. Tests pending.",
+      "source": "web/tools/footprint.py:accdist_at"
+    },
+    {
+      "id": "struct_pe_vdu_red",
+      "name": "DOC VARIANT: red-candle VDU inside a base (Chhirag manual contradicts the colour trigger)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Down-day volume over 10 sessions under 0.75 x SMA20, inside a 20-session range of 20 %, ATR10/ATR50 at or under 0.65. Tests pending.",
+      "source": "web/tools/footprint.py:vdu_red_at"
+    },
+    {
+      "id": "struct_pe_absorb",
+      "name": "Institutional absorption (delivery, tickets, DCR, VWAP)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Delivery z 2+, delivery 50 % or more, ticket z 1.5+, DCR 0.70+, close above AVG_PRICE; F&O auction close keyed auction_close; small caps need a clean bulk / block check. Tests pending.",
+      "source": "web/tools/footprint.py:absorb_at"
+    },
+    {
+      "id": "struct_pe_spike_day",
+      "name": "Delivery spike day (never an entry)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Delivery z 2+ and delivery 50 % or more. Shown as a warning only; the entry is the next session. Tests pending.",
+      "source": "web/tools/footprint.py:spike_state_at"
+    },
+    {
+      "id": "struct_pe_spike_confirm",
+      "name": "Day-2 confirmation after a delivery spike",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "The session after a spike closes above the spike-day high. Intraday abort rule not built. Tests pending.",
+      "source": "web/tools/footprint.py:spike_state_at"
+    },
+    {
+      "id": "struct_pe_iw_friday",
+      "name": "Inside-week Friday on low volume (s8.3 row 6)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Friday close inside the prior week on volume under 0.7 x the 5-session mean. Tests pending.",
+      "source": "web/tools/footprint.py:inside_week_friday_at"
+    },
+    {
+      "id": "struct_stage_stage2",
+      "name": "Stage-2 alignment",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Weekly close above a rising 30-week SMA, daily EMA50 above EMA200, within 15 % of the 52-week high, after a Stage-1 base. Tests pending.",
+      "source": "web/tools/stage.py:stage2_at"
+    },
+    {
+      "id": "struct_stage_base",
+      "name": "Fresh Stage-2 base (1 or 2)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Stage-2 alignment with base 1 or 2 since ignition (weight 1.25); base 4 and later vetoed. Tests pending.",
+      "source": "web/tools/stage.py:stage_base_at"
+    },
+    {
+      "id": "struct_stage_ma50_touch",
+      "name": "First 50-SMA touch after a breakout",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "First touch of the daily 50-SMA after the last 20-session closing-high breakout; later touches decay. Tests pending.",
+      "source": "web/tools/stage.py:ma50_touch_at"
+    },
+    {
+      "id": "struct_stage_beach_ball",
+      "name": "Beach ball under water",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Beats NIFTY 500 on 60 % of its down sessions, holds its 21 EMA on index-undercut days, index drawdown 10 % or more. Tests pending.",
+      "source": "web/tools/stage.py:beach_ball_at"
+    },
+    {
+      "id": "struct_stage_rs_high",
+      "name": "RS new high before price",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "RS line (stock / NIFTY 500) at a 126-session high while price is under its 40-session pivot. Tests pending.",
+      "source": "web/tools/stage.py:rs_high_at"
+    },
+    {
+      "id": "struct_pe_absorb_doc",
+      "name": "Institutional absorption on the doc 20-session z",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Doc thresholds (Deliv_Z 2+, DELIV_PER 50+, Ticket_Z 1.5+, DCR 0.70+, close above AVG_PRICE) on the 20-session quantity z-scores. Tests pending.",
+      "source": "web/tools/footprint.py:absorb_doc_at"
+    },
+    {
+      "id": "struct_pe_vdu_chhirag",
+      "name": "Chhirag VDU (manual definition)",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Five tight sessions, volume dried up against the 50-session median, closes in the upper half, no heavy poor-close bar in 10 sessions. Colour not an input (CK-055 / CK-083 / CK-085 / CK-087). Tests pending.",
+      "source": "web/tools/footprint.py:vdu_chhirag_at"
+    },
+    {
+      "id": "struct_pe_volstep50_rel",
+      "name": "SUPERSEDED (r2 median rule, 28% fire rate): see struct_pe_volstep50_pct",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Superseded by struct_pe_volstep50_pct; the universe-median ratio was below 1 in some sessions and inflated the rule.",
+      "source": "web/tools/structure.py (build median pass) + footprint.volstep_rel"
+    },
+    {
+      "id": "struct_pe_volstep50_pct",
+      "name": "Volume step-up in the top 10 % of the universe",
+      "status": "UNTESTED",
+      "role": "display",
+      "evidence": "Raw step-up ratio 1.5 or more AND cross-sectional percentile >= 90 among the liquid universe that session (strict ranking). Tests pending.",
+      "source": "web/tools/footprint.py:volstep_pct + structure build pass"
+    },
+    {
+      "id": "funnel_graded_weight_base",
+      "name": "Graded funnel block weight: base",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (block weight in score_0_100)",
+      "parameters": {
+        "value": 0.25
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_weight_nature",
+      "name": "Graded funnel block weight: nature",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (block weight in score_0_100)",
+      "parameters": {
+        "value": 0.25
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_weight_readiness",
+      "name": "Graded funnel block weight: readiness",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (block weight in score_0_100)",
+      "parameters": {
+        "value": 0.3
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_weight_presence",
+      "name": "Graded funnel block weight: presence",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (block weight in score_0_100)",
+      "parameters": {
+        "value": 0.2
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_rs_ramp",
+      "name": "Graded funnel RS ramp (rs63 percentile)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (ramp up from 65 to 95)",
+      "parameters": {
+        "value": [
+          65.0,
+          95.0
+        ]
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_vdu_band",
+      "name": "Graded funnel VDU band (volume dry-up ratio)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (1.0 inside 0.60..1.25, soft edge 0.15)",
+      "parameters": {
+        "value": [
+          0.6,
+          1.25
+        ]
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_tight_breaks",
+      "name": "Graded funnel tightness trapezoid (last contraction / ADR)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (0.20 / 0.45 / 1.10 / 1.85 from the ledger; unit is our proxy)",
+      "parameters": {
+        "value": [
+          0.2,
+          0.45,
+          1.1,
+          1.85
+        ]
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_wedge_band",
+      "name": "Graded funnel wedge band (first / last contraction)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (0.5..4.0 from the ledger; proxy for the upward-wedge test)",
+      "parameters": {
+        "value": [
+          0.5,
+          4.0
+        ]
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_prox_ramp",
+      "name": "Graded funnel proximity ramp (ADR units from trigger)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (1.0 ideal, 3.5 worst)",
+      "parameters": {
+        "value": [
+          1.0,
+          3.5
+        ]
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_rr_ramp",
+      "name": "Graded funnel reward / risk ramp",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (2.0 to 5.0)",
+      "parameters": {
+        "value": [
+          2.0,
+          5.0
+        ]
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_liq_floor_cr",
+      "name": "Graded funnel turnover floor (Rs crore, 20-session median)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (house floor, same as the legacy build)",
+      "parameters": {
+        "value": 5.0
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_adv_cap",
+      "name": "Graded funnel position cap as a share of turnover",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (risk-sized notional at most 5 percent of 20-session turnover)",
+      "parameters": {
+        "value": 0.05
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_band_limit_tol",
+      "name": "Graded funnel circuit-lock tolerance (share of the derived limit)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (derived limit = previous close x (1 +/- band %))",
+      "parameters": {
+        "value": 0.0005
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_market_chop_tol_pp",
+      "name": "L0 world yields: US 10Y move vs 20-observation mean (pp)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (steady inside the tolerance)",
+      "parameters": {
+        "value": 0.1
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_nerves_edges",
+      "name": "L1 nerves: India VIX own-year percentile edges",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (calm below 33, high from 67)",
+      "parameters": {
+        "value": [
+          33.0,
+          67.0
+        ]
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_ipo_recent_days",
+      "name": "L7 IPO class: listing recency window (days)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (class shown only for listings this recent)",
+      "parameters": {
+        "value": 365
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "funnel_graded_share_trend_pp",
+      "name": "L5 foreign holding trend threshold (pp, last two quarters)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/agent_briefs/DS_P3_GRADED_FUNNEL_PRESENCE_2026-11-08.md + design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 2 (rising / falling beyond this)",
+      "parameters": {
+        "value": 0.25
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "dvwap120_window",
+      "name": "DVWAP120: delivery-weighted cost window (sessions)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "web/tools/footprint.py PRESENCE_DVWAP120 (footprint.DVWAP_WINDOW)",
+      "parameters": {
+        "value": 120
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "dvwap120_min_obs",
+      "name": "DVWAP120: fewest sessions before a value is given",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "web/tools/footprint.py PRESENCE_DVWAP120 (footprint.DVWAP_MIN_OBS)",
+      "parameters": {
+        "value": 20
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "dvwap120_absorb_weights",
+      "name": "DVWAP120: absorption weights (delivery z, ticket z, close vs cost)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "web/tools/footprint.py PRESENCE_DVWAP120 (author's guess, footprint.DVWAP_W_*)",
+      "parameters": {
+        "value": [
+          0.45,
+          0.35,
+          0.2
+        ]
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "dvwap120_extended_pct",
+      "name": "DVWAP120: EXTENDED_ABOVE_DVWAP threshold (% over cost)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "web/tools/footprint.py PRESENCE_DVWAP120 (footprint.DVWAP_EXTENDED_PCT)",
+      "parameters": {
+        "value": 15.0
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "dvwap120_near_pct",
+      "name": "DVWAP120: AT the cost band (%)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "web/tools/footprint.py PRESENCE_DVWAP120 (footprint.DVWAP_NEAR_PCT)",
+      "parameters": {
+        "value": 3.0
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "dvwap120_accum_ratio",
+      "name": "DVWAP120: deliv_accum_ratio_10_50 accumulation threshold",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "web/tools/footprint.py PRESENCE_DVWAP120 (footprint.DVWAP_ACCUM_RATIO)",
+      "parameters": {
+        "value": 1.1
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "dvwap120_constructive_ratio",
+      "name": "DVWAP120: constructive ratio above cost",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "web/tools/footprint.py PRESENCE_DVWAP120 (footprint.DVWAP_CONSTRUCTIVE_RATIO)",
+      "parameters": {
+        "value": 1.0
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "dvwap120_absorb_min",
+      "name": "DVWAP120: absorbing threshold (graded_absorption_score)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "web/tools/footprint.py PRESENCE_DVWAP120 (footprint.DVWAP_ABSORB_MIN)",
+      "parameters": {
+        "value": 0.5
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "dvwap120_chip_states",
+      "name": "DVWAP120: five chip labels",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "web/tools/footprint.py PRESENCE_DVWAP120 (labels only; chip is context, never a trigger)",
+      "parameters": {
+        "value": [
+          "STEALTH_ACCUM_AT_DVWAP",
+          "BELOW_COST_ABSORBING",
+          "CONSTRUCTIVE_ABOVE_DVWAP",
+          "EXTENDED_ABOVE_DVWAP",
+          "BELOW_INST_COST_WEAK"
+        ]
+      },
+      "evidence": "Built, not tested. Constant is a provisional value from the author's ledger or the nearest reading of it; it ranks and displays only and cannot produce ACT (registry.can_act).",
+      "notes_limitations": "Shadow only: the legacy boolean funnel decides every call. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "mood_min_runs",
+      "name": "Mood duration: fewest completed runs of the current state before a duration is shown",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/ux_overhaul/briefs/DATA_POLY_LAYER_2_2026-11-08.md deliverable 1",
+      "parameters": {
+        "value": 10
+      },
+      "evidence": "Built, not tested; provisional constant. Display and context only; never a gate.",
+      "notes_limitations": "Shadow context. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "mood_horizons",
+      "name": "Mood duration: persistence horizons (sessions)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/research/REGIME_TRANSITION_TABLE / regime_dynamics.HORIZONS",
+      "parameters": {
+        "value": [
+          5,
+          10,
+          20
+        ]
+      },
+      "evidence": "Built, not tested; provisional constant. Display and context only; never a gate.",
+      "notes_limitations": "Shadow context. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "absorption_fixed_systemic_pct",
+      "name": "Absorption: fixed SYSTEMIC_LOCK cut on pc1 share (percent)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 3.6",
+      "parameters": {
+        "value": 55.0
+      },
+      "evidence": "Built, not tested; provisional constant. Display and context only; never a gate.",
+      "notes_limitations": "Shadow context. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "absorption_fixed_moderate_pct",
+      "name": "Absorption: fixed MODERATE floor on pc1 share (percent)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md section 3.6",
+      "parameters": {
+        "value": 35.0
+      },
+      "evidence": "Built, not tested; provisional constant. Display and context only; never a gate.",
+      "notes_limitations": "Shadow context. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "absorption_tercile_rule",
+      "name": "Absorption: house terciles of the as-of pc1 history (1/3, 2/3 percentiles)",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "regime_dynamics.transitions / PCA_ABSORPTION house rule (ledger 3.6)",
+      "parameters": {
+        "value": [
+          33.333333333333336,
+          66.66666666666667
+        ]
+      },
+      "evidence": "Built, not tested; provisional constant. Display and context only; never a gate.",
+      "notes_limitations": "Shadow context. Fit from the teacher ledger before any use."
+    },
+    {
+      "id": "special_session_volume_excluded",
+      "name": "Special session: volume and turnover excluded from 20-session normals",
+      "status": "UNTESTED",
+      "role": "display",
+      "fit_hook": null,
+      "source": "design/ux_overhaul/briefs/DATA_SPECIAL_SESSION_MUHURAT_2026-11-08.md; design/data/special_sessions.json (NSE circular not in repo)",
+      "evidence": "Rule from the owner's brief: prices count, volume does not compare. Window wiring not yet done; see special_sessions.py docstring.",
+      "notes_limitations": "Calendar holds 2 confirmed entries; 2016-2025 Muhurat dates are not listed (not confirmable in the repo)."
+    }
+  ]
+}

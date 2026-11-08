@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SatMaps · brutalist previews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:Archivo,system-ui,sans-serif;padding:24px;display:grid;gap:32px}
+.label{font:700 13px "IBM Plex Mono",monospace;color:#fff;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.label button{font:700 12px "IBM Plex Mono",monospace;padding:6px 12px;border:2px solid #fff;background:#111;color:#fff;cursor:pointer}
+/* ---------- shared brutalist skeleton, themed by vars ---------- */
+.v{background:var(--bg);color:var(--ink);border:3px solid var(--ink);font-family:var(--ui)}
+.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.hdr{display:flex;align-items:stretch;border-bottom:3px solid var(--ink);height:60px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 18px;border-right:3px solid var(--ink);background:var(--brandbg);color:var(--brandink)}
+.brand b{font:900 24px var(--display);letter-spacing:-.03em}
+.mark{display:grid;grid-template-columns:repeat(3,7px);gap:2px}.mark i{width:7px;height:7px;background:currentColor}.mark i:nth-child(2),.mark i:nth-child(6){background:var(--signal)}.mark i:nth-child(8){opacity:.35}
+.nav{display:flex;flex:1}
+.nav a{display:flex;align-items:center;padding:0 18px;font:700 14px var(--ui);text-transform:uppercase;letter-spacing:.04em;border-right:2px solid var(--ink);color:var(--ink);text-decoration:none;cursor:pointer;transition:background 120ms steps(2),color 120ms steps(2)}
+.nav a:hover{background:var(--ink);color:var(--bg)}
+.nav a.on{background:var(--signal);color:var(--onsignal)}
+.hright{display:flex;align-items:center;gap:0;border-left:3px solid var(--ink)}
+.hright span{padding:0 14px;height:100%;display:flex;align-items:center;border-left:2px solid var(--ink);font:600 12px "IBM Plex Mono",monospace}
+.kbd{border:2px solid var(--ink);padding:2px 6px;box-shadow:2px 2px 0 var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:3px solid var(--ink)}
+.stat{padding:10px 16px;border-right:2px solid var(--ink)}
+.stat:last-child{border-right:0}
+.stat small{display:block;font:700 11px "IBM Plex Mono",monospace;letter-spacing:.1em;opacity:.7}
+.stat strong{font:700 22px "IBM Plex Mono",monospace}
+.bear{color:var(--down)}.up{color:var(--up)}.down{color:var(--down)}
+.body{display:grid;grid-template-columns:1fr 330px}
+.main{padding:18px;border-right:3px solid var(--ink)}
+.toolbar{display:flex;gap:0;margin-bottom:18px;align-items:stretch}
+.seg{display:flex;border:2px solid var(--ink)}
+.seg button{font:700 13px "IBM Plex Mono",monospace;padding:7px 11px;border:0;border-right:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.seg button:hover:not(.on){background:var(--hover)}
+.filter{margin-left:14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:600 13px "IBM Plex Mono",monospace;padding:7px 10px;width:200px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform 140ms steps(3),box-shadow 140ms steps(3);cursor:pointer}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.card:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.ch{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:3px solid var(--ink)}
+.rank{font:800 13px "IBM Plex Mono",monospace;border:2px solid var(--ink);padding:2px 6px}
+.rank.gold{background:var(--signal);color:var(--onsignal);border-color:var(--ink)}
+.ch b{font:800 16px var(--display);text-transform:uppercase;letter-spacing:-.01em;flex:1}
+.mood{font:700 11px "IBM Plex Mono",monospace;padding:3px 7px;border:2px solid var(--ink);text-transform:uppercase}
+.mood.strong{background:var(--up);color:#fff;border-color:var(--up)}
+.hero{display:flex;align-items:baseline;justify-content:space-between;padding:12px}
+.hero .big{font:700 40px "IBM Plex Mono",monospace;letter-spacing:-.04em}
+.hero .meta{font:600 12px "IBM Plex Mono",monospace;text-align:right;line-height:1.6}
+.breadth{display:flex;height:12px;margin:0 12px 12px;border:2px solid var(--ink)}
+.breadth i{display:block;height:100%}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink)}
+.chip{padding:8px 6px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);font:700 12px "IBM Plex Mono",monospace;position:relative;overflow:hidden}
+.chip:nth-child(4n){border-right:0}
+.chip span{display:block;font-weight:400;font-size:12px}
+.chip::before{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--w);background:var(--c)}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.rail{display:flex;flex-direction:column}
+.blk{padding:14px 16px;border-bottom:3px solid var(--ink)}
+.blk h4{font:700 11px "IBM Plex Mono",monospace;letter-spacing:.12em;margin-bottom:8px;opacity:.75}
+.regime{font:900 52px var(--display);letter-spacing:-.05em;line-height:.9}
+.health{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px}
+.health div{border:2px solid var(--ink);height:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;font:700 11px "IBM Plex Mono",monospace}
+.health .g{background:var(--up);color:#fff;border-color:var(--up)}
+.health .r{background:var(--down);color:#fff;border-color:var(--down)}
+.say{font:700 15px var(--ui);margin-top:10px;padding:8px 10px;border-left:6px solid var(--signal);background:var(--paper)}
+.plan{border:2px solid var(--ink);padding:10px;margin-bottom:10px;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+.plan .t{display:flex;justify-content:space-between;font:800 14px var(--display);text-transform:uppercase}
+.plan .d{font:600 12px "IBM Plex Mono",monospace;margin-top:6px;line-height:1.55}
+.plan.held{opacity:.6;box-shadow:none;border-style:dashed}
+.dist{background:var(--signal);color:var(--onsignal);font:700 11px "IBM Plex Mono",monospace;padding:2px 6px}
+svg.spark{display:block;margin-top:6px}
+.btn{display:inline-block;margin-top:8px;font:800 12px "IBM Plex Mono",monospace;padding:7px 12px;border:2px solid var(--ink);background:var(--signal);color:var(--onsignal);box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-transform:uppercase}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- A: CONCRETE + SIGNAL ORANGE ---------- */
+.A{--display:Archivo,sans-serif;--ui:Archivo,sans-serif;--bg:#E4E1DA;--paper:#F1EFEA;--ink:#111111;--signal:#FF4F00;--onsignal:#111;--up:#0B7A3E;--down:#D0021B;--hover:#D6D2C9;--brandbg:#111;--brandink:#F1EFEA}
+.A.dark{--bg:#0B0B0B;--paper:#161616;--ink:#EDEAE3;--signal:#FF5F1F;--onsignal:#0B0B0B;--up:#2BD46F;--down:#FF3B47;--hover:#262626;--brandbg:#EDEAE3;--brandink:#0B0B0B}
+/* ---------- B: NEWSPRINT + ELECTRIC BLUE ---------- */
+.B{--display:"Space Grotesk",sans-serif;--ui:"Space Grotesk",sans-serif;--bg:#F4F1EA;--paper:#FFFDF7;--ink:#121212;--signal:#1F3BFF;--onsignal:#fff;--up:#00875A;--down:#E0142B;--hover:#E8E3D8;--brandbg:#1F3BFF;--brandink:#fff}
+.B.dark{--bg:#000;--paper:#0E0E0E;--ink:#F4F1EA;--signal:#4D6BFF;--onsignal:#000;--up:#2EE59D;--down:#FF4058;--hover:#1C1C1C;--brandbg:#4D6BFF;--brandink:#000}
+.B .card{border-width:2px;box-shadow:8px 8px 0 var(--signal)}
+.B .card:hover{box-shadow:11px 11px 0 var(--signal)}
+.B .regime{font-weight:700;letter-spacing:-.06em}
+.B .ch{background:var(--ink);color:var(--bg)}
+.B .ch .rank{border-color:var(--bg)}
+.B .ch .mood{border-color:var(--bg)}
+</style></head><body>
+
+<div class="label">A · Concrete + signal orange <button onclick="document.getElementById('A').classList.toggle('dark')">toggle dark</button></div>
+<div class="v A" id="A"></div>
+
+<div class="label">B · Newsprint + electric blue <button onclick="document.getElementById('B').classList.toggle('dark')">toggle dark</button></div>
+<div class="v B" id="B"></div>
+
+<div class="label" style="opacity:.8">Style preview only. Ticker moves are from the 25 Sep map; card medians / turnover / RS are placeholder numbers. Hover cards / chips / nav; click window buttons.</div>
+
+<template id="tpl">
+  <div class="hdr">
+    <div class="brand"><div class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>SatMaps</b></div>
+    <nav class="nav"><a class="on">Today</a><a>Map</a><a>Flow</a><a>Breadth</a><a>Setups</a><a>Record</a><a>More ▾</a></nav>
+    <div class="hright"><span class="num">25 SEP 2026 · EOD</span><span><b class="kbd">Ctrl K</b></span><span>WORDS / NUMBERS</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>REGIME</small><strong class="bear">BEAR ●</strong></div>
+    <div class="stat"><small>XP</small><strong>7.6 <span style="font-size:13px">LOW</span></strong></div>
+    <div class="stat"><small>NET BREADTH</small><strong class="up">+120 ▲</strong></div>
+    <div class="stat"><small>ABOVE 50DMA</small><strong>37.7%</strong></div>
+    <div class="stat"><small>RISK / CAP</small><strong>2.8% / 8%</strong></div>
+  </div>
+  <div class="body">
+    <div class="main">
+      <div class="toolbar">
+        <div class="seg w"><button class="on">1D</button><button>3D</button><button>5D</button><button>7D</button><button>14D</button><button>1M</button><button>3M</button><button>6M</button></div>
+        <input class="filter" placeholder="filter theme / ticker">
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="ch"><span class="rank gold">#1</span><b>Aerospace &amp; Defence</b><span class="mood strong">strong</span></div>
+          <div class="hero"><span class="big num up">+0.54%</span><span class="meta">b 71%<br>₹4,210 Cr<br>RS +6pp</span></div>
+          <div class="breadth"><i style="width:71%;background:var(--up)"></i><i style="width:29%;background:var(--down)"></i></div>
+          <div class="chips">
+            <div class="chip" style="--w:100%;--c:var(--up)">KAYNES<span class="up">+4.00</span></div>
+            <div class="chip" style="--w:14%;--c:var(--up)">HAL<span class="up">+0.54</span></div>
+            <div class="chip" style="--w:10%;--c:var(--up)">BEL<span class="up">+0.40</span></div>
+            <div class="chip" style="--w:22%;--c:var(--down)">DATAPAT<span class="down">-0.88</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><span class="rank">#2</span><b>Banks</b><span class="mood">mixed</span></div>
+          <div class="hero"><span class="big num up">+0.41%</span><span class="meta">b 58%<br>₹9,860 Cr<br>RS +2pp</span></div>
+          <div class="breadth"><i style="width:58%;background:var(--up)"></i><i style="width:42%;background:var(--down)"></i></div>
+          <div class="chips">
+            <div class="chip" style="--w:100%;--c:var(--up)">AXISBANK<span class="up">+3.03</span></div>
+            <div class="chip" style="--w:30%;--c:var(--up)">HDFCBANK<span class="up">+0.92</span></div>
+            <div class="chip" style="--w:15%;--c:var(--up)">SBIN<span class="up">+0.46</span></div>
+            <div class="chip" style="--w:19%;--c:var(--down)">ICICIBANK<span class="down">-0.58</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="blk"><h4>MARKET · SINCE 24 SEP</h4><div class="regime bear">BEAR</div>
+        <div class="health"><div class="g">R10</div><div>R20</div><div>R50</div><div class="g">R200</div><div class="r">NHNL</div><div>4.5R</div></div>
+        <div class="say">Hold course: normal size, no chasing.</div></div>
+      <div class="blk"><h4>PLANS TONIGHT · 1 PLAN · 2 WITHHELD</h4>
+        <div class="plan"><div class="t"><span>COFORGE</span><span class="dist">+1.1% to trigger</span></div>
+          <svg class="spark" width="280" height="36" viewBox="0 0 280 36"><polyline points="0,8 30,12 60,10 90,18 120,15 150,22 180,20 210,26 240,24 280,28" fill="none" stroke="currentColor" stroke-width="2"/><line x1="0" y1="20" x2="280" y2="20" stroke="var(--signal)" stroke-width="2" stroke-dasharray="6 4"/><line x1="0" y1="32" x2="280" y2="32" stroke="var(--down)" stroke-width="2" stroke-dasharray="6 4"/></svg>
+          <div class="d">RETEST ₹1,803.40 · STOP ₹1,758.10<br>20 SH · RISK ₹906</div><span class="btn">Open plan</span></div>
+        <div class="plan held"><div class="t"><span>DIVGIITTS</span><span>WITHHELD</span></div><div class="d">Closed in bottom 28% of range</div></div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+for (const id of ["A","B"]) {
+  const host=document.getElementById(id); host.appendChild(document.getElementById("tpl").content.cloneNode(true));
+  host.querySelectorAll(".seg.w button").forEach(b=>b.onclick=()=>{host.querySelectorAll(".seg.w button").forEach(x=>x.classList.remove("on"));b.classList.add("on")});
+  host.querySelectorAll(".nav a").forEach(a=>a.onclick=()=>{host.querySelectorAll(".nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on")});
+}
+</script>
+</body></html>

@@ -1,0 +1,33 @@
+/* SC5 peers scatter (stock drawer). Ink and grey only; blue is ACT only. Motion: hover on the hull is a 160 ms opacity fade, instant under reduced motion. */
+.pc-root { display: grid; gap: 4px; }
+.pc-bar { display: flex; justify-content: flex-end; }
+.pc-new { position: relative; min-width: 0; }
+.pc-line { margin: 0 0 4px; font-size: 12px; color: var(--text); }
+.pc-empty { margin: 0; font-size: 12px; color: var(--text-2); }
+.pc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pc-tick, .pc-axis { font-family: IBM Plex Mono, ui-monospace, monospace; font-size: 10.5px; fill: var(--text-2); }
+.pc-quad { fill: var(--sunken); }
+.pc-rule { stroke: var(--text); stroke-width: 1; stroke-dasharray: 3 3; }
+.pc-lead { stroke: var(--text); stroke-width: 1; }
+.pc-lab { font-family: IBM Plex Mono, ui-monospace, monospace; font-size: 11px; fill: var(--text); paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+.pc-lab.is-self { font-weight: 700; font-size: 12px; }
+.pc-hit { fill: transparent; }
+.pc-dot.is-ctx { fill: var(--grey-3); }
+.pc-dot.is-sub { fill: var(--grey-5); }
+.pc-dot.is-self { fill: var(--text); stroke: var(--card); stroke-width: 2px; }
+.pc-mk { outline: none; transform-box: fill-box; transform-origin: center; }
+.pc-mk:focus-visible .pc-dot, .pc-mk:hover .pc-dot { stroke: var(--text); stroke-width: 2px; }
+.pc-hull { fill: none; stroke: var(--text); stroke-width: 1px; opacity: 0; transition: opacity 160ms ease; pointer-events: none; }
+.pc-hull.is-on { opacity: 1; }
+.pc-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 11px; color: var(--text-2); }
+.pc-legend > span { display: inline-flex; align-items: center; gap: 4px; }
+.pc-k { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.pc-k.is-self { background: var(--text); }
+.pc-k.is-sub { background: var(--grey-5); }
+.pc-k.is-rest { background: var(--grey-3); }
+.pc-hover { cursor: default; text-decoration: underline dotted; text-underline-offset: 3px; }
+.pc-hover[aria-pressed="true"] { text-decoration: underline solid; }
+.pc-hover:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .pc-hull, .pc-mk { transition: none !important; }
+}

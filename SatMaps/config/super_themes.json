@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "note": "OWNER-EDITABLE. A theme's members = every stock whose sub-industry is in 'subs', or industry in 'inds', or symbol in 'symbols', minus 'exclude_symbols'. Names must match the taxonomy in web/public/data/today_slice.json exactly (cluster_radar.py prints unknown names as warnings, it never guesses). origin 'owner' = your own list; 'proposed' = suggested by the build from the actual sub-industry names, edit or delete freely.",
+  "themes": [
+    {
+      "id": "agri_rural_staples",
+      "name": "Agri & Rural Staples",
+      "origin": "owner",
+      "why": "Sugar, tea, dairy, edible oil, farm products, feed, seafood and poultry sit in two different industries under FMCG in the taxonomy but rally together on rural-demand / commodity moves (Oct 2026 case).",
+      "subs": ["Sugar", "Tea & Coffee", "Dairy Products", "Edible Oil", "Other Agricultural Products", "Animal Feed", "Seafood", "Meat Products including Poultry"],
+      "inds": [], "symbols": [], "exclude_symbols": []
+    },
+    {
+      "id": "defence_shipbuilding",
+      "name": "Defence & Shipbuilding",
+      "origin": "proposed",
+      "why": "Aerospace & Defense (24) and Ship Building (4) are separate sub-industries but share the same order-book / budget driver; explosives feed the same buyers.",
+      "subs": ["Aerospace & Defense", "Ship Building & Allied Services", "Explosives"],
+      "inds": [], "symbols": ["BEML"], "exclude_symbols": []
+    },
+    {
+      "id": "railways",
+      "name": "Railways & Rail Infra",
+      "origin": "proposed",
+      "why": "Rail names are scattered across Civil Construction, Financial Institution, Industrial Products, Telecom, Logistics and Railway Wagons; one capex driver.",
+      "subs": ["Railway Wagons"],
+      "inds": [], "symbols": ["RVNL", "IRCON", "IRFC", "RAILTEL", "RITES", "CONCOR", "TEXRAIL", "BEML"], "exclude_symbols": []
+    },
+    {
+      "id": "power_td_equipment",
+      "name": "Power T&D & Equipment",
+      "origin": "proposed",
+      "why": "Power - Transmission (1) and Power Distribution (1) are single-stock sub-industries; the capex chain runs through heavy electrical, cables, other electrical equipment and the integrated utilities.",
+      "subs": ["Power - Transmission", "Power Distribution", "Power Trading", "Heavy Electrical Equipment", "Cables - Electricals", "Other Electrical Equipment", "Integrated Power Utilities"],
+      "inds": [], "symbols": [], "exclude_symbols": []
+    },
+    {
+      "id": "ems_electronics",
+      "name": "EMS & Electronics",
+      "origin": "proposed",
+      "why": "No EMS sub-industry exists: Kaynes, Syrma, Cyient DLM, Centum sit in Industrial Products, Dixon/PG in Consumer Electronics, Avalon in Other Electrical Equipment. Symbols listed explicitly.",
+      "subs": ["Computers Hardware & Equipments", "Telecom -  Equipment & Accessories"],
+      "inds": [], "symbols": ["KAYNES", "SYRMA", "CYIENTDLM", "CENTUM", "DIXON", "PGEL", "AVALON", "AMBER"], "exclude_symbols": []
+    },
+    {
+      "id": "capital_markets",
+      "name": "Capital Markets",
+      "origin": "proposed",
+      "why": "Broking, AMCs, exchanges, depositories, ratings and distributors are six sub-industries with one driver (market activity and flows).",
+      "subs": ["Stockbroking & Allied", "Asset Management Company", "Exchange and Data Platform", "Depositories, Clearing Houses and Other Intermediaries", "Other Capital Market related Services", "Ratings", "Financial Products Distributor"],
+      "inds": [], "symbols": [], "exclude_symbols": []
+    },
+    {
+      "id": "psu_banks_lenders",
+      "name": "PSU Banks & PSU Lenders",
+      "origin": "proposed",
+      "why": "Public Sector Bank is one sub-industry (12) but PFC, REC, IREDA, HUDCO, IRFC are state lenders filed under Financial Institution and trade on the same PSU-rerating flows.",
+      "subs": ["Public Sector Bank"],
+      "inds": [], "symbols": ["PFC", "RECLTD", "IREDA", "HUDCO", "IRFC"], "exclude_symbols": []
+    },
+    {
+      "id": "ethanol_distilleries",
+      "name": "Ethanol & Distilleries",
+      "origin": "proposed",
+      "why": "Sugar mills with distilleries and the liquor / spirits makers share the molasses-grain-ethanol chain; Praj is the ethanol-plant supplier.",
+      "subs": ["Breweries & Distilleries"],
+      "inds": [], "symbols": ["BALRAMCHIN", "TRIVENI", "DALMIASUG", "DHAMPURSUG", "DWARKESH", "PRAJIND", "RENUKA", "MAWANASUG", "AVADHSUGAR"], "exclude_symbols": []
+    },
+    {
+      "id": "metals_mining",
+      "name": "Metals (ferrous + non-ferrous)",
+      "origin": "proposed",
+      "why": "Steel, aluminium, copper, zinc, diversified metals, ferro-alloys, sponge/pig iron span Ferrous and Non-Ferrous industries but trade on the same global-price tape.",
+      "subs": ["Iron & Steel", "Iron & Steel Products", "Aluminium", "Aluminium, Copper & Zinc Products", "Copper", "Zinc", "Diversified Metals", "Ferro & Silica Manganese", "Sponge Iron", "Pig Iron", "Coal"],
+      "inds": [], "symbols": [], "exclude_symbols": []
+    },
+    {
+      "id": "oil_gas_energy",
+      "name": "Oil, Gas & Energy Chain",
+      "origin": "proposed",
+      "why": "E&P, refining, oil services, storage, gas distribution, LPG/CNG and offshore support are separate sub-industries on one crude-price driver.",
+      "subs": ["Oil Exploration & Production", "Refineries & Marketing", "Oil Equipment & Services", "Oil Storage & Transportation", "Gas Transmission/Marketing", "LPG/CNG/PNG/LNG Supplier", "Offshore Support Solution Drilling", "Lubricants"],
+      "inds": [], "symbols": [], "exclude_symbols": []
+    },
+    {
+      "id": "specialty_agro_chem",
+      "name": "Chemicals, Agrochem & Fertilisers",
+      "origin": "proposed",
+      "why": "Specialty / commodity chemicals, dyes, petrochemicals, carbon black, pesticides and fertilisers cross two industries but share input-cost and China-pricing moves.",
+      "subs": ["Specialty Chemicals", "Commodity Chemicals", "Dyes And Pigments", "Petrochemicals", "Carbon Black", "Pesticides & Agrochemicals", "Fertilizers"],
+      "inds": [], "symbols": [], "exclude_symbols": []
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+/* SatMaps RTS game layer - token layer
+   attribution-id: attr-satmaps-rts-tokens-20260919-050
+   Single source of truth for the game visual language (SPEC_RTS_GAME_2026-09-19.md §5).
+   Hand-authored, NOT generated: the harness (tools/verify_rts_game.cjs) reads the
+   CONTRAST-PAIRS and SIZE-BUDGET blocks out of THIS file, so a measured benchmark can
+   never drift from what actually ships. If you change a colour, re-run the harness.
+   Base ramp inherited from the archived V00A token layer so the ink field stays
+   continuous with the approved direction; game-layer tokens are additive. */
+
+@font-face {
+  font-family: 'SatPixel';
+  src: url('fonts/PressStart2P-Regular.ttf') format('truetype');
+  font-display: block;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---- V00F style direction (owner, 2026-09-19): LIGHT editorial base.
+     Reference: OpenAI showcase (WanderNote warm ivory + serif display, Pulse clean panels).
+     Interaction language, disclosure tiers and honest-state grammar unchanged (FEATURE_MATRIX
+     Parts D/E/H/J are the functional spine; the owner's light-base call revises Part J's
+     ink-dark surface). Same token names; the harness re-verifies every contrast pair. */
+
+  /* ---- ink (page field; light = paper, panels = cards) ---- */
+  --ink-canvas: #f4f1e9; /* page field: warm ivory */
+  --ink-deep: #ece8dd; /* recessed trough, compare band, command bar field */
+  --ink-region: #eeeadf; /* territory base */
+  --ink-region-hi: #f7f4ec; /* territory under focus (lighter = lifted) */
+  --ink-panel: #fbfaf5; /* inspector, drawers, popovers: near-white cards */
+  --ink-panel-raised: #ffffff; /* hover / active panel */
+  --ink-border: #d9d3c4; /* hairlines, dividers */
+  --ink-border-strong: #b3ac97; /* focus ring, territory boundary on select */
+  --ink-void: #eceadf; /* empty / no-trade field. A surface, not a blackout. */
+
+  /* ---- text ---- */
+  --text-primary: #26303c; /* ink-navy prose, ticker labels */
+  --text-secondary: #465362; /* secondary labels, axis */
+  --text-muted: #5d6875; /* metadata, uppercase chips, fog labels */
+  --text-void: #5d6875; /* text inside an emptied / no-trade field. Deliberately not
+                           dim: an intentional void must still be readable. */
+
+  /* ---- status (darkened for a light field; every rendered pair >= 4.5) ---- */
+  --brand: #b0452f; /* desk brand accent (Sparkboard coral): brand chip, active nav pill.
+                       Semantic statuses stay distinct: ACT stays amber, hazard stays red. */
+  --action: #7f5800; /* T0 verdict, ACT, pin A, invalidation: dark amber */
+  --evidence: #17677f; /* supporting evidence, WATCH: deep teal */
+  --counter: #a34a2a; /* contrary evidence: burnt sienna */
+  --calm: #23684d; /* approved / preserved: forest */
+  --hazard: #ab2721; /* ineligible / surveillance. Never emphasis. */
+  --experimental: #5b4a91; /* unapproved composite / fixture-labelled value */
+  --absent: #5d6672; /* missing field, insufficient history */
+
+  /* ---- pillar (6-pillar ladder, spec §3.2) ---- */
+  --pillar-env: #17677f;
+  --pillar-theme: #5b4a91;
+  --pillar-base: #23684d;
+  --pillar-fresh: #8a6200;
+  --pillar-trigger: #a34a2a;
+  --pillar-risk: #5d6672;
+
+  /* ---- RS63 terrain ramp (darker = richer on light paper) ---- */
+  --ramp-1: #d8e4ea;
+  --ramp-2: #a9c8d6;
+  --ramp-3: #74a9c0;
+  --ramp-4: #3d89a6;
+  --ramp-5: #c98a00;
+  /* leader-chip inks: the map leader chips carry --ink-canvas text over a tier tint; the
+     bright ramp fills measure 2.61 (tone 5) / 3.49 (tone 4) against that text, so the two
+     top tiers use their darkened ink for the chip FIELD (V19 measured contrast, 6.07/6.75).
+     The ramp tokens themselves are untouched: territory fills and hatch keep their tiers. */
+  --ramp-4-ink: #1d5a72;
+  --ramp-5-ink: #7a5300;
+
+  /* ---- engraved borders (cards as physical objects, on paper) ---- */
+  --engrave-hi: rgba(255, 255, 255, 0.85);
+  --engrave-lo: rgba(38, 48, 60, 0.10);
+  --engrave: inset 0 1px 0 var(--engrave-hi), inset 0 -1px 0 var(--engrave-lo);
+  --engrave-deep: inset 0 2px 0 var(--engrave-hi), inset 0 -2px 0 var(--engrave-lo);
+
+  /* ---- terrain hatching: density carries richness, never a flat fill ---- */
+  --hatch-1: rgba(23, 103, 127, 0.07);
+  --hatch-2: rgba(23, 103, 127, 0.13);
+  --hatch-3: rgba(23, 103, 127, 0.19);
+  --hatch-4: rgba(23, 103, 127, 0.26);
+
+  /* ---- regime weather over the whole map (spec §3.1, §5) ---- */
+  --weather-clear-1: #e7f0f2;
+  --weather-clear-2: #f6f4ee;
+  --weather-overcast-1: #e2e0d6;
+  --weather-overcast-2: #f2efe7;
+  --weather-haze-1: #ece9de;
+  --weather-haze-2: #f6f4ee;
+  --weather-opacity: 0.55;
+  --weather-stroke: rgba(93, 104, 117, 0.12);
+
+  /* ---- fog of war: unscouted / null renders as literal mist (spec §3.1, §5) ---- */
+  --fog-fill: rgba(93, 104, 117, 0.10);
+  --fog-stroke: rgba(93, 104, 117, 0.30);
+  --fog-hatch: rgba(93, 104, 117, 0.16);
+
+  /* ---- command panel (WATCH / ACT / SKIP, W/A/S) ---- */
+  --cmd-watch: #17677f;
+  --cmd-act: #8a6200;
+  --cmd-skip: #5d6875;
+
+  /* Pixel face native 8px. Titles 16/24. Desk boxed so 4K does not stretch. */
+  --font-display: 'SatPixel', 'Courier New', Courier, monospace;
+  --font-sans: 'SatPixel', 'Courier New', Courier, monospace;
+  --font-mono: 'SatPixel', 'Courier New', Courier, monospace;
+  --fs-micro: 8px;
+  --fs-sm: 8px;
+  --fs-base: 8px;
+  --fs-lg: 16px;
+  --fs-xl: 16px;
+  --fs-2xl: 24px;
+  --fs-3xl: 24px;
+  --fs-display: 24px;
+  --track-wide: 0;
+  --track-tight: 0;
+
+  /* ---- space ---- */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+  --s9: 104px;
+
+  /* ---- radius ---- */
+  --r-xs: 0px;
+  --r-sm: 0px;
+  --r-md: 0px;
+  --r-lg: 0px;
+  --r-pill: 0px;
+
+  /* ---- motion: cards settle with weight, not snappy web fades (spec §4) ---- */
+  --motion-instant: 90ms;
+  --motion-micro: 150ms;
+  --motion-short: 240ms;
+  --motion-medium: 420ms;
+  --motion-settle: 380ms; /* physical settle for pinned cards / drawer */
+  --motion-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --motion-weight: cubic-bezier(0.2, 0.9, 0.28, 1.03); /* slight overshoot = weight */
+  --hover-delay: 100ms; /* deliberate scouting delay: instant feels cheap */
+  --turn-dial-tick: rgba(93, 104, 117, 0.35);
+  --turn-dial-decided: var(--action);
+}
+
+/* ---- density ramps ---- */
+/* --region-min-pct was declared here and never consumed. It is deleted rather than wired:
+   the only encoding it could modulate is territory AREA, which is degenerate on this frozen
+   cohort (every industry holds exactly 4 names, so all eight territories have equal area -
+   REPORT_RTS_PROTOTYPE_20260919.md §7 item 8). A rule that cannot change any pixel is a
+   claim the artefact does not keep. --node-min-r IS consumed, by rts_atlas.js. */
+[data-density='pro'] {
+  --node-min-r: 3.5;
+}
+[data-density='beginner'] {
+  --node-min-r: 5;
+}
+
+/* ---- reduced motion: every analytical task preserved, motion removed (spec §4) ---- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-instant: 0ms;
+    --motion-micro: 0ms;
+    --motion-short: 0ms;
+    --motion-medium: 0ms;
+    --motion-settle: 0ms;
+  }
+}
+[data-motion='reduced'] {
+  --motion-instant: 0ms;
+  --motion-micro: 0ms;
+  --motion-short: 0ms;
+  --motion-medium: 0ms;
+  --motion-settle: 0ms;
+}
+[data-motion='reduced'] * {
+  animation-duration: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0ms !important;
+}
+
+/* ---- contrast pairs the harness MUST verify (fg bg required) ----
+   Every pair below is actually rendered by the prototype. Adding a pair here without
+   rendering it is a lie; rendering text without a pair here is an unverified claim. */
+/* CONTRAST-PAIRS-BEGIN
+   text-primary ink-canvas 4.5
+   text-primary ink-region 4.5
+   text-primary ink-panel 4.5
+   text-primary ink-panel-raised 4.5
+   text-secondary ink-canvas 4.5
+   text-secondary ink-region 4.5
+   text-secondary ink-panel 4.5
+   text-secondary ink-deep 4.5
+   text-muted ink-canvas 4.5
+   text-muted ink-region 4.5
+   text-muted ink-panel 4.5
+   text-muted ink-deep 4.5
+   text-void ink-void 4.5
+   brand ink-canvas 4.5
+   brand ink-deep 4.5
+   action ink-canvas 4.5
+   action ink-panel 4.5
+   action ink-panel-raised 4.5
+   evidence ink-panel 4.5
+   evidence ink-panel-raised 4.5
+   counter ink-panel 4.5
+   calm ink-panel 4.5
+   calm ink-panel-raised 4.5
+   calm ink-deep 4.5
+   absent ink-deep 4.5
+   evidence ink-deep 4.5
+   experimental ink-deep 4.5
+   hazard ink-panel 4.5
+   experimental ink-panel 4.5
+   brand ink-panel 4.5
+   ink-canvas calm 4.5
+   ink-canvas hazard 4.5
+   ink-canvas ramp-4-ink 4.5
+   ink-canvas ramp-5-ink 4.5
+   CONTRAST-PAIRS-END */
+
+/* ---- specimen size budget (asserted by the harness) ----
+   Measured on text that actually occupies layout boxes, aggregated across all five
+   screens - not on element-local display values, which do not report a hidden ancestor.
+   REVISED 2026-09-21 (attr-satmaps-sizecaps-amend-20260921-193), owner-delegated decision:
+   the original share caps (<=0.85 below 13px, >=0.08 at 16px+) predated the 8px-native pixel
+   desk and contradicted the owner's standing directions ("8-10px text OK"; "Press Start 2P is
+   native at 8px - 12px interpolates and looks low-res"). Measured at revision time: 0.976 below
+   13px / 0.024 at 16px+ (1604 text nodes; 8px 1495, 10px 6, 12px 64, 16px 37, 24px 2). The caps
+   now assert the real contract: a hierarchy floor (>=2% at 16px+; >=3 distinct sizes) and a drift
+   guard (<=99% below 13px), while min_size_px stays 8 and the pixel-face rule for sub-12px text
+   stays enforced by tools/test_v18_rmv_activity.cjs and tools/test_v19_gates.cjs. Previous caps
+   retained here in prose for auditability; the 8px-native desk is the approved look.
+   SIZE-BUDGET {"max_share_below_13px": 0.99, "min_share_16px_or_larger": 0.02, "min_distinct_sizes_used": 3, "min_size_px": 8, "rationale": "Press Start 2P is native at 8px. 12px interpolates and looks low-res. Titles 16px. Desk max-width boxed. Share caps revised 2026-09-21 for the 8px-native desk (see revision note)."} */
+
+/* ---- game-layer constants the harness reads for the interaction grammar ---- */
+/* HOVER-DELAY-MS 100 */
+/* TURN-DIAL-MAX-TURNS 127 */

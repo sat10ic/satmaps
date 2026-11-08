@@ -1,0 +1,78 @@
+{
+ "attribution_id": "attr-satmaps-s21-freeze-validation-20261004-sub01",
+ "node": "S-21",
+ "step": "E7-pass",
+ "generated": "2026-10-04T16:40:19+05:30",
+ "single_pass": true,
+ "pass_count": 1,
+ "command": "C:\\Users\\satta\\AppData\\Local\\Programs\\Python\\Python314\\python.exe tools\\build_edge_table_v2.py --trades history\\trades_16y_r_clean.parquet --r-col net_r_floored --counter keep --sidecar C:\\Users\\satta\\Downloads\\koreanguy\\SatMaps\\tmp\\S21_validation_pass_sidecar_2026-10-04.json --report C:\\Users\\satta\\Downloads\\koreanguy\\SatMaps\\tmp\\S21_validation_pass_report_2026-10-04.md --out C:\\Users\\satta\\Downloads\\koreanguy\\SatMaps\\tmp\\S21_validation_pass_run_2026-10-04.json",
+ "cwd": "C:\\Users\\satta\\Downloads\\koreanguy\\SatMaps",
+ "exit_code": 0,
+ "duration_s": 38.3,
+ "console": "tmp\\S21_validation_pass_console_2026-10-04.txt",
+ "sidecar_path": "design\\data\\S21_VALIDATION_PASS_SIDECAR_2026-10-04.json",
+ "sidecar_sha256": "f0865c1067986e6f00363218a3989a76cff0bb2df57589a41e4dcf4dbf631139",
+ "sidecar_normalized_sha256": "dc857d91cc0ba875862437655885366b72a8175a6c95d55c25683d8d6e0c2762",
+ "tally": {
+  "KEEP": 74,
+  "REJECT": 458,
+  "INSUFFICIENT": 98,
+  "cells_total": 630
+ },
+ "cells_total": 630,
+ "frozen_net_sidecar": "design\\data\\EDGE_TABLE_V2_CELLS_NET_R_2026-10-04.json",
+ "frozen_compare": {
+  "cells_equal": 630,
+  "cells_total": 630,
+  "n_val_verdict_equal": true,
+  "max_abs_diffs": {
+   "n_val": 0,
+   "mean_val": 0.0,
+   "ciLo_val": 0.0,
+   "ciHi_val": 0.0
+  },
+  "mismatches": []
+ },
+ "pre_pass_hash_reverify": {
+  "config/gates.json": {
+   "sha256": "ecae99a6ff5bd81dd3cd673fac70a15039e79c9a17c365cd31e5d2ad591297c7",
+   "unchanged_since_freeze": true
+  },
+  "history/trades_16y_r_clean.parquet": {
+   "sha256": "03f301321ac263e8a122590b608fea45fc78929bb2aa7a295be912866a25c839",
+   "unchanged_since_freeze": true
+  },
+  "history/panel_16y.parquet": {
+   "sha256": "0e46589dbc509d3f1ce8fde3c34af84c554db7b8f7d781cd65a1552f76f4d143",
+   "unchanged_since_freeze": true
+  },
+  "history/signals_16y.parquet": {
+   "sha256": "18936ed6688aed2d117aaac56e644efcaec1804e3a817add5e41a4598e986c3d",
+   "unchanged_since_freeze": true
+  },
+  "tools/build_edge_table_v2.py": {
+   "sha256": "bed2936f0afc4ef448db69d80a90d85a0a21b54184f9d230e9dec7d6f9702704",
+   "unchanged_since_freeze": true
+  },
+  "tools/trade_sim.py": {
+   "sha256": "5c1a03ed8bdaab45224d73f2146159e98f6e152db3ac1fcd3820f69acf27c3a6",
+   "unchanged_since_freeze": true
+  },
+  "design/data/EDGE_TABLE_V2_CELLS_NET_R_2026-10-04.json": {
+   "sha256": "e63560a6044c23ca91276d81e9520e85217dbf88ed795c68aae429842894078f",
+   "unchanged_since_freeze": true
+  }
+ },
+ "post_pass_hash_reverify": {
+  "config/gates.json": {
+   "sha256": "ecae99a6ff5bd81dd3cd673fac70a15039e79c9a17c365cd31e5d2ad591297c7",
+   "unchanged_since_freeze": true
+  },
+  "history/trades_16y_r_clean.parquet": {
+   "sha256": "03f301321ac263e8a122590b608fea45fc78929bb2aa7a295be912866a25c839",
+   "unchanged_since_freeze": true
+  }
+ },
+ "no_tuning_statement": "This is the single frozen-config validation pass. Its results were not used to change any rule; nothing was tuned after seeing them. --counter keep: no new config registered in CONFIG_COUNTER.json.",
+ "no_promotion": "gates.json untouched; no family/risk/badge promotion."
+}

@@ -1,0 +1,1884 @@
+{
+ "generated": "2026-10-31",
+ "source_catalogue": "design/research/MASTER_STRATEGY_CATALOGUE_2026-11.md",
+ "status": "pre-registration input only; nothing here is PROVEN or SUPPORTED",
+ "priority_formula": "score = evidence(1-4) x india_fit(1-3) x data_now(1-3) x testability(1-3) x novelty(1-3); max 324",
+ "common_eod_conventions": "signal uses bars <= t; liquid EQ universe (20-session median turnover >= Rs 5 Cr), no BE/BZ, no circuit-locked entry bar; limit fills only on trade-through (low <= limit - 1 tick); same-bar stop+target -> stop; gap through stop fills at the open; delivery round trip ~0.22-0.24% + snipe_ledger.tier_costs",
+ "batches": [
+  {
+   "batch": "B1",
+   "why": "EOD-testable now, highest priority",
+   "families": [
+    {
+     "id": "F17",
+     "name": "THEME_TRANSMISSION (laggard catch-up)",
+     "harness": "study",
+     "signal": "close t: stock's industry theme (static NSE-industry snapshot) in top tercile of theme_FT; >= 2 theme members closed >= +1.5 ADR in the last 5 sessions; stock in bottom half of its theme by 21-session return, close > rising SMA50, not circuit-locked",
+     "entry_versions": [
+      "E1 buy-stop above signal-day high, valid 2 sessions",
+      "E2 next open"
+     ],
+     "stop": "min(signal-day low, 3-session low) - 0.1 ADR; skip if distance > 1.5 ADR",
+     "exit_versions": [
+      "X05 time 5 / 10 sessions",
+      "X03 close below EMA10",
+      "X11 fixed 2R"
+     ],
+     "dials": {
+      "theme_FT_cut": [
+       "top tercile",
+       "top quintile"
+      ],
+      "leaders_fired": [
+       1,
+       2,
+       3
+      ],
+      "laggard_lookback": [
+       5,
+       21
+      ],
+      "theme_size": [
+       "n>=10",
+       "n<10"
+      ],
+      "arm": [
+       "laggard",
+       "theme leader (rank 1)"
+      ]
+     },
+     "baselines": [
+      "matched random stock-days, same session and liquidity tier",
+      "same theme non-laggards",
+      "all members of top-tercile theme_FT themes"
+     ],
+     "horizons_sessions": [
+      1,
+      2,
+      5,
+      10
+     ],
+     "data_needs": "EOD now (bhavcopy + theme snapshot; point-in-time industry map missing)",
+     "priority": {
+      "evidence": 3,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 3,
+      "score": 243
+     },
+     "own_prior_result": "theme_FT 5d IC +0.0249 (NW t 2.96) in 2025-26, +0.0005 in 2023-24; theme_leader IC -0.0198 (NW t -3.50); THEME_LS_BREADTH_IGNITION n 25 underpowered",
+     "sources": [
+      "design/data/factor_ic_2026-10-26_v2.md theme_FT / theme_leader / sub_theme_leader rows and small-vs-large theme table",
+      "catalogue_systematic_quant.md S7, S20",
+      "books/quantamental_revolution_sharma.md row 46",
+      "books/pinpoint_trading_pryzby.md row 11",
+      "catalogue_modern_traders.md cross-trader row 5"
+     ]
+    },
+    {
+     "id": "F03",
+     "name": "LEVEL_FLIP_RETEST (S/R flip, breakout retest, plain level bounce)",
+     "harness": "pa_dials",
+     "signal": "level = confirmed swing high (pivot known only after k right bars) broken by a close >= 0.1 ADR above; signal = first retest from above within 20 sessions: low inside level zone, close >= level",
+     "entry_versions": [
+      "limit at zone top, trade-through fill",
+      "E1 buy-stop above retest-bar high",
+      "E2 next open"
+     ],
+     "stop": "below zone - 0.1 ADR (hard intrabar); variant retest-bar low; skip if > 1.5 ADR",
+     "exit_versions": [
+      "X11 1R / 2R / 3R / next opposing level",
+      "X05 time 5 / 10",
+      "X03 close below EMA10"
+     ],
+     "dials": {
+      "pivot_k": [
+       2,
+       3,
+       5,
+       8
+      ],
+      "zone_halfwidth_adr": [
+       0.1,
+       0.25,
+       0.5
+      ],
+      "min_touches": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "max_age_bars": [
+       20,
+       60,
+       120
+      ],
+      "retest": [
+       "first",
+       "any"
+      ],
+      "flip_vs_plain_level": [
+       true,
+       false
+      ],
+      "level_type": [
+       "swing high",
+       "gap-fill zone",
+       "weekly pivot"
+      ],
+      "retest_volume_max_x20d": [
+       null,
+       0.7
+      ],
+      "confirmation": [
+       "none",
+       "next bar closes beyond",
+       "DCR>=0.6"
+      ],
+      "edge_count_confluence": [
+       1,
+       2,
+       3,
+       "4+"
+      ]
+     },
+     "baselines": [
+      "random control lines at the same distance distribution",
+      "plain level bounce (no flip)",
+      "random entry same stock-day pool"
+     ],
+     "horizons_sessions": [
+      3,
+      5,
+      10
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 3,
+      "score": 162
+     },
+     "own_prior_result": "untested; J Law confluence N>=3 vs rest in LP +0.01R CI -0.09..+0.11 UNPROVEN (jlaw_study/REPORT.md)",
+     "sources": [
+      "catalogue_modern_traders.md M06-M08, S01-S06, S09, S11, E02, E05, B02, 4.2",
+      "books/pinpoint_trading_pryzby.md row 26",
+      "books/traders_handbook.md R41",
+      "books/mind_over_markets_dalton.md rows 9, 34",
+      "books/real_trading_schlaepfer.md S5.24",
+      "agent_briefs/price_action_dials_engine.md (flip-zone claim +11.5 pp, unverified)"
+     ]
+    },
+    {
+     "id": "F05",
+     "name": "TREND_CHANGE_RECLAIM (CHoCH, wedge pop, TL+MA reclaim)",
+     "harness": "pa_dials",
+     "signal": "after a LH/LL sequence of confirmed pivots (or EMA10 < EMA20 for >= 10 sessions): first close above the last confirmed lower high (CHoCH) / first close above both EMA10 and EMA20 in 10 sessions (wedge pop)",
+     "entry_versions": [
+      "E2 next open",
+      "E1 buy-stop above signal-bar high, valid 3 sessions"
+     ],
+     "stop": "below last confirmed swing low - {0, 0.1, 0.25} ADR, hard intrabar",
+     "exit_versions": [
+      "X11 1R / 1.5R / 2R",
+      "X03 close below EMA20",
+      "X05 time 10"
+     ],
+     "dials": {
+      "pivot_k": [
+       2,
+       3,
+       5,
+       8
+      ],
+      "sweep_required_before_signal": [
+       true,
+       false
+      ],
+      "confirmation": [
+       "none",
+       "next bar",
+       "DCR>=0.6"
+      ],
+      "timeframe": [
+       "daily",
+       "weekly"
+      ],
+      "definition": [
+       "pivot CHoCH",
+       "EMA wedge pop"
+      ],
+      "stop_type": [
+       "hard",
+       "close-based"
+      ]
+     },
+     "baselines": [
+      "random entry, same stop/exit",
+      "BOS continuation (F06 pivot variant)"
+     ],
+     "horizons_sessions": [
+      3,
+      5,
+      10
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 3,
+      "score": 162
+     },
+     "own_prior_result": "untested on NSE",
+     "sources": [
+      "catalogue_discretionary_smc.md K1, S2",
+      "books/pinpoint_trading_pryzby.md rows 22, 24",
+      "catalogue_modern_traders.md X04, X08",
+      "books/art_business_professional_trading_wright.md W7.40",
+      "agent_briefs/price_action_dials_engine.md (CHoCH-without-sweep holdout claim, unverified)"
+     ]
+    },
+    {
+     "id": "F11",
+     "name": "INSIDER_PROMOTER_BUYS (opportunistic open-market purchases)",
+     "harness": "study",
+     "signal": "SEBI PIT disclosure first seen on day d: open-market acquisition by promoter group / director / KMP; exclude ESOP, inter-se, gifts, pledge events; value >= Rs 25 lakh (Assumption from SQ S22) ; opportunistic = insider did not trade in the same calendar month in each of the prior 3 years",
+     "entry_versions": [
+      "E2 open after first_seen",
+      "E1 buy-stop above day-d high"
+     ],
+     "stop": "1.5 ADR below entry; variant day-d low",
+     "exit_versions": [
+      "X05 time 20 / 60 sessions",
+      "X03 close below EMA20"
+     ],
+     "dials": {
+      "insider_type": [
+       "promoter",
+       "non-promoter"
+      ],
+      "classification": [
+       "opportunistic",
+       "routine"
+      ],
+      "mcap_tercile": [
+       1,
+       2,
+       3
+      ],
+      "value_bucket": [
+       "25L-1Cr",
+       ">1Cr"
+      ]
+     },
+     "baselines": [
+      "matched on size, 63d momentum, sector, no insider activity",
+      "all PIT acquisitions unfiltered"
+     ],
+     "horizons_sessions": [
+      5,
+      20,
+      60
+     ],
+     "data_needs": "EOD now (PIT feed ingested; 3-year identity history depth Unverified)",
+     "priority": {
+      "evidence": 3,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 2,
+      "novelty": 3,
+      "score": 162
+     },
+     "own_prior_result": "untested",
+     "sources": [
+      "catalogue_systematic_quant.md S22",
+      "catalogue_india_evidence.md B6"
+     ]
+    },
+    {
+     "id": "F12",
+     "name": "DEAL_EVENTS (bulk/block buyer-class follow)",
+     "harness": "study",
+     "signal": "NSE bulk/block 'buy' row at close t, buyer class in {MF, insurer, FPI long-only, promoter group}; qty >= 0.5% of equity; stock not up > 8% over prior 3 sessions (Assumption from SQ S23)",
+     "entry_versions": [
+      "E2 open t+1",
+      "E2 open t+2"
+     ],
+     "stop": "1.5 ADR; variant deal-day low",
+     "exit_versions": [
+      "X05 time 5 / 10 sessions"
+     ],
+     "dials": {
+      "deal_window": [
+       "bulk",
+       "block"
+      ],
+      "only_vs_partial_buy": [
+       "only",
+       "partial"
+      ],
+      "buyer_class": [
+       "MF",
+       "insurer",
+       "FPI",
+       "promoter"
+      ],
+      "prior_3d_runup_tercile": [
+       1,
+       2,
+       3
+      ]
+     },
+     "baselines": [
+      "matched abnormal-volume stocks with no deal, same date",
+      "CAR measured from t+1, not t-1"
+     ],
+     "horizons_sessions": [
+      1,
+      5,
+      10
+     ],
+     "data_needs": "EOD now (deals with client class ingested)",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 3,
+      "score": 162
+     },
+     "own_prior_result": "untested; India literature: CAR peaks day +1 then drifts down (A1) - expected null or negative for the plain follow arm",
+     "sources": [
+      "catalogue_systematic_quant.md S23",
+      "catalogue_india_evidence.md A1, A3, A4, A5"
+     ]
+    },
+    {
+     "id": "F18",
+     "name": "MOMENTUM_RANK (52w-high, residual, FIP, Clenow, TSMOM)",
+     "harness": "model_feature",
+     "signal": "features at close t: close / 252-session high close; residual 12-1 momentum vs Nifty 500 beta and sub-industry median; information discreteness (FIP); Clenow slope x R^2 (90d); sign of 126-session return",
+     "entry_versions": [
+      "none - ranks events inside host lanes"
+     ],
+     "stop": "inherited from host lane",
+     "exit_versions": [
+      "inherited"
+     ],
+     "dials": {
+      "lookback": [
+       63,
+       126,
+       252
+      ],
+      "skip_month": [
+       true,
+       false
+      ],
+      "scaled_turnover_tercile": [
+       1,
+       2,
+       3
+      ]
+     },
+     "baselines": [
+      "raw 12-1 momentum",
+      "RS63_static"
+     ],
+     "horizons_sessions": [
+      5,
+      10,
+      20
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 4,
+      "india_fit": 2,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 2,
+      "score": 144
+     },
+     "own_prior_result": "RS63_static 5d IC +0.0226 (NW t 1.46); ER60 +0.0270 (NW t 1.92); RS_accel -0.0270 (NW t -2.71) (factor_ic_2026-10-26_v2.md)",
+     "sources": [
+      "catalogue_systematic_quant.md S4, S5, S6, S9",
+      "catalogue_india_evidence.md F-B, F-D, F-E, F-F",
+      "books/quantamental_revolution_sharma.md rows 2, 23",
+      "books/art_business_professional_trading_wright.md W6.04, W7.08, W7.09, W8.51"
+     ],
+     "note": "evaluate by rank IC with NW t and top-minus-bottom inside each lane's events; never a standalone lane"
+    },
+    {
+     "id": "F01",
+     "name": "WASHOUT (liquidity-provision pullback)",
+     "harness": "study",
+     "signal": "Phase 1 family 1 definition: strong stock (above SMA200), RSI2 < 10 or >= 3 down closes",
+     "entry_versions": [
+      "E3 limit close - 0.75 ADR, trade-through (and -0.05 ADR sensitivity)",
+      "E3b limit at max(confluence floor, close - 0.75 ADR)",
+      "E2 next open"
+     ],
+     "stop": "Phase 1 generic: min(5-session low x 0.998, close - 1.5 ADR)",
+     "exit_versions": [
+      "X10 first close > SMA5",
+      "X10 EMA50 overhead ceiling",
+      "X05 time 10"
+     ],
+     "dials": {
+      "rs63_min": [
+       null,
+       80
+      ],
+      "pct_of_52w_high_min": [
+       null,
+       0.85
+      ],
+      "vix_tercile_gate": [
+       null,
+       "top"
+      ],
+      "regime": [
+       "all",
+       "ex-STRIKE"
+      ],
+      "confluence_min": [
+       null,
+       3
+      ],
+      "vdu_max": [
+       null,
+       0.75
+      ]
+     },
+     "baselines": [
+      "matched random",
+      "July-Oct presence study",
+      "Phase 1 touch-fill result"
+     ],
+     "horizons_sessions": [
+      1,
+      2,
+      5,
+      10
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 4,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 1,
+      "score": 108
+     },
+     "own_prior_result": "E3|X4 lift +0.164R [+0.065, +0.256] q 0.0064, n 1,085, mean +0.018R CI [-0.123, +0.179]; STRIKE lift 0.00; E3 filled on touch (optimistic)",
+     "sources": [
+      "design/CANDIDATE_SETUPS_STUDY_2026-10-28.md family 1",
+      "catalogue_systematic_quant.md S1, S2, S3, S18, S19",
+      "catalogue_discretionary_smc.md K5",
+      "catalogue_india_evidence.md B1, F-I",
+      "books/art_business_professional_trading_wright.md W1.10, W1.13, W7.13, W8.50"
+     ],
+     "note": "executes as W5a (EGE plan); listed so the queue is complete, not a second run"
+    },
+    {
+     "id": "F04",
+     "name": "TREND_PULLBACK (EMA 9/10/20/21/50 pullback, EMA50 break-and-retest)",
+     "harness": "study",
+     "signal": "uptrend (EMA9 > EMA21 > EMA50, or close > rising SMA50); low(t) <= EMA_m(t-1) and >= EMA_m - 1 ADR; pullback volume <= 0.7 x 20d average (Assumption); first or second touch since the last 20-session high; variant EMA50 3-step break-and-retest (EGE §C)",
+     "entry_versions": [
+      "E1 buy-stop above signal-day high, valid 2 sessions",
+      "E3 limit at EMA_m, trade-through"
+     ],
+     "stop": "signal-day low - 0.1 ADR (native); reject if > {0.5, 1.0, 1.5} ADR",
+     "exit_versions": [
+      "X03 close below EMA_m",
+      "X01 1/3 at 2R then trail",
+      "X05 time 10"
+     ],
+     "dials": {
+      "ema_m": [
+       9,
+       10,
+       20,
+       21,
+       50
+      ],
+      "touch_number": [
+       1,
+       2,
+       "3+"
+      ],
+      "adr_stop_cap": [
+       0.5,
+       1.0,
+       1.5
+      ],
+      "holy_grail_adx14_gt_30": [
+       false,
+       true
+      ]
+     },
+     "baselines": [
+      "single-candle U&R (Phase 1 control)",
+      "same uptrend stocks without a pullback",
+      "matched random"
+     ],
+     "horizons_sessions": [
+      3,
+      5,
+      10,
+      20
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 2,
+      "score": 108
+     },
+     "own_prior_result": "Phase D LP niches PROMISING, none PROVEN (LP x STRIKE x MIXED +0.25R n 49 CI -0.09..+0.70); presence pullback 24/24 NO EDGE; pullback_VDU IC +0.0151 (NW t 2.05) in 2025-26, +0.0044 in 2023-24",
+     "sources": [
+      "catalogue_modern_traders.md T03, T09, 4.1, 4.9",
+      "catalogue_discretionary_smc.md K2, C9",
+      "books/traders_handbook.md R39, R42, R117",
+      "books/pinpoint_trading_pryzby.md rows 23, 27, 28, 29, 34"
+     ]
+    }
+   ]
+  },
+  {
+   "batch": "B2",
+   "why": "EOD-testable now, second tier",
+   "families": [
+    {
+     "id": "F16",
+     "name": "RS_DIVERGENCE_LEADERS (beach ball / leaders in correction)",
+     "harness": "study",
+     "signal": "Nifty 500 >= 7% below its 63-session high (Assumption); stock beat the index on >= 60% of correction days, closed above EMA21 on index-undercut days, HH/HL; trigger on the first index close above EMA10 when the stock closes above its 10-session high",
+     "entry_versions": [
+      "E1 buy-stop above trigger-day high",
+      "E2 next open"
+     ],
+     "stop": "10-session low, capped at 1.5 ADR",
+     "exit_versions": [
+      "X03 close below EMA20",
+      "X05 time 20"
+     ],
+     "dials": {
+      "rs_day_share_min": [
+       0.5,
+       0.6,
+       0.7
+      ],
+      "index_drawdown_min": [
+       0.05,
+       0.07,
+       0.1
+      ]
+     },
+     "baselines": [
+      "same-correction stocks without RS divergence",
+      "matched random"
+     ],
+     "horizons_sessions": [
+      5,
+      10,
+      20
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 2,
+      "score": 108
+     },
+     "own_prior_result": "rsNh/rsChg20 built, untested as a trade; RS_accel IC negative (NW t -2.71)",
+     "sources": [
+      "catalogue_modern_traders.md X07",
+      "books/traders_handbook.md R27, R28, R85",
+      "books/pinpoint_trading_pryzby.md row 6"
+     ]
+    },
+    {
+     "id": "F13",
+     "name": "CORPORATE_EVENTS (buyback tender, bonus, open offer, order win, merger)",
+     "harness": "study",
+     "signal": "NSE announcement first seen at t, classified by type; order win sized as order value / trailing revenue",
+     "entry_versions": [
+      "E2 open after first_seen"
+     ],
+     "stop": "1.5 ADR",
+     "exit_versions": [
+      "X05 time 5 / 10 / 21"
+     ],
+     "dials": {
+      "event_type": [
+       "buyback tender",
+       "buyback open market",
+       "bonus",
+       "split",
+       "open offer",
+       "order win",
+       "merger"
+      ],
+      "announce_time": [
+       "intraday",
+       "after close"
+      ]
+     },
+     "baselines": [
+      "matched stocks without events",
+      "AR(-20,-1) leakage window reported"
+     ],
+     "horizons_sessions": [
+      1,
+      5,
+      10,
+      21
+     ],
+     "data_needs": "EOD now (announcements ingested; type parser needed)",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 2,
+      "novelty": 3,
+      "score": 108
+     },
+     "own_prior_result": "untested",
+     "sources": [
+      "catalogue_india_evidence.md B7, C2, C3, C5",
+      "books/real_trading_schlaepfer.md S5.29"
+     ]
+    },
+    {
+     "id": "F19",
+     "name": "REVERSAL_BAR_AT_LEVEL (engulfing, outside reversal, island)",
+     "harness": "pa_dials",
+     "signal": "after >= 3 down closes into a level (support zone, SMA50/200, gap-fill): bullish engulfing (open < prior low, close > prior high) / outside reversal / island (gap down then gap up)",
+     "entry_versions": [
+      "E1 buy-stop above bar high",
+      "E2 next open"
+     ],
+     "stop": "bar low - 1 tick, hard",
+     "exit_versions": [
+      "X11 1R / 2R",
+      "X05 time 5"
+     ],
+     "dials": {
+      "bar_type": [
+       "engulfing",
+       "outside reversal",
+       "island"
+      ],
+      "at_level_required": [
+       true,
+       false
+      ],
+      "volume_min_x20d": [
+       null,
+       1.5
+      ]
+     },
+     "baselines": [
+      "same bars away from any level",
+      "random control lines"
+     ],
+     "horizons_sessions": [
+      3,
+      5
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 2,
+      "novelty": 3,
+      "score": 108
+     },
+     "own_prior_result": "untested",
+     "sources": [
+      "catalogue_modern_traders.md T02, C01, C02, E01, X01-X03",
+      "books/art_business_professional_trading_wright.md W6.13"
+     ]
+    },
+    {
+     "id": "F22",
+     "name": "OVERNIGHT_PREMIUM (session decomposition, entry chooser)",
+     "harness": "model_feature",
+     "signal": "per stock 60-session split of close->open vs open->close return; choose E2 (next open) vs E3 (limit) per name",
+     "entry_versions": [
+      "chooser over host lane entries"
+     ],
+     "stop": "inherited",
+     "exit_versions": [
+      "inherited"
+     ],
+     "dials": {
+      "window": [
+       60,
+       120
+      ]
+     },
+     "baselines": [
+      "fixed E2 for all names"
+     ],
+     "horizons_sessions": [
+      1,
+      2
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 3,
+      "india_fit": 1,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 3,
+      "score": 81
+     },
+     "own_prior_result": "untested; standalone BTST needs > 25 bps gross per trade (IM §1.3)",
+     "sources": [
+      "catalogue_systematic_quant.md S17",
+      "catalogue_intraday_microstructure.md T15"
+     ]
+    },
+    {
+     "id": "F02",
+     "name": "SWEEP_RECLAIM (turtle soup, undercut-and-rally, Oops, spring)",
+     "harness": "pa_dials",
+     "signal": "low(t) < min(low over prior 20 sessions) with that low >= 4 sessions old and close(t) > it (Turtle Soup Plus One); variants: Oops (open < prior low, close > prior low); MA undercut (low < SMA50/EMA20, close above)",
+     "entry_versions": [
+      "E2 next open",
+      "limit at the old low, trade-through",
+      "E1 buy-stop above sweep-bar high"
+     ],
+     "stop": "sweep-bar low - 1 tick; skip if > 1.5 ATR14",
+     "exit_versions": [
+      "X05 close of t+2",
+      "X11 close above prior 10-session high / 2R"
+     ],
+     "dials": {
+      "sweep_depth_adr": [
+       0.05,
+       0.15,
+       0.3
+      ],
+      "absorption_filter": [
+       null,
+       "delivery z>=1.2 and close>=AVG_PRICE"
+      ],
+      "variant": [
+       "turtle soup",
+       "oops",
+       "MA undercut"
+      ]
+     },
+     "baselines": [
+      "20-session lows where the close stays below (break held)",
+      "UR_RECLAIM_21_50 Phase 1 result",
+      "random long next open"
+     ],
+     "horizons_sessions": [
+      2,
+      5,
+      10
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 2,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 2,
+      "score": 72
+     },
+     "own_prior_result": "UR_RECLAIM_21_50 -0.059 to -0.167R, no positive lift CI (Phase 1); Phase D UR x fno x CHOP +0.11R CI -0.00..+0.34 PROMISING",
+     "sources": [
+      "catalogue_discretionary_smc.md S1, C11, C12, C14",
+      "catalogue_modern_traders.md G05, E04",
+      "books/traders_handbook.md R37, R40",
+      "books/pinpoint_trading_pryzby.md rows 25, 30",
+      "books/art_business_professional_trading_wright.md W6.19, W6.20"
+     ]
+    },
+    {
+     "id": "F10",
+     "name": "IPO_LIFECYCLE (initial-high breakout, listing-AVWAP reclaim, growth transition)",
+     "harness": "study",
+     "signal": "(a) age >= 5 sessions, close > max high of first 5 sessions; (b) d15-75 listing-AVWAP reclaim (existing); (c) age 6-12 months and close > SMA200",
+     "entry_versions": [
+      "E1 buy-stop above signal high"
+     ],
+     "stop": "base low or 1.5 ADR, whichever is tighter",
+     "exit_versions": [
+      "X12 IPO fast trim",
+      "X03 close below EMA10",
+      "X05 time 10"
+     ],
+     "dials": {
+      "variant": [
+       "initial high",
+       "AVWAP reclaim",
+       "growth transition"
+      ],
+      "avoid_window_T25_T33": [
+       true,
+       false
+      ],
+      "issue_size": [
+       "<=250 Cr",
+       ">250 Cr"
+      ]
+     },
+     "baselines": [
+      "all IPOs same age bucket",
+      "matched random"
+     ],
+     "horizons_sessions": [
+      5,
+      10,
+      20
+     ],
+     "data_needs": "EOD now (subscription/anchor axes need W2 feed)",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 2,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 2,
+      "score": 72
+     },
+     "own_prior_result": "IPO_WINDOW_D15_75 lift +0.354R [+0.122, +0.888] n 60, heavy-tailed, UNSTABLE",
+     "sources": [
+      "books/traders_handbook.md R17, R21",
+      "books/pinpoint_trading_pryzby.md rows 63-66",
+      "catalogue_india_evidence.md D1, D2, D4",
+      "books/real_trading_schlaepfer.md S4.03, S6.05"
+     ]
+    },
+    {
+     "id": "F20",
+     "name": "SMC_ZONES (order block, FVG, OTE)",
+     "harness": "pa_dials",
+     "signal": "OB = last down bar before a >= 2 ADR impulse that breaks a swing high; FVG = low(i+1) > high(i-1), gap >= 0.3 ADR; OTE = 62-79% retracement of a >= 3 ATR leg; first touch only",
+     "entry_versions": [
+      "limit at zone edge, trade-through"
+     ],
+     "stop": "zone low - 1 tick",
+     "exit_versions": [
+      "X11 leg high / 2R",
+      "X05 time 10"
+     ],
+     "dials": {
+      "zone": [
+       "OB",
+       "FVG",
+       "OTE"
+      ],
+      "touch": [
+       "first"
+      ]
+     },
+     "baselines": [
+      "random price levels at equal distance"
+     ],
+     "horizons_sessions": [
+      5,
+      10
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 2,
+      "novelty": 3,
+      "score": 54
+     },
+     "own_prior_result": "untested; external daily evidence null (StatOasis t <= 1.22)",
+     "sources": [
+      "catalogue_discretionary_smc.md S3, S4, S5",
+      "books/real_trading_schlaepfer.md S5.25"
+     ]
+    },
+    {
+     "id": "F21",
+     "name": "FNO_POSITIONING (OI quadrants, short build / short cover, ban events)",
+     "harness": "study",
+     "signal": "F&O stocks: daily (price, OI) quadrant; T5a short-build-into-delivery (fut OI dz >= +1.5, basis compressing, cash dvz >= 1); T5b short cover (OI down, price >= +1 ADR); ban entry/exit days",
+     "entry_versions": [
+      "E2 next open"
+     ],
+     "stop": "1.5 ADR",
+     "exit_versions": [
+      "X05 time 1 / 3 / 5"
+     ],
+     "dials": {
+      "quadrant": [
+       "long build",
+       "short cover",
+       "short build",
+       "long unwind"
+      ]
+     },
+     "baselines": [
+      "price-only sign, same stocks"
+     ],
+     "horizons_sessions": [
+      1,
+      3,
+      5
+     ],
+     "data_needs": "EOD now (F&O OI ingested)",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 2,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 3,
+      "score": 54
+     },
+     "own_prior_result": "measure only; FNO_LONG_SQUEEZE 8 of 103 movers (descriptive, PHASE_D log)",
+     "sources": [
+      "catalogue_systematic_quant.md S24",
+      "catalogue_india_evidence.md I2",
+      "books/art_business_professional_trading_wright.md W4.15"
+     ]
+    }
+   ]
+  },
+  {
+   "batch": "B3",
+   "why": "data-gated (W1/W2 feeds) or negative own prior",
+   "families": [
+    {
+     "id": "F15",
+     "name": "FORCED_FLOW_CALENDAR (index inclusion, MSCI)",
+     "harness": "study",
+     "signal": "index addition announced (NSE/niftyindices circular) at t",
+     "entry_versions": [
+      "E2 open t+1"
+     ],
+     "stop": "1.5 ADR",
+     "exit_versions": [
+      "exit close of the session before effective date",
+      "exit at effective-date close"
+     ],
+     "dials": {
+      "index": [
+       "Nifty 50",
+       "Next 50",
+       "Midcap 150",
+       "MSCI"
+      ]
+     },
+     "baselines": [
+      "matched non-included stocks"
+     ],
+     "horizons_sessions": [
+      5,
+      10,
+      40
+     ],
+     "data_needs": "needs W2 index-event list (manual fallback)",
+     "priority": {
+      "evidence": 3,
+      "india_fit": 3,
+      "data_now": 2,
+      "testability": 2,
+      "novelty": 3,
+      "score": 108
+     },
+     "own_prior_result": "untested; India literature: effective-day bump ~1.47% reversed by day 9 (E1)",
+     "sources": [
+      "catalogue_systematic_quant.md S26",
+      "catalogue_india_evidence.md E1-E4",
+      "books/art_business_professional_trading_wright.md W1.11, W1.12, W1.15, W2.26, W4.09-W4.11"
+     ]
+    },
+    {
+     "id": "F23",
+     "name": "BREAKOUT_CONFIRMED (skip breakout bar; enter after a confirmation bar 1-3 sessions later)",
+     "harness": "pa_dials",
+     "signal": "base breakout on volume after a prior move >= 30% in <= 3 months (practitioner/US threshold; ADR-normalised twin >= 3 ADR); breakout-bar DCR >= 0.7; do NOT enter on the breakout bar; signal = first confirmation bar within 1-3 sessions: hammer/bottoming tail, bullish engulfing (NR prior optional), gap up, MA bounce, or MA reclaim",
+     "entry_versions": [
+      "E2 next open after the confirmation bar",
+      "E1 buy-stop above the confirmation-bar high"
+     ],
+     "stop": "named version: 4.5% below entry, hard; lab twin: confirmation-bar low - 0.1 ADR, capped 1.5 ADR",
+     "exit_versions": [
+      "X01 sell 1/3 at day 3-5 + stop to breakeven (qull_partials_3d_BE)",
+      "X05 out if no progress by day 3-4",
+      "X03 remainder on EMA10/EMA20 close",
+      "X11 fixed 12-14% target"
+     ],
+     "dials": {
+      "confirm": [
+       "hammer_after_bo",
+       "engulf(+NR prior)",
+       "gap_up (max-stop cap)",
+       "ma_bounce",
+       "ma_reclaim"
+      ],
+      "confirm_window_sessions": [
+       1,
+       2,
+       3
+      ],
+      "bo_candle_dcr_min": [
+       0.7,
+       0.85
+      ],
+      "prior_move": [
+       "30% in <= 63 sessions",
+       "3 ADR-normalised"
+      ],
+      "stop": [
+       "fixed 4.5%",
+       "ADR-based"
+      ],
+      "pocket_on": [
+       "default: Nifty50 AND NiftyMidcap150 close > SMA50",
+       "Nifty50 AND Midcap150 > EMA21",
+       "Nifty50 AND Midcap150 > EMA21 with EMA50 rising",
+       "Nifty50 AND Midcap150 > rising SMA200",
+       "off"
+      ],
+      "theme_breakouts_count": [
+       0,
+       2,
+       3
+      ],
+      "dist_from_52wh_max": [
+       null,
+       0.15
+      ]
+     },
+     "baselines": [
+      "plain breakout E1 buy-stop / E2 next open on the breakout bar (Phase D BREAKOUT_CTRL -0.14R pooled in chop)",
+      "matched random"
+     ],
+     "horizons_sessions": [
+      3,
+      5,
+      10,
+      20
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 2,
+      "score": 54
+     },
+     "own_prior_result": "untested; parent family F06 own result negative (BREAKOUT_CTRL -0.14R HARMFUL in chop); source grade C with strong hindsight bias",
+     "sources": [
+      "books/breakouts_100_trades_transcript.md A1-A10, B1-B5, C1, C4, section F item 1"
+     ],
+     "note": "named version BO100_CONFIRM = the as-taught rule set (fixed 4.5% stop); report per regime, STAND ASIDE outside pockets is a cell, not a gate"
+    },
+    {
+     "id": "F08",
+     "name": "EARNINGS_REACTION (EP, power earnings gap, HV1, dEP flag, PEAD/EAR)",
+     "harness": "study",
+     "signal": "reaction day 1 (filing day if during/pre-market, next session if after close): gap >= max(2.5%, 1 ADR) or burst >= 1.5 ADR; volume >= 3 x 50d avg; close >= AVG_PRICE",
+     "entry_versions": [
+      "E2 day-2 open",
+      "E1 buy-stop above day-1 high",
+      "dEP: E1 above flag high, days 2-8, flag inside/NR with volume <= 55% of day 1 holding above day-1 AVG_PRICE"
+     ],
+     "stop": "day-1 low (native); dEP variant flag low",
+     "exit_versions": [
+      "X03 close below EMA10 after day 5",
+      "X05 time 20",
+      "X15 1/3 at day-3 close"
+     ],
+     "dials": {
+      "first_gap_of_move": [
+       true,
+       false
+      ],
+      "dcr_min": [
+       0.4,
+       0.65
+      ],
+      "earnings_content_axis": [
+       "after W2 parser"
+      ],
+      "catalyst": [
+       "results",
+       "order/news"
+      ]
+     },
+     "baselines": [
+      "post-results-all cohort",
+      "gap-only (no volume) events",
+      "Phase 1 EP_DAY1_EOD"
+     ],
+     "horizons_sessions": [
+      2,
+      5,
+      10,
+      20
+     ],
+     "data_needs": "needs W1 results backfill (Dec-2025 to Jun-2026 gap)",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 2,
+      "data_now": 2,
+      "testability": 3,
+      "novelty": 2,
+      "score": 48
+     },
+     "own_prior_result": "EP_DAY1_EOD lift +0.097R [-0.019, +0.212] n 102; DEP_FLAG n 18; post-results presence -1.07% h5 n 857",
+     "sources": [
+      "catalogue_discretionary_smc.md Q2, B3",
+      "catalogue_modern_traders.md G01-G04, E03, E06, T10, S10, 4.4, 4.5, 4.9",
+      "books/traders_handbook.md R23-R25, R29, R32, R45, R94, R113",
+      "books/pinpoint_trading_pryzby.md rows 15-17",
+      "catalogue_systematic_quant.md S14",
+      "catalogue_india_evidence.md C1"
+     ]
+    },
+    {
+     "id": "F06",
+     "name": "BASE_BREAKOUT (VCP, flat, cup, HTF, flag, pennant, 3WT, launch pad, BOS)",
+     "harness": "pa_dials",
+     "signal": "base detector variants; pivot = highest confirmed swing high of the contraction",
+     "entry_versions": [
+      "E1 buy-stop at pivot + 1 tick",
+      "anticipation limit at support inside the base",
+      "inside-day high break"
+     ],
+     "stop": "breakout-day low capped at 1 ATR; flag variants flag low",
+     "exit_versions": [
+      "X01 1/3 after 3-5 days then X03 EMA10/20",
+      "X02 extension trim"
+     ],
+     "dials": {
+      "base": [
+       "VCP",
+       "flat",
+       "cup-handle",
+       "HTF",
+       "flag",
+       "pennant",
+       "3WT",
+       "launch pad",
+       "BOS"
+      ],
+      "base_number": [
+       1,
+       2,
+       "3+"
+      ],
+      "theme_FT_top_tercile": [
+       false,
+       true
+      ],
+      "er_regime": [
+       "TREND",
+       "CHOP"
+      ],
+      "extension_max_adr_above_ema50": [
+       null,
+       3.5
+      ]
+     },
+     "baselines": [
+      "BREAKOUT20_CONTROL",
+      "random entry"
+     ],
+     "horizons_sessions": [
+      5,
+      10,
+      20
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 2,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 2,
+      "score": 36
+     },
+     "own_prior_result": "BREAKOUT_CTRL -0.14R pooled HARMFUL (Phase D); TREND cell R-lift +0.076 but ADR-unit lift ~0 (Phase 1)",
+     "sources": [
+      "catalogue_discretionary_smc.md Q1, B2, K3, C2, C4-C6, C8",
+      "catalogue_modern_traders.md T08, S13, C03, 4.7",
+      "books/traders_handbook.md R08, R31, R33, R34, R38",
+      "books/pinpoint_trading_pryzby.md rows 19-21, 33, 35, 61",
+      "books/mind_over_markets_dalton.md rows 29, 35, 37"
+     ]
+    },
+    {
+     "id": "F07",
+     "name": "MOMENTUM_BURST (4% / ADR burst, up-on-volume, upper-circuit follow)",
+     "harness": "study",
+     "signal": "Arm A (fillable): coil stock (5-day range / ADR20 < 0.6, US-derived) -> buy-stop at close x 1.04 or close + 1.5 ADR; Arm B (EOD confirm): c/c1 >= 1.04 or >= 1.5 ADR, v > v1, close in top 30%, close >= AVG_PRICE",
+     "entry_versions": [
+      "Arm A buy-stop day t",
+      "Arm B buy-stop above high t, day t+1"
+     ],
+     "stop": "low of burst day",
+     "exit_versions": [
+      "X15 50% at day-3 close, rest day 5",
+      "exit all if close(t+2) < entry"
+     ],
+     "dials": {
+      "threshold": [
+       "4%",
+       "1.5 ADR",
+       "2 ADR"
+      ],
+      "burst_number_in_move": [
+       1,
+       2,
+       3,
+       "4+"
+      ],
+      "regime": [
+       "all",
+       "ex-STRIKE"
+      ]
+     },
+     "baselines": [
+      "same-ADR +4% days with v < v1",
+      "4th+ bursts"
+     ],
+     "horizons_sessions": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 2,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 2,
+      "score": 36
+     },
+     "own_prior_result": "SHORT_MOMENTUM_BURST_2D lift +0.000 n 85; jlaw momentum x STRIKE -0.24R q 0.02 HARMFUL",
+     "sources": [
+      "catalogue_discretionary_smc.md B1",
+      "catalogue_modern_traders.md T06, B01",
+      "books/traders_handbook.md R93",
+      "catalogue_india_evidence.md G4",
+      "books/real_trading_schlaepfer.md S2.08"
+     ]
+    },
+    {
+     "id": "F14",
+     "name": "UNDISCLOSED_ACCUMULATION (volume/delivery spike with muted price)",
+     "harness": "study",
+     "signal": "volume >= 3 x 20d avg and |1-day return| < 2% (US-derived thresholds); delivery % above own 60-session 80th percentile",
+     "entry_versions": [
+      "E2 next open"
+     ],
+     "stop": "1.5 ADR",
+     "exit_versions": [
+      "X05 time 5 / 10 / 20"
+     ],
+     "dials": {
+      "delivery_condition": [
+       false,
+       true
+      ],
+      "exclude_deal_days": [
+       true
+      ]
+     },
+     "baselines": [
+      "same stocks, no spike, matched on size and 20d return"
+     ],
+     "horizons_sessions": [
+      5,
+      10,
+      20
+     ],
+     "data_needs": "EOD now",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 3,
+      "data_now": 3,
+      "testability": 3,
+      "novelty": 1,
+      "score": 27
+     },
+     "own_prior_result": "HEAVY_DELIVERY_UP_T1 lift +0.072R but mean -0.044R CI < 0; PRESENCE_T1 -0.073R; presence top-20 -0.79% h5",
+     "sources": [
+      "catalogue_systematic_quant.md S16",
+      "catalogue_india_evidence.md A2, B9, 11.4 test 2"
+     ]
+    },
+    {
+     "id": "F09",
+     "name": "PRE_EVENT_SPECULATION (pre-results run-up)",
+     "harness": "study",
+     "signal": "results board meeting known; buy at close d-5, sell close d-1; high prior announcement-window volume only",
+     "entry_versions": [
+      "E2 open d-4"
+     ],
+     "stop": "1.5 ADR",
+     "exit_versions": [
+      "exit close d-1"
+     ],
+     "dials": {
+      "prior_announcement_volume": [
+       "top tercile"
+      ]
+     },
+     "baselines": [
+      "same stocks, random 5-day windows"
+     ],
+     "horizons_sessions": [
+      4
+     ],
+     "data_needs": "needs W1 results backfill",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 2,
+      "data_now": 2,
+      "testability": 3,
+      "novelty": 1,
+      "score": 12
+     },
+     "own_prior_result": "pre-results presence -2.62% h5 n 92; PRE_RESULTS_PRESENCE lift +0.063 CI crosses 0 n 100",
+     "sources": [
+      "catalogue_systematic_quant.md S15",
+      "design/presence_validation_2026-10-28/REPORT.md"
+     ],
+     "note": "experiment sleeve only (EGE §E)"
+    }
+   ]
+  },
+  {
+   "batch": "B4",
+   "why": "intraday, after Dhan re-auth and W9 collection",
+   "families": [
+    {
+     "id": "I01",
+     "name": "SIP_ORB (stocks-in-play opening-range breakout)",
+     "harness": "intraday",
+     "signal": "rank F&O stocks at 09:20 by 09:15-09:20 volume / same-window 14-day average; top N; gap >= 1 ADR optional",
+     "entry_versions": [
+      "stop order at OR high from 09:20"
+     ],
+     "stop": "OR low; skip if OR < ~20 bps",
+     "exit_versions": [
+      "15:10 flat (Dhan MIS)",
+      "10R target"
+     ],
+     "dials": {
+      "or_minutes": [
+       5,
+       15,
+       30,
+       60
+      ],
+      "top_n": [
+       5,
+       10,
+       20
+      ]
+     },
+     "baselines": [
+      "unfiltered ORB same days",
+      "random direction"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 3,
+      "india_fit": 2,
+      "data_now": 2,
+      "testability": 3,
+      "novelty": 3,
+      "score": 108
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "catalogue_intraday_microstructure.md T1, T2",
+      "catalogue_discretionary_smc.md Q3",
+      "books/traders_handbook.md R43, R44"
+     ]
+    },
+    {
+     "id": "I03",
+     "name": "VWAP_RECLAIM (trend, reclaim, pullback; gap-down reclaim)",
+     "harness": "intraday",
+     "signal": "5-min close back above session VWAP after a loss, volume > 20-bar avg; gap-down variant (Shannon)",
+     "entry_versions": [
+      "next bar open"
+     ],
+     "stop": "pullback low / LoD",
+     "exit_versions": [
+      "VWAP loss",
+      "15:10"
+     ],
+     "dials": {
+      "after_1015_only": [
+       true,
+       false
+      ]
+     },
+     "baselines": [
+      "gap-down buy at open"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 3,
+      "data_now": 2,
+      "testability": 3,
+      "novelty": 3,
+      "score": 108
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "catalogue_intraday_microstructure.md T4",
+      "catalogue_modern_traders.md 4.8"
+     ]
+    },
+    {
+     "id": "I04",
+     "name": "AVWAP_EVENT_PULLBACK",
+     "harness": "intraday",
+     "signal": "AVWAP anchored at results-gap day / 52w breakout bar; 15-min close back above it",
+     "entry_versions": [
+      "next bar open"
+     ],
+     "stop": "daily close below AVWAP",
+     "exit_versions": [
+      "1-2 day hold"
+     ],
+     "dials": {
+      "anchor": [
+       "results gap",
+       "breakout",
+       "swing low"
+      ]
+     },
+     "baselines": [
+      "random level at matched distance"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 3,
+      "data_now": 2,
+      "testability": 3,
+      "novelty": 3,
+      "score": 108
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "catalogue_intraday_microstructure.md T5"
+     ]
+    },
+    {
+     "id": "I08",
+     "name": "PDH_PDL_SWEEP_FADE (failed breakdown intraday, 80-20)",
+     "harness": "intraday",
+     "signal": "trade beyond PDL by >= 0.1 ATR, close back inside within 2-3 five-minute bars on volume > 20-bar avg",
+     "entry_versions": [
+      "next bar open"
+     ],
+     "stop": "beyond sweep extreme",
+     "exit_versions": [
+      "VWAP / opposite OR side",
+      "30-min, close"
+     ],
+     "dials": {
+      "label_rule": [
+       "no hindsight"
+      ]
+     },
+     "baselines": [
+      "accepted breaches"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 2,
+      "data_now": 2,
+      "testability": 3,
+      "novelty": 3,
+      "score": 72
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "catalogue_intraday_microstructure.md T9",
+      "books/mind_over_markets_dalton.md row 30",
+      "catalogue_discretionary_smc.md C10"
+     ]
+    },
+    {
+     "id": "I09",
+     "name": "NR7_INTRADAY_TRIGGER",
+     "harness": "intraday",
+     "signal": "NR4/NR7/inside day from bhavcopy; next day first 15-min break of its high after 09:30",
+     "entry_versions": [
+      "bar after break"
+     ],
+     "stop": "opposite extreme or 1 ATR",
+     "exit_versions": [
+      "15:10 / 1 ATR"
+     ],
+     "dials": {
+      "nr": [
+       4,
+       7,
+       "inside"
+      ]
+     },
+     "baselines": [
+      "non-NR same days"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 3,
+      "data_now": 2,
+      "testability": 3,
+      "novelty": 3,
+      "score": 54
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "catalogue_intraday_microstructure.md T8"
+     ]
+    },
+    {
+     "id": "I02",
+     "name": "GAP_GO_VS_FADE (incl. EOD gap hold/fill measurement)",
+     "harness": "intraday",
+     "signal": "gap = 09:15 open vs prior close in ATR; go = gap >= 1 ATR + high RVOL; fade = low RVOL",
+     "entry_versions": [
+      "first 5-min high break (go)",
+      "first 5-min low break (fade, long-only = skip)"
+     ],
+     "stop": "OR extreme",
+     "exit_versions": [
+      "15:10"
+     ],
+     "dials": {
+      "fill_definition": [
+       "touch",
+       "close",
+       "any"
+      ]
+     },
+     "baselines": [
+      "gap buckets"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 3,
+      "data_now": 2,
+      "testability": 3,
+      "novelty": 3,
+      "score": 54
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "catalogue_intraday_microstructure.md T3",
+      "books/mind_over_markets_dalton.md rows 22-24, 44",
+      "books/traders_handbook.md R46",
+      "catalogue_modern_traders.md F08"
+     ]
+    },
+    {
+     "id": "I05",
+     "name": "OPENING_TYPE_CLASSIFIER (Open-Drive / Test-Drive / Rejection-Reverse / Auction)",
+     "harness": "intraday",
+     "signal": "classify first 30-60 min vs prior range and value area",
+     "entry_versions": [
+      "after classification"
+     ],
+     "stop": "drive extreme",
+     "exit_versions": [
+      "15:10"
+     ],
+     "dials": {
+      "type": [
+       "OD",
+       "OTD",
+       "ORR",
+       "OA-in",
+       "OA-out"
+      ]
+     },
+     "baselines": [
+      "matched days"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 2,
+      "data_now": 2,
+      "testability": 2,
+      "novelty": 3,
+      "score": 48
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "books/mind_over_markets_dalton.md rows 16-21",
+      "catalogue_discretionary_smc.md S7"
+     ]
+    },
+    {
+     "id": "I06",
+     "name": "MARKET_PROFILE (IB, range extension, day types, VA rule, 3-to-1)",
+     "harness": "intraday",
+     "signal": "TPO/time-at-price from 30-min bars (estimated, no volume-at-price)",
+     "entry_versions": [
+      "per row"
+     ],
+     "stop": "per row",
+     "exit_versions": [
+      "per row"
+     ],
+     "dials": {
+      "rule": [
+       "IB/range extension",
+       "VA 80% rule",
+       "3-to-1 day",
+       "2I-1R",
+       "neutral-extreme",
+       "poor high revisit",
+       "rotation factor"
+      ]
+     },
+     "baselines": [
+      "shuffled value area"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 2,
+      "india_fit": 2,
+      "data_now": 2,
+      "testability": 2,
+      "novelty": 3,
+      "score": 48
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "books/mind_over_markets_dalton.md rows 1-15, 25-28, 31, 32, 42, 45",
+      "catalogue_intraday_microstructure.md T10"
+     ]
+    }
+   ]
+  },
+  {
+   "batch": "B5",
+   "why": "intraday, lower priority",
+   "families": [
+    {
+     "id": "I07",
+     "name": "FINAL_HOUR_READ (first half-hour -> 14:30-15:10; CAS imbalance collection)",
+     "harness": "intraday",
+     "signal": "sign of prev close -> 09:45 return predicts 14:30-15:10 return; CAS indicative vs final collected forward",
+     "entry_versions": [
+      "14:30 bar open"
+     ],
+     "stop": "none (time exit)",
+     "exit_versions": [
+      "15:10 bar open"
+     ],
+     "dials": {
+      "window": [
+       "pre-CAS 14:45-15:15",
+       "post-CAS 14:30-15:10"
+      ]
+     },
+     "baselines": [
+      "unconditional last-window return"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 3,
+      "india_fit": 1,
+      "data_now": 2,
+      "testability": 2,
+      "novelty": 3,
+      "score": 36
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "catalogue_intraday_microstructure.md T6, T7",
+      "books/art_business_professional_trading_wright.md W4.12, W7.04"
+     ]
+    },
+    {
+     "id": "I10",
+     "name": "LUK_FLUSH_TRIGGER (first-hour flush, prior 1/5-min high break)",
+     "harness": "intraday",
+     "signal": "first 60 min: flush into daily support, then break of prior 5-min high within 3% of session low",
+     "entry_versions": [
+      "stop order above prior bar high"
+     ],
+     "stop": "session low (<= 0.5 ADR)",
+     "exit_versions": [
+      "EMA9 daily close"
+     ],
+     "dials": {
+      "bar": [
+       "1-min",
+       "5-min"
+      ]
+     },
+     "baselines": [
+      "daily buy-stop variant"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 2,
+      "data_now": 2,
+      "testability": 3,
+      "novelty": 3,
+      "score": 36
+     },
+     "own_prior_result": "US repo replication: stated trigger 13% win rate, loses after spreads (MT 4.1, Unverified)",
+     "sources": [
+      "catalogue_modern_traders.md 4.1",
+      "books/pinpoint_trading_pryzby.md row 31"
+     ]
+    },
+    {
+     "id": "I12",
+     "name": "INTRADAY_SECTOR_LEADERSHIP (long-only)",
+     "harness": "intraday",
+     "signal": "rank sector groups by return from open; long strongest names in leading sectors",
+     "entry_versions": [
+      "next bar open"
+     ],
+     "stop": "OR low",
+     "exit_versions": [
+      "15:10"
+     ],
+     "dials": {},
+     "baselines": [
+      "random names same sectors"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 3,
+      "data_now": 2,
+      "testability": 2,
+      "novelty": 3,
+      "score": 36
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "catalogue_intraday_microstructure.md T14"
+     ]
+    },
+    {
+     "id": "I11",
+     "name": "MIDDAY_REVERSION (lunch lull fade, VWAP bands, dislocation buy)",
+     "harness": "intraday",
+     "signal": "11:30-13:30 move > 1.5 x typical 30-min range on below-median volume; or close outside VWAP +/- 2 sd",
+     "entry_versions": [
+      "next bar open"
+     ],
+     "stop": "k = 3 band",
+     "exit_versions": [
+      "VWAP / 30-45 min"
+     ],
+     "dials": {
+      "k": [
+       1.5,
+       2,
+       2.5
+      ]
+     },
+     "baselines": [
+      "same signal first/last hour"
+     ],
+     "horizons_sessions": [
+      "intraday",
+      1
+     ],
+     "data_needs": "Dhan 1/5/15-minute bars (re-auth pending); split at 2026-08-03 (CAS) and 2026-09-07 (pre-open)",
+     "priority": {
+      "evidence": 1,
+      "india_fit": 2,
+      "data_now": 2,
+      "testability": 2,
+      "novelty": 3,
+      "score": 24
+     },
+     "own_prior_result": "untested; needs Dhan minute bars",
+     "sources": [
+      "catalogue_intraday_microstructure.md T12, T13",
+      "books/art_business_professional_trading_wright.md W4.23"
+     ]
+    }
+   ]
+  }
+ ]
+}

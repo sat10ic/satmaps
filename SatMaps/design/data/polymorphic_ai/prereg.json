@@ -1,0 +1,123 @@
+{
+  "note": "Written before running the walk-forward evaluation. Runner verifies protocol_sha256 and protocol == PROTOCOL.",
+  "protocol": {
+    "constants": {
+      "ACTIONS": [
+        "E1_X5",
+        "E2_X5",
+        "E2_X6",
+        "E3_X4"
+      ],
+      "ARCHETYPES": [
+        "EMA50_BREAK_RETEST",
+        "EMA50_DETERMINATION_PULLBACK",
+        "SMC_LIQUIDITY_SWEEP",
+        "SMC_OB_FVG_RETEST",
+        "HIGH_TIGHT_FLAG_COIL",
+        "THEME_SYMPATHY_IGNITION",
+        "WASHOUT_ABSORB_BOUNCE",
+        "CATALYST_EP_CONTINUATION"
+      ],
+      "AUCTION_SWITCH": "2026-08-03",
+      "BOOT": 2000,
+      "COOLDOWN": 5,
+      "CTRL_PER_CELL": 25,
+      "FEATURE_NAMES": [
+        "mkt_ret_1d",
+        "mkt_ret_5d",
+        "mkt_er15",
+        "breadth_ema21",
+        "breadth_sma50",
+        "breadth_thrust_5d",
+        "nh_nl_20d",
+        "mkt_dispersion",
+        "theme_ret5_rank",
+        "theme_ret21_rank",
+        "theme_rank_delta5",
+        "theme_ls_breadth",
+        "theme_dvz_mean",
+        "leader_fired_peer_coiled",
+        "residual_alpha_63d",
+        "ddr20",
+        "fip63",
+        "dvz",
+        "dvz_5d_mean",
+        "tz",
+        "tz_5d_mean",
+        "ls",
+        "ls_5d_pos_days",
+        "kyle_inverse",
+        "last_sweep_adr",
+        "auction_close",
+        "dist_ema21_adr",
+        "dist_ema50_adr",
+        "dist_sma200_adr",
+        "ema50_slope_adr",
+        "ema50_crosses_20d",
+        "run_from_20d_high_adr",
+        "coil3",
+        "vdu_ratio",
+        "rs63",
+        "rsi2"
+      ],
+      "HOLD": 10,
+      "MIN_CLOSE": 20.0,
+      "MIN_N": 30,
+      "MIN_SESSIONS": 15,
+      "PURGE_GAP": 10,
+      "Q_MAX": 0.1,
+      "REFIT_STEP": 20,
+      "SEED": 20261031,
+      "TURN_MIN_LAKH": 500.0,
+      "UPTO": "2026-10-27",
+      "WALK_FORWARD_START": 80,
+      "WARMUP": 140,
+      "WINDOW": 250
+    },
+    "controls_and_uncertainty": {
+      "ci95": "PP.two_way: wider of date-clustered and stock-clustered bootstrap CI95 (2000 resamples, seed 20261031) for both R units and ADR units.",
+      "matched_random": "Same session and liquidity tier on liquid non-candidate stock-days (25 random controls per session-tier, seed 20261031), resolved under E2_X5.",
+      "multiple_testing": "Benjamini-Hochberg across the 10 pre-registered verdict cells (FIXED_E2_X5 and ROUTED_EXIT_E2 across ALL, Q75, Q85, Q90, Q95).",
+      "routing_delta": "Paired difference (ROUTED_EXIT_E2 - FIXED_E2_X5) and (ROUTED_ALL4 - FIXED_E2_X5) on OOS events.",
+      "simple_ranker": "Paired difference (FIXED_E2_X5 - SIMPLE_BASELINE_E2_X5) at matching training-fold quantiles."
+    },
+    "data_integrity": {
+      "auction_switch_date": "2026-08-03",
+      "rule": "From 2026-08-03 onward, F&O stocks close via a closing auction (CLOSE == LAST_PRICE in ~99% of rows). For F&O rows on/after 2026-08-03, `auction_close` = 1 and `ls`, `ls_5d_pos_days`, `kyle_inverse`, and `last_sweep_adr` are set to NaN (and excluded from `theme_ls_breadth` and archetype `ls` gates). LightGBM uses native NaN handling; Ridge imputes with training-fold medians only.",
+      "sensitivity": "The entire walk-forward is run on `all_rows` and on `exclude_auction` (dropping auction_close rows from train and test); cell verdicts take the weaker of the two runs."
+    },
+    "question": "Does walk-forward contextual ranking (LightGBM + Ridge over 36 macro/theme/footprint/structure features) or walk-forward exit routing beat a fixed execution mode (E2_X5 chosen in advance), a simple 3-factor baseline ranker, and matched random controls across 8 swing archetypes after NSE tier costs?",
+    "stop_dial": {
+      "note": "Tested strictly as a stop-width dial on identical E2_X5 and E2_X6 trades in both R units and ADR units, with full empirical stop-distance distribution in ADR units.",
+      "tight_stop": "structural stop dial: close - clip(close - min(L_t, L_{t-1}) * 0.998, 0.65 * ADR_rs, 1.25 * ADR_rs)",
+      "wide_stop": "study_candidates.py:266 pre-registered stop: min(L5 * 0.998, close * (1 - 1.5 * ADR% / 100))"
+    },
+    "study": "polymorphic_ai",
+    "verdict_rules": {
+      "LIFT ONLY": "not PROMISING, but lift vs matched random CI-low > 0",
+      "NO EDGE SEEN": "otherwise",
+      "PROMISING": "absolute mean net R CI-low > 0 AND both OOS halves > 0 AND ADR-unit mean CI-low > 0 AND lift vs matched random CI-low > 0 AND BH q <= 0.1",
+      "UNDERPOWERED": "n < 30 or sessions < 15",
+      "forbidden_word": "PROVEN"
+    },
+    "walk_forward": {
+      "first_test_offset": 80,
+      "hold_horizon_sessions": 10,
+      "purge_gap_sessions": 10,
+      "quantile_cutoffs": "Q75, Q85, Q90, Q95 thresholds computed strictly on active training-fold predictions (`train_preds`) at each refit; never on test predictions.",
+      "refit_step_sessions": 20,
+      "tracks": {
+        "FIXED_E2_X5": "Fixed mode chosen in advance: every candidate uses E2_X5 (next_open + half_1r_trail, 100% fillable), ranked by walk-forward E2_X5 model.",
+        "FIXED_E2_X6": "Fixed mode chosen in advance: every candidate uses E2_X6 (next_open + triple_barrier, 100% fillable), ranked by walk-forward E2_X6 model.",
+        "ROUTED_ALL4": "Walk-forward 4-action router across E1_X5, E2_X5, E2_X6, E3_X4 trained on unconditional signal-time net R (non-fills = 0R at signal time).",
+        "ROUTED_EXIT_E2": "Walk-forward exit router between E2_X5 and E2_X6 (both next_open, 100% fillable) using training-fold models only.",
+        "SIMPLE_BASELINE_E2_X5": "Simple 3-factor Ridge ranker (rs63, dvz, ddr20) fit on the training fold, evaluated on Fixed E2_X5."
+      },
+      "warmup_sessions": 140,
+      "window_sessions": 250
+    }
+  },
+  "protocol_sha256": "54ee971ec4111e24f35e3ed80d66dfd9c847e3f8880edaec96539e0a29361a8e",
+  "registered_utc": "2026-10-31T16:13:39Z",
+  "schema": "satmaps-polymorphic-ai-prereg-1"
+}

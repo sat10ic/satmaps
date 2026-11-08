@@ -1,0 +1,24 @@
+/* Readings: newsprint tokens only (ink var(--ink), paper var(--paper), rule var(--hair), muted var(--ink-muted), blue var(--text), pink var(--down)) */
+.rd-strip { display: flex; gap: 10px; margin: 4px 0 2px; }
+.rd-seg { display: inline-flex; align-items: center; gap: 4px; cursor: help; white-space: nowrap; }
+.rd-seg-l { font: 700 11px var(--font-ui); color: var(--ink-muted); text-transform: uppercase; letter-spacing: .03em; }
+.rd-seg-l:empty { display: none; }
+.rd-seg-b { display: inline-flex; gap: 1.5px; }
+.rd-seg-b i { display: block; width: 7px; height: 7px; background: var(--sunken); }
+.rd-seg-b i.on { background: var(--ink); } .rd-seg-b i.na { background: none; border: 1px dotted var(--grey-4); width: 5px; height: 5px; }
+.rd-warn { font: 700 11px var(--font-ui); color: var(--on-solid); background: var(--down); padding: 2px 5px; margin: 2px 0; cursor: help; }
+.rd-tw { display: inline-block; height: 4px; background: var(--sunken); vertical-align: middle; cursor: help; }
+.rd-tw em { display: block; height: 100%; background: var(--text); } .rd-tw em.zero, .rd-tw em.na { background: none; }
+.rd-panel { border-top: 2px solid var(--ink); padding-top: 6px; margin-top: 8px; }
+.rd-h { font: 800 11px var(--font-ui); text-transform: uppercase; margin: 0 0 4px; }
+.rd-h span { font-weight: 400; text-transform: none; color: var(--ink-muted); margin-left: 6px; }
+.rd-row { padding: 4px 0 6px; border-bottom: 1px dashed var(--hair); cursor: help; }
+.rd-row-h { display: flex; align-items: center; gap: 8px; font: 11px var(--font-ui); }
+.rd-feeds { margin-left: auto; font: 11px var(--font-ui); color: var(--ink-muted); text-transform: uppercase; }
+.rd-bul { display: block; margin: 3px 0 1px; } .rd-ax { font: 11px var(--font-ui); fill: var(--ink-muted); }
+.rd-sent { font: 11px/1.35 var(--font-ui); color: var(--ink-2); } .rd-panel .rd-sent { display: none; } .rd-na { font: 11px var(--font-ui); color: var(--grey-4); }
+
+/* W2 UI: the Readings block now uses the theme fonts end to end: sentences in the UI face, labels and axis words in the mono face (it used to fall to the browser default sans in the drawer). */
+.rd-panel, .rd-panel * { font-family: var(--font-ui); }
+.rd-panel .rd-h, .rd-panel .rd-seg-l, .rd-panel .rd-feeds, .rd-panel .rd-ax, .rd-panel svg text { font-family: var(--font-mono); }
+.rd-panel .rd-row-h b { font-family: var(--font-ui); font-size: 12px; font-weight: 700; }

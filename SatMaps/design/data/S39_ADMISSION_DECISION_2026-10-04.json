@@ -1,0 +1,21 @@
+{
+ "node": "S-39",
+ "decision": "ADMITTED",
+ "by": "orchestrator AS OWNER",
+ "dec_ref": "DEC-085",
+ "date": "2026-10-04",
+ "provider": "FYERS (owner own account)",
+ "evidence": [
+  "design/RECEIPT_S39_FYERS_ADMISSION_2026-10-04.md",
+  "design/data/S39_FYERS_COVERAGE_2026-10-04.json",
+  "tools/test_s39_admission.py (133/133)"
+ ],
+ "conditions": [
+  "delay/freshness class OPEN - in-session observation due Monday 2026-10-05",
+  "historical vintages 2025/2024 not admissible; full retention policy OPEN",
+  "parity = bounded admission check, not efficacy",
+  "no redistribution of candles"
+ ],
+ "gate": "SATMAPS_S39_ADMITTED=1 (set in ../.env)",
+ "unblocks": "S-38 result-interaction acceptance"
+}

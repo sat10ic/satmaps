@@ -1,0 +1,699 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © EMA34TRADER
+
+//@version=5
+strategy("Trinity ATR Cipher Pro2", shorttitle="Trinity ATR Cipher2", overlay=true, max_labels_count=500, max_lines_count=500, pyramiding=0, initial_capital=100000, process_orders_on_close=true, commission_type=strategy.commission.percent, commission_value=0.0)
+
+presetGroup = "Preset"
+tradePreset = input.string("Swing", "Trading Preset", options=["Scalping", "Intraday", "Swing", "Manual"], group=presetGroup)
+btGroup = "Backtest"
+riskPct = input.float(0.5, "Risk % per Trade", minval=0.1, maxval=10, step=0.1, group=btGroup)
+maxStopAtr = input.float(2.0, "Skip if Stop Wider Than ATR", minval=0.5, step=0.1, group=btGroup)
+moveBeAt1R = input.bool(true, "Move Stop to Entry After 1:1", group=btGroup)
+useStrategyExits = input.bool(true, "Send SL and TP to Strategy Tester", group=btGroup)
+sessGroup = "Session Filter"
+useSession = input.bool(true, "Trade Only Inside Session", group=sessGroup)
+sess = input.session("0600-1300", "Trading Session", group=sessGroup)
+sessTz = input.string("America/Los_Angeles", "Session Timezone", options=["America/Los_Angeles", "America/Chicago", "America/New_York", "UTC"], group=sessGroup)
+flatAtEnd = input.bool(true, "Close Trade at Session End", group=sessGroup)
+
+group1 = "SuperTrend 1 (Fast / Current TF)"
+enableST1 = input.bool(true, "Enable SuperTrend 1", group=group1)
+useTF1 = input.bool(false, "Use Custom Timeframe for ST1?", group=group1)
+tf1 = input.timeframe("", "ST1 Timeframe (blank = chart TF)", group=group1)
+atrLen1 = input.int(14, "ST1 ATR Length (Manual)", minval=1, group=group1)
+mult1 = input.float(3.0, "ST1 Multiplier (Manual)", step=0.1, minval=0.1, group=group1)
+showLine1 = input.bool(true, "Show ST1 Line", group=group1)
+colorBull1 = input.color(color.new(#00e676, 0), "ST1 Bullish Color", group=group1)
+colorBear1 = input.color(color.new(#ff1744, 0), "ST1 Bearish Color", group=group1)
+linewidth1 = input.int(1, "ST1 Line Width", minval=1, maxval=5, group=group1)
+showFill1 = input.bool(true, "Show Fill Area for ST1", group=group1)
+fillTransp1 = input.int(72, "ST1 Fill Transparency", minval=0, maxval=100, group=group1)
+bgTransp1 = input.int(96, "ST1 Background Tint Transparency", minval=0, maxval=100, group=group1)
+group2 = "SuperTrend 2 (Higher / Confirmation TF)"
+enableST2 = input.bool(false, "Enable SuperTrend 2", group=group2)
+useTF2 = input.bool(true, "Use Custom Timeframe for ST2?", group=group2)
+tf2 = input.timeframe("60", "ST2 Timeframe (blank = chart TF)", group=group2)
+atrLen2 = input.int(14, "ST2 ATR Length (Manual)", minval=1, group=group2)
+mult2 = input.float(3.0, "ST2 Multiplier (Manual)", step=0.1, minval=0.1, group=group2)
+showLine2 = input.bool(true, "Show ST2 Line", group=group2)
+colorBull2 = input.color(color.new(#00d4ff, 0), "ST2 Bullish Color", group=group2)
+colorBear2 = input.color(color.new(#d600ff, 0), "ST2 Bearish Color", group=group2)
+linewidth2 = input.int(2, "ST2 Line Width", minval=1, maxval=5, group=group2)
+showFill2 = input.bool(true, "Show Gradient Fill for ST2", group=group2)
+fillTransp2 = input.int(78, "ST2 Fill Transparency", minval=0, maxval=100, group=group2)
+bgTransp2 = input.int(96, "ST2 Background Tint Transparency", minval=0, maxval=100, group=group2)
+candleGroup = "Candle Colors"
+enableCandleColors = input.bool(true, "Enable Candle Coloring", group=candleGroup)
+candleSource = input.string("ST1", "Color Candles From", options=["ST1", "ST2", "Aligned"], group=candleGroup)
+bullBodyColor = input.color(color.new(#1b8f4a, 0), "Bull Body Color", group=candleGroup)
+bullEdgeColor = input.color(color.new(#00e676, 0), "Bull Edge / Wick Color", group=candleGroup)
+bearBodyColor = input.color(color.new(#c62828, 0), "Bear Body Color", group=candleGroup)
+bearEdgeColor = input.color(color.new(#ff5252, 0), "Bear Edge / Wick Color", group=candleGroup)
+neutralBodyColor = input.color(color.new(#546e7a, 0), "Neutral Body Color", group=candleGroup)
+neutralEdgeColor = input.color(color.new(#90a4ae, 0), "Neutral Edge Color", group=candleGroup)
+bodyTransp = input.int(18, "Body Transparency", minval=0, maxval=90, group=candleGroup)
+fillGroup = "Fill Style"
+fillBullColor = input.color(color.new(#00c853, 0), "Bullish Fill Color", group=fillGroup)
+fillBearColor = input.color(color.new(#e53935, 0), "Bearish Fill Color", group=fillGroup)
+useCustomFillColors = input.bool(true, "Use Custom Fill Colors (off = use each ST line color)", group=fillGroup)
+useGradientFill = input.bool(true, "Gradient Fill (dark on line, fade to price)", group=fillGroup)
+labelGroup = "Buy / Sell Labels"
+showBuySellLabels = input.bool(true, "Show Buy / Sell Labels", group=labelGroup)
+buyText = input.string("Buy", "Buy Label Text", group=labelGroup)
+sellText = input.string("Sell", "Sell Label Text", group=labelGroup)
+buyLabelColor = input.color(color.new(#2e7d32, 0), "Buy Label Color", group=labelGroup)
+sellLabelColor = input.color(color.new(#c62828, 0), "Sell Label Color", group=labelGroup)
+buyTextColor = input.color(color.white, "Buy Text Color", group=labelGroup)
+sellTextColor = input.color(color.white, "Sell Text Color", group=labelGroup)
+labelSizeOpt = input.string("Small", "Label Size", options=["Tiny", "Small", "Normal", "Large"], group=labelGroup)
+labelSource = input.string("ST1 Flip", "Label On", options=["ST1 Flip", "ST2 Flip", "Entry Signal"], group=labelGroup)
+labelsOnLine = input.bool(true, "Place Labels On The SuperTrend Line", group=labelGroup)
+visGroup = "Visuals & Signals"
+showBgTint = input.bool(false, "Show Background Tints", group=visGroup)
+stratGroup = "Trade / Risk Settings"
+useHTFATR = input.bool(true, "Use HTF ATR for SL/TP", group=stratGroup)
+enableSingleEntry = input.bool(true, "Enable Single ATR Entry (ST1 flip only)", group=stratGroup)
+enableDoubleEntry = input.bool(false, "Enable Double ATR Entry (ST1 flip + ST2 aligned)", group=stratGroup)
+tradeTpTarget = input.string("1:3", "Trade TP Hit Target", options=["1:1", "1:2", "1:3", "1:4", "1:5"], group=stratGroup)
+lvlGroup = "SL / TP Levels"
+showLevels = input.bool(true, "Show SL / TP Levels", group=lvlGroup)
+levelsOn = input.string("Buy/Sell Labels", "Draw Levels On", options=["Buy/Sell Labels", "Trade Entries"], group=lvlGroup)
+slMode = input.string("Last Pivot", "Stop Loss Mode", options=["ATR", "Last Pivot"], group=lvlGroup)
+slAtrMult = input.float(0.5, "ATR Stop Buffer Beyond Candle", minval=0.0, step=0.1, group=lvlGroup)
+pivotLeft = input.int(5, "Pivot Left Bars", minval=1, group=lvlGroup)
+pivotRight = input.int(5, "Pivot Right Bars", minval=1, group=lvlGroup)
+stopBeyondCandle = input.bool(true, "Keep Stop Outside The Signal Candle", group=lvlGroup)
+tpMode = input.string("From Preset", "Take Profit Mode", options=["From Preset", "Risk Reward", "ATR"], group=lvlGroup)
+showTp1 = input.bool(false, "Show 1:1", group=lvlGroup)
+rr1 = input.float(1.0, "TP1 Reward Multiple", minval=0.1, step=0.1, group=lvlGroup)
+tp1Color = input.color(color.new(#69f0ae, 0), "1:1 Color", group=lvlGroup)
+showTp2 = input.bool(true, "Show 1:2", group=lvlGroup)
+rr2 = input.float(2.0, "TP2 Reward Multiple", minval=0.1, step=0.1, group=lvlGroup)
+tp2Color = input.color(color.new(#00e676, 0), "1:2 Color", group=lvlGroup)
+showTp3 = input.bool(true, "Show 1:3", group=lvlGroup)
+rr3 = input.float(3.0, "TP3 Reward Multiple", minval=0.1, step=0.1, group=lvlGroup)
+tp3Color = input.color(color.new(#00e5ff, 0), "1:3 Color", group=lvlGroup)
+showTp4 = input.bool(true, "Show 1:4", group=lvlGroup)
+rr4 = input.float(4.0, "TP4 Reward Multiple", minval=0.1, step=0.1, group=lvlGroup)
+tp4Color = input.color(color.new(#ffea00, 0), "1:4 Color", group=lvlGroup)
+showTp5 = input.bool(true, "Show 1:5", group=lvlGroup)
+rr5 = input.float(5.0, "TP5 Reward Multiple", minval=0.1, step=0.1, group=lvlGroup)
+tp5Color = input.color(color.new(#ff9100, 0), "1:5 Color", group=lvlGroup)
+tp1Mult = input.float(0.5, "ATR TP1 Multiple", minval=0.1, step=0.1, group=lvlGroup)
+tp2Mult = input.float(1.0, "ATR TP2 Multiple", minval=0.1, step=0.1, group=lvlGroup)
+tp3Mult = input.float(1.5, "ATR TP3 Multiple", minval=0.1, step=0.1, group=lvlGroup)
+tp4Mult = input.float(2.0, "ATR TP4 Multiple", minval=0.1, step=0.1, group=lvlGroup)
+tp5Mult = input.float(2.5, "ATR TP5 Multiple", minval=0.1, step=0.1, group=lvlGroup)
+slColor = input.color(color.new(#ff1744, 0), "Stop Loss Color", group=lvlGroup)
+levelStyle = input.string("Dotted", "Level Line Style", options=["Dotted", "Arrow", "Dashed", "Solid"], group=lvlGroup)
+levelWidth = input.int(1, "Level Line Width", minval=1, maxval=4, group=lvlGroup)
+followCandle = input.bool(true, "Labels Move Right With Current Candle", group=lvlGroup)
+fixedExtend = input.int(8, "Fixed Extend Bars (if follow is off)", minval=1, maxval=100, group=lvlGroup)
+levelLabelSize = input.string("Small", "Level Label Size", options=["Tiny", "Small", "Normal", "Large"], group=lvlGroup)
+showLevelPrice = input.bool(true, "Show Price On Level Labels", group=lvlGroup)
+showHitLabels = input.bool(true, "Show SL / TP Hit Labels", group=lvlGroup)
+grpMA = "Dashboard MA Cross"
+useMA = input.bool(true, "Show MA Cross Row", group=grpMA)
+maFastType = input.string("EMA", "Fast MA Type", options=["EMA", "SMA"], group=grpMA)
+maFastLen = input.int(5, "Fast MA Length", minval=1, group=grpMA)
+maSlowType = input.string("EMA", "Slow MA Type", options=["EMA", "SMA"], group=grpMA)
+maSlowLen = input.int(13, "Slow MA Length", minval=1, group=grpMA)
+grpRSI = "Dashboard RSI"
+useRSI = input.bool(true, "Show RSI Row", group=grpRSI)
+rsiLen = input.int(14, "RSI Length", minval=1, group=grpRSI)
+rsiLongMin = input.float(50.0, "Bullish if RSI >", group=grpRSI)
+rsiShortMax = input.float(50.0, "Bearish if RSI <", group=grpRSI)
+grpADX = "ADX Signal Filter"
+useAdxFilter = input.bool(true, "Require ADX For Buy / Sell", group=grpADX)
+useDiAlign = input.bool(true, "Require DI Direction With ADX", group=grpADX)
+adxLen = input.int(14, "ADX / DI Length", minval=1, group=grpADX)
+adxThresh = input.float(20.0, "ADX Threshold", minval=1, group=grpADX)
+grpDash = "Dashboards"
+showConf = input.bool(true, "Show Confluence Table", group=grpDash)
+showPerf = input.bool(true, "Show Win Rate Table", group=grpDash)
+confPos = input.string("Top Right", "Confluence Table Position", options=["Top Right", "Top Left", "Bottom Right", "Bottom Left", "Middle Right", "Middle Left"], group=grpDash)
+perfPos = input.string("Bottom Right", "Win Rate Table Position", options=["Top Right", "Top Left", "Bottom Right", "Bottom Left", "Middle Right", "Middle Left"], group=grpDash)
+textSize = input.string("Small", "Dashboard Text Size", options=["Tiny", "Small", "Normal", "Large"], group=grpDash)
+dashHead = input.color(color.new(#0d1b2a, 0), "Header Color", group=grpDash)
+dashHeadText = input.color(color.new(#00ff9f, 0), "Header Text Color", group=grpDash)
+dashRow = input.color(color.new(#1b263b, 10), "Row Color", group=grpDash)
+dashText = input.color(color.white, "Row Text Color", group=grpDash)
+dashBull = input.color(color.lime, "Bullish Color", group=grpDash)
+dashBear = input.color(color.red, "Bearish Color", group=grpDash)
+dashFrame = input.color(color.new(color.gray, 40), "Frame Color", group=grpDash)
+group_hw = "Cipher Hyper Wave"
+dW = input.bool(true, "Enable Hyper Wave", group=group_hw)
+mL = input.int(8, "Main Length", group=group_hw, minval=5, maxval=21)
+sT = input.string("SMA", "Signal Smoothing Type", group=group_hw, options=["SMA", "EMA"])
+sL = input.int(3, "Signal Smoothing Length", group=group_hw, minval=2, maxval=10)
+showWaveDots = input.bool(true, "Show Wave Buy / Sell Dots", group=group_hw)
+group_div = "Cipher Divergences"
+showDivLabel = input.bool(true, "Show Real-Time Divergence D Labels", group=group_div)
+bullDivLabelColor = input.color(color.green, "Bullish Divergence Label Color", group=group_div)
+bearDivLabelColor = input.color(color.red, "Bearish Divergence Label Color", group=group_div)
+dvT = input.int(10, "Real-Time Divergence Sensibility", group=group_div, minval=10, maxval=40)
+group_rip = "Cipher EMA Clouds"
+showCloud1 = input.bool(true, "Show EMA Cloud-1", group=group_rip)
+showCloud2 = input.bool(true, "Show EMA Cloud-2", group=group_rip)
+showCloud3 = input.bool(true, "Show EMA Cloud-3 (34/50)", group=group_rip)
+matype = input.string("EMA", "MA Type", group=group_rip, options=["EMA", "SMA"])
+ma_len1 = input.int(5, "Short EMA1 Length", group=group_rip)
+ma_len2 = input.int(9, "Long EMA1 Length", group=group_rip)
+ma_len3 = input.int(9, "Short EMA2 Length", group=group_rip)
+ma_len4 = input.int(12, "Long EMA2 Length", group=group_rip)
+ma_len5 = input.int(34, "Short EMA3 Length", group=group_rip)
+ma_len6 = input.int(50, "Long EMA3 Length", group=group_rip)
+src = input.source(hl2, "Source", group=group_rip)
+emacloudleading = input.int(0, "Leading Period For EMA Cloud", group=group_rip, minval=0)
+group_disp = "Cipher Wave Dots"
+buyColor = input.color(color.green, "Buy Dot Color", group=group_disp)
+sellColor = input.color(color.red, "Sell Dot Color", group=group_disp)
+
+f_supertrend(_high, _low, _close, _len, _mult) =>
+    atr = ta.atr(_len)
+    hl2v = (_high + _low) / 2
+    up = hl2v - _mult * atr
+    dn = hl2v + _mult * atr
+    up := _close[1] > up[1] ? math.max(up, up[1]) : up
+    dn := _close[1] < dn[1] ? math.min(dn, dn[1]) : dn
+    var int dir = 1
+    dir := _close > dn[1] ? -1 : _close < up[1] ? 1 : nz(dir[1], 1)
+    st = dir == -1 ? up : dn
+    [st, dir]
+f_size(_s) =>
+    _s == "Tiny" ? size.tiny : _s == "Small" ? size.small : _s == "Large" ? size.large : size.normal
+f_lineStyle() =>
+    levelStyle == "Dotted" ? line.style_dotted : levelStyle == "Arrow" ? line.style_arrow_right : levelStyle == "Dashed" ? line.style_dashed : line.style_solid
+f_clamp(_v) =>
+    math.max(0, math.min(100, _v))
+f_smooth(string mode, float val, int len) =>
+    mode == "SMA" ? ta.sma(val, len) : ta.ema(val, len)
+f_ma(malen) =>
+    matype == "EMA" ? ta.ema(src, malen) : ta.sma(src, malen)
+f_maType(string mode, src, int len) =>
+    mode == "EMA" ? ta.ema(src, len) : ta.sma(src, len)
+f_dashPos(string p) =>
+    p == "Top Left" ? position.top_left : p == "Bottom Right" ? position.bottom_right : p == "Bottom Left" ? position.bottom_left : p == "Middle Right" ? position.middle_right : p == "Middle Left" ? position.middle_left : position.top_right
+f_bias(bool b) =>
+    b ? "Bullish" : "Bearish"
+f_winBar(float pct) =>
+    int filled = math.round(pct / 20.0)
+    string bar = ""
+    for i = 0 to 4
+        bar += i < filled ? "■" : "□"
+    bar
+f_qty(_stopDist) =>
+    float riskDollars = strategy.equity * riskPct / 100.0
+    float rawQty = _stopDist > 0 and syminfo.pointvalue > 0 ? riskDollars / (_stopDist * syminfo.pointvalue) : 0
+    math.max(1, math.floor(rawQty))
+
+useManual = tradePreset == "Manual"
+lenPreset = 14
+multPreset = tradePreset == "Scalping" ? 1.0 : tradePreset == "Intraday" ? 2.0 : 3.0
+len1 = useManual ? atrLen1 : lenPreset
+len2 = useManual ? atrLen2 : lenPreset
+m1 = useManual ? mult1 : multPreset
+m2 = useManual ? mult2 : multPreset
+useRiskReward = tpMode == "Risk Reward" or (tpMode == "From Preset" and tradePreset == "Intraday")
+inSession = not useSession or not na(time(timeframe.period, sess, sessTz))
+sessionEnd = useSession and inSession[1] and not inSession
+res1 = useTF1 ? tf1 : timeframe.period
+[st1, dir1] = request.security(syminfo.tickerid, res1, f_supertrend(high, low, close, len1, m1), lookahead=barmerge.lookahead_on)
+res2 = useTF2 ? tf2 : timeframe.period
+[st2, dir2] = request.security(syminfo.tickerid, res2, f_supertrend(high, low, close, len2, m2), lookahead=barmerge.lookahead_on)
+atrHTF = request.security(syminfo.tickerid, res2, ta.atr(len2), lookahead=barmerge.lookahead_on)
+atrForRisk = useHTFATR ? atrHTF : ta.atr(len1)
+ph = ta.pivothigh(high, pivotLeft, pivotRight)
+pl = ta.pivotlow(low, pivotLeft, pivotRight)
+var float lastPH = na
+var float lastPL = na
+if not na(ph)
+    lastPH := ph
+if not na(pl)
+    lastPL := pl
+recentHigh = ta.highest(high, pivotLeft)
+recentLow = ta.lowest(low, pivotLeft)
+[diPlus, diMinus, adx] = ta.dmi(adxLen, adxLen)
+adxStrong = adx >= adxThresh
+adxCross = ta.crossover(adx, adxThresh)
+adxLongOk = adxStrong and (not useDiAlign or diPlus > diMinus)
+adxShortOk = adxStrong and (not useDiAlign or diMinus > diPlus)
+plot(enableST1 and showLine1 ? st1 : na, "ST1 Line", color=dir1 == -1 ? colorBull1 : colorBear1, linewidth=linewidth1)
+plot(enableST2 and showLine2 ? st2 : na, "ST2 Line", color=dir2 == -1 ? colorBull2 : colorBear2, linewidth=linewidth2)
+f_fillBase(_dir, _bullLine, _bearLine) =>
+    useCustomFillColors ? (_dir == -1 ? fillBullColor : fillBearColor) : (_dir == -1 ? _bullLine : _bearLine)
+fill1Base = f_fillBase(dir1, colorBull1, colorBear1)
+fill2Base = f_fillBase(dir2, colorBull2, colorBear2)
+on1 = enableST1 and showFill1
+on2 = enableST2 and showFill2
+b1 = plot(on1 ? st1 : na, "ST1 Fill 0", display=display.none)
+b2 = plot(on1 ? st1 + (close - st1) * 0.25 : na, "ST1 Fill 25", display=display.none)
+b3 = plot(on1 ? st1 + (close - st1) * 0.50 : na, "ST1 Fill 50", display=display.none)
+b4 = plot(on1 ? st1 + (close - st1) * 0.75 : na, "ST1 Fill 75", display=display.none)
+b5 = plot(on1 ? close : na, "ST1 Fill Price", display=display.none)
+c1 = plot(on2 ? st2 : na, "ST2 Fill 0", display=display.none)
+c2 = plot(on2 ? st2 + (close - st2) * 0.25 : na, "ST2 Fill 25", display=display.none)
+c3 = plot(on2 ? st2 + (close - st2) * 0.50 : na, "ST2 Fill 50", display=display.none)
+c4 = plot(on2 ? st2 + (close - st2) * 0.75 : na, "ST2 Fill 75", display=display.none)
+c5 = plot(on2 ? close : na, "ST2 Fill Price", display=display.none)
+g1a = color.new(fill1Base, f_clamp(fillTransp1 - 8))
+g1b = color.new(fill1Base, f_clamp(fillTransp1 + 6))
+g1c = color.new(fill1Base, f_clamp(fillTransp1 + 16))
+g1d = color.new(fill1Base, f_clamp(fillTransp1 + 28))
+fill(b1, b2, color=on1 and useGradientFill ? g1a : na, title="ST1 Gradient 1")
+fill(b2, b3, color=on1 and useGradientFill ? g1b : na, title="ST1 Gradient 2")
+fill(b3, b4, color=on1 and useGradientFill ? g1c : na, title="ST1 Gradient 3")
+fill(b4, b5, color=on1 and useGradientFill ? g1d : na, title="ST1 Gradient 4")
+g2a = color.new(fill2Base, f_clamp(fillTransp2 - 8))
+g2b = color.new(fill2Base, f_clamp(fillTransp2 + 6))
+g2c = color.new(fill2Base, f_clamp(fillTransp2 + 16))
+g2d = color.new(fill2Base, f_clamp(fillTransp2 + 28))
+fill(c1, c2, color=on2 and useGradientFill ? g2a : na, title="ST2 Gradient 1")
+fill(c2, c3, color=on2 and useGradientFill ? g2b : na, title="ST2 Gradient 2")
+fill(c3, c4, color=on2 and useGradientFill ? g2c : na, title="ST2 Gradient 3")
+fill(c4, c5, color=on2 and useGradientFill ? g2d : na, title="ST2 Gradient 4")
+bgcolor(showBgTint and enableST1 ? color.new(dir1 == -1 ? colorBull1 : colorBear1, bgTransp1) : na, title="ST1 BG Tint")
+bgcolor(showBgTint and enableST2 ? color.new(dir2 == -1 ? colorBull2 : colorBear2, bgTransp2) : na, title="ST2 BG Tint")
+bgcolor(useSession and not inSession ? color.new(color.gray, 92) : na, title="Outside Session")
+alignedBull = dir1 == -1 and (not enableST2 or dir2 == -1)
+alignedBear = dir1 == 1 and (not enableST2 or dir2 == 1)
+candleBull = candleSource == "ST1" ? dir1 == -1 : candleSource == "ST2" ? dir2 == -1 : alignedBull
+candleBear = candleSource == "ST1" ? dir1 == 1 : candleSource == "ST2" ? dir2 == 1 : alignedBear
+bodyCol = not enableCandleColors ? na : candleBull ? color.new(bullBodyColor, bodyTransp) : candleBear ? color.new(bearBodyColor, bodyTransp) : color.new(neutralBodyColor, bodyTransp)
+edgeCol = not enableCandleColors ? na : candleBull ? bullEdgeColor : candleBear ? bearEdgeColor : neutralEdgeColor
+plotcandle(open, high, low, close, title="Edge Candles", color=bodyCol, wickcolor=edgeCol, bordercolor=edgeCol)
+bullFlipHTF = enableST2 and (dir2 == -1 and dir2[1] == 1)
+bearFlipHTF = enableST2 and (dir2 == 1 and dir2[1] == -1)
+bullSingle = enableST1 and (dir1 == -1 and dir1[1] == 1)
+bearSingle = enableST1 and (dir1 == 1 and dir1[1] == -1)
+bullDouble = enableST1 and enableST2 and (dir1 == -1 and dir1[1] == 1) and dir2 == -1
+bearDouble = enableST1 and enableST2 and (dir1 == 1 and dir1[1] == -1) and dir2 == 1
+longEntry = (enableSingleEntry and bullSingle) or (enableDoubleEntry and bullDouble)
+shortEntry = (enableSingleEntry and bearSingle) or (enableDoubleEntry and bearDouble)
+rawBuy = labelSource == "ST1 Flip" ? bullSingle : labelSource == "ST2 Flip" ? bullFlipHTF : longEntry
+rawSell = labelSource == "ST1 Flip" ? bearSingle : labelSource == "ST2 Flip" ? bearFlipHTF : shortEntry
+rawDirBull = labelSource == "ST2 Flip" ? dir2 == -1 : dir1 == -1
+rawDirBear = labelSource == "ST2 Flip" ? dir2 == 1 : dir1 == 1
+var int pendingDir = 0
+bool confirmedBuy = false
+bool confirmedSell = false
+if rawBuy
+    pendingDir := 1
+    if not useAdxFilter or adxLongOk
+        confirmedBuy := true
+        pendingDir := 0
+if rawSell
+    pendingDir := -1
+    if not useAdxFilter or adxShortOk
+        confirmedSell := true
+        pendingDir := 0
+if pendingDir == 1 and rawDirBull and adxCross and (not useDiAlign or diPlus > diMinus) and not rawBuy
+    confirmedBuy := true
+    pendingDir := 0
+if pendingDir == -1 and rawDirBear and adxCross and (not useDiAlign or diMinus > diPlus) and not rawSell
+    confirmedSell := true
+    pendingDir := 0
+if pendingDir == 1 and not rawDirBull
+    pendingDir := 0
+if pendingDir == -1 and not rawDirBear
+    pendingDir := 0
+buySignal = confirmedBuy and inSession
+sellSignal = confirmedSell and inSession
+buyLineY = labelSource == "ST2 Flip" ? st2 : st1
+sellLineY = labelSource == "ST2 Flip" ? st2 : st1
+if showBuySellLabels and buySignal
+    label.new(bar_index, labelsOnLine ? buyLineY : low, buyText, style=label.style_label_up, color=buyLabelColor, textcolor=buyTextColor, size=f_size(labelSizeOpt))
+if showBuySellLabels and sellSignal
+    label.new(bar_index, labelsOnLine ? sellLineY : high, sellText, style=label.style_label_down, color=sellLabelColor, textcolor=sellTextColor, size=f_size(labelSizeOpt))
+if pendingDir == 1 and pendingDir[1] != 1 and inSession
+    label.new(bar_index, low, "ADX", style=label.style_label_up, color=color.yellow, textcolor=color.black, size=size.tiny)
+if pendingDir == -1 and pendingDir[1] != -1 and inSession
+    label.new(bar_index, high, "ADX", style=label.style_label_down, color=color.orange, textcolor=color.black, size=size.tiny)
+
+type oL
+    float sig
+    float sgD
+type dP
+    int n
+    float src
+    float p
+var oL osc = oL.new(na, na)
+var dP div = dP.new(na, na, na)
+hi = ta.highest(mL)
+lo = ta.lowest(mL)
+av = ta.sma(hl2, mL)
+rawWave = (close - math.avg(hi, lo, av)) / (hi - lo) * 100
+osc.sig := ta.ema(ta.linreg(rawWave, mL, 0), sL)
+osc.sgD := f_smooth(sT, osc.sig, sL)
+waveBull = osc.sig > osc.sgD
+if showDivLabel and bar_index > 0 and not na(osc[1])
+    oL prev_osc = osc[1]
+    float mx = math.max(osc.sig, osc.sgD, prev_osc.sig, prev_osc.sgD)
+    float mn = math.min(osc.sig, osc.sgD, prev_osc.sig, prev_osc.sgD)
+    int mxid = (mx == prev_osc.sig or mx == prev_osc.sgD) ? 1 : 0
+    int mnid = (mn == prev_osc.sig or mn == prev_osc.sgD) ? 1 : 0
+    if osc.sig > dvT and ta.crossunder(osc.sig, osc.sgD)
+        if na(div.src)
+            div.n := bar_index - mxid
+            div.src := math.max(open[mxid], close[mxid])
+            div.p := mx
+        if not na(div.src)
+            oL osc_mxid = osc[mxid]
+            if math.max(open[mxid], close[mxid]) > div.src and not (osc_mxid.sig > div.p)
+                label.new(bar_index, high, "D", color=bearDivLabelColor, textcolor=color.white, size=size.tiny, style=label.style_label_down)
+                div.n := na
+                div.src := na
+                div.p := na
+            else
+                div.n := bar_index - mxid
+                div.src := math.max(open[mxid], close[mxid])
+                div.p := mx
+    if osc.sig < -dvT and ta.crossover(osc.sig, osc.sgD)
+        if na(div.src)
+            div.n := bar_index - mnid
+            div.src := math.min(open[mnid], close[mnid])
+            div.p := mn
+        if not na(div.src)
+            oL osc_mnid = osc[mnid]
+            if math.min(open[mnid], close[mnid]) < div.src and not (osc_mnid.sig < div.p)
+                label.new(bar_index, low, "D", color=bullDivLabelColor, textcolor=color.white, size=size.tiny, style=label.style_label_up)
+                div.n := na
+                div.src := na
+                div.p := na
+            else
+                div.n := bar_index - mnid
+                div.src := math.min(open[mnid], close[mnid])
+                div.p := mn
+waveBuy = dW and ta.crossover(osc.sig, osc.sgD)
+waveSell = dW and ta.crossunder(osc.sig, osc.sgD)
+plotshape(showWaveDots and waveBuy, title="Cipher Buy", location=location.belowbar, color=buyColor, style=shape.diamond, size=size.tiny)
+plotshape(showWaveDots and waveSell, title="Cipher Sell", location=location.abovebar, color=sellColor, style=shape.diamond, size=size.tiny)
+mashort1 = showCloud1 ? f_ma(ma_len1) : na
+malong1 = showCloud1 ? f_ma(ma_len2) : na
+mashort2 = showCloud2 ? f_ma(ma_len3) : na
+malong2 = showCloud2 ? f_ma(ma_len4) : na
+mashort3 = showCloud3 ? f_ma(ma_len5) : na
+malong3 = showCloud3 ? f_ma(ma_len6) : na
+cloudcolour1 = mashort1 >= malong1 ? #036103 : color.rgb(249, 125, 17, 11)
+cloudcolour2 = mashort2 >= malong2 ? #4caf50 : #f44336
+cloudcolour3 = mashort3 >= malong3 ? #2196f3 : color.rgb(248, 19, 38)
+mashortline1 = plot(mashort1, color=na, offset=emacloudleading, title="Cloud1 Short")
+malongline1 = plot(malong1, color=na, offset=emacloudleading, title="Cloud1 Long")
+mashortline2 = plot(mashort2, color=na, offset=emacloudleading, title="Cloud2 Short")
+malongline2 = plot(malong2, color=na, offset=emacloudleading, title="Cloud2 Long")
+mashortline3 = plot(mashort3, color=na, offset=emacloudleading, title="Cloud3 Short")
+malongline3 = plot(malong3, color=na, offset=emacloudleading, title="Cloud3 Long")
+fill(mashortline1, malongline1, color=showCloud1 ? color.new(cloudcolour1, 45) : na, title="EMA Cloud 1")
+fill(mashortline2, malongline2, color=showCloud2 ? color.new(cloudcolour2, 65) : na, title="EMA Cloud 2")
+fill(mashortline3, malongline3, color=showCloud3 ? color.new(cloudcolour3, 70) : na, title="EMA Cloud 3")
+maFast = f_maType(maFastType, close, maFastLen)
+maSlow = f_maType(maSlowType, close, maSlowLen)
+maBull = maFast > maSlow
+rsi = ta.rsi(close, rsiLen)
+rsiBull = rsi > rsiLongMin
+adxBull = adxLongOk
+cloudBull = mashort3 >= malong3
+
+var line lnSL = na
+var line lnTP1 = na
+var line lnTP2 = na
+var line lnTP3 = na
+var line lnTP4 = na
+var line lnTP5 = na
+var label lbSL = na
+var label lbTP1 = na
+var label lbTP2 = na
+var label lbTP3 = na
+var label lbTP4 = na
+var label lbTP5 = na
+var float lvlSL = na
+var float lvlTP1 = na
+var float lvlTP2 = na
+var float lvlTP3 = na
+var float lvlTP4 = na
+var float lvlTP5 = na
+var int lvlStart = na
+var int perfTrades = 0
+var int perfWins = 0
+var int perfLosses = 0
+var int perfBE = 0
+var float perfGrossWin = 0.0
+var float perfGrossLoss = 0.0
+var float perfNet = 0.0
+var float perfEntry = na
+var int perfDir = 0
+var float perfSL = na
+var float perfTP = na
+var float oneR = na
+var float heldTp = na
+var bool beSet = false
+f_lvlText(_name, _px) =>
+    showLevelPrice ? _name + " " + str.tostring(_px, format.mintick) : _name
+f_slPrice(_isLong) =>
+    float outside = stopBeyondCandle ? (_isLong ? math.min(low, recentLow) : math.max(high, recentHigh)) : close
+    float atrSl = _isLong ? outside - atrForRisk * slAtrMult : outside + atrForRisk * slAtrMult
+    float out = atrSl
+    if slMode == "Last Pivot"
+        if _isLong
+            float pivotSl = not na(lastPL) and lastPL < low ? lastPL : na
+            out := not na(pivotSl) ? pivotSl : outside
+            if stopBeyondCandle
+                out := math.min(out, low)
+        else
+            float pivotSl = not na(lastPH) and lastPH > high ? lastPH : na
+            out := not na(pivotSl) ? pivotSl : outside
+            if stopBeyondCandle
+                out := math.max(out, high)
+    out
+f_target(_isLong, _entry, _stop, _rr, _atrMult) =>
+    float risk = math.abs(_entry - _stop)
+    float dist = useRiskReward ? (risk > 0 ? risk * _rr : atrForRisk * _atrMult) : atrForRisk * _atrMult
+    _isLong ? _entry + dist : _entry - dist
+f_rr() =>
+    tradeTpTarget == "1:1" ? rr1 : tradeTpTarget == "1:2" ? rr2 : tradeTpTarget == "1:3" ? rr3 : tradeTpTarget == "1:4" ? rr4 : rr5
+f_atrM() =>
+    tradeTpTarget == "1:1" ? tp1Mult : tradeTpTarget == "1:2" ? tp2Mult : tradeTpTarget == "1:3" ? tp3Mult : tradeTpTarget == "1:4" ? tp4Mult : tp5Mult
+
+if buySignal and strategy.position_size == 0
+    float stratSL = f_slPrice(true)
+    float stopDist = close - stratSL
+    if stopDist > 0 and stopDist <= atrForRisk * maxStopAtr
+        float stratTP = f_target(true, close, stratSL, f_rr(), f_atrM())
+        strategy.entry("Long", strategy.long, qty=f_qty(stopDist))
+        if useStrategyExits
+            strategy.exit("Risk Exit", "Long", stop=stratSL, limit=stratTP)
+        oneR := stopDist
+        heldTp := stratTP
+        beSet := false
+if sellSignal and strategy.position_size == 0
+    float stratSL = f_slPrice(false)
+    float stopDist = stratSL - close
+    if stopDist > 0 and stopDist <= atrForRisk * maxStopAtr
+        float stratTP = f_target(false, close, stratSL, f_rr(), f_atrM())
+        strategy.entry("Short", strategy.short, qty=f_qty(stopDist))
+        if useStrategyExits
+            strategy.exit("Risk Exit", "Short", stop=stratSL, limit=stratTP)
+        oneR := stopDist
+        heldTp := stratTP
+        beSet := false
+if flatAtEnd and sessionEnd and strategy.position_size != 0
+    strategy.close_all(comment="Session End")
+if strategy.position_size == 0
+    oneR := na
+    heldTp := na
+    beSet := false
+if moveBeAt1R and useStrategyExits and strategy.position_size != 0 and not beSet and not na(oneR)
+    bool reached = strategy.position_size > 0 ? high >= strategy.position_avg_price + oneR : low <= strategy.position_avg_price - oneR
+    if reached
+        beSet := true
+        string id = strategy.position_size > 0 ? "Long" : "Short"
+        strategy.exit("Risk Exit", id, stop=strategy.position_avg_price, limit=heldTp)
+
+levelBuy = levelsOn == "Buy/Sell Labels" ? buySignal : longEntry and inSession
+levelSell = levelsOn == "Buy/Sell Labels" ? sellSignal : shortEntry and inSession
+if showLevels and (levelBuy or levelSell)
+    if not na(lnSL)
+        line.delete(lnSL)
+    if not na(lnTP1)
+        line.delete(lnTP1)
+    if not na(lnTP2)
+        line.delete(lnTP2)
+    if not na(lnTP3)
+        line.delete(lnTP3)
+    if not na(lnTP4)
+        line.delete(lnTP4)
+    if not na(lnTP5)
+        line.delete(lnTP5)
+    if not na(lbSL)
+        label.delete(lbSL)
+    if not na(lbTP1)
+        label.delete(lbTP1)
+    if not na(lbTP2)
+        label.delete(lbTP2)
+    if not na(lbTP3)
+        label.delete(lbTP3)
+    if not na(lbTP4)
+        label.delete(lbTP4)
+    if not na(lbTP5)
+        label.delete(lbTP5)
+    lnSL := na
+    lnTP1 := na
+    lnTP2 := na
+    lnTP3 := na
+    lnTP4 := na
+    lnTP5 := na
+    lbSL := na
+    lbTP1 := na
+    lbTP2 := na
+    lbTP3 := na
+    lbTP4 := na
+    lbTP5 := na
+    bool isLong = levelBuy and not levelSell
+    float ep = close
+    lvlSL := f_slPrice(isLong)
+    lvlTP1 := f_target(isLong, ep, lvlSL, rr1, tp1Mult)
+    lvlTP2 := f_target(isLong, ep, lvlSL, rr2, tp2Mult)
+    lvlTP3 := f_target(isLong, ep, lvlSL, rr3, tp3Mult)
+    lvlTP4 := f_target(isLong, ep, lvlSL, rr4, tp4Mult)
+    lvlTP5 := f_target(isLong, ep, lvlSL, rr5, tp5Mult)
+    lvlStart := bar_index
+    int x2 = bar_index + 1
+    lnSL := line.new(bar_index, lvlSL, x2, lvlSL, xloc=xloc.bar_index, color=slColor, style=f_lineStyle(), width=levelWidth)
+    lbSL := label.new(x2, lvlSL, f_lvlText("SL", lvlSL), xloc=xloc.bar_index, style=label.style_label_left, color=slColor, textcolor=color.white, size=f_size(levelLabelSize))
+    if showTp1
+        lnTP1 := line.new(bar_index, lvlTP1, x2, lvlTP1, xloc=xloc.bar_index, color=tp1Color, style=f_lineStyle(), width=levelWidth)
+        lbTP1 := label.new(x2, lvlTP1, f_lvlText(useRiskReward ? "1:1" : "TP1", lvlTP1), xloc=xloc.bar_index, style=label.style_label_left, color=tp1Color, textcolor=color.black, size=f_size(levelLabelSize))
+    if showTp2
+        lnTP2 := line.new(bar_index, lvlTP2, x2, lvlTP2, xloc=xloc.bar_index, color=tp2Color, style=f_lineStyle(), width=levelWidth)
+        lbTP2 := label.new(x2, lvlTP2, f_lvlText(useRiskReward ? "1:2" : "TP2", lvlTP2), xloc=xloc.bar_index, style=label.style_label_left, color=tp2Color, textcolor=color.black, size=f_size(levelLabelSize))
+    if showTp3
+        lnTP3 := line.new(bar_index, lvlTP3, x2, lvlTP3, xloc=xloc.bar_index, color=tp3Color, style=f_lineStyle(), width=levelWidth)
+        lbTP3 := label.new(x2, lvlTP3, f_lvlText(useRiskReward ? "1:3" : "TP3", lvlTP3), xloc=xloc.bar_index, style=label.style_label_left, color=tp3Color, textcolor=color.black, size=f_size(levelLabelSize))
+    if showTp4
+        lnTP4 := line.new(bar_index, lvlTP4, x2, lvlTP4, xloc=xloc.bar_index, color=tp4Color, style=f_lineStyle(), width=levelWidth)
+        lbTP4 := label.new(x2, lvlTP4, f_lvlText(useRiskReward ? "1:4" : "TP4", lvlTP4), xloc=xloc.bar_index, style=label.style_label_left, color=tp4Color, textcolor=color.black, size=f_size(levelLabelSize))
+    if showTp5
+        lnTP5 := line.new(bar_index, lvlTP5, x2, lvlTP5, xloc=xloc.bar_index, color=tp5Color, style=f_lineStyle(), width=levelWidth)
+        lbTP5 := label.new(x2, lvlTP5, f_lvlText(useRiskReward ? "1:5" : "TP5", lvlTP5), xloc=xloc.bar_index, style=label.style_label_left, color=tp5Color, textcolor=color.black, size=f_size(levelLabelSize))
+if showLevels and not na(lvlStart)
+    int x2 = followCandle ? bar_index + 1 : lvlStart + fixedExtend
+    if not na(lnSL)
+        line.set_x2(lnSL, x2)
+        line.set_style(lnSL, f_lineStyle())
+        label.set_x(lbSL, x2)
+        label.set_y(lbSL, lvlSL)
+    if not na(lnTP1)
+        line.set_x2(lnTP1, x2)
+        line.set_style(lnTP1, f_lineStyle())
+        label.set_x(lbTP1, x2)
+        label.set_y(lbTP1, lvlTP1)
+    if not na(lnTP2)
+        line.set_x2(lnTP2, x2)
+        line.set_style(lnTP2, f_lineStyle())
+        label.set_x(lbTP2, x2)
+        label.set_y(lbTP2, lvlTP2)
+    if not na(lnTP3)
+        line.set_x2(lnTP3, x2)
+        line.set_style(lnTP3, f_lineStyle())
+        label.set_x(lbTP3, x2)
+        label.set_y(lbTP3, lvlTP3)
+    if not na(lnTP4)
+        line.set_x2(lnTP4, x2)
+        line.set_style(lnTP4, f_lineStyle())
+        label.set_x(lbTP4, x2)
+        label.set_y(lbTP4, lvlTP4)
+    if not na(lnTP5)
+        line.set_x2(lnTP5, x2)
+        line.set_style(lnTP5, f_lineStyle())
+        label.set_x(lbTP5, x2)
+        label.set_y(lbTP5, lvlTP5)
+if not na(perfEntry)
+    bool hitTP = perfDir == 1 ? high >= perfTP : low <= perfTP
+    bool hitSL = perfDir == 1 ? low <= perfSL : high >= perfSL
+    float riskPctNow = math.abs(perfEntry - perfSL) / perfEntry * 100.0
+    if hitTP and hitSL
+        perfTrades += 1
+        perfBE += 1
+        perfEntry := na
+        perfDir := 0
+    else if hitTP
+        perfTrades += 1
+        perfWins += 1
+        perfGrossWin += riskPctNow * rr1
+        perfNet += riskPctNow * rr1
+        perfEntry := na
+        perfDir := 0
+    else if hitSL
+        perfTrades += 1
+        perfLosses += 1
+        perfGrossLoss += riskPctNow
+        perfNet -= riskPctNow
+        perfEntry := na
+        perfDir := 0
+if (buySignal or sellSignal) and na(perfEntry)
+    bool perfLong = buySignal and not sellSignal
+    perfEntry := close
+    perfDir := perfLong ? 1 : -1
+    perfSL := f_slPrice(perfLong)
+    perfTP := f_target(perfLong, close, perfSL, rr1, tp1Mult)
+
+var table confTable = table.new(f_dashPos(confPos), 3, 9, border_width=1, frame_color=dashFrame, frame_width=1)
+var table perfTable = table.new(f_dashPos(perfPos), 7, 3, border_width=1, frame_color=dashFrame, frame_width=1)
+dashSize = f_size(textSize)
+winRate = perfTrades > 0 ? perfWins / perfTrades * 100.0 : 0.0
+pf = perfGrossLoss > 0 ? perfGrossWin / perfGrossLoss : (perfGrossWin > 0 ? 99.0 : 0.0)
+int agree = (dir1 == -1 ? 1 : 0) + (enableST2 and dir2 == -1 ? 1 : 0) + (dW and waveBull ? 1 : 0) + (useMA and maBull ? 1 : 0) + (useRSI and rsiBull ? 1 : 0) + (adxBull ? 1 : 0)
+int activeRows = 1 + (enableST2 ? 1 : 0) + (dW ? 1 : 0) + (useMA ? 1 : 0) + (useRSI ? 1 : 0) + 1 + (showCloud3 ? 1 : 0)
+string overallBias = not inSession ? "Closed" : buySignal ? "Buy" : sellSignal ? "Sell" : pendingDir == 1 ? "Buy Wait" : pendingDir == -1 ? "Sell Wait" : dir1 == -1 ? "Bullish" : "Bearish"
+color overallCol = overallBias == "Buy" or overallBias == "Bullish" ? dashBull : overallBias == "Sell" or overallBias == "Bearish" ? dashBear : color.yellow
+if barstate.islast and showConf
+    table.cell(confTable, 0, 0, "Trinity ATR Cipher", bgcolor=dashHead, text_color=dashHeadText, text_size=dashSize)
+    table.merge_cells(confTable, 0, 0, 2, 0)
+    table.cell(confTable, 0, 1, "Indicator", bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 1, 1, "Bias", bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 2, 1, "Value", bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 0, 2, "ST1", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 1, 2, enableST1 ? f_bias(dir1 == -1) : "Off", bgcolor=dashRow, text_color=enableST1 ? (dir1 == -1 ? dashBull : dashBear) : color.gray, text_size=dashSize)
+    table.cell(confTable, 2, 2, str.tostring(st1, format.mintick), bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 0, 3, "ST2", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 1, 3, enableST2 ? f_bias(dir2 == -1) : "Off", bgcolor=dashRow, text_color=enableST2 ? (dir2 == -1 ? dashBull : dashBear) : color.gray, text_size=dashSize)
+    table.cell(confTable, 2, 3, enableST2 ? tf2 : "—", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 0, 4, "Hyper Wave", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 1, 4, dW ? f_bias(waveBull) : "Off", bgcolor=dashRow, text_color=dW ? (waveBull ? dashBull : dashBear) : color.gray, text_size=dashSize)
+    table.cell(confTable, 2, 4, dW ? str.tostring(osc.sig, "#.#") : "—", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 0, 5, "EMA Cloud 3", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 1, 5, showCloud3 ? f_bias(cloudBull) : "Off", bgcolor=dashRow, text_color=showCloud3 ? (cloudBull ? dashBull : dashBear) : color.gray, text_size=dashSize)
+    table.cell(confTable, 2, 5, showCloud3 ? str.tostring(ma_len5) + "/" + str.tostring(ma_len6) : "—", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 0, 6, "MA Cross", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 1, 6, useMA ? f_bias(maBull) : "Off", bgcolor=dashRow, text_color=useMA ? (maBull ? dashBull : dashBear) : color.gray, text_size=dashSize)
+    table.cell(confTable, 2, 6, useMA ? str.tostring(maFastLen) + "/" + str.tostring(maSlowLen) : "—", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 0, 7, "RSI", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 1, 7, useRSI ? f_bias(rsiBull) : "Off", bgcolor=dashRow, text_color=useRSI ? (rsiBull ? dashBull : dashBear) : color.gray, text_size=dashSize)
+    table.cell(confTable, 2, 7, useRSI ? str.tostring(rsi, "#.#") : "—", bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 0, 8, "ADX  " + str.tostring(agree) + "/" + str.tostring(activeRows), bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(confTable, 1, 8, not adxStrong ? "Wait " + str.tostring(adx, "#.#") : f_bias(adxBull), bgcolor=dashHead, text_color=not adxStrong ? color.yellow : adxBull ? dashBull : dashBear, text_size=dashSize)
+    table.cell(confTable, 2, 8, overallBias, bgcolor=dashHead, text_color=overallCol, text_size=dashSize)
+if barstate.islast and showPerf
+    table.cell(perfTable, 0, 0, "Win Rate · Buy/Sell to TP1", bgcolor=dashHead, text_color=dashHeadText, text_size=dashSize)
+    table.merge_cells(perfTable, 0, 0, 6, 0)
+    table.cell(perfTable, 0, 1, "Trades", bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(perfTable, 1, 1, "Wins", bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(perfTable, 2, 1, "Losses", bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(perfTable, 3, 1, "BE", bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(perfTable, 4, 1, "Win Rate", bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(perfTable, 5, 1, "PF", bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(perfTable, 6, 1, "Net %", bgcolor=dashHead, text_color=dashText, text_size=dashSize)
+    table.cell(perfTable, 0, 2, str.tostring(perfTrades), bgcolor=dashRow, text_color=dashText, text_size=dashSize)
+    table.cell(perfTable, 1, 2, str.tostring(perfWins), bgcolor=dashRow, text_color=dashBull, text_size=dashSize)
+    table.cell(perfTable, 2, 2, str.tostring(perfLosses), bgcolor=dashRow, text_color=dashBear, text_size=dashSize)
+    table.cell(perfTable, 3, 2, str.tostring(perfBE), bgcolor=dashRow, text_color=color.gray, text_size=dashSize)
+    table.cell(perfTable, 4, 2, f_winBar(winRate) + " " + str.tostring(winRate, "#.#") + "%", bgcolor=dashRow, text_color=winRate >= 50 ? dashBull : dashBear, text_size=dashSize)
+    table.cell(perfTable, 5, 2, str.tostring(pf, "#.##"), bgcolor=dashRow, text_color=pf >= 1 ? dashBull : dashBear, text_size=dashSize)
+    table.cell(perfTable, 6, 2, str.tostring(perfNet, "#.#") + "%", bgcolor=dashRow, text_color=perfNet >= 0 ? dashBull : dashBear, text_size=dashSize)
+if buySignal
+    alert("Trinity BUY · ATR flip and ADX aligned", alert.freq_once_per_bar_close)
+if sellSignal
+    alert("Trinity SELL · ATR flip and ADX aligned", alert.freq_once_per_bar_close)
+alertcondition(buySignal, title="Trinity Buy", message="Trinity BUY · ATR flip and ADX aligned")
+alertcondition(sellSignal, title="Trinity Sell", message="Trinity SELL · ATR flip and ADX aligned")

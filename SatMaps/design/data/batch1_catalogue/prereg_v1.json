@@ -1,0 +1,106 @@
+{
+ "note": "Written before any Batch 1 Catalogue outcome was computed; run() recomputes the protocol hash and refuses on mismatch.",
+ "protocol": {
+  "controls": "Matched random draws (K=80) from liquid non-signal stocks on the same date and liquidity tier, evaluated under identical entry, stop, and exit rules",
+  "families": {
+   "F04_TREND_PULLBACK": {
+    "entries": [
+     "E2 next open",
+     "E3 limit at close - 0.5 ADR with trade-through fill"
+    ],
+    "exits": [
+     "X5 (half_1r_trail)",
+     "X4 (connors)",
+     "hold10 (10 sessions)"
+    ],
+    "name": "TREND_PULLBACK (EMA21 Pullback with ADR-Capped Stop)",
+    "signal": "Strong trend (RS63 >= 75, close > rising SMA50, close > SMA200); 3-5 day low-volume pullback into EMA21 (low <= EMA21 and close >= EMA21 - 0.5 ADR; volume <= 0.85 * 20d median)",
+    "stop": "ADR-capped stop at 1.25 ADR (min(signal low - 0.1 ADR, entry - 1.25 ADR))"
+   },
+   "F11_INSIDER_PROMOTER_BUYS": {
+    "entry": "E2 next open after filing PIT effective session",
+    "exits": [
+     "hold10 (10 sessions)",
+     "X5 (half_1r_trail)",
+     "X4 (connors)"
+    ],
+    "name": "INSIDER_PROMOTER_BUYS (Cluster Purchases)",
+    "signal": "SEBI PIT disclosure of open-market acquisition (mode == 'Market Purchase', acq_disp == 'ACQ', non-revision) by promoter group or director; trailing 20 sessions purchase sum >= Rs 0.5 Cr (50 lakh); constructive price structure: close > EMA50 and close > EMA21; liquid, not circuit-locked",
+    "stop": "1.5 ADR structural stop (min(signal low, L5*0.998) capped at 1.5 ADR)",
+    "window": "2026-01-01 onward (strictly non-NaN)"
+   },
+   "F12_DEAL_EVENTS": {
+    "entry": "E2 next open (open at t+2)",
+    "exits": [
+     "hold5 (5 sessions)",
+     "hold10 (10 sessions)",
+     "X5 (half_1r_trail)",
+     "X4 (connors)"
+    ],
+    "name": "DEAL_EVENTS (Institutional Bulk/Block Follow)",
+    "signal": "NSE bulk/block buy row on date d by client_class in {MF, FPI, INSURANCE} with net buy value >= Rs 5 Cr; at t+1 (session after deal) stock closes >= deal-day VWAP or deal-day low and 3-day prior runup <= 8%",
+    "stop": "1.5 ADR structural stop (min(signal low, deal-day low))",
+    "window": "2026-01-01 onward (strictly non-NaN)"
+   },
+   "F17_THEME_TRANSMISSION": {
+    "entries": [
+     "E2 next open",
+     "E1 buy-stop above signal high"
+    ],
+    "exits": [
+     "hold10 (10 sessions)",
+     "X5 (half_1r_trail)",
+     "X4 (connors close > SMA5)"
+    ],
+    "laggard_signal": "Stock in triggered theme, liquid, 55 <= RS63 <= 80, close > rising SMA50, coiled near EMA21 (|close/EMA21 - 1| <= 1.5 ADR%)",
+    "leader_control": "Stock in triggered theme, liquid, RS63 >= 85 (or top-ranked RS member in theme)",
+    "name": "THEME_TRANSMISSION (Laggard vs Leader Catch-Up)",
+    "stop": "min(signal low, L3) - 0.1 ADR, floored at 0.5 ADR, capped at 1.5 ADR",
+    "strata": [
+     "theme_n >= 10 liquid members (primary)",
+     "all themes"
+    ],
+    "theme_trigger": "Sub-industry theme 5d median return in top tercile OR >= 2 members with 20d breakout on volume (v >= 1.5*vmed or volz >= 1.0)"
+   },
+   "F18_MOMENTUM_RANK_RANKER": {
+    "name": "MOMENTUM_RANK (In-Family Smooth Momentum Ranker)",
+    "quartiles": "Q1 (top 25% smooth momentum) vs Q4 (bottom 25%) and Q1 vs unranked family mean",
+    "rule": "Evaluated strictly WITHIN each family separately (never pooling across opposing families)",
+    "score": "Composite smooth momentum: z(RS63) - z(FIP63) + z(DVZ). No raw adr_pct as positive ranker"
+   }
+  },
+  "fills_and_costs": {
+   "auction_break": "F&O stocks on/after 2026-08-03 mask ls and LS-derived features to NaN",
+   "costs": "snipe_ledger.tier_costs per liquidity tier: 0.10% buy + 0.15% sell + tier slippage",
+   "fill_trade_through": "E3 limit fills only on trade-through: next open < limit (at open) or next low <= limit - 0.05 (at limit); lower-circuit days never fill",
+   "risk_unit": "1R = planned risk (entry_ref - stop), identical for event and control"
+  },
+  "node": "RB_BATCH1_STUDY",
+  "stats": {
+   "bh_fdr": "Benjamini-Hochberg FDR across all declared cells with q <= 0.1",
+   "ci": "2-way clustered bootstrap (date + stock) with 2000 resamples",
+   "halves": "Split window at median session; both halves must agree in sign",
+   "seed": 20261102
+  },
+  "status": "EXPLORATORY - nothing here is PROVEN or SUPPORTED",
+  "study": "BATCH1_CATALOGUE",
+  "universe": "Liquid NSE EQ universe: 20-session median turnover >= Rs 5 Cr, close >= Rs 20, no BE/BZ in prior 20 sessions, not ETF, no corporate-action adjustment in prior 130 sessions, not circuit-locked",
+  "verdicts": {
+   "LIFT ONLY": "lift 2-way CI lower bound > 0, q_lift <= 0.1, lift positive in both halves, adr lift > 0",
+   "NO EDGE SEEN": "mean <= 0 or inconsistent across halves or CI negative",
+   "PROFITABLE AFTER COSTS": "n >= 30, sessions >= 15, absolute net R 2-way CI lower bound > 0, q_abs <= 0.1, positive in both halves",
+   "PROMISING": "lift > 0, both halves positive, but CI crosses zero or n < 100",
+   "UNDERPOWERED": "n < 30",
+   "never_used": "PROVEN, SUPPORTED"
+  },
+  "windows": {
+   "feeds_window": "Verified non-NaN feed window from 2026-01-01 onward for F11 (insider) and F12 (deals)",
+   "headline": "250 signal sessions ending 2026-10-27 (warmup 140 sessions)",
+   "max_hold": 10,
+   "upto": "2026-10-27"
+  }
+ },
+ "protocol_sha256": "a709384873fba7dd59943e21ba29e261847af5012838c0b23a0cc1b83e2c59ee",
+ "script_sha256_at_write": "e065388d8a31167a2d1e27bd9179eb55115b1250bd6d222990ce1abaf541143c",
+ "written_at": "2026-11-01T03:32:13+05:30"
+}

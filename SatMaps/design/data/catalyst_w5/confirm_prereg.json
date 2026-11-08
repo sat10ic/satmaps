@@ -1,0 +1,81 @@
+{
+ "note": "Written before any computation on the locked year for this confirmation. confirm_dep.py refuses unless this file's sha256, the protocol sha256 and the study_catalyst_w5.py sha256 all match.",
+ "protocol": {
+  "attribution_id": "attr-satmaps-dep-confirm-20261101-001",
+  "cells": [
+   "ARM3_DEP|E1|1.25adr|X5",
+   "ARM3_DEP|E1|1.25adr|hold20",
+   "ARM3_DEP|E1|1.5adr|X5",
+   "ARM3_DEP|E1|1.5adr|hold20",
+   "ARM3_DEP|E1|1.8adr|X5",
+   "ARM3_DEP|E1|1.8adr|hold20",
+   "ARM1_EP_GAP|E1|1.8adr|hold20"
+  ],
+  "code": {
+   "study_catalyst_w5_sha256": "21919718dace9ddbb13bc434513d83f61d182d8873a27a865d503ed83fa11125"
+  },
+  "controls": {
+   "K": 80,
+   "draw": "study_catalyst_w5.draw_controls: liquid, unlocked stock-days on the same session and liquidity tier, excluding every name with a signal of any arm on that session. rng = numpy default_rng(study SEED + arm index), as study_catalyst_w5.run.",
+   "lift": "Event net R minus the mean net R of its filled controls; events with no filled control are excluded from lift only.",
+   "stop": "Each control gets the paired event's realized planned risk in ADR units, placed below its own fill reference (study_catalyst_w5.matched_control_stop). Same exit rule."
+  },
+  "fills": {
+   "costs": "snipe_ledger.tier_costs per liquidity tier (buy and sell fractions, tier slippage), applied once per side, as study_catalyst_w5.simulate_trades.",
+   "entry": "E1: buy-stop at tick_up(signal high) from the session after the signal; fills on bar 1 if high >= reference, at max(reference, open). (study_catalyst_w5.simulate_trades)",
+   "exits": "X5: legacy half_1r_trail, 20-session horizon. hold20: time exit at the close of session 20, intrabar stop first.",
+   "stop": "min(entry_ref - m*ADR, structural low), m in {1.25, 1.5, 1.8}. ARM3 structural low = min(signal low, day-1 low). Floor on stop distance, never a cap."
+  },
+  "pass_rules": {
+   "CONFIRMED PROFITABLE": "Net R 2-way CI lower bound > 0, in BOTH splits.",
+   "LIFT CONFIRMED": "Lift R 2-way CI lower bound > 0, in BOTH splits.",
+   "NOT CONFIRMED": "Otherwise, including any cell with n < 30 or sessions < 15 in either split (UNDERPOWERED).",
+   "joint": "A cell that meets both shows CONFIRMED PROFITABLE + LIFT CONFIRMED.",
+   "not_pass_rules": "Halves, means, control means, p-values and the discovery verdict do not change a label.",
+   "pooled": "The same rules, applied to the pooled per-event result of the six ARM3 cells."
+  },
+  "pooled": {
+   "cells": [
+    "ARM3_DEP|E1|1.25adr|X5",
+    "ARM3_DEP|E1|1.25adr|hold20",
+    "ARM3_DEP|E1|1.5adr|X5",
+    "ARM3_DEP|E1|1.5adr|hold20",
+    "ARM3_DEP|E1|1.8adr|X5",
+    "ARM3_DEP|E1|1.8adr|hold20"
+   ],
+   "name": "ARM3_DEP|E1 six-cell pool",
+   "rule": "Per signal event: equal-weight mean of the event's net R over the pool cells in which it fills. Lift per event: equal-weight mean of (event net R minus matched control mean) over the pool cells with a control mean. Date+stock 2-way CI and halves as for cells."
+  },
+  "reactions": "design/data/feeds/results_backfill.jsonl via study_catalyst_w5.load_reactions: reaction session = first session whose 15:30 close is at or after published_at (IST). Only earnings published before the entry session are used.",
+  "source": {
+   "discovery_prereg": "design/data/catalyst_w5/prereg_v2.json",
+   "discovery_protocol_sha256": "b4f1b679641c212eba9a4c3dcfdcebabe73a0c48b93af3c6a4190b53184c924e",
+   "discovery_results": "design/data/catalyst_w5/results_v2.json",
+   "discovery_results_sha256": "8d39be578c72b7b3b83647630b1bc04504226c43003a55e0df92295e09676506",
+   "selection": "The 6 ARM3_DEP|E1 cells with verdict PROFITABLE AFTER COSTS in results_v2.json (hold20 or X5, 1.25/1.5/1.8 ADR), plus ARM1_EP_GAP|E1|1.8adr|hold20 (best absolute net R with n >= 30 in results_v2.json). Chosen from discovery-window results only.",
+   "v1_disclosure": "Study v1 (design/data/catalyst_w5/results_v1.json) used the 250 sessions ending 2026-10-27 and was read before v2 was written; v2 design changes followed v1 outcomes. This confirmation is therefore not perfectly blind."
+  },
+  "splits": {
+   "all_rows": "Every locked-year signal of the 7 cells' arms.",
+   "excl_postswitch_fno": "Drop signal rows with signal session >= 2026-08-03 on an F&O stock (fno_symbols.json, study auction_mask), and remove those F&O stock-days from the matched-control pool. The ARM3 digestion chain is unchanged; the residual count of filled trades whose hold window touches a post-switch F&O stock-day is reported."
+  },
+  "stats": {
+   "ci": "2-way clustered bootstrap (date + stock), 2000 resamples, seed 20261105, normal interval 1.95996 SE (study_catalyst_w5.bootstrap_ci_2way via cell_stat).",
+   "min_n": 30,
+   "min_sessions": 15,
+   "multiplicity": "No correction. 7 cells and 1 pool, each tested at 95% in each split. Reported as is."
+  },
+  "study": "CATALYST_W5_DEP_LOCKED_YEAR_CONFIRMATION",
+  "version": "confirm-1",
+  "windows": {
+   "bars": "Loaded through 2026-10-27 only (sessions 2026-10-28..30 are not loaded).",
+   "halves": "Split at the median session of the locked signal window (calendar), the same for both splits, as in v2.",
+   "locked_end": "2026-10-27",
+   "locked_start": "2025-11-01",
+   "signal_rule": "Signal sessions in [2025-11-01, last loaded session minus 20). Entry on the next session; forward window to session 20.",
+   "warmup_sessions": 140
+  }
+ },
+ "protocol_sha256": "7f40a26b7613d313c349b1c31a3f13028b083eb0ab0d8237b872eb908aa3d1bc",
+ "written_at": "2026-11-01"
+}

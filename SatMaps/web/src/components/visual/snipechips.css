@@ -1,0 +1,13 @@
+.sn-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.sn-chip { font: 600 11px/1.3 var(--font-ui); padding: 0 6px; border: 1.5px solid var(--text); background: var(--card); color: var(--text); white-space: nowrap; cursor: help; }
+.sn-chip.is-go { background: var(--text); border-color: var(--text); color: var(--on-solid); }
+.sn-chip.is-wait { border-style: dashed; }
+.sn-chip.is-warn { background: var(--sunken); }
+.sn-chips.is-compact .sn-chip { font-size: 11px; padding: 0 4px; }
+/* event chip: red HIGH with a cross, amber MEDIUM with a triangle; outlined, never a solid signal fill (nothing here is a buy signal) */
+.ev-chip { display: inline-block; font: 700 11px/1.3 var(--font-ui); padding: 0 6px; border: 1.5px solid var(--text); background: var(--card); color: var(--text); white-space: nowrap; cursor: help; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.ev-chip.is-high { color: var(--down); border-color: var(--down); }
+.ev-chip.is-med { color: var(--amber); border-color: var(--amber); }
+.ev-chip.is-ok { color: var(--text); border-color: var(--text); border-style: dashed; }
+.ev-chip.is-head { background: var(--card); font-size: 12px; padding: 1px 8px; border-width: 2px; }
+.sn-chips .ev-chip { margin-top: 0; }

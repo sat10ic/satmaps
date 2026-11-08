@@ -1,0 +1,294 @@
+{
+ "schema_id": "satmaps.desk-saved-state",
+ "schema_version": 1,
+ "session": "2026-09-18",
+ "turn": 12,
+ "decisions": [
+  {
+   "symbol": "BAFNAPH",
+   "command": "watch",
+   "action": "watch",
+   "reason": null,
+   "turn": 12,
+   "ts": "2026-09-20T17:28:32.298Z",
+   "reviewState": "UNREVIEWED"
+  },
+  {
+   "symbol": "GCSL",
+   "command": "skip",
+   "action": "skip",
+   "reason": "wide stop",
+   "turn": 12,
+   "ts": "2026-09-20T17:28:32.298Z",
+   "reviewState": "UNREVIEWED"
+  },
+  {
+   "symbol": "SANSERA",
+   "command": "act",
+   "action": "act",
+   "reason": null,
+   "turn": 12,
+   "ts": "2026-09-20T17:28:32.298Z",
+   "reviewState": "UNREVIEWED"
+  }
+ ],
+ "journal": [
+  {
+   "symbol": "BAFNAPH",
+   "action": "watch",
+   "turn": 12,
+   "note": "watched — held for review"
+  },
+  {
+   "symbol": "GCSL",
+   "action": "skip",
+   "turn": 12,
+   "note": "skipped — wide stop"
+  },
+  {
+   "symbol": "SANSERA",
+   "action": "act",
+   "turn": 12,
+   "note": "plan locked (CONDITIONAL) at 4300; quantity withheld (no approved risk policy)"
+  },
+  {
+   "symbol": "SANSERA",
+   "action": "reveal",
+   "turn": 13,
+   "note": "V16 replay evidence MODELED — high 3925.5 < trigger 4300"
+  },
+  {
+   "symbol": "BAFNAPH",
+   "action": "reveal",
+   "turn": 13,
+   "note": "reveal evidence attached — execution evidence UNAVAILABLE"
+  },
+  {
+   "symbol": "GCSL",
+   "action": "reveal",
+   "turn": 13,
+   "note": "reveal evidence attached — execution evidence UNAVAILABLE"
+  },
+  {
+   "symbol": "SANSERA",
+   "action": "reveal",
+   "turn": 13,
+   "note": "reveal evidence attached — execution evidence MODELED"
+  }
+ ],
+ "plans": {
+  "SANSERA": {
+   "trigger": 4300,
+   "stop": 3733.7,
+   "status": "PLANNED"
+  }
+ },
+ "watched": {
+  "BAFNAPH": true
+ },
+ "_legacy": {
+  "3->2": {
+   "decisions": {
+    "#0": {
+     "turn": 13,
+     "session": "2026-09-18",
+     "executionEvidence": "UNAVAILABLE",
+     "executionState": null,
+     "modelStatus": null,
+     "dataState": "AVAILABLE",
+     "provenance": "UNAVAILABLE — no approved fills source and no complete frozen observation; daily OHLC alone is never an actual fill",
+     "provenanceToken": "UNAVAILABLE-no-approved-source",
+     "reason": "no approved fills source is wired (V96 decision 3, V06); daily OHLC alone is never an actual fill"
+    },
+    "#1": {
+     "turn": 13,
+     "session": "2026-09-18",
+     "executionEvidence": "UNAVAILABLE",
+     "executionState": null,
+     "modelStatus": null,
+     "dataState": "AVAILABLE",
+     "provenance": "UNAVAILABLE — no approved fills source and no complete frozen observation; daily OHLC alone is never an actual fill",
+     "provenanceToken": "UNAVAILABLE-no-approved-source",
+     "reason": "no approved fills source is wired (V96 decision 3, V06); daily OHLC alone is never an actual fill"
+    },
+    "#2": {
+     "turn": 13,
+     "session": "2026-09-18",
+     "executionEvidence": "MODELED",
+     "executionState": "NOT_TRIGGERED",
+     "modelStatus": "NOT_TRIGGERED",
+     "dataState": "AVAILABLE",
+     "provenance": "MODELED from the frozen OHLC observation",
+     "provenanceToken": "MODELED-frozen-ohlc-v06",
+     "reason": "V16 replay evidence MODELED — high 3925.5 < trigger 4300"
+    }
+   },
+   "journal": {
+    "#3": {
+     "executionEvidence": "MODELED",
+     "executionState": "NOT_TRIGGERED",
+     "dataState": "AVAILABLE",
+     "provenanceToken": "MODELED-frozen-ohlc-v06"
+    },
+    "#4": {
+     "executionEvidence": "UNAVAILABLE",
+     "executionState": null,
+     "dataState": "AVAILABLE",
+     "provenanceToken": "UNAVAILABLE-no-approved-source"
+    },
+    "#5": {
+     "executionEvidence": "UNAVAILABLE",
+     "executionState": null,
+     "dataState": "AVAILABLE",
+     "provenanceToken": "UNAVAILABLE-no-approved-source"
+    },
+    "#6": {
+     "executionEvidence": "MODELED",
+     "executionState": "NOT_TRIGGERED",
+     "dataState": "AVAILABLE",
+     "provenanceToken": "MODELED-frozen-ohlc-v06"
+    }
+   },
+   "plans": {
+    "SANSERA": {
+     "replayOutcome": {
+      "turn": 13,
+      "session": "2026-09-18",
+      "modelStatus": "NOT_TRIGGERED",
+      "executionState": "NOT_TRIGGERED",
+      "executionEvidence": "MODELED",
+      "fillPrice": null,
+      "dataState": "AVAILABLE",
+      "provenanceToken": "MODELED-frozen-ohlc-v06",
+      "provenance": "MODELED from the frozen OHLC observation"
+     }
+    }
+   },
+   "replay": {
+    "sessions": [
+     "2026-09-04",
+     "2026-09-05",
+     "2026-09-08",
+     "2026-09-09",
+     "2026-09-10",
+     "2026-09-11",
+     "2026-09-12",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-18"
+    ],
+    "resolutions": [
+     {
+      "symbol": "SANSERA",
+      "lockTurn": 12,
+      "resolvedTurn": 13,
+      "modelStatus": "NOT_TRIGGERED",
+      "executionState": "NOT_TRIGGERED",
+      "executionEvidence": "MODELED",
+      "provenanceToken": "MODELED-frozen-ohlc-v06"
+     }
+    ]
+   }
+  },
+  "2->1": {
+   "decisions": {
+    "#0": {
+     "uid": "d1",
+     "planType": null,
+     "session": "2026-09-18",
+     "sourceMode": "eod-fixture",
+     "planVersion": 1,
+     "stance": "BEAR/WATCH"
+    },
+    "#1": {
+     "uid": "d2",
+     "planType": null,
+     "session": "2026-09-18",
+     "sourceMode": "eod-fixture",
+     "planVersion": 1,
+     "stance": "BEAR/WATCH"
+    },
+    "#2": {
+     "uid": "d3",
+     "planType": "CONDITIONAL",
+     "session": "2026-09-18",
+     "sourceMode": "eod-fixture",
+     "planVersion": 1,
+     "stance": "BEAR/AT TRIGGER"
+    }
+   },
+   "journal": {
+    "#0": {
+     "uid": null
+    },
+    "#1": {
+     "uid": null
+    },
+    "#2": {
+     "uid": null
+    },
+    "#3": {
+     "uid": null
+    },
+    "#4": {
+     "uid": "d1"
+    },
+    "#5": {
+     "uid": "d2"
+    },
+    "#6": {
+     "uid": "d3"
+    }
+   },
+   "plans": {
+    "SANSERA": {
+     "planType": "CONDITIONAL"
+    }
+   },
+   "lifecycle": [
+    {
+     "symbol": "BAFNAPH",
+     "lifecycle": "reserve",
+     "turn": 13
+    },
+    {
+     "symbol": "GCSL",
+     "lifecycle": "hand",
+     "turn": 13
+    },
+    {
+     "symbol": "SANSERA",
+     "lifecycle": "hand",
+     "turn": 13
+    }
+   ]
+  }
+ },
+ "_migrated": {
+  "steps": [
+   "3->2",
+   "2->1"
+  ],
+  "preserved": [
+   "decisions[].revealState -> _legacy[\"3->2\"] (preserved, not dropped)",
+   "journal[].executionEvidence -> _legacy[\"3->2\"] (preserved, not dropped)",
+   "journal[].executionState -> _legacy[\"3->2\"] (preserved, not dropped)",
+   "journal[].dataState -> _legacy[\"3->2\"] (preserved, not dropped)",
+   "journal[].provenanceToken -> _legacy[\"3->2\"] (preserved, not dropped)",
+   "plans[].replayOutcome -> _legacy[\"3->2\"] (preserved, not dropped)",
+   "replay -> _legacy[\"3->2\"] (preserved, not dropped)",
+   "decisions[].uid -> _legacy[\"2->1\"] (preserved, not dropped)",
+   "decisions[].planType -> _legacy[\"2->1\"] (preserved, not dropped)",
+   "decisions[].session -> _legacy[\"2->1\"] (preserved, not dropped)",
+   "decisions[].sourceMode -> _legacy[\"2->1\"] (preserved, not dropped)",
+   "decisions[].planVersion -> _legacy[\"2->1\"] (preserved, not dropped)",
+   "decisions[].stance -> _legacy[\"2->1\"] (preserved, not dropped)",
+   "journal[].uid -> _legacy[\"2->1\"] (preserved, not dropped)",
+   "plans[].planType -> _legacy[\"2->1\"] (preserved, not dropped)",
+   "lifecycle -> _legacy[\"2->1\"] (preserved, not dropped)"
+  ],
+  "dropped": [],
+  "defaults": []
+ }
+}

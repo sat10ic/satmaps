@@ -1,0 +1,2998 @@
+{
+ "generated_by": "tools/v_probe.cjs",
+ "artifact": "market_map_2026-09-22.html",
+ "preview_sha": "ee8a47f093ed88df",
+ "thresholds": {
+  "chrome_max_px": 140,
+  "strip_h_px": 36,
+  "hero_ms": 1600,
+  "strip_ms": 1600,
+  "brief_ms": 1700,
+  "entry_settle_ms": 1400,
+  "flow_bottom_gap": 40
+ },
+ "table": [
+  {
+   "id": "chrome_1600",
+   "label": "chrome (header + pulse strip) <= 140px at 1600x1000",
+   "ok": true,
+   "value": "105.47px",
+   "note": "landing",
+   "info": false
+  },
+  {
+   "id": "chrome_1440",
+   "label": "chrome <= 140px at 1440x900",
+   "ok": true,
+   "value": "105.47px",
+   "note": "landing",
+   "info": false
+  },
+  {
+   "id": "content_1600",
+   "label": "first content pixel <= 140px at 1600x1000 (landing)",
+   "ok": true,
+   "value": "138.47px (s1-hero)",
+   "note": "stack: [\"map-header decluttered:69.5\",\"pulse-strip:36\",\"beginner-stepper:31\",\"screen-s1:2735.4\",\"skip-link:27.6\",\"drawer:1000\"]",
+   "info": false
+  },
+  {
+   "id": "content_1440",
+   "label": "first content pixel <= 140px at 1440x900 (landing)",
+   "ok": true,
+   "value": "138.47px",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "info_content_radar",
+   "label": "first content pixel at 1600x1000 (Setups) — with the tape, and without it",
+   "ok": true,
+   "value": "231.05px / 115.45px (if the tape is swapped)",
+   "note": "the tape is 115.6px of this; DEC-005 keeps it until the owner's swap. The owner's zone-first composition is NOT reordered (first row at 2393.73px).",
+   "info": true
+  },
+  {
+   "id": "strip_h",
+   "label": "the pulse strip is 36px (I1)",
+   "ok": true,
+   "value": "36px",
+   "note": "position:sticky",
+   "info": false
+  },
+  {
+   "id": "strip_items",
+   "label": "6 items, every one a button with copy",
+   "ok": true,
+   "value": "6 items",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "strip_screens",
+   "label": "the strip is present + visible on every screen",
+   "ok": true,
+   "value": "cards:36 matrix:36 bubbles:36 rrg:36 radar:36 track:36 breadth:36",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "hero_landing",
+   "label": "Tonight's hero is the heatmap, full width of its column",
+   "ok": true,
+   "value": "1128x692.19px vs column 1128",
+   "note": "doc wants min(62vh,620px); the module owns its height (recorded)",
+   "info": false
+  },
+  {
+   "id": "hero_plate",
+   "label": "30px regime word overlaid top-left on a translucent plate",
+   "ok": true,
+   "value": "30px a=0.72",
+   "note": "bg rgba(9, 13, 19, 0.72)",
+   "info": false
+  },
+  {
+   "id": "brief_lines",
+   "label": "the 3-line brief sits below the hero",
+   "ok": true,
+   "value": "3 lines at y=958.95",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "first_paint_hero",
+   "label": "first-paint budget: hero on screen <= 1600ms",
+   "ok": true,
+   "value": "1521ms",
+   "note": "marks: {\"hero\":1521,\"brief\":1521,\"strip\":1521}",
+   "info": false
+  },
+  {
+   "id": "first_paint_strip",
+   "label": "first-paint budget: the strip carries its numbers <= 1600ms",
+   "ok": true,
+   "value": "1521ms",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "first_paint_brief",
+   "label": "first-paint budget: the brief <= 1700ms",
+   "ok": true,
+   "value": "1521ms",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "values_final",
+   "label": "values are final from frame 1 (strip text never changes)",
+   "ok": true,
+   "value": "identical",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "pro_default",
+   "label": "Pro's first-ever load opens on flow (view id `bubbles`)",
+   "ok": true,
+   "value": "bubbles / stored=null / flow_visible=true",
+   "note": "a first-ever load has nothing stored; the STATE default is bubbles (the flow screen's own id)",
+   "info": false
+  },
+  {
+   "id": "view_persist",
+   "label": "the view choice is remembered (localStorage satmaps_view)",
+   "ok": true,
+   "value": "stored=breadth button=breadth visible=true",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "choreo_plays",
+   "label": "the Setups entry choreography plays once per entry",
+   "ok": true,
+   "value": "rows=15 v_enter@249ms=15",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "choreo_offset",
+   "label": "rows start 12px low and faded (transform + opacity only)",
+   "ok": true,
+   "value": "y=12px o=0",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "choreo_settle",
+   "label": "the cascade is done <= 1400ms and lands at identity",
+   "ok": true,
+   "value": "t=1506ms y=0 o=1",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "choreo_one_pass",
+   "label": "a re-render inside the same entry starts no entry animation",
+   "ok": true,
+   "value": "{\"v_enter\":0,\"v_enter_anims\":0,\"anims_total\":3,\"entry\":{\"played\":false,\"reason\":\"already-played\",\"sections\":0,\"rows\":0}}",
+   "note": "other one-shot animations from the re-render are counted separately (anims_total)",
+   "info": false
+  },
+  {
+   "id": "choreo_oneshot",
+   "label": "every entry animation is iteration 1 (never looping)",
+   "ok": true,
+   "value": "[1]",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "loops_0",
+   "label": "0 looping animations (landing + every screen + after settle)",
+   "ok": true,
+   "value": "landing=0 screens=0/0/0/0/0/0/0 radar=0",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "blink_0",
+   "label": "0 blinking: no visible element changes opacity after settle",
+   "ok": true,
+   "value": "0 changed of 559 sampled",
+   "note": "[]",
+   "info": false
+  },
+  {
+   "id": "rm_0frames",
+   "label": "reduced motion: 0 animation frames on landing + Setups",
+   "ok": true,
+   "value": "motion frames landing/radar=0/0 · css keyframe animations seen=[]",
+   "note": "transitions seen (state changes, not motion): {\"CSSTransition:border-bottom-color\":5,\"CSSTransition:border-bottom-width\":2,\"CSSTransition:padding-bottom\":2,\"CSSTransition:margin-top\":2,\"CSSTransition:margin-bottom\":3,\"CSSTransition:border-left-color\":4,\"CSSTransition:border-right-color\":4,\"CSSTransition:border-top-color\":4,\"CSSTransition:padding-left\":4,\"CSSTransition:padding-right\":4,\"CSSTransition:border-bottom-left-radius\":1,\"CSSTransition:border-bottom-right-radius\":1,\"CSSTransition:border-left-width\":1,\"CSSTransition:border-right-width\":1,\"CSSTransition:border-top-left-radius\":1,\"CSSTransition:border-top-right-radius\":1,\"CSSTransition:border-top-width\":1,\"CSSTransition:color\":1,\"CSSTransition:font-size\":1,\"CSSTransition:padding-top\":1,\"CSSTransition:aspect-ratio\":3} {\"CSSTransition:border-bottom-color\":9,\"CSSTransition:border-bottom-width\":2,\"CSSTransition:padding-bottom\":2,\"CSSTransition:margin-top\":2,\"CSSTransition:margin-bottom\":3,\"CSSTransition:border-left-color\":8,\"CSSTransition:border-right-color\":8,\"CSSTransition:border-top-color\":8,\"CSSTransition:padding-left\":4,\"CSSTransition:padding-right\":4,\"CSSTransition:border-bottom-left-radius\":1,\"CSSTransition:border-bottom-right-radius\":1,\"CSSTransition:border-left-width\":1,\"CSSTransition:border-right-width\":1,\"CSSTransition:border-top-left-radius\":1,\"CSSTransition:border-top-right-radius\":1,\"CSSTransition:border-top-width\":1,\"CSSTransition:color\":15,\"CSSTransition:font-size\":1,\"CSSTransition:padding-top\":1,\"CSSTransition:aspect-ratio\":33,\"CSSTransition:background-color\":8,\"CSSTransition:box-shadow\":8}",
+   "info": false
+  },
+  {
+   "id": "rm_static",
+   "label": "reduced motion: the hero and the rows are static (identity from the first sample)",
+   "ok": true,
+   "value": "hero_tf=none v_enter=0 y=0",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "amp_phys",
+   "label": "amplitudes: press 0.94 · magnetic 6/40 · tilt 6° · spotlight 260/0.22",
+   "ok": true,
+   "value": "{\"press\":{\"scale\":0.94,\"preset\":\"snappy\"},\"magnetic\":{\"maxPx\":6,\"radius\":40,\"preset\":\"snappy\"},\"tilt\":{\"maxDeg\":6,\"highlight\":0.08},\"spotlight\":{\"radius\":260,\"dim\":0.22},\"ripple\":{\"ms\":400,\"alpha\":0.12}}",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "amp_morph",
+   "label": "amplitudes: morph dim 0.96 / 60% + 2px blur",
+   "ok": true,
+   "value": "{\"fadeP\":0.7,\"settleP\":0.95,\"fadeMs\":150,\"pageScale\":0.96,\"pageDim\":0.6,\"pageBlur\":2}",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "amp_row_hover",
+   "label": "row hover: -2px lift + shadow-2 + a 1px accent 35% edge",
+   "ok": true,
+   "value": "{\"transform\":\"matrix(1, 0, 0, 1, 0, -2)\",\"translate_y\":-2,\"box_shadow\":\"rgba(0, 0, 0, 0.45) 0px 8px 24px 0px, rgba(76, 194, 255, 0.35) 0px 0px 0px 1px inset\",\"border_color\":\"rgb(226, 232, 240) rgb(226, 232, 240) rgb(24, 32, 42)\",\"has_accent_edge\":true,\"has_shadow2\":true}",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "info_flow_fit",
+   "label": "flow: the plot bottom clears the fold — with the tape, and without it",
+   "ok": true,
+   "value": "gap -10.94px now / 104.66px without the tape",
+   "note": "P1-14 item 4 wants gap >= 40px. The canvas height rule (min(760, innerHeight-300)) lives in ui/js/breadth_flow.js (out of this lane): the 300px offset assumes no tape. Canvas 700px tall, innerHeight 1000",
+   "info": true
+  },
+  {
+   "id": "parity_regime",
+   "label": "strip regime + sessions == tape == payload",
+   "ok": true,
+   "value": "regime {\"strip\":\"BEAR 6 sessions\",\"tape\":\"BEAR\",\"payload\":\"BEAR\"} | sessions {\"strip\":\"BEAR 6 sessions\",\"tape\":\"flipped BEAR 6 sessions ago (2026-09-11)\",\"payload\":6}",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "parity_net",
+   "label": "strip net breadth == tape == payload",
+   "ok": true,
+   "value": "{\"strip\":\"-368\",\"tape\":\"net brdth -368\",\"payload\":-368}",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "parity_above50",
+   "label": "strip %>50DMA == tape == payload",
+   "ok": true,
+   "value": "{\"strip\":\"38.3%\",\"tape\":\"38.3%\",\"payload\":38.3}",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "parity_xp",
+   "label": "strip XP == the breadth screen's XP dial value + band",
+   "ok": true,
+   "value": "{\"strip\":\"8.6 · LOW\",\"payload\":{\"latest\":8.55,\"band\":\"LOW\"}}",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "parity_session",
+   "label": "strip data chip == payload.session (EOD)",
+   "ok": true,
+   "value": "{\"strip\":\"2026-09-22\",\"payload\":\"2026-09-22\"}",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "parity_stale",
+   "label": "the surveillance-stale chip appears when the feed is stale",
+   "ok": true,
+   "value": "{\"as_of\":\"2026-09-05\",\"status\":\"stale\",\"rows\":417,\"note\":\"LTASM/STASM only; no GSM\"} | strip=EOD 2026-09-22 surveillance stale · 2026-09-05",
+   "note": "",
+   "info": false
+  },
+  {
+   "id": "nav_items",
+   "label": "every strip item opens the screen that owns its number",
+   "ok": true,
+   "value": "pulse-regime:ok pulse-xp:ok pulse-net:ok pulse-above50:ok pulse-heat:ok pulse-data:ok",
+   "note": "[{\"id\":\"pulse-regime\",\"target\":\"heartbeat\",\"top\":296.64},{\"id\":\"pulse-xp\",\"target\":\"xp\",\"top\":779.31},{\"id\":\"pulse-net\",\"target\":\"gauge\",\"top\":440.94},{\"id\":\"pulse-above50\",\"target\":\"ridge\",\"top\":411.94},{\"id\":\"pulse-heat\",\"target\":\"pa-heat\",\"top\":483.55},{\"id\":\"pulse-data\",\"target\":\"heartbeat\",\"top\":296.64}]",
+   "info": false
+  },
+  {
+   "id": "preview_fresh",
+   "label": "the preview re-substituted every changed ui/ source (no leftovers)",
+   "ok": true,
+   "value": "replaced: [\"ui/css/app.css\",\"ui/js/motion.js\",\"ui/js/copy.js\",\"ui/js/app.js\"] leftovers=0/0",
+   "note": "preview ee8a47f093ed88df (the artifact itself is NOT written by this tool)",
+   "info": false
+  },
+  {
+   "id": "info_tape_share",
+   "label": "the tape's own share of the Setups chrome (owner DEC-005: it stays)",
+   "ok": true,
+   "value": "115.6px",
+   "note": "the tape is NOT removed by this lane; the strip carries its four headline numbers (parity rows above). The swap is the owner's call at this gate.",
+   "info": true
+  },
+  {
+   "id": "info_radar_row",
+   "label": "the first Setups ROW (owner's zone-first composition, not reordered)",
+   "ok": true,
+   "value": "2393.73px",
+   "note": "the Focus Zone + buckets sit above it by the owner's own DEC-007 composition.",
+   "info": true
+  },
+  {
+   "id": "info_amp_out_of_lane",
+   "label": "amplitudes NOT applied here (canvas-drawn, out of this lane's write scope)",
+   "ok": true,
+   "value": "heatmap hover 1.10 · flow hover 2.2x · regime bands 14%",
+   "note": "ui/js/heatmap.js, ui/js/breadth_flow.js and ui/js/breadth_command.js are owned by other lanes; recorded for the next one.",
+   "info": true
+  },
+  {
+   "id": "info_surveillance",
+   "label": "the surveillance banner row is now a chip in the strip (P1-14 item 3)",
+   "ok": true,
+   "value": "saved 23.3px",
+   "note": "the message is unchanged: app.js surveillanceMessage() feeds the strip's status chip.",
+   "info": true
+  }
+ ],
+ "pass": 36,
+ "fail": 0,
+ "ok": true,
+ "detail": {
+  "artifact": "market_map_2026-09-22.html",
+  "preview": "ee8a47f093ed88df",
+  "preview_out": "C:\\Users\\satta\\AppData\\Local\\Temp\\satmaps_v_preview_main.html",
+  "stale_sources": [
+   "ui/css/app.css",
+   "ui/js/motion.js",
+   "ui/js/copy.js",
+   "ui/js/app.js"
+  ],
+  "baseline": true,
+  "viewports": {
+   "1440": {
+    "tag": "1440",
+    "w": 1440,
+    "h": 900,
+    "landing": {
+     "hero": {
+      "x": 156,
+      "y": 138.47,
+      "w": 1128,
+      "h": 692.19,
+      "bottom": 830.66
+     },
+     "hero_canvas": {
+      "x": 156,
+      "y": 151.47,
+      "w": 1128,
+      "h": 587,
+      "bottom": 738.47
+     },
+     "hero_tiles_drawn": true,
+     "hero_wrap": {
+      "x": 156,
+      "y": 138.47,
+      "w": 1128,
+      "h": 692.19,
+      "bottom": 830.66
+     },
+     "word": {
+      "x": 168,
+      "y": 150.47,
+      "w": 111.45,
+      "h": 41.5,
+      "bottom": 191.97
+     },
+     "word_font_px": 30,
+     "word_bg": "rgba(9, 13, 19, 0.72)",
+     "word_alpha": 0.72,
+     "brief": {
+      "x": 156,
+      "y": 958.95,
+      "w": 1128,
+      "h": 90,
+      "bottom": 1048.95
+     },
+     "brief_lines": 3,
+     "screen_w": 1160,
+     "chrome": {
+      "header_bottom": 69.47,
+      "strip_bottom": 105.47,
+      "chrome_bottom": 105.47,
+      "header_h": 69.47,
+      "strip_h": 36,
+      "strip_present": true,
+      "strip_sticky": "sticky"
+     },
+     "chrome_stack": [
+      {
+       "id": "",
+       "cls": "map-header decluttered",
+       "top": 0,
+       "h": 69.5
+      },
+      {
+       "id": "pulse-strip",
+       "cls": "pulse-strip",
+       "top": 69.5,
+       "h": 36
+      },
+      {
+       "id": "beginner-stepper",
+       "cls": "beginner-stepper",
+       "top": 105.5,
+       "h": 31
+      },
+      {
+       "id": "screen-s1",
+       "cls": "beginner-screen",
+       "top": 136.5,
+       "h": 2735.4
+      },
+      {
+       "id": "",
+       "cls": "skip-link",
+       "top": 0,
+       "h": 27.6
+      },
+      {
+       "id": "drawer",
+       "cls": "drawer",
+       "top": 0,
+       "h": 900
+      }
+     ],
+     "first_content": {
+      "sel": "#screen-s1",
+      "child": "s1-hero",
+      "top": 138.47
+     },
+     "marks": {
+      "hero": 811,
+      "brief": 811,
+      "strip": 811
+     },
+     "strip_first_text": "BEAR 6 sessions XP 8.6 · LOW NET BREADTH -368 >50DMA 38.3% RISK 11.9% / cap 8% EOD 2026-09-22 surveillance stale · 2026-09-05",
+     "strip_now_text": "BEAR 6 sessions XP 8.6 · LOW NET BREADTH -368 >50DMA 38.3% RISK 11.9% / cap 8% EOD 2026-09-22 surveillance stale · 2026-09-05",
+     "frames": 163,
+     "motion_frames": 0,
+     "anim_frames": 154,
+     "anim_seen": {
+      "CSSAnimation:v-hero-in": 154
+     },
+     "hero_content_w": 1128
+    },
+    "strip": {
+     "present": true,
+     "in_shell": true,
+     "h": 36,
+     "position": "sticky",
+     "items": [
+      {
+       "id": "pulse-regime",
+       "pulse": "breadth",
+       "instr": "heartbeat",
+       "target": null,
+       "text": "BEAR 6 sessions",
+       "value_text": "6 sessions",
+       "title": "the market's regime, and how many sessions it has held\nBULL ",
+       "explained": true
+      },
+      {
+       "id": "pulse-xp",
+       "pulse": "breadth",
+       "instr": "xp",
+       "target": null,
+       "text": "XP 8.6 · LOW",
+       "value_text": "8.6 · LOW",
+       "title": "XP — how hard the market is pushing (breadth energy)\nunder 1",
+       "explained": true
+      },
+      {
+       "id": "pulse-net",
+       "pulse": "breadth",
+       "instr": "gauge",
+       "target": null,
+       "text": "NET BREADTH -368",
+       "value_text": "-368",
+       "title": "net breadth today — advances minus declines\npositive = more ",
+       "explained": true
+      },
+      {
+       "id": "pulse-above50",
+       "pulse": "breadth",
+       "instr": "ridge",
+       "target": null,
+       "text": ">50DMA 38.3%",
+       "value_text": "38.3%",
+       "title": "share of stocks above their 50-day average, plus its last 20",
+       "explained": true
+      },
+      {
+       "id": "pulse-heat",
+       "pulse": "radar",
+       "instr": null,
+       "target": "pa-heat",
+       "text": "RISK 11.9% / cap 8%",
+       "value_text": "11.9% / cap 8%",
+       "title": "how much of your account you risk if you take every ready na",
+       "explained": true
+      },
+      {
+       "id": "pulse-data",
+       "pulse": "breadth",
+       "instr": "heartbeat",
+       "target": null,
+       "text": "EOD 2026-09-22 surveillance stale · 2026-09-05",
+       "value_text": "2026-09-22",
+       "title": "the session the whole tool is showing\nEOD = end-of-day data ",
+       "explained": true
+      }
+     ],
+     "item_count": 6,
+     "parity": {
+      "regime": {
+       "strip": "BEAR 6 sessions",
+       "tape": "BEAR",
+       "payload": "BEAR"
+      },
+      "sessions": {
+       "strip": "BEAR 6 sessions",
+       "tape": "flipped BEAR 6 sessions ago (2026-09-11)",
+       "payload": 6
+      },
+      "net": {
+       "strip": "-368",
+       "tape": "net brdth -368",
+       "payload": -368
+      },
+      "above50": {
+       "strip": "38.3%",
+       "tape": "38.3%",
+       "payload": 38.3
+      },
+      "xp": {
+       "strip": "8.6 · LOW",
+       "payload": {
+        "latest": 8.55,
+        "band": "LOW"
+       }
+      },
+      "session": {
+       "strip": "2026-09-22",
+       "payload": "2026-09-22"
+      },
+      "stale": {
+       "strip": "EOD 2026-09-22 surveillance stale · 2026-09-05",
+       "payload": {
+        "as_of": "2026-09-05",
+        "status": "stale",
+        "rows": 417,
+        "note": "LTASM/STASM only; no GSM"
+       }
+      }
+     },
+     "tape_visible": false
+    },
+    "loops_landing": [],
+    "blink_landing": {
+     "sampled": 559,
+     "changed": [],
+     "changed_n": 0
+    },
+    "pro_default": {
+     "view": null,
+     "button_on": "bubbles",
+     "stored": null,
+     "flow_visible": true,
+     "chrome": {
+      "header_bottom": 69.47,
+      "strip_bottom": 105.47,
+      "chrome_bottom": 105.47,
+      "header_h": 69.47,
+      "strip_h": 36,
+      "strip_present": true,
+      "strip_sticky": "sticky"
+     },
+     "first_content": {
+      "sel": "#bubblewrap",
+      "child": "view-caption",
+      "top": 254.34
+     },
+     "loops": []
+    },
+    "flow_fit": {
+     "canvas_bottom": 910.94,
+     "inner_h": 900,
+     "gap": -10.94,
+     "canvas_h": 600
+    },
+    "entry": {
+     "samples": [
+      {
+       "t": 243,
+       "rows_visible": 27,
+       "v_enter": 15,
+       "opacity_min": 0,
+       "translate_max": 12,
+       "anims": 44,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "t": 244,
+       "rows_visible": 27,
+       "v_enter": 15,
+       "opacity_min": 0,
+       "translate_max": 12,
+       "anims": 44,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "t": 245,
+       "rows_visible": 27,
+       "v_enter": 15,
+       "opacity_min": 0,
+       "translate_max": 12,
+       "anims": 44,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "t": 461,
+       "rows_visible": 27,
+       "v_enter": 15,
+       "opacity_min": 0,
+       "translate_max": 12,
+       "anims": 30,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "t": 906,
+       "rows_visible": 27,
+       "v_enter": 0,
+       "opacity_min": 1,
+       "translate_max": 0,
+       "anims": 14,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "t": 1502,
+       "rows_visible": 27,
+       "v_enter": 0,
+       "opacity_min": 1,
+       "translate_max": 0,
+       "anims": 14,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     "entry": {
+      "played": true,
+      "reason": "",
+      "sections": 3,
+      "rows": 15
+     },
+     "after_rerender": {
+      "v_enter": 0,
+      "v_enter_anims": 0,
+      "anims_total": 3,
+      "entry": {
+       "played": false,
+       "reason": "already-played",
+       "sections": 0,
+       "rows": 0
+      }
+     },
+     "rows_now": 556
+    },
+    "radar_chrome": {
+     "chrome": {
+      "header_bottom": 69.47,
+      "strip_bottom": 105.47,
+      "chrome_bottom": 105.47,
+      "header_h": 69.47,
+      "strip_h": 36,
+      "strip_present": true,
+      "strip_sticky": "sticky"
+     },
+     "chrome_stack": [
+      {
+       "id": "",
+       "cls": "map-header decluttered",
+       "top": 0,
+       "h": 69.5
+      },
+      {
+       "id": "pulse-strip",
+       "cls": "pulse-strip",
+       "top": 69.5,
+       "h": 36
+      },
+      {
+       "id": "",
+       "cls": "skip-link",
+       "top": 0,
+       "h": 27.6
+      },
+      {
+       "id": "band-tape",
+       "cls": "tape-wrap",
+       "top": 105.5,
+       "h": 115.6
+      },
+      {
+       "id": "radarwrap",
+       "cls": "DIV",
+       "top": 221,
+       "h": 8506.7
+      },
+      {
+       "id": "drawer",
+       "cls": "drawer",
+       "top": 0,
+       "h": 900
+      }
+     ],
+     "first_content": {
+      "sel": "#radarwrap",
+      "child": "view-caption",
+      "top": 231.05
+     },
+     "first_row_top": 2393.73,
+     "loops": [],
+     "motion": {
+      "active": 0,
+      "reduced": false,
+      "phys": {
+       "press": {
+        "scale": 0.94,
+        "preset": "snappy"
+       },
+       "magnetic": {
+        "maxPx": 6,
+        "radius": 40,
+        "preset": "snappy"
+       },
+       "tilt": {
+        "maxDeg": 6,
+        "highlight": 0.08
+       },
+       "spotlight": {
+        "radius": 260,
+        "dim": 0.22
+       },
+       "ripple": {
+        "ms": 400,
+        "alpha": 0.12
+       }
+      },
+      "morph": {
+       "fadeP": 0.7,
+       "settleP": 0.95,
+       "fadeMs": 150,
+       "pageScale": 0.96,
+       "pageDim": 0.6,
+       "pageBlur": 2
+      }
+     }
+    },
+    "amplitudes": {
+     "active": 0,
+     "reduced": false,
+     "phys": {
+      "press": {
+       "scale": 0.94,
+       "preset": "snappy"
+      },
+      "magnetic": {
+       "maxPx": 6,
+       "radius": 40,
+       "preset": "snappy"
+      },
+      "tilt": {
+       "maxDeg": 6,
+       "highlight": 0.08
+      },
+      "spotlight": {
+       "radius": 260,
+       "dim": 0.22
+      },
+      "ripple": {
+       "ms": 400,
+       "alpha": 0.12
+      }
+     },
+     "morph": {
+      "fadeP": 0.7,
+      "settleP": 0.95,
+      "fadeMs": 150,
+      "pageScale": 0.96,
+      "pageDim": 0.6,
+      "pageBlur": 2
+     }
+    },
+    "row_hover": {
+     "transform": "matrix(1, 0, 0, 1, 0, -2)",
+     "translate_y": -2,
+     "box_shadow": "rgba(0, 0, 0, 0.45) 0px 8px 24px 0px, rgba(76, 194, 255, 0.35) 0px 0px 0px 1px inset",
+     "border_color": "rgb(226, 232, 240) rgb(226, 232, 240) rgb(24, 32, 42)",
+     "has_accent_edge": true,
+     "has_shadow2": true
+    },
+    "screens": [
+     {
+      "view": "cards",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 36,
+       "chrome_bottom": 69.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "map",
+        "cls": "MAIN",
+        "top": -1557.1,
+        "h": 17115.3
+       }
+      ],
+      "first_content": {
+       "sel": "#map",
+       "child": "view-caption",
+       "top": -1547.06
+      },
+      "loops": []
+     },
+     {
+      "view": "matrix",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 36,
+       "chrome_bottom": 69.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "",
+        "cls": "map-header decluttered",
+        "top": 0,
+        "h": 69.5
+       },
+       {
+        "id": "pulse-strip",
+        "cls": "pulse-strip",
+        "top": 0,
+        "h": 36
+       },
+       {
+        "id": "band-tape",
+        "cls": "tape-wrap",
+        "top": -15.9,
+        "h": 115.6
+       },
+       {
+        "id": "matrixwrap",
+        "cls": "DIV",
+        "top": 99.6,
+        "h": 785.1
+       },
+       {
+        "id": "drawer",
+        "cls": "drawer",
+        "top": 0,
+        "h": 900
+       }
+      ],
+      "first_content": {
+       "sel": "#matrixwrap",
+       "child": "view-caption",
+       "top": 103.64
+      },
+      "loops": []
+     },
+     {
+      "view": "bubbles",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 36,
+       "chrome_bottom": 69.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "",
+        "cls": "map-header decluttered",
+        "top": 0,
+        "h": 69.5
+       },
+       {
+        "id": "pulse-strip",
+        "cls": "pulse-strip",
+        "top": 0,
+        "h": 36
+       },
+       {
+        "id": "band-tape",
+        "cls": "tape-wrap",
+        "top": -15.5,
+        "h": 115.6
+       },
+       {
+        "id": "themeribbon",
+        "cls": "themeribbon",
+        "top": 100,
+        "h": 23.3
+       },
+       {
+        "id": "bubblewrap",
+        "cls": "DIV",
+        "top": 123.3,
+        "h": 760.6
+       },
+       {
+        "id": "drawer",
+        "cls": "drawer",
+        "top": 0,
+        "h": 900
+       }
+      ],
+      "first_content": {
+       "sel": "#bubblewrap",
+       "child": "view-caption",
+       "top": 133.34
+      },
+      "loops": []
+     },
+     {
+      "view": "rrg",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 36,
+       "chrome_bottom": 69.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "rrgwrap",
+        "cls": "DIV",
+        "top": -213,
+        "h": 1097.5
+       }
+      ],
+      "first_content": {
+       "sel": "#rrgwrap",
+       "child": "view-caption",
+       "top": -208.95
+      },
+      "loops": []
+     },
+     {
+      "view": "radar",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 36,
+       "chrome_bottom": 69.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "radarwrap",
+        "cls": "DIV",
+        "top": -7622,
+        "h": 8506.7
+       }
+      ],
+      "first_content": {
+       "sel": "#radarwrap",
+       "child": "view-caption",
+       "top": -7611.95
+      },
+      "loops": []
+     },
+     {
+      "view": "track",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 105.47,
+       "chrome_bottom": 105.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "",
+        "cls": "map-header decluttered",
+        "top": 0,
+        "h": 69.5
+       },
+       {
+        "id": "pulse-strip",
+        "cls": "pulse-strip",
+        "top": 69.5,
+        "h": 36
+       },
+       {
+        "id": "",
+        "cls": "skip-link",
+        "top": 0,
+        "h": 27.6
+       },
+       {
+        "id": "band-tape",
+        "cls": "tape-wrap",
+        "top": 105.5,
+        "h": 115.6
+       },
+       {
+        "id": "trackwrap",
+        "cls": "DIV",
+        "top": 221,
+        "h": 1004.4
+       },
+       {
+        "id": "drawer",
+        "cls": "drawer",
+        "top": 0,
+        "h": 900
+       }
+      ],
+      "first_content": {
+       "sel": "#trackwrap",
+       "child": "view-caption",
+       "top": 231.05
+      },
+      "loops": []
+     },
+     {
+      "view": "breadth",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 105.47,
+       "chrome_bottom": 105.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "",
+        "cls": "map-header decluttered",
+        "top": 0,
+        "h": 69.5
+       },
+       {
+        "id": "pulse-strip",
+        "cls": "pulse-strip",
+        "top": 69.5,
+        "h": 36
+       },
+       {
+        "id": "",
+        "cls": "skip-link",
+        "top": 0,
+        "h": 27.6
+       },
+       {
+        "id": "band-tape",
+        "cls": "tape-wrap",
+        "top": 105.5,
+        "h": 115.6
+       },
+       {
+        "id": "breadthwrap",
+        "cls": "DIV",
+        "top": 221,
+        "h": 924.3
+       },
+       {
+        "id": "drawer",
+        "cls": "drawer",
+        "top": 0,
+        "h": 900
+       }
+      ],
+      "first_content": {
+       "sel": "#breadthwrap",
+       "child": "view-caption",
+       "top": 231.05
+      },
+      "loops": []
+     }
+    ],
+    "nav": [
+     {
+      "id": "pulse-regime",
+      "ok": true,
+      "stored": "breadth",
+      "target": "heartbeat",
+      "target_top": 296.64,
+      "target_bottom": 476.64,
+      "in_view": true
+     },
+     {
+      "id": "pulse-xp",
+      "ok": true,
+      "stored": "breadth",
+      "target": "xp",
+      "target_top": 679.31,
+      "target_bottom": 855.31,
+      "in_view": true
+     },
+     {
+      "id": "pulse-net",
+      "ok": true,
+      "stored": "breadth",
+      "target": "gauge",
+      "target_top": 390.94,
+      "target_bottom": 508.94,
+      "in_view": true
+     },
+     {
+      "id": "pulse-above50",
+      "ok": true,
+      "stored": "breadth",
+      "target": "ridge",
+      "target_top": 361.94,
+      "target_bottom": 537.94,
+      "in_view": true
+     },
+     {
+      "id": "pulse-heat",
+      "ok": true,
+      "stored": "radar",
+      "target": "pa-heat",
+      "target_top": 433.55,
+      "target_bottom": 467.14,
+      "in_view": true
+     },
+     {
+      "id": "pulse-data",
+      "ok": true,
+      "stored": "breadth",
+      "target": "heartbeat",
+      "target_top": 296.64,
+      "target_bottom": 476.64,
+      "in_view": true
+     }
+    ],
+    "persist": {
+     "stored": "breadth",
+     "view": null,
+     "button_on": "breadth",
+     "breadth_visible": true,
+     "strip_items": 6
+    },
+    "motion_after": {
+     "motion": {
+      "active": 0,
+      "reduced": false,
+      "phys": {
+       "press": {
+        "scale": 0.94,
+        "preset": "snappy"
+       },
+       "magnetic": {
+        "maxPx": 6,
+        "radius": 40,
+        "preset": "snappy"
+       },
+       "tilt": {
+        "maxDeg": 6,
+        "highlight": 0.08
+       },
+       "spotlight": {
+        "radius": 260,
+        "dim": 0.22
+       },
+       "ripple": {
+        "ms": 400,
+        "alpha": 0.12
+       }
+      },
+      "morph": {
+       "fadeP": 0.7,
+       "settleP": 0.95,
+       "fadeMs": 150,
+       "pageScale": 0.96,
+       "pageDim": 0.6,
+       "pageBlur": 2
+      }
+     },
+     "loops": [],
+     "anims": []
+    }
+   },
+   "1600": {
+    "tag": "1600",
+    "w": 1600,
+    "h": 1000,
+    "landing": {
+     "hero": {
+      "x": 236,
+      "y": 138.47,
+      "w": 1128,
+      "h": 692.19,
+      "bottom": 830.66
+     },
+     "hero_canvas": {
+      "x": 236,
+      "y": 151.47,
+      "w": 1128,
+      "h": 587,
+      "bottom": 738.47
+     },
+     "hero_tiles_drawn": true,
+     "hero_wrap": {
+      "x": 236,
+      "y": 138.47,
+      "w": 1128,
+      "h": 692.19,
+      "bottom": 830.66
+     },
+     "word": {
+      "x": 248,
+      "y": 150.47,
+      "w": 111.45,
+      "h": 41.5,
+      "bottom": 191.97
+     },
+     "word_font_px": 30,
+     "word_bg": "rgba(9, 13, 19, 0.72)",
+     "word_alpha": 0.72,
+     "brief": {
+      "x": 236,
+      "y": 958.95,
+      "w": 1128,
+      "h": 90,
+      "bottom": 1048.95
+     },
+     "brief_lines": 3,
+     "screen_w": 1160,
+     "chrome": {
+      "header_bottom": 69.47,
+      "strip_bottom": 105.47,
+      "chrome_bottom": 105.47,
+      "header_h": 69.47,
+      "strip_h": 36,
+      "strip_present": true,
+      "strip_sticky": "sticky"
+     },
+     "chrome_stack": [
+      {
+       "id": "",
+       "cls": "map-header decluttered",
+       "top": 0,
+       "h": 69.5
+      },
+      {
+       "id": "pulse-strip",
+       "cls": "pulse-strip",
+       "top": 69.5,
+       "h": 36
+      },
+      {
+       "id": "beginner-stepper",
+       "cls": "beginner-stepper",
+       "top": 105.5,
+       "h": 31
+      },
+      {
+       "id": "screen-s1",
+       "cls": "beginner-screen",
+       "top": 136.5,
+       "h": 2735.4
+      },
+      {
+       "id": "",
+       "cls": "skip-link",
+       "top": 0,
+       "h": 27.6
+      },
+      {
+       "id": "drawer",
+       "cls": "drawer",
+       "top": 0,
+       "h": 1000
+      }
+     ],
+     "first_content": {
+      "sel": "#screen-s1",
+      "child": "s1-hero",
+      "top": 138.47
+     },
+     "marks": {
+      "hero": 1521,
+      "brief": 1521,
+      "strip": 1521
+     },
+     "strip_first_text": "BEAR 6 sessions XP 8.6 · LOW NET BREADTH -368 >50DMA 38.3% RISK 11.9% / cap 8% EOD 2026-09-22 surveillance stale · 2026-09-05",
+     "strip_now_text": "BEAR 6 sessions XP 8.6 · LOW NET BREADTH -368 >50DMA 38.3% RISK 11.9% / cap 8% EOD 2026-09-22 surveillance stale · 2026-09-05",
+     "frames": 162,
+     "motion_frames": 0,
+     "anim_frames": 153,
+     "anim_seen": {
+      "CSSAnimation:v-hero-in": 153
+     },
+     "hero_content_w": 1128
+    },
+    "strip": {
+     "present": true,
+     "in_shell": true,
+     "h": 36,
+     "position": "sticky",
+     "items": [
+      {
+       "id": "pulse-regime",
+       "pulse": "breadth",
+       "instr": "heartbeat",
+       "target": null,
+       "text": "BEAR 6 sessions",
+       "value_text": "6 sessions",
+       "title": "the market's regime, and how many sessions it has held\nBULL ",
+       "explained": true
+      },
+      {
+       "id": "pulse-xp",
+       "pulse": "breadth",
+       "instr": "xp",
+       "target": null,
+       "text": "XP 8.6 · LOW",
+       "value_text": "8.6 · LOW",
+       "title": "XP — how hard the market is pushing (breadth energy)\nunder 1",
+       "explained": true
+      },
+      {
+       "id": "pulse-net",
+       "pulse": "breadth",
+       "instr": "gauge",
+       "target": null,
+       "text": "NET BREADTH -368",
+       "value_text": "-368",
+       "title": "net breadth today — advances minus declines\npositive = more ",
+       "explained": true
+      },
+      {
+       "id": "pulse-above50",
+       "pulse": "breadth",
+       "instr": "ridge",
+       "target": null,
+       "text": ">50DMA 38.3%",
+       "value_text": "38.3%",
+       "title": "share of stocks above their 50-day average, plus its last 20",
+       "explained": true
+      },
+      {
+       "id": "pulse-heat",
+       "pulse": "radar",
+       "instr": null,
+       "target": "pa-heat",
+       "text": "RISK 11.9% / cap 8%",
+       "value_text": "11.9% / cap 8%",
+       "title": "how much of your account you risk if you take every ready na",
+       "explained": true
+      },
+      {
+       "id": "pulse-data",
+       "pulse": "breadth",
+       "instr": "heartbeat",
+       "target": null,
+       "text": "EOD 2026-09-22 surveillance stale · 2026-09-05",
+       "value_text": "2026-09-22",
+       "title": "the session the whole tool is showing\nEOD = end-of-day data ",
+       "explained": true
+      }
+     ],
+     "item_count": 6,
+     "parity": {
+      "regime": {
+       "strip": "BEAR 6 sessions",
+       "tape": "BEAR",
+       "payload": "BEAR"
+      },
+      "sessions": {
+       "strip": "BEAR 6 sessions",
+       "tape": "flipped BEAR 6 sessions ago (2026-09-11)",
+       "payload": 6
+      },
+      "net": {
+       "strip": "-368",
+       "tape": "net brdth -368",
+       "payload": -368
+      },
+      "above50": {
+       "strip": "38.3%",
+       "tape": "38.3%",
+       "payload": 38.3
+      },
+      "xp": {
+       "strip": "8.6 · LOW",
+       "payload": {
+        "latest": 8.55,
+        "band": "LOW"
+       }
+      },
+      "session": {
+       "strip": "2026-09-22",
+       "payload": "2026-09-22"
+      },
+      "stale": {
+       "strip": "EOD 2026-09-22 surveillance stale · 2026-09-05",
+       "payload": {
+        "as_of": "2026-09-05",
+        "status": "stale",
+        "rows": 417,
+        "note": "LTASM/STASM only; no GSM"
+       }
+      }
+     },
+     "tape_visible": false
+    },
+    "loops_landing": [],
+    "blink_landing": {
+     "sampled": 559,
+     "changed": [],
+     "changed_n": 0
+    },
+    "pro_default": {
+     "view": null,
+     "button_on": "bubbles",
+     "stored": null,
+     "flow_visible": true,
+     "chrome": {
+      "header_bottom": 69.47,
+      "strip_bottom": 105.47,
+      "chrome_bottom": 105.47,
+      "header_h": 69.47,
+      "strip_h": 36,
+      "strip_present": true,
+      "strip_sticky": "sticky"
+     },
+     "first_content": {
+      "sel": "#bubblewrap",
+      "child": "view-caption",
+      "top": 254.34
+     },
+     "loops": []
+    },
+    "flow_fit": {
+     "canvas_bottom": 1010.94,
+     "inner_h": 1000,
+     "gap": -10.94,
+     "canvas_h": 700
+    },
+    "entry": {
+     "samples": [
+      {
+       "t": 249,
+       "rows_visible": 27,
+       "v_enter": 15,
+       "opacity_min": 0,
+       "translate_max": 12,
+       "anims": 44,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "t": 250,
+       "rows_visible": 27,
+       "v_enter": 15,
+       "opacity_min": 0,
+       "translate_max": 12,
+       "anims": 44,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "t": 251,
+       "rows_visible": 27,
+       "v_enter": 15,
+       "opacity_min": 0,
+       "translate_max": 12,
+       "anims": 44,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "t": 464,
+       "rows_visible": 27,
+       "v_enter": 15,
+       "opacity_min": 0,
+       "translate_max": 12,
+       "anims": 30,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "t": 901,
+       "rows_visible": 27,
+       "v_enter": 0,
+       "opacity_min": 1,
+       "translate_max": 0,
+       "anims": 14,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      },
+      {
+       "t": 1506,
+       "rows_visible": 27,
+       "v_enter": 0,
+       "opacity_min": 1,
+       "translate_max": 0,
+       "anims": 14,
+       "anim_iters": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      }
+     ],
+     "entry": {
+      "played": true,
+      "reason": "",
+      "sections": 3,
+      "rows": 15
+     },
+     "after_rerender": {
+      "v_enter": 0,
+      "v_enter_anims": 0,
+      "anims_total": 3,
+      "entry": {
+       "played": false,
+       "reason": "already-played",
+       "sections": 0,
+       "rows": 0
+      }
+     },
+     "rows_now": 556
+    },
+    "radar_chrome": {
+     "chrome": {
+      "header_bottom": 69.47,
+      "strip_bottom": 105.47,
+      "chrome_bottom": 105.47,
+      "header_h": 69.47,
+      "strip_h": 36,
+      "strip_present": true,
+      "strip_sticky": "sticky"
+     },
+     "chrome_stack": [
+      {
+       "id": "",
+       "cls": "map-header decluttered",
+       "top": 0,
+       "h": 69.5
+      },
+      {
+       "id": "pulse-strip",
+       "cls": "pulse-strip",
+       "top": 69.5,
+       "h": 36
+      },
+      {
+       "id": "",
+       "cls": "skip-link",
+       "top": 0,
+       "h": 27.6
+      },
+      {
+       "id": "band-tape",
+       "cls": "tape-wrap",
+       "top": 105.5,
+       "h": 115.6
+      },
+      {
+       "id": "radarwrap",
+       "cls": "DIV",
+       "top": 221,
+       "h": 8479.8
+      },
+      {
+       "id": "drawer",
+       "cls": "drawer",
+       "top": 0,
+       "h": 1000
+      }
+     ],
+     "first_content": {
+      "sel": "#radarwrap",
+      "child": "view-caption",
+      "top": 231.05
+     },
+     "first_row_top": 2393.73,
+     "loops": [],
+     "motion": {
+      "active": 0,
+      "reduced": false,
+      "phys": {
+       "press": {
+        "scale": 0.94,
+        "preset": "snappy"
+       },
+       "magnetic": {
+        "maxPx": 6,
+        "radius": 40,
+        "preset": "snappy"
+       },
+       "tilt": {
+        "maxDeg": 6,
+        "highlight": 0.08
+       },
+       "spotlight": {
+        "radius": 260,
+        "dim": 0.22
+       },
+       "ripple": {
+        "ms": 400,
+        "alpha": 0.12
+       }
+      },
+      "morph": {
+       "fadeP": 0.7,
+       "settleP": 0.95,
+       "fadeMs": 150,
+       "pageScale": 0.96,
+       "pageDim": 0.6,
+       "pageBlur": 2
+      }
+     }
+    },
+    "amplitudes": {
+     "active": 0,
+     "reduced": false,
+     "phys": {
+      "press": {
+       "scale": 0.94,
+       "preset": "snappy"
+      },
+      "magnetic": {
+       "maxPx": 6,
+       "radius": 40,
+       "preset": "snappy"
+      },
+      "tilt": {
+       "maxDeg": 6,
+       "highlight": 0.08
+      },
+      "spotlight": {
+       "radius": 260,
+       "dim": 0.22
+      },
+      "ripple": {
+       "ms": 400,
+       "alpha": 0.12
+      }
+     },
+     "morph": {
+      "fadeP": 0.7,
+      "settleP": 0.95,
+      "fadeMs": 150,
+      "pageScale": 0.96,
+      "pageDim": 0.6,
+      "pageBlur": 2
+     }
+    },
+    "row_hover": {
+     "transform": "matrix(1, 0, 0, 1, 0, -2)",
+     "translate_y": -2,
+     "box_shadow": "rgba(0, 0, 0, 0.45) 0px 8px 24px 0px, rgba(76, 194, 255, 0.35) 0px 0px 0px 1px inset",
+     "border_color": "rgb(226, 232, 240) rgb(226, 232, 240) rgb(24, 32, 42)",
+     "has_accent_edge": true,
+     "has_shadow2": true
+    },
+    "screens": [
+     {
+      "view": "cards",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 36,
+       "chrome_bottom": 69.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "map",
+        "cls": "MAIN",
+        "top": -1507.1,
+        "h": 16904.1
+       }
+      ],
+      "first_content": {
+       "sel": "#map",
+       "child": "view-caption",
+       "top": -1497.06
+      },
+      "loops": []
+     },
+     {
+      "view": "matrix",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 36,
+       "chrome_bottom": 69.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "",
+        "cls": "map-header decluttered",
+        "top": 0,
+        "h": 69.5
+       },
+       {
+        "id": "pulse-strip",
+        "cls": "pulse-strip",
+        "top": 0,
+        "h": 36
+       },
+       {
+        "id": "band-tape",
+        "cls": "tape-wrap",
+        "top": -15.9,
+        "h": 115.6
+       },
+       {
+        "id": "matrixwrap",
+        "cls": "DIV",
+        "top": 99.6,
+        "h": 885.1
+       },
+       {
+        "id": "drawer",
+        "cls": "drawer",
+        "top": 0,
+        "h": 1000
+       }
+      ],
+      "first_content": {
+       "sel": "#matrixwrap",
+       "child": "view-caption",
+       "top": 103.64
+      },
+      "loops": []
+     },
+     {
+      "view": "bubbles",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 36,
+       "chrome_bottom": 69.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "",
+        "cls": "map-header decluttered",
+        "top": 0,
+        "h": 69.5
+       },
+       {
+        "id": "pulse-strip",
+        "cls": "pulse-strip",
+        "top": 0,
+        "h": 36
+       },
+       {
+        "id": "band-tape",
+        "cls": "tape-wrap",
+        "top": -15.5,
+        "h": 115.6
+       },
+       {
+        "id": "themeribbon",
+        "cls": "themeribbon",
+        "top": 100,
+        "h": 23.3
+       },
+       {
+        "id": "bubblewrap",
+        "cls": "DIV",
+        "top": 123.3,
+        "h": 860.6
+       },
+       {
+        "id": "drawer",
+        "cls": "drawer",
+        "top": 0,
+        "h": 1000
+       }
+      ],
+      "first_content": {
+       "sel": "#bubblewrap",
+       "child": "view-caption",
+       "top": 133.34
+      },
+      "loops": []
+     },
+     {
+      "view": "rrg",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 36,
+       "chrome_bottom": 69.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "rrgwrap",
+        "cls": "DIV",
+        "top": -213,
+        "h": 1197.5
+       }
+      ],
+      "first_content": {
+       "sel": "#rrgwrap",
+       "child": "view-caption",
+       "top": -208.95
+      },
+      "loops": []
+     },
+     {
+      "view": "radar",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 36,
+       "chrome_bottom": 69.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "radarwrap",
+        "cls": "DIV",
+        "top": -7495,
+        "h": 8479.8
+       }
+      ],
+      "first_content": {
+       "sel": "#radarwrap",
+       "child": "view-caption",
+       "top": -7484.95
+      },
+      "loops": []
+     },
+     {
+      "view": "track",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 105.47,
+       "chrome_bottom": 105.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "",
+        "cls": "map-header decluttered",
+        "top": 0,
+        "h": 69.5
+       },
+       {
+        "id": "pulse-strip",
+        "cls": "pulse-strip",
+        "top": 69.5,
+        "h": 36
+       },
+       {
+        "id": "",
+        "cls": "skip-link",
+        "top": 0,
+        "h": 27.6
+       },
+       {
+        "id": "band-tape",
+        "cls": "tape-wrap",
+        "top": 105.5,
+        "h": 115.6
+       },
+       {
+        "id": "trackwrap",
+        "cls": "DIV",
+        "top": 221,
+        "h": 1104.4
+       },
+       {
+        "id": "drawer",
+        "cls": "drawer",
+        "top": 0,
+        "h": 1000
+       }
+      ],
+      "first_content": {
+       "sel": "#trackwrap",
+       "child": "view-caption",
+       "top": 231.05
+      },
+      "loops": []
+     },
+     {
+      "view": "breadth",
+      "strip_present": true,
+      "strip_h": 36,
+      "strip_items": 6,
+      "strip_visible": true,
+      "screen_visible": true,
+      "chrome": {
+       "header_bottom": 69.47,
+       "strip_bottom": 105.47,
+       "chrome_bottom": 105.47,
+       "header_h": 69.47,
+       "strip_h": 36,
+       "strip_present": true,
+       "strip_sticky": "sticky"
+      },
+      "chrome_stack": [
+       {
+        "id": "",
+        "cls": "map-header decluttered",
+        "top": 0,
+        "h": 69.5
+       },
+       {
+        "id": "pulse-strip",
+        "cls": "pulse-strip",
+        "top": 69.5,
+        "h": 36
+       },
+       {
+        "id": "",
+        "cls": "skip-link",
+        "top": 0,
+        "h": 27.6
+       },
+       {
+        "id": "band-tape",
+        "cls": "tape-wrap",
+        "top": 105.5,
+        "h": 115.6
+       },
+       {
+        "id": "breadthwrap",
+        "cls": "DIV",
+        "top": 221,
+        "h": 924.3
+       },
+       {
+        "id": "drawer",
+        "cls": "drawer",
+        "top": 0,
+        "h": 1000
+       }
+      ],
+      "first_content": {
+       "sel": "#breadthwrap",
+       "child": "view-caption",
+       "top": 231.05
+      },
+      "loops": []
+     }
+    ],
+    "nav": [
+     {
+      "id": "pulse-regime",
+      "ok": true,
+      "stored": "breadth",
+      "target": "heartbeat",
+      "target_top": 296.64,
+      "target_bottom": 476.64,
+      "in_view": true
+     },
+     {
+      "id": "pulse-xp",
+      "ok": true,
+      "stored": "breadth",
+      "target": "xp",
+      "target_top": 779.31,
+      "target_bottom": 955.31,
+      "in_view": true
+     },
+     {
+      "id": "pulse-net",
+      "ok": true,
+      "stored": "breadth",
+      "target": "gauge",
+      "target_top": 440.94,
+      "target_bottom": 558.94,
+      "in_view": true
+     },
+     {
+      "id": "pulse-above50",
+      "ok": true,
+      "stored": "breadth",
+      "target": "ridge",
+      "target_top": 411.94,
+      "target_bottom": 587.94,
+      "in_view": true
+     },
+     {
+      "id": "pulse-heat",
+      "ok": true,
+      "stored": "radar",
+      "target": "pa-heat",
+      "target_top": 483.55,
+      "target_bottom": 517.14,
+      "in_view": true
+     },
+     {
+      "id": "pulse-data",
+      "ok": true,
+      "stored": "breadth",
+      "target": "heartbeat",
+      "target_top": 296.64,
+      "target_bottom": 476.64,
+      "in_view": true
+     }
+    ],
+    "persist": {
+     "stored": "breadth",
+     "view": null,
+     "button_on": "breadth",
+     "breadth_visible": true,
+     "strip_items": 6
+    },
+    "motion_after": {
+     "motion": {
+      "active": 0,
+      "reduced": false,
+      "phys": {
+       "press": {
+        "scale": 0.94,
+        "preset": "snappy"
+       },
+       "magnetic": {
+        "maxPx": 6,
+        "radius": 40,
+        "preset": "snappy"
+       },
+       "tilt": {
+        "maxDeg": 6,
+        "highlight": 0.08
+       },
+       "spotlight": {
+        "radius": 260,
+        "dim": 0.22
+       },
+       "ripple": {
+        "ms": 400,
+        "alpha": 0.12
+       }
+      },
+      "morph": {
+       "fadeP": 0.7,
+       "settleP": 0.95,
+       "fadeMs": 150,
+       "pageScale": 0.96,
+       "pageDim": 0.6,
+       "pageBlur": 2
+      }
+     },
+     "loops": [],
+     "anims": []
+    }
+   }
+  },
+  "capture_files": [],
+  "thresholds": {
+   "chrome_max_px": 140,
+   "strip_h_px": 36,
+   "hero_ms": 1600,
+   "strip_ms": 1600,
+   "brief_ms": 1700,
+   "entry_settle_ms": 1400,
+   "flow_bottom_gap": 40
+  },
+  "reduced_motion": {
+   "landing": {
+    "reduced": true,
+    "landing_anims": [],
+    "landing_motion_frames": 0,
+    "landing_anim_frames": 2,
+    "landing_anim_seen": {
+     "CSSTransition:border-bottom-color": 5,
+     "CSSTransition:border-bottom-width": 2,
+     "CSSTransition:padding-bottom": 2,
+     "CSSTransition:margin-top": 2,
+     "CSSTransition:margin-bottom": 3,
+     "CSSTransition:border-left-color": 4,
+     "CSSTransition:border-right-color": 4,
+     "CSSTransition:border-top-color": 4,
+     "CSSTransition:padding-left": 4,
+     "CSSTransition:padding-right": 4,
+     "CSSTransition:border-bottom-left-radius": 1,
+     "CSSTransition:border-bottom-right-radius": 1,
+     "CSSTransition:border-left-width": 1,
+     "CSSTransition:border-right-width": 1,
+     "CSSTransition:border-top-left-radius": 1,
+     "CSSTransition:border-top-right-radius": 1,
+     "CSSTransition:border-top-width": 1,
+     "CSSTransition:color": 1,
+     "CSSTransition:font-size": 1,
+     "CSSTransition:padding-top": 1,
+     "CSSTransition:aspect-ratio": 3
+    },
+    "hero_mark": 809,
+    "strip_mark": 809,
+    "hero_in_class": true,
+    "hero_transform": "none"
+   },
+   "radar": {
+    "entry": {
+     "played": false,
+     "reason": "reduced-motion-static",
+     "sections": 0,
+     "rows": 0
+    },
+    "rows": 27,
+    "v_enter": 0,
+    "opacity_min": 1,
+    "translate_max": 0,
+    "anims": 0,
+    "anims_after_click": [],
+    "motion_active": 0,
+    "motion_frames_after": 0,
+    "anim_frames_after": 8,
+    "anim_seen": {
+     "CSSTransition:border-bottom-color": 9,
+     "CSSTransition:border-bottom-width": 2,
+     "CSSTransition:padding-bottom": 2,
+     "CSSTransition:margin-top": 2,
+     "CSSTransition:margin-bottom": 3,
+     "CSSTransition:border-left-color": 8,
+     "CSSTransition:border-right-color": 8,
+     "CSSTransition:border-top-color": 8,
+     "CSSTransition:padding-left": 4,
+     "CSSTransition:padding-right": 4,
+     "CSSTransition:border-bottom-left-radius": 1,
+     "CSSTransition:border-bottom-right-radius": 1,
+     "CSSTransition:border-left-width": 1,
+     "CSSTransition:border-right-width": 1,
+     "CSSTransition:border-top-left-radius": 1,
+     "CSSTransition:border-top-right-radius": 1,
+     "CSSTransition:border-top-width": 1,
+     "CSSTransition:color": 15,
+     "CSSTransition:font-size": 1,
+     "CSSTransition:padding-top": 1,
+     "CSSTransition:aspect-ratio": 33,
+     "CSSTransition:background-color": 8,
+     "CSSTransition:box-shadow": 8
+    }
+   }
+  },
+  "table": [
+   {
+    "id": "chrome_1600",
+    "label": "chrome (header + pulse strip) <= 140px at 1600x1000",
+    "ok": true,
+    "value": "105.47px",
+    "note": "landing",
+    "info": false
+   },
+   {
+    "id": "chrome_1440",
+    "label": "chrome <= 140px at 1440x900",
+    "ok": true,
+    "value": "105.47px",
+    "note": "landing",
+    "info": false
+   },
+   {
+    "id": "content_1600",
+    "label": "first content pixel <= 140px at 1600x1000 (landing)",
+    "ok": true,
+    "value": "138.47px (s1-hero)",
+    "note": "stack: [\"map-header decluttered:69.5\",\"pulse-strip:36\",\"beginner-stepper:31\",\"screen-s1:2735.4\",\"skip-link:27.6\",\"drawer:1000\"]",
+    "info": false
+   },
+   {
+    "id": "content_1440",
+    "label": "first content pixel <= 140px at 1440x900 (landing)",
+    "ok": true,
+    "value": "138.47px",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "info_content_radar",
+    "label": "first content pixel at 1600x1000 (Setups) — with the tape, and without it",
+    "ok": true,
+    "value": "231.05px / 115.45px (if the tape is swapped)",
+    "note": "the tape is 115.6px of this; DEC-005 keeps it until the owner's swap. The owner's zone-first composition is NOT reordered (first row at 2393.73px).",
+    "info": true
+   },
+   {
+    "id": "strip_h",
+    "label": "the pulse strip is 36px (I1)",
+    "ok": true,
+    "value": "36px",
+    "note": "position:sticky",
+    "info": false
+   },
+   {
+    "id": "strip_items",
+    "label": "6 items, every one a button with copy",
+    "ok": true,
+    "value": "6 items",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "strip_screens",
+    "label": "the strip is present + visible on every screen",
+    "ok": true,
+    "value": "cards:36 matrix:36 bubbles:36 rrg:36 radar:36 track:36 breadth:36",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "hero_landing",
+    "label": "Tonight's hero is the heatmap, full width of its column",
+    "ok": true,
+    "value": "1128x692.19px vs column 1128",
+    "note": "doc wants min(62vh,620px); the module owns its height (recorded)",
+    "info": false
+   },
+   {
+    "id": "hero_plate",
+    "label": "30px regime word overlaid top-left on a translucent plate",
+    "ok": true,
+    "value": "30px a=0.72",
+    "note": "bg rgba(9, 13, 19, 0.72)",
+    "info": false
+   },
+   {
+    "id": "brief_lines",
+    "label": "the 3-line brief sits below the hero",
+    "ok": true,
+    "value": "3 lines at y=958.95",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "first_paint_hero",
+    "label": "first-paint budget: hero on screen <= 1600ms",
+    "ok": true,
+    "value": "1521ms",
+    "note": "marks: {\"hero\":1521,\"brief\":1521,\"strip\":1521}",
+    "info": false
+   },
+   {
+    "id": "first_paint_strip",
+    "label": "first-paint budget: the strip carries its numbers <= 1600ms",
+    "ok": true,
+    "value": "1521ms",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "first_paint_brief",
+    "label": "first-paint budget: the brief <= 1700ms",
+    "ok": true,
+    "value": "1521ms",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "values_final",
+    "label": "values are final from frame 1 (strip text never changes)",
+    "ok": true,
+    "value": "identical",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "pro_default",
+    "label": "Pro's first-ever load opens on flow (view id `bubbles`)",
+    "ok": true,
+    "value": "bubbles / stored=null / flow_visible=true",
+    "note": "a first-ever load has nothing stored; the STATE default is bubbles (the flow screen's own id)",
+    "info": false
+   },
+   {
+    "id": "view_persist",
+    "label": "the view choice is remembered (localStorage satmaps_view)",
+    "ok": true,
+    "value": "stored=breadth button=breadth visible=true",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "choreo_plays",
+    "label": "the Setups entry choreography plays once per entry",
+    "ok": true,
+    "value": "rows=15 v_enter@249ms=15",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "choreo_offset",
+    "label": "rows start 12px low and faded (transform + opacity only)",
+    "ok": true,
+    "value": "y=12px o=0",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "choreo_settle",
+    "label": "the cascade is done <= 1400ms and lands at identity",
+    "ok": true,
+    "value": "t=1506ms y=0 o=1",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "choreo_one_pass",
+    "label": "a re-render inside the same entry starts no entry animation",
+    "ok": true,
+    "value": "{\"v_enter\":0,\"v_enter_anims\":0,\"anims_total\":3,\"entry\":{\"played\":false,\"reason\":\"already-played\",\"sections\":0,\"rows\":0}}",
+    "note": "other one-shot animations from the re-render are counted separately (anims_total)",
+    "info": false
+   },
+   {
+    "id": "choreo_oneshot",
+    "label": "every entry animation is iteration 1 (never looping)",
+    "ok": true,
+    "value": "[1]",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "loops_0",
+    "label": "0 looping animations (landing + every screen + after settle)",
+    "ok": true,
+    "value": "landing=0 screens=0/0/0/0/0/0/0 radar=0",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "blink_0",
+    "label": "0 blinking: no visible element changes opacity after settle",
+    "ok": true,
+    "value": "0 changed of 559 sampled",
+    "note": "[]",
+    "info": false
+   },
+   {
+    "id": "rm_0frames",
+    "label": "reduced motion: 0 animation frames on landing + Setups",
+    "ok": true,
+    "value": "motion frames landing/radar=0/0 · css keyframe animations seen=[]",
+    "note": "transitions seen (state changes, not motion): {\"CSSTransition:border-bottom-color\":5,\"CSSTransition:border-bottom-width\":2,\"CSSTransition:padding-bottom\":2,\"CSSTransition:margin-top\":2,\"CSSTransition:margin-bottom\":3,\"CSSTransition:border-left-color\":4,\"CSSTransition:border-right-color\":4,\"CSSTransition:border-top-color\":4,\"CSSTransition:padding-left\":4,\"CSSTransition:padding-right\":4,\"CSSTransition:border-bottom-left-radius\":1,\"CSSTransition:border-bottom-right-radius\":1,\"CSSTransition:border-left-width\":1,\"CSSTransition:border-right-width\":1,\"CSSTransition:border-top-left-radius\":1,\"CSSTransition:border-top-right-radius\":1,\"CSSTransition:border-top-width\":1,\"CSSTransition:color\":1,\"CSSTransition:font-size\":1,\"CSSTransition:padding-top\":1,\"CSSTransition:aspect-ratio\":3} {\"CSSTransition:border-bottom-color\":9,\"CSSTransition:border-bottom-width\":2,\"CSSTransition:padding-bottom\":2,\"CSSTransition:margin-top\":2,\"CSSTransition:margin-bottom\":3,\"CSSTransition:border-left-color\":8,\"CSSTransition:border-right-color\":8,\"CSSTransition:border-top-color\":8,\"CSSTransition:padding-left\":4,\"CSSTransition:padding-right\":4,\"CSSTransition:border-bottom-left-radius\":1,\"CSSTransition:border-bottom-right-radius\":1,\"CSSTransition:border-left-width\":1,\"CSSTransition:border-right-width\":1,\"CSSTransition:border-top-left-radius\":1,\"CSSTransition:border-top-right-radius\":1,\"CSSTransition:border-top-width\":1,\"CSSTransition:color\":15,\"CSSTransition:font-size\":1,\"CSSTransition:padding-top\":1,\"CSSTransition:aspect-ratio\":33,\"CSSTransition:background-color\":8,\"CSSTransition:box-shadow\":8}",
+    "info": false
+   },
+   {
+    "id": "rm_static",
+    "label": "reduced motion: the hero and the rows are static (identity from the first sample)",
+    "ok": true,
+    "value": "hero_tf=none v_enter=0 y=0",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "amp_phys",
+    "label": "amplitudes: press 0.94 · magnetic 6/40 · tilt 6° · spotlight 260/0.22",
+    "ok": true,
+    "value": "{\"press\":{\"scale\":0.94,\"preset\":\"snappy\"},\"magnetic\":{\"maxPx\":6,\"radius\":40,\"preset\":\"snappy\"},\"tilt\":{\"maxDeg\":6,\"highlight\":0.08},\"spotlight\":{\"radius\":260,\"dim\":0.22},\"ripple\":{\"ms\":400,\"alpha\":0.12}}",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "amp_morph",
+    "label": "amplitudes: morph dim 0.96 / 60% + 2px blur",
+    "ok": true,
+    "value": "{\"fadeP\":0.7,\"settleP\":0.95,\"fadeMs\":150,\"pageScale\":0.96,\"pageDim\":0.6,\"pageBlur\":2}",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "amp_row_hover",
+    "label": "row hover: -2px lift + shadow-2 + a 1px accent 35% edge",
+    "ok": true,
+    "value": "{\"transform\":\"matrix(1, 0, 0, 1, 0, -2)\",\"translate_y\":-2,\"box_shadow\":\"rgba(0, 0, 0, 0.45) 0px 8px 24px 0px, rgba(76, 194, 255, 0.35) 0px 0px 0px 1px inset\",\"border_color\":\"rgb(226, 232, 240) rgb(226, 232, 240) rgb(24, 32, 42)\",\"has_accent_edge\":true,\"has_shadow2\":true}",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "info_flow_fit",
+    "label": "flow: the plot bottom clears the fold — with the tape, and without it",
+    "ok": true,
+    "value": "gap -10.94px now / 104.66px without the tape",
+    "note": "P1-14 item 4 wants gap >= 40px. The canvas height rule (min(760, innerHeight-300)) lives in ui/js/breadth_flow.js (out of this lane): the 300px offset assumes no tape. Canvas 700px tall, innerHeight 1000",
+    "info": true
+   },
+   {
+    "id": "parity_regime",
+    "label": "strip regime + sessions == tape == payload",
+    "ok": true,
+    "value": "regime {\"strip\":\"BEAR 6 sessions\",\"tape\":\"BEAR\",\"payload\":\"BEAR\"} | sessions {\"strip\":\"BEAR 6 sessions\",\"tape\":\"flipped BEAR 6 sessions ago (2026-09-11)\",\"payload\":6}",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "parity_net",
+    "label": "strip net breadth == tape == payload",
+    "ok": true,
+    "value": "{\"strip\":\"-368\",\"tape\":\"net brdth -368\",\"payload\":-368}",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "parity_above50",
+    "label": "strip %>50DMA == tape == payload",
+    "ok": true,
+    "value": "{\"strip\":\"38.3%\",\"tape\":\"38.3%\",\"payload\":38.3}",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "parity_xp",
+    "label": "strip XP == the breadth screen's XP dial value + band",
+    "ok": true,
+    "value": "{\"strip\":\"8.6 · LOW\",\"payload\":{\"latest\":8.55,\"band\":\"LOW\"}}",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "parity_session",
+    "label": "strip data chip == payload.session (EOD)",
+    "ok": true,
+    "value": "{\"strip\":\"2026-09-22\",\"payload\":\"2026-09-22\"}",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "parity_stale",
+    "label": "the surveillance-stale chip appears when the feed is stale",
+    "ok": true,
+    "value": "{\"as_of\":\"2026-09-05\",\"status\":\"stale\",\"rows\":417,\"note\":\"LTASM/STASM only; no GSM\"} | strip=EOD 2026-09-22 surveillance stale · 2026-09-05",
+    "note": "",
+    "info": false
+   },
+   {
+    "id": "nav_items",
+    "label": "every strip item opens the screen that owns its number",
+    "ok": true,
+    "value": "pulse-regime:ok pulse-xp:ok pulse-net:ok pulse-above50:ok pulse-heat:ok pulse-data:ok",
+    "note": "[{\"id\":\"pulse-regime\",\"target\":\"heartbeat\",\"top\":296.64},{\"id\":\"pulse-xp\",\"target\":\"xp\",\"top\":779.31},{\"id\":\"pulse-net\",\"target\":\"gauge\",\"top\":440.94},{\"id\":\"pulse-above50\",\"target\":\"ridge\",\"top\":411.94},{\"id\":\"pulse-heat\",\"target\":\"pa-heat\",\"top\":483.55},{\"id\":\"pulse-data\",\"target\":\"heartbeat\",\"top\":296.64}]",
+    "info": false
+   },
+   {
+    "id": "preview_fresh",
+    "label": "the preview re-substituted every changed ui/ source (no leftovers)",
+    "ok": true,
+    "value": "replaced: [\"ui/css/app.css\",\"ui/js/motion.js\",\"ui/js/copy.js\",\"ui/js/app.js\"] leftovers=0/0",
+    "note": "preview ee8a47f093ed88df (the artifact itself is NOT written by this tool)",
+    "info": false
+   },
+   {
+    "id": "info_tape_share",
+    "label": "the tape's own share of the Setups chrome (owner DEC-005: it stays)",
+    "ok": true,
+    "value": "115.6px",
+    "note": "the tape is NOT removed by this lane; the strip carries its four headline numbers (parity rows above). The swap is the owner's call at this gate.",
+    "info": true
+   },
+   {
+    "id": "info_radar_row",
+    "label": "the first Setups ROW (owner's zone-first composition, not reordered)",
+    "ok": true,
+    "value": "2393.73px",
+    "note": "the Focus Zone + buckets sit above it by the owner's own DEC-007 composition.",
+    "info": true
+   },
+   {
+    "id": "info_amp_out_of_lane",
+    "label": "amplitudes NOT applied here (canvas-drawn, out of this lane's write scope)",
+    "ok": true,
+    "value": "heatmap hover 1.10 · flow hover 2.2x · regime bands 14%",
+    "note": "ui/js/heatmap.js, ui/js/breadth_flow.js and ui/js/breadth_command.js are owned by other lanes; recorded for the next one.",
+    "info": true
+   },
+   {
+    "id": "info_surveillance",
+    "label": "the surveillance banner row is now a chip in the strip (P1-14 item 3)",
+    "ok": true,
+    "value": "saved 23.3px",
+    "note": "the message is unchanged: app.js surveillanceMessage() feeds the strip's status chip.",
+    "info": true
+   }
+  ],
+  "pass": 36,
+  "fail": 0,
+  "failed_ids": [],
+  "ok": true
+ }
+}

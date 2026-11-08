@@ -1,0 +1,97 @@
+/* RADAR: same brutalist frame as COMMAND. */
+.rd-bar { flex: none; display: flex; align-items: center; gap: var(--sp-3); padding: 4px var(--sp-3); border-bottom: var(--rule-hair); }
+.rd-note { margin-left: auto; font: var(--fs-meta) var(--font-mono); color: var(--text-2); display: flex; gap: var(--sp-2); align-items: center; }
+.rd-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: max-content; gap: 8px; padding: 8px 16px; overflow: auto; }
+.rd-card { min-width: 0; }
+.rd-seis { display: flex; gap: 0; align-items: flex-start; overflow-x: auto; }
+.rd-seis-names { flex: 0 0 280px; }
+.rd-sn { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 24px; border-bottom: var(--rule-hair); cursor: pointer; padding-right: 6px; }
+.rd-sn.is-sel, .rd-mr.is-sel { box-shadow: inset 4px 0 0 var(--text); background: var(--hover); }
+.rd-sname { font: 600 13px/1.1 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.rd-sn .cm-state { font-size: var(--fs-floor); padding: 0 5px; }
+.rd-seis-svg { display: block; flex: none; }
+.rd-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.rd-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rd-ch { font: 700 var(--fs-floor) var(--font-mono); text-transform: uppercase; letter-spacing: .03em; padding: 3px 6px; border: 2px solid var(--text); display: flex; justify-content: space-between; }
+.rd-ch.is-up { color: var(--up); border-color: var(--up); } .rd-ch.is-down { color: var(--down); border-color: var(--down); } .rd-ch.is-amber { color: var(--amber); border-color: var(--amber); } .rd-ch.is-quiet { color: var(--text-muted); border-style: dashed; }
+.rd-chip { font: 600 12px/1.15 var(--font-ui); text-align: left; padding: 3px 6px; border: 0; border-bottom: var(--rule-hair); background: transparent; color: var(--text); cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-chip:hover, .rd-chip.is-sel { background: var(--hover); box-shadow: inset 4px 0 0 var(--text); }
+.rd-more { font: var(--fs-floor) var(--font-mono); color: var(--text-muted); padding: 2px 6px; }
+.rd-tm { display: block; max-height: 240px; }
+.rd-detail .rd-kv { display: grid; grid-template-columns: 130px 1fr; gap: 8px; align-items: center; margin-bottom: 6px; font: var(--fs-meta) var(--font-mono); }
+.rd-detail .cm-acc.is-down i { background: var(--down); }
+.rd-ex { display: grid; gap: 3px; margin: 8px 0; }
+.rd-exr { display: grid; grid-template-columns: 30px 1fr 44px; gap: 8px; align-items: center; font: var(--fs-floor) var(--font-mono); }
+.rd-exr i { position: relative; display: block; height: 8px; background: var(--sunken); } .rd-exr i::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--text); } .rd-exr u { position: absolute; top: 0; bottom: 0; }
+.rd-ld { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.rd-rows { display: flex; flex-direction: column; }
+.rd-mr { display: grid; grid-template-columns: minmax(0, 1.4fr) 130px minmax(0, 1fr) 44px; gap: 8px; align-items: center; min-height: 28px; border-bottom: var(--rule-hair); cursor: pointer; padding-right: 6px; }
+.rd-bar1 { display: block; height: 8px; background: var(--sunken); } .rd-bar1 i { display: block; height: 100%; background: var(--text); }
+.rd-ill { font: var(--fs-floor) var(--font-mono); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; grid-column: 3 / 5; }
+
+.rd-exr u { background: var(--text); }
+.rd-exr u.is-neg { background: repeating-linear-gradient(135deg, var(--text) 0 2px, var(--card) 2px 4px); outline: 1px solid var(--text); outline-offset: -1px; }
+.rd-seis .lf-chart { flex: none; }
+.rd-life .lf-card { margin: 0; }
+/* Lifecycle board scrolls inside its own card (60% of the screen height), so the cards below it stay reachable. */
+.rd-life { max-height: 60vh; overflow: auto; }
+
+/* W2 UI: theme tells strip. One card on top, full width. Badges outlined with a glyph and a word, never a solid fill. */
+.rt-card, .rd-rrg { grid-column: 1 / 3; }
+.rt-lead { text-transform: none !important; letter-spacing: 0 !important; font: 700 15px/1.3 var(--font-ui) !important; }
+.rt-sub { font: 12px/1.4 var(--font-ui); color: var(--text-2); margin: 0 0 6px; }
+.rt-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 11px var(--font-ui); color: var(--text-muted); padding: 2px 0 4px; border-bottom: var(--rule-hair); cursor: help; }
+.rt-lg { font-weight: 700; color: var(--text-2); }
+.rt-rows { display: flex; flex-direction: column; }
+.rt-wrap { border-bottom: var(--rule-hair); } .rt-wrap:last-child { border-bottom: 0; }
+.rt-wrap.is-open { background: var(--sunken); }
+.rt-row { display: grid; grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.5fr) 150px minmax(0, 1.4fr); gap: 12px; align-items: center; min-height: 34px; cursor: pointer; padding: 2px 6px; }
+.rt-row:hover { background: var(--sunken); } .rt-row:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.rt-name { font: 600 14px/1.2 var(--font-ui); display: flex; align-items: baseline; gap: 8px; min-width: 0; } .rt-name i { font-style: normal; width: 12px; color: var(--text-muted); } .rt-name em { font: 11px var(--font-ui); font-style: normal; color: var(--text-muted); white-space: nowrap; }
+.rt-badges { display: flex; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
+.rt-b { display: inline-block; font: 700 11px/1.3 var(--font-ui); letter-spacing: .03em; padding: 1px 7px; border: 2px solid var(--text); color: var(--text); background: transparent; white-space: nowrap; cursor: help; }
+.rt-b.is-down { color: var(--down); border-color: var(--down); } .rt-b.is-up { color: var(--up); border-color: var(--up); } .rt-b.is-up-soft { color: var(--up); border-color: var(--up); border-style: dashed; }
+.rt-b.is-amber { color: var(--amber); border-color: var(--amber); } .rt-b.is-ink { color: var(--text); border-color: var(--text); } .rt-b.is-quiet { color: var(--text-muted); border-style: dashed; border-color: var(--hair-strong); }
+.rt-heat { display: flex; align-items: center; gap: 6px; } .rt-heat .lf-chart { width: auto !important; flex: none; } .rt-heat b { font: 700 12px var(--font-mono); }
+.rt-why { font: 12px/1.3 var(--font-ui); color: var(--text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-mem { padding: 4px 6px 10px 24px; display: flex; flex-direction: column; }
+.rt-memh { font: 12px/1.4 var(--font-ui); color: var(--text-2); padding-bottom: 4px; cursor: help; } .rt-memh b { color: var(--text); }
+.rt-m { display: grid; grid-template-columns: 130px 100px 140px 110px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 28px; border-top: 1px dashed var(--hair); }
+.rt-sym { text-align: left; font: 600 13px var(--font-ui); } .rt-role, .rt-stage { font: 12px var(--font-ui); color: var(--text-2); }
+.rt-exit { justify-self: start; } .rt-veto { font: 700 11px var(--font-ui); color: var(--amber); cursor: help; }
+.rt-more { align-self: flex-start; margin-top: 6px; background: none; border: 2px solid var(--text); color: var(--text); font: 700 11px var(--font-mono); padding: 3px 10px; cursor: pointer; letter-spacing: .04em; text-transform: uppercase; } .rt-more:hover { box-shadow: var(--shadow-overlay); }
+.rt-row.rt-head { min-height: 16px; cursor: default; padding-bottom: 0; } .rt-row.rt-head:hover { background: none; }
+.rt-hn { display: flex; } .rt-hn i { width: 24px; text-align: center; font: 700 11px var(--font-mono); font-style: normal; color: var(--text-muted); }
+/* RADAR scrolls inside its body: the generic COMMAND rule `.cm-root > :not(.cm-body) { flex: none }` must not stop the body from shrinking to the screen, or the lower cards are clipped and unreachable. */
+.sm-root.cm-root.rd-root > .rd-body { flex: 1 1 auto; min-height: 0; }
+.rd-sort { display: flex; gap: 6px; align-items: center; font-size: 11px; color: var(--text-muted); margin: 2px 0 6px; }
+
+/* UX overhaul brief 7 (RADAR): drawers keep the datapoints off the face; closed drawers are one line each. */
+.rd-drawer { margin: 6px 0; border: 1px solid var(--hair, #d8d2c4); background: var(--card, #fff); }
+.rd-drawer > summary { cursor: pointer; padding: 4px 10px; font-size: 13px; font-weight: 600; list-style: none; }
+.rd-drawer > summary::-webkit-details-marker { display: none; }
+.rd-drawer > .cm-card { margin: 0; border: 0; box-shadow: none; }
+.rd-quiet > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+.rd-quiet > summary::-webkit-details-marker { display: none; }
+.rd-older { font-size: 12px; color: var(--text-muted); align-self: center; white-space: nowrap; }
+/* the drawers sit in one row of four; an open drawer takes the full row */
+.rd-drawers { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 8px; align-items: start; }
+.rd-drawers > details.rd-drawer[open] { grid-column: 1 / -1; }
+.rd-drawers > details.rd-drawer { margin: 0; }
+.rd-legend-line { font-size: 12px; color: var(--text-muted); padding: 1px 10px 0; }
+.rd-bar .sm-seg { flex-wrap: wrap; max-width: 100%; }
+/* phone width (390): one column; the constellation and the rank strip keep their own scroll box instead of pushing the page sideways */
+@media (max-width: 760px) {
+  .rd-body { grid-template-columns: minmax(0, 1fr); padding: 8px 12px; }
+  .rd-bar { flex-wrap: wrap; gap: 6px; }
+  .rd-seis-card, .rd-life, .rt-card, .rd-rrg, .rd-drawer { grid-column: 1 / -1; min-width: 0; }
+  .rd-life { max-height: none; }
+  .rd-drawers { grid-template-columns: minmax(0, 1fr); }
+  .rt-why { white-space: normal; }
+  .rd-viz { overflow-x: auto; max-width: 100%; }
+  .rd-sec { overflow-x: auto; max-width: 100%; }
+  .rt-row.rt-head { display: none; }
+  .rt-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .rt-m { grid-template-columns: minmax(0, 1fr) auto; }
+  .rd-mr { grid-template-columns: minmax(0, 1fr) 60px; }
+}

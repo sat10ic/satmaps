@@ -1,0 +1,120 @@
+{
+ "note": "Written before any Phase 2 catalyst study outcome was computed; run() recomputes the protocol hash and refuses on mismatch.",
+ "protocol": {
+  "catalyst_arms": {
+   "ARM1_EP_GAP": {
+    "entries": [
+     "E2 next open",
+     "E1 buy-stop above Day-1 high"
+    ],
+    "exits": [
+     "hold5",
+     "hold10",
+     "hold20",
+     "X5 (half_1r_trail)",
+     "X4 (connors close > SMA5)"
+    ],
+    "name": "Standard Gap Earnings Pulse",
+    "stops": [
+     "1.5 ADR structural stop (min(L1 - 0.15%, entry - 1.5 ADR))",
+     "1.25 ADR structural stop",
+     "1.8 ADR structural stop"
+    ],
+    "trigger": "Reaction day (PIT timing: During/Pre same session, After/Holiday next session); gap_pct >= 2.5% and gap_pct >= 1.0 * adr_pct; open > 10-session high; preRun10 <= 12.0%; close > open; DCR >= 0.65; volume >= 2.5 * vmed; liquid (turn_med >= Rs 5 Cr, close >= Rs 20, not locked)"
+   },
+   "ARM2_EP_BURST": {
+    "entries": [
+     "E2 next open",
+     "E1 buy-stop above Day-1 high"
+    ],
+    "exits": [
+     "hold5",
+     "hold10",
+     "hold20",
+     "X5 (half_1r_trail)",
+     "X4 (connors close > SMA5)"
+    ],
+    "name": "Day-1 Results Burst EP (DPC 6 / §5.2)",
+    "stops": [
+     "1.5 ADR structural stop (min(L1 - 0.15%, entry - 1.5 ADR))",
+     "1.25 ADR structural stop",
+     "1.8 ADR structural stop"
+    ],
+    "trigger": "Reaction day; gap_pct < 2.5% (no standard gap); intraday/day-1 move (close - prev) / adr >= 2.0; close > open; DCR >= 0.70; volume >= 3.0 * vmed; preRun10 <= 15.0%; liquid, not locked"
+   },
+   "ARM3_DEP": {
+    "entries": [
+     "E2 next open",
+     "E1 buy-stop above signal high"
+    ],
+    "exits": [
+     "hold10",
+     "hold20",
+     "X5",
+     "X4"
+    ],
+    "name": "Delayed EP (dEP Flag / Digestion)",
+    "stops": [
+     "1.5 ADR structural stop (min(signal low, L_day1) capped at 1.5 ADR)",
+     "1.25 ADR structural stop",
+     "1.8 ADR structural stop"
+    ],
+    "trigger": "Sessions 2 to 8 following a valid Day-1 reaction (Gap EP or Burst EP); low holds above Day-1 low (min low >= L_day1 * 0.998); VDU pullback (volume <= 0.60 * V_day1 or inside bar or NR4); close holds above Day-1 close or AVWAP; trigger: reclaim/breakout bar (close > prior high or DCR >= 0.65 with close > open)"
+   },
+   "ARM4_PEAD_DRIFT": {
+    "evaluation": "Direct comparison of hold10 vs hold20 across Gap EP, Burst EP, and dEP",
+    "hypothesis": "Post-earnings surprise produces sustained 10-20 session multi-day drift vs immediate mean reversion",
+    "name": "PEAD Swing Drift (10–20 Sessions)"
+   },
+   "ARM5_APOLLO_PRE_RESULTS": {
+    "eligibility": "Positions entering or held with RESULTS_AHEAD <= 2 sessions (board meeting in 1..2 sessions)",
+    "name": "The APOLLO Case Pre-Results Holding Rule (Fable §1.5 / §6 #8)",
+    "policies": [
+     "HOLD_ALL: Hold 100% position through earnings print",
+     "EXIT_BEFORE_ALL: Exit 100% position at close 1 session before print (Phase D D11 rule)",
+     "SELECTIVE_HOLD_THROUGH: If pre-results dip is BETA_FLUSH or RETAIL_SHAKEOUT and footprint != DISTRIBUTION, hold 0.5x size through print; else exit 100% before print, and re-enter at Day-2 open if Day 1 prints positive reaction above AVWAP"
+    ]
+   },
+   "ARM6_IN_FAMILY_RANKER": {
+    "features": "Composite score: z(v/vmed) + z(dcr) + z(dvz) + z(ret_adr) + z(rs63) - z(fip63). Strictly NO raw adr_pct as positive ranker",
+    "name": "In-Family Smooth Momentum Ranker (EGE §M Rules 5 & 6)",
+    "quartiles": "Q1 (top 25%) vs Q4 (bottom 25%) and Q1 lift over unranked arm mean",
+    "rule": "Fitted and evaluated strictly WITHIN each catalyst family separately (never pooled across arms)"
+   }
+  },
+  "controls": "Matched random draws (K=80) from liquid non-signal stocks on the same date and liquidity tier, evaluated under identical entry, stop, and exit rules",
+  "fills_and_costs": {
+   "auction_break": "F&O stocks on/after 2026-08-03 mask ls and LS-derived features to NaN",
+   "costs": "snipe_ledger.tier_costs per liquidity tier: 0.10% buy + 0.15% sell + tier slippage",
+   "fill_rules": "E2 next open, E1 buy-stop round(max(h * 1.001, h + 0.05), 2) fills on bar 1 if high >= stop",
+   "risk_unit": "1R = planned risk (entry_ref - stop), identical for event and control"
+  },
+  "node": "EGE_W5",
+  "stats": {
+   "bh_fdr": "Benjamini-Hochberg FDR across all declared cells with q <= 0.1",
+   "ci": "2-way clustered bootstrap (date + stock) with 2000 resamples",
+   "halves": "Split window at median session; both halves must agree in sign",
+   "seed": 20261105
+  },
+  "status": "EXPLORATORY - nothing here is PROVEN or SUPPORTED",
+  "study": "CATALYST_W5_STUDY",
+  "universe": "Liquid NSE EQ universe: 20-session median turnover >= Rs 5 Cr, close >= Rs 20, no BE/BZ in prior 20 sessions, not ETF, no corporate-action adjustment in prior 130 sessions, not circuit-locked",
+  "verdicts": {
+   "LIFT ONLY": "lift 2-way CI lower bound > 0, q_lift <= 0.1, lift positive in both halves, adr lift > 0",
+   "NO EDGE SEEN": "mean <= 0 or inconsistent across halves or CI negative",
+   "PROFITABLE AFTER COSTS": "n >= 30, sessions >= 15, absolute net R 2-way CI lower bound > 0, q_abs <= 0.1, positive in both halves",
+   "PROMISING": "lift > 0, both halves positive, but CI crosses zero or n < 100",
+   "UNDERPOWERED": "n < 30",
+   "never_used": "PROVEN, SUPPORTED"
+  },
+  "windows": {
+   "earnings_window": "Verified non-NaN coverage window using ep_earnings_merged.jsonl (43,520 merged events, including the 4,218 backfilled Dec 2025–Jun 2026 events) and announcements.jsonl (board meetings from 2025-12-31 onward)",
+   "headline": "250 signal sessions ending 2026-10-27 (warmup 140 sessions, total 390)",
+   "max_hold": 20,
+   "upto": "2026-10-27"
+  }
+ },
+ "protocol_sha256": "834c35edc3359593b9561d88647f5177589492498a575382ab01a4ceac24cfff",
+ "script_sha256_at_write": "685c27127bbade4838bb332280d1807a1912e16726b09036af81070328f072ac",
+ "written_at": "2026-11-01T04:01:42+05:30"
+}

@@ -1,0 +1,687 @@
+// Source: https://www.tradingview.com/script/sxAEgNEp-PEAD-Screener/
+// Author: mericourt (TradingView). Saved 2026-09-27 for LOCAL STUDY ONLY.
+// TradingView House Rules + author licence apply: do not redistribute; SatMaps reimplements ideas, never copies code.
+/* Author description (excerpt):
+Dec 13, 2025
+PEAD Screener - Post-Earnings Announcement Drift Scanner
+
+═══════════════════════════════════════════════════════════════
+WHY EARNINGS ANNOUNCEMENTS CREATE OPPORTUNITY
+═══════════════════════════════════════════════════════════════
+
+The days immediately following an earnings announcement are among the noisiest periods for any stock. Within hours, the market must digest new information about a company's profits, revenue, and future outlook. Analysts scramble to update their models. Institutions rebalance positions. Retail traders react to headlines.
+
+This chaos creates a well-documented phenomenon called Post-Earnings Announcement Drift (PEAD): stocks that beat expectations tend to keep rising, while those that miss tend to keep falling - often for weeks after the initial announcement. Academic research has confirmed this pattern persists across decades and markets.
+
+But not every earnings surprise is equal. A company that beats estimates by 5 cents might move very differently than one that beats by 5 cents with unusually high volume, or one where both earnings AND revenue exceeded expectations. Raw numbers alone don't tell the full story.
+
+═══════════════════════════════════════════════════════════════
+HOW "STANDARDIZED UNEXPECTED" METRICS CUT THROUGH THE NOISE
+═══════════════════════════════════════════════════════════════
+
+This screener uses a statistical technique to measure how "surprising" a result truly is - not just whether it beat or missed, but how unusual that beat or miss was compared to the company's own history.
+
+The core idea: convert raw surprises into Z-scores.
+
+A Z-score answers the question: "How many standard deviations away from normal is this result?"
+
+- A Z-score of 0 means the result was exactly average
+- A Z-score of +2 means the result was unusually high (better than ~95% of historical results)
+- A Z-score of -2 means the result was unusually low
+
+By standardizing surprises this way, we can compare apples to apples. A small-cap biotech's $0.02 beat might actually be more significant than a mega-cap's $0.50 beat, once we account for each company's typical variability.
+
+This screener applies this standardization to three dimensions: earnings (SUE), revenue (SURGE), and volume (SUV).
+
+═══════════════════════════════════════════════════════════════
+THE 9 SCREENING CRITERIA
+═══════════════════════════════════════════════════════════════
+
+─────────────────────────────────────────
+1. SUE (Standardized Unexpected Earnings)
+─────────────────────────────────────────
+
+WHAT IT IS:
+SUE measures how surprising an earnings result was, adjusted for the company's historical forecast accuracy.
+
+Calculation: Take the earnings surprise (actual EPS minus analyst estimate), then divide by the standard deviation of past forecast errors. This uses a rolling window of the last 8 quarters by default.
+
+Formula: SUE = (Actual EPS - Estimated EPS) / Standard Deviation of Past Errors
+
+HOW TO INTERPRET:
+- SUE > +2.0: Strongly positive surp
+*/
+
+//@version=6
+// max_bars_back=150 — D0 [reactionIdx] subscripts bounded by 46 (d0_lookback
+// 45 + refinement +1) + inner ta.* accumulators (ATR/SMA/stdev windows up to
+// 50) = ~96 bars. 150 leaves comfortable headroom.
+indicator(title="PEAD Screener", shorttitle="PEAD", overlay=false, max_bars_back=150)
+
+// Daily-bar precondition — D0 anchoring and DSE math assume one bar = one
+// trading day. SUV and Pocket Pivot already self-gate on timeframe.isdaily;
+// this guard protects the rest (drift, tiers, ATR drift) the same way.
+if barstate.isfirst and not timeframe.isdaily
+    runtime.error("PEAD Screener requires the daily timeframe — D0/DSE math assumes one bar = one trading day.")
+
+// ─────────────────────────────────────────────────────────────
+// PEAD SCREENER - 8 Criteria Dashboard
+// ─────────────────────────────────────────────────────────────
+// 1. SUE - Standardized Unexpected Earnings (EPS surprise Z-score)
+// 2. SURGE - Revenue surprise Z-score
+// 3. SUV - Standardized Unexpected Volume (z-score, ported from Clean Volume)
+// 4. % From D0 High - Percentage change from earnings-day HIGH
+// 5. # Pocket Pivots - Count of Morales/Kacher pocket pivots since earnings
+// 6. ATR/DI - ADX trend strength and DI direction
+// 7. Institutional Buying - Three-tier detection (Early/Mid/Late)
+// 8. Strong ATR Drift - ATR-normalized drift > 1.5
+// ─────────────────────────────────────────────────────────────
+
+// ─────────────────────────────────────────────
+// INPUTS
+// ─────────────────────────────────────────────
+string groupGeneral = "General Settings"
+string method = input.string(defval="Analyst-based", title="SUE Method", options=["Analyst-based", "Time-series"], group=groupGeneral)
+int winN = input.int(defval=8, title="Window Size (SUE/SURGE)", minval=3, maxval=20, group=groupGeneral)
+string edhEngine = input.string(defval="Auto", title="D0 Detection", options=["Auto", "BMO (Before Market Open)", "AMC (After Market Close)"], group=groupGeneral)
+
+string groupATR = "ATR Settings"
+int atrLength = input.int(defval=20, title="ATR Length", minval=5, maxval=50, group=groupATR)
+
+string groupADX = "ADX/DI Settings"
+int adxLength = input.int(defval=14, title="ADX Length", minval=1, group=groupADX)
+
+string groupSUV = "SUV Settings"
+int suvLookback = input.int(30, "SUV Lookback Period", minval=10, maxval=100, tooltip="Number of bars for volume mean and standard deviation. 30 days is optimal for PEAD (avoids capturing multiple earnings events).", group=groupSUV)
+string suvMethod = input.string("Raw z-score", "SUV Method", options=["Raw z-score", "Log z-score (robust)"], tooltip="Raw z-score: (volume − mean)/std on RAW volume — original scale, matches Clean Volume calibration. Log z-score (robust): same z-score on log(volume). Volume is right-skewed, so one prior spike inflates std and suppresses SUV for weeks (the PEAD window); log space fixes that. TRADE-OFF: log compresses tails, so raw-tuned breakpoints are not valid in log mode until recalibrated. Default Raw.", group=groupSUV)
+
+string groupPP = "Pocket Pivot"
+bool showPocketPivot = input.bool(true, "Detect Pocket Pivots", tooltip="Morales/Kacher Pocket Pivot: up-day volume > highest down-day volume of last N bars, with optional MA proximity and trend filters.", group=groupPP)
+int ppLookback = input.int(10, "Pocket Pivot Lookback", minval=5, maxval=20, group=groupPP)
+
+string groupPPMA = "Pocket Pivot - MA Filters"
+bool ppRequireMAProximity = input.bool(true, "Require MA Proximity", tooltip="Per Morales/Kacher: price must be near the 10-day or 50-day MA. Disabling creates a 'volume-only' detector that may flag extended stocks or falling knives.", group=groupPPMA)
+float ppMAProximityPct = input.float(3.0, "MA Proximity % Threshold", minval=0.5, maxval=10.0, step=0.5, tooltip="Low must be within this % of 10-day or 50-day MA. 2-3% is typical.", group=groupPPMA)
+bool ppRequireAbove50MA = input.bool(true, "Require Above 50-day MA", tooltip="Per Morales/Kacher: don't buy pocket pivots below the 50-day MA unless constructive pattern.", group=groupPPMA)
+bool ppRequireAbove200MA = input.bool(false, "Require Above 200-day MA", tooltip="Optional: avoid pocket pivots in long-term downtrends (below 200-day MA).", group=groupPPMA)
+float ppMaxExtensionPct = input.float(10.0, "Max Extension Above 10-day MA %", minval=3.0, maxval=25.0, step=1.0, tooltip="Per Morales/Kacher: if too extended above 10-day MA, it's not a valid pocket pivot. 10% is a reasonable cap.", group=groupPPMA)
+
+string groupInstit = "Institutional Buying"
+bool requireInstitBuying = input.bool(false, "TRUE", group=groupInstit)
+float instit_d0RelVolThresh = input.float(3.0, "D0 Rel Volume Threshold", minval=1.0, maxval=10.0, step=0.5, group=groupInstit)
+float instit_d0CLVThresh = input.float(0.5, "D0 CLV Threshold", minval=0.0, maxval=1.0, step=0.1, group=groupInstit)
+float instit_d1CLVThresh = input.float(0.6, "D1 CLV Threshold", minval=0.0, maxval=1.0, step=0.1, group=groupInstit)
+float instit_volRatioThresh = input.float(0.7, "D1/D0 Volume Ratio Threshold", minval=0.3, maxval=1.5, step=0.1, group=groupInstit)
+float instit_postVolRatioMin = input.float(1.5, "MID/LATE — post-D0 volume ratio (>)", minval=1.0, maxval=5.0, step=0.1, tooltip="Average post-earnings daily volume divided by the 20-day PRE-earnings average. MID and LATE accumulation tiers require the ratio above this. Directional convention only, not statistically calibrated.", group=groupInstit)
+float instit_quietVolMax = input.float(0.96, "LATE — quiet-accumulation volume ratio (<)", minval=0.5, maxval=1.0, step=0.01, tooltip="LATE tier alternative path: positive D10 drift on BELOW-normal volume (quiet accumulation). Fires when the post-D0 volume ratio is under this. Directional convention only, not statistically calibrated.", group=groupInstit)
+
+string groupATRDrift = "Strong ATR Drift"
+bool requireStrongATRDrift = input.bool(false, "TRUE", group=groupATRDrift)
+float atrDriftThresh = input.float(1.5, "ATR Drift Threshold", minval=0.5, maxval=5.0, step=0.25, group=groupATRDrift)
+int atrDriftMinDays = input.int(5, "Min Days for ATR Drift", minval=1, maxval=20, group=groupATRDrift)
+
+string groupBanner = "Display Settings"
+bool showBanner = input.bool(true, title="Show Screener Banner", group=groupBanner)
+
+// Display breakpoints — chip colour tier cutoffs, exposed so non-equity
+// assets / different markets can tune. Defaults follow z-score / Wilder /
+// PEAD convention; bands marked "directional only" have no statistical
+// calibration behind them.
+string groupBP = "Display Breakpoints"
+float bp_sueHigh = input.float(2.0, "SUE High (>=)", minval=0.5, maxval=10.0, step=0.1, tooltip="SUE z-score at/above this = green chip. Convention: 2 sigma.", group=groupBP)
+float bp_surgeHigh = input.float(2.0, "SURGE High (>=)", minval=0.5, maxval=10.0, step=0.1, tooltip="SURGE z-score at/above this = green chip. Convention: 2 sigma.", group=groupBP)
+float bp_suvHigh = input.float(2.0, "SUV High (>=)", minval=0.5, maxval=10.0, step=0.1, tooltip="SUV z-score at/above this = green chip. Convention: 2 sigma.", group=groupBP)
+float bp_d0PctNeutralFloor = input.float(-3.0, "% from D0 High: Neutral Floor (>=)", minval=-15.0, maxval=0.0, step=0.5, tooltip="Drift of the current close from the D0 (earnings-reaction-day) high. Above this = neutral; below = red. Default -3% per PEAD pullback-failure convention.", group=groupBP)
+float bp_adxStrong = input.float(25.0, "ADX Strong (>=)", minval=15.0, maxval=50.0, step=1.0, tooltip="ADX at/above this = green chip. Wilder canonical = 25.", group=groupBP)
+float bp_adxModerate = input.float(20.0, "ADX Moderate (>=)", minval=10.0, maxval=40.0, step=1.0, tooltip="ADX at/above this = neutral chip; below = red.", group=groupBP)
+int bp_dseEarly = input.int(5, "Days Since D0: Early window (<=)", minval=1, maxval=15, tooltip="Days Since D0 at/below this = green chip (early PEAD window).", group=groupBP)
+int bp_dseMid = input.int(10, "Days Since D0: Mid window (<=)", minval=5, maxval=30, tooltip="Days Since D0 at/below this = neutral chip; above = red.", group=groupBP)
+
+// ─────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────
+custom_stdev(arr) =>
+    if array.size(arr) < 2
+        na
+    else
+        int n = array.size(arr)
+        float s = 0.0
+        for i = 0 to n - 1
+            s += array.get(arr, i)
+        float m = s / n
+        float varSum = 0.0
+        for i = 0 to n - 1
+            float d = array.get(arr, i) - m
+            varSum += d * d
+        math.sqrt(varSum / (n - 1))
+
+inRange(idx) =>
+    not na(idx) and idx >= 0 and idx <= bar_index and (idx + 1) <= bar_index
+
+isNum_d0(x) => not na(x) and not (x != x)
+
+// ─────────────────────────────────────────────
+// ADX / DI CALCULATIONS
+// ─────────────────────────────────────────────
+[plus_di_value, minus_di_value, adxVal] = ta.dmi(adxLength, adxLength)
+string di_direction = na
+if not na(plus_di_value) and not na(minus_di_value)
+    di_direction := plus_di_value > minus_di_value ? "Bullish" : "Bearish"
+
+// ─────────────────────────────────────────────
+// ATR / VOLUME / MA CALCULATIONS
+// ─────────────────────────────────────────────
+float atr20 = ta.atr(atrLength)
+float vol20 = ta.sma(volume, 20)
+float atr14_d0  = ta.atr(14)
+float volStd_d0 = ta.stdev(volume, 20)
+
+// MAs for Pocket Pivot proximity / trend filters (Morales/Kacher).
+float ma10  = ta.sma(close, 10)
+float ma50  = ta.sma(close, 50)
+float ma200 = ta.sma(close, 200)
+
+// ─────────────────────────────────────────────
+// EARNINGS EVENT DETECTION + D0 IDENTIFICATION
+// (ported from Post Earnings Drift (PEAD) Screener.txt — volZ × rngExp
+//  refinement in {tvOff-1, tvOff, tvOff+1} + ±1 hard cap from TV anchor)
+// ─────────────────────────────────────────────
+float earnings_actual = request.earnings(syminfo.tickerid, earnings.actual, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+float earnings_estimate = request.earnings(syminfo.tickerid, earnings.estimate, gaps=barmerge.gaps_on, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+bool earn_event = not na(earnings_actual) and na(earnings_actual[1])
+int bars_since_event = ta.barssince(earn_event)
+
+// Refinement metrics — volume Z-score and range expansion vs prior ATR(14).
+float volZ_now = na
+if not na(volStd_d0) and volStd_d0 > 0
+    volZ_now := (volume - vol20) / volStd_d0
+float rngExp_now = na
+if not na(atr14_d0[1]) and atr14_d0[1] > 0
+    rngExp_now := (high - low) / atr14_d0[1]
+
+// Find the TV-marked earnings bar (most-recent within lookback window).
+// Snapshots volZ_now / rngExp_now at {tvOff-1, tvOff, tvOff+1} INSIDE the loop
+// using simple-int subscripts (`i`), avoiding series-int-subscript fragility on
+// the auto-refinement block below.
+int d0_lookback = 45
+int tvOff = na
+float volZ_at_e_m1   = na
+float volZ_at_e      = na
+float volZ_at_e_p1   = na
+float rngExp_at_e_m1 = na
+float rngExp_at_e    = na
+float rngExp_at_e_p1 = na
+for i = 0 to d0_lookback
+    if not isNum_d0(tvOff) and not na(earnings_actual[i])
+        tvOff := i
+        volZ_at_e_m1   := i >= 1 ? volZ_now[i - 1]   : na
+        volZ_at_e      := volZ_now[i]
+        volZ_at_e_p1   := volZ_now[i + 1]
+        rngExp_at_e_m1 := i >= 1 ? rngExp_now[i - 1] : na
+        rngExp_at_e    := rngExp_now[i]
+        rngExp_at_e_p1 := rngExp_now[i + 1]
+
+int reactionIdx = na
+string d0Source = "n/a"
+
+if isNum_d0(tvOff)
+    int refinedOff = tvOff
+    if edhEngine == "BMO (Before Market Open)"
+        refinedOff := tvOff
+        d0Source := "manual BMO"
+    else if edhEngine == "AMC (After Market Close)"
+        refinedOff := math.max(0, tvOff - 1)
+        d0Source := "manual AMC"
+    else
+        // Auto: refine to the bar with the largest max(volZ, 0) × rngExp in
+        // {tvOff-1, tvOff, tvOff+1}. Volume Z and range expansion together
+        // identify the earnings reaction signature. volZ floored at 0 — a
+        // below-average-volume bar is not D0.
+        float vM1 = volZ_at_e_m1   // one bar newer
+        float v0  = volZ_at_e
+        float vP1 = volZ_at_e_p1   // one bar older
+        float rM1 = rngExp_at_e_m1
+        float r0  = rngExp_at_e
+        float rP1 = rngExp_at_e_p1
+        float sM1 = isNum_d0(vM1) and isNum_d0(rM1) ? math.max(vM1, 0.0) * rM1 : na
+        float s0  = isNum_d0(v0)  and isNum_d0(r0)  ? math.max(v0,  0.0) * r0  : na
+        float sP1 = isNum_d0(vP1) and isNum_d0(rP1) ? math.max(vP1, 0.0) * rP1 : na
+        float best = isNum_d0(s0) ? s0 : -1.0
+        if isNum_d0(sM1) and sM1 > best
+            best := sM1
+            refinedOff := tvOff - 1
+        if isNum_d0(sP1) and sP1 > best
+            best := sP1
+            refinedOff := tvOff + 1
+        d0Source := refinedOff == tvOff ? "TV earnings" : refinedOff > tvOff ? "TV earnings (refined -1d)" : "TV earnings (refined +1d)"
+
+    // ±1 hard cap (defensive — keeps |refinedOff - tvOff| ≤ 1).
+    int delta = refinedOff - tvOff
+    if delta > 1
+        refinedOff := tvOff + 1
+    if delta < -1
+        refinedOff := tvOff - 1
+
+    if refinedOff >= 0 and refinedOff < bar_index
+        reactionIdx := refinedOff
+
+// Days since D0 and D0 values.
+// All [reactionIdx] subscripts below are bounded by 46 (d0_lookback 45 +
+// refinement +1).
+int days_since_d0 = na
+float d0_close = na
+float d0_high = na
+float d0_atrPct = na
+float d0_atr_dollars = na
+float d0_relVol = na
+float d0_clv = na
+
+if not na(reactionIdx) and inRange(reactionIdx)
+    days_since_d0 := reactionIdx
+    d0_close := close[reactionIdx]
+    d0_high := high[reactionIdx]
+    // D0 ATR as percentage
+    if not na(atr20[reactionIdx]) and d0_close > 0
+        d0_atrPct := (atr20[reactionIdx] / d0_close) * 100
+        d0_atr_dollars := d0_atrPct * d0_close / 100
+    // D0 Relative Volume
+    if not na(vol20[reactionIdx]) and vol20[reactionIdx] > 0
+        d0_relVol := volume[reactionIdx] / vol20[reactionIdx]
+    // D0 CLV (Close Location Value)
+    float d0_range = high[reactionIdx] - low[reactionIdx]
+    if d0_range > 0
+        d0_clv := (close[reactionIdx] - low[reactionIdx]) / d0_range
+
+// ─────────────────────────────────────────────
+// 1. SUE - STANDARDIZED UNEXPECTED EARNINGS
+// ─────────────────────────────────────────────
+var array<float> forecast_errors = array.new<float>()
+var array<float> eps_history = array.new<float>()
+var array<float> ue_history = array.new<float>()
+
+var float latest_sue = na
+if earn_event
+    if method == "Analyst-based" and not na(earnings_estimate)
+        float fe = earnings_actual - earnings_estimate
+        if array.size(forecast_errors) >= winN
+            array.shift(forecast_errors)
+        array.push(forecast_errors, fe)
+        float sde = custom_stdev(forecast_errors)
+        latest_sue := (not na(sde) and sde != 0) ? (fe / sde) : na
+    else if method == "Time-series"
+        if array.size(eps_history) >= winN + 4
+            array.shift(eps_history)
+        array.push(eps_history, earnings_actual)
+        if array.size(eps_history) >= 5
+            float eps_t4 = array.get(eps_history, array.size(eps_history) - 5)
+            float ue = earnings_actual - eps_t4
+            if array.size(ue_history) >= winN
+                array.shift(ue_history)
+            array.push(ue_history, ue)
+            float sdu = custom_stdev(ue_history)
+            latest_sue := (not na(sdu) and sdu != 0) ? (ue / sdu) : na
+
+// ─────────────────────────────────────────────
+// 2. SURGE - STANDARDIZED UNEXPECTED REVENUE
+// ─────────────────────────────────────────────
+// request.financial does NOT accept a `lookahead` parameter (Pine v6 — CE10120
+// if added). Financial ID anchors to a fiscal date, no future-leak via subscript.
+float rev_actual = request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+float rev_estimate = request.financial(syminfo.tickerid, "SALES_ESTIMATES", "FQ", gaps=barmerge.gaps_on, ignore_invalid_symbol=true)
+bool rev_event = not na(rev_actual) and na(rev_actual[1])
+
+var float rev_est_snapshot = na
+rev_est_snapshot := not na(rev_estimate) ? rev_estimate : rev_est_snapshot
+
+var array<float> surge_ue_array = array.new<float>()
+float rev_ue_now = na
+if rev_event and not na(rev_est_snapshot[1])
+    rev_ue_now := rev_actual - rev_est_snapshot[1]
+if rev_event and not na(rev_ue_now)
+    if array.size(surge_ue_array) >= winN
+        array.shift(surge_ue_array)
+    array.push(surge_ue_array, rev_ue_now)
+
+float surge_now = na
+float sd_rev_ue = custom_stdev(surge_ue_array)
+if rev_event and not na(sd_rev_ue) and sd_rev_ue != 0
+    surge_now := rev_ue_now / sd_rev_ue
+
+var float latest_surge = na
+if rev_event and not na(surge_now)
+    latest_surge := surge_now
+
+// ─────────────────────────────────────────────
+// 3. SUV - STANDARDIZED UNEXPECTED VOLUME (ported from Clean Relative Volume)
+// ─────────────────────────────────────────────
+// SUV = (volume − mean(volume[1])) / stdev(volume[1]) on RAW or LOG volume.
+// Uses volume[1] in the baseline to anti-leak today's bar from the stats.
+// 0.2 sigma floor on the log path (mirrors VASUV's d_sigma clamp) so a thin /
+// low-variance name can't divide by ≈0. Final [-10, 20] output clamp so one
+// historical spike + a quiet tape can't yield a ±40 SUV.
+// DAILY ONLY — na on intraday TFs (scale mismatch: chart bar volume vs daily
+// mean/std would pin ≈ -1 every bar). Pine Screener is daily by default.
+// Inline ta.sma/ta.stdev used here (vs Clean Volume's request.security("D", …))
+// because this script is daily-only — saves one request slot.
+float dailyAvgVol    = ta.sma(volume[1], suvLookback)
+float dailyStdVol    = ta.stdev(volume[1], suvLookback)
+float logVol_prev    = volume[1] > 0 ? math.log(volume[1]) : na
+float dailyAvgLogVol = ta.sma(logVol_prev, suvLookback)
+float dailyStdLogVol = ta.stdev(logVol_prev, suvLookback)
+
+float logVolNow = volume > 0 ? math.log(volume) : na
+float suvRawZ = (not na(dailyStdVol) and dailyStdVol > 0 and not na(dailyAvgVol)) ? (volume - dailyAvgVol) / dailyStdVol : na
+float suvLogZ = (not na(dailyStdLogVol) and not na(dailyAvgLogVol) and not na(logVolNow)) ? (logVolNow - dailyAvgLogVol) / math.max(dailyStdLogVol, 0.2) : na
+float SUV = na
+if timeframe.isdaily
+    float suvSel = suvMethod == "Log z-score (robust)" ? suvLogZ : suvRawZ
+    SUV := na(suvSel) ? na : math.max(-10.0, math.min(20.0, suvSel))
+
+// ─────────────────────────────────────────────
+// 4. % FROM D0 HIGH
+// ─────────────────────────────────────────────
+// Chip #4 anchors on the EARNINGS-DAY HIGH (not close). Pullback-failure
+// convention: pass when close >= D0 high, neutral floor at -3% below D0 high,
+// red below. d0_close is still computed and used by ATR drift / institutional
+// tiers / D5+D10 drift below (load-bearing for those).
+float driftFromD0High = not na(d0_high) and d0_high > 0 ? ((close - d0_high) / d0_high) * 100.0 : na
+float driftFromD0Close = not na(d0_close) and d0_close != 0 ? ((close - d0_close) / d0_close) * 100.0 : na
+
+// ─────────────────────────────────────────────
+// 5. # POCKET PIVOTS (Morales/Kacher — ported from Clean Relative Volume)
+// ─────────────────────────────────────────────
+// Per-bar PP detection (CRV logic), accumulated as a counter from D0 onward.
+// Resets to 0 on each new earnings event. Volume signature: priceUp + green
+// candle + volume > highest down-day volume in lookback (or 50-day avg fallback
+// when no down days). MA proximity / extension / above-50-200MA filters are
+// optional and configurable. Daily-only (PP semantics are daily).
+bool ppPriceUp = close > close[1]
+bool ppPositiveClose = close > open
+
+// Highest down-day volume in lookback (down day = close < previous close).
+float highestDownVol = 0.0
+int downDayCount = 0
+if showPocketPivot and timeframe.isdaily
+    for i = 1 to ppLookback
+        if close[i] < close[i + 1]
+            highestDownVol := math.max(highestDownVol, volume[i])
+            downDayCount += 1
+
+// Fallback hurdle when no down days in lookback (strong trend / High Tight Flag).
+float volSma50 = ta.sma(volume, 50)
+float ppVolumeHurdle = (downDayCount > 0) ? highestDownVol : not na(volSma50) ? volSma50 : 0.0
+bool ppVolumeMet = ppPriceUp and ppPositiveClose and volume > ppVolumeHurdle and ppVolumeHurdle > 0
+
+// MA proximity: low near 10-day or 50-day MA (canonical), OR prior close near
+// MA (handles gap-and-go), OR candle body crosses the MA (gap-through).
+float distTo10MA = not na(ma10) and ma10 > 0 ? math.abs(low - ma10) / ma10 * 100 : na
+float distTo50MA = not na(ma50) and ma50 > 0 ? math.abs(low - ma50) / ma50 * 100 : na
+bool lowNearMA = (not na(distTo10MA) and distTo10MA <= ppMAProximityPct) or (not na(distTo50MA) and distTo50MA <= ppMAProximityPct)
+
+float priorDistTo10MA = not na(ma10[1]) and ma10[1] > 0 ? math.abs(close[1] - ma10[1]) / ma10[1] * 100 : na
+float priorDistTo50MA = not na(ma50[1]) and ma50[1] > 0 ? math.abs(close[1] - ma50[1]) / ma50[1] * 100 : na
+bool priorCloseNearMA = (not na(priorDistTo10MA) and priorDistTo10MA <= ppMAProximityPct * 1.5) or (not na(priorDistTo50MA) and priorDistTo50MA <= ppMAProximityPct * 1.5)
+
+float bodyTouchFactor = 1.0 + ppMAProximityPct / 100.0
+bool bodyTouchesMA = (not na(ma10) and open <= ma10 * bodyTouchFactor and close > ma10) or (not na(ma50) and open <= ma50 * bodyTouchFactor and close > ma50)
+
+bool nearMA = lowNearMA or priorCloseNearMA or bodyTouchesMA
+
+// Extension above 10-day MA (climax-run avoidance).
+float extensionAbove10MA = not na(ma10) and ma10 > 0 ? (close - ma10) / ma10 * 100 : na
+bool notExtended = not na(extensionAbove10MA) and extensionAbove10MA <= ppMaxExtensionPct
+
+// Trend filters.
+bool above50MA  = not na(ma50)  and close > ma50
+bool above200MA = not na(ma200) and close > ma200
+
+bool ppMAProximityOk = not ppRequireMAProximity or nearMA
+bool ppExtensionOk   = not ppRequireMAProximity or notExtended
+bool ppAbove50MAOk   = not ppRequireAbove50MA or above50MA
+bool ppAbove200MAOk  = not ppRequireAbove200MA or above200MA
+
+bool isPocketPivot = showPocketPivot and timeframe.isdaily and ppVolumeMet and ppMAProximityOk and ppExtensionOk and ppAbove50MAOk and ppAbove200MAOk
+
+// Counter: resets on each new earnings event; increments on each CRV-style PP
+// fired while within the post-earnings window (DSE >= 0).
+var int pocketPivotCount = 0
+if earn_event
+    pocketPivotCount := 0
+if not na(bars_since_event) and bars_since_event >= 0 and isPocketPivot
+    pocketPivotCount := pocketPivotCount + 1
+
+// ─────────────────────────────────────────────
+// 6. ATR/DI - Already calculated above
+// ─────────────────────────────────────────────
+// adxVal, di_direction available from earlier
+
+// ─────────────────────────────────────────────
+// 7. INSTITUTIONAL BUYING (3-Tier Detection)
+// ─────────────────────────────────────────────
+// EARLY (D0-D4): large_block_indicator AND d1_accumulation
+// MID (D5-D9): elevated volume + positive drift + consistency
+// LATE (D10+): d10_InstitAccum OR d10_LowVolDrift
+
+bool instit_buying = false
+string instit_tier = "None"
+
+// Calculate D1 values
+float d1_clv = na
+float d1_vs_d0_volume_ratio = na
+bool d1_accumulation = false
+
+if not na(reactionIdx) and reactionIdx >= 1 and inRange(reactionIdx - 1)
+    float d1_range = high[reactionIdx - 1] - low[reactionIdx - 1]
+    if d1_range > 0
+        d1_clv := (close[reactionIdx - 1] - low[reactionIdx - 1]) / d1_range
+    if volume[reactionIdx] > 0
+        d1_vs_d0_volume_ratio := volume[reactionIdx - 1] / volume[reactionIdx]
+    d1_accumulation := not na(d1_clv) and d1_clv > instit_d1CLVThresh and not na(d1_vs_d0_volume_ratio) and d1_vs_d0_volume_ratio > instit_volRatioThresh
+
+// Large block indicator: d0_relVol > 3 AND d0_clv > 0.5
+bool large_block_indicator = not na(d0_relVol) and d0_relVol > instit_d0RelVolThresh and not na(d0_clv) and d0_clv > instit_d0CLVThresh
+
+// EARLY tier (D0-D4)
+if not na(days_since_d0) and days_since_d0 <= 4
+    if large_block_indicator and d1_accumulation
+        instit_buying := true
+        instit_tier := "Early"
+
+// Calculate drift and volume metrics for MID/LATE tiers
+float drift_d5 = na
+float drift_d10 = na
+float avg_post_volume = na
+float d5_drift_consistency = na
+
+if not na(reactionIdx) and not na(d0_close)
+    // D5 drift
+    if reactionIdx >= 5 and inRange(reactionIdx - 5)
+        float d5_close = close[reactionIdx - 5]
+        drift_d5 := d0_close > 0 ? ((d5_close - d0_close) / d0_close) * 100 : na
+
+    // D10 drift
+    if reactionIdx >= 10 and inRange(reactionIdx - 10)
+        float d10_close = close[reactionIdx - 10]
+        drift_d10 := d0_close > 0 ? ((d10_close - d0_close) / d0_close) * 100 : na
+
+    // Average post-earnings volume (D1-D5 or D1-D10)
+    int volDays = math.min(days_since_d0, 10)
+    if volDays >= 1
+        float volSum = 0.0
+        int volCount = 0
+        for i = 1 to volDays
+            if reactionIdx - i >= 0 and inRange(reactionIdx - i)
+                volSum += volume[reactionIdx - i]
+                volCount += 1
+        if volCount > 0
+            avg_post_volume := volSum / volCount
+
+    // D5 drift consistency (ratio of up days in D1-D5)
+    if days_since_d0 >= 5
+        int upDays = 0
+        for i = 1 to 5
+            if reactionIdx - i >= 0 and inRange(reactionIdx - i) and reactionIdx - i + 1 <= bar_index
+                if close[reactionIdx - i] > close[reactionIdx - i + 1]
+                    upDays += 1
+        d5_drift_consistency := upDays / 5.0
+
+// Pre-D0 volume baseline for the MID/LATE ratio. The CURRENT vol20 already
+// contains the elevated post-earnings bars (at DSE=10 half its window is
+// post-event), deflating the ratio and under-firing both tiers — anchor the
+// denominator one bar before D0 instead. Depth <= 47, within max_bars_back.
+float volBasePreD0 = not na(reactionIdx) and inRange(reactionIdx) ? vol20[reactionIdx + 1] : na
+
+// MID tier (D5-D9)
+if not na(days_since_d0) and days_since_d0 >= 5 and days_since_d0 <= 9
+    float volRatio = not na(avg_post_volume) and not na(volBasePreD0) and volBasePreD0 > 0 ? avg_post_volume / volBasePreD0 : na
+    if not na(volRatio) and volRatio > instit_postVolRatioMin and not na(drift_d5) and drift_d5 > 0 and not na(d5_drift_consistency) and d5_drift_consistency > 0.6
+        instit_buying := true
+        instit_tier := "Mid"
+
+// LATE tier (D10+)
+if not na(days_since_d0) and days_since_d0 >= 10
+    float volRatio = not na(avg_post_volume) and not na(volBasePreD0) and volBasePreD0 > 0 ? avg_post_volume / volBasePreD0 : na
+    // d10_InstitAccum: drift_d10 > 0 AND volume ratio above the MID/LATE gate
+    bool d10_InstitAccum = not na(drift_d10) and drift_d10 > 0 and not na(volRatio) and volRatio > instit_postVolRatioMin
+    // d10_LowVolDrift: drift_d10 > 0 AND below-normal volume (quiet accumulation)
+    bool d10_LowVolDrift = not na(drift_d10) and drift_d10 > 0 and not na(volRatio) and volRatio < instit_quietVolMax
+    if d10_InstitAccum or d10_LowVolDrift
+        instit_buying := true
+        instit_tier := "Late"
+
+// ─────────────────────────────────────────────
+// 8. STRONG ATR DRIFT
+// ─────────────────────────────────────────────
+// ATR Drift = (Current Close - D0 Close) / D0 ATR Dollars
+// Strong when > 1.5 and days >= 5
+
+float atr_drift = na
+bool strong_atr_drift = false
+
+if not na(d0_close) and not na(d0_atr_dollars) and d0_atr_dollars > 0
+    atr_drift := (close - d0_close) / d0_atr_dollars
+    if not na(days_since_d0) and days_since_d0 >= atrDriftMinDays and atr_drift > atrDriftThresh
+        strong_atr_drift := true
+
+// Final pass booleans — plotted as 0/1 columns below; the alertconditions at
+// the bottom double as Pine Screener boolean FILTERS (filters only, not columns).
+bool instit_buying_pass = instit_buying
+bool strong_atr_drift_pass = strong_atr_drift
+
+// ─────────────────────────────────────────────
+// SCREENING FILTER LOGIC
+// ─────────────────────────────────────────────
+// When filter is enabled (TRUE), require condition to be met; otherwise always pass
+bool instit_condition_met = requireInstitBuying ? instit_buying : true
+bool atr_drift_condition_met = requireStrongATRDrift ? strong_atr_drift : true
+
+// ─────────────────────────────────────────────
+// DATA WINDOW COLUMNS
+// ─────────────────────────────────────────────
+plot(latest_sue, title="1. SUE", display=display.data_window)
+plot(latest_surge, title="2. SURGE", display=display.data_window)
+plot(SUV, title="3. SUV", display=display.data_window)
+plot(driftFromD0High, title="4. % From D0 High", display=display.data_window)
+plot(pocketPivotCount, title="5. # Pocket Pivots", display=display.data_window)
+plot(adxVal, title="6a. ADX", display=display.data_window)
+plot(not na(plus_di_value) and not na(minus_di_value) ? (plus_di_value > minus_di_value ? 1 : -1) : na, title="6b. DI Direction (1=Bull, -1=Bear)", display=display.data_window)
+plot(instit_buying_pass ? 1 : 0, title="Instit Buying PASS", display=display.data_window)
+plot(strong_atr_drift_pass ? 1 : 0, title="Strong ATR Drift PASS", display=display.data_window)
+
+// Additional detail columns
+plot(days_since_d0, title="9. Days Since D0", display=display.data_window)
+plot(atr_drift, title="ATR Drift Value", display=display.data_window)
+plot(d0_relVol, title="D0 Rel Volume", display=display.data_window)
+plot(d0_clv, title="D0 CLV", display=display.data_window)
+plot(d1_clv, title="D1 CLV", display=display.data_window)
+plot(driftFromD0Close, title="% From D0 Close", display=display.data_window)
+
+// ─────────────────────────────────────────────
+// SCREENER BANNER (9 Chips)
+// ─────────────────────────────────────────────
+var table screenerBanner = na
+if showBanner
+    if na(screenerBanner)
+        // 9 chips × 2 columns each = 18 columns
+        screenerBanner := table.new(position.top_center, 18, 1, bgcolor=color.new(color.black, 90), frame_color=color.gray, frame_width=1)
+
+    if barstate.islast
+        color passColor = color.new(color.green, 0)
+        color failColor = color.new(color.red, 0)
+        color neutralColor = color.new(#b8b8b8, 25)
+        color labelColor = color.new(#b8b8b8, 25)
+
+        // Color thresholds (Display Breakpoints inputs)
+        color sueColor = not na(latest_sue) ? (latest_sue >= bp_sueHigh ? passColor : latest_sue >= 0 ? neutralColor : failColor) : neutralColor
+        color surgeColor = not na(latest_surge) ? (latest_surge >= bp_surgeHigh ? passColor : latest_surge >= 0 ? neutralColor : failColor) : neutralColor
+        color suvColor = not na(SUV) ? (SUV >= bp_suvHigh ? passColor : SUV >= 0 ? neutralColor : failColor) : neutralColor
+        // % from D0 High: pass when close at/above D0 high (continuation),
+        // neutral floor below D0 high (shallow pullback), red below the floor
+        // (PEAD pullback-failure convention).
+        color d0PctColor = not na(driftFromD0High) ? (driftFromD0High >= 0 ? passColor : driftFromD0High >= bp_d0PctNeutralFloor ? neutralColor : failColor) : neutralColor
+        color ppColor = pocketPivotCount > 0 ? passColor : neutralColor
+        color adxColor = not na(adxVal) ? (adxVal >= bp_adxStrong ? passColor : adxVal >= bp_adxModerate ? neutralColor : failColor) : neutralColor
+        // No-earnings-data state (ETF, fresh listing): show neutral "—", never
+        // a red ✗ — "no data" must not render like "checked and failed".
+        bool hasD0 = not na(days_since_d0)
+
+        // 1. SUE
+        table.cell(screenerBanner, 0, 0, "SUE", text_color=labelColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+        table.cell(screenerBanner, 1, 0, not na(latest_sue) ? str.tostring(latest_sue, "#.##") : "—", text_color=sueColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+
+        // 2. SURGE
+        table.cell(screenerBanner, 2, 0, "SURGE", text_color=labelColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+        table.cell(screenerBanner, 3, 0, not na(latest_surge) ? str.tostring(latest_surge, "#.##") : "—", text_color=surgeColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+
+        // 3. SUV
+        table.cell(screenerBanner, 4, 0, "SUV", text_color=labelColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+        table.cell(screenerBanner, 5, 0, not na(SUV) ? str.tostring(SUV, "#.##") : "—", text_color=suvColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+
+        // 4. % From D0 High
+        table.cell(screenerBanner, 6, 0, "% D0 Hi", text_color=labelColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+        table.cell(screenerBanner, 7, 0, not na(driftFromD0High) ? str.tostring(driftFromD0High, "#.#") + "%" : "—", text_color=d0PctColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+
+        // 5. Pocket Pivots
+        table.cell(screenerBanner, 8, 0, "PP", text_color=labelColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+        table.cell(screenerBanner, 9, 0, str.tostring(pocketPivotCount), text_color=ppColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+
+        // 6. ADX/DI
+        string diSymbol = di_direction == "Bullish" ? "+" : di_direction == "Bearish" ? "-" : ""
+        table.cell(screenerBanner, 10, 0, "ADX", text_color=labelColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+        table.cell(screenerBanner, 11, 0, not na(adxVal) ? str.tostring(adxVal, "#.#") + diSymbol : "—", text_color=adxColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+
+        // 7. Institutional Buying — tier shown on pass (Early/Mid/Late);
+        // neutral "—" when no earnings data.
+        string institTxt = hasD0 ? (instit_buying_pass ? "✓ " + instit_tier : "✗") : "—"
+        color institColor = hasD0 ? (instit_buying_pass ? passColor : failColor) : neutralColor
+        table.cell(screenerBanner, 12, 0, "Instit", text_color=labelColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+        table.cell(screenerBanner, 13, 0, institTxt, text_color=institColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+
+        // 8. Strong ATR Drift — neutral "—" when no earnings data.
+        string drftTxt = hasD0 ? (strong_atr_drift_pass ? "✓" : "✗") : "—"
+        color drftColor = hasD0 ? (strong_atr_drift_pass ? passColor : failColor) : neutralColor
+        table.cell(screenerBanner, 14, 0, "ATR Drift", text_color=labelColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+        table.cell(screenerBanner, 15, 0, drftTxt, text_color=drftColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+
+        // 9. Days Since D0
+        color daysColor = not na(days_since_d0) ? (days_since_d0 <= bp_dseEarly ? passColor : days_since_d0 <= bp_dseMid ? neutralColor : failColor) : neutralColor
+        table.cell(screenerBanner, 16, 0, "Days", text_color=labelColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+        table.cell(screenerBanner, 17, 0, not na(days_since_d0) ? str.tostring(days_since_d0) : "—", text_color=daysColor, text_size=size.small, bgcolor=color.new(color.black, 90))
+
+else
+    if not na(screenerBanner)
+        table.delete(screenerBanner)
+        screenerBanner := na
+
+// ─────────────────────────────────────────────
+// ALERTS (alertconditions double as Pine Screener boolean FILTERS — they
+// cannot appear as table columns; the PASS plots above are the columns)
+// ─────────────────────────────────────────────
+alertcondition(instit_buying_pass, title="Instit Buying PASS", message="{{ticker}}: Institutional buying detected")
+alertcondition(strong_atr_drift_pass, title="Strong ATR Drift PASS", message="{{ticker}}: Strong ATR Drift detected")
+alertcondition(not na(latest_sue) and latest_sue >= bp_sueHigh, title="High SUE", message="{{ticker}}: High SUE at/above the SUE High Display Breakpoint input")
+// Edge-triggered (fires only on the bar the count increments) — a persistent
+// `> 0` condition would re-fire every bar until the next earnings reset.
+// For persistent "any PP since earnings" screener filtering, use the
+// "# Pocket Pivots" plot column instead.
+alertcondition(pocketPivotCount > nz(pocketPivotCount[1]), title="Pocket Pivot Detected", message="{{ticker}}: New Pocket Pivot since earnings")

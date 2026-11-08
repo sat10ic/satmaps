@@ -1,0 +1,100 @@
+
+/* ══════════════════════════════════════════════════════════════════════════
+   S-62: EP Lab graphic parity (preview design/previews/newsprint_ep_lab.html,
+   guide §8 / screens 23a–23d). Timeline strips with separate publication and
+   price-response marks, shape+word state stamps, the five-row cause checklist,
+   the entry/episode outcome rows and the research-not-run panel. Strip positions
+   are schematic and carry the explicit SCHEMATIC · NOT PRICE HISTORY stamp; no
+   price curve or column is drawn. All text tiers stay >= 11px (the product hint
+   floor is 9.5px).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ---- board ladder + caption (preview 23a: counts above the board) ---- */
+.lab-ep .lab-ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); min-height: 0; margin: 4px 0 2px; }
+.lab-ep .lad .ct { font-size: 26px; }
+.lab-ep .lab-ep-board-caption { margin: 6px 0 0; }
+.lab-ep .lab-ep-event-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---- timeline strip (preview .ep-strip / .ep-chart) ---- */
+.lab-ep .lab-ep-strip-wrap { margin: 4px 0 2px; }
+.lab-ep .ep-strip, .lab-ep .ep-chart { display: block; width: 100%; height: auto; background: var(--paper); }
+.lab-ep .ep-strip text, .lab-ep .ep-chart text { font: 12px var(--font-mono); fill: var(--ink); }
+.lab-ep .ep-strip .mu, .lab-ep .ep-chart .mu { fill: var(--ink-muted); }
+.lab-ep .ep-strip .base, .lab-ep .ep-chart .base { stroke: var(--ink); stroke-width: 2; }
+.lab-ep .ep-strip .news, .lab-ep .ep-chart .news { stroke: var(--ink); stroke-width: 3; }
+.lab-ep .ep-strip .news.is-missing, .lab-ep .ep-chart .news.is-missing { stroke-dasharray: 7 5; }
+.lab-ep .ep-strip .newsmark, .lab-ep .ep-chart .newsmark { fill: var(--ink); }
+.lab-ep .ep-strip .resp, .lab-ep .ep-chart .resp { fill: var(--blue); stroke: var(--ink); stroke-width: 2; }
+.lab-ep .ep-strip .resp.is-missing, .lab-ep .ep-chart .resp.is-missing { fill: url(#ep-hatch); stroke: var(--ink-muted); stroke-dasharray: 3 3; }
+.lab-ep .ep-strip .lane, .lab-ep .ep-chart .lane { stroke: var(--ink-muted); stroke-width: 2; stroke-dasharray: 3 4; }
+.lab-ep .ep-strip .lbg, .lab-ep .ep-chart .lbg { fill: var(--paper); }
+.lab-ep .ep-strip .hatch-box, .lab-ep .ep-chart .hatch-box { fill: url(#ep-hatch); stroke: var(--ink-muted); stroke-width: 2; stroke-dasharray: 6 4; }
+.lab-ep .ep-strip .stampbox, .lab-ep .ep-chart .stampbox { fill: var(--paper); stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 3; }
+.lab-ep .lab-ep-strip-big { grid-column: 1 / -1; }
+.lab-ep .lab-ep-illus-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; grid-column: 1 / -1; margin: 0; }
+.lab-ep .lab-ep-illus-row .lab-cap { margin: 0; }
+
+/* ---- shape + word stamps (preview .ep-st) ---- */
+.lab-ep .ep-st { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; white-space: nowrap; }
+.lab-ep .ep-st svg { width: 12px; height: 12px; flex: none; overflow: visible; }
+.lab-ep .ep-st svg * { stroke: currentColor; fill: none; stroke-width: 2; }
+.lab-ep .ep-st svg .f { fill: currentColor; }
+
+/* ---- five-row cause checklist (preview .ep-chk*) ---- */
+.lab-ep .ep-chk-wrap { margin: 0 0 12px; grid-column: 1 / -1; }
+.lab-ep .ep-chk-sum { display: flex; align-items: center; gap: 10px; font: 700 11px var(--font-mono); color: var(--ink); }
+.lab-ep .ep-chk-sum .b { flex: 1; display: flex; gap: 3px; }
+.lab-ep .ep-chk-sum .b i { flex: 1; height: 16px; }
+.lab-ep .ep-chk-sum .b i.ep-seg { width: auto; }
+.lab-ep .ep-chk { list-style: none; margin: 8px 0 0; padding: 0; border: 2px solid var(--ink); background: var(--paper); }
+.lab-ep .ep-chk li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; padding: 8px 9px; border-bottom: 1px solid var(--ink-muted); font: 700 12px var(--font-mono); color: var(--ink); }
+.lab-ep .ep-chk li:last-child { border-bottom: 0; }
+.lab-ep .ep-chk .ep-chk-note { grid-column: 2 / -1; font: 12px/1.45 var(--font-ui); font-weight: 400; color: var(--ink-muted); }
+.lab-ep .ep-seg { display: block; width: 18px; height: 18px; border: 2px solid var(--ink); }
+.lab-ep .ep-seg.is-known { background: var(--ink); }
+.lab-ep .ep-seg.is-unknown { background: var(--paper); border-color: var(--ink-muted); }
+.lab-ep .ep-seg.is-needed { background: repeating-linear-gradient(45deg, var(--paper), var(--paper) 2px, var(--ink-muted) 2px, var(--ink-muted) 3px); border-style: dashed; }
+
+/* ---- entry and episode outcomes, kept separate (preview 23c .ep-seq) ---- */
+.lab-ep .lab-ep-outcomes { grid-column: 1 / -1; }
+.lab-ep .ep-seq { border: 2px solid var(--ink); background: var(--paper); padding: 14px 16px 12px; margin: 12px 0 14px; grid-column: 1 / -1; }
+.lab-ep .ep-seq-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font: 700 12px var(--font-mono); text-transform: uppercase; color: var(--ink); }
+.lab-ep .ep-seq-row { display: grid; grid-template-columns: 190px minmax(0, 1fr) 190px; gap: 14px; align-items: start; margin: 0 0 14px; }
+.lab-ep .ep-seq-row > .lbl { font: 700 12px var(--font-mono); color: var(--ink); }
+.lab-ep .ep-seq-row > .lbl small { display: block; font: 12px var(--font-ui); color: var(--ink-muted); margin-top: 3px; text-transform: none; }
+.lab-ep .ep-outcome-stamp { justify-self: end; }
+.lab-ep .ep-outcome-note { margin: 0; font: 12px/1.5 var(--font-ui); color: var(--ink); }
+.lab-ep .ep-bar { display: flex; gap: 4px; }
+.lab-ep .ep-bar > div { min-width: 0; flex: 1; }
+.lab-ep .ep-bar .blk { height: 30px; border: 2px solid var(--ink); background: var(--paper); }
+.lab-ep .ep-bar .is-rise .blk { background: var(--ink); }
+.lab-ep .ep-bar .is-pull .blk { background: var(--ink-muted); }
+.lab-ep .ep-bar .is-later .blk { background: var(--blue); }
+.lab-ep .ep-bar .is-end .blk { background: var(--paper); border-right-width: 8px; }
+.lab-ep .ep-bar .is-hatch .blk { background: repeating-linear-gradient(45deg, var(--paper), var(--paper) 3px, var(--ink-muted) 3px, var(--ink-muted) 4px); border-style: dashed; }
+.lab-ep .ep-bar .is-none .blk { background: var(--paper); border-color: var(--ink-muted); border-style: dashed; }
+.lab-ep .ep-bar .is-fail .blk { background: var(--down); }
+.lab-ep .ep-bar .is-reset .blk { background: var(--paper); border-left: 6px solid var(--blue); }
+.lab-ep .ep-bar .cap { display: block; margin-top: 5px; font: 12px var(--font-mono); color: var(--ink); line-height: 1.35; }
+.lab-ep .ep-bar .cap b { display: block; }
+.lab-ep .ep-bar .cap .mu { color: var(--ink-muted); }
+.lab-ep .ep-note { font: 12px/1.5 var(--font-ui); color: var(--ink-muted); margin: 6px 0 0; }
+
+/* ---- research not run: four readout slots, no values (preview .ep-slots) ---- */
+.lab-ep .ep-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+.lab-ep .ep-slot { border: 2px dashed var(--ink); padding: 8px 10px; background: var(--paper); }
+.lab-ep .ep-slot b { display: block; font: 700 12px var(--font-mono); color: var(--ink); }
+.lab-ep .ep-slot i { display: block; height: 20px; margin: 7px 0 4px; border: 2px dashed var(--ink-muted); background: repeating-linear-gradient(45deg, var(--paper), var(--paper) 3px, var(--ink-muted) 3px, var(--ink-muted) 4px); }
+.lab-ep .ep-slot span { font: 12px var(--font-ui); color: var(--ink-muted); }
+.lab-ep .lab-ep-research-needed .sm-needed { margin-bottom: 10px; }
+
+/* ---- narrow desktop (no mobile scope) ---- */
+@media (max-width: 1400px) {
+  .lab-ep .ep-seq-row { grid-template-columns: 1fr; }
+  .lab-ep .ep-outcome-stamp { justify-self: start; }
+  .lab-ep .ep-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 64rem) {
+  .lab-ep-board { grid-template-columns: 1fr; }
+  .lab-ep .ep-slots { grid-template-columns: 1fr; }
+}

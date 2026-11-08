@@ -1,0 +1,40 @@
+{
+  "_comment": [
+    "EXAMPLE ONLY. Copy this file to positions.json (same folder) and edit it. positions.json is your private file: it is read by web/tools/positions.py and web/tools/copilot.py.",
+    "Any key that starts with an underscore is ignored by the loader, so these comments are safe to keep.",
+    "symbol        NSE trading symbol exactly as in the bhavcopy (APOLLO, not 'Apollo Micro'). Upper case.",
+    "qty           number of shares you hold now (after any trim). Must be > 0.",
+    "avg_price     your average buy price per share in rupees. Must be > 0.",
+    "entry_date    the day you first bought, YYYY-MM-DD. Needed for days held, MAE / MFE (the worst and best the trade has been) and the 3-session time box. Without it those numbers are blank.",
+    "planned_stop  the price where YOUR setup is proven wrong (your trading stop). Needed for R (risk per share = avg_price - planned_stop) and for the catastrophic stop. If you trail it above your cost, put the trailed level here.",
+    "setup         optional tag, e.g. LEADER_PULLBACK. LEADER_PULLBACK adds the time-stop reminder (day 3 under +0.5R, hard max day 5).",
+    "source        optional: manual / zerodha_csv / dhan. Filled in by the importers; leave it as manual when you type the row yourself.",
+    "notes         optional free text.",
+    "Zerodha holdings: run  python web/tools/positions.py --import-zerodha <holdings.csv>  - it fills symbol, qty and avg_price and keeps the entry_date / planned_stop / setup you already typed.",
+    "Dhan: put DHAN_CLIENT_ID and DHAN_ACCESS_TOKEN in koreanguy/.env. Dhan then supplies qty and avg_price; this file still supplies entry_date, planned_stop and setup.",
+    "Trades go in trades.jsonl (one JSON line per fill):  {\"date\":\"2026-10-23\",\"symbol\":\"APOLLO\",\"side\":\"SELL\",\"qty\":25,\"price\":372.5,\"realised_pnl\":-687.5,\"tag\":\"trim\"}  or use  python web/tools/positions.py --add-trade 2026-10-23 APOLLO SELL 25 372.5 --pnl -687.5 --tag trim"
+  ],
+  "version": 1,
+  "positions": [
+    {
+      "symbol": "EXAMPLEONE",
+      "qty": 50,
+      "avg_price": 400.0,
+      "entry_date": "2026-09-25",
+      "planned_stop": 370.0,
+      "setup": "LEADER_PULLBACK",
+      "source": "manual",
+      "notes": "1% risk on a Rs 1,50,000 account: (400 - 370) x 50 = Rs 1,500"
+    },
+    {
+      "symbol": "EXAMPLETWO",
+      "qty": 120,
+      "avg_price": 112.4,
+      "entry_date": "2026-10-09",
+      "planned_stop": 104.0,
+      "setup": null,
+      "source": "manual",
+      "notes": null
+    }
+  ]
+}

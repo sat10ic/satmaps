@@ -1,0 +1,75 @@
+/* UX v2 foundation components: honesty line (G-HON), calm states (E0-E6), DecisionRow, hover card, key map, toast, focus mode.
+   Ink only. Blue lives in theme/chrome.css (chrome) and theme/act.css (ACT rows); nothing here names a blue token. */
+
+/* ---- G-HON ---- */
+.hon { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; padding: 5px 16px; min-height: 28px; max-height: none; font: 13px/1.4 var(--font-ui); color: var(--text-2); background: var(--card); border-bottom: 1px solid var(--text); overflow: visible; }
+.hon b { color: var(--text); font-weight: 700; }
+.hon > span + span::before { content: "·"; margin-right: 14px; color: var(--text-muted); }
+.hon .is-warn { color: var(--amber); font-weight: 600; }
+
+/* ---- calm states ---- */
+.calm { padding: 10px 14px; font: 13px/1.4 var(--font-ui); color: var(--text-2); border: 1px solid var(--hair); background: var(--card); }
+.calm.is-amber { color: var(--amber); border-color: var(--amber); background: var(--amber-tint); }
+.calm.is-quiet { color: var(--text-2); }
+.calm.tex-hatch { background-color: var(--card); }
+.calm-E0 { min-height: 56px; display: flex; align-items: flex-end; }
+.calm-kicker { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; background: var(--card); padding: 2px 6px; color: var(--text-muted); }
+.calm-E4 { font-weight: 600; background-color: var(--card); }
+.calm-E5 { font: 12px var(--font-mono); background-color: var(--card); }
+
+/* ---- DecisionRow: rule | NAME | reason | visual | CALL | risk | affordance ---- */
+.dr { display: grid; grid-template-columns: 0 minmax(110px, 170px) minmax(0, 1.25fr) minmax(120px, 150px) minmax(110px, 170px) minmax(70px, 150px) 28px; column-gap: 12px; align-items: center; min-height: 40px; padding: 0 10px 0 12px; border-bottom: 1px solid var(--hair); border-left: 0 solid transparent; background: var(--card); color: var(--text); cursor: pointer; font: 400 14px/1.2 var(--font-ui); }
+.dr:last-child { border-bottom: 0; }
+.dr.flash-3, .dr.flash-2 { margin-left: 0; padding-left: 9px; }
+.dr.flash-3 { border-left-width: 3px; } .dr.flash-2 { border-left-width: 2px; }
+.dr.flash-3 { font-weight: 700; } .dr.flash-2 { font-weight: 600; }
+.dr-rule { display: block; width: 0; height: 0; }
+.dr-name { font: 600 14px/1.2 var(--font-ui); letter-spacing: .01em; padding: 2px 6px; margin-left: -6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dr.flash-3 .dr-name.flash-name { background: var(--text); color: var(--card); font-weight: 700; }
+.dr-reason { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: inherit; }
+.dr-vis { display: flex; align-items: center; min-width: 0; }
+.dr-call { font: 600 13px/1.2 var(--font-ui); white-space: nowrap; }
+.dr-call.is-avoid { color: var(--down); } .dr-call.is-exit { color: var(--down); font-weight: 700; } .dr-call.is-muted { color: var(--text-muted); }
+.dr-risk { font: 12px/1.2 var(--font-mono); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dr-go { text-align: right; color: var(--text-muted); font: 700 16px/1 var(--font-ui); }
+.dr.is-muted { color: var(--text-muted); }
+.dr:hover, .dr:focus-visible { background: var(--sunken); }
+.dr.is-sel { background: var(--sunken); }
+.dr-bar { display: inline-flex; gap: 2px; align-items: center; }
+.dr-bar i { display: block; width: 8px; height: 10px; border: 1px solid var(--text); background: transparent; }
+.dr-bar i.is-on { background: var(--text); }
+.dr-bar em { font: 11px var(--font-mono); font-style: normal; color: var(--text-muted); margin-left: 6px; }
+.dr-ruler { display: block; }
+@keyframes dr-pop { from { transform: translateX(-6px) scale(.98); } to { transform: none; } }
+.dr.lf-pop-row { animation: dr-pop 240ms var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .dr.lf-pop-row, .dr.lf-fade { animation: none; } }
+
+/* ---- L1 hover card (2 px ink frame, ink offset shadow, mono) ---- */
+.hv { position: fixed; z-index: 400; max-width: 460px; padding: 8px 10px; background: var(--card); color: var(--text); border: 2px solid var(--text); box-shadow: var(--shadow-overlay); font: 12px/1.45 var(--font-mono); pointer-events: none; }
+.hv div + div { margin-top: 3px; }
+.hv div:first-child { font-weight: 700; }
+
+/* ---- key map ---- */
+.km-scrim { position: fixed; inset: 0; z-index: 500; background: color-mix(in srgb, var(--page) 70%, transparent); display: flex; align-items: center; justify-content: center; }
+.km { width: min(620px, 92vw); background: var(--card); color: var(--text); border: 2px solid var(--text); box-shadow: var(--shadow-overlay); padding: 14px 18px 18px; }
+.km h2 { margin: 0 0 10px; font: 700 12px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+.km-x { font: 600 11px var(--font-mono); background: transparent; color: var(--text); border: 2px solid var(--text); padding: 2px 8px; cursor: pointer; }
+.km dl { margin: 0; display: grid; gap: 6px; }
+.km dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--hair); padding-bottom: 5px; }
+.km dt { font: 700 13px var(--font-mono); } .km dd { margin: 0; font: 13px/1.35 var(--font-ui); color: var(--text-2); }
+
+/* ---- toast ---- */
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 450; padding: 8px 14px; background: var(--text); color: var(--page); font: 600 13px var(--font-mono); border: 2px solid var(--text); box-shadow: var(--shadow-overlay); }
+
+/* ---- focus mode (f): dim, never hide ----
+   Everything outside [data-focus-panel] drops to --ink-dim (3.3:1 or better, never opacity < 1 on text); charts go to 40% saturation; a hovered element returns to full ink.
+   Only active when the screen has a focus panel (the :has guard), so a screen without one is never dimmed to grey for nothing. */
+html[data-focus="1"]:has([data-focus-panel]) .sm-root :not([data-focus-panel], [data-focus-panel] *, :has([data-focus-panel])) { color: var(--ink-dim) !important; }
+html[data-focus="1"]:has([data-focus-panel]) .sm-root :is(svg, canvas):not([data-focus-panel] *) { filter: saturate(.4); }
+html[data-focus="1"]:has([data-focus-panel]) .sm-root [data-el]:not([data-focus-panel], [data-focus-panel] *):hover,
+html[data-focus="1"]:has([data-focus-panel]) .sm-root [data-el]:not([data-focus-panel], [data-focus-panel] *):hover *,
+html[data-focus="1"]:has([data-focus-panel]) .sm-root a:hover { color: var(--text) !important; }
+html[data-focus="1"]:has([data-focus-panel]) .sm-root [data-el]:hover :is(svg, canvas) { filter: none; }
+.dr[hidden] { display: none; }
+.cm-mt { font: 600 11px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; border: 1px solid var(--text); color: var(--text); background-color: var(--card); }
+.pr-more { width: 100%; text-align: left; }

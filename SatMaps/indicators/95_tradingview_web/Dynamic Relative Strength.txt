@@ -1,0 +1,40 @@
+// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// Inspired from © bharatTrader
+// v4 study() translated so the desk engine, which accepts v5 and above, can run it.
+
+//@version=5
+indicator("Dynamic Relative Strength", shorttitle="Dynamic Relative Strength")
+
+source = input.source(close, "Source")
+comparativeTickerId = input.symbol("NSE:CNXSMALLCAP", "Comparative Symbol")
+dailyLen = input.int(123, "Daily Period", minval=1)
+weeklyLen = input.int(52, "Weekly Period")
+monthlyLen = input.int(10, "Monthly Period")
+int length = timeframe.isweekly ? weeklyLen : timeframe.ismonthly ? monthlyLen : dailyLen
+
+showZeroLine = input.bool(true, "Show Zero Line")
+showRefDateLbl = input.bool(false, "Show Reference Label")
+toggleRSColor = input.bool(true, "Toggle RS color on crossovers")
+showRSTrend = input.bool(false, "RS Trend,", group="RS Trend", inline="RS Trend")
+base = input.int(5, "Range", minval=1, group="RS Trend", inline="RS Trend")
+showMA = input.bool(false, "Show Moving Average,", group="RS Mean", inline="RS Mean")
+lengthMA = input.int(61, "Period", minval=1, group="RS Mean", inline="RS Mean")
+
+baseSymbol = request.security(syminfo.tickerid, timeframe.period, source)
+comparativeSymbol = request.security(comparativeTickerId, timeframe.period, source)
+
+res = ((baseSymbol / baseSymbol[length]) / (comparativeSymbol / comparativeSymbol[length]) - 1)
+resColor = toggleRSColor ? res > 0 ? color.green : color.red : color.blue
+refDay = showRefDateLbl and barstate.islast ? dayofmonth(time[length]) : na
+refMonth = showRefDateLbl and barstate.islast ? month(time[length]) : na
+refYear = showRefDateLbl and barstate.islast ? year(time[length]) : na
+refLabelStyle = res[length] > 0 ? label.style_label_up : label.style_label_down
+if showRefDateLbl and barstate.islast
+    label.new(bar_index - length, 0, "RS-" + str.tostring(length) + " reference, " + str.tostring(refDay) + "-" + str.tostring(refMonth) + "-" + str.tostring(refYear), color=color.blue, style=refLabelStyle, yloc=yloc.price)
+y0 = res - res[base]
+angle0 = math.atan(y0 / base)
+zeroLineColor = showRSTrend ? angle0 > 0.0 ? color.green : color.maroon : color.maroon
+
+plot(showZeroLine ? 0 : na, "Zero Line / RS Trend", zeroLineColor, 2)
+plot(res, "RS", resColor, 2)
+plot(showMA ? ta.sma(res, lengthMA) : na, "MA", color.gray)

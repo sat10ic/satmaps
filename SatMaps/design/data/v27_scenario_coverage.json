@@ -1,0 +1,403 @@
+{
+ "attribution_id": "attr-satmaps-v27-scenario-coverage-20260920-190",
+ "generated_by": "tools/test_v27_postcore_scenarios.cjs",
+ "generated_at": "2026-09-21T08:17:21.241Z",
+ "bank": {
+  "file": "design/DESIGN_GAME_MECHANICS_2026-09-19.md",
+  "section": "§10 Scenario bank (D1-D35)"
+ },
+ "contract": "design/V00E_HONEST_STATE_CONTRACT_2026-09-19.md",
+ "method": "COVERED-ELSEWHERE = an existing check in the V26 / V23 / V19 / V25 suites already asserts the scenario's state (named); ASSERTED-NEW = asserted here against the real frozen tape / real stores; ABSENT = the product cannot exercise it today (exact gap + the bank's own proposal quoted, and the absence itself is asserted).",
+ "counts": {
+  "COVERED-ELSEWHERE": 6,
+  "ASSERTED-NEW": 8,
+  "ABSENT": 21
+ },
+ "scenarios": [
+  {
+   "id": "D1",
+   "section": "10.1 Discovery",
+   "question": "that a “leading theme” is really one or two names carrying the median",
+   "status": "ABSENT",
+   "evidence": [
+    "territory keys measured: formula, id, level, median_rs20_pp, median_rs63_pctile, median_rs63_pp, member_count, members, name, parent, provenance, richness, sub_territories, turnover_cr, with_setup"
+   ],
+   "covers": null,
+   "gap": "the payload's territories carry no concentration / dispersion / contribution field (keys measured on the live payload) and no member-return dispersion metric exists anywhere in the desk, so the share of the median carried by the top names cannot be computed, let alone rendered.",
+   "proposal": "Theme header shows `led by 2 of 18`; the other members render faded"
+  },
+  {
+   "id": "D2",
+   "section": "10.1 Discovery",
+   "question": "a top-decile RS stock sitting in a bottom-quartile industry",
+   "status": "ABSENT",
+   "evidence": [
+    "dispatch states `industry rank N of M`; dossier states `rank N of M`; `divergent` absent on all units"
+   ],
+   "covers": null,
+   "gap": "the stock's within-industry rank is rendered (dossier: `RS63 percentile 97.1 within Auto Components (rank 3 of 110)`; dispatch: `industry rank 3 of 133`) and the theme median is rendered on the theme surface, but no industry-strength rank or quartile is computed and no divergence tag exists, so the CONFLICT the bank names is never stated. The bank's own data column says `have`; against the current payload that is wrong: `divergent` does not exist on any unit.",
+   "proposal": "Neutral tag `leader in weak group`, with the industry's rank beside it; no colour judgement"
+  },
+  {
+   "id": "D3",
+   "section": "10.1 Discovery",
+   "question": "a base whose history is too short for a 200DMA verdict",
+   "status": "ASSERTED-NEW",
+   "evidence": [
+    "young bases: VELJAN 103/200 sessions; roster chip: AVAILABLE · young · 103/200 sessions dataState AVAILABLE — source as-of 2026-09-18. honest-state young.; dossier tag: YOUNG · 103/200 sessions"
+   ],
+   "covers": null,
+   "gap": "the badge form the bank proposes carries the session count (`young: 165/200 sessions`); the count was not rendered before this slice (only the state word), and it is added here.",
+   "proposal": "Separate `young: 165/200 sessions` badge; never merged into pass or fail"
+  },
+  {
+   "id": "D4",
+   "section": "10.1 Discovery",
+   "question": "that a candidate's inputs are stale or missing",
+   "status": "ASSERTED-NEW",
+   "evidence": [
+    "null fixture: dataState MISSING, withheld inputs named (rvol20, adtv_cr, adr20); stale fixture: 2026-09-10 (5 turns old)"
+   ],
+   "covers": null,
+   "gap": "the aggregate count form the bank proposes (`2 of 9 inputs missing`) is not built: the desk names each withheld input with its reason and states the stale as-of age, but never counts them against a declared denominator.",
+   "proposal": "Coverage line on the card, `2 of 9 inputs missing: delivery, surveillance (stale 09-05)`"
+  },
+  {
+   "id": "D5",
+   "section": "10.1 Discovery",
+   "question": "that two candidates are effectively the same bet",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no correlation field exists on any unit (measured), no co-movement is computed anywhere in the desk (no `moves with` renderer exists), and the compare rail shows the same five stored fields side by side without computing any shared risk. The bank's own data column already declares this: `partial (correlation not computed)`.",
+   "proposal": "Pair marker `moves with X`; the second card shows `adds to existing theme exposure`"
+  },
+  {
+   "id": "D6",
+   "section": "10.1 Discovery",
+   "question": "a name that has sat on the watchlist for weeks and never triggered",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no setupAge / stage-history field exists (measured: no `setupAge`, `setup_age` or `stage` key on any unit) and no surface counts sessions since a watch. The watch record carries a turn stamp (state.watched + the journal), so the age is derivable, but nothing renders it and nothing proposes retiring the name.",
+   "proposal": "Age counter `28 sessions, no trigger`; after N sessions, suggests retiring it with one click"
+  },
+  {
+   "id": "D7",
+   "section": "10.1 Discovery",
+   "question": "that a theme just turned weak while its names still look fine individually",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no theme state-change detection and no dated marker exist (no `weakened` renderer in the shipped sources). The per-turn medians ARE real and DO move (measured: auto-components 87.23 pp at turn 1 -> 71.29 pp at turn 13, and the theme order changes between the last two turns), so the data is held; the state statement and its date are not.",
+   "proposal": "Every card in that theme carries `theme weakened since <date>`"
+  },
+  {
+   "id": "D8",
+   "section": "10.1 Discovery",
+   "question": "why a stock you expected isn't in the shortlist",
+   "status": "ASSERTED-NEW",
+   "evidence": [
+    "filtered: FILTERED OUT. TBZ is not in tonight’s hand: base depth 32.4% is deeper than the 30% readiness line. | selected: IN TONIGHT’S HAND. BAFNAPH was selected by the declared rule: prototype rule: top 3 coiled | not-selected: NOT SELECTED. WELENT passes the readiness line (base depth 15.5% <= 30%) but the declared "
+   ],
+   "covers": null,
+   "gap": "the Dispatch already names every rejected symbol with its rule reason, but there was no per-symbol answer for the name you are actually looking at; the pinned subject's dossier now states in tonight's hand / filtered out with the exact rule reason / not selected by the declared rule. No symbol search resolves the gate for an arbitrary name (the theme search filters the matrix by symbol and states no reason).",
+   "proposal": "Searching a symbol shows `filtered: base 3.2 ADR > 2.5 limit` instead of nothing"
+  },
+  {
+   "id": "D9",
+   "section": "10.1 Discovery",
+   "question": "a setup that only qualifies because of one outlier day",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no last-bar contribution metric exists: nothing re-evaluates a screen with the latest bar removed, and no `signal depends on today` flag exists. The per-session replay store holds every input the check would need, but the check itself is not built.",
+   "proposal": "`signal depends on today` flag when removing the last bar drops it out of the screen"
+  },
+  {
+   "id": "E1",
+   "section": "10.2 Entry",
+   "question": "that a trigger ran away",
+   "status": "COVERED-ELSEWHERE",
+   "evidence": [],
+   "covers": "tools/test_v26_honest_state_matrix.cjs row `gap_through` (executionState NO_FILL, modelStatus RAN_AWAY, evidence MODELED, extraToken `no chase`, asserted on all five working surfaces) + the ladder branch asserted in the [NA-2] section of that suite",
+   "gap": "the bank's `stays visible for 3 sessions` window is not modelled (a resolved plan keeps its outcome; no session counter exists).",
+   "proposal": "Card flips to a greyed `ran away +2.1 ADR past trigger, no entry`. No buy action exists on it. It stays visible for 3 sessions so missing it is a normal, visible outcome"
+  },
+  {
+   "id": "E2",
+   "section": "10.2 Entry",
+   "question": "a trigger that hit on weak volume",
+   "status": "ASSERTED-NEW",
+   "evidence": [
+    "frozen trigger-day rVol 0.55x (BAFNAPH); no delivery/vwap field exists"
+   ],
+   "covers": null,
+   "gap": "the payload carries no delivery or VWAP field (measured on all 32 units), so the `delivery weak` half of the bank's marker cannot be built; the desk also refuses to judge conviction, so only the frozen volume itself is surfaced.",
+   "proposal": "Trigger marker carries `volume 0.8x, delivery weak`; same icon, dimmer weight"
+  },
+  {
+   "id": "E3",
+   "section": "10.2 Entry",
+   "question": "a gap that opened straight past the pivot",
+   "status": "ASSERTED-NEW",
+   "evidence": [
+    "CALSOFT locked at turn 2 fills at the open 43.09 (pivot 43), fillType GAP_OPEN, evidence MODELED"
+   ],
+   "covers": null,
+   "gap": "the ladder already fills a gap-open at the OPEN price on the real frozen bar, but no surface says so in words and no R is recalculated at the open: the fill price sits in the plan outcome, not in a sentence.",
+   "proposal": "`opened 1.4 ADR above trigger: realistic fill = open, not pivot`; the plan recalculates R at the open price"
+  },
+  {
+   "id": "E4",
+   "section": "10.2 Entry",
+   "question": "a stock locked at the upper circuit on trigger day",
+   "status": "COVERED-ELSEWHERE",
+   "evidence": [],
+   "covers": "tools/test_v26_honest_state_matrix.cjs row `locked_market` (real frozen tape, BAFNAPH: LOCKED_MARKET -> executionState LOCKED_MARKET, evidence MODELED, extraToken `no fill possible`, five surfaces) — distinct from NO_FILL / not-triggered by construction",
+   "gap": "the bank's own data column already says `partial (band inferred, not looked up)`: the ladder detects high === low >= trigger, it never looks up a circuit band.",
+   "proposal": "Distinct state `locked: no fill possible`, never merged with `not triggered`"
+  },
+  {
+   "id": "E5",
+   "section": "10.2 Entry",
+   "question": "results due inside the expected holding window",
+   "status": "ABSENT",
+   "evidence": [
+    "cohort filing rows 26, forward dates 0"
+   ],
+   "covers": null,
+   "gap": "the earnings store holds only past filings: 25 of the 32 cohort names have a filing record and 0 carry a forward date (isUpcoming false for every cohort row, measured from design/data/ep_earnings.jsonl), and the events board renders the filing day and the reacting session only. No `results expected in ~N sessions` line and no `results date unknown` state exist.",
+   "proposal": "`results expected in ~N sessions` on the card when known; `results date unknown` when not"
+  },
+  {
+   "id": "E6",
+   "section": "10.2 Entry",
+   "question": "that full-risk size exceeds what liquidity allows",
+   "status": "ASSERTED-NEW",
+   "evidence": [
+    "sizing withheld (`no target: sizing needs an approved risk policy (no approved risk policy)`); thin-turnover line present; no `N sh` anywhere"
+   ],
+   "covers": null,
+   "gap": "the capped-size line cannot be built: sizing is withheld by contract (V91 PARKED), so the desk states the liquidity fact and prints no size at all — which is why an untradeable size can never be printed as tradeable.",
+   "proposal": "Size line `capped by liquidity: 38 sh (1% of ADTV), not 120`"
+  },
+  {
+   "id": "E7",
+   "section": "10.2 Entry",
+   "question": "a stock already above its pivot that never gave a clean trigger",
+   "status": "ASSERTED-NEW",
+   "evidence": [
+    "above-pivot sessions in window: CALSOFT@2026-09-03"
+   ],
+   "covers": null,
+   "gap": "reachable exactly once on the frozen tape (CALSOFT, session 2026-09-03, close 43.13 above the stored pivot 43.00). The desk renders the price and the stored pivot beside each other, but the bank's sentence is not built; note the `to pivot %` field is the frozen-session distance, so the reader must read px against pivot.",
+   "proposal": "`already through pivot, no clean entry: wait for a new base or pullback`"
+  },
+  {
+   "id": "E8",
+   "section": "10.2 Entry",
+   "question": "a trigger that fires on the day the regime flips to BEAR",
+   "status": "ABSENT",
+   "evidence": [
+    "turn 1 weather `overcast BEAR` vs regime_series CHOP/CHOP_BALANCED; flip_session 2026-09-11"
+   ],
+   "covers": null,
+   "gap": "the desk renders ONE regime for the whole tape (the final session's `D.regime`), not a per-session regime: measured at turn 1 (session 2026-09-01) the desk already states BEAR / deterioration while the payload's own regime_series says CHOP / CHOP_BALANCED for that session. Nothing compares a trigger session against a regime flip, the plan outcome carries no regime field, and no flip marker exists.",
+   "proposal": "Card shows both facts side by side, `triggered · regime turned BEAR today`, with no verdict"
+  },
+  {
+   "id": "E9",
+   "section": "10.2 Entry",
+   "question": "a near-miss where the high came within a whisker of the trigger",
+   "status": "ASSERTED-NEW",
+   "evidence": [
+    "TFCILTD 0.06% miss (`high 147.3 < trigger 147.39`); STOPPED_BEFORE_TRIGGER: low undercut stop before trigger touched"
+   ],
+   "covers": null,
+   "gap": "the resolved outcome states the high and the trigger (so the miss is readable) and the base-broken case is its own ladder state, but the bank's re-arm / drop prompt is not built.",
+   "proposal": "`missed by 0.3%: re-arm?` with the base still valid, or `base broken` if the low undercut it"
+  },
+  {
+   "id": "E10",
+   "section": "10.2 Entry",
+   "question": "an SME name whose minimum lot is bigger than the risk budget",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no lot-size field exists anywhere in the payload (measured across all 32 units: no lot / fno / expiry / delivery / vwap / correlation key) and no lot-budget rendering exists; the risk budget itself is withheld by contract (V91 PARKED), so there is nothing to compare a lot against. The bank's own data column agrees: `missing (no lot size in payload)`.",
+   "proposal": "`1 lot = ₹1.2L, exceeds risk budget: not tradeable at this size`"
+  },
+  {
+   "id": "X1",
+   "section": "10.3 Exit",
+   "question": "a stop breached intraday while the close recovered",
+   "status": "COVERED-ELSEWHERE",
+   "evidence": [],
+   "covers": "tools/test_v26_honest_state_matrix.cjs row `same_bar_ambiguity` (FILL_UNKNOWN, evidence MODELED, NO fill price attached, extraToken `unknowable`, five surfaces) — the ladder's own note names this row `(X1)` verbatim",
+   "gap": "the honest ambiguity is covered; the bank's exact wording (`low breached stop; with daily data, fill unknown`) is one phrasing of the same branch, and the ladder reaches it only when trigger and stop breach in ONE bar.",
+   "proposal": "Honest ambiguity: `low breached stop; with daily data, fill unknown`. Never assumes the favourable case"
+  },
+  {
+   "id": "X2",
+   "section": "10.3 Exit",
+   "question": "a gap below the stop",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "the ladder resolves a predeclared plan ONCE from the first frozen session after the lock and never re-reads it (`if (p.replayOutcome) return;` in modules/desk_gameplay.js), so a filled plan is never evaluated against later sessions; there is no gap-below-stop branch and the position-stance evaluator returns UNAVAILABLE (V91/V96 PARKED). Measured: the recorded outcome's turn stays the first session after the lock.",
+   "proposal": "`gapped through stop: exit at open, −1.6R, not −1R`; the extra loss is shown as a separate segment"
+  },
+  {
+   "id": "X3",
+   "section": "10.3 Exit",
+   "question": "target reached while the trend is still intact",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no target level exists: the card renders `target —` with the reason `no target: sizing needs an approved risk policy`, and a plan record stores no rule (measured keys: symbol, planType, trigger, stop, turn, session, stopDistPct, riskNorm, adr, gapExposure, status, health). No trim / trail instruction is rendered for a resolved plan.",
+   "proposal": "`target 1 reached: plan says trim ⅓, trail rest`, taken from the plan chosen at entry"
+  },
+  {
+   "id": "X4",
+   "section": "10.3 Exit",
+   "question": "a trade that has gone nowhere for many sessions",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no sessions-held / R-progress counter exists: a resolved plan keeps its outcome but nothing counts holding sessions or R, and the TIME STOP slot on the ENTRY/EXIT sheet renders `— UNAVAILABLE` (no rule is stored). The parked stance evaluator would carry it and returns UNAVAILABLE today.",
+   "proposal": "Counter `12 sessions, +0.2R`; `time-stop rule reached` if the plan has one"
+  },
+  {
+   "id": "X5",
+   "section": "10.3 Exit",
+   "question": "a trailing reference now far below price after a sharp run",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no trailing reference is stored in a plan (measured plan keys: no trail, no ema10, no target) and no giveback-in-R rendering exists; the only giveback code in the desk sits inside the parked discipline scorecard, which returns UNAVAILABLE (V91/V96 PARKED).",
+   "proposal": "`trail is 2.3R below price: potential giveback 2.3R`, shown before the giveback happens"
+  },
+  {
+   "id": "X6",
+   "section": "10.3 Exit",
+   "question": "an exit that was forced by a circuit lock (couldn't sell)",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no lower-circuit / lock-day series exists (the frozen OHLC bars carry only t, o, h, l, c, v) and the exit-blocked state is never assigned: `exitblocked` has a defined look in rts_app.css (`.hs-exitblocked`) and is declared in the honest-state inventory, but honestStateOf() can only ever return locked / stale / young / null / none. The bank's own data column says `partial`.",
+   "proposal": "`locked down: exit blocked N sessions`, recorded as a market event, not a user error"
+  },
+  {
+   "id": "M1",
+   "section": "10.4 Trade management",
+   "question": "a stock moving into T2T or ASM mid-trade",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no surveillance series by date exists (no surveillance / stage field on any unit, measured) and no `T2T` / `ASM` string exists in the shipped sources. The only surveillance state is a DECLARED fixture (unsafe_candidate -> GSM) that never carries a date and is never a mid-trade series change; there is no chart marker for a rule change.",
+   "proposal": "Event marker on the chart `moved to T2T on <date>` plus a plain note of what changed"
+  },
+  {
+   "id": "M2",
+   "section": "10.4 Trade management",
+   "question": "the theme selling off while the stock holds",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "both series are held (per-turn theme medians and the frozen per-session closes) but no surface renders them together: no stock-vs-theme line exists, and the compare rail shows the same five stored fields per name without any theme-return column.",
+   "proposal": "Side-by-side mini line, stock vs its theme since entry; no alarm colour"
+  },
+  {
+   "id": "M3",
+   "section": "10.4 Trade management",
+   "question": "a split or bonus during the trade",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "the frozen observation store cannot detect it: every OHLC bar carries only t, o, h, l, c, v (measured) — no previous close and no corporate-action field — so the bank's own detector (`PREV_CLOSE ≠ prior CLOSE`) has no input, and no level restatement exists. (The word `bonus` occurs once in the shipped sources, inside a GURU FILE vault tip, never as a corporate action.)",
+   "proposal": "Levels restated with `adjusted for 1:2 bonus on <date>`; the original shown struck through"
+  },
+  {
+   "id": "M4",
+   "section": "10.4 Trade management",
+   "question": "an undercut of the pivot that recovered the same day",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "the V17 chart-event detector models BREAKOUT and FAILED_POKE only (the marker class is chosen by `ev.type === 'BREAKOUT' ? … : 'marker-failed-poke'`, and tools/test_v17_chart_events.cjs asserts those two); no undercut-and-recovered event or state exists. The ladder's only undercut note is about the STOP for an untriggered plan, not about the pivot.",
+   "proposal": "`undercut and recovered: stop not hit`, shown calmly on the chart"
+  },
+  {
+   "id": "M5",
+   "section": "10.4 Trade management",
+   "question": "an F&O stock in expiry week",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no `fno` flag exists on any unit (measured) and no expiry calendar is wired. The only `EXPIRY` in the product is the ENTRY sheet's plan expiry (`next session`, DECLARED), which is the plan's own lifetime, not an F&O expiry week. The bank's own data column says `partial (calendar not wired)`.",
+   "proposal": "`expiry week` band shaded on the chart"
+  },
+  {
+   "id": "M6",
+   "section": "10.4 Trade management",
+   "question": "results day arriving while in a trade",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "same store gap as E5: past filings only, 0 forward dates for the cohort, and nothing renders a countdown or the plan's rule for results day. The events board can show that a filing already happened (day0 + reacting session); it cannot warn that one is coming.",
+   "proposal": "`results in 2 sessions: decide before`, with the plan's rule if one exists"
+  },
+  {
+   "id": "N1",
+   "section": "10.5 The whole night",
+   "question": "a night where nothing qualifies",
+   "status": "COVERED-ELSEWHERE",
+   "evidence": [],
+   "covers": "tools/test_v23_release_closure.cjs row `empty` (fixture no_trade -> ZERO OPPORTUNITIES on eod/weekend/risk/replay + Live Monitor's own `no predeclared ACT plans are locked` empty state), backed by the desk's five-way no-trade classifier",
+   "gap": "the bank's `plus the closest near-misses and why they failed` is rendered (the Dispatch's rejected block names the symbols and the rule they failed) but is not asserted by an existing check.",
+   "proposal": "Designed state `no qualifying setups tonight: this is a result, not an error`, plus the closest near-misses and why they failed"
+  },
+  {
+   "id": "N2",
+   "section": "10.5 The whole night",
+   "question": "that tonight's build itself is degraded",
+   "status": "COVERED-ELSEWHERE",
+   "evidence": [],
+   "covers": "tools/test_v26_honest_state_matrix.cjs row `build_degraded` (dataState BUILD_DEGRADED on five surfaces with words) + tools/test_v23_release_closure.cjs row `build_degraded`; the banner states `Integrity checksum failed. Execution models suspended.`",
+   "gap": "the bank's per-field `affected fields show —` is carried by the dataState treatment rather than by a per-field banner; the warnings-to-stderr half is build-pipeline work.",
+   "proposal": "Full-width banner `build degraded: volatility metrics unavailable (unidesk import failed)`; affected fields show `—`"
+  },
+  {
+   "id": "N3",
+   "section": "10.5 The whole night",
+   "question": "that the market data is from the wrong or a duplicate session",
+   "status": "COVERED-ELSEWHERE",
+   "evidence": [],
+   "covers": "tools/test_v26_honest_state_matrix.cjs rows `wrong_session` and `duplicate_session` (dataState on five surfaces with words) + tools/test_v23_release_closure.cjs rows of the same name",
+   "gap": "the bank's `a mismatch blocks the night` is NOT implemented: measured under the wrong_session fixture the roster still holds its 3 rows and only the banner + dataState change, so the night is warned about, not blocked.",
+   "proposal": "Header shows the content date; a mismatch blocks the night with a clear message"
+  },
+  {
+   "id": "N4",
+   "section": "10.5 The whole night",
+   "question": "how tonight differs from yesterday",
+   "status": "ABSENT",
+   "evidence": [],
+   "covers": null,
+   "gap": "no snapshot diff exists: the cohort trail states tonight's funnel (stored -> cohort -> families -> coiled -> roster) and no surface compares it with the previous session, and no `since yesterday` line exists anywhere in the shipped sources. The per-session replay store holds everything a diff would need.",
+   "proposal": "`since yesterday: 3 new setups, 2 triggered, 1 ran away, theme X weakened` as the first line of the night"
+  }
+ ],
+ "suite": {
+  "tool": "tools/test_v27_postcore_scenarios.cjs",
+  "pass": 137,
+  "fail": 0,
+  "counted_through": "every scenario cell, the shared invariants and the coverage-map write assertion"
+ },
+ "named_absences": [
+  "[NA-V27-1] The frozen tape reaches neither RAN_AWAY nor FILL_UNKNOWN with derived plans (measured census, all 384 plan-rounds): both remain DECLARED fixture states routed through the one V06 ladder, exactly as V26 [NA-1] records.",
+  "[NA-V27-2] 21 of the 35 bank rows are ABSENT: the product holds no field and no state for them today. Every one carries its exact gap and the bank's own proposal; none is faked and none is silently skipped.",
+  "[NA-V27-3] The post-entry / trade-management half of the bank (X2-X6, M1-M6, and the size-dependent half of E6/E10) sits behind the parked personal-position boundary (V91/V96 PARKED, off by default): the desk deliberately models no holding, no R accounting and no exit mechanics, so those rows cannot be exercised until that boundary is opened by an owner decision."
+ ]
+}

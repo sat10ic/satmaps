@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SatMaps — Newsprint + Electric Blue — Advanced visuals (extra)</title>
+<link rel="stylesheet" href="newsprint.css">
+<link rel="stylesheet" href="newsprint_screens_extra.css">
+</head>
+<body class="sm-extra-body">
+
+<div class="sm-extra-index">
+<h1>SatMaps — Newsprint + Electric Blue — still-missing advanced visuals (§6.2/§6.3 inventory)</h1>
+<p>Header (masthead + stat row) values on every artboard are the REAL 2026-09-25 session snapshot already
+used across the rest of the newsprint pack (regime BEAR, XP 7.6 LOW, net breadth +120, above 50DMA 37.7%,
+risk 2.8% / cap 8%, surv feed 2 sessions behind). <b>Every panel below the stat row on this page is DESIGN
+DUMMY DATA</b> — these instruments (breadth dials/gauges/waffles/bullets, the fully-visual theme drawer,
+setup mini-candle rows, RRG small-multiples) do not yet have a wired real-data renderer to screenshot from;
+the owner approved dummy-but-plausible NSE-shaped values (~2,500-stock universe, breadth 20–80%, McClellan
+±150, RRG tails) for this design pass. Each such panel carries its own warn-outlined
+"DESIGN DUMMY DATA — not real values" stamp, top-right.</p>
+<div class="sm-dummy-note">ALL panel bodies on 07b / 07c / 04b / 08b / 10b / motion stills = DESIGN DUMMY DATA. Only the masthead + stat row = real session values.</div>
+<div style="margin-top:8px">
+<a href="#screen-07b">07b — Breadth instruments (full re-skin)</a>
+<a href="#screen-07c">07c — Breadth instruments — Night Edition</a>
+<a href="#screen-04b">04b — Theme drawer — full visual</a>
+<a href="#screen-08b">08b — Setups — mini-candle rows</a>
+<a href="#screen-10b">10b — RRG — multiples + Play</a>
+<a href="#screen-motion">19–22 — Motion stills (3-frame)</a>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- shared masthead + stat row (REAL 2026-09-25 session values)   -->
+<!-- ============================================================ -->
+<template id="tpl-masthead">
+  <div class="sm-masthead">
+    <div class="sm-brand">
+      <div class="sm-mark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="sm-wordmark">SatMaps</div>
+    </div>
+    <div class="sm-nav"><a class="">TODAY</a><a class="">MAP</a><a class="">FLOW</a><a class="is-selected">BREADTH</a><a class="">SETUPS</a><a class="">RECORD</a><a>MORE &#9662;</a></div>
+    <div class="sm-masthead-right">
+      <div>2026-09-25 &middot; EOD</div>
+      <div><span class="sm-kbd">Ctrl K</span></div>
+      <div class="sm-seg"><span class="is-selected">WORDS</span><span class="">NUMBERS</span></div>
+      <div>&#9881;</div>
+      <div class="sm-status">OFFLINE &middot; EOD</div>
+    </div>
+  </div>
+  <div class="sm-statrow">
+    <div class="sm-stat"><span class="sm-stat-label">Regime</span><span class="sm-stat-value down">BEAR<span class="sm-dot down"></span></span> <span class="sm-stat-sub">1 session</span></div>
+    <div class="sm-stat"><span class="sm-stat-label">XP</span><span class="sm-stat-value">7.6</span> <span class="sm-stat-sub">LOW</span></div>
+    <div class="sm-stat"><span class="sm-stat-label">Net Breadth</span><span class="sm-stat-value up">+120 &#9650;</span></div>
+    <div class="sm-stat"><span class="sm-stat-label">Above 50DMA</span><span class="sm-stat-value">37.7%</span></div>
+    <div class="sm-stat"><span class="sm-stat-label">Risk / Cap</span><span class="sm-stat-value">2.8% / 8%</span></div>
+    <div class="sm-stat sm-warn-stat"><span class="sm-stat-label">Surv Feed</span><span class="sm-stat-value warn" style="font-size:15px">2 SESSIONS BEHIND</span></div>
+  </div>
+</template>
+
+<!-- ============================================================ -->
+<!-- 07b — Breadth instruments, full re-skin (LIGHT)               -->
+<!-- ============================================================ -->
+<section class="sm-extra-screen" id="screen-07b">
+  <h2 class="sm-extra-title">07b — Breadth — every instrument re-skinned + new §6.2 visuals (light)</h2>
+  <div class="sm-artboard-x" id="board-07b" data-theme-slot>
+    <div class="sm-label-strip-x">07b BREADTH INSTRUMENTS (full re-skin) — light</div>
+    <div class="sm-mount-masthead"></div>
+    <div class="sm-dummy-header"><b>Dummy panels:</b> heartbeat &middot; net-breadth gauge &middot; A/D river &middot; participation ridgelines &middot; NH&minus;NL bars &middot; thrust lamps &middot; Stockbee dial &middot; XP dial &middot; McClellan &middot; regime ribbon &middot; MBI bullets&times;6 &middot; participation waffles&times;3 &middot; scrub-cursor frame — all DESIGN DUMMY DATA, plausible NSE shapes only.</div>
+    <div class="sm-panels-mount" data-mount="breadth"></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 07c — same, Night Edition                                     -->
+<!-- ============================================================ -->
+<section class="sm-extra-screen" id="screen-07c">
+  <h2 class="sm-extra-title">07c — Breadth instruments — Night Edition (data-theme=dark, all text &ge;4.5:1)</h2>
+  <div class="sm-artboard-x" id="board-07c" data-theme="dark">
+    <div class="sm-label-strip-x">07c BREADTH INSTRUMENTS — night</div>
+    <div class="sm-mount-masthead"></div>
+    <div class="sm-dummy-header"><b>Dummy panels:</b> same instrument set as 07b, dark palette — DESIGN DUMMY DATA.</div>
+    <div class="sm-panels-mount" data-mount="breadth-night"></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 04b — Theme drawer, full visual                                -->
+<!-- ============================================================ -->
+<section class="sm-extra-screen" id="screen-04b">
+  <h2 class="sm-extra-title">04b — Theme drawer (§5.17) open over TODAY — every section as a visual</h2>
+  <div class="sm-artboard-x sm-fixed-h" id="board-04b" style="height:auto">
+    <div class="sm-label-strip-x">04b THEME DRAWER — FULL VISUAL (COMMODITIES &gt; PRINTING INKS)</div>
+    <div class="sm-mount-masthead"></div>
+    <div class="sm-dummy-header"><b>Dummy panels:</b> the entire drawer body (strength/RS bump/RRG tail/participation/dispersion/turnover/setup-family/slope chart/state-age/seasonality ring/checklist) — DESIGN DUMMY DATA. Behind it, TODAY cards are the real 2026-09-25 render (dimmed, non-interactive backdrop).</div>
+    <div style="position:relative;min-height:1280px;background:var(--newsprint);display:flex">
+      <div class="sm-today-backdrop" data-mount="today-backdrop" style="position:absolute;inset:0;opacity:.35;filter:grayscale(.2);pointer-events:none;overflow:hidden"></div>
+      <div class="sm-tdrawer-x" style="position:relative;margin-left:auto" data-mount="theme-drawer"></div>
+    </div>
+  </div>
+  <h3 class="sm-extra-title" style="margin-top:18px">04b inset — LOW_SAMPLE variant</h3>
+  <div class="sm-artboard-x" style="height:520px;overflow:hidden">
+    <div class="sm-label-strip-x">04b INSET — LOW_SAMPLE THEME (n=3)</div>
+    <div style="padding-top:22px;background:var(--newsprint);height:100%">
+      <div class="sm-tdrawer-x" style="width:620px;height:calc(100% - 0px);overflow-y:auto" data-mount="theme-drawer-lowsample"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 08b — Setups, mini-candle rows                                 -->
+<!-- ============================================================ -->
+<section class="sm-extra-screen" id="screen-08b">
+  <h2 class="sm-extra-title">08b — Setups — per-row mini-candle charts + identifier glyphs (§6.3) + hover-expanded row</h2>
+  <div class="sm-artboard-x" id="board-08b" style="height:auto">
+    <div class="sm-label-strip-x">08b SETUPS — MINI-CANDLES</div>
+    <div class="sm-mount-masthead"></div>
+    <div class="sm-dummy-header"><b>Dummy panel:</b> the setups table below (mini-candles, glyphs, status stamps) — DESIGN DUMMY DATA; row tickers are illustrative, not live scan output.</div>
+    <div style="padding:16px" data-mount="setups-table"></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10b — RRG, multiples + Play                                    -->
+<!-- ============================================================ -->
+<section class="sm-extra-screen" id="screen-10b">
+  <h2 class="sm-extra-title">10b — RRG — single view, "multiples" toggle, and a Play frame mid-animation</h2>
+  <div class="sm-artboard-x" id="board-10b" style="height:auto">
+    <div class="sm-label-strip-x">10b RRG — SINGLE + MULTIPLES + PLAY</div>
+    <div class="sm-mount-masthead"></div>
+    <div class="sm-dummy-header"><b>Dummy panels:</b> RRG single view, small-multiple sector tiles and the Play frame — DESIGN DUMMY DATA (plausible sector tails, not the live rrg.sectors payload).</div>
+    <div data-mount="rrg-single"></div>
+    <div data-mount="rrg-multiples"></div>
+    <div data-mount="rrg-play"></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- Motion stills — 3-frame composites                             -->
+<!-- ============================================================ -->
+<section class="sm-extra-screen" id="screen-motion">
+  <h2 class="sm-extra-title">19–22 — Motion stills (3 frames each, DESIGN DUMMY DATA)</h2>
+
+  <div class="sm-artboard-x" id="board-19" style="height:auto;width:1200px">
+    <div class="sm-label-strip-x">19 MOTION — GAUGE NEEDLE STEP</div>
+    <div class="sm-motion-strip" data-mount="motion-gauge"></div>
+  </div>
+
+  <div class="sm-artboard-x" id="board-20" style="height:auto;width:1200px;margin-top:14px">
+    <div class="sm-label-strip-x">20 MOTION — WAFFLE FILL CASCADE</div>
+    <div class="sm-motion-strip" data-mount="motion-waffle"></div>
+  </div>
+
+  <div class="sm-artboard-x" id="board-21" style="height:auto;width:1200px;margin-top:14px">
+    <div class="sm-label-strip-x">21 MOTION — RRG COMET PLAY</div>
+    <div class="sm-motion-strip" data-mount="motion-rrg"></div>
+  </div>
+
+  <div class="sm-artboard-x" id="board-22" style="height:auto;width:1200px;margin-top:14px">
+    <div class="sm-label-strip-x">22 MOTION — BUMP CHART RE-RANK</div>
+    <div class="sm-motion-strip" data-mount="motion-bump"></div>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   Deterministic pseudo-random (mulberry32) — dummy data only,
+   reproducible across shots. All values below are DESIGN DUMMY
+   DATA per the owner's dummy-visuals authorization.
+   ============================================================ */
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function series(n, seed, base, vol, drift){
+  var rnd = mulberry32(seed); var v = base; var out = [];
+  for (var i=0;i<n;i++){ v += (rnd()-0.5)*vol + (drift||0); out.push(v); }
+  return out;
+}
+function clamp(v,lo,hi){ return Math.max(lo, Math.min(hi, v)); }
+function fmt1(v){ return (Math.round(v*10)/10).toFixed(1); }
+function dummyStamp(){ return '<div class="sm-dummy-stamp">DESIGN DUMMY DATA<br>not real values</div>'; }
+function svgOpen(w,h,extra){ return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" '+(extra||'')+'>'; }
+
+/* ---- 1. Heartbeat: % above 50DMA with regime bands + scrub cursor ---- */
+function heartbeat(seed, withScrub){
+  var w=1520,h=220,pad=40;
+  var n=60; var data = series(n, seed, 40, 9, 0.1).map(function(v){return clamp(v,8,88);});
+  var x = function(i){ return pad + i*(w-2*pad)/(n-1); };
+  var y = function(v){ return h-30 - (v/100)*(h-60); };
+  var pathPts = data.map(function(v,i){ return (i===0?'M':'L')+x(i).toFixed(1)+','+y(v).toFixed(1); }).join(' ');
+  var bands = ''
+    + '<rect x="'+pad+'" y="'+y(100)+'" width="'+(w-2*pad)+'" height="'+(y(60)-y(100))+'" fill="var(--ramp-8)" opacity="0.10"/>'
+    + '<rect x="'+pad+'" y="'+y(60)+'" width="'+(w-2*pad)+'" height="'+(y(30)-y(60))+'" fill="var(--ink-muted)" opacity="0.08"/>'
+    + '<rect x="'+pad+'" y="'+y(30)+'" width="'+(w-2*pad)+'" height="'+(y(0)-y(30))+'" fill="var(--ramp-2)" opacity="0.10"/>';
+  var guides = [0,20,40,60,80,100].map(function(v){
+    return '<line x1="'+pad+'" y1="'+y(v)+'" x2="'+(w-pad)+'" y2="'+y(v)+'" stroke="var(--ink)" stroke-opacity="0.12"/>'
+         + '<text x="6" y="'+(y(v)+4)+'" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">'+v+'%</text>';
+  }).join('');
+  var last = data[data.length-1];
+  var scrubIdx = Math.floor(n*0.62);
+  var scrub = withScrub ? (
+    '<line x1="'+x(scrubIdx)+'" y1="10" x2="'+x(scrubIdx)+'" y2="'+(h-20)+'" stroke="var(--blue)" stroke-width="1.5"/>'
+    + '<circle cx="'+x(scrubIdx)+'" cy="'+y(data[scrubIdx])+'" r="4.5" fill="var(--blue)" stroke="var(--paper)" stroke-width="2"/>'
+  ) : '';
+  var xt = ['09 Aug','23 Aug','06 Sep','20 Sep','25 Sep'];
+  var xticks = xt.map(function(t,i){ return '<text x="'+(pad+i*(w-2*pad)/(xt.length-1)-14)+'" y="'+(h-6)+'" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">'+t+'</text>'; }).join('');
+  var svg = svgOpen(w,h) + bands + guides
+    + '<path d="'+pathPts+'" fill="none" stroke="var(--ink)" stroke-width="2"/>'
+    + '<circle cx="'+x(n-1)+'" cy="'+y(last)+'" r="4" fill="var(--blue)"/>'
+    + scrub + xticks
+    + '<text x="'+(w-pad-70)+'" y="24" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="var(--ink)">'+fmt1(last)+'%</text>'
+    + '</svg>';
+  var tip = withScrub ? '<div class="sm-tooltip" style="position:absolute;left:'+(x(scrubIdx)+30)+'px;top:20px"><div class="sm-tooltip-title">2026-09-05</div>above 50DMA: 41.2%<br>regime: NEUTRAL band</div>' : '';
+  return '<div class="sm-scrub-wrap">'+svg+tip+'</div>';
+}
+
+/* ---- 2. 180 deg net-breadth gauge ---- */
+function semiGauge(value, domainLo, domainHi, label, sublabel, needleColor, w, h, marks){
+  w=w||280; h=h||170;
+  var cx=w/2, cy=h-24, r=Math.min(w/2-20,h-44);
+  function angleFor(v){ var t=(clamp(v,domainLo,domainHi)-domainLo)/(domainHi-domainLo); return Math.PI - t*Math.PI; }
+  function pt(ang, rad){ return [cx+Math.cos(ang)*rad, cy-Math.sin(ang)*rad]; }
+  var arc = '<path d="M '+ (cx-r) +' '+cy+' A '+r+' '+r+' 0 0 1 '+(cx+r)+' '+cy+'" fill="none" stroke="var(--ink)" stroke-width="3"/>';
+  var bands = '';
+  if (marks){
+    marks.forEach(function(m){
+      var a0=angleFor(m.from), a1=angleFor(m.to);
+      var p0=pt(a0,r), p1=pt(a1,r);
+      var large = Math.abs(a0-a1) > Math.PI ? 1 : 0;
+      bands += '<path d="M '+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A '+r+' '+r+' 0 '+large+' 0 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'" fill="none" stroke="'+m.color+'" stroke-width="10" opacity="0.85"/>';
+    });
+  }
+  var ang = angleFor(value);
+  var tip = pt(ang, r-14);
+  var needle = '<line x1="'+cx+'" y1="'+cy+'" x2="'+tip[0].toFixed(1)+'" y2="'+tip[1].toFixed(1)+'" stroke="'+(needleColor||'var(--ink)')+'" stroke-width="3"/>'
+    + '<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+(needleColor||'var(--ink)')+'"/>';
+  var zeroTick = domainLo<0 && domainHi>0 ? (function(){ var a=angleFor(0), p=pt(a,r+6); return '<line x1="'+pt(a,r-6)[0].toFixed(1)+'" y1="'+pt(a,r-6)[1].toFixed(1)+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="var(--ink)" stroke-width="2"/>'; })() : '';
+  var lo = '<text x="'+(cx-r)+'" y="'+(cy+16)+'" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">'+domainLo+'</text>';
+  var hi = '<text x="'+(cx+r-18)+'" y="'+(cy+16)+'" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">'+domainHi+'</text>';
+  var valTxt = '<text x="'+cx+'" y="'+(cy+20)+'" text-anchor="middle" font-family="var(--font-mono)" font-size="20" font-weight="700" fill="var(--ink)">'+value+'</text>';
+  var labelTxt = '<text x="'+cx+'" y="14" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)" text-transform="uppercase">'+(sublabel||'')+'</text>';
+  return svgOpen(w,h) + arc + bands + zeroTick + needle + lo + hi + valTxt + labelTxt + '</svg>';
+}
+
+/* ---- 3. A/D river (mirrored area) ---- */
+function adRiver(seed){
+  var w=1520,h=200,pad=40; var n=60;
+  var rnd = mulberry32(seed);
+  var up=[], down=[];
+  for (var i=0;i<n;i++){ var a=800+ (rnd()-0.5)*700; var d=800-(a-800); up.push(clamp(a,150,1700)); down.push(clamp(2500-a-up[i]*0+ (rnd()-0.5)*300,150,1700)); }
+  var x=function(i){return pad+i*(w-2*pad)/(n-1);};
+  var maxV = 1900; var midY=h/2;
+  var scale = (h/2-20)/maxV;
+  function areaPath(vals, sign){
+    var top = vals.map(function(v,i){return (i===0?'M':'L')+x(i).toFixed(1)+','+(midY - sign*v*scale).toFixed(1);}).join(' ');
+    return top + ' L'+x(n-1).toFixed(1)+','+midY+' L'+x(0).toFixed(1)+','+midY+' Z';
+  }
+  var svg = svgOpen(w,h)
+    + '<line x1="'+pad+'" y1="'+midY+'" x2="'+(w-pad)+'" y2="'+midY+'" stroke="var(--ink)" stroke-width="1.5"/>'
+    + '<path d="'+areaPath(up,1)+'" fill="var(--up)" opacity="0.55"/>'
+    + '<path d="'+areaPath(down,-1)+'" fill="var(--down)" opacity="0.55"/>'
+    + '<text x="8" y="16" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">advancing turnover</text>'
+    + '<text x="8" y="'+(h-6)+'" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">declining turnover</text>'
+    + '</svg>';
+  return svg;
+}
+
+/* ---- 4. Participation ridgelines (20/50/200 DMA) ---- */
+function ridgelines(seed){
+  var w=1520,h=260,pad=40; var n=60;
+  var rows = [
+    {label:'ABOVE 20DMA', seed:seed+1, base:44, vol:22, color:'var(--up)'},
+    {label:'ABOVE 50DMA', seed:seed+2, base:38, vol:14, color:'var(--ink)'},
+    {label:'ABOVE 200DMA', seed:seed+3, base:52, vol:9, color:'var(--blue)'}
+  ];
+  var rowH = h/3;
+  var out = svgOpen(w,h);
+  rows.forEach(function(r, ri){
+    var data = series(n, r.seed, r.base, r.vol, 0).map(function(v){return clamp(v,5,95);});
+    var x=function(i){return pad+i*(w-2*pad)/(n-1);};
+    var baseY = (ri+1)*rowH - 14;
+    var y=function(v){return baseY - (v/100)*(rowH-24);};
+    var top = data.map(function(v,i){return (i===0?'M':'L')+x(i).toFixed(1)+','+y(v).toFixed(1);}).join(' ');
+    var area = top + ' L'+x(n-1).toFixed(1)+','+baseY+' L'+x(0).toFixed(1)+','+baseY+' Z';
+    out += '<path d="'+area+'" fill="'+r.color+'" opacity="0.16"/>'
+         + '<path d="'+top+'" fill="none" stroke="'+r.color+'" stroke-width="2"/>'
+         + '<text x="8" y="'+(baseY-rowH+30)+'" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)" text-transform="uppercase">'+r.label+'</text>'
+         + '<text x="'+(w-70)+'" y="'+(baseY-4)+'" font-family="var(--font-mono)" font-size="13" font-weight="700" fill="'+r.color+'">'+fmt1(data[n-1])+'%</text>';
+  });
+  return out+'</svg>';
+}
+
+/* ---- 5. NH-NL diverging bars + net line ---- */
+function nhNlBars(seed){
+  var w=1520,h=220,pad=40; var n=40;
+  var rnd = mulberry32(seed);
+  var nh=[], nl=[], net=[];
+  var cum=0;
+  for (var i=0;i<n;i++){ var h1=Math.round(rnd()*70+5); var l1=Math.round(rnd()*55+3); nh.push(h1); nl.push(-l1); cum += (h1-l1); net.push(cum); }
+  var barW=(w-2*pad)/n*0.62;
+  var x=function(i){return pad+i*(w-2*pad)/n;};
+  var zero=h/2;
+  var scale=(h/2-20)/90;
+  var bars = '';
+  for (var i2=0;i2<n;i2++){
+    bars += '<rect x="'+x(i2).toFixed(1)+'" y="'+(zero-nh[i2]*scale).toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+(nh[i2]*scale).toFixed(1)+'" fill="var(--up)"/>';
+    bars += '<rect x="'+x(i2).toFixed(1)+'" y="'+zero+'" width="'+barW.toFixed(1)+'" height="'+(-nl[i2]*scale).toFixed(1)+'" fill="var(--down)"/>';
+  }
+  var maxNet=Math.max.apply(null,net.map(Math.abs))||1;
+  var netScale=(h/2-24)/maxNet;
+  var netPath = net.map(function(v,i){return (i===0?'M':'L')+(x(i)+barW/2).toFixed(1)+','+(zero-v*netScale).toFixed(1);}).join(' ');
+  return svgOpen(w,h)
+    + '<line x1="'+pad+'" y1="'+zero+'" x2="'+(w-pad)+'" y2="'+zero+'" stroke="var(--ink)" stroke-width="1.5"/>'
+    + bars
+    + '<path d="'+netPath+'" fill="none" stroke="var(--blue)" stroke-width="2"/>'
+    + '<text x="8" y="16" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">NH (52w) / NL (52w) &middot; blue = cumulative net line</text>'
+    + '</svg>';
+}
+
+/* ---- 6. Thrust lamps ---- */
+function thrustLamps(){
+  var lamps = [
+    {t:'BRD90', lit:true}, {t:'ZWEIG', lit:true}, {t:'WM99', lit:false},
+    {t:'NHNL', lit:true}, {t:'VOL9:1', lit:false}, {t:'MCL+', lit:false}
+  ];
+  return '<div class="sm-lamps">' + lamps.map(function(l){
+    return '<div style="text-align:center"><div class="sm-lamp '+(l.lit?'lit':'unlit')+'">'+(l.lit?'&#9679;':'&middot;')+'</div>'
+      + '<div style="font-family:var(--font-mono);font-size:9px;color:var(--ink-muted);margin-top:3px">'+l.t+'</div></div>';
+  }).join('') + '</div>';
+}
+
+/* ---- 7. Stockbee ratio dial (0-4, mark at 1.0, two needles) ---- */
+function stockbeeDial(){
+  var w=320,h=190,cx=w/2,cy=h-26,r=110;
+  function angleFor(v){ var t=clamp(v,0,4)/4; return Math.PI - t*Math.PI; }
+  function pt(ang,rad){ return [cx+Math.cos(ang)*rad, cy-Math.sin(ang)*rad]; }
+  var r5=2.3, r10=1.15;
+  var a5=angleFor(r5), a10=angleFor(r10);
+  var p5=pt(a5,r-10), p10=pt(a10,r-24);
+  var oneA = angleFor(1), oneP0=pt(oneA,r-6), oneP1=pt(oneA,r+6);
+  var ticks=[0,1,2,3,4].map(function(v){ var a=angleFor(v),p=pt(a,r+4); return '<text x="'+(p[0]-6)+'" y="'+(p[1]+4)+'" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">'+v+'</text>'; }).join('');
+  return svgOpen(w,h)
+    + '<path d="M '+(cx-r)+' '+cy+' A '+r+' '+r+' 0 0 1 '+(cx+r)+' '+cy+'" fill="none" stroke="var(--ink)" stroke-width="3"/>'
+    + '<line x1="'+oneP0[0].toFixed(1)+'" y1="'+oneP0[1].toFixed(1)+'" x2="'+oneP1[0].toFixed(1)+'" y2="'+oneP1[1].toFixed(1)+'" stroke="var(--ink)" stroke-width="3"/>'
+    + ticks
+    + '<line x1="'+cx+'" y1="'+cy+'" x2="'+p5[0].toFixed(1)+'" y2="'+p5[1].toFixed(1)+'" stroke="var(--blue)" stroke-width="3"/>'
+    + '<line x1="'+cx+'" y1="'+cy+'" x2="'+p10[0].toFixed(1)+'" y2="'+p10[1].toFixed(1)+'" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>'
+    + '<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="var(--ink)"/>'
+    + '<text x="'+cx+'" y="16" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">1.0 = neutral</text>'
+    + '<text x="10" y="'+(h-6)+'" font-family="var(--font-mono)" font-size="12" fill="var(--blue)">ratio5 '+r5.toFixed(2)+'&times;</text>'
+    + '<text x="'+(w-100)+'" y="'+(h-6)+'" font-family="var(--font-mono)" font-size="12" fill="var(--ink)">ratio10 '+r10.toFixed(2)+'&times;</text>'
+    + '</svg>';
+}
+
+/* ---- 8. XP dial with fear/greed bands ---- */
+function xpDial(){
+  var marks=[
+    {from:0,to:20,color:'var(--down)'},
+    {from:20,to:40,color:'var(--warn)'},
+    {from:40,to:60,color:'var(--ink-muted)'},
+    {from:60,to:80,color:'var(--ramp-7)'},
+    {from:80,to:100,color:'var(--up)'}
+  ];
+  return semiGauge(42, 0, 100, '', 'XP &middot; EXTREME FEAR &#8592; &#8594; EXTREME GREED', 'var(--ink)', 320, 190, marks);
+}
+
+/* ---- 9. McClellan oscillator (RANA/EMA19/EMA39, +-100 guides, crossover dots) ---- */
+function mcClellan(seed){
+  var w=1520,h=240,pad=40; var n=90;
+  var rana = series(n, seed, 0, 90, 0).map(function(v,i,a){return v*0.55;});
+  function ema(vals, span){ var k=2/(span+1); var out=[]; var prev=vals[0]; vals.forEach(function(v,i){ prev = i===0?v:(v*k+prev*(1-k)); out.push(prev); }); return out; }
+  var e19 = ema(rana,19), e39 = ema(rana,39);
+  var x=function(i){return pad+i*(w-2*pad)/(n-1);};
+  var y=function(v){return h/2 - clamp(v,-150,150)/150*(h/2-24);};
+  function pathOf(vals){ return vals.map(function(v,i){return (i===0?'M':'L')+x(i).toFixed(1)+','+y(v).toFixed(1);}).join(' '); }
+  var crossings='';
+  for (var i=1;i<n;i++){
+    if ((e19[i-1]-e39[i-1])*(e19[i]-e39[i]) < 0){
+      crossings += '<circle cx="'+x(i).toFixed(1)+'" cy="'+y(e19[i]).toFixed(1)+'" r="4" fill="var(--blue)"/>';
+    }
+  }
+  var guides=[100,0,-100].map(function(v){ return '<line x1="'+pad+'" y1="'+y(v)+'" x2="'+(w-pad)+'" y2="'+y(v)+'" stroke="'+(v===0?'var(--ink)':'var(--ink-muted)')+'" stroke-width="'+(v===0?1.5:1)+'" stroke-dasharray="'+(v===0?'0':'5 4')+'" opacity="'+(v===0?1:0.5)+'"/>'
+    + '<text x="4" y="'+(y(v)-3)+'" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">'+v+'</text>'; }).join('');
+  return svgOpen(w,h) + guides
+    + '<path d="'+pathOf(rana)+'" fill="none" stroke="var(--ink-muted)" stroke-width="1.5" opacity="0.6"/>'
+    + '<path d="'+pathOf(e19)+'" fill="none" stroke="var(--blue)" stroke-width="2"/>'
+    + '<path d="'+pathOf(e39)+'" fill="none" stroke="var(--down)" stroke-width="2"/>'
+    + crossings
+    + '<text x="'+(w-260)+'" y="18" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">RANA (grey) &middot; EMA19 (blue) &middot; EMA39 (red) &middot; &#9679; = crossover</text>'
+    + '</svg>';
+}
+
+/* ---- 10. Regime timeline ribbon with flip markers ---- */
+function regimeRibbon(){
+  var days=60; var seq=[]; var rnd=mulberry32(77);
+  var state='NEUTRAL';
+  for (var i=0;i<days;i++){
+    if (rnd()<0.06) state = state==='BULL'?'NEUTRAL':(state==='BEAR'?'NEUTRAL':(rnd()<0.5?'BULL':'BEAR'));
+    seq.push(state);
+  }
+  seq[seq.length-1]='BEAR';
+  var w=1520,h=70,pad=8; var cell=(w-2*pad)/days;
+  var cells=''; var flips='';
+  var prev=null;
+  for (var i2=0;i2<days;i2++){
+    var s=seq[i2];
+    var color = s==='BULL'?'var(--ramp-7)':(s==='BEAR'?'var(--ramp-3)':'var(--hover)');
+    cells += '<rect x="'+(pad+i2*cell).toFixed(1)+'" y="18" width="'+(cell-2).toFixed(1)+'" height="28" fill="'+color+'"/>';
+    if (prev && prev!==s){ flips += '<polygon points="'+(pad+i2*cell)+',10 '+(pad+i2*cell-5)+',2 '+(pad+i2*cell+5)+',2'+'" fill="var(--ink)"/>'; }
+    prev=s;
+  }
+  return svgOpen(w,h) + cells + flips
+    + '<text x="'+pad+'" y="60" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">01 Jul</text>'
+    + '<text x="'+(w-70)+'" y="60" font-family="var(--font-mono)" font-size="11" fill="var(--ink-muted)">25 Sep</text>'
+    + '<text x="'+(w-260)+'" y="12" font-family="var(--font-mono)" font-size="11" fill="var(--warn)">BEAR since 2026-09-24 &middot; &#9650; = flip</text>'
+    + '</svg>';
+}
+
+/* ---- 11. MBI bullet charts x6 ---- */
+function bullet(label, value, target, domainMax, bands){
+  var w=380,h=52,pad=10, barY=18, barH=16;
+  var scale=(w-2*pad)/domainMax;
+  var bandsSvg = bands.map(function(b){ return '<rect x="'+(pad+b.from*scale).toFixed(1)+'" y="'+barY+'" width="'+((b.to-b.from)*scale).toFixed(1)+'" height="'+barH+'" fill="'+b.color+'" opacity="0.28"/>'; }).join('');
+  var valW = clamp(value,0,domainMax)*scale;
+  return '<div class="sm-mini-label">'+label+'</div>' + svgOpen(w,h)
+    + bandsSvg
+    + '<rect x="'+pad+'" y="'+(barY+5)+'" width="'+valW.toFixed(1)+'" height="'+(barH-10)+'" fill="var(--ink)"/>'
+    + '<line x1="'+(pad+target*scale).toFixed(1)+'" y1="'+(barY-3)+'" x2="'+(pad+target*scale).toFixed(1)+'" y2="'+(barY+barH+3)+'" stroke="var(--blue)" stroke-width="3"/>'
+    + '<text x="'+(w-pad-2)+'" y="'+(barY+barH+2)+'" text-anchor="end" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--ink)">'+fmt1(value)+'</text>'
+    + '</svg>';
+}
+function mbiBullets(){
+  var defs = [
+    {label:'R10 (10DMA breadth)', value:58, target:50, max:100, bands:[{from:0,to:40,color:'var(--down)'},{from:40,to:60,color:'var(--warn)'},{from:60,to:100,color:'var(--up)'}]},
+    {label:'R20 (20DMA breadth)', value:44, target:50, max:100, bands:[{from:0,to:40,color:'var(--down)'},{from:40,to:60,color:'var(--warn)'},{from:60,to:100,color:'var(--up)'}]},
+    {label:'R50 (50DMA breadth)', value:37.7, target:50, max:100, bands:[{from:0,to:40,color:'var(--down)'},{from:40,to:60,color:'var(--warn)'},{from:60,to:100,color:'var(--up)'}]},
+    {label:'R200 (200DMA breadth)', value:52, target:50, max:100, bands:[{from:0,to:40,color:'var(--down)'},{from:40,to:60,color:'var(--warn)'},{from:60,to:100,color:'var(--up)'}]},
+    {label:'NHNL (52w)', value:12, target:0, max:100, bands:[{from:0,to:30,color:'var(--down)'},{from:30,to:70,color:'var(--warn)'},{from:70,to:100,color:'var(--up)'}]},
+    {label:'4.5R (dispersion)', value:63, target:55, max:100, bands:[{from:0,to:40,color:'var(--down)'},{from:40,to:60,color:'var(--warn)'},{from:60,to:100,color:'var(--up)'}]}
+  ];
+  return '<div class="sm-grid-3">' + defs.map(function(d){ return '<div>'+bullet(d.label,d.value,d.target,d.max,d.bands)+'</div>'; }).join('') + '</div>'
+    + '<div class="sm-panel-cap">20-day calendar heat strip (day colour by score) omitted here — see §5 masthead health blocks; bullet fill steps left&#8594;right on load, hover shows value + rule.</div>';
+}
+
+/* ---- 12. Participation waffles x3 ---- */
+function waffle(pct, color, label, cascadeDelayBase){
+  var cells=''; var n=100; var filled=Math.round(pct);
+  for (var i=0;i<n;i++){
+    var col=i%10, row=Math.floor(i/10);
+    var isFilled = i<filled;
+    cells += '<rect x="'+(col*16)+'" y="'+(row*16)+'" width="14" height="14" fill="'+(isFilled?color:'var(--hover)')+'" class="wcell" style="animation-delay:'+((cascadeDelayBase||0)+i*3)+'ms"/>';
+  }
+  return '<div class="sm-mini-label">'+label+' &middot; '+pct+'%</div>' + svgOpen(160,160) + cells + '</svg>';
+}
+function waffles3(){
+  return '<div class="sm-grid-3">'
+    + '<div>'+waffle(62,'var(--up)','above 20DMA')+'</div>'
+    + '<div>'+waffle(55,'var(--up)','above 50DMA')+'</div>'
+    + '<div>'+waffle(71,'var(--up)','above 200DMA')+'</div>'
+    + '</div>';
+}
+
+/* ---- panel wrapper ---- */
+function panel(name, caption, bodyHtml, dummy){
+  return '<div class="sm-panel">' + (dummy===false?'':dummyStamp())
+    + '<div class="sm-panel-flag"><span class="name">'+name+'</span><span class="caption">'+caption+'</span></div>'
+    + '<div class="sm-panel-body">'+bodyHtml+'</div></div>';
+}
+
+function breadthPanels(){
+  var out = '';
+  out += panel('1 &middot; Heartbeat &middot; % above 50DMA', 'window: 60D', heartbeat(1, true));
+  out += panel('2 &middot; Net-breadth gauge (180&deg;)', 'today', '<div style="display:flex;justify-content:center">'+semiGauge(185,-800,800,'','ADV &minus; DEC (count)','var(--up)',360,200,[{from:-800,to:-200,color:'var(--down)'},{from:-200,to:200,color:'var(--ink-muted)'},{from:200,to:800,color:'var(--up)'}])+'</div>');
+  out += panel('3 &middot; A/D river', 'up-stream / down-stream turnover, 60D', adRiver(2));
+  out += panel('4 &middot; Participation ridgelines', '20 / 50 / 200 DMA, 60D', ridgelines(3));
+  out += panel('5 &middot; NH &minus; NL diverging bars', '52-week highs/lows, 40D + net line', nhNlBars(4));
+  out += panel('6 &middot; Thrust lamps', 'lit = fired today', thrustLamps());
+  out += panel('7 &middot; Stockbee ratio dial', 'up/down volume ratio, 0&ndash;4 domain', '<div style="display:flex;justify-content:center">'+stockbeeDial()+'</div>');
+  out += panel('8 &middot; XP dial (fear/greed)', 'MidsmallCap 400 breadth energy', '<div style="display:flex;justify-content:center">'+xpDial()+'</div>');
+  out += panel('9 &middot; McClellan oscillator', 'RANA / EMA19 / EMA39, &plusmn;100 guides', mcClellan(5));
+  out += panel('10 &middot; Regime timeline ribbon', '60 sessions, flip markers', regimeRibbon());
+  out += panel('11 &middot; MBI bullet charts (&times;6)', 'value vs threshold band', mbiBullets());
+  out += panel('12 &middot; Participation waffles (&times;3)', '10&times;10, staggered fill', waffles3());
+  return out;
+}
+
+/* ============================================================
+   Theme drawer — full visual (§5.17), all sections rendered
+   ============================================================ */
+function strengthStrip(){
+  var windows=[{l:'1D',v:0.4},{l:'5D',v:2.1},{l:'20D',v:6.3},{l:'63D',v:9.7}];
+  var max=12;
+  return '<div class="sm-grid-4">' + windows.map(function(w){
+    var pct = clamp(Math.abs(w.v)/max,0,1)*100;
+    var color = w.v>=0 ? 'var(--up)':'var(--down)';
+    return '<div><div class="sm-mini-label">'+w.l+'</div>'
+      + '<div style="height:18px;background:var(--hover);position:relative;border:1px solid var(--ink)">'
+      + '<div style="position:absolute;left:0;top:0;bottom:0;width:'+pct.toFixed(0)+'%;background:'+color+'"></div></div>'
+      + '<div class="num" style="font-size:13px;margin-top:3px;color:'+color+'">'+(w.v>=0?'+':'')+w.v.toFixed(1)+'pp</div></div>';
+  }).join('') + '</div>';
+}
+function bumpChart(){
+  var w=560,h=180,pad=30; var windows=6;
+  var themes=[{n:'PRINTING INKS',color:'var(--blue)',ranks:[11,9,7,5,4,3]},{n:'SUGAR',color:'var(--ink)',ranks:[3,4,6,8,7,9]},{n:'CONSULTING',color:'var(--up)',ranks:[1,1,2,1,1,1]},{n:'JUTE',color:'var(--ink-muted)',ranks:[14,13,15,14,13,14]}];
+  var x=function(i){return pad+i*(w-2*pad)/(windows-1);};
+  var y=function(r){return pad+ (r-1)*(h-2*pad)/14;};
+  var lines = themes.map(function(t){
+    var d = t.ranks.map(function(r,i){return (i===0?'M':'L')+x(i).toFixed(1)+','+y(r).toFixed(1);}).join(' ');
+    var dots = t.ranks.map(function(r,i){return '<circle cx="'+x(i).toFixed(1)+'" cy="'+y(r).toFixed(1)+'" r="4" fill="'+t.color+'"/>';}).join('');
+    return '<path d="'+d+'" fill="none" stroke="'+t.color+'" stroke-width="'+(t.n==='PRINTING INKS'?3:1.5)+'"/>' + dots;
+  }).join('');
+  var labels = ['1M','3W','2W','1W','5D','1D'].map(function(l,i){return '<text x="'+(x(i)-8)+'" y="'+(h-6)+'" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">'+l+'</text>';}).join('');
+  return svgOpen(w,h) + lines + labels + '<text x="'+pad+'" y="14" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">rank 1 = strongest RS63 among 188 sub-industries</text></svg>';
+}
+function sectorRrgMini(){
+  var w=260,h=180,cx=w/2,cy=h/2;
+  var pts = [[cx-90,cy+70],[cx-60,cy+30],[cx-20,cy+5],[cx+20,cy-15],[cx+55,cy-40],[cx+85,cy-58]];
+  var path = pts.map(function(p,i){return (i===0?'M':'L')+p[0]+','+p[1];}).join(' ');
+  return svgOpen(w,h)
+    + '<rect x="0" y="0" width="'+w/2+'" height="'+h/2+'" fill="var(--blue)" opacity="0.06"/>'
+    + '<rect x="'+w/2+'" y="0" width="'+w/2+'" height="'+h/2+'" fill="var(--up)" opacity="0.08"/>'
+    + '<rect x="0" y="'+h/2+'" width="'+w/2+'" height="'+h/2+'" fill="var(--down)" opacity="0.08"/>'
+    + '<rect x="'+w/2+'" y="'+h/2+'" width="'+w/2+'" height="'+h/2+'" fill="var(--warn)" opacity="0.06"/>'
+    + '<line x1="'+w/2+'" y1="0" x2="'+w/2+'" y2="'+h+'" stroke="var(--ink)" stroke-width="1.5"/>'
+    + '<line x1="0" y1="'+h/2+'" x2="'+w+'" y2="'+h/2+'" stroke="var(--ink)" stroke-width="1.5"/>'
+    + '<path d="'+path+'" fill="none" stroke="var(--blue)" stroke-width="2.5"/>'
+    + pts.map(function(p,i){return i===pts.length-1?'<rect x="'+(p[0]-4)+'" y="'+(p[1]-4)+'" width="8" height="8" fill="var(--blue)"/>':'';}).join('')
+    + '<text x="8" y="14" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">LEADING</text>'
+    + '<text x="'+(w-70)+'" y="'+(h-6)+'" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">LAGGING</text>'
+    + '</svg>';
+}
+function dotStrip(){
+  var w=520,h=46; var rnd=mulberry32(9);
+  var pts=[]; for (var i=0;i<12;i++) pts.push((rnd()-0.5)*10);
+  var min=-6,max=8; var x=function(v){return 20+((v-min)/(max-min))*(w-40);};
+  var circles = pts.map(function(v){ return '<circle cx="'+x(v).toFixed(1)+'" cy="23" r="4" fill="'+(v>=0?'var(--up)':'var(--down)')+'" opacity="0.75"/>'; }).join('');
+  return svgOpen(w,h) + '<line x1="'+x(0)+'" y1="8" x2="'+x(0)+'" y2="38" stroke="var(--ink)" stroke-width="1"/>' + circles
+    + '<text x="4" y="'+(h-2)+'" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">member 1D return dispersion &middot; 0 line marked</text></svg>';
+}
+function setupFamilyStack(){
+  var segs=[{l:'Breakout',v:3,c:'var(--up)'},{l:'Pullback',v:2,c:'var(--ramp-7)'},{l:'EP',v:1,c:'var(--blue)'},{l:'IPO',v:0,c:'var(--ink-muted)'}];
+  var total=segs.reduce(function(a,s){return a+s.v;},0)||1;
+  var w=520,h=30,x=0;
+  var bars = segs.map(function(s){ var wid=(s.v/total)*w; var r='<rect x="'+x.toFixed(1)+'" y="0" width="'+wid.toFixed(1)+'" height="'+h+'" fill="'+s.c+'"/>'; x+=wid; return r; }).join('');
+  var legend = segs.map(function(s){return '<span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-family:var(--font-mono);font-size:11px"><span style="width:10px;height:10px;background:'+s.c+';display:inline-block"></span>'+s.l+' '+s.v+'</span>';}).join('');
+  return svgOpen(w,h) + bars + '</svg>' + '<div style="margin-top:6px">'+legend+'</div>';
+}
+function slopeChart(){
+  var w=520,h=160,pad=30;
+  var leaders=[{n:'KAYNES',v0:1.2,v1:4.0},{n:'HAL',v0:0.3,v1:0.5},{n:'BEL',v0:0.1,v1:0.4}];
+  var laggards=[{n:'DATAPAT',v0:0.2,v1:-0.9}];
+  var all=leaders.concat(laggards);
+  var vmax=5,vmin=-2;
+  var y=function(v){return pad+(1-(v-vmin)/(vmax-vmin))*(h-2*pad);};
+  var lines = all.map(function(s){
+    var col = s.v1>=0?'var(--up)':'var(--down)';
+    return '<line x1="'+pad+'" y1="'+y(s.v0).toFixed(1)+'" x2="'+(w-pad-60)+'" y2="'+y(s.v1).toFixed(1)+'" stroke="'+col+'" stroke-width="2"/>'
+      + '<circle cx="'+pad+'" cy="'+y(s.v0).toFixed(1)+'" r="3.5" fill="'+col+'"/>'
+      + '<circle cx="'+(w-pad-60)+'" cy="'+y(s.v1).toFixed(1)+'" r="3.5" fill="'+col+'"/>'
+      + '<text x="'+(w-pad-54)+'" y="'+(y(s.v1).toFixed(1)*1+4)+'" font-family="var(--font-mono)" font-size="11" fill="'+col+'">'+s.n+' '+(s.v1>=0?'+':'')+s.v1.toFixed(1)+'</text>';
+  }).join('');
+  return svgOpen(w,h) + '<text x="'+pad+'" y="14" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">RS63 pctile: before &#8594; now</text>' + lines + '</svg>';
+}
+function stateAgeTimeline(){
+  var w=520,h=40; var since=6, total=20;
+  var x0=20,x1=w-20;
+  var markerX=x0+(since/total)*(x1-x0);
+  return svgOpen(w,h) + '<line x1="'+x0+'" y1="20" x2="'+x1+'" y2="20" stroke="var(--ink)" stroke-width="2"/>'
+    + '<circle cx="'+markerX+'" cy="20" r="5" fill="var(--blue)"/>'
+    + '<text x="'+markerX+'" y="12" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--blue)">since</text>'
+    + '<text x="'+x1+'" y="34" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">today</text>'
+    + '</svg>' + '<div class="sm-panel-cap">state age: 6 sessions &middot; market cycle day: n/a</div>';
+}
+function seasonalityRing(){
+  var months=['J','F','M','A','M','J','J','A','S','O','N','D'];
+  var rnd=mulberry32(21);
+  var w=200,h=200,cx=w/2,cy=h/2,rOuter=90,rInner=40;
+  var segs='';
+  months.forEach(function(m,i){
+    var a0=(i/12)*2*Math.PI-Math.PI/2, a1=((i+1)/12)*2*Math.PI-Math.PI/2;
+    var v=(rnd()-0.5)*8;
+    var color = v>=0?'var(--up)':'var(--down)';
+    var op = clamp(Math.abs(v)/4,0.15,0.9);
+    function pt(a,r){return [cx+Math.cos(a)*r, cy+Math.sin(a)*r];}
+    var p0o=pt(a0,rOuter),p1o=pt(a1,rOuter),p0i=pt(a1,rInner),p1i=pt(a0,rInner);
+    segs += '<path d="M '+p0o[0].toFixed(1)+' '+p0o[1].toFixed(1)+' A '+rOuter+' '+rOuter+' 0 0 1 '+p1o[0].toFixed(1)+' '+p1o[1].toFixed(1)+' L '+p0i[0].toFixed(1)+' '+p0i[1].toFixed(1)+' A '+rInner+' '+rInner+' 0 0 0 '+p1i[0].toFixed(1)+' '+p1i[1].toFixed(1)+' Z" fill="'+color+'" opacity="'+op.toFixed(2)+'" stroke="var(--paper)" stroke-width="1"/>';
+    var mid=(a0+a1)/2, lp=pt(mid,(rOuter+rInner)/2+ (rOuter-rInner)/2 + 12);
+  });
+  var labels = months.map(function(m,i){ var a=((i+0.5)/12)*2*Math.PI-Math.PI/2; var p=[cx+Math.cos(a)*(rOuter+12), cy+Math.sin(a)*(rOuter+12)]; return '<text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">'+m+'</text>'; }).join('');
+  return svgOpen(w,h) + segs + labels + '</svg>';
+}
+function checklistStamps(){
+  var items=[{l:'RVOL&gt;2',ok:true},{l:'RS&gt;90',ok:false},{l:'near 52w hi',ok:true},{l:'group RS top10%',ok:true}];
+  return items.map(function(it){
+    return '<span class="sm-stamp '+(it.ok?'sm-stamp--up':'sm-stamp--down')+'" style="margin-right:6px">'+(it.ok?'&#10003; ':'&#10007; ')+it.l+'</span>';
+  }).join('');
+}
+
+function themeDrawerBody(lowSample){
+  var warnBanner = lowSample ? '<div class="sm-banner sm-banner--warn">Only 3 names — read with care</div>' : '';
+  var members = lowSample ? '3 names' : '12 names';
+  var body = ''
+    + '<div class="head"><div style="display:flex;justify-content:space-between;align-items:baseline"><div><span style="font-family:var(--font-ui);font-weight:700;font-size:18px">COMMODITIES &#8250; PRINTING INKS'+(lowSample?' (LOW SAMPLE)':'')+'</span></div><span style="cursor:pointer">&times;</span></div>'
+    + '<div style="margin-top:6px;display:flex;gap:10px;align-items:baseline"><span class="sm-rank sm-rank--gold">#1</span><span class="sm-stamp sm-stamp--up">PERSIST</span><span class="sm-stamp sm-stamp--up">STRONG</span><span class="num" style="font-size:32px;margin-left:auto;color:var(--up)">+0.54%</span></div>'
+    + '<div class="num" style="font-size:12px;opacity:.8;margin-top:4px">'+members+' &middot; &#8377;4,210 Cr &middot; rVol 1.4&times; &middot; data 25 Sep 2026</div></div>'
+    + warnBanner
+    + '<div class="sec"><div class="flag">STRENGTH</div>' + strengthStrip()
+      + '<div style="margin-top:10px">' + bumpChart() + '</div>'
+      + '<div style="margin-top:10px"><div class="sm-mini-label">sector RRG tail (parent: Commodities)</div>' + sectorRrgMini() + '</div></div>'
+    + '<div class="sec"><div class="flag">PARTICIPATION</div>'
+      + (lowSample ? '<div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">n/a (fewer than 5 names)</div>' : ('<div class="sm-grid-3"><div>'+waffle(67,'var(--up)','above 20DMA')+'</div><div>'+waffle(58,'var(--up)','above 50DMA')+'</div><div>'+waffle(75,'var(--up)','above 200DMA')+'</div></div>'
+      + '<div style="margin-top:10px"><div class="sm-mini-label">adv 8 / dec 4</div><div style="height:14px;border:2px solid var(--ink);display:flex;width:260px"><div style="width:67%;background:var(--up)"></div><div style="width:33%;background:var(--down)"></div></div></div>'
+      + '<div style="margin-top:10px">' + dotStrip() + '</div>'))
+      + '</div>'
+    + '<div class="sec"><div class="flag">MONEY</div><div class="num" style="font-size:13px">turnover &#8377;4,210 Cr &middot; rVol 1.4&times; &middot; delivery 52% (20d 47%)</div>'
+      + '<div style="margin-top:8px" class="sm-mini-label">turnover / rVol (thick bars)</div>'
+      + '<div style="display:flex;gap:16px;align-items:flex-end;height:60px">'
+      + '<div style="width:60px;height:'+(4210/6000*60).toFixed(0)+'px;background:var(--ink)"></div>'
+      + '<div style="width:60px;height:'+(1.4/3*60).toFixed(0)+'px;background:var(--blue)"></div>'
+      + '</div>'
+      + '<div style="margin-top:8px"><span class="sm-stamp sm-stamp--warn">shadow &middot; not validated</span> burst habit: 3 members</div></div>'
+    + '<div class="sec"><div class="flag">STRUCTURE</div>'
+      + '<div class="sm-mini-label">setups by family</div>' + setupFamilyStack()
+      + '<div style="margin-top:6px"><span class="sm-stamp sm-stamp--warn">shadow &middot; not validated</span> tight coils: 2</div>'
+      + '<div style="margin-top:10px"><div class="sm-mini-label">leaders / laggards (RS63 pctile slope)</div>' + slopeChart() + '</div></div>'
+    + '<div class="sec"><div class="flag">CHECKLIST (PIN-15-002) <span class="sm-stamp sm-stamp--warn" style="margin-left:6px">shadow &middot; not validated</span></div>' + checklistStamps() + '</div>'
+    + '<div class="sec"><div class="flag">TIMING</div>' + stateAgeTimeline() + '</div>'
+    + '<div class="sec"><div class="flag">SEASONALITY (row 83) <span class="sm-stamp sm-stamp--warn" style="margin-left:6px">shadow &middot; not validated</span></div>'
+      + '<div class="sm-ring-wrap">' + seasonalityRing() + '<div class="num" style="font-size:12px;color:var(--ink-muted)">observed history &middot; not a forecast<br>17 years, 12 obs/month<br><span class="sm-dummy-stamp" style="position:static;display:inline-block;margin-top:6px">DESIGN DUMMY DATA</span></div></div></div>'
+    + '<div style="padding:10px 16px;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">Shadow items are Lab candidates, not signals.'+(lowSample?' LOW_SAMPLE: read every roll-up with care.':'')+'</div>';
+  return body;
+}
+
+/* ============================================================
+   08b — Setups mini-candle table
+   ============================================================ */
+function miniCandles(seed, n, triggerBand, stopBand){
+  n=n||30;
+  var w=180,h=54,pad=4;
+  var closes = series(n, seed, 100, 3, 0.15);
+  var barW=(w-2*pad)/n;
+  var min=Math.min.apply(null,closes)-2, max=Math.max.apply(null,closes)+2;
+  var y=function(v){ return pad+(1-(v-min)/(max-min))*(h-2*pad); };
+  var bars=''; var rnd=mulberry32(seed+50);
+  for (var i=0;i<n;i++){
+    var o=closes[i]-(rnd()-0.5)*1.5, c=closes[i];
+    var up=c>=o;
+    var top=y(Math.max(o,c)), bot=y(Math.min(o,c));
+    bars += '<rect x="'+(pad+i*barW+1).toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+Math.max(2,barW*0.62).toFixed(1)+'" height="'+Math.max(2,(bot-top)).toFixed(1)+'" fill="'+(up?'var(--up)':'var(--down)')+'"/>';
+  }
+  var bands = '';
+  if (triggerBand!=null) bands += '<rect x="'+pad+'" y="'+y(triggerBand).toFixed(1)+'" width="'+(w-2*pad)+'" height="2" fill="var(--blue)"/>';
+  if (stopBand!=null) bands += '<rect x="'+pad+'" y="'+y(stopBand).toFixed(1)+'" width="'+(w-2*pad)+'" height="2" fill="var(--down)"/>';
+  return svgOpen(w,h) + bands + bars + '</svg>';
+}
+function setupsTable(){
+  var rows = [
+    {t:'KAYNES', fam:'BO', glyph:'EP', status:'READY', trend:1},
+    {t:'HAL', fam:'PB', glyph:'&#9632;', status:'FORMING', trend:1},
+    {t:'ZOMATO', fam:'IPO', glyph:'IPO&middot;12', status:'READY', trend:1},
+    {t:'DATAPAT', fam:'EP', glyph:'EP&middot;E', status:'WITHHELD', trend:-1},
+    {t:'CDSL', fam:'BO', glyph:'E&middot;3', status:'FORMING', trend:1},
+    {t:'SUNTECK', fam:'PB', glyph:'&middot;', status:'UNAVAILABLE', trend:-1}
+  ];
+  var statusClass = {READY:'sm-stamp--up', FORMING:'sm-stamp--outline', WITHHELD:'sm-stamp--warn sm-stamp--dashed', UNAVAILABLE:'sm-stamp--outline'};
+  var head = '<thead><tr><th>ID</th><th>Ticker</th><th>Family</th><th>Mini-candle (30 bars, trigger/stop bands)</th><th>Status</th></tr></thead>';
+  var body = rows.map(function(r,i){
+    var expanded = i===2;
+    var row = '<tr class="'+(expanded?'is-hover-expanded':'')+'"><td class="sm-x-row-glyph">'+r.glyph+'</td><td style="font-weight:700">'+r.t+'</td><td><span class="sm-stamp sm-stamp--outline">'+r.fam+'</span></td>'
+      + '<td>'+miniCandles(100+i, 30, 105, 96)+'</td>'
+      + '<td><span class="sm-stamp '+statusClass[r.status]+'">'+r.status+'</span>'+(expanded?' <span style="font-family:var(--font-mono);font-size:10px;color:var(--blue)">&#9660; hover-expanded</span>':'')+'</td></tr>';
+    if (expanded){
+      row += '<tr><td colspan="5" class="sm-x-expanded-chart"><div class="sm-mini-label">ZOMATO &middot; expanded (60 bars)</div>'+ (function(){
+        var big = miniCandles(102, 60, 105, 96); return big.replace('width="180" height="54"','width="900" height="220"').replace('viewBox="0 0 180 54"','viewBox="0 0 180 54" preserveAspectRatio="none"');
+      })() + '</td></tr>';
+    }
+    return row;
+  }).join('');
+  return '<table class="sm-x-table">'+head+'<tbody>'+body+'</tbody></table>'
+    + '<div class="sm-panel-cap">identifier glyph column per §6.3 (IPO/E/EP/&#9632;/&middot;) &middot; family glyph &middot; row hover expands the mini-chart (ZOMATO row shown expanded here).</div>';
+}
+
+/* ============================================================
+   10b — RRG single + multiples + Play
+   ============================================================ */
+function rrgQuadrantFrame(w,h,tails,selected){
+  var cx=w/2, cy=h/2;
+  var out = svgOpen(w,h)
+    + '<rect x="0" y="0" width="'+cx+'" height="'+cy+'" fill="var(--blue)" opacity="0.06"/>'
+    + '<rect x="'+cx+'" y="0" width="'+cx+'" height="'+cy+'" fill="var(--up)" opacity="0.08"/>'
+    + '<rect x="0" y="'+cy+'" width="'+cx+'" height="'+cy+'" fill="var(--down)" opacity="0.08"/>'
+    + '<rect x="'+cx+'" y="'+cy+'" width="'+cx+'" height="'+cy+'" fill="var(--warn)" opacity="0.06"/>'
+    + '<line x1="'+cx+'" y1="0" x2="'+cx+'" y2="'+h+'" stroke="var(--ink)" stroke-width="2"/>'
+    + '<line x1="0" y1="'+cy+'" x2="'+w+'" y2="'+cy+'" stroke="var(--ink)" stroke-width="2"/>'
+    + '<text x="6" y="14" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">IMPROVING</text>'
+    + '<text x="'+(w-64)+'" y="14" font-family="var(--font-mono)" font-size="10" fill="var(--up)">LEADING</text>'
+    + '<text x="6" y="'+(h-6)+'" font-family="var(--font-mono)" font-size="10" fill="var(--down)">LAGGING</text>'
+    + '<text x="'+(w-72)+'" y="'+(h-6)+'" font-family="var(--font-mono)" font-size="10" fill="var(--warn)">WEAKENING</text>';
+  tails.forEach(function(t){
+    var path = t.pts.map(function(p,i){return (i===0?'M':'L')+p[0]+','+p[1];}).join(' ');
+    var col = t.selected ? 'var(--blue)' : 'var(--ink)';
+    out += '<path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="'+(t.selected?3:1.5)+'"/>';
+    t.pts.forEach(function(p,i){ if (i===t.pts.length-1) out += '<rect x="'+(p[0]-4)+'" y="'+(p[1]-4)+'" width="8" height="8" fill="'+col+'"/>'; });
+    var last=t.pts[t.pts.length-1];
+    out += '<text x="'+(last[0]+8)+'" y="'+(last[1]+4)+'" font-family="var(--font-mono)" font-size="10" fill="'+col+'">'+t.label+'</text>';
+  });
+  return out+'</svg>';
+}
+function genTail(seed, n, quadrantBias){
+  var rnd=mulberry32(seed); var pts=[]; var x=200+quadrantBias[0], y=200+quadrantBias[1];
+  for (var i=0;i<n;i++){ x+=(rnd()-0.35)*22; y+=(rnd()-0.5)*20-quadrantBias[2]; pts.push([x,y]); }
+  return pts;
+}
+function rrgSingle(){
+  var sectors=[
+    {n:'IT', bias:[110,-90,3]}, {n:'FIN SERVICES', bias:[-100,90,-1]}, {n:'CONSUMER DUR.', bias:[100,-100,4]},
+    {n:'HEALTHCARE', bias:[-90,-80,2]}, {n:'ENERGY', bias:[90,80,-3]}, {n:'TELECOM', bias:[-110,100,-2]}
+  ];
+  var tails = sectors.map(function(s,i){ return {pts: genTail(200+i, 10, s.bias), label:s.n, selected: s.n==='IT'}; });
+  return panel('RRG &middot; single view', 'vs Nifty 50', '<div style="display:flex;justify-content:center">'+rrgQuadrantFrame(760,460,tails)+'</div><div class="sm-panel-cap">selected sector (IT) in blue &middot; tails = 10-session trail with heading</div>');
+}
+function rrgMultiples(){
+  var sectors=['IT','FIN SERVICES','CONSUMER DUR.','HEALTHCARE','ENERGY','TELECOM','METALS','AUTO'];
+  var tiles = sectors.map(function(s,i){
+    var tail = {pts: genTail(300+i, 8, [(i%2?100:-100),(i%3?80:-80),(i%2-0.5)*4]), label:'', selected:false};
+    var selected = s==='IT';
+    return '<div class="sm-rrg-tile '+(selected?'is-selected':'')+'"><div class="t">'+s+'</div>'+rrgQuadrantFrame(180,120,[Object.assign({},tail,{selected:selected})])+'</div>';
+  }).join('');
+  return panel('RRG &middot; "multiples" toggle', 'small multiples, shared axes, comet tails', '<div class="sm-rrg-multi-grid">'+tiles+'</div><div class="sm-panel-cap">selected sector (IT) highlighted blue; each tile shares the same quadrant scale.</div>');
+}
+function rrgPlay(){
+  var tail = genTail(555, 6, [110,-90,3]);
+  return panel('RRG &middot; Play frame (mid-animation)', 'frame 4/10 &middot; comet trail fading, leading dot at head', '<div style="display:flex;justify-content:center">'+rrgQuadrantFrame(760,320,[{pts:tail,label:'IT (playing)',selected:true}])+'</div><div class="sm-panel-cap">earlier trail points render at reduced opacity in the live build (d3-force Play mode); this still shows the head position + partial trail.</div>');
+}
+
+/* ============================================================
+   Motion stills — 3-frame composites
+   ============================================================ */
+function motionFrame(label, inner){
+  return '<div class="sm-motion-frame"><div class="fl">'+label+'</div><div class="sm-motion-body">'+inner+'</div></div>';
+}
+function motionGauge(){
+  var vals=[-320,40,320];
+  return vals.map(function(v,i){ return motionFrame('FRAME '+(i+1), semiGauge(v,-800,800,'','ADV &minus; DEC','var(--up)',300,170,[{from:-800,to:-200,color:'var(--down)'},{from:-200,to:200,color:'var(--ink-muted)'},{from:200,to:800,color:'var(--up)'}])); }).join('');
+}
+function motionWaffle(){
+  var pcts=[20,55,90];
+  return pcts.map(function(p,i){ return motionFrame('FRAME '+(i+1), waffle(p,'var(--up)','above 50DMA fill')); }).join('');
+}
+function motionRrg(){
+  var frames=[3,6,10];
+  return frames.map(function(n,i){ var tail=genTail(700,n,[110,-90,3]); return motionFrame('FRAME '+(i+1)+' &middot; n='+n, rrgQuadrantFrame(300,220,[{pts:tail,label:'IT',selected:true}])); }).join('');
+}
+function motionBump(){
+  var ranksSets=[[9,4,3],[5,4,3],[3,4,3]];
+  function mini(ranks){
+    var w=260,h=140,pad=20;
+    var x=function(i){return pad+i*(w-2*pad)/2;};
+    var y=function(r){return pad+(r-1)*(h-2*pad)/12;};
+    var d=ranks.map(function(r,i){return (i===0?'M':'L')+x(i)+','+y(r);}).join(' ');
+    var dots=ranks.map(function(r,i){return '<circle cx="'+x(i)+'" cy="'+y(r)+'" r="4" fill="var(--blue)"/>';}).join('');
+    return svgOpen(w,h)+'<path d="'+d+'" fill="none" stroke="var(--blue)" stroke-width="3"/>'+dots+'<text x="'+pad+'" y="14" font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">PRINTING INKS rank</text></svg>';
+  }
+  return ranksSets.map(function(rs,i){ return motionFrame('FRAME '+(i+1), mini(rs)); }).join('');
+}
+
+/* ============================================================
+   Mount everything
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function(){
+  var tpl = document.getElementById('tpl-masthead').innerHTML;
+  document.querySelectorAll('.sm-mount-masthead').forEach(function(el){ el.innerHTML = tpl; });
+
+  document.querySelector('[data-mount="breadth"]').innerHTML = breadthPanels();
+  document.querySelector('[data-mount="breadth-night"]').innerHTML = breadthPanels();
+
+  document.querySelector('[data-mount="theme-drawer"]').innerHTML = themeDrawerBody(false);
+  document.querySelector('[data-mount="theme-drawer-lowsample"]').innerHTML = themeDrawerBody(true);
+
+  // simple TODAY-card backdrop stand-in (dimmed, dummy chip grid) so the drawer
+  // reads "open over TODAY" per the wireframe, without duplicating the real
+  // protected Cards markup owned by newsprint_screens.html
+  var back = document.querySelector('[data-mount="today-backdrop"]');
+  var cardsHtml = '';
+  for (var c=0;c<6;c++){
+    cardsHtml += '<div style="display:inline-block;width:23%;margin:1%;height:260px;background:var(--paper);border:2px solid var(--ink);vertical-align:top"></div>';
+  }
+  back.innerHTML = '<div style="padding:16px">'+cardsHtml+'</div>';
+
+  document.querySelector('[data-mount="setups-table"]').innerHTML = setupsTable();
+
+  document.querySelector('[data-mount="rrg-single"]').innerHTML = rrgSingle();
+  document.querySelector('[data-mount="rrg-multiples"]').innerHTML = rrgMultiples();
+  document.querySelector('[data-mount="rrg-play"]').innerHTML = rrgPlay();
+
+  document.querySelector('[data-mount="motion-gauge"]').innerHTML = motionGauge();
+  document.querySelector('[data-mount="motion-waffle"]').innerHTML = motionWaffle();
+  document.querySelector('[data-mount="motion-rrg"]').innerHTML = motionRrg();
+  document.querySelector('[data-mount="motion-bump"]').innerHTML = motionBump();
+
+  // signal readiness for the shot script
+  window.__SM_READY__ = true;
+});
+</script>
+</body>
+</html>

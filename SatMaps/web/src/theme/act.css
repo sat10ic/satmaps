@@ -1,0 +1,12 @@
+/* ACT BLUE (UX v2 section 2.3). Data blue is allowed only inside [data-act="1"], which a row earns from the decision record: actionable, SUPPORTED, ARMED or TRIGGERED, not stale.
+   Today no row earns it, so the data area is blue-free; that is honest, not a bug. Every rule in this file must have [data-act="1"] in its selector (test src/theme/bluelaw.test.ts). */
+[data-act="1"] { --act-blue: var(--signal); }
+[data-act="1"].dr, [data-act="1"] .dr-call.is-ready { color: var(--signal); }
+[data-act="1"] .dr-call.is-ready { box-shadow: var(--shadow-signal); background: var(--signal); color: var(--on-signal); padding: 0 6px; }
+[data-act="1"] .cm-chip.is-act, [data-act="1"].cm-chip.is-act { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+[data-act="1"].cm-snipes, [data-act="1"] .cm-snipes { box-shadow: var(--shadow-signal); }
+[data-act="1"] .lf-hero, [data-act="1"] .plan-run { fill: var(--signal); background: var(--signal); }
+
+/* COMMAND (moved from views/command/command.css, 8 Nov 2026): the ACT chip and the ACT call cell in the lane bars */
+.cm-root .cm-chip[data-act="1"] { background: var(--signal); border-color: var(--signal); color: var(--on-solid); }
+.cm-root .cm-bar-row[data-act="1"] .cm-bar-call { background: var(--signal); color: var(--on-solid); }

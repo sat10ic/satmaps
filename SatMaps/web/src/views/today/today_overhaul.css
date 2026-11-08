@@ -1,0 +1,69 @@
+/* TODAY, UX overhaul brief 5 (8 Nov): one state line, the hero with the theme river, one-row controls, More filters popover,
+   older-views drawer. Newsprint tokens only; blue stays on ACT elements, so nothing here uses --signal. */
+.td-root .td-state-row { display: flex; align-items: center; gap: 18px; padding: 6px 16px; border-bottom: 1px solid var(--hair, #c9c4b4); flex-wrap: wrap; }
+.state-card-compact { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.state-card-compact .scc-sentence { font-weight: 700; color: var(--text); }
+.state-card-compact .scc-chip { border: 1px solid var(--text); padding: 1px 8px; font-family: var(--font-mono); font-size: 12px; }
+.state-card-compact .scc-breadth { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+.td-facts { display: flex; gap: 18px; margin-left: auto; font-family: var(--font-mono); font-size: 13px; }
+.td-fact { border-left: 2px solid var(--text); padding-left: 8px; }
+
+.td-hero { padding: 10px 16px 6px; }
+.td-hero-s { font-size: 24px; line-height: 1.25; margin: 0 0 4px; font-weight: 700; color: var(--text); }
+.td-explain { font-size: 13px; color: var(--ink-muted); margin: 0 0 8px; }
+.td-river { margin: 0; }
+.td-river-svg { display: block; background: var(--card, transparent); }
+.td-river figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+.td-controls { display: flex; align-items: center; gap: 10px; padding: 6px 16px; flex-wrap: wrap; position: relative; }
+.td-grain { margin-left: 0; }
+.td-more { position: relative; }
+.td-more-btn { font-size: 13px; }
+.td-more-pop { position: absolute; top: 100%; left: 0; z-index: 30; background: var(--card, #fbf9f2); border: 2px solid var(--text); padding: 10px 12px; display: grid; gap: 8px; min-width: 360px; box-shadow: 4px 4px 0 var(--text); }
+.td-more-row { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.td-more-legend { display: grid; gap: 4px; font-size: 12px; color: var(--ink-muted); }
+
+.td-reason { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); font-weight: 400; }
+.td-share { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; }
+.td-share-track { display: inline-block; width: 60px; height: 8px; background: var(--sunken, #e6e1d2); position: relative; flex: none; }
+.td-share-track u { display: block; height: 100%; background: var(--text); text-decoration: none; }
+.td-share-track u.tex-hatch { background-size: 6px 6px; }
+.td-share b { font-weight: 600; white-space: nowrap; }
+
+.td-small-btn { margin: 6px 0 0; border: 0; background: transparent; font-family: var(--font-mono); font-size: 12px; font-weight: 700; cursor: pointer; color: var(--text); padding: 4px 0; }
+.td-micro { font-size: 12px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+.td-footers { display: flex; gap: 14px; padding: 8px 16px; flex-wrap: wrap; border-top: 1px solid var(--hair, #c9c4b4); margin-top: 8px; }
+.td-foot-btn { border: 0; background: transparent; font-family: var(--font-mono); font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text); text-decoration: underline; }
+.td-older { display: grid; gap: 6px; padding: 8px 16px 12px; font-size: 13px; }
+.td-older-row { display: grid; grid-template-columns: 260px 1fr 160px; gap: 10px; align-items: baseline; border-bottom: 1px dotted var(--hair, #c9c4b4); padding-bottom: 4px; }
+.td-older-date { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+/* Top rows: the return carries its window in words ("+3.58% today") and the share bar carries "k of n up today" on one line. */
+.sm-root .td-row { grid-template-columns: 28px minmax(0, 1fr) 118px 176px 92px 84px; }
+.td-root .td-ret { white-space: nowrap; }
+.td-root .td-share-track { width: 40px; }
+
+/* Top-row rank, stock count and state word: 12 px floor. */
+.td-root .td-rk, .td-root .td-nm em, .td-root .td-row .sm-mood { font-size: 12px; }
+
+/* Emerging card captions and stamp: 12 px floor (caption size rule). */
+.td-root .em-c, .td-root .em-busy, .td-root .em-in { font-size: 12px; }
+
+/* 390 px: stack everything, no horizontal page scroll. */
+@media (max-width: 720px) {
+  .td-facts { margin-left: 0; flex-wrap: wrap; }
+  .td-hero-s { font-size: 20px; }
+  .td-more-pop { min-width: 0; width: calc(100vw - 32px); }
+  .td-older-row { grid-template-columns: 1fr; }
+  .td-older-date { text-align: left; }
+  .td-river-svg { height: auto; }
+  .sm-root .em-row { grid-template-columns: 1fr; }
+  .sm-root .td-row { grid-template-columns: 24px minmax(0, 1fr) auto; row-gap: 4px; }
+  .sm-root .td-row .td-up, .sm-root .td-row .td-seq { grid-column: 2 / 4; }
+  .sm-root .td-row .td-share-track { width: 36px; }
+  .td-root .td-share { width: auto !important; }
+  .td-root .td-more-btn { width: 100%; }
+  .td-root .td-controls > * { max-width: 100%; }
+  .td-root .td-controls .sm-input { width: 100% !important; }
+}

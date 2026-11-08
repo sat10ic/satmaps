@@ -1,0 +1,28 @@
+{
+  "source": "2026: NSE holiday-master API (type=trading, Capital Market segment), fetched 2026-11-01 via tools/feeds/nse_http.py. Weekday entries only; the Sat/Sun listings (15-Feb, 21-Mar, 15-Aug, 08-Nov Muhurat) cannot change a trading day and are omitted.",
+  "status": {
+    "2025": "missing: no NSE list in the repo; the endpoint serves only the current year. Weekday rule applies and answers are flagged inexact.",
+    "2026": "official: NSE holiday-master (CM segment)",
+    "2027": "unverified: NSE has not published a list in the repo. No dates are projected. Weekdays are treated as trading days and answers are flagged inexact."
+  },
+  "unverified_years": ["2027"],
+  "2026": [
+    "2026-01-15",
+    "2026-01-26",
+    "2026-03-03",
+    "2026-03-26",
+    "2026-03-31",
+    "2026-04-03",
+    "2026-04-14",
+    "2026-05-01",
+    "2026-05-28",
+    "2026-06-26",
+    "2026-09-14",
+    "2026-10-02",
+    "2026-10-20",
+    "2026-11-10",
+    "2026-11-24",
+    "2026-12-25"
+  ],
+  "note": "A year without an official list (missing or unverified) is never blocked: stamps.is_trading_day and w6_common.is_trading_day use the weekday rule, warn, and mark the answer inexact. Add a year only from an NSE publication (holiday-master, usually published in December)."
+}

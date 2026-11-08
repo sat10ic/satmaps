@@ -1,0 +1,37 @@
+{
+  "frozen": false,
+  "note": "Unfrozen draft. The owner sees this file at Gate T0 before any run. Do not run tools/trade_sim.py against it.",
+  "exits": {
+    "P1": "initial stop; exit at the close of session 10",
+    "P2": "initial stop; once a close is at least entry + 1R, the stop moves to entry from the next session; exit at the next open after a close below ema10; max hold 63 sessions",
+    "P3": "P2, plus sell one third with a limit at entry + 2R on the first touch",
+    "P4": "if no close is at least entry + 0.5R by the close of session 3, exit at that close; otherwise follow P2",
+    "P5": "P3 and P4 together",
+    "P6": "initial stop; once a close is at least entry + 1R, the stop is the lowest low of the last 3 sessions, raised only; max hold 63 sessions"
+  },
+  "entries": {
+    "E1": "buy-stop at the pivot for the next 5 sessions; gap fill only within 0.5 ADR; otherwise skip as gapped past; intraday fill at pivot times 1.001",
+    "E2": "enter at the trigger day's close only if close is at or above the pivot and in the top 30 percent of the day's range; stop and R from that close",
+    "E3": "after a close above the pivot, limit buy at the pivot for the next 3 sessions; fill if low touches the pivot; otherwise cancel"
+  },
+  "policies": [
+    {"id": "E1-P1", "entry": "E1", "exit": "P1"},
+    {"id": "E1-P2", "entry": "E1", "exit": "P2"},
+    {"id": "E1-P3", "entry": "E1", "exit": "P3"},
+    {"id": "E1-P4", "entry": "E1", "exit": "P4"},
+    {"id": "E1-P5", "entry": "E1", "exit": "P5"},
+    {"id": "E1-P6", "entry": "E1", "exit": "P6"},
+    {"id": "E2-P1", "entry": "E2", "exit": "P1"},
+    {"id": "E2-P2", "entry": "E2", "exit": "P2"},
+    {"id": "E2-P3", "entry": "E2", "exit": "P3"},
+    {"id": "E2-P4", "entry": "E2", "exit": "P4"},
+    {"id": "E2-P5", "entry": "E2", "exit": "P5"},
+    {"id": "E2-P6", "entry": "E2", "exit": "P6"},
+    {"id": "E3-P1", "entry": "E3", "exit": "P1"},
+    {"id": "E3-P2", "entry": "E3", "exit": "P2"},
+    {"id": "E3-P3", "entry": "E3", "exit": "P3"},
+    {"id": "E3-P4", "entry": "E3", "exit": "P4"},
+    {"id": "E3-P5", "entry": "E3", "exit": "P5"},
+    {"id": "E3-P6", "entry": "E3", "exit": "P6"}
+  ]
+}

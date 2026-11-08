@@ -1,0 +1,192 @@
+{
+ "label": "PIPELINE CHECK ONLY - not a verdict on UR_SWEEP and not a sprint",
+ "window": [
+  "2023-11-01",
+  "2025-10-31"
+ ],
+ "warmup_since": "2022-08-01",
+ "spec": {
+  "name": "UR_SWEEP_SMOKE",
+  "setup": "UR_SWEEP",
+  "teacher": "smoke (pipeline check, not a teacher engine)",
+  "intended_states": [
+   [
+    "CHOPPY",
+    "BOUNCE"
+   ],
+   [
+    "CHOPPY",
+    "FAILED_RALLY"
+   ],
+   [
+    "CHOPPY",
+    "ROTATION"
+   ]
+  ],
+  "entry_mode": "E2",
+  "exit": [
+   "HOLD",
+   10
+  ],
+  "stop": "SWEEP_LOW_4",
+  "be_R": [],
+  "tp_R": null,
+  "anchor": "SIGNAL_DAY",
+  "anchor_n": 0,
+  "joint": [],
+  "mechanism": "SUPPORT_SWEEP_PRIOR"
+ },
+ "spec_sha256": "7b3265ef90d4fc63914ef4c35b33addf1e39aa8543ab0051a0c10c87fdf503ac",
+ "result": {
+  "spec": "UR_SWEEP_SMOKE",
+  "spec_sha256": "7b3265ef90d4fc63914ef4c35b33addf1e39aa8543ab0051a0c10c87fdf503ac",
+  "setup": "UR_SWEEP",
+  "intended_states": [
+   [
+    "CHOPPY",
+    "BOUNCE"
+   ],
+   [
+    "CHOPPY",
+    "FAILED_RALLY"
+   ],
+   [
+    "CHOPPY",
+    "ROTATION"
+   ]
+  ],
+  "entry_mode": "E2",
+  "exit": [
+   "HOLD",
+   10
+  ],
+  "be_R": [],
+  "tp_R": null,
+  "mechanism": "SUPPORT_SWEEP_PRIOR",
+  "joint": [],
+  "window": [
+   "2022-08-01",
+   "2025-10-31"
+  ],
+  "n_base_signals": 3210,
+  "n_events": 2867,
+  "n_filled": 2847,
+  "n_refused_entry_below_stop": 19,
+  "sessions_filled": 153,
+  "stocks_filled": 933,
+  "netR_mean": -0.2888415126419062,
+  "netR_ci95": [
+   -0.5143751942407985,
+   -0.010840118928456982
+  ],
+  "p_two_sided": 0.042,
+  "win_rate": 0.2697576396206533,
+  "netADR_mean": -0.2949475459855564,
+  "halves_netR_mean": [
+   -0.5928889579363416,
+   0.024531210931887603
+  ],
+  "half_split_session": "2025-02-24",
+  "n_eff": 641.5850514611544,
+  "n_eff_ratio": 0.22535477747142763,
+  "controls_drawn": 28670,
+  "controls_filled": 28345,
+  "controls_no_candidate_events": 0,
+  "lift_mean": 0.09874215841341806,
+  "lift_ci95": [
+   -0.1054734343858214,
+   0.3370359652176211
+  ],
+  "lift_p_two_sided": 0.353,
+  "lift_events": 2847,
+  "exit_kind_counts": {
+   "1": 1702,
+   "2": 119,
+   "6": 1026
+  },
+  "daily_positions_days": 241,
+  "survivorship": "Survivorship: the panel is every stock the bhav_store holds bars for inside the window, including names that stopped trading (delisted or suspended) before the last session. Stocks absent from the store are not counted anywhere. The universe is as-of trailing turnover, so no name is admitted from its later history.",
+  "pipeline_check": true,
+  "extra": {
+   "label": "PIPELINE CHECK ONLY - not a verdict on UR_SWEEP and not a sprint"
+  },
+  "trial_id": "UR_SWEEP_SMOKE-00001",
+  "q_fdr_all_trials": 0.042,
+  "n_trials_in_ledger": 1,
+  "verdict": {
+   "label": "WEAK-IN-STATE",
+   "reasons": [],
+   "n": 2847,
+   "sessions": 153,
+   "ci95": [
+    -0.5143751942407985,
+    -0.010840118928456982
+   ],
+   "mean": -0.2888415126419062,
+   "halves": [
+    -0.5928889579363416,
+    0.024531210931887603
+   ],
+   "q_fdr_all_trials": 0.042
+  }
+ },
+ "residual_alpha": {
+  "n_days": 494,
+  "alpha_daily": -0.001137828106604051,
+  "alpha_t_nw": -2.589955027520233,
+  "alpha_annualised": -0.2867326828642208,
+  "beta_nifty500": 0.5774027021906414,
+  "beta_momentum": -0.12997776824997456,
+  "r2": 0.2887694913156833,
+  "note": "equal-weight daily return of open positions, zero on flat days, costs at entry and exit"
+ },
+ "state_verification": {
+  "session": "2025-10-31",
+  "match": true,
+  "diffs": {}
+ },
+ "hygiene": {
+  "delisted": {
+   "names_with_bars_in_window": 2910,
+   "delisted_or_suspended_before_window_end": 411,
+   "sample": [
+    "4THDIM",
+    "AARTI-RE",
+    "AARVEEDEN",
+    "ABIN-RE1",
+    "ACRYSIL",
+    "ADANITRANS",
+    "ADORWELD",
+    "ADRO-RE",
+    "AEGISCHEM",
+    "AHL",
+    "AJOONI-RE",
+    "AJOONI-RE1"
+   ],
+   "note": "bars present in bhav_store for these names; a name with no store rows is absent from the panel and uncounted"
+  },
+  "unadjusted_jumps": {
+   "jump_sessions_over_5pct": 407,
+   "ratio_histogram": {
+    "[0.0,0.3)": 0,
+    "[0.3,0.45)": 0,
+    "[0.45,0.55)": 0,
+    "[0.55,0.7)": 2,
+    "[0.7,0.95)": 96,
+    "[0.95,1.05)": 4,
+    "[1.05,99.0)": 305
+   },
+   "reading": "PREV_CLOSE equals the prior close on jump rows, so the store is unadjusted at ex-dates; ratios near 0.5 or 0.67 are the signature of 1:1 or 3:2 bonus and 2:1 split ex-dates"
+  },
+  "known_bonus_case": {
+   "status": "UNVERIFIED",
+   "reason": "no dated bonus event inside 2023-11-01..2025-10-31 in design/data/feeds; the one bonus row in the repo (AXITA, 2025-12-30) lies in the locked year and was not used; back_adjust is verified on synthetic data only"
+  }
+ },
+ "pipeline_check_notes": [
+  "Signal is a simplified undercut-and-rally (sweep below prior 20-session low, same-day reclaim, DCR >= 0.58); it is not the archetypes.py UR state machine.",
+  "Universe: as-of trailing 20/60-session median turnover; no whole-panel filter.",
+  "Only sessions <= 2025-10-31 are read for bars; the state feeds are parsed whole (see LOCKED_YEAR_LOG entry)."
+ ],
+ "survivorship": "Survivorship: the panel is every stock the bhav_store holds bars for inside the window, including names that stopped trading (delisted or suspended) before the last session. Stocks absent from the store are not counted anywhere. The universe is as-of trailing turnover, so no name is admitted from its later history."
+}

@@ -1,0 +1,1268 @@
+{
+ "failure_cases": {
+  "definition": "severe_negative_h20 = net forward return below -10% at h=20; these are counted and kept, never dropped as outliers.",
+  "negative_h20": 1113,
+  "severe_negative_h20": 256,
+  "source_ed_low_broken": 1524
+ },
+ "labels_summary": {
+  "not_tested": 15,
+  "tested": 2
+ },
+ "schema_version": "s58-ep-casebook/1.0",
+ "separation_rule": "Source topics/heuristics/claims/editorial extensions and the tested edge are separate objects. A source claim is NEVER promoted by being bucketed here; a tested cell is NEVER described as a source claim.",
+ "source_side": {
+  "common_misconceptions": [
+   {
+    "correction": "The sources require surprise/under-discounting plus price validation and later follow-through context.",
+    "misconception": "EP = any big earnings gap."
+   },
+   {
+    "correction": "Later source treatment defines neglect as insufficient participation; it can exist in a base or even near ATH.",
+    "misconception": "Neglect means the stock must be near a 52-week low."
+   },
+   {
+    "correction": "It is an early screening heuristic that later material explicitly relaxes.",
+    "misconception": "30% EPS and sales growth is the definition."
+   },
+   {
+    "correction": "The source argues volume is often non-discriminative because failed EPs also show high volume.",
+    "misconception": "High relative volume confirms the best EPs."
+   },
+   {
+    "correction": "Entry outcome and episode outcome are separate.",
+    "misconception": "A day-zero stopout means the EP failed."
+   },
+   {
+    "correction": "Many do not; pullbacks, delayed reactions, and failure-reset entries are part of the framework.",
+    "misconception": "All EPs must trigger on day zero."
+   },
+   {
+    "correction": "Later execution explicitly treats 30 sec/1m/3m/5m as interchangeable tools depending on precision.",
+    "misconception": "A single opening-range timeframe is sacred."
+   },
+   {
+    "correction": "They may be relatively resilient, but regime and liquidity still matter.",
+    "misconception": "Strong catalysts ignore market conditions."
+   }
+  ],
+  "ep_family_topics": {
+   "delayed_ep": "NOT TESTED - no admitted data for this family in this run",
+   "during_market_ep": "NOT TESTED - no admitted data for this family in this run",
+   "earnings_ep": "NOT TESTED - no admitted data for this family in this run",
+   "ep_pullback": "NOT TESTED - no admitted data for this family in this run",
+   "failure_reset": "NOT TESTED - no admitted data for this family in this run",
+   "follow_through_setup": "NOT TESTED - no admitted data for this family in this run",
+   "ipo_plus_ep": "NOT TESTED - no admitted data for this family in this run",
+   "non_earnings_ep": "NOT TESTED - no admitted data for this family in this run",
+   "reverse_ep": "NOT TESTED - no admitted data for this family in this run",
+   "second_or_subsequent_ep": "NOT TESTED - no admitted data for this family in this run",
+   "sector_peer_spillover": "NOT TESTED - no admitted data for this family in this run"
+  },
+  "numeric_heuristics_and_claims": [
+   {
+    "idx": 0,
+    "label": "NOT TESTED - fundamentals absent",
+    "label_note": "The admitted EP dump carries no estimate/actual/surprise fields (ep_earnings.meta.json).",
+    "meaning": "Public-guide screening heuristic; later rejected as a rigid Indian EP definition.",
+    "rule_verbatim": "≈30%+ EPS and sales growth QoQ and YoY",
+    "source_status": "evolved",
+    "sources": [
+     "india_guide",
+     "masterclass_og",
+     "masterclass_clean"
+    ]
+   },
+   {
+    "idx": 1,
+    "label": "PARTIALLY TESTED (distribution only; not an entry filter)",
+    "label_note": "T5 buckets the source-reported gap; the ~3% threshold as an entry rule is NOT tested.",
+    "meaning": "Common research/pre-open starting filter; can be lowered in weak markets or for large caps.",
+    "rule_verbatim": "≈3% next-day gap",
+    "source_status": "heuristic",
+    "sources": [
+     "masterclass_og",
+     "masterclass_clean"
+    ]
+   },
+   {
+    "idx": 2,
+    "label": "NOT TESTED - entry filter",
+    "label_note": "A gap threshold is an entry rule; entry rules need a trigger price this run does not assume.",
+    "meaning": "Public guide often skips because remaining circuit room may be poor.",
+    "rule_verbatim": "gap + opening-range move above ≈12%",
+    "source_status": "personal_rule",
+    "sources": [
+     "india_guide"
+    ]
+   },
+   {
+    "idx": 3,
+    "label": "NOT TESTED - entry filter",
+    "label_note": "A gap threshold is an entry rule; entry rules need a trigger price this run does not assume.",
+    "meaning": "Original masterclass/deep-dive preference; later Q&A reframes the issue as remaining circuit room rather than a fixed percentage.",
+    "rule_verbatim": "≈10% gap less preferred in some OG workflow",
+    "source_status": "personal_rule",
+    "sources": [
+     "masterclass_og",
+     "qna_article"
+    ]
+   },
+   {
+    "idx": 4,
+    "label": "NOT TESTED - entry filter",
+    "label_note": "A gap threshold is an entry rule; entry rules need a trigger price this run does not assume.",
+    "meaning": "Reported observation from the public deep dive.",
+    "rule_verbatim": "<45% triggered on gap day",
+    "source_status": "source_claim",
+    "sources": [
+     "india_guide"
+    ]
+   },
+   {
+    "idx": 5,
+    "label": "NOT TESTED - requires trade-level R and entry rule",
+    "label_note": "No entry trigger is assumed, so win-rate/stop/return claims are not recomputed.",
+    "meaning": "Public-guide author's personal historical range.",
+    "rule_verbatim": "40–60% personal win rate, 2–4% stops",
+    "source_status": "source_claim",
+    "sources": [
+     "india_guide"
+    ]
+   },
+   {
+    "idx": 6,
+    "label": "NOT TESTED - fundamentals absent",
+    "label_note": "The admitted EP dump carries no estimate/actual/surprise fields (ep_earnings.meta.json).",
+    "meaning": "Public-guide author's typical observation.",
+    "rule_verbatim": "10–20 strong EPs/year",
+    "source_status": "source_claim",
+    "sources": [
+     "india_guide"
+    ]
+   },
+   {
+    "idx": 7,
+    "label": "NOT TESTED - fundamentals absent",
+    "label_note": "The admitted EP dump carries no estimate/actual/surprise fields (ep_earnings.meta.json).",
+    "meaning": "Public-guide author's personal anecdotal performance attribution.",
+    "rule_verbatim": "EPs <10% of trades but >35% of returns over prior two years",
+    "source_status": "source_claim",
+    "sources": [
+     "india_guide"
+    ]
+   },
+   {
+    "idx": 8,
+    "label": "NOT TESTED - frequency claim",
+    "label_note": "Requires a trader's own trade log; none admitted.",
+    "meaning": "Later masterclass expectation/example.",
+    "rule_verbatim": "≈30–40 EP trades/year, 3–6 major winners",
+    "source_status": "personal_rule",
+    "sources": [
+     "masterclass_clean"
+    ]
+   },
+   {
+    "idx": 9,
+    "label": "NOT TESTED - entry filter",
+    "label_note": "A gap threshold is an entry rule; entry rules need a trigger price this run does not assume.",
+    "meaning": "Clean masterclass speaker's data claim; not independently verified here.",
+    "rule_verbatim": "≈80% of earnings gap-ups fail",
+    "source_status": "source_claim",
+    "sources": [
+     "masterclass_clean"
+    ]
+   },
+   {
+    "idx": 10,
+    "label": "NOT TESTED - intraday",
+    "label_note": "Intraday timing/feedback has no admitted tape in this repo.",
+    "meaning": "FOMO EP should usually reveal whether it is becoming risk-free or failing relatively early.",
+    "rule_verbatim": "feedback often by ≈9:45–10:00",
+    "source_status": "heuristic",
+    "sources": [
+     "masterclass_clean"
+    ]
+   },
+   {
+    "idx": 11,
+    "label": "NOT TESTED - intraday",
+    "label_note": "Intraday timing/feedback has no admitted tape in this repo.",
+    "meaning": "Common delayed/pullback entry window.",
+    "rule_verbatim": "pullback window ≈1–10 days",
+    "source_status": "heuristic",
+    "sources": [
+     "setup_prioritization",
+     "masterclass_clean"
+    ]
+   },
+   {
+    "idx": 12,
+    "label": "NOT TESTED - moving-average level not computable here",
+    "label_note": "Needs a moving-average series joined at the event; out of this node's frozen scope.",
+    "meaning": "Common areas for constructive pullbacks and pyramids.",
+    "rule_verbatim": "10 EMA / 21 EMA pullback zones",
+    "source_status": "heuristic",
+    "sources": [
+     "india_guide",
+     "masterclass_clean"
+    ]
+   },
+   {
+    "idx": 13,
+    "label": "NOT TESTED - moving-average level not computable here",
+    "label_note": "Needs a moving-average series joined at the event; out of this node's frozen scope.",
+    "meaning": "Public-guide selling framework.",
+    "rule_verbatim": "21 EMA / 50 DMA exit references",
+    "source_status": "personal_rule",
+    "sources": [
+     "india_guide"
+    ]
+   },
+   {
+    "idx": 14,
+    "label": "NOT TESTED - moving-average level not computable here",
+    "label_note": "Needs a moving-average series joined at the event; out of this node's frozen scope.",
+    "meaning": "Example of temporary extension where selling some strength may be considered.",
+    "rule_verbatim": "≈15% above 10 EMA",
+    "source_status": "personal_rule",
+    "sources": [
+     "india_guide"
+    ]
+   },
+   {
+    "idx": 15,
+    "label": "TESTED (context only)",
+    "label_note": "T-pre: pre_ret_20 is reported per event as context, not as a validated predictor.",
+    "meaning": "Original masterclass lookback for pre-event behavior.",
+    "rule_verbatim": "≈20 trading days pre-EP",
+    "source_status": "workflow",
+    "sources": [
+     "masterclass_og"
+    ]
+   },
+   {
+    "idx": 16,
+    "label": "NOT TESTED - multi-quarter sample absent",
+    "label_note": "The admitted window is a single quarter; no cycle length is observable.",
+    "meaning": "Bear-market guide assertion.",
+    "rule_verbatim": "market cycles ≈3–8 quarters",
+    "source_status": "source_claim",
+    "sources": [
+     "bear_markets"
+    ]
+   }
+  ],
+  "source_tensions": [
+   {
+    "earlier": "Useful 30%+ EPS/sales QoQ+YoY screen.",
+    "later": "Rigid threshold criticized as US-derived and too crude for India; expectations and context matter more.",
+    "resolution_for_llm": "Treat 30% as a historical screen, not a definition.",
+    "topic": "30% growth rule"
+   },
+   {
+    "earlier": "Often described through consolidation/downtrend/not already in a strong trend.",
+    "later": "Broadened to insufficient participation/enthusiasm; can exist near ATH or in stage 3.",
+    "resolution_for_llm": "Model neglect as under-discounting, with chart structure as one proxy.",
+    "topic": "neglect"
+   },
+   {
+    "earlier": "Not used early because reliable volume is unavailable at entry.",
+    "later": "Strongly rejected as a primary discriminating signal because failures also show volume.",
+    "resolution_for_llm": "Do not require relative-volume confirmation; keep liquidity separate.",
+    "topic": "volume"
+   },
+   {
+    "earlier": "Public guide excludes roughly sub-₹300 crore names.",
+    "later": "Masterclass uses stricter/larger personal market-cap and turnover filters.",
+    "resolution_for_llm": "Treat as trader-scale workflow, not EP essence.",
+    "topic": "market-cap filters"
+   },
+   {
+    "earlier": "No strong reaction means not an EP at that moment.",
+    "later": "Delayed reactions and commentary-driven second chances are accepted.",
+    "resolution_for_llm": "Use `day_zero_validated_EP` and broader `catalyst_episode_candidate` separately.",
+    "topic": "day-zero definition"
+   },
+   {
+    "earlier": "≈12% gap+ORH public rule; ≈10% less-preferred examples in OG.",
+    "later": "Q&A emphasizes remaining circuit/upside room rather than fixed gap percentage.",
+    "resolution_for_llm": "Principle is available upside relative to risk; thresholds are personal heuristics.",
+    "topic": "maximum acceptable gap"
+   },
+   {
+    "earlier": "Day low/opening-range low.",
+    "later": "Tighter breakout-bar or fixed-percent stops as execution precision improves.",
+    "resolution_for_llm": "Stop method is coupled to entry precision and objective.",
+    "topic": "stop placement"
+   },
+   {
+    "earlier": "Fundamental/technical bias can exist before entry.",
+    "later": "Conviction is also described as something earned through days 2–5 follow-through.",
+    "resolution_for_llm": "Represent conviction as dynamic, not binary.",
+    "topic": "conviction"
+   },
+   {
+    "earlier": "Rhetorical emphasis on risk/reward.",
+    "later_or_elsewhere": "Same body of material devotes extensive attention to catalyst quality, neglect, execution, and selection.",
+    "resolution_for_llm": "Classify as speaker philosophy, not a literal universal claim.",
+    "topic": "'only edge is RR'"
+   },
+   {
+    "claim_a": "Strong EPs can work in many market environments because catalysts create stock-specific demand.",
+    "claim_b": "Volatile bear markets require capital preservation and weaker EPs are regime-sensitive.",
+    "resolution_for_llm": "EPs are relatively regime-resilient, not regime-proof.",
+    "topic": "regime independence"
+   }
+  ],
+  "what_not_to_infer": [
+   "Do not infer insider buying, institutional identity, or motive solely from pre-EP price/volume.",
+   "Do not infer that a high-volume gap is automatically superior to a low-volume one.",
+   "Do not infer that every 'good' earnings report is an EP.",
+   "Do not infer that a stopped day-zero trade means the catalyst episode failed.",
+   "Do not infer that a day-zero winner will become a long-duration trend.",
+   "Do not infer that 30% growth, 3% gap, 10–12% maximum gap, or a specific moving average are universal EP laws.",
+   "Do not infer market-regime immunity from the relative robustness of strong EPs.",
+   "Do not infer a company's long-term quality from one gap or one quarter.",
+   "Do not infer future winners from hindsight examples."
+  ]
+ },
+ "tested_edge": {
+  "controls": [
+   {
+    "blocks_below_frozen_minimum": true,
+    "definition": "ret_20 - 100*ROUND_TRIP_COST_FRAC  (buy-side cost only)",
+    "id": "CONTROL_fwd20",
+    "mean_mae_pct": -7.2871,
+    "mean_mfe_pct": 10.6978,
+    "mean_net_ret_pct": 0.8627,
+    "median_net_ret_pct": -1.4591,
+    "n": 1943,
+    "n_months_blocks": 3,
+    "note": "Descriptive pooled outcome. NOT a validated edge and NOT a tradable return.",
+    "verdict": "INSUFFICIENT_BLOCKS",
+    "win_share_net": 0.4272
+   }
+  ],
+  "forward_curve_net_ret_pct": [
+   {
+    "h": 1,
+    "mean_gross_ret_pct": -0.1589,
+    "mean_mae_pct": -2.07,
+    "mean_mfe_pct": 2.3563,
+    "mean_net_ret_pct": -0.5089,
+    "median_net_ret_pct": -0.7017,
+    "n": 1962,
+    "win_share_net": 0.3619
+   },
+   {
+    "h": 2,
+    "mean_gross_ret_pct": -0.0306,
+    "mean_mae_pct": -2.888,
+    "mean_mfe_pct": 3.2888,
+    "mean_net_ret_pct": -0.3806,
+    "median_net_ret_pct": -0.709,
+    "n": 1962,
+    "win_share_net": 0.4011
+   },
+   {
+    "h": 3,
+    "mean_gross_ret_pct": -0.084,
+    "mean_mae_pct": -3.4664,
+    "mean_mfe_pct": 3.9791,
+    "mean_net_ret_pct": -0.434,
+    "median_net_ret_pct": -0.9583,
+    "n": 1960,
+    "win_share_net": 0.3867
+   },
+   {
+    "h": 4,
+    "mean_gross_ret_pct": 0.0972,
+    "mean_mae_pct": -3.8943,
+    "mean_mfe_pct": 4.5659,
+    "mean_net_ret_pct": -0.2528,
+    "median_net_ret_pct": -1.167,
+    "n": 1959,
+    "win_share_net": 0.3961
+   },
+   {
+    "h": 5,
+    "mean_gross_ret_pct": 0.2774,
+    "mean_mae_pct": -4.2212,
+    "mean_mfe_pct": 5.1299,
+    "mean_net_ret_pct": -0.0726,
+    "median_net_ret_pct": -0.8101,
+    "n": 1959,
+    "win_share_net": 0.4237
+   },
+   {
+    "h": 6,
+    "mean_gross_ret_pct": 0.483,
+    "mean_mae_pct": -4.4656,
+    "mean_mfe_pct": 5.6709,
+    "mean_net_ret_pct": 0.133,
+    "median_net_ret_pct": -0.855,
+    "n": 1959,
+    "win_share_net": 0.4114
+   },
+   {
+    "h": 7,
+    "mean_gross_ret_pct": 0.5053,
+    "mean_mae_pct": -4.7455,
+    "mean_mfe_pct": 6.1066,
+    "mean_net_ret_pct": 0.1553,
+    "median_net_ret_pct": -0.951,
+    "n": 1959,
+    "win_share_net": 0.4278
+   },
+   {
+    "h": 8,
+    "mean_gross_ret_pct": 0.7013,
+    "mean_mae_pct": -4.9407,
+    "mean_mfe_pct": 6.5559,
+    "mean_net_ret_pct": 0.3513,
+    "median_net_ret_pct": -1.0061,
+    "n": 1959,
+    "win_share_net": 0.4278
+   },
+   {
+    "h": 9,
+    "mean_gross_ret_pct": 0.7332,
+    "mean_mae_pct": -5.1398,
+    "mean_mfe_pct": 6.9558,
+    "mean_net_ret_pct": 0.3832,
+    "median_net_ret_pct": -1.0463,
+    "n": 1957,
+    "win_share_net": 0.4165
+   },
+   {
+    "h": 10,
+    "mean_gross_ret_pct": 0.9321,
+    "mean_mae_pct": -5.3461,
+    "mean_mfe_pct": 7.3351,
+    "mean_net_ret_pct": 0.5821,
+    "median_net_ret_pct": -1.0745,
+    "n": 1956,
+    "win_share_net": 0.4284
+   },
+   {
+    "h": 11,
+    "mean_gross_ret_pct": 0.9754,
+    "mean_mae_pct": -5.5501,
+    "mean_mfe_pct": 7.7409,
+    "mean_net_ret_pct": 0.6254,
+    "median_net_ret_pct": -1.0936,
+    "n": 1955,
+    "win_share_net": 0.4286
+   },
+   {
+    "h": 12,
+    "mean_gross_ret_pct": 0.8958,
+    "mean_mae_pct": -5.7666,
+    "mean_mfe_pct": 8.1027,
+    "mean_net_ret_pct": 0.5458,
+    "median_net_ret_pct": -1.2338,
+    "n": 1954,
+    "win_share_net": 0.4176
+   },
+   {
+    "h": 13,
+    "mean_gross_ret_pct": 0.8614,
+    "mean_mae_pct": -6.0067,
+    "mean_mfe_pct": 8.4081,
+    "mean_net_ret_pct": 0.5114,
+    "median_net_ret_pct": -1.2842,
+    "n": 1953,
+    "win_share_net": 0.4322
+   },
+   {
+    "h": 14,
+    "mean_gross_ret_pct": 1.0905,
+    "mean_mae_pct": -6.1591,
+    "mean_mfe_pct": 8.7579,
+    "mean_net_ret_pct": 0.7405,
+    "median_net_ret_pct": -1.1038,
+    "n": 1951,
+    "win_share_net": 0.4316
+   },
+   {
+    "h": 15,
+    "mean_gross_ret_pct": 1.2719,
+    "mean_mae_pct": -6.3027,
+    "mean_mfe_pct": 9.0974,
+    "mean_net_ret_pct": 0.9219,
+    "median_net_ret_pct": -1.0655,
+    "n": 1948,
+    "win_share_net": 0.4317
+   },
+   {
+    "h": 16,
+    "mean_gross_ret_pct": 1.3676,
+    "mean_mae_pct": -6.4801,
+    "mean_mfe_pct": 9.4751,
+    "mean_net_ret_pct": 1.0176,
+    "median_net_ret_pct": -1.2677,
+    "n": 1948,
+    "win_share_net": 0.443
+   },
+   {
+    "h": 17,
+    "mean_gross_ret_pct": 1.5081,
+    "mean_mae_pct": -6.6735,
+    "mean_mfe_pct": 9.8364,
+    "mean_net_ret_pct": 1.1581,
+    "median_net_ret_pct": -1.1881,
+    "n": 1948,
+    "win_share_net": 0.4456
+   },
+   {
+    "h": 18,
+    "mean_gross_ret_pct": 1.5017,
+    "mean_mae_pct": -6.8467,
+    "mean_mfe_pct": 10.1416,
+    "mean_net_ret_pct": 1.1517,
+    "median_net_ret_pct": -1.1174,
+    "n": 1945,
+    "win_share_net": 0.4427
+   },
+   {
+    "h": 19,
+    "mean_gross_ret_pct": 1.4067,
+    "mean_mae_pct": -7.0466,
+    "mean_mfe_pct": 10.4139,
+    "mean_net_ret_pct": 1.0567,
+    "median_net_ret_pct": -1.2896,
+    "n": 1943,
+    "win_share_net": 0.439
+   },
+   {
+    "h": 20,
+    "mean_gross_ret_pct": 1.2127,
+    "mean_mae_pct": -7.2871,
+    "mean_mfe_pct": 10.6978,
+    "mean_net_ret_pct": 0.8627,
+    "median_net_ret_pct": -1.4591,
+    "n": 1943,
+    "win_share_net": 0.4272
+   }
+  ],
+  "tests": [
+   {
+    "cells": [
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "After",
+      "ciHi_net_ret_pct": 1.8177,
+      "ciHi_val": 1.8177,
+      "ciLo_net_ret_pct": 0.5942,
+      "ciLo_val": 0.5942,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 0.8626,
+      "mean_val": 0.8626,
+      "median_net_ret_pct": -1.3922,
+      "n_bootstrap": 1173,
+      "n_events": 1173,
+      "n_months": 3,
+      "n_val": 1173,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4314
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "During",
+      "ciHi_net_ret_pct": 2.7274,
+      "ciHi_val": 2.7274,
+      "ciLo_net_ret_pct": -0.1344,
+      "ciLo_val": -0.1344,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 0.8711,
+      "mean_val": 0.8711,
+      "median_net_ret_pct": -1.5058,
+      "n_bootstrap": 666,
+      "n_events": 666,
+      "n_months": 2,
+      "n_val": 666,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4174
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_N",
+      "bucket": "Holiday",
+      "ciHi_net_ret_pct": 1.6139,
+      "ciHi_val": 1.6139,
+      "ciLo_net_ret_pct": 0.8838,
+      "ciLo_val": 0.8838,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": true,
+      "mean_net_ret_pct": 1.1006,
+      "mean_val": 1.1006,
+      "median_net_ret_pct": -1.089,
+      "n_bootstrap": 101,
+      "n_events": 101,
+      "n_months": 2,
+      "n_val": 101,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_N",
+      "win_share": 0.4554
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_N",
+      "bucket": "Pre",
+      "ciHi_net_ret_pct": -1.9979,
+      "ciHi_val": -1.9979,
+      "ciLo_net_ret_pct": -12.447,
+      "ciLo_val": -12.447,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": true,
+      "mean_net_ret_pct": -8.9639,
+      "mean_val": -8.9639,
+      "median_net_ret_pct": -9.2125,
+      "n_bootstrap": 3,
+      "n_events": 3,
+      "n_months": 2,
+      "n_val": 3,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_N",
+      "win_share": 0.0
+     }
+    ],
+    "description": "timing (After/During/Holiday/Pre)",
+    "dimension": "timing_bucket",
+    "id": "T1",
+    "n_buckets_insufficient_blocks": 4,
+    "n_buckets_keep": 0,
+    "n_cells": 4,
+    "n_events_complete": 1943,
+    "note": "Tested as a bucketing only; it does not test the source's claim that 'feedback often by 09:45-10:00' (intraday, no admitted tape).",
+    "outcome": "no_bucket_reached_a_verdict"
+   },
+   {
+    "cells": [
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "Weak",
+      "ciHi_net_ret_pct": 0.8113,
+      "ciHi_val": 0.8113,
+      "ciLo_net_ret_pct": -0.23,
+      "ciLo_val": -0.23,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 0.0319,
+      "mean_val": 0.0319,
+      "median_net_ret_pct": -1.897,
+      "n_bootstrap": 839,
+      "n_events": 839,
+      "n_months": 2,
+      "n_val": 839,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4076
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "Good",
+      "ciHi_net_ret_pct": 4.184,
+      "ciHi_val": 4.184,
+      "ciLo_net_ret_pct": 1.6706,
+      "ciLo_val": 1.6706,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 2.4626,
+      "mean_val": 2.4626,
+      "median_net_ret_pct": -0.5678,
+      "n_bootstrap": 504,
+      "n_events": 504,
+      "n_months": 3,
+      "n_val": 504,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4742
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "Ok",
+      "ciHi_net_ret_pct": 2.9547,
+      "ciHi_val": 2.9547,
+      "ciLo_net_ret_pct": -0.2664,
+      "ciLo_val": -0.2664,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 0.6079,
+      "mean_val": 0.6079,
+      "median_net_ret_pct": -1.8761,
+      "n_bootstrap": 346,
+      "n_events": 346,
+      "n_months": 3,
+      "n_val": 346,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4104
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_N",
+      "bucket": "Excellent",
+      "ciHi_net_ret_pct": 1.6026,
+      "ciHi_val": 1.6026,
+      "ciLo_net_ret_pct": 0.8763,
+      "ciLo_val": 0.8763,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": true,
+      "mean_net_ret_pct": 1.097,
+      "mean_val": 1.097,
+      "median_net_ret_pct": -1.9102,
+      "n_bootstrap": 158,
+      "n_events": 158,
+      "n_months": 2,
+      "n_val": 158,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_N",
+      "win_share": 0.4177
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_N",
+      "bucket": "Great",
+      "ciHi_net_ret_pct": 0.854,
+      "ciHi_val": 0.854,
+      "ciLo_net_ret_pct": -0.2911,
+      "ciLo_val": -0.2911,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": true,
+      "mean_net_ret_pct": 0.2576,
+      "mean_val": 0.2576,
+      "median_net_ret_pct": -1.5783,
+      "n_bootstrap": 96,
+      "n_events": 96,
+      "n_months": 2,
+      "n_val": 96,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_N",
+      "win_share": 0.4271
+     }
+    ],
+    "description": "quality (Excellent/Great/Good/Ok/Weak)",
+    "dimension": "quality_bucket",
+    "id": "T2",
+    "n_buckets_insufficient_blocks": 5,
+    "n_buckets_keep": 0,
+    "n_cells": 5,
+    "n_events_complete": 1943,
+    "note": "Tested as a bucketing of the source's own Good/Ok/Weak label, which is a source classification, NOT an independent quality measure.",
+    "outcome": "no_bucket_reached_a_verdict"
+   },
+   {
+    "cells": [
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "Small",
+      "ciHi_net_ret_pct": 1.3455,
+      "ciHi_val": 1.3455,
+      "ciLo_net_ret_pct": 0.7366,
+      "ciLo_val": 0.7366,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 0.8283,
+      "mean_val": 0.8283,
+      "median_net_ret_pct": -1.6921,
+      "n_bootstrap": 903,
+      "n_events": 903,
+      "n_months": 3,
+      "n_val": 903,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4164
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "Mid",
+      "ciHi_net_ret_pct": 3.7797,
+      "ciHi_val": 3.7797,
+      "ciLo_net_ret_pct": 1.4177,
+      "ciLo_val": 1.4177,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 2.204,
+      "mean_val": 2.204,
+      "median_net_ret_pct": -0.6583,
+      "n_bootstrap": 507,
+      "n_events": 507,
+      "n_months": 3,
+      "n_val": 507,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4773
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_N",
+      "bucket": "Micro",
+      "ciHi_net_ret_pct": 0.0098,
+      "ciHi_val": 0.0098,
+      "ciLo_net_ret_pct": -0.9119,
+      "ciLo_val": -0.9119,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": true,
+      "mean_net_ret_pct": -0.787,
+      "mean_val": -0.787,
+      "median_net_ret_pct": -3.5859,
+      "n_bootstrap": 214,
+      "n_events": 214,
+      "n_months": 2,
+      "n_val": 214,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_N",
+      "win_share": 0.3645
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_N",
+      "bucket": "Large",
+      "ciHi_net_ret_pct": 1.8989,
+      "ciHi_val": 1.8989,
+      "ciLo_net_ret_pct": -1.8738,
+      "ciLo_val": -1.8738,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": true,
+      "mean_net_ret_pct": 0.0217,
+      "mean_val": 0.0217,
+      "median_net_ret_pct": -1.1081,
+      "n_bootstrap": 205,
+      "n_events": 205,
+      "n_months": 2,
+      "n_val": 205,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_N",
+      "win_share": 0.4195
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_N",
+      "bucket": "Mega",
+      "ciHi_net_ret_pct": 1.6026,
+      "ciHi_val": 1.6026,
+      "ciLo_net_ret_pct": -2.9152,
+      "ciLo_val": -2.9152,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": true,
+      "mean_net_ret_pct": -0.2204,
+      "mean_val": -0.2204,
+      "median_net_ret_pct": -1.9635,
+      "n_bootstrap": 114,
+      "n_events": 114,
+      "n_months": 2,
+      "n_val": 114,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_N",
+      "win_share": 0.4211
+     }
+    ],
+    "description": "cap_type (Mega/Large/Mid/Small/Micro/Unknown)",
+    "dimension": "cap_type_bucket",
+    "id": "T3",
+    "n_buckets_insufficient_blocks": 5,
+    "n_buckets_keep": 0,
+    "n_cells": 5,
+    "n_events_complete": 1943,
+    "note": "Liquidity/size stratification.",
+    "outcome": "no_bucket_reached_a_verdict"
+   },
+   {
+    "cells": [
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "liquid",
+      "ciHi_net_ret_pct": 2.602,
+      "ciHi_val": 2.602,
+      "ciLo_net_ret_pct": 0.6508,
+      "ciLo_val": 0.6508,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 1.2582,
+      "mean_val": 1.2582,
+      "median_net_ret_pct": -1.2479,
+      "n_bootstrap": 1573,
+      "n_events": 1573,
+      "n_months": 3,
+      "n_val": 1573,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4387
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "illiquid",
+      "ciHi_net_ret_pct": -0.608,
+      "ciHi_val": -0.608,
+      "ciLo_net_ret_pct": -2.0491,
+      "ciLo_val": -2.0491,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": -0.8183,
+      "mean_val": -0.8183,
+      "median_net_ret_pct": -2.7873,
+      "n_bootstrap": 370,
+      "n_events": 370,
+      "n_months": 2,
+      "n_val": 370,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.3784
+     }
+    ],
+    "description": "illiquid (True/False) - liquidity distinct from rel volume",
+    "dimension": "liquidity_bucket",
+    "id": "T4",
+    "n_buckets_insufficient_blocks": 2,
+    "n_buckets_keep": 0,
+    "n_cells": 2,
+    "n_events_complete": 1943,
+    "note": "Source illiquid flag only. Relative volume and circuit room are NOT computable from the canonical tape (see limitations).",
+    "outcome": "no_bucket_reached_a_verdict"
+   },
+   {
+    "cells": [
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "gap_neg",
+      "ciHi_net_ret_pct": 0.9605,
+      "ciHi_val": 0.9605,
+      "ciLo_net_ret_pct": 0.1579,
+      "ciLo_val": 0.1579,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 0.398,
+      "mean_val": 0.398,
+      "median_net_ret_pct": -1.6303,
+      "n_bootstrap": 608,
+      "n_events": 608,
+      "n_months": 3,
+      "n_val": 608,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4062
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "gap_0_5",
+      "ciHi_net_ret_pct": 2.7329,
+      "ciHi_val": 2.7329,
+      "ciLo_net_ret_pct": 0.6197,
+      "ciLo_val": 0.6197,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 1.1473,
+      "mean_val": 1.1473,
+      "median_net_ret_pct": -1.2426,
+      "n_bootstrap": 553,
+      "n_events": 553,
+      "n_months": 3,
+      "n_val": 553,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4665
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_N",
+      "bucket": "gap_ge_5",
+      "ciHi_net_ret_pct": 3.1456,
+      "ciHi_val": 3.1456,
+      "ciLo_net_ret_pct": 0.7135,
+      "ciLo_val": 0.7135,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": true,
+      "mean_net_ret_pct": 2.1574,
+      "mean_val": 2.1574,
+      "median_net_ret_pct": -1.1408,
+      "n_bootstrap": 125,
+      "n_events": 125,
+      "n_months": 3,
+      "n_val": 125,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_N",
+      "win_share": 0.432
+     }
+    ],
+    "description": "post_earnings_gap_pct tercile (source-reported gap)",
+    "dimension": "gap_bucket",
+    "id": "T5",
+    "n_buckets_insufficient_blocks": 3,
+    "n_buckets_keep": 0,
+    "n_cells": 3,
+    "n_events_complete": 1286,
+    "note": "Tests the distribution of the source-reported gap terciles, not the source's '~3% next-day gap' filter as an entry rule.",
+    "outcome": "no_bucket_reached_a_verdict"
+   },
+   {
+    "cells": [
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "ed_low_broken",
+      "ciHi_net_ret_pct": -0.0543,
+      "ciHi_val": -0.0543,
+      "ciLo_net_ret_pct": -1.3049,
+      "ciLo_val": -1.3049,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": -0.9593,
+      "mean_val": -0.9593,
+      "median_net_ret_pct": -3.2093,
+      "n_bootstrap": 1518,
+      "n_events": 1518,
+      "n_months": 3,
+      "n_val": 1518,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.3531
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "ed_low_held",
+      "ciHi_net_ret_pct": 11.2709,
+      "ciHi_val": 11.2709,
+      "ciLo_net_ret_pct": 8.5033,
+      "ciLo_val": 8.5033,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 9.318,
+      "mean_val": 9.318,
+      "median_net_ret_pct": 5.8324,
+      "n_bootstrap": 323,
+      "n_events": 323,
+      "n_months": 3,
+      "n_val": 323,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.7647
+     }
+    ],
+    "description": "ed_low_broken (source day-zero low break)",
+    "dimension": "ed_low_broken",
+    "id": "T6",
+    "n_buckets_insufficient_blocks": 2,
+    "n_buckets_keep": 0,
+    "n_cells": 2,
+    "n_events_complete": 1841,
+    "note": "Source day-zero low-break flag.",
+    "outcome": "no_bucket_reached_a_verdict"
+   },
+   {
+    "cells": [
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "MISSING",
+      "ciHi_net_ret_pct": 2.428,
+      "ciHi_val": 2.428,
+      "ciLo_net_ret_pct": 0.0877,
+      "ciLo_val": 0.0877,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 0.8798,
+      "mean_val": 0.8798,
+      "median_net_ret_pct": -1.5555,
+      "n_bootstrap": 780,
+      "n_events": 780,
+      "n_months": 2,
+      "n_val": 780,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.409
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "continued",
+      "ciHi_net_ret_pct": 1.9416,
+      "ciHi_val": 1.9416,
+      "ciLo_net_ret_pct": 0.5062,
+      "ciLo_val": 0.5062,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 0.8624,
+      "mean_val": 0.8624,
+      "median_net_ret_pct": -1.6303,
+      "n_bootstrap": 556,
+      "n_events": 556,
+      "n_months": 3,
+      "n_val": 556,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4388
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_BLOCKS",
+      "bucket": "faded",
+      "ciHi_net_ret_pct": 2.9873,
+      "ciHi_val": 2.9873,
+      "ciLo_net_ret_pct": 0.4305,
+      "ciLo_val": 0.4305,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": false,
+      "mean_net_ret_pct": 1.109,
+      "mean_val": 1.109,
+      "median_net_ret_pct": -1.22,
+      "n_bootstrap": 309,
+      "n_events": 309,
+      "n_months": 2,
+      "n_val": 309,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_BLOCKS",
+      "win_share": 0.4337
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_N",
+      "bucket": "reversed",
+      "ciHi_net_ret_pct": 0.5291,
+      "ciHi_val": 0.5291,
+      "ciLo_net_ret_pct": -0.8273,
+      "ciLo_val": -0.8273,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": true,
+      "mean_net_ret_pct": 0.0402,
+      "mean_val": 0.0402,
+      "median_net_ret_pct": -2.2158,
+      "n_bootstrap": 229,
+      "n_events": 229,
+      "n_months": 3,
+      "n_val": 229,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_N",
+      "win_share": 0.4236
+     },
+     {
+      "bh_eligible": false,
+      "bh_reject": false,
+      "bh_verdict": "INSUFFICIENT_N",
+      "bucket": "recovered",
+      "ciHi_net_ret_pct": 3.8259,
+      "ciHi_val": 3.8259,
+      "ciLo_net_ret_pct": 1.8,
+      "ciLo_val": 1.8,
+      "ci_weak_few_months": true,
+      "insufficient_blocks": true,
+      "insufficient_n": true,
+      "mean_net_ret_pct": 2.2991,
+      "mean_val": 2.2991,
+      "median_net_ret_pct": 0.5025,
+      "n_bootstrap": 69,
+      "n_events": 69,
+      "n_months": 2,
+      "n_val": 69,
+      "p_approx": null,
+      "p_rank": null,
+      "verdict": "INSUFFICIENT_N",
+      "win_share": 0.5217
+     }
+    ],
+    "description": "gap_status_label (continued/faded/reversed/recovered)",
+    "dimension": "source_status",
+    "id": "T7",
+    "n_buckets_insufficient_blocks": 5,
+    "n_buckets_keep": 0,
+    "n_cells": 5,
+    "n_events_complete": 1943,
+    "note": "Source's own continued/faded/reversed/recovered label.",
+    "outcome": "no_bucket_reached_a_verdict"
+   }
+  ]
+ }
+}

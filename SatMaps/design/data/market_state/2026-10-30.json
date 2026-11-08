@@ -1,0 +1,376 @@
+{
+ "schema": "market_state.v1",
+ "session": "2026-10-30",
+ "asof": "2026-10-30",
+ "sources": {
+  "bhav_store_last_session": "2026-10-30",
+  "index_history_last": "2026-10-30",
+  "india_vix_last": "2026-10-30",
+  "fiidii_cash_last": "2026-10-30",
+  "results_last_filing": "2026-11-01",
+  "industry_map": "today_slice.json (current classification applied to history)"
+ },
+ "router": {
+  "state": {
+   "value": "CHOPPY",
+   "label": "CHOPPY: the index trend or the 21-session cycle does not support full exposure"
+  },
+  "variants": {
+   "R81": {
+    "value": "CHOPPY",
+    "label": "default variant: second close below the prior day's low"
+   },
+   "R55": {
+    "value": "CHOPPY",
+    "label": "variant: any two closes below the 21-session average"
+   }
+  },
+  "rule": "EXPANDING if reclaim bridge on, or (close > 200-SMA and 21-EMA cycle ON and the R83 stress test has not failed); else CHOPPY",
+  "trend_200sma": {
+   "value": false,
+   "label": "index close below its 200-session average"
+  },
+  "index_close": {
+   "value": 21895.9,
+   "label": "Nifty 500 close"
+  },
+  "sma200": {
+   "value": 22783.13,
+   "label": "Nifty 500 200-session average"
+  },
+  "cycle_21ema_r81": {
+   "value": "OFF",
+   "label": "21-session cycle switch is OFF"
+  },
+  "cycle_21ema_r55": {
+   "value": "OFF",
+   "label": "21-session cycle switch (R55 variant)"
+  },
+  "post_flush_reclaim": {
+   "value": false,
+   "label": "no reclaim bridge"
+  },
+  "reclaim_stage": {
+   "value": 0,
+   "label": "reclaim step 0 of 3 (0 = none)"
+  },
+  "reclaim_bridge_end": {
+   "value": null,
+   "label": "bridge has not ended"
+  },
+  "stress_test_r83": {
+   "value": "NONE",
+   "label": "no cycle ON now: R83 stress test not running"
+  },
+  "stress_flagged_down_day": {
+   "value": false,
+   "label": "a down day was flagged in days 4-6 of this cycle"
+  },
+  "hurst_gate": {
+   "value": false,
+   "label": "Hurst is never a gate (secondary only)"
+  }
+ },
+ "phase": {
+  "value": "FAILED_RALLY",
+  "label": "FAILED RALLY: bounce not holding or down leg without a bounce",
+  "rule": "FLUSH = flush day; BOUNCE/FAILED_RALLY = 1-20 sessions after a flush by the 20-EMA; TREND = EXPANDING; ROTATION = CHOPPY above 200-SMA; else FAILED_RALLY"
+ },
+ "days_since_flush": {
+  "value": 4,
+  "label": "sessions since the last FLUSH day"
+ },
+ "breadth": {
+  "universe": {
+   "value": 774,
+   "label": "liquid stocks counted"
+  },
+  "pct_above_20d": {
+   "value": 25.1,
+   "label": "share of liquid stocks above their 20-session average"
+  },
+  "pct_above_50d": {
+   "value": 22.8,
+   "label": "share of liquid stocks above their 50-session average"
+  },
+  "pct_above_200d": {
+   "value": 44.2,
+   "label": "share of liquid stocks above their 200-session average"
+  },
+  "advancers_share_1d": {
+   "value": 0.209,
+   "label": "share of liquid stocks up today"
+  },
+  "advancers_avg10": {
+   "value": 0.399,
+   "label": "10-session average of the share up"
+  },
+  "breadth_thrust": {
+   "value": false,
+   "label": "no breadth thrust today (PROVISIONAL rule)"
+  },
+  "washout": {
+   "value": false,
+   "label": "no washout today (PROVISIONAL thresholds)"
+  },
+  "median_return_1d_pct": {
+   "value": -1.98,
+   "label": "median stock move today, percent"
+  },
+  "dispersion_sd_pct": {
+   "value": 2.99,
+   "label": "spread of stock moves today (sd, percent)"
+  },
+  "dispersion_pctile_1y": {
+   "value": 97.6,
+   "label": "spread versus the last year, 0-100"
+  }
+ },
+ "groups": {
+  "5d": {
+   "top": {
+    "value": [
+     {
+      "name": "Pharmaceuticals & Biotechnology",
+      "share_up_pct": 87.5,
+      "members": 56
+     },
+     {
+      "name": "Automobiles",
+      "share_up_pct": 83.3,
+      "members": 12
+     },
+     {
+      "name": "Healthcare Services",
+      "share_up_pct": 83.3,
+      "members": 18
+     },
+     {
+      "name": "Power",
+      "share_up_pct": 80.0,
+      "members": 20
+     },
+     {
+      "name": "Capital Markets",
+      "share_up_pct": 77.3,
+      "members": 22
+     }
+    ],
+    "label": "industries with the most stocks up over 5 sessions"
+   },
+   "bottom": {
+    "value": [
+     {
+      "name": "Cement & Cement Products",
+      "share_up_pct": 28.6,
+      "members": 7
+     },
+     {
+      "name": "Consumer Durables",
+      "share_up_pct": 32.3,
+      "members": 31
+     },
+     {
+      "name": "Agricultural, Commercial & Construction Vehicles",
+      "share_up_pct": 33.3,
+      "members": 6
+     },
+     {
+      "name": "Ferrous Metals",
+      "share_up_pct": 37.5,
+      "members": 8
+     },
+     {
+      "name": "Personal Products",
+      "share_up_pct": 37.5,
+      "members": 8
+     }
+    ],
+    "label": "industries with the fewest stocks up over 5 sessions"
+   }
+  },
+  "20d": {
+   "top": {
+    "value": [
+     {
+      "name": "Telecom - Services",
+      "share_up_pct": 71.4,
+      "members": 7
+     },
+     {
+      "name": "IT - Software",
+      "share_up_pct": 68.0,
+      "members": 25
+     },
+     {
+      "name": "Entertainment",
+      "share_up_pct": 62.5,
+      "members": 8
+     },
+     {
+      "name": "Agricultural Food & other Products",
+      "share_up_pct": 47.1,
+      "members": 17
+     },
+     {
+      "name": "Cement & Cement Products",
+      "share_up_pct": 42.9,
+      "members": 7
+     }
+    ],
+    "label": "industries with the most stocks up over 20 sessions"
+   },
+   "bottom": {
+    "value": [
+     {
+      "name": "Agricultural, Commercial & Construction Vehicles",
+      "share_up_pct": 0.0,
+      "members": 6
+     },
+     {
+      "name": "Ferrous Metals",
+      "share_up_pct": 0.0,
+      "members": 8
+     },
+     {
+      "name": "Food Products",
+      "share_up_pct": 0.0,
+      "members": 9
+     },
+     {
+      "name": "Minerals & Mining",
+      "share_up_pct": 0.0,
+      "members": 5
+     },
+     {
+      "name": "Chemicals & Petrochemicals",
+      "share_up_pct": 2.9,
+      "members": 35
+     }
+    ],
+    "label": "industries with the fewest stocks up over 20 sessions"
+   }
+  },
+  "first_rotation_5d": {
+   "value": [
+    "Power",
+    "Capital Markets"
+   ],
+   "label": "industries entering the 5-session top 5 after 10 sessions outside it"
+  }
+ },
+ "vix": {
+  "close": {
+   "value": 15.3,
+   "label": "India VIX close"
+  },
+  "pctile_1y": {
+   "value": 71.4,
+   "label": "India VIX versus the last year, 0-100"
+  },
+  "gates": {
+   "value": {
+    "18": false,
+    "20": false,
+    "25": false
+   },
+   "label": "VIX at or above 18 / 20 / 25 (gate flags)"
+  },
+  "gate_label": {
+   "value": "calm: below 18",
+   "label": "VIX band in plain words"
+  },
+  "term_structure": {
+   "value": null,
+   "label": "VIX futures term structure",
+   "reason": "no free daily VIX-futures source in the repo feeds (fo_oi.jsonl carries no INDIAVIX rows)"
+  }
+ },
+ "fii_dii": {
+  "fii_net_cr": {
+   "value": 3598.54,
+   "label": "FII cash net, INR crore"
+  },
+  "dii_net_cr": {
+   "value": -817.51,
+   "label": "DII cash net, INR crore"
+  },
+  "fii_streak": {
+   "value": {
+    "sign": 1,
+    "sessions": 1
+   },
+   "label": "FII streak: sign and sessions in a row (1 = first session of a run)"
+  },
+  "fii_noise_band": {
+   "value": false,
+   "label": "FII net inside the +/-1,500 Cr noise band"
+  }
+ },
+ "calendar": {
+  "fo_expiry_week": {
+   "value": true,
+   "label": "this week holds the monthly F&O expiry"
+  },
+  "expiry_date": {
+   "value": "2026-10-27",
+   "label": "monthly F&O expiry date this week"
+  },
+  "next_expiry": {
+   "value": "2026-11-23",
+   "label": "next monthly F&O expiry"
+  },
+  "days_to_next_expiry": {
+   "value": 24,
+   "label": "calendar days to next expiry"
+  },
+  "expiry_moved_by_holiday": {
+   "value": false,
+   "label": "expiry moved from Tuesday by a holiday (weekday rule outside the 2026 list)"
+  },
+  "results_season": {
+   "value": false,
+   "label": "not results season"
+  },
+  "results_filings_21d": {
+   "value": 706,
+   "label": "distinct companies filing results in the last 21 days"
+  }
+ },
+ "correlation": {
+  "mean_pairwise_20d": {
+   "value": 0.251,
+   "label": "average correlation of the largest 200 liquid stocks over 20 sessions (secondary sensor)"
+  },
+  "names_used": {
+   "value": 199,
+   "label": "stocks in the correlation sample"
+  }
+ },
+ "trend_tests": {
+  "hurst_H": {
+   "value": 0.522,
+   "label": "Hurst exponent of the index (secondary sensor only)"
+  },
+  "adf_t": {
+   "value": -2.31,
+   "label": "ADF test on the Nifty 500 (secondary)"
+  },
+  "adf_stationary_around_trend": {
+   "value": false,
+   "label": "index looks stationary around a trend (ADF rejects a unit root at 5%)"
+  },
+  "drift_artifact_flag": {
+   "value": false,
+   "label": "low Hurst is probably a drift artifact (ignore H here)"
+  }
+ },
+ "notes": [
+  "R83 per design/research/books/traders_handbook.md: flag a down day at index day 4-6 after the cycle switch ON; pass if the index reclaims the prior low.",
+  "Assumption: the handbook leaves k open ('within k days'); the reclaim must come by day 6.",
+  "Assumption: industry map is today's classification applied to history.",
+  "PROVISIONAL: breadth thrust and washout thresholds are untested.",
+  "Term structure of India VIX is null: no free source in the repo."
+ ],
+ "built_at": "2026-11-01T17:40:20.758556+05:30"
+}

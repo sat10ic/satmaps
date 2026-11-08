@@ -1,0 +1,74 @@
+{
+  "schema": "satmaps-evidence-cells-1",
+  "updated": "2026-11-05",
+  "note": "Curated research cells that the TONIGHT decision strip reads. Each cell cites its source report. Verdict words only: PROMISING-IN-STATE / UNTESTED / CONTRADICTED / ATTENTION-ONLY. Never PROVEN until a lane passes its live gate. Update when a study changes a verdict. universe = small_mid | mixed | large: small_mid and mixed cells read the effective state (CHOPPY when either the router or the small/mid sentence rule says CHOPPY); large-only cells read the router state.",
+  "cells": [
+    {
+      "id": "IPO_SHALLOW_NARROW",
+      "label": "IPO shallow-narrow base",
+      "universe": "small_mid",
+      "match": {"source": "ipo.json", "class": "SHALLOW_NARROW", "near_buy_point": true},
+      "verdict_by_state": {
+        "CHOPPY": {"word": "PROMISING-IN-STATE", "number": "+0.68 ADR vs random at D20 (n 183)"},
+        "EXPANDING": {"word": "PROMISING-IN-STATE", "number": "+1.12 ADR vs random at D20 (n 93)"}
+      },
+      "action_if_promising": "PILOT",
+      "source": "design/research/SELECTION_VS_RANDOM_2026-11-04.md"
+    },
+    {
+      "id": "EP_8_12_GAP",
+      "label": "EP gap 8-12%",
+      "universe": "small_mid",
+      "match": {"source": "ep.json", "gap_pct_min": 8, "gap_pct_max": 12, "still_holding": true},
+      "verdict_by_state": {
+        "CHOPPY": {"word": "PROMISING-IN-STATE", "number": "D20 median +3.9%, 59% win (n 63)"},
+        "EXPANDING": {"word": "UNTESTED", "number": "no cell with n >= 30"}
+      },
+      "action_if_promising": "WATCH",
+      "source": "design/research/EP_IPO_STUDIES_ROUTER_JOIN_2026-11-04.md"
+    },
+    {
+      "id": "A1_PULLBACK_RECLAIM",
+      "label": "Pullback reclaim (21/50 MA)",
+      "universe": "mixed",
+      "match": {"source": "decisions", "lane": ["F17_LEADER_N10"]},
+      "verdict_by_state": {
+        "CHOPPY": {"word": "UNTESTED", "number": "R3 chop studies pending"},
+        "EXPANDING": {"word": "UNTESTED", "number": "R3 chop studies pending"}
+      },
+      "action_if_promising": "WATCH",
+      "source": "design/agent_briefs/DS_R3_CHOP_STUDIES_2026-11-04.md"
+    },
+    {
+      "id": "WASHOUT",
+      "label": "Washout dip",
+      "universe": "mixed",
+      "match": {"source": "decisions", "lane": ["WASHOUT"]},
+      "verdict_by_state": {
+        "CHOPPY": {"word": "CONTRADICTED", "number": "live paper -0.58R over the last 40 trades"},
+        "EXPANDING": {"word": "CONTRADICTED", "number": "live paper -0.58R over the last 40 trades"}
+      },
+      "action_if_promising": "STAND ASIDE",
+      "source": "design/WASHOUT_W5A_STUDY_2026-11.md"
+    },
+    {
+      "id": "PRESENCE",
+      "label": "Presence / unusual buying",
+      "universe": "mixed",
+      "match": {"source": "presence.json"},
+      "verdict_by_state": {
+        "CHOPPY": {"word": "ATTENTION-ONLY", "number": "next-day big moves 13.8% vs 3.2% market; as an entry -0.07R"},
+        "EXPANDING": {"word": "ATTENTION-ONLY", "number": "next-day big moves 13.8% vs 3.2% market; as an entry -0.07R"}
+      },
+      "action_if_promising": "WATCH LIST",
+      "source": "design/PRESENCE_ENGINE_SPEC_2026-10-28.md"
+    }
+  ],
+  "action_rules": {
+    "PROMISING-IN-STATE": "PILOT only when the cell sets action_if_promising=PILOT and the profile is ULTRA_HIGH (0.25x size); otherwise WATCH",
+    "UNTESTED": "WATCH",
+    "CONTRADICTED": "STAND ASIDE",
+    "ATTENTION-ONLY": "WATCH LIST",
+    "PROVEN": "ACT (blue); none today"
+  }
+}

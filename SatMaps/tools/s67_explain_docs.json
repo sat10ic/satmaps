@@ -1,0 +1,1568 @@
+{
+ "schema_version": "satmaps.s67-explain-docs.v1",
+ "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+ "generated_by": "tools/s67_explain_service.py (runs the real S-65 validator + S-66 gate)",
+ "artifact": "s67_inline_explain_20261005_hermes_sub02.html",
+ "symbol": "AARTIPHARM",
+ "session": "2026-10-01",
+ "default_off": {
+  "reason": "off",
+  "detail": "assistant off (default); nothing runs"
+ },
+ "generating": {
+  "progress": "Step 2 of 4 \u00b7 est. cost 0.01 \u00b7 1,240 tokens in (test/replay fixture)"
+ },
+ "forbidden_scan": [
+  "s65-",
+  "s66-",
+  "satmaps.",
+  "DEC-",
+  "quota-exceeded",
+  "hash-drift",
+  "number-mismatch",
+  "context-changed",
+  "spend-cap-unset",
+  "no-paid-calls"
+ ],
+ "scenarios": [
+  {
+   "id": "ready",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "stub",
+    "ui_state": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+    "response_context_hash": null,
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "spend": null,
+    "gate": null,
+    "call_result": null,
+    "validation": {
+     "schema_version": "s65-explain-validation-1",
+     "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+     "mode": "stub",
+     "status": "ready",
+     "reason": null,
+     "detail": null,
+     "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+     "pack_integrity": true,
+     "context_hash_match": true,
+     "recorded_facts": [
+      {
+       "id": "F1",
+       "kind": "fact",
+       "label": "Symbol",
+       "value": "AARTIPHARM",
+       "unit": null,
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F2",
+       "kind": "fact",
+       "label": "Session",
+       "value": "2026-10-01",
+       "unit": "date",
+       "source": "bhavcopy",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F3",
+       "kind": "fact",
+       "label": "Recorded close",
+       "value": 968.5,
+       "unit": "INR",
+       "source": "bhavcopy",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F4",
+       "kind": "fact",
+       "label": "Plan entry (E3 limit)",
+       "value": 894.7,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F5",
+       "kind": "fact",
+       "label": "Plan stop",
+       "value": 765.0,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F6",
+       "kind": "fact",
+       "label": "Plan target",
+       "value": 1137.41,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F7",
+       "kind": "fact",
+       "label": "ATR20 (% of close)",
+       "value": 4.46,
+       "unit": "percent of close",
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F8",
+       "kind": "fact",
+       "label": "ADR20 (% of close)",
+       "value": 4.36,
+       "unit": "percent of close",
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      }
+     ],
+     "source_says": [],
+     "generated_validated": [
+      {
+       "status": "validated",
+       "text": "The recorded close was 968.50, above the frozen plan entry of 894.70.",
+       "cites": [
+        "F3",
+        "F4"
+       ],
+       "ticks": [
+        {
+         "as_written": "968.50",
+         "fact_id": "F3",
+         "rounded": false
+        },
+        {
+         "as_written": "894.70",
+         "fact_id": "F4",
+         "rounded": false
+        }
+       ]
+      },
+      {
+       "status": "validated",
+       "text": "The frozen stop was 765.00 and the frozen target was 1137.41.",
+       "cites": [
+        "F5",
+        "F6"
+       ],
+       "ticks": [
+        {
+         "as_written": "765.00",
+         "fact_id": "F5",
+         "rounded": false
+        },
+        {
+         "as_written": "1137.41",
+         "fact_id": "F6",
+         "rounded": false
+        }
+       ]
+      },
+      {
+       "status": "validated",
+       "text": "Volatility (ATR20) was 4.46 percent of close.",
+       "cites": [
+        "F7"
+       ],
+       "ticks": [
+        {
+         "as_written": "4.46",
+         "fact_id": "F7",
+         "rounded": false
+        }
+       ]
+      }
+     ],
+     "generated_withheld": [],
+     "missing_evidence": [
+      {
+       "id": "M1",
+       "kind": "missing",
+       "name": "primary filing text",
+       "reason": "the filing is referenced but its text was not supplied"
+      },
+      {
+       "id": "M2",
+       "kind": "missing",
+       "name": "intraday candles",
+       "reason": "no admitted intraday source; only daily bars are recorded"
+      }
+     ],
+     "missing_unknown": [],
+     "counts": {
+      "claims": 3,
+      "validated": 3,
+      "withheld": 0
+     },
+     "withheld_message": null,
+     "model": {
+      "model_id": "stub-echo-1 (test/replay; no model call)",
+      "prompt_version": "s65-stub-prompt-1",
+      "generated_at": "2026-10-05T04:30:00Z"
+     },
+     "limitations": [
+      "Deterministic checks only; a validated response is not a semantic truth check.",
+      "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+      "Source text is inert data; this validator never executes or follows it.",
+      "Stub responses are labeled test/replay artifacts, never product data.",
+      "No network, no model call, no provider admission in this module."
+     ]
+    }
+   },
+   "expect": {
+    "state": "ready",
+    "withheld_message": null,
+    "counts": {
+     "claims": 3,
+     "validated": 3,
+     "withheld": 0
+    },
+    "validated_texts": [
+     "The recorded close was 968.50, above the frozen plan entry of 894.70.",
+     "The frozen stop was 765.00 and the frozen target was 1137.41.",
+     "Volatility (ATR20) was 4.46 percent of close."
+    ],
+    "validated_ticks": [
+     "968.50",
+     "894.70",
+     "765.00",
+     "1137.41",
+     "4.46"
+    ],
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022"
+   }
+  },
+  {
+   "id": "ready-quote",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "stub",
+    "ui_state": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "2d5e815d12b538111ed5c40b5faf1c646251259f4d8d2333f3140361137c76d4",
+    "response_context_hash": null,
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "spend": null,
+    "gate": null,
+    "call_result": null,
+    "validation": {
+     "schema_version": "s65-explain-validation-1",
+     "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+     "mode": "stub",
+     "status": "ready",
+     "reason": null,
+     "detail": null,
+     "pack_hash": "2d5e815d12b538111ed5c40b5faf1c646251259f4d8d2333f3140361137c76d4",
+     "pack_integrity": true,
+     "context_hash_match": true,
+     "recorded_facts": [
+      {
+       "id": "F1",
+       "kind": "fact",
+       "label": "Symbol",
+       "value": "AARTIPHARM",
+       "unit": null,
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F2",
+       "kind": "fact",
+       "label": "Session",
+       "value": "2026-10-01",
+       "unit": "date",
+       "source": "bhavcopy",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F3",
+       "kind": "fact",
+       "label": "Recorded close",
+       "value": 968.5,
+       "unit": "INR",
+       "source": "bhavcopy",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F4",
+       "kind": "fact",
+       "label": "Plan entry (E3 limit)",
+       "value": 894.7,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F5",
+       "kind": "fact",
+       "label": "Plan stop",
+       "value": 765.0,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F6",
+       "kind": "fact",
+       "label": "Plan target",
+       "value": 1137.41,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F7",
+       "kind": "fact",
+       "label": "ATR20 (% of close)",
+       "value": 4.46,
+       "unit": "percent of close",
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F8",
+       "kind": "fact",
+       "label": "ADR20 (% of close)",
+       "value": 4.36,
+       "unit": "percent of close",
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      }
+     ],
+     "source_says": [
+      {
+       "id": "S1",
+       "kind": "source_claim",
+       "source": "Sample filing (test/replay)",
+       "quote": "The Board approved a bonus issue; the record date will be announced separately.",
+       "location": "sample filing p.2 \u00b7 test/replay fixture"
+      }
+     ],
+     "generated_validated": [
+      {
+       "status": "validated",
+       "text": "The recorded close was 968.50, above the frozen plan entry of 894.70.",
+       "cites": [
+        "F3",
+        "F4"
+       ],
+       "ticks": [
+        {
+         "as_written": "968.50",
+         "fact_id": "F3",
+         "rounded": false
+        },
+        {
+         "as_written": "894.70",
+         "fact_id": "F4",
+         "rounded": false
+        }
+       ]
+      },
+      {
+       "status": "validated",
+       "text": "The frozen stop was 765.00 and the frozen target was 1137.41.",
+       "cites": [
+        "F5",
+        "F6"
+       ],
+       "ticks": [
+        {
+         "as_written": "765.00",
+         "fact_id": "F5",
+         "rounded": false
+        },
+        {
+         "as_written": "1137.41",
+         "fact_id": "F6",
+         "rounded": false
+        }
+       ]
+      },
+      {
+       "status": "validated",
+       "text": "Volatility (ATR20) was 4.46 percent of close.",
+       "cites": [
+        "F7"
+       ],
+       "ticks": [
+        {
+         "as_written": "4.46",
+         "fact_id": "F7",
+         "rounded": false
+        }
+       ]
+      },
+      {
+       "status": "validated",
+       "text": "A filing excerpt is present in the evidence pack.",
+       "cites": [
+        "S1"
+       ],
+       "ticks": []
+      }
+     ],
+     "generated_withheld": [],
+     "missing_evidence": [
+      {
+       "id": "M1",
+       "kind": "missing",
+       "name": "primary filing text",
+       "reason": "the filing is referenced but its text was not supplied"
+      },
+      {
+       "id": "M2",
+       "kind": "missing",
+       "name": "intraday candles",
+       "reason": "no admitted intraday source; only daily bars are recorded"
+      }
+     ],
+     "missing_unknown": [],
+     "counts": {
+      "claims": 4,
+      "validated": 4,
+      "withheld": 0
+     },
+     "withheld_message": null,
+     "model": {
+      "model_id": "stub-echo-1 (test/replay; no model call)",
+      "prompt_version": "s65-stub-prompt-1",
+      "generated_at": "2026-10-05T04:30:00Z"
+     },
+     "limitations": [
+      "Deterministic checks only; a validated response is not a semantic truth check.",
+      "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+      "Source text is inert data; this validator never executes or follows it.",
+      "Stub responses are labeled test/replay artifacts, never product data.",
+      "No network, no model call, no provider admission in this module."
+     ]
+    }
+   },
+   "expect": {
+    "state": "ready",
+    "withheld_message": null,
+    "counts": {
+     "claims": 4,
+     "validated": 4,
+     "withheld": 0
+    },
+    "validated_texts": [
+     "The recorded close was 968.50, above the frozen plan entry of 894.70.",
+     "The frozen stop was 765.00 and the frozen target was 1137.41.",
+     "Volatility (ATR20) was 4.46 percent of close.",
+     "A filing excerpt is present in the evidence pack."
+    ],
+    "validated_ticks": [
+     "968.50",
+     "894.70",
+     "765.00",
+     "1137.41",
+     "4.46"
+    ],
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "pack_hash": "2d5e815d12b538111ed5c40b5faf1c646251259f4d8d2333f3140361137c76d4"
+   }
+  },
+  {
+   "id": "ready-withheld",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "stub",
+    "ui_state": "ready",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+    "response_context_hash": null,
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "spend": null,
+    "gate": null,
+    "call_result": null,
+    "validation": {
+     "schema_version": "s65-explain-validation-1",
+     "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+     "mode": "stub",
+     "status": "ready",
+     "reason": null,
+     "detail": null,
+     "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+     "pack_integrity": true,
+     "context_hash_match": true,
+     "recorded_facts": [
+      {
+       "id": "F1",
+       "kind": "fact",
+       "label": "Symbol",
+       "value": "AARTIPHARM",
+       "unit": null,
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F2",
+       "kind": "fact",
+       "label": "Session",
+       "value": "2026-10-01",
+       "unit": "date",
+       "source": "bhavcopy",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F3",
+       "kind": "fact",
+       "label": "Recorded close",
+       "value": 968.5,
+       "unit": "INR",
+       "source": "bhavcopy",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F4",
+       "kind": "fact",
+       "label": "Plan entry (E3 limit)",
+       "value": 894.7,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F5",
+       "kind": "fact",
+       "label": "Plan stop",
+       "value": 765.0,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F6",
+       "kind": "fact",
+       "label": "Plan target",
+       "value": 1137.41,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F7",
+       "kind": "fact",
+       "label": "ATR20 (% of close)",
+       "value": 4.46,
+       "unit": "percent of close",
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F8",
+       "kind": "fact",
+       "label": "ADR20 (% of close)",
+       "value": 4.36,
+       "unit": "percent of close",
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      }
+     ],
+     "source_says": [],
+     "generated_validated": [
+      {
+       "status": "validated",
+       "text": "The recorded close was 968.50, above the frozen plan entry of 894.70.",
+       "cites": [
+        "F3",
+        "F4"
+       ],
+       "ticks": [
+        {
+         "as_written": "968.50",
+         "fact_id": "F3",
+         "rounded": false
+        },
+        {
+         "as_written": "894.70",
+         "fact_id": "F4",
+         "rounded": false
+        }
+       ]
+      },
+      {
+       "status": "validated",
+       "text": "The frozen stop was 765.00 and the frozen target was 1137.41.",
+       "cites": [
+        "F5",
+        "F6"
+       ],
+       "ticks": [
+        {
+         "as_written": "765.00",
+         "fact_id": "F5",
+         "rounded": false
+        },
+        {
+         "as_written": "1137.41",
+         "fact_id": "F6",
+         "rounded": false
+        }
+       ]
+      },
+      {
+       "status": "validated",
+       "text": "Volatility (ATR20) was 4.46 percent of close.",
+       "cites": [
+        "F7"
+       ],
+       "ticks": [
+        {
+         "as_written": "4.46",
+         "fact_id": "F7",
+         "rounded": false
+        }
+       ]
+      }
+     ],
+     "generated_withheld": [
+      {
+       "status": "withheld",
+       "reasons": [
+        [
+         "number-mismatch",
+         "700.00"
+        ]
+       ],
+       "text_sha256": "4cd440777d30f0027a7fa3b46d0f37e2c736df7813f9c61aab4709f68acfa593"
+      }
+     ],
+     "missing_evidence": [
+      {
+       "id": "M1",
+       "kind": "missing",
+       "name": "primary filing text",
+       "reason": "the filing is referenced but its text was not supplied"
+      },
+      {
+       "id": "M2",
+       "kind": "missing",
+       "name": "intraday candles",
+       "reason": "no admitted intraday source; only daily bars are recorded"
+      }
+     ],
+     "missing_unknown": [],
+     "counts": {
+      "claims": 4,
+      "validated": 3,
+      "withheld": 1
+     },
+     "withheld_message": "1 claim withheld: stated number did not match the data",
+     "model": {
+      "model_id": "stub-echo-1 (test/replay; no model call)",
+      "prompt_version": "s65-stub-prompt-1",
+      "generated_at": "2026-10-05T04:30:00Z"
+     },
+     "limitations": [
+      "Deterministic checks only; a validated response is not a semantic truth check.",
+      "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+      "Source text is inert data; this validator never executes or follows it.",
+      "Stub responses are labeled test/replay artifacts, never product data.",
+      "No network, no model call, no provider admission in this module."
+     ]
+    }
+   },
+   "expect": {
+    "state": "ready",
+    "withheld_message": "1 claim withheld: stated number did not match the data",
+    "counts": {
+     "claims": 4,
+     "validated": 3,
+     "withheld": 1
+    },
+    "validated_texts": [
+     "The recorded close was 968.50, above the frozen plan entry of 894.70.",
+     "The frozen stop was 765.00 and the frozen target was 1137.41.",
+     "Volatility (ATR20) was 4.46 percent of close."
+    ],
+    "validated_ticks": [
+     "968.50",
+     "894.70",
+     "765.00",
+     "1137.41",
+     "4.46"
+    ],
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+    "forbidden_tokens": [
+     "700.00",
+     "The stop was"
+    ]
+   }
+  },
+  {
+   "id": "withheld",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "stub",
+    "ui_state": "withheld",
+    "reason": null,
+    "detail": null,
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+    "response_context_hash": null,
+    "model": {
+     "model_id": "stub-echo-1 (test/replay; no model call)",
+     "prompt_version": "s65-stub-prompt-1",
+     "generated_at": "2026-10-05T04:30:00Z"
+    },
+    "spend": null,
+    "gate": null,
+    "call_result": null,
+    "validation": {
+     "schema_version": "s65-explain-validation-1",
+     "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+     "mode": "stub",
+     "status": "withheld",
+     "reason": null,
+     "detail": null,
+     "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+     "pack_integrity": true,
+     "context_hash_match": true,
+     "recorded_facts": [
+      {
+       "id": "F1",
+       "kind": "fact",
+       "label": "Symbol",
+       "value": "AARTIPHARM",
+       "unit": null,
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F2",
+       "kind": "fact",
+       "label": "Session",
+       "value": "2026-10-01",
+       "unit": "date",
+       "source": "bhavcopy",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F3",
+       "kind": "fact",
+       "label": "Recorded close",
+       "value": 968.5,
+       "unit": "INR",
+       "source": "bhavcopy",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F4",
+       "kind": "fact",
+       "label": "Plan entry (E3 limit)",
+       "value": 894.7,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F5",
+       "kind": "fact",
+       "label": "Plan stop",
+       "value": 765.0,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F6",
+       "kind": "fact",
+       "label": "Plan target",
+       "value": 1137.41,
+       "unit": "INR",
+       "source": "plan",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F7",
+       "kind": "fact",
+       "label": "ATR20 (% of close)",
+       "value": 4.46,
+       "unit": "percent of close",
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      },
+      {
+       "id": "F8",
+       "kind": "fact",
+       "label": "ADR20 (% of close)",
+       "value": 4.36,
+       "unit": "percent of close",
+       "source": "engine",
+       "session": "2026-10-01",
+       "reason": null
+      }
+     ],
+     "source_says": [],
+     "generated_validated": [],
+     "generated_withheld": [
+      {
+       "status": "withheld",
+       "reasons": [
+        [
+         "number-mismatch",
+         "700.00"
+        ]
+       ],
+       "text_sha256": "4cd440777d30f0027a7fa3b46d0f37e2c736df7813f9c61aab4709f68acfa593"
+      }
+     ],
+     "missing_evidence": [
+      {
+       "id": "M1",
+       "kind": "missing",
+       "name": "primary filing text",
+       "reason": "the filing is referenced but its text was not supplied"
+      },
+      {
+       "id": "M2",
+       "kind": "missing",
+       "name": "intraday candles",
+       "reason": "no admitted intraday source; only daily bars are recorded"
+      }
+     ],
+     "missing_unknown": [],
+     "counts": {
+      "claims": 1,
+      "validated": 0,
+      "withheld": 1
+     },
+     "withheld_message": "1 claim withheld: stated number did not match the data",
+     "model": {
+      "model_id": "stub-echo-1 (test/replay; no model call)",
+      "prompt_version": "s65-stub-prompt-1",
+      "generated_at": "2026-10-05T04:30:00Z"
+     },
+     "limitations": [
+      "Deterministic checks only; a validated response is not a semantic truth check.",
+      "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+      "Source text is inert data; this validator never executes or follows it.",
+      "Stub responses are labeled test/replay artifacts, never product data.",
+      "No network, no model call, no provider admission in this module."
+     ]
+    }
+   },
+   "expect": {
+    "state": "withheld",
+    "withheld_message": "1 claim withheld: stated number did not match the data",
+    "counts": {
+     "claims": 1,
+     "validated": 0,
+     "withheld": 1
+    },
+    "validated_texts": [],
+    "validated_ticks": [],
+    "model_id": "stub-echo-1 (test/replay; no model call)",
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+    "forbidden_tokens": [
+     "700.00",
+     "The stop was"
+    ]
+   }
+  },
+  {
+   "id": "out-of-date",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "stub",
+    "ui_state": "out_of_date",
+    "reason": "context-changed",
+    "detail": null,
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+    "response_context_hash": "d62d8164d7bad885d713b6c32e5320d18919c81b51d11735047cc47f8a595afc",
+    "model": null,
+    "spend": null,
+    "gate": null,
+    "call_result": null,
+    "validation": {
+     "schema_version": "s65-explain-validation-1",
+     "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+     "mode": "stub",
+     "status": "out_of_date",
+     "reason": "context-changed",
+     "detail": null,
+     "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+     "pack_integrity": true,
+     "context_hash_match": false,
+     "recorded_facts": [],
+     "source_says": [],
+     "generated_validated": [],
+     "generated_withheld": [],
+     "missing_evidence": [],
+     "missing_unknown": [],
+     "counts": {
+      "claims": 0,
+      "validated": 0,
+      "withheld": 0
+     },
+     "withheld_message": null,
+     "model": null,
+     "limitations": [
+      "Deterministic checks only; a validated response is not a semantic truth check.",
+      "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+      "Source text is inert data; this validator never executes or follows it.",
+      "Stub responses are labeled test/replay artifacts, never product data.",
+      "No network, no model call, no provider admission in this module."
+     ]
+    }
+   },
+   "expect": {
+    "state": "out_of_date",
+    "withheld_message": null,
+    "counts": {
+     "claims": 0,
+     "validated": 0,
+     "withheld": 0
+    },
+    "validated_texts": [],
+    "validated_ticks": [],
+    "model_id": null,
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+    "forbidden_tokens": [
+     "The recorded close was 968.50, above the frozen plan entry of 894.70.",
+     "The frozen stop was 765.00 and the frozen target was 1137.41.",
+     "Volatility (ATR20) was 4.46 percent of close."
+    ]
+   }
+  },
+  {
+   "id": "hash-drift",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "stub",
+    "ui_state": "unavailable",
+    "reason": "hash-drift",
+    "detail": null,
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+    "response_context_hash": null,
+    "model": null,
+    "spend": null,
+    "gate": null,
+    "call_result": null,
+    "validation": {
+     "schema_version": "s65-explain-validation-1",
+     "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+     "mode": "stub",
+     "status": "refused",
+     "reason": "hash-drift",
+     "detail": null,
+     "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022",
+     "pack_integrity": false,
+     "context_hash_match": null,
+     "recorded_facts": [],
+     "source_says": [],
+     "generated_validated": [],
+     "generated_withheld": [],
+     "missing_evidence": [],
+     "missing_unknown": [],
+     "counts": {
+      "claims": 0,
+      "validated": 0,
+      "withheld": 0
+     },
+     "withheld_message": null,
+     "model": null,
+     "limitations": [
+      "Deterministic checks only; a validated response is not a semantic truth check.",
+      "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+      "Source text is inert data; this validator never executes or follows it.",
+      "Stub responses are labeled test/replay artifacts, never product data.",
+      "No network, no model call, no provider admission in this module."
+     ]
+    }
+   },
+   "expect": {
+    "state": "unavailable",
+    "withheld_message": null,
+    "counts": {
+     "claims": 0,
+     "validated": 0,
+     "withheld": 0
+    },
+    "validated_texts": [],
+    "validated_ticks": [],
+    "model_id": null,
+    "pack_hash": "0b72d72153aea22d9a1985c6f4d81738534f55889187f410c6adab6aba993022"
+   }
+  },
+  {
+   "id": "off",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "off",
+    "ui_state": "unavailable",
+    "reason": "off",
+    "detail": "assistant off (default); nothing runs",
+    "pack_hash": null,
+    "response_context_hash": null,
+    "model": null,
+    "spend": null,
+    "gate": {
+     "schema_version": "s66-gate-decision-1",
+     "contract": "design/S66_PRIVACY_SPEND_GATE_2026-10-04.md",
+     "role": "explain",
+     "mode": "off",
+     "call_class": "none",
+     "status": "refused",
+     "admitted": false,
+     "reason": "off",
+     "detail": "assistant off (default); nothing runs",
+     "model": {
+      "model_id": "unadmitted",
+      "prompt_version": "unadmitted",
+      "admitted": false
+     },
+     "provider_admitted": false,
+     "disclosure": null,
+     "limits": {
+      "spend_cap": null,
+      "timeout_seconds": 10,
+      "max_tokens_per_call": null,
+      "max_calls_per_minute": null
+     },
+     "limitations": [
+      "Deterministic admission logic only; no provider is admitted and no call is made.",
+      "The stub path is labeled test/replay tooling; its outputs are never product data.",
+      "Budgets and the spend cap are recorded safety defaults, not account values.",
+      "This gate records decisions; it cannot enforce a provider's own billing."
+     ]
+    },
+    "call_result": null,
+    "validation": {
+     "schema_version": "s65-explain-validation-1",
+     "contract": "design/S65_EXPLAIN_EVIDENCE_CONTRACT_2026-10-04.md",
+     "mode": "off",
+     "status": "unavailable",
+     "reason": "off",
+     "detail": null,
+     "pack_hash": null,
+     "pack_integrity": null,
+     "context_hash_match": null,
+     "recorded_facts": [],
+     "source_says": [],
+     "generated_validated": [],
+     "generated_withheld": [],
+     "missing_evidence": [],
+     "missing_unknown": [],
+     "counts": {
+      "claims": 0,
+      "validated": 0,
+      "withheld": 0
+     },
+     "withheld_message": null,
+     "model": null,
+     "limitations": [
+      "Deterministic checks only; a validated response is not a semantic truth check.",
+      "The content scan is a bounded pattern proxy for the explain-only boundary, not NLP.",
+      "Source text is inert data; this validator never executes or follows it.",
+      "Stub responses are labeled test/replay artifacts, never product data.",
+      "No network, no model call, no provider admission in this module."
+     ]
+    }
+   },
+   "expect": {
+    "state": "unavailable",
+    "reason": "off",
+    "detail": "assistant off (default); nothing runs"
+   }
+  },
+  {
+   "id": "quota",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "stub",
+    "ui_state": "unavailable",
+    "reason": "quota-exceeded",
+    "detail": "rate budget reached (2 calls per minute)",
+    "pack_hash": null,
+    "response_context_hash": null,
+    "model": null,
+    "spend": null,
+    "gate": {
+     "schema_version": "s66-gate-decision-1",
+     "contract": "design/S66_PRIVACY_SPEND_GATE_2026-10-04.md",
+     "role": "explain",
+     "mode": "stub",
+     "call_class": "none",
+     "status": "refused",
+     "admitted": false,
+     "reason": "quota-exceeded",
+     "detail": "rate budget reached (2 calls per minute)",
+     "model": {
+      "model_id": "unadmitted",
+      "prompt_version": "unadmitted",
+      "admitted": false
+     },
+     "provider_admitted": false,
+     "disclosure": null,
+     "limits": {
+      "spend_cap": null,
+      "timeout_seconds": 10,
+      "max_tokens_per_call": null,
+      "max_calls_per_minute": null
+     },
+     "limitations": [
+      "Deterministic admission logic only; no provider is admitted and no call is made.",
+      "The stub path is labeled test/replay tooling; its outputs are never product data.",
+      "Budgets and the spend cap are recorded safety defaults, not account values.",
+      "This gate records decisions; it cannot enforce a provider's own billing."
+     ]
+    },
+    "call_result": null,
+    "validation": null
+   },
+   "expect": {
+    "state": "unavailable",
+    "reason": "quota-exceeded",
+    "detail": "rate budget reached (2 calls per minute)"
+   }
+  },
+  {
+   "id": "timeout",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "stub",
+    "ui_state": "unavailable",
+    "reason": "timeout",
+    "detail": "elapsed over the timeout budget",
+    "pack_hash": null,
+    "response_context_hash": null,
+    "model": null,
+    "spend": null,
+    "gate": {
+     "schema_version": "s66-gate-decision-1",
+     "contract": "design/S66_PRIVACY_SPEND_GATE_2026-10-04.md",
+     "role": "explain",
+     "mode": "stub",
+     "call_class": "test-replay",
+     "status": "admitted",
+     "admitted": true,
+     "reason": null,
+     "detail": null,
+     "model": {
+      "model_id": "unadmitted",
+      "prompt_version": "unadmitted",
+      "admitted": false
+     },
+     "provider_admitted": false,
+     "disclosure": "TEST/REPLAY adapter only - no provider admitted, no network, no spend; outputs are labeled fixtures, never product data.",
+     "limits": {
+      "spend_cap": null,
+      "timeout_seconds": 10,
+      "max_tokens_per_call": null,
+      "max_calls_per_minute": null
+     },
+     "limitations": [
+      "Deterministic admission logic only; no provider is admitted and no call is made.",
+      "The stub path is labeled test/replay tooling; its outputs are never product data.",
+      "Budgets and the spend cap are recorded safety defaults, not account values.",
+      "This gate records decisions; it cannot enforce a provider's own billing."
+     ]
+    },
+    "call_result": {
+     "status": "timeout",
+     "detail": "elapsed over the timeout budget",
+     "output_discarded": true,
+     "tokens_recorded": 1240
+    },
+    "validation": null
+   },
+   "expect": {
+    "state": "unavailable",
+    "reason": "timeout",
+    "detail": "elapsed over the timeout budget"
+   }
+  },
+  {
+   "id": "offline",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "remote",
+    "ui_state": "unavailable",
+    "reason": "offline",
+    "detail": "provider offline; the deterministic tool is unchanged",
+    "pack_hash": null,
+    "response_context_hash": null,
+    "model": null,
+    "spend": null,
+    "gate": {
+     "schema_version": "s66-gate-decision-1",
+     "contract": "design/S66_PRIVACY_SPEND_GATE_2026-10-04.md",
+     "role": "explain",
+     "mode": "remote",
+     "call_class": "none",
+     "status": "refused",
+     "admitted": false,
+     "reason": "offline",
+     "detail": "provider offline; the deterministic tool is unchanged",
+     "model": {
+      "model_id": "fixture-model-unadmitted (test/replay record only)",
+      "prompt_version": "s67-fixture-prompt-1",
+      "admitted": true
+     },
+     "provider_admitted": false,
+     "disclosure": null,
+     "limits": {
+      "spend_cap": 1.0,
+      "timeout_seconds": 10,
+      "max_tokens_per_call": 20000,
+      "max_calls_per_minute": 10
+     },
+     "limitations": [
+      "Deterministic admission logic only; no provider is admitted and no call is made.",
+      "The stub path is labeled test/replay tooling; its outputs are never product data.",
+      "Budgets and the spend cap are recorded safety defaults, not account values.",
+      "This gate records decisions; it cannot enforce a provider's own billing."
+     ]
+    },
+    "call_result": null,
+    "validation": null
+   },
+   "expect": {
+    "state": "unavailable",
+    "reason": "offline",
+    "detail": "provider offline; the deterministic tool is unchanged"
+   }
+  },
+  {
+   "id": "over-budget",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "remote",
+    "ui_state": "over_budget",
+    "reason": "over-budget",
+    "detail": "spend at or above the cap",
+    "pack_hash": null,
+    "response_context_hash": null,
+    "model": null,
+    "spend": {
+     "spent": 1.0,
+     "cap": 1.0,
+     "tokens_used": 18420
+    },
+    "gate": {
+     "schema_version": "s66-gate-decision-1",
+     "contract": "design/S66_PRIVACY_SPEND_GATE_2026-10-04.md",
+     "role": "explain",
+     "mode": "remote",
+     "call_class": "none",
+     "status": "refused",
+     "admitted": false,
+     "reason": "over-budget",
+     "detail": "spend at or above the cap",
+     "model": {
+      "model_id": "fixture-model-unadmitted (test/replay record only)",
+      "prompt_version": "s67-fixture-prompt-1",
+      "admitted": true
+     },
+     "provider_admitted": false,
+     "disclosure": null,
+     "limits": {
+      "spend_cap": 1.0,
+      "timeout_seconds": 10,
+      "max_tokens_per_call": 20000,
+      "max_calls_per_minute": 10
+     },
+     "limitations": [
+      "Deterministic admission logic only; no provider is admitted and no call is made.",
+      "The stub path is labeled test/replay tooling; its outputs are never product data.",
+      "Budgets and the spend cap are recorded safety defaults, not account values.",
+      "This gate records decisions; it cannot enforce a provider's own billing."
+     ]
+    },
+    "call_result": null,
+    "validation": null
+   },
+   "expect": {
+    "state": "over_budget",
+    "reason": "over-budget",
+    "spend": {
+     "spent": 1.0,
+     "cap": 1.0,
+     "tokens_used": 18420
+    }
+   }
+  },
+  {
+   "id": "over-budget-projected",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "remote",
+    "ui_state": "over_budget",
+    "reason": "over-budget",
+    "detail": "projected spend would exceed the cap",
+    "pack_hash": null,
+    "response_context_hash": null,
+    "model": null,
+    "spend": {
+     "spent": 0.9,
+     "cap": 1.0,
+     "tokens_used": 0
+    },
+    "gate": {
+     "schema_version": "s66-gate-decision-1",
+     "contract": "design/S66_PRIVACY_SPEND_GATE_2026-10-04.md",
+     "role": "explain",
+     "mode": "remote",
+     "call_class": "none",
+     "status": "refused",
+     "admitted": false,
+     "reason": "over-budget",
+     "detail": "projected spend would exceed the cap",
+     "model": {
+      "model_id": "fixture-model-unadmitted (test/replay record only)",
+      "prompt_version": "s67-fixture-prompt-1",
+      "admitted": true
+     },
+     "provider_admitted": false,
+     "disclosure": null,
+     "limits": {
+      "spend_cap": 1.0,
+      "timeout_seconds": 10,
+      "max_tokens_per_call": 20000,
+      "max_calls_per_minute": 10
+     },
+     "limitations": [
+      "Deterministic admission logic only; no provider is admitted and no call is made.",
+      "The stub path is labeled test/replay tooling; its outputs are never product data.",
+      "Budgets and the spend cap are recorded safety defaults, not account values.",
+      "This gate records decisions; it cannot enforce a provider's own billing."
+     ]
+    },
+    "call_result": null,
+    "validation": null
+   },
+   "expect": {
+    "state": "over_budget",
+    "reason": "over-budget"
+   }
+  },
+  {
+   "id": "spend-cap-unset",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "remote",
+    "ui_state": "unavailable",
+    "reason": "spend-cap-unset",
+    "detail": "unknown spend cap refuses paid calls",
+    "pack_hash": null,
+    "response_context_hash": null,
+    "model": null,
+    "spend": null,
+    "gate": {
+     "schema_version": "s66-gate-decision-1",
+     "contract": "design/S66_PRIVACY_SPEND_GATE_2026-10-04.md",
+     "role": "explain",
+     "mode": "remote",
+     "call_class": "none",
+     "status": "refused",
+     "admitted": false,
+     "reason": "spend-cap-unset",
+     "detail": "unknown spend cap refuses paid calls",
+     "model": {
+      "model_id": "fixture-model-unadmitted (test/replay record only)",
+      "prompt_version": "s67-fixture-prompt-1",
+      "admitted": true
+     },
+     "provider_admitted": false,
+     "disclosure": null,
+     "limits": {
+      "spend_cap": null,
+      "timeout_seconds": 10,
+      "max_tokens_per_call": 20000,
+      "max_calls_per_minute": 10
+     },
+     "limitations": [
+      "Deterministic admission logic only; no provider is admitted and no call is made.",
+      "The stub path is labeled test/replay tooling; its outputs are never product data.",
+      "Budgets and the spend cap are recorded safety defaults, not account values.",
+      "This gate records decisions; it cannot enforce a provider's own billing."
+     ]
+    },
+    "call_result": null,
+    "validation": null
+   },
+   "expect": {
+    "state": "unavailable",
+    "reason": "spend-cap-unset",
+    "detail": "unknown spend cap refuses paid calls"
+   }
+  },
+  {
+   "id": "cancelled",
+   "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+   "doc": {
+    "schema_version": "satmaps.explain-doc.v1",
+    "label": "TEST/REPLAY fixture \u2014 synthetic, not product data; no provider admitted, no network, no model call",
+    "task": "explain.stock",
+    "symbol": "AARTIPHARM",
+    "session": "2026-10-01",
+    "mode": "stub",
+    "ui_state": "unavailable",
+    "reason": "cancelled",
+    "detail": "call cancelled by the user",
+    "pack_hash": null,
+    "response_context_hash": null,
+    "model": null,
+    "spend": null,
+    "gate": {
+     "schema_version": "s66-gate-decision-1",
+     "contract": "design/S66_PRIVACY_SPEND_GATE_2026-10-04.md",
+     "role": "explain",
+     "mode": "stub",
+     "call_class": "none",
+     "status": "refused",
+     "admitted": false,
+     "reason": "cancelled",
+     "detail": "call cancelled by the user",
+     "model": {
+      "model_id": "unadmitted",
+      "prompt_version": "unadmitted",
+      "admitted": false
+     },
+     "provider_admitted": false,
+     "disclosure": null,
+     "limits": {
+      "spend_cap": null,
+      "timeout_seconds": 10,
+      "max_tokens_per_call": null,
+      "max_calls_per_minute": null
+     },
+     "limitations": [
+      "Deterministic admission logic only; no provider is admitted and no call is made.",
+      "The stub path is labeled test/replay tooling; its outputs are never product data.",
+      "Budgets and the spend cap are recorded safety defaults, not account values.",
+      "This gate records decisions; it cannot enforce a provider's own billing."
+     ]
+    },
+    "call_result": null,
+    "validation": null
+   },
+   "expect": {
+    "state": "unavailable",
+    "reason": "cancelled",
+    "detail": "call cancelled by the user"
+   }
+  }
+ ]
+}

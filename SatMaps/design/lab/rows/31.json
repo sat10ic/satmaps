@@ -1,0 +1,13 @@
+{
+  "row": 31,
+  "idea": "Setup confluence (review #5)",
+  "type": "cell",
+  "dimension": "n_setups_bucket",
+  "hypothesis": "names with >= 2 detector families triggering the same session have higher R",
+  "r_col": "net_r_floored",
+  "min_episodes": 250,
+  "fdr_q": 0.10,
+  "headline_bucket": "1",
+  "annex": "master spec row 31",
+  "note": "nSetups is NOT a stored column anywhere in the repo; it is derived here as the count of distinct signal `family` values sharing (sym, date) in history/signals_16y.parquet, then joined onto trades by (sym, session)."
+}

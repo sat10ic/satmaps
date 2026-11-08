@@ -1,0 +1,36 @@
+{
+  "attribution_id": "attr-satmaps-v00f-assets-manifest-20260920-093",
+  "purpose": "V00F asset contract (acceptance 2): the calm institutional desk carries NO binary assets. All visual marks are CSS or inline SVG built from the token layer; all text is system font stacks declared in rts_tokens.css. This manifest enumerates every recurring visual mark, its meaning, and its accessible treatment, so nothing visual is silent and nothing binary can drift in unnoticed. The harness reads this file (tools/verify_rts_game.cjs, v00f.asset_contract_manifest_present).",
+  "raster_assets": [],
+  "icon_fonts": [],
+  "web_fonts": [],
+  "fonts": {
+    "display": "Fraunces -> Iowan Old Style -> Palatino -> Georgia (system serif stack, no webfont shipped)",
+    "sans": "Inter -> system sans stack (no webfont shipped)",
+    "mono": "JetBrains Mono -> ui-monospace stack (no webfont shipped)"
+  },
+  "svg_marks": [
+    { "mark": "node circle.dot", "meaning": "a settlement = one candidate stock", "accessible": "parent g[data-unit] has aria-label with symbol, industry, RS63 percentile, turnover" },
+    { "mark": "node circle.ring", "meaning": "selection state: pinned (action ink), compare A (evidence), compare B (calm), honest-state dashed variants", "accessible": "data-honest on the node + sr-only pillar text elsewhere; state never colour-only" },
+    { "mark": "node circle.hit", "meaning": "pointer target (transparent)", "accessible": "n/a - hit area only" },
+    { "mark": "fog ellipse/circle", "meaning": "unscouted / thin-evidence settlement rendered as literal mist", "accessible": "node aria-label carries evidence + insufficient-history wording" },
+    { "mark": "hatch lines (hatch-1..hatch-4)", "meaning": "terrain richness = relative strength, density never a flat fill", "accessible": "territory aria-label states 'terrain richness N of 4'" },
+    { "mark": "contour path", "meaning": "plateau contour decoration of the same richness encoding", "accessible": "covered by the territory aria-label" },
+    { "mark": "wall-l / wall-r polygons", "meaning": "isometric extrusion sides of a territory plate", "accessible": "covered by the territory aria-label" },
+    { "mark": "plateau-edge", "meaning": "plate rim highlight", "accessible": "decorative; pointer-events none" },
+    { "mark": "terr-label / terr-sub text", "meaning": "territory name + strength annotation", "accessible": "the text itself, ink on paper, halo from --ink-region" }
+  ],
+  "css_marks": [
+    { "mark": "decision stamp (.decision-note)", "meaning": "a recorded decision on an index card: WATCHED / ACTED / SKIPPED · Tn", "accessible": "text is the stamp; full revision sentence in the title and the row's aria-label" },
+    { "mark": "date stamp (.turn-label)", "meaning": "the current session, stamped", "accessible": "the label text itself; aria-live via the turn bar region" },
+    { "mark": "honesty-badge", "meaning": "screen-level disclosure: composites are declared, uncalibrated fixture proxies", "accessible": "the badge text + title with the full disclosure" },
+    { "mark": "scarcity HUD", "meaning": "supply / heat counters, UNAVAILABLE and fail closed until V96", "accessible": "text + data-supply-state / data-heat-state attributes" },
+    { "mark": "eligibility chip (.elig-chip)", "meaning": "the hard can-I-trade verdict, separate from opportunity", "accessible": "chip text + data-eligibility + data-basis" },
+    { "mark": "index-card ruling / telex ruling / ledger ruling / chart ruling", "meaning": "the diegetic desk surfaces (candidate cards, brief, journal, map)", "accessible": "decorative backgrounds; all content is real text" }
+  ],
+  "rules": [
+    "no CDN, no network fetch, no base64 embeds: an asset that would need a file does not ship (offline contract)",
+    "new visual marks must be added here with meaning + accessible treatment in the same change",
+    "visual richness scales with evidence quality, never signal strength (standing constraint)"
+  ]
+}

@@ -1,0 +1,5183 @@
+{
+ "attribution_id": "attr-satmaps-v30-20260921-192",
+ "record": "PRE-CHANGE baseline captured before the V30 extension-lens slice (display-only, stage 1): the metrics payload (old keys, old top-level blocks, key order) and the live desk's roster order, eligibility verdicts, rank board order, dossier T2 fact-key set and roster ticket meta-line counts. tools/test_v30_extension_lens.cjs asserts the desk still matches this baseline after the slice: the lens may add keys and read-outs, it may never reorder, re-rank, re-verdict or grow the ticket face.",
+ "captured_by": "tools/_v30_baseline_probe.cjs (temporary probe, removed after capture)",
+ "captured_at_session": "2026-09-18",
+ "rts_metrics_sha256_before": "47b05dd9ac203b7ab0e74825b0188ca50e6fa67375f90187583ec2a8dc431104",
+ "rts_metrics_attribution": "attr-satmaps-rts-metrics-20260920-158",
+ "payload_top_level_old": {
+  "key_order": [
+   "attribution_id",
+   "asof",
+   "note",
+   "rmvWindow",
+   "symbols",
+   "missing"
+  ],
+  "attribution_id": "attr-satmaps-rts-metrics-20260920-158",
+  "asof": "2026-09-18",
+  "note": "UNCALIBRATED reconstructions over pure OHLCV; adrmax imports EXP-THRUST-ADRMAX-V1 (EXPERIMENTAL) from tools/v10_range_eval.py as the TV-parity PERCENT (N=365 sessions incl. today, top decile of green-session range pcts (high-low)/previous_close*100, green = close > previous close; anchor NDRAUTO 2025-06-27 15.61 vs TV 15.57 and 2026-09-18 10.45), so adrmaxPct is an alias of adrmax (units changed points->percent for TV parity) and rangeVsAdrMax = today's range pct / adrmax; the RMV block reuses build_theme_matrix.compute_rmv (EXP-BASE-RMV-V1, EXPERIMENTAL). Numbers only - nothing here is a trigger; null says unknown and is never smoothed.",
+  "rmvWindow": {
+   "sessions": 33,
+   "first": "2026-07-31",
+   "last": "2026-09-18",
+   "rule": "state v<=10 ULTRA, v<=15 TIGHT, else LOOSE; markers are state-change crossings inside this window (first bar entering a state)"
+  },
+  "missing": []
+ },
+ "payload_symbols_old_keys": {
+  "MENONBE": {
+   "adrmax": 11.49,
+   "adrmaxPct": 11.49,
+   "rangeVsAdrMax": 0.285,
+   "thrustRange": false,
+   "atrMult50": 4.41,
+   "chop": 49.8,
+   "vscr": 0.885,
+   "tiRatio": 1.2743,
+   "tiScalar": 54.9,
+   "tiRegime": "green",
+   "priorUpPct": 213.1,
+   "greenCount": 51,
+   "pullbackPct": 14,
+   "lodDist": 0.34,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 41.4,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 36,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 33,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 42,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 41,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 40.7,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 44,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 44.7,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 34.4,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 28.7,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 25.8,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 14.7,
+     "state": "TIGHT"
+    },
+    "2026-08-20": {
+     "v": 26,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 29.4,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 36.7,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 45.4,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 50,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 38.3,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 31.2,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 33.5,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 37,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 38,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 38.3,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 41.6,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 41.5,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 43.8,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 48.5,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 47.1,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 47.8,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 46.8,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 35.7,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 33.2,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 29,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [
+    {
+     "date": "2026-08-19",
+     "v": 14.7,
+     "state": "TIGHT"
+    }
+   ],
+   "rmvTightest": {
+    "date": "2026-08-19",
+    "v": 14.7
+   }
+  },
+  "SSWL": {
+   "adrmax": 9.77,
+   "adrmaxPct": 9.77,
+   "rangeVsAdrMax": 0.842,
+   "thrustRange": false,
+   "atrMult50": 3.38,
+   "chop": 62.5,
+   "vscr": 1.319,
+   "tiRatio": 1.1937,
+   "tiScalar": 38.7,
+   "tiRegime": "green",
+   "priorUpPct": 119.2,
+   "greenCount": 55,
+   "pullbackPct": 12.7,
+   "lodDist": 0.99,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 35.7,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 37.9,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 39.3,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 38.9,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 41.5,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 34.1,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 28.5,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 29.1,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 29.6,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 36.2,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 35.4,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 34.3,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 42.8,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 46.2,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 36.5,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 33.1,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 34.2,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 25.8,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 28,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 44.3,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 59.2,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 57.7,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 53.8,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 46.7,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 34,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 19.6,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 20.1,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 22.4,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 32.3,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 42.4,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 44.9,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 43.8,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 48,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-09-08",
+    "v": 19.6
+   }
+  },
+  "VELJAN": {
+   "adrmax": 17.8,
+   "adrmaxPct": 17.8,
+   "rangeVsAdrMax": 0.221,
+   "thrustRange": false,
+   "atrMult50": 2.19,
+   "chop": 57.8,
+   "vscr": 0.122,
+   "tiRatio": 1.1436,
+   "tiScalar": 28.7,
+   "tiRegime": "green",
+   "priorUpPct": 102.3,
+   "greenCount": 49,
+   "pullbackPct": 2.4,
+   "lodDist": 0.13,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 25.8,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 30.7,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 37.4,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 33.9,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 35,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 42,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 32.7,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 27,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 31.9,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 28.6,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 22.2,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 21.3,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 31.8,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 28,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 28.1,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 27,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 33,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 36.6,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 35.5,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 34,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 34.6,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 38.9,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 31.7,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 44.1,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 54.5,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 57.9,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 52.3,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 49.2,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 39.4,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 41.2,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 48,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 48.8,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 47,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-19",
+    "v": 21.3
+   }
+  },
+  "SANSERA": {
+   "adrmax": 7.58,
+   "adrmaxPct": 7.58,
+   "rangeVsAdrMax": 0.927,
+   "thrustRange": false,
+   "atrMult50": 3.96,
+   "chop": 47.1,
+   "vscr": 0.599,
+   "tiRatio": 1.1484,
+   "tiScalar": 29.7,
+   "tiRegime": "green",
+   "priorUpPct": 108.4,
+   "greenCount": 62,
+   "pullbackPct": 0,
+   "lodDist": 1.36,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 36.7,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 41.1,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 41.4,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 52.1,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 51.4,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 45.6,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 42.7,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 49.4,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 40,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 39,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 36.6,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 36.4,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 26.4,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 20.9,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 24,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 32.9,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 38.7,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 40.3,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 42.7,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 52.8,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 50.9,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 45.4,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 43.8,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 41.1,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 34,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 34.2,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 38.8,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 36.8,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 36.9,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 44.2,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 39.3,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 30.7,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 35.4,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-21",
+    "v": 20.9
+   }
+  },
+  "SHARDUL": {
+   "adrmax": 20.7,
+   "adrmaxPct": 20.7,
+   "rangeVsAdrMax": 0.071,
+   "thrustRange": false,
+   "atrMult50": 3.75,
+   "chop": 54,
+   "vscr": 0.848,
+   "tiRatio": 1.1768,
+   "tiScalar": 35.4,
+   "tiRegime": "green",
+   "priorUpPct": 123.5,
+   "greenCount": 17,
+   "pullbackPct": 33.7,
+   "lodDist": 0.34,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 1.5,
+     "state": "ULTRA"
+    },
+    "2026-08-03": {
+     "v": 18.7,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 24.2,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 33.5,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 41.2,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 42.7,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 26.6,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 23.7,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 12.9,
+     "state": "TIGHT"
+    },
+    "2026-08-17": {
+     "v": 10.1,
+     "state": "TIGHT"
+    },
+    "2026-08-18": {
+     "v": 13.7,
+     "state": "TIGHT"
+    },
+    "2026-08-19": {
+     "v": 15.6,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 18.6,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 23.1,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 30.7,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 33.2,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 37.7,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 38.2,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 37.3,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 34.9,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 30.8,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 31.3,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 35.8,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 48.8,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 41.9,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 43.5,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 38.5,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 32.4,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 20.6,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 37.5,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 38,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 40.1,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 37.8,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [
+    {
+     "date": "2026-08-14",
+     "v": 12.9,
+     "state": "TIGHT"
+    }
+   ],
+   "rmvTightest": {
+    "date": "2026-07-31",
+    "v": 1.5
+   }
+  },
+  "SHAREINDIA": {
+   "adrmax": 12.61,
+   "adrmaxPct": 12.61,
+   "rangeVsAdrMax": 0.63,
+   "thrustRange": false,
+   "atrMult50": 5.38,
+   "chop": 58.5,
+   "vscr": 2.21,
+   "tiRatio": 1.2186,
+   "tiScalar": 43.7,
+   "tiRegime": "green",
+   "priorUpPct": 94.4,
+   "greenCount": 52,
+   "pullbackPct": 0,
+   "lodDist": 1.06,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 37.7,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 31.3,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 30.7,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 27.2,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 35.2,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 32.3,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 30.1,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 25.9,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 36.3,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 29.4,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 29.5,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 29.9,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 31.9,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 21.3,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 21.7,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 19.9,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 30.4,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 37,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 36.7,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 46.6,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 49.1,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 39,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 28.8,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 29.2,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 27.5,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 29.6,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 46.8,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 53.2,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 53.9,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 46.1,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 41.1,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 37.7,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 37.4,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-25",
+    "v": 19.9
+   }
+  },
+  "ALMONDZ": {
+   "adrmax": 14.51,
+   "adrmaxPct": 14.51,
+   "rangeVsAdrMax": 0.494,
+   "thrustRange": false,
+   "atrMult50": 3.32,
+   "chop": 57.4,
+   "vscr": 0.758,
+   "tiRatio": 1.176,
+   "tiScalar": 35.2,
+   "tiRegime": "green",
+   "priorUpPct": 73.1,
+   "greenCount": 47,
+   "pullbackPct": 19.6,
+   "lodDist": 0.48,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 57.3,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 58.1,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 41.6,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 27.5,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 29.7,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 28.3,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 29.2,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 33.2,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 30.3,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 25.7,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 25.8,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 39.4,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 34.2,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 35.5,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 31.4,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 48.8,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 40.9,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 50.9,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 54.2,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 55.2,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 37.3,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 32.6,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 24,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 20.2,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 34.4,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 37.5,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 35,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 33.3,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 34,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 36.7,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 36.4,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 36.4,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 37.9,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-09-04",
+    "v": 20.2
+   }
+  },
+  "GCSL": {
+   "adrmax": 14.31,
+   "adrmaxPct": 14.31,
+   "rangeVsAdrMax": 0.375,
+   "thrustRange": false,
+   "atrMult50": 4.48,
+   "chop": 57.6,
+   "vscr": 0.812,
+   "tiRatio": 1.1662,
+   "tiScalar": 33.2,
+   "tiRegime": "green",
+   "priorUpPct": 97.1,
+   "greenCount": 55,
+   "pullbackPct": 0,
+   "lodDist": 1.39,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 29.2,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 44.1,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 49.3,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 50.7,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 47.4,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 43.8,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 45.5,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 42.1,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 37.7,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 41.1,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 45.7,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 28.6,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 33.4,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 33.4,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 29.3,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 22.8,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 25.3,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 16.2,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 17.9,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 31.6,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 34.8,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 32.4,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 35.9,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 40,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 31.3,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 30.5,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 34.7,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 31.4,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 33.9,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 40.3,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 56.1,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 55,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 56.7,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-27",
+    "v": 16.2
+   }
+  },
+  "UNIVASTU": {
+   "adrmax": 13.69,
+   "adrmaxPct": 13.69,
+   "rangeVsAdrMax": 0.001,
+   "thrustRange": false,
+   "atrMult50": 1.23,
+   "chop": 60.5,
+   "vscr": 0.792,
+   "tiRatio": 1.1146,
+   "tiScalar": 22.9,
+   "tiRegime": "green",
+   "priorUpPct": 196.6,
+   "greenCount": 51,
+   "pullbackPct": 25.6,
+   "lodDist": 0,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 32.5,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 37.2,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 42.3,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 40.5,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 41.1,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 43.9,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 43.7,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 37.9,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 28.7,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 25.6,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 18.7,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 14.3,
+     "state": "TIGHT"
+    },
+    "2026-08-20": {
+     "v": 30.2,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 33.5,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 40.5,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 46.4,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 47.5,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 32.7,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 29.5,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 25.4,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 27,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 41.8,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 45.6,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 47.9,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 47.9,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 43.1,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 29,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 26.6,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 31.1,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 40.6,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 42.7,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 49.8,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 44.2,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [
+    {
+     "date": "2026-08-19",
+     "v": 14.3,
+     "state": "TIGHT"
+    }
+   ],
+   "rmvTightest": {
+    "date": "2026-08-19",
+    "v": 14.3
+   }
+  },
+  "WELENT": {
+   "adrmax": 8.38,
+   "adrmaxPct": 8.38,
+   "rangeVsAdrMax": 0.967,
+   "thrustRange": false,
+   "atrMult50": 5.54,
+   "chop": 46.3,
+   "vscr": 0.849,
+   "tiRatio": 1.2118,
+   "tiScalar": 42.4,
+   "tiRegime": "green",
+   "priorUpPct": 98,
+   "greenCount": 64,
+   "pullbackPct": 0,
+   "lodDist": 1.26,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 29.7,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 31.2,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 35,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 46.1,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 47.3,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 46.2,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 38.1,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 33,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 22.8,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 24.8,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 26.8,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 32.6,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 35.5,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 51.5,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 47.4,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 46.1,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 41.7,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 38.4,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 22.1,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 23.8,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 32.3,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 37.6,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 41.9,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 52.7,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 52.8,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 43,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 32.2,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 28.6,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 21.3,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 35,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 39.2,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 40.2,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 45.6,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-09-11",
+    "v": 21.3
+   }
+  },
+  "SETUINFRA": {
+   "adrmax": 10.33,
+   "adrmaxPct": 10.33,
+   "rangeVsAdrMax": 0.159,
+   "thrustRange": false,
+   "atrMult50": 5.81,
+   "chop": 39.6,
+   "vscr": 0.449,
+   "tiRatio": 1.2375,
+   "tiScalar": 47.5,
+   "tiRegime": "green",
+   "priorUpPct": 76.3,
+   "greenCount": 22,
+   "pullbackPct": 10.4,
+   "lodDist": 0,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 38.8,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 32.5,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 42.1,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 39.6,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 42.1,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 38.3,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 38.3,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 32.5,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 38.3,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 35.8,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 35.8,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 35.8,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 41.7,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 38.3,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 32.7,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 39,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 42.7,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 31.2,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 28.7,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 40.2,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 34,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 26.5,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 24.6,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 17.1,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 7.5,
+     "state": "ULTRA"
+    },
+    "2026-09-08": {
+     "v": 3.8,
+     "state": "ULTRA"
+    },
+    "2026-09-09": {
+     "v": 3.8,
+     "state": "ULTRA"
+    },
+    "2026-09-10": {
+     "v": 3.8,
+     "state": "ULTRA"
+    },
+    "2026-09-11": {
+     "v": 23.7,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 30,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 31.2,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 32.5,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 33.7,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [
+    {
+     "date": "2026-09-07",
+     "v": 7.5,
+     "state": "ULTRA"
+    }
+   ],
+   "rmvTightest": {
+    "date": "2026-09-08",
+    "v": 3.8
+   }
+  },
+  "IL&FSENGG": {
+   "adrmax": 9.22,
+   "adrmaxPct": 9.22,
+   "rangeVsAdrMax": 0.654,
+   "thrustRange": false,
+   "atrMult50": 4.34,
+   "chop": 45.4,
+   "vscr": 0.463,
+   "tiRatio": 1.1599,
+   "tiScalar": 32,
+   "tiRegime": "green",
+   "priorUpPct": 80.3,
+   "greenCount": 61,
+   "pullbackPct": 0,
+   "lodDist": 1.13,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 49.1,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 41.2,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 38,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 38.8,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 45.1,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 29.2,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 27.4,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 24.3,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 26,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 26.5,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 28,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 34.5,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 44.4,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 39.1,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 34.1,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 32,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 26.8,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 22.2,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 26.5,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 32.5,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 39.7,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 47.5,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 45.6,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 49.1,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 42.2,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 42.7,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 43.1,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 48.6,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 45.7,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 52.1,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 47.2,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 37.3,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 34.9,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-27",
+    "v": 22.2
+   }
+  },
+  "TBZ": {
+   "adrmax": 13.7,
+   "adrmaxPct": 13.7,
+   "rangeVsAdrMax": 0.234,
+   "thrustRange": false,
+   "atrMult50": 11.69,
+   "chop": 38,
+   "vscr": 1.516,
+   "tiRatio": 1.7129,
+   "tiScalar": 100,
+   "tiRegime": "green",
+   "priorUpPct": 441.3,
+   "greenCount": 58,
+   "pullbackPct": 0,
+   "lodDist": 0.43,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 48.7,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 35.2,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 34.7,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 27.5,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 26.7,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 32.4,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 36.9,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 48.2,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 44.6,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 41.7,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 35.1,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 27.6,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 10,
+     "state": "ULTRA"
+    },
+    "2026-08-21": {
+     "v": 28.2,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 28.5,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 30.5,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 35.5,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 35.9,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 19.8,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 23.4,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 39.7,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 40.4,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 46.2,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 45.3,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 40,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 20,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 23.2,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 22,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 28.1,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 35.5,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 44.6,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 36,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 31.5,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [
+    {
+     "date": "2026-08-20",
+     "v": 10,
+     "state": "ULTRA"
+    }
+   ],
+   "rmvTightest": {
+    "date": "2026-08-20",
+    "v": 10
+   }
+  },
+  "BLUESTONE": {
+   "adrmax": 15.09,
+   "adrmaxPct": 15.09,
+   "rangeVsAdrMax": 0.335,
+   "thrustRange": false,
+   "atrMult50": 1.11,
+   "chop": 60.2,
+   "vscr": 1.456,
+   "tiRatio": 1.1285,
+   "tiScalar": 25.7,
+   "tiRegime": "green",
+   "priorUpPct": 111.5,
+   "greenCount": 46,
+   "pullbackPct": 13.9,
+   "lodDist": 0.14,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 26.2,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 27.5,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 29.7,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 33.4,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 34.1,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 28.9,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 28.1,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 33,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 31.9,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 31.4,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 33.1,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 33.2,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 21.9,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 24.6,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 32.2,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 32.1,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 37.5,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 40.6,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 36,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 44.8,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 45.3,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 39.4,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 36.7,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 47.7,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 36.8,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 39.2,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 46.7,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 48,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 43.8,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 49.6,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 50.4,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 43.5,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 42.4,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-20",
+    "v": 21.9
+   }
+  },
+  "DPABHUSHAN": {
+   "adrmax": 11.39,
+   "adrmaxPct": 11.39,
+   "rangeVsAdrMax": 0.998,
+   "thrustRange": false,
+   "atrMult50": 1.1,
+   "chop": 53.9,
+   "vscr": 1.281,
+   "tiRatio": 1.0499,
+   "tiScalar": 10,
+   "tiRegime": "green",
+   "priorUpPct": 72.8,
+   "greenCount": 28,
+   "pullbackPct": 15.9,
+   "lodDist": 2.06,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 35.1,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 37.9,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 41,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 41,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 37,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 34.8,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 24.1,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 32.6,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 36.9,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 38.2,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 37.6,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 39.3,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 25.6,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 21.9,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 31.8,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 37,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 38.1,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 37.8,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 41.4,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 30.9,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 29,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 30.3,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 34.7,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 38.8,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 45.9,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 39.4,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 35,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 33.4,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 30.5,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 25.2,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 31.8,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 32.8,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 46.5,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-21",
+    "v": 21.9
+   }
+  },
+  "UNIVPHOTO": {
+   "adrmax": 13.16,
+   "adrmaxPct": 13.16,
+   "rangeVsAdrMax": 0.513,
+   "thrustRange": false,
+   "atrMult50": 5.12,
+   "chop": 22.1,
+   "vscr": 0.883,
+   "tiRatio": 1.2452,
+   "tiScalar": 49,
+   "tiRegime": "green",
+   "priorUpPct": 76.4,
+   "greenCount": 37,
+   "pullbackPct": 5,
+   "lodDist": 0.03,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 40.2,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 39.9,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 36.9,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 30.8,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 34.2,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 29.2,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 33.7,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 43.3,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 48.4,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 31.8,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 35.4,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 31.7,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 24.5,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 25.1,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 30.7,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 40.7,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 44,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 47.6,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 39,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 31.7,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 18.5,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 19,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 21.7,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 36.8,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 39.5,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 42.9,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 46.9,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 46.8,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 38,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 47.2,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 46.9,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 39,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 35.7,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-09-01",
+    "v": 18.5
+   }
+  },
+  "VIJIFIN": {
+   "adrmax": 12.24,
+   "adrmaxPct": 12.24,
+   "rangeVsAdrMax": 0.306,
+   "thrustRange": false,
+   "atrMult50": 10.04,
+   "chop": 0,
+   "vscr": 0.719,
+   "tiRatio": 1.3276,
+   "tiScalar": 65.5,
+   "tiRegime": "green",
+   "priorUpPct": 547.9,
+   "greenCount": 29,
+   "pullbackPct": 14.5,
+   "lodDist": 1.56,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-03": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-04": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-05": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-07": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-10": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-11": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-12": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-14": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-17": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-18": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-19": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-20": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-21": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-24": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-25": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-26": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-27": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-28": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-31": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-09-01": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-09-02": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-09-03": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-09-04": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-09-07": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-09-08": {
+     "v": 20,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 20,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 20,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 20,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 20,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-09-17": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-09-18": {
+     "v": 17.7,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [
+    {
+     "date": "2026-09-16",
+     "v": 0,
+     "state": "ULTRA"
+    }
+   ],
+   "rmvTightest": {
+    "date": "2026-07-31",
+    "v": 0
+   }
+  },
+  "TFCILTD": {
+   "adrmax": 11.2,
+   "adrmaxPct": 11.2,
+   "rangeVsAdrMax": 0.129,
+   "thrustRange": false,
+   "atrMult50": 6.28,
+   "chop": 71.9,
+   "vscr": 0.786,
+   "tiRatio": 1.2226,
+   "tiScalar": 44.5,
+   "tiRegime": "green",
+   "priorUpPct": 130.7,
+   "greenCount": 59,
+   "pullbackPct": 9.4,
+   "lodDist": 0.13,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 23.2,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 22.7,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 28.3,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 25.3,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 32.8,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 33.3,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 26.4,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 19.9,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 27.7,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 37.5,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 38.2,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 42.8,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 47.3,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 40.9,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 28.7,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 36,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 36.1,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 35.9,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 37.5,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 32.8,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 30.4,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 37.7,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 37.7,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 39.2,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 44.6,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 43.4,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 37.7,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 35.3,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 37,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 39.4,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 49,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 43.8,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 41.5,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-12",
+    "v": 19.9
+   }
+  },
+  "PAISALO": {
+   "adrmax": 11.36,
+   "adrmaxPct": 11.36,
+   "rangeVsAdrMax": 0.224,
+   "thrustRange": false,
+   "atrMult50": 5.56,
+   "chop": 49.8,
+   "vscr": 0.647,
+   "tiRatio": 1.2396,
+   "tiScalar": 47.9,
+   "tiRegime": "green",
+   "priorUpPct": 165.5,
+   "greenCount": 66,
+   "pullbackPct": 0,
+   "lodDist": 0.2,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 24.5,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 32.6,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 40.8,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 57.5,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 50.1,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 48.9,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 39.2,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 31.1,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 16.6,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 34.4,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 35.7,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 39.7,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 38.6,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 41.1,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 26.2,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 29.5,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 34.7,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 35.4,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 34.9,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 37.9,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 42.7,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 42.5,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 56.9,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 58.7,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 64.1,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 53.9,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 48.2,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 38,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 36.6,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 26.8,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 34.5,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 48.5,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 43.1,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-14",
+    "v": 16.6
+   }
+  },
+  "TAMBOLIIN": {
+   "adrmax": 14.8,
+   "adrmaxPct": 14.8,
+   "rangeVsAdrMax": 0.387,
+   "thrustRange": false,
+   "atrMult50": 5.1,
+   "chop": 40.4,
+   "vscr": 0.286,
+   "tiRatio": 1.2275,
+   "tiScalar": 45.5,
+   "tiRegime": "green",
+   "priorUpPct": 104.5,
+   "greenCount": 43,
+   "pullbackPct": 13.7,
+   "lodDist": 0.78,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 43.3,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 42.3,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 36.9,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 39.1,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 42,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 36.3,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 30.7,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 28.7,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 33.3,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 29.9,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 36.3,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 39.1,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 40.4,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 33.9,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 35.2,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 25.8,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 34.3,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 34.8,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 43,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 42.4,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 46.6,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 35,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 38.5,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 36,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 31.6,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 33.3,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 42,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 40.9,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 41.5,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 56.1,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 50.4,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 49.7,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 45.8,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-25",
+    "v": 25.8
+   }
+  },
+  "CALSOFT": {
+   "adrmax": 12.87,
+   "adrmaxPct": 12.87,
+   "rangeVsAdrMax": 0.569,
+   "thrustRange": false,
+   "atrMult50": 6.28,
+   "chop": 42.4,
+   "vscr": 0.734,
+   "tiRatio": 1.3243,
+   "tiScalar": 64.9,
+   "tiRegime": "green",
+   "priorUpPct": 278,
+   "greenCount": 40,
+   "pullbackPct": 22.6,
+   "lodDist": 0.98,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 24.6,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 33,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 33.9,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 40.4,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 39.5,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 45.3,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 38.5,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 33.4,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 22.5,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 28.3,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 21.4,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 18,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 26.9,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 36.4,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 28.5,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 25.5,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 24.1,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 21.5,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 12,
+     "state": "TIGHT"
+    },
+    "2026-08-31": {
+     "v": 20.3,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 28.9,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 32.8,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 27.3,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 37.2,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 26.7,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 18.1,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 14.2,
+     "state": "TIGHT"
+    },
+    "2026-09-10": {
+     "v": 27,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 27.2,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 36.8,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 39.9,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 50,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 40.6,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [
+    {
+     "date": "2026-08-28",
+     "v": 12,
+     "state": "TIGHT"
+    },
+    {
+     "date": "2026-09-09",
+     "v": 14.2,
+     "state": "TIGHT"
+    }
+   ],
+   "rmvTightest": {
+    "date": "2026-08-28",
+    "v": 12
+   }
+  },
+  "SUBEXLTD": {
+   "adrmax": 13.03,
+   "adrmaxPct": 13.03,
+   "rangeVsAdrMax": 0.386,
+   "thrustRange": false,
+   "atrMult50": 4.39,
+   "chop": 55,
+   "vscr": 1.013,
+   "tiRatio": 1.2957,
+   "tiScalar": 59.1,
+   "tiRegime": "green",
+   "priorUpPct": 211.4,
+   "greenCount": 50,
+   "pullbackPct": 7.2,
+   "lodDist": 0.31,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 43.7,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 45.5,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 42.6,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 46.5,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 41,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 47.4,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 37.3,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 38.2,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 32.9,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 34.8,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 38.7,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 42.8,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 43.1,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 48.8,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 47.8,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 31.3,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 27.3,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 29.1,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 25,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 25.7,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 32,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 32.5,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 27.2,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 28.2,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 36.3,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 46.4,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 53.1,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 52.8,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 54.3,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 45.1,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 34.2,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 29.3,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 30.6,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-28",
+    "v": 25
+   }
+  },
+  "3IINFOLTD": {
+   "adrmax": 10,
+   "adrmaxPct": 10,
+   "rangeVsAdrMax": 0.559,
+   "thrustRange": false,
+   "atrMult50": 3.35,
+   "chop": 49.5,
+   "vscr": 0.75,
+   "tiRatio": 1.1349,
+   "tiScalar": 27,
+   "tiRegime": "green",
+   "priorUpPct": 104.6,
+   "greenCount": 48,
+   "pullbackPct": 21.4,
+   "lodDist": 0.95,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 45.3,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 39.9,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 36.7,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 42.8,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 38.5,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 43.8,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 33.6,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 30.5,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 25.5,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 30.5,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 24.5,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 25.2,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 25.9,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 30,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 22.8,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 28.7,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 29.6,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 34.1,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 29.5,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 38.9,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 37.8,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 42.2,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 38.8,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 34.6,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 35.3,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 31.6,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 27,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 23.4,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 38.6,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 41,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 48.6,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 50.2,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 56.8,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-24",
+    "v": 22.8
+   }
+  },
+  "63MOONS": {
+   "adrmax": 11.88,
+   "adrmaxPct": 11.88,
+   "rangeVsAdrMax": 0.248,
+   "thrustRange": false,
+   "atrMult50": 2.28,
+   "chop": 59.5,
+   "vscr": 1.225,
+   "tiRatio": 1.1171,
+   "tiScalar": 23.4,
+   "tiRegime": "green",
+   "priorUpPct": 98,
+   "greenCount": 48,
+   "pullbackPct": 20.6,
+   "lodDist": 0.47,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 55.9,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 51.1,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 42.3,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 41.2,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 27.3,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 20.8,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 17.5,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 26.5,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 27.8,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 26,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 25,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 25.5,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 22.4,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 28.6,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 30.2,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 39.2,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 38.2,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 39.4,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 39.5,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 39.5,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 30.7,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 37.4,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 38.8,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 38.2,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 37.1,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 41.7,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 38.9,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 37.2,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 45.9,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 49.5,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 48.4,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 46.8,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 39.8,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-11",
+    "v": 17.5
+   }
+  },
+  "KABRAEXTRU": {
+   "adrmax": 13.64,
+   "adrmaxPct": 13.64,
+   "rangeVsAdrMax": 0.583,
+   "thrustRange": false,
+   "atrMult50": 5.91,
+   "chop": 52,
+   "vscr": 1.399,
+   "tiRatio": 1.3795,
+   "tiScalar": 75.9,
+   "tiRegime": "green",
+   "priorUpPct": 295.2,
+   "greenCount": 62,
+   "pullbackPct": 19,
+   "lodDist": 0.93,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 38.6,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 42,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 40.9,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 46.4,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 41.7,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 48.2,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 39.3,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 39.8,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 34.3,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 30.3,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 16.5,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 20.8,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 32.3,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 42.5,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 49.2,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 48.5,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 43.1,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 32.1,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 32.2,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 28.4,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 35,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 41.4,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 47.7,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 41.4,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 51.6,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 47.9,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 46.6,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 47.2,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 47,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 44.4,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 45.2,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 40.5,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 36.1,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-18",
+    "v": 16.5
+   }
+  },
+  "SETL": {
+   "adrmax": 10.97,
+   "adrmaxPct": 10.97,
+   "rangeVsAdrMax": 0.471,
+   "thrustRange": false,
+   "atrMult50": 4.28,
+   "chop": 45.3,
+   "vscr": 1.083,
+   "tiRatio": 1.3372,
+   "tiScalar": 67.4,
+   "tiRegime": "green",
+   "priorUpPct": 343.1,
+   "greenCount": 62,
+   "pullbackPct": 16,
+   "lodDist": 0.41,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 40,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 30.7,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 30.9,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 33.2,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 35.4,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 39.6,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 49.7,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 54.6,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 48.5,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 44.2,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 42.5,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 31.7,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 28.1,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 33.2,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 33,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 40.8,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 45,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 39.4,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 37,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 47.4,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 35.2,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 35,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 40.7,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 43.2,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 38.1,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 44.5,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 46.6,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 39,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 41.4,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 31.5,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 22.2,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 20.8,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 27.8,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-09-17",
+    "v": 20.8
+   }
+  },
+  "MACPOWER": {
+   "adrmax": 12.96,
+   "adrmaxPct": 12.96,
+   "rangeVsAdrMax": 0.879,
+   "thrustRange": false,
+   "atrMult50": 4.5,
+   "chop": 59.9,
+   "vscr": 0.776,
+   "tiRatio": 1.2075,
+   "tiScalar": 41.5,
+   "tiRegime": "green",
+   "priorUpPct": 165.4,
+   "greenCount": 52,
+   "pullbackPct": 0,
+   "lodDist": 1.43,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 50.9,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 40.8,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 44.4,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 29.7,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 37.4,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 40.9,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 43.5,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 42.1,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 44.6,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 32.5,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 40.7,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 36.5,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 33.7,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 34.6,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 38.5,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 34,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 38.7,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 40,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 43,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 38.9,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 32.2,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 28.4,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 28.4,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 25.8,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 36.2,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 31.6,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 34.3,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 32.3,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 37,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 40.4,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 48.3,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 51.6,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 61.1,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-09-04",
+    "v": 25.8
+   }
+  },
+  "CYIENTDLM": {
+   "adrmax": 11.19,
+   "adrmaxPct": 11.19,
+   "rangeVsAdrMax": 0.55,
+   "thrustRange": false,
+   "atrMult50": 4.94,
+   "chop": 54.6,
+   "vscr": 0.828,
+   "tiRatio": 1.2879,
+   "tiScalar": 57.6,
+   "tiRegime": "green",
+   "priorUpPct": 258.5,
+   "greenCount": 59,
+   "pullbackPct": 16.8,
+   "lodDist": 0.92,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 31.3,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 33.3,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 36.7,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 40.9,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 42.4,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 40.8,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 43.3,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 42.3,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 44.9,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 48,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 46.4,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 45.9,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 40.3,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 35.5,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 27.9,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 37.8,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 40.7,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 40.7,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 42.7,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 49.9,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 40,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 36.9,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 39.3,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 51.1,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 40.3,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 54.1,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 52.6,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 50.1,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 31.6,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 37.9,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 31.9,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 38.7,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 42.1,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-24",
+    "v": 27.9
+   }
+  },
+  "INDSWFTLAB": {
+   "adrmax": 12.84,
+   "adrmaxPct": 12.84,
+   "rangeVsAdrMax": 0.353,
+   "thrustRange": false,
+   "atrMult50": 4.15,
+   "chop": 55.7,
+   "vscr": 0.736,
+   "tiRatio": 1.3025,
+   "tiScalar": 60.5,
+   "tiRegime": "green",
+   "priorUpPct": 195.6,
+   "greenCount": 56,
+   "pullbackPct": 17.6,
+   "lodDist": 0.23,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 41.1,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 34.5,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 38.6,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 29.4,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 31.3,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 36.9,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 53.2,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 50.8,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 48.4,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 44.6,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 41.8,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 29.1,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 26.4,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 26.9,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 26.6,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 21,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 33.7,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 32.7,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 31.9,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 31.1,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 43.4,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 27.7,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 30.3,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 37.1,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 43.4,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 41.3,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 43.9,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 42,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 39.4,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 37.9,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 43.8,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 40.8,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 40.2,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-25",
+    "v": 21
+   }
+  },
+  "MOREPENLAB": {
+   "adrmax": 12.84,
+   "adrmaxPct": 12.84,
+   "rangeVsAdrMax": 0.343,
+   "thrustRange": false,
+   "atrMult50": 6.19,
+   "chop": 58.4,
+   "vscr": 1.089,
+   "tiRatio": 1.4013,
+   "tiScalar": 80.3,
+   "tiRegime": "green",
+   "priorUpPct": 259,
+   "greenCount": 58,
+   "pullbackPct": 0,
+   "lodDist": 0.32,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 29,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 26,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 41.5,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 35.8,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 33.7,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 32.5,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 32.4,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 18.7,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 27.4,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 31.5,
+     "state": "LOOSE"
+    },
+    "2026-08-18": {
+     "v": 35.1,
+     "state": "LOOSE"
+    },
+    "2026-08-19": {
+     "v": 33.2,
+     "state": "LOOSE"
+    },
+    "2026-08-20": {
+     "v": 39.5,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 31.2,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 28.3,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 24.9,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 30.2,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 27.5,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 43.2,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 48.3,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 56,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 58.7,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 57.3,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 41.2,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 39.9,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 37.1,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 31.4,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 29.5,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 35.8,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 46.3,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 54.9,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 55.2,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 50.6,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [],
+   "rmvTightest": {
+    "date": "2026-08-12",
+    "v": 18.7
+   }
+  },
+  "BAFNAPH": {
+   "adrmax": 9.27,
+   "adrmaxPct": 9.27,
+   "rangeVsAdrMax": 0,
+   "thrustRange": false,
+   "atrMult50": 8.35,
+   "chop": 31.8,
+   "vscr": 0.615,
+   "tiRatio": 1.2344,
+   "tiScalar": 46.9,
+   "tiRegime": "green",
+   "priorUpPct": 190.1,
+   "greenCount": 41,
+   "pullbackPct": 0,
+   "lodDist": 0,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 4.5,
+     "state": "ULTRA"
+    },
+    "2026-08-03": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-04": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-05": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-07": {
+     "v": 9.5,
+     "state": "ULTRA"
+    },
+    "2026-08-10": {
+     "v": 19.7,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 20.5,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 21,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 21,
+     "state": "LOOSE"
+    },
+    "2026-08-17": {
+     "v": 11.5,
+     "state": "TIGHT"
+    },
+    "2026-08-18": {
+     "v": 1.6,
+     "state": "ULTRA"
+    },
+    "2026-08-19": {
+     "v": 0.8,
+     "state": "ULTRA"
+    },
+    "2026-08-20": {
+     "v": 0.4,
+     "state": "ULTRA"
+    },
+    "2026-08-21": {
+     "v": 19.2,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 24,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 33.7,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 34.1,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 44.9,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 35.3,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 40.7,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 42.5,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 42.9,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 34.5,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 25.6,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 16.3,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 4.3,
+     "state": "ULTRA"
+    },
+    "2026-09-09": {
+     "v": 5.5,
+     "state": "ULTRA"
+    },
+    "2026-09-10": {
+     "v": 22.6,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 22.3,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 26.3,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 26.9,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 33.4,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 13.9,
+     "state": "TIGHT"
+    }
+   },
+   "rmvMarkers": [
+    {
+     "date": "2026-08-17",
+     "v": 11.5,
+     "state": "TIGHT"
+    },
+    {
+     "date": "2026-08-18",
+     "v": 1.6,
+     "state": "ULTRA"
+    },
+    {
+     "date": "2026-09-08",
+     "v": 4.3,
+     "state": "ULTRA"
+    },
+    {
+     "date": "2026-09-18",
+     "v": 13.9,
+     "state": "TIGHT"
+    }
+   ],
+   "rmvTightest": {
+    "date": "2026-08-03",
+    "v": 0
+   }
+  },
+  "VALIANTLAB": {
+   "adrmax": 12.7,
+   "adrmaxPct": 12.7,
+   "rangeVsAdrMax": 0.506,
+   "thrustRange": false,
+   "atrMult50": 7.87,
+   "chop": 45.2,
+   "vscr": 1.161,
+   "tiRatio": 1.3726,
+   "tiScalar": 74.5,
+   "tiRegime": "green",
+   "priorUpPct": 147.8,
+   "greenCount": 40,
+   "pullbackPct": 13,
+   "lodDist": 0.31,
+   "rmvByDate": {
+    "2026-07-31": {
+     "v": 47,
+     "state": "LOOSE"
+    },
+    "2026-08-03": {
+     "v": 46.3,
+     "state": "LOOSE"
+    },
+    "2026-08-04": {
+     "v": 45.5,
+     "state": "LOOSE"
+    },
+    "2026-08-05": {
+     "v": 40,
+     "state": "LOOSE"
+    },
+    "2026-08-07": {
+     "v": 44.3,
+     "state": "LOOSE"
+    },
+    "2026-08-10": {
+     "v": 28.6,
+     "state": "LOOSE"
+    },
+    "2026-08-11": {
+     "v": 22.2,
+     "state": "LOOSE"
+    },
+    "2026-08-12": {
+     "v": 15.7,
+     "state": "LOOSE"
+    },
+    "2026-08-14": {
+     "v": 12.8,
+     "state": "TIGHT"
+    },
+    "2026-08-17": {
+     "v": 0,
+     "state": "ULTRA"
+    },
+    "2026-08-18": {
+     "v": 2.5,
+     "state": "ULTRA"
+    },
+    "2026-08-19": {
+     "v": 14,
+     "state": "TIGHT"
+    },
+    "2026-08-20": {
+     "v": 21.5,
+     "state": "LOOSE"
+    },
+    "2026-08-21": {
+     "v": 27.6,
+     "state": "LOOSE"
+    },
+    "2026-08-24": {
+     "v": 30.4,
+     "state": "LOOSE"
+    },
+    "2026-08-25": {
+     "v": 38.5,
+     "state": "LOOSE"
+    },
+    "2026-08-26": {
+     "v": 37.5,
+     "state": "LOOSE"
+    },
+    "2026-08-27": {
+     "v": 38.4,
+     "state": "LOOSE"
+    },
+    "2026-08-28": {
+     "v": 44.7,
+     "state": "LOOSE"
+    },
+    "2026-08-31": {
+     "v": 50.3,
+     "state": "LOOSE"
+    },
+    "2026-09-01": {
+     "v": 48.1,
+     "state": "LOOSE"
+    },
+    "2026-09-02": {
+     "v": 40.6,
+     "state": "LOOSE"
+    },
+    "2026-09-03": {
+     "v": 34,
+     "state": "LOOSE"
+    },
+    "2026-09-04": {
+     "v": 22.6,
+     "state": "LOOSE"
+    },
+    "2026-09-07": {
+     "v": 27.7,
+     "state": "LOOSE"
+    },
+    "2026-09-08": {
+     "v": 31.2,
+     "state": "LOOSE"
+    },
+    "2026-09-09": {
+     "v": 33.9,
+     "state": "LOOSE"
+    },
+    "2026-09-10": {
+     "v": 37.9,
+     "state": "LOOSE"
+    },
+    "2026-09-11": {
+     "v": 50.9,
+     "state": "LOOSE"
+    },
+    "2026-09-15": {
+     "v": 44.5,
+     "state": "LOOSE"
+    },
+    "2026-09-16": {
+     "v": 34.7,
+     "state": "LOOSE"
+    },
+    "2026-09-17": {
+     "v": 39.3,
+     "state": "LOOSE"
+    },
+    "2026-09-18": {
+     "v": 40.2,
+     "state": "LOOSE"
+    }
+   },
+   "rmvMarkers": [
+    {
+     "date": "2026-08-14",
+     "v": 12.8,
+     "state": "TIGHT"
+    },
+    {
+     "date": "2026-08-17",
+     "v": 0,
+     "state": "ULTRA"
+    },
+    {
+     "date": "2026-08-19",
+     "v": 14,
+     "state": "TIGHT"
+    }
+   ],
+   "rmvTightest": {
+    "date": "2026-08-17",
+    "v": 0
+   }
+  }
+ },
+ "dom": {
+  "rosterOrder": [
+   "BAFNAPH",
+   "GCSL",
+   "SANSERA"
+  ],
+  "verdicts": [
+   {
+    "sym": "BAFNAPH",
+    "verdict": "ELIGIBLE",
+    "state": "eligible",
+    "basis": "no surveillance flag in the store and no field withheld for this session"
+   },
+   {
+    "sym": "GCSL",
+    "verdict": "ELIGIBLE",
+    "state": "eligible",
+    "basis": "no surveillance flag in the store and no field withheld for this session"
+   },
+   {
+    "sym": "SANSERA",
+    "verdict": "ELIGIBLE",
+    "state": "eligible",
+    "basis": "no surveillance flag in the store and no field withheld for this session"
+   }
+  ],
+  "rankOrder": [
+   {
+    "sym": null,
+    "text": "01Industrial Manuf…+138.4"
+   },
+   {
+    "sym": null,
+    "text": "02Pharmaceuticals …+108.4"
+   },
+   {
+    "sym": null,
+    "text": "03Finance+86.2"
+   },
+   {
+    "sym": null,
+    "text": "04Consumer Durables+74.2"
+   },
+   {
+    "sym": null,
+    "text": "05Auto Components+71.3"
+   },
+   {
+    "sym": null,
+    "text": "06IT - Software+61.9"
+   },
+   {
+    "sym": null,
+    "text": "07Capital Markets+60.5"
+   },
+   {
+    "sym": null,
+    "text": "08Construction+57.5"
+   }
+  ],
+  "t2keys": [
+   "accel5",
+   "adr20",
+   "adrmax",
+   "adrmaxPct",
+   "adtv_cr",
+   "atrMult50",
+   "atrp20",
+   "base_depth_pct",
+   "base_hi",
+   "base_lo",
+   "c1",
+   "chop",
+   "dist_hi",
+   "dist_pivot_pct",
+   "evidence",
+   "family",
+   "greenCount",
+   "hist_sessions",
+   "lodDist",
+   "priorUpPct",
+   "provenance",
+   "pullbackPct",
+   "px",
+   "rangeVsAdrMax",
+   "rs20_pctile",
+   "rs20_pp",
+   "rs63_pctile",
+   "rs63_pp",
+   "rvol20",
+   "setups",
+   "stop_pct",
+   "tiRatio",
+   "tiRegime",
+   "tiScalar",
+   "vscr"
+  ],
+  "metaLineCounts": [
+   2,
+   2,
+   2
+  ],
+  "payloadRoster": [
+   "BAFNAPH",
+   "GCSL",
+   "SANSERA"
+  ],
+  "session": "2026-09-18"
+ }
+}

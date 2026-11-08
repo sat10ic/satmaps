@@ -1,0 +1,515 @@
+{
+  "asOf": "2026-10-27",
+  "session": "2026-10-28",
+  "policy": "manual-discovery-overlay-1",
+  "status": "EXPERIMENTAL_CONDITIONAL_PLAN",
+  "basis": "27-Oct EOD facts; discretionary ranking; no calibrated probability estimate; no intraday data yet",
+  "universalConditions": [
+    "Trigger must occur during 28-Oct; otherwise no entry.",
+    "A gap beyond a reference requires a new opening-range plan. Previous-close entries are not assumed fillable.",
+    "For reaction/continuation entries, require live VWAP support and a completed 15-minute opening range. Those values do not exist at packet generation time.",
+    "Use actual fill and chosen stop to recalculate risk; never treat a narrow daily-bar stop as guaranteed fill.",
+    "Reassess at the 28-Oct close; results ahead can change the hypothesis."
+  ],
+  "calls": [
+    {
+      "symbol": "DRREDDY",
+      "category": "PRIMARY_SETUP",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 1323.75,
+      "dailyInvalidation": 1297.45,
+      "referenceRisk": 26.3,
+      "referenceRiskPct": 1.9868,
+      "oneRReference": 1350.05,
+      "twoRReference": 1376.35,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "Delayed EP: 26-Oct reaction followed by a quiet, narrow 27-Oct pause; existing dEP-A trigger remains above the close.",
+      "condition": "Break and hold the trigger with price above live VWAP. Cancel if the pause breaks first; a gap requires a new opening-range plan.",
+      "close27": 1310.0
+    },
+    {
+      "symbol": "GANDHAR",
+      "category": "FRESH_CATALYST",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 318.9,
+      "dailyInvalidation": 297.45,
+      "referenceRisk": 21.45,
+      "referenceRiskPct": 6.7262,
+      "oneRReference": 340.35,
+      "twoRReference": 361.8,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "Results filed after 27-Oct close; pocket pivot, delivery-value z 2.49 and close in the upper 19% of its range.",
+      "condition": "If near the reference, break and hold above 318.90. For a gap, first establish a 15-minute range and live VWAP; use that new range for entry and invalidation. ASM stage 1.",
+      "close27": 314.9
+    },
+    {
+      "symbol": "LTTS",
+      "category": "TACTICAL_CONTINUATION_WATCH",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 4190.0,
+      "dailyInvalidation": 3995.1,
+      "referenceRisk": 194.9,
+      "referenceRiskPct": 4.6516,
+      "oneRReference": null,
+      "twoRReference": null,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "Two accumulation sessions; close above the 21-Oct earnings-bar high. Recent distribution and stretch are contrary evidence.",
+      "condition": "Require a fresh tight opening base above live VWAP and a break above 4190; stop under that new base. 3995.10 is the daily setup-failure level, not a forced intraday stop.",
+      "close27": 4174.2
+    },
+    {
+      "symbol": "HINDPETRO",
+      "category": "PARTICIPATION_WATCH",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 357.4,
+      "dailyInvalidation": 339.05,
+      "referenceRisk": 18.35,
+      "referenceRiskPct": 5.1343,
+      "oneRReference": null,
+      "twoRReference": null,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "Pocket pivot, accumulation, close at the high; petroleum/lubricant participation. Supply at 354.90 and 357.40 remains overhead.",
+      "condition": "Only upgrade after 354.90-357.40 is cleared and held. Use a fresh base; daily low 339.05 invalidates this daily continuation reference.",
+      "close27": 354.0
+    },
+    {
+      "symbol": "GICRE",
+      "category": "COMPRESSION_WATCH",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 324.9,
+      "dailyInvalidation": 321.6,
+      "referenceRisk": 3.3,
+      "referenceRiskPct": 1.0157,
+      "oneRReference": null,
+      "twoRReference": null,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "NR7 plus inside day, historical SAS10 2/4 and quiet pullback volume; current footprint itself is quiet.",
+      "condition": "Need expanding volume, a break of 324.90 and acceptance above nearby 326.60 resistance. Narrow daily-low distance is susceptible to noise. Results scheduled 30-Oct.",
+      "close27": 322.5
+    },
+    {
+      "symbol": "ATHERENERG",
+      "category": "EXTENDED_CONTINUATION_WATCH",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 1702.0,
+      "dailyInvalidation": 1607.0,
+      "referenceRisk": 95.0,
+      "referenceRiskPct": 5.5817,
+      "oneRReference": null,
+      "twoRReference": null,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "Earnings burst followed by another accumulation session; strong group and RS, but two-session extension is material.",
+      "condition": "Require a new intraday base and VWAP support; 1702 is the continuation alert. 1607 is the daily invalidation reference. Do not assume an opening fill at the prior close.",
+      "close27": 1674.0
+    },
+    {
+      "symbol": "ONESOURCE",
+      "category": "EXTENDED_EP_WATCH",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 1605.0,
+      "dailyInvalidation": 1384.1,
+      "referenceRisk": 220.9,
+      "referenceRiskPct": 13.7632,
+      "oneRReference": null,
+      "twoRReference": null,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "27-Oct earnings burst on 36.08x prior-20-day mean volume; closes in top 7% of its range.",
+      "condition": "Watch a new opening base/VWAP hold and a break of 1605, with resistance at 1634.40. Use the new base low; 1384.10 is the event-low failure reference, too wide for a routine tight-stop entry.",
+      "close27": 1589.8
+    },
+    {
+      "symbol": "PVRINOX",
+      "category": "RESULTS_WATCH",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 1475.8,
+      "dailyInvalidation": 1411.1,
+      "referenceRisk": 64.7,
+      "referenceRiskPct": 4.3841,
+      "oneRReference": null,
+      "twoRReference": null,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "28-Oct scheduled results; pocket pivot, accumulation, RS63 93.9 and strong close.",
+      "condition": "Monitor the filing and reaction; direction is unknown before results. Use the post-filing opening/range high and VWAP, with a newly formed low for invalidation.",
+      "close27": 1464.0
+    },
+    {
+      "symbol": "EMKAY",
+      "category": "RESULTS_WATCH",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 290.0,
+      "dailyInvalidation": 270.8,
+      "referenceRisk": 19.2,
+      "referenceRiskPct": 6.6207,
+      "oneRReference": null,
+      "twoRReference": null,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "28-Oct scheduled results; two accumulation sessions, delivery-value z 3.22, pocket pivot. Prior median turnover only about Rs1.32Cr.",
+      "condition": "Monitor results reaction and acceptance above 290-295.05; retain liquidity/slippage limits. Do not infer a positive result from the pre-event tape.",
+      "close27": 287.2
+    },
+    {
+      "symbol": "UNITDSPR",
+      "category": "RESULTS_WATCH",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 1283.9,
+      "dailyInvalidation": 1228.0,
+      "referenceRisk": 55.9,
+      "referenceRiskPct": 4.3539,
+      "oneRReference": null,
+      "twoRReference": null,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "28-Oct scheduled results; new pocket pivot, delivery-value z 2.45 and strong closing lift despite weak medium-term RS.",
+      "condition": "Watch for a positive post-filing reaction above 1283.90 and live VWAP. This is an event-reclaim hypothesis, not an established trend entry.",
+      "close27": 1270.0
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "category": "RESULTS_ABSORPTION_WATCH",
+      "asOf": "2026-10-27",
+      "session": "2026-10-28",
+      "referenceTrigger": 1818.0,
+      "dailyInvalidation": 1758.2,
+      "referenceRisk": 59.8,
+      "referenceRiskPct": 3.2893,
+      "oneRReference": null,
+      "twoRReference": null,
+      "managementNote": "Gross management references, not forecasts or inferred resistance; recalculate from actual fill.",
+      "why": "28-Oct scheduled results; flat day with absorption, delivery-value z 1.94 and recovery to the day high.",
+      "condition": "Require a post-filing break/hold above 1818 with participation. A flat absorption bar does not predict the result direction.",
+      "close27": 1818.0
+    }
+  ],
+  "extendedWithoutFreshSetup": [
+    "ACUTAAS",
+    "BBL"
+  ],
+  "sourceManifest": {
+    "session_asof": "2026-10-27",
+    "planned_next_session": "2026-10-28",
+    "core_asofs": {
+      "archetypes": "2026-10-27",
+      "features": "2026-10-27",
+      "in_play": "2026-10-27",
+      "setups": "2026-10-27",
+      "rs_quality": "2026-10-27",
+      "today_slice": "2026-10-27",
+      "surveillance": "27-Oct-2026",
+      "bhavcopy27_date_rows": " 27-Oct-2026",
+      "next_session_from_in_play": "2026-10-28"
+    },
+    "freshnessSources": {
+      "bhavcopy": {
+        "as_of": "2026-10-27",
+        "status": "ok",
+        "warning": null
+      },
+      "prices": {
+        "as_of": "2026-10-27",
+        "status": "ok",
+        "warning": null
+      },
+      "index": {
+        "as_of": "2026-10-27",
+        "status": "ok",
+        "warning": null
+      },
+      "events": {
+        "as_of": "2026-10-27",
+        "status": "ok",
+        "warning": null
+      },
+      "earnings": {
+        "as_of": "2026-10-27",
+        "status": "ok",
+        "warning": "quality labels: manual export needed"
+      },
+      "ipoList": {
+        "as_of": "2026-10-27",
+        "status": "ok",
+        "warning": null
+      },
+      "deals": {
+        "as_of": "2026-10-27",
+        "status": "ok",
+        "warning": null
+      },
+      "positions": {
+        "as_of": null,
+        "status": "unknown",
+        "warning": null
+      },
+      "dhanToken": {
+        "as_of": null,
+        "status": "stale",
+        "warning": null
+      }
+    },
+    "surveillanceFetchedAt": "2026-10-27T13:15:08+00:00",
+    "surveillanceAsOf": "27-Oct-2026",
+    "circuitSnapshotTimestamp": "2026-10-05T16:15:37.481422",
+    "inputs": {
+      "archetypes": {
+        "path": "SatMaps\\web\\public\\data\\archetypes.json",
+        "sha256": "1b1b21889e8f521ab84a4241b8b03bbef3b2191807d4992cd68e999f96ad2dcf",
+        "bytes": 515398,
+        "mtime": "2026-10-27T18:58:53.936925650+05:30"
+      },
+      "features": {
+        "path": "SatMaps\\web\\public\\data\\features.json",
+        "sha256": "37046a4cf3ab8887f910add9b8b08002694b2890218a24170d23fb5dd6bdc318",
+        "bytes": 1471976,
+        "mtime": "2026-10-27T18:58:45.423900127+05:30"
+      },
+      "in_play": {
+        "path": "SatMaps\\web\\public\\data\\in_play.json",
+        "sha256": "221bb765d0c231e906ac310c5800d22f1f0e088c7d760151a8da75bbb6063b47",
+        "bytes": 118295,
+        "mtime": "2026-10-27T18:58:15.797614336+05:30"
+      },
+      "setups": {
+        "path": "SatMaps\\web\\public\\data\\setups.json",
+        "sha256": "c503d3dcbc5c02a536a580be007b91a6b4462e959095f46f24e38fc9f04eae94",
+        "bytes": 5629087,
+        "mtime": "2026-10-27T19:00:13.769110441+05:30"
+      },
+      "rs_quality": {
+        "path": "SatMaps\\web\\public\\data\\rs_quality.json",
+        "sha256": "2132255aad40a67f58e93b075b3c613fba1cbea509b9c313386687aa048ad21e",
+        "bytes": 565242,
+        "mtime": "2026-10-27T18:58:02.174658775+05:30"
+      },
+      "today_slice": {
+        "path": "SatMaps\\web\\public\\data\\today_slice.json",
+        "sha256": "528a3e97399bc45d2917182b99a91b5acdcb4948a86034a834d53fe146c063b8",
+        "bytes": 3979591,
+        "mtime": "2026-10-27T19:00:12.895985365+05:30"
+      },
+      "event_guard": {
+        "path": "SatMaps\\web\\public\\data\\event_guard.json",
+        "sha256": "ba95ce86936efe9c29c4fbe8defbc562558d1039d0e26478ffa7617ffc3b5faf",
+        "bytes": 65561,
+        "mtime": "2026-10-27T18:59:20.222076416+05:30"
+      },
+      "freshness": {
+        "path": "SatMaps\\web\\public\\data\\freshness.json",
+        "sha256": "fa1d763fd3cc3da07eea27a623b423f662b8e15fe78edbdbb26458994dbd8a92",
+        "bytes": 6180,
+        "mtime": "2026-10-27T21:07:23.396599531+05:30"
+      },
+      "bhavcopy27": {
+        "path": "data\\bhavcopy\\sec_bhavdata_full_27102026.csv",
+        "sha256": "798c709d0a1028aca4fe4577c6363630b1e20b19ce89c7daf820601803cf8c07",
+        "bytes": 398517,
+        "mtime": "2026-10-27T18:45:07.758867979+05:30"
+      },
+      "prices2025": {
+        "path": "chartforge\\data\\daily\\daily-2025.parquet",
+        "sha256": "2d999584f75716a896cf56ae2e285b5b086d1a4aca8328ee73ec8f775ae815e8",
+        "bytes": 19956130,
+        "mtime": "2026-10-17T12:44:20.362202644+05:30"
+      },
+      "prices2026": {
+        "path": "chartforge\\data\\daily\\daily-2026.parquet",
+        "sha256": "bf32ef5bfd4dea1b36f9e302f35d40ddb9e6e9164341f98b5ead70fa97f3b596",
+        "bytes": 17588685,
+        "mtime": "2026-10-27T18:47:19.547603846+05:30"
+      },
+      "surveillance": {
+        "path": "SatMaps\\design\\data\\surveillance_asm_esm.json",
+        "sha256": "4382b81cb3aa809df0ffc54afa2541278d7186c9e2895255f72303b1862ef2b2",
+        "bytes": 29046,
+        "mtime": "2026-10-27T18:45:08.579919100+05:30"
+      },
+      "announcements": {
+        "path": "SatMaps\\design\\data\\feeds\\announcements.jsonl",
+        "sha256": "2d94c6c8a2eca56e8ddbaa051d36e24454e51255038b2bad97f70923ad886915",
+        "bytes": 16207038,
+        "mtime": "2026-10-27T18:45:14.485672474+05:30"
+      },
+      "merged_results": {
+        "path": "SatMaps\\design\\data\\feeds\\ep_earnings_merged.jsonl",
+        "sha256": "ce27b5da229cbefd975dda290b28f0968b3e4df2530733028f1666890e060d1e",
+        "bytes": 22263570,
+        "mtime": "2026-10-27T18:45:16.630787373+05:30"
+      },
+      "circuits_stale": {
+        "path": "data\\finstack\\circuits.json",
+        "sha256": "50c6b7a8b4925a13aa4a3bed1c9085c2a893f11c536789c0effba5ed8c5a2a1b",
+        "bytes": 802,
+        "mtime": "2026-10-05T16:15:37.482434034+05:30"
+      },
+      "etf_list": {
+        "path": "NSE_ETF_list.csv",
+        "sha256": "f246cdf059b005db06e71d19c6288b135a6d19ba49e4dee09347c0094a45d420",
+        "bytes": 37434,
+        "mtime": "2026-09-15T21:01:13.970890284+05:30"
+      }
+    },
+    "candidateFootprints": {
+      "ACUTAAS": {
+        "path": "web/public/data/footprint/ACUTAAS.json",
+        "sha256": "6616b5453565baaa8412f5f7e12d0c5619e8f3978c97c41b3ef2abe5e477f842"
+      },
+      "ADANIPORTS": {
+        "path": "web/public/data/footprint/ADANIPORTS.json",
+        "sha256": "b27e31e926b2d824ab1e3d3c101ec0308aaf9bee3cda3fcdc114dfe03becac06"
+      },
+      "ATHERENERG": {
+        "path": "web/public/data/footprint/ATHERENERG.json",
+        "sha256": "b33f8d03bfe9db74f57b5953d6b9e8ed716324f794043b25b7f3eaf8e9757bea"
+      },
+      "AWL": {
+        "path": "web/public/data/footprint/AWL.json",
+        "sha256": "ddaef83e180da3307751d950da0fd67509a8c5e885e77186c8f28bbf434c0cee"
+      },
+      "BBL": {
+        "path": "web/public/data/footprint/BBL.json",
+        "sha256": "63d0951051c2d2dece53ba5294e65d8426cbaf0d4cb19439fc71c61401d30e5b"
+      },
+      "BHARTIHEXA": {
+        "path": "web/public/data/footprint/BHARTIHEXA.json",
+        "sha256": "7179cfc4e857b599605cd6fb4ef195496a2ff0279529b8234b378b3b4b95749e"
+      },
+      "CHOICEIN": {
+        "path": "web/public/data/footprint/CHOICEIN.json",
+        "sha256": "88fa06b3c55d0e6f42af9851e8e84a47df1f9c091bd1957c84e2a5c9cf25ad12"
+      },
+      "CHOLAFIN": {
+        "path": "web/public/data/footprint/CHOLAFIN.json",
+        "sha256": "a95a380a635e75e09525486cbf4732e54c99493b1b62036c378976cd64fb4537"
+      },
+      "CPPLUS": {
+        "path": "web/public/data/footprint/CPPLUS.json",
+        "sha256": "a338f93cb5933da526ce6bae9d5612fa48ebddea0faf83364680aa74e2a7c130"
+      },
+      "DRREDDY": {
+        "path": "web/public/data/footprint/DRREDDY.json",
+        "sha256": "9d8b08193f06b7c889df652d0955a2b2ff415ce240a821126c158aff209d6f2b"
+      },
+      "EMKAY": {
+        "path": "web/public/data/footprint/EMKAY.json",
+        "sha256": "1db904601f4a0fbb77244040196009a244bc572b26b98c76cc9f40b7b7a2b7c1"
+      },
+      "GANDHAR": {
+        "path": "web/public/data/footprint/GANDHAR.json",
+        "sha256": "98879885015119de8e82a4fbabcac557bb350b6cc61e944f3fe888708d36c8f2"
+      },
+      "GICRE": {
+        "path": "web/public/data/footprint/GICRE.json",
+        "sha256": "8907b56098233666c1520ba281dc026da598ee345519d10be52f7f3de3b97516"
+      },
+      "GRAVITA": {
+        "path": "web/public/data/footprint/GRAVITA.json",
+        "sha256": "132f1315a629821b9524c0f2d28eca4d80fd05b7feb11692e9fddd735f1e5c8e"
+      },
+      "HINDPETRO": {
+        "path": "web/public/data/footprint/HINDPETRO.json",
+        "sha256": "c5c896c724597c838cc1e69671255f3baa7d7d876fed848f12a7063bf3670da3"
+      },
+      "HINDUNILVR": {
+        "path": "web/public/data/footprint/HINDUNILVR.json",
+        "sha256": "927f067cff0f255d07212da79cf7a67081eb9244939c3be195cffbd04f156294"
+      },
+      "HOMEFIRST": {
+        "path": "web/public/data/footprint/HOMEFIRST.json",
+        "sha256": "d1eac4e0a2676b51151e8a69373c850f0dd34140469e7d7dddfac16d66fc1264"
+      },
+      "JUBLPHARMA": {
+        "path": "web/public/data/footprint/JUBLPHARMA.json",
+        "sha256": "ed8fb1b7b1ddb1a6462ad4a128f34afc8d788392161b4a178cfc87a72c544371"
+      },
+      "KARURVYSYA": {
+        "path": "web/public/data/footprint/KARURVYSYA.json",
+        "sha256": "b153391fc97c2eafab2e9f99e457079fe7b7ecb43cec507cdce5d41df307f9da"
+      },
+      "LT": {
+        "path": "web/public/data/footprint/LT.json",
+        "sha256": "efae4cae0de778890d9316ddbde6bf55e1f0c9a2935483902f79dd8f05a08f25"
+      },
+      "LTTS": {
+        "path": "web/public/data/footprint/LTTS.json",
+        "sha256": "2453bf5f0a4d3284447c49bab0f63b9608cfe10dcb566b9f57c68814f2301a99"
+      },
+      "MARSONS": {
+        "path": "web/public/data/footprint/MARSONS.json",
+        "sha256": "a4d9527986c4a15bee5832dbb506fe315ba6c3157c6ba1676d48fd1f2edd4226"
+      },
+      "MEESHO": {
+        "path": "web/public/data/footprint/MEESHO.json",
+        "sha256": "602195ee6550ca3a5fe145c41f4b90a770167892f3ace0dace657127ee1da905"
+      },
+      "NATCOPHARM": {
+        "path": "web/public/data/footprint/NATCOPHARM.json",
+        "sha256": "4440abac9a96346d09ead462c054f2fba1902f66b8f2b9c878bf935d951945a4"
+      },
+      "ONESOURCE": {
+        "path": "web/public/data/footprint/ONESOURCE.json",
+        "sha256": "bde12d6cd828875b5961a0e6de4b5a9fe6a84862fcf23d5194aa6ad99fef1c24"
+      },
+      "PTCIL": {
+        "path": "web/public/data/footprint/PTCIL.json",
+        "sha256": "d507b2d8a192776f30dc8cb5420e33b84889ff534fe26501d16187a4135394a8"
+      },
+      "PVRINOX": {
+        "path": "web/public/data/footprint/PVRINOX.json",
+        "sha256": "a56785abb09260c46def831b131e653267168c71175f0c389d38daf5b59d506b"
+      },
+      "SMSPHARMA": {
+        "path": "web/public/data/footprint/SMSPHARMA.json",
+        "sha256": "561e29dd61b5a08182f59b1b1e32ed6a8f28fb707ab7b1d020151bc8205af19f"
+      },
+      "SPECTRUM": {
+        "path": "web/public/data/footprint/SPECTRUM.json",
+        "sha256": "edd2d0a13a567165ca6029b9f9865aa15c880a4ece51a9ce29c4506ef9446646"
+      },
+      "TARIL": {
+        "path": "web/public/data/footprint/TARIL.json",
+        "sha256": "4da8e7637107517306fbb86ad988a812a0dc9a0c0886065cbbf978b57952480d"
+      },
+      "THELEELA": {
+        "path": "web/public/data/footprint/THELEELA.json",
+        "sha256": "792b5fcb5bf7d35ecde7e17e684c981b8fb1afc8d1bd34b84542f26cffaa65a2"
+      },
+      "TVSMOTOR": {
+        "path": "web/public/data/footprint/TVSMOTOR.json",
+        "sha256": "d10c6318ec0bc0e742e15939303da4c120481926cecf6d44dbf1d70493f2022d"
+      },
+      "UNITDSPR": {
+        "path": "web/public/data/footprint/UNITDSPR.json",
+        "sha256": "2af6633bf9cb2e479c6ef4719205c6c8fbc37c9532bceaf2a6bf698bc5a9460a"
+      },
+      "VAML": {
+        "path": "web/public/data/footprint/VAML.json",
+        "sha256": "a5d2cda921b45c6a0d99cfdacd1e0d9594065b2b3d183706d678754a93ee9305"
+      },
+      "WHIRLPOOL": {
+        "path": "web/public/data/footprint/WHIRLPOOL.json",
+        "sha256": "ed84adeb1b5ed302f43478f856350cdaa461d9895a7f0ae62ce9a46708ee3cca"
+      },
+      "WSTCSTPAPR": {
+        "path": "web/public/data/footprint/WSTCSTPAPR.json",
+        "sha256": "3867100ab2ea34d83dd3ae9ea24e824edc288b7c36d3cfa37fb1ced3d0051039"
+      }
+    },
+    "candidateCount": 36,
+    "selectionRules": [
+      "all 27-Oct TRIGGER_READY dEP and UR_PULLBACK engine rows",
+      "explicit parent additions: GICRE, NATCOPHARM, BHARTIHEXA, SPECTRUM, HINDPETRO, CHOICEIN",
+      "parent focus and five continuation cases",
+      "five explicit 28-Oct results early-event watches",
+      "top five official in_play rows with 27-Oct after-close results",
+      "up to five 28-Oct board-meeting candidates with visible pocket-pivot/NR7/inside/SAS10/accumulation evidence"
+    ],
+    "selectionDoesNotRankCandidates": "Union of provenance groups only; no new weighted score or trade recommendation."
+  }
+}

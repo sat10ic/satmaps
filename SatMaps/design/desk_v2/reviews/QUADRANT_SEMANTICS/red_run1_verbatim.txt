@@ -1,0 +1,41 @@
+=== DESK v2 QUADRANT: raw reversed RMV vs continuous rvol20, unplaced list, lasso checklist ===
+
+--- 0. SOURCES AND PRESENTATION BOUNDARY (new files only, no legacy, no arithmetic in views/) ---
+  [FAIL] modules/quadrant_model.js exists (design/desk_v2/modules/quadrant_model.js)
+  [FAIL] views/quadrant.js exists (design/desk_v2/views/quadrant.js)
+  [FAIL] styles/quadrant.css exists (design/desk_v2/styles/quadrant.css)
+  [FAIL] the model exports the pure scatter builder (model missing)
+  [PASS] the quadrant files reference no legacy presentation token (clean of 16 tokens)
+  [PASS] the quadrant view performs no arithmetic/parse helper - the arithmetic lives in modules/quadrant_model.js (clean)
+  [PASS] the model is deterministic and stays inside the declared geometry allowlist (no forbidden Math call, no clock, no randomness)
+  [PASS] neither new file owns presentation state (the store in desk_v2.js stays the only owner)
+  [FAIL] the entry html loads the model ahead of the view (dependency order)
+  [FAIL] the entry html links the quadrant stylesheet (styles/quadrant.css)
+  [FAIL] views/shell.js declares the quadrant mount point (#dv2-quadrant)
+  [FAIL] the mount point is created for the Research tab in particular (not by the shared panel branch)
+  [FAIL] every quadrant css rule is scoped under .desk-v2 (0 rules)
+  [PASS] quadrant css consumes tokens only - no raw px literal, no raw hex colour (clean)
+  [PASS] no quadrant type size sits below the 16px floor (0 declarations)
+  [FAIL] styles/quadrant.css declares its named '/* BLOCK: quadrant */ ... /* END BLOCK: quadrant */' region
+
+--- 1. MODEL: RAW REVERSED X, CONTINUOUS Y, AVAILABLE DOMAIN, UNPLACED (frozen pack) ---
+  [FAIL] 1. modules/quadrant_model.js is missing, so no model assertion can run
+
+--- 2. BUILT BUNDLE AND BOOT (mounted in the RESEARCH tab only) ---
+  [PASS] the built bundle design/desk_v2/desk_v2.html exists
+  [FAIL] the bundle inlines the quadrant view (its markers are present)
+  [FAIL] the bundle inlines the quadrant stylesheet (component classes present)
+  [PASS] the bundle still carries exactly ONE stylesheet element
+  [PASS] playwright is available for the quadrant checks
+  [FAIL] the page exposes the quadrant model and the view (mount + install)
+  [FAIL] the quadrant is mounted in the RESEARCH tab only (mount inside #dv2-panel-research, nothing in #dv2-panel-desk)
+  [FAIL] the surface renders one control per plotted name without opening the tab (0)
+
+--- 3. RENDERED SCATTER: declared axes, exact range, unplaced list, no cutoff ---
+  [FAIL] the rendered x axis states definition, unit, direction (reversed), source/session and the exact range: "null"
+  [FAIL] the rendered y axis states definition, unit, direction (not reversed), source/session and the exact range: "null"
+SUITE ERROR: page.evaluate: TypeError: Cannot read properties of undefined (reading 'scatter')
+    at eval (eval at evaluate (:311:30), <anonymous>:4:40)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at main (C:\Users\satta\Downloads\koreanguy\SatMaps\design\desk_v2\tests\test_quadrant_semantics.cjs:433:33)

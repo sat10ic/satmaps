@@ -1,0 +1,179 @@
+/* feed_health.css — S-64 Watchlist (bounded shortlist gauge rows) + masthead FEED
+   cell + Health live-inputs section. Source: design/previews/newsprint_live.css
+   (family lv-*) ported to the product's Newsprint/Signal tokens (--newsprint/--paper/
+   --ink/--ink-muted/--blue/--blue-fill/--down/--down-fill/--warn/--up/--hover,
+   defined in lab.css). Reuses the S-63 obsf families (chip/stamp/coverage/ruler)
+   wherever the same construction appears; the wl-* / fh-* families only add the
+   row-compact and health-card shapes. PC/laptop only; nothing pulses or loops;
+   stale = desaturated + hatched; every text tier is >= 11px. */
+
+#watchlistwrap[hidden] { display: none; }
+#feed-cell[hidden] { display: none; }
+
+.wl, .fh-health { color: var(--ink); font-family: var(--font-ui); }
+.wl *, .fh-health * { box-sizing: border-box; }
+
+/* ---- flag bar (Watchlist + Live inputs sections) ---- */
+.wl-flag { background: var(--ink); color: var(--newsprint); font: 700 12px var(--font-mono);
+  text-transform: uppercase; letter-spacing: .06em; padding: 6px 10px; margin: 0 0 10px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wl-flag .obsf-chip { border-color: var(--newsprint); background: var(--paper); }
+.wl-sub { font: 12px/1.5 var(--font-mono); color: var(--ink-muted); margin: 0 0 10px; }
+
+/* ---- watchlist head ---- */
+.wl-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 12px;
+  border: 2px solid var(--ink); background: var(--paper); border-bottom: 0; }
+.wl-count b { font: 700 20px var(--font-mono); }
+.wl-count small { font: 12px var(--font-mono); color: var(--ink-muted); margin-left: 8px; }
+.wl-sortgroup { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wl-k { font: 700 11px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
+.wl-sortbtn { font: 700 11px var(--font-mono); text-transform: uppercase; border: 2px solid var(--ink);
+  background: var(--paper); color: var(--ink); padding: 4px 10px; cursor: pointer; }
+.wl-sortbtn.is-selected { background: var(--ink); color: var(--newsprint); }
+
+/* ---- explicit overflow notices (never a silent truncation) ---- */
+.wl-overflow { border: 2px dashed var(--warn); background: var(--paper); color: var(--warn);
+  font: 700 12px/1.6 var(--font-mono); padding: 7px 10px; margin: 8px 0 0; display: flex;
+  gap: 8px; flex-wrap: wrap; align-items: center; }
+.wl-overflow span { color: var(--ink); }
+.wl-overflow .sm-needed-unlock { border-color: var(--warn); color: var(--warn); }
+
+/* ---- rows ---- */
+.wl-cols, .wl-row { display: grid; gap: 12px; align-items: center; padding: 0 12px;
+  grid-template-columns: 28px 172px minmax(250px, 1fr) 132px 138px 68px 84px; }
+.wl-cols { background: var(--ink); color: var(--newsprint); font: 700 11px var(--font-mono);
+  text-transform: uppercase; letter-spacing: .05em; min-height: 32px; border: 2px solid var(--ink); border-bottom: 0; }
+.wl-row { min-height: 52px; border-bottom: 1px solid rgba(107,101,88,.35); background: var(--paper); }
+.wl-row:hover { background: var(--hover); }
+.wl-row.is-paused .wl-sy b { color: var(--ink-muted); }
+.wl-no { font: 11px var(--font-mono); color: var(--ink-muted); }
+.wl-sy b { display: block; font: 700 14px var(--font-ui); }
+.wl-sy small { display: block; font: 11px/1.35 var(--font-mono); color: var(--ink-muted); }
+
+/* ---- the compact row gauge (same zones/ticks/marker construction as the drawer
+        gauge; fixed −3.5..+1.5 ATR scale so rows are comparable) ---- */
+.wl-rg { position: relative; height: 40px; }
+.wl-rg .trk { position: absolute; left: 0; right: 0; top: 15px; height: 16px; border: 2px solid var(--ink);
+  display: flex; overflow: hidden; }
+.wl-rg .z { display: block; height: 100%; }
+.wl-rg .z-r { background: color-mix(in srgb, var(--down) 34%, var(--paper)); }
+.wl-rg .z-n { background: var(--paper); }
+.wl-rg .z-b { background: color-mix(in srgb, var(--blue) 32%, var(--paper)); }
+.wl-rg .tick { position: absolute; top: 11px; width: 3px; height: 24px; background: var(--ink); transform: translateX(-1.5px); }
+.wl-rg .mk { position: absolute; top: 0; width: 0; height: 0; border-left: 7px solid transparent;
+  border-right: 7px solid transparent; border-top: 12px solid var(--ink); transform: translateX(-7px); }
+.wl-rg .mk.is-hollow { border: 0; width: 16px; height: 16px; top: -2px; }
+.wl-rg .mk.is-hollow::before { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px;
+  border: 3px solid var(--blue); border-radius: 50%; background: var(--paper); }
+.wl-rg.is-stale .trk, .wl-rg.is-paused .trk { filter: grayscale(1); }
+.wl-rg.is-stale .trk::after, .wl-rg.is-paused .trk::after { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 3px, var(--ink-muted) 3px, var(--ink-muted) 4px);
+  opacity: .85; }
+.wl-rg.is-stale .mk, .wl-rg.is-paused .mk { border-top-color: var(--ink-muted); }
+.wl-rg.is-paused .mk { border-top-color: transparent; border-left: 0; border-right: 0; width: 12px; height: 12px;
+  border: 2px dashed var(--ink-muted); border-radius: 50%; transform: translateX(-6px); top: 0; }
+.wl-rg.is-paused .mk.is-hollow { border: 0; width: 16px; height: 16px; top: -2px; }
+.wl-rg.is-gap .trk { outline: 2px dashed var(--warn); outline-offset: 2px; }
+.wl-rg-nounit { font: 11px/1.4 var(--font-mono); color: var(--ink-muted); border: 1px dashed var(--ink-muted);
+  padding: 3px 6px; background: repeating-linear-gradient(45deg, var(--paper), var(--paper) 3px, var(--hover) 3px, var(--hover) 4px); }
+.wl-rg-nounit::first-line { background: var(--paper); }
+
+/* ---- state stamps (obsf-st base + wl variants; the preview's own vocabulary) ---- */
+.obsf-st.wl-st-below { border-color: var(--ink); }
+.obsf-st.wl-st-above { border-style: dashed; }
+.obsf-st.wl-st-above::before { content: ""; width: 9px; height: 9px; border: 3px solid var(--blue);
+  border-radius: 50%; background: var(--paper); }
+.obsf-st.wl-st-brk { background: var(--blue-fill); border-color: var(--blue-fill); color: #fff; }
+.obsf-st.wl-st-inv { background: var(--down-fill); border-color: var(--down-fill); color: #fff; }
+.obsf-st.wl-st-stale { border-style: dashed; border-color: var(--ink-muted); color: var(--ink-muted); }
+.obsf-st.wl-st-gap { border-style: dashed; border-color: var(--warn); color: var(--warn); }
+.obsf-st.wl-st-paused { border-color: var(--ink-muted); color: var(--ink-muted); }
+.obsf-st.wl-st-closed { border-color: var(--ink-muted); color: var(--ink); }
+.obsf-st.wl-st-replay { border-color: var(--blue); color: var(--blue); }
+.obsf-st.wl-st-err { border-style: dashed; border-color: var(--down); color: var(--down); }
+.obsf-st.wl-st-na { border-style: dashed; border-color: var(--ink-muted); color: var(--ink); }
+.obsf-st.wl-st-none { border-color: var(--ink-muted); color: var(--ink-muted); }
+.obsf-st.wl-st-blocked { border-style: dashed; border-color: var(--warn); color: var(--warn); }
+.obsf-st.wl-st-sent { background: var(--blue-fill); border-color: var(--blue-fill); color: #fff; }
+.obsf-st.wl-st-unconf { border-style: dashed; border-color: var(--ink-muted); color: var(--ink-muted); }
+
+/* ---- coverage mini strip + age chips ---- */
+.wl-covcell { display: flex; flex-direction: column; gap: 3px; }
+.wl .obsf-cov.is-mini { gap: 2px; flex-wrap: wrap; }
+.wl .obsf-cov.is-mini i { width: 7px; height: 16px; border-width: 1px; }
+.wl .obsf-cov.is-mini i.n { border-width: 1px; }
+.wl-cov-n { font: 700 11px var(--font-mono); color: var(--ink); }
+.wl-none { font: 11px var(--font-mono); color: var(--ink-muted); border: 1px dotted var(--ink-muted); padding: 2px 6px; }
+.wl-age { display: inline-block; font: 700 12px var(--font-mono); border: 2px solid var(--ink);
+  padding: 1px 7px; color: var(--ink); background: var(--paper); white-space: nowrap; }
+.wl-age.old { border-style: dashed; border-color: var(--ink-muted); color: var(--ink-muted);
+  background: repeating-linear-gradient(45deg, var(--paper), var(--paper) 3px, var(--hover) 3px, var(--hover) 4px); }
+.wl-age.none { border-color: var(--ink-muted); color: var(--ink-muted); border-style: dotted; }
+
+/* ---- pause button ---- */
+.wl-act { display: flex; justify-content: flex-end; }
+.wl-pausebtn { font: 700 11px var(--font-mono); text-transform: uppercase; border: 2px solid var(--ink);
+  background: var(--paper); color: var(--ink); padding: 3px 9px; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+.wl-pausebtn:hover { background: var(--hover); }
+.wl-pausebtn.is-on { background: var(--ink); color: var(--newsprint); box-shadow: none; }
+
+/* ---- axis legend + footer ---- */
+.wl-axis { position: relative; height: 26px; margin: 4px 12px 0; border-top: 2px solid var(--ink); }
+.wl-axis span { position: absolute; top: 4px; transform: translateX(-50%); font: 11px var(--font-mono);
+  color: var(--ink-muted); white-space: nowrap; }
+.wl-foot { padding: 6px 12px 0; font: 11px/1.6 var(--font-mono); color: var(--ink-muted); }
+.wl-foot + .wl-foot { padding-top: 2px; }
+
+/* ---- FEED cell (masthead) ---- */
+.fh-feedcell { display: inline-flex; }
+.fh-feedbtn { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--ink-muted);
+  background: var(--paper); color: var(--ink); padding: 3px 9px; cursor: pointer; font-family: var(--font-ui); }
+.fh-feedbtn:hover { background: var(--hover); }
+.fh-feedbtn .fh-t { font: 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); }
+.fh-feedbtn .obsf-chip { font-size: 10.5px; border-width: 2px; }
+.fh-feedbtn .fh-feedstatus { font: 700 11px var(--font-mono); color: var(--ink); white-space: nowrap; }
+.fh-feedbtn .fh-healthlink { font: 700 11px var(--font-mono); color: var(--blue); text-transform: uppercase; white-space: nowrap; }
+.fh-feedbtn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---- Health live-inputs section ---- */
+.fh-hgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.fh-card { border: 2px solid var(--ink); background: var(--paper); }
+.fh-card-h { background: var(--ink); color: var(--newsprint); font: 700 12px var(--font-mono);
+  text-transform: uppercase; letter-spacing: .06em; padding: 6px 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fh-pad { padding: 10px 12px; }
+.fh-kv { width: 100%; border-collapse: collapse; font: 12px var(--font-mono); color: var(--ink); }
+.fh-kv td { padding: 6px 8px; border-bottom: 1px solid rgba(107,101,88,.35); vertical-align: top; }
+.fh-kv td:first-child { width: 40%; color: var(--ink-muted); }
+.fh-kv td.ok::before { content: "\2713\00a0"; color: var(--up); font-weight: 700; }
+.fh-kv td.no::before { content: "\2717\00a0"; color: var(--down); font-weight: 700; }
+.fh-kv .sm-needed-unlock { margin-left: 6px; }
+.fh-note { font: 12px/1.6 var(--font-mono); color: var(--ink); margin: 6px 0 0; }
+.fh-cap { font: 11px/1.6 var(--font-mono); color: var(--ink-muted); margin-top: 8px; }
+.fh-lastgood { font: 700 13px var(--font-mono); color: var(--ink); margin: 0 0 8px; }
+.fh-clocks { margin-top: 2px; }
+.fh-ghost { border: 2px dashed var(--ink-muted); padding: 10px 12px; font: 12px/1.5 var(--font-mono);
+  color: var(--ink); background: repeating-linear-gradient(45deg, var(--paper), var(--paper) 7px, var(--hover) 7px, var(--hover) 8px); }
+.fh-ghost > * { background: var(--paper); padding: 1px 4px; }
+
+/* outbox table (mirrors the obsf outbox construction) */
+.fh-ob { width: 100%; border-collapse: collapse; font: 12px var(--font-mono); color: var(--ink); }
+.fh-ob th { background: var(--ink); color: var(--newsprint); text-align: left; padding: 6px 8px;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.fh-ob td { padding: 7px 8px; border-bottom: 1px solid rgba(107,101,88,.35); vertical-align: middle; }
+.fh-ob .red { letter-spacing: .2em; }
+.fh-ob .mu { color: var(--ink-muted); }
+
+/* the S-60 shared component inside the new surfaces */
+.wl .sm-needed, .fh-health .sm-needed { border: 2px dashed var(--ink-muted); background: var(--paper); padding: 10px 12px; }
+.wl .sm-needed-list, .fh-health .sm-needed-list { margin: 6px 0 0; padding: 0; list-style: none; }
+.wl .sm-needed-note, .fh-health .sm-needed-note { font: 12px/1.5 var(--font-ui); color: var(--ink-muted); margin-top: 6px; }
+
+/* reduced motion: everything instant — nothing here animates by construction */
+@media (prefers-reduced-motion: reduce) {
+  .wl *, .fh-health *, .fh-feedcell * { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 1023px) {
+  #watchlistwrap { display: none !important; }
+  #feed-cell { display: none !important; }
+}

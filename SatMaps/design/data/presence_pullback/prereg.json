@@ -1,0 +1,90 @@
+{
+ "note": "Written before any outcome was computed. The runner re-verifies protocol_sha256 and protocol == PROTOCOL in the code.",
+ "protocol": {
+  "constants": {
+   "BOOT": 2000,
+   "COOLDOWN": 5,
+   "COST_BUY": 0.001,
+   "COST_SELL": 0.0015,
+   "DIS_DCR": 0.35,
+   "DIS_WICK": 0.5,
+   "DIS_Z": 1.5,
+   "FILL_WINDOW": 3,
+   "K": 8,
+   "MIN_CLOSE": 20.0,
+   "MIN_N": 30,
+   "MIN_SESSIONS": 15,
+   "Q_MAX": 0.1,
+   "SEED": 20261031,
+   "TICK": 0.05,
+   "TURN_MIN_LAKH": 500.0,
+   "UPTO": "2026-10-27",
+   "WINDOW": 250
+  },
+  "controls": [
+   "(a) same entry/exit on matched liquid stock-days of the same session and tier excluding raw >=5-flag hits",
+   "(b) C1 next open on the same signals",
+   "(c) July-Oct study numbers quoted as context"
+  ],
+  "costs": "snipe_ledger.tier_costs per liquidity tier (turn_med_y tier), buy cost on entry and sell cost on exit, divided by 1R",
+  "descriptive_variants": [
+   "P1t (touch fill)",
+   "P1 + secondary stop (signal-day low)",
+   "P1 + target credited on fill day (optimistic)"
+  ],
+  "entries": {
+   "C1": "next open (t+1), as in the July-Oct study; void if the t+1 session is zero-range (locked)",
+   "P1": "limit buy at signal-day AVG_PRICE (VWAP), rounded to nearest Rs 0.05, live t+1..t+3; FILL only if session low <= limit - Rs 0.05; fill price = min(limit, session open); first qualifying session; else void 'not filled'",
+   "P1s": "as P1 but trade-through of max(Rs 0.05, 0.05 x ADR_rs) below the limit (stricter)",
+   "P1t": "as P1 but fills on touch (low <= limit): reported ONLY to show touch-fill flatters; never a verdict cell",
+   "P2": "limit buy at signal-day close - 0.5 x ADR_rs rounded to Rs 0.05, live t+1..t+3, trade-through rule of P1",
+   "adr_rs": "close[t] x ADR20%[t] / 100 with ADR from bars <= t (study_candidates F['adr'])"
+  },
+  "exits": {
+   "D5": "close of fill-day+5, no target (stop still active)",
+   "T15": "target entry + 1.5 ADR_rs, else stop, else close of fill-day+3",
+   "T20": "target entry + 2.0 ADR_rs, else stop, else close of fill-day+5",
+   "rules": "same-bar stop and target -> stop; gap open <= stop -> exit at open; gap open >= target -> exit at open; target needs high >= target + Rs 0.05 intraday; stop checked on the fill day; target credited on the fill day ONLY if the fill was at the open; stop/target/time exits evaluated on the fill day and following sessions"
+  },
+  "multiple_testing": "Benjamini-Hochberg over 24 verdict cells (2 signals x P1,P1s,P2,C1 x T15,T20,D5)",
+  "primary_outcome": "absolute mean net R and mean net % per filled trade; fill rate, win rate, p05/p95, profit factor, mean MAE/MFE are statistics only",
+  "question": "can the Presence move be captured with a pullback limit entry (fillable on trade-through only)?",
+  "signal": {
+   "cooldown_note": "applied per threshold on its own eligible hit list; the >=6 list is not a subset-by-construction of the >=5 kept list",
+   "cooldown_sessions": 5,
+   "filters": "liquid (20-session median turnover >= Rs 5 Cr, EQ, close >= 20, not ETF, no corporate action in last 130 sessions), not circuit-locked on t, finite ADR and VWAP, footprint class != DISTRIBUTION (footprint._classify)",
+   "flags": [
+    "dvz>=2.0",
+    "tz>=1.5",
+    "LS>=0.5",
+    "DCR>=0.85",
+    "volz>=2.0",
+    "pocket_pivot",
+    "ret_adr>=1.5",
+    "rs21>=90",
+    "NR7|inside",
+    "coil3<=1.1"
+   ],
+   "primary": "exception count >= 5 of the 10 PES s9.1 flags (study_candidates PRESENCE_T1 definitions)",
+   "secondary": "exception count >= 6",
+   "window": "250 signal sessions to 2026-10-27; signals with t > T-1-8 are censored (not scored for any entry)"
+  },
+  "splits": "first/second half of the window, regime (FLUSH/STRIKE/RECOVERY/NORMAL) and liquidity tier: descriptive only",
+  "stop": {
+   "primary": "entry - 1.0 x ADR_rs (defines 1R, so primary R and ADR units coincide)",
+   "secondary": "signal-day low (descriptive, P1 only); void if entry <= stop"
+  },
+  "study": "presence_pullback",
+  "uncertainty": "mean CI95: date-clustered and stock-clustered bootstrap (2000 resamples, seed 20261031); report the WIDER interval and the larger p (two-sided on mean=0)",
+  "verdict": {
+   "LIFT ONLY": "not PROMISING, lift vs matched control CI-low > 0",
+   "NO EDGE SEEN": "otherwise",
+   "PROMISING": "absolute mean net R CI-low > 0 AND both halves' mean > 0 AND ADR-unit mean CI-low > 0 AND BH q <= 0.1",
+   "UNDERPOWERED": "n filled < 30 or sessions < 15",
+   "forbidden_word": "PROVEN"
+  }
+ },
+ "protocol_sha256": "7c9fd3bcf2deab529d8bdcaa621bd45bc285885a96295166fdcd3b2c4d022f0f",
+ "registered_utc": "2026-10-31T14:51:53Z",
+ "schema": "satmaps-presence-pullback-prereg-1"
+}

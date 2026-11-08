@@ -1,0 +1,1934 @@
+{
+ "attribution_id": "attr-satmaps-s21-freeze-validation-20261004-sub01",
+ "node": "S-21",
+ "step": "E7-leakage-shift",
+ "generated": "2026-10-04T16:43:52+05:30",
+ "spec_basis": [
+  "design/ENGINE_CORE_AUDIT_2026-09-27.md sec.9 item 7 (leakage-shift + replay)",
+  "design/SATMAPS_MASTER_SPEC_2026-09-26.md sec.11.2: shifting [a signal] one session earlier must not change any simulator result dated before the original effectiveSession"
+ ],
+ "test_definition": "Engine adaptation of the spec test. The simulator's only cross-signal coupling is episode dedup (tools/trade_sim.should_dedup_episode, window=10 sessions per sym x family); every other outcome is computed per signal from its own forward bars. B1 shifts one signal one session earlier and requires every dedup decision for signals dated before it to be unchanged. B2 recomputes the shifted signal's own outcomes and requires every produced row to be dated at the shifted session (nothing is manufactured before it).",
+ "B1_dedup_backpropagation": {
+  "n_streams_checked": 70,
+  "n_streams_skipped": 50,
+  "skip_reasons": {
+   "collision_signal_at_t_minus_1": 50
+  },
+  "n_decisions_compared": 5384,
+  "n_violations": 0,
+  "tape_date_sorted_ascending": false,
+  "per_stream_file_order_is_date_ascending": "30914/30914",
+  "targets": [
+   {
+    "sym": "20MICRONS",
+    "family": "AVWAP_PP",
+    "t": "2026-08-20",
+    "t_prev": "2026-08-19",
+    "n_signals_before": 11,
+    "kept_before": 11,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "AARVEEDEN",
+    "family": "MA_PULLBACK",
+    "t": "2025-09-17",
+    "t_prev": "2025-09-16",
+    "n_signals_before": 440,
+    "kept_before": 91,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "AEGISLOG",
+    "family": "AVWAP_PP",
+    "t": "2026-05-29",
+    "t_prev": "2026-05-27",
+    "n_signals_before": 2,
+    "kept_before": 2,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "ANTHEM",
+    "family": "SQUEEZE",
+    "t": "2026-08-20",
+    "t_prev": "2026-08-19",
+    "n_signals_before": 5,
+    "kept_before": 2,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "AZAD",
+    "family": "EP",
+    "t": "2026-08-17",
+    "t_prev": "2026-08-14",
+    "n_signals_before": 11,
+    "kept_before": 9,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "BALMLAWRIE",
+    "family": "MA_PULLBACK",
+    "t": "2026-05-14",
+    "t_prev": "2026-05-13",
+    "n_signals_before": 426,
+    "kept_before": 87,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "BBL",
+    "family": "UNDERCUT_RALLY",
+    "t": "2026-09-17",
+    "t_prev": "2026-09-16",
+    "n_signals_before": 341,
+    "kept_before": 127,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "BGLOBAL",
+    "family": "MA_PULLBACK",
+    "t": "2025-12-08",
+    "t_prev": "2025-12-05",
+    "n_signals_before": 103,
+    "kept_before": 32,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "BINDALAGRO",
+    "family": "SQUEEZE",
+    "t": "2022-08-02",
+    "t_prev": "2022-08-01",
+    "n_signals_before": 24,
+    "kept_before": 6,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "BLUSPRING",
+    "family": "HVC_RECLAIM",
+    "t": "2026-09-10",
+    "t_prev": "2026-09-09",
+    "n_signals_before": 20,
+    "kept_before": 6,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "BSHSL",
+    "family": "UNDERCUT_RALLY",
+    "t": "2026-09-21",
+    "t_prev": "2026-09-18",
+    "n_signals_before": 134,
+    "kept_before": 42,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "CENTRALBK",
+    "family": "MA_RECLAIM",
+    "t": "2026-03-02",
+    "t_prev": "2026-02-27",
+    "n_signals_before": 101,
+    "kept_before": 61,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "CHOLAFIN",
+    "family": "SQUEEZE",
+    "t": "2026-08-25",
+    "t_prev": "2026-08-24",
+    "n_signals_before": 137,
+    "kept_before": 52,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "COFFEEDAY",
+    "family": "FLAT_BASE_CHEAT",
+    "t": "2025-04-24",
+    "t_prev": "2025-04-23",
+    "n_signals_before": 8,
+    "kept_before": 5,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "CPPLUS",
+    "family": "MA_RECLAIM",
+    "t": "2026-07-23",
+    "t_prev": "2026-07-22",
+    "n_signals_before": 6,
+    "kept_before": 5,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "DAAWAT",
+    "family": "AVWAP_PP",
+    "t": "2020-02-12",
+    "t_prev": "2020-02-11",
+    "n_signals_before": 3,
+    "kept_before": 3,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "DCMNVL",
+    "family": "IPO",
+    "t": "2020-01-17",
+    "t_prev": "2020-01-16",
+    "n_signals_before": 2,
+    "kept_before": 2,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "DIGJAMLMTD",
+    "family": "FLAT_BASE_CHEAT",
+    "t": "2025-07-04",
+    "t_prev": "2025-07-03",
+    "n_signals_before": 2,
+    "kept_before": 1,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "ELDEHSG",
+    "family": "SQUEEZE",
+    "t": "2026-09-08",
+    "t_prev": "2026-09-07",
+    "n_signals_before": 40,
+    "kept_before": 13,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "ENERGYDEV",
+    "family": "SQUEEZE",
+    "t": "2026-07-21",
+    "t_prev": "2026-07-20",
+    "n_signals_before": 14,
+    "kept_before": 9,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "ETHOSLTD",
+    "family": "MA_PULLBACK",
+    "t": "2026-09-08",
+    "t_prev": "2026-09-07",
+    "n_signals_before": 176,
+    "kept_before": 33,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "FDC",
+    "family": "SQUEEZE",
+    "t": "2026-07-07",
+    "t_prev": "2026-07-06",
+    "n_signals_before": 117,
+    "kept_before": 48,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "FOCUS",
+    "family": "FLAT_BASE_CHEAT",
+    "t": "2025-04-03",
+    "t_prev": "2025-04-02",
+    "n_signals_before": 10,
+    "kept_before": 9,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "GANESHBE",
+    "family": "FLAT_BASE_CHEAT",
+    "t": "2026-01-01",
+    "t_prev": "2025-12-31",
+    "n_signals_before": 3,
+    "kept_before": 3,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "GENSOL",
+    "family": "EP",
+    "t": "2025-09-02",
+    "t_prev": "2025-09-01",
+    "n_signals_before": 6,
+    "kept_before": 5,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "GLAXO",
+    "family": "SQUEEZE",
+    "t": "2026-08-17",
+    "t_prev": "2026-08-14",
+    "n_signals_before": 157,
+    "kept_before": 46,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "GPPL",
+    "family": "AVWAP_PP",
+    "t": "2026-08-26",
+    "t_prev": "2026-08-25",
+    "n_signals_before": 7,
+    "kept_before": 6,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "GVPIL",
+    "family": "MA_PULLBACK",
+    "t": "2026-07-06",
+    "t_prev": "2026-07-03",
+    "n_signals_before": 5,
+    "kept_before": 1,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "HINDZINC",
+    "family": "EP",
+    "t": "2026-08-26",
+    "t_prev": "2026-08-25",
+    "n_signals_before": 41,
+    "kept_before": 33,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "ICICICONSU",
+    "family": "HVC_RECLAIM",
+    "t": "2023-10-11",
+    "t_prev": "2023-10-10",
+    "n_signals_before": 47,
+    "kept_before": 16,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "IDEA",
+    "family": "MA_RECLAIM",
+    "t": "2026-09-02",
+    "t_prev": "2026-09-01",
+    "n_signals_before": 110,
+    "kept_before": 61,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "IL&FSTRANS",
+    "family": "HVC_RECLAIM",
+    "t": "2026-09-21",
+    "t_prev": "2026-09-18",
+    "n_signals_before": 252,
+    "kept_before": 101,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "INDOBORAX",
+    "family": "FLAT_BASE_CHEAT",
+    "t": "2026-06-05",
+    "t_prev": "2026-06-04",
+    "n_signals_before": 3,
+    "kept_before": 2,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "JLHL",
+    "family": "EP",
+    "t": "2024-11-11",
+    "t_prev": "2024-11-08",
+    "n_signals_before": 2,
+    "kept_before": 1,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "KEC",
+    "family": "MA_RECLAIM",
+    "t": "2026-05-04",
+    "t_prev": "2026-04-30",
+    "n_signals_before": 157,
+    "kept_before": 84,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "KIRLFER",
+    "family": "SQUEEZE",
+    "t": "2026-07-16",
+    "t_prev": "2026-07-15",
+    "n_signals_before": 26,
+    "kept_before": 11,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "KRITIKA",
+    "family": "EP",
+    "t": "2025-09-01",
+    "t_prev": "2025-08-29",
+    "n_signals_before": 8,
+    "kept_before": 4,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "LAL",
+    "family": "FLAT_BASE_CHEAT",
+    "t": "2026-06-19",
+    "t_prev": "2026-06-18",
+    "n_signals_before": 7,
+    "kept_before": 3,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "MADHAV",
+    "family": "SQUEEZE",
+    "t": "2026-01-07",
+    "t_prev": "2026-01-06",
+    "n_signals_before": 33,
+    "kept_before": 21,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "MALLCOM",
+    "family": "UNDERCUT_RALLY",
+    "t": "2026-09-11",
+    "t_prev": "2026-09-10",
+    "n_signals_before": 84,
+    "kept_before": 33,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "MEGASOFT",
+    "family": "MA_PULLBACK",
+    "t": "2026-01-14",
+    "t_prev": "2026-01-13",
+    "n_signals_before": 335,
+    "kept_before": 80,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "NCPSESDL24",
+    "family": "UNDERCUT_RALLY",
+    "t": "2022-04-19",
+    "t_prev": "2022-04-18",
+    "n_signals_before": 31,
+    "kept_before": 8,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "NILAINFRA",
+    "family": "UNDERCUT_RALLY",
+    "t": "2026-09-09",
+    "t_prev": "2026-09-08",
+    "n_signals_before": 187,
+    "kept_before": 82,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "OILCOUNTUB",
+    "family": "EP",
+    "t": "2026-04-20",
+    "t_prev": "2026-04-17",
+    "n_signals_before": 26,
+    "kept_before": 21,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "ORIENTALTL",
+    "family": "AVWAP_PP",
+    "t": "2023-11-23",
+    "t_prev": "2023-11-22",
+    "n_signals_before": 5,
+    "kept_before": 5,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "PAISALO",
+    "family": "MA_PULLBACK",
+    "t": "2026-08-25",
+    "t_prev": "2026-08-24",
+    "n_signals_before": 229,
+    "kept_before": 47,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "PATELRMART",
+    "family": "IPO",
+    "t": "2026-08-25",
+    "t_prev": "2026-08-24",
+    "n_signals_before": 37,
+    "kept_before": 8,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "PPL",
+    "family": "EP",
+    "t": "2026-06-29",
+    "t_prev": "2026-06-25",
+    "n_signals_before": 25,
+    "kept_before": 18,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "PVR",
+    "family": "SQUEEZE",
+    "t": "2022-06-29",
+    "t_prev": "2022-06-28",
+    "n_signals_before": 92,
+    "kept_before": 40,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "RAJPALAYAM",
+    "family": "AVWAP_PP",
+    "t": "2026-08-10",
+    "t_prev": "2026-08-07",
+    "n_signals_before": 8,
+    "kept_before": 5,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "RAYMOND",
+    "family": "SQUEEZE",
+    "t": "2026-09-01",
+    "t_prev": "2026-08-31",
+    "n_signals_before": 95,
+    "kept_before": 38,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "RMC",
+    "family": "UNDERCUT_RALLY",
+    "t": "2026-09-17",
+    "t_prev": "2026-09-16",
+    "n_signals_before": 14,
+    "kept_before": 5,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "RPTECH",
+    "family": "MA_PULLBACK",
+    "t": "2026-09-11",
+    "t_prev": "2026-09-10",
+    "n_signals_before": 100,
+    "kept_before": 18,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "SAATVIKGL",
+    "family": "FLAT_BASE_CHEAT",
+    "t": "2026-06-19",
+    "t_prev": "2026-06-18",
+    "n_signals_before": 2,
+    "kept_before": 1,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "SCHAND",
+    "family": "MA_PULLBACK",
+    "t": "2025-07-14",
+    "t_prev": "2025-07-11",
+    "n_signals_before": 143,
+    "kept_before": 32,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "SHARDACROP",
+    "family": "FLAT_BASE_CHEAT",
+    "t": "2026-09-10",
+    "t_prev": "2026-09-09",
+    "n_signals_before": 20,
+    "kept_before": 14,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "SKIPPER",
+    "family": "FLAT_BASE_CHEAT",
+    "t": "2026-04-09",
+    "t_prev": "2026-04-08",
+    "n_signals_before": 16,
+    "kept_before": 13,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "SONAMCLOCK",
+    "family": "MA_PULLBACK",
+    "t": "2023-11-06",
+    "t_prev": "2023-11-03",
+    "n_signals_before": 34,
+    "kept_before": 7,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "STEELCITY",
+    "family": "HVC_RECLAIM",
+    "t": "2026-09-10",
+    "t_prev": "2026-09-09",
+    "n_signals_before": 152,
+    "kept_before": 54,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "SUMICHEM",
+    "family": "EP",
+    "t": "2026-07-03",
+    "t_prev": "2026-07-02",
+    "n_signals_before": 14,
+    "kept_before": 14,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "SUPREMEINF",
+    "family": "MA_RECLAIM",
+    "t": "2026-09-10",
+    "t_prev": "2026-09-09",
+    "n_signals_before": 106,
+    "kept_before": 47,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "SWELECTES",
+    "family": "MA_RECLAIM",
+    "t": "2026-06-01",
+    "t_prev": "2026-05-29",
+    "n_signals_before": 126,
+    "kept_before": 56,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "TCIDEVELOP",
+    "family": "EP",
+    "t": "2022-04-11",
+    "t_prev": "2022-04-08",
+    "n_signals_before": 8,
+    "kept_before": 6,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "TFCILTD",
+    "family": "SQUEEZE",
+    "t": "2026-09-11",
+    "t_prev": "2026-09-10",
+    "n_signals_before": 74,
+    "kept_before": 28,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "TOUCHWOOD",
+    "family": "EP",
+    "t": "2025-09-22",
+    "t_prev": "2025-09-19",
+    "n_signals_before": 7,
+    "kept_before": 5,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "UNIVAFOODS",
+    "family": "FLAT_BASE_CHEAT",
+    "t": "2026-09-21",
+    "t_prev": "2026-09-18",
+    "n_signals_before": 56,
+    "kept_before": 26,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "V2RETAIL",
+    "family": "UNDERCUT_RALLY",
+    "t": "2026-09-17",
+    "t_prev": "2026-09-16",
+    "n_signals_before": 283,
+    "kept_before": 105,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "VERTOZ",
+    "family": "MA_RECLAIM",
+    "t": "2026-09-10",
+    "t_prev": "2026-09-09",
+    "n_signals_before": 53,
+    "kept_before": 30,
+    "violations": [],
+    "target_decision_orig": true,
+    "target_decision_shifted": true
+   },
+   {
+    "sym": "VINYLINDIA",
+    "family": "AVWAP_PP",
+    "t": "2026-06-23",
+    "t_prev": "2026-06-22",
+    "n_signals_before": 15,
+    "kept_before": 14,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   },
+   {
+    "sym": "WSTCSTPAPR",
+    "family": "AVWAP_PP",
+    "t": "2024-04-29",
+    "t_prev": "2024-04-26",
+    "n_signals_before": 10,
+    "kept_before": 8,
+    "violations": [],
+    "target_decision_orig": false,
+    "target_decision_shifted": false
+   }
+  ]
+ },
+ "B2_outcome_shift": {
+  "n_targets": 40,
+  "session_invariant_violations": 0,
+  "summary": {
+   "n_shift_rows_with_fill": 434,
+   "n_shift_rows_scored": 434,
+   "n_recorded_rows_scored": 469,
+   "orig_vs_recorded_matched_rows": 469,
+   "orig_vs_recorded_equal_rows": 469,
+   "mean_of_deltas": -0.10943635329656366,
+   "n_targets_with_delta": 39,
+   "n_targets_shift_worse": 21,
+   "n_targets_shift_better": 18
+  },
+  "targets": [
+   {
+    "sym": "20MICRONS",
+    "t": "2010-07-15",
+    "t_prev": "2010-07-14",
+    "family": "EP",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.6815279510970946
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 21,
+     "n_scored": 21,
+     "mean_net_r": -0.24052985369635663
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 21,
+     "equal_rows": 21
+    },
+    "recorded": {
+     "n_scored_rows": 21,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.2405298501253128
+    },
+    "delta_shift_minus_recorded": -0.4409981009717818
+   },
+   {
+    "sym": "COLPAL",
+    "t": "2010-11-02",
+    "t_prev": "2010-11-01",
+    "family": "FLAT_BASE_CHEAT",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 0,
+     "n_scored": 0,
+     "mean_net_r": null
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.8889383176141552
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.8889383162770953
+    },
+    "delta_shift_minus_recorded": null
+   },
+   {
+    "sym": "HCC",
+    "t": "2010-08-06",
+    "t_prev": "2010-08-05",
+    "family": "FLAT_BASE_CHEAT",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -3.2799327891186785
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -3.2799327891186785
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -3.279932737350464
+    },
+    "delta_shift_minus_recorded": -5.176821460395331e-08
+   },
+   {
+    "sym": "PRADIP",
+    "t": "2010-09-15",
+    "t_prev": "2010-09-14",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.7079503501979217
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.7623923270451203
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.7623923250607082
+    },
+    "delta_shift_minus_recorded": 0.05444197486278646
+   },
+   {
+    "sym": "SUTLEJTEX",
+    "t": "2010-12-10",
+    "t_prev": "2010-12-09",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.5351478289307047
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.046670825111112556
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.046670825885874886
+    },
+    "delta_shift_minus_recorded": -0.48847700304482977
+   },
+   {
+    "sym": "AHLEAST",
+    "t": "2011-10-21",
+    "t_prev": "2011-10-20",
+    "family": "SQUEEZE",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -1.7900341014348418
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -1.7900341014348418
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -1.7900340557098389
+    },
+    "delta_shift_minus_recorded": -4.5725002895125044e-08
+   },
+   {
+    "sym": "BEPL",
+    "t": "2011-06-02",
+    "t_prev": "2011-06-01",
+    "family": "SQUEEZE",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.6329998797818706
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.673718558089778
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.6737185418605804
+    },
+    "delta_shift_minus_recorded": 0.04071866207870989
+   },
+   {
+    "sym": "DICIND",
+    "t": "2011-06-13",
+    "t_prev": "2011-06-10",
+    "family": "SQUEEZE",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.965901893238912
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.965901893238912
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.9659018899713244
+    },
+    "delta_shift_minus_recorded": -3.2675875338838978e-09
+   },
+   {
+    "sym": "GODREJPROP",
+    "t": "2011-11-24",
+    "t_prev": "2011-11-23",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.23035601439904324
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.09142073872577476
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.0914207439470504
+    },
+    "delta_shift_minus_recorded": -0.13893527045199283
+   },
+   {
+    "sym": "INDOWIND",
+    "t": "2011-08-22",
+    "t_prev": "2011-08-19",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": 0.4698261481374876
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": 0.5402378357519898
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": 0.5402378354753766
+    },
+    "delta_shift_minus_recorded": -0.07041168733788905
+   },
+   {
+    "sym": "NAUKRI",
+    "t": "2011-05-10",
+    "t_prev": "2011-05-09",
+    "family": "MA_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.9486960502987927
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.9486960502987927
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.9486960683550153
+    },
+    "delta_shift_minus_recorded": 1.8056222628182184e-08
+   },
+   {
+    "sym": "PRAKASHSTL",
+    "t": "2011-05-30",
+    "t_prev": "2011-05-27",
+    "family": "BASE_ON_BASE",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.8182369895243762
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.8499766516754983
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.8499766630785806
+    },
+    "delta_shift_minus_recorded": 0.03173967355420437
+   },
+   {
+    "sym": "SHREERAMA",
+    "t": "2011-03-25",
+    "t_prev": "2011-03-24",
+    "family": "FLAT_BASE_CHEAT",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.542183820723354
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.5601861352036689
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.56018613917487
+    },
+    "delta_shift_minus_recorded": 0.01800231845151601
+   },
+   {
+    "sym": "ZUARIAGRO",
+    "t": "2011-08-08",
+    "t_prev": "2011-08-05",
+    "family": "MA_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.0588810084893907
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.9125644536016624
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.9125644436904362
+    },
+    "delta_shift_minus_recorded": -0.1463165647989545
+   },
+   {
+    "sym": "ARIHANT",
+    "t": "2012-12-27",
+    "t_prev": "2012-12-26",
+    "family": "HVC_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.37659039189816473
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.37659039189816473
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.3765903902905328
+    },
+    "delta_shift_minus_recorded": -1.6076319164781694e-09
+   },
+   {
+    "sym": "CYBERMEDIA",
+    "t": "2012-11-02",
+    "t_prev": "2012-11-01",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -1.2805387877947008
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": 0.3233233995891752
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": 0.3233233924422945
+    },
+    "delta_shift_minus_recorded": -1.6038621802369952
+   },
+   {
+    "sym": "ESTER",
+    "t": "2012-01-10",
+    "t_prev": "2012-01-09",
+    "family": "IPO",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.3274673858549722
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.32154496351686157
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.3215449643986566
+    },
+    "delta_shift_minus_recorded": -0.0059224214563156075
+   },
+   {
+    "sym": "GRANULES",
+    "t": "2012-12-26",
+    "t_prev": "2012-12-24",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.8278289502913225
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.9948271740618836
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.9948272023882184
+    },
+    "delta_shift_minus_recorded": 0.1669982520968959
+   },
+   {
+    "sym": "ICICIBANK",
+    "t": "2012-08-03",
+    "t_prev": "2012-08-02",
+    "family": "MA_PULLBACK",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.186059397613926
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": 0.062342393945154846
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": 0.06234239148242133
+    },
+    "delta_shift_minus_recorded": -1.2484017890963472
+   },
+   {
+    "sym": "JINDALPOLY",
+    "t": "2012-05-31",
+    "t_prev": "2012-05-30",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.786297183603775
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -2.106904237070086
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -2.1069042682647705
+    },
+    "delta_shift_minus_recorded": 0.3206070846609954
+   },
+   {
+    "sym": "KPRMILL",
+    "t": "2012-01-30",
+    "t_prev": "2012-01-27",
+    "family": "HVC_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.6312704054070098
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.6312704054070098
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.6312704086303711
+    },
+    "delta_shift_minus_recorded": 3.2233612445864424e-09
+   },
+   {
+    "sym": "MEGH",
+    "t": "2012-10-03",
+    "t_prev": "2012-10-01",
+    "family": "HVC_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.4971777073563603
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.5395836246387875
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.5395836234092712
+    },
+    "delta_shift_minus_recorded": 0.04240591605291094
+   },
+   {
+    "sym": "NUCLEUS",
+    "t": "2012-08-01",
+    "t_prev": "2012-07-31",
+    "family": "MA_PULLBACK",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": 0.24604272943541014
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 21,
+     "n_scored": 21,
+     "mean_net_r": 0.29094237329944816
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 21,
+     "equal_rows": 21
+    },
+    "recorded": {
+     "n_scored_rows": 21,
+     "n_all_rows": 21,
+     "mean_net_r_floored": 0.2909423794065203
+    },
+    "delta_shift_minus_recorded": -0.04489964997111015
+   },
+   {
+    "sym": "PRECWIRE",
+    "t": "2012-08-21",
+    "t_prev": "2012-08-17",
+    "family": "MA_PULLBACK",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.2807233104799223
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.2807233104799223
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -1.2807232737541199
+    },
+    "delta_shift_minus_recorded": -3.6725802399217855e-08
+   },
+   {
+    "sym": "SAGCEM",
+    "t": "2012-04-16",
+    "t_prev": "2012-04-13",
+    "family": "HVC_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.365956842400788
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.365956842400788
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.36595683438437326
+    },
+    "delta_shift_minus_recorded": -8.016414754230539e-09
+   },
+   {
+    "sym": "SPARC",
+    "t": "2012-08-23",
+    "t_prev": "2012-08-22",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -1.169318026794511
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.7322416783835556
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.7322416816438947
+    },
+    "delta_shift_minus_recorded": -0.4370763451506162
+   },
+   {
+    "sym": "TECHNOFAB",
+    "t": "2012-02-22",
+    "t_prev": "2012-02-21",
+    "family": "MA_PULLBACK",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.2469623117362205
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -1.2567148203005896
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -1.2567148208618164
+    },
+    "delta_shift_minus_recorded": 0.009752509125595887
+   },
+   {
+    "sym": "VIDEOIND",
+    "t": "2012-04-26",
+    "t_prev": "2012-04-25",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.7206009882586886
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.270595349005146
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -1.2705953759806496
+    },
+    "delta_shift_minus_recorded": -0.4500056122780389
+   },
+   {
+    "sym": "DALMIABHA",
+    "t": "2013-12-13",
+    "t_prev": "2013-12-12",
+    "family": "MA_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": 0.9831925717712495
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": 0.9831925717712495
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": 0.9831925673144204
+    },
+    "delta_shift_minus_recorded": 4.456829127974515e-09
+   },
+   {
+    "sym": "FSL",
+    "t": "2013-08-29",
+    "t_prev": "2013-08-28",
+    "family": "SQUEEZE",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": 2.3350236750703948
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": 2.3350236750703948
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": 2.335023677774838
+    },
+    "delta_shift_minus_recorded": -2.7044433359435516e-09
+   },
+   {
+    "sym": "HINDCOMPOS",
+    "t": "2013-12-19",
+    "t_prev": "2013-12-18",
+    "family": "HVC_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.14777782830246708
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 21,
+     "n_scored": 21,
+     "mean_net_r": -0.1512617147497864
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 21,
+     "equal_rows": 21
+    },
+    "recorded": {
+     "n_scored_rows": 21,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.15126171575060912
+    },
+    "delta_shift_minus_recorded": 0.0034838874481420423
+   },
+   {
+    "sym": "JINDCOT",
+    "t": "2013-09-23",
+    "t_prev": "2013-09-20",
+    "family": "MA_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.31400809035357324
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.31400809035357324
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.31400809969220844
+    },
+    "delta_shift_minus_recorded": 9.338635198474776e-09
+   },
+   {
+    "sym": "LYKALABS",
+    "t": "2013-07-15",
+    "t_prev": "2013-07-12",
+    "family": "MA_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.4493584607558235
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.4616225583802301
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.46162255560713156
+    },
+    "delta_shift_minus_recorded": 0.012264094851308083
+   },
+   {
+    "sym": "NESTLEIND",
+    "t": "2013-12-10",
+    "t_prev": "2013-12-09",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -1.2697671191623632
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -1.9757341694946662
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -1.9757341146469116
+    },
+    "delta_shift_minus_recorded": 0.7059669954845484
+   },
+   {
+    "sym": "PRESTIGE",
+    "t": "2013-12-31",
+    "t_prev": "2013-12-30",
+    "family": "MA_PULLBACK",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -1.5031375952708113
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -1.480264612440372
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -1.480264663696289
+    },
+    "delta_shift_minus_recorded": -0.022872931574522193
+   },
+   {
+    "sym": "SELAN",
+    "t": "2013-07-11",
+    "t_prev": "2013-07-10",
+    "family": "HVC_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.35065474977712513
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.366235349165077
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.3662353456020355
+    },
+    "delta_shift_minus_recorded": 0.015580595824910393
+   },
+   {
+    "sym": "SWARAJENG",
+    "t": "2013-12-27",
+    "t_prev": "2013-12-26",
+    "family": "HVC_RECLAIM",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.34385888241799006
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.3752123805112979
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.37521238199302126
+    },
+    "delta_shift_minus_recorded": 0.031353499575031196
+   },
+   {
+    "sym": "VARUNSHIP",
+    "t": "2013-12-09",
+    "t_prev": "2013-12-06",
+    "family": "BASE_ON_BASE",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.5032638067748484
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 7,
+     "n_scored": 7,
+     "mean_net_r": -0.24864270086212817
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 7,
+     "equal_rows": 7
+    },
+    "recorded": {
+     "n_scored_rows": 7,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.24864270857402257
+    },
+    "delta_shift_minus_recorded": -0.2546210982008258
+   },
+   {
+    "sym": "AHLEAST",
+    "t": "2014-09-17",
+    "t_prev": "2014-09-16",
+    "family": "UNDERCUT_RALLY",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.432
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -0.9900705159553801
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -0.990070545247623
+    },
+    "delta_shift_minus_recorded": -0.441929454752377
+   },
+   {
+    "sym": "ATULAUTO",
+    "t": "2014-07-04",
+    "t_prev": "2014-07-03",
+    "family": "SQUEEZE",
+    "shift": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.0858300321588439
+    },
+    "orig_recompute": {
+     "n_rows": 21,
+     "n_filled": 14,
+     "n_scored": 14,
+     "mean_net_r": -1.15922703222177
+    },
+    "orig_vs_recorded": {
+     "matched_rows": 14,
+     "equal_rows": 14
+    },
+    "recorded": {
+     "n_scored_rows": 14,
+     "n_all_rows": 21,
+     "mean_net_r_floored": -1.1592270135879517
+    },
+    "delta_shift_minus_recorded": 0.07339698142910778
+   }
+  ]
+ },
+ "does_not_prove": "This does not re-run the 10 detectors (code-read only, audit sec.2); it does not prove the E2 close fill is executable (S-02 D1 stays open); it does not cover corporate actions (F7), the circuit roll (F8) or BZ (F11) - all S-20 scope and not applied to a cell rebuild. It tests causality/invariance of the simulator, not profitability.",
+ "reading": "B1 violations must be 0 for the spec invariant to hold; any violation is a finding, recorded. B2's delta direction is informational: a shifted-earlier arm that matched or beat the recorded arm would flag a timing artefact; a degraded shifted arm is consistent with (but not proof of) causal signals.",
+ "no_promotion": "read-only check; nothing promoted."
+}

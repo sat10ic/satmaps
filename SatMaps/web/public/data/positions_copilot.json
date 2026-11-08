@@ -1,0 +1,171 @@
+{
+ "schema": 1,
+ "generated": "2026-11-08T15:47:00+05:30",
+ "asof": "2026-11-06",
+ "status": "NO_POSITIONS",
+ "sources": {
+  "manual": {
+   "adapter": "manual",
+   "status": "MISSING",
+   "message": "positions.json does not exist (copy positions.example.json to positions.json and edit it)",
+   "n": 0
+  },
+  "dhan": {
+   "adapter": "dhan",
+   "status": "OFF",
+   "message": "Dhan not queried (disabled for this run).",
+   "n": 0
+  },
+  "warnings": [],
+  "n_positions": 0
+ },
+ "tradesWarnings": [],
+ "positions": [],
+ "exitedWatch": [],
+ "alerts": [],
+ "knownUntil": "2026-11-06",
+ "market": {
+  "regime": {
+   "state": "RECOVERY",
+   "reason": null,
+   "daysSinceFlush": 9,
+   "idxPct": -0.65,
+   "idx3Pct": 2.57,
+   "flushCutPct": -2.45,
+   "universe": 785,
+   "context": {
+    "breadthPct": 43.3,
+    "breadthDef": "Percent of the liquid non-ETF universe closing above its own 50-session simple moving average",
+    "breadthAbove50Pct": 43.3,
+    "breadthSlope10d": 28.0,
+    "idxVs50dmaPct": -4.73,
+    "idxVs50dma": "below",
+    "marketEr15": 0.115,
+    "chopState": "CHOP"
+   },
+   "asof": "2026-11-06",
+   "lastFlush": "2026-10-26",
+   "flushToday": false,
+   "flushDepthPct": -6.07,
+   "breadthPct": 43.3,
+   "breadthDef": "Percent of the liquid non-ETF universe closing above its own 50-session simple moving average",
+   "label": "RECOVERY · day 9 after flush"
+  }
+ },
+ "limits": {
+  "asof": "2026-11-06",
+  "capital": 150000.0,
+  "status": "PROVISIONAL - untested (design/EDGE_ENGINE_DESIGN_2026-10-26.md sections 14-15; tests T39-T44 own the numbers)",
+  "config": "config/risk.json",
+  "profile": "ULTRA_HIGH",
+  "limits": {
+   "daily_pct": -4.0,
+   "weekly_pct": -8.0,
+   "monthly_pct": -15.0,
+   "account_from_peak_pct": -25.0
+  },
+  "state": "OK",
+  "pnl": {
+   "day": {
+    "pnl_rs": 0.0,
+    "pct": 0.0,
+    "start_equity": 150000.0,
+    "limit_pct": -4.0,
+    "hit": false,
+    "used_fraction": -0.0
+   },
+   "week": {
+    "pnl_rs": 0.0,
+    "pct": 0.0,
+    "start_equity": 150000.0,
+    "limit_pct": -8.0,
+    "hit": false,
+    "used_fraction": -0.0
+   },
+   "month": {
+    "pnl_rs": 0.0,
+    "pct": 0.0,
+    "start_equity": 150000.0,
+    "limit_pct": -15.0,
+    "hit": false,
+    "used_fraction": -0.0
+   },
+   "account": {
+    "equity": 150000.0,
+    "peak": 150000.0,
+    "peak_source": "highest equity in the replay window",
+    "drawdown_pct": 0.0,
+    "pnl_rs": 0.0,
+    "limit_pct": -25.0,
+    "hit": false,
+    "used_fraction": -0.0
+   }
+  },
+  "locks": [],
+  "warnings": [],
+  "capacity": {
+   "open_positions": 0,
+   "max_positions": 8,
+   "slots_free": 8,
+   "open_risk_rs": 0.0,
+   "open_risk_pct": 0.0,
+   "heat_limit_pct": 12.0,
+   "heat_ok": true,
+   "risk_per_trade_pct": 2.0,
+   "risk_per_trade_rs": 3000.0
+  },
+  "reset_at": null,
+  "manual_reset": false,
+  "snipe_status": "ACT-ALLOWED",
+  "reason": "All loss limits are clear.",
+  "notes": [],
+  "synthetic_lots": [],
+  "computed_at": "2026-11-08T15:47:03+05:30",
+  "persisted": true
+ },
+ "guardrails": {
+  "asof": "2026-11-06",
+  "status": "PROVISIONAL - untested (design/EDGE_ENGINE_DESIGN_2026-10-26.md sections 14-15; tests T39-T44 own the numbers)",
+  "config": "config/risk.json",
+  "trade_caps": {
+   "today": {
+    "count": 0,
+    "cap": 4,
+    "hit": false
+   },
+   "week": {
+    "count": 0,
+    "cap": 12,
+    "hit": false,
+    "week_start": "2026-11-02"
+   },
+   "entries_left_next_session": 4,
+   "next_session": "2026-11-09",
+   "entries_blocked": false,
+   "same_day_round_trips_today": 0,
+   "same_day_round_trips_30d": 0,
+   "message": null
+  },
+  "cooldown": {
+   "cooldown_sessions": 3,
+   "active": [],
+   "past_revenge_reentries": []
+  },
+  "size_floor": [],
+  "exit_nags": [],
+  "no_stop": [],
+  "nags": [],
+  "exit_nag_note": null
+ },
+ "summary": {
+  "n": 0,
+  "byState": {},
+  "exitToday": [],
+  "alerts": 0,
+  "openValueRs": 0,
+  "openPnlRs": 0,
+  "limitsState": "OK",
+  "locked": false,
+  "message": "No open positions on file. Add them to design/data/positions/positions.json (see positions.example.json), import a Zerodha holdings CSV (python web/tools/positions.py --import-zerodha <csv>), or put Dhan credentials in .env."
+ }
+}

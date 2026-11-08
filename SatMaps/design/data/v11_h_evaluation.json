@@ -1,0 +1,89 @@
+{
+ "attribution_id": "attr-satmaps-v11-h-eval-20260920-136",
+ "protocol": "design/PROTOCOL_V11_H1_H7_20260920.md (incl. PRE-RUN CORRECTION 1)",
+ "events": 4755,
+ "sessions_span": [
+  "2025-10-20",
+  "2026-04-29"
+ ],
+ "cohort": 32,
+ "metric": "median forward R over 10 sessions, ATR14 denominator",
+ "hypotheses": {
+  "H1": {
+   "n_arm": 0,
+   "median_r_arm": null,
+   "best_component": "accum_only",
+   "median_r_best_component": 0.763,
+   "increment_vs_best_component": null,
+   "n_complement": 4755,
+   "median_r_complement": 0.181,
+   "ci95_increment_vs_complement": null,
+   "verdict": "INSUFFICIENT",
+   "reason": "floor: 0 < 30 events",
+   "spearman_coil_rmv": -0.015,
+   "stage_note": "stage is 'absent' at every historical t (snapshots carry no lifecycle history) -> arm structurally empty"
+  },
+  "H3": {
+   "verdict": "INSUFFICIENT",
+   "n_arm": 0,
+   "reason": "conditions on H1's arm, which is structurally empty (no PIT stage source); regime split not computable"
+  },
+  "H7": {
+   "verdict": "INSUFFICIENT",
+   "n_arm": 0,
+   "reason": "conditions on H1's arm, which is structurally empty (no PIT stage source); liquidity split not computable"
+  },
+  "H2": {
+   "n_arm": 140,
+   "median_r_arm": 0.899,
+   "best_component": "thrust_only",
+   "median_r_best_component": 0.398,
+   "increment_vs_best_component": 0.501,
+   "n_complement": 4615,
+   "median_r_complement": 0.165,
+   "ci95_increment_vs_complement": [
+    0.121,
+    1.1
+   ],
+   "verdict": "APPROVED",
+   "reason": "95% CI excludes 0 on the positive side",
+   "spearman_coil_rmv": -0.015
+  },
+  "H4": {
+   "n_arm": 2,
+   "median_r_arm": -1.705,
+   "best_component": "nearpivot_only",
+   "median_r_best_component": 0.649,
+   "increment_vs_best_component": -2.354,
+   "n_complement": 1128,
+   "median_r_complement": 0.651,
+   "ci95_increment_vs_complement": null,
+   "verdict": "INSUFFICIENT",
+   "reason": "floor: 2 < 30 events",
+   "spearman_coil_rmv": -0.015
+  },
+  "H5": {
+   "n_arm": 6,
+   "median_r_arm": 0.375,
+   "best_component": "coil_only",
+   "median_r_best_component": 0.312,
+   "increment_vs_best_component": 0.063,
+   "n_complement": 1011,
+   "median_r_complement": 0.31,
+   "ci95_increment_vs_complement": [
+    -2.337,
+    6.275
+   ],
+   "verdict": "INSUFFICIENT",
+   "reason": "floor: 6 < 30 events"
+  },
+  "H6": {
+   "verdict": "INSUFFICIENT-SOURCE",
+   "n_arm": 0,
+   "datasets_found": 36,
+   "fundamental_datasets": [],
+   "reason": "no point-in-time EPS/sales source with publication timestamps; deferred experiment, no fabricated values, does not block other hypotheses"
+  }
+ },
+ "note": "INSUFFICIENT is a result; rejected and insufficient remain visible (V11 acceptance 3); nothing here affects production (acceptance 4)"
+}

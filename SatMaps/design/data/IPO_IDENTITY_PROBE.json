@@ -1,0 +1,654 @@
+{
+ "probe": "IPO_IDENTITY_PROBE",
+ "attributionId": "attr-satmaps-fresh-ipo-identity-20260923-006",
+ "generatedAt": "2026-09-23T07:32:32",
+ "session": "2026-09-22",
+ "artifact": {
+  "path": "market_map_2026-09-22.html",
+  "sha256": "2b8f6cc8ef83e57ed0af63f9eb0b36c124f2ca408c3f527b3e2218bc0ae1e48f",
+  "role": "POST-identity-join build"
+ },
+ "identityTable": {
+  "path": "design/data/ipo_identity.parquet",
+  "format": "parquet",
+  "rows": 199,
+  "uniqueKeys": 199,
+  "sha256InTable": [
+   "bc19109e6f595c266b0350ad1cef78c679d92492e32f0a272f42d00156e20ee4"
+  ],
+  "csvSha256": "bc19109e6f595c266b0350ad1cef78c679d92492e32f0a272f42d00156e20ee4",
+  "csvShaMatchesTable": true,
+  "sourceFile": "design/data/ipo_in_year_2026-09-23.csv",
+  "sourceUrl": "https://www.nseindia.com/ipo-tracker?type=ipo_year",
+  "sourceAsOf": "2026-09-21",
+  "firstSeenAt": "2026-09-23T03:17:23",
+  "ingestedAt": "2026-09-23T07:05:30",
+  "states": {
+   "verified": 198,
+   "provisional": 1,
+   "conflict": 0
+  },
+  "replayLabels": [
+   "counterfactual with today's identity file"
+  ],
+  "materializedByProbe": null
+ },
+ "refreshChecks": {
+  "lines": [
+   "ipoRefresh: file age 0 day(s) (threshold 7) \u2014 fresh",
+   "ipoRefresh: max listing date 2026-09-21 (age 1 day(s), threshold 7) \u2014 fresh",
+   "ipoRefresh: duplicate keys 0 \u2014 ok",
+   "ipoRefresh: future listing dates 0 \u2014 ok",
+   "ipoRefresh: invalid prices (issue price / listing-day close missing or not > 0) 1 \u2014 provisional row(s): the value stays null, never 0",
+   "ipoRefresh: conflicting listing dates 0 (identity symbols: master agree 184 \u00b7 master-absent 15 \u2014 of which 11 are matched to a price row and take the file's date \u00b7 disagree 0) \u2014 ok",
+   "ipoRefresh: source count delta 0 (rows 199, keys 199, added 0, removed 0) \u2014 no delta"
+  ]
+ },
+ "listedSessions": {
+  "KANOHAR": {
+   "artifactListed": "2026-09-16",
+   "sourceListedOnRaw": "16-09-2026",
+   "recomputedFromSessionDates": 5,
+   "artifactListedSessions": 5,
+   "identityTableListedSessions": 5,
+   "match": true
+  },
+  "GLASSWALL": {
+   "artifactListed": "2026-09-16",
+   "sourceListedOnRaw": "16-09-2026",
+   "recomputedFromSessionDates": 5,
+   "artifactListedSessions": 5,
+   "identityTableListedSessions": 5,
+   "match": true
+  }
+ },
+ "ipoOriginCounts": {
+  "allSourceRows": {
+   "mainboard": 116,
+   "sme": 74,
+   "null": 9
+  },
+  "seriesTally": {
+   "BE": 4,
+   "EQ": 112,
+   "ST": 18,
+   "SM": 56,
+   "None": 9
+  },
+  "freshWindow": {
+   "mainboard": 23,
+   "sme": 7
+  },
+  "rule": "bhavcopy SERIES of the name's own row: SM/ST = sme, anything else loaded = mainboard, no row = null"
+ },
+ "flags11": {
+  "count": 11,
+  "resolved": 11,
+  "preJoinBaseline": {
+   "artifact": "market_map_2026-09-22.pre-ir.html",
+   "falseFlags": 11,
+   "listedBlank": 11
+  },
+  "rows": [
+   {
+    "symbol": "MANIKA",
+    "listed": "2026-09-21",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-21",
+    "resolved": true
+   },
+   {
+    "symbol": "VEEGALAND",
+    "listed": "2026-09-18",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-18",
+    "resolved": true
+   },
+   {
+    "symbol": "STEAMHOUSE",
+    "listed": "2026-09-17",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-17",
+    "resolved": true
+   },
+   {
+    "symbol": "LCCPROJECT",
+    "listed": "2026-09-17",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-17",
+    "resolved": true
+   },
+   {
+    "symbol": "KARAMTARA",
+    "listed": "2026-09-17",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-17",
+    "resolved": true
+   },
+   {
+    "symbol": "MPIMANIPAL",
+    "listed": "2026-09-17",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-17",
+    "resolved": true
+   },
+   {
+    "symbol": "ARCIL",
+    "listed": "2026-09-17",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-17",
+    "resolved": true
+   },
+   {
+    "symbol": "RENTOMOJO",
+    "listed": "2026-09-17",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-17",
+    "resolved": true
+   },
+   {
+    "symbol": "KANOHAR",
+    "listed": "2026-09-16",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-16",
+    "resolved": true
+   },
+   {
+    "symbol": "GLASSWALL",
+    "listed": "2026-09-16",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-16",
+    "resolved": true
+   },
+   {
+    "symbol": "PRASOLCHEM",
+    "listed": "2026-09-16",
+    "ipo": true,
+    "ipoIdentityState": "verified",
+    "sourceListed": "2026-09-16",
+    "resolved": true
+   }
+  ]
+ },
+ "absent83": {
+  "count": 83,
+  "lanes": {
+   "sme-series": 74,
+   "not-traded-on-session": 9
+  },
+  "identityAuditUnmapped": 83,
+  "discoveryRowsInFresh": 7,
+  "discoveriesHaveNoCandles": true
+ },
+ "observedTurnover3": {
+  "samples": [
+   {
+    "symbol": "KANOHAR",
+    "listingDay": "2026-09-16",
+    "postListingSessions": 4,
+    "last3": [
+     {
+      "date": "2026-09-18",
+      "turnoverLacs": 59776.94,
+      "crore": 597.77,
+      "source": "exchange"
+     },
+     {
+      "date": "2026-09-21",
+      "turnoverLacs": 95245.39,
+      "crore": 952.45,
+      "source": "exchange"
+     },
+     {
+      "date": "2026-09-22",
+      "turnoverLacs": 46094.61,
+      "crore": 460.95,
+      "source": "exchange"
+     }
+    ],
+    "handMedian3Cr": 597.77,
+    "handLatestCr": 460.95,
+    "handObservedTurnover3Cr": 460.95,
+    "builderObservedTurnover3Cr": 460.95,
+    "builderTurnoverSource": "exchange",
+    "builderSessionsUsed": 4,
+    "payloadObservedTurnover3": null,
+    "payloadTurnover3dCr": null,
+    "payloadHasTradeability": false,
+    "match": true
+   },
+   {
+    "symbol": "GLASSWALL",
+    "listingDay": "2026-09-16",
+    "postListingSessions": 4,
+    "last3": [
+     {
+      "date": "2026-09-18",
+      "turnoverLacs": 207448.94,
+      "crore": 2074.49,
+      "source": "exchange"
+     },
+     {
+      "date": "2026-09-21",
+      "turnoverLacs": 217464.23,
+      "crore": 2174.64,
+      "source": "exchange"
+     },
+     {
+      "date": "2026-09-22",
+      "turnoverLacs": 216756.28,
+      "crore": 2167.56,
+      "source": "exchange"
+     }
+    ],
+    "handMedian3Cr": 2167.56,
+    "handLatestCr": 2167.56,
+    "handObservedTurnover3Cr": 2167.56,
+    "builderObservedTurnover3Cr": 2167.56,
+    "builderTurnoverSource": "exchange",
+    "builderSessionsUsed": 4,
+    "payloadObservedTurnover3": null,
+    "payloadTurnover3dCr": null,
+    "payloadHasTradeability": false,
+    "match": true
+   },
+   {
+    "symbol": "STEAMHOUSE",
+    "listingDay": "2026-09-17",
+    "postListingSessions": 3,
+    "last3": [
+     {
+      "date": "2026-09-18",
+      "turnoverLacs": 24109.91,
+      "crore": 241.1,
+      "source": "exchange"
+     },
+     {
+      "date": "2026-09-21",
+      "turnoverLacs": 16130.63,
+      "crore": 161.31,
+      "source": "exchange"
+     },
+     {
+      "date": "2026-09-22",
+      "turnoverLacs": 23196.09,
+      "crore": 231.96,
+      "source": "exchange"
+     }
+    ],
+    "handMedian3Cr": 231.96,
+    "handLatestCr": 231.96,
+    "handObservedTurnover3Cr": 231.96,
+    "builderObservedTurnover3Cr": 231.96,
+    "builderTurnoverSource": "exchange",
+    "builderSessionsUsed": 3,
+    "payloadObservedTurnover3": null,
+    "payloadTurnover3dCr": null,
+    "payloadHasTradeability": false,
+    "match": true
+   },
+   {
+    "symbol": "LCCPROJECT",
+    "listingDay": "2026-09-17",
+    "postListingSessions": 3,
+    "last3": [
+     {
+      "date": "2026-09-18",
+      "turnoverLacs": 18101.7,
+      "crore": 181.02,
+      "source": "exchange"
+     },
+     {
+      "date": "2026-09-21",
+      "turnoverLacs": 6865.9,
+      "crore": 68.66,
+      "source": "exchange"
+     },
+     {
+      "date": "2026-09-22",
+      "turnoverLacs": 9315.25,
+      "crore": 93.15,
+      "source": "exchange"
+     }
+    ],
+    "handMedian3Cr": 93.15,
+    "handLatestCr": 93.15,
+    "handObservedTurnover3Cr": 93.15,
+    "builderObservedTurnover3Cr": 93.15,
+    "builderTurnoverSource": "exchange",
+    "builderSessionsUsed": 3,
+    "payloadObservedTurnover3": null,
+    "payloadTurnover3dCr": null,
+    "payloadHasTradeability": false,
+    "match": true
+   },
+   {
+    "symbol": "RENTOMOJO",
+    "listingDay": "2026-09-17",
+    "postListingSessions": 3,
+    "last3": [
+     {
+      "date": "2026-09-18",
+      "turnoverLacs": 187754.12,
+      "crore": 1877.54,
+      "source": "exchange"
+     },
+     {
+      "date": "2026-09-21",
+      "turnoverLacs": 61362.57,
+      "crore": 613.63,
+      "source": "exchange"
+     },
+     {
+      "date": "2026-09-22",
+      "turnoverLacs": 18119.93,
+      "crore": 181.2,
+      "source": "exchange"
+     }
+    ],
+    "handMedian3Cr": 613.63,
+    "handLatestCr": 181.2,
+    "handObservedTurnover3Cr": 181.2,
+    "builderObservedTurnover3Cr": 181.2,
+    "builderTurnoverSource": "exchange",
+    "builderSessionsUsed": 3,
+    "payloadObservedTurnover3": null,
+    "payloadTurnover3dCr": null,
+    "payloadHasTradeability": false,
+    "match": true
+   }
+  ],
+  "allMatch": true,
+  "formula": "min(median(the last three completed POST-LISTING sessions' exchange-reported turnover), the latest session's turnover); listing day excluded; null until three post-listing sessions exist"
+ },
+ "capacityEmission": {
+  "realFreshRow": {
+   "symbol": "KANOHAR",
+   "stage": "No controlled entry yet",
+   "lamp": "amber",
+   "observedTurnover3": 460.95,
+   "turnoverSource": "exchange",
+   "turnover3dCr": 460.95,
+   "lotSize": 1,
+   "tradeability": {
+    "rule": "IPO_CAPACITY_RULE",
+    "status": "provisional",
+    "provisional": true,
+    "readyDisabled": true,
+    "observedTurnover3": 460.95,
+    "turnoverSource": "exchange",
+    "capPct": 1,
+    "capRs": null,
+    "lotSize": 1,
+    "lotSource": "board:mainboard (NSE EQ/BE/BZ market lot = 1)",
+    "lots": null,
+    "shares": null,
+    "sessionsUsed": 4,
+    "pass": false,
+    "reason": "no measurable plan levels (a pivot above the stop is required)"
+   }
+  },
+  "synthetic": {
+   "syntheticMainboard": {
+    "name": "IPO_CAPACITY_RULE",
+    "status": "provisional",
+    "basis": "exchange-reported daily turnover",
+    "listingDayExcluded": true,
+    "profile": "standard",
+    "liqCapPct": 1,
+    "sessionsUsed": 3,
+    "observedTurnover3": 2.0,
+    "turnoverSource": "exchange",
+    "turnoverNote": null,
+    "safeTurnoverCr": 2.0,
+    "capRs": 200000.0,
+    "entryPrice": 100.0,
+    "stopPrice": 95.0,
+    "riskPerShare": 5.0,
+    "shares": 2000,
+    "sharesLiquidity": 2000,
+    "sharesRisk": null,
+    "sharesExposure": null,
+    "lotSize": 1,
+    "lotSource": "board:mainboard (NSE EQ/BE/BZ market lot = 1)",
+    "lots": 2000,
+    "committedRs": 200000.0,
+    "roundTripRs": 700.0,
+    "oneRRs": 10000.0,
+    "stopPct": 5.0,
+    "costFloor": "pass",
+    "binding": "liquidity",
+    "pass": true,
+    "note": "capital is a client setting (STATE.capital) \u2014 the risk and exposure caps are computed client-side by computeLevels; this layer publishes the liquidity cap and its cost-floor test",
+    "reason": null,
+    "risk": "EOD turnover measures PAST trading, not the liquidity available at the trigger"
+   },
+   "syntheticSmeLotUnknown": {
+    "name": "IPO_CAPACITY_RULE",
+    "status": "lot-unknown",
+    "basis": "exchange-reported daily turnover",
+    "listingDayExcluded": true,
+    "profile": "standard",
+    "liqCapPct": 1,
+    "sessionsUsed": 3,
+    "observedTurnover3": 2.0,
+    "turnoverSource": "exchange",
+    "turnoverNote": null,
+    "safeTurnoverCr": 2.0,
+    "capRs": 200000.0,
+    "entryPrice": 100.0,
+    "stopPrice": 95.0,
+    "riskPerShare": 5.0,
+    "shares": 2000,
+    "sharesLiquidity": 2000,
+    "sharesRisk": null,
+    "sharesExposure": null,
+    "lotSize": null,
+    "lotSource": null,
+    "lots": null,
+    "committedRs": null,
+    "roundTripRs": null,
+    "oneRRs": null,
+    "stopPct": 5.0,
+    "costFloor": null,
+    "binding": null,
+    "pass": false,
+    "note": "SME lot size is not in the payload \u2014 the whole-lot floor is NOT applied; an SME name stays Watch until the lot size and trading mode are known",
+    "reason": "SME market lot unknown \u2014 whole-lot floor not applied, so the name stays Watch",
+    "risk": "EOD turnover measures PAST trading, not the liquidity available at the trigger \u2014 SME lot/auction constraints make that gap especially important"
+   },
+   "syntheticSmeNoAffordableLot": {
+    "name": "IPO_CAPACITY_RULE",
+    "status": "no-affordable-lot",
+    "basis": "exchange-reported daily turnover",
+    "listingDayExcluded": true,
+    "profile": "standard",
+    "liqCapPct": 1,
+    "sessionsUsed": 3,
+    "observedTurnover3": 0.1,
+    "turnoverSource": "exchange",
+    "turnoverNote": null,
+    "safeTurnoverCr": 0.1,
+    "capRs": 10000.0,
+    "entryPrice": 100.0,
+    "stopPrice": 95.0,
+    "riskPerShare": 5.0,
+    "shares": 0,
+    "sharesLiquidity": 100,
+    "sharesRisk": null,
+    "sharesExposure": null,
+    "lotSize": 500,
+    "lotSource": null,
+    "lots": 0,
+    "committedRs": null,
+    "roundTripRs": null,
+    "oneRRs": null,
+    "stopPct": 5.0,
+    "costFloor": null,
+    "binding": null,
+    "pass": false,
+    "note": "the cap buys 100 share(s) \u2014 under one full 500-share market lot; no affordable full lot: Watch",
+    "reason": "no affordable full lot",
+    "risk": "EOD turnover measures PAST trading, not the liquidity available at the trigger \u2014 SME lot/auction constraints make that gap especially important"
+   }
+  },
+  "note": "the synthetic cases pin the maths and the two SME reasons (lot-unknown -> Watch, no affordable full lot); the real row is KANOHAR built from its own raw bhavcopy rows"
+ },
+ "contractDeltas": {
+  "changed": [
+   {
+    "field": "ipoRadar.fresh[].turnover3dCr",
+    "before": "a bare median of the last three post-listing sessions' turnover",
+    "after": "the owner's observedTurnover3 = min(median(3 post-listing sessions), latest session), null when any of the three lacks an exchange-reported reading",
+    "why": "one formula for display and sizing (P3-08 item 3, owner call 2026-09-23)"
+   }
+  ],
+  "addedRowFields": [
+   "observedTurnover3",
+   "turnoverSource",
+   "lotSize",
+   "tradeability{rule,status,provisional,readyDisabled,observedTurnover3,turnoverSource,turnoverNote,capPct,capRs,lotSize,lotSource,lots,shares,sessionsUsed,pass,reason,note}"
+  ],
+  "addedAuditFields": [
+   "lotKnown",
+   "lotUnknown",
+   "lotMasterRows",
+   "lotSmeMasterHasColumn",
+   "observedTurnover3Known",
+   "observedTurnover3Proxy"
+  ],
+  "addedIdentityCounts": [
+   "listingDateConflicts",
+   "masterAgree",
+   "masterAbsentAll",
+   "sourceCountDelta"
+  ],
+  "addedArtifact": "design/data/ipo_identity.parquet (the persisted identity table)",
+  "guard": "no change to computeLevels, the 1%/2% participation caps, the K1.2 stop ceiling, the broker-alert rule or the Part K caps; readyEnabled stays false"
+ },
+ "guard": {
+  "levelsJs": {
+   "path": "ui/js/levels.js",
+   "exists": true,
+   "sha256": "e47892190598ddf3b9df6704595d241b49c89209eff2d0e9ae28e3f1430c0550",
+   "mtime": "2026-09-23T07:04:02",
+   "hasComputeLevels": true,
+   "participationCapLine": "const liqCapPct = profileName === \"aggressive\" ? 2 : 1;",
+   "mentionsIpoCapacityRule": false,
+   "owner": "UI lane (app.js/card.js/app.css/copy.js/levels.js) \u2014 NOT this lane; no edit was made here"
+  },
+  "builder": {
+   "computeLevelsCallSitesInBuilder": 0,
+   "computeLevelsMentionsInCapacityBody": 2,
+   "computeLevelsDefinedInBuilder": false,
+   "ipoCapacityRuleMentions": 13,
+   "readyEnabled": false,
+   "freshRowsReady": 0,
+   "freshRowsReadyDisabled": 0,
+   "freshRows": 30,
+   "note": "the artifact was built before this layer landed, so its fresh rows carry no tradeability block yet (freshRowsReadyDisabled 0 here); the emitted block itself is proved by the capacity-emission check and lands with the next build"
+  },
+  "pass": true
+ },
+ "builderLog": [
+  "ipoIdentity: ingest design/data/ipo_in_year_2026-09-23.csv sha bc19109e6f59 \u00b7 199 rows \u00b7 199 unique keys \u00b7 fileAgeDays 0 \u00b7 maxListingDate 2026-09-21 (age 1d) \u00b7 stale False \u00b7 dupKeys 0 \u00b7 future 0 \u00b7 invalidPrices 1 \u00b7 unparsed 0 \u00b7 countDelta 0 (firstIngest False)",
+  "ipoIdentity: join 15 new listing date(s) from the identity file, 184 agreeing with the masters, 0 conflict(s) \u2014 new: MANIKA, VEEGALAND, STEAMHOUSE, LCCPROJECT, KARAMTARA, MPIMANIPAL, VINOD, ARCIL, RENTOMOJO, KANOHAR, GLASSWALL, PRASOLCHEM\u2026",
+  "ipoRefresh: file age 0 day(s) (threshold 7) \u2014 fresh",
+  "ipoRefresh: max listing date 2026-09-21 (age 1 day(s), threshold 7) \u2014 fresh",
+  "ipoRefresh: duplicate keys 0 \u2014 ok",
+  "ipoRefresh: future listing dates 0 \u2014 ok",
+  "ipoRefresh: invalid prices (issue price / listing-day close missing or not > 0) 1 \u2014 provisional row(s): the value stays null, never 0",
+  "ipoRefresh: conflicting listing dates 0 (identity symbols: master agree 184 \u00b7 master-absent 15 \u2014 of which 11 are matched to a price row and take the file's date \u00b7 disagree 0) \u2014 ok",
+  "ipoRefresh: source count delta 0 (rows 199, keys 199, added 0, removed 0) \u2014 no delta",
+  "ipoIdentity: ingest design/data/ipo_in_year_2026-09-23.csv sha af09666f338e \u00b7 6 rows \u00b7 7 unique keys \u00b7 fileAgeDays 0 \u00b7 maxListingDate 2026-09-17 (age 5d) \u00b7 stale False \u00b7 dupKeys 1 \u00b7 future 0 \u00b7 invalidPrices 1 \u00b7 unparsed 0 \u00b7 countDelta -193 (firstIngest False)",
+  "ipoIdentity: join 1 new listing date(s) from the identity file, 0 agreeing with the masters, 1 conflict(s) \u2014 new: BADPRICE"
+ ],
+ "checks": [
+  {
+   "name": "identity table persisted",
+   "pass": true,
+   "detail": "199 row(s) in design/data/ipo_identity.parquet (parquet)"
+  },
+  {
+   "name": "identity table sha256 == CSV sha256",
+   "pass": true,
+   "detail": "table ['bc19109e6f595c266b0350ad1cef78c679d92492e32f0a272f42d00156e20ee4'] vs csv bc19109e6f595c266b0350ad1cef78c679d92492e32f0a272f42d00156e20ee4"
+  },
+  {
+   "name": "identity table sha256 == the owner-attested digest",
+   "pass": true,
+   "detail": "csv bc19109e6f595c266b0350ad1cef78c679d92492e32f0a272f42d00156e20ee4"
+  },
+  {
+   "name": "refresh-check log lines emitted",
+   "pass": true,
+   "detail": "7 line(s): ipoRefresh: file age 0 day(s) (threshold 7) | ipoRefresh: max listing date 2026-09-21 (age 1 day(s), threshold 7) | ipoRefresh: duplicate keys 0 | ipoRefresh: future listing dates 0 | ipoRefresh: invalid prices (issue price / listing-day close missing or not > 0) 1 | ipoRefresh: conflicting listing dates 0 (identity symbols: master agree 184 \u00b7 master-absent 15 | ipoRefresh: source count delta 0 (rows 199, keys 199, added 0, removed 0)"
+  },
+  {
+   "name": "KANOHAR/GLASSWALL listedSessions == 5 on 2026-09-22",
+   "pass": true,
+   "detail": "{\"KANOHAR\": {\"recomputed\": 5, \"artifact\": 5, \"table\": 5}, \"GLASSWALL\": {\"recomputed\": 5, \"artifact\": 5, \"table\": 5}}"
+  },
+  {
+   "name": "ipoOrigin classified for every source row",
+   "pass": true,
+   "detail": "all-199 {'mainboard': 116, 'sme': 74, 'null': 9} \u00b7 series tally {'BE': 4, 'EQ': 112, 'ST': 18, 'SM': 56, 'None': 9} \u00b7 fresh window {'mainboard': 23, 'sme': 7}"
+  },
+  {
+   "name": "identity table ipo_origin / bhavcopy_series agree with the bhavcopy",
+   "pass": true,
+   "detail": "199 row(s) checked \u00b7 mismatches 0"
+  },
+  {
+   "name": "the 11 false ipo flags resolved or labelled",
+   "pass": true,
+   "detail": "11 master-absent matched rows; resolved 11; pre-join baseline {'artifact': 'market_map_2026-09-22.pre-ir.html', 'falseFlags': 11, 'listedBlank': 11}"
+  },
+  {
+   "name": "83 absent symbols explained by universe/series",
+   "pass": true,
+   "detail": "83 absent \u00b7 probe lanes {'sme-series': 74, 'not-traded-on-session': 9} \u00b7 builder discovery reasons {'sme-series (SM/ST, outside SERIES_KEEP)': 74, 'no row in the session bhavcopy \u2014 the corpus scan in the reconciliation report splits these into not-traded-on-session + UNRESOLVED': 9}"
+  },
+  {
+   "name": "unmapped audit count + non-tradable discovery rows, no fabricated candles",
+   "pass": true,
+   "detail": "identity audit unmapped 83 (sme 74, no-series 9) \u00b7 discovery rows in the identity block 83 \u00b7 of those inside the radar's 15-session window 7 (the radar's own unmapped audit reads 7) \u00b7 every discovery non-tradable with an empty microchart: True"
+  },
+  {
+   "name": "observedTurnover3 hand-check vs the builder (>=3 samples)",
+   "pass": true,
+   "detail": "KANOHAR: hand 460.95 vs builder 460.95 (exchange, 4 post-listing sessions); GLASSWALL: hand 2167.56 vs builder 2167.56 (exchange, 4 post-listing sessions); STEAMHOUSE: hand 231.96 vs builder 231.96 (exchange, 3 post-listing sessions); LCCPROJECT: hand 93.15 vs builder 93.15 (exchange, 3 post-listing sessions); RENTOMOJO: hand 181.2 vs builder 181.2 (exchange, 3 post-listing sessions)"
+  },
+  {
+   "name": "observedTurnover3 is exchange-sourced on every sample",
+   "pass": true,
+   "detail": "sources: KANOHAR=exchange, GLASSWALL=exchange, STEAMHOUSE=exchange, LCCPROJECT=exchange, RENTOMOJO=exchange"
+  },
+  {
+   "name": "capacity layer emits observedTurnover3 / turnoverSource / lotSize / capRs / reason",
+   "pass": true,
+   "detail": "mainboard capRs 200000.0 shares 2000 lots 2000 pass True \u00b7 SME lot-unknown status 'lot-unknown' reason 'SME market lot unknown \u2014 whole-lot floor not applied, so the' \u00b7 SME no-lot status 'no-affordable-lot' reason 'no affordable full lot' \u00b7 real KANOHAR row {\"symbol\": \"KANOHAR\", \"stage\": \"No controlled entry yet\", \"lamp\": \"amber\", \"observedTurnover3\": 460.95, \"turnoverSource\": \"exchange\", \"turnover3dCr\": 460.95, \"lotSize\": 1, \"tradeability\": {\"rule\": \"IPO_CAPACITY_RULE\", \"status\": \"provisional\", \"provisional\": true, \"readyDisabled\": true, \"observedTurn"
+  },
+  {
+   "name": "conflict rule: dup key / two dates / name collision / master disagreement -> conflict, never the first match",
+   "pass": true,
+   "detail": "states {'DUPSYM': 'conflict', 'TWODATE': 'conflict', 'SHAREA': 'conflict', 'SHAREB': 'conflict', 'CLEAN': 'conflict', 'BADPRICE': 'provisional'} \u00b7 CLEAN joined listed 2026-09-16 (the MASTER date 2026-09-16 is kept, the source's 2026-09-15 is not) \u00b7 reason on CLEAN: ['listing date disagrees with our master (2026-09-16 vs source 2026-09-15)']"
+  },
+  {
+   "name": "guard: computeLevels / levels.js untouched, Ready disabled for fresh IPOs",
+   "pass": true,
+   "detail": "levels.js sha e47892190598 \u00b7 cap line 'const liqCapPct = profileName === \"aggressive\" ? 2 : 1;' \u00b7 computeLevels defined in the builder: False \u00b7 readyEnabled False \u00b7 fresh Ready rows 0"
+  }
+ ],
+ "pass": true
+}

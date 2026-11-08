@@ -1,0 +1,167 @@
+{
+ "manifest_id": "satmaps.desk-v2-build",
+ "manifest_version": "1.0.0",
+ "built_by": "tools/build_desk_v2.cjs (build-graph node PRESENTATION_ADAPTER)",
+ "entry": "design/desk_v2/desk_v2.html",
+ "source": "design/desk_v2/desk_v2.src.html",
+ "offline": "self-contained single HTML; zero runtime network fetches",
+ "determinism": "byte-identical across builds of the same inputs; no timestamps in this manifest",
+ "presentation_boundary": "v2 modules under design/desk_v2/ only; the five audited payload stores and the declared v2 data artifacts (design/data/v2_colour_scales.json, inlined verbatim as window.DeskV2ColourScales) are inlined as DATA and read through design/desk_v2/adapters/payload_adapter.js and design/desk_v2/modules/heat_model.js; no legacy presentation file, stylesheet or renderer is inlined (the refusal list lives in tools/build_desk_v2.cjs)",
+ "inlined_files": 25,
+ "payload_stores": 5,
+ "data_artifacts": 1,
+ "assets": [
+  {
+   "file": "design/data/v2_colour_scales.json",
+   "kind": "v2 data artifact (colour scales)",
+   "bytes": 9572,
+   "sha256": "be0c0771fcfb90e92b0cbaf155494341ef2d446ce5539b5d684f0782741a00ef"
+  },
+  {
+   "file": "design/desk_v2/adapters/domain_adapter.js",
+   "kind": "v2 module",
+   "bytes": 12448,
+   "sha256": "48b5eb90b210497ebd8777ff14e56fa26e0c24c3417057244317459edf2a148e"
+  },
+  {
+   "file": "design/desk_v2/adapters/payload_adapter.js",
+   "kind": "v2 module",
+   "bytes": 21569,
+   "sha256": "d0e8dff140aae1e10a86fc551a3b450e1747d46228ad983e11262613d82f9c03"
+  },
+  {
+   "file": "design/desk_v2/adapters/saved_record_adapter.js",
+   "kind": "v2 module",
+   "bytes": 15175,
+   "sha256": "12d088aeac63a07f58068fb49637564ac4a1cfece2f410db2ccf1378c375558a"
+  },
+  {
+   "file": "design/desk_v2/desk_v2.css",
+   "kind": "v2 stylesheet",
+   "bytes": 30927,
+   "sha256": "ec2dc55d3cd933bff182966ba865bd2aa1c49f893e03e2a484dc8959a28c2ba6"
+  },
+  {
+   "file": "design/desk_v2/desk_v2.js",
+   "kind": "v2 module",
+   "bytes": 25914,
+   "sha256": "bce45675bd4a6aebd38cce95d37417a90798e43b7b29a9529fbfd3733955c436"
+  },
+  {
+   "file": "design/desk_v2/modules/analytics_reducers.js",
+   "kind": "v2 module",
+   "bytes": 51859,
+   "sha256": "a435713e3ac4402faf782e0bbe82a8f20a769f45eb255c776517c0b0c5b69b7f"
+  },
+  {
+   "file": "design/desk_v2/modules/chart.js",
+   "kind": "v2 module",
+   "bytes": 41542,
+   "sha256": "655736a79f295b3960b5b8f240881155cc0608271287eb71d7e3f5382258fecc"
+  },
+  {
+   "file": "design/desk_v2/modules/heat_model.js",
+   "kind": "v2 module",
+   "bytes": 56159,
+   "sha256": "1eab3ccd003e36b5666c5c8a48d4a96e61afa991557587d1b5ed38a1b8a6648a"
+  },
+  {
+   "file": "design/desk_v2/modules/quadrant_model.js",
+   "kind": "v2 module",
+   "bytes": 27780,
+   "sha256": "73b297216eb06401c30f89ca6535420d1831fb3b337e8568f072d35e5af4b25c"
+  },
+  {
+   "file": "design/desk_v2/styles/candidate.css",
+   "kind": "v2 stylesheet",
+   "bytes": 27869,
+   "sha256": "c4303868906e6645127baf5ad7253e8b5d372a11d3c42c7117725c40eba5f466"
+  },
+  {
+   "file": "design/desk_v2/styles/heat.css",
+   "kind": "v2 stylesheet",
+   "bytes": 24824,
+   "sha256": "60419d7ce653a3eb9f8c9aeed7873a09c08bff768355db1de2144f68e09f1834"
+  },
+  {
+   "file": "design/desk_v2/styles/overlay.css",
+   "kind": "v2 stylesheet",
+   "bytes": 6751,
+   "sha256": "29d543ef2487a561c5187152b8a96d5832c60649cafae66ae500c76682969b98"
+  },
+  {
+   "file": "design/desk_v2/styles/quadrant.css",
+   "kind": "v2 stylesheet",
+   "bytes": 11209,
+   "sha256": "d1560cbfd6e7ce7f0d2738f3bc47b8fa623d34db67a1d5696c8cf473d29e3a77"
+  },
+  {
+   "file": "design/desk_v2/styles/tray.css",
+   "kind": "v2 stylesheet",
+   "bytes": 6556,
+   "sha256": "8e9760215101b64d13c9ad903fcfd799ec9e276fb6341ac2945f0b8273d5a23c"
+  },
+  {
+   "file": "design/desk_v2/views/candidate.js",
+   "kind": "v2 module",
+   "bytes": 103724,
+   "sha256": "cf54456346612a592c209e01e111533705ca0d8bdfa1c732a87ec48d84b1da5e"
+  },
+  {
+   "file": "design/desk_v2/views/heat_hero.js",
+   "kind": "v2 module",
+   "bytes": 73249,
+   "sha256": "f70dd87b8ea0840e94edd1ce5221eb34b49a48cf6968688294c9e89fd7be4622"
+  },
+  {
+   "file": "design/desk_v2/views/overlay.js",
+   "kind": "v2 module",
+   "bytes": 19988,
+   "sha256": "43df2473702ceafc5367964342e1e8467be93c4e0c666a4c185885848991eec0"
+  },
+  {
+   "file": "design/desk_v2/views/quadrant.js",
+   "kind": "v2 module",
+   "bytes": 31623,
+   "sha256": "4e89ca9a86ac5ccdcdbc23a5d581c5de3a2d2031d9d68d516bfda6a2a67f09da"
+  },
+  {
+   "file": "design/desk_v2/views/shell.js",
+   "kind": "v2 module",
+   "bytes": 51668,
+   "sha256": "014ac9872115bfc6f4bcbe02358132a4237f516a8f6ba16e2f79d3c5784da7cd"
+  },
+  {
+   "file": "design/prototype/rts_data.js",
+   "kind": "payload-store (data)",
+   "bytes": 150294,
+   "sha256": "348f199395d5eb04e6bc96a35ad6bbf1ad092cb2bc8872d0d300dbcf74c6f494"
+  },
+  {
+   "file": "design/prototype/rts_events.js",
+   "kind": "payload-store (data)",
+   "bytes": 173795,
+   "sha256": "5839e53a9f1532c6086b5c7b80d05eaed8a7db613a61d7b7b578930bf345147a"
+  },
+  {
+   "file": "design/prototype/rts_histories.js",
+   "kind": "payload-store (data)",
+   "bytes": 52845,
+   "sha256": "239016ae8ff4f67b2d6e60d2975fba6d7d0e1998f1e26981759fcfbb0b17017a"
+  },
+  {
+   "file": "design/prototype/rts_metrics.js",
+   "kind": "payload-store (data)",
+   "bytes": 61419,
+   "sha256": "f93d7bf7ad3a1e967c3a2dbcfae14bcd989f0ed59e6f2b08dae004beb65200df"
+  },
+  {
+   "file": "design/prototype/rts_ohlc.js",
+   "kind": "payload-store (data)",
+   "bytes": 75380,
+   "sha256": "7dd8572ce216f3c4f84ead98ea0673849cef0037212abe26e1cd37aa9b6c0b2c"
+  }
+ ],
+ "output_bytes": 1167975,
+ "output_sha256": "0787d7c66731adbd58ec60be03183dea47dfbdf1d840970f2c3f17813927a9ee"
+}

@@ -1,0 +1,688 @@
+{
+  "meta": {
+    "source": "C:/Users/satta/Downloads/Tradetm/anthology/others/definitive_complete_manas_arora_trading_manual.md",
+    "source_lines": 7362,
+    "source_read": "full, lines 1-7362",
+    "compared_against": "C:/Users/satta/Downloads/koreanguy/SatMaps/design/research/POLYMORPHIC_ENGINE_ARCHITECTURE_SOURCE_2026-11-01.md section 2 Tier 1 (doc lines 29-39 summary, 77-81 detail, plus Manas-tagged lines 169-193, 241-257, 673 for context)",
+    "attribution_id": "attr-satmaps-teacher-manas-20261101-001",
+    "model": "claude-haiku-5-5",
+    "delta_key": "CONFIRM = manual matches doc; REFINE = manual narrows/changes doc detail; CONTRADICT = manual conflicts with doc; NEW = manual teaches it, doc silent; NOT_IN_MANUAL = doc claim with no manual counterpart (used only in doc_claims)",
+    "codability_key": "EOD = computable from settled daily OHLCV; intraday = needs intraday bars or clock timing; discretionary = judgement, proxy given where possible",
+    "numbers_key": "Numbers are quoted as written in the manual. 'unspecified' = manual gives no number. Manual examples are labelled as examples.",
+    "field_manual_pass": {
+      "attribution_id": "attr-satmaps-teacher-manas-field-20261101-001",
+      "source": "field manual (src/manas_arora_definitive_field_manual.md, 8586 lines)",
+      "read": "full, lines 1-8586 (all text); 69 figures viewed",
+      "new_rules": "MA-174 to MA-184 (11)",
+      "refinements": "field_manual_refinements (no renumbering)",
+      "svro": "field_manual_svro and md section 'SVRO — complete codable definition'"
+    }
+  },
+  "rules": [
+    {"id": "MA-001", "type": "context", "rule": "Judge by the stock's own price reaction. Explanations and headlines are opinions; price is the transaction record.", "state": "unspecified", "mech": "Price is the visible record of transactions; narrative does not override it.", "lines": "63-93, 111, 115-125", "code": "EOD", "proxy": "Close vs prior close on event day, and next-day follow-through", "delta": "NEW", "doc": ""},
+    {"id": "MA-002", "type": "context", "rule": "Reaction test: strong positive response = demand accepted news; no negative response to bad news = selling may be exhausted; weak response to good news = upside may be priced in; violent rejection = reassess thesis. The market must have had a genuine chance to respond; one random minute is not enough.", "state": "event-driven", "mech": "Divergence between information and price reveals positioning.", "lines": "97-109, 3737-3764", "code": "EOD", "proxy": "Event-day return vs prior close and volume multiple; magnitudes unspecified", "delta": "NEW", "doc": ""},
+    {"id": "MA-003", "type": "context", "rule": "The same pattern deserves different priority by environment: a tight base in a rising market with a leading sector, rising RS and a young move outranks the same base in a falling market with lagging sector and a mature move.", "state": "any", "mech": "Pattern is one input; environment, sector, RS and trend age change expectancy.", "lines": "133-137, 760-781", "code": "discretionary", "proxy": "Composite of MA-033 breadth mode, MA-013 sector rank, MA-011 RS, MA-015 trend age", "delta": "NEW", "doc": ""},
+    {"id": "MA-004", "type": "context", "rule": "A setup is an entry doorway. Required order: strong prior force, then controlled consolidation, then tightness. Tightness without the first two is not enough. Do not start from tightness and search backward for a reason.", "state": "continuation", "mech": "Force shows demand; controlled reaction shows supply is absorbed; tightness gives a precise risk point.", "lines": "141-166, 1144-1158, 1184", "code": "EOD", "proxy": "Stage checks: MA-015 advance metrics, MA-048 reaction tests, MA-049 range contraction", "delta": "REFINE", "doc": "doc 81 defines continuation as breakout out of brief consolidation on above-average volume"},
+    {"id": "MA-005", "type": "context", "rule": "Liquidity before pattern quality. Historical filters cited: minimum price around Rs 30; minimum average volume around 100,000 shares in some scans; minimum average rupee turnover around Rs 10 crore in one public rule (personal threshold was higher). Scale with account size.", "state": "any", "mech": "Capacity to enter, add and exit at intended size.", "lines": "812-841, 825-834, 4614-4624", "code": "EOD", "proxy": "20-day average price x average shares; order size as share of that turnover (cap unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-006", "type": "context", "rule": "Low free float is an amplifier, not a buy signal. One historical template used a free-float ceiling of Rs 5,000 crore; later teaching prioritises liquidity over a float number.", "state": "any", "mech": "Small tradable supply plus new demand moves price disproportionately.", "lines": "845-877, 861-863, 4594-4612", "code": "EOD", "proxy": "Free-float shares from shareholding data; use as a ranking input only", "delta": "NEW", "doc": ""},
+    {"id": "MA-007", "type": "context", "rule": "52-week-high universe filter (template): price within roughly 20% of 52-week high; avoid stocks with no 52-week high for several months or far below their high; 50DMA > 150DMA > 200DMA with price above all three. Filter for universe shaping only, not proof of edge.", "state": "continuation strength", "mech": "Forces watchlist toward demonstrated strength.", "lines": "881-906, 890, 5841-5856", "code": "EOD", "proxy": "close / 52w high >= 0.80; 50DMA > 150DMA > 200DMA; close above all three", "delta": "NEW", "doc": ""},
+    {"id": "MA-008", "type": "context", "rule": "Doubled-from-low strength: stock about 100% above its 52-week low shows buyers can move it meaningfully. The manual says 100% is not sacred; prefer stocks that proved decisive movement, then buy after a constructive reset.", "state": "continuation strength", "mech": "Demonstrated buying force.", "lines": "910-930, 5847-5848", "code": "EOD", "proxy": "close / 52w low - 1 (threshold 'roughly 100%')", "delta": "NEW", "doc": ""},
+    {"id": "MA-009", "type": "context", "rule": "One-month-high scan catches improvement before the 52-week high. Example filter: price above 50-day and 100-day moving averages, plus minimum price and liquidity. Exact filter is secondary.", "state": "early improvement after weakness", "mech": "Local behaviour changes before the long-term statistic.", "lines": "934-950, 5858-5872", "code": "EOD", "proxy": "close at 21-day high; close above 50DMA and 100DMA", "delta": "NEW", "doc": ""},
+    {"id": "MA-010", "type": "context", "rule": "High-volume scan is a discovery tool, not a buy signal: rising materially on the day and trading at several times normal volume (historical screen about three times). Then ask: volume attached to progress or churn; start or climax; liquid enough; fresh trend or catalyst; next reaction constructive.", "state": "unusual demand", "mech": "Large participation is visible; interpretation depends on trend age.", "lines": "954-976, 5874-5890", "code": "EOD", "proxy": "volume / 20-day average >= 3 (historical) and day return > 0", "delta": "NEW", "doc": ""},
+    {"id": "MA-011", "type": "context", "rule": "Relative strength is revealed on weak days: stock closes green while market is red; refuses new lows while index makes them; holds above short MAs in broad weakness; recovers toward old highs; corrects less than index. Up days confirm.", "state": "broad weakness", "mech": "Demand absorbs supply that is hitting the market.", "lines": "980-1000, 4570-4582", "code": "EOD", "proxy": "Stock return minus index return on index down-days; close vs 20-day MA on index down-days", "delta": "NEW", "doc": ""},
+    {"id": "MA-012", "type": "context", "rule": "A low numeric RS rating does not make a stock untradable and a high rating is not strength by itself. Use observed behaviour first; ratings are tools.", "state": "any", "mech": "Rating summarises past performance only.", "lines": "996-998, 4584-4592", "code": "EOD", "proxy": "Any RS score is optional; behaviour test per MA-011", "delta": "NEW", "doc": ""},
+    {"id": "MA-013", "type": "context", "rule": "Weekly sector routine: rank groups by recent performance; compare with prior weeks and months; flag groups moving up; inspect strongest liquid names; keep only names with actionable structure. Several members improving together beats one stock carrying the group. Do not buy every constituent.", "state": "group leadership", "mech": "Shared theme creates repeated flows across related names.", "lines": "1004-1024, 4552-4568, 5892-5903", "code": "EOD", "proxy": "Weekly group rank change; count of members above 20DMA (count threshold unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-014", "type": "context", "rule": "Check the weekly chart before accepting a daily setup: trend age, distance from weekly averages, number of recent advancing weeks, whether a real reset occurred. A 5% scalp and a 30-70% swing need different geometry.", "state": "any", "mech": "A tight daily can sit on a late weekly move.", "lines": "1066-1086, 3556-3578", "code": "EOD", "proxy": "Weekly close vs weekly MA (period unspecified); count of consecutive up weeks", "delta": "NEW", "doc": ""},
+    {"id": "MA-015", "type": "context", "rule": "Trend age from three lenses: (1) base or rest count; (2) percentage advance from the start of the current leg; (3) weekly extension. Question is how much fuel has been spent and how much real reset has occurred. Quantify % from leg start and days since last base breakout. Do not turn base count into numerology.", "state": "young vs old move", "mech": "Consumed advance reduces remaining asymmetry; resets change ownership.", "lines": "518-541, 3509-3578, 5320-5333", "code": "EOD", "proxy": "% above leg-start low; days since base breakout; weekly distance from MA (unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-016", "type": "context", "rule": "Prefer young Stage 2: the largest moves are expected near initial Stage 2 emergence, the first base and the second base. Later bases can still work but false breakouts become more common. Stage is not defined by an algorithm in the manual.", "state": "Stage 2 early", "mech": "Less overhead and less crowding; more asymmetry.", "lines": "486-514, 6781-6792", "code": "EOD", "proxy": "Stage definition unspecified; use MA-015 base-count and % leg as proxy", "delta": "NEW", "doc": "doc 133 (general SatMaps freshness section) uses Weinstein/Minervini stage labels, not in manual"},
+    {"id": "MA-017", "type": "context", "rule": "Move rhythm: directional moves often persist about 3-4 bars, observed range 2-7; a later summary says roughly 3-5 bars. Not a mechanical rule. After several large up bars without rest, a fresh long entry is less attractive; for reversals, require evidence pressure is failing; do not buy the third red day merely because it is the third.", "state": "any", "mech": "Recent persistence changes odds of what comes next.", "lines": "430-452, 6542-6568", "code": "EOD", "proxy": "Consecutive up-bar count on daily bars (bars = sessions)", "delta": "NEW", "doc": ""},
+    {"id": "MA-018", "type": "context", "rule": "Magnitude is stock-specific. Example: typical directional leg about 15-20% in a daily-stock example; faster low-float names travel more. Inspect prior clean legs (distance, speed, reaction depth). Example: a stock that normally runs 15-20% and is already up 18% in three days leaves poor remaining opportunity.", "state": "any", "mech": "Historical behaviour frames realistic upside.", "lines": "458-482, 6570-6587", "code": "EOD", "proxy": "Median % and bar-count of last 3-5 impulse legs", "delta": "NEW", "doc": ""},
+    {"id": "MA-019", "type": "context", "rule": "Large prior advances need digestion: a tendency, not a law. Example bands: rapid 60-100% advance may need weeks of rest; a roughly 200% advance may need longer. Ask how large the prior advance was, how long the rest was, how deep the correction, whether volatility contracted, whether weak holders were flushed.", "state": "after large advance", "mech": "Weak holders must exit before the next leg is smoother.", "lines": "3539-3554, 3580-3596", "code": "EOD", "proxy": "Prior-leg % and days to rest; digestion length unspecified", "delta": "NEW", "doc": ""},
+    {"id": "MA-020", "type": "context", "rule": "Corrections in the rough 15-30% area can produce meaningful flushing in some stocks. Treat as contextual evidence, not a threshold. The question is whether enough weak ownership left.", "state": "post-advance correction", "mech": "Flushes out fragile holders.", "lines": "3601-3606", "code": "EOD", "proxy": "Drawdown from leg high (%); 15-30% contextual only", "delta": "NEW", "doc": ""},
+    {"id": "MA-021", "type": "context", "rule": "Build a curated liquid universe first, then focus on the few names behaving best. A scan is a filter, not an edge.", "state": "any", "mech": "Universe quality precedes pattern search.", "lines": "787-808", "code": "EOD", "proxy": "Universe count (unspecified); liquidity filter per MA-005", "delta": "NEW", "doc": ""},
+    {"id": "MA-022", "type": "context", "rule": "Watchlist 30-50% test (2026 rule): if you cannot make a convincing case for roughly 30-50% potential from the current area, remove the name. This is an opportunity-cost filter, not a forecast.", "state": "any", "mech": "Watchlist slots should hold names with room to move.", "lines": "926-930, 4460-4477, 7193-7194", "code": "discretionary", "proxy": "Prior-leg size (MA-018) vs remaining headroom (MA-014, MA-015)", "delta": "NEW", "doc": ""},
+    {"id": "MA-023", "type": "context", "rule": "'Institutional' labels cannot be proven from OHLCV. Translate to observable fact: large capital appears to be participating (unusual turnover, strong progress, repeated support, large demand vs recent history).", "state": "any", "mech": "Volume shows participation, not buyer identity.", "lines": "3220-3233, 6794-6807", "code": "EOD", "proxy": "Volume multiple vs 50-day average; no owner identification", "delta": "NEW", "doc": ""},
+    {"id": "MA-024", "type": "context", "rule": "The same bullish-looking huge-volume bar means different things by location. Huge volume early in a fresh advance supports demand. Huge volume after a long extended rally, with a wide bar and poor follow-through, can be a transfer from strong hands to late buyers.", "state": "early vs late", "mech": "Trend age changes what volume means.", "lines": "956-976, 6809-6819", "code": "EOD", "proxy": "Volume multiple x MA-015 trend age x MA-014 weekly extension", "delta": "NEW", "doc": ""},
+    {"id": "MA-025", "type": "context", "rule": "A broken old bar stops mattering when later behaviour reclaims and absorbs it (historical discussion: roughly more than ten days back). Do not convert 'ten days' into an expiry rule; old supply loses weight once absorbed.", "state": "continuation base", "mech": "Old supply evidence is neutralised by later absorption.", "lines": "6628-6641", "code": "EOD", "proxy": "Bars since damaging bar; whether later close exceeds its high", "delta": "NEW", "doc": ""},
+    {"id": "MA-026", "type": "setup", "rule": "ChartGym GESHIP case: after a roughly 66% advance that had doubled from the leg low, do not chase; wait for at least an undercut or test of the 20MA before a fresh opportunity. Quality of the leader and quality of the entry are separate questions.", "state": "extended leader", "mech": "Reset of 20MA restores asymmetry.", "lines": "2585-2597, 5045-5055, 5188-5192", "code": "EOD", "proxy": "Advance from leg low >= 66% (single case) then 20MA undercut", "delta": "NEW", "doc": ""},
+    {"id": "MA-027", "type": "setup", "rule": "Force is a broader condition than one large green candle: substantial advance over weeks or months; repeated progress with controlled reactions; expansion from prior base; sector peers behaving similarly; high volume producing actual progress rather than churn. Force is less attractive after an extreme move with little rest.", "state": "continuation", "mech": "Demonstrated ability of demand to move price.", "lines": "1120-1130, 6589-6611", "code": "EOD", "proxy": "Multi-week return with controlled-reaction test (thresholds unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-028", "type": "context", "rule": "An old move can still host a valid short-term setup. Three responses: pass; trade smaller or shorter, expecting a tactical move, not a full leg; or wait for a real reset. The error is taking it with the expectation reserved for a fresh Stage 2 leader.", "state": "mature move", "mech": "Expected payoff is lower after consumed advance.", "lines": "3608-3622", "code": "discretionary", "proxy": "MA-015 % from leg start and days since base breakout", "delta": "NEW", "doc": ""},
+    {"id": "MA-029", "type": "market", "rule": "Market-state matrix (manual table): breadth depressed with intense selling for several days -> build reversal list, stay small until turns; breadth improving from depressed -> test long setups, add only on feedback; watchlist expanding and sectors moving together -> normal to aggressive; many valid breakouts fail together -> cut new risk; leaders hold while index falls -> priority list; leaders crack -> reduce exposure; almost no qualifying names -> cash is valid; many independent setups trigger and work -> press verified strength within risk limits.", "state": "per row", "mech": "Changes exposure and setup family, not a timing signal.", "lines": "5736-5751", "code": "EOD", "proxy": "Rows mapped to MA-030 to MA-036 measures", "delta": "NEW", "doc": ""},
+    {"id": "MA-030", "type": "market", "rule": "Aggressive mode: breadth improving from depressed levels; new positions working; multiple stocks setting up together; leaders respond strongly; breakouts follow through; market still early. Action: normal or higher planned risk; add to winners; avoid premature profit-taking; tolerate some giveback. Thresholds unspecified.", "state": "aggressive", "mech": "Aggression is earned by evidence, not by bullish feeling.", "lines": "614-629, 670", "code": "EOD", "proxy": "Qualifying-name count; share of recent setups working (thresholds unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-031", "type": "market", "rule": "Defensive mode: breadth already very extended; leaders tiring; several stops hit together; fresh breakouts fail; recent trades do not progress; long easy run with crowded participation. Action: reduce new risk; tighten extended holdings; reduce or stop adding; sit in cash if feedback keeps deteriorating.", "state": "defensive", "mech": "Crowding removes asymmetry; feedback confirms it.", "lines": "631-645", "code": "EOD", "proxy": "Stops hit in trailing window; breakout failure share (thresholds unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-032", "type": "market", "rule": "Three risk modes: GREEN = favourable/aggressive; YELLOW = mixed, normal-small; RED = poor feedback, defensive or flat. Change exposure first, not the setup, when the colour changes.", "state": "mode-dependent", "mech": "Exposure, not pattern, is the adjustable.", "lines": "3186-3196", "code": "EOD", "proxy": "Mode labels from MA-030/031 counts", "delta": "NEW", "doc": ""},
+    {"id": "MA-033", "type": "market", "rule": "Breadth dashboard measures: stocks up or down roughly 4.5-5% in a day; up or down roughly 20% in five days; above or below 20DMA and 50DMA; new highs vs lows; count doubled from 52-week low. Manual dataset: about 1,500-1,600 liquid stocks; 1,300-1,500 above 20DMA called highly extended only in that dataset. Normalise to your own universe.", "state": "breadth", "mech": "Participation beneath the index.", "lines": "674-691, 5753-5783, 3254-3267", "code": "EOD", "proxy": "Computed on own universe; thresholds are dataset-specific", "delta": "NEW", "doc": ""},
+    {"id": "MA-034", "type": "market", "rule": "Breadth extremes are bias information, not triggers. Deep oversold: prepare reversal setups and watch for change of pressure, stay small until turns. Extremely strong: new entries need more scrutiny. Breadth changes the mode, not necessarily the trade on one day. Markets can stay extended for days or weeks.", "state": "extremes", "mech": "Selling or buying energy has been spent or stretched.", "lines": "693-711, 5785-5803, 3885-3901", "code": "EOD", "proxy": "Breadth percentile in own universe; no trigger role", "delta": "NEW", "doc": ""},
+    {"id": "MA-035", "type": "market", "rule": "Choose strategy family by market condition: bull or trending -> continuation (young Stage 2, strength); crash or oversold -> reversal and bottom-bounce. The 52-week-high rule is a continuation filter, not a universal rule.", "state": "bull vs crash", "mech": "Family must match condition; same entry tool serves both.", "lines": "2741-2765, 2755-2765, 5410-5417 (231)", "code": "discretionary", "proxy": "Breadth regime from MA-033", "delta": "NEW", "doc": ""},
+    {"id": "MA-036", "type": "market", "rule": "Own positions are a market sensor. Take small valid test positions. If several progress together, add or increase risk; if several stop out together, reduce; if multiple failures, bench the strategy. Test size is for information, not profit.", "state": "feedback-dependent", "mech": "Trade feedback reflects the part of the market you trade.", "lines": "715-738, 3787-3820", "code": "EOD", "proxy": "Count of new positions reaching +1R within N days (N unspecified); stop-out clusters", "delta": "NEW", "doc": ""},
+    {"id": "MA-037", "type": "market", "rule": "Easy-day signals: breadth improving; more stocks qualifying; leaders hold pullbacks; multiple setups trigger together; new positions quickly positive; sectors move together; breakouts and reversals both follow through. Hard-day signals: breadth deteriorating; many stops in short period; valid breakouts stall; leaders crack; watchlist shrinks; profits hard to keep. Question: press, test, defend, or stay out?", "state": "easy vs hard", "mech": "Pitch density and follow-through.", "lines": "3822-3854", "code": "EOD", "proxy": "Watchlist count; setup co-trigger count; stops per week (thresholds unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-038", "type": "market", "rule": "Strong markets forgive mistakes; weak markets punish them. Do not judge skill in a bull phase; do not raise risk because recent P&L is strong; tighten standards in difficult environments.", "state": "any", "mech": "Easy money hides poor execution.", "lines": "742-758", "code": "discretionary", "proxy": "Expectancy by environment bucket (MA-157)", "delta": "NEW", "doc": ""},
+    {"id": "MA-039", "type": "market", "rule": "Number of names that genuinely qualify is itself breadth. When almost nothing qualifies, forcing positions is fake diversification; cash is a valid position. Many independent names qualifying and working is a better pitch.", "state": "sparse vs dense", "mech": "Opportunity density.", "lines": "3873-3883, 5748-5749", "code": "EOD", "proxy": "Count of names passing full filter (MA-005, MA-007, MA-013)", "delta": "NEW", "doc": ""},
+    {"id": "MA-040", "type": "market", "rule": "Use the index as context, not as a command. Do not let daily index colour dictate a valid stock exit; index is a poor micro-manager of positions; environment is the allocator of aggression.", "state": "any", "mech": "Stock rules govern exits; breadth governs aggression.", "lines": "117-125, 2720-2737", "code": "discretionary", "proxy": "Exit by stock rules (MA-106-MA-115); aggression by MA-030/031", "delta": "NEW", "doc": ""},
+    {"id": "MA-041", "type": "market", "rule": "Market can repair internally before the index looks healthy. Watch for: stocks correcting less than the index; stocks above short averages; names returning to prior highs; new one-month highs; group leadership forming.", "state": "early recovery", "mech": "Leadership surfaces under the headline index.", "lines": "5137-5151", "code": "EOD", "proxy": "Count of names above 20DMA and at 1-month highs vs index drawdown", "delta": "NEW", "doc": ""},
+    {"id": "MA-042", "type": "market", "rule": "During broad corrections, compare stocks by damage, not absolute gain. Future leaders are down less, hold an important average, refuse new lows, recover intraday damage, return to highs faster when pressure eases.", "state": "correction", "mech": "Relative resilience reveals leaders.", "lines": "5107-5119", "code": "EOD", "proxy": "Drawdown vs index in window; close vs 20DMA; days to regain prior high", "delta": "NEW", "doc": ""},
+    {"id": "MA-043", "type": "setup", "rule": "Falling knives are a strategy family, not an instruction to catch everything. After severe selloffs breakouts are scarce and reversals abundant. Bottom bounce needs: unusually intense multi-day decline; broad exhaustion or panic; selling deceleration; long tails or failed lower continuation; strong stock or sector context; a clear turn that defines risk. Reversal is about change of pressure, not low price.", "state": "crash or washout", "mech": "Pressure change, not cheapness.", "lines": "1318-1338, 2741-2765, 3919-3938, 5413-5415", "code": "EOD", "proxy": "Consecutive down days (count unspecified); deceleration; turn = reclaim of prior bar high (intraday)", "delta": "NEW", "doc": ""},
+    {"id": "MA-044", "type": "market", "rule": "Strategies are not evergreen. When feedback deteriorates: reduce exposure; keep observing to recognise improvement; return through small test positions; increase only after normal behaviour returns. Adaptation without strategy hopping.", "state": "poor feedback", "mech": "Edge can have poor periods.", "lines": "3856-3871", "code": "EOD", "proxy": "Rolling expectancy in R; re-entry at test size", "delta": "NEW", "doc": ""},
+    {"id": "MA-045", "type": "market", "rule": "Cash is an active position: zero directional exposure, emotional distance, preserved capital, ability to act when conditions turn. Cash is not evidence of failure.", "state": "poor pitch", "mech": "Optionality and capital preservation.", "lines": "5121-5133, 7170", "code": "discretionary", "proxy": "Exposure % logged", "delta": "NEW", "doc": ""},
+    {"id": "MA-046", "type": "routine-process", "rule": "Priority hierarchy: 1 survival; 2 behaviour and execution; 3 environment; 4 stock selection; 5 setup quality; 6 entry geometry; 7 size and pyramiding; 8 holding and exit; 9 review and adaptation. Apparent contradictions resolve by this order.", "state": "any", "mech": "Lower items cannot rescue higher ones.", "lines": "6387-6411", "code": "discretionary", "proxy": "Priority order, not a measure", "delta": "NEW", "doc": ""},
+    {"id": "MA-047", "type": "routine-process", "rule": "Decision pipeline: breadth says what kind of day may come; setup says which stock; entry says when; stop says where you are wrong; size says how much.", "state": "any", "mech": "Each layer answers one question only.", "lines": "3885-3901", "code": "discretionary", "proxy": "Journal fields per layer (MA-150)", "delta": "NEW", "doc": ""},
+    {"id": "MA-048", "type": "setup", "rule": "Continuation sequence: (1) Force, (2) consolidation quality, (3) tightness only after 1 and 2. Consolidation quality: smaller or orderly down bars; reduced volume on declines; no repeated wild red bars; price holding around a rising short MA; no structural damage. Tightness is the entry layer, not the cause.", "state": "continuation", "mech": "Demand proved, supply absorbed, risk compact.", "lines": "1116-1158, 1118-1146, 1148-1156, 1160-1182", "code": "EOD", "proxy": "Force: MA-027; reaction: down-day volume vs up-day volume; tightness: range contraction (MA-049)", "delta": "REFINE", "doc": "doc 81: trend continuation = breakout out of brief consolidation on above-average volume"},
+    {"id": "MA-049", "type": "setup", "rule": "Volatility contraction: a sudden collapse in range after wider bars, historically about 70% or more below the preceding wide range, then entry above the new narrow range. Older VCP teaching: final contraction below roughly 10%, because a 20% final swing is too loose for a 10% stop. Narrow is judged relative to the stock's own recent volatility.", "state": "post-expansion compression", "mech": "Sellers lose room to push price; entry geometry tighter than base.", "lines": "1188-1204, 6643-6671", "code": "EOD", "proxy": "Range of last n bars / range of prior m bars <= 0.30 (derived from 'roughly 70%'); final swing <= 10% (historical)", "delta": "NEW", "doc": ""},
+    {"id": "MA-050", "type": "setup", "rule": "Volume dry-up is a preference: prefer reduced volume on declines and ask whether volume contracted appropriately. The manual gives no numeric dry-up threshold and does not make it a mandatory trigger.", "state": "pullback or base", "mech": "Selling pressure fades in consolidation.", "lines": "1136-1142, 1237, 1293, 2945, 6617-6623", "code": "EOD", "proxy": "Down-day volume / 20-day average volume (threshold unspecified)", "delta": "REFINE", "doc": "doc 81: MA pullbacks retrace as selling volume dries up (manual: preference, no threshold). Doc line 101 calls VDU non-negotiable but that is the Chhirag tier, not Manas"},
+    {"id": "MA-051", "type": "setup", "rule": "Rising 20-day MA pullback: buy a strong trend pulling back toward a rising 20-day MA and turning; price stays above or briefly tests it; narrow previous day; controlled reaction; resumption of buying. A 2022 public rule noted recent breakout winners had a rising 20MA with entry above it and a narrow previous day. Not guaranteed.", "state": "established uptrend", "mech": "Eliminates loose, poorly timed breakouts.", "lines": "1245-1262, 6673-6683", "code": "EOD", "proxy": "20-day MA slope > 0; close above 20-day MA; prior-day range vs 20-day average range (threshold unspecified)", "delta": "REFINE", "doc": "doc 81: 20/50 EMA pullbacks; manual says 20-day MA, type unspecified, never EMA"},
+    {"id": "MA-052", "type": "setup", "rule": "Established-trend pullback: scan for stocks that have barely or never closed below the 50MA over a recent window such as 50 days ('linear' trends). Still need trend quality and a turn. Not 'buy any stock touching 50MA'.", "state": "smooth uptrend", "mech": "Medium-term rhythm respected.", "lines": "1266-1281, 6685-6699, 6681", "code": "EOD", "proxy": "Count of closes below 50MA in last 50 bars ('barely or never' count unspecified)", "delta": "REFINE", "doc": "doc 81: 50 EMA pullback; manual uses 50MA type unspecified"},
+    {"id": "MA-053", "type": "setup", "rule": "Reversal setup: strong prior buying force; several down days in a row or a high share of red days (count unspecified); declining volume during the sell-off; no major structural damage; broad market may itself be oversold; clear turn next day; enter with Strong Start or Busted.", "state": "temporary weakness in strong stock", "mech": "Enter before the obvious breakout after a temporary selloff.", "lines": "1285-1316, 2977-2997", "code": "EOD", "proxy": "Consecutive or red-share down-days (unspecified); down-day volume trend; turn = up-close after down run", "delta": "NEW", "doc": ""},
+    {"id": "MA-054", "type": "setup", "rule": "Prioritise reversal candidates with strong prior force, clean trend before correction, relative strength in weakness, support from a strong sector, and a selloff that looks temporary. Weak candidates: already structurally weak, no exhaustion, bought only because cheap, no relative strength, no turn, large arbitrary stop distance.", "state": "reversal", "mech": "Keeps reversal trading tied to stock selection.", "lines": "3903-3917, 5936-5954", "code": "discretionary", "proxy": "Prior 3-6 month strength rank (threshold unspecified); MA-011 behaviour", "delta": "NEW", "doc": ""},
+    {"id": "MA-055", "type": "setup", "rule": "Shakeout: a failed move below an obvious level that quickly reverses. Recovery is part of the definition; a breakdown that stays broken is not a shakeout. A breakout preceded by a shakeout is treated as stronger in many cases.", "state": "any", "mech": "Weak holders removed; sellers fail to hold control.", "lines": "1340-1359, 6752-6763, 7209", "code": "intraday", "proxy": "Close back above broken level within N bars (N unspecified; 'quickly')", "delta": "NEW", "doc": ""},
+    {"id": "MA-056", "type": "setup", "rule": "Squat after breakout: a pause or pullback near the breakout area is normal digestion if structure stays sound; it can be an add opportunity or a test of holding without instant reward. Decisive failure is handled by the stop. Do not average into structural failure.", "state": "post-breakout", "mech": "Breakout does not owe immediate follow-through.", "lines": "1363-1379, 6765-6779", "code": "EOD", "proxy": "Close above breakout pivot; stop unbroken", "delta": "NEW", "doc": ""},
+    {"id": "MA-057", "type": "setup", "rule": "Support must produce a reaction. An older public rule: if no meaningful bounce appears within about five or six bars, the alleged support is probably failing. The number is not sacred; the logic is that support that cannot create demand is weak. Price that is quiet and hard to push down at resistance may be absorbing it.", "state": "at a level", "mech": "Demand must appear at expected support.", "lines": "3711-3723", "code": "intraday", "proxy": "Bars since test with bounce >= X (X unspecified; 'five or six bars')", "delta": "NEW", "doc": ""},
+    {"id": "MA-058", "type": "setup", "rule": "Old resistance loses potency with time: long-held holders sell, give up, reduce or forget. Do not let distant horizontal lines block a healthy current trend. Price reaction at the level matters more than the line.", "state": "any", "mech": "Ownership of old levels turns over.", "lines": "1431-1446, 3725-3735", "code": "EOD", "proxy": "Age of level in days; number of reactions at level", "delta": "NEW", "doc": ""},
+    {"id": "MA-059", "type": "setup", "rule": "The rest period is part of the setup: prior advance, then enough time or price correction, then ownership reset, then good consolidation, then final tightness, then entry. Jumping from a big run straight to two tight bars can buy a trap.", "state": "post-advance base", "mech": "Digestion and reset precede tightness.", "lines": "3624-3648, 3580-3606", "code": "EOD", "proxy": "MA-015 metrics plus MA-048 consolidation tests", "delta": "NEW", "doc": ""},
+    {"id": "MA-060", "type": "setup", "rule": "Cup and handle (historical rules): handle forms in the upper half of the cup; handle relatively shallow; final contraction controlled; broader strength criteria met; early entry can be taken when price crosses the cup midpoint in a very strong setup.", "state": "base", "mech": "Lower-risk way in when underlying behaviour already shows it.", "lines": "1208-1216", "code": "EOD", "proxy": "Handle low at or above cup midpoint (manual: 'upper half')", "delta": "NEW", "doc": ""},
+    {"id": "MA-061", "type": "setup", "rule": "Inside bars and narrow ranges: several weekly inside bars can define a clear risk area. An inside bar is not a trade by itself. Check: strong trend; move still young; healthy base; volume contracted; not too far from short MA; prior run not extended.", "state": "compression", "mech": "Temporary volatility compression.", "lines": "1224-1241", "code": "EOD", "proxy": "Count of consecutive inside weeks; distance from 20MA (threshold unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-062", "type": "setup", "rule": "Do not buy after the expansion you wanted has happened: after three large up days; after a 20% four-day run; the highest-volume bar late in a rally; daily tightness on top of a weekly vertical; after several bases. Scorecard: entry should not be after three or more expansion days.", "state": "late move", "mech": "Paying for the previous move, not the next one.", "lines": "1450-1466, 5838", "code": "EOD", "proxy": "Up-days >= 3 in trailing window; 4-day return >= 20% (manual example)", "delta": "NEW", "doc": ""},
+    {"id": "MA-063", "type": "setup", "rule": "Re-entry after a stop is a new decision. Stopped out does not ban the stock. Re-attempt only if the setup rebuilds and new risk is defined; a third attempt can be cleaner. Stop repeating when the structure deteriorates. Do not mechanically raise size after each failure. Test: structural break vs temporary failure.", "state": "repeated attempts", "mech": "Failed attempts remove weak holders; only valid structure keeps repeating.", "lines": "1381-1409, 3237-3250, 4052-4065, 5085-5105, 6010-6020, 2451-2465", "code": "EOD", "proxy": "Count of attempts on same base; base-validity checks (MA-059, MA-048)", "delta": "NEW", "doc": ""},
+    {"id": "MA-064", "type": "setup", "rule": "Extended-move reversals and shorts: a stock up roughly 30-50% in a few days or near-vertical becomes vulnerable to reset. A short needs evidence the move is losing its ability to progress. Short trades can take longer; do not copy the long-side 'exit if not immediate' rule.", "state": "extended", "mech": "Reset after climactic buying.", "lines": "1413-1427, 3940-3948", "code": "EOD", "proxy": "3-5 day return >= 30% (manual example); time expectations unspecified", "delta": "NEW", "doc": ""},
+    {"id": "MA-065", "type": "setup", "rule": "Continuation and reversal are different families with different setup logic even when the entry tool is the same. Strong Start can trigger on a continuation setup, a pullback turn, a reversal after red days, or a young Stage 2 resumption. The entry tool does not define the family.", "state": "any", "mech": "Entry tool and setup reason are separate.", "lines": "1092-1112, 1106-1112", "code": "discretionary", "proxy": "Family tag in journal", "delta": "NEW", "doc": ""},
+    {"id": "MA-066", "type": "setup", "rule": "Continuation grading thinking aid (not a source scoring system). Grade A: fresh or reset move; strong force; quiet controlled pullback; low volume on pullback relative to advance; rising 20MA; final narrow range; group support; room left. Grade B: slightly older move, one minor defect, less sector support, tradeable geometry. Grade C or pass: very extended; tightness over a poor base; repeated wide red bars; old weekly trend; breakout after several strong days; unattractive stop distance or remaining move.", "state": "continuation", "mech": "Ranks setups by quality.", "lines": "5905-5934", "code": "EOD", "proxy": "Checklist of MA-048, MA-049, MA-051, MA-062; grades are not numeric", "delta": "NEW", "doc": ""},
+    {"id": "MA-067", "type": "setup", "rule": "Reversal grading thinking aid. Strong candidate: strong stock before decline; selloff intense enough to create exhaustion; broad market or sector also stretched; selling pressure weakening; failed breakdown, tail or clear turn; nearby risk point. Weak: structurally weak, no exhaustion, bought because cheap, no relative strength, no turn, arbitrary stop distance.", "state": "reversal", "mech": "Ranks reversal candidates.", "lines": "5936-5954, 3903-3917", "code": "EOD", "proxy": "Checklist; not numeric", "delta": "NEW", "doc": ""},
+    {"id": "MA-068", "type": "entry", "rule": "Enter before the conventional pivot when buying has resumed from a low-risk area and the setup is valid. Benefits: tighter invalidation, larger size for same portfolio risk, more room before late buyers, better R if it works. Costs: less confirmation, more failed attempts, greater need for selection quality. No free improvement.", "state": "valid setup, pre-pivot", "mech": "Earlier entries trade confirmation for geometry.", "lines": "1472-1500, 3650-3668", "code": "discretionary", "proxy": "Entry-type win rate and average R (MA-152 segmentation)", "delta": "NEW", "doc": ""},
+    {"id": "MA-069", "type": "entry", "rule": "Strong Start: mark prior-day close and high. Next morning: (1) gap-up or clearly strong open relative to prior close; (2) new day's low not meaningfully breaching the prior close; (3) price takes the prior-day high. Minor touch acceptable; convincing drop below prior close is not high-quality.", "state": "valid daily setup, open", "mech": "Sellers fail to push below prior agreement price; buyers take prior high.", "lines": "1504-1536, 1515-1521", "code": "intraday", "proxy": "Open > prior close; session low >= prior close x (1 - tolerance, unspecified); first trade above prior high", "delta": "NEW", "doc": ""},
+    {"id": "MA-070", "type": "time", "rule": "Strong Start timing: prefer waiting roughly 2-3 minutes after the open rather than buying the opening print.", "state": "open", "mech": "Tests whether strength survives first contact with sellers.", "lines": "1538, 4000-4008, 3021, 5971", "code": "intraday", "proxy": "Entry timestamp >= open + 2-3 min", "delta": "NEW", "doc": "doc 79/31: 15-min open routine"},
+    {"id": "MA-071", "type": "entry", "rule": "Strong Start pass or downgrade when: gap roughly 5-6% or more (geometry ruined); meaningful break of prior close; mediocre daily setup; weekly already extended; expected move already completed; poor liquidity; hostile environment. Relative volume is a positive extra, not a substitute.", "state": "gap or extended", "mech": "Stop becomes awkward and much of the move is consumed.", "lines": "1544-1558, 4008, 5964", "code": "intraday", "proxy": "Gap % vs prior close (threshold 5-6%); MA-014 weekly extension", "delta": "NEW", "doc": ""},
+    {"id": "MA-072", "type": "entry", "rule": "Strong Start is an entry technique, not a stock-selection method. It can trigger on a continuation setup after tightness, a pullback turning from 20MA, a reversal after red days, or a young Stage 2 resumption. Setup answers what to buy; Strong Start answers when to act.", "state": "any", "mech": "Separates selection from timing.", "lines": "1560-1595, 1571-1575, 6701-6717", "code": "discretionary", "proxy": "Setup tag plus entry tag in journal", "delta": "NEW", "doc": ""},
+    {"id": "MA-073", "type": "entry", "rule": "A narrow previous day helps Strong Start: prior-day high and close define a compact decision area. Narrow bar is a timing aid, not the cause of the move; the stock still needs the larger setup.", "state": "post-compression", "mech": "Compression to expansion transition.", "lines": "3986-3998", "code": "EOD", "proxy": "Prior-day range / 20-day average range (threshold unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-074", "type": "entry", "rule": "Strong Start and Busted solve different problems. Strong Start: expansion from a controlled setup as buying resumes. Busted: rejection of an expected direction after a failed level. Mixing them loses the reason each entry works.", "state": "any", "mech": "Different evidence.", "lines": "6701-6717", "code": "discretionary", "proxy": "Entry tag in journal", "delta": "NEW", "doc": ""},
+    {"id": "MA-075", "type": "entry", "rule": "Strong Start is the new breakout when force, good consolidation, valid daily setup, favourable environment and a clean strong-start sequence align. The resumption of buying is the breakout that matters. Cost: less confirmation, which must be paid for with strict risk control.", "state": "aligned", "mech": "Earlier entry, smaller stop, larger size.", "lines": "3964-3984", "code": "discretionary", "proxy": "All MA-048, MA-069, MA-029 conditions true", "delta": "NEW", "doc": ""},
+    {"id": "MA-076", "type": "entry", "rule": "Busted sequence: (1) valid daily setup first; (2) smaller timeframe, commonly about 15 minutes in examples, used only for entry precision; (3) obvious reaction level; (4) alert at the level; (5) breach or test; (6) fast reversal; (7) trigger above the high of the breach/reaction bar; (8) stop below the reaction low.", "state": "valid daily setup, level test", "mech": "A failed expected break traps participants and moves price.", "lines": "1599-1636, 1607-1616, 5981-5999", "code": "intraday", "proxy": "15-min bars: breach then reclaim; trigger = high of reaction bar; stop = reaction-bar low", "delta": "NEW", "doc": "doc 31: 15-min open routine (different use)"},
+    {"id": "MA-077", "type": "entry", "rule": "Busted reaction points must be obvious: prior swing low; clear intraday support; old resistance that now acts as support; a level from which price previously bounced sharply. If prolonged debate is needed, it is probably not the clean point.", "state": "at a level", "mech": "Clear levels are easier to see than explain.", "lines": "1660-1677", "code": "discretionary", "proxy": "Prior pivot-low on 15-min bars", "delta": "NEW", "doc": ""},
+    {"id": "MA-078", "type": "time", "rule": "Busted timing: second trigger preferred within the next 2-3 bars, sooner is better; roughly 30-45 minutes used as a practical maximum window in examples; if not triggered in time, cancel. A genuinely failed move should look failed, not ambiguous.", "state": "post-breach", "mech": "Immediate rejection is the evidence.", "lines": "1642-1658, 4020-4032, 3041-3042", "code": "intraday", "proxy": "Bars from breach to trigger <= 3 (15-min); minutes <= 45", "delta": "NEW", "doc": ""},
+    {"id": "MA-079", "type": "entry", "rule": "Busted pass: if price is already 6-7% above the area where the reversal began, geometry is poor. Do not buy simply because the pattern exists.", "state": "post-reversal run", "mech": "Low-risk part of the move is gone.", "lines": "1681-1691, 3044", "code": "intraday", "proxy": "Price vs reversal-start low (%) >= 6-7% = pass", "delta": "NEW", "doc": ""},
+    {"id": "MA-080", "type": "entry", "rule": "Busted cancel conditions: price drifts around the level without clear rejection; too much time passes; stock becomes extended before the trigger; the larger setup deteriorates.", "state": "post-breach", "mech": "Urgency and rejection are lost.", "lines": "6003-6008, 1656", "code": "intraday", "proxy": "Time since breach > MA-078 window; no reclaim; larger-setup test failed", "delta": "NEW", "doc": ""},
+    {"id": "MA-081", "type": "entry", "rule": "Anticipation requires evidence: qualified stock; valid setup; defined trigger; defined stop; acceptable distance from useful area; enough remaining move. It is acting earlier after conditions appear, not guessing a breakout.", "state": "pre-pivot", "mech": "Earlier evidence, not prediction.", "lines": "3670-3683", "code": "discretionary", "proxy": "Checklist of MA-048, MA-062, MA-022", "delta": "NEW", "doc": ""},
+    {"id": "MA-082", "type": "entry", "rule": "Ideal situation, not ideal price. Hierarchy: right environment, right stock, right setup, then acceptable entry, then stop and position size. Do not spend effort on perfect ticks while ignoring the situation.", "state": "any", "mech": "Entry precision cannot rescue a poor situation.", "lines": "3685-3709, 1718-1726", "code": "discretionary", "proxy": "Ordering check in journal", "delta": "NEW", "doc": ""},
+    {"id": "MA-083", "type": "entry", "rule": "Low-, mid- and high-area entries trade geometry against confirmation. In a very strong market a low-area entry can work because the stock launches before the obvious breakout. In a weaker or uncertain market, a mid or higher trigger gives more evidence of returning demand. Neither dominates in every environment.", "state": "by environment", "mech": "Confirmation vs geometry.", "lines": "3950-3962, 7232", "code": "discretionary", "proxy": "Market mode from MA-032", "delta": "NEW", "doc": ""},
+    {"id": "MA-084", "type": "entry", "rule": "Adds (pyramiding): take a pilot position; observe the next few bars or days; add if bulls keep winning and the stock behaves; add again on a new constructive base or reversal entry; stop adding when the stock becomes extended or the environment deteriorates. Never average down because price is lower.", "state": "winner confirming", "mech": "Adds are earned by evidence.", "lines": "1972-1991", "code": "EOD", "proxy": "Add trigger = new valid setup (MA-048, MA-053) while position above entry; no add below entry", "delta": "NEW", "doc": ""},
+    {"id": "MA-085", "type": "entry", "rule": "First-buy test for adds: if I had zero shares, would I buy here? If no, do not add. A proper add needs its own setup, trigger, risk logic and contribution to total open risk. Decision tree: zero-shares test, then fresh valid entry, then total open risk after add, then stress/gap survivable, then add.", "state": "add decision", "mech": "Ownership is not a reason to add.", "lines": "4067-4079, 4929-4951, 7097-7101", "code": "EOD", "proxy": "Logged answer to zero-shares test; post-add risk (MA-123)", "delta": "NEW", "doc": ""},
+    {"id": "MA-086", "type": "entry", "rule": "Adding is not overtrading when it is part of a predefined pyramiding process. Opening three unrelated mediocre trades because cash exists is overtrading. Test: does each order increase exposure to verified strength under controlled risk?", "state": "any", "mech": "Exposure must be verified-strength exposure.", "lines": "5475-5481", "code": "discretionary", "proxy": "Order tag: add vs new position", "delta": "NEW", "doc": ""},
+    {"id": "MA-087", "type": "stop", "rule": "Initial stop sits below the entry structure for continuation trades; below the reaction low for Busted; for Strong Start the stop follows the setup. Manual example: prior close Rs 500, prior high Rs 505, entry Rs 506, provisional invalidation around Rs 494 (example only).", "state": "per setup", "mech": "Stop marks where the trade is wrong.", "lines": "2956-2959, 1616, 7050-7057", "code": "intraday", "proxy": "Stop = low of structure (entry structure or reaction bar)", "delta": "NEW", "doc": ""},
+    {"id": "MA-088", "type": "stop", "rule": "Stop width must invalidate the trade structure, not a fixed percentage: a 1% stop on a Rs 30 stock and on a Rs 3,000 stock are not behaviourally identical. Do not worship the percentage. Percentage is a risk language, not market structure.", "state": "any", "mech": "Tick size, noise and participant mix differ by price.", "lines": "1863-1869, 4682-4688, 5435-5441", "code": "discretionary", "proxy": "Stop distance vs stock's typical adverse excursion (MA-090)", "delta": "NEW", "doc": ""},
+    {"id": "MA-089", "type": "stop", "rule": "Close stops choke trades; wide stops choke profits. Tight stops give larger size, excellent R when right, but more stop-outs and demand precise timing. Wide stops survive noise but need smaller size, lower R for the same move, and can be easier to hold. Neither is superior; setup and objective decide.", "state": "any", "mech": "Trade-off between noise survival and size.", "lines": "1875-1895, 4659-4680", "code": "discretionary", "proxy": "Expectancy by stop-width bucket", "delta": "NEW", "doc": ""},
+    {"id": "MA-090", "type": "stop", "rule": "Stop width is an empirical design question. Test how often price moves 1%, 2%, 3% against entry before a successful move; check by price level and volatility; test whether a wider stop improves expectancy after size is reduced; account for remaining gap risk.", "state": "any", "mech": "Stop must match stock behaviour.", "lines": "5351-5362, 4682-4688", "code": "EOD", "proxy": "Maximum adverse excursion distribution per setup", "delta": "NEW", "doc": ""},
+    {"id": "MA-091", "type": "stop", "rule": "Gap through stop: if price gaps beyond the stop, exit at market rather than turning a failed trade into a hope trade. Any exception must be a pre-defined opening-execution protocol backed by your own data; do not invent one after the gap.", "state": "gap below stop", "mech": "Stops do not guarantee execution at stop price.", "lines": "1814-1826, 7275", "code": "intraday", "proxy": "Open below stop = market exit; exception rule unspecified in manual", "delta": "NEW", "doc": ""},
+    {"id": "MA-092", "type": "stop", "rule": "Stress risk = size x plausible gap or slippage scenario; planned risk = size x normal stop distance. Manual example: 0.5% planned risk, 2% entry-to-stop distance; a 10% adverse gap is about 5 times the stop distance, so portfolio loss is about 2.5% before costs; a 20% gap is about 5%. A properly sized position turns an abnormal gap into a painful but survivable event.", "state": "gap event", "mech": "Survival under gap risk.", "lines": "1791-1810, 4089-4101, 6051-6055", "code": "EOD", "proxy": "Stress scenario per position with gap % input", "delta": "NEW", "doc": ""},
+    {"id": "MA-093", "type": "stop", "rule": "Emergency stop is a second layer below a slow trail: a structural level below a meaningful swing. Trail reference (20/10/5 MA on closes) manages ordinary trend behaviour; emergency stop protects against abnormal failure. Exit on decisive failure of the emergency level.", "state": "trend", "mech": "Moving averages are not guarantees.", "lines": "2236-2243, 2249-2269, 4704-4717, 6171-6189", "code": "EOD", "proxy": "Close below trail MA; breach of swing low", "delta": "NEW", "doc": ""},
+    {"id": "MA-094", "type": "stop", "rule": "One close below the MA is not always the end. If the bar is small, the emergency stop is intact, and the environment stays constructive, give room to recover (example: within a day or two). Decisive behaviour change is the exit signal.", "state": "trend, small violation", "mech": "A moving average is not a binary line; what matters is behaviour change.", "lines": "4719-4727, 2261-2269, 2245, 6159-6161", "code": "EOD", "proxy": "Bar size vs ADR-style range (unspecified); emergency stop intact", "delta": "NEW", "doc": ""},
+    {"id": "MA-095", "type": "stop", "rule": "20MA trail: keep the initial stop while the trade is young; when the rising 20MA moves above the original stop, use the 20MA as trailing reference; act on closing behaviour, not intraday touches.", "state": "young trend, rising 20MA", "mech": "Closes filter noise.", "lines": "2234-2245, 6171-6189", "code": "EOD", "proxy": "20-day MA rising and above initial stop = switch; daily close basis", "delta": "NEW", "doc": ""},
+    {"id": "MA-096", "type": "stop", "rule": "No widening after entry. Stop is a commitment; stop changes only by method. Strong Start card: no immediate discretionary widening; stop entered as planned.", "state": "any", "mech": "Prevents stop becoming a negotiation.", "lines": "6914-6922, 5977-5978, 2802, 5719", "code": "discretionary", "proxy": "Stop-change log: any change must cite a rule", "delta": "NEW", "doc": ""},
+    {"id": "MA-097", "type": "stop", "rule": "Stop type follows trade type: momentum uses tight geometry; positional trend needs wider structural or MA trail. Do not borrow the stop from one style and the target from another. Define trade type first.", "state": "by trade type", "mech": "Wrong stop type breaks R profile.", "lines": "4647-4657, 2181-2211, 2211", "code": "discretionary", "proxy": "Trade-type tag in journal", "delta": "NEW", "doc": "doc 37: 'Swing to Positional' labels only"},
+    {"id": "MA-098", "type": "stop", "rule": "Panic-day stop execution: manual states the specific 2026 procedure is not preserved in the source and will not be fabricated. Known: panic opens can produce poor execution; normal liquidity assumptions can fail; use existing hard risk limits.", "state": "panic day", "mech": "Execution quality collapses.", "lines": "4332-4347, 5639", "code": "discretionary", "proxy": "Unspecified in manual", "delta": "NEW", "doc": ""},
+    {"id": "MA-099", "type": "exit", "rule": "Exits and sizing have more effect on wealth than perfect entry timing; this is about priority. Do not use it to justify chasing; entry quality still sets stop distance and R.", "state": "any", "mech": "Management dominates entry precision.", "lines": "2136-2156, 1718-1726", "code": "discretionary", "proxy": "Expectancy decomposition: entry vs exit contribution (MA-152)", "delta": "NEW", "doc": ""},
+    {"id": "MA-100", "type": "exit", "rule": "Define the trade style before exit: momentum (fast move, short hold, sell strength readily, extension matters quickly); swing (several days to weeks, tolerate zig-zag, meaningful double-digit expectation, prevent small gains replacing large winners); positional (major Stage 2 move, wider structural room, more giveback tolerated).", "state": "by style", "mech": "Holding logic must match objective.", "lines": "2181-2211, 4647-4657", "code": "discretionary", "proxy": "Holding-period bucket", "delta": "REFINE", "doc": "doc 37: 'Swing to Positional' only; manual adds momentum style"},
+    {"id": "MA-101", "type": "exit", "rule": "No fixed target, but know realistic expectation: swing winners in a broad range such as 20-40%, or around 40-45% in good cases (historical public posts). Do not cap a powerful young trend merely because it reached +20%. Realistic expectation is not a price target.", "state": "by style", "mech": "No target is not no expectation.", "lines": "2164-2177, 2166, 5443-5449, 2806-2819", "code": "EOD", "proxy": "Average winner % by style from own journal (manual figures are historical)", "delta": "NEW", "doc": "doc 37: '1:20 to 1:30' asymmetric R:R"},
+    {"id": "MA-102", "type": "exit", "rule": "Young trend: when environment is supportive, trend young, move not extended and position behaving normally, do not interfere; let the trailing plan exit. Accept temporary open-profit decline as the cost of a larger move.", "state": "young, orderly", "mech": "Hardest behavioural skill; open gains can fall temporarily.", "lines": "2215-2230", "code": "EOD", "proxy": "MA-015 trend age and MA-016 extension gates", "delta": "NEW", "doc": ""},
+    {"id": "MA-103", "type": "exit", "rule": "Sell into strength when the trend turns vertical: bars much larger; green days cluster; volume expands; price far from even the shortest average; mainstream attention rises; angle near vertical. Same direction as early strength, different stage: early strength is reason to hold, late vertical strength is reason to distribute.", "state": "late vertical", "mech": "Late buyers absorb supply.", "lines": "2317-2341, 4729-4741", "code": "EOD", "proxy": "Distance above 5/10MA; 3-5 day gain vs 20-day slope; volume multiple (thresholds unspecified; example 30-50% in 3-5 days)", "delta": "NEW", "doc": ""},
+    {"id": "MA-104", "type": "exit", "rule": "Partial sale and runner for extended trends: sell 50-70%+ into strength; keep a 20-30% runner; trail the runner aggressively with a very short average (5MA) plus emergency stop. Percentages vary across examples.", "state": "extended", "mech": "Participates if the stock stays strong without exposing full size to snapback.", "lines": "2293-2313, 2299, 6201-6205", "code": "EOD", "proxy": "Fraction sold; runner trail MA; emergency stop", "delta": "NEW", "doc": ""},
+    {"id": "MA-105", "type": "exit", "rule": "Fast gains: a new position producing 20-50% in only 2-5 days merits taking at least some profit (older posts); later teaching: time matters to extension. A 30% gain over six months is not the state of a 30% gain in three days. Partial realisation can be sensible in that state.", "state": "fast gain", "mech": "Extension is climactic.", "lines": "2345-2355, 5483-5489, 6163", "code": "EOD", "proxy": "Gain % over 2-5 days (20-50% example)", "delta": "NEW", "doc": ""},
+    {"id": "MA-106", "type": "exit", "rule": "P&L is not the decision variable. Decision variables: trend age, stop status, MA behaviour, extension, environment, structure, planned sell rules. Portfolio balance is an accounting result, not a chart signal.", "state": "any", "mech": "Managing open profit causes premature exits.", "lines": "2359-2389, 4743-4755, 4757-4767", "code": "discretionary", "proxy": "Exit reason code drawn from the listed variables, not P&L", "delta": "NEW", "doc": ""},
+    {"id": "MA-107", "type": "exit", "rule": "When cutting exposure, begin with positions showing the largest losses rather than the largest winners: winners are proving themselves; losers are failing to earn capital. Default only; correlation, event risk and concentration can override.", "state": "exposure reduction", "mech": "Weakness must justify its place.", "lines": "2393-2405, 7269", "code": "EOD", "proxy": "Rank by open R-multiple, then correlation", "delta": "NEW", "doc": ""},
+    {"id": "MA-108", "type": "exit", "rule": "Large-R trades need discomfort: survive squats, ordinary pullbacks, temporary loss of open gains, days where nothing happens, multiple attempts. Forced exit at the first discomfort caps R. Manual example phrasing: a 25R trade rarely moves in a straight line.", "state": "holding a winner", "mech": "Right tail requires patience.", "lines": "2433-2447, 4381-4394, 5071-5083", "code": "discretionary", "proxy": "Exit-reason audit: fear-coded exits", "delta": "NEW", "doc": ""},
+    {"id": "MA-109", "type": "exit", "rule": "Exit checklist in order: (1) initial or emergency stop hit? (2) trend young or mature? (3) environment supportive? (4) stock behaving normally around trailing MA? (5) genuine change in character? (6) vertical or extended? (7) trail with 20, 10 or 5 by stage? (8) sell part into strength and keep a runner? (9) selling because of chart or because of P&L?", "state": "any", "mech": "Ordered checks prevent emotional exit.", "lines": "3077-3089", "code": "EOD", "proxy": "Checklist logged per exit", "delta": "NEW", "doc": ""},
+    {"id": "MA-110", "type": "exit", "rule": "Exit-state matrix: fresh orderly trend -> slower trail; pullback near rising 20MA -> judge behaviour, do not panic on a touch; slight MA violation with structure intact -> short recovery window; decisive behaviour change -> exit or reduce; mature trend -> consider faster trail; vertical late stage -> sell meaningful strength; fast 20-50% gain in days -> partial; tactical objective met -> execute plan; stopped but setup rebuilds -> re-evaluate as new trade.", "state": "per row", "mech": "Management matches state.", "lines": "6153-6165", "code": "EOD", "proxy": "Rows mapped to MA-093, MA-095, MA-103, MA-105", "delta": "NEW", "doc": ""},
+    {"id": "MA-111", "type": "exit", "rule": "Plan the R before entry: a tactical trade aimed at roughly 5R is not proven wrong by a later 20R move; a trend trade tolerating large giveback for 20R+ is not proven wrong by a reversal after 5R. Cannot maximise open profit and capture giant trends at once.", "state": "per trade type", "mech": "Expectation must be chosen, not discovered.", "lines": "4365-4377, 4361, 7266-7268", "code": "discretionary", "proxy": "Planned R class per trade in journal", "delta": "NEW", "doc": ""},
+    {"id": "MA-112", "type": "time", "rule": "Time stop for longs: a long continuation that should move and does not may deserve a time stop (no number given). Shorts may take longer; do not copy the long-side rule.", "state": "long continuation", "mech": "Dead money.", "lines": "3942-3948, 1423-1425", "code": "discretionary", "proxy": "Bars without progress (unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-113", "type": "exit", "rule": "Exit research compares full policies, not single exits: fixed-R tactical; 10MA trail; 20MA trail; partial strength sale plus runner; structure trail; time stop. Measure giveback, average hold, capital turnover, psychological feasibility, missed right-tail size.", "state": "research", "mech": "A policy that looks best on paper may be impossible to execute.", "lines": "5364-5385", "code": "EOD", "proxy": "Backtest each policy on the same signal set", "delta": "NEW", "doc": ""},
+    {"id": "MA-114", "type": "exit", "rule": "Hold on your own distribution, not on current emotion: manual example, a stock up roughly 29% in a few days was held because the trader's statistics supported a larger target zone. Exact statistic belongs to that trader's data.", "state": "post-gain", "mech": "Known distribution governs holding.", "lines": "5212-5216", "code": "discretionary", "proxy": "Own MFE distribution by setup", "delta": "NEW", "doc": ""},
+    {"id": "MA-115", "type": "exit", "rule": "Trail switch 20MA to 10MA when the stock is well advanced, warning signs exist, breadth is highly extended, the market is no longer early or easy, or preserving a large open gain matters more. 10MA is a different management mode, not a better one.", "state": "mature", "mech": "Protection rises with maturity.", "lines": "2273-2287, 6198", "code": "EOD", "proxy": "Stage (MA-015), breadth (MA-033), extension (MA-014)", "delta": "NEW", "doc": ""},
+    {"id": "MA-116", "type": "sizing", "rule": "Position size formula: portfolio risk budget = equity x risk fraction; risk per share = |entry - stop|; shares = budget / risk per share; then apply caps for liquidity, maximum sensible allocation, gap risk, concentration, correlation and market impact.", "state": "any", "mech": "Size follows the stop; allocation is an output.", "lines": "1744-1761, 6024-6037", "code": "EOD", "proxy": "Inputs: equity, risk fraction, entry, stop", "delta": "CONFIRM", "doc": "doc 35: Size = (0.01 x Capital)/(Entry - Stop)"},
+    {"id": "MA-117", "type": "sizing", "rule": "Worked examples in manual: equity Rs 10,00,000; risk 0.5% = Rs 5,000; entry Rs 215, stop Rs 210.70, risk per share Rs 4.30, about 1,162 shares. The manual says its course example lands near 20% allocation; 1,162 x Rs 215 is about Rs 2.5 lakh (25%, derived by this review), so the manual's own arithmetic is inconsistent. Second example: equity Rs 10,00,000, risk 0.5%, entry Rs 500, stop Rs 490, 500 shares, Rs 2.5 lakh (25%).", "state": "example", "mech": "Allocation and risk differ.", "lines": "1767-1787, 6039-6053", "code": "EOD", "proxy": "Sizing calculator", "delta": "CONFIRM", "doc": ""},
+    {"id": "MA-118", "type": "sizing", "rule": "Allocation is not risk: Rs 2 lakh in Rs 10 lakh with a valid 2% stop is about Rs 4,000 planned loss, or 0.4% of account before slippage and gap.", "state": "any", "mech": "Allocation can exceed risk.", "lines": "1734-1742", "code": "EOD", "proxy": "Allocation % and planned risk %", "delta": "CONFIRM", "doc": ""},
+    {"id": "MA-119", "type": "sizing", "rule": "Risk-fraction ladder: learning stage about 0.05%-0.10% per trade (Q&A practice); after sufficient experience about 0.3%-0.5% on tight setups with roughly 2% stock stops; older public posts 1.5-2% in favourable periods and questions about 2-3%. Those are not beginner defaults. Increase only after a meaningful sample of executed trades.", "state": "by experience", "mech": "Survive variance while learning; size follows evidence.", "lines": "1840-1846, 6059-6079, 4125-4133, 3428-3432", "code": "EOD", "proxy": "Risk % per trade; sample size in journal", "delta": "CONTRADICT", "doc": "doc 31: 'strict 1% risk math'; doc 35: 0.01; doc 79: 0.5% to 1.0%"},
+    {"id": "MA-120", "type": "sizing", "rule": "Concentration is earned: small size, consistent execution, proven setup and management, gradual increase, comfort with larger swings, only then serious concentration. Tight stops make concentration possible, not riskless.", "state": "proven execution", "mech": "Concentration reward for precision.", "lines": "1921-1948, 3291-3301, 2861-2867", "code": "discretionary", "proxy": "Sample size and stress-test per concentrated position", "delta": "NEW", "doc": ""},
+    {"id": "MA-121", "type": "sizing", "rule": "Progressive overload: do not jump from one unit to twenty; move through intermediate levels; nervous system must adapt to larger rupee swings without changing the process.", "state": "size increase", "mech": "Psychology scales with size.", "lines": "1952-1968", "code": "discretionary", "proxy": "Size-step history", "delta": "NEW", "doc": ""},
+    {"id": "MA-122", "type": "sizing", "rule": "Total open risk: know the loss if every open stop is hit; watch same-sector exposure, shared gap risk in a shock, single-position dominance and cash for new opportunity. Historical public figure: roughly 5% total-risk ceiling as insurance against ruin, a personal figure not a guarantee.", "state": "portfolio", "mech": "Correlated stops fail together.", "lines": "2011-2027, 6136-6151", "code": "EOD", "proxy": "Sum of planned Rs risk / equity; sector sums; stress sum on gap scenario", "delta": "NEW", "doc": ""},
+    {"id": "MA-123", "type": "sizing", "rule": "Drawdown brake: drawdown = (current equity - high-water mark) / high-water mark. Manual example: 0 to -3% normal operation but watch feedback; around -3% cut new risk and size roughly in half; around -5% suspend trading and reassess. Another example adds roughly -2% deterioration then stop trading for a period. Thresholds are examples and personal; define them before a drawdown.", "state": "drawdown", "mech": "Brakes fire before behaviour deteriorates.", "lines": "2031-2063, 6100-6121", "code": "EOD", "proxy": "Equity vs high-water mark", "delta": "NEW", "doc": ""},
+    {"id": "MA-124", "type": "sizing", "rule": "Drawdown comeback: do not return at normal size because you feel better. Take one or a few valid small test trades; if entries work, increase risk one step; if the comeback fails, reduce again. The first comeback trade is a sensor, not a hero trade.", "state": "after reset", "mech": "Evidence before size.", "lines": "2087-2112, 6123-6134", "code": "EOD", "proxy": "Trades since reset; size-step log", "delta": "NEW", "doc": ""},
+    {"id": "MA-125", "type": "sizing", "rule": "Losing-streak brake: define a loss-streak threshold (2026 summary example: four consecutive losses), reduce size automatically, pause if feedback stays poor, run a small comeback test, restore size gradually. The exact count is personal.", "state": "losing cluster", "mech": "Slows losses so the ability to press later is preserved.", "lines": "2116-2130, 4396-4418", "code": "EOD", "proxy": "Consecutive losing trades (threshold example: 4)", "delta": "REFINE", "doc": "doc 257: 'automatic size halving after 3 consecutive losses'"},
+    {"id": "MA-126", "type": "sizing", "rule": "Do not increase size to get back to the high-water mark. The next trade is sized from the current risk plan; the drawdown protocol normally demands less risk until feedback improves.", "state": "drawdown", "mech": "Market does not know your high-water mark.", "lines": "4420-4430", "code": "discretionary", "proxy": "Size changes must cite the risk plan", "delta": "NEW", "doc": ""},
+    {"id": "MA-127", "type": "sizing", "rule": "Pyramiding worksheet before any add: current size; current stops; open risk before; new trigger; stop for added shares; open risk after; stress risk after; whether original stop changes. Never hide new risk behind existing profit. Financing new risk with accumulated gains is allowed only after the actual portfolio risk is calculated; unrealised profit is not a separate bank account.", "state": "add", "mech": "Open profit can disappear.", "lines": "6081-6098, 1995-2007", "code": "EOD", "proxy": "Worksheet fields logged", "delta": "NEW", "doc": ""},
+    {"id": "MA-128", "type": "sizing", "rule": "Oversize test: if the position changes how you execute the strategy, it is too large for you today. Symptoms: constant screen checking, skipped stops, premature exits, widened stops, sleep disruption, fear of the next trade.", "state": "any", "mech": "Psychology breaks the process.", "lines": "6859-6875, 5587-5595", "code": "discretionary", "proxy": "Rule-break count by size band", "delta": "NEW", "doc": ""},
+    {"id": "MA-129", "type": "sizing", "rule": "Liquidity from the exit side: rupee turnover is about average price x average shares; stress the exit for gap down, circuit behaviour, bad news, broad panic, reduced depth and partial fills. A position you can enter but not exit is larger than true capacity.", "state": "any", "mech": "Exit capacity under stress.", "lines": "4614-4645, 4628-4645", "code": "EOD", "proxy": "Average price x average shares (20-day); stress fill assumption (unspecified)", "delta": "NEW", "doc": ""},
+    {"id": "MA-130", "type": "sizing", "rule": "Expectancy = P(win) x Avg Win - P(loss) x Avg Loss. Win rate alone is not the metric: a 30% win-rate system can be excellent; a 75% system can fail if rare losses are enormous. Sequence risk: even positive expectancy produces losing clusters; oversizing destroys the edge before it appears.", "state": "any", "mech": "Size translates edge into account outcome.", "lines": "5265-5287, 1899-1917", "code": "EOD", "proxy": "R outcomes from journal", "delta": "NEW", "doc": ""},
+    {"id": "MA-131", "type": "sizing", "rule": "A cleaner entry with a closer stop permits a larger position while keeping intended risk fixed. Tight stop is the mechanism behind big size, small risk.", "state": "any", "mech": "Entry quality is economic.", "lines": "1765-1787", "code": "EOD", "proxy": "Stop distance and size", "delta": "NEW", "doc": ""},
+    {"id": "MA-132", "type": "time", "rule": "Morning preference (personal research question): in one trader's sample, entries before 10 a.m. had a materially better win rate than midday. Not a universal rule; becomes a rule only if it survives batches and changes a decision.", "state": "time of day", "mech": "Unproven; research question.", "lines": "1697-1708, 4149-4170", "code": "EOD", "proxy": "Entry-time bucket win rate", "delta": "NEW", "doc": ""},
+    {"id": "MA-133", "type": "time", "rule": "Earnings and macro events: know the event date; decide whether holding through is part of the strategy; check cushion (open profit vs gap size) before the event; event gaps can exceed the chart stop.", "state": "pre-event", "mech": "Chart stop cannot contain event gaps.", "lines": "3766-3781", "code": "EOD", "proxy": "Days to event (calendar); cushion = open profit / stop distance", "delta": "CONFIRM", "doc": "doc 81: accounts for overnight gap risk prior to earnings or macro events"},
+    {"id": "MA-134", "type": "routine-process", "rule": "Scan cadence: early stage scan broadly (manual cites 300-400 liquid stocks and 52-week-high, one-month-high and volume lists); later stage scan less, because daily scanning can raise activity and FOMO; a broader refresh every week or two may suffice.", "state": "by stage", "mech": "Discovery for beginners; depth for mature traders.", "lines": "1046-1062, 2636-2665, 6370, 4516-4524", "code": "EOD", "proxy": "Scan frequency logged", "delta": "NEW", "doc": ""},
+    {"id": "MA-135", "type": "routine-process", "rule": "Quiet market is for thinking, live market is for executing planned triggers, after close is for review. Shortlist and plan before the open. During live movement, price, P&L emotion and news arrive together.", "state": "daily cycle", "mech": "Separates decision from execution.", "lines": "4291-4311", "code": "discretionary", "proxy": "Pre-open plan log", "delta": "REFINE", "doc": "doc 31 and 79: 15-min open and 15-min EOD routines; manual gives no minute counts"},
+    {"id": "MA-136", "type": "routine-process", "rule": "After-close workflow (night-before): check environment and breadth mode; review strongest sectors; refresh focused watchlist; remove old or extended names; classify each as continuation, pullback, reversal or other; check weekly chart; mark prior close, high and key levels; define entry, stop, quantity and portfolio risk; set alerts or bids; stop searching.", "state": "after close", "mech": "Pre-decides the next session.", "lines": "3307-3323, 2601-2614", "code": "EOD", "proxy": "Checklist completed", "delta": "CONFIRM", "doc": "doc 31: EOD settled routine"},
+    {"id": "MA-137", "type": "routine-process", "rule": "Market-open workflow: alert or planned candidate only. Strong Start? If yes and geometry valid, execute. If no, Busted or reversal reaction? If yes and timely, execute. Otherwise do nothing. No signal is a valid outcome.", "state": "open", "mech": "Live market only executes plans.", "lines": "3327-3341", "code": "intraday", "proxy": "Trigger log with timestamps", "delta": "REFINE", "doc": "doc 31 and 79: 15-min open routine (no clock times in manual)"},
+    {"id": "MA-138", "type": "routine-process", "rule": "During market: act only on preplanned triggers; avoid chart surfing; let alerts bring you back to the screen; manage only what needs management; do not create trades from boredom.", "state": "live", "mech": "Limits discretionary noise.", "lines": "2616-2621, 6348-6353", "code": "intraday", "proxy": "Unplanned order count", "delta": "NEW", "doc": ""},
+    {"id": "MA-139", "type": "routine-process", "rule": "Screen discipline: stop watching every tick; move toward EOD-only decisions where possible; alerts for specific triggers; predefined stops; minimal discretionary screen time. Busy-job traders should use an EOD process, not a forced intraday style.", "state": "any", "mech": "Every tick creates reinterpretation.", "lines": "324-351, 2616-2621", "code": "EOD", "proxy": "Minutes of screen time per day (log)", "delta": "CONFIRM", "doc": "doc 79: 15 minutes of screen time"},
+    {"id": "MA-140", "type": "routine-process", "rule": "Open-position workflow: initial risk intact? no -> exit. Trade progressing? no -> wait within plan or exit at invalidation. Valid add? yes -> add within total risk. Young trend? yes -> hold, 20MA trail. Extended or vertical? yes -> sell strength, tighten to 10 or 5. Else continue plan.", "state": "held position", "mech": "Ordered state checks.", "lines": "3345-3369", "code": "EOD", "proxy": "Decision tree logged per position", "delta": "NEW", "doc": ""},
+    {"id": "MA-141", "type": "routine-process", "rule": "Weekly workflow: review journal statistics; review mistake sheet; update sector strength; compare breadth with prior weeks; identify whether early or late in current swing; study every stop-out that later worked; study every extended entry; study every large winner sold too early; refresh ChartGym; decide next week's risk mode.", "state": "weekend", "mech": "Converts experience into process change.", "lines": "3373-3384, 6365-6373, 2625-2630", "code": "EOD", "proxy": "Weekly review checklist", "delta": "NEW", "doc": ""},
+    {"id": "MA-142", "type": "routine-process", "rule": "Ten-trade review: total R; win rate; average winner and loser; biggest winner and why it stayed alive; biggest loss and whether planned; late-entry count; rule-break count; environment and setup distribution; the one behaviour that would most improve the batch. Change at most one or two things.", "state": "every 10 trades", "mech": "Constant rule change makes learning impossible.", "lines": "6296-6311, 3130-3135, 4137-4152", "code": "EOD", "proxy": "Batch review log", "delta": "NEW", "doc": ""},
+    {"id": "MA-143", "type": "routine-process", "rule": "Sample rule: pick one method; trade it at tiny real risk; take roughly 30-50 qualifying trades (50+ in some passages); review every ten; change only obvious execution errors during the sample. Do not switch systems after losses; do not enlarge size because the first five trades win.", "state": "learning", "mech": "Feedback requires one method and a sample.", "lines": "2495-2511, 5289-5302, 1117-1135", "code": "EOD", "proxy": "Trade count and method tag", "delta": "NEW", "doc": ""},
+    {"id": "MA-144", "type": "routine-process", "rule": "Build order: (1) scans and universe; (2) buying; (3) selling; (4) sizing; (5) easy vs hard market days. About 25-50 trades per stage before assuming mastery. You cannot practise entry on a poor watchlist or measure sizing with inconsistent stops.", "state": "learning", "mech": "Dependency order.", "lines": "2473-2491", "code": "discretionary", "proxy": "Stage gate log", "delta": "NEW", "doc": ""},
+    {"id": "MA-145", "type": "routine-process", "rule": "Curriculum phases: Phase 0 do not trade yet (one chart layout, watchlist process, journal, mistake sheet, sizing calculator, one setup family; study stage, move age, extension, liquidity, environment). Phase 1 30-50 tiny-risk trades, objective is execution not earnings. Phase 2 entry mastery. Phase 3 management mastery. Phase 4 environment and risk scaling. Phase 5 independence.", "state": "learning", "mech": "Stage-gated development.", "lines": "3093-3214, 5504-5516", "code": "discretionary", "proxy": "Phase log", "delta": "NEW", "doc": ""},
+    {"id": "MA-146", "type": "routine-process", "rule": "Learn one opportunity family first, then add the next. Do not learn Strong Start, Busted, every breakout variation and every reversal at once. Mature trader can explain the method simply.", "state": "learning", "mech": "Feedback stays interpretable.", "lines": "5519-5555, 3117-3122", "code": "discretionary", "proxy": "Family tag count", "delta": "NEW", "doc": ""},
+    {"id": "MA-147", "type": "routine-process", "rule": "Journal fields: date, stock, sector, setup, entry time and price, initial stop, risk per share, quantity, portfolio risk, allocation, each add with reason, stop changes, partial exits, exit reason, realised R, holding period, MFE, MAE, environment, breadth, move age, plan followed yes or no, mistake category, one thing done well, one thing to improve; emotional state only if it changed behaviour.", "state": "every trade", "mech": "Enables personal statistics.", "lines": "385-404, 4174-4192, 6209-6255", "code": "EOD", "proxy": "Journal schema", "delta": "NEW", "doc": ""},
+    {"id": "MA-148", "type": "routine-process", "rule": "Mistake sheet: record recurring mistakes in categories (selection, entry, risk, management, environment, psychology). Goal: three months from now, fewer recurring mistakes. If the same mistakes continue, adding indicators will not solve it.", "state": "ongoing", "mech": "Mistakes are the most useful curriculum.", "lines": "355-379, 6257-6294", "code": "EOD", "proxy": "Mistake-category counts by month", "delta": "NEW", "doc": ""},
+    {"id": "MA-149", "type": "routine-process", "rule": "Statistics to compute from journal: win rate; average win and loss; profit factor or expectancy; holding period; average allocation; results by setup, time of day, environment, sector, entry type, after consecutive losses, when extended.", "state": "review", "mech": "Find variables that change decisions.", "lines": "406-420, 5240-5263", "code": "EOD", "proxy": "Group-by of journal fields", "delta": "NEW", "doc": ""},
+    {"id": "MA-150", "type": "routine-process", "rule": "A statistic earns a place in the system only if: the sample is large enough; the definition is consistent; the effect survives more than one batch; there is a plausible mechanism or repeated empirical behaviour; changing the rule improves the trading objective. Do not turn every correlation into a filter.", "state": "any", "mech": "Guards against data mining.", "lines": "4162-4168, 4154-4170", "code": "EOD", "proxy": "Batch-survival check", "delta": "NEW", "doc": ""},
+    {"id": "MA-151", "type": "routine-process", "rule": "Validation protocol for discretionary study: hide future bars; use point-in-time universes; record every signal, not only winners; include slippage; retain hard negatives; segment by environment; then validate prospectively with tiny real-money risk.", "state": "research", "mech": "Removes hindsight bias.", "lines": "3271-3285, 5220-5238", "code": "EOD", "proxy": "Point-in-time signal log with slippage", "delta": "NEW", "doc": ""},
+    {"id": "MA-152", "type": "routine-process", "rule": "Entry-technique segmentation: compare Strong Start, Busted and conventional breakout separately; measure stop distance, initial adverse movement, slippage, win rate, average R, time to positive territory, and how often a conventional breakout occurred after an anticipatory entry.", "state": "research", "mech": "Best entry depends on what is optimised.", "lines": "5335-5349, 5353-5361", "code": "intraday", "proxy": "Per-entry-tag metrics", "delta": "NEW", "doc": ""},
+    {"id": "MA-153", "type": "routine-process", "rule": "Environment segmentation buckets: strong broad participation; improving or recovery; sideways or choppy; deteriorating; panic or washed out. A setup may be worth full risk in only two buckets.", "state": "research", "mech": "Setup average hides regime dependence.", "lines": "5304-5318", "code": "EOD", "proxy": "MA-033 breadth bucket per trade", "delta": "NEW", "doc": ""},
+    {"id": "MA-154", "type": "routine-process", "rule": "Historical winners are for visual education; complete signal samples are needed for performance claims. Study losers as well as winners; collect all qualifying signals across environments, trend ages and liquidity buckets.", "state": "research", "mech": "Winner-only study creates false lessons.", "lines": "5220-5238", "code": "EOD", "proxy": "Complete signal set", "delta": "NEW", "doc": ""},
+    {"id": "MA-155", "type": "routine-process", "rule": "Study hard negatives: failed breakouts, extended entries, mediocre consolidations, weak sectors, false Strong Starts, failed Busted entries. One public post suggests 500+ charts per week (intentionally aggressive; visual fluency is the goal).", "state": "training", "mech": "Negatives train judgement.", "lines": "2517-2543", "code": "discretionary", "proxy": "Chart-review log", "delta": "NEW", "doc": ""},
+    {"id": "MA-156", "type": "routine-process", "rule": "ChartGym: hide the future; annotate entry, stop and reasoning; reveal; decide add, hold or exit; compare with reference after; ask where reasoning differed and whether hindsight was used. Decision-before-reveal is the core.", "state": "training", "mech": "Exposes decision process, not answer matching.", "lines": "2549-2563, 2565-2579, 4215-4217, 6313-6336", "code": "discretionary", "proxy": "ChartGym worksheet", "delta": "NEW", "doc": ""},
+    {"id": "MA-157", "type": "routine-process", "rule": "Process grade is separate from P&L grade: a profitable rule-break is a bad process trade; a losing correctly executed trade is a good process trade.", "state": "review", "mech": "Outcome bias corrupts learning.", "lines": "292-320, 4194-4198", "code": "EOD", "proxy": "Process-grade field in journal", "delta": "NEW", "doc": ""},
+    {"id": "MA-158", "type": "routine-process", "rule": "Planned loss is a business cost (valid setup, correct size, correct stop, normal loss). Avoidable mistakes (late chase, rule break, oversize, failure to exit) are not. Only the first deserves automatic acceptance.", "state": "review", "mech": "Separates fee from error.", "lines": "4787-4800", "code": "EOD", "proxy": "Mistake category per loss", "delta": "NEW", "doc": ""},
+    {"id": "MA-159", "type": "routine-process", "rule": "Outcome bias: study the decision, not the screenshot. A correctly executed stop-out may hold more transferable lessons than a lucky winner.", "state": "review", "mech": "Winners can be favourable variance.", "lines": "4769-4785", "code": "discretionary", "proxy": "Review focus on process", "delta": "NEW", "doc": ""},
+    {"id": "MA-160", "type": "routine-process", "rule": "No carry-over: after a stop the next stock owes nothing; after a huge winner the next stock is not easier; after missing a move the next breakout is not a replacement. Each trade earns its own risk.", "state": "after trades", "mech": "Emotional debt distorts sizing.", "lines": "4802-4812", "code": "discretionary", "proxy": "Size changes logged with cause", "delta": "NEW", "doc": ""},
+    {"id": "MA-161", "type": "routine-process", "rule": "Attention: do not use rupee P&L as the primary market signal; de-emphasise P&L during decisions; review it after the price decision is made. Account values are needed for risk control and bookkeeping.", "state": "live", "mech": "P&L glued to attention makes normal wiggles meaningful.", "lines": "4757-4767, 2359-2389, 4432-4446", "code": "discretionary", "proxy": "Decision logged before P&L view", "delta": "NEW", "doc": ""},
+    {"id": "MA-162", "type": "routine-process", "rule": "Fear and exposure: tiny real-money practice reveals hesitation, urge to move stop, excitement after gap, regret after exit, FOMO. Build rules that let you act correctly while fear exists; do not aim to be fearless.", "state": "learning", "mech": "Exposure therapy with small risk.", "lines": "212-246, 309-310, 6839-6857", "code": "discretionary", "proxy": "Stop-move and exit-reason audit", "delta": "NEW", "doc": ""},
+    {"id": "MA-163", "type": "routine-process", "rule": "Boredom and FOMO are not trading signals. Do not replace a valid open position merely because another stock looks exciting. Replacement loop (sell A, buy B, sell B, buy C) prevents any stock being held long enough for a real move.", "state": "any", "mech": "Activity addiction.", "lines": "2409-2429, 6891-6897, 313", "code": "discretionary", "proxy": "Replacement-trade count", "delta": "NEW", "doc": ""},
+    {"id": "MA-164", "type": "routine-process", "rule": "Income dependency is leverage: trading that must pay this month's bills creates forced trades. A separate income source reduces the need to manufacture trades. Not an argument against full-time trading.", "state": "any", "mech": "Dependency pressure.", "lines": "281-288, 4246-4263", "code": "discretionary", "proxy": "Trades per week vs qualifying setups", "delta": "CONFIRM", "doc": "doc 79: part-time operator with 9-to-5 career"},
+    {"id": "MA-165", "type": "routine-process", "rule": "Fit the system to life: a busy professional should not choose a method requiring continuous intraday attention. Public material favours cash-equity swing trading for job-holders (style preference, not universal). Select instrument and timeframe you can execute correctly.", "state": "any", "mech": "Method must fit the operator.", "lines": "4265-4289, 281-288", "code": "discretionary", "proxy": "Daily screen minutes log", "delta": "CONFIRM", "doc": "doc 79: part-time operator; doc 31: EOD"},
+    {"id": "MA-166", "type": "routine-process", "rule": "Order instructions are not guaranteed execution. For every critical stop or exit understand: what triggers it; whether broker must be online; what happens in a gap; whether depth can fill quantity; whether the order can be rejected; what manual fallback exists. Manual cites a later post warning GTT execution can fail and recommending basket orders for that use case.", "state": "any", "mech": "Operational risk belongs inside trading risk.", "lines": "4313-4330", "code": "intraday", "proxy": "Order-failure log; fallback checklist", "delta": "CONTRADICT", "doc": "doc 31: GTT automation; doc 39: automated EOD GTT generation; doc 81: immediate post-entry GTT stops"},
+    {"id": "MA-167", "type": "routine-process", "rule": "Conditional rules: 'it depends' means some rules are conditional, not that anything goes. Examples in manual: low-area entry excellent in strong market and poor in weak; 20MA right trail in young trend and too slow in vertical late stage; breakout continuation right in grind-up and wrong after washout; 2% stop appropriate in one stock and noise in another; five-R and twenty-R plans can both be correct for different strategies. Define the condition before the trade.", "state": "conditional", "mech": "Conditions defined ex ante.", "lines": "4349-4363, 7303-7304", "code": "discretionary", "proxy": "Condition tags per rule", "delta": "NEW", "doc": ""},
+    {"id": "MA-168", "type": "routine-process", "rule": "Break a rule only when you know why it exists, what risk it controls, what evidence makes the exception reasonable, and how you will know it failed. Otherwise rule-breaking means having no system.", "state": "exceptions", "mech": "Exceptions need a model.", "lines": "5491-5502, 7304-7305", "code": "discretionary", "proxy": "Exception log with failure test", "delta": "NEW", "doc": ""},
+    {"id": "MA-169", "type": "routine-process", "rule": "Weekly self-analysis questions: did I take every valid setup; change size emotionally; which losses were good trades; which profits were bad trades; did I sell because of P&L; skip a second attempt; scan excessively; trade outside easy environment; chase an old move; hold through normal pullbacks; were my largest positions my best-behaving?", "state": "weekly", "mech": "Self-audit beats external search.", "lines": "2690-2712", "code": "EOD", "proxy": "Yes/no audit form", "delta": "NEW", "doc": ""},
+    {"id": "MA-170", "type": "routine-process", "rule": "Pre-trade checklists: Strong Start card (before open: qualified, valid daily setup, narrow or controlled prior day, prior close and high marked, max gap considered, quantity pre-calculated; after open: firm, prior close not lost, prior high taken, not extended; after entry: stop entered, no widening). Busted card (valid daily, level identified, alert set, breach, failure fast, reclaim clear, trigger, cancel conditions). Position-size and drawdown checklists.", "state": "per trade", "mech": "Checklists convert judgement into process.", "lines": "3006-3073, 5956-6008", "code": "EOD", "proxy": "Checklist completion", "delta": "NEW", "doc": ""},
+    {"id": "MA-171", "type": "routine-process", "rule": "Stock-selection scorecard: tradability (rupee turnover for intended size; spreads and fills; capacity; plausible exit under stress); strength (meaningful advance; relative strength under pressure; near highs or emerging strength; sector support); freshness (young or real reset; weekly not badly extended; prior leg rested); setup quality (clean consolidation or valid reversal; no damage contradicting thesis; controlled range near entry); opportunity (enough remaining potential; not after 3+ expansion days; stop allows acceptable R and size).", "state": "per candidate", "mech": "Reasoning stack, not a score.", "lines": "5805-5839", "code": "EOD", "proxy": "Checklist; no weights given", "delta": "NEW", "doc": ""},
+    {"id": "MA-172", "type": "routine-process", "rule": "Sector and group review: rank groups weekly; flag improving groups; separate genuine group movement from single-stock distortion; keep only names with actionable individual structures. Goal: find where money is clustering, not to predict the economy.", "state": "weekly", "mech": "Group flows.", "lines": "5892-5903, 1004-1024", "code": "EOD", "proxy": "Group rank table", "delta": "NEW", "doc": ""},
+    {"id": "MA-173", "type": "routine-process", "rule": "Rule is an operational process: keep the chart-based stop logic separate from the order mechanism; ensure every critical exit has a fallback. (Manual states this as 'operational risk belongs inside trading risk'.)", "state": "any", "mech": "Execution failure is trading risk.", "lines": "4321-4330", "code": "intraday", "proxy": "Fallback log", "delta": "CONTRADICT", "doc": "doc 673: GTT stop cannot fill on lower circuit (directionally consistent; Manas-specific framing differs)"},
+    {"id": "MA-174", "type": "context", "rule": "Edge is a product of five terms: favourable conditions x repeatable process x controlled loss x asymmetric winner x enough repetitions. If any term is effectively zero the edge collapses. The casino analogy: the house wins by repeating a favourable game over many trials, not by predicting the next hand.", "state": "any", "mech": "Each term is a separate failure point; skipping valid signals after losses removes the expectancy even when the other four terms hold.", "lines": "323-355 (edge list 329-349; product sentence 355); figure image5", "code": "discretionary", "proxy": "Five logged checks per review period: environment label (MA-032), plan-adherence rate, average loss in R, win/loss ratio (MA-130), trade count against the sample rule (MA-143)", "delta": "NEW", "doc": ""},
+    {"id": "MA-175", "type": "setup", "rule": "Watchlist gate, in order: (1) liquid enough for intended size, no = pass; (2) real strength, force or emerging leadership, no = pass; (3) move young enough or properly reset, no = TACTICAL OR PASS; (4) weekly chart still has room, no = pass; (5) convincing case for meaningful upside, no = pass; all yes = WATCHLIST. Upside test in text: roughly 30-50% from the current area, a trimming heuristic not a forecast.", "state": "pre-entry universe filter", "mech": "Cheapest or most decisive filters run first; an old move is routed to tactical treatment instead of being silently passed.", "lines": "1061-1065 and 4931-4953 (30-50% heuristic); decision-tree heading 5365-5381; figure image56", "code": "EOD for (1) MA-005 turnover, (2) MA-007/MA-008/MA-027, (3) MA-015 trend age, (4) MA-014 weekly; (5) proxy only, the 30-50% test is discretionary", "proxy": "As stated per step; step 5 has no numeric proxy in the manual", "delta": "NEW", "doc": ""},
+    {"id": "MA-176", "type": "setup", "rule": "Setup gate, in order: strong prior force (no = PASS); clean consolidation with no repeated violent damage (no = PASS); enough rest for the prior move (no = WAIT); final volatility or range contraction (no = WAIT); valid entry technique available (no = WAIT); all yes = TRADE. Split: failures in force or consolidation are passes; failures in rest, contraction or trigger are waits.", "state": "continuation", "mech": "Separates a structurally weak stock (discard) from a sound stock not yet at its trigger (keep on watch).", "lines": "1283-1325 (section 32, force/consolidation/tightness); decision-tree heading 5385-5387; figure image57", "code": "EOD for force (MA-027), consolidation (MA-048 reaction tests), rest (MA-059), contraction (MA-049); trigger intraday (MA-069/MA-076)", "proxy": "Pass/wait labels attached to each failed check", "delta": "NEW", "doc": "MA-004 gives the order without the pass/wait split"},
+    {"id": "MA-177", "type": "setup", "rule": "Reversal gate, in order: strong before the decline (no = CAUTION); selling intense or extended (no = WAIT); selling decelerating or failing (no = WAIT); market or sector also ripe for reversal (no = STOCK-SPEC, trade only on a stock-specific extra edge); clear turn and a defined stop (no = WAIT); all yes = TRADE.", "state": "after several down days or a broad selloff", "mech": "A reversal is taken only when prior quality, exhaustion and turn coincide; market-ripe is an upgrade, not a gate to any trade.", "lines": "1431-1453 (section 38); 1455-1477 (39); decision-tree heading 5387-5399; figure image58", "code": "EOD: prior strength (MA-027, MA-011), intensity (down-day count, MA-053), deceleration (down-day volume trend), turn (close above prior high), stop (prior-day low)", "proxy": "Labels CAUTION/WAIT/STOCK-SPEC/TRADE from the failed step", "delta": "NEW", "doc": "MA-053, MA-054 and MA-067 give criteria without the ordered outcomes"},
+    {"id": "MA-178", "type": "market", "rule": "Aggression vote, six tests: breadth improving; leaders holding; watchlist expanding; multiple valid setups; recent test trades working; sectors moving together. Mostly YES = increase planned aggression within risk rules; mixed = normal or test mode; mostly NO = defensive or bench. The count that makes 'mostly' is unspecified.", "state": "any", "mech": "Aggression is earned by breadth and own-trade feedback together; one signal alone does not change the mode.", "lines": "4245-4289 (139, easy and hard days); 5397-5399 (207); figure image62; mode matrix 6335-6391 (254)", "code": "EOD for breadth (MA-033), watchlist count and sector (MA-172) and test-trade results (journal); 'mostly' threshold unspecified", "proxy": "Six yes/no columns per day; threshold for mostly = unspecified", "delta": "NEW", "doc": "MA-030 to MA-032 give modes without the six-test vote"},
+    {"id": "MA-179", "type": "stop", "rule": "Stop-width validity, in order: (1) precise invalidation point exists? no = move the stop to a precise point or pass; (2) normal stock noise smaller than stop distance? no = stop too tight; (3) tight stop creates useful position-size geometry? no = no advantage from tightness; yes = possible edge. The manual gives no noise figure.", "state": "any entry", "mech": "A tight stop is an advantage only when it sits outside normal noise and still yields a usable size; otherwise it is a near-certain stop-out.", "lines": "5401-5419 (208); 5165-5193 (189); figure image63", "code": "EOD proxy: stop distance against trailing average daily range (proxy; the manual's normal noise is unspecified)", "proxy": "stop distance / 20-day average true range (proxy, not a manual number)", "delta": "NEW", "doc": "MA-089 gives the close-versus-wide trade-off without the ordered test"},
+    {"id": "MA-180", "type": "context", "rule": "Move-day staging counted from leg start: Day 1 attractive; Day 2 still early; Day 3 evaluate extension; Day 4 onward a new entry depends on the stock's normal character and whether a reset has occurred. The figure gives day labels only; no percentage.", "state": "fresh leg, days since start", "mech": "Each day of advance consumes trend room; later entries need proof of a reset or unusual strength.", "lines": "633-649 (section 11 rhythm); figure image8", "code": "EOD: count of consecutive up-closes or expansion bars since leg start", "proxy": "Day index = sessions since leg start (leg start defined by the trader's own rule; unspecified)", "delta": "NEW", "doc": "MA-017 gives the 3-5 bar rhythm, not the day staging"},
+    {"id": "MA-181", "type": "routine-process", "rule": "Diagnose execution before blaming the market. Checklist: did the setup meet my rules; did I chase after several up days; did I enter far from the useful area; did I use a stop narrower than normal noise; did I demand an immediate gain from a trade that needs time; did I sell a healthy position because another stock moved first. Only after these are cleared is the environment the problem.", "state": "losing run or poor feedback", "mech": "Many apparent environment failures are self-inflicted execution errors that look like market failure.", "lines": "5403-5419 (209)", "code": "discretionary; proxy: journal mistake categories (MA-148) plus the six checks as yes/no columns", "proxy": "Six yes/no columns on every losing trade", "delta": "NEW", "doc": ""},
+    {"id": "MA-182", "type": "routine-process", "rule": "Simplification is a maturity stage: fewer scans, fewer names, fewer trades, fewer indicators, clearer situations, larger focus when the opportunity is right. Complexity helps only while it compresses into better judgment.", "state": "developed trader", "mech": "Activity and novelty raise FOMO and noise; deeper attention to fewer names improves reading of them.", "lines": "6157-6173 (249); see also 2773-2797 (94)", "code": "EOD: names reviewed and trades per month from the journal; no threshold given", "proxy": "Count of names on watchlist and trades per month (no target)", "delta": "NEW", "doc": "MA-134 covers scan cadence only"},
+    {"id": "MA-183", "type": "exit", "rule": "Classify the trade at entry before managing it. Momentum or fast swing: is the intended R achieved; is the stock super-extended; is behaviour slowing. Positional or trend: is the trend still young; is this a normal pullback or a character change; is the chosen MA trail intact; is the emergency stop intact; is a late vertical phase requiring faster management. The answers select the management tool.", "state": "open position", "mech": "Management questions differ by trade type; applying the momentum test to a positional trade, or the reverse, produces wrong exits.", "lines": "4843-4855 (171); 5153-5163 (188); decision-tree heading 5391-5393 (205); figure image60", "code": "EOD: realised R (MA-111 plan), extension (MA-064 and MA-103 proxies), MA trail state (MA-095), emergency stop (MA-093)", "proxy": "Two labelled branches (momentum, positional) with yes/no answers", "delta": "NEW", "doc": "MA-100 defines style without the branch questions"},
+    {"id": "MA-184", "type": "routine-process", "rule": "End-to-end flow with a bench gate first: is the pitch tradeable (breadth, trade feedback, opportunity)? no = BENCH; yes = find strong, right stock (liquidity, force, freshness) -> choose setup family -> setup quality (force, consolidation, timing) -> entry technique (Strong Start, Busted or valid alternative) -> define invalidation -> size (portfolio risk / stop risk) -> execute. Works: add if a new setup exists and total risk is acceptable; manage by trade type; exit on plan or change; journal; review in batches; adapt size and environment rules. Fails: exit as planned; watch for re-setup.", "state": "any", "mech": "The market pitch is checked before any stock search, so scanning does not generate activity in a bad environment.", "lines": "6237-6265 (252, core method); figure image65", "code": "mixed: EOD for pitch and setup; intraday for entry technique", "proxy": "Gate result logged per session (BENCH or proceed)", "delta": "NEW", "doc": "Overlaps MA-046 and MA-047; the bench gate before any stock search is new"}
+  ],
+  "doc_claims": [
+    {
+      "id": "D-01",
+      "doc_line": "31",
+      "claim": "EOD settled price/volume",
+      "verdict": "REFINE",
+      "note": "Manual prefers EOD decision process (lines 337, 6338-6361), but its two named entry techniques are intraday (MA-069, MA-076)."
+    },
+    {
+      "id": "D-02",
+      "doc_line": "31",
+      "claim": "strict 1% risk math",
+      "verdict": "CONTRADICT",
+      "note": "Manual mature band 0.3-0.5% (MA-119); 1% is above the band and the manual flags 1.5-2% only as historical, not beginner default."
+    },
+    {
+      "id": "D-03",
+      "doc_line": "31 and 79",
+      "claim": "15-min open and 15-min EOD routines; 15 minutes of screen time at 09:15 and after 15:30",
+      "verdict": "NOT_IN_MANUAL",
+      "note": "Manual has no clock times. Its open-session figures are a 2-3 minute Strong Start wait (MA-070) and a 30-45 minute Busted window (MA-078). EOD routine exists without minute counts (MA-136). Minimal screen time is CONFIRMED (MA-139)."
+    },
+    {
+      "id": "D-04",
+      "doc_line": "31, 39, 81",
+      "claim": "GTT automation; automated EOD GTT order generation; immediate post-entry GTT stops",
+      "verdict": "CONTRADICT",
+      "note": "Manual has a section titled 'GTT Orders Are Not a Risk System' (lines 4313-4330) and says order instruction is not guaranteed execution (MA-166)."
+    },
+    {
+      "id": "D-05",
+      "doc_line": "33",
+      "claim": "SVRO (Settled Volume & Range Breakout)",
+      "verdict": "NOT_IN_MANUAL",
+      "note": "Zero occurrences of SVRO, 'Settled' or 'VDU' in the manual. See svro block."
+    },
+    {
+      "id": "D-06",
+      "doc_line": "33, 81",
+      "claim": "20/50 EMA pullbacks with VDU",
+      "verdict": "REFINE",
+      "note": "Manual uses '20MA', '20DMA', '50MA', '50DMA' (MA type unspecified; 'EMA' never appears). VDU is preference language, not a numeric trigger (MA-050)."
+    },
+    {
+      "id": "D-07",
+      "doc_line": "33, 81",
+      "claim": "Trend Continuation",
+      "verdict": "CONFIRM",
+      "note": "Continuation family and force-consolidation-tightness sequence (MA-048). Trigger differs (see D-16)."
+    },
+    {
+      "id": "D-08",
+      "doc_line": "35",
+      "claim": "Size = (0.01 x Capital)/(Entry - Stop)",
+      "verdict": "CONFIRM",
+      "note": "Formula matches MA-116. The 0.01 is the CONTRADICT item (D-14 / MA-119)."
+    },
+    {
+      "id": "D-09",
+      "doc_line": "35, 81",
+      "claim": "Dynamic size cut when daily swing expands from 3-4% to 8-10%; ADR-based compression",
+      "verdict": "NOT_IN_MANUAL",
+      "note": "Manual has no ADR or daily-swing size rule. Closest: stop-width tests against stock movement (MA-090) and vertical-stage protection (MA-103)."
+    },
+    {
+      "id": "D-10",
+      "doc_line": "37, 169, 193",
+      "claim": "Persistent uptrends (Hurst > 0.55)",
+      "verdict": "NOT_IN_MANUAL",
+      "note": "No Hurst exponent in manual. Trend-age tools are MA-015 and MA-017."
+    },
+    {
+      "id": "D-11",
+      "doc_line": "37, 81",
+      "claim": "Swing to Positional (1:20 to 1:30 asymmetric R:R) and hunting 1:20-1:30 outliers in confirmed markup",
+      "verdict": "CONTRADICT",
+      "note": "Manual has no 1:20-1:30 R:R. Large R (15-25R, 25R) appears only as outcome of long holds (lines 176, 2437), not as an entry filter or market-phase gate."
+    },
+    {
+      "id": "D-12",
+      "doc_line": "39",
+      "claim": "Base wrapper for v01_sizing.py, MA_PULLBACK and automated EOD GTT generation",
+      "verdict": "CONTRADICT",
+      "note": "GTT part conflicts with MA-166. Code mapping itself is not a manual claim."
+    },
+    {
+      "id": "D-13",
+      "doc_line": "81",
+      "claim": "Earnings and macro overnight gap risk awareness",
+      "verdict": "CONFIRM",
+      "note": "MA-133 (lines 3766-3781)."
+    },
+    {
+      "id": "D-14",
+      "doc_line": "79",
+      "claim": "Risk locked at 0.5% to 1.0% of capital",
+      "verdict": "CONTRADICT",
+      "note": "Manual band 0.3-0.5% mature; 0.05-0.10% learning (MA-119)."
+    },
+    {
+      "id": "D-15",
+      "doc_line": "79",
+      "claim": "FAF playbook: 40% win rate, 1:2 R:R, survival of 45+ trades at 1%, 18 at 2%, 6 at 5%",
+      "verdict": "NOT_IN_MANUAL",
+      "note": "FAF is not in this manual. Manual gives only qualitative sequence-risk teaching (MA-130). Doc arithmetic not re-derived here."
+    },
+    {
+      "id": "D-16",
+      "doc_line": "81",
+      "claim": "Trend Continuation: breakout out of brief consolidation on above-average volume",
+      "verdict": "REFINE",
+      "note": "Manual's trigger is tightness after force and controlled reaction (MA-048). Volume is qualitative; high-volume is a discovery screen, not a buy signal (MA-010)."
+    },
+    {
+      "id": "D-17",
+      "doc_line": "81",
+      "claim": "SVRO triggers strictly on EOD settled price and volume; no intraday spikes",
+      "verdict": "NOT_IN_MANUAL",
+      "note": "Manual's named entries are intraday (MA-069, MA-076). No SVRO rule in manual."
+    },
+    {
+      "id": "D-18",
+      "doc_line": "241-247",
+      "claim": "09:00-09:30 IST pre-open and 09:30 routine, GTT hard stops, 4 pre-entry journal fields before 09:15 (cites Wright W2.12)",
+      "verdict": "NOT_IN_MANUAL",
+      "note": "Cites another teacher. Manual has journal fields (MA-147) but no deadline."
+    },
+    {
+      "id": "D-19",
+      "doc_line": "257",
+      "claim": "Automatic size halving after 3 consecutive losses",
+      "verdict": "REFINE",
+      "note": "Manual's example is four consecutive losses (MA-125), count is personal. Unverified: whether doc line 257 is attributed to Manas or to SatMaps' own rule."
+    },
+    {
+      "id": "D-20",
+      "doc_line": "673",
+      "claim": "GTT stop cannot fill when a lower circuit locks bid liquidity",
+      "verdict": "CONFIRM",
+      "note": "Directionally consistent with manual's gap and execution caution (MA-091, MA-166). Circuit-specific text is not in manual."
+    }
+  ],
+  "not_promoted": [
+    {
+      "id": "N-01",
+      "claim": "Stocks correcting less than 38% are more likely to make higher highs",
+      "lines": "5618",
+      "status": "manual says not a law; do not codify"
+    },
+    {
+      "id": "N-02",
+      "claim": "Exact breadth ratios such as 10:1",
+      "lines": "5619",
+      "status": "manual says not a law"
+    },
+    {
+      "id": "N-03",
+      "claim": "Exact absolute counts above 20DMA; 1,300-1,500 as highly extended",
+      "lines": "691, 3254-3267, 5620",
+      "status": "dataset-specific; normalise to own universe"
+    },
+    {
+      "id": "N-04",
+      "claim": "Exact free-float thresholds (Rs 5,000 crore ceiling)",
+      "lines": "861-863, 5621",
+      "status": "historical; liquidity governs"
+    },
+    {
+      "id": "N-05",
+      "claim": "Exact stop percentages (5%, 7%, 10% money stops; 2% examples)",
+      "lines": "1854, 2788, 4682-4688, 5622",
+      "status": "evolved; contextual stops"
+    },
+    {
+      "id": "N-06",
+      "claim": "Exact number of bases",
+      "lines": "5623, 3539-3554",
+      "status": "do not force base count"
+    },
+    {
+      "id": "N-07",
+      "claim": "Exact average swing return",
+      "lines": "2166, 5624",
+      "status": "style expectation only"
+    },
+    {
+      "id": "N-08",
+      "claim": "Exact entry-time win rates (before 10 a.m.)",
+      "lines": "1697-1708, 4156, 5625",
+      "status": "personal sample; research question (MA-132)"
+    },
+    {
+      "id": "N-09",
+      "claim": "Labelling high-volume buying as institutional",
+      "lines": "3220-3233, 5626",
+      "status": "cannot be identified from OHLCV (MA-023)"
+    },
+    {
+      "id": "N-10",
+      "claim": "Very large single-stock allocations",
+      "lines": "2849-2867, 5627",
+      "status": "earned, not default (MA-120)"
+    },
+    {
+      "id": "N-11",
+      "claim": "Every second attempt is better",
+      "lines": "3237-3250",
+      "status": "heuristic only (MA-063)"
+    },
+    {
+      "id": "N-12",
+      "claim": "Low float superiority; later-attempt superiority",
+      "lines": "6519-6523",
+      "status": "unproven; test on own data"
+    }
+  ],
+  "unspecified": [
+    "Moving-average type for 20MA, 50MA and 10MA (manual never says EMA; 'DMA' and 'MA' only)",
+    "Stage 2 algorithm; force threshold; 'roughly 20%' 52-week band (given as roughly, no formula)",
+    "Volume dry-up threshold ('reduced volume', 'contracted appropriately')",
+    "Strong Start tolerance for 'minor touch' of prior close; exact opening window beyond 2-3 minutes",
+    "Count of consecutive down days or red-day share in reversal setup",
+    "Time-stop duration for long continuation trades",
+    "Opening-execution exception protocol for gap through stop",
+    "Panic-day stop procedure (explicitly not preserved in source)",
+    "Mature risk fraction decimal: manual says Q&A transcript may have lost a decimal (lines 3428-3432, 4125-4129)",
+    "Drawdown thresholds and loss-streak count are examples, not rules",
+    "Arithmetic: manual's own worked example (1,162 shares) gives about 25% allocation, not the stated 20%",
+    "SVRO in every form (no entry, stop, exit, size, or timing rule)"
+  ],
+  "svro": {
+    "manual_hits": 0,
+    "manual_search": "SVRO, Settled, VDU, dry-up, EMA (word-bounded), Hurst, ADR, 1:20, 1:30, dynamic, volatility scaling: 0 hits each in the .md manual",
+    "codable_definition": "UNSPECIFIED. The manual does not define SVRO. Codable definition cannot be built from the manual without inventing rules.",
+    "doc_claim": "Architecture doc line 33 expands SVRO as Settled Volume & Range Breakout; doc line 81 expands it as Settled Volume and Range/Resistance Optimization. Two expansions, no numeric entry, stop, exit or size rule. Doc line 81 says it triggers strictly on EOD settled price and volume data.",
+    "nearest_manual_rules": "MA-048 (continuation force-consolidation-tightness), MA-049 (volatility contraction), MA-051 (rising 20-day MA pullback), MA-010 (high-volume discovery screen). None is SVRO and none is a substitute.",
+    "sibling_files_not_read": "Sibling files in the same folder (manas_arora_definitive_field_manual.docx and anthology/others-rewrites/manas-arora-definitive-teaching.pdf) returned raw string matches for SVRO or 'settled volume' in a recursive search. Not parsed. Check them before concluding SVRO is absent from the Manas corpus.",
+    "status": "NOT_IN_MANUAL"
+  },
+  "field_manual_refinements": [
+    {
+      "rule_id": "MA-003",
+      "note": "Case A (improving market, leading sector, rising RS, young move, weak reaction) = higher priority; Case B (deteriorating market, lagging sector, falling RS, mature move, loose reaction) = lower priority. Criteria listed explicitly.",
+      "lines": "865-889",
+      "figure": "image15"
+    },
+    {
+      "rule_id": "MA-004",
+      "note": "Setup components named as buying force, freshness, environment, float/liquidity, sector and management; management is what happens after entry. Force -> consolidation -> tightness order confirmed by the decision tree.",
+      "lines": "1283-1325; 1195-1199",
+      "figure": "image4, image20"
+    },
+    {
+      "rule_id": "MA-006",
+      "note": "Small account can exploit lower-float names more easily; a larger account must prioritise turnover and fill quality. The Rs 5,000 crore float ceiling is unchanged.",
+      "lines": "2985-2997; 5091-5113",
+      "figure": "image40, image17"
+    },
+    {
+      "rule_id": "MA-014",
+      "note": "Weekly tree: weekly trend still young and daily locally extended -> take tactical profit if appropriate, stop chasing new size, rebuild after reset; daily reset complete -> larger-frame opportunity may still be alive.",
+      "lines": "4013-4023",
+      "figure": "image45"
+    },
+    {
+      "rule_id": "MA-015",
+      "note": "Base map: Fresh (initial move, base 1), Developing, Mature (base 3/4). Fresh = more asymmetry, less obvious, less confirmation; mature = more history, overhead and crowding; failure risk rises at base 3/4.",
+      "lines": "705-729",
+      "figure": "image10"
+    },
+    {
+      "rule_id": "MA-016",
+      "note": "Stage definitions in figure: Stage 1 base or no sustained trend; Stage 2 sustained advance; Stage 3 topping or loss of progress; Stage 4 sustained decline. Text still says no algorithmic stage rule.",
+      "lines": "679-697",
+      "figure": "image9"
+    },
+    {
+      "rule_id": "MA-021",
+      "note": "Watchlist size stated in figure: keep only the best 5-8 actionable names after a broad scan, removal of weak, illiquid, old or extended names, and a weekly and daily check.",
+      "lines": "1167-1191",
+      "figure": "image18"
+    },
+    {
+      "rule_id": "MA-034",
+      "note": "Participation tiers in figure: very low = downside increasingly crowded, watch for improvement or reversals; rising = improving environment, more willing to press winners; extremely high = most of the crowd on one side, upside less asymmetric.",
+      "lines": "821-851",
+      "figure": "image13"
+    },
+    {
+      "rule_id": "MA-036",
+      "note": "Feedback tree: new trades working quickly? yes = maintain or cautiously add; no = reduce new risk; then multiple failures? yes = bench or defensive; no = keep testing small. Test ladder: small test position progresses? yes = add or increase risk; no = exit, reduce or wait.",
+      "lines": "853-863; 4227-4239",
+      "figure": "image14, image28, image49"
+    },
+    {
+      "rule_id": "MA-046",
+      "note": "Three-layer frame: Layer 1 conditions (environment, breadth, trend age, sector, stock quality); Layer 2 opportunity (setup, entry, stop, size); Layer 3 performance (add/hold/reduce/exit, drawdown control, journal, review). Text: beginners spend most time on Layer 2, which is backwards. Nine-step importance list matches image68.",
+      "lines": "193-213; 7239-7243",
+      "figure": "image1, image68"
+    },
+    {
+      "rule_id": "MA-047",
+      "note": "Operating loop in figure: WAIT -> SELECT -> ENTER -> SIZE -> OBSERVE -> PRESS -> HOLD -> EXIT -> REVIEW (nine steps). Adds OBSERVE and PRESS steps the rule omits.",
+      "lines": "215-217",
+      "figure": "image2"
+    },
+    {
+      "rule_id": "MA-048",
+      "note": "Question tree in figure: has the stock proved meaningful demand (force)? is the reaction weak relative to the move (consolidation)? is there now a precise low-risk entry (tightness)? Tightness comes last.",
+      "lines": "1283-1325",
+      "figure": "image19, image20"
+    },
+    {
+      "rule_id": "MA-053",
+      "note": "Figure gives the prior-move count: 3-5 down or weak days, volume contracts or selling loses force, a turn appears, then enter with Strong Start or Busted logic. Text still says 'several'.",
+      "lines": "1437-1447",
+      "figure": "image21"
+    },
+    {
+      "rule_id": "MA-063",
+      "note": "Repeated-attempt tree: attempt 1 stopped -> does the setup rebuild? no = forget; yes = attempt 2 -> stopped again -> rebuilds cleanly? no = stop; yes = attempt 3. Structural break vs temporary failure remains the test. Re-entry tree (image61): thesis structurally broken? yes = exit; temporary failure = continue to new-setup check.",
+      "lines": "1521-1541; 4477-4493; 5491-5497; 5395-5399",
+      "figure": "image22, image61, image64"
+    },
+    {
+      "rule_id": "MA-069",
+      "note": "Strong Start pre-check tree: daily structure? no = WATCH; yes -> valid setup forms? no = PASS; yes = TRADE. Figure: yesterday's close is the prior agreement price; buyers gap higher; sellers fail to push back below it; buyers take the prior day's high.",
+      "lines": "1663-1687; 1711-1731",
+      "figure": "image23, image24"
+    },
+    {
+      "rule_id": "MA-092",
+      "note": "Manual arithmetic: a 10% adverse gap on a 2% stop distance is about 5x planned distance, so about 2.5% of portfolio at 0.5% planned risk; a 20% gap is about 5%. Text flags one transcript sentence as inconsistent.",
+      "lines": "1947-1963",
+      "figure": ""
+    },
+    {
+      "rule_id": "MA-103",
+      "note": "Mechanism added: normal trend advances, rests, advances, rests; extension = price accelerates, rests too little, accelerates again, late buyers chase.",
+      "lines": "731-753; 2457-2481",
+      "figure": "image11"
+    },
+    {
+      "rule_id": "MA-104",
+      "note": "Confirmed by figure: extended trend, sell 50-70%+ into strength, keep 20-30% runner, trail runner aggressively.",
+      "lines": "2441-2455",
+      "figure": "image33"
+    },
+    {
+      "rule_id": "MA-108",
+      "note": "Right tail: judge a system by what produces the right tail, not by the median trade. If winners are clipped at 1-2R, a strategy whose edge depends on 15-25R outliers is destroyed by management.",
+      "lines": "4919-4929; 2549-2565",
+      "figure": ""
+    },
+    {
+      "rule_id": "MA-115",
+      "note": "Confirmed by figure: orderly trend; move matures; 10MA may replace 20MA; angle near vertical with volume expansion -> realise major portion into strength; small runner on fast trail plus emergency stop.",
+      "lines": "6963-6965",
+      "figure": "image67"
+    },
+    {
+      "rule_id": "MA-117",
+      "note": "Figure shows 1,162 shares for Rs 5,000 / Rs 4.30. Entry 215 x 1,162 = Rs 2,49,830, about 25% of Rs 10 lakh. Text says 'roughly 20%'; the figure arithmetic is correct and the text label is off.",
+      "lines": "1925-1939",
+      "figure": "image27"
+    },
+    {
+      "rule_id": "MA-119",
+      "note": "Field manual confirms the bands: learning 0.05-0.10% (Q&A); mature about 0.3-0.5% on tight setups with roughly 2% stops; historical posts 1.5-2% and 2-3%. The learning decimal is flagged as possibly damaged in transcription. The manual never sets a 1% per-trade risk.",
+      "lines": "1983-2001; 3703-3705; 4551-4557; 6799-6807",
+      "figure": ""
+    },
+    {
+      "rule_id": "MA-122",
+      "note": "The roughly 5% total-risk ceiling appears only as an older public 'insurance premium' figure, labelled personal and not a safety guarantee. Open-risk dashboard requires a stress scenario per position.",
+      "lines": "2153-2173; 6883-6913",
+      "figure": ""
+    },
+    {
+      "rule_id": "MA-123",
+      "note": "Figure: 0 to -3% normal operation, watch feedback; around -3% cut new risk and size roughly in half; around -5% suspend trading, take a break, reassess environment. Text describes the -5% step as a further -2% from the -3% step.",
+      "lines": "2187-2191; 6837-6849",
+      "figure": "image30"
+    },
+    {
+      "rule_id": "MA-125",
+      "note": "Figure ladder: normal risk -> losing cluster -> reduce size -> if feedback stays poor, pause -> small comeback test -> if working, restore size gradually. The four-loss count is an example.",
+      "lines": "2229-2243; 4879-4887",
+      "figure": "image54"
+    },
+    {
+      "rule_id": "MA-129",
+      "note": "Question from figure: can I enter, add and exit this size without becoming the market? Planned risk = size x normal stop distance; stress risk = size x plausible gap or slippage scenario.",
+      "lines": "947-977; 4527-4539",
+      "figure": "image16, image51"
+    },
+    {
+      "rule_id": "MA-134",
+      "note": "Figure maps stage to scanning: beginner needs discovery tools; intermediate needs disciplined filtering; advanced needs fewer names and deeper reading.",
+      "lines": "2773-2797",
+      "figure": "image39"
+    },
+    {
+      "rule_id": "MA-136",
+      "note": "Night-before list in figure has 12 steps: 1 check environment and breadth mode; 2 review strongest sectors; 3 refresh focused watchlist; 4 remove old or extended names; 5 classify each candidate as continuation, pullback, reversal or other; 6 check weekly chart; 7 mark prior close, high and key reaction levels; 8 define entry method; 9 define stop; 10 calculate quantity and portfolio risk; 11 set alerts or bids; 12 stop searching.",
+      "lines": "3617-3625",
+      "figure": "image42"
+    },
+    {
+      "rule_id": "MA-137",
+      "note": "Confirmed by figure: alert or planned candidate only; Strong Start? yes and geometry valid = execute; no -> Busted or reversal reaction? yes and timely = execute; no = do nothing.",
+      "lines": "3619-3625",
+      "figure": "image43"
+    },
+    {
+      "rule_id": "MA-140",
+      "note": "Confirmed by figure, including 'tighten to 10 or 5' for extended or vertical positions.",
+      "lines": "3623-3625",
+      "figure": "image44"
+    },
+    {
+      "rule_id": "MA-143",
+      "note": "Figure: one method; 25-50 real trades at tiny risk; review every 10-15 trades; fix recurring mistakes; repeat; increase risk only after execution improves. Text says review every ten.",
+      "lines": "415-425; 2629-2633; 4563-4565",
+      "figure": "image6"
+    },
+    {
+      "rule_id": "MA-145",
+      "note": "Figure ladder: survive -> learn to see -> learn to enter -> learn to size -> learn to hold -> learn when to press -> learn when to disappear (reduce screen presence) -> become independent.",
+      "lines": "3359-3501; 8583-8587",
+      "figure": "image69"
+    },
+    {
+      "rule_id": "MA-156",
+      "note": "Per-bar worksheet in figure: what do I know now; setup family; move young or old; environment; where is my entry; where am I wrong; how much do I risk; what would make me add; what would make me sell; what am I feeling.",
+      "lines": "2683-2705",
+      "figure": "image38"
+    },
+    {
+      "rule_id": "MA-161",
+      "note": "Equity-curve trap: thoughts such as needing a fixed rupee amount to recover the month do not describe the stock. Manage the stock from price and the portfolio from predefined rules.",
+      "lines": "4901-4917; 2495-2517",
+      "figure": "image35"
+    },
+    {
+      "rule_id": "MA-166",
+      "note": "Confirmed. Section titled 'GTT Orders Are Not a Risk System' is at field-manual lines 4779-4781 (the 4313-4330 cited above is the shorter manual). Text: GTT execution can fail; basket orders recommended for that use case. Six questions for every critical exit at lines 4787-4799.",
+      "lines": "4779-4799",
+      "figure": ""
+    },
+    {
+      "rule_id": "MA-032",
+      "note": "Confirmed by figure: GREEN favourable or aggressive; YELLOW mixed, normal or small; RED poor feedback, defensive or flat.",
+      "lines": "3473-3477",
+      "figure": "image41"
+    }
+  ],
+  "field_manual_svro": {
+    "status": "NOT_IN_FIELD_MANUAL",
+    "acronym_per_manas": "unspecified",
+    "setup": "unspecified",
+    "entry": "unspecified",
+    "stop": "unspecified",
+    "exits": "unspecified",
+    "sizing": "unspecified",
+    "market_state": "unspecified",
+    "numbers": "none",
+    "raw_search_this_pass": "md 0 hits; docx 117 zip entries 0 hits (ASCII and UTF-16); raw docx bytes 0; 69 figures viewed, none contain SVRO",
+    "prior_match_status": "field-manual raw match reported by owner NOT reproduced; owner to supply file and line",
+    "doc_expansions": [
+      "line 33: Settled Volume & Range Breakout",
+      "line 81: Settled Volume and Range/Resistance Optimization"
+    ],
+    "doc_only_gates": "doc lines 193 and 751: Hurst above 0.55; ADR thresholds; not Manas"
+  },
+  "field_manual_doc_deltas": [
+    "D-20 REFINE doc line 35 (formula confirmed; r not fixed 1%)",
+    "D-21 NOT_IN_MANUAL doc line 37 (1:20-1:30)",
+    "D-22 CONFIRM doc line 39 (GTT, field manual lines 4779-4781)",
+    "D-23 NOT_IN_MANUAL doc lines 33, 81 (SVRO)"
+  ]
+}

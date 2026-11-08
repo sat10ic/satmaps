@@ -1,0 +1,15 @@
+/* Method-first mast (UX v2 section 3). Stage label = mono 11 px; screen name = 13 px caps. No blue here: the active underline and the brand are in theme/chrome.css. */
+.sm-root .sm-nav.sm-nav-grouped { align-items: stretch; flex: 1 1 auto; min-width: 0; }
+.sm-root .sm-grp { display: flex; flex-direction: column; border-right: 2px solid var(--text); min-width: 0; }
+.sm-root .sm-stage { height: 16px; display: flex; align-items: center; padding: 0 12px; font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+.sm-root .sm-grp-l { display: flex; flex: 1; align-items: stretch; }
+.sm-root .sm-grp-l a { padding: 0 12px; font-size: 13px; border-right: 0; border-left: 1px solid var(--hair); }
+.sm-root .sm-grp-l a:first-child { border-left: 0; }
+.sm-root .sm-nav a:hover { background: var(--text); color: var(--page); }
+.sm-root .sm-masthead { border-bottom: 0; }
+.sm-root .sm-masthead::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-top: 3px solid var(--text); border-bottom: 1px solid var(--text); pointer-events: none; }
+.sm-root .sm-masthead { position: relative; height: 62px; }
+.sm-root .sm-masthead-right > * { padding: 0 12px; }
+.sm-root .sm-masthead-right .sm-nav-theme { display: flex; align-items: center; }
+.sm-root .sm-masthead-right .sm-nav-theme { font-size: 16px; font-weight: 700; color: var(--text); border-right: 0; cursor: pointer; }
+@media (max-width: 1500px) { .sm-root .sm-grp-l a { padding: 0 8px; font-size: 12px; } .sm-root .sm-stage { padding: 0 8px; } }

@@ -1,0 +1,159 @@
+{
+ "label": "PIPELINE CHECK ONLY - one teacher setup, 300-stock subset; not a verdict and not a sprint",
+ "setup_id": "CHHIRAG_AVWAP_POCKET_TAG",
+ "window": [
+  "2023-11-01",
+  "2025-10-31"
+ ],
+ "subset_stocks": 300,
+ "result": {
+  "spec": "TEACHER_CHHIRAG_AVWAP_POCKET_TAG",
+  "spec_sha256": "ba096cabfa373b0d5feed6b4536adddd00096ec7e40f20b7a74336a0e41941cf",
+  "setup": "CHHIRAG_AVWAP_POCKET_TAG",
+  "intended_states": [
+   [
+    "EXPANDING",
+    "FLUSH"
+   ],
+   [
+    "EXPANDING",
+    "BOUNCE"
+   ],
+   [
+    "EXPANDING",
+    "FAILED_RALLY"
+   ],
+   [
+    "EXPANDING",
+    "TREND"
+   ],
+   [
+    "EXPANDING",
+    "ROTATION"
+   ]
+  ],
+  "entry_mode": "E2",
+  "exit": [
+   "HOLD",
+   15
+  ],
+  "be_R": [],
+  "tp_R": null,
+  "mechanism": null,
+  "joint": [],
+  "window": [
+   "2022-08-01",
+   "2025-10-31"
+  ],
+  "n_base_signals": 0,
+  "n_events": 0,
+  "n_filled": 0,
+  "n_refused_entry_below_stop": 0,
+  "sessions_filled": 0,
+  "stocks_filled": 0,
+  "netR_mean": null,
+  "netR_ci95": null,
+  "p_two_sided": null,
+  "win_rate": null,
+  "netADR_mean": null,
+  "halves_netR_mean": [
+   null,
+   null
+  ],
+  "half_split_session": null,
+  "n_eff": 0.0,
+  "n_eff_ratio": null,
+  "controls_drawn": 0,
+  "controls_filled": 0,
+  "controls_no_candidate_events": 0,
+  "lift_mean": null,
+  "lift_ci95": null,
+  "lift_p_two_sided": null,
+  "lift_events": 0,
+  "exit_kind_counts": {},
+  "daily_positions_days": 0,
+  "survivorship": "Survivorship: the panel is every stock the bhav_store holds bars for inside the window, including names that stopped trading (delisted or suspended) before the last session. Stocks absent from the store are not counted anywhere. The universe is as-of trailing turnover, so no name is admitted from its later history.",
+  "pipeline_check": true,
+  "extra": {
+   "teacher_diag": {
+    "detect_calls": 20634,
+    "fired": 0,
+    "detect_errors": 0,
+    "error_sample": null,
+    "columns": 300
+   },
+   "exit_policy_simulated": false,
+   "exit_policy": "CHHIRAG_STRUCTURAL_STOP_TIME",
+   "setup_mechanism": "a volume pivot at the swing-low anchored VWAP: demand comes in through the average cost of the last sellers",
+   "horizon_declared": 15,
+   "horizon_used": 15
+  },
+  "trial_id": "TEACHER_CHHIRAG_AVWAP_POCKET_TAG-00002",
+  "q_fdr_all_trials": 1.0,
+  "n_trials_in_ledger": 2,
+  "verdict": {
+   "label": "UNPROVEN (state-conditioned)",
+   "reasons": [
+    "n_filled 0 < 30",
+    "sessions 0 < 15",
+    "no CI or mean"
+   ],
+   "n": 0,
+   "sessions": 0,
+   "ci95": [
+    null,
+    null
+   ],
+   "mean": null,
+   "halves": [
+    null,
+    null
+   ],
+   "q_fdr_all_trials": 1.0
+  }
+ },
+ "hygiene": {
+  "prev_close": {
+   "pairs_checked": 1728463,
+   "mismatches_over_tol": 9701,
+   "mismatch_rate": 0.005612500817200021,
+   "tol": 0.001,
+   "small_mismatches": 9294,
+   "jumps_over_5pct": 407,
+   "jump_ratio_histogram": {
+    "[0.0,0.3)": 0,
+    "[0.3,0.45)": 0,
+    "[0.45,0.55)": 0,
+    "[0.55,0.7)": 2,
+    "[0.7,0.95)": 96,
+    "[0.95,1.05)": 4,
+    "[1.05,99.0)": 305
+   },
+   "note": "pairs are consecutive panel rows per stock (a stock's previous traded session); a row with no previous close is not counted. The rate is measured on this panel only."
+  },
+  "delisted": {
+   "names_with_bars_in_window": 2910,
+   "delisted_or_suspended_before_window_end": 411,
+   "sample": [
+    "4THDIM",
+    "AARTI-RE",
+    "AARVEEDEN",
+    "ABIN-RE1",
+    "ACRYSIL",
+    "ADANITRANS",
+    "ADORWELD",
+    "ADRO-RE",
+    "AEGISCHEM",
+    "AHL",
+    "AJOONI-RE",
+    "AJOONI-RE1"
+   ],
+   "note": "bars present in bhav_store for these names; a name with no store rows is absent from the panel and uncounted"
+  },
+  "known_bonus_case": {
+   "status": "UNVERIFIED",
+   "reason": "no dated bonus event inside 2023-11-01..2025-10-31 in design/data/feeds; the one bonus row in the repo (AXITA, 2025-12-30) lies in the locked year and was not used; back_adjust is verified on synthetic data only"
+  }
+ },
+ "survivorship": "Survivorship: the panel is every stock the bhav_store holds bars for inside the window, including names that stopped trading (delisted or suspended) before the last session. Stocks absent from the store are not counted anywhere. The universe is as-of trailing turnover, so no name is admitted from its later history."
+}

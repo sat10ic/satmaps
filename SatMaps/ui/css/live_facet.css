@@ -1,0 +1,84 @@
+/* live_facet.css — S-32 compact shortlist-monitor facet. Boxed, dense, no motion.
+   PC/laptop only (DEC-044): hidden below 1024px. Numerical text never animates. */
+
+.live-facet {
+  border: 1px solid var(--rule, #d8d3c8);
+  background: var(--paper, #fffdf7);
+  padding: 8px 10px;
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1023px) {
+  .live-facet { display: none !important; }
+}
+
+.lf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.lf-title {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lf-meta {
+  color: var(--ink-3, #5c5c5c);
+  font-size: 11px;
+}
+
+.lf-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 1px 6px;
+  border: 1px dashed var(--ink-3, #5c5c5c);
+}
+
+.lf-badge-on { border-style: solid; border-color: rgba(149, 83, 0, 0.9); color: #955300; }
+.lf-badge-off { border-color: var(--ink-3, #5c5c5c); color: var(--ink-3, #5c5c5c); }
+
+.lf-line { margin: 3px 0; }
+.lf-warn { color: #955300; }
+
+.lf-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 6px 0;
+  font-size: 11px;
+}
+
+.lf-table th {
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--rule, #d8d3c8);
+  padding: 2px 8px 2px 0;
+  color: var(--ink-3, #5c5c5c);
+}
+
+.lf-table td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 2px 8px 2px 0;
+}
+
+.lf-num { font-family: var(--font-num, monospace); }
+
+.lf-details summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--ink-3, #5c5c5c);
+}
+
+.lf-details-body { padding: 4px 0 0 14px; }
+
+.lf-foot { color: var(--ink-3, #5c5c5c); font-size: 10px; margin-top: 6px; }
+
+.lf-details summary:focus { outline: none; }
+.lf-details summary:focus-visible { outline: 1px solid var(--sig-line, #c9c4b8); outline-offset: 2px; }

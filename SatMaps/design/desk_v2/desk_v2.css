@@ -1,0 +1,917 @@
+/* desk_v2.css — Desk v2 scoped tokens and components (greenfield presentation, SPEC
+   "Greenfield presentation boundary" + section 4/5).
+   -------------------------------------------------------------------------------------------
+   This stylesheet is NEW. It does not import, copy, wrap, restyle or overlay any legacy
+   stylesheet, and it declares no global root-level token block (no unscoped token declaration of
+   any kind): every token and every rule lives under the `.desk-v2` scope, so nothing here can
+   leak into another artifact.
+
+   SHELL LAYOUT CONTRACT (design review findings F1-F6)
+   -------------------------------------------------------------------------------------------
+   * The shell is a stack of FLEXIBLE, WRAPPING bands (`display:flex; flex-wrap:wrap`). There is
+     no fixed side column, no absolutely positioned chrome and no grid track that can shrink below
+     its content: at 100/150/200% zoom every band reflows and its children move onto their own
+     lines instead of overflowing into a neighbour.
+   * ONE focal point: the current workspace region (`#dv2-main` > `#dv2-stage` panel). The wordmark
+     is a compact identity mark (--dv2-text-lg, 22px), the tab strip and the status line are quiet
+     chrome, and the display filter sits in the toolbar of the region it filters.
+   * The source strip is a band of the header: plain language first, technical declarations in the
+     Context Coach, and its lines are capped at --dv2-strip-measure (~80 characters).
+
+   TOKEN FOUNDATION (documented, complete)
+   -------------------------------------------------------------------------------------------
+   1. TYPE SCALE — no body copy below 16px exists in this stylesheet (no 8px body copy):
+        body / paragraph ....... 16px   (--dv2-text-body; the floor, 1.5 line-height)
+        compact chrome label ... 13px   (--dv2-text-label, rem: status keys + strip keys only.
+                                        SPEC section 2 allows compact labels; body copy stays 16px)
+        subhead ................ 18px   (--dv2-text-md)
+        wordmark ............... 22px   (--dv2-text-lg, compact identity mark — never the loudest)
+        section title .......... 28px   (--dv2-text-xl, the workspace focal point)
+        view title ............. 36px   (--dv2-text-2xl, declared scale step for later view titles)
+      Roles: --dv2-font-ui is the reading face (body copy). --dv2-font-pixel (monospace, letter
+      spaced, uppercase where used) is allowed ONLY for the wordmark, compact labels, glyphs,
+      selection and motion — never for body copy, never for a metric value.
+   2. SPACING — a 4px-based scale, all layout consumes it:
+        4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 px
+        (--dv2-space-1 .. --dv2-space-16), plus --dv2-hairline (1px) for rules and
+        --dv2-radius-1 (4px) / --dv2-radius-2 (8px).
+   3. PALETTE — calm neutral paper/ink with exactly ONE accent (--dv2-accent #1f6feb):
+        paper #f7f8fa · paper-raised #ffffff · paper-sunken #eef1f5
+        ink #1c2530 · ink-muted #55636f · ink-faint #8593a0 · rule #d7dde5 · rule-strong #b9c3ce
+        accent #1f6feb · accent-quiet #e8f0fe · on-accent #ffffff
+      Semantic tokens (state is never carried by colour alone: every use is paired with a text
+      label or a glyph):
+        available   ink #1c6b3f on surface #e8f5ed
+        missing     ink #7a5b16 on surface #fdf3df
+        unavailable ink #5b6570 on surface #eef0f3
+        selected    ink #1f6feb (the accent) with the selection outline token
+   4. FOCUS — a visible focus ring: --dv2-focus-width (3px) + --dv2-focus-offset (2px) +
+      --dv2-focus-color, consumed by every interactive rule.
+   5. TARGET — --dv2-target-min: 44px is applied as both min-width and min-height on every
+      interactive control (touch parity, SPEC 4.2) except the inline coach/term links, which keep
+      a text-sized hit area inside a reading line.
+   6. MOTION — SPEC 4.2 budget: --dv2-motion-snap 120ms, --dv2-motion-panel 180ms,
+      --dv2-motion-map 240ms. `prefers-reduced-motion: reduce` removes movement and keeps the
+      persistent outline, label and state announcement.
+   -------------------------------------------------------------------------------------------
+   Component rules consume tokens only: no raw hex colour and no raw px literal appears outside
+   the token declaration below.
+*/
+
+.desk-v2 {
+  /* ---- 1. type ---- */
+  --dv2-font-ui: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --dv2-font-pixel: ui-monospace, "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+  --dv2-text-body: 16px;
+  --dv2-text-label: 0.8125rem;   /* 13px compact chrome label (status keys, strip keys, sub-line) */
+  --dv2-text-md: 18px;
+  --dv2-text-lg: 22px;
+  --dv2-text-xl: 28px;
+  --dv2-text-2xl: 36px;
+  --dv2-leading-body: 1.5;
+  --dv2-leading-tight: 1.2;
+  --dv2-tracking-label: 0.08em;
+  --dv2-tracking-wordmark: 0.14em;
+
+  /* ---- 2. spacing (4px base) ---- */
+  --dv2-space-1: 4px;
+  --dv2-space-2: 8px;
+  --dv2-space-3: 12px;
+  --dv2-space-4: 16px;
+  --dv2-space-5: 20px;
+  --dv2-space-6: 24px;
+  --dv2-space-8: 32px;
+  --dv2-space-10: 40px;
+  --dv2-space-12: 48px;
+  --dv2-space-16: 64px;
+  --dv2-hairline: 1px;
+  --dv2-radius-1: 4px;
+  --dv2-radius-2: 8px;
+  --dv2-cell-min: 224px;
+  --dv2-tab-cell-min: 168px;
+  --dv2-content-max: 1024px;
+  --dv2-measure: 78ch;
+  --dv2-strip-measure: 80ch;
+  --dv2-shell-min: 56px;
+
+  /* ---- 3. palette: calm neutral paper/ink + exactly one accent ---- */
+  --dv2-paper: #f7f8fa;
+  --dv2-paper-raised: #ffffff;
+  --dv2-paper-sunken: #eef1f5;
+  --dv2-ink: #1c2530;
+  --dv2-ink-muted: #55636f;
+  --dv2-ink-faint: #8593a0;
+  --dv2-rule: #d7dde5;
+  --dv2-rule-strong: #b9c3ce;
+  --dv2-accent: #1f6feb;
+  --dv2-accent-quiet: #e8f0fe;
+  --dv2-on-accent: #ffffff;
+
+  /* ---- 3b. semantic states (each paired with text/glyph in the component rules) ---- */
+  --dv2-state-available-ink: #1c6b3f;
+  --dv2-state-available-surface: #e8f5ed;
+  --dv2-state-missing-ink: #7a5b16;
+  --dv2-state-missing-surface: #fdf3df;
+  --dv2-state-unavailable-ink: #5b6570;
+  --dv2-state-unavailable-surface: #eef0f3;
+  --dv2-state-selected-ink: #1f6feb;
+  --dv2-state-selected-surface: #e8f0fe;
+
+  /* ---- 4. focus ring ---- */
+  --dv2-focus-width: 3px;
+  --dv2-focus-offset: 2px;
+  --dv2-focus-color: #1f6feb;
+  --dv2-outline-selected: 2px;
+  --dv2-outline-hover: 1px;
+
+  /* ---- 5. touch target ---- */
+  --dv2-target-min: 44px;
+
+  /* ---- 6. motion budget ---- */
+  --dv2-motion-snap: 120ms;
+  --dv2-motion-panel: 180ms;
+  --dv2-motion-map: 240ms;
+
+  margin: 0;
+  padding: 0;
+  background: var(--dv2-paper);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  -webkit-text-size-adjust: 100%;
+}
+
+.desk-v2 *,
+.desk-v2 *::before,
+.desk-v2 *::after {
+  box-sizing: border-box;
+}
+
+/* BLOCK: shell */
+/* skip link, shell band, tabs, status line, source strip, context coach, brief: node
+   EOD_SHELL_SOURCE_STRIP acceptance 3 - every shell/tabs/source-strip rule lives in this named
+   block, and the layout contract at the head of this file applies to each rule below. */
+/* ---------------------------------------------------------------- shell: wrapping bands only */
+.desk-v2 .dv2-shell {
+  display: block;
+  background: var(--dv2-paper-raised);
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+.desk-v2 .dv2-shell-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2) var(--dv2-space-6);
+  min-height: var(--dv2-shell-min);
+  /* 4px vertical padding keeps the desktop row inside the declared 56-64px band (SPEC 5 shell) */
+  padding: var(--dv2-space-1) var(--dv2-space-6);
+  background: var(--dv2-paper-raised);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* compact identity mark: quiet, never the loudest thing on a working desk */
+.desk-v2 .dv2-brand {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  gap: var(--dv2-space-1);
+  min-width: 0;
+}
+
+.desk-v2 .dv2-wordmark {
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-lg);
+  letter-spacing: var(--dv2-tracking-wordmark);
+  text-transform: uppercase;
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-brand-sub {
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink-faint);
+}
+
+/* ---------------------------------------------------------------- workspace tab strip */
+.desk-v2 .dv2-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+.desk-v2 .dv2-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dv2-space-2);
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2);
+  background: transparent;
+  color: var(--dv2-ink-muted);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  border: 0;
+  border-bottom: var(--dv2-outline-selected) solid transparent;
+  border-radius: var(--dv2-radius-1) var(--dv2-radius-1) 0 0;
+  cursor: pointer;
+  transition: color var(--dv2-motion-snap) linear, background var(--dv2-motion-snap) linear;
+}
+
+.desk-v2 .dv2-tab-label {
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-body);
+  letter-spacing: var(--dv2-tracking-label);
+  text-transform: uppercase;
+}
+
+/* the hint is a card affordance: it only appears where the tabs are cards (narrow breakpoint) */
+.desk-v2 .dv2-tab-hint {
+  display: none;
+}
+
+.desk-v2 .dv2-tab:hover {
+  color: var(--dv2-ink);
+  background: var(--dv2-paper);
+}
+
+.desk-v2 .dv2-tab[aria-selected="true"] {
+  color: var(--dv2-state-selected-ink);
+  border-bottom-color: var(--dv2-state-selected-ink);
+  background: var(--dv2-accent-quiet);
+}
+
+.desk-v2 .dv2-tab:focus-visible,
+.desk-v2 .dv2-term:focus-visible,
+.desk-v2 .dv2-chip-action:focus-visible,
+.desk-v2 .dv2-coach-close:focus-visible,
+.desk-v2 .dv2-search-input:focus-visible,
+.desk-v2 .dv2-strip-toggle:focus-visible,
+.desk-v2 .dv2-panel:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* ---------------------------------------------------------------- honest status line */
+.desk-v2 .dv2-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--dv2-space-2) var(--dv2-space-2);
+  margin-left: auto;
+  min-width: 0;
+}
+
+.desk-v2 .dv2-status-pair {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--dv2-space-2);
+}
+
+/* F11 (design review): the separator is a ::before on the NON-FIRST pairs only. A bar that travels
+   at the END of a pair sits at a wrapped line's end at 200% zoom and reads as a dangling rule; a
+   leading bar on every pair after the first can never end a line, so a wrap always reads clean. */
+.desk-v2 .dv2-status-pair:not(:first-child)::before {
+  content: "";
+  align-self: stretch;
+  display: inline-block;
+  width: var(--dv2-hairline);
+  background: var(--dv2-rule);
+}
+
+.desk-v2 .dv2-status-key {
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  text-transform: uppercase;
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-status-value {
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink);
+}
+
+/* ---------------------------------------------------------------- source strip (plain first) */
+/* F9: the band is the disclosure container; the declared cells live in the `.dv2-strip-body` band
+   that the narrow fold collapses, and the collapsed form shows the one-line `.dv2-strip-headline`. */
+.desk-v2 .dv2-source-strip {
+  display: block;
+  padding: var(--dv2-space-3) var(--dv2-space-6);
+  padding-left: max(var(--dv2-space-6), calc((100% - var(--dv2-content-max)) / 2 + var(--dv2-space-6)));
+  padding-right: max(var(--dv2-space-6), calc((100% - var(--dv2-content-max)) / 2 + var(--dv2-space-6)));
+  background: var(--dv2-paper-sunken);
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+/* the wrapping band of declared cells - exactly the part the narrow fold collapses */
+.desk-v2 .dv2-strip-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2) var(--dv2-space-4);
+}
+
+.desk-v2 .dv2-strip-body[hidden] {
+  display: none;
+}
+
+/* the collapsed narrow form: ONE plain line of declared facts (mode, session, loaded stores) */
+.desk-v2 .dv2-strip-headline {
+  display: block;
+  margin: 0;
+  max-width: var(--dv2-strip-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-strip-headline[hidden] {
+  display: none;
+}
+
+/* F10: a declared date token, written by the view's visible-copy builder - never breaks inside the
+   date, and the characters themselves stay exactly the ones the source declared. */
+.desk-v2 .dv2-nb {
+  white-space: nowrap;
+}
+
+/* F9: the strip disclosure - a 44px control that is only laid out inside the narrow fold (desktop
+   ships the strip expanded). It lives in the brief band, directly above the strip it expands, so
+   the tab order keeps reading top-to-bottom. */
+.desk-v2 .dv2-strip-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+  transition: outline-color var(--dv2-motion-snap) linear;
+}
+
+.desk-v2 .dv2-strip-toggle:hover {
+  outline: var(--dv2-outline-hover) solid var(--dv2-rule-strong);
+}
+
+.desk-v2 .dv2-strip-cell {
+  display: inline-flex;
+  align-items: baseline;
+  flex: 0 1 auto;
+  gap: var(--dv2-space-2);
+  max-width: var(--dv2-strip-measure);
+  min-width: 0;
+  font-size: var(--dv2-text-body);
+}
+
+.desk-v2 .dv2-strip-key {
+  flex: 0 0 auto;
+}
+
+.desk-v2 .dv2-strip-value {
+  max-width: var(--dv2-strip-measure);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-strip-reason {
+  flex: 1 1 100%;
+  max-width: var(--dv2-strip-measure);
+  margin: 0;
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  color: var(--dv2-state-missing-ink);
+  background: var(--dv2-state-missing-surface);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-strip-reason[hidden] {
+  display: none;
+}
+
+/* coach-linkable term: a plain reading label that opens the in-place Context Coach. The padding
+   gives the focus ring a full-target box around the label (F7: keyboard-activatable, ring visible) */
+.desk-v2 .dv2-term {
+  margin: 0;
+  padding: var(--dv2-space-1) var(--dv2-space-2);
+  background: transparent;
+  border: 0;
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--dv2-ink-muted);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: color var(--dv2-motion-snap) linear;
+}
+
+.desk-v2 .dv2-term:hover {
+  color: var(--dv2-ink);
+}
+
+/* ---------------------------------------------------------------- Context Coach (non-modal) */
+.desk-v2 .dv2-coach {
+  display: block;
+  padding: var(--dv2-space-4) var(--dv2-space-6);
+  padding-left: max(var(--dv2-space-6), calc((100% - var(--dv2-content-max)) / 2 + var(--dv2-space-6)));
+  padding-right: max(var(--dv2-space-6), calc((100% - var(--dv2-content-max)) / 2 + var(--dv2-space-6)));
+  background: var(--dv2-paper-raised);
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+.desk-v2 .dv2-coach[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-coach-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2) var(--dv2-space-3);
+  margin-bottom: var(--dv2-space-2);
+}
+
+.desk-v2 .dv2-coach-title {
+  margin: 0;
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  text-transform: uppercase;
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-coach-term {
+  margin: 0;
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-coach-body {
+  margin: 0 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-coach-meta {
+  margin: 0;
+  max-width: var(--dv2-measure);
+}
+
+.desk-v2 .dv2-coach-line {
+  margin: 0 0 var(--dv2-space-1);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.desk-v2 .dv2-coach-close {
+  margin-left: auto;
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+  transition: outline-color var(--dv2-motion-snap) linear;
+}
+
+.desk-v2 .dv2-coach-close:hover {
+  outline: var(--dv2-outline-hover) solid var(--dv2-rule-strong);
+}
+
+/* ---------------------------------------------------------------- shell: skip-to-content
+   First focusable element on the page. It is in normal flow and collapsed until focused (never
+   absolutely positioned), so it cannot cover the chrome it skips over (design review F1). */
+.desk-v2 .dv2-skip {
+  display: block;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-accent);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  text-decoration: underline;
+}
+
+.desk-v2 .dv2-skip:focus,
+.desk-v2 .dv2-skip:focus-visible {
+  height: auto;
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-3) var(--dv2-space-6);
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* ---------------------------------------------------------------- shell: the brief (SPEC 5)
+   ONE sourced regime line, ONE agenda sentence and ONE primary action, in the region it belongs to
+   (the main content column). Nothing here gates the workspace below: acknowledging is optional. */
+.desk-v2 .dv2-brief {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--dv2-space-3);
+  margin: 0 0 var(--dv2-space-6);
+  padding: var(--dv2-space-4) var(--dv2-space-5);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-2);
+}
+
+/* the one-line regime context: a single sentence, so it is not wrapped by a paragraph measure - it
+   breaks only when the viewport itself is narrow (the brief band wraps above the content) */
+.desk-v2 .dv2-regime {
+  margin: 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-agenda {
+  margin: 0;
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+/* the single primary action: accent-filled, 44px target, the loudest CONTROL on the page while the
+   workspace panel stays the loudest REGION (design review rubric 4) */
+.desk-v2 .dv2-next-action {
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-3) var(--dv2-space-5);
+  background: var(--dv2-accent);
+  color: var(--dv2-on-accent);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  font-weight: 600;
+  border: var(--dv2-hairline) solid var(--dv2-accent);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-next-action:hover {
+  outline: var(--dv2-outline-selected) solid var(--dv2-state-selected-ink);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+.desk-v2 .dv2-next-action:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+.desk-v2 .dv2-brief-note {
+  margin: 0;
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-faint);
+}
+
+/* ---------------------------------------------------------------- shell: the hero mount point
+   #dv2-hero is the id the heat-hero slice claims; the next-action prompt hands focus to it, so it
+   shows a focus ring when it holds focus. */
+.desk-v2 .dv2-hero {
+  display: block;
+}
+
+.desk-v2 .dv2-hero:focus,
+.desk-v2 .dv2-hero:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+  border-radius: var(--dv2-radius-1);
+}
+
+/* ---------------------------------------------------------------- the 640px fold (F9)
+   Review finding F9: the tall source strip preceded the Brief band, so on narrow-420 the one primary
+   action fell below the first screenful and at 200% zoom the regime line fell below the visible band.
+   The fold is declared as a CONTAINER query on `.desk-v2`, not a media query: the 200% pass renders
+   with `document.documentElement.style.zoom = 2`, which halves the layout width while media queries
+   keep reporting the unzoomed viewport - only the container query sees the folded width (measured:
+   at 1000x780 + zoom 2 the container reports the 500px layout, the media queries still report 1000px).
+   Inside the fold the app root becomes a single-column flex container and the bands are re-ordered:
+
+       shell row -> brief (regime + prompt + action) -> source strip -> toolbar -> stage
+
+   so the brief always renders ABOVE the source strip, and the strip collapses into its one-line
+   summary with the disclosure control sitting in the brief band directly above the band it expands.
+
+   READING ORDER (deliberate; asserted in test_v2_structure section 9): the DOM keeps its order
+   [skip, shell row, source strip, brief, toolbar, stage]. While the strip is collapsed its body is
+   `hidden`, so the strip contributes NO tab stop and the tab sequence still runs strictly
+   top-to-bottom: skip link -> tabs -> primary action -> strip disclosure -> filter -> workspace.
+   The strip's coach terms are only laid out once the user expands the band, and inside the band DOM
+   order and visual order stay identical. #dv2-hero and #dv2-main keep tabindex="-1" (programmatic
+   focus only), so the reorder can never put a ring on something that is not a control. */
+.desk-v2 {
+  container-type: inline-size;
+  container-name: dv2desk;
+}
+
+@container dv2desk (max-width: 640px) {
+  .desk-v2 .dv2-root {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .desk-v2 .dv2-root .dv2-skip {
+    order: 0;
+    flex: 0 0 auto;
+  }
+
+  /* the shell's two bands join the fold, so the strip can travel below the brief (F9) */
+  .desk-v2 .dv2-root .dv2-shell {
+    display: contents;
+  }
+
+  .desk-v2 .dv2-root .dv2-shell-row { order: 1; }
+  .desk-v2 .dv2-root .dv2-chip { order: 2; }
+  .desk-v2 .dv2-root .dv2-brief { order: 3; }
+  .desk-v2 .dv2-root .dv2-source-strip { order: 4; }
+  .desk-v2 .dv2-root .dv2-toolbar { order: 5; }
+  .desk-v2 .dv2-root .dv2-stage { order: 6; }
+  .desk-v2 .dv2-root .dv2-coach { order: 7; }
+  .desk-v2 .dv2-root .dv2-foot { order: 8; }
+
+  /* the workspace region is a group of fold items too: its gutter becomes per-band margins, so every
+     band keeps exactly the inset it had inside #dv2-main at this width (16px) */
+  .desk-v2 .dv2-root .dv2-main {
+    display: contents;
+  }
+
+  .desk-v2 .dv2-root .dv2-main > .dv2-chip,
+  .desk-v2 .dv2-root .dv2-main > .dv2-brief,
+  .desk-v2 .dv2-root .dv2-main > .dv2-toolbar,
+  .desk-v2 .dv2-root .dv2-main > .dv2-stage {
+    margin-left: var(--dv2-space-4);
+    margin-right: var(--dv2-space-4);
+  }
+
+  .desk-v2 .dv2-root .dv2-main > .dv2-chip,
+  .desk-v2 .dv2-root .dv2-main > .dv2-brief {
+    margin-top: var(--dv2-space-6);
+  }
+
+  .desk-v2 .dv2-root .dv2-main > .dv2-stage {
+    margin-bottom: var(--dv2-space-6);
+  }
+
+  /* the strip disclosure is a narrow-only affordance (desktop ships the strip expanded) */
+  .desk-v2 .dv2-root .dv2-strip-toggle {
+    display: inline-flex;
+  }
+}
+
+/* the narrow status band never carries separators: it wraps at this width, so a bar would sit at a
+   wrapped line's end. Container twin of the media rule further down - this one also holds at 200%. */
+@container dv2desk (max-width: 900px) {
+  .desk-v2 .dv2-status-pair:not(:first-child)::before {
+    display: none;
+  }
+}
+
+/* END BLOCK: shell */
+
+/* ---------------------------------------------------------------- workspace region (focal point) */
+.desk-v2 .dv2-main {
+  display: block;
+  max-width: var(--dv2-content-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--dv2-space-6);
+}
+
+/* the filter lives in the toolbar of the region it filters, not in the chrome */
+.desk-v2 .dv2-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dv2-space-2) var(--dv2-space-3);
+  margin: 0 0 var(--dv2-space-4);
+  padding: 0 0 var(--dv2-space-3);
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+.desk-v2 .dv2-search-label {
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+  letter-spacing: var(--dv2-tracking-label);
+  text-transform: uppercase;
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-search-input {
+  flex: 1 1 var(--dv2-cell-min);
+  min-width: 0;
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+  text-overflow: ellipsis;
+}
+
+.desk-v2 .dv2-toolbar-note {
+  flex: 1 1 100%;
+  margin: 0;
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-stage {
+  display: block;
+}
+
+.desk-v2 .dv2-panel {
+  padding: var(--dv2-space-6);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-2);
+}
+
+.desk-v2 .dv2-panel[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-panel-title {
+  margin: 0 0 var(--dv2-space-3);
+  font-size: var(--dv2-text-xl);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-panel-body {
+  margin: 0;
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+/* ---------------------------------------------------------------- hidden-selection chip */
+.desk-v2 .dv2-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dv2-space-2) var(--dv2-space-3);
+  margin: 0 0 var(--dv2-space-4);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-state-selected-surface);
+  border: var(--dv2-outline-selected) solid var(--dv2-state-selected-ink);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-chip[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-chip-label {
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-state-selected-ink);
+}
+
+.desk-v2 .dv2-chip-action {
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+  transition: outline-color var(--dv2-motion-snap) linear;
+}
+
+.desk-v2 .dv2-chip-action:hover {
+  outline: var(--dv2-outline-hover) solid var(--dv2-rule-strong);
+}
+
+/* ---------------------------------------------------------------- footer notes */
+.desk-v2 .dv2-foot {
+  padding: var(--dv2-space-4) var(--dv2-space-6) var(--dv2-space-8);
+  padding-left: max(var(--dv2-space-6), calc((100% - var(--dv2-content-max)) / 2 + var(--dv2-space-6)));
+  padding-right: max(var(--dv2-space-6), calc((100% - var(--dv2-content-max)) / 2 + var(--dv2-space-6)));
+  border-top: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+.desk-v2 .dv2-foot-note {
+  margin: 0 0 var(--dv2-space-2);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-debug {
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-label);
+}
+
+/* ---------------------------------------------------------------- narrow view: chrome stacks */
+@media (max-width: 900px) {
+  .desk-v2 .dv2-shell-row,
+  .desk-v2 .dv2-source-strip,
+  .desk-v2 .dv2-coach,
+  .desk-v2 .dv2-main,
+  .desk-v2 .dv2-foot {
+    padding-left: var(--dv2-space-4);
+    padding-right: var(--dv2-space-4);
+  }
+
+  .desk-v2 .dv2-status {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+
+  .desk-v2 .dv2-status-pair:not(:last-child)::after {
+    display: none;
+  }
+}
+
+/* below the narrow breakpoint the tab strip becomes cards (equal height, hint visible) */
+@media (max-width: 640px) {
+  .desk-v2 .dv2-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--dv2-tab-cell-min), 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--dv2-space-2);
+    border-bottom: 0;
+  }
+
+  .desk-v2 .dv2-tab {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--dv2-space-1);
+    padding: var(--dv2-space-3);
+    background: var(--dv2-paper-sunken);
+    border: var(--dv2-hairline) solid var(--dv2-rule);
+    border-radius: var(--dv2-radius-1);
+  }
+
+  .desk-v2 .dv2-tab-hint {
+    display: block;
+    font-size: var(--dv2-text-body);
+    color: var(--dv2-ink-muted);
+  }
+
+  .desk-v2 .dv2-tab[aria-selected="true"] {
+    background: var(--dv2-state-selected-surface);
+    border-color: var(--dv2-state-selected-ink);
+    outline: var(--dv2-outline-selected) solid var(--dv2-state-selected-ink);
+  }
+}
+
+/* ---------------------------------------------------------------- reduced motion parity */
+@media (prefers-reduced-motion: reduce) {
+  .desk-v2 .dv2-tab,
+  .desk-v2 .dv2-term,
+  .desk-v2 .dv2-chip-action,
+  .desk-v2 .dv2-coach-close {
+    transition: none;
+  }
+
+  .desk-v2 .dv2-tab[aria-selected="true"] {
+    border-bottom-color: var(--dv2-state-selected-ink);
+  }
+}

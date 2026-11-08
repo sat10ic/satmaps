@@ -1,0 +1,793 @@
+{
+ "attribution_id": "attr-satmaps-s18-net-r-edge-cells-20261004-sub01",
+ "generated": "2026-10-04T14:33:22",
+ "node": "S-18",
+ "audit_ref": "design/ENGINE_CORE_AUDIT_2026-09-27.md section 1 + minimal fix list item 1",
+ "engine": "tools/build_edge_table_v2.py",
+ "source": "history/trades_16y_r_clean.parquet",
+ "val_start": "2020-01-01",
+ "min_episodes": 250,
+ "conf_level": 0.9,
+ "n_bootstrap": 2000,
+ "before": {
+  "file": "design/data/EDGE_TABLE_V2_CELLS.json",
+  "r_column": "r_geo_floored",
+  "config_counter_n": 9,
+  "tally": {
+   "KEEP": 172,
+   "REJECT": 360,
+   "INSUFFICIENT": 98,
+   "cells_total": 630
+  },
+  "note": "preserved canonical artifact; NOT modified by this rebuild"
+ },
+ "after": {
+  "file": "design/data/EDGE_TABLE_V2_CELLS_NET_R_2026-10-04.json",
+  "r_column": "net_r_floored",
+  "r_column_trusted": true,
+  "config_counter_n": 10,
+  "tally": {
+   "KEEP": 74,
+   "REJECT": 458,
+   "INSUFFICIENT": 98,
+   "cells_total": 630
+  },
+  "note": "new versioned net-R cells; not wired to any consumer (no promotion)"
+ },
+ "diff": {
+  "cells_total_before": 630,
+  "cells_total_after": 630,
+  "keep_before": 172,
+  "keep_after": 74,
+  "keep_overlap": 74,
+  "keep_dropped_by_net": 98,
+  "keep_only_net": 0,
+  "keep_dropped_cells": [
+   [
+    "AVWAP_PP",
+    "BULL",
+    "E3",
+    "P1"
+   ],
+   [
+    "AVWAP_PP",
+    "BULL",
+    "E3",
+    "P2"
+   ],
+   [
+    "AVWAP_PP",
+    "BULL",
+    "E3",
+    "P3"
+   ],
+   [
+    "AVWAP_PP",
+    "BULL",
+    "E3",
+    "P6"
+   ],
+   [
+    "AVWAP_PP",
+    "CHOP",
+    "E3",
+    "P1"
+   ],
+   [
+    "AVWAP_PP",
+    "CHOP",
+    "E3",
+    "P4"
+   ],
+   [
+    "AVWAP_PP",
+    "CHOP",
+    "E3",
+    "P5"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BEAR",
+    "E1",
+    "P2"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BEAR",
+    "E1",
+    "P3"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BEAR",
+    "E1",
+    "P6"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BEAR",
+    "E2",
+    "P1"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BEAR",
+    "E2",
+    "P2"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BEAR",
+    "E2",
+    "P3"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BEAR",
+    "E2",
+    "P4"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BEAR",
+    "E2",
+    "P5"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BEAR",
+    "E2",
+    "P7"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BULL",
+    "E1",
+    "P2"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BULL",
+    "E1",
+    "P3"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BULL",
+    "E3",
+    "P1"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BULL",
+    "E3",
+    "P2"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BULL",
+    "E3",
+    "P3"
+   ],
+   [
+    "BASE_ON_BASE",
+    "BULL",
+    "E3",
+    "P7"
+   ],
+   [
+    "EP",
+    "CHOP",
+    "E2",
+    "P7"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BEAR",
+    "E1",
+    "P2"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BEAR",
+    "E1",
+    "P3"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BULL",
+    "E1",
+    "P1"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BULL",
+    "E1",
+    "P2"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BULL",
+    "E1",
+    "P3"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BULL",
+    "E1",
+    "P7"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BULL",
+    "E3",
+    "P1"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BULL",
+    "E3",
+    "P2"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BULL",
+    "E3",
+    "P3"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BULL",
+    "E3",
+    "P6"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "BULL",
+    "E3",
+    "P7"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "CHOP",
+    "E1",
+    "P2"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "CHOP",
+    "E1",
+    "P3"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "CHOP",
+    "E3",
+    "P1"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "CHOP",
+    "E3",
+    "P2"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "CHOP",
+    "E3",
+    "P3"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "CHOP",
+    "E3",
+    "P6"
+   ],
+   [
+    "FLAT_BASE_CHEAT",
+    "CHOP",
+    "E3",
+    "P7"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BEAR",
+    "E2",
+    "P7"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E1",
+    "P1"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E1",
+    "P2"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E1",
+    "P3"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E1",
+    "P7"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E2",
+    "P1"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E2",
+    "P2"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E2",
+    "P3"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E2",
+    "P4"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E2",
+    "P5"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E2",
+    "P6"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E2",
+    "P7"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E3",
+    "P1"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E3",
+    "P2"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E3",
+    "P3"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E3",
+    "P4"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E3",
+    "P5"
+   ],
+   [
+    "HVC_RECLAIM",
+    "BULL",
+    "E3",
+    "P7"
+   ],
+   [
+    "HVC_RECLAIM",
+    "CHOP",
+    "E2",
+    "P1"
+   ],
+   [
+    "HVC_RECLAIM",
+    "CHOP",
+    "E2",
+    "P2"
+   ],
+   [
+    "HVC_RECLAIM",
+    "CHOP",
+    "E2",
+    "P3"
+   ],
+   [
+    "HVC_RECLAIM",
+    "CHOP",
+    "E2",
+    "P4"
+   ],
+   [
+    "HVC_RECLAIM",
+    "CHOP",
+    "E2",
+    "P5"
+   ],
+   [
+    "HVC_RECLAIM",
+    "CHOP",
+    "E2",
+    "P7"
+   ],
+   [
+    "IPO",
+    "BULL",
+    "E1",
+    "P2"
+   ],
+   [
+    "IPO",
+    "BULL",
+    "E1",
+    "P3"
+   ],
+   [
+    "IPO",
+    "BULL",
+    "E1",
+    "P6"
+   ],
+   [
+    "IPO",
+    "BULL",
+    "E3",
+    "P1"
+   ],
+   [
+    "IPO",
+    "BULL",
+    "E3",
+    "P6"
+   ],
+   [
+    "IPO",
+    "BULL",
+    "E3",
+    "P7"
+   ],
+   [
+    "MA_PULLBACK",
+    "BULL",
+    "E2",
+    "P6"
+   ],
+   [
+    "MA_PULLBACK",
+    "BULL",
+    "E3",
+    "P6"
+   ],
+   [
+    "MA_RECLAIM",
+    "BULL",
+    "E1",
+    "P1"
+   ],
+   [
+    "MA_RECLAIM",
+    "BULL",
+    "E1",
+    "P2"
+   ],
+   [
+    "MA_RECLAIM",
+    "BULL",
+    "E1",
+    "P3"
+   ],
+   [
+    "MA_RECLAIM",
+    "BULL",
+    "E1",
+    "P7"
+   ],
+   [
+    "MA_RECLAIM",
+    "BULL",
+    "E3",
+    "P1"
+   ],
+   [
+    "MA_RECLAIM",
+    "BULL",
+    "E3",
+    "P2"
+   ],
+   [
+    "MA_RECLAIM",
+    "BULL",
+    "E3",
+    "P3"
+   ],
+   [
+    "MA_RECLAIM",
+    "BULL",
+    "E3",
+    "P4"
+   ],
+   [
+    "MA_RECLAIM",
+    "BULL",
+    "E3",
+    "P5"
+   ],
+   [
+    "MA_RECLAIM",
+    "BULL",
+    "E3",
+    "P7"
+   ],
+   [
+    "SQUEEZE",
+    "BEAR",
+    "E1",
+    "P2"
+   ],
+   [
+    "SQUEEZE",
+    "BEAR",
+    "E1",
+    "P3"
+   ],
+   [
+    "SQUEEZE",
+    "BULL",
+    "E1",
+    "P2"
+   ],
+   [
+    "SQUEEZE",
+    "BULL",
+    "E1",
+    "P3"
+   ],
+   [
+    "SQUEEZE",
+    "BULL",
+    "E1",
+    "P4"
+   ],
+   [
+    "SQUEEZE",
+    "BULL",
+    "E1",
+    "P5"
+   ],
+   [
+    "SQUEEZE",
+    "BULL",
+    "E1",
+    "P6"
+   ],
+   [
+    "SQUEEZE",
+    "BULL",
+    "E3",
+    "P6"
+   ],
+   [
+    "SQUEEZE",
+    "CHOP",
+    "E1",
+    "P2"
+   ],
+   [
+    "SQUEEZE",
+    "CHOP",
+    "E1",
+    "P3"
+   ],
+   [
+    "UNDERCUT_RALLY",
+    "BULL",
+    "E2",
+    "P1"
+   ],
+   [
+    "UNDERCUT_RALLY",
+    "BULL",
+    "E2",
+    "P7"
+   ],
+   [
+    "UNDERCUT_RALLY",
+    "BULL",
+    "E3",
+    "P6"
+   ],
+   [
+    "UNDERCUT_RALLY",
+    "CHOP",
+    "E2",
+    "P1"
+   ],
+   [
+    "UNDERCUT_RALLY",
+    "CHOP",
+    "E2",
+    "P7"
+   ]
+  ],
+  "mean_shift_all_cells": {
+   "n": 630,
+   "mean": -0.37907435134330286,
+   "median": -0.10373756706556062,
+   "min": -11.863197936147282,
+   "max": -0.03295446391669375
+  },
+  "mean_shift_dropped_cells": {
+   "n": 98,
+   "mean": -0.23191830285700557,
+   "median": -0.10617878483172855
+  }
+ },
+ "reconciliation": {
+  "before_reproduction_exact": true,
+  "before_reproduction_cells_checked": 630,
+  "audit_example_cells": [
+   {
+    "cell": [
+     "UNDERCUT_RALLY",
+     "BEAR",
+     "E2",
+     "P6"
+    ],
+    "n_val": 2222,
+    "mean_val": 0.6540624957830745,
+    "ciLo_val": 0.2803871889109186,
+    "verdict": "KEEP",
+    "audit_published_mean": 0.654,
+    "match": true
+   },
+   {
+    "cell": [
+     "EP",
+     "BEAR",
+     "E2",
+     "P3"
+    ],
+    "n_val": 645,
+    "mean_val": 0.39090440774502505,
+    "ciLo_val": 0.08307260754307917,
+    "verdict": "KEEP",
+    "audit_published_mean": 0.391,
+    "match": true
+   },
+   {
+    "cell": [
+     "FLAT_BASE_CHEAT",
+     "BULL",
+     "E1",
+     "P6"
+    ],
+    "n_val": 8151,
+    "mean_val": 0.2680269564439127,
+    "ciLo_val": 0.06409556166352923,
+    "verdict": "KEEP",
+    "audit_published_mean": 0.268,
+    "match": true
+   },
+   {
+    "cell": [
+     "HVC_RECLAIM",
+     "BULL",
+     "E1",
+     "P6"
+    ],
+    "n_val": 21186,
+    "mean_val": 0.18736044891840134,
+    "ciLo_val": 0.08154334274059671,
+    "verdict": "KEEP",
+    "audit_published_mean": 0.187,
+    "match": true
+   }
+  ],
+  "gates_admitted": {
+   "admitted": 60,
+   "net_keep": 51,
+   "net_fail": [
+    [
+     "EP",
+     "CHOP",
+     "E2",
+     "P7"
+    ],
+    [
+     "FLAT_BASE_CHEAT",
+     "BULL",
+     "E1",
+     "P1"
+    ],
+    [
+     "FLAT_BASE_CHEAT",
+     "BULL",
+     "E1",
+     "P2"
+    ],
+    [
+     "FLAT_BASE_CHEAT",
+     "BULL",
+     "E1",
+     "P3"
+    ],
+    [
+     "FLAT_BASE_CHEAT",
+     "BULL",
+     "E1",
+     "P7"
+    ],
+    [
+     "FLAT_BASE_CHEAT",
+     "BULL",
+     "E3",
+     "P1"
+    ],
+    [
+     "FLAT_BASE_CHEAT",
+     "BULL",
+     "E3",
+     "P6"
+    ],
+    [
+     "FLAT_BASE_CHEAT",
+     "BULL",
+     "E3",
+     "P7"
+    ],
+    [
+     "FLAT_BASE_CHEAT",
+     "CHOP",
+     "E3",
+     "P1"
+    ]
+   ]
+  },
+  "v4_net_run": {
+   "file": "history/edge_table_v4.json",
+   "config_counter": 7,
+   "keep_count": 74,
+   "keep_set_identical_to_rebuild": true
+  }
+ },
+ "checks": {
+  "before_reproduction_exact": true,
+  "audit_example_cells_match": true,
+  "gates_admitted_51_keep_9_fail": true,
+  "v4_net_keep_set_identical": true,
+  "after_tally_matches_audit_net": true
+ },
+ "all_checks_pass": true,
+ "hashes": {
+  "trades_parquet": "03f301321ac263e8a122590b608fea45fc78929bb2aa7a295be912866a25c839",
+  "canonical_cells": "4eba42205166c1238c2dd0fb27283121618fa3a0352a0ba78d18dadf0cb6d509",
+  "net_r_cells": "e63560a6044c23ca91276d81e9520e85217dbf88ed795c68aae429842894078f",
+  "edge_table_v4": "6e9da97c28911fb57613a9775ffbe74f050b44234ad8d1d61f7ac75ef9915705",
+  "gates_json": "ecae99a6ff5bd81dd3cd673fac70a15039e79c9a17c365cd31e5d2ad591297c7",
+  "engine_script": "bed2936f0afc4ef448db69d80a90d85a0a21b54184f9d230e9dec7d6f9702704"
+ },
+ "promotion": "none; canonical cells and config/gates.json unmodified by this rebuild"
+}

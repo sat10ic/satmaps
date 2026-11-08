@@ -1,0 +1,1029 @@
+/* styles/candidate.css - Desk v2 candidate workspace components (build-graph node
+   CANDIDATE_WORKSPACE).
+   -------------------------------------------------------------------------------------------
+   Ownership: this file is written by the candidate-workspace slice only (one writer per file,
+   design/DESK_V2_EXECUTION_MAP.md rule 1). It declares NO token and NO root-level rule: every
+   selector is scoped under `.desk-v2`, so nothing here can leak into another artifact. All colours,
+   spacing, type sizes and the focus ring come from the token layer declared in desk_v2.css.
+
+   Type rules honoured here (SPEC section 2 accessibility binding, design review section 2 rubric 2):
+     * body copy is 16px or 18px (--dv2-text-body / --dv2-text-md);
+     * this file's view title is --dv2-text-lg (22px) - deliberately BELOW the desk panel title
+       (--dv2-text-xl, 28px), so the workspace keeps one focal point per screen;
+     * the only type below 16px is inside the price chart's SVG (axis ticks, the tightness glyphs
+       and the chart hint): those are glyph/label roles drawn in the chart's own viewBox units
+       (1 unit ~ 0.65px on a 620px-wide chart), exactly like the compact labels the shared token
+       header allows for glyphs and compact labels. No reading copy uses them.
+     * controls are --dv2-target-min (44px) tall: the three decision commands, the form fields,
+       the form buttons and the coach close. The "Raw" disclosure summaries are inline reading-level
+       disclosures (a text-sized hit area inside an audit line, the same exception the shell's
+       coach-linked terms use) - they are the only sub-44px controls in this view.
+
+   The chart module owns structure only: it sets structural classes, `currentColor` strokes and
+   SVG geometry. Every colour, size and font below is applied here, from tokens, so one metric
+   can never be carried by colour alone.
+*/
+
+/* BLOCK: candidate */
+/* ---------------------------------------------------------------- workspace frame */
+.desk-v2 .dv2-cand {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-1) var(--dv2-space-3);
+  margin: 0 0 var(--dv2-space-4);
+  padding: 0 0 var(--dv2-space-3);
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+.desk-v2 .dv2-cand-title {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: var(--dv2-text-lg);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-who {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2);
+  margin: 0;
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+}
+
+.desk-v2 .dv2-cand-symbol {
+  font-weight: 600;
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-context {
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-source {
+  flex: 1 1 100%;
+  margin: 0;
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-blocked {
+  flex: 1 1 100%;
+  margin: 0;
+  max-width: var(--dv2-measure);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+  background: var(--dv2-paper-sunken);
+  border-left: var(--dv2-outline-selected) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-cand-blocked[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-cand-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dv2-space-6);
+  align-items: start;
+}
+
+.desk-v2 .dv2-cand-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dv2-space-6);
+  min-width: 0;
+}
+
+.desk-v2 .dv2-cand-chart,
+.desk-v2 .dv2-cand-rail,
+.desk-v2 .dv2-cand-decision {
+  min-width: 0;
+  padding: var(--dv2-space-4);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-2);
+}
+
+.desk-v2 .dv2-cand-subtitle {
+  margin: 0 0 var(--dv2-space-2);
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-note {
+  margin: 0 0 var(--dv2-space-3);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-empty {
+  padding: var(--dv2-space-4);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+  background: var(--dv2-paper-sunken);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-cand-empty[hidden] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- the price chart (module markup) */
+.desk-v2 .dv2-cand-chart-host[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart {
+  color: var(--dv2-ink);
+  min-width: 0;
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2) var(--dv2-space-4);
+  margin: 0 0 var(--dv2-space-2);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-symbol {
+  font-size: var(--dv2-text-md);
+  font-weight: 600;
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-session {
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-muted);
+}
+
+/* the one readout line: reading copy, so it uses the UI face at body size (never the pixel face:
+   the token header forbids the pixel role for a metric value) */
+.desk-v2 .dv2-cand-chart-host .dv2-chart-readout {
+  flex: 1 1 100%;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  outline-offset: var(--dv2-focus-offset);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-svg:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+}
+
+/* chart type: glyph/label roles inside the chart's viewBox units (documented above). The size is
+   bounded by the chart's own left axis pad (68 viewBox units): the widest tick label ("232.95") is
+   end-anchored 60 units from the plot, so 16 units is the largest size that cannot be clipped.
+   At the chart's real width (~590px on a 1440 screen) that renders at ~9px; the compact roles
+   (hint, overlay annotation) render at ~8px. Reading copy is never set in this block. */
+.desk-v2 .dv2-cand-chart-host .dv2-chart-svg text {
+  fill: currentColor;
+  font-family: var(--dv2-font-pixel);
+  font-size: 16px;
+}
+
+/* the module anchors edge labels on the bar CENTRE, so the first and last date labels would run
+   past the chart box and be clipped; anchoring them inward keeps every declared date whole */
+.desk-v2 .dv2-cand-chart-host .dv2-chart-xlabel[data-v2-x="first"] {
+  text-anchor: start;
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-xlabel[data-v2-x="last"] {
+  text-anchor: end;
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-hint {
+  font-size: 14px;
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-ylabel,
+.desk-v2 .dv2-cand-chart-host .dv2-chart-xlabel,
+.desk-v2 .dv2-cand-chart-host .dv2-chart-base-label,
+.desk-v2 .dv2-cand-chart-host .dv2-chart-volscale,
+.desk-v2 .dv2-cand-chart-host .dv2-chart-hint {
+  fill: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-gridline,
+.desk-v2 .dv2-cand-chart-host .dv2-chart-volaxis,
+.desk-v2 .dv2-cand-chart-host .dv2-chart-frame {
+  color: var(--dv2-rule);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-candle {
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-base {
+  color: var(--dv2-rule-strong);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-overlay {
+  color: var(--dv2-accent);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-ov-label {
+  fill: var(--dv2-accent);
+  /* the module anchors this label at the LAST declared point, which sits at the plot's right edge;
+     anchoring the text at its end keeps the annotation inside the chart box, so no element can
+     extend past the viewport at narrow widths (the label is never drawn outside its own chart) */
+  text-anchor: end;
+  font-size: 14px;
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-rmv {
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-rmv-glyph {
+  font-size: 16px;
+  fill: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-cursor {
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-selection-outline {
+  color: var(--dv2-state-selected-ink);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-selection-label {
+  fill: var(--dv2-state-selected-ink);
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-notes {
+  margin: var(--dv2-space-2) 0 0;
+}
+
+.desk-v2 .dv2-cand-chart-host .dv2-chart-note {
+  margin: 0 0 var(--dv2-space-1);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+/* ---------------------------------------------------------------- evidence rail (three equal sections) */
+.desk-v2 .dv2-rail-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dv2-space-3);
+  align-items: start;
+}
+
+.desk-v2 .dv2-rail-sec {
+  min-width: 0;
+  padding: var(--dv2-space-3);
+  background: var(--dv2-paper);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-rail-heading {
+  margin: 0 0 var(--dv2-space-1);
+  font-size: var(--dv2-text-body);
+  font-weight: 600;
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-rail-count {
+  margin: 0 0 var(--dv2-space-2);
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-rail-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-v2 .dv2-rail-item {
+  margin: 0 0 var(--dv2-space-3);
+  padding: 0 0 var(--dv2-space-2);
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+  overflow-wrap: anywhere;
+}
+
+.desk-v2 .dv2-rail-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.desk-v2 .dv2-rail-label,
+.desk-v2 .dv2-cand-term {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  font-weight: 600;
+  line-height: var(--dv2-leading-tight);
+  text-align: left;
+  color: var(--dv2-ink);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-rail-label:hover,
+.desk-v2 .dv2-cand-term:hover {
+  color: var(--dv2-accent);
+}
+
+.desk-v2 .dv2-rail-value {
+  display: block;
+  margin: var(--dv2-space-1) 0 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-rail-src {
+  display: block;
+  margin: var(--dv2-space-1) 0 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-rail-note {
+  display: block;
+  margin: var(--dv2-space-1) 0 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+/* review P2: ONE plain-language interaction hint above the three rail sections, so the disclosure the
+   rail offers is stated in reading copy instead of being implied by a lone word like "Raw". */
+.desk-v2 .dv2-cand-hint {
+  margin: 0 0 var(--dv2-space-3);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+/* review P3: the rail items and metric rows are definition lists (dt = label, dd = value/qualifiers).
+   The wrappers are presentation-neutral: the browser's default dl margin and dd indent are zeroed here,
+   so the semantics change and nothing on screen moves. */
+.desk-v2 .dv2-rail-pairs,
+.desk-v2 .dv2-metric-pairs {
+  margin: 0;
+  padding: 0;
+}
+
+.desk-v2 .dv2-rail-empty {
+  margin: 0;
+  padding: var(--dv2-space-2);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+  background: var(--dv2-paper-sunken);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-rail-empty[hidden] {
+  display: none;
+}
+
+/* the raw drill: the exact declared wording, one disclosure away (never in the reading surface) */
+.desk-v2 .dv2-raw {
+  display: block;
+  margin: var(--dv2-space-1) 0 0;
+}
+
+.desk-v2 .dv2-raw-summary {
+  display: inline-block;
+  padding: var(--dv2-space-1) var(--dv2-space-2);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink-muted);
+  cursor: pointer;
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+/* review P2: the summary carries a state glyph. Its OPEN state is carried by SHAPE - a quarter turn of
+   the same glyph, driven by the CSS [open] selector on the view's own markup - so no metric here is
+   carried by colour alone and the view keeps no state for it (no arithmetic, no JS toggle). The glyph
+   is a text glyph at body size (>= 16px, the token floor); no transition is declared, so the
+   reduced-motion pass is unchanged. */
+.desk-v2 .dv2-raw-glyph {
+  display: inline-block;
+  margin-right: var(--dv2-space-1);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  color: inherit;
+}
+
+.desk-v2 .dv2-raw[open] .dv2-raw-glyph {
+  transform: rotate(90deg);
+}
+
+.desk-v2 .dv2-raw-summary:hover {
+  color: var(--dv2-ink);
+  border-color: var(--dv2-rule-strong);
+}
+
+.desk-v2 .dv2-raw-code {
+  display: block;
+  margin: var(--dv2-space-1) 0 0;
+  padding: var(--dv2-space-2);
+  font-family: var(--dv2-font-pixel);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+  background: var(--dv2-paper-sunken);
+  border-radius: var(--dv2-radius-1);
+  overflow-wrap: anywhere;
+}
+
+.desk-v2 .dv2-raw:focus-visible,
+.desk-v2 .dv2-raw-summary:focus-visible,
+.desk-v2 .dv2-rail-label:focus-visible,
+.desk-v2 .dv2-cand-term:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* ---------------------------------------------------------------- inspector summary */
+.desk-v2 .dv2-cand-inspector {
+  min-width: 0;
+  padding: var(--dv2-space-4);
+  background: var(--dv2-paper-sunken);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-2);
+}
+
+.desk-v2 .dv2-cand-ins-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2);
+  margin: 0 0 var(--dv2-space-3);
+  font-size: var(--dv2-text-md);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-ins-key {
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-ins-value {
+  font-weight: 600;
+}
+
+.desk-v2 .dv2-cand-metrics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-v2 .dv2-metric {
+  margin: 0 0 var(--dv2-space-3);
+  padding: 0 0 var(--dv2-space-2);
+  border-bottom: var(--dv2-hairline) solid var(--dv2-rule);
+  overflow-wrap: anywhere;
+}
+
+.desk-v2 .dv2-metric:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.desk-v2 .dv2-metric-empty {
+  padding: var(--dv2-space-2);
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-muted);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-metric-label {
+  display: block;
+  font-size: var(--dv2-text-body);
+  font-weight: 600;
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-metric-figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2);
+  margin: var(--dv2-space-1) 0 0;
+}
+
+.desk-v2 .dv2-metric-value {
+  font-size: var(--dv2-text-md);
+  font-weight: 600;
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-metric-unit {
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-metric-window,
+.desk-v2 .dv2-metric-source,
+.desk-v2 .dv2-metric-reason {
+  display: block;
+  margin: var(--dv2-space-1) 0 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-metric-reason {
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-cand-compare {
+  margin: var(--dv2-space-3) 0 0;
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-cand-depth {
+  margin-bottom: var(--dv2-space-3);
+}
+
+.desk-v2 .dv2-cand-boundary {
+  margin: 0 0 var(--dv2-space-4);
+  max-width: var(--dv2-measure);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-sunken);
+  border-left: var(--dv2-outline-selected) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+}
+
+/* ---------------------------------------------------------------- W/A/S decision footer */
+.desk-v2 .dv2-cmd-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dv2-space-3);
+  margin: 0 0 var(--dv2-space-4);
+}
+
+/* three EQUAL-weight controls: identical size, identical treatment, no accent on one of them */
+.desk-v2 .dv2-cmd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--dv2-space-1);
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-3);
+  background: var(--dv2-paper-raised);
+  color: var(--dv2-ink);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  text-align: left;
+  border: var(--dv2-outline-hover) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-cmd:hover {
+  border-color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cmd:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+.desk-v2 .dv2-cmd[aria-expanded="true"] {
+  border-color: var(--dv2-state-selected-ink);
+  background: var(--dv2-accent-quiet);
+}
+
+.desk-v2 .dv2-cmd[disabled] {
+  color: var(--dv2-ink-faint);
+  background: var(--dv2-paper-sunken);
+  border-color: var(--dv2-rule);
+  cursor: not-allowed;
+}
+
+.desk-v2 .dv2-cmd-label {
+  font-weight: 600;
+}
+
+.desk-v2 .dv2-cmd-hint {
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-forms {
+  display: block;
+}
+
+.desk-v2 .dv2-cand-form {
+  margin: 0 0 var(--dv2-space-4);
+  padding: var(--dv2-space-4);
+  background: var(--dv2-paper);
+  border: var(--dv2-outline-selected) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-cand-form[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-form-title {
+  margin: 0 0 var(--dv2-space-2);
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-form-caveat {
+  margin: 0 0 var(--dv2-space-3);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-form-caveat-strong {
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-sunken);
+  border-left: var(--dv2-outline-selected) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-form-field {
+  margin: 0 0 var(--dv2-space-3);
+  padding: 0;
+  border: 0;
+}
+
+.desk-v2 .dv2-form-legend {
+  padding: 0;
+  margin: 0 0 var(--dv2-space-2);
+  font-size: var(--dv2-text-body);
+  font-weight: 600;
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-form-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dv2-space-2);
+}
+
+.desk-v2 .dv2-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dv2-space-2);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-choice-input {
+  min-width: var(--dv2-space-5);
+  min-height: var(--dv2-space-5);
+}
+
+.desk-v2 .dv2-form-label {
+  display: block;
+  margin: 0 0 var(--dv2-space-1);
+  font-size: var(--dv2-text-body);
+  font-weight: 600;
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-form-input {
+  display: block;
+  width: 100%;
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+}
+
+.desk-v2 .dv2-form-input:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+.desk-v2 .dv2-form-hint {
+  margin: var(--dv2-space-1) 0 0;
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dv2-space-3);
+  margin: var(--dv2-space-3) 0 0;
+}
+
+.desk-v2 .dv2-form-confirm,
+.desk-v2 .dv2-form-close {
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-4);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-form-confirm {
+  font-weight: 600;
+  border-color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-form-confirm[disabled] {
+  font-weight: 400;
+  color: var(--dv2-ink-faint);
+  background: var(--dv2-paper-sunken);
+  border-color: var(--dv2-rule);
+  cursor: not-allowed;
+}
+
+.desk-v2 .dv2-form-confirm:focus-visible,
+.desk-v2 .dv2-form-close:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+.desk-v2 .dv2-cand-announce {
+  margin: 0 0 var(--dv2-space-3);
+  max-width: var(--dv2-measure);
+  min-height: var(--dv2-space-5);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-records {
+  padding: var(--dv2-space-3) 0 0;
+  border-top: var(--dv2-hairline) solid var(--dv2-rule);
+}
+
+.desk-v2 .dv2-record-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-v2 .dv2-record {
+  margin: 0 0 var(--dv2-space-2);
+  padding: var(--dv2-space-2);
+  background: var(--dv2-paper);
+  border: var(--dv2-hairline) solid var(--dv2-rule);
+  border-radius: var(--dv2-radius-1);
+  overflow-wrap: anywhere;
+}
+
+.desk-v2 .dv2-record-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2);
+  margin: 0;
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-record-command {
+  font-weight: 600;
+}
+
+.desk-v2 .dv2-record-uid {
+  color: var(--dv2-ink-faint);
+}
+
+.desk-v2 .dv2-record-body {
+  margin: var(--dv2-space-1) 0 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-record-empty {
+  margin: var(--dv2-space-2) 0 0;
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-record-empty[hidden] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- in-view Context Coach (non-modal) */
+.desk-v2 .dv2-cand-coach {
+  display: block;
+  margin: var(--dv2-space-6) 0 0;
+  padding: var(--dv2-space-4);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-outline-selected) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-2);
+}
+
+.desk-v2 .dv2-cand-coach[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-cand-coach-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dv2-space-2) var(--dv2-space-3);
+  margin: 0 0 var(--dv2-space-2);
+}
+
+.desk-v2 .dv2-cand-coach-kicker {
+  margin: 0;
+  font-size: var(--dv2-text-body);
+  font-weight: 600;
+  color: var(--dv2-ink-muted);
+}
+
+.desk-v2 .dv2-cand-coach-close {
+  margin-left: auto;
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-2) var(--dv2-space-3);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-cand-coach-close:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+.desk-v2 .dv2-cand-coach-term {
+  margin: 0 0 var(--dv2-space-2);
+  font-size: var(--dv2-text-md);
+  line-height: var(--dv2-leading-tight);
+  color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-coach-lines {
+  margin: 0;
+}
+
+.desk-v2 .dv2-cand-coach-line {
+  margin: 0 0 var(--dv2-space-1);
+  max-width: var(--dv2-measure);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-body);
+  color: var(--dv2-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.desk-v2 .dv2-cand-coach-key {
+  font-weight: 600;
+  color: var(--dv2-ink);
+}
+
+/* SPEC 4.3: the coach's raw-evidence control. In-app only (no href, no network): it opens and focuses
+   the originating rail item's own raw drill through aria-controls. A text-sized control inside a coach
+   line, so it keeps the declared 44px minimum target the other buttons in this view use. */
+.desk-v2 .dv2-cand-coach-evidence[hidden] {
+  display: none;
+}
+
+.desk-v2 .dv2-cand-coach-evidence-open {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--dv2-target-min);
+  min-height: var(--dv2-target-min);
+  padding: var(--dv2-space-1) var(--dv2-space-2);
+  font-family: var(--dv2-font-ui);
+  font-size: var(--dv2-text-body);
+  line-height: var(--dv2-leading-tight);
+  text-align: left;
+  color: var(--dv2-ink);
+  background: var(--dv2-paper-raised);
+  border: var(--dv2-hairline) solid var(--dv2-rule-strong);
+  border-radius: var(--dv2-radius-1);
+  cursor: pointer;
+}
+
+.desk-v2 .dv2-cand-coach-evidence-open:hover {
+  border-color: var(--dv2-ink);
+}
+
+.desk-v2 .dv2-cand-coach-evidence-open:focus-visible {
+  outline: var(--dv2-focus-width) solid var(--dv2-focus-color);
+  outline-offset: var(--dv2-focus-offset);
+}
+
+/* ---------------------------------------------------------------- narrow view: everything stacks */
+@media (max-width: 1100px) {
+  .desk-v2 .dv2-rail-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1101px) {
+  .desk-v2 .dv2-cand-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .desk-v2 .dv2-cand-head,
+  .desk-v2 .dv2-cand-chart,
+  .desk-v2 .dv2-cand-rail,
+  .desk-v2 .dv2-cand-decision,
+  .desk-v2 .dv2-cand-inspector,
+  .desk-v2 .dv2-cand-coach {
+    padding: var(--dv2-space-3);
+  }
+
+  .desk-v2 .dv2-cmd-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- reduced-motion parity */
+@media (prefers-reduced-motion: reduce) {
+  .desk-v2 .dv2-cmd,
+  .desk-v2 .dv2-rail-label,
+  .desk-v2 .dv2-cand-term,
+  .desk-v2 .dv2-raw-summary {
+    transition: none;
+  }
+}
+/* END BLOCK: candidate */

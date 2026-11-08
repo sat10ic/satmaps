@@ -1,0 +1,3827 @@
+{
+ "teacher": "Sakata/Homma (Prakash) - rule ledger",
+ "source_file": "definitive_sakatas_homma_prakash_trading_manual.md",
+ "source_dir": "C:/Users/satta/Downloads/Tradetm/anthology/others",
+ "rules": [
+  {
+   "label": "Five-question system order",
+   "type": "process",
+   "sec": "1",
+   "rule": "Build the system in this order: market timing, stock selection, entry, size and stop, exit. Answer each before the market forces an emotional answer.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Hierarchy stops a setup in a poor environment being traded like one in a broad expansion.",
+   "cod": "discretionary",
+   "proxy": "Ordered gates: market state, then RS list, then entry class, then size, then exit policy.",
+   "delta": "NEW",
+   "note": "Architecture doc Tier 3 has no decision hierarchy.",
+   "from": "# 1. The Central Dogma",
+   "to": "# 2. Price First",
+   "id": "SK-001",
+   "lines": [
+    59,
+    85
+   ]
+  },
+  {
+   "label": "Price is primary evidence",
+   "type": "context",
+   "sec": "2",
+   "rule": "Price is the primary signal. Breadth, momentum, RS, volume and AVWAP are confirmation or context. Breadth cannot override a broken chart.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Indicators lag and can disagree; price is the observable outcome.",
+   "cod": "EOD",
+   "proxy": "Price-structure gate applied before any breadth reading.",
+   "delta": "NEW",
+   "from": "# 2. Price First",
+   "to": "# 3. Trading Is",
+   "id": "SK-002",
+   "lines": [
+    87,
+    123
+   ]
+  },
+  {
+   "label": "Probabilistic: react to evidence",
+   "type": "process",
+   "sec": "3",
+   "rule": "Anticipate possible paths but react to evidence. A valid setup can fail; a shakeout can become a breakdown; a DTL breakout can go sideways.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Prevents surprise-driven action.",
+   "cod": "discretionary",
+   "proxy": "Pre-written bullish/bearish/sideways triggers per setup.",
+   "delta": "NEW",
+   "from": "# 3. Trading Is Probabilistic",
+   "to": "# 4. Personal System",
+   "id": "SK-003",
+   "lines": [
+    125,
+    161
+   ]
+  },
+  {
+   "label": "Learn, test, keep what fits",
+   "type": "process",
+   "sec": "4",
+   "rule": "Learn from other traders, test, observe own results, keep what fits, discard the rest, then build an own system. A valid entry can be wrong for the trader.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Personal fit of style, execution and psychology.",
+   "cod": "discretionary",
+   "proxy": "Journal tag per entry class (see journal rules).",
+   "delta": "NEW",
+   "from": "# 4. Personal System",
+   "to": "# PART II",
+   "id": "SK-004",
+   "lines": [
+    163,
+    201
+   ]
+  },
+  {
+   "label": "Market x stock x setup multiplier",
+   "type": "context",
+   "sec": "8",
+   "rule": "Good setup, good stock and good market together give better odds of follow-through. Market is an operating environment, not binary.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Follow-through odds compound across the three layers.",
+   "cod": "EOD",
+   "proxy": "Market-state tag from breadth rules.",
+   "delta": "NEW",
+   "from": "# 8. Why Time the Market?",
+   "to": "# 9. Price-Based",
+   "id": "SK-005",
+   "lines": [
+    332,
+    370
+   ]
+  },
+  {
+   "label": "Stage gate",
+   "type": "context",
+   "sec": "5",
+   "rule": "Stage 2 is primary long territory; Stage 1 acceptable only for patient or reversal trades; Stage 3 generally unattractive for fresh trend longs; Stage 4 avoid for long-only trend following. Best Stage-2 entries are early.",
+   "nums": "stage labels only; no numeric stage test in manual",
+   "state": "Stage 2 advancing; Stage 4 declining",
+   "mech": "Early Stage 2 keeps the stop near a fresh structural pivot with room to run.",
+   "cod": "EOD",
+   "proxy": "Stage definition unspecified; a proxy must be chosen and validated.",
+   "delta": "NEW",
+   "from": "# 5. Stage Analysis",
+   "to": "# 6. Trend vs Momentum",
+   "id": "SK-006",
+   "lines": [
+    205,
+    237
+   ]
+  },
+  {
+   "label": "Momentum as rate of change over lookback",
+   "type": "context",
+   "sec": "6",
+   "rule": "Momentum = (Close now - Close X sessions ago) / Close X sessions ago x 100, normalised by lookback. Swing 10-20 sessions; positional about 50 sessions. Match timeframe.",
+   "nums": "10-20 sessions swing; about 50 sessions positional",
+   "state": "trend and momentum are separate axes",
+   "mech": "Trend gives direction; momentum gives force. Mismatched lookbacks give opposite readings.",
+   "cod": "EOD",
+   "proxy": "ROC(10-20) and ROC(50) on closes.",
+   "delta": "NEW",
+   "from": "# 6. Trend vs Momentum",
+   "to": "# 7. Absolute",
+   "id": "SK-007",
+   "lines": [
+    239,
+    284
+   ]
+  },
+  {
+   "label": "Absolute vs persistent momentum",
+   "type": "process",
+   "sec": "7",
+   "rule": "Explosive (absolute) momentum and persistent (grinding) momentum need different execution. A tight stop suited to explosive moves repeatedly shakes persistent trends; a wide slow stop wastes capital on short velocity trades.",
+   "nums": "none",
+   "state": "explosive vs persistent",
+   "mech": "Stop width must match the momentum character.",
+   "cod": "discretionary",
+   "proxy": "Classify by short vs long ROC; cut-off unspecified.",
+   "delta": "NEW",
+   "from": "# 7. Absolute Momentum",
+   "to": "# PART III",
+   "id": "SK-008",
+   "lines": [
+    286,
+    328
+   ]
+  },
+  {
+   "label": "Price-structure timing ladder",
+   "type": "market",
+   "sec": "9",
+   "rule": "Long-only timing from price: higher low, break of prior swing high, higher high = trend confirmation. A major index breaking out of a prolonged base can justify materially more aggression.",
+   "nums": "none",
+   "state": "uptrend confirmation",
+   "mech": "Observable structure needs no indicator.",
+   "cod": "EOD",
+   "proxy": "Swing-pivot detector; index base-breakout test (threshold unspecified).",
+   "delta": "NEW",
+   "from": "# 9. Price-Based Market Timing",
+   "to": "# 10. Percentage",
+   "id": "SK-009",
+   "lines": [
+    372,
+    398
+   ]
+  },
+  {
+   "label": "Percent-above-MA oscillators",
+   "type": "breadth-model",
+   "sec": "10",
+   "rule": "Percent of universe above 20DMA (swing), 50DMA (positional), 200DMA (long term); bounded 0-100. Compression toward low values flags broad oversold; expansion toward high flags participation. 20/50/80 zones are heuristics.",
+   "nums": "20/50/80 zones (heuristic)",
+   "state": "oversold vs broad participation",
+   "mech": "Breadth of participation across the universe.",
+   "cod": "EOD",
+   "proxy": "Percent of universe above each DMA from daily closes.",
+   "delta": "NEW",
+   "note": "Umang uses 10/20/50/200 EMA zones with different values (see Umang file).",
+   "from": "# 10. Percentage Above",
+   "to": "# 11. Net",
+   "id": "SK-010",
+   "lines": [
+    400,
+    426
+   ]
+  },
+  {
+   "label": "Net 4% movers",
+   "type": "breadth-model",
+   "sec": "11",
+   "rule": "Net 4% Movers = count(stocks up >=4%) minus count(stocks down >=4%). Bounce confirmation when it crosses above 0. It confirms price; it does not replace price.",
+   "nums": "4% threshold; cross > 0",
+   "state": "bounce confirmation",
+   "mech": "Net count of upside vs downside bursts.",
+   "cod": "EOD",
+   "proxy": "Close-to-close returns over the universe.",
+   "delta": "NEW",
+   "note": "A count difference, not the ratio used in Umang 4.5R.",
+   "from": "# 11. Net 4% Movers",
+   "to": "# 12. ORBO",
+   "id": "SK-011",
+   "lines": [
+    428,
+    455
+   ],
+   "field_manual_refinement": [
+    "field_manual_refinement (img015_image84.png): zone reading, no numbers. -4% movers dominate -> broad downside force; balance near zero -> pressure equalising; +4% movers dominate -> upside force gaining control."
+   ]
+  },
+  {
+   "label": "ORBO vs ORBD internals",
+   "type": "breadth-model",
+   "sec": "12",
+   "rule": "Count opening-range breakouts (ORBO) vs breakdowns (ORBD). ORBO exceeding ORBD with an unusual spike against the preceding decline means internals improving. 5-minute view for early detection; 75-minute aggregation for broader confirmation.",
+   "nums": "5-min; 75-min; spike threshold unspecified",
+   "state": "short-term internal improvement",
+   "mech": "Intraday participation direction.",
+   "cod": "intraday",
+   "proxy": "5-min opening-range break counts; spike rule unspecified.",
+   "delta": "NEW",
+   "from": "# 12. ORBO vs ORBD",
+   "to": "# 13. Shakeout",
+   "id": "SK-012",
+   "lines": [
+    457,
+    479
+   ]
+  },
+  {
+   "label": "Shakeout-count spike",
+   "type": "breadth-model",
+   "sec": "13",
+   "rule": "Shakeout count often spikes on the bounce day or the day before, not guaranteed. A mild correction may give no spike. Inspect index candles for long lower tails as support evidence.",
+   "nums": "spike threshold unspecified",
+   "state": "reversal",
+   "mech": "Many stocks break pivots briefly and reclaim during a reversal.",
+   "cod": "EOD",
+   "proxy": "Count of shakeouts (rule in shakeout section) over universe.",
+   "delta": "NEW",
+   "note": "Presented as correlation evidence, not certainty.",
+   "from": "# 13. Shakeout Breadth",
+   "to": "# 14. Momentum",
+   "id": "SK-013",
+   "lines": [
+    481,
+    496
+   ]
+  },
+  {
+   "label": "Momentum breadth bands",
+   "type": "breadth-model",
+   "sec": "14",
+   "rule": ">0 bullish bias; >0 and rising very bullish; about +0.8 to +1.0 overbought/pullback-prone; 5-SMA cross down = correction confirmation. Mirror: <0 bearish; about -0.8 to -1.0 oversold/bounce-prone; 5-SMA cross up = bounce confirmation.",
+   "nums": "0; +/-0.8 to +/-1.0; 5-SMA cross",
+   "state": "cyclical",
+   "mech": "Aggregate momentum mean-reverts at extremes.",
+   "cod": "EOD",
+   "proxy": "Universe-average ROC; normalisation unspecified.",
+   "delta": "NEW",
+   "note": "Scale depends on implementation; manual says tie it to the original indicator definition.",
+   "from": "# 14. Momentum Breadth",
+   "to": "# 15. Landry",
+   "id": "SK-014",
+   "lines": [
+    498,
+    529
+   ]
+  },
+  {
+   "label": "Landry hard-momentum count",
+   "type": "breadth-model",
+   "sec": "15",
+   "rule": "Stock is hard momentum when ADX(14) >= 30 AND +DI(14) > -DI(14). Breadth = count or percent of tradable universe. Example: 200-250 qualifying, described as about >20% of universe. Bullish threshold is universe-dependent.",
+   "nums": "ADX(14)>=30; +DI>-DI; example 200-250; about >20%",
+   "state": "share of universe in strong trend",
+   "mech": "Breadth of directional trend strength.",
+   "cod": "EOD",
+   "proxy": "ADX/DI from daily OHLC.",
+   "delta": "NEW",
+   "note": "Denominator not stated. The 200-250 vs about 20% pairing implies a universe of roughly 1,000-1,250 (derived, unverified).",
+   "from": "# 15. Landry Momentum Score",
+   "to": "# 16. Minervini",
+   "id": "SK-015",
+   "lines": [
+    531,
+    570
+   ]
+  },
+  {
+   "label": "Money state: level x direction",
+   "type": "breadth-model",
+   "sec": "8 and 15",
+   "rule": "Money state from breadth level vs threshold and its direction: above + rising = EASY; above + falling = HARD; below + rising = HARD; below + falling = NO MONEY.",
+   "nums": "threshold unspecified in general",
+   "state": "four-state",
+   "mech": "Rising breadth can outweigh a low level; falling breadth can outweigh a high level.",
+   "cod": "EOD",
+   "proxy": "Level vs threshold series (Landry or Minervini) plus slope.",
+   "delta": "NEW",
+   "note": "Four-state table is in the section 8 diagram and section 15; states used in 171-174.",
+   "from": "# 8. Why Time the Market?",
+   "to": "# 9. Price-Based",
+   "id": "SK-016",
+   "lines": [
+    332,
+    370
+   ]
+  },
+  {
+   "label": "Minervini 7-condition template",
+   "type": "setup",
+   "sec": "16",
+   "rule": "Stock qualifies when: (1) close > 150SMA and 200SMA; (2) 150SMA > 200SMA; (3) 200SMA rising for at least about 3 months; (4) 50SMA > 150SMA and 200SMA; (5) close > 50SMA; (6) close within 25% of 52-week high; (7) close at least 30% above 52-week low.",
+   "nums": "25% of 52w high; 30% above 52w low; about 3 months 200SMA rising (session count unspecified)",
+   "state": "Stage-2 stock",
+   "mech": "Stage-2 characterisation by moving-average stack and range position.",
+   "cod": "EOD",
+   "proxy": "Exact formulas on daily closes; 'about 3 months' = unspecified session count.",
+   "delta": "NEW",
+   "from": "# 16. Minervini Trend-Template Breadth",
+   "to": "# 17. Breadth Is",
+   "id": "SK-017",
+   "lines": [
+    572,
+    597
+   ]
+  },
+  {
+   "label": "Minervini count regime (~400)",
+   "type": "breadth-model",
+   "sec": "16, 126",
+   "rule": "Count of qualifying NSE stocks above about 400 = bullish regime; below about 400 = bearish. Valid only for the same universe. Use percentage if universe changes materially. Never hard-code a count without its denominator.",
+   "nums": "about 400 count",
+   "state": "bullish vs bearish",
+   "mech": "Breadth of Stage-2 names.",
+   "cod": "EOD",
+   "proxy": "Percent of universe meeting the template.",
+   "delta": "NEW",
+   "from": "above ~400 qualifying NSE stocks",
+   "to": "Use the *percentage*",
+   "id": "SK-018",
+   "lines": [
+    589,
+    593
+   ]
+  },
+  {
+   "label": "Breadth as risk dial",
+   "type": "market",
+   "sec": "17",
+   "rule": "Breadth sets aggression: bull = hold squats more; dicey = partial de-risk faster; bear = do not initiate longs.",
+   "nums": "none",
+   "state": "bull / dicey / bear",
+   "mech": "Environment sets tolerance for squats and initiation.",
+   "cod": "EOD",
+   "proxy": "Money state to policy map.",
+   "delta": "NEW",
+   "from": "# 17. Breadth Is a Risk Dial",
+   "to": "# PART IV",
+   "id": "SK-019",
+   "lines": [
+    599,
+    622
+   ]
+  },
+  {
+   "label": "Trade leaders by timeframe RS",
+   "type": "context",
+   "sec": "18-19",
+   "rule": "Trade leaders, not just identify them. RS lookback must match trader timeframe: 20D RS swing, 50D positional, longer structural. Different RS tools should agree when on the same timeframe; if they disagree, suspect a timeframe or formula mismatch first.",
+   "nums": "20D; 50D",
+   "state": "all",
+   "mech": "RS is relative performance; the horizon sets its meaning.",
+   "cod": "EOD",
+   "proxy": "RS = stock/benchmark ROC over 20 or 50 sessions.",
+   "delta": "NEW",
+   "from": "# 18. Trade Leaders",
+   "to": "# 20. Ways",
+   "id": "SK-020",
+   "lines": [
+    626,
+    660
+   ]
+  },
+  {
+   "label": "RS visual methods",
+   "type": "context",
+   "sec": "20",
+   "rule": "Stock/benchmark ratio rising = outperforming; falling = underperforming. Other valid views: naked-chart holding on weak days, side-by-side slopes, RS indicators, RRG. Understand RS rather than collecting indicators.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Relative performance; holding on weak days.",
+   "cod": "EOD",
+   "proxy": "Ratio series vs benchmark.",
+   "delta": "NEW",
+   "from": "# 20. Ways to Visualize",
+   "to": "# 21. Increasing",
+   "id": "SK-021",
+   "lines": [
+    662,
+    700
+   ]
+  },
+  {
+   "label": "Improving RS over high RS",
+   "type": "context",
+   "sec": "21",
+   "rule": "Prioritise direction of RS improvement over current level. Example series 95-90-84 (high but weakening) vs 55-68-81 (lower start, strengthening); examples only.",
+   "nums": "examples only",
+   "state": "emerging leader",
+   "mech": "Leadership change shows in slope before rank.",
+   "cod": "EOD",
+   "proxy": "RS rank slope over N sessions (N unspecified).",
+   "delta": "NEW",
+   "from": "# 21. Increasing RS vs High RS",
+   "to": "# 22. Sector",
+   "id": "SK-022",
+   "lines": [
+    702,
+    720
+   ]
+  },
+  {
+   "label": "Group confirmation",
+   "type": "context",
+   "sec": "22",
+   "rule": "Hierarchy market, then sector/industry, then stock. Strength counts more when the group confirms. Used for setup priority, reversals, Momentum Burst, IPO themes, Strong Start filter and positional entries.",
+   "nums": "none",
+   "state": "group leadership",
+   "mech": "Group tailwind.",
+   "cod": "EOD",
+   "proxy": "Industry RS rank.",
+   "delta": "NEW",
+   "from": "# 22. Sector and Group Strength",
+   "to": "# PART V",
+   "id": "SK-023",
+   "lines": [
+    722,
+    745
+   ]
+  },
+  {
+   "label": "Tightness is risk geometry",
+   "type": "setup",
+   "sec": "23",
+   "rule": "Tightness = reduced range, often with reduced volume. It is a risk geometry, not a pattern name: smaller uncertainty around the pivot allows a clearly defined stop.",
+   "nums": "none",
+   "state": "pre-breakout compression",
+   "mech": "Narrower range shortens invalidation distance.",
+   "cod": "EOD",
+   "proxy": "Range / ATR (see ATR-relative rule).",
+   "delta": "NEW",
+   "from": "# 23. What Tightness Means",
+   "to": "# 24. Tightness",
+   "id": "SK-024",
+   "lines": [
+    749,
+    776
+   ]
+  },
+  {
+   "label": "Low-risk recipe across patterns",
+   "type": "entry",
+   "sec": "24",
+   "rule": "Low-risk entries across inside-bar breakouts, cheats, pullbacks, ACR, BBB and Strong Start pullbacks share four features: strong stock, logical location, tight price action, clear invalidation.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Common risk logic across entry shapes.",
+   "cod": "discretionary",
+   "proxy": "Gate on RS, location tag, range/ATR and a defined stop.",
+   "delta": "NEW",
+   "from": "# 24. Tightness Can Exist",
+   "to": "# 25. ATR",
+   "id": "SK-025",
+   "lines": [
+    778,
+    805
+   ]
+  },
+  {
+   "label": "ATR-relative tightness",
+   "type": "setup",
+   "sec": "25 and 73",
+   "rule": "Judge tightness against the stock's own ATR, not a fixed percent. Use absolute range %, range/ATR and the recent historical range distribution together. A 3% bar can be large for one stock and small for another.",
+   "nums": "ATR(10) used in TIB rule; other ATR lengths unspecified",
+   "state": "all",
+   "mech": "Normalises volatility per stock.",
+   "cod": "EOD",
+   "proxy": "range/ATR(10); range percentile over a lookback (length unspecified).",
+   "delta": "NEW",
+   "from": "# 25. ATR-Relative Tightness",
+   "to": "# PART VI",
+   "id": "SK-026",
+   "lines": [
+    807,
+    827
+   ]
+  },
+  {
+   "label": "Four master entry types",
+   "type": "entry",
+   "sec": "26",
+   "rule": "Two axes: breakout vs pullback; anticipation vs confirmation. Anticipation = earlier, smaller stop, lower certainty. Confirmation = later, wider stop, more evidence.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Explicit certainty vs price trade-off.",
+   "cod": "discretionary",
+   "proxy": "Tag each planned entry with its class.",
+   "delta": "NEW",
+   "from": "# 26. The Four Master Entry Types",
+   "to": "# 27. Confirmation",
+   "id": "SK-027",
+   "lines": [
+    831,
+    848
+   ],
+   "field_manual_refinement": [
+    "field_manual_refinement: the two-axis matrix now has an explicit cell map in SK-177 (figure img090_image159.png)."
+   ]
+  },
+  {
+   "label": "Confirmation costs price",
+   "type": "entry",
+   "sec": "27",
+   "rule": "Confirmation buys higher success probability at the cost of later price, wider stop and less upside. Anticipation buys better price and smaller stop at the cost of more failed attempts. Choose per setup, market, account size and trader.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Evidence vs price efficiency trade-off.",
+   "cod": "discretionary",
+   "proxy": "Entry-class selection rule (unspecified).",
+   "delta": "NEW",
+   "from": "# 27. Confirmation Has a Cost",
+   "to": "# 28. The Seven",
+   "id": "SK-028",
+   "lines": [
+    850,
+    882
+   ]
+  },
+  {
+   "label": "O'Neil pivot breakout",
+   "type": "entry",
+   "sec": "28.1",
+   "rule": "Entry as price breaks the pivotal resistance near the upper part of the base. Classic confirmation entry.",
+   "nums": "upper part of base (no percent)",
+   "state": "Stage-2 base",
+   "mech": "Confirmed demand through resistance.",
+   "cod": "EOD",
+   "proxy": "Pivot = high of the upper base zone (definition unspecified).",
+   "delta": "NEW",
+   "from": "28.1 O'Neil Pivot",
+   "to": "28.2 Cheat Pivot",
+   "id": "SK-029",
+   "lines": [
+    888,
+    902
+   ]
+  },
+  {
+   "label": "Cheat and low-cheat pivot",
+   "type": "entry",
+   "sec": "28.2-28.3",
+   "rule": "Cheat pivot: breakout from a tight range inside the base, usually the middle third. Low-cheat: same logic in the lower third; earlier, lower risk, lower confirmation.",
+   "nums": "middle third; lower third",
+   "state": "base in progress",
+   "mech": "Early entry inside the base before the final pivot.",
+   "cod": "EOD",
+   "proxy": "Base position from base high and low (thirds).",
+   "delta": "NEW",
+   "from": "28.2 Cheat Pivot Breakout",
+   "to": "28.4 DTL Breakout",
+   "id": "SK-030",
+   "lines": [
+    904,
+    932
+   ]
+  },
+  {
+   "label": "DTL breakout is anticipation",
+   "type": "entry",
+   "sec": "28.4",
+   "rule": "Break of a downward-sloping trendline. It is an anticipation entry and does not prove the higher-timeframe trend has reversed.",
+   "nums": "none",
+   "state": "downtrend turning",
+   "mech": "Trendline break before the structural pivot.",
+   "cod": "EOD",
+   "proxy": "Trendline through lower highs.",
+   "delta": "NEW",
+   "from": "28.4 DTL Breakout",
+   "to": "28.5 BOB",
+   "id": "SK-031",
+   "lines": [
+    934,
+    952
+   ]
+  },
+  {
+   "label": "BOB (bullish-on-bullish)",
+   "type": "entry",
+   "sec": "28.5",
+   "rule": "Break above the rising boundary of a very strong base that slopes upward.",
+   "nums": "none",
+   "state": "rising base",
+   "mech": "Break of a sloped boundary.",
+   "cod": "EOD",
+   "proxy": "Upper-boundary slope.",
+   "delta": "NEW",
+   "from": "28.5 BOB",
+   "to": "28.6 PBA",
+   "id": "SK-032",
+   "lines": [
+    954,
+    960
+   ]
+  },
+  {
+   "label": "PBA vs PBC pullback entries",
+   "type": "entry",
+   "sec": "28.6-28.7",
+   "rule": "PBA: enter at support before reversal is confirmed (lowest price, tightest risk, higher skill). PBC: wait for lower-timeframe confirmation (higher success, worse price, wider stop).",
+   "nums": "none",
+   "state": "pullback",
+   "mech": "Anticipation vs confirmation applied to support.",
+   "cod": "intraday",
+   "proxy": "Support touch plus lower-timeframe reversal candle.",
+   "delta": "NEW",
+   "from": "28.6 PBA",
+   "to": "# 29. DTL",
+   "id": "SK-033",
+   "lines": [
+    962,
+    982
+   ]
+  },
+  {
+   "label": "DTL quality numbers",
+   "type": "setup",
+   "sec": "29",
+   "rule": "DTL quality: (a) at least one higher low already present; (b) latest pivot-high to pivot-low range small: under 5-6% attractive. DTL entry must give a meaningful price advantage; a 4-5% gap to the main pivot is questioned.",
+   "nums": "under 5-6%; about 4-5%",
+   "state": "base before reversal",
+   "mech": "Half of the HH-HL sequence already present; small final leg means a close stop.",
+   "cod": "EOD",
+   "proxy": "Pivot-to-pivot percent range.",
+   "delta": "NEW",
+   "from": "# 29. DTL Breakout Quality",
+   "to": "# PART VII",
+   "id": "SK-034",
+   "lines": [
+    984,
+    1018
+   ]
+  },
+  {
+   "label": "Flag anatomy",
+   "type": "setup",
+   "sec": "30",
+   "rule": "A flag = pole (shows demand), mast (digestion), breakout (tests whether demand resumes).",
+   "nums": "none",
+   "state": "continuation",
+   "mech": "Demand, digestion, resumption.",
+   "cod": "EOD",
+   "proxy": "Pole and mast detector (parameters unspecified).",
+   "delta": "NEW",
+   "from": "# 30. The Flag",
+   "to": "# 31. Seven",
+   "id": "SK-035",
+   "lines": [
+    1022,
+    1044
+   ]
+  },
+  {
+   "label": "Seven flag criteria",
+   "type": "setup",
+   "sec": "31",
+   "rule": "Seven traits: (1) true pole, most candles making HH/HL; (2) massive pole volume (multiple unspecified); (3) orderly pullback with smaller candles and falling volatility; (4) pullback under about 20% of pole good, under about 10% exceptional; (5) volume lower and falling through pullback; (6) mast at least about one-fifth of pole candle count, over 20 bars called constructive; (7) higher relative volume at breakout.",
+   "nums": "20%; 10%; 1/5 of pole candle count; over 20 bars; pole volume multiple unspecified",
+   "state": "continuation",
+   "mech": "Strength of demand, quality of digestion.",
+   "cod": "EOD",
+   "proxy": "Pole % gain; pullback % of pole; mast bar count; RVOL at breakout.",
+   "delta": "NEW",
+   "from": "# 31. Seven Characteristics",
+   "to": "# 32. High",
+   "id": "SK-036",
+   "lines": [
+    1046,
+    1060
+   ]
+  },
+  {
+   "label": "High tight flag thresholds",
+   "type": "setup",
+   "sec": "32",
+   "rule": "HTF: pole gain over 100%; pole about 6-10 weeks; mast correction under 25%; mast about 3-5 weeks. Breakout volume above mast volume adds confidence.",
+   "nums": "over 100%; 6-10 weeks; under 25%; 3-5 weeks",
+   "state": "extreme strength",
+   "mech": "Extreme momentum with shallow digestion.",
+   "cod": "EOD",
+   "proxy": "Weekly bars.",
+   "delta": "NEW",
+   "from": "# 32. High Tight Flag",
+   "to": "# 33. HTF Pivot",
+   "id": "SK-037",
+   "lines": [
+    1062,
+    1091
+   ]
+  },
+  {
+   "label": "Ordinary flag retrace ceiling 40%",
+   "type": "setup",
+   "sec": "32",
+   "rule": "Ordinary flag: a healthy mast should not retrace more than about 40% of the pole. Coexists with the 20% (good) and 10% (exceptional) tiers in section 31.",
+   "nums": "about 40% ceiling; under 20% preferred",
+   "state": "continuation",
+   "mech": "Retrace depth as a health measure.",
+   "cod": "EOD",
+   "proxy": "Retrace % of pole.",
+   "delta": "REFINE",
+   "note": "Two thresholds for flag depth (20%/10% vs 40%) are not reconciled by the manual.",
+   "from": "The general flag write-up also says",
+   "to": "HTF is therefore the extreme-strength subset.",
+   "id": "SK-038",
+   "lines": [
+    1073,
+    1073
+   ]
+  },
+  {
+   "label": "HTF pivot choice by mast slope",
+   "type": "entry",
+   "sec": "33",
+   "rule": "Flat mast: one pivot near pole high. Down-sloping mast: two possible pivots (descending mast resistance; pole high). Rising mast: ascending mast resistance can be preferred; rising masts can be faulty; volume character decides.",
+   "nums": "none",
+   "state": "flag",
+   "mech": "Mast slope defines the resistance.",
+   "cod": "EOD",
+   "proxy": "Mast slope and pivot list.",
+   "delta": "NEW",
+   "from": "# 33. HTF Pivot Choice",
+   "to": "# 34. HTF as",
+   "id": "SK-039",
+   "lines": [
+    1093,
+    1116
+   ]
+  },
+  {
+   "label": "HTF count as breadth signal",
+   "type": "breadth-model",
+   "sec": "34",
+   "rule": "Count of HTFs across the market: many during strong bull phases; falling count while the index stays high = divergence; very low count = no extreme momentum. Observational, no thresholds.",
+   "nums": "none",
+   "state": "bull phase",
+   "mech": "Extreme-momentum participation.",
+   "cod": "EOD",
+   "proxy": "Daily HTF scan count (criteria in the HTF rule).",
+   "delta": "NEW",
+   "from": "# 34. HTF as a Breadth Signal",
+   "to": "# PART VIII",
+   "id": "SK-040",
+   "lines": [
+    1118,
+    1130
+   ]
+  },
+  {
+   "label": "Seven bullish reversal bases",
+   "type": "setup",
+   "sec": "35",
+   "rule": "Seven structures: ascending triangle, symmetrical triangle, double bottom, triple bottom, rectangle, inverse head-and-shoulders, rounding bottom. Geometry encodes different supply/demand sequences.",
+   "nums": "none",
+   "state": "bottoming",
+   "mech": "Different supply/demand sequences.",
+   "cod": "discretionary",
+   "proxy": "Shape classifiers (no numeric rules in manual).",
+   "delta": "NEW",
+   "from": "# 35. Bullish Reversal Bases",
+   "to": "# 36. Ascending",
+   "id": "SK-041",
+   "lines": [
+    1134,
+    1148
+   ]
+  },
+  {
+   "label": "Ascending triangle: volume and timing",
+   "type": "entry",
+   "sec": "36",
+   "rule": "Volume contracts on successive down legs; breakout on relatively higher volume. Prefer breakout around two-thirds of pattern length; breakouts near the apex are more failure-prone.",
+   "nums": "about two-thirds of pattern length",
+   "state": "bottoming",
+   "mech": "Demand absorbs supply; late apex breaks fail more.",
+   "cod": "EOD",
+   "proxy": "Pattern length in bars; breakout bar at about 2/3.",
+   "delta": "NEW",
+   "from": "# 36. Ascending Triangle Reversal",
+   "to": "# 37. Symmetrical",
+   "id": "SK-042",
+   "lines": [
+    1150,
+    1179
+   ]
+  },
+  {
+   "label": "Symmetrical triangle",
+   "type": "setup",
+   "sec": "37",
+   "rule": "Lower highs and higher lows with contracting volatility; volume contracts on down legs; expansion on breakout preferred; breakout too close to apex less attractive; more often continuation than reversal.",
+   "nums": "none",
+   "state": "balance",
+   "mech": "Compression of two-sided supply and demand.",
+   "cod": "EOD",
+   "proxy": "Distance to apex.",
+   "delta": "NEW",
+   "from": "# 37. Symmetrical Triangle Reversal",
+   "to": "# PART IX",
+   "id": "SK-043",
+   "lines": [
+    1181,
+    1206
+   ]
+  },
+  {
+   "label": "ACR prerequisites",
+   "type": "setup",
+   "sec": "39",
+   "rule": "Confirmed early Stage 2; price above or around 50DMA and 200DMA; clear ascending channel; supporting trendline with at least two touch points.",
+   "nums": ">=2 touches; 50DMA; 200DMA",
+   "state": "early Stage 2",
+   "mech": "Channel gives a repeatable support zone.",
+   "cod": "EOD",
+   "proxy": "Channel fit on daily closes.",
+   "delta": "NEW",
+   "from": "# 39. ACR Prerequisites",
+   "to": "# 40. ACR Entry",
+   "id": "SK-044",
+   "lines": [
+    1233,
+    1242
+   ]
+  },
+  {
+   "label": "ACR entries and stop",
+   "type": "entry",
+   "sec": "40",
+   "rule": "Anticipation: enter as price tests channel support, looking for lower wicks (smaller stop, more failed reversals). Confirmation: wait for a bullish reversal candle away from support (wider stop, more evidence). Stop about 0.5-1% below swing-low candle low; setup-specific, not a portfolio rule.",
+   "nums": "0.5-1% below swing-low candle low",
+   "state": "channel support",
+   "mech": "Support test vs confirmed reversal.",
+   "cod": "EOD",
+   "proxy": "Touch tolerance unspecified.",
+   "delta": "NEW",
+   "from": "# 40. ACR Entry",
+   "to": "# 41. ACR Management",
+   "id": "SK-045",
+   "lines": [
+    1244,
+    1279
+   ]
+  },
+  {
+   "label": "ACR management",
+   "type": "exit",
+   "sec": "41",
+   "rule": "At channel resistance: exit, partially exit, or hold if the long-term trend is intact. A later return to channel support can be an average-up for a winner. Do not sell the whole position at the top merely to rebuy lower. A channel break upward becomes BOB behaviour.",
+   "nums": "none",
+   "state": "channel top",
+   "mech": "Partial de-risk plus re-entry at support.",
+   "cod": "EOD",
+   "proxy": "Distance to channel top.",
+   "delta": "NEW",
+   "from": "# 41. ACR Management",
+   "to": "# PART X",
+   "id": "SK-046",
+   "lines": [
+    1281,
+    1297
+   ]
+  },
+  {
+   "label": "IPO index RS filter",
+   "type": "market",
+   "sec": "43",
+   "rule": "Compare the IPO index with the broad market. If the IPO index / broad market ratio is rising, IPO base breakouts have a group tailwind.",
+   "nums": "none",
+   "state": "IPO group leadership",
+   "mech": "Group relative strength applied to IPOs.",
+   "cod": "EOD",
+   "proxy": "Ratio of IPO index to broad index (index not named).",
+   "delta": "NEW",
+   "from": "# 43. IPO Relative Strength Filter",
+   "to": "# 44. IPO Base",
+   "id": "SK-047",
+   "lines": [
+    1315,
+    1329
+   ]
+  },
+  {
+   "label": "IPO base shapes",
+   "type": "setup",
+   "sec": "44",
+   "rule": "Shapes: flat, slightly sloped flat, ascending triangle, descending triangle, symmetrical triangle, inverse head-and-shoulders. Base length varies from days to years. Larger bases often move more; strong tailwinds can let small bases move a lot.",
+   "nums": "none",
+   "state": "post-listing base",
+   "mech": "Group tailwind can dominate base size.",
+   "cod": "discretionary",
+   "proxy": "Shape classifiers.",
+   "delta": "NEW",
+   "from": "# 44. IPO Base Shapes",
+   "to": "# 45. Two",
+   "id": "SK-048",
+   "lines": [
+    1331,
+    1348
+   ]
+  },
+  {
+   "label": "IPO two entry paths",
+   "type": "entry",
+   "sec": "45",
+   "rule": "Path A: list, rise, base, break out -> normal base breakout at main pivot. Path B: list, fall, base, reverse -> cheat or low-cheat breakout inside a tight reversal area before the original IPO pivot is reclaimed.",
+   "nums": "none",
+   "state": "post-listing",
+   "mech": "Path depends on whether listing trend was up or down.",
+   "cod": "EOD",
+   "proxy": "IPO pivot level; reversal range.",
+   "delta": "NEW",
+   "from": "# 45. Two Main IPO Entry Families",
+   "to": "# PART XI",
+   "id": "SK-049",
+   "lines": [
+    1350,
+    1379
+   ]
+  },
+  {
+   "label": "IPO entry-day high breakout disfavoured",
+   "type": "entry",
+   "sec": "120",
+   "rule": "An entry-day high breakout exists in IPO bases, but the manual says Prakash dislikes it.",
+   "nums": "none",
+   "state": "IPO listing",
+   "mech": "Preference recorded; reason not stated.",
+   "cod": "EOD",
+   "proxy": "Entry-day high.",
+   "delta": "NEW",
+   "from": "# 120. IPO Base Card",
+   "to": "# 121. Strong Start Card",
+   "id": "SK-050",
+   "lines": [
+    2956,
+    2967
+   ]
+  },
+  {
+   "label": "Momentum Burst ingredients",
+   "type": "setup",
+   "sec": "46-47",
+   "rule": "Eight ingredients: strong prior move; meaningful volume; proximity to 21EMA or 20SMA; volatility contraction; anticipatory early entry; tight initial stop; aggressive size enabled by tight risk; continued attempts while structure intact. Source is Prakash's observational interpretation of another trader, not guaranteed process.",
+   "nums": "21EMA / 20SMA proximity (no percent band)",
+   "state": "early expansion",
+   "mech": "Tight stop permits larger size for same risk.",
+   "cod": "EOD",
+   "proxy": "Distance to 21EMA in percent (threshold unspecified).",
+   "delta": "NEW",
+   "from": "# 46. Momentum Burst as Interpreted",
+   "to": "# 48. Strong Start Inside",
+   "id": "SK-051",
+   "lines": [
+    1383,
+    1423
+   ]
+  },
+  {
+   "label": "Strong Start inside Momentum Burst",
+   "type": "setup",
+   "sec": "48",
+   "rule": "Strong Start after a shakeout, an inside bar or tightness near a key MA is especially interesting. Strong Start is its own concept and must not be confused with Momentum Burst.",
+   "nums": "none",
+   "state": "early expansion",
+   "mech": "Demand shock inside a compressed base.",
+   "cod": "intraday",
+   "proxy": "Shakeout + inside-bar flags plus SS trigger.",
+   "delta": "NEW",
+   "from": "# 48. Strong Start Inside Momentum Burst",
+   "to": "# PART XII",
+   "id": "SK-052",
+   "lines": [
+    1425,
+    1437
+   ]
+  },
+  {
+   "label": "Strong Start definition",
+   "type": "setup",
+   "sec": "49",
+   "rule": "Unusually strong opening with meaningful volume. Practical form: early close above previous day's high plus unusually high early volume. Period: 1-minute or 5-minute.",
+   "nums": "close > previous-day high; 1 or 5 minute period; volume threshold varies",
+   "state": "overnight information",
+   "mech": "Aggressive participants express new information immediately.",
+   "cod": "intraday",
+   "proxy": "First-bar close vs prior high; first-bar volume vs average daily volume.",
+   "delta": "NEW",
+   "from": "# 49. Definition",
+   "to": "# 50. Strong Start Is Not",
+   "id": "SK-053",
+   "lines": [
+    1441,
+    1459
+   ]
+  },
+  {
+   "label": "Strong Start is not an EP or catalyst",
+   "type": "context",
+   "sec": "50, 178-179",
+   "rule": "A Strong Start can come from earnings, orders, news, management change, or unexplained demand. No Strong Start does not mean no catalyst; a Strong Start does not mean an important catalyst; meaningful events may produce delayed reactions.",
+   "nums": "none",
+   "state": "event context",
+   "mech": "Price reveals information; scanner is not event detection.",
+   "cod": "discretionary",
+   "proxy": "None.",
+   "delta": "NEW",
+   "from": "# 50. Strong Start Is Not Automatically",
+   "to": "# 51. Strong Start Workflow",
+   "id": "SK-054",
+   "lines": [
+    1461,
+    1480
+   ]
+  },
+  {
+   "label": "Strong Start workflow filter",
+   "type": "process",
+   "sec": "51",
+   "rule": "Scanner list (09:15-09:20) -> daily chart filter (flag, pullback, tightness, EP structure, leader) -> intraday structure -> enter only if a valid setup forms. Do not chase because the scanner fired.",
+   "nums": "09:15-09:20 scan window",
+   "state": "all",
+   "mech": "Scanner allocates attention, not entry.",
+   "cod": "intraday",
+   "proxy": "Scanner -> daily filter -> intraday trigger.",
+   "delta": "NEW",
+   "from": "# 51. Strong Start Workflow",
+   "to": "# 52. First AVWAP",
+   "id": "SK-055",
+   "lines": [
+    1482,
+    1508
+   ]
+  },
+  {
+   "label": "First AVWAP bounce after Strong Start",
+   "type": "entry",
+   "sec": "52",
+   "rule": "The first bounce after a Strong Start to AVWAP is particularly attractive; repeated bounces are less attractive (analogy: bounce 1 better than bounce 4). Source observation, not a statistical law.",
+   "nums": "first vs repeated",
+   "state": "post-Strong-Start pullback",
+   "mech": "Demand is strongest at first test.",
+   "cod": "intraday",
+   "proxy": "Bounce count since the Strong Start.",
+   "delta": "NEW",
+   "from": "# 52. First AVWAP Bounce After Strong Start",
+   "to": "# PART XIII",
+   "id": "SK-056",
+   "lines": [
+    1510,
+    1528
+   ]
+  },
+  {
+   "label": "Strong Start first-minute volume example",
+   "type": "setup",
+   "sec": "176",
+   "rule": "Example: first-minute volume about 10% of normal 20D/50D daily volume, or comparison with recent low-volume days. Spoken thresholds vary; production code must treat the threshold as configurable.",
+   "nums": "about 10% of 20D/50D daily volume (example)",
+   "state": "overnight information",
+   "mech": "Unusual early volume.",
+   "cod": "intraday",
+   "proxy": "First-minute volume / 20D average daily volume.",
+   "delta": "NEW",
+   "from": "# 176. Strong Start Scanner Logic",
+   "to": "# 177. Strong Start Pipeline",
+   "id": "SK-057",
+   "lines": [
+    4364,
+    4382
+   ]
+  },
+  {
+   "label": "Scanner is attention allocation",
+   "type": "process",
+   "sec": "177",
+   "rule": "The Strong Start scanner's value is attention allocation: it says what deserves immediate inspection, not what to buy. Pipeline: early strength -> early volume shock -> daily structure filter -> intraday entry.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Scanner ranks attention.",
+   "cod": "intraday",
+   "proxy": "Pipeline stages as separate gates.",
+   "delta": "NEW",
+   "from": "# 177. Strong Start Pipeline",
+   "to": "# 178. Why the Catalyst",
+   "id": "SK-058",
+   "lines": [
+    4384,
+    4412
+   ]
+  },
+  {
+   "label": "AVWAP reads control",
+   "type": "context",
+   "sec": "53",
+   "rule": "Price above AVWAP: bulls from that anchor generally in control. Price below AVWAP: bears generally in control. A reference of positioning, not a complete signal.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Average cost of participants since the anchor.",
+   "cod": "EOD",
+   "proxy": "Close vs AVWAP(anchor).",
+   "delta": "NEW",
+   "from": "# 53. What AVWAP Represents",
+   "to": "# 54. Useful",
+   "id": "SK-059",
+   "lines": [
+    1532,
+    1547
+   ]
+  },
+  {
+   "label": "AVWAP anchors need a reason",
+   "type": "setup",
+   "sec": "54",
+   "rule": "Anchor candidates: swing high, swing low, breakout candle, daily open, gap/event day, earnings candle, important pivot. Each anchor needs a reason; do not anchor randomly until the line fits the chart.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Anchor marks a meaningful participation event.",
+   "cod": "EOD",
+   "proxy": "Anchor list from pivots and events.",
+   "delta": "NEW",
+   "from": "# 54. Useful Anchors",
+   "to": "# 55. AVWAP as Support",
+   "id": "SK-060",
+   "lines": [
+    1549,
+    1577
+   ]
+  },
+  {
+   "label": "AVWAP as support",
+   "type": "entry",
+   "sec": "55",
+   "rule": "In strong stocks AVWAPs from important anchors repeatedly act as support. Useful for pullback anticipation, Strong Start bounces, confluence and positional re-entry.",
+   "nums": "none",
+   "state": "uptrend pullback",
+   "mech": "Repeated defence of average cost.",
+   "cod": "EOD",
+   "proxy": "Touch test on AVWAP.",
+   "delta": "NEW",
+   "from": "# 55. AVWAP as Support",
+   "to": "# 56. AVWAP as Resistance",
+   "id": "SK-061",
+   "lines": [
+    1579,
+    1590
+   ]
+  },
+  {
+   "label": "AVWAP failure contributes to sell",
+   "type": "exit",
+   "sec": "56",
+   "rule": "After a failure from below, an important AVWAP becomes resistance. A decisive failure of an important AVWAP can contribute to a sell decision.",
+   "nums": "'decisive' unspecified",
+   "state": "breakdown",
+   "mech": "Average-cost holders now underwater.",
+   "cod": "EOD",
+   "proxy": "Close below AVWAP for N closes (N unspecified).",
+   "delta": "NEW",
+   "from": "# 56. AVWAP as Resistance",
+   "to": "# 57. AVWAP Squeeze",
+   "id": "SK-062",
+   "lines": [
+    1592,
+    1606
+   ]
+  },
+  {
+   "label": "AVWAP squeeze",
+   "type": "setup",
+   "sec": "57",
+   "rule": "Multiple AVWAPs from a swing high and a swing low compress price. A break out of the squeeze is a breakout / control-shift reference.",
+   "nums": "none",
+   "state": "compression",
+   "mech": "Two participant groups compress price.",
+   "cod": "EOD",
+   "proxy": "AVWAP spread.",
+   "delta": "NEW",
+   "from": "# 57. AVWAP Squeeze",
+   "to": "# PART XIV",
+   "id": "SK-063",
+   "lines": [
+    1608,
+    1626
+   ]
+  },
+  {
+   "label": "Pullbacks need stronger support logic",
+   "type": "process",
+   "sec": "58",
+   "rule": "Pullback trading is higher skill because you buy while price moves against you, so you need stronger confidence in the support logic.",
+   "nums": "none",
+   "state": "pullback",
+   "mech": "Psychological difficulty.",
+   "cod": "discretionary",
+   "proxy": "Confluence count.",
+   "delta": "NEW",
+   "from": "# 58. Pullbacks Are Higher Skill",
+   "to": "# 59. Confluence",
+   "id": "SK-064",
+   "lines": [
+    1630,
+    1640
+   ]
+  },
+  {
+   "label": "Confluence of ten support sources",
+   "type": "setup",
+   "sec": "59",
+   "rule": "Ten support sources: AVWAP from pivots; volume-profile high-volume zone; Supertrend; key MAs; prior pivot/breakout; Fibonacci retracement; middle/lower Bollinger band; bullish reversal candle, stop volume or hammer; gap boundaries; lower-timeframe consolidation. Several independent reasons at one price strengthen the case. No count threshold is given.",
+   "nums": "10 sources; count threshold unspecified",
+   "state": "pullback",
+   "mech": "Independent reasons identify the same area.",
+   "cod": "EOD",
+   "proxy": "Count of sources touching the zone.",
+   "delta": "NEW",
+   "from": "# 59. Confluence of Supports",
+   "to": "# 60. Pullback Decision Tree",
+   "id": "SK-065",
+   "lines": [
+    1642,
+    1665
+   ]
+  },
+  {
+   "label": "Pullback decision tree",
+   "type": "entry",
+   "sec": "60",
+   "rule": "Strong stock? If no, pass. Pullback into logical support? If no, wait. Confluence weak: require more confirmation. Confluence strong: PBA (anticipation, tight risk) or PBC (confirmation, higher evidence).",
+   "nums": "none",
+   "state": "pullback",
+   "mech": "Ordered gates for pullback entry.",
+   "cod": "EOD",
+   "proxy": "Decision tree as rules.",
+   "delta": "NEW",
+   "from": "# 60. Pullback Decision Tree",
+   "to": "# PART XV",
+   "id": "SK-066",
+   "lines": [
+    1667,
+    1693
+   ]
+  },
+  {
+   "label": "Five breakout confirmations",
+   "type": "entry",
+   "sec": "61",
+   "rule": "Five confirmation signals: pivot-high breakout; AVWAP breakout; 4-day EMA-of-high breakout; Supertrend breakout; Bollinger breakout after contraction. Each trades entry efficiency for evidence; none guarantees follow-through.",
+   "nums": "none",
+   "state": "breakout",
+   "mech": "Evidence bought with price.",
+   "cod": "EOD",
+   "proxy": "Per-signal rule.",
+   "delta": "NEW",
+   "from": "# 61. Five Confirmation Signals",
+   "to": "# 62. Pivot-High",
+   "id": "SK-067",
+   "lines": [
+    1697,
+    1711
+   ]
+  },
+  {
+   "label": "Pivot-high confirmation",
+   "type": "entry",
+   "sec": "62",
+   "rule": "Close above the prior pivot high = new higher high or continuation. Cleanest structure-based confirmation.",
+   "nums": "none",
+   "state": "breakout",
+   "mech": "Structural break.",
+   "cod": "EOD",
+   "proxy": "Close > prior pivot high.",
+   "delta": "NEW",
+   "from": "# 62. Pivot-High Confirmation",
+   "to": "# 63. AVWAP Breakout",
+   "id": "SK-068",
+   "lines": [
+    1713,
+    1719
+   ]
+  },
+  {
+   "label": "AVWAP breakout confirmation",
+   "type": "entry",
+   "sec": "63",
+   "rule": "Anchor AVWAP to the recent swing high, base high or a meaningful event. Price reclaiming and holding above signals a control shift. Source likes this on smaller flag breakouts.",
+   "nums": "'holding' duration unspecified",
+   "state": "flag breakout",
+   "mech": "Control shift on anchored average cost.",
+   "cod": "EOD",
+   "proxy": "Anchored AVWAP reclaim and hold.",
+   "delta": "NEW",
+   "from": "# 63. AVWAP Breakout Confirmation",
+   "to": "# 64. 4-Day",
+   "id": "SK-069",
+   "lines": [
+    1721,
+    1733
+   ]
+  },
+  {
+   "label": "4-day EMA of highs breakout",
+   "type": "entry",
+   "sec": "64",
+   "rule": "A short moving average of highs (4-day) acts as a dynamic flag boundary. Breakout above it confirms renewed expansion.",
+   "nums": "4-day",
+   "state": "flag",
+   "mech": "Dynamic flag boundary.",
+   "cod": "EOD",
+   "proxy": "EMA(high,4) crossover.",
+   "delta": "NEW",
+   "from": "# 64. 4-Day EMA High",
+   "to": "# 65. Supertrend",
+   "id": "SK-070",
+   "lines": [
+    1735,
+    1741
+   ]
+  },
+  {
+   "label": "Supertrend confirmation",
+   "type": "entry",
+   "sec": "65",
+   "rule": "Presets 10/2 and 10/3; settings are personal. Close above the chosen Supertrend is confirmation.",
+   "nums": "10/2; 10/3",
+   "state": "breakout",
+   "mech": "Trailing volatility band.",
+   "cod": "EOD",
+   "proxy": "Supertrend(10,2 or 3) close cross.",
+   "delta": "NEW",
+   "from": "# 65. Supertrend",
+   "to": "# 66. Bollinger",
+   "id": "SK-071",
+   "lines": [
+    1743,
+    1756
+   ]
+  },
+  {
+   "label": "Bollinger breakout after contraction",
+   "type": "entry",
+   "sec": "66",
+   "rule": "Use 10/2 Bollinger. Requirement: bands first contract. Attractive when BB width / contraction is below about 10%. Price crossing the upper band alone is insufficient.",
+   "nums": "10/2; width/contraction under about 10%",
+   "state": "contraction then break",
+   "mech": "Break from compressed volatility.",
+   "cod": "EOD",
+   "proxy": "BB width percentile; width definition unspecified.",
+   "delta": "NEW",
+   "from": "# 66. Bollinger Breakout After Contraction",
+   "to": "# PART XVI",
+   "id": "SK-072",
+   "lines": [
+    1758,
+    1774
+   ]
+  },
+  {
+   "label": "Tandem inside bar definition",
+   "type": "setup",
+   "sec": "67",
+   "rule": "Two consecutive inside bars inside a larger consolidation (mother bar, IB1, IB2). Seeks compression inside a constructive context.",
+   "nums": "none",
+   "state": "consolidation in uptrend",
+   "mech": "Nested compression.",
+   "cod": "EOD",
+   "proxy": "IB1 and IB2 high <= mother high and low >= mother low.",
+   "delta": "NEW",
+   "from": "# 67. What a Tandem Inside Bar Is",
+   "to": "# 68. TIB Setup",
+   "id": "SK-073",
+   "lines": [
+    1778,
+    1790
+   ]
+  },
+  {
+   "label": "TIB setup conditions and tightness numbers",
+   "type": "setup",
+   "sec": "68",
+   "rule": "Conditions: in a flag or right side of a big base; prior uptrend; contracting volatility and drying volume; recent tightness; two consecutive inside bars; inside bars small. Tightness (any one): 5-day tightness under 5%, or recent IB range under 3%, or recent IB range under ATR(10). IB range under 5%, best under 2-3%.",
+   "nums": "5-day tightness <5%; IB range <3% or <ATR(10); IB range <5%, best <2-3%",
+   "state": "flag or right side of base",
+   "mech": "Low-range pair with volatility contraction.",
+   "cod": "EOD",
+   "proxy": "As stated; 'recent' window and 5-day definition unspecified.",
+   "delta": "NEW",
+   "from": "# 68. TIB Setup Conditions",
+   "to": "# 69. TIB Context",
+   "id": "SK-074",
+   "lines": [
+    1792,
+    1814
+   ]
+  },
+  {
+   "label": "TIB context filters",
+   "type": "market",
+   "sec": "69",
+   "rule": "Filters: high stock RS (example above 80); strong RS group; long trading only when breadth indicates an uptrend.",
+   "nums": "RS > 80 (example)",
+   "state": "uptrend breadth",
+   "mech": "Quality and tailwind filters.",
+   "cod": "EOD",
+   "proxy": "RS percentile; group RS; breadth state.",
+   "delta": "NEW",
+   "from": "# 69. TIB Context Filters",
+   "to": "# 70. TIB Entry",
+   "id": "SK-075",
+   "lines": [
+    1816,
+    1824
+   ]
+  },
+  {
+   "label": "TIB entry and stop",
+   "type": "entry",
+   "sec": "70",
+   "rule": "Entry: break above the recent inside-bar high. Stop: about 0.5% below the inside-bar low. Size must still respect maximum portfolio risk.",
+   "nums": "about 0.5% below IB low",
+   "state": "breakout of IB",
+   "mech": "Tight stop from compression.",
+   "cod": "intraday",
+   "proxy": "IB high trigger; IB low x 0.995 stop.",
+   "delta": "NEW",
+   "from": "# 70. TIB Entry and Stop",
+   "to": "# 71. TIB Sell",
+   "id": "SK-076",
+   "lines": [
+    1826,
+    1842
+   ]
+  },
+  {
+   "label": "TIB sell system",
+   "type": "exit",
+   "sec": "71",
+   "rule": "Published example: sell 50% at 2R or more; trail the remaining 50%. Trail options: Supertrend 10/3 on 25-minute; recent 25-minute swing low; key short-term MAs. Complete example, not a universal template.",
+   "nums": "50% at >=2R; Supertrend 10/3 on 25-min",
+   "state": "profitable",
+   "mech": "Partial locks gains; runner trails.",
+   "cod": "intraday",
+   "proxy": "As stated.",
+   "delta": "NEW",
+   "from": "# 71. TIB Sell System",
+   "to": "# PART XVII",
+   "id": "SK-077",
+   "lines": [
+    1844,
+    1861
+   ]
+  },
+  {
+   "label": "Tandem low range pattern",
+   "type": "setup",
+   "sec": "72",
+   "rule": "Two consecutive unusually small-range candles (need not be inside bars). Trigger above the combined high.",
+   "nums": "none",
+   "state": "compression",
+   "mech": "Broader search than strict TIB.",
+   "cod": "EOD",
+   "proxy": "Range percentile per bar.",
+   "delta": "NEW",
+   "from": "# 72. Why It Exists",
+   "to": "# 73. Low Range",
+   "id": "SK-078",
+   "lines": [
+    1865,
+    1879
+   ]
+  },
+  {
+   "label": "TLR range is relative",
+   "type": "setup",
+   "sec": "73",
+   "rule": "Do not blindly use 2-3% across all stocks. Use range % together with range / ATR; a high-ATR stock can print a larger percent bar that is still tight relative to itself.",
+   "nums": "2-3% rejected as universal",
+   "state": "all",
+   "mech": "Normalises range per stock.",
+   "cod": "EOD",
+   "proxy": "range % and range/ATR.",
+   "delta": "NEW",
+   "from": "# 73. Low Range Must Be Relative",
+   "to": "# 74. Tandem",
+   "id": "SK-079",
+   "lines": [
+    1881,
+    1897
+   ]
+  },
+  {
+   "label": "TLR rejection filters",
+   "type": "setup",
+   "sec": "74",
+   "rule": "Reject low-range pairs when: stock below important MAs; trend structurally weak; setup excessively extended; liquidity or ADR does not fit strategy; no logical higher-timeframe structure. Tightness does not rescue a bad stock.",
+   "nums": "none (extension and ADR fit unspecified)",
+   "state": "all",
+   "mech": "Context gates on tightness.",
+   "cod": "EOD",
+   "proxy": "MA position; extension measure unspecified.",
+   "delta": "NEW",
+   "from": "# 74. Tandem Low Range Still Needs Context",
+   "to": "# PART XVIII",
+   "id": "SK-080",
+   "lines": [
+    1899,
+    1911
+   ]
+  },
+  {
+   "label": "BBB purpose",
+   "type": "process",
+   "sec": "75",
+   "rule": "BBB is a systemised late-day approach that finds high-RS stocks in a low-risk pre-breakout state. Designed for traders who cannot watch the market all day.",
+   "nums": "none",
+   "state": "uptrend",
+   "mech": "Scan at end of session.",
+   "cod": "EOD",
+   "proxy": "End-of-day scan.",
+   "delta": "NEW",
+   "from": "# 75. Purpose",
+   "to": "# 76. BBB System",
+   "id": "SK-081",
+   "lines": [
+    1915,
+    1921
+   ]
+  },
+  {
+   "label": "BBB selection and scan time",
+   "type": "time",
+   "sec": "76",
+   "rule": "Long-only when breadth and trend are positive. High RS: Homma/Mswing RS above zero, preferably above 0.5 or 1, ideally top-ranked. Scan near end of session, about 3:20-3:25 PM onward.",
+   "nums": "RS > 0 (prefer > 0.5 or 1); scan 15:20 onward",
+   "state": "positive breadth",
+   "mech": "Late scan finds pre-breakout names.",
+   "cod": "EOD",
+   "proxy": "Homma/Mswing RS definition unspecified; any RS stand-in must be flagged.",
+   "delta": "NEW",
+   "from": "# 76. BBB System Skeleton",
+   "to": "# 77. BBB De-Risk",
+   "id": "SK-082",
+   "lines": [
+    1923,
+    1965
+   ]
+  },
+  {
+   "label": "BBB sizing sample",
+   "type": "sizing",
+   "sec": "76",
+   "rule": "A sample system uses about 10% nominal position, up to about 10 names. Not an instruction to override risk-based sizing.",
+   "nums": "about 10% nominal; about 10 names",
+   "state": "all",
+   "mech": "Sample portfolio construction.",
+   "cod": "EOD",
+   "proxy": "Portfolio cap.",
+   "delta": "NEW",
+   "from": "# 76. BBB System Skeleton",
+   "to": "# 77. BBB De-Risk",
+   "id": "SK-083",
+   "lines": [
+    1923,
+    1965
+   ]
+  },
+  {
+   "label": "BBB stop",
+   "type": "stop",
+   "sec": "76",
+   "rule": "Stop below day low, or about 0.5% below day low, or below a logical 25-minute swing low.",
+   "nums": "about 0.5% below day low",
+   "state": "all",
+   "mech": "Day-low invalidation.",
+   "cod": "intraday",
+   "proxy": "Day low; 25-min swing low.",
+   "delta": "NEW",
+   "from": "# 76. BBB System Skeleton",
+   "to": "# 77. BBB De-Risk",
+   "id": "SK-084",
+   "lines": [
+    1923,
+    1965
+   ]
+  },
+  {
+   "label": "BBB de-risk goal at 2R",
+   "type": "exit",
+   "sec": "77",
+   "rule": "First objective: move the trade into the no-loss column. Example: at 2R, raise stop to protect gains, or sell half and trail the rest more loosely.",
+   "nums": "2R",
+   "state": "profitable",
+   "mech": "Converts risk to a free runner.",
+   "cod": "EOD",
+   "proxy": "R multiple from entry and stop.",
+   "delta": "NEW",
+   "from": "# 77. BBB De-Risk Goal",
+   "to": "# PART XIX",
+   "id": "SK-085",
+   "lines": [
+    1967,
+    1983
+   ]
+  },
+  {
+   "label": "Low risk means close, logical invalidation",
+   "type": "context",
+   "sec": "78",
+   "rule": "Low risk means the invalidation is close and logical, not high probability. A low-risk trade can fail immediately.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Geometry, not probability.",
+   "cod": "discretionary",
+   "proxy": "None.",
+   "delta": "NEW",
+   "from": "# 78. What",
+   "to": "# 79. First",
+   "id": "SK-086",
+   "lines": [
+    1987,
+    2003
+   ]
+  },
+  {
+   "label": "First pullback after major breakout",
+   "type": "setup",
+   "sec": "79, 180",
+   "rule": "The first consolidation or pullback after a large base breakout is often particularly low risk: new trend starting, stop close to new structural pivot. Later pullbacks carry more accumulated supply and maturity risk.",
+   "nums": "none",
+   "state": "post-breakout",
+   "mech": "Fresh trend, fewer trapped holders.",
+   "cod": "EOD",
+   "proxy": "Index of pullback since breakout.",
+   "delta": "NEW",
+   "from": "# 79. First Pullback After a Major Breakout",
+   "to": "# PART XX",
+   "id": "SK-087",
+   "lines": [
+    2005,
+    2028
+   ]
+  },
+  {
+   "label": "Shakeout definition (three conditions)",
+   "type": "setup",
+   "sec": "80",
+   "rule": "A shakeout requires: (1) price breaks an important level; (2) the break is quickly negated; (3) price returns back through the level. Important levels: established range, prior swing low, gap boundary, respected MA. A wick entirely inside an unimportant range is not a shakeout.",
+   "nums": "negation speed unspecified",
+   "state": "support test",
+   "mech": "Stops below the level are triggered and reclaimed.",
+   "cod": "EOD",
+   "proxy": "Break below level, reclaim within N bars (N unspecified).",
+   "delta": "REFINE",
+   "note": "Doc Tier 3 'Flush-and-Reclaim' matches the concept. Doc adds expanding volume on reclaim and a single-print tail; the manual states neither.",
+   "from": "# 80. What a Shakeout Actually Is",
+   "to": "# 81. Shakeout Structure",
+   "id": "SK-088",
+   "lines": [
+    2032,
+    2051
+   ]
+  },
+  {
+   "label": "Shakeout candle families",
+   "type": "setup",
+   "sec": "82",
+   "rule": "Single candle: hammer or bullish pin with tail at least about 3x body, or tail over about 4-6%. Two candle: bullish tweezers or bullish engulfing. Three candle: morning-star style.",
+   "nums": "tail >= about 3x body; tail > about 4-6%",
+   "state": "support",
+   "mech": "Rejection candles at the level.",
+   "cod": "EOD",
+   "proxy": "Tail/body ratio; tail percent of price.",
+   "delta": "NEW",
+   "note": "Only multi-bar candle content in this manual. Doc Tier 3 'Sakata Goho' multi-bar psychology is not in the manual.",
+   "from": "# 82. Shakeout Candle Families",
+   "to": "# 83. Mechanistic",
+   "id": "SK-089",
+   "lines": [
+    2070,
+    2095
+   ]
+  },
+  {
+   "label": "Shakeout mechanism is not testable",
+   "type": "context",
+   "sec": "83",
+   "rule": "Stops cluster below pivots; a break activates liquidity; larger buyers reverse price. Prakash says the institutional-intent story is not testable by him. Price behaviour is observable; intent is inference.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Liquidity narrative; unverified.",
+   "cod": "discretionary",
+   "proxy": "None.",
+   "delta": "REFINE",
+   "note": "Doc asserts stop-clusters accumulate after 3-5 tests as fact. The manual disclaims intent; the 3-5 test count is not in the manual.",
+   "from": "# 83. Mechanistic Interpretation",
+   "to": "# PART XXI",
+   "id": "SK-090",
+   "lines": [
+    2097,
+    2114
+   ]
+  },
+  {
+   "label": "Loss-recovery asymmetry",
+   "type": "sizing",
+   "sec": "84",
+   "rule": "Gain needed to recover: 10% loss -> 11.1%; 20% -> 25%; 50% -> 100%; 90% -> 900%. Arithmetic verified: gain = 1/(1-L) - 1.",
+   "nums": "10/20/50/90% table",
+   "state": "all",
+   "mech": "Asymmetry of losses.",
+   "cod": "EOD",
+   "proxy": "Arithmetic.",
+   "delta": "NEW",
+   "from": "# 84. Capital Preservation Comes First",
+   "to": "# 85. The Four",
+   "id": "SK-091",
+   "lines": [
+    2118,
+    2132
+   ]
+  },
+  {
+   "label": "Four-quadrant objective order",
+   "type": "process",
+   "sec": "85",
+   "rule": "Sequential objectives: 1) eliminate big losses; 2) reduce small losses; 3) retain small gains; 4) allow big gains.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Priority of loss control.",
+   "cod": "discretionary",
+   "proxy": "Outcome ranking.",
+   "delta": "NEW",
+   "from": "# 85. The Four-Quadrant Framework",
+   "to": "# 86. Risk Per Trade",
+   "id": "SK-092",
+   "lines": [
+    2134,
+    2159
+   ],
+   "field_manual_refinement": [
+    "field_manual_refinement (img060_image129.png): cells read small loss = acceptable; big loss = eliminate; small gain = acceptable; big gain = cultivate. Confirms SK-092 with the exact four cells."
+   ]
+  },
+  {
+   "label": "Risk per trade cap",
+   "type": "sizing",
+   "sec": "86",
+   "rule": "Avoid risking more than roughly 1-2% of portfolio on one trade. Beginners risk under 1%. One transcript value of 4.5% is an ASR-damaged sentence and is not authoritative.",
+   "nums": "1-2% max; beginners under 1%",
+   "state": "all",
+   "mech": "Survival across repetitions.",
+   "cod": "EOD",
+   "proxy": "Portfolio risk per trade.",
+   "delta": "NEW",
+   "from": "# 86. Risk Per Trade",
+   "to": "# 87. Risk-Constant",
+   "id": "SK-093",
+   "lines": [
+    2161,
+    2173
+   ]
+  },
+  {
+   "label": "Risk-constant sizing formula",
+   "type": "sizing",
+   "sec": "87, 158",
+   "rule": "Shares = (Equity x r) / |Entry - Stop|. Example: account Rs 10,00,000, risk 1%, entry Rs 100, stop Rs 95 gives 2,000 shares and Rs 2,00,000 position. Final: shares = floor(E x r / |P-S|), then check liquidity, concentration, circuit risk and position cap.",
+   "nums": "r about 1-2%; example 2,000 shares",
+   "state": "all",
+   "mech": "Constant rupee risk per trade.",
+   "cod": "intraday",
+   "proxy": "Formula.",
+   "delta": "NEW",
+   "from": "# 87. Risk-Constant Position Sizing",
+   "to": "# 88. Size-Constant",
+   "id": "SK-094",
+   "lines": [
+    2175,
+    2204
+   ]
+  },
+  {
+   "label": "Size-constant alternative",
+   "type": "sizing",
+   "sec": "88",
+   "rule": "Fixed percent per position (example: 10 positions at 10% each). Rupee risk then varies with stop width. Both frameworks are presented as valid; know which variable is held constant.",
+   "nums": "10% per position (example)",
+   "state": "all",
+   "mech": "Simpler portfolio construction.",
+   "cod": "EOD",
+   "proxy": "Parameter.",
+   "delta": "NEW",
+   "from": "# 88. Size-Constant Positioning",
+   "to": "# 89. Stop Width",
+   "id": "SK-095",
+   "lines": [
+    2206,
+    2226
+   ]
+  },
+  {
+   "label": "Stop width and share count are linked",
+   "type": "sizing",
+   "sec": "89",
+   "rule": "Tighter stop -> more shares for the same portfolio risk. Wider stop -> fewer shares. A better entry raises account impact without raising portfolio risk.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Entry quality buys size.",
+   "cod": "EOD",
+   "proxy": "Formula.",
+   "delta": "NEW",
+   "from": "# 89. Stop Width and Position Size Are Linked",
+   "to": "# 90. Stop Location",
+   "id": "SK-096",
+   "lines": [
+    2228,
+    2244
+   ]
+  },
+  {
+   "label": "Stop location styles",
+   "type": "stop",
+   "sec": "90",
+   "rule": "Stop styles: below day low; below inside-bar low; below swing low; below channel reversal low; below structural pivot; Supertrend; moving-average or trend break; tighter intraday swing. Governing principle: the stop is where the immediate thesis is invalid, within portfolio risk.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Stop = thesis invalidation.",
+   "cod": "EOD",
+   "proxy": "Per-setup mapping.",
+   "delta": "NEW",
+   "from": "# 90. Stop Location",
+   "to": "# PART XXII",
+   "id": "SK-097",
+   "lines": [
+    2246,
+    2263
+   ]
+  },
+  {
+   "label": "De-risk arithmetic: minimum partial",
+   "type": "exit",
+   "sec": "91-92",
+   "rule": "Initial max risk = (Entry - Stop) x shares. Sell fraction x at m R so that profit offsets a full 1R loss on the remainder: x = 1/(m+1). Table: 0.5R 66.67%; 1R 50%; 2R 33.33%; 3R 25%; 4R 20%. Arithmetic verified.",
+   "nums": "0.5R 66.67%; 1R 50%; 2R 33.33%; 3R 25%; 4R 20%",
+   "state": "profitable",
+   "mech": "Partial sale neutralises the original stop on the remainder.",
+   "cod": "intraday",
+   "proxy": "Exact formula.",
+   "delta": "NEW",
+   "from": "# 91. Definition",
+   "to": "# 93. De-Risking Is Not Free",
+   "id": "SK-098",
+   "lines": [
+    2267,
+    2309
+   ],
+   "field_manual_refinement": [
+    "field_manual_refinement (img091_image160.png, img092_image161.png): calculator inputs are entry, stop, shares, current price, desired partial %; for the risk-free check, initial R, current R multiple, profit on sold portion, worst-case P&L if the remainder hits the original stop; output = minimum partial."
+   ]
+  },
+  {
+   "label": "De-risk cost",
+   "type": "exit",
+   "sec": "93",
+   "rule": "Selling half at 2R on an eventual 10R winner reduces final profit. That is the cost of reducing downside, a trade-off the trader chooses.",
+   "nums": "none",
+   "state": "profitable",
+   "mech": "Insurance premium.",
+   "cod": "EOD",
+   "proxy": "None.",
+   "delta": "NEW",
+   "from": "# 93. De-Risking Is Not Free",
+   "to": "# 94. Progressive",
+   "id": "SK-099",
+   "lines": [
+    2311,
+    2321
+   ]
+  },
+  {
+   "label": "Progressive exposure template",
+   "type": "sizing",
+   "sec": "94",
+   "rule": "Example: max positions 5; risk per position 0.5%; max theoretical risk 2.5%. Open 2, de-risk them, open the next 2, de-risk, expand. Market feedback finances more exposure. Numbers are examples.",
+   "nums": "5 positions; 0.5%; 2.5%; batches of 2",
+   "state": "unproven bounce",
+   "mech": "Exposure is released by evidence.",
+   "cod": "EOD",
+   "proxy": "Parameters.",
+   "delta": "NEW",
+   "from": "# 94. Progressive Exposure",
+   "to": "# 95. Two Progressive",
+   "id": "SK-100",
+   "lines": [
+    2323,
+    2355
+   ]
+  },
+  {
+   "label": "Two de-risk methods",
+   "type": "exit",
+   "sec": "95",
+   "rule": "Raise stop above entry once a new valid pivot forms, when technically justified. Or sell partials, e.g. half at about 2-3R. If the technical stop cannot yet move above cost, seek a new level that reduces the original risk.",
+   "nums": "half at about 2-3R",
+   "state": "profitable",
+   "mech": "Raise stop or sell partial.",
+   "cod": "EOD",
+   "proxy": "Pivot formation test.",
+   "delta": "NEW",
+   "from": "# 95. Two Progressive De-Risk Methods",
+   "to": "# PART XXIII",
+   "id": "SK-101",
+   "lines": [
+    2357,
+    2375
+   ]
+  },
+  {
+   "label": "De-risk depends on market context",
+   "type": "exit",
+   "sec": "124",
+   "rule": "In a strong bull market with an excellent entry, avoid strangling the winner. In uncertain conditions, de-risk faster. Progressive exposure is useful when the bounce is not yet proven.",
+   "nums": "none",
+   "state": "bull vs uncertain",
+   "mech": "Market context sets de-risk speed.",
+   "cod": "EOD",
+   "proxy": "Money state.",
+   "delta": "NEW",
+   "from": "# 124. De-Risking Evolved With Market Context",
+   "to": "# 125. Sell-on-Strength",
+   "id": "SK-102",
+   "lines": [
+    3025,
+    3037
+   ]
+  },
+  {
+   "label": "Squat definition",
+   "type": "process",
+   "sec": "96",
+   "rule": "On entry day: stop hit = loss; follow-through = profit; price below entry but above stop = squat. A squat is uncomfortable because the trade has neither failed nor validated.",
+   "nums": "none",
+   "state": "entry day",
+   "mech": "Three-path outcome.",
+   "cod": "EOD",
+   "proxy": "Close vs entry and stop.",
+   "delta": "NEW",
+   "from": "# 96. What a Squat Is",
+   "to": "# 97. Three",
+   "id": "SK-103",
+   "lines": [
+    2379,
+    2396
+   ]
+  },
+  {
+   "label": "Three squat responses",
+   "type": "exit",
+   "sec": "97",
+   "rule": "Responses: do nothing (keep plan); sell partial (reduce open risk); sell full (take small loss, re-evaluate). Choice set by market context.",
+   "nums": "none",
+   "state": "squat",
+   "mech": "Reduce or hold.",
+   "cod": "discretionary",
+   "proxy": "Policy.",
+   "delta": "NEW",
+   "from": "# 97. Three Squat Responses",
+   "to": "# 98. Situational",
+   "id": "SK-104",
+   "lines": [
+    2398,
+    2408
+   ]
+  },
+  {
+   "label": "Squat response by market context",
+   "type": "market",
+   "sec": "98",
+   "rule": "Raging bull: trust the original stop more readily. Dicey or momentum falling: partial reduction may be sensible. Recent trades failing: reduce aggressively or exit fully. Bear market: why initiate the long at all?",
+   "nums": "none",
+   "state": "bull / dicey / failing / bear",
+   "mech": "Context as a risk input.",
+   "cod": "EOD",
+   "proxy": "Money state plus recent win/loss.",
+   "delta": "NEW",
+   "from": "# 98. Situational Squat Management",
+   "to": "# PART XXIV",
+   "id": "SK-105",
+   "lines": [
+    2410,
+    2432
+   ]
+  },
+  {
+   "label": "Squat manager numbers",
+   "type": "exit",
+   "sec": "134",
+   "rule": "Squat in easy money with rising momentum: follow original stop; alternative: reduce 25-50% if personal policy requires. Squat in hard money, momentum falling, 3 recent failures: reduce or exit. Suggestion must come from explicit deterministic policy, not opinion.",
+   "nums": "reduce 25-50%; 3 failures",
+   "state": "squat",
+   "mech": "Policy keyed to market and trade history.",
+   "cod": "EOD",
+   "proxy": "Money state + momentum + failure count.",
+   "delta": "NEW",
+   "from": "# 134. Squat Manager",
+   "to": "# 135. Sell-System",
+   "id": "SK-106",
+   "lines": [
+    3265,
+    3296
+   ],
+   "field_manual_refinement": [
+    "field_manual_refinement (img093_image162.png, img094_image163.png): case A EASY MONEY + RISING momentum + healthy recent trades -> FOLLOW ORIGINAL STOP, alternative reduce 25-50% only if personal policy requires; case B HARD MONEY + FALLING momentum + 3 failures -> REDUCE / EXIT."
+   ]
+  },
+  {
+   "label": "Sell system must exist before entry",
+   "type": "process",
+   "sec": "99",
+   "rule": "A sell system is mandatory and designed before entry. Beginner problem: knowing how to enter but not how to exit (Abhimanyu Syndrome).",
+   "nums": "none",
+   "state": "all",
+   "mech": "Pre-commitment against greed and regret.",
+   "cod": "discretionary",
+   "proxy": "Exit policy fixed at entry.",
+   "delta": "NEW",
+   "from": "# 99. Why a Sell System Is Mandatory",
+   "to": "# 100. Three",
+   "id": "SK-107",
+   "lines": [
+    2436,
+    2444
+   ]
+  },
+  {
+   "label": "Three sell systems and fixed-R ladder",
+   "type": "exit",
+   "sec": "100",
+   "rule": "Sell into strength: swing, monetise the burst. Sell into weakness: hold while HH/HL intact; exit when uptrend breaks; positional. Fixed R (example with 5% initial risk): 1R = +5%, 1.5R = +7.5%, 2R = +10%, 3R = +15%. Which R depends on market, personal stats and portfolio risk.",
+   "nums": "1R=+5%, 1.5R=+7.5%, 2R=+10%, 3R=+15% (example, initial risk 5%)",
+   "state": "all",
+   "mech": "Three exit families.",
+   "cod": "EOD",
+   "proxy": "Parameter.",
+   "delta": "NEW",
+   "from": "# 100. Three Primary Sell Systems",
+   "to": "# 101. Hybrid",
+   "id": "SK-108",
+   "lines": [
+    2446,
+    2485
+   ]
+  },
+  {
+   "label": "Hybrid sell",
+   "type": "exit",
+   "sec": "101",
+   "rule": "Example hybrid: 50% sell into strength, 50% trail for a larger move. Combines immediate de-risking with retained exposure.",
+   "nums": "50 / 50",
+   "state": "profitable",
+   "mech": "Partial plus runner.",
+   "cod": "EOD",
+   "proxy": "Parameter.",
+   "delta": "NEW",
+   "from": "# 101. Hybrid Selling",
+   "to": "# 102. Time Stops",
+   "id": "SK-109",
+   "lines": [
+    2487,
+    2506
+   ],
+   "field_manual_refinement": [
+    "field_manual_refinement (img095_image164.png): hybrid = partial strength + structural runner. Confirmed."
+   ]
+  },
+  {
+   "label": "Time stops are conditional",
+   "type": "time",
+   "sec": "102",
+   "rule": "A time exit can be valid when there is no follow-through, but there is no rigid calendar count. If the setup deteriorated: exit. If still constructive: wait. Price action and supply-demand override a fixed count.",
+   "nums": "no fixed count",
+   "state": "no follow-through",
+   "mech": "Dead capital vs early exit.",
+   "cod": "EOD",
+   "proxy": "Setup-deterioration test.",
+   "delta": "NEW",
+   "from": "# 102. Time Stops",
+   "to": "# PART XXV",
+   "id": "SK-110",
+   "lines": [
+    2508,
+    2535
+   ]
+  },
+  {
+   "label": "Sell-on-strength suitability",
+   "type": "exit",
+   "sec": "103, 125",
+   "rule": "Suits: swing trader; meaningful size; choppy or pullback-prone market; ability to re-enter; sufficiently extended position; willingness to trade actively. Less suitable: small positions where partials are meaningless; long-term positional trades; traders unable to re-enter; trends where early reduction destroys the edge. Later sections: positional traders may be better off not doing it; pullback traders find it easier.",
+   "nums": "none",
+   "state": "choppy / extended",
+   "mech": "Matches sell-on-strength to style and size.",
+   "cod": "discretionary",
+   "proxy": "Style flag.",
+   "delta": "REFINE",
+   "note": "Section 100 says sell-into-strength is best aligned with swing trading; section 125 makes it conditional. Doc did not cover this rule.",
+   "from": "# 103. Who Should Use Sell-on-Strength?",
+   "to": "# 104. Position Size Matters",
+   "id": "SK-111",
+   "lines": [
+    2539,
+    2559
+   ]
+  },
+  {
+   "label": "About 10% size minimum for partials",
+   "type": "sizing",
+   "sec": "104",
+   "rule": "Practical minimum where partial selling begins to matter: about 10% position size, not a universal law. If the remaining position becomes too small to matter, partial selling defeats the reason for holding.",
+   "nums": "about 10%",
+   "state": "all",
+   "mech": "Partial needs meaningful size.",
+   "cod": "EOD",
+   "proxy": "Position percent of equity.",
+   "delta": "NEW",
+   "from": "# 104. Position Size Matters",
+   "to": "# 105. Stop Volume",
+   "id": "SK-112",
+   "lines": [
+    2561,
+    2571
+   ]
+  },
+  {
+   "label": "Stop volume: late upswing only",
+   "type": "exit",
+   "sec": "105",
+   "rule": "Stop volume (very large bullish volume) flags potential exhaustion only late in an upswing when the move is mature or extended. A very large volume bar early in a fresh breakout is not automatically exhaustion. Context before candle.",
+   "nums": "volume multiple unspecified",
+   "state": "mature upswing",
+   "mech": "Exhaustion appears late.",
+   "cod": "EOD",
+   "proxy": "Volume rank and extension measure (both unspecified).",
+   "delta": "NEW",
+   "from": "# 105. Stop Volume / Late-Thrust Warning",
+   "to": "# 106. Overextended",
+   "id": "SK-113",
+   "lines": [
+    2573,
+    2585
+   ]
+  },
+  {
+   "label": "Overextended indicator concept",
+   "type": "exit",
+   "sec": "106",
+   "rule": "The overextended indicator estimates when pullback probability is elevated enough to consider de-risking partially, on average. It is not a guaranteed top.",
+   "nums": "formula not in manual",
+   "state": "extended",
+   "mech": "Elevated pullback probability.",
+   "cod": "discretionary",
+   "proxy": "Unspecified.",
+   "delta": "NEW",
+   "from": "# 106. Overextended Indicator",
+   "to": "# PART XXVI",
+   "id": "SK-114",
+   "lines": [
+    2587,
+    2606
+   ]
+  },
+  {
+   "label": "Structure-based trail",
+   "type": "exit",
+   "sec": "107",
+   "rule": "Entry -> new high -> pullback forms higher low -> new high confirms -> raise stop below the prior higher low -> repeat. Small initial risk can become a 10R or 20R trend without a target.",
+   "nums": "10R-20R illustrative",
+   "state": "trend",
+   "mech": "Stop follows the higher-low sequence.",
+   "cod": "EOD",
+   "proxy": "Pivot-low trail.",
+   "delta": "NEW",
+   "from": "# 107. Structure-Based Trail",
+   "to": "# 108. Swing",
+   "id": "SK-115",
+   "lines": [
+    2610,
+    2646
+   ],
+   "field_manual_refinement": [
+    "field_manual_refinement (img073_image142.png): sequence HH1, HL1, HH2, HL2, HH3; after HH3 the stop sits below HL2. Likely: prior higher low means the most recent higher low confirmed by the next higher high."
+   ]
+  },
+  {
+   "label": "Swing vs positional management split",
+   "type": "process",
+   "sec": "108",
+   "rule": "Swing: enter full intended size, de-risk sooner, sell strength, tighter structure. Positional: build in chunks, tolerate wider swings, progressive exposure, sell weakness, trail longer structure. Do not mix entry and exit styles without understanding consequences.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Style consistency.",
+   "cod": "discretionary",
+   "proxy": "Style flag.",
+   "delta": "NEW",
+   "from": "# 108. Swing vs Positional Management",
+   "to": "# PART XXVII",
+   "id": "SK-116",
+   "lines": [
+    2648,
+    2667
+   ]
+  },
+  {
+   "label": "FOMO is greed; predefine qualification",
+   "type": "process",
+   "sec": "109",
+   "rule": "FOMO is fear that someone else gets the gain. Typical FOMO behaviours: chase after extension, abandon plan, enter outside the system, add size because the stock moved, switch methods midstream. Fix: a system defining qualification in advance.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Pre-defined rules replace in-trade judgement.",
+   "cod": "discretionary",
+   "proxy": "None.",
+   "delta": "NEW",
+   "from": "# 109. FOMO Is Often",
+   "to": "# 110. Deep",
+   "id": "SK-117",
+   "lines": [
+    2671,
+    2691
+   ]
+  },
+  {
+   "label": "Deep dive before trusting a setup",
+   "type": "process",
+   "sec": "110",
+   "rule": "Sequence: rule, then hundreds of examples, then variation and failure, then pattern recognition, then execution without reassurance.",
+   "nums": "'hundreds' of examples (qualitative)",
+   "state": "all",
+   "mech": "Deliberate practice.",
+   "cod": "discretionary",
+   "proxy": "None.",
+   "delta": "NEW",
+   "from": "# 110. Deep Dive",
+   "to": "# 111. Know",
+   "id": "SK-118",
+   "lines": [
+    2693,
+    2715
+   ]
+  },
+  {
+   "label": "Track core statistics",
+   "type": "process",
+   "sec": "111, 166",
+   "rule": "Track: win rate or batting average; average gain; average loss; portfolio impact; holding period; risk per trade; average holding time. Three losses in ten trades do not prove failure.",
+   "nums": "30% loss-rate example (3 of 10)",
+   "state": "all",
+   "mech": "Stabilises decisions in losing streaks.",
+   "cod": "EOD",
+   "proxy": "Trade journal.",
+   "delta": "NEW",
+   "from": "# 111. Know Your Statistics",
+   "to": "# 112. Portfolio",
+   "id": "SK-119",
+   "lines": [
+    2717,
+    2734
+   ]
+  },
+  {
+   "label": "Portfolio impact over R",
+   "type": "sizing",
+   "sec": "112, 169",
+   "rule": "Track trade R, position size and portfolio contribution together. Approximation: portfolio impact % = allocation % x trade return %. Example: 20% allocation x 30% gain = +6% portfolio.",
+   "nums": "20% x 30% = 6% (arithmetic verified)",
+   "state": "all",
+   "mech": "Size times return drives account impact.",
+   "cod": "EOD",
+   "proxy": "Formula.",
+   "delta": "NEW",
+   "from": "# 112. Portfolio Impact > Pretty R:R Alone",
+   "to": "# PART XXVIII",
+   "id": "SK-120",
+   "lines": [
+    2736,
+    2754
+   ]
+  },
+  {
+   "label": "Expectancy formula",
+   "type": "process",
+   "sec": "167",
+   "rule": "Expectancy = W x AW - L x AL, with L = 1 - W. High win rate can still lose money; low win rate can still make money.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Probability times magnitude.",
+   "cod": "EOD",
+   "proxy": "Journal statistics.",
+   "delta": "NEW",
+   "from": "# 167. Expectancy Logic",
+   "to": "# 168. Risk-Reward",
+   "id": "SK-121",
+   "lines": [
+    4172,
+    4194
+   ]
+  },
+  {
+   "label": "Absolute magnitude matters",
+   "type": "process",
+   "sec": "168",
+   "rule": "Two systems can both have 2:1 average gain to loss: A (4% win, 2% loss) and B (54% win, 27% loss). Their volatility and compounding differ. Win rate, size and portfolio contribution also matter.",
+   "nums": "A 4%/2%; B 54%/27%; both 2:1 (arithmetic verified)",
+   "state": "all",
+   "mech": "Magnitude and volatility, not ratio alone.",
+   "cod": "EOD",
+   "proxy": "Journal statistics.",
+   "delta": "NEW",
+   "from": "# 168. Risk-Reward Alone Is Incomplete",
+   "to": "# 169. Portfolio Contribution",
+   "id": "SK-122",
+   "lines": [
+    4196,
+    4222
+   ]
+  },
+  {
+   "label": "Losing-streak diagnosis",
+   "type": "process",
+   "sec": "170",
+   "rule": "Diagnose a losing streak with the journal: normal variance, execution deterioration, or market-condition change. Example: 60% historical win rate does not imply failure after several losses.",
+   "nums": "60% win-rate example",
+   "state": "losing streak",
+   "mech": "Separates variance from drift.",
+   "cod": "EOD",
+   "proxy": "Trade journal.",
+   "delta": "NEW",
+   "from": "# 170. Losing Streak Interpretation",
+   "to": "# PART XXXIX",
+   "id": "SK-123",
+   "lines": [
+    4251,
+    4267
+   ]
+  },
+  {
+   "label": "Easy money state",
+   "type": "market",
+   "sec": "171",
+   "rule": "Conditions: uptrend; breadth above chosen threshold and rising; momentum expanding; leading groups broadening; setups following through. Behaviour: more aggression; more squat tolerance; more willingness to hold; slower de-risking.",
+   "nums": "threshold unspecified",
+   "state": "EASY",
+   "mech": "Breadth and momentum both support longs.",
+   "cod": "EOD",
+   "proxy": "Money state rule.",
+   "delta": "NEW",
+   "from": "# 171. Easy Money",
+   "to": "# 172. Hard Money",
+   "id": "SK-124",
+   "lines": [
+    4271,
+    4291
+   ]
+  },
+  {
+   "label": "Hard money: above threshold but falling",
+   "type": "market",
+   "sec": "172",
+   "rule": "Market still technically healthy but internal momentum weakening. Behaviour: avoid chasing; favour low-risk pullbacks; de-risk extended swing trades; reduce new simultaneous risk; watch for stop-volume exhaustion.",
+   "nums": "none",
+   "state": "HARD (above, falling)",
+   "mech": "Momentum fading while price holds.",
+   "cod": "EOD",
+   "proxy": "Money state rule.",
+   "delta": "NEW",
+   "from": "# 172. Hard Money",
+   "to": "# 173. Hard Money",
+   "id": "SK-125",
+   "lines": [
+    4293,
+    4305
+   ]
+  },
+  {
+   "label": "Hard money: below threshold but rising",
+   "type": "market",
+   "sec": "173",
+   "rule": "Early recovery: breadth still weak but direction improving. This is the progressive-exposure zone (toe-in, progressive risk). Do not assume full bull; do not stay frozen if leaders are already acting well.",
+   "nums": "none",
+   "state": "HARD (below, rising)",
+   "mech": "Direction turns before level.",
+   "cod": "EOD",
+   "proxy": "Money state rule.",
+   "delta": "NEW",
+   "from": "# 173. Hard Money",
+   "to": "# 174. No Money",
+   "id": "SK-126",
+   "lines": [
+    4307,
+    4325
+   ]
+  },
+  {
+   "label": "No money: go fishing (long-only)",
+   "type": "market",
+   "sec": "174",
+   "rule": "Breadth below threshold and falling: long-only approach is GO FISHING, meaning no new long initiation. Described as strategy alignment, not laziness.",
+   "nums": "none",
+   "state": "NO MONEY",
+   "mech": "No long edge when breadth is falling and below threshold.",
+   "cod": "EOD",
+   "proxy": "Money state rule.",
+   "delta": "CONTRADICT",
+   "note": "Doc Tier 3 says it operates in All Regimes. Cross-teacher: Umang says IPO, EP and high-RS names can work in a broad red market.",
+   "from": "# 174. No Money",
+   "to": "# 175. Market Feedback",
+   "id": "SK-127",
+   "lines": [
+    4327,
+    4341
+   ]
+  },
+  {
+   "label": "Own trades as a breadth sensor",
+   "type": "market",
+   "sec": "175",
+   "rule": "If several valid setups trigger, many squat, stops cluster and few become risk-free, the portfolio is signalling a poor environment. Live trades are a breadth sensor.",
+   "nums": "none",
+   "state": "poor environment",
+   "mech": "Realised outcomes reveal the market.",
+   "cod": "discretionary",
+   "proxy": "Squat rate; stop cluster count (journal).",
+   "delta": "NEW",
+   "from": "# 175. Market Feedback From Your Own Trades",
+   "to": "# PART XL",
+   "id": "SK-128",
+   "lines": [
+    4343,
+    4360
+   ]
+  },
+  {
+   "label": "Moving-average pullback references",
+   "type": "setup",
+   "sec": "181",
+   "rule": "Common references: 10 SMA/EMA, 21 EMA, 50 DMA. The MA is not the setup. Setup = strong stock + respected trend + pullback + support behaviour + low-risk trigger.",
+   "nums": "10 SMA/EMA; 21 EMA; 50 DMA",
+   "state": "pullback",
+   "mech": "MA as support reference only.",
+   "cod": "EOD",
+   "proxy": "MA distance and behaviour tests.",
+   "delta": "NEW",
+   "from": "# 181. Moving-Average Pullbacks",
+   "to": "# 182. Support",
+   "id": "SK-129",
+   "lines": [
+    4477,
+    4503
+   ]
+  },
+  {
+   "label": "Support must produce demand",
+   "type": "entry",
+   "sec": "182",
+   "rule": "A chart line is not enough. Evidence: lower tail; low-volume drift; tight base; reversal candle; AVWAP defence; PBC; Strong Start the following session. Support is meaningful only if buyers respond.",
+   "nums": "none",
+   "state": "pullback",
+   "mech": "Observed buyer response.",
+   "cod": "intraday",
+   "proxy": "Reversal-candle and volume tests.",
+   "delta": "NEW",
+   "from": "# 182. Support Must Actually Produce Demand",
+   "to": "# 183. Confluence",
+   "id": "SK-130",
+   "lines": [
+    4505,
+    4521
+   ]
+  },
+  {
+   "label": "Three questions before selling strength",
+   "type": "exit",
+   "sec": "184",
+   "rule": "1) Is the move extended? 2) Is the market likely to pull back? 3) Can I re-enter efficiently? If the answer to 3 is no, selling strength becomes more expensive.",
+   "nums": "none",
+   "state": "extended",
+   "mech": "Re-entry capability gates the sale.",
+   "cod": "discretionary",
+   "proxy": "Re-entry skill flag.",
+   "delta": "NEW",
+   "from": "# 184. Three Questions Before Selling Strength",
+   "to": "# 185. Swing Trader",
+   "id": "SK-131",
+   "lines": [
+    4542,
+    4552
+   ]
+  },
+  {
+   "label": "Swing trader sell matrix",
+   "type": "exit",
+   "sec": "185",
+   "rule": "If position large: no -> partial may not matter. If yes: if move extended: no -> hold; yes -> if market pullback risk high: yes -> sell partial; no -> trail.",
+   "nums": "'large' and 'extended' unspecified",
+   "state": "extended, large",
+   "mech": "Decision matrix.",
+   "cod": "EOD",
+   "proxy": "Size threshold; extension measure (unspecified).",
+   "delta": "NEW",
+   "from": "# 185. Swing Trader Matrix",
+   "to": "# 186. Positional",
+   "id": "SK-132",
+   "lines": [
+    4554,
+    4576
+   ]
+  },
+  {
+   "label": "Positional trader sell matrix",
+   "type": "exit",
+   "sec": "186",
+   "rule": "If primary thesis intact: avoid over-managing. If not: reduce or exit. A 4% market pullback can be noise to a positional trade whose structural stop is much lower.",
+   "nums": "4% (illustrative)",
+   "state": "positional",
+   "mech": "Thesis, not price noise, governs.",
+   "cod": "EOD",
+   "proxy": "Thesis test.",
+   "delta": "NEW",
+   "from": "# 186. Positional Trader Matrix",
+   "to": "# 187. Why",
+   "id": "SK-133",
+   "lines": [
+    4578,
+    4590
+   ]
+  },
+  {
+   "label": "Pullback traders sell strength more easily",
+   "type": "process",
+   "sec": "187",
+   "rule": "A pullback trader is already comfortable buying weakness, so sell extended strength then rebuy support can fit. A breakout-only trader may sell and be unable to rebuy lower.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Style fit for partial-sell and rebuy.",
+   "cod": "discretionary",
+   "proxy": "Style flag.",
+   "delta": "NEW",
+   "from": "# 187. Why Pullback Traders",
+   "to": "# PART XLIII",
+   "id": "SK-134",
+   "lines": [
+    4592,
+    4610
+   ]
+  },
+  {
+   "label": "Error taxonomy",
+   "type": "process",
+   "sec": "188-194",
+   "rule": "Six categories: market error (aggressive in a no-money environment); stock-selection error (laggard traded because the pattern looked good); setup error (noise labelled as setup); entry error (chased beyond pivot, stop inefficient); sizing error (portfolio risk excessive); management error (positional winner sold on a swing rule); psychological error (system abandoned). Losing trade is not automatically a trading error; winning trade is not automatically good process.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Separates outcome from process.",
+   "cod": "discretionary",
+   "proxy": "Post-trade tag.",
+   "delta": "NEW",
+   "from": "# 188. Market Error",
+   "to": "# PART XLIV",
+   "id": "SK-135",
+   "lines": [
+    4614,
+    4649
+   ]
+  },
+  {
+   "label": "Engine output discipline",
+   "type": "process",
+   "sec": "196-200",
+   "rule": "Do not invent values when data is unavailable. money_state must come from explicit deterministic rules. Deterministic code controls stop, size, de-risk math, portfolio heat, circuit and liquidity gates and exit execution. AI may help with structure recognition, analogue retrieval, RS acceleration, setup ranking and event interpretation.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Keeps risk math deterministic.",
+   "cod": "intraday",
+   "proxy": "Code gates; no LLM opinion in risk fields.",
+   "delta": "NEW",
+   "from": "# 196. Example SetupCandidate Schema",
+   "to": "# PART XLV",
+   "id": "SK-136",
+   "lines": [
+    4674,
+    4803
+   ]
+  },
+  {
+   "label": "Market state before setup detection",
+   "type": "process",
+   "sec": "129",
+   "rule": "A Homma-inspired engine should not start with setup detection. It computes market, sector, stock RS, stage, setup, entry, risk and management state in that order.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Environment first.",
+   "cod": "intraday",
+   "proxy": "State object pipeline.",
+   "delta": "NEW",
+   "from": "# 129. System State Model",
+   "to": "# 130. Market Timing Panel",
+   "id": "SK-137",
+   "lines": [
+    3113,
+    3161
+   ]
+  },
+  {
+   "label": "No single breadth metric sets state; rising beats level",
+   "type": "breadth-model",
+   "sec": "130, 136",
+   "rule": "Never let one breadth metric dictate the state alone. A rising breadth threshold is stronger than the threshold alone. Use timeframe-matched breadth.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Composite state reduces single-metric error.",
+   "cod": "EOD",
+   "proxy": "Composite of breadth and slope.",
+   "delta": "REFINE",
+   "note": "Conflicts with Umang section 80/78 where MBI can be the primary timing rule.",
+   "from": "# 130. Market Timing Panel",
+   "to": "# 131. Low-Risk",
+   "id": "SK-138",
+   "lines": [
+    3163,
+    3184
+   ]
+  },
+  {
+   "label": "Low-risk ranking is not a formula",
+   "type": "process",
+   "sec": "131",
+   "rule": "Rank candidates by strong stock x right stage x logical location x tightness x stop efficiency. This is not a literal multiplicative formula unless validated. Output must explain why the trade is low risk.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Explanatory ranking.",
+   "cod": "discretionary",
+   "proxy": "Explanation list.",
+   "delta": "NEW",
+   "from": "# 131. Low-Risk Entry Engine",
+   "to": "# 132. Entry Taxonomy",
+   "id": "SK-139",
+   "lines": [
+    3186,
+    3216
+   ]
+  },
+  {
+   "label": "Sell-system selector",
+   "type": "exit",
+   "sec": "135",
+   "rule": "Swing: sell strength, fixed R or tight trail. Positional: sell weakness or trend trail. Hybrid: partial strength plus structural runner.",
+   "nums": "none",
+   "state": "by objective",
+   "mech": "Objective picks the exit family.",
+   "cod": "EOD",
+   "proxy": "Objective flag.",
+   "delta": "NEW",
+   "from": "# 135. Sell-System Selector",
+   "to": "# PART XXXII",
+   "id": "SK-140",
+   "lines": [
+    3298,
+    3321
+   ]
+  },
+  {
+   "label": "Oversold is not a buy; overbought is not a sell",
+   "type": "market",
+   "sec": "136",
+   "rule": "Oversold is not itself a buy; overbought is not itself a sell. Wait for evidence of reversal.",
+   "nums": "none",
+   "state": "extremes",
+   "mech": "Extremes need confirmation.",
+   "cod": "EOD",
+   "proxy": "Reversal-evidence rule.",
+   "delta": "NEW",
+   "from": "# 136. Market",
+   "to": "# 137. Stock Selection",
+   "id": "SK-141",
+   "lines": [
+    3325,
+    3336
+   ]
+  },
+  {
+   "label": "Pre-market checklist",
+   "type": "process",
+   "sec": "142",
+   "rule": "Before the market: trend; momentum rising or falling; breadth reading; easy, hard or no money; leading sectors; stocks with rising RS.",
+   "nums": "none",
+   "state": "pre-market",
+   "mech": "Environment first.",
+   "cod": "EOD",
+   "proxy": "Checklist.",
+   "delta": "NEW",
+   "from": "# 142. Before the Market",
+   "to": "# 143. Before a Trade",
+   "id": "SK-142",
+   "lines": [
+    3390,
+    3399
+   ]
+  },
+  {
+   "label": "Pre-trade checklist",
+   "type": "process",
+   "sec": "143",
+   "rule": "Before a trade: stage appropriate; leader; strong group; setup family; entry type; tightness present; entry low-risk; stop objectively defined; size calculated; portfolio risk acceptable; sell system selected; squat policy known.",
+   "nums": "none",
+   "state": "pre-trade",
+   "mech": "Gate before execution.",
+   "cod": "discretionary",
+   "proxy": "Checklist.",
+   "delta": "NEW",
+   "from": "# 143. Before a Trade",
+   "to": "# 144. After Entry",
+   "id": "SK-143",
+   "lines": [
+    3401,
+    3416
+   ]
+  },
+  {
+   "label": "After-entry checklist",
+   "type": "process",
+   "sec": "144",
+   "rule": "After entry: stop placed; no emotional widening; follow-through or squat; market context changed; de-risk opportunity; new structural pivot; partial-sale rule triggered; trail consistent with objective.",
+   "nums": "none",
+   "state": "in trade",
+   "mech": "Ongoing management check.",
+   "cod": "EOD",
+   "proxy": "Checklist.",
+   "delta": "NEW",
+   "from": "# 144. After Entry",
+   "to": "# 145. After Exit",
+   "id": "SK-144",
+   "lines": [
+    3418,
+    3430
+   ]
+  },
+  {
+   "label": "Post-trade record",
+   "type": "process",
+   "sec": "145",
+   "rule": "After exit record: entry type, stop type, account risk, R outcome, portfolio contribution; was market, stock selection, setup, execution and management correct; was the result merely variance.",
+   "nums": "none",
+   "state": "post-trade",
+   "mech": "Attribution of outcome to each layer.",
+   "cod": "EOD",
+   "proxy": "Journal fields.",
+   "delta": "NEW",
+   "from": "# 145. After Exit",
+   "to": "# PART XXXIV",
+   "id": "SK-145",
+   "lines": [
+    3432,
+    3448
+   ]
+  },
+  {
+   "label": "Beginner after-close workflow",
+   "type": "process",
+   "sec": "114",
+   "rule": "After close: check price structure, breadth direction, momentum; set environment (easy, hard or no money); scan leaders and RS; check leading groups; find only low-risk locations (tight breakouts, cheats, pullbacks, first post-breakout pullback, IPO bases, ACR, TIB/TLR); define tomorrow's trigger and stop; calculate size; decide management style before entry.",
+   "nums": "none",
+   "state": "after close",
+   "mech": "Pre-commitment before the session.",
+   "cod": "EOD",
+   "proxy": "Scheduled EOD job.",
+   "delta": "NEW",
+   "from": "# 114. Beginner Daily Workflow",
+   "to": "# 115. Intraday Workflow",
+   "id": "SK-146",
+   "lines": [
+    2822,
+    2847
+   ]
+  },
+  {
+   "label": "Intraday Strong Start workflow",
+   "type": "process",
+   "sec": "115",
+   "rule": "09:15 Strong Start list. If daily structure not interesting: ignore. If interesting: wait for micro structure (opening breakout, flag or tightness, AVWAP bounce, or PBC), and define the stop before entry.",
+   "nums": "09:15",
+   "state": "opening",
+   "mech": "Daily context filters intraday triggers.",
+   "cod": "intraday",
+   "proxy": "Rule chain.",
+   "delta": "NEW",
+   "from": "# 115. Intraday Workflow for Strong Start",
+   "to": "# 116. Swing Trade",
+   "id": "SK-147",
+   "lines": [
+    2849,
+    2879
+   ]
+  },
+  {
+   "label": "Swing trade management workflow",
+   "type": "process",
+   "sec": "116",
+   "rule": "Entry -> initial stop active. Stop hit: exit. Squat: environment-dependent action. Follow-through: reach useful R -> partial de-risk, raise stop, or hybrid -> trail winner.",
+   "nums": "none",
+   "state": "in trade",
+   "mech": "State chain for management.",
+   "cod": "EOD",
+   "proxy": "State machine.",
+   "delta": "NEW",
+   "from": "# 116. Swing Trade Management Workflow",
+   "to": "# PART XXIX",
+   "id": "SK-148",
+   "lines": [
+    2881,
+    2906
+   ]
+  },
+  {
+   "label": "Management state machine",
+   "type": "process",
+   "sec": "199",
+   "rule": "States: PLANNED -> TRIGGERED -> (stop hit -> CLOSED_LOSS; squat -> SQUAT with hold, partial or exit; follow-through -> PROFITABLE with derisked, partially sold or trailing).",
+   "nums": "none",
+   "state": "all",
+   "mech": "Explicit state transitions.",
+   "cod": "intraday",
+   "proxy": "State machine code.",
+   "delta": "NEW",
+   "from": "# 199. Management State Machine",
+   "to": "# 200. Why the",
+   "id": "SK-149",
+   "lines": [
+    4740,
+    4763
+   ]
+  },
+  {
+   "label": "Base is a zone of control exchange",
+   "type": "context",
+   "sec": "146",
+   "rule": "A base is not automatically accumulation. It is a zone where buyers and sellers repeatedly exchange control. Read which side is gaining as structure moves left to right. Shape and behaviour are separate.",
+   "nums": "none",
+   "state": "base",
+   "mech": "Behaviour over shape.",
+   "cod": "discretionary",
+   "proxy": "None.",
+   "delta": "NEW",
+   "from": "# 146. What a Base Actually Represents",
+   "to": "# 147. Pivots",
+   "id": "SK-150",
+   "lines": [
+    3615,
+    3639
+   ]
+  },
+  {
+   "label": "Pivot definition",
+   "type": "setup",
+   "sec": "147",
+   "rule": "Pivot high: a high flanked by lower highs. Pivot low: a low flanked by higher lows. Used to define base, measure contractions, place stops, identify shakeouts, define cheat points, mark trend changes and trail winners.",
+   "nums": "none (flank window unspecified)",
+   "state": "all",
+   "mech": "Local supply and demand turns.",
+   "cod": "EOD",
+   "proxy": "Pivot detector (window unspecified).",
+   "delta": "NEW",
+   "from": "# 147. Pivots",
+   "to": "# 148. VCP",
+   "id": "SK-151",
+   "lines": [
+    3641,
+    3669
+   ]
+  },
+  {
+   "label": "VCP contraction",
+   "type": "setup",
+   "sec": "148",
+   "rule": "Volatility Contraction Pattern: each contraction smaller than the one before. Volatility contracts left to right; supply becomes easier to absorb.",
+   "nums": "none",
+   "state": "base",
+   "mech": "Supply absorbed progressively.",
+   "cod": "EOD",
+   "proxy": "Successive pullback depth decreasing.",
+   "delta": "NEW",
+   "from": "# 148. VCP: Volatility Contraction Pattern",
+   "to": "# 149. VCP Is Not",
+   "id": "SK-152",
+   "lines": [
+    3671,
+    3694
+   ]
+  },
+  {
+   "label": "VCP volume rules",
+   "type": "setup",
+   "sec": "149",
+   "rule": "Within a contraction volume shrinks down-leg by down-leg; total contraction volume falls from T1 to T2 to T3. A single quiet day inside a high-volume contraction is not the same as a quiet contraction.",
+   "nums": "none",
+   "state": "base",
+   "mech": "Selling intensity diminishes.",
+   "cod": "EOD",
+   "proxy": "Volume per leg and per contraction.",
+   "delta": "NEW",
+   "from": "# 149. VCP Is Not Just Price Contraction",
+   "to": "# 150. Number",
+   "id": "SK-153",
+   "lines": [
+    3696,
+    3726
+   ]
+  },
+  {
+   "label": "Contraction count as anticipation",
+   "type": "context",
+   "sec": "150",
+   "rule": "A mature multi-contraction base can give a more informed anticipation point than a fresh first contraction. The casual percentages in the source are not hard-coded probabilities.",
+   "nums": "1T / 2T / 3T / 4T+ (qualitative)",
+   "state": "base",
+   "mech": "Maturity of compression.",
+   "cod": "EOD",
+   "proxy": "Contraction count.",
+   "delta": "NEW",
+   "from": "# 150. Number of Contractions",
+   "to": "# 151. Contraction",
+   "id": "SK-154",
+   "lines": [
+    3728,
+    3762
+   ],
+   "field_manual_refinement": [
+    "field_manual_refinement (img108_image177.png): 1T still early; 2T more mature; 3T increasingly close to a possible resolution; 4T+ still possible but increasingly compressed. Qualitative only."
+   ]
+  },
+  {
+   "label": "Contraction in price and time (example)",
+   "type": "setup",
+   "sec": "151",
+   "rule": "A good base contracts in price and time. Example: price 20% -> 11% -> 5%; time 25 -> 12 -> 5 bars (illustrative). Volume behaviour can carry more weight than imperfect geometry.",
+   "nums": "20/11/5% and 25/12/5 bars (example)",
+   "state": "base",
+   "mech": "Final pivot narrower and faster.",
+   "cod": "EOD",
+   "proxy": "Contraction depth and duration.",
+   "delta": "NEW",
+   "from": "# 151. Contraction in Price and Time",
+   "to": "# 152. VCP Failure",
+   "id": "SK-155",
+   "lines": [
+    3764,
+    3792
+   ]
+  },
+  {
+   "label": "VCP failure modes",
+   "type": "setup",
+   "sec": "152",
+   "rule": "Warnings: large late-base selling; rising volatility on the right side; repeated heavy closes near the lows; final contraction too loose for the stop; breakout while breadth deteriorates; RS weakens sharply; group leadership disappears; price already badly extended. A pattern is context plus behaviour, not geometry alone.",
+   "nums": "none",
+   "state": "base",
+   "mech": "Failure signs.",
+   "cod": "discretionary",
+   "proxy": "Partial.",
+   "delta": "NEW",
+   "from": "# 152. VCP Failure Modes",
+   "to": "# 153. The Right",
+   "id": "SK-156",
+   "lines": [
+    3794,
+    3813
+   ]
+  },
+  {
+   "label": "Right side of the base",
+   "type": "setup",
+   "sec": "153",
+   "rule": "Right-side tightness lets the trader define nearby invalidation, anticipate the breakout and avoid buying in the middle of noise.",
+   "nums": "none",
+   "state": "right side",
+   "mech": "Supply better mapped on right side.",
+   "cod": "EOD",
+   "proxy": "Right-side range.",
+   "delta": "NEW",
+   "from": "# 153. The Right Side of the Base",
+   "to": "# PART XXXVI",
+   "id": "SK-157",
+   "lines": [
+    3815,
+    3834
+   ]
+  },
+  {
+   "label": "Stop width is not portfolio risk",
+   "type": "stop",
+   "sec": "123",
+   "rule": "No single stop percentage. Different sources use very tight intraday, day-low, 0.5% below pivot, inside-bar, wider structural, and 1-2% portfolio risk concepts. Stop width is a separate quantity from portfolio risk. Do not summarise as one X% rule.",
+   "nums": "many; none universal",
+   "state": "all",
+   "mech": "Stop depends on setup and style.",
+   "cod": "EOD",
+   "proxy": "Per-setup stop map.",
+   "delta": "NEW",
+   "from": "# 123. Exact Stop Percentage Is Not One Rule",
+   "to": "# 124. De-Risking",
+   "id": "SK-158",
+   "lines": [
+    3001,
+    3023
+   ]
+  },
+  {
+   "label": "Stop is the intersection of several factors",
+   "type": "stop",
+   "sec": "154",
+   "rule": "A stop is the intersection of setup invalidation, timeframe, entry quality, volatility and portfolio risk. Stop width is not portfolio risk: a 7% stop with tiny size can risk less equity than a 2% stop with huge size. Illustrative.",
+   "nums": "7% vs 2% (illustrative)",
+   "state": "all",
+   "mech": "Stop width and size interact.",
+   "cod": "EOD",
+   "proxy": "Formula chain.",
+   "delta": "NEW",
+   "from": "# 154. Stop-Loss Is Not One Number",
+   "to": "# 155. Structural",
+   "id": "SK-159",
+   "lines": [
+    3838,
+    3864
+   ]
+  },
+  {
+   "label": "Structural stop by setup",
+   "type": "stop",
+   "sec": "155",
+   "rule": "Base breakout: below base, pivot or breakout-day low. Tandem IB: below IB low. ACR: below reversal swing low. Pullback: below support or reversal pivot. Strong Start intraday: below intraday pivot or AVWAP structure.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Stop equals the thesis invalidation point.",
+   "cod": "EOD",
+   "proxy": "Setup-to-stop map.",
+   "delta": "NEW",
+   "from": "# 155. Structural Stops",
+   "to": "# 156. Entry Quality",
+   "id": "SK-160",
+   "lines": [
+    3866,
+    3889
+   ],
+   "field_manual_refinement": [
+    "field_manual_refinement (img112_image181.png): confirms all five stop anchors (base/pivot/breakout-day low; IB low; reversal swing low; support or reversal pivot; intraday pivot or AVWAP structure)."
+   ]
+  },
+  {
+   "label": "Entry quality sets stop efficiency; pass over poor geometry",
+   "type": "entry",
+   "sec": "156",
+   "rule": "A late entry has three choices: accept a wider stop; use a tight stop that is structurally meaningless; or pass. Prakash favours passing over forcing poor geometry.",
+   "nums": "none",
+   "state": "late entry",
+   "mech": "Stop distance grows with late entry.",
+   "cod": "discretionary",
+   "proxy": "Stop distance from pivot.",
+   "delta": "NEW",
+   "from": "# 156. Entry Quality Determines Stop Efficiency",
+   "to": "# 157. The False",
+   "id": "SK-161",
+   "lines": [
+    3891,
+    3914
+   ]
+  },
+  {
+   "label": "Ask the invalidation event; then the affordable size",
+   "type": "stop",
+   "sec": "157",
+   "rule": "A 2% stop is not automatically better than 2.4%; a 7% stop is not automatically safer. Ask: what event would invalidate this trade? Can I afford the size that implies? If not, wait for a better entry.",
+   "nums": "2% vs 2.4%; 7% (illustrative)",
+   "state": "all",
+   "mech": "Invalidation first, then size.",
+   "cod": "discretionary",
+   "proxy": "Invalidation event list.",
+   "delta": "NEW",
+   "from": "# 157. The False Precision Trap",
+   "to": "# 158. Risk Budget",
+   "id": "SK-162",
+   "lines": [
+    3916,
+    3934
+   ]
+  },
+  {
+   "label": "Risk budget formula with floor",
+   "type": "sizing",
+   "sec": "158",
+   "rule": "Risk budget = E x r; risk per share = |P - S|; shares = floor((E x r) / |P - S|). Then verify position value = shares x P against liquidity, concentration, available capital, circuit risk and personal cap.",
+   "nums": "floor(); verification checks",
+   "state": "all",
+   "mech": "Size from risk.",
+   "cod": "intraday",
+   "proxy": "Formula plus checks.",
+   "delta": "NEW",
+   "from": "# 158. Risk Budget Formula",
+   "to": "# 159. Stop Below Day Low",
+   "id": "SK-163",
+   "lines": [
+    3936,
+    3965
+   ]
+  },
+  {
+   "label": "Expansion-day low stop conditions",
+   "type": "stop",
+   "sec": "159",
+   "rule": "Stop below the expansion-day low works when entry is early, the expansion day is meaningful and the day range is not absurdly wide. Do not mechanically use the day low after chasing a late breakout.",
+   "nums": "day-range width unspecified",
+   "state": "early entry",
+   "mech": "Expansion day shows demand; its low is the thesis.",
+   "cod": "EOD",
+   "proxy": "Entry-timing and range-width tests.",
+   "delta": "REFINE",
+   "note": "Doc Tier 3 uses stop below Day-1 Marubozu or Value Area Low. Manual gives expansion-day low with conditions; Marubozu and VAL are not in the manual.",
+   "from": "# 159. Stop Below Day Low",
+   "to": "# 160. Intraday Stop",
+   "id": "SK-164",
+   "lines": [
+    3967,
+    3981
+   ]
+  },
+  {
+   "label": "Intraday stop hierarchy (25-minute)",
+   "type": "stop",
+   "sec": "160",
+   "rule": "Prakash often uses 25-minute or similar intraday structure for trailing, tighter invalidation, Strong Start trades and BBB alternatives. Hierarchy: daily thesis, then intraday setup, then intraday pivot, then stop. The intraday stop must fit the daily thesis.",
+   "nums": "25-minute",
+   "state": "intraday",
+   "mech": "Intraday stop nested in daily thesis.",
+   "cod": "intraday",
+   "proxy": "25-minute swing pivot.",
+   "delta": "NEW",
+   "from": "# 160. Intraday Stop Structure",
+   "to": "# PART XXXVII",
+   "id": "SK-165",
+   "lines": [
+    3983,
+    4006
+   ]
+  },
+  {
+   "label": "Constant risk vs constant size",
+   "type": "sizing",
+   "sec": "161",
+   "rule": "Constant risk: same budget, so a 2% stop gets larger size and a 5% stop smaller. Constant size: actual portfolio risk varies with stop width. Neither is automatically right: constant risk gives consistent loss size; constant size gives simpler construction.",
+   "nums": "2% vs 5% stop (illustrative)",
+   "state": "all",
+   "mech": "Which variable is fixed.",
+   "cod": "EOD",
+   "proxy": "Parameter choice.",
+   "delta": "NEW",
+   "from": "# 161. Constant Risk vs Constant Size",
+   "to": "# 162. One-Shot",
+   "id": "SK-166",
+   "lines": [
+    4010,
+    4039
+   ]
+  },
+  {
+   "label": "One-shot vs progressive build",
+   "type": "sizing",
+   "sec": "162",
+   "rule": "One-shot for swing trades, short holds and tight tactical entries. Progressive (starter, add 1, add 2, add 3) for positional moves, long trends, uncertain transitions, and traders who want market feedback before committing.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Feedback before commitment.",
+   "cod": "discretionary",
+   "proxy": "Style flag.",
+   "delta": "NEW",
+   "from": "# 162. One-Shot Sizing vs Progressive Building",
+   "to": "# 163. Progressive",
+   "id": "SK-167",
+   "lines": [
+    4041,
+    4073
+   ]
+  },
+  {
+   "label": "Progressive exposure is financed by evidence",
+   "type": "sizing",
+   "sec": "163",
+   "rule": "Starter fails -> cut. Starter works -> de-risk -> add. This is not averaging down (buying more because the price is cheaper after a loss).",
+   "nums": "none",
+   "state": "all",
+   "mech": "Adds are funded by positive evidence.",
+   "cod": "EOD",
+   "proxy": "Add-trigger rule.",
+   "delta": "NEW",
+   "from": "# 163. Progressive Exposure Is Different From Averaging Down",
+   "to": "# 164. Conviction",
+   "id": "SK-168",
+   "lines": [
+    4075,
+    4103
+   ]
+  },
+  {
+   "label": "Conviction only inside a risk ceiling",
+   "type": "sizing",
+   "sec": "164",
+   "rule": "Conviction (setup quality, sector tailwind, market condition, trend age, stock behaviour) may influence allocation only inside a predefined risk ceiling. A compelling narrative never justifies unlimited risk.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Ceiling caps narrative-driven size.",
+   "cod": "discretionary",
+   "proxy": "Ceiling constant.",
+   "delta": "NEW",
+   "from": "# 164. Conviction-Based Sizing",
+   "to": "# 165. Beginners",
+   "id": "SK-169",
+   "lines": [
+    4105,
+    4123
+   ]
+  },
+  {
+   "label": "Beginners optimise repetitions",
+   "type": "sizing",
+   "sec": "165",
+   "rule": "Early objective: survive enough trades to build execution skill, not maximise rupee return. Small risk gives more samples, less emotional damage and more reliable personal statistics.",
+   "nums": "none",
+   "state": "beginner",
+   "mech": "Sample size builds skill.",
+   "cod": "discretionary",
+   "proxy": "None.",
+   "delta": "NEW",
+   "from": "# 165. Beginners: Optimize for Repetitions",
+   "to": "# PART XXXVIII",
+   "id": "SK-170",
+   "lines": [
+    4125,
+    4147
+   ]
+  },
+  {
+   "label": "Do-not-misread list (12 items)",
+   "type": "process",
+   "sec": "201-212",
+   "rule": "Tightness is not a prediction. Breadth is not a crystal ball. RS is not one indicator. Strong Start is not a buy signal. Shakeout is not every wick (must violate and reclaim a meaningful level). DTL breakout is not trend confirmation. De-risking does not remove all real-world risk. Sell-on-strength is not always superior. Early entry is not always better. High RS is not rising RS. A pattern is not a system. A great system is not yours until executed.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Guards against misreading.",
+   "cod": "discretionary",
+   "proxy": "None.",
+   "delta": "NEW",
+   "from": "# 201. Tightness Is Not a Prediction",
+   "to": "Deep dive, repetition and journaling",
+   "id": "SK-171",
+   "lines": [
+    4807,
+    4851
+   ]
+  },
+  {
+   "label": "Source lineage",
+   "type": "process",
+   "sec": "128",
+   "rule": "Lineage: original source or influence -> Prakash's interpretation -> Prakash's systemisation -> your own validation. Minervini and Landry templates are attributed frameworks; O'Neil terminology is borrowed; ACR credits another trendline practitioner.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Attribution discipline.",
+   "cod": "discretionary",
+   "proxy": "None.",
+   "delta": "NEW",
+   "from": "# 128. Some Source Content",
+   "to": "# PART XXXI",
+   "id": "SK-172",
+   "lines": [
+    3087,
+    3109
+   ]
+  },
+  {
+   "label": "Numbers are heuristics; validate before coding",
+   "type": "process",
+   "sec": "127, App C",
+   "rule": "Heuristic numbers (HTF 100%, 20% and 10% flag depth, 5-6% DTL tightness, 0.5-1% ACR stop, >80 TIB RS, 2-3R partial, 10% BBB size) belong in a tested rulebook. Validation list: flag pullback depth, mast duration, DTL final range, TIB range and RS thresholds, first AVWAP bounce, Strong Start volume threshold, Landry and Minervini thresholds, Net 4% reversal, shakeout breadth spike, BBB EOD entry, 2R partial, sell-on-strength trigger, stop-volume exhaustion.",
+   "nums": "see list",
+   "state": "all",
+   "mech": "Heuristic vs validated.",
+   "cod": "EOD",
+   "proxy": "Backtest plan.",
+   "delta": "NEW",
+   "from": "# 127. Some Source Numbers Are Heuristics",
+   "to": "# 128. Some Source Content",
+   "id": "SK-173",
+   "lines": [
+    3070,
+    3085
+   ],
+   "field_manual_refinement": [
+    "field_manual_refinement (img101_image170.png): the 15-item calibration list in the figure matches the SK-173 validation list, including sell-on-strength trigger and stop-volume exhaustion. Confirmed."
+   ]
+  },
+  {
+   "label": "Validation sample factors",
+   "type": "process",
+   "sec": "App C",
+   "rule": "For each validated heuristic record: sample size, regime, market-cap bucket, liquidity, setup family, entry method, MFE, MAE, expectancy, failure rate, slippage.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Standard test fields.",
+   "cod": "EOD",
+   "proxy": "Backtest schema.",
+   "delta": "NEW",
+   "from": "# Appendix C — Suggested Validation Work",
+   "to": "# PART XXXV",
+   "id": "SK-174",
+   "lines": [
+    3569,
+    3609
+   ]
+  },
+  {
+   "label": "Risk-free claim caveat",
+   "type": "stop",
+   "sec": "App B, 207",
+   "rule": "A position is risk-free after partial selling only if the remaining stop executes normally. Gap, circuit and slippage risk still exist. Low risk means favourable stop geometry, not low probability of loss.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Stop can fail to execute.",
+   "cod": "EOD",
+   "proxy": "Gap and circuit limit checks.",
+   "delta": "NEW",
+   "from": "# Appendix B — Ambiguities",
+   "to": "# Appendix C",
+   "id": "SK-175",
+   "lines": [
+    3554,
+    3567
+   ]
+  },
+  {
+   "label": "Momentum Burst: observational reconstruction",
+   "type": "process",
+   "sec": "App B item 5, 128",
+   "rule": "The Momentum Burst article is an observational reconstruction of another trader's style, not a guaranteed reproduction of his process.",
+   "nums": "none",
+   "state": "all",
+   "mech": "Provenance.",
+   "cod": "discretionary",
+   "proxy": "None.",
+   "delta": "NEW",
+   "from": "# 46. Momentum Burst as Interpreted",
+   "to": "# 47. Momentum Burst Structure",
+   "id": "SK-176",
+   "lines": [
+    1383,
+    1398
+   ]
+  },
+  {
+   "id": "SK-177",
+   "label": "Entry-family matrix: breakout or pullback x anticipation or confirmation",
+   "type": "entry",
+   "sec": "Entry taxonomy (26) and Entry Taxonomy UI (132); figure img090_image159.png",
+   "rule": "Cell map from the entry-map figure: breakout + anticipation = Low Cheat or DTL breakout; breakout + confirmation = Main pivot or Cheat breakout; pullback + anticipation = PBA; pullback + confirmation = PBC. Use as an enum tag on each candidate entry.",
+   "nums": "none",
+   "state": "All market states.",
+   "mech": "Two axes give four cells; the cell fixes the certainty versus price trade-off (SK-027).",
+   "cod": "Discretionary; enum tag is codable.",
+   "proxy": "entry_family enum: breakout_anticipation -> LOW_CHEAT | DTL; breakout_confirmation -> MAIN_PIVOT | CHEAT_BO; pullback_anticipation -> PBA; pullback_confirmation -> PBC.",
+   "delta": "NEW",
+   "frm": "26. The Four Master Entry Types",
+   "to": "28. The Seven Practical Entry Types",
+   "lines": [
+    789,
+    809
+   ],
+   "source": "Field manual md sec 26 (FM L789-793) and sec 132 (FM L2607-2609); figure img090_image159.png (ENTRY MAP table).",
+   "doc_delta_note": "Architecture doc Tier 3 has no entry taxonomy; NEW."
+  },
+  {
+   "id": "SK-178",
+   "label": "No follow-through after entry: deterioration test first, then constructive test",
+   "type": "exit",
+   "sec": "102 Time Stops; figure img071_image140.png",
+   "rule": "After entry with no follow-through: (1) if the setup has deteriorated, exit. (2) If not deteriorated and still constructive, wait. The figure draws no branch for not-constructive and gives no numeric deterioration test.",
+   "nums": "none",
+   "state": "Post-entry, no follow-through.",
+   "mech": "Two gates: thesis integrity first, then structure. Time alone is not the exit (SK-110).",
+   "cod": "Discretionary. Proxy (Assumption; tell me if wrong): deteriorated = structural invalidation level (SK-160) hit; constructive = higher low intact (SK-115).",
+   "delta": "NEW",
+   "frm": "102. Time Stops",
+   "to": "103. Who Should Use Sell-on-Strength?",
+   "lines": [
+    2155,
+    2165
+   ],
+   "source": "Field manual md sec 102 (FM L2155-2165); figure img071_image140.png.",
+   "doc_delta_note": "Architecture doc Tier 3 has no no-follow-through branch; NEW."
+  },
+  {
+   "id": "SK-179",
+   "label": "Trade trigger and long thesis are separate decisions",
+   "type": "process",
+   "sec": "178 Why the catalyst need not be known; figure img130_image199.png",
+   "rule": "For the trade trigger, price can be enough. For a longer-term thesis, story knowledge can still help. Keep the two in separate fields of the candidate record.",
+   "nums": "none",
+   "state": "All market states.",
+   "mech": "Separates the entry decision from the holding-thesis decision.",
+   "cod": "Discretionary. Proxy (Assumption; tell me if wrong): record trigger_source (price) and thesis_source (catalyst or story) as separate fields.",
+   "delta": "NEW",
+   "frm": "178. Why the Catalyst Need Not Be Known",
+   "to": "179. Delayed Episodic Reaction",
+   "lines": [
+    3455,
+    3467
+   ],
+   "source": "Field manual md sec 178 (FM L3455-3467); figure img130_image199.png.",
+   "doc_delta_note": "Architecture doc Tier 3 does not separate trigger and thesis; NEW."
+  }
+ ],
+ "doc_claims": [
+  {
+   "claim": "Sakata Goho multi-bar candlestick psychology (Tier 3)",
+   "status": "NOT_IN_MANUAL",
+   "evidence": "No 'Goho' or 'Five Methods' in manual. Only multi-bar candle content is shakeout families in section 82."
+  },
+  {
+   "claim": "Dalton Market Profile: TPO, Value Area, Initial Balance, excess tails, open-drive, test-drive (Tier 3)",
+   "status": "NOT_IN_MANUAL",
+   "evidence": "Zero hits for Dalton, TPO, Market Profile, Value Area, Initial Balance, Excess."
+  },
+  {
+   "claim": "San-po (Rising Three Methods): Day-1 marubozu with DCR >= 0.80, volume >= 1.5x SMA20, delivery 50-70%+, days 2-4 inside Day 1, Day-5 entry",
+   "status": "NOT_IN_MANUAL",
+   "evidence": "Zero hits for San-po, DCR, Marubozu, delivery. Numbers are doc-only and unsourced."
+  },
+  {
+   "claim": "NSE delivery-volume footprint and delivery contraction",
+   "status": "NOT_IN_MANUAL",
+   "evidence": "Zero hits for delivery."
+  },
+  {
+   "claim": "San-sen (Three Rivers) and San-ku (Three Gaps)",
+   "status": "NOT_IN_MANUAL",
+   "evidence": "Zero hits."
+  },
+  {
+   "claim": "Flush-and-Reclaim (Wright W6.20) and Oops Reversal (Handbook R40) at multi-tested support; single-print buying tail (Dalton Row 6); reclaim on expanding volume",
+   "status": "PARTIAL",
+   "evidence": "Concept matches shakeout definition (section 80-81). Named sources, single-print tail and expanding-volume reclaim are not in the manual. Cited sources are outside this file and were not read."
+  },
+  {
+   "claim": "Stop below Day-1 Marubozu or Value Area Low; early exit on 2 closes below entry candle low",
+   "status": "PARTIAL",
+   "evidence": "Expansion-day-low stop with conditions in section 159. Marubozu, VAL and 2-close exit are not in the manual."
+  },
+  {
+   "claim": "3-to-1 profile days: IB 09:15-10:15, 2+ TPO initiative tail, positive rotation factor, one-sided extension; trades above or within prior value 94% of first 90 minutes",
+   "status": "NOT_IN_MANUAL",
+   "evidence": "Zero hits for 3-to-1, rotation factor, IB value. The 94% statistic is UNVERIFIED: no source checked in this pass."
+  },
+  {
+   "claim": "One-timeframing: daily lows rising consecutively (L_t >= L_t-1)",
+   "status": "NOT_IN_MANUAL",
+   "evidence": "Zero hits."
+  },
+  {
+   "claim": "TAP30 periods A-M across the 375-minute session",
+   "status": "NOT_IN_MANUAL",
+   "evidence": "Zero hits. Arithmetic is internally consistent: 09:15-15:30 is 375 minutes, and 30-minute periods give 13 letters A-M (derived)."
+  },
+  {
+   "claim": "Tier 3 operates in All Regimes: trend continuation (San-po, 3-to-1) and range fade via auction failure",
+   "status": "CONTRADICTED",
+   "evidence": "Manual is long-only: section 5 (Stage 3-4 avoided), section 98 (bear: why initiate), section 174 (no money: go fishing). No range-fade or short logic in manual."
+  },
+  {
+   "claim": "Tier 3 identity is a candlestick and auction-microstructure engine",
+   "status": "CONTRADICTED",
+   "evidence": "Manual is a breadth, RS, tightness, entry-taxonomy, risk and sell-system framework. Overlap with the doc is limited to shakeouts, day-low stops and de-risk arithmetic."
+  },
+  {
+   "claim": "Institutional stop-clusters accumulate after 3-5 tests",
+   "status": "NOT_IN_MANUAL",
+   "evidence": "Section 83 says institutional intent is not testable; the 3-5 count is not in the manual."
+  },
+  {
+   "claim": "Codebase mappings (footprint.py, barfi_15m.py, snipes.py, build_ipo.py, regime.py, archetypes.py)",
+   "status": "OUT_OF_SCOPE",
+   "evidence": "Codebase claims not checked; this pass reads only the manual."
+  }
+ ],
+ "unspecified": [
+  "Stage definition (no numeric stage test, section 5)",
+  "Universe denominator for Landry count (section 15)",
+  "Momentum breadth normalisation scale (section 14)",
+  "ORBO spike threshold (section 12)",
+  "Shakeout breadth spike threshold (section 13)",
+  "Session count for 200SMA rising about 3 months (section 16)",
+  "Bollinger width / contraction metric definition (section 66)",
+  "Homma/Mswing RS indicator definition (section 76)",
+  "Strong Start volume thresholds beyond the example (section 176)",
+  "Overextended indicator formula (section 106)",
+  "Stop-volume multiple (section 105)",
+  "Massive pole volume multiple (section 31)",
+  "Day-range width limit for day-low stop (section 159)",
+  "Trade count and time window for AVWAP-failure exit (section 56)",
+  "Negation speed for shakeout (section 80)",
+  "Pivot flank window (section 147)"
+ ],
+ "cross_teacher": [
+  {
+   "item": "Progressive exposure: open 2, de-risk, add 2 (this manual section 94) vs Umang deploys faster under green MBI and says progressive-only reaches largest size near the top (Umang section 81)",
+   "status": "CONTRADICT"
+  },
+  {
+   "item": "Red or no-money market: this manual says go fishing (section 174) vs Umang says IPO, EP and high-RS names can work in a broad red market (Umang section 137)",
+   "status": "CONTRADICT"
+  },
+  {
+   "item": "Single breadth metric: this manual says never let one breadth metric set the state (section 130) vs Umang allows MBI as primary timing rule (Umang section 78)",
+   "status": "REFINE"
+  },
+  {
+   "item": "Anticipation: this manual says anticipation costs certainty (section 27) vs Umang favours anticipation when MBI is green (Umang section 92-93)",
+   "status": "REFINE"
+  },
+  {
+   "item": "Over-tightness: this manual treats tightness as improving risk geometry without an upper limit (section 23) vs Umang says too tight can imply low urgency (Umang section 36)",
+   "status": "REFINE"
+  },
+  {
+   "item": "Late-upswing stop volume (section 105) vs Umang huge-volume-after-mature-rally topping warning (Umang section 18)",
+   "status": "CONFIRM"
+  },
+  {
+   "item": "Breadth thresholds are universe-dependent (section 126) vs Umang MBI thresholds are personal (Umang section 130)",
+   "status": "CONFIRM"
+  }
+ ],
+ "verification": [
+  "Derived: 1/(m+1) table in section 92 recomputed: 0.5R 66.67%, 1R 50%, 2R 33.33%, 3R 25%, 4R 20%. Matches.",
+  "Derived: loss-recovery table in section 84 recomputed. Matches.",
+  "Derived: section 87 example 10,00,000 x 1% / 5 = 2,000 shares; position 2,00,000. Matches.",
+  "Derived: section 168 System A 4/2 and System B 54/27 are both 2:1. Matches.",
+  "Derived: section 169 example 20% x 30% = 6%. Matches.",
+  "Derived: section 15 implied universe from about 20% wording: roughly 1,000 to 1,250 (unverified, wording ambiguous)."
+ ],
+ "counts": {
+  "rules": 176,
+  "by_type": {
+   "process": 36,
+   "context": 14,
+   "market": 11,
+   "breadth-model": 10,
+   "setup": 34,
+   "entry": 25,
+   "exit": 20,
+   "time": 2,
+   "sizing": 15,
+   "stop": 9
+  },
+  "by_delta": {
+   "NEW": 169,
+   "REFINE": 6,
+   "CONTRADICT": 1
+  },
+  "by_codability": {
+   "discretionary": 37,
+   "EOD": 119,
+   "intraday": 20
+  },
+  "refine_contradict": [
+   "SK-038 REFINE Ordinary flag retrace ceiling 40%",
+   "SK-088 REFINE Shakeout definition (three conditions)",
+   "SK-090 REFINE Shakeout mechanism is not testable",
+   "SK-111 REFINE Sell-on-strength suitability",
+   "SK-127 CONTRADICT No money: go fishing (long-only)",
+   "SK-138 REFINE No single breadth metric sets state; rising beats level",
+   "SK-164 REFINE Expansion-day low stop conditions"
+  ],
+  "anchor_errors": 0,
+  "source_lines": 4854
+ },
+ "field_manual_pass_2026_11_01": {
+  "source_md": "src/sakatas_homma_prakash_definitive_field_manual.md (3,766 lines, read in full)",
+  "source_docx": "Tradetm/anthology/others/sakatas_homma_prakash_definitive_field_manual.docx (2,383 paragraphs, 10,928 words; 211 media: 142 embedded in body, 69 orphaned relationships not rendered)",
+  "figures_body": 142,
+  "figures_viewed": 142,
+  "orphans_viewed": 69,
+  "new_rules": [
+   "SK-177",
+   "SK-178",
+   "SK-179"
+  ],
+  "refinements": [
+   "SK-011",
+   "SK-027",
+   "SK-092",
+   "SK-098",
+   "SK-106",
+   "SK-109",
+   "SK-115",
+   "SK-154",
+   "SK-160",
+   "SK-173"
+  ],
+  "worked_examples": [
+   {
+    "id": "WE-S01",
+    "source": "img062_image131.png",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "Risk sizing: account 10,00,000; risk 1%; risk budget 10,000; entry 100; stop 95; risk/share 5",
+    "entry": "100",
+    "stop": "95",
+    "outcome": "Shares 2,000; position value 2,00,000. Verified: 10,000 / 5 = 2,000; 2,000 x 100 = 2,00,000."
+   },
+   {
+    "id": "WE-S02",
+    "source": "img116_image185.png and img117_image186.png",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "Two trades, stops 2% (A) and 5% (B). Variant 1: same risk budget, so A is larger. Variant 2: same 10% allocation, so portfolio risk differs",
+    "entry": "not stated",
+    "stop": "2% and 5%",
+    "outcome": "Derived portfolio risk at 10% allocation: A 0.20%, B 0.50%."
+   },
+   {
+    "id": "WE-S03",
+    "source": "img133_image202.png",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "Confluence: 21EMA 100; AVWAP 100.5; prior pivot 99.8; gap boundary 100.2",
+    "entry": "not stated",
+    "stop": "not stated",
+    "outcome": "Zone 99.8-100.5 (Derived width 0.70%). Fixture for confluence reading."
+   },
+   {
+    "id": "WE-S04",
+    "source": "img140_image209.png",
+    "symbol": "not given",
+    "date": "not given",
+    "pattern": "Pullback confirmation plan: trigger 100.50; invalidation 97.80; stop type swing_low; confirmations avwap_hold, 21ema_confluence, bullish_reversal",
+    "entry": "100.50",
+    "stop": "97.80",
+    "outcome": "Planned position 18.4%; risk 0.50% portfolio. Derived: stop distance 2.69%; 18.4% x 2.69% = 0.49% (consistent with 0.50 within rounding)."
+   },
+   {
+    "id": "WE-S05",
+    "source": "img138_image207.png",
+    "symbol": "ABC (placeholder)",
+    "date": "none",
+    "pattern": "Tandem inside bar: 2 inside bars; tightness 5d 3.4%; ATR10 7.2; rs_rank 92; sector leading; early stage 2; entry breakout_confirmation",
+    "entry": "104.50 trigger",
+    "stop": "101.80 technical stop",
+    "outcome": "Derived stop distance 2.58%. Outcome not stated."
+   },
+   {
+    "id": "WE-S06",
+    "source": "img139_image208.png",
+    "symbol": "none",
+    "date": "YYYY-MM-DD placeholder",
+    "pattern": "Breadth snapshot: pct above 20/50/200 DMA 64.1 / 57.8 / 71.4; net 4% movers 38; ORBO/ORBD 1.6; landry 24.2; minervini 31.5; money easy",
+    "entry": "none",
+    "stop": "none",
+    "outcome": "Schema values; not dated market data."
+   },
+   {
+    "id": "WE-S07",
+    "source": "img087_image156.png",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "Market state example: price UP; 20D and 50D breadth RISING; net 4% +34; ORBO/ORBD 1.7x; Landry HARD -> EASY; Minervini count rising",
+    "entry": "none",
+    "stop": "none",
+    "outcome": "Money state EASY."
+   },
+   {
+    "id": "WE-S08",
+    "source": "img093_image162.png",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "Squat case A: EASY MONEY, momentum RISING, recent trades healthy",
+    "entry": "none",
+    "stop": "none",
+    "outcome": "FOLLOW ORIGINAL STOP; alternative reduce 25-50% only under personal policy."
+   },
+   {
+    "id": "WE-S09",
+    "source": "img094_image163.png",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "Squat case B: HARD MONEY, momentum FALLING, 3 failures",
+    "entry": "none",
+    "stop": "none",
+    "outcome": "REDUCE / EXIT."
+   },
+   {
+    "id": "WE-S10",
+    "source": "img069_image138.png",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "Initial risk = 5%; sell levels 1R +5%, 1.5R +7.5%, 2R +10%, 3R +15%",
+    "entry": "none",
+    "stop": "none",
+    "outcome": "Fixed-R ladder example; no symbol."
+   },
+   {
+    "id": "WE-S11",
+    "source": "img065_image134.png / img066_image135.png",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "Progressive template: max 5 positions x 0.5% = 2.5% max risk; open 2, de-risk, open next 2, de-risk, expand",
+    "entry": "none",
+    "stop": "none",
+    "outcome": "Template example, not a fixed rule."
+   },
+   {
+    "id": "WE-S12",
+    "source": "img070_image139.png",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "Hybrid: 50% sell into strength, 50% trail for larger move",
+    "entry": "none",
+    "stop": "none",
+    "outcome": "Split example."
+   },
+   {
+    "id": "WE-S13",
+    "source": "img109_image178.png",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "VCP contraction example: price T1 20%, T2 11%, T3 5%; time T1 25 bars, T2 12, T3 5",
+    "entry": "none",
+    "stop": "none",
+    "outcome": "Contraction sequence example; no symbol."
+   },
+   {
+    "id": "WE-S14",
+    "source": "img059_image128.png / img125_image194.png (SK-122)",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "Loss-recovery table 10->11.1%, 20->25%, 50->100%, 90->900%; System A 4%/2%, System B 54%/27% (both 2:1)",
+    "entry": "none",
+    "stop": "none",
+    "outcome": "Arithmetic verified (Derived: 1/0.9-1 = 11.1%; 1/0.8-1 = 25%; 1/0.5-1 = 100%; 1/0.1-1 = 900%)."
+   },
+   {
+    "id": "WE-S15",
+    "source": "FM sec 169 (text)",
+    "symbol": "none",
+    "date": "none",
+    "pattern": "20% allocation x 30% stock gain",
+    "entry": "none",
+    "stop": "none",
+    "outcome": "+6% portfolio contribution. Verified."
+   }
+  ],
+  "worked_examples_note": "The Sakata manual has no dated, named trade with entry, stop and outcome. Examples are parameter fixtures or schema values. The 69 orphaned media parts are not rendered in the manual; they include a 5,000 / 4.30 = 1,162 shares example, which is excluded.",
+  "dalton_san_po_delivery_status": "Dalton / San-po / delivery-volume: ABSENT from the field manual. Searched: md text (3,766 lines), docx paragraph text (2,383 paragraphs including text boxes), all 142 body figures viewed (contact sheets), and 69 orphaned media parts (viewed; none contains this content). Terms searched: Dalton, San-po, delivery, auction, TPO, market profile, value area / VAL, Marubozu, one-timeframing, open-drive, test-drive, 3-to-1, rising three methods, excess tail. Only hit: 'Volume-profile high-volume zone' as item 2 of the support-confluence list (SK-065). The architecture doc Tier 3 claims for Rising Three Methods with NSE delivery confirmation, 3-to-1 profile days, One-Timeframing, Open-Drive/Test-Drive, Value Area Low stop, Day-1 Marubozu, San-po trend continuation and excess tails therefore have no field-manual source.",
+  "doc_claims_unsupported": [
+   {
+    "claim": "Tier 3: Rising Three Methods (with NSE delivery confirmation)",
+    "status": "UNSUPPORTED",
+    "evidence": "Absent from text and figures."
+   },
+   {
+    "claim": "Tier 3: 3-to-1 profile days; One-Timeframing; Open-Drive / Test-Drive",
+    "status": "UNSUPPORTED",
+    "evidence": "Absent from text and figures."
+   },
+   {
+    "claim": "Tier 3: Value Area Low (VAL) stop; Day-1 Marubozu stop",
+    "status": "UNSUPPORTED",
+    "evidence": "Absent from text and figures; SK-164 (expansion-day low) stands alone."
+   },
+   {
+    "claim": "Tier 3: San-po / 3-to-1 trend continuation; excess tails; TPO / volume profile",
+    "status": "UNSUPPORTED",
+    "evidence": "Only a volume-profile high-volume zone appears (SK-065 item 2)."
+   }
+  ],
+  "counts_after_pass": {
+   "rules": 179,
+   "rules_before_pass": 176,
+   "new_this_pass": 3,
+   "refinements": 10
+  }
+ }
+}

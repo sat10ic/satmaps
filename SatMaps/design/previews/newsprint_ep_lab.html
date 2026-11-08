@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SatMaps · EP Lab preview</title><link rel="stylesheet" href="newsprint.css"><link rel="stylesheet" href="newsprint_lab.css"><link rel="stylesheet" href="newsprint_needed.css">
+<style>
+/* Reuse the canonical newsprint Lab components; adapters are desktop-only. */
+body{margin:0;padding:24px;min-width:1100px;background:var(--newsprint);color:var(--ink);font-family:var(--font-ui)}
+.ep.lab-ab{width:100%;max-width:1600px;height:auto;min-height:980px;overflow:visible;margin-bottom:0}.ep .lab-body{height:auto;min-height:770px;padding-bottom:18px}
+.ep .lab-banner{height:auto;min-height:36px;padding-top:6px;padding-bottom:6px;line-height:1.5}.lab-flagtitle{width:auto;max-width:1600px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* Lab sub-nav (shared with newsprint_ipo_lab.html): tab buttons mirror .lab-sub a; family switch uses .sm-seg. */
+.lab-sub a[aria-disabled]{cursor:default}.lab-views [role=tablist]{display:flex;align-items:stretch}
+.lab-sub button{display:flex;align-items:center;padding:0 16px;border:0;border-right:1px solid rgba(107,101,88,.4);background:var(--newsprint);color:var(--ink);font:700 12px var(--font-mono);text-transform:uppercase;cursor:pointer}
+.lab-sub button[aria-selected=true]{background:var(--ink);color:var(--newsprint)}.lab-sub button:hover:not([aria-selected=true]){background:var(--hover)}
+.lab-views .fam{align-self:center;margin-left:auto;margin-right:8px;font:11px var(--font-mono);color:var(--ink-muted);text-transform:uppercase}
+.lab-views .sm-seg{align-self:center;margin-right:16px}.lab-views .sm-seg>a{padding:3px 10px;border-right:2px solid var(--ink);background:var(--paper);color:var(--ink);font-size:12px;font-weight:700;text-decoration:none}
+.lab-views .sm-seg>a:last-child{border-right:none}.lab-views .sm-seg>a[aria-current]{background:var(--ink);color:var(--newsprint)}.lab-views .sm-seg>a:hover:not([aria-current]){background:var(--hover)}
+[hidden]{display:none!important}.ep .lab-ladder{height:125px;grid-template-columns:repeat(4,minmax(0,1fr))}.lad .sub{font:11px var(--font-mono);line-height:1.5}
+.pad{padding:14px}.columns{display:grid;grid-template-columns:275px minmax(0,1fr);gap:16px}.rail .lab-card{margin-bottom:12px}
+h1{font-size:25px;margin:0 0 12px}h2{font-size:20px;margin:0 0 10px}h3{font-size:15px;margin:0 0 8px}p{font-size:13px;line-height:1.55;margin:8px 0 12px}
+label{display:block;font:700 11px var(--font-mono);margin:12px 0 5px}input,select{width:100%;padding:8px;border:2px solid var(--ink);background:var(--paper);font:12px var(--font-mono);color:var(--ink)}
+.action{border:2px solid var(--ink);background:var(--paper);padding:8px 12px;color:var(--ink);font:700 12px var(--font-mono);cursor:pointer}.action:hover{background:var(--hover)}
+.ep-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 12px}.ep-board .qc{width:100%;height:auto;margin:0;padding:6px 8px 7px;text-align:left;cursor:pointer;color:var(--ink);font-family:var(--font-ui)}.ep-board .qc .t .sm-stamp{margin-left:auto}.ep-board .qc{height:auto;overflow:visible;padding:8px 10px 9px}.ep-board .qc .t{gap:8px;margin-bottom:6px}.ep-board .qc .t b{font-size:13px}.ep-board .qc .i{white-space:normal;line-height:1.45;margin-top:6px;font-size:13px}.ep-board .qc .lab-cap{margin-top:4px}.ep-board .qc:hover{background:var(--hover);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.counts{display:flex;gap:20px;padding:8px 0 0;font:11px var(--font-mono);color:var(--ink-muted)}
+table{width:100%;border-collapse:collapse;font:12px var(--font-mono);text-align:left}th{font-size:11px;text-transform:uppercase;border-bottom:2px solid var(--ink);padding:9px}td{padding:12px 9px;border-bottom:var(--rule-hair)}td button{font:700 12px var(--font-mono);background:none;border:0;color:var(--blue);cursor:pointer}
+.head{background:var(--ink);color:var(--paper);padding:16px;display:flex;align-items:center;justify-content:space-between}.head h1{margin:0}.head span{font:12px var(--font-mono)}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.chart{width:100%;height:auto;background:var(--paper)}.chart text{font:12px var(--font-mono);fill:var(--ink-muted)}.chart .price{stroke:var(--ink);stroke-width:3;fill:none}.chart .event{stroke:var(--blue);stroke-width:2;stroke-dasharray:5 5}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:var(--rule-inner);padding:12px 0}.facts b{display:block;font:14px var(--font-mono);margin-top:7px}.facts span{font:11px var(--font-mono);color:var(--ink-muted)}
+.check{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:var(--rule-hair);font:12px var(--font-mono)}.check span:last-child{color:var(--ink-muted)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin:14px 0}.timeline div{padding:14px;border-right:var(--rule-hair);min-height:110px}.timeline b{display:block;font:12px var(--font-mono);margin:8px 0}.timeline small{font:11px var(--font-mono);color:var(--ink-muted)}
+.research{display:grid;grid-template-columns:1fr 1fr;gap:16px}.research .lab-card{min-height:240px}footer{border-top:var(--rule-inner);padding:12px 16px;font:11px var(--font-mono);line-height:1.6;color:var(--ink-muted)}
+@media(max-width:1400px){.columns{grid-template-columns:240px minmax(0,1fr)}.detail-grid{grid-template-columns:minmax(0,1fr) 250px}.sm-nav a{padding-left:10px;padding-right:10px}}
+.night-btn{font:700 12px var(--font-mono);letter-spacing:.06em;background:var(--paper);color:var(--ink);border:0;border-left:2px solid var(--ink);padding:0 14px;text-transform:uppercase;cursor:pointer}
+.night-btn:hover{background:var(--hover)}.night-btn[aria-pressed=true]{background:var(--ink);color:var(--newsprint)}
+.lab-h small{font-size:11px}.lab-cap{font-size:11px}.research .wide{grid-column:1/-1}.ep-note{font:12px var(--font-ui);color:var(--ink-muted);margin:6px 0 0}
+.ep-detail-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.chart-wrap{margin:8px 0 4px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="ep-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--paper)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ink-muted);stroke-width:2"/></pattern></defs></svg>
+<div class="lab-flagtitle">EP Lab · Desktop design preview · Fictional cases / no market data</div>
+<div class="lab-ab ep">
+<header class="sm-masthead"><div class="sm-brand"><div class="sm-mark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="sm-wordmark">SatMaps</span></div><nav class="sm-nav" aria-label="Product context"><a aria-disabled="true">Today</a><a aria-disabled="true">Map</a><a aria-disabled="true">Flow</a><a aria-disabled="true">Breadth</a><a class="is-selected" aria-current="page">Explore</a><a aria-disabled="true">Record</a></nav><div class="sm-masthead-right"><span class="sm-status">FIXTURES · NO SESSION</span><span class="sm-status">PREVIEW · NOT LIVE</span><button class="night-btn" id="night" aria-pressed="false" aria-label="Night edition">Night</button></div></header>
+<div class="lab-sub"><a aria-disabled="true">Themes</a><a aria-disabled="true">Setups</a><a aria-disabled="true">Compare</a><a class="is-selected" aria-current="page">Lab</a><span class="lab-crumb">Explore › Lab › EP · News-driven moves</span></div>
+<div class="lab-sub lab-views"><div role="tablist" aria-label="EP views"><button id="tab-events" role="tab" aria-selected="true" aria-controls="events" data-page="events">01 · Events</button><button id="tab-detail" role="tab" aria-selected="false" aria-controls="detail" data-page="detail" tabindex="-1">02 · Event detail</button><button id="tab-follow" role="tab" aria-selected="false" aria-controls="follow" data-page="follow" tabindex="-1">03 · Follow-through</button><button id="tab-research" role="tab" aria-selected="false" aria-controls="research" data-page="research" tabindex="-1">04 · Research</button></div><span class="fam">Lab family</span><nav class="sm-seg" aria-label="Lab families"><a href="newsprint_ipo_lab.html">IPO</a><a aria-current="page" href="newsprint_ep_lab.html">EP</a></nav></div>
+<div class="lab-banner"><span class="arrow" aria-hidden="true">▼</span>DESIGN FIXTURES ONLY · EP.json is a raw web export. Source dates, event facts and trading signals are not verified.</div>
+<main class="lab-body">
+<section id="events" role="tabpanel" aria-labelledby="tab-events">
+<div class="lab-ladder"><div class="lad"><div class="nm">Example events</div><div class="ct">6</div><div class="fun"><i style="width:100%;background:var(--ink)"></i></div><div class="sub">Fictional design cases</div></div><div class="lad"><div class="nm">Waiting for response</div><div class="ct">1</div><div class="fun"><i style="width:16.667%;background:var(--blue)"></i></div><div class="sub">Not an entry signal</div></div><div class="lad"><div class="nm">Response / pause / follow / failed</div><div class="ct">4</div><div class="fun"><i style="width:66.667%;background:var(--ink-muted)"></i></div><div class="sub">Different episode states</div></div><div class="lad"><div class="nm">Data missing</div><div class="ct zero">1</div><div class="fun is-empty"></div><div class="sub">Not a failed event</div></div></div>
+<div class="columns"><aside class="rail"><div class="lab-card"><div class="lab-h">Find an event</div><div class="pad"><label for="search">Search example</label><input id="search" type="search" placeholder="Case or event type"><label for="type">Cause of the move</label><select id="type"><option value="all">All causes</option><option>Earnings</option><option>Order</option><option>Policy</option><option>Guidance</option></select><label for="state">Price response</label><select id="state"><option value="all">All states</option><option>Waiting</option><option>Response</option><option>Pause</option><option>Follow-through</option><option>Failed</option><option>Data missing</option></select><p><button class="action" id="reset">Reset filters</button></p></div></div><div class="lab-card"><div class="lab-h">Read the evidence</div><div class="pad"><p>News alone is not enough. Check the price response.</p><p>A failed entry does not always mean a failed event.</p><span class="lab-illus">Not tested</span></div></div></aside>
+<div><div class="lab-h">Event board <small>One strip per case · observation first · no success score</small></div><div class="counts" aria-live="polite" id="count"></div><div class="ep-board" id="board"></div><div class="lab-unk" id="empty" hidden>No example matches. Change or reset the filters.</div><div class="lab-cap">Counts cover these six fictional fixtures only. Column heights are schematic, not prices. News time and response time are two separate marks. No NSE event feed has been admitted.</div></div></div>
+</section>
+<section id="detail" role="tabpanel" aria-labelledby="tab-detail" hidden><div class="head"><h1 id="detail-title">Case A · Earnings</h1><span>ILLUSTRATIVE · NOT A STOCK</span></div><div class="detail-grid"><div><div class="lab-card"><div class="pad"><div class="ep-detail-top"><h2 style="margin:0">What changed after the news?</h2><span id="detail-stamp"></span></div><span class="lab-illus">Schematic · not price history</span><div class="chart-wrap" id="detail-chart"></div><div class="facts"><div><span>News time (event)</span><b>Source needed</b></div><div><span>Price-response time (separate)</span><b id="resp-fact">Not set</b></div><div><span>Entry / stop / size</span><b>Not available</b></div></div><p style="margin-bottom:0">No entry, stop, target or risk/reward bar is shown because this example has no admitted plan. Outcome evidence: not tested.</p></div></div><div id="detail-needed" style="margin-top:12px"></div></div><aside class="lab-card"><div class="lab-h">Check the cause</div><div class="pad"><h2 id="detail-state">Waiting</h2><p id="detail-note"></p><div id="chk"></div><p>Volume is not the same as liquidity. A gap is not proof of a good event.</p><button class="action" data-go="follow">Read the event path</button></div></aside></div></section>
+<section id="follow" role="tabpanel" aria-labelledby="tab-follow" hidden><h1>Keep the entry and the event separate.</h1><p>This is a proposed observation workflow. Each state needs a frozen rule and dated evidence before the tool can assign it.</p><div class="timeline"><div><small>01 · Cause</small><b>Candidate event</b><p>Identify the news. Keep its timestamp and source.</p></div><div><small>02 · Response</small><b>Price reacts</b><p>Check actual candles. No reaction can mean “wait”.</p></div><div><small>03 · Entry</small><b>Trigger / no trigger</b><p>Missing intraday candles mean “not evaluated”.</p></div><div><small>04 · Later</small><b>Continue / reset / fail</b><p>A stop-out and an episode failure are different.</p></div></div><div class="ep-seq" id="seq" aria-label="Post-break sequence"></div><div class="lab-card"><div class="lab-h">Example paths <small>No fills or returns calculated</small></div><table><thead><tr><th>Case</th><th>Cause</th><th>Entry result</th><th>Event state</th><th>Next inspection</th></tr></thead><tbody id="paths"></tbody></table></div><p class="lab-cap">Repeated events keep separate event IDs. An IPO+EP stock links to the same stock detail in both tabs.</p></section>
+<section id="research" role="tabpanel" aria-labelledby="tab-research" hidden><h1>Test the idea. Do not assume the edge.</h1><div class="research"><div class="lab-card wide"><div class="lab-h">Outcome study <small>Every histogram must carry these four readouts</small></div><div class="pad"><div id="research-needed"></div></div></div><div class="lab-card"><div class="lab-h">Source admission</div><div class="pad"><h2>Reference is not a feed</h2><p>EP.json needs format extraction, provenance, dates and usage checks. Missing items stay visible.</p><div class="check"><span>Raw reference</span><span>Present</span></div><div class="check"><span>Verified event rows</span><span>Not admitted</span></div><div class="check"><span>Intraday candles</span><span>Data needed</span></div></div></div><div class="lab-card"><div class="lab-h">Rules and exceptions</div><div class="pad"><h2>No universal growth or gap cutoff</h2><p>Older screens and later source refinements stay separate. A personal filter is not the EP definition.</p><p>Do not infer institutions, insider buying or future winners from the chart.</p></div></div><div class="lab-card"><div class="lab-h">Case review</div><div class="pad"><h2>Keep failed examples</h2><p>Read what was known before entry. Label later information as hindsight.</p><p>Historical cases explain the source. They do not validate a trading rule.</p></div></div></div></section>
+</main><footer>IPO and EP share one stock record · shared detail and Plans.<br>Design only · Shared newsprint.css + newsprint_lab.css · EP.json is the designated raw reference. Workflow explanations also draw from the separately supplied EP knowledge base; neither has been admitted as a live feed or validated edge. No orders, alerts or provider calls.</footer></div>
+<script>
+const cases=[{id:'A',type:'Earnings',state:'Waiting',note:'Results are known. A usable price response is still needed.',flags:[0,1,0]},{id:'B',type:'Order',state:'Follow-through',note:'Example of a later response after order news.',flags:[0,1,1],known:[3]},{id:'C',type:'Earnings',state:'Pause',note:'The example entry failed. The event needs a separate review.',flags:[0,1,1]},{id:'D',type:'Policy',state:'Failed',note:'Example of a response that did not hold.',flags:[0,1,1]},{id:'E',type:'Guidance',state:'Response',note:'Price moved after the commentary. A dated primary source is still needed.',flags:[0,1,1],known:[3]},{id:'F',type:'Earnings',state:'Data missing',note:'The release time is missing. The response cannot be aligned.',flags:[0,0,0]}];
+let cur=cases[0];
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e;}
+function dn(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+/* ---- state + check stamps: shape AND word ---- */
+const ICON={'Waiting':'<circle cx="6" cy="6" r="4.5"/>','Response':'<path class="f" d="M6 1 L11 11 H1 Z"/>','Pause':'<rect class="f" x="1.5" y="1" width="3" height="10"/><rect class="f" x="7.5" y="1" width="3" height="10"/>','Follow-through':'<path d="M1 2 L6 6 L1 10 M6 2 L11 6 L6 10"/>','Failed':'<path d="M1.5 1.5 L10.5 10.5 M10.5 1.5 L1.5 10.5"/>','Data missing':'<rect x="1.5" y="1.5" width="9" height="9" stroke-dasharray="2 2"/>','Known':'<path d="M1.5 6.5 L4.5 9.5 L10.5 2.5"/>','Unknown':'<circle cx="6" cy="6" r="4.5"/><circle class="f" cx="6" cy="6" r="1"/>','Needed':'<rect x="1.5" y="1.5" width="9" height="9" stroke-dasharray="2 2"/>','Not evaluated':'<rect x="1.5" y="1.5" width="9" height="9" stroke-dasharray="2 2"/>','Example stop-out':'<path d="M1.5 1.5 L10.5 10.5 M10.5 1.5 L1.5 10.5"/>'};
+const SCLS={'Waiting':'sm-stamp st-q','Response':'sm-stamp sm-stamp--blue','Pause':'sm-stamp sm-stamp--warn','Follow-through':'sm-stamp sm-stamp--up','Failed':'sm-stamp st-b','Data missing':'sm-stamp st-q sm-stamp--dashed','Known':'sm-stamp sm-stamp--up','Unknown':'sm-stamp st-q','Needed':'sm-stamp sm-stamp--warn','Not evaluated':'sm-stamp st-q sm-stamp--dashed','Example stop-out':'sm-stamp st-b'};
+function stamp(word){const s=dn('span',SCLS[word]+' ep-st');s.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true">'+ICON[word]+'</svg>';s.append(document.createTextNode(word));return s;}
+/* ---- thick-column schematic: news line, response mark, columns. NOT price history. ---- */
+const PRE=[.2,.24,.19,.23,.2,.22];
+const POST={B:[.55,.78,.7,.62,.58,.6,.66,.82,.92,1,.96],C:[.5,.8,.64,.5,.44,.42,.44,.46,.45,.44,.46],D:[.46,.66,.5,.36,.26,.2,.18,.16,.16,.15,.15],E:[.6,.86,.92,.9,.94,.9,.92,.95,.9,.92,.93]};
+function schem(row,o){
+  const W=o.W,H=o.H,n=17,pL=14,pR=14,pitch=(W-pL-pR)/n,bw=pitch*.62,base=H-(o.big?46:38),top=o.big?100:78,maxH=base-top,nx=pL+6*pitch,miss=row.state==='Data missing';
+  const svg=el('svg',{viewBox:'0 0 '+W+' '+H,class:o.big?'ep-chart':'ep-strip',role:'img','aria-label':'Schematic only, not price history. Case '+row.id+': news released mark, price-response mark and columns. State: '+row.state+'.'});
+  const lab=(x,y,t,cls)=>{const w=t.length*7.3+10;svg.append(el('rect',{x:x-5,y:y-13,width:w,height:18,class:'lbg'}),el('text',{x:x,y:y,class:cls||''},t));};
+  svg.append(el('line',{x1:pL,y1:base,x2:W-pR,y2:base,class:'base'}));
+  const bx=i=>pL+i*pitch+(pitch-bw)/2;
+  PRE.forEach((v,i)=>svg.append(el('rect',{x:bx(i),y:base-v*maxH,width:bw,height:v*maxH,class:'bar-pre'})));
+  const post=POST[row.id];
+  if(post)post.forEach((v,j)=>svg.append(el('rect',{x:bx(6+j),y:base-v*maxH,width:bw,height:v*maxH,class:'bar-post'})));
+  const rx=bx(7)+bw/2,l1=o.big?24:20,l2=o.big?66:50;
+  if(row.state==='Waiting'){
+    svg.append(el('rect',{x:nx+8,y:base-16,width:W-pR-nx-8,height:16,class:'hatch-box'}));
+    lab(nx+22,base-26,'NOT YET · no usable response');
+  }else if(miss){
+    svg.append(el('rect',{x:nx+8,y:top,width:W-pR-nx-8,height:base-top,class:'hatch-box'}));
+    lab(nx+24,base-30,'DATA MISSING · no response window');
+  }
+  svg.append(el('line',{x1:nx,y1:l1+8,x2:nx,y2:base,class:'news'+(miss?' is-missing':'')}),el('rect',{x:nx-6,y:l1-6,width:12,height:12,class:'newsmark'}));
+  lab(nx+14,l1+4,miss?'NEWS TIME MISSING':'NEWS RELEASED');
+  if(post){svg.append(el('line',{x1:nx+8,y1:l2,x2:rx-10,y2:l2,class:'lane'}),el('path',{d:'M'+rx+' '+(l2-9)+' L'+(rx+9)+' '+l2+' L'+rx+' '+(l2+9)+' L'+(rx-9)+' '+l2+' Z',class:'resp'}));lab(rx+16,l2+4,'PRICE RESPONSE');}
+  else if(miss){const mx=bx(8)+bw/2;svg.append(el('path',{d:'M'+mx+' '+(l2-9)+' L'+(mx+9)+' '+l2+' L'+mx+' '+(l2+9)+' L'+(mx-9)+' '+l2+' Z',class:'resp is-missing'}));lab(mx+16,l2+4,'RESPONSE TIME NOT SET');}
+  else lab(nx+14,l2+4,'PRICE RESPONSE · none yet');
+  const ty=H-12;
+  svg.append(el('text',{x:pL,y:ty,class:'mu'},o.big?'BEFORE THE EVENT':'BEFORE'));
+  svg.append(el('text',{x:nx+8,y:ty,class:'mu'},o.big?'RESPONSE → PAUSE → FOLLOW-THROUGH':'AFTER NEWS'));
+  const sw=224,sx=W-pR-sw;svg.append(el('rect',{x:sx,y:H-26,width:sw,height:22,class:'stampbox'}),el('text',{x:sx+9,y:H-11},'SCHEMATIC · NOT PRICE HISTORY'));
+  return svg;
+}
+/* ---- data-needed component (family sm-needed*, shared with IPO) ---- */
+function ghostSvg(kind){
+  const w=520,svg=el('svg',{viewBox:'0 0 '+w+' 78',class:'sm-needed-ghost',role:'img','aria-label':'Placeholder outline of the chart that will appear. No values.'});svg.style.maxWidth=w+'px';
+  if(kind==='timeline'){svg.append(el('line',{x1:8,y1:40,x2:512,y2:40,class:'gs'}));[[110,'EVENT'],[170,'RESPONSE'],[400,'FOLLOW-THROUGH']].forEach(([x,l],i)=>{svg.append(el('line',{x1:x,y1:14,x2:x,y2:60,class:'gs'}),el('text',{x:x,y:74,'text-anchor':'middle'},l));if(i)svg.append(el('rect',{x:x-8,y:26,width:16,height:28,class:'gf'}));});}
+  else{svg.append(el('rect',{x:6,y:6,width:508,height:14,class:'gf'}));for(let i=0;i<3;i++){svg.append(el('rect',{x:6,y:26+i*17,width:508,height:11,class:'gs'}));[130,260,390].forEach(x=>svg.append(el('line',{x1:x,y1:26+i*17,x2:x,y2:37+i*17,class:'gs'})));}}
+  return svg;
+}
+function dataNeeded(o){
+  const root=dn('section','sm-needed'+(o.compact?' sm-needed--compact':''));root.setAttribute('aria-label','Data needed: '+o.title);
+  const h=dn('div','sm-needed-h');h.append(dn('span','sm-needed-ico'),dn('span','sm-needed-tag','Data needed'),dn('span','sm-needed-name',o.title));
+  const app=o.inputs.filter(i=>i.state!=='na'),have=app.filter(i=>i.state==='present').length;
+  const req=dn('div','sm-needed-req'),bar=dn('div','sm-needed-bar');
+  o.inputs.forEach(i=>{const s=dn('i','sm-needed-seg is-'+i.state);s.title=i.name+' · '+i.state;bar.append(s);});
+  req.append(bar,dn('span','sm-needed-count',have+' of '+app.length+' present'));
+  const ul=dn('ul','sm-needed-list');
+  o.inputs.forEach(i=>{const li=dn('li',i.state==='present'?'is-present':'');li.append(dn('span','in',i.name),dn('span','why',i.why),dn('span','sm-needed-unlock',i.state==='present'?'present':'needs: '+i.unlock));ul.append(li);});
+  root.append(h,req,ul);
+  if(o.note)root.append(dn('div','sm-needed-note',o.note));
+  if(o.ghost){const gw=dn('div','sm-needed-ghostwrap');gw.append(ghostSvg(o.ghost),dn('span','sm-needed-stamp','PLACEHOLDER · NO VALUES'));root.append(gw);}
+  const f=dn('div','sm-needed-foot');f.append(dn('span','sm-stamp sm-stamp--dashed',o.footer));root.append(f);
+  return root;
+}
+const tabs=[...document.querySelectorAll('[role=tab]')];function page(id,focus=false){for(const t of tabs){const active=t.dataset.page===id;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;document.getElementById(t.dataset.page).hidden=!active;if(active&&focus)t.focus();}}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>page(t.dataset.page));t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;page(tabs[n].dataset.page,true);}})});
+/* ---- check-the-cause checklist graphic ---- */
+const CHK=['Primary filing','Sales / profit quality','One-offs / low base','Earlier price rise','Liquidity / circuit room'],CHKD=['Needed','Unknown','Unknown','Needed','Needed'];
+function checklist(row){
+  const st=CHKD.map((d,i)=>(row.known||[]).includes(i)?'Known':d),k=st.filter(x=>x==='Known').length;
+  const w=dn('div','ep-chk-wrap'),sum=dn('div','ep-chk-sum'),b=dn('div','b');
+  st.forEach(x=>b.append(dn('i','ep-seg is-'+x.toLowerCase())));sum.append(b,dn('span','',k+' of 5 known'));
+  const ul=dn('ul','ep-chk');ul.setAttribute('aria-label','Cause checklist for case '+row.id);
+  CHK.forEach((n,i)=>{const li=dn('li');li.append(dn('i','ep-seg is-'+st[i].toLowerCase()),dn('span','',n),stamp(st[i]));ul.append(li);});
+  w.append(sum,ul);return w;
+}
+function detailNeeded(row){
+  const f=row.flags;
+  return dataNeeded({title:'Event data missing',inputs:[
+    {name:'Primary filing',state:f[0]?'present':'missing',why:'Shows what really changed',unlock:'dated primary filing'},
+    {name:'Release time',state:f[1]?'present':'missing',why:f[1]?'Fixture time only · unverified':'Lets news line up with price',unlock:'stamped release time'},
+    {name:'Price-response window',state:f[2]?'present':'missing',why:f[2]?'Fixture schematic only · not candles':'Shows when price answered',unlock:'admitted candles for the window'}],ghost:'timeline',footer:'NOT EVALUATED'});
+}
+/* ---- post-break sequence (Follow-through tab) ---- */
+const EPI={'Waiting':['is-none','is-none','is-none','is-none'],'Response':['is-rise','is-none','is-none','is-none'],'Pause':['is-rise','is-pull','is-none','is-none'],'Follow-through':['is-rise','is-pull','is-later','is-none'],'Failed':['is-rise','is-fail','is-none','is-none'],'Data missing':['is-hatch','is-hatch','is-hatch','is-hatch']};
+const FLEX=[1,1,1.4,.8];
+function bar(classes,caps){const b=dn('div','ep-bar');classes.forEach((c,i)=>{const d=dn('div',c);d.style.flex=String(FLEX[i]);d.append(dn('div','blk'));if(caps){const cp=dn('span','cap');cp.append(dn('b','',caps[i][0]),dn('span','mu',caps[i][1]));d.append(cp);}b.append(d);});return b;}
+function row3(lbl,sub,mid,right){const r=dn('div','ep-seq-row'),l=dn('div','lbl',lbl);l.append(dn('small','',sub));const rt=dn('div');if(right)rt.append(right);r.append(l,mid,rt);return r;}
+function seq(row){
+  const root=document.getElementById('seq');root.replaceChildren();
+  const h=dn('div','ep-seq-h');h.append(dn('span','','Post-break sequence · Case '+row.id),dn('span','lab-illus','Schematic · equal spacing · not timed'));
+  const sel=dn('select');sel.id='seq-case';sel.setAttribute('aria-label','Show case');cases.forEach(c=>{const o=dn('option','', 'Case '+c.id+' · '+c.state);o.value=c.id;sel.append(o);});sel.value=row.id;sel.addEventListener('change',()=>{cur=cases.find(c=>c.id===sel.value);detail(cur,false);});h.append(sel);root.append(h);
+  root.append(row3('Price path','First rise, pullback, later response, window end',bar(['is-rise','is-pull','is-later','is-end'],[['1 · First rise','Move away from the break'],['2 · Pullback','Give-back after the rise'],['3 · Later response','Second move, if any'],['4 · Window end','Set by the frozen protocol']])));
+  const unk=dn('div'),sp=dn('span','ep-unk');sp.style.marginLeft='7%';sp.style.width='36%';sp.setAttribute('role','img');sp.setAttribute('aria-label','Unknown: order of the daily high and low');unk.append(sp,dn('span','ep-unk-lbl','Daily bar: high and low order unknown. Rise and pullback may share one day.'));
+  root.append(row3('Same-day order','Daily bars hide which came first',unk,stamp('Not evaluated')));
+  const ent=row.id==='C'?bar(['is-rise','is-fail','is-none','is-none'],[['Trigger','Example'],['Stop-out','Example'],['',''],['','']]):bar(['is-hatch','is-hatch','is-hatch','is-hatch']);
+  root.append(row3('Entry outcome','Did the trigger fill, stop out, or never fire?',ent,stamp(row.id==='C'?'Example stop-out':'Not evaluated')));
+  root.append(row3('Episode outcome','Did the event response hold across the window?',bar(EPI[row.state]),stamp(row.state)));
+  root.append(dn('p','ep-note','Two rows, two questions. An entry can stop out while the episode goes on. Hatched means not evaluated; no fills or returns are calculated.'));
+}
+function detail(row,go=true){cur=row;document.getElementById('detail-title').textContent='Case '+row.id+' · '+row.type;document.getElementById('detail-state').textContent=row.state;document.getElementById('detail-note').textContent=row.note;
+  document.getElementById('detail-stamp').replaceChildren(stamp(row.state));
+  document.getElementById('detail-chart').replaceChildren(schem(row,{W:1000,H:350,big:true}));
+  document.getElementById('resp-fact').textContent=row.state==='Waiting'?'None yet':row.state==='Data missing'?'Not set':'Mark shown · unverified';
+  document.getElementById('chk').replaceChildren(checklist(row));
+  document.getElementById('detail-needed').replaceChildren(detailNeeded(row));seq(row);
+  if(go){page('detail');document.getElementById('tab-detail').focus();}}
+function render(){const q=document.getElementById('search').value.trim().toLowerCase(),type=document.getElementById('type').value,state=document.getElementById('state').value;const shown=cases.filter(r=>(type==='all'||r.type===type)&&(state==='all'||r.state===state)&&('case '+r.id+' '+r.type+' '+r.state+' '+r.note).toLowerCase().includes(q));document.getElementById('count').textContent=shown.length+' of '+cases.length+' fictional cases shown';const board=document.getElementById('board');board.replaceChildren();
+  const CC={'Waiting':'st-queued','Response':'st-queued','Pause':'st-insuff','Follow-through':'st-keep','Failed':'st-blocked','Data missing':'st-queued'};
+  for(const row of shown){const b=document.createElement('button');b.className='qc '+CC[row.state];b.setAttribute('aria-label','Case '+row.id+', '+row.type+', state '+row.state);const t=dn('div','t');t.append(dn('b','','CASE '+row.id),dn('span','',row.type),stamp(row.state));b.append(t,schem(row,{W:560,H:170}));const i=dn('div','i',row.note),c=dn('div','lab-cap','ILLUSTRATIVE · Source / date needed · news time and response time are separate marks');b.append(i,c);b.addEventListener('click',()=>detail(row));board.append(b);}
+  document.getElementById('empty').hidden=shown.length!==0;}
+for(const id of ['search','type','state'])document.getElementById(id).addEventListener(id==='search'?'input':'change',render);document.getElementById('reset').addEventListener('click',()=>{document.getElementById('search').value='';document.getElementById('type').value='all';document.getElementById('state').value='all';render();});document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.go,true)));
+for(const r of cases){const tr=document.createElement('tr');for(const v of ['Case '+r.id,r.type,r.id==='C'?'Example stop-out':'Not evaluated',r.state,'Read evidence']){const td=document.createElement('td');td.textContent=v;tr.append(td);}tr.firstChild.replaceChildren();const b=document.createElement('button');b.textContent='Case '+r.id;b.addEventListener('click',()=>detail(r));tr.firstChild.append(b);document.getElementById('paths').append(tr);}
+/* research: no run available -> data-needed graphic, never chart values */
+(function(){const c=document.getElementById('research-needed');const sl=dn('div','ep-slots');sl.setAttribute('aria-label','Four readouts every histogram must show. No values available.');
+[['Denominator','Events and stocks, counted apart'],['Horizon','Bars after the event'],['Excluded / censored','Untriggered, missing, unfinished'],['Net-cost basis','Costs, circuits, gaps']].forEach(([a,b])=>{const d=dn('div','ep-slot');d.append(dn('b','',a),dn('i'),dn('span','',b));sl.append(d);});
+c.append(sl,dataNeeded({title:'Research not run',inputs:[
+ {name:'Frozen EP protocol',state:'missing',why:'Fixes event, entry and horizon rules',unlock:'owner-frozen EP protocol'},
+ {name:'Corrected-engine outcomes',state:'missing',why:'Gives outcomes net of cost and gaps',unlock:'corrected-engine run'},
+ {name:'Verified event rows',state:'missing',why:'Sets the event and stock counts',unlock:'dated primary filings'},
+ {name:'Net-cost basis',state:'missing',why:'Sets what a result is net of',unlock:'owner cost assumptions'}],ghost:'table',footer:'NOT EVALUATED'}));})();
+/* night edition */
+const nightBtn=document.getElementById('night');nightBtn.addEventListener('click',()=>{const on=nightBtn.getAttribute('aria-pressed')!=='true';nightBtn.setAttribute('aria-pressed',on);document.documentElement.dataset.theme=on?'dark':'light';});
+render();detail(cases[0],false);page('events');
+</script></body></html>

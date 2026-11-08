@@ -1,0 +1,86 @@
+{
+ "attribution_id": "attr-satmaps-g5a-character-20260926-001",
+ "val_start": "2020-01-01",
+ "min_episodes": 250,
+ "conf_level": 0.9,
+ "n_bootstrap": 2000,
+ "seed": 42,
+ "cut_points": {
+  "eff20_clean": 0.35,
+  "eff20_choppy": 0.2,
+  "chop_pers_clean": 0.3,
+  "chop_pers_choppy": 0.5
+ },
+ "tight_flag": {
+  "field": "history/panel_16y.parquet:is_tight",
+  "definition": "canonical point-in-time RMV tight flag (signals_16y publishes it as tight)",
+  "why": "the spec says tight20 was 'on', but panel.tight20 is a continuous 20-session range percentage. Using >0 marks every finite row; choosing a new percentile would invent a threshold. is_tight is the existing boolean carried by both the panel and signal tape.",
+  "invented_threshold": false
+ },
+ "strictly_pre_signal": true,
+ "cut_points_moved_by_this_study": false,
+ "cut_points_note": "The spec marks these an Assumption and allows ONE move in discovery, logged in the configuration counter. This study moves nothing; it reports the split at the stated cuts.",
+ "g1_policy_cells": {
+  "best_policy": 23,
+  "all_admitted": 172
+ },
+ "episodes": {
+  "total": 22119111,
+  "best_policy_filled_closed_validation": 58819,
+  "join_keys_matched": 58819,
+  "join_match_fraction": 1.0,
+  "joined_with_both_fields_and_finite_net_r": 57795
+ },
+ "field_coverage_panel_rows": {
+  "eff20": 6830093,
+  "chop_persistence": 6647397,
+  "both_bucket_fields": 6646166,
+  "gap_fade_rate": 3179283,
+  "delivery_pct20": 2369855
+ },
+ "buckets": {
+  "clean": {
+   "n": 9130,
+   "mean_r": 0.572084973481924,
+   "median_r": -0.03154886141419411,
+   "win_rate": 0.48576122672508215,
+   "mean_eff20": 0.5191036344034362,
+   "mean_chop_persistence": 0.1348602743440822,
+   "mean_gap_fade_rate": 0.5118765014385606,
+   "mean_delivery_pct20": 49.51003608120286,
+   "verdict": "REPORTED"
+  },
+  "mixed": {
+   "n": 17744,
+   "mean_r": 0.34304408327400826,
+   "median_r": -0.17457488179206848,
+   "win_rate": 0.4578449053201082,
+   "mean_eff20": 0.33767580951488485,
+   "mean_chop_persistence": 0.28492210106446436,
+   "mean_gap_fade_rate": 0.622436295221967,
+   "mean_delivery_pct20": 51.012593052489734,
+   "verdict": "REPORTED"
+  },
+  "choppy": {
+   "n": 30921,
+   "mean_r": 0.2431603440787552,
+   "median_r": -0.18068931996822357,
+   "win_rate": 0.45480417839009085,
+   "mean_eff20": 0.15595733036698844,
+   "mean_chop_persistence": 0.38102507212620557,
+   "mean_gap_fade_rate": 0.6700874280590852,
+   "mean_delivery_pct20": 53.36141579166716,
+   "verdict": "REPORTED"
+  }
+ },
+ "separation_clean_vs_choppy": {
+  "clean_n": 9130,
+  "choppy_n": 30921,
+  "mean_r_difference": 0.3289246294031688,
+  "ci_lo": 0.20451893665804896,
+  "ci_hi": 0.465897010222614,
+  "ci_excludes_zero": true,
+  "verdict": "SEPARATION"
+ },
+ "conclusive": true
+}

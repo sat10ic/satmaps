@@ -1,0 +1,50 @@
+/* Leaders & Setups (newsprint): ink rules, mono numbers, no decoration. */
+.ls-board { border: 2px solid var(--ink); background: var(--paper); padding: 12px 14px 10px; margin: 0 0 18px; }
+.ls-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.ls-head h2 { margin: 0; font: 700 20px/1.1 var(--font-ui); text-transform: uppercase; letter-spacing: .02em; }
+.ls-tabs { display: flex; gap: 0; border: 1.5px solid var(--ink); }
+.ls-tabs button { font: 500 12.5px var(--font-ui); background: transparent; border: 0; border-right: 1.5px solid var(--ink); padding: 5px 10px; cursor: pointer; color: inherit; }
+.ls-tabs button:last-child { border-right: 0; }
+.ls-tabs button.is-on { background: var(--ink); color: var(--paper); }
+.ls-tabs button b { margin-left: 4px; }
+.ls-mkt { margin-left: auto; font: 12px var(--font-ui); }
+.ls-q { margin: 8px 0 6px; font: 13px/1.45 var(--font-ui); }
+.ls-help { margin: 0 0 8px; padding: 8px 10px; border-left: 3px solid var(--text); font: 12.5px/1.5 var(--font-ui); background: var(--sunken); }
+.ls-table { width: 100%; border-collapse: collapse; font: 12.5px var(--font-ui); }
+.ls-table th { text-align: left; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; border-bottom: 1.5px solid var(--ink); padding: 4px 6px; white-space: nowrap; }
+.ls-table td { padding: 4px 6px; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+.ls-table tbody tr { cursor: pointer; }
+.ls-table tbody tr:hover, .ls-table tbody tr:focus { background: var(--sunken); outline: none; }
+.ls-sym b { font-weight: 700; }
+.ls-grp { max-width: 340px; }
+.ls-grp small { display: block; color: var(--ink-muted); font-size: 11px; }
+.ls-glink { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline dotted; cursor: pointer; text-align: left; }
+.ls-flag { margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--text); border: 1px solid var(--text); padding: 0 3px; }
+.ls-tt { font-weight: 700; border: 1px solid var(--grey-4); padding: 0 4px; }
+.ls-tt.is-full { background: var(--up); border-color: var(--up); color: var(--on-solid); }
+.ls-up { color: var(--up); } .ls-dn { color: var(--down); }
+.ls-base { white-space: nowrap; font-weight: 700; }
+.ls-all { margin-top: 8px; }
+/* chip + card additions */
+.ls-chip-tt { font: 700 11px var(--font-ui); border: 1px solid var(--grey-4); padding: 0 2px; line-height: 12px; }
+.ls-chip-tt.is-full { background: var(--up); border-color: var(--up); color: var(--on-solid); }
+.ls-chip-rs { font: 700 11px var(--font-ui); color: var(--text); line-height: 12px; }
+/* stock panel block */
+.ls-panel { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 14px; margin: 12px 0; }
+.ls-box { border: 1.5px solid var(--ink); padding: 8px 10px; font: 12.5px/1.45 var(--font-ui); }
+.ls-box h4 { margin: 0 0 6px; font: 700 12px var(--font-ui); text-transform: uppercase; display: flex; justify-content: space-between; gap: 8px; }
+.ls-ticks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+.ls-ticks li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls-ticks i { font-style: normal; font-weight: 700; display: inline-block; width: 16px; }
+.ls-ticks .ok i { color: var(--up); } .ls-ticks .no i { color: var(--down); } .ls-ticks .na { color: var(--grey-4); }
+.ls-eight { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.ls-eight span { display: flex; flex-direction: column; align-items: center; gap: 3px; font: 11px var(--font-ui); color: var(--ink-2); text-align: center; }
+.ls-eight i { width: 100%; height: 10px; border: 2px solid var(--ink); background: var(--paper); display: block; }
+.ls-eight span.ok i { background: var(--ink); }
+.ls-eight span.no i { background: var(--down); border-color: var(--down); }
+.ls-eight span.na i { border-style: dotted; background: transparent; }
+.ls-ax { font: 11px var(--font-ui); fill: var(--ink-2); }
+.ls-depths, .ls-dry { display: block; margin-top: 8px; }
+.ls-big { font: 700 18px var(--font-ui); }
+.ls-note { color: var(--ink-muted); font-size: 12px; }
+.ls-what { font-size: 11.5px; color: var(--ink-muted); margin-top: 6px; }
