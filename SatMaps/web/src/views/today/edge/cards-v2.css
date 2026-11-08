@@ -1,0 +1,101 @@
+/* CARDS v2 (8 Nov 2026, Opus): stock card and theme card faces. Paper and ink from tokens.css; green / rust as on DESK, TODAY and MARKET v2.
+   No blue here: the one blue element (Copy order) is styled in theme/act.css under [data-act="1"]. Block titles 15 px with a rule; no black bars, no stamps. */
+.scv, .tcv { --k-green: #2f7d4f; --k-rust: #b3412b; font-family: "Space Grotesk", "Public Sans", system-ui, sans-serif; color: var(--text); background: var(--page, var(--card)); display: flex; flex-direction: column; gap: 6px; padding: 2px 4px 8px; }
+.scv h2, .scv h3, .scv p, .tcv h2, .tcv h3, .tcv p { margin: 0; }
+.scv h3, .tcv h3 { font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; border-top: 1px solid var(--text); padding-top: 4px; margin-bottom: 4px; }
+.scv-grey { color: var(--text-muted, var(--grey-5)); font-weight: 400; }
+.scv-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+/* head */
+.scv-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; border-bottom: 1px solid var(--text); padding-bottom: 6px; }
+.scv-head h2 { font-size: 24px; font-weight: 700; }
+.scv-px { font: 600 15px "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+.scv-path { font-size: 13px; color: var(--text-2); }
+.scv-acts { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; }
+.scv-pin, .scv-copy, .scv-close { font: 500 13px "Space Grotesk", system-ui, sans-serif; padding: 6px 12px; border: 1px solid var(--text); background: var(--card); color: var(--text); cursor: pointer; min-height: 32px; }
+.scv-copy { border-color: transparent; background: var(--text); color: var(--card); }
+.scv-close { border-color: transparent; background: transparent; }
+
+/* hero + ladder */
+.scv-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.scv-verdict { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.scv-score { font: 700 38px "IBM Plex Mono", ui-monospace, Consolas, monospace; line-height: 1; }
+.scv-of { font-size: 13px; margin-left: 4px; color: var(--text-2); }
+.scv-verdict em { font-style: normal; font-size: 20px; font-weight: 600; }
+.scv-subs { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
+.scv-subs li { display: grid; grid-template-columns: 90px minmax(80px, 1fr) 190px; gap: 10px; align-items: center; font-size: 13px; }
+.scv-subs i { display: block; height: 9px; background: var(--sunken); }
+.scv-subs i em { display: block; height: 100%; background: var(--text); }
+.scv-subs li.is-weak b { color: var(--k-rust); font-weight: 500; }
+.scv-subs li.is-na { color: var(--text-muted, var(--grey-5)); }
+.scv-subs b { font-weight: 500; }
+.scv-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.scv-nums span { display: flex; flex-direction: column; }
+.scv-nums small { font-size: 12px; color: var(--text-2); }
+.scv-nums b { font: 700 22px "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+.scv-scale { position: relative; height: 22px; margin: 8px 0 2px; background: var(--sunken); }
+.scv-scale i { position: absolute; top: 4px; height: 14px; }
+.scv-scale i.is-risk { background: color-mix(in srgb, var(--k-rust) 55%, transparent); }
+.scv-scale i.is-reward { background: color-mix(in srgb, var(--k-green) 55%, transparent); }
+.scv-scale b.is-buy { position: absolute; top: 0; width: 3px; height: 22px; background: var(--text); margin-left: -1px; }
+.scv-scale .is-px { position: absolute; top: -12px; font-size: 12px; margin-left: -5px; line-height: 1; }
+.scv-dist { font-size: 15px; }
+.scv-dist b { font-weight: 600; }
+
+/* chart */
+.scv-chart-box { width: 100%; min-height: 200px; }
+.scv-svg { display: block; overflow: visible; }
+.scv-pt { font: 600 13px "Space Grotesk", system-ui, sans-serif; fill: var(--text); }
+.scv-lab { font: 400 12px "IBM Plex Mono", ui-monospace, Consolas, monospace; fill: var(--text); }
+.scv-lab.is-b { font-weight: 700; }
+.scv-lab.is-grey { fill: var(--text-muted, var(--grey-5)); }
+.scv-mk { font: 700 12px "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+
+/* lower blocks */
+.scv-low { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px; }
+.scv-band { display: grid; grid-template-columns: 96px 124px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 13px; min-height: 20px; }
+.scv-band b { font-weight: 500; }
+.scv-why { font-size: 14px; line-height: 1.35; margin-bottom: 3px; }
+.scv-why b { font-weight: 600; }
+.scv-backdrop { font-size: 13px; color: var(--text-2); border-top: 1px solid var(--text); padding-top: 4px; }
+.scv-group { font-size: 14px; font-weight: 500; }
+.scv-ticks { display: flex; align-items: center; gap: 6px; font-size: 13px; flex-wrap: wrap; }
+.scv-tick { display: inline-block; width: 11px; height: 11px; border: 1px solid var(--text-2); }
+.scv-tick.is-on { background: var(--text-2); }
+.scv-tick.is-na { border-style: dashed; border-color: var(--grey-5); }
+.scv-more > summary, .tcv-more > summary { font-size: 15px; font-weight: 600; cursor: pointer; border-top: 1px solid var(--text); padding: 6px 0 4px; list-style: none; background: none; color: var(--text); text-transform: none; letter-spacing: 0; }
+.scv-more > summary::-webkit-details-marker, .tcv-more > summary::-webkit-details-marker { display: none; }
+
+/* theme card */
+.tcv-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.tcv-rank { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tcv-rank b { font: 700 38px "IBM Plex Mono", ui-monospace, Consolas, monospace; line-height: 1; }
+.tcv-rank em { font-style: normal; font-size: 20px; font-weight: 600; }
+.tcv-line { font-size: 13px; color: var(--text-2); }
+.tcv-ready { display: grid; gap: 3px; margin-top: 4px; }
+.tcv-ready button { display: grid; grid-template-columns: 110px 140px 40px minmax(0, 1fr); gap: 8px; align-items: center; font: 400 13px "Space Grotesk", system-ui, sans-serif; background: none; border: 0; padding: 0; text-align: left; color: var(--text); cursor: pointer; }
+.tcv-ready button b { font-weight: 600; }
+.tcv-ready i { display: block; height: 9px; background: var(--sunken); }
+.tcv-ready i em { display: block; height: 100%; background: var(--text); }
+.tcv-share { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.tcv-sbar { display: inline-flex; width: 200px; height: 12px; background: var(--sunken); }
+.tcv-sbar i { display: block; height: 100%; background: var(--k-green); }
+.tcv-heat { display: grid; gap: 1px; }
+.tcv-hrow { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 12px; }
+.tcv-hrow button { font: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tcv-cells { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 1px; height: 13px; }
+.tcv-cells i { display: block; height: 100%; }
+.tcv-mid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+
+@media (max-width: 760px) {
+  .scv-top, .scv-low, .tcv-top, .tcv-mid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .scv-subs li { grid-template-columns: 80px minmax(60px, 1fr) 120px; font-size: 13px; }
+  .scv-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scv-nums b { font-size: 18px; }
+  .scv-acts { margin-left: 0; width: 100%; }
+  .scv-band { grid-template-columns: 80px 124px minmax(0, 1fr); }
+  .tcv-ready button { grid-template-columns: 90px 100px 32px; }
+  .tcv-ready button span:last-child { display: none; }
+  .tcv-sbar { width: 140px; }
+  .tcv-hrow { grid-template-columns: 84px minmax(0, 1fr); }
+}

@@ -4,7 +4,8 @@
 import { legacyVerdictFace } from "@/lib/finetune";
 import { EXPLAIN as READ_EXPLAIN } from "@/components/readings/Readings";
 import { useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { useEdge, EdgeStockDrawer } from "../today/edge/EdgeDrawer";
+import { useEdge, EdgeStockDrawer, EdgeThemeDrawer } from "../today/edge/EdgeDrawer";
+import type { CardHero } from "../today/edge/StockCardHero";
 import { EChart, NP } from "@/lib/echart";
 import type { Slice } from "@/lib/todaySlice";
 import { V_CLS } from "../market/MarketScreen";
@@ -30,7 +31,7 @@ import { GateChips } from "./GateChips";
 import { StateCard } from "@/components/StateCard";
 import { HoverTerm } from "@/components/HoverTerm";
 import { SetupFunnel, DeskRow, DeskHead, DeskCard, CoachBand, type DeskItem, type Graded, type TeacherRow } from "./EngineBoard";
-import { COACHES, coachOf, coachVerdict, deskHeadline, rankBasisWords, SETUPS_EXPLAIN, TEACHER_TYPE, teacherName, triggerSentence, verdictWord, stateSentence, moodWord, moodLabel } from "@/lib/plain";
+import { COACHES, coachOf, coachVerdict, deskHeadline, deskVerdictWord, rankBasisWords, SETUPS_EXPLAIN, TEACHER_TYPE, teacherName, triggerSentence, verdictWord, stateSentence, moodWord, moodLabel } from "@/lib/plain";
 import { HonestyLine } from "@/components/foundation/HonestyLine";
 import { Masthead } from "@/components/nav/MastNav";
 import { Tc } from "@/theme/theme";
@@ -72,19 +73,27 @@ export function Sketch({ k, w = 64, h = 26 }: { k: string; w?: number; h?: numbe
   return <svg className="su-sk" width={w} height={h} viewBox="0 0 64 26" aria-hidden="true">{s[1] != null && <line x1="0" x2="64" y1={s[1]} y2={s[1]} stroke={NP.blue} strokeWidth="1.2" strokeDasharray="3 2" />}{s[2] != null && <line x1="0" x2="64" y1={s[2]} y2={s[2]} stroke={NP.pink} strokeWidth="1" strokeDasharray="2 2" />}<polyline points={s[0]} fill="none" stroke={NP.ink} strokeWidth="1.6" /></svg>;
 }
 
+/* STOCK CARD (UX stock-card brief): the card opened from a desk row gets the row's own numbers, never a recomputed headline. */
+function cardHero(x: DeskItem | undefined): CardHero | undefined {
+  if (!x) return undefined;
+  const g = x.graded;
+  const coachLabel = COACHES.find((c) => c.id === x.coach)?.name ?? "";
+  return { score: g?.score_0_100 ?? null, verdict: x.verdict ?? "", rank: x.rank, levels: { px: x.px ?? null, pivot: x.pivot, stop: x.stop }, why: `${coachLabel} ${x.typeName}: ${x.typeVerdict.toLowerCase()}, ${x.state}`, whyHover: `${x.typeName} (${x.group || "no group"}) · ${x.typeVerdict}`, target: x.target, rr: x.rr, backdrop: x.backdrop, parts: g ? { base: g.base, nature: g.nature, readiness: g.readiness, presence: g.presence, presence_state: g.presence_state } : null };
+}
 type DeskRowX = NonNullable<SetupsData["deskBoard"]>[number] & { graded?: Graded | null; graded_rank?: number | null; backdrop?: { backdrop_sentence?: string | null } | null };
 
 export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
   const [D, setD] = useState<SetupsData | null>(null); const [err, setErr] = useState<string | null>(null);
   const [slice, setSlice] = useState<Slice | null>(null); const edge = useEdge(); const { z, h } = useZoom(); const studies = useStudies();
   const ms = usePeDoc<Record<string, unknown>>("market_state.json");
+  const ds = usePeDoc<{ tonight_mood?: { effective_mood?: string }; state?: { effective_state?: string } }>("decision_strip.json");
   const studyOf = (t: string): { label: string; tip: string } | null => {
     if (studies === undefined) return { label: "loading", tip: "lab_provenance.json loading" };
     const id = STUDY_FOR_TYPE[t]; const s = id ? studies?.find((x) => x.id === id) : undefined;
     return s ? { label: s.verdict_label.toLowerCase(), tip: `${s.name}: ${s.verdict}` } : null;
   };
   const [eng, setEng] = useEngineFilter(); const engT = usePeDoc<unknown>("teachers.json");
-  const [sym, setSym] = useState<string | null>(null); const [all, setAll] = useState(false);
+  const [sym, setSym] = useState<string | null>(null); const [all, setAll] = useState(false); const [theme, setTheme] = useState<string | null>(null);
   const [drawer, setDrawer] = useState<string | null>(null);
   const [cell, setCell] = useState<{ title: string; names: string[] } | null>(null);
   const [strictOnly, setStrictOnly] = useState(false);
@@ -92,7 +101,7 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
   const [openSet, setOpenSet] = useState<Set<string> | null>(null);
   useEffect(() => { fetch("/data/setups.json").then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(setD).catch((e: unknown) => setErr(String(e))); }, []);
   useEffect(() => { fetch("/data/today_slice.json").then((r) => r.json()).then(setSlice).catch(() => undefined); }, []);
-  useEffect(() => { const k = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") { setSym(null); setAll(false); setCell(null); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  useEffect(() => { const k = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") { setSym(null); setAll(false); setCell(null); setTheme(null); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
   const rowsBy = useMemo(() => new Map((slice?.rows ?? []).map((r) => [r.s, r])), [slice]);
   const TY = useMemo(() => new Map((D?.types ?? []).map((t) => [t.k, t])), [D]);
   const opts = useMemo(() => (D ? options(D) : null), [D]);
@@ -132,7 +141,7 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
       graded: (row.graded ?? st?.graded ?? null) as Graded | null, rank: null,
       pivot: p?.pivot ?? null, stop: p?.stop ?? null, stopPct: p?.stopPct ?? null, target: p?.target ?? null, rr: p?.rr ?? null,
       state: STATE_WORD[p?.state ?? ""] ?? "watching the trigger", legacyScore: st?.score ?? null, trend: st?.tp ?? null, rs: st?.rs ?? null, cp10: st?.cp10 ?? null,
-      backdrop: row.backdrop?.backdrop_sentence ?? st?.backdrop?.backdrop_sentence ?? null,
+      backdrop: row.backdrop?.backdrop_sentence ?? st?.backdrop?.backdrop_sentence ?? null, px: (r as { px?: number | null }).px ?? null, verdict: deskVerdictWord(r.tier, ds.doc?.tonight_mood?.effective_mood ?? ds.doc?.state?.effective_state ?? trend),
     };
   });
   const gradedKey = (x: DeskItem) => x.graded?.graded_rank ?? Number.MAX_SAFE_INTEGER;
@@ -249,7 +258,11 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
         <div className="mm-chips">{cell.names.map((s) => <span key={s} className="mm-chip" {...act(() => { setCell(null); setSym(s); })}><b>{s}</b> {D.stocks[s] ? <i>{nm(D.stocks[s]!.owner)}</i> : null}</span>)}</div></div></div>}
       {all && <AllDrawer D={D} nm={nm} TY={TY} onClose={() => setAll(false)} onStock={(s) => { setAll(false); setSym(s); }} />}
       {sym && <div className="np-scrim" onClick={() => setSym(null)}><div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={sym} onClick={(e) => e.stopPropagation()}>
-        {!edge || !slice ? <div className="sm-empty">Loading…</div> : <EdgeStockDrawer sym={sym} plan={edgePlan(D as never, sym)} r={rowsBy.get(sym)} e={edge.stocks[sym]} edge={edge} rowsBy={rowsBy} onClose={() => setSym(null)} onGroup={() => undefined} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />}</div></div>}
+        {!edge || !slice ? <div className="sm-empty">Loading…</div> : <EdgeStockDrawer sym={sym} card={cardHero(desk.find((x) => x.s === sym))} plan={edgePlan(D as never, sym)} r={rowsBy.get(sym)} e={edge.stocks[sym]} edge={edge} rowsBy={rowsBy} onClose={() => setSym(null)} onGroup={(n) => { setSym(null); setTheme(n); }} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />}</div></div>}
+      {/* CARDS v2: the theme card is one click from the stock card's group line */}
+      {theme && edge && slice && (() => { const g = slice.groups.theme.find((x) => x.name === theme); return <div className="np-scrim" onClick={() => setTheme(null)}><div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={theme} onClick={(e) => e.stopPropagation()}>
+        <EdgeThemeDrawer kind="theme" name={theme} rowWin={g ? { ret: g.win["1D"]?.tw ?? g.win["1D"]?.median ?? null, up: g.win["1D"]?.up ?? 0, n: g.win["1D"]?.n ?? 0, word: "today" } : undefined} t={edge.themes[theme]} edge={edge} rowsBy={rowsBy} members={g?.members ?? []} parents={{ ind: g?.ind ?? undefined, sector: g?.sector ?? undefined }}
+          meta={g ? `${g.sector} › ${g.ind} · theme · ${g.count} stocks · ₹${g.turnoverCr ?? "—"} Cr/day` : "theme"} onStock={(s) => { setTheme(null); setSym(s); }} onClose={() => setTheme(null)} legacy={<div className="sm-empty">The previous panel is on Today.</div>} /></div></div>; })()}
     </div>);
 }
 

@@ -1,4 +1,4 @@
-/* SETUPS face (polymorphic overhaul, 2026-11-08; desk redesign round 2, 2026-11-08): the trigger funnel, the ranked desk table,
+﻿/* SETUPS face (polymorphic overhaul, 2026-11-08; desk redesign round 2, 2026-11-08): the trigger funnel, the ranked desk table,
    the expandable desk card and the coach band. Data: setups.json deskBoard[].graded (+ stocks[sym].graded fallback), plan prices from stocks[sym].plan, teachers.json diagnostics. */
 import { HoverTerm } from "@/components/HoverTerm";
 import { COACHES, subWord, SUB_LABEL, isWeakSub, whyLine, type CoachId, type SubKind } from "@/lib/plain";
@@ -10,6 +10,9 @@ export interface DeskItem {
   s: string; typeName: string; coach: CoachId | null; typeVerdict: string; group: string; ep: boolean; ipo: boolean;
   graded: Graded | null; rank: number | null; pivot: number | null; stop: number | null; stopPct: number | null; target: number | null; rr: number | null;
   state: string; legacyScore: number | null; trend: number | null; rs: number | null; cp10: number | null; backdrop: string | null;
+  /* One verdict word per row, shared with the stock card it opens (deskVerdictWord in plain.ts). */
+  verdict?: string;
+  px?: number | null;
 }
 export interface TeacherRow { id: string; name: string; fired: number | null }
 
@@ -74,10 +77,10 @@ export function DeskRow({ x, onOpen, onToggle }: { x: DeskItem; onOpen: (s: stri
   const g = x.graded;
   const stopTag = x.stopPct == null ? null : `(−${fmt(x.stopPct)}% below buy)`;
   return (
-    <div className="su-drow" role="button" tabIndex={0} aria-expanded="false" data-sym={x.s} data-rank={x.rank ?? undefined}
+    <div className="su-drow" role="button" tabIndex={0} aria-expanded="false" data-sym={x.s} data-rank={x.rank ?? undefined} data-score={g ? whole(g.score_0_100) : undefined} data-verdict={x.verdict}
       onClick={onToggle} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onToggle(); } }}>
       <span className="su-dc su-dc-rk">#{x.rank}</span>
-      <span className="su-dc su-dc-name"><button type="button" className="su-rname" onClick={(e) => { e.stopPropagation(); onOpen(x.s); }}>{x.s}</button></span>
+      <span className="su-dc su-dc-name"><button type="button" className="su-rname" onClick={(e) => { e.stopPropagation(); onOpen(x.s); }}>{x.s}</button>{x.verdict && <small className="su-dc-verdict">{x.verdict}</small>}</span>
       <span className="su-dc su-dc-coach">{coachName(x.coach)}</span>
       <span className="su-dc su-dc-setup">{x.typeName}</span>
       <span className="su-dc su-dc-score">
@@ -113,10 +116,11 @@ export function DeskCard({ x, onOpen, onNav, onCollapse }: { x: DeskItem; onOpen
   const notCovered = x.graded?.not_covered ?? [];
   const to = x.ep ? "ep" : x.ipo ? "ipo" : null;
   return (
-    <article className={"su-cc" + (x.graded?.rescued_by_graded ? " is-rescued" : "")} data-rank={x.rank ?? undefined} data-sym={x.s} data-weak={weak ? "true" : "false"} data-weak-reason={weak ?? undefined} aria-label={`${x.s} ${x.typeName}`}>
+    <article className={"su-cc" + (x.graded?.rescued_by_graded ? " is-rescued" : "")} data-rank={x.rank ?? undefined} data-sym={x.s} data-score={x.graded ? whole(x.graded.score_0_100) : undefined} data-verdict={x.verdict} data-weak={weak ? "true" : "false"} data-weak-reason={weak ?? undefined} aria-label={`${x.s} ${x.typeName}`}>
       <header className="su-cc-h">
         {x.rank ? <span className="su-rk">#{x.rank}</span> : null}
         <button type="button" className="su-cc-name" onClick={() => onOpen(x.s)}>{x.s}</button>
+        {x.verdict && <span className="su-cc-verdict">{x.verdict}</span>}
         <span className="su-cc-type">{`${x.typeName} · ${x.state}`}</span>
         {onCollapse && <button type="button" className="su-cc-close" aria-label={`Collapse ${x.s}`} onClick={onCollapse}>▴ collapse</button>}
       </header>

@@ -16,8 +16,8 @@ EVERY threshold below is PROVISIONAL - untested. Nothing here is an edge claim (
 """
 from __future__ import annotations
 
-import argparse, csv, datetime as dt, hashlib, json, math, os, statistics as st, sys, collections
-import special_sessions as SS
+import argparse, csv, datetime as dt, hashlib, json, math, os, statistics as st, sys, collections
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import special_sessions as SS  # folder on sys.path first (nightly)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

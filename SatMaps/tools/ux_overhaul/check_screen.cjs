@@ -13,10 +13,12 @@ const BLUE_TOKEN_FILE = 'web/src/theme/tokens.css';
 
 // ---- args
 const argv = process.argv.slice(2);
-let route = null, round = 0, base = 'http://127.0.0.1:5197', cdp = null;
+let route = null, round = 0, base = 'http://127.0.0.1:5197', cdp = null, openSel = null, outName = null; // --open <selector>: click it after load (e.g. a stock card), --dir <name>: output folder
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === '--cdp') cdp = String(argv[++i]);
+  else if (a === '--open') openSel = String(argv[++i]);
+  else if (a === '--dir') outName = String(argv[++i]);
   else if (a === '--round') round = Number(argv[++i]);
   else if (a === '--base') base = String(argv[++i] || '');
   else if (!route) route = a;
@@ -26,7 +28,7 @@ if (!route || !/^[a-z0-9-]+$/i.test(route) || !Number.isInteger(round) || round 
   process.exit(2);
 }
 base = base.replace(/\/+$/, '');
-const dir = path.join(OUT_ROOT, route);
+const dir = path.join(OUT_ROOT, outName || route);
 const P = `r${round}`;
 const files = {
   viewport: path.join(dir, `${P}_1600.png`),
@@ -235,6 +237,8 @@ const status = (ok) => (ok ? 'PASS' : 'FAIL');
     };
     await page.goto(check.url, { waitUntil: 'load', timeout: 60000 });
     await settle();
+    const openIt = async () => { if (!openSel) return; try { await page.locator(openSel).first().click({ timeout: 30000 }); await page.waitForTimeout(2500); check.opened = openSel; } catch (e) { check.notes.push('open failed: ' + String(e.message || e).split('\n')[0].slice(0, 200)); } };
+    await openIt();
 
     // 1600 analysis
     const m = await page.evaluate(analyse, route);
@@ -276,6 +280,7 @@ const status = (ok) => (ok ? 'PASS' : 'FAIL');
     await page.setViewportSize({ width: 390, height: 1000 });
     await page.reload({ waitUntil: 'load', timeout: 60000 });
     await settle();
+    await openIt();
     await page.screenshot({ path: files.mobile });
     check.overflow390 = await page.evaluate(overflowCheck);
     await ctx.close();

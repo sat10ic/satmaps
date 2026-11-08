@@ -1,189 +1,112 @@
-const {verifyCoherence} = require('./coherence_verify.cjs');
-// Read-only runtime checks against the existing dev server, using our bounded browser.
+// MARKET v2 element manifest (overhaul v2 grammar pass; brief design/ux_overhaul/briefs/V2_MARKET_2026-11.md §5).
+// Opens #market at 1600x1000 and 390 wide; checks every block's picture is on the face, the two-tier headline, the drawers,
+// the word budget (<= 180 words outside svg / hovers / closed drawers / chart labels), visuals on the face, height and blue.
+// The v1 verifier (runtime JSON for the v1 face) is superseded; v1 runs stay in design/agent_briefs/_ux_market_runtime.json.
+// Usage: node tools/ux_overhaul/verify_market.cjs [--base http://127.0.0.1:5197]
+// Exit 0 when every check passes, 1 when any fails, 2 on bad usage. Writes nothing; prints a PASS/FAIL table.
 const { chromium } = require('C:/Users/satta/AppData/Roaming/npm/node_modules/playwright');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const root = path.resolve(__dirname, '../..');
-const out = path.join(root, 'design/agent_briefs/_ux_market_runtime.json');
-const checks = [], errors = [];
-async function main() {
-  const browser = await chromium.connectOverCDP(process.env.UX_CDP || 'http://127.0.0.1:9226');
-  // Own context only: existing pages and servers belong to other tasks.
-  const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
-  const page = await ctx.newPage();
-  page.setDefaultTimeout(5000);
-  page.on('pageerror', e => errors.push(String(e)));
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  const check = async (name, run) => {
-    console.log('Checking: ' + name);
-    try { const detail = await run(); checks.push({ name, pass: true, detail }); console.log('PASS'); }
-    catch (e) {
-      checks.push({ name, pass: false, error: String(e) }); console.log('FAIL: ' + String(e));
-      await page.keyboard.press('Escape');
-      await page.goto('http://127.0.0.1:5197/#market'); await page.locator('.mk-river-label').waitFor();
-    }
-  };
-  const settle = () => page.waitForTimeout(500);
-  const drawer = name => page.locator('.mk-drawers > details').filter({ has: page.locator('summary', { hasText: name }) }).first();
-  try {
-    await page.goto('http://127.0.0.1:5197/#market');
-    await page.locator('.mk-river-label').waitFor();
-    await settle();
-    const monitor = await (await page.request.get('http://127.0.0.1:5197/data/monitor.json')).json();
-    const setups = await (await page.request.get('http://127.0.0.1:5197/data/setups.json')).json();
-    const flow = await (await page.request.get('http://127.0.0.1:5197/data/flow_panel.json')).json();
-    const state = await (await page.request.get('http://127.0.0.1:5197/data/market_state.json')).json();
-    await check('R2: trend label and keyboard hover explain the bounce within the trend', async () => {
-      const trend = page.locator('.mk-mood > .hover-term').first();
-      assert.match(await trend.innerText(), /^Trend: expanding$/);
-      await trend.focus();
-      const tip = trend.getByRole('tooltip');
-      assert.equal(await tip.isVisible(), true);
-      assert.match(await tip.textContent(), /200|21|reclaim|cycle/i);
-      assert.match(await page.locator('.mk-weather-grid h1').innerText(), /phase: bounce/);
-      await trend.blur();
-    });
-    await check('R2: two breadth universes keep their independent source values', async () => {
-      const wider = monitor.hist.a50.at(-1).toFixed(1);
-      const caption = page.locator('[data-el="MK-RIVER"] .mk-wider-caption');
-      assert.equal(await caption.textContent(), `Wider NSE list: ${wider}% above their 50-day line`);
-      const breadth = page.locator('.mk-river-label > .hover-term');
-      await breadth.focus();
-      assert.equal(await breadth.getByRole('tooltip').isVisible(), true);
-      assert.ok((await breadth.textContent()).includes(`Our ${state.breadth.universe.value.toLocaleString('en-US')}-name list; the wider list reads ${wider}%`));
-      assert.match(await breadth.innerText(), new RegExp(`^${Math.round(setups.regime.breadthPct)} of every 100`));
-      await breadth.blur();
-      return {canonicalPct:setups.regime.breadthPct, canonicalNames:state.breadth.universe.value, widerPct:Number(wider)};
-    });
-    await check('R2: high nerves use own-year percentile and explain the older absolute rule', async () => {
-      const nerves = page.locator('.mk-mood > .hover-term').nth(1);
-      assert.match(await nerves.innerText(), /^Nerves: high/);
-      await nerves.focus();
-      assert.equal(await nerves.getByRole('tooltip').isVisible(), true);
-      const first = await nerves.locator('.hover-card > span').textContent();
-      assert.ok(first.startsWith(`${state.vix.close.value.toFixed(1)}, higher than ${state.vix.pctile_1y.value}% of the last year's sessions; the older rule called anything under 18 calm.`));
-      await nerves.blur();
-      return {close:state.vix.close.value, percentile:state.vix.pctile_1y.value};
-    });
-    await verifyCoherence(page, 'market', (ok,message,details)=>{assert.ok(ok,message+JSON.stringify(details));checks.push({name:message,pass:true,detail:details});});
-    await check('Seven drawers, collapsed by default', async () => {
-      assert.equal(await page.locator('.mk-drawers > details').count(), 7);
-      assert.equal(await page.locator('.mk-drawers > details[open]').count(), 0);
-      return await page.locator('.mk-drawers > details > summary').allTextContents();
-    });
-    await check('Canonical breadth and size agree with source', async () => {
-      const pct = setups.regime.breadthPct;
-      assert.match(await page.locator('.mk-river-label').innerText(), new RegExp(`${Math.round(pct)} of every 100`));
-      const size = setups.snipes.sizeMultiplier;
-      const word = { 1: 'Full size tonight', .5: 'Half size tonight', .25: 'Quarter size tonight', 0: 'No new buys tonight' }[size];
-      assert.ok(word, `unhandled actual source multiplier ${size}`);
-      assert.ok((await page.locator('.mk-size').innerText()).startsWith(word + ': '));
-      return { pct, size, word };
-    });
-    await check('Cash history count independently matches paired dates', async () => {
-      const foreign = new Set(flow.cash.daily_series.fii.map(x => x.date));
-      const count = flow.cash.daily_series.dii.filter(x => foreign.has(x.date)).length;
-      assert.match(await page.locator('[data-el="M-FLOW-CASH"]').innerText(), new RegExp(`${count} of 20 sessions`));
-      return { foreign: foreign.size, paired: count };
-    });
-    await check('River arrow keys preserve exact per-day advances and declines', async () => {
-      const slider = page.getByRole('slider', { name: /Read a breadth session/ });
-      await slider.focus(); await page.keyboard.press('ArrowLeft');
-      const n = monitor.hist.d.length-2;
-      const card = page.locator('[data-el="MK-RIVER"] .cv-card');
-      await card.waitFor();
-      const text = await card.innerText();
-      assert.ok(text.includes(monitor.hist.adv[n].toLocaleString('en-IN')) || text.includes(monitor.hist.adv[n].toLocaleString('en-US')) || text.includes(String(monitor.hist.adv[n])));
-      assert.ok(text.includes(monitor.hist.dec[n].toLocaleString('en-IN')) || text.includes(monitor.hist.dec[n].toLocaleString('en-US')) || text.includes(String(monitor.hist.dec[n])));
-      await page.keyboard.press('Escape');
-      return { date: monitor.hist.d[n], rose: monitor.hist.adv[n], fell: monitor.hist.dec[n] };
-    });
-    await check('Why drawer retains four lamps, router tests and all changed bullets', async () => {
-      const d = drawer('Why this state'); await d.locator('summary').first().click(); await settle();
-      assert.equal(await d.locator('.mk-lamps > .hover-term').count(), 4);
-      assert.equal(await d.locator('ul').last().locator('li').count(), monitor.changed.length);
-      assert.ok(await d.locator('ul').first().locator('li').count() >= 4);
-      await d.locator('summary').first().click();
-    });
-    await check('Nine gauges retain VIX, Hurst and today-only cash', async () => {
-      const d = drawer('Nine market gauges'); await d.locator('summary').first().click();
-      assert.equal(await d.locator('.mk-gauges > div').count(),9);
-      assert.match(await d.innerText(), /today only \(1 session\)/);
-      await page.screenshot({ path: path.join(root,'design/screens/overhaul/market/gauges_1600.png') });
-      await d.locator('summary').first().click();
-    });
-    await check('Setups retain teacher columns and group-chart link opens move drawer', async () => {
-      const d = drawer('Which setups fire today'); await d.locator('summary').first().click();
-      await d.locator('.pe-sw-col').first().waitFor();
-      const teachers = await d.locator('.pe-sw-h').allTextContents();
-      assert.ok(teachers.length >= 4);
-      await d.getByRole('button',{name:'Open group chart',exact:true}).click();
-      assert.equal(await drawer('Where the move is').getAttribute('open'), '');
-      await d.locator('summary').first().click();
-      await drawer('Where the move is').locator('summary').first().click();
-      return teachers;
-    });
-    await check('Index lines draw at real width and range control works', async () => {
-      const d = drawer('Index lines'); await d.locator('summary').first().click(); await settle();
-      assert.ok(await d.locator('svg').count() > 0);
-      await d.getByRole('button',{name:'3M',exact:true}).click(); await settle();
-      assert.equal(await d.getByRole('button',{name:'3M',exact:true}).getAttribute('aria-pressed'),'true');
-      await d.locator('summary').first().click();
-    });
-    await check('Breadth keeps six KPIs, panels 4-9, 30 sessions, names drill-down and Escape', async () => {
-      const d = drawer('Breadth in detail'); await d.locator('summary').first().click(); await settle();
-      assert.equal(await d.locator('.mk-kpi').count(),6);
-      assert.equal(await d.locator('.mk-grid > .mk-panel').count(),6);
-      assert.equal(await d.locator('.mm-tbl tbody tr').count(),monitor.table.length);
-      await d.locator('.mm-tbl .mm-c').first().click();
-      await page.locator('.mm-names').waitFor();
-      await page.keyboard.press('Escape');
-      assert.equal(await page.locator('.mm-names').count(),0);
-      await d.locator('summary').first().click();
-    });
-    await check('Move drawer shows one heat strip and theme names still open', async () => {
-      const d = drawer('Where the move is'); await d.locator('summary').first().click(); await settle();
-      assert.equal(await d.getByText('NEW',{exact:true}).count(),0);
-      assert.equal(await d.getByText('CLASSIC',{exact:true}).count(),0);
-      await d.locator('#mk-clusters .lf-hit').first().click();
-      await page.locator('.mm-names[role="dialog"]').waitFor();
-      await page.keyboard.press('Escape');
-      await d.locator('summary').first().click();
-    });
-    await check('Learn retains all eleven definitions', async () => {
-      const d = drawer('Learn'); await d.locator('summary').first().click(); await settle();
-      assert.equal(await d.locator('dl > div').count(),11);
-      await d.locator('summary').first().click();
-    });
-    await check('Mobile: all collapsed and opened drawers keep the document within 390 px', async () => {
-      await page.setViewportSize({width:390,height:1000}); await page.reload();
-      await page.locator('.mk-river-label').waitFor(); await settle();
-      const widths = [];
-      for(const name of ['Why this state','Nine market gauges','Which setups fire today','Index lines','Breadth in detail','Where the move is','Learn']) {
-        const d = drawer(name); await d.locator('summary').first().click(); await settle();
-        const width = await page.evaluate(() => document.documentElement.scrollWidth);
-        widths.push({name,width}); assert.ok(width <= 390, `${name}: ${width}`);
-        await d.locator('summary').first().click();
-      }
-      return widths;
-    });
-    await check('LAB retired drawings are actually mounted on opening', async () => {
-      await page.setViewportSize({width:1600,height:1000});
-      await page.goto('http://127.0.0.1:5197/#lab');
-      const retired=page.locator('.lb-retired').filter({has:page.locator('summary',{hasText:'Retired MARKET drawings'})}); await retired.waitFor();
-      await retired.locator('summary').click(); await settle();
-      await retired.locator('svg').first().waitFor();
-      assert.match(await retired.innerText(), /constellation also remains on RADAR/);
-      assert.equal(await retired.locator('[data-lf="F10"] svg').count(),1);
-      await retired.getByText('Loading groups.',{exact:true}).waitFor({state:'detached'});
-    });
-    await check('No runtime console or page errors', async () => { assert.deepEqual(errors,[]); });
-  } finally {
-    await ctx.close();
-    fs.writeFileSync(out, JSON.stringify({ checks, errors, pass: checks.every(c=>c.pass) },null,2));
+
+const EXE = 'C:/Users/satta/AppData/Local/ms-playwright/chromium_headless_shell-1187/chrome-win/headless_shell.exe';
+const argv = process.argv.slice(2);
+let base = 'http://127.0.0.1:5197';
+for (let i = 0; i < argv.length; i++) { if (argv[i] === '--base') base = String(argv[++i] || ''); else { console.error('usage: node tools/ux_overhaul/verify_market.cjs [--base URL]'); process.exit(2); } }
+base = base.replace(/\/+$/, '');
+
+function manifest() {
+  const q = (s) => document.querySelector(s);
+  const qa = (s) => [...document.querySelectorAll(s)];
+  const txt = (s) => q(s)?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+  const vis = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  // words on the face: visible text nodes outside svg, hovers ([title] ancestors are kept: the title is the hover, the node is face),
+  // closed drawer bodies, and chart labels ([data-chart-label]); masthead excluded (shared chrome).
+  let words = 0;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement; const t = n.nodeValue.trim();
+    if (!t || !el) continue;
+    if (el.closest('svg,[data-chart-label],nav,.sm-masthead,.mast,[role=tooltip],.hover-card,script,style')) continue;
+    const closed = el.closest('details:not([open])');
+    if (closed && !closed.querySelector(':scope > summary')?.contains(el)) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || !el.getClientRects().length) continue;
+    words += t.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
   }
-  console.log(JSON.stringify({ checks, errors },null,2));
-  if(checks.some(c=>!c.pass)) process.exitCode=1;
+  const ribbon = q('[data-ribbon="1"]');
+  const blue = qa('.mk2-root *').filter((el) => vis(el) && !el.closest('.sm-masthead,nav,.mast') && /rgb\(31, 59, 255\)|rgb\(90, 120, 255\)/.test(getComputedStyle(el).backgroundColor + getComputedStyle(el).color + getComputedStyle(el).fill + getComputedStyle(el).borderTopColor)).length;
+  const visuals = ['[data-ribbon="1"]', '[data-el="MK2-BACKDROP"]', '[data-el="MK2-RIVER"] svg', '[data-el="MK2-HOLD"] svg', '[data-el="MK2-GAUGES"] .mk2-band', '[data-el="MK2-SECTORS"] .mk2-heat', '[data-el="MK2-INDUSTRIES"] .mk2-bars', '[data-el="MK2-MONEY"] svg'].filter((s) => vis(q(s))).length;
+  return {
+    head: txt('[data-el="MK2-HEAD"]'), large: txt('[data-el="MK2-LARGE"]'),
+    cells: ribbon ? ribbon.querySelectorAll('.sr-cell').length : 0, today: ribbon ? ribbon.querySelectorAll('.sr-cell.is-today').length : 0,
+    layers: qa('[data-el="MK2-BACKDROP"] [data-layer]').map((e) => e.getAttribute('data-layer')).join(','),
+    l1band: !!q('[data-layer="L1"] .mk2-band i'),
+    riverUp: qa('[data-el="MK2-RIVER"] [data-up]').length, riverDn: qa('[data-el="MK2-RIVER"] [data-dn]').length, todayDot: !!q('[data-today-dot]'),
+    holdDots: qa('[data-el="MK2-HOLD"] [data-p]').length, holdGrey: txt('[data-el="MK2-HOLD"] .mk2-grey'),
+    gauges: qa('[data-el="MK2-GAUGES"] .mk2-g').length, gaugeBands: qa('[data-el="MK2-GAUGES"] .mk2-band').length,
+    herd: qa('[data-el="MK2-GAUGES"] .mk2-gl').some((e) => /herd/i.test(e.textContent)) && (!!q('[data-el="MK2-HERD"] .mk2-grey') || !q('[data-el="MK2-HERD"]')),
+    corrOnFace: qa('[data-el="MK2-GAUGES"] .mk2-gl').some((e) => /^Moving together$/.test(e.textContent.trim())),
+    riverHead: txt('[data-el="MK2-RIVER-HEAD"]'),
+    secRows: qa('[data-el="MK2-SECTORS"] .mk2-hr').length, secCells: qa('[data-el="MK2-SECTORS"] .mk2-hr:first-child i').length, secHead: txt('[data-el="MK2-SECTORS"] h2'),
+    indBars: qa('[data-el="MK2-INDUSTRIES"] [data-share]').length, indHead: txt('[data-el="MK2-INDUSTRIES"] h2'),
+    indSmallOk: qa('[data-el="MK2-INDUSTRIES"] [data-share]').every((e) => Number(e.dataset.n) >= 5 || (e.textContent.includes('n too small') && e.dataset.unranked === 'true')),
+    money: qa('[data-el="MK2-MONEY"] figure').length, moneySvgs: qa('[data-el="MK2-MONEY"] figure svg').length, moneyGrey: txt('[data-el="MK2-MONEY"] .mk2-grey'),
+    cal: txt('[data-el="MK2-CAL"]'),
+    drawers: qa('[data-el="MK2-MORE"] > details').length, drawersOpen: qa('[data-el="MK2-MORE"] > details[open]').length,
+    explainer: txt('.coherence-explainer'),
+    words, visuals, blue, height: document.documentElement.scrollHeight, scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth,
+  };
 }
-main().then(() => process.exit(process.exitCode ?? 0)).catch(e => { console.error(e); process.exit(1); });
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: EXE, args: ['--no-zygote', '--disable-gpu'] });
+  const rows = [];
+  const add = (check, value, ok) => rows.push([check, String(value), ok ? 'PASS' : 'FAIL']);
+  try {
+    for (const width of [1600, 390]) {
+      const ctx = await browser.newContext({ viewport: { width, height: width === 1600 ? 1000 : 844 } });
+      const page = await ctx.newPage();
+      await page.goto(`${base}/#market`, { waitUntil: 'load', timeout: 60000 });
+      await page.waitForSelector('[data-market-v2="1"] [data-el="MK2-SECTORS"]', { timeout: 60000 });
+      await page.waitForTimeout(800);
+      const m = await page.evaluate(manifest);
+      const t = String(width);
+      add(`${t} headline prints the small/mid tier`, m.head, /^Mood: .+ for small and mid caps \(.+\)$/.test(m.head));
+      add(`${t} large-cap tier beside it`, m.large, /large caps/.test(m.large));
+      add(`${t} ribbon cells (120 / 40)`, m.cells, m.cells === (width === 1600 ? 120 : 40));
+      add(`${t} ribbon today outlined once`, m.today, m.today === 1);
+      add(`${t} backdrop seven layers L0-L6`, m.layers, m.layers === 'L0,L1,L2,L3,L4,L5,L6');
+      add(`${t} backdrop nerves carries its band dot`, m.l1band, m.l1band);
+      add(`${t} river rising + falling bars`, `${m.riverUp} / ${m.riverDn}`, m.riverUp >= 50 && m.riverDn >= 50);
+      add(`${t} river today dot`, m.todayDot, m.todayDot);
+      add(`${t} hold: three dots or one grey line`, m.holdDots || m.holdGrey, m.holdDots === 3 || m.holdGrey.length > 0);
+      add(`${t} nine readings with bands`, `${m.gauges} / ${m.gaugeBands}`, m.gauges === 9 && m.gaugeBands === 9);
+      add(`${t} herd reading in the row; missing sensors = one grey line`, m.herd, m.herd);
+      add(`${t} one "moving together" definition (fixed-scale correlation off the face)`, m.corrOnFace, !m.corrOnFace);
+      add(`${t} river headline names its window`, m.riverHead, /of the last \d+ sessions$/.test(m.riverHead));
+      add(`${t} sectors heat 12 x 30`, `${m.secRows} x ${m.secCells}`, m.secRows === 12 && m.secCells === 30);
+      add(`${t} sectors header names its rank basis`, m.secHead.slice(0, 60), /ranked by/.test(m.secHead));
+      add(`${t} industries bars (<= 10)`, m.indBars, m.indBars >= 6 && m.indBars <= 10);
+      add(`${t} industries header names its rank basis`, m.indHead.slice(0, 60), /ranked by/.test(m.indHead));
+      add(`${t} industries n < 5 hatched + "n too small"`, m.indSmallOk, m.indSmallOk);
+      add(`${t} who is buying: four multiples`, m.money || m.moneyGrey, m.money === 4 || m.moneyGrey.length > 0);
+      add(`${t} calendar line`, m.cal.slice(0, 80), /^Calendar:/.test(m.cal));
+      add(`${t} read-more drawers (7, closed)`, `${m.drawers} / open ${m.drawersOpen}`, m.drawers === 7 && m.drawersOpen === 0);
+      add(`${t} one explainer line`, m.explainer.slice(0, 60), m.explainer.length > 0);
+      add(`${t} picture blocks on the face (8: ribbon, backdrop, river, hold, readings, sectors, industries, money)`, m.visuals, m.visuals >= 8);
+      add(`${t} money small multiples drawn (4 svgs)`, m.moneySvgs, m.moneySvgs === 4 || m.moneyGrey.length > 0);
+      add(`${t} blue on MARKET (0)`, m.blue, m.blue === 0);
+      add(`${t} no horizontal scroll`, `${m.scrollW} / ${m.innerW}`, m.scrollW <= m.innerW);
+      if (width === 1600) {
+        add('1600 words on the face (<= 180)', m.words, m.words <= 180);
+        add('1600 fits one viewport (height <= 1000)', m.height, m.height <= 1000);
+      }
+      await ctx.close();
+    }
+  } finally {
+    await browser.close();
+  }
+  const w = Math.max(...rows.map((r) => r[0].length));
+  for (const [c, v, r] of rows) console.log(`${c.padEnd(w)}  ${v.slice(0, 80).padEnd(80)}  ${r}`);
+  const fails = rows.filter((r) => r[2] === 'FAIL').length;
+  console.log(`\n${rows.length - fails}/${rows.length} pass`);
+  process.exit(fails ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

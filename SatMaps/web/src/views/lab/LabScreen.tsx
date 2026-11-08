@@ -3,6 +3,8 @@ import { RetiredCommandViews } from "@/views/command/RetiredCommandViews";
 import { RetiredTodayViews } from "@/views/today/RetiredTodayViews";
 import { RetiredMapViews } from "@/views/map/RetiredMapViews";
 import { RetiredRadarViews } from "@/views/radar/RetiredRadarViews";
+import { RetiredTonightViews } from "@/views/tonight/RetiredTonightViews";
+import { RetiredCardViews } from "@/views/today/edge/RetiredCardViews";
 /* LAB (W7-F): evidence and research, kept off the daily screens. The live ledger (net R by regime with intervals, the size brake and its history),
    the feature registry, and one door to every collapsed section and legacy screen. Sources: snipe_ledger_summary.json, design/data/feature_registry.json, public/data/lab_provenance.json. */
 import { Fragment, useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent } from "react";
@@ -280,6 +282,8 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
         <RetiredTodayViews />
         <RetiredMapViews />
         <RetiredRadarViews />
+        <RetiredTonightViews />
+        <RetiredCardViews />
         {/* 5. Feeds health strip & Detectors block */}
         <section className="cm-card lb-feeds" aria-label="Feeds health & Detectors">
           <div className="cm-h">

@@ -421,3 +421,50 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def append_live_row(session: str, market_state: dict, path: Path | str = HISTORY_PATH, root: Path | str | None = None, write: bool = True) -> dict:
+    """DATA_BY_MOOD round 2: persist small/mid for a live session as an APPENDED history row (never rewrites existing rows).
+    Inputs are on disk only: router/phase/days_since_flush/breadth from market_state.json, Smallcap 250 and Nifty 50 closes from
+    design/data/feeds/index_history.jsonl. Returns {'row', 'status': 'exists' | 'appended' | 'skipped:<reason>'}.
+    Assumption: market_state breadth.pct_above_50d is the same measure as the history breadth_last input."""
+    import decision_strip as DS  # lazy: decision_strip imports mood_calendar only, no cycle at import time
+    p = Path(path)
+    existing = load_history(p)
+    if session in existing:
+        return {"row": existing[session], "status": "exists"}
+    if not isinstance(market_state, dict) or market_state.get("session") != session:
+        return {"row": None, "status": "skipped:market_state is not for this session"}
+    rt = Path(root) if root else ROOT
+    router = DS._value(market_state, "router", "state")
+    phase = DS._value(market_state, "phase") if isinstance(market_state.get("phase"), dict) else market_state.get("phase")
+    breadth = DS._value(market_state, "breadth", "pct_above_50d")
+    dsf = market_state.get("days_since_flush")
+    dsf = dsf.get("value") if isinstance(dsf, dict) else dsf
+    missing: dict = {}
+    closes = DS._index_closes(rt)
+    smallcap = DS._index_return(closes, "NIFTY SMALLCAP 250", session, missing)
+    nifty = DS._index_return(closes, "NIFTY 50", session, missing)
+    if smallcap is None or breadth is None or not isinstance(router, str):
+        return {"row": None, "status": "skipped:" + "; ".join(sorted(set(missing.values()) or {"router or breadth missing"}))}
+    breadth = float(breadth)
+    small_mid = DS.small_mid_state(smallcap, breadth)
+    row = {
+        "session": session, "router": router, "phase": phase, "days_since_flush": dsf,
+        "variant_R55": router,
+        "inputs_asof": {"index_last": (closes.get("NIFTY 50") or {}).get(session), "breadth_last": breadth, "vix_last": None},
+        "method_version": "market_state.live_append.v1",
+        "computed_at": dt.datetime.now(IST).isoformat(timespec="seconds"),
+        "provenance": "live_append", "warmup_inputs": [], "input_gaps": [],
+        "small_mid_state": small_mid, "effective_state": DS.effective_state(router, small_mid),
+        "small_mid_inputs": {"smallcap_1m_pct": smallcap, "nifty_1m_pct": nifty, "breadth_pct": breadth,
+                             "rule": "EXPANDING when Smallcap250 1m >= SMALL_MID_EXPANDING_RETURN_PCT and breadth >= SMALL_MID_EXPANDING_BREADTH_PCT, else CHOPPY (decision_strip.small_mid_state)"},
+    }
+    if existing and session < max(existing):
+        return {"row": None, "status": "skipped:session precedes the last history row"}
+    if not write:                                  # computed only: the history file is not touched (regime_dynamics stored outputs must match it)
+        return {"row": row, "status": "computed"}
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return {"row": row, "status": "appended"}

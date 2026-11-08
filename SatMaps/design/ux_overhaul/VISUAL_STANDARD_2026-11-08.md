@@ -33,6 +33,10 @@ Every panel on a face has a visual that carries the meaning; a sentence may sit 
 The orchestrator's three-second read plus two counts from the checker: `textDensity` under the budget and `visualsOnFace` at or above the minimum, both printed in the report. A round that lowers `visualsOnFace` versus the previous accepted capture is rejected.
 
 
+## Amendment 8 Nov 21:10 (owner: "what's the point of a dashboard if you're turning them into excel sheets?")
+
+**No grid of words, ever.** A block whose data is missing or below the minimum count shows one quiet grey line ("No ledger by mood yet · built when the nightly conditions trades by state") and takes no more height; it never renders a table of "not computed yet" / "Not enough proof yet" cells. A matrix or table appears on a desk or tool screen only when at least half its cells carry a drawable value; otherwise the drawable rows become bars or dots and the rest collapse into the one line. Full tables live in LAB and in "Read all values" drawers only. The comps of 8 Nov round 3 (desk block 2, lane_matrix_v2) violated this; desk round 4 is the corrected form (bars with whiskers, swarm with ranked list).
+
 ## Amendment 8 Nov 19:50 (orchestrator, on the owner's delegated sign-off)
 
 **Data labels inside a chart do not count toward the 180-word face budget.** Treemap tile names and values, axis ticks, bar end-labels and legend keys are part of the visual, not prose. Everything else on the face (headlines, captions, rail text, table cells, chips) counts. Reason: MAP r5 reads 526 words on the face of which 130 are tile labels; the rule was written for sentences. Checker `textDensity` (pending) excludes `[data-chart-label]` / svg text nodes.

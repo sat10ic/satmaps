@@ -1,0 +1,115 @@
+/* MARKET v2 face. Paper and ink from tokens.css; green / rust ramps as on the desk. No blue on this screen. */
+.mk2-root { --k-green: #2f7d4f; --k-rust: #b3412b; --k-grey: #8f8f86; background: var(--page); color: var(--text); font-family: "Space Grotesk", "Public Sans", system-ui, sans-serif; }
+.mk2 { max-width: 1600px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 6px; }
+.mk2 h1, .mk2 h2, .mk2 p, .mk2 figure { margin: 0; }
+.mk2 h2 { font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: 0; text-transform: none; font-family: inherit; }
+.mk2-cap, .mk2-grey, .mk2 figcaption { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); font-weight: 400; }
+.mk2-grey { color: var(--k-grey); }
+.mk2-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; padding-top: 6px; }
+.mk2-head h1 { font-size: 22px; font-weight: 600; line-height: 1.2; }
+.mk2-tier { font-size: 14px; color: var(--text-2); }
+.mk2-ribbon { height: 42px; overflow: hidden; }
+.mk2-ribbon .sr-row:first-child { height: 32px; }
+
+/* B1 backdrop */
+.mk2-bd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.mk2-layer { position: relative; padding: 4px 8px 6px; min-height: 50px; display: flex; flex-direction: column; gap: 1px; border-top: 3px solid var(--hair-strong); background: var(--sunken); }
+.mk2-layer.t-tail { border-top-color: var(--k-green); background: rgba(47, 125, 79, 0.10); }
+.mk2-layer.t-head { border-top-color: var(--k-rust); background: rgba(179, 65, 43, 0.10); }
+.mk2-layer.t-flat { border-top-color: var(--text); }
+.mk2-layer.t-none { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--hair) 5px 6px); border-top-style: dashed; }
+.mk2-layer.t-none .mk2-lw { color: var(--k-grey); font-weight: 400; font-size: 13px; }
+.mk2-ln { font-size: 12px; color: var(--text-muted); font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+.mk2-lw { font-size: 15px; font-weight: 600; line-height: 1.15; }
+.mk2-band { position: relative; display: block; height: 6px; margin-top: 4px; background: linear-gradient(90deg, rgba(0,0,0,0.07) 0 33%, rgba(0,0,0,0.14) 33% 67%, rgba(0,0,0,0.24) 67%); }
+.mk2-band i { position: absolute; top: -3px; width: 3px; height: 12px; background: var(--text); transform: translateX(-50%); }
+.mk2-band em { position: absolute; top: -1px; width: 1px; height: 8px; background: var(--text-muted); }
+.mk2-band.is-wide { display: inline-block; width: 160px; vertical-align: middle; margin: 0 8px; }
+
+/* B2 hero + side */
+.mk2-mid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--text); padding-top: 6px; }
+.mk2-river { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mk2-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mk2-up { fill: var(--k-green); }
+.mk2-dn { fill: var(--k-rust); }
+.mk2-axis { stroke: var(--text); stroke-width: 1; }
+.mk2-bracket { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.mk2-ref {stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.mk2-usual { fill: rgba(0, 0, 0, 0.08); }
+.mk2-line { fill: none; stroke: var(--text); stroke-width: 1.6; }
+.mk2-dot { fill: var(--text); }
+.mk2-tl { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--text-muted); }
+.mk2-tb { fill: var(--text); font-weight: 600; }
+.mk2-tg { fill: var(--k-grey); }
+.mk2-fii { fill: var(--text); }
+.mk2-dii { fill: var(--k-grey); }
+.mk2-side { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.mk2-hold { display: flex; flex-direction: column; gap: 2px; }
+svg.mk2-dots { max-width: 460px; }
+.mk2-halo { paint-order: stroke; stroke: var(--page); stroke-width: 4px; stroke-linejoin: round; }
+.mk2-hdot { fill: var(--text); }
+.mk2-hdot.is-zero { fill: none; stroke: var(--text); stroke-width: 1.2; }
+.mk2-money { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--hair-strong); padding-top: 4px; }
+.mk2-sm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
+.mk2-mult { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.mk2-mult > svg { max-width: 260px; }
+
+/* B4 nine readings */
+.mk2-gauges { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; border-top: 1px solid var(--text); padding-top: 5px; }
+.mk2-g { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.mk2-gl { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk2-gw { font-size: 14px; font-weight: 600; }
+
+/* B6 / B7 who leads */
+.mk2-lead { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--text); padding-top: 5px; }
+.mk2-sec, .mk2-ind { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.mk2-heat { display: flex; flex-direction: column; gap: 1px; }
+.mk2-hr { display: grid; grid-template-columns: 150px minmax(0, 1fr) 30px; align-items: center; gap: 6px; height: 15px; }
+.mk2-hl { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 15px; }
+.mk2-hc { display: grid; column-gap: 1px; height: 14px; }
+.mk2-hc i { display: block; height: 100%; }
+.mk2-hv { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; text-align: right; line-height: 13px; }
+.mk2-bars { display: flex; flex-direction: column; gap: 1px; }
+.mk2-ib { display: grid; grid-template-columns: 190px minmax(0, 1fr) 80px; align-items: center; gap: 6px; height: 17px; font-size: 12px; }
+.mk2-il { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk2-it { position: relative; height: 8px; background: var(--sunken); display: block; }
+.mk2-it i { position: absolute; left: 0; top: 0; bottom: 0; }
+.mk2-ib.s-top .mk2-it i { background: var(--k-green); }
+.mk2-ib.s-bottom .mk2-it i { background: var(--k-rust); }
+.mk2-ib.is-small .mk2-it i { background: repeating-linear-gradient(135deg, transparent 0 3px, var(--hair-strong) 3px 4px); }
+.mk2-ib.s-bottom:first-of-type, .mk2-ib.s-top + .mk2-ib.s-bottom { margin-top: 5px; }
+.mk2-iv { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); }
+
+/* B5 + B9 */
+.mk2-foot { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--hair-strong); padding-top: 4px; }
+.mk2-herd { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+.mk2-hrd { display: inline-flex; align-items: center; gap: 4px; }
+.mk2-ends { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); }
+.mk2-cal { font-size: 13px; color: var(--text-2); }
+
+/* explainer, read more, footer */
+.mk2-explain { max-width: 1600px; margin: 4px auto 0; padding: 0 24px; font-size: 12px; color: var(--text-muted); font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+.mk2-more { max-width: 1600px; margin: 4px auto 0; padding: 4px 24px 0; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; border-top: 1px solid var(--text); }
+.mk2-more > span { font-size: 12px; color: var(--text-muted); font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+.mk2-root.mk-overhaul .mk2-more > details.mk-lab { min-width: 0; margin: 0; border: 0; background: transparent; }
+.mk2-root.mk-overhaul .mk2-more > details.mk-lab > summary { cursor: pointer; padding: 0 0 1px; margin: 0; font: 400 13px "Space Grotesk", "Public Sans", system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--text-2); list-style: none; border: 0; border-bottom: 1px solid var(--hair-strong); background: transparent; box-shadow: none; }
+.mk2-more > details > summary::-webkit-details-marker { display: none; }
+.mk2-root.mk-overhaul .mk2-more > details.mk-lab[open] { flex-basis: 100%; order: 10; border-top: 1px solid var(--hair); padding-top: 6px; }
+.mk2-root.mk-overhaul .mk2-more > details.mk-lab[open] > summary { font-weight: 600; color: var(--text); }
+.mk2-root .sm-footer.mk2-footer { max-width: 1600px; margin: 2px auto 0; padding: 2px 24px 4px; font-size: 12px; color: var(--text-muted); border: 0; }
+
+@media (max-width: 760px) {
+  .mk2 { padding: 0 16px; }
+  .mk2-head h1 { font-size: 19px; }
+  .mk2-bd { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mk2-mid, .mk2-lead { grid-template-columns: minmax(0, 1fr); }
+  .mk2-gauges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mk2-sm { grid-template-columns: minmax(0, 1fr); }
+  .mk2-dots { flex-wrap: wrap; gap: 6px 12px; }
+  .mk2-hr { grid-template-columns: 104px minmax(0, 1fr) 26px; }
+  .mk2-ib { grid-template-columns: 124px minmax(0, 1fr) 84px; height: auto; min-height: 15px; }
+  .mk2-il, .mk2-gl, .mk2-hl { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .mk2-hr { height: auto; min-height: 13px; }
+  .mk2-explain, .mk2-more, .mk2-root .sm-footer.mk2-footer { padding-left: 16px; padding-right: 16px; }
+  .mk2-band.is-wide { width: 110px; }
+}

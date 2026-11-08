@@ -51,7 +51,7 @@ Fail-closed: missing frames, ETF list, index or calendar -> state UNKNOWN with a
 from __future__ import annotations
 
 import bisect
-import special_sessions as SS
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import special_sessions as SS  # folder on sys.path first (nightly)
 import datetime as dt
 import json
 import math

@@ -15,12 +15,12 @@ const text = (html: string) => html.replace(/<[^>]*>/g, " ").replace(/&#x27;/g, 
 
 describe("the mast and the routes (the 12-to-5 merge was reverted)", () => {
   it("lists TONIGHT and every original screen", () => {
-    const items = NAV_GROUPS.flatMap((g) => g.items.map(([, k]) => k)); expect(items).toEqual(["tonight", "market", "today", "map", "radar", "command", "flow", "ep", "ipo", "setups", "holdings", "lab"]);
+    const items = NAV_GROUPS.flatMap((g) => g.items.map(([, k]) => k)); expect(items).toEqual(["desk", "tonight", "market", "today", "map", "radar", "command", "flow", "ep", "ipo", "setups", "holdings", "lab"]);
   });
   it("every original hash opens its own screen, with no redirect", () => {
     expect(Object.keys(REDIRECT)).toEqual([]);
-    for (const n of ["tonight", "holdings", "market", "today", "map", "radar", "command", "flow", "ep", "ipo", "setups", "lab", "record"]) expect(resolveRoute(n).tab).toBe(n);
-    expect(resolveRoute("compare").tab).toBe("matrix"); expect(resolveRoute("").tab).toBe("tonight"); expect(resolveRoute("nonsense").tab).toBe("tonight");
+    for (const n of ["desk", "tonight", "holdings", "market", "today", "map", "radar", "command", "flow", "ep", "ipo", "setups", "lab", "record"]) expect(resolveRoute(n).tab).toBe(n);
+    expect(resolveRoute("compare").tab).toBe("matrix"); expect(resolveRoute("desk").tab).toBe("desk"); expect(resolveRoute("").tab).toBe("desk"); expect(resolveRoute("nonsense").tab).toBe("desk");
   });
   it("Record and Compare highlight LAB", () => { expect(NAV_ALIAS.record).toBe("lab"); expect(NAV_ALIAS.compare).toBe("lab"); });
 });

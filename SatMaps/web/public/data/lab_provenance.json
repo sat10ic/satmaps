@@ -1,6 +1,6 @@
 {
  "schema": "satmaps.lab_provenance.v2",
- "generated": "2026-11-08T10:46:03Z",
+ "generated": "2026-11-08T17:01:29Z",
  "note": "Generated from the saved files named in each row. Numbers are read by key_path; verdict_label is the study file's own label.",
  "studies": [
   {
@@ -8,7 +8,7 @@
    "name": "WASHOUT W5a",
    "question": "Does buying dip-washout stocks below EMA10 produce positive expectancy?",
    "verdict_label": "NO EDGE SEEN",
-   "verdict": "lift didn't replicate 2023–25 (PRE window: NO EDGE SEEN; ALL window: LIFT ONLY on the lift test; net R negative)",
+   "verdict": "lift didn't replicate 2023â€“25 (PRE window: NO EDGE SEEN; ALL window: LIFT ONLY on the lift test; net R negative)",
    "source_file": "SatMaps/design/data/washout_w5a/results.json",
    "prereg_file": "SatMaps/design/data/washout_w5a/prereg.json",
    "prereg_sha256": "e278ac9a953e6721a36348184641934a221e873c75c6a9980eee022b431fff1a",
@@ -42,7 +42,7 @@
    "name": "Payoff model",
    "question": "Does rank-ordered expected payoff predict forward trade returns better than random?",
    "verdict_label": "NO CONDITIONAL EDGE SEEN",
-   "verdict": "top-5 net ≈ 0; beats random in the all-rows run, but the exclude-auction run fails the random baseline",
+   "verdict": "top-5 net â‰ˆ 0; beats random in the all-rows run, but the exclude-auction run fails the random baseline",
    "source_file": "SatMaps/design/data/payoff_model/results.json",
    "prereg_file": "SatMaps/design/data/payoff_model/prereg.json",
    "prereg_sha256": "8207feee36f28900a0d856ccda0117eeec64a817bc8d00801cd2fd7d2ebde822",
@@ -317,7 +317,7 @@
    "name": "Batch 2 (F16 divergence, F10 AV, F22 chooser; locked year)",
    "question": "Do divergence, anchored-VWAP and chooser rules show edge after costs, and does the locked year agree?",
    "verdict_label": "NO EDGE SEEN",
-   "verdict": "F16/F10 discovery: NO EDGE SEEN in every cell (answer text, results.json). F22 chooser: LIFT ONLY against fixed E2 on the prereg rule, but negative against fixed E3 (−0.050 ADR). Locked year: 210 of 210 NO EDGE SEEN",
+   "verdict": "F16/F10 discovery: NO EDGE SEEN in every cell (answer text, results.json). F22 chooser: LIFT ONLY against fixed E2 on the prereg rule, but negative against fixed E3 (âˆ’0.050 ADR). Locked year: 210 of 210 NO EDGE SEEN",
    "source_file": "SatMaps/design/data/batch2/results.json",
    "prereg_file": "SatMaps/design/data/batch2/prereg.json",
    "prereg_sha256": "d8d92aa9c025f067b923c01ad22f557e18e24c7046d687f5dad3a262b6724115",
@@ -469,13 +469,85 @@
     "pilot": 0,
     "attention_only": 24
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
    "id": "LEADER_PULLBACK",
    "name": "Leader pullback",
    "maturity": "CONTRADICTED",
-   "maturityBasis": "registry lp_post_flush: UNPROVEN; forward paper ledger: 3691 counted rows, mean net R -0.07 <= 0 (decay)",
+   "maturityBasis": "registry lp_post_flush: UNPROVEN; forward paper ledger: 3709 counted rows, mean net R -0.07 <= 0 (decay)",
    "maturitySource": "live",
    "paper_n": 0,
    "mean_r": null,
@@ -483,7 +555,7 @@
    "median_r": null,
    "source_file": "SatMaps/web/public/data/lane_ledgers.json",
    "key_path": "lanes.F17_LEADER_N10.net_r",
-   "note": "124 frozen, 0 filled, 124 open · ledger F17_LEADER_N10",
+   "note": "124 frozen, 0 filled, 124 open Â· ledger F17_LEADER_N10",
    "ledger_n_frozen": 124,
    "ledger_n_filled": 0,
    "ledger_n_open": 124,
@@ -492,6 +564,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 124
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -507,7 +651,7 @@
    "median_r": null,
    "source_file": "SatMaps/web/public/data/lane_ledgers.json",
    "key_path": "lanes.EP.net_r",
-   "note": "208 frozen, 0 filled, 134 open, 74 unresolvable · ledger EP",
+   "note": "208 frozen, 0 filled, 134 open, 74 unresolvable Â· ledger EP",
    "ledger_n_frozen": 208,
    "ledger_n_filled": 0,
    "ledger_n_open": 134,
@@ -516,6 +660,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 208
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -537,6 +753,7 @@
    "lift_r": null,
    "lift_ci95": null,
    "sizing": null,
+   "by_mood": "not available: no lane ledger yet",
    "state_used": "pooled"
   },
   {
@@ -557,6 +774,7 @@
    "lift_r": null,
    "lift_ci95": null,
    "sizing": null,
+   "by_mood": "not available: no lane ledger yet",
    "state_used": "pooled"
   },
   {
@@ -577,6 +795,7 @@
    "lift_r": null,
    "lift_ci95": null,
    "sizing": null,
+   "by_mood": "not available: no lane ledger yet",
    "state_used": "pooled"
   },
   {
@@ -597,6 +816,7 @@
    "lift_r": null,
    "lift_ci95": null,
    "sizing": null,
+   "by_mood": "not available: no lane ledger yet",
    "state_used": "pooled"
   },
   {
@@ -617,6 +837,7 @@
    "lift_r": null,
    "lift_ci95": null,
    "sizing": null,
+   "by_mood": "not available: no lane ledger yet",
    "state_used": "pooled"
   },
   {
@@ -637,6 +858,7 @@
    "lift_r": null,
    "lift_ci95": null,
    "sizing": null,
+   "by_mood": "not available: no lane ledger yet",
    "state_used": "pooled"
   },
   {
@@ -660,6 +882,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 46
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -685,6 +979,78 @@
     "pilot": 0,
     "attention_only": 25
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -708,6 +1074,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 6
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -733,6 +1171,78 @@
     "pilot": 0,
     "attention_only": 55
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -756,6 +1266,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 10
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -781,6 +1363,78 @@
     "pilot": 0,
     "attention_only": 19
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -804,6 +1458,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 7
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -829,6 +1555,78 @@
     "pilot": 0,
     "attention_only": 3
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -852,6 +1650,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 1
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -877,6 +1747,78 @@
     "pilot": 0,
     "attention_only": 298
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -900,6 +1842,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 4
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -925,6 +1939,78 @@
     "pilot": 0,
     "attention_only": 2
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -948,6 +2034,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 554
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -973,6 +2131,78 @@
     "pilot": 0,
     "attention_only": 7
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -996,6 +2226,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 19
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -1021,6 +2323,78 @@
     "pilot": 0,
     "attention_only": 211
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1044,6 +2418,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 37
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -1069,6 +2515,78 @@
     "pilot": 0,
     "attention_only": 3
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1092,6 +2610,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 76
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -1117,6 +2707,78 @@
     "pilot": 0,
     "attention_only": 410
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1140,6 +2802,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 9
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -1165,6 +2899,78 @@
     "pilot": 0,
     "attention_only": 9
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1188,6 +2994,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 1
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -1213,6 +3091,78 @@
     "pilot": 0,
     "attention_only": 20
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1236,6 +3186,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 4
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -1261,6 +3283,78 @@
     "pilot": 0,
     "attention_only": 153
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1284,6 +3378,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 43
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -1309,6 +3475,78 @@
     "pilot": 0,
     "attention_only": 11
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1332,6 +3570,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 69
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -1357,6 +3667,78 @@
     "pilot": 0,
     "attention_only": 21
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1380,6 +3762,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 2
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -1405,6 +3859,78 @@
     "pilot": 0,
     "attention_only": 24
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1428,6 +3954,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 12
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   },
@@ -1453,6 +4051,78 @@
     "pilot": 0,
     "attention_only": 1
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1477,6 +4147,78 @@
     "pilot": 0,
     "attention_only": 148
    },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
+   },
    "state_used": "pooled"
   },
   {
@@ -1500,6 +4242,78 @@
    "sizing": {
     "pilot": 0,
     "attention_only": 11
+   },
+   "by_mood": {
+    "sunny": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "bumpy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "stormy": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "ALL": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    },
+    "UNASSIGNED": {
+     "n": 0,
+     "mean_r": null,
+     "ci95": null,
+     "winPct": null,
+     "last40": {
+      "n": 0,
+      "meanR": null,
+      "medianR": null,
+      "winPct": null,
+      "ci95": null
+     },
+     "insufficient": true
+    }
    },
    "state_used": "pooled"
   }

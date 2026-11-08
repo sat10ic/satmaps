@@ -5,8 +5,8 @@ Outputs (web/public/data):
                              group % passing the template; market-wide % passing (60 sessions, for the Market tab).
   leaders_series/<SYM>.json  (git-ignored) RS line vs Nifty 500 on the last 120 sessions + new-high marker dates (stock panel pane).
 Usage: python web/tools/build_leaders.py   (CACHE=1 reuses tools/.leaders_cache.pkl from the last run)"""
-import os, sys, json, pickle, statistics as st, runpy, tempfile, time
-import special_sessions as SS
+import os, sys, json, pickle, statistics as st, runpy, tempfile, time
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import special_sessions as SS  # folder on sys.path first (nightly)
 H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, '..', 'public', 'data'); SER_DIR = os.path.join(OUT, 'leaders_series')
 CACHE = os.path.join(H, '.leaders_cache.pkl')
 # The shared trend-template series reads the full bhav store. Build that cache in a child process

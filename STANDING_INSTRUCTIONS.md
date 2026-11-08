@@ -1,8 +1,7 @@
 # STANDING INSTRUCTIONS — RUN ON EVERY TASK
 
-Captured 2026-07-12 as permanent user orders (not advice). Each rule is trigger → action. Execute them. Applies to every model on every task.
-
-**Why:** Prevents solving the wrong problem, silent error propagation, confabulation, confidence-without-check, dropped multi-part asks, and answers optimized to look right instead of be right.
+Canonical copy also lives at `~/.claude/STANDING_INSTRUCTIONS.md` (global, every session).
+Captured 2026-07-12 as permanent user orders. These are orders, not advice. Each rule is trigger → action. Execute them.
 
 ---
 
@@ -156,36 +155,45 @@ Never fill an unknown with a plausible placeholder (a name, version number, or f
 **If any item fails: fix it, then re-run the entire gate from item 1. Never send anyway.**
 
 ---
-(§11 Workflow Overrides is project-local; see the repo-root mirror.)
+## 11. WORKFLOW OVERRIDES
+- **Continuous Execution**: Do not pause to ask for approval after completing each wave of a multi-wave implementation plan (like HANDOFF_GEMINI_BEGINNER_MANAS_SYSTEM_REBUILD_2026-07-13.MD). Just do the loop of coding all waves sequentially.
+- **UniDesk graph loop (2026-09-07):** a BLOCKED/ESCALATED node is a skip, not a halt. After every node run `python unidesk/design/build_graph_integrity.py --pick` and execute PICK without asking. Session ends when that command prints `LOOP_EXHAUSTED`, or on destructive/archive-corrupt work. Contract: `unidesk/design/LOOP_CONTRACT.md`. Do not ask "should I continue?"
 
-## 12. DURABLE BACKLOG DISCIPLINE (captured 2026-07-26, after manas_os TASKS.md sat 12 days stale)
+---
+## 12. DURABLE BACKLOG DISCIPLINE (captured 2026-07-26, after TASKS.md sat 12 days stale)
 
 The session task tool does not survive a session. The durable backlog is the repo's
-`TASKS.md`. Rules, trigger → action:
+`TASKS.md` (for manas_os: `manas_os/TASKS.md`). Rules, trigger → action:
 
 - **When a task is created, finished, partially finished, or dropped** → update
   `TASKS.md` the same working session, not "later". At minimum: every wave close and
   every session end. A tasklist that only lives in the session tool counts as
   unrecorded.
 - **When writing a task entry** → it carries its measured evidence, not a bare title.
-  Titles lose their reasons within days.
+  Titles lose their reasons within days. ("Fix ep_quality" is useless; "SWING_EP
+  unreachable: FRESH_BASE_BREAKOUT_AGE_MAX=3 vs measured median breakout_age 172" is
+  the task.)
 - **When work is half-done** → mark `[~]` with an explicit landed-vs-remaining split.
-  Never mark `[x]` on anything with an open remainder — "done" claims on half-finished
-  work are the trust-breaking failure mode.
-- **When a task is dropped, deferred, or demoted by decision** → it moves to a
+  Never mark `[x]` on anything with an open remainder. "Done" claims on half-finished
+  work are the trust-breaking failure mode (see progress-vs-vision order, 2026-07-12).
+- **When a task is dropped, deferred, or demoted by decision** → it moves to the
   DROPPED / DEFERRED BY DECISION section with who decided and why. Nothing vanishes
   silently; reversal must be one sentence away.
-- **When resuming after a gap** → read `TASKS.md` before acting.
+- **When resuming after a gap** → read `TASKS.md` before acting (this is the
+  session-scope rule applied to the backlog).
 
-## 13. MONEY-MATH AUTHORIZATION (codified 2026-07-26)
+## 13. MONEY-MATH AUTHORIZATION (codified 2026-07-26; practiced since 07-14)
 
-- **When a change alters position size, stop distance, risk %, capital, or any number
-  the user will trade on** → never ship silently, even inside an authorized wave. Name
-  the change, show before/after on one worked example, get explicit user authorization
-  first. Conversational mention of a figure is not authorization to write it; only a
-  direct instruction is ("capital is 1.5L, set it").
-- **When a sizing/risk engine cannot find a real input** → REFUSE with a named reason,
-  never fall back to a plausible default. (Found live: capital() defaulting to
-  10,00,000 against a real 1,50,000 account.)
+- **When a change alters position size, stop distance, risk %, capital, or any
+  number the user will trade on** → do not ship it silently, even inside an
+  authorized wave. Name the change, show before/after on one worked example, and get
+  explicit user authorization first. Conversational mention of a figure is not
+  authorization to write it; the write is authorized only when the user says so
+  ("capital is 1.5L, set it" — that form).
+- **When a sizing/risk engine cannot find a real input** (missing capital, missing
+  ADR, missing stop) → it must REFUSE with a named reason, never fall back to a
+  plausible default. A guessed default inside money math is the worst class of
+  silent error (found live: capital() falling back to 10,00,000 against a real
+  1,50,000 account).
 - **Surface the inputs actually used** (capital, risk %, stop basis) on every sizing
   output, so a wrong input is visible on screen instead of implicit in a qty.

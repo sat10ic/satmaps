@@ -595,7 +595,29 @@ def _group_block(rows: list, pending: int) -> dict:
     return blk
 
 
-def summarize(path: Optional[str] = None, out_path: Optional[str] = None, asof: Optional[str] = None, write: bool = True) -> dict:
+def _mood_block(done_rows: list, pend_rows: list, calendar: Optional[dict], mood: str) -> dict:
+    """byMood block (DATA_BY_MOOD 2026-11-08): the byState shape for the trades whose ENTRY session carries `mood`.
+    mood = 'ALL' takes every counted trade; 'UNASSIGNED' takes trades whose session has no mood. Cells below MIN_N are insufficient."""
+    import mood_calendar as MC
+    def in_cell(r):
+        if mood == 'ALL': return True
+        m = MC.mood_for(calendar, r['session'])
+        return (m is None) if mood == 'UNASSIGNED' else (m == mood)
+    rows = _order([r for r in done_rows if in_cell(r)])
+    blk = {}
+    for name, k in WINDOWS:
+        st = _stats(rows if k is None else rows[-k:])
+        st['insufficient'] = st['n'] < MC.MIN_N
+        blk[name] = st
+    blk['pending'] = sum(1 for r in pend_rows if in_cell(r))
+    blk['exits'] = {e: sum(1 for r in rows if r['outcome']['exit'] == e) for e in ('stop', 'time3', 'day5')}
+    return blk
+
+
+def summarize(path: Optional[str] = None, out_path: Optional[str] = None, asof: Optional[str] = None, write: bool = True,
+              calendar: Optional[dict] = None) -> dict:
+    import mood_calendar as MC
+    cal = MC.load() if calendar is None else calendar
     all_recs = records_asof(read(path), asof)
     # byState / curve / brake / buyStop and the top-level counts are LEADER_PULLBACK rows only: another lane must not move the LP brake or the UI's byState.
     # byLane / byCell below see every lane.
@@ -665,10 +687,11 @@ def summarize(path: Optional[str] = None, out_path: Optional[str] = None, asof: 
 
     sessions = sorted({r['session'] for r in recs})
     lanes_total = dict(records=len(all_recs), counted=len(done_all), pending=len(pend_all))
+    by_mood = {m: _mood_block(done, pend, cal, m) for m in MC.MOODS + ('ALL', 'UNASSIGNED')}
     out = dict(asof=asof or (sessions[-1] if sessions else None), records=len(recs), counted=len(done), pending=len(pend),
                voided=sum(1 for r in recs if isinstance(r.get('outcome'), dict) and r['outcome'].get('void')),
                repeats=sum(1 for r in recs if not r.get('fresh', True)), firstSession=sessions[0] if sessions else None,
-               byState=by_state, byLane=by_lane, byCell=by_cell, lanesTotal=lanes_total, buyStop=buy_stop_block, curve=curve, brake=brake,
+               byState=by_state, byMood=by_mood, byLane=by_lane, byCell=by_cell, lanesTotal=lanes_total, buyStop=buy_stop_block, curve=curve, brake=brake,
                definition=('Net R per trade after 0.10% buy + 0.15% sell; stop = 5-session low, day-3 close < +0.5R exits, else day-5 close; '
                            'only fresh entries (no entry in the same symbol in the previous 4 sessions) count; CI = date bootstrap, 2000 draws, seed 0'))
     if write:

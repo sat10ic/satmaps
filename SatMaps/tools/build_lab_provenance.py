@@ -58,7 +58,7 @@ m, kp = pick(src, {
 studies.append(dict(
     id='WASHOUT_W5A', name='WASHOUT W5a', question='Does buying dip-washout stocks below EMA10 produce positive expectancy?',
     verdict_label='NO EDGE SEEN',
-    verdict="lift didn't replicate 2023–25 (PRE window: NO EDGE SEEN; ALL window: LIFT ONLY on the lift test; net R negative)",
+    verdict="lift didn't replicate 2023â€“25 (PRE window: NO EDGE SEEN; ALL window: LIFT ONLY on the lift test; net R negative)",
     source_file='SatMaps/design/data/washout_w5a/results.json', prereg_file='SatMaps/design/data/washout_w5a/prereg.json',
     prereg_sha256=src['meta']['prereg_sha256'], prereg_key='meta.prereg_sha256',
     display=f"{m['pooled_mean_net_r']:+.3f}R {m['pooled_ci95']}; PRE lift {m['pre_lift']:+.3f}R {m['pre_lift_ci95']}",
@@ -76,7 +76,7 @@ m, kp = pick(src, {
 studies.append(dict(
     id='PAYOFF_MODEL', name='Payoff model', question='Does rank-ordered expected payoff predict forward trade returns better than random?',
     verdict_label='NO CONDITIONAL EDGE SEEN',
-    verdict='top-5 net ≈ 0; beats random in the all-rows run, but the exclude-auction run fails the random baseline',
+    verdict='top-5 net â‰ˆ 0; beats random in the all-rows run, but the exclude-auction run fails the random baseline',
     source_file='SatMaps/design/data/payoff_model/results.json', prereg_file='SatMaps/design/data/payoff_model/prereg.json',
     prereg_sha256=src['meta']['prereg_file_sha256'], prereg_key='meta.prereg_file_sha256',
     display=f"{m['model_k5_mean']:+.3f}R {m['model_k5_ci95']}; beats random by {m['model_k5_diff_random']:+.3f}R (CI-low {m['model_k5_diff_random_ci95'][0]})",
@@ -179,7 +179,7 @@ studies.append(dict(
     question='Do divergence, anchored-VWAP and chooser rules show edge after costs, and does the locked year agree?',
     verdict_label='NO EDGE SEEN',
     verdict=('F16/F10 discovery: NO EDGE SEEN in every cell (answer text, results.json). F22 chooser: LIFT ONLY against fixed E2 on the prereg rule, '
-             'but negative against fixed E3 (−0.050 ADR). Locked year: 210 of 210 NO EDGE SEEN'),
+             'but negative against fixed E3 (âˆ’0.050 ADR). Locked year: 210 of 210 NO EDGE SEEN'),
     source_file='SatMaps/design/data/batch2/results.json', prereg_file='SatMaps/design/data/batch2/prereg.json',
     prereg_sha256=src['prereg_sha256'], prereg_key='prereg_sha256',
     display=f"F10 best n {f10['n_filled']}, net R {f10['mean_net_R']:+.3f} {f10['net_R_ci95']}; locked year 210 of 210 NO EDGE SEEN",
@@ -276,23 +276,24 @@ def _ledger_fields(blk):
     if blk.get('n_unresolvable'):
         note += f", {blk['n_unresolvable']} unresolvable"
     if n:
-        note += f" · net {rr(blk['net_r'].get('meanR'))}" + (f" {blk['net_r']['ci95']}" if blk['net_r'].get('ci95') else '')
+        note += f" Â· net {rr(blk['net_r'].get('meanR'))}" + (f" {blk['net_r']['ci95']}" if blk['net_r'].get('ci95') else '')
     if lift.get('n'):
-        note += f" · lift {rr(lift.get('meanR'))} vs {lift.get('control_n', 5)} controls"
+        note += f" Â· lift {rr(lift.get('meanR'))} vs {lift.get('control_n', 5)} controls"
     return dict(paper_n=n, mean_r=(blk.get('net_r') or {}).get('meanR'), ci95=(blk.get('net_r') or {}).get('ci95'),
                 median_r=(blk.get('net_r') or {}).get('medianR'), source_file='SatMaps/web/public/data/lane_ledgers.json',
                 key_path=f"lanes.{blk['lane']}.net_r", note=note,
                 ledger_n_frozen=blk.get('n_frozen'), ledger_n_filled=blk.get('n_filled'), ledger_n_open=blk.get('n_open'),
-                lift_r=lift.get('meanR'), lift_ci95=lift.get('ci95'), sizing=blk.get('sizing'))
+                lift_r=lift.get('meanR'), lift_ci95=lift.get('ci95'), sizing=blk.get('sizing'),
+                by_mood=blk.get('byMood') or 'not available: lane ledger has no byMood block yet')
 
 
 def rr(v):
-    return ('–' if v is None else f"{v:+.2f}R")
+    return ('â€“' if v is None else f"{v:+.2f}R")
 
 
 def maturity_source(mat, basis):
     """Where a CONTRADICTED rung came from: the live forward-paper decay rule, or a history study / lane config.
-    LAB prints 'FAILED · live' vs 'FAILED · history study' instead of a bare Failed with paper n = 0 (UX-P0, 2026-11-05)."""
+    LAB prints 'FAILED Â· live' vs 'FAILED Â· history study' instead of a bare Failed with paper n = 0 (UX-P0, 2026-11-05)."""
     if mat != 'CONTRADICTED':
         return None
     return 'live' if 'forward paper ledger:' in (basis or '') else 'history'
@@ -313,7 +314,7 @@ def lab_lanes(sl, ledgers=None, teacher_lanes=None):
         if blk.get('n_frozen'):
             row = dict(id=lid, name=name, maturity=mat, maturityBasis=mat_basis, maturitySource=maturity_source(mat, mat_basis), **_ledger_fields(blk))
             if blk['lane'] != lid:
-                row['note'] += f' · ledger {blk["lane"]}'
+                row['note'] += f' Â· ledger {blk["lane"]}'
             rows.append(row)
         elif lid == 'WASHOUT':
             rows.append(dict(
@@ -321,11 +322,11 @@ def lab_lanes(sl, ledgers=None, teacher_lanes=None):
                 median_r=r4(last40['medianR']), source_file='SatMaps/web/public/data/snipe_ledger_summary.json',
                 key_path='byState.STRIKE.last40',
                 note='Assumption: the STRIKE snipe ledger (last 40 buys) stands in for this lane until a lane ledger exists. CI not computed.',
-                ledger_n_frozen=None, ledger_n_filled=None, ledger_n_open=None, lift_r=None, lift_ci95=None, sizing=None))
+                ledger_n_frozen=None, ledger_n_filled=None, ledger_n_open=None, lift_r=None, lift_ci95=None, sizing=None, by_mood='not available: no lane ledger yet'))
         else:
             rows.append(dict(id=lid, name=name, maturity=mat, maturityBasis=mat_basis, maturitySource=maturity_source(mat, mat_basis),
                              paper_n=None, mean_r=None, ci95=None, source_file=None, key_path=None, note='no lane ledger yet',
-                             ledger_n_frozen=None, ledger_n_filled=None, ledger_n_open=None, lift_r=None, lift_ci95=None, sizing=None))
+                             ledger_n_frozen=None, ledger_n_filled=None, ledger_n_open=None, lift_r=None, lift_ci95=None, sizing=None, by_mood='not available: no lane ledger yet'))
     tl = teacher_lanes_from_decisions() if teacher_lanes is None else teacher_lanes
     tl = sorted(set(tl) | {lid for lid in blocks if str(lid).startswith(TEACHER_PREFIXES)}, key=str)
     for lid in tl:
@@ -339,7 +340,7 @@ def lab_lanes(sl, ledgers=None, teacher_lanes=None):
         else:
             rows.append(dict(id=lid, name=lid, maturity=mat, maturityBasis=mat_basis, maturitySource=maturity_source(mat, mat_basis),
                              paper_n=None, mean_r=None, ci95=None, source_file=None, key_path=None, note='no lane ledger yet',
-                             ledger_n_frozen=None, ledger_n_filled=None, ledger_n_open=None, lift_r=None, lift_ci95=None, sizing=None))
+                             ledger_n_frozen=None, ledger_n_filled=None, ledger_n_open=None, lift_r=None, lift_ci95=None, sizing=None, by_mood='not available: no lane ledger yet'))
     return rows
 
 

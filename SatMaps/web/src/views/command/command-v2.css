@@ -1,0 +1,98 @@
+/* COMMAND v2 (overhaul v2 grammar). Builds on tonight-v2.css (band, blocks, drawers, symbols). Rules, not boxes; no black bars.
+   Blue only through theme/act.css under [data-act="1"]. */
+.c2-root { --c2-band: #cfc7b3; --c2-ink: var(--text); }
+.c2-hero { padding: 10px 0 4px; }
+.c2-h { font-size: 22px; line-height: 1.2; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.c2-watch { font-size: 14px; color: var(--text-2); margin: 4px 0 0; }
+.c2-watch b { color: var(--text); font-weight: 600; }
+
+.c2-grid { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr); column-gap: 32px; margin-top: 6px; align-items: start; }
+.c2-right { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+/* block 1: ranked rows with footprint small multiples */
+.c2-rgrid { display: grid; grid-template-columns: 118px minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 52px 92px; column-gap: 12px; align-items: center; }
+.c2-rhead { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); padding-bottom: 2px; border-bottom: 1px solid var(--hair); }
+.c2-rhead.is-small { display: none; }
+.c2-rank { list-style: none; margin: 0; padding: 0; }
+.c2-row { min-height: 37px; border-bottom: 1px solid var(--hair); }
+.c2-name { display: flex; flex-direction: column; min-width: 0; }
+.c2-why { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c2-score { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.c2-sbar { flex: 1 1 auto; height: 9px; background: var(--sunken); display: block; }
+.c2-sbar i { display: block; height: 100%; background: var(--text); }
+.c2-score em { font-style: normal; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); min-width: 34px; }
+.c2-fp { position: relative; display: block; height: 14px; min-width: 0; }
+.c2-fp svg { width: 100%; height: 14px; display: block; }
+.c2-fp .c2-band { fill: var(--c2-band); }
+.c2-dot { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text-2); box-sizing: border-box; }
+.c2-dot.is-out { background: var(--text); }
+.c2-dot.is-low { background: var(--t2-rust); }
+.c2-dot.is-clip { box-shadow: 0 0 0 2px var(--page), 0 0 0 3px var(--text); }
+.c2-nodot { position: absolute; top: 6px; left: 0; right: 0; border-top: 1px dashed var(--hair-strong); }
+.c2-move { display: block; height: 8px; background: var(--sunken); }
+.c2-move i { display: block; height: 100%; }
+.c2-move i.is-up { background: var(--t2-green); } .c2-move i.is-down { background: var(--t2-rust); }
+.c2-card { position: relative; display: block; height: 14px; }
+.c2-ctrack { position: absolute; left: 0; right: 0; top: 6px; border-top: 1px solid var(--hair-strong); }
+.c2-card.is-none .c2-ctrack { border-top-style: dotted; }
+.c2-cdot { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--text); box-sizing: border-box; }
+.c2-cdot.is-ready { box-shadow: 0 0 0 2px var(--page), 0 0 0 3px var(--text); }
+.c2-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); margin: 4px 0 0; }
+.c2-key-band { display: inline-block; width: 18px; height: 9px; background: var(--c2-band); }
+.c2-key-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--text); margin-left: 8px; }
+
+/* block 2: report-card dot strip */
+.c2-ready svg { width: 100%; height: auto; display: block; }
+.c2-ready text { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--text-2); }
+.c2-ready text.c2-blabel { font-size: 12px; fill: var(--text); font-weight: 600; }
+.c2-sw { fill: var(--hair-strong); }
+.c2-sw.is-ready { fill: var(--page); stroke: var(--text); stroke-width: 1.2; }
+.c2-big { fill: var(--text); }
+.c2-big.is-ready { stroke: var(--text); stroke-width: 2; }
+.c2-legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); margin: 2px 0 0; }
+.c2-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 6px; }
+.c2-legend .c2-k-grey { background: var(--hair-strong); margin-left: 0; } .c2-legend .c2-k-ring { border: 1.2px solid var(--text); box-sizing: border-box; } .c2-legend .c2-k-ink { background: var(--text); }
+.c2-line { font-size: 14px; margin: 4px 0 0; }
+
+/* block 3: industries as stacked bars */
+.c2-ind { display: flex; flex-direction: column; gap: 3px; }
+.c2-irow { display: grid; grid-template-columns: 170px minmax(0, 1fr) 20px; column-gap: 10px; align-items: center; min-height: 24px; }
+.c2-iname { font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c2-irow em { font-style: normal; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); }
+.c2-istack { display: flex; height: 18px; gap: 2px; min-width: 40px; }
+.c2-iseg { flex-basis: 0; min-width: 0; background: var(--text); border: 0; padding: 0 3px; cursor: pointer; overflow: hidden; display: flex; align-items: center; }
+.c2-iseg span { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--page); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c2-iseg:hover, .c2-iseg:focus-visible { background: var(--text-2); outline: none; }
+
+/* block 4: strong stocks that dipped */
+.c2-verdict { font-size: 15px; margin: 0; }
+.c2-verdict b.is-rust { color: var(--t2-rust); }
+.c2-dlist { list-style: none; margin: 0; padding: 0; }
+.c2-drow { display: grid; grid-template-columns: 110px 118px minmax(0, 1fr); column-gap: 12px; align-items: center; min-height: 34px; border-bottom: 1px solid var(--hair); }
+.c2-spark, .c2-ruler { min-width: 0; overflow: hidden; display: flex; align-items: center; }
+
+/* drawers */
+.c2-drawers { margin-top: 10px; }
+.c2-drawer { min-width: 0; max-width: 100%; }
+.c2-drawer[open] { width: 100%; }
+.c2-dbody { max-height: 420px; overflow-y: scroll; overflow-x: hidden; width: 100%; box-sizing: border-box; } /* fable: a fixed scrollbar stops the wheel's width observer from oscillating */
+.c2-coach details { border: 0; }
+
+/* 390: one scroll, no horizontal overflow */
+@media (max-width: 760px) {
+  .c2-h { font-size: 19px; }
+  .c2-grid { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  .c2-rhead { display: none; }
+  .c2-rgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; padding: 3px 0; }
+  .c2-name { grid-column: 1; }
+  .c2-score { grid-column: 2 / -1; }
+  .c2-fp { grid-column: auto; }
+  .c2-move { grid-column: 1; } .c2-card { grid-column: 2 / -1; }
+  .c2-irow { grid-template-columns: 110px minmax(0, 1fr) 16px; }
+  .c2-iname { white-space: normal; overflow: visible; line-height: 1.15; }
+  .c2-iseg span { display: none; }
+  .c2-why { white-space: normal; overflow: visible; }
+  .c2-rhead.is-small { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .c2-drow { grid-template-columns: 96px minmax(0, 1fr); }
+  .c2-ruler { grid-column: 1 / -1; }
+}

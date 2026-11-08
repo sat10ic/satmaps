@@ -25,6 +25,7 @@ from typing import Any
 
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))) if _os.path.dirname(_os.path.abspath(__file__)) not in _sys.path else None  # fable: safe_path interpreters skip the script dir
 from atomic_io import configure_utf8_stdio, write_json_atomic
+import mood_calendar as _MC  # DATA_BY_MOOD 2026-11-08: tonight_mood rule
 
 SCHEMA = "satmaps.decision-strip.v1"
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
@@ -575,12 +576,17 @@ def build(session: str, root: str | Path = DEFAULT_ROOT, now: dt.datetime | None
                 "action": action,
                 "source": cell.get("source"),
                 "missing": lane_missing,
+                "by_mood": cell.get("by_mood") if isinstance(cell.get("by_mood"), dict) else None,   # DATA_BY_MOOD: from evidence_cells.json
             }
             lanes.append(lane)
             if lane_missing:
                 missing[f"lanes.{lane['id']}"] = "; ".join(sorted(set(lane_missing.values())))
 
     forward = _forward_paper(root, session, missing)
+    # DATA_BY_MOOD round 2: every lane's tonight cell is the EFFECTIVE (small/mid) mood column.
+    eff_mood = _MC._state_mood(effective_state(router, small_mid))
+    for lane_row in lanes or []:
+        lane_row["tonight_cell"] = (lane_row.get("by_mood") or {}).get(eff_mood) if eff_mood else None
 
     built = now or dt.datetime.now(IST)
     if built.tzinfo is None:
@@ -605,6 +611,8 @@ def build(session: str, root: str | Path = DEFAULT_ROOT, now: dt.datetime | None
             "large_caps": large,
         },
         "sentence": {"header": header, "numbers": numbers, "implication": implication},
+        "tonight_mood": _MC.tonight_block(session, router, phase, {"small_mid_state": small_mid,
+                                                                  "effective_state": effective_state(router, small_mid)}),
         "lanes": lanes,
         "forward_paper": forward,
         "missing": dict(sorted(missing.items())),

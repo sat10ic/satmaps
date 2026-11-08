@@ -16,8 +16,8 @@ Delayed EP = 3-15 sessions old, Holding, and drift since the event close <= 15%.
 Liquidity gate: 20-day median turnover >= Rs 1 Cr before the event.  One event per stock per 10 sessions.
 Drift study: every event in the last 600 sessions; forward 5/20/60-session returns from the event close.
 """
-import json, os, sys, math, re, datetime as dt
-import special_sessions as SS
+import json, os, sys, math, re, datetime as dt
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import special_sessions as SS  # folder on sys.path first (nightly)
 import numpy as np, pandas as pd, pyarrow.parquet as pq, pyarrow as pa
 
 HERE = os.path.dirname(os.path.abspath(__file__)); WEB = os.path.dirname(HERE)

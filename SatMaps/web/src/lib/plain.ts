@@ -1,4 +1,4 @@
-import { sizeWords, type BrakeLike } from "./regimeSay";
+﻿import { sizeWords, type BrakeLike } from "./regimeSay";
 
 function at(obj: unknown, ...path: string[]): unknown {
   let cur=obj;
@@ -360,3 +360,143 @@ export function rrgQuadrantWord(quadrant: string): string {
 export function themeLabelPlain(label: string): string {
   return label.replace(/(\d+(?:\.\d+)?)\s*ADR\b/g, "$1 normal days' moves").replace(/\b(\d+)d\b/g, "$1 sessions");
 }
+/* STOCK CARD (UX stock-card brief, 8 Nov): one verdict word for a SETUPS desk row AND the stock card it opens. The card never recomputes it. */
+export function moodPlace(state: string | null | undefined): string {
+  const key = (state ?? "").toUpperCase();
+  return ({ CHOPPY: "a bumpy market", CHOP: "a bumpy market", BUMPY: "a bumpy market", SUNNY: "a sunny market", STORMY: "a stormy market", EXPANDING: "a sunny market", FLUSH: "a stormy market", RECOVERING: "a recovering market", RECOVERY: "a recovering market", TRENDING: "a trending market" } as Record<string, string>)[key] ?? "a market not read yet";
+}
+export function deskVerdictWord(tier: string | null | undefined, trend: string | null | undefined): string {
+  return `${tier === "STRICT_READY" ? "Ready" : "Watch"} in ${moodPlace(trend)}`;
+}
+/* The old five-signal edge score: named by what it is, shown once as a secondary line, never as the verdict. */
+export function oldEdgeScoreLine(passes: number | null | undefined, total = 5): string {
+  return `Older edge score (momentum, accumulation, catalyst, …): ${passes ?? "–"} of ${total} — being retired`;
+}
+
+/* ---------- MARKET v2 (overhaul v2, 8 Nov 2026): appended, no existing export changed ---------- */
+/** Face label for one of the nine readings (stateVector keys); avoids vocabulary terms that need their own explainer. */
+export const MARKET_GAUGE_LABEL: Record<string, string> = {
+  vix: "Nerves", "breadth.pct_above_20d": "Above 20-day", "breadth.pct_above_50d": "Above 50-day", "breadth.pct_above_200d": "Above 200-day",
+  dispersion: "Spread of moves", corr: "Moving together", thrust: "Strong buying day", fii: "Foreign cash", hurst: "Moves sticking",
+};
+/** One word per reading versus its own normal: thirds of the band, with the reading's own words where thirds do not apply. */
+export function marketGaugeWord(k: string, pct: number | null | undefined, value?: number | string | null): string {
+  if (pct == null) return "not read yet";
+  if (k === "fii") return pct > 50 ? "buying" : "selling";
+  if (k === "thrust") return pct === 100 ? "yes" : "no";
+  if (k === "hurst") { const h = Number(value); return !Number.isFinite(h) || h.toFixed(2) === "0.50" ? "near random" : h < 0.5 ? "snapping back" : "sticking"; }
+  if (pct < 33) return k === "vix" ? "calm" : "low";
+  if (pct > 67) return "high";
+  return "normal";
+}
+/** Herd reading from the absorption tercile label (low / mid / high). */
+export function herdWord(tercile: string | null | undefined): string {
+  return ({ low: "on their own", mid: "normal", high: "moving as a herd" } as Record<string, string>)[(tercile ?? "").toLowerCase()] ?? "not read yet";
+}
+/** Chance a market state still holds after h sessions, in words. */
+export function holdOddsWord(p: number | null | undefined): string {
+  if (p == null || !Number.isFinite(p)) return "not computed yet";
+  if (p <= 0) return "never in history";
+  return `about 1 in ${Math.max(1, Math.round(1 / p))}`;
+}
+export const MARKET_V2_EXPLAIN = "Nerves = India VIX against its own year · above 50-day (breadth) = share of the 785 liquid names above their 50-day average.";
+/* TONIGHT v2 (8 Nov 2026): the verdict word in the plain mood register (sunny / bumpy / stormy), with the minimum count.
+   n below 20 always reads "Not enough proof yet in <mood> markets", whatever the study word says. */
+export function moodVerdictWord(evidenceWord: string | null | undefined, mood: "sunny" | "bumpy" | "stormy" | string | null | undefined, n?: number | null): string {
+  const m = mood && /^(sunny|bumpy|stormy)$/.test(mood) ? mood : null;
+  const where = m ? ` in ${m} markets` : "";
+  const key = (evidenceWord ?? "").trim().toUpperCase();
+  if (n != null && n < 20) return `Not enough proof yet${where}`;
+  if (/CONTRADICTED|FAILED|WEAK-IN-STATE/.test(key)) return `Not working${where}`;
+  if (key.startsWith("PROMISING-IN-STATE") || (/PROVEN|SUPPORTED/.test(key) && !/UNPROVEN/.test(key))) return `Works${where}`;
+  if (/UNDER_TEST|UNTESTED|STUDIED|EXPERIMENTAL/.test(key)) return `Being tested${where}`;
+  if (/ATTENTION-ONLY|WATCH LIST|NOT YET PROVEN/.test(key)) return `Watch only${where}`;
+  return `Not enough proof yet${where}`;
+}
+/* TONIGHT v2 explainer line: three terms, one line. */
+export const TONIGHT_V2_EXPLAIN = "Unusual buying = big buyers above own normal · half size = half the usual amount · being tested = unproven";
+/* COMMAND v2 (8 Nov 2026): three terms, one line; the hero sentence and the once-only watch rule. */
+export const COMMAND_V2_EXPLAIN = "Big buyers = delivery and order size far above the stock's own 20-session normal · cost = their six-month average price · other setups = patterns still forming";
+export const COMMAND_V2_WATCH = "Big buyers are a watch signal, never an entry on their own";
+export function commandV2Hero(n: number, scored: number, onReady: number): string {
+  if (n === 0) return "No stock had big buyers today.";
+  const who = `${n} ${n === 1 ? "name" : "names"} had big buyers today`;
+  const card = scored === 0 ? "none has a report card" : `${scored} ${scored === 1 ? "has" : "have"} a report card`;
+  const ready = onReady === 0 ? "none is on the ready list" : `${onReady} ${onReady === 1 ? "is" : "are"} on the ready list`;
+  return `${who}; ${card}, ${ready}.`;
+}
+/* TODAY v2 (8 Nov 2026): three terms, one line; the list-state tag; the answer headline carrying the mood. */
+export const TODAY_V2_EXPLAIN = "Money-weighted = stocks count by money traded (max 25%) · volume surge = volume far above its own usual · ▲ inflow = rank rising since 3 months";
+export const TODAY_V2_STATE_TAG = "all states (no per-mood data yet)";
+export function todayV2Headline(kind: string | null, mood: string | null | undefined, rose: number, of: number, win: string, leader: string | null): string {
+  const m = mood && /^(sunny|bumpy|stormy)$/.test(mood) ? ` in a ${mood} market` : "";
+  if (!kind || of <= 0) return leader ? `${leader} led ${win}.` : "No theme data yet.";
+  const head = `${kind}${m}: ${rose} of ${of} themes rose ${win}.`;
+  return leader ? `${head} ${leader} led.` : head;
+}
+/* MAP v2 (8 Nov 2026): three terms, one line; the lead word for a group from its 20- and 5-session return vs the Nifty 500; phase words in plain case. */
+export const MAP_V2_EXPLAIN = "Money-weighted = bigger trades count more · vs Nifty 500 = return minus the index · phase = where a group is in its 3-month trend";
+export function mapLeadWord(rel20: number | null | undefined, rel5: number | null | undefined): string {
+  if (rel20 == null || rel5 == null || !Number.isFinite(rel20) || !Number.isFinite(rel5)) return "not read";
+  if (rel20 > 0) return rel5 > 0 ? "still leading" : "leading, fading";
+  return rel5 > 0 ? "new: turning up" : "still lagging";
+}
+const MAP_PHASE_WORDS: Record<string, string> = { "POWERING UP": "powering up", "TURNING UP": "turning up", "COOLING OFF": "cooling off", "FALLING BACK": "falling back" };
+export function mapPhaseWord(ph: string | null | undefined): string { return ph ? MAP_PHASE_WORDS[ph] ?? ph.toLowerCase() : "no phase"; }
+export function mapEdgeStatus(likes: number | null, watch: number | null): string {
+  if (likes == null) return "edge engine not read";
+  const ind = (k: number) => `${k} ${k === 1 ? "industry" : "industries"}`;
+  return `edge engine likes ${ind(likes)}, watches ${watch ?? 0}`;
+}
+/* MAP v2 hero: where the money went = the blocks that moved the most money (return × money traded a day), two up and two down.
+   v1 `mapHeroSentence` ranked by money traded alone, so a big flat block (+0.1%) out-ranked a smaller block that rose 2%. */
+export function mapFlowHero(blocks: MapBlock[], windowWords: string): { text: string; title: string } {
+  const flow = (b: MapBlock) => (b.ret ?? 0) * b.v;
+  const ups = blocks.filter((b) => b.ret != null && b.ret > 0).sort((a, b) => flow(b) - flow(a)).slice(0, 2);
+  const downs = blocks.filter((b) => b.ret != null && b.ret < 0).sort((a, b) => flow(a) - flow(b)).slice(0, 2);
+  const join = (xs: MapBlock[]) => xs.map((x) => x.label).join(" and ");
+  if (!ups.length && !downs.length) return { text: "No group has a return for this window yet.", title: "No block has a money-weighted return for this window." };
+  const title = [...ups, ...downs].map((b) => `${b.label} ${b.ret! > 0 ? "+" : ""}${b.ret!.toFixed(1)}% on ${Math.round(b.v)} Cr a day`).join("; ") + ". Ranked by money moved (return × money traded a day).";
+  if (ups.length && downs.length) return { text: `Money went to ${join(ups)} ${windowWords}; ${join(downs)} lost.`, title };
+  if (ups.length) return { text: `Money went to ${join(ups)} ${windowWords}; nothing lost.`, title };
+  return { text: `Nothing gained ${windowWords}; ${join(downs)} lost.`, title };
+}
+
+/* ---------- CARDS v2 (overhaul v2, 8 Nov 2026, Opus): stock card and theme card words. Appended, no existing export changed. ---------- */
+/** Exit rule in words from a teacher exit_policy id and its horizon. Only the parts the id names are said; anything else is "not described". */
+export function exitRuleWords(policy: string | null | undefined, horizon?: number | null): string {
+  const p = (policy ?? "").toUpperCase();
+  const after = horizon != null && Number.isFinite(horizon) ? `, or after ${horizon} sessions` : "";
+  if (!p) return "Exit rule: not in any payload for this name";
+  const ma = p.match(/(?:^|_)E?MA(\d+)(?:_|$)/);
+  if (ma && /TRAIL/.test(p)) return `Sell on a close below the ${ma[1]}-day line${after}`;
+  return `Exit rule ${policy}: no plain description in any payload${after ? ` (horizon ${horizon} sessions)` : ""}`;
+}
+/** Big buyers verdict for the stock card: on the presence list only for PRESENT / IGNITED. */
+export function bigBuyersLine(tier: string | null | undefined): string {
+  const t = (tier ?? "").toUpperCase();
+  return t === "PRESENT" || t === "IGNITED" ? `Big buyers: on the list (${t.toLowerCase()})` : "Big buyers: not on the list";
+}
+/** A z-score against the stock's own normal, in words. */
+export function zBandWord(z: number | null | undefined): string {
+  if (z == null || !Number.isFinite(z)) return "not measured";
+  return z >= 1 ? "above its normal" : z <= -1 ? "below its normal" : "inside its normal";
+}
+/** Live distance from today's price to the buy point. */
+export function buyDistanceWords(px: number | null | undefined, pivot: number | null | undefined): string | null {
+  if (px == null || pivot == null || !pivot || !Number.isFinite(px)) return null;
+  const d = ((px - pivot) / pivot) * 100;
+  if (Math.abs(d) < 0.05) return "at the buy point";
+  return `${Math.abs(d).toFixed(1)}% ${d < 0 ? "below" : "above"} the buy point`;
+}
+/** Group verdict with the mood: "Cooling in a bumpy market". */
+export function themeVerdictLine(word: string | null | undefined, mood: string | null | undefined): string {
+  return `${word && word.trim() ? word.trim() : "Not read"} in ${moodPlace(mood)}`;
+}
+/** k of n up, with the window; under 5 members the share is not judged. */
+export function shareLine(k: number | null | undefined, n: number | null | undefined, windowWord: string): string {
+  if (n == null || !Number.isFinite(n) || n <= 0) return "no members measured";
+  if (n < 5) return `n too small (${n})`;
+  return `${k ?? 0} of ${n} up ${windowWord}`;
+}
+export const CARD_HEAT_LEGEND = "Row = member, cell = session (last 20): green rose, rust fell, darker = bigger move";

@@ -31,6 +31,9 @@ import { at } from "@/lib/polyEngine";
 import { stateSentence, moodWord, edgeVerdictWord } from "@/lib/plain";
 import { StateCardCompact } from "@/components/StateCard";
 import { isSmallShare, shareWords, windowPhrase, heroSentence, netWords, riverModel, reasonLabel, EXPLAINER_TODAY, shortName, type RiverModel } from "./todayWords";
+import { TodayV2Face, type TodayV2Docs } from "./TodayV2Face";
+import { TODAY_V2_EXPLAIN } from "@/lib/plain";
+import { loadJson } from "@/lib/fileMeta";
 
 /* Layout and CSS are the 01 TODAY preview (design/previews/newsprint_screens.html, artboard 1600 px wide).
    The page is drawn on that 1600 px artboard and zoomed to the window width, so a 1280 px laptop window
@@ -39,10 +42,12 @@ const ARTBOARD = 1600;
 const MICRO_MIN = 5; // groups under 5 stocks are not a trend: they leave the ranked list and appear in the small-groups line
 type Grain = "theme" | "industry";
 type SortKey = "strength" | "edge" | "reactor" | "inflow" | "rising" | "breadth" | "turnover" | "name";
-type Panel = { kind: "group"; name: string } | { kind: "stock"; sym: string } | null;
+type Panel = { kind: "group"; name: string; rank?: number } | { kind: "stock"; sym: string } | null;
 export const LEADERS_H = 500;
 /* Sort labels say what the list is ranked by, in words (coherence addendum rule 4). */
 const SORTS: [SortKey, string][] = [["strength", "Highest return first (weighted by money traded)"], ["edge", "Edge engine first"], ["reactor", "Most stocks surging first (share of stocks)"], ["inflow", "Rising inflow first"], ["rising", "Rising inflow only"], ["breadth", "Most stocks rising"], ["turnover", "Most money traded"], ["name", "A to Z"]];
+/* What the v2 face says the list is ranked by (rank basis on the header, coherence rule 4). */
+const RANK_WORD: Record<SortKey, string> = { strength: "return weighted by money traded", edge: "edge engine first", reactor: "share in a volume surge", inflow: "rising inflow first", rising: "rising inflow only", breadth: "most stocks rising", turnover: "money traded", name: "name, A to Z" };
 const act = (f: () => void) => ({ role: "button", tabIndex: 0, onClick: f, onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } } });
 const EM_RULE = "Shown when a theme (3+ stocks) is climbing the ranks (3 months → 1 week) and is busier than usual (20%+ of its stocks surging, or 2+ surging and closing strong), with strong closes at least matching weak ones. Busiest first.";
 const INFLOW_RULE = "Rising inflow: the group's rank improved from 3 months to 1 month to 1 week, it climbed at least 15% of the list, today's rank is no worse than its 3-month rank, at least half of its stocks rose over 5 sessions (1 week), and it has 3 or more stocks.";
@@ -76,6 +81,15 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
   const [q, setQ] = useState("");
   const [panel, setPanel] = useState<Panel>(null);
   const drawerOpener = useRef<HTMLElement | null>(null);
+  const [emOpen, setEmOpen] = useState(false);
+  const [olderOpen, setOlderOpen] = useState(false);
+  const [v2, setV2] = useState<{ ds: TodayV2Docs["ds"]; cal: TodayV2Docs["cal"]; big: Set<string> }>({ ds: null, cal: null, big: new Set() });
+  useEffect(() => {
+    let live = true;
+    Promise.all([loadJson<TodayV2Docs["ds"]>("decision_strip.json"), loadJson<TodayV2Docs["cal"]>("mood_calendar.json"), loadJson<{ rows?: { s: string; presentSet?: boolean }[] }>("presence.json")])
+      .then(([ds, cal, pr]) => { if (live) setV2({ ds, cal, big: new Set((pr?.rows ?? []).filter((r) => r.presentSet).map((r) => r.s)) }); });
+    return () => { live = false; };
+  }, []);
   const [surgeOnly, setSurgeOnly] = useState(false);
   const [edgeOnly, setEdgeOnly] = useState(false);
   const edge = useEdge();
@@ -140,7 +154,7 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
   const top = ordered.slice(0, 6);
   const micro = useMemo(() => groups.filter((g) => g.count > 0 && g.count < MICRO_MIN && g.name !== "(unmapped)").sort((a, b) => b.count - a.count || (b.win[period]?.tw ?? -Infinity) - (a.win[period]?.tw ?? -Infinity)), [groups, period]);
   const pairs: Group[][] = []; if (expanded && listView === "cards") for (let i = 0; i < ordered.length; i += 2) pairs.push(ordered.slice(i, i + 2));
-  const openGroup = (n: string) => setPanel({ kind: "group", name: n });
+  const openGroup = (n: string, rank?: number) => setPanel({ kind: "group", name: n, rank });
   const groupWord = grain === "theme" ? "themes" : "industries";
 
   /* Hero leader: the highest money-weighted return in the window among groups with the minimum count (the same rule as the list). */
@@ -173,29 +187,10 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
   const hero = heroSentence(emerging.length, leader, period);
   const sel = `${grain}`;
 
-  return (
-    <div className="sm-root td-root" style={rootStyle}>
-      <Masthead current="today" onNav={onNav} />
-      <HonestyLine screen="today" what="which themes moved today" doText="see whether the move was broad or narrow" />
-
-      <div className="td-state-row">
-        <StateCardCompact sentence={stateSay} mood={moodWord(mState ?? RGM?.state ?? "not read")} pct={RGM?.breadthPct ?? null} hover={stateHover} />
-        <div className="td-facts" aria-label="Three facts today">
-          <span className="td-fact" title={`${S.advances} stocks rose, ${S.declines} fell`}>{netWords(S.netBreadth)}</span>
-          <span className="td-fact" title={rosePrint.hover}>{`Nifty 500 ${fmtPct(MON?.table[0]?.n500r, 1)} today`}</span>
-          <span className="td-fact" title="Open positions in the trade journal">{S.openRisk} open trades</span>
-        </div>
-      </div>
-
-      <section className="td-hero" aria-label="Today's answer">
-        <h1 className="td-hero-s" title={hero.title}>{hero.text}</h1>
-        <p className="td-explain">{EXPLAINER_TODAY}</p>
-        <figure className="td-river" aria-label={`Theme river: money-weighted daily moves of the top ${river.of} ${groupWord}, last 20 sessions`}>
-          {river.bands.length ? <ThemeRiver model={river} /> : <div className="sm-empty">No 20-session history for these {groupWord} yet.</div>}
-          <figcaption>Today: {river.risen} of {river.of} top {groupWord} rose · band width = daily move</figcaption>
-        </figure>
-      </section>
-
+  /* v1 hero pieces kept for the record (the river is consolidated into the v2 small multiples; the compact StateCard into the two-tier band). */
+  void hero; void river; void StateCardCompact; void ThemeRiver; void EXPLAINER_TODAY; void mState;
+  const firstRot = ((at(msDoc, "first_rotation_5d", "value") ?? at(msDoc, "groups", "first_rotation_5d", "value")) as string[] | null | undefined) ?? [];
+  const controls = (
       <div className="td-controls">
         <div className="sm-seg sm-window" role="group" aria-label="Period" title="1D = today; 5D = last 5 sessions; 1M = last month">
           {PERIODS.map((p) => <span key={p} data-value={p} className={p === period ? "is-selected" : ""} aria-pressed={p === period} {...act(() => setPeriod(p))}>{p}</span>)}
@@ -208,55 +203,49 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
           surgeOnly={surgeOnly} setSurgeOnly={(v) => { setSurgeOnly(v); setShowAll(false); }} edgeOnly={edgeOnly} setEdgeOnly={(v) => { setEdgeOnly(v); setShowAll(false); }} edgeReady={!!edge} />
         <span className="sm-toolbar-title" style={{ marginLeft: "auto" }} title={formatSessionDate(slice.session).hover}>window: {PERIOD_WORDS[period]}</span>
       </div>
+  );
 
-      <EmergingNew list={emerging} flow={themeFlow} onOpen={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }} />
+  return (
+    <div className="sm-root td-root td2-root" style={rootStyle}>
+      <Masthead current="today" onNav={onNav} />
+      <HonestyLine screen="today" what="which themes moved today" doText="see whether the move was broad or narrow" />
 
-      <div className="td-top">
-        <section className="td-themes" aria-label={`Top ${groupWord}`}>
-          <div className="sm-flag-bar" title={`${grain === "theme" ? "Themes" : "Industries"} (5+ stocks) ranked by money-weighted return ${windowPhrase(period)}, highest first. Click a row to open it.`}>
-            Top {top.length} {groupWord} · ranked by return weighted by money traded, {windowPhrase(period)}
-          </div>
-          <div className="td-trows">
-            {top.map((g, i) => <ThemeRow key={g.name} g={g} rank={i + 1} period={period} flow={flow.get(g.name)} onOpen={() => openGroup(g.name)} />)}
-            {!top.length && <div className="sm-empty">{edgeOnly ? "No group has an edge today." : surgeOnly ? "No group has a stock surging today." : "No group matches."}</div>}
-          </div>
-          <button type="button" className="td-small-btn" aria-expanded={smallOpen} onClick={() => setSmallOpen(!smallOpen)} title={micro.length ? `Small groups (under ${MICRO_MIN} stocks, not ranked): ${micro.map((g) => `${g.name} (${g.count})`).join(", ")}` : "No small groups"}>
-            SMALL GROUPS: {micro.length} (under {MICRO_MIN} stocks) {smallOpen ? "▴" : "▸"}
-          </button>
+      {/* v2 face (overhaul v2 grammar pass, brief design/ux_overhaul/briefs/V2_TODAY_2026-11.md). The v1 river, emerging cards,
+          top rows, small groups and full list moved into the "Read more" drawers below, code unchanged. */}
+      <TodayV2Face docs={{ ds: v2.ds, cal: v2.cal, phase: (at(msDoc, "phase", "value") as string | null | undefined) ?? v2.ds?.state?.phase ?? null, bigBuyers: v2.big }}
+        session={slice.session} list={ordered} groups={groups} grainWord={groupWord} rankWord={RANK_WORD[sort]} leader={leader?.name ?? null} period={period} rowsBy={rowsBy}
+        emerging={emerging} themeFlow={themeFlow} totalThemes={slice.groups.theme.length} advances={S.advances} declines={S.declines} n500={MON?.table[0]?.n500r ?? null} openTrades={S.openRisk}
+        stateHover={`${stateSay} ${netWords(S.netBreadth)}. ${rosePrint.hover} ${stateHover}`} firstRotation={firstRot}
+        onOpen={(n, r) => openGroup(n, r)} onOpenTheme={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }}
+        controls={controls} />
+      <p className="td2-legend" data-chart-label="1">Cells: one per stock or session · green rose, rust fell (darker = more rose) · white dot = big buyers</p>
+      <p className="coherence-explainer td2-explain" data-explains="today">{TODAY_V2_EXPLAIN}</p>
+
+      <div className="td2-more" data-el="TD2-MORE">
+        <span>Read more:</span>
+        <details open={expanded} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; if (o !== showAll && !q) setShowAll(o); }}>
+          <summary>All {ordered.length} {groupWord}</summary>
+          {expanded && AllList()}
+        </details>
+        <details onToggle={(e) => setEmOpen((e.currentTarget as HTMLDetailsElement).open)}>
+          <summary>Climbing themes in detail</summary>
+          {emOpen && <EmergingNew list={emerging} flow={themeFlow} onOpen={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }} />}
+        </details>
+        <details onToggle={(e) => setSmallOpen((e.currentTarget as HTMLDetailsElement).open)}>
+          <summary title={`Groups under ${MICRO_MIN} stocks are not ranked`}>Small groups ({micro.length})</summary>
           {smallOpen && <div className="td-micro">{micro.map((g) => <button type="button" key={g.name} className="td-mchip" title={`${g.name}: ${g.count} stock${g.count === 1 ? "" : "s"}, not ranked`} onClick={() => openGroup(g.name)}>{g.name} <i>{g.count}</i></button>)}{!micro.length && "None today."}</div>}
-          {!q && ordered.length > 6 && (
-            <button type="button" className="sm-btn sm-btn--secondary td-showall" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
-              {showAll ? `Hide the full list ▴` : `Show all ${ordered.length} ${groupWord} ▸`}
-            </button>
-          )}
-        </section>
+        </details>
+        <details onToggle={(e) => setDrawer((e.currentTarget as HTMLDetailsElement).open ? "words" : null)}>
+          <summary>What the words mean</summary>
+          {drawer === "words" && <Glossary />}
+        </details>
+        <details onToggle={(e) => setOlderOpen((e.currentTarget as HTMLDetailsElement).open)}>
+          <summary>Older views (retired)</summary>
+          {olderOpen && <OlderViews session={slice.session} FZSession={FZ?.session ?? null} verdictFace={MON ? legacyVerdictFace(MON.verdict.verdict) : null} verdictSince={MON?.verdict.since ?? null} onNav={onNav} />}
+        </details>
       </div>
 
-      {expanded && (
-        <section className="td-all" aria-label={`All ${groupWord}`}>
-          <div className="sm-flag-bar">All {ordered.length} {groupWord} · ranked by money-weighted return {windowPhrase(period)}, highest first
-            <span className="td-view" role="group" aria-label="List view"><button type="button" className={listView === "rows" ? "is-on" : ""} aria-pressed={listView === "rows"} onClick={() => setListView("rows")}>rows</button><button type="button" className={listView === "cards" ? "is-on" : ""} aria-pressed={listView === "cards"} onClick={() => setListView("cards")}>cards</button></span></div>
-          {listView === "rows" ? (
-            <div className="td-trows td-trows--all">{ordered.map((g, i) => <ThemeRow key={g.name} g={g} rank={i + 1} period={period} flow={flow.get(g.name)} onOpen={() => openGroup(g.name)} />)}</div>
-          ) : pairs.map((pr, i) => (
-            <div className="sm-theme-row" key={pr[0]!.name}>
-              {pr.map((g, j) => <GroupCard key={g.name} g={g} kind={grain === "industry" ? "industry" : "theme"} session={slice.session} rank={i * 2 + j + 1} period={period} flow={flow.get(g.name)} rowsBy={rowsBy} turnRank={turnRank} edge={edge} lead={lead} gtt={(grain === "theme" ? lead?.themes : lead?.industries)?.[g.name]?.pct} gv={(grain === "theme" ? edge?.themes[g.name] : edge?.industries[g.name])?.verdict[0]} cards={FZ?.cards} selections={FZ?.stocks}
-                onOpen={() => openGroup(g.name)} onStock={(s) => setPanel({ kind: "stock", sym: s })} />)}
-              {pr.length === 1 && <div style={{ flex: 1 }} />}
-            </div>
-          ))}
-          {!ordered.length && <div className="sm-empty">{edgeOnly ? "No group has an edge today." : surgeOnly ? "No group has a stock surging today." : "No group matches."}</div>}
-        </section>
-      )}
-
-      <div className="td-footers">
-        <button type="button" className="td-foot-btn" aria-expanded={drawer === "words"} onClick={() => setDrawer(drawer === "words" ? null : "words")}>▸ What the words mean</button>
-        <button type="button" className="td-foot-btn" aria-expanded={drawer === "older"} onClick={() => setDrawer(drawer === "older" ? null : "older")}>▸ Older views (retired)</button>
-      </div>
-      {drawer === "words" && <Glossary />}
-      {drawer === "older" && <OlderViews session={slice.session} FZSession={FZ?.session ?? null} verdictFace={MON ? legacyVerdictFace(MON.verdict.verdict) : null} verdictSince={MON?.verdict.since ?? null} onNav={onNav} />}
-
-      <div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels and percentages shown are computed observations from end-of-day public data, not recommendations.</div>
+      <div className="sm-footer td2-footer" title="Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels and percentages shown are computed observations from end-of-day public data, not recommendations.">Analytics, not advice</div>
 
       {panel && (
         <div className="np-scrim" onClick={() => setPanel(null)}>
@@ -268,7 +257,7 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
               const legacy = <GroupPanel g={g} flow={flow.get(panel.name) ?? themeFlow.get(panel.name)} rowsBy={rowsBy} period={period} total={groups.length} rank={ordered.findIndex((x) => x.name === panel.name) + 1}
                 session={slice.session} onStock={(s) => setPanel({ kind: "stock", sym: s })} onClose={() => setPanel(null)} />;
               if (!edge || !g) return legacy;
-              return <EdgeThemeDrawer parents={{ ind: g.ind ?? undefined, sector: g.sector ?? undefined }} kind={kind} name={panel.name} t={kind === "industry" ? edge.industries[panel.name] : edge.themes[panel.name]} edge={edge} rowsBy={rowsBy} members={g.members} meta={`${g.sector}${kind === "theme" ? ` › ${g.ind}` : ""} · ${kind} · ${g.count} stocks · ₹${g.turnoverCr ?? "—"} Cr/day`}
+              return <EdgeThemeDrawer parents={{ ind: g.ind ?? undefined, sector: g.sector ?? undefined }} kind={kind} name={panel.name} rowRank={panel.rank} rowWin={{ ret: g.win[period]?.tw ?? g.win[period]?.median ?? null, up: g.win[period]?.up ?? 0, n: g.win[period]?.n ?? 0, word: PERIOD_WORDS[period] }} t={kind === "industry" ? edge.industries[panel.name] : edge.themes[panel.name]} edge={edge} rowsBy={rowsBy} members={g.members} meta={`${g.sector}${kind === "theme" ? ` › ${g.ind}` : ""} · ${kind} · ${g.count} stocks · ₹${g.turnoverCr ?? "—"} Cr/day`}
                 onStock={(s) => setPanel({ kind: "stock", sym: s })} onClose={() => setPanel(null)} legacy={legacy} />;
             })() : (() => {
               const legacy = <StockPanel noChart={!!edge} session={slice.session} selection={FZ?.stocks[panel.sym]?.selection} r={rowsBy.get(panel.sym)} sym={panel.sym} onClose={() => setPanel(null)} onGroup={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }} />;
@@ -280,6 +269,24 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
       )}
     </div>
   );
+
+  /* The full ranked list (v1 rows / cards, unchanged), shown inside the "All N" drawer. */
+  function AllList() { return (
+        <section className="td-all" aria-label={`All ${groupWord}`}>
+          <div className="sm-flag-bar">All {ordered.length} {groupWord} · ranked by money-weighted return {windowPhrase(period)}, highest first
+            <span className="td-view" role="group" aria-label="List view"><button type="button" className={listView === "rows" ? "is-on" : ""} aria-pressed={listView === "rows"} onClick={() => setListView("rows")}>rows</button><button type="button" className={listView === "cards" ? "is-on" : ""} aria-pressed={listView === "cards"} onClick={() => setListView("cards")}>cards</button></span></div>
+          {listView === "rows" ? (
+            <div className="td-trows td-trows--all">{ordered.map((g, i) => <ThemeRow key={g.name} g={g} rank={i + 1} period={period} flow={flow.get(g.name)} onOpen={() => openGroup(g.name, i + 1)} />)}</div>
+          ) : pairs.map((pr, i) => (
+            <div className="sm-theme-row" key={pr[0]!.name}>
+              {pr.map((g, j) => <GroupCard key={g.name} g={g} kind={grain === "industry" ? "industry" : "theme"} session={slice?.session ?? ""} rank={i * 2 + j + 1} period={period} flow={flow.get(g.name)} rowsBy={rowsBy} turnRank={turnRank} edge={edge} lead={lead} gtt={(grain === "theme" ? lead?.themes : lead?.industries)?.[g.name]?.pct} gv={(grain === "theme" ? edge?.themes[g.name] : edge?.industries[g.name])?.verdict[0]} cards={FZ?.cards} selections={FZ?.stocks}
+                onOpen={() => openGroup(g.name)} onStock={(s) => setPanel({ kind: "stock", sym: s })} />)}
+              {pr.length === 1 && <div style={{ flex: 1 }} />}
+            </div>
+          ))}
+          {!ordered.length && <div className="sm-empty">{edgeOnly ? "No group has an edge today." : surgeOnly ? "No group has a stock surging today." : "No group matches."}</div>}
+        </section>
+  ); }
 }
 
 /* Theme river (hero visual): positive daily moves stack above the zero line, negative below, one band per theme.

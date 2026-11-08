@@ -1,13 +1,13 @@
 {
   "meta": {
-    "session": "2026-11-06",
-    "generated": "2026-11-08T15:46:51+05:30",
+    "session": "2026-11-08",
+    "generated": "2026-11-08T22:30:39+05:30",
     "schema": 1,
     "status": "UNTESTED - every filter and threshold is a PROVISIONAL constant in web/tools/top_movers_audit.py",
     "sessions_audited": 2,
     "date_range": [
-      "2026-11-05",
-      "2026-11-06"
+      "2026-11-06",
+      "2026-11-08"
     ],
     "anti_operator_gates": {
       "min_med_turnover_lacs": 1000.0,
@@ -18,33 +18,33 @@
       "min_ret_adr": 1.75
     },
     "summary": {
-      "total_movers": 58,
+      "total_movers": 13,
       "movers_by_session": {
-        "2026-11-06": 9,
-        "2026-11-05": 49
+        "2026-11-08": 4,
+        "2026-11-06": 9
       },
       "by_bucket": {
-        "PRESENCE_HIT": 7,
-        "CAUGHT_ON_T_MINUS_1": 12,
+        "PRESENCE_HIT": 1,
+        "CAUGHT_ON_T_MINUS_1": 2,
         "OVERNIGHT_FILING": 3,
-        "INTRADAY_FILING": 3,
-        "MISSED_SILENT_ACCUM_COIL": 3,
+        "INTRADAY_FILING": 1,
+        "MISSED_SILENT_ACCUM_COIL": 1,
         "MISSED_DEEP_RUBBER_BAND": 0,
-        "MISSED_NEAR_THRESHOLD": 1,
-        "OTHER_UNCLASSIFIED": 29,
-        "OVERNIGHT_NEWS_SHOCK": 6
+        "MISSED_NEAR_THRESHOLD": 0,
+        "OTHER_UNCLASSIFIED": 5,
+        "OVERNIGHT_NEWS_SHOCK": 4
       },
       "by_catalyst": {
-        "EARNINGS_SURPRISE": 20,
-        "THEME_WAVE": 32,
-        "ORDER_OR_CAPEX": 6,
-        "UNANNOUNCED_INST_ACCUMULATION": 17,
-        "FNO_LONG_SQUEEZE": 2
+        "EARNINGS_SURPRISE": 8,
+        "FNO_LONG_SQUEEZE": 1,
+        "THEME_WAVE": 3,
+        "ORDER_OR_CAPEX": 1,
+        "UNANNOUNCED_INST_ACCUMULATION": 2
       },
       "top_3_miss_reasons": [
         {
           "reason": "Sub-70 RS63 or Trend Chop (OTHER_UNCLASSIFIED)",
-          "count": 29
+          "count": 5
         },
         {
           "reason": "Overnight Filing (after T-1 close, before the open; unpredictable from T-1 chart)",
@@ -52,7 +52,7 @@
         },
         {
           "reason": "Intraday Filing (filed during the session; unpredictable from T-1 chart)",
-          "count": 3
+          "count": 1
         }
       ],
       "bucket_aliases": {
@@ -66,20 +66,20 @@
         "sessionsWithoutPresenceArchive": [
           "2026-11-06"
         ],
-        "rowsShown": 92,
-        "moversCaught": 7,
-        "movers": 49,
-        "precision": 0.0761,
-        "recall": 0.1429,
+        "rowsShown": 64,
+        "moversCaught": 1,
+        "movers": 4,
+        "precision": 0.0156,
+        "recall": 0.25,
         "presentSetRows": 29,
         "counts": {
-          "PRESENCE_HIT": 4,
-          "PRESENCE_MISS": 21,
+          "PRESENCE_HIT": 0,
+          "PRESENCE_MISS": 25,
           "PRESENCE_FALSE": 1,
           "PRESENCE_OTHER": 3,
           "noData": 0
         },
-        "hitRate": 0.138,
+        "hitRate": 0.0,
         "falseRate": 0.034,
         "definitions": {
           "precision": "movers caught (gated movers whose bucket is PRESENCE_HIT) / presence rows shown (PRESENT + IGNITED + BUILDING in the T-1 archive)",
@@ -90,6 +90,419 @@
     }
   },
   "sessions": [
+    {
+      "date": "2026-11-08",
+      "movers_count": 4,
+      "presenceScore": {
+        "status": "SCORED",
+        "listSession": "2026-11-06",
+        "rowsShown": 64,
+        "movers": 4,
+        "moversCaught": 1,
+        "precision": 0.0156,
+        "recall": 0.25,
+        "presentSetRows": 29,
+        "scored": 29,
+        "counts": {
+          "PRESENCE_HIT": 0,
+          "PRESENCE_MISS": 25,
+          "PRESENCE_FALSE": 1,
+          "PRESENCE_OTHER": 3,
+          "noData": 0
+        },
+        "hitRate": 0.0,
+        "falseRate": 0.034,
+        "byTier": {
+          "PRESENT": {
+            "n": 16,
+            "PRESENCE_HIT": 0,
+            "PRESENCE_MISS": 15,
+            "PRESENCE_FALSE": 0,
+            "PRESENCE_OTHER": 1,
+            "noData": 0
+          },
+          "IGNITED": {
+            "n": 13,
+            "PRESENCE_HIT": 0,
+            "PRESENCE_MISS": 10,
+            "PRESENCE_FALSE": 1,
+            "PRESENCE_OTHER": 2,
+            "noData": 0
+          },
+          "BUILDING": {
+            "n": 35,
+            "PRESENCE_HIT": 2,
+            "PRESENCE_MISS": 33,
+            "PRESENCE_FALSE": 0,
+            "PRESENCE_OTHER": 0,
+            "noData": 0
+          }
+        },
+        "rows": [
+          {
+            "s": "MMFL",
+            "tier": "IGNITED",
+            "rank": 1,
+            "ret": 6.32,
+            "retAdr": 1.64,
+            "outcome": "PRESENCE_OTHER"
+          },
+          {
+            "s": "ACE",
+            "tier": "PRESENT",
+            "rank": 2,
+            "ret": -0.61,
+            "retAdr": -0.15,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "TTKPRESTIG",
+            "tier": "IGNITED",
+            "rank": 3,
+            "ret": -1.83,
+            "retAdr": -0.54,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "SFL",
+            "tier": "PRESENT",
+            "rank": 4,
+            "ret": 1.52,
+            "retAdr": 0.38,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "SYMBIOTEC",
+            "tier": "IGNITED",
+            "rank": 5,
+            "ret": 5.57,
+            "retAdr": 1.34,
+            "outcome": "PRESENCE_OTHER"
+          },
+          {
+            "s": "SAILIFE",
+            "tier": "IGNITED",
+            "rank": 6,
+            "ret": -2.3,
+            "retAdr": -0.72,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "TITAN",
+            "tier": "PRESENT",
+            "rank": 7,
+            "ret": -0.19,
+            "retAdr": -0.09,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "TEXINFRA",
+            "tier": "PRESENT",
+            "rank": 8,
+            "ret": 2.49,
+            "retAdr": 0.57,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "RAMKY",
+            "tier": "IGNITED",
+            "rank": 9,
+            "ret": 4.31,
+            "retAdr": 0.9,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "VRLLOG",
+            "tier": "IGNITED",
+            "rank": 10,
+            "ret": -6.18,
+            "retAdr": -1.28,
+            "outcome": "PRESENCE_FALSE"
+          },
+          {
+            "s": "HDFCBANK",
+            "tier": "IGNITED",
+            "rank": 11,
+            "ret": -0.53,
+            "retAdr": -0.27,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "SIGNATURE",
+            "tier": "PRESENT",
+            "rank": 12,
+            "ret": 1.0,
+            "retAdr": 0.35,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "ICICIBANK",
+            "tier": "IGNITED",
+            "rank": 13,
+            "ret": -0.39,
+            "retAdr": -0.21,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "KALAMANDIR",
+            "tier": "IGNITED",
+            "rank": 14,
+            "ret": 2.26,
+            "retAdr": 0.59,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "ALIVUS",
+            "tier": "PRESENT",
+            "rank": 15,
+            "ret": 5.27,
+            "retAdr": 1.27,
+            "outcome": "PRESENCE_OTHER"
+          },
+          {
+            "s": "LINDEINDIA",
+            "tier": "IGNITED",
+            "rank": 16,
+            "ret": -1.45,
+            "retAdr": -0.43,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "ABB",
+            "tier": "PRESENT",
+            "rank": 17,
+            "ret": 1.26,
+            "retAdr": 0.37,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "LT",
+            "tier": "PRESENT",
+            "rank": 18,
+            "ret": -0.19,
+            "retAdr": -0.1,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "TTML",
+            "tier": "IGNITED",
+            "rank": 19,
+            "ret": 4.38,
+            "retAdr": 0.7,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "GRANULES",
+            "tier": "PRESENT",
+            "rank": 20,
+            "ret": 0.11,
+            "retAdr": 0.03,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "M&M",
+            "tier": "IGNITED",
+            "rank": 21,
+            "ret": -0.59,
+            "retAdr": -0.26,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "CROMPTON",
+            "tier": "PRESENT",
+            "rank": 22,
+            "ret": 0.53,
+            "retAdr": 0.13,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "MARUTI",
+            "tier": "PRESENT",
+            "rank": 23,
+            "ret": 0.51,
+            "retAdr": 0.25,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "AGIIL",
+            "tier": "PRESENT",
+            "rank": 24,
+            "ret": -0.69,
+            "retAdr": -0.12,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "BAJAJ-AUTO",
+            "tier": "PRESENT",
+            "rank": 25,
+            "ret": 0.09,
+            "retAdr": 0.04,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "BOMDYEING",
+            "tier": "IGNITED",
+            "rank": 26,
+            "ret": 0.02,
+            "retAdr": 0.0,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "IOC",
+            "tier": "PRESENT",
+            "rank": 27,
+            "ret": -0.79,
+            "retAdr": -0.41,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "HINDALCO",
+            "tier": "PRESENT",
+            "rank": 28,
+            "ret": -0.56,
+            "retAdr": -0.23,
+            "outcome": "PRESENCE_MISS"
+          },
+          {
+            "s": "JIOFIN",
+            "tier": "PRESENT",
+            "rank": 29,
+            "ret": -0.52,
+            "retAdr": -0.22,
+            "outcome": "PRESENCE_MISS"
+          }
+        ]
+      },
+      "movers": [
+        {
+          "symbol": "FINCABLES",
+          "ret": 19.98,
+          "adr": 4.75,
+          "ret_adr": 4.2,
+          "turnover_lacs": 65404.1,
+          "med_turnover_cr": 55.99,
+          "med_trades": 34930,
+          "wick_noise": 0.3084,
+          "circuit_count_60d": 0,
+          "sub": "Cables - Electricals",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-11-07.",
+              "filing_day": "2026-11-07",
+              "timing": "Holiday",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-11-06 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "DIVISLAB",
+          "ret": 7.52,
+          "adr": 2.17,
+          "ret_adr": 3.47,
+          "turnover_lacs": 71379.0,
+          "med_turnover_cr": 617.08,
+          "med_trades": 66136,
+          "wick_noise": 0.5476,
+          "circuit_count_60d": 0,
+          "sub": "Pharmaceuticals",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-11-07.",
+              "filing_day": "2026-11-07",
+              "timing": "Holiday",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            },
+            {
+              "type": "FNO_LONG_SQUEEZE",
+              "text": "Futures OI surged 4.6% (z-score 1.6) with price up on 2026-11-05.",
+              "oi_chg_pct": 4.6,
+              "oi_z": 1.61,
+              "date": "2026-11-05"
+            }
+          ],
+          "hindcast": {
+            "bucket": "PRESENCE_HIT",
+            "reason": "On 2026-11-06 presence tier BUILDING rank 48 (score 0.457, 2 exceptions); results filed today.",
+            "miss_gate": null,
+            "miss_distance": null,
+            "alsoCaughtBy": [
+              "CAUGHT_ON_T_MINUS_1",
+              "OVERNIGHT_FILING"
+            ],
+            "presence": {
+              "tier": "BUILDING",
+              "score": 0.457,
+              "rank": 48,
+              "exceptionCount": 2,
+              "catalystWindow": "results filed today"
+            }
+          }
+        },
+        {
+          "symbol": "HAPPYFORGE",
+          "ret": 9.99,
+          "adr": 4.17,
+          "ret_adr": 2.39,
+          "turnover_lacs": 2778.6,
+          "med_turnover_cr": 16.28,
+          "med_trades": 14610,
+          "wick_noise": 0.5125,
+          "circuit_count_60d": 0,
+          "sub": "Castings & Forgings",
+          "catalysts": [
+            {
+              "type": "EARNINGS_SURPRISE",
+              "text": "Filed Q22027 financial results on 2026-11-05.",
+              "filing_day": "2026-11-05",
+              "timing": "After",
+              "quarter": "Q22027",
+              "revenue_yoy": null,
+              "eps_yoy": null,
+              "quality": null
+            }
+          ],
+          "hindcast": {
+            "bucket": "OTHER_UNCLASSIFIED",
+            "reason": "Chart state on T-1: RS63 was 36.4 (< 70), Close 1694.5 was below SMA50 2024.0, SMA50 was declining, No compression (coil 3.2 ADR).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        },
+        {
+          "symbol": "RRKABEL",
+          "ret": 10.13,
+          "adr": 5.17,
+          "ret_adr": 1.96,
+          "turnover_lacs": 28448.3,
+          "med_turnover_cr": 95.11,
+          "med_trades": 45639,
+          "wick_noise": 0.6073,
+          "circuit_count_60d": 0,
+          "sub": "Cables - Electricals",
+          "catalysts": [],
+          "hindcast": {
+            "bucket": "CAUGHT_ON_T_MINUS_1",
+            "reason": "Present on 2026-11-06 in candidate lists (snipes/archetypes/in_play).",
+            "miss_gate": null,
+            "miss_distance": null
+          }
+        }
+      ]
+    },
     {
       "date": "2026-11-06",
       "movers_count": 9,
@@ -385,2061 +798,6 @@
             "reason": "Q22027 results filed after T-1 close on 2026-11-05 (16:25); routed to DELAYED_EP stalk list for T+2..T+5.",
             "miss_gate": null,
             "miss_distance": null
-          }
-        }
-      ]
-    },
-    {
-      "date": "2026-11-05",
-      "movers_count": 49,
-      "presenceScore": {
-        "status": "SCORED",
-        "listSession": "2026-11-04",
-        "rowsShown": 92,
-        "movers": 49,
-        "moversCaught": 7,
-        "precision": 0.0761,
-        "recall": 0.1429,
-        "presentSetRows": 29,
-        "scored": 29,
-        "counts": {
-          "PRESENCE_HIT": 4,
-          "PRESENCE_MISS": 21,
-          "PRESENCE_FALSE": 1,
-          "PRESENCE_OTHER": 3,
-          "noData": 0
-        },
-        "hitRate": 0.138,
-        "falseRate": 0.034,
-        "byTier": {
-          "PRESENT": {
-            "n": 8,
-            "PRESENCE_HIT": 0,
-            "PRESENCE_MISS": 6,
-            "PRESENCE_FALSE": 0,
-            "PRESENCE_OTHER": 2,
-            "noData": 0
-          },
-          "IGNITED": {
-            "n": 21,
-            "PRESENCE_HIT": 4,
-            "PRESENCE_MISS": 15,
-            "PRESENCE_FALSE": 1,
-            "PRESENCE_OTHER": 1,
-            "noData": 0
-          },
-          "BUILDING": {
-            "n": 63,
-            "PRESENCE_HIT": 4,
-            "PRESENCE_MISS": 51,
-            "PRESENCE_FALSE": 3,
-            "PRESENCE_OTHER": 5,
-            "noData": 0
-          }
-        },
-        "rows": [
-          {
-            "s": "SAREGAMA",
-            "tier": "IGNITED",
-            "rank": 1,
-            "ret": -0.75,
-            "retAdr": -0.21,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "MAYURUNIQ",
-            "tier": "PRESENT",
-            "rank": 2,
-            "ret": -1.77,
-            "retAdr": -0.4,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "ICIL",
-            "tier": "IGNITED",
-            "rank": 3,
-            "ret": -4.62,
-            "retAdr": -1.0,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "HEGAM",
-            "tier": "IGNITED",
-            "rank": 4,
-            "ret": 2.51,
-            "retAdr": 0.6,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "CNL",
-            "tier": "IGNITED",
-            "rank": 5,
-            "ret": 0.12,
-            "retAdr": 0.02,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "FRACTAL",
-            "tier": "IGNITED",
-            "rank": 6,
-            "ret": -3.14,
-            "retAdr": -0.74,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "VRLLOG",
-            "tier": "IGNITED",
-            "rank": 7,
-            "ret": -5.62,
-            "retAdr": -1.42,
-            "outcome": "PRESENCE_FALSE"
-          },
-          {
-            "s": "DALMIASUG",
-            "tier": "IGNITED",
-            "rank": 8,
-            "ret": -1.41,
-            "retAdr": -0.26,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "FAZE3Q",
-            "tier": "IGNITED",
-            "rank": 9,
-            "ret": 4.07,
-            "retAdr": 0.85,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "SANOFI",
-            "tier": "PRESENT",
-            "rank": 10,
-            "ret": -2.17,
-            "retAdr": -0.75,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "ABBOTINDIA",
-            "tier": "IGNITED",
-            "rank": 11,
-            "ret": -1.9,
-            "retAdr": -0.8,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "UGROCAP",
-            "tier": "PRESENT",
-            "rank": 12,
-            "ret": 1.16,
-            "retAdr": 0.26,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "ROLEXRINGS",
-            "tier": "IGNITED",
-            "rank": 13,
-            "ret": 8.92,
-            "retAdr": 1.98,
-            "outcome": "PRESENCE_HIT"
-          },
-          {
-            "s": "EMCURE",
-            "tier": "IGNITED",
-            "rank": 14,
-            "ret": 3.92,
-            "retAdr": 1.27,
-            "outcome": "PRESENCE_OTHER"
-          },
-          {
-            "s": "LALPATHLAB",
-            "tier": "PRESENT",
-            "rank": 15,
-            "ret": -3.08,
-            "retAdr": -0.92,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "KALAMANDIR",
-            "tier": "IGNITED",
-            "rank": 16,
-            "ret": 10.05,
-            "retAdr": 3.24,
-            "outcome": "PRESENCE_HIT"
-          },
-          {
-            "s": "PARAGMILK",
-            "tier": "IGNITED",
-            "rank": 17,
-            "ret": 10.88,
-            "retAdr": 2.25,
-            "outcome": "PRESENCE_HIT"
-          },
-          {
-            "s": "HUDCO",
-            "tier": "PRESENT",
-            "rank": 18,
-            "ret": 3.25,
-            "retAdr": 1.06,
-            "outcome": "PRESENCE_OTHER"
-          },
-          {
-            "s": "VINCOFE",
-            "tier": "IGNITED",
-            "rank": 19,
-            "ret": -1.52,
-            "retAdr": -0.33,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "TASTYBITE",
-            "tier": "IGNITED",
-            "rank": 20,
-            "ret": -1.56,
-            "retAdr": -0.47,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "GANESHCP",
-            "tier": "IGNITED",
-            "rank": 21,
-            "ret": -2.99,
-            "retAdr": -0.56,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "LINDEINDIA",
-            "tier": "IGNITED",
-            "rank": 22,
-            "ret": -1.29,
-            "retAdr": -0.46,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "HATHWAY",
-            "tier": "PRESENT",
-            "rank": 23,
-            "ret": 1.83,
-            "retAdr": 0.37,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "UNOMINDA",
-            "tier": "IGNITED",
-            "rank": 24,
-            "ret": 11.54,
-            "retAdr": 4.81,
-            "outcome": "PRESENCE_HIT"
-          },
-          {
-            "s": "PATELENG",
-            "tier": "IGNITED",
-            "rank": 25,
-            "ret": -2.97,
-            "retAdr": -0.84,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "AADHARHFC",
-            "tier": "PRESENT",
-            "rank": 26,
-            "ret": 1.63,
-            "retAdr": 0.52,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "PRINCEPIPE",
-            "tier": "PRESENT",
-            "rank": 27,
-            "ret": 6.88,
-            "retAdr": 1.65,
-            "outcome": "PRESENCE_OTHER"
-          },
-          {
-            "s": "APLLTD",
-            "tier": "IGNITED",
-            "rank": 28,
-            "ret": -1.46,
-            "retAdr": -0.5,
-            "outcome": "PRESENCE_MISS"
-          },
-          {
-            "s": "GMDCLTD",
-            "tier": "IGNITED",
-            "rank": 29,
-            "ret": 0.04,
-            "retAdr": 0.01,
-            "outcome": "PRESENCE_MISS"
-          }
-        ]
-      },
-      "movers": [
-        {
-          "symbol": "UNOMINDA",
-          "ret": 11.54,
-          "adr": 2.4,
-          "ret_adr": 4.81,
-          "turnover_lacs": 81124.8,
-          "med_turnover_cr": 46.59,
-          "med_trades": 24762,
-          "wick_noise": 0.567,
-          "circuit_count_60d": 0,
-          "sub": "Auto Components & Equipments",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-05.",
-              "filing_day": "2026-11-05",
-              "timing": "During",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            },
-            {
-              "type": "ORDER_OR_CAPEX",
-              "text": "Announced Capacity addition on 2026-11-05 (12:50).",
-              "category": "Capacity addition",
-              "date": "2026-11-05",
-              "ts": "2026-11-05T12:50:13",
-              "subject": "UNO Minda Limited has informed the Exchange about Capacity addition for its Sunroof Division"
-            },
-            {
-              "type": "FNO_LONG_SQUEEZE",
-              "text": "Futures OI surged 4.2% (z-score 1.6) with price up on 2026-11-03.",
-              "oi_chg_pct": 4.2,
-              "oi_z": 1.57,
-              "date": "2026-11-03"
-            },
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Auto Components & Equipments: 7 liquid peers gained >= +1.5 ADR today (ASKAUTOLTD, LUMAXTECH, MOTHERSON, PRICOLLTD).",
-              "theme": "Auto Components & Equipments",
-              "peer_count": 7,
-              "peers": [
-                "ASKAUTOLTD",
-                "LUMAXTECH",
-                "MOTHERSON",
-                "PRICOLLTD",
-                "ROLEXRINGS",
-                "UNOMINDA",
-                "ZFCVINDIA"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "PRESENCE_HIT",
-            "reason": "On 2026-11-04 presence tier IGNITED rank 24 (score 0.588, 4 exceptions); results in 1 session (meeting 05-Nov, intimated 26-Oct).",
-            "miss_gate": null,
-            "miss_distance": null,
-            "alsoCaughtBy": [
-              "INTRADAY_FILING"
-            ],
-            "presence": {
-              "tier": "IGNITED",
-              "score": 0.588,
-              "rank": 24,
-              "exceptionCount": 4,
-              "catalystWindow": "results in 1 session (meeting 05-Nov, intimated 26-Oct)"
-            }
-          }
-        },
-        {
-          "symbol": "ASHOKLEY",
-          "ret": 10.5,
-          "adr": 2.38,
-          "ret_adr": 4.41,
-          "turnover_lacs": 167071.7,
-          "med_turnover_cr": 182.33,
-          "med_trades": 67910,
-          "wick_noise": 0.6972,
-          "circuit_count_60d": 0,
-          "sub": "Commercial Vehicles",
-          "catalysts": [
-            {
-              "type": "ORDER_OR_CAPEX",
-              "text": "Announced Acquisition on 2026-11-05 (18:09).",
-              "category": "Acquisition",
-              "date": "2026-11-05",
-              "ts": "2026-11-05T18:09:40",
-              "subject": "Ashok Leyland Limited has informed the Exchange about Updates on Scheme of Arrangement - Hinduja Leyland Finance Limited"
-            }
-          ],
-          "hindcast": {
-            "bucket": "INTRADAY_FILING",
-            "reason": "Material order/capex announced during the 2026-11-05 session (Acquisition) on 2026-11-05 (18:09); not knowable from the T-1 close, routed to DELAYED_EP stalk list.",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "JKTYRE",
-          "ret": 8.74,
-          "adr": 2.59,
-          "ret_adr": 3.37,
-          "turnover_lacs": 11846.6,
-          "med_turnover_cr": 11.87,
-          "med_trades": 14422,
-          "wick_noise": 0.5703,
-          "circuit_count_60d": 0,
-          "sub": "Tyres & Rubber Products",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Tyres & Rubber Products: 4 liquid peers gained >= +1.5 ADR today (APOLLOTYRE, BALKRISIND, JKTYRE, MRF).",
-              "theme": "Tyres & Rubber Products",
-              "peer_count": 4,
-              "peers": [
-                "APOLLOTYRE",
-                "BALKRISIND",
-                "JKTYRE",
-                "MRF"
-              ]
-            },
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.8 and trades z-score +1.2 (no public filings).",
-              "dvz": 2.84,
-              "tz": 1.24,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 14.7 (< 70), RS5 was 89.6 (not in pullback), Close 332.9 was below SMA50 344.1, SMA50 was declining, No compression (coil 3.4 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "IXIGO",
-          "ret": 13.23,
-          "adr": 4.17,
-          "ret_adr": 3.17,
-          "turnover_lacs": 22940.6,
-          "med_turnover_cr": 20.38,
-          "med_trades": 26494,
-          "wick_noise": 0.5103,
-          "circuit_count_60d": 0,
-          "sub": "Tour, Travel Related Services",
-          "catalysts": [],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 5.2 (< 70), RS5 was 50.4 (not in pullback), Close 144.7 was below SMA50 155.7, SMA50 was declining.",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "BAJFINANCE",
-          "ret": 7.65,
-          "adr": 2.49,
-          "ret_adr": 3.07,
-          "turnover_lacs": 313936.2,
-          "med_turnover_cr": 749.66,
-          "med_trades": 156381,
-          "wick_noise": 0.3503,
-          "circuit_count_60d": 0,
-          "sub": "Non Banking Financial Company (NBFC)",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Non Banking Financial Company (NBFC): 12 liquid peers gained >= +1.5 ADR today (AIIL, AYE, BAJFINANCE, CHOLAFIN).",
-              "theme": "Non Banking Financial Company (NBFC)",
-              "peer_count": 12,
-              "peers": [
-                "AIIL",
-                "AYE",
-                "BAJFINANCE",
-                "CHOLAFIN",
-                "FIVESTAR",
-                "HDBFS",
-                "LTF",
-                "MASFIN",
-                "MUTHOOTFIN",
-                "SBICARD",
-                "SHRIRAMFIN",
-                "SUNDARMFIN"
-              ]
-            },
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +4.1 and trades z-score +1.8 (no public filings).",
-              "dvz": 4.06,
-              "tz": 1.79,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 26.8 (< 70), RS5 was 84.0 (not in pullback), Close 994.0 was below SMA50 997.4, SMA50 was declining, No compression (coil 2.1 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "ZFCVINDIA",
-          "ret": 7.97,
-          "adr": 2.59,
-          "ret_adr": 3.07,
-          "turnover_lacs": 3069.3,
-          "med_turnover_cr": 11.62,
-          "med_trades": 10372,
-          "wick_noise": 0.4842,
-          "circuit_count_60d": 0,
-          "sub": "Auto Components & Equipments",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Auto Components & Equipments: 7 liquid peers gained >= +1.5 ADR today (ASKAUTOLTD, LUMAXTECH, MOTHERSON, PRICOLLTD).",
-              "theme": "Auto Components & Equipments",
-              "peer_count": 7,
-              "peers": [
-                "ASKAUTOLTD",
-                "LUMAXTECH",
-                "MOTHERSON",
-                "PRICOLLTD",
-                "ROLEXRINGS",
-                "UNOMINDA",
-                "ZFCVINDIA"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 19.7 (< 70), Close 2138.7 was below SMA50 2321.2, SMA50 was declining.",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "ICICIBANK",
-          "ret": 5.33,
-          "adr": 1.76,
-          "ret_adr": 3.03,
-          "turnover_lacs": 567720.0,
-          "med_turnover_cr": 1558.82,
-          "med_trades": 184699,
-          "wick_noise": 0.4335,
-          "circuit_count_60d": 0,
-          "sub": "Private Sector Bank",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Private Sector Bank: 5 liquid peers gained >= +1.5 ADR today (AXISBANK, HDFCBANK, ICICIBANK, IDFCFIRSTB).",
-              "theme": "Private Sector Bank",
-              "peer_count": 5,
-              "peers": [
-                "AXISBANK",
-                "HDFCBANK",
-                "ICICIBANK",
-                "IDFCFIRSTB",
-                "INDUSINDBK"
-              ]
-            },
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +4.0 and trades z-score +2.3 (no public filings).",
-              "dvz": 3.97,
-              "tz": 2.29,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 56.7 (< 70), RS5 was 50.1 (not in pullback), SMA50 was declining, No compression (coil 2.4 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "MARUTI",
-          "ret": 5.48,
-          "adr": 1.93,
-          "ret_adr": 2.84,
-          "turnover_lacs": 150968.3,
-          "med_turnover_cr": 484.31,
-          "med_trades": 52147,
-          "wick_noise": 0.4566,
-          "circuit_count_60d": 0,
-          "sub": "Passenger Cars & Utility Vehicles",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Passenger Cars & Utility Vehicles: 3 liquid peers gained >= +1.5 ADR today (M&M, MARUTI, TMPV).",
-              "theme": "Passenger Cars & Utility Vehicles",
-              "peer_count": 3,
-              "peers": [
-                "M&M",
-                "MARUTI",
-                "TMPV"
-              ]
-            },
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +3.0 and trades z-score +1.6 (no public filings).",
-              "dvz": 3.05,
-              "tz": 1.62,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "BALKRISIND",
-          "ret": 7.05,
-          "adr": 2.5,
-          "ret_adr": 2.83,
-          "turnover_lacs": 25811.2,
-          "med_turnover_cr": 30.35,
-          "med_trades": 20990,
-          "wick_noise": 0.533,
-          "circuit_count_60d": 0,
-          "sub": "Tyres & Rubber Products",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-04.",
-              "filing_day": "2026-11-04",
-              "timing": "After",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            },
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Tyres & Rubber Products: 4 liquid peers gained >= +1.5 ADR today (APOLLOTYRE, BALKRISIND, JKTYRE, MRF).",
-              "theme": "Tyres & Rubber Products",
-              "peer_count": 4,
-              "peers": [
-                "APOLLOTYRE",
-                "BALKRISIND",
-                "JKTYRE",
-                "MRF"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "M&M",
-          "ret": 5.59,
-          "adr": 1.98,
-          "ret_adr": 2.82,
-          "turnover_lacs": 275573.5,
-          "med_turnover_cr": 635.39,
-          "med_trades": 89542,
-          "wick_noise": 0.6007,
-          "circuit_count_60d": 0,
-          "sub": "Passenger Cars & Utility Vehicles",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-05.",
-              "filing_day": "2026-11-05",
-              "timing": "During",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            },
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Passenger Cars & Utility Vehicles: 3 liquid peers gained >= +1.5 ADR today (M&M, MARUTI, TMPV).",
-              "theme": "Passenger Cars & Utility Vehicles",
-              "peer_count": 3,
-              "peers": [
-                "M&M",
-                "MARUTI",
-                "TMPV"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "PRESENCE_HIT",
-            "reason": "On 2026-11-04 presence tier BUILDING rank 36 (score 0.543, 3 exceptions); results in 1 session (meeting 05-Nov, intimated 24-Sep).",
-            "miss_gate": null,
-            "miss_distance": null,
-            "alsoCaughtBy": [
-              "CAUGHT_ON_T_MINUS_1",
-              "INTRADAY_FILING"
-            ],
-            "presence": {
-              "tier": "BUILDING",
-              "score": 0.543,
-              "rank": 36,
-              "exceptionCount": 3,
-              "catalystWindow": "results in 1 session (meeting 05-Nov, intimated 24-Sep)"
-            }
-          }
-        },
-        {
-          "symbol": "PIRAMALFIN",
-          "ret": 8.91,
-          "adr": 3.26,
-          "ret_adr": 2.73,
-          "turnover_lacs": 15696.4,
-          "med_turnover_cr": 42.31,
-          "med_trades": 28046,
-          "wick_noise": 0.3634,
-          "circuit_count_60d": 0,
-          "sub": "Housing Finance Company",
-          "catalysts": [],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: Close 1946.2 was below SMA50 2091.1, SMA50 was declining, No compression (coil 2.0 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "SOBHA",
-          "ret": 8.75,
-          "adr": 3.21,
-          "ret_adr": 2.73,
-          "turnover_lacs": 12799.0,
-          "med_turnover_cr": 12.23,
-          "med_trades": 11712,
-          "wick_noise": 0.4911,
-          "circuit_count_60d": 0,
-          "sub": "Residential, Commercial Projects",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Residential, Commercial Projects: 4 liquid peers gained >= +1.5 ADR today (DLF, MODIS, SOBHA, TARC).",
-              "theme": "Residential, Commercial Projects",
-              "peer_count": 4,
-              "peers": [
-                "DLF",
-                "MODIS",
-                "SOBHA",
-                "TARC"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 29.2 (< 70), Close 1188.0 was below SMA50 1210.1, SMA50 was declining, No compression (coil 1.8 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "GROWW",
-          "ret": 8.04,
-          "adr": 2.98,
-          "ret_adr": 2.7,
-          "turnover_lacs": 182129.5,
-          "med_turnover_cr": 362.04,
-          "med_trades": 138611,
-          "wick_noise": 0.5325,
-          "circuit_count_60d": 0,
-          "sub": "Stockbroking & Allied",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Stockbroking & Allied: 3 liquid peers gained >= +1.5 ADR today (360ONE, GROWW, MOTILALOFS).",
-              "theme": "Stockbroking & Allied",
-              "peer_count": 3,
-              "peers": [
-                "360ONE",
-                "GROWW",
-                "MOTILALOFS"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: SMA50 was declining, No compression (coil 3.1 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "KSHINTL",
-          "ret": 9.51,
-          "adr": 3.75,
-          "ret_adr": 2.54,
-          "turnover_lacs": 20949.3,
-          "med_turnover_cr": 18.47,
-          "med_trades": 17499,
-          "wick_noise": 0.5077,
-          "circuit_count_60d": 0,
-          "sub": "Cables - Electricals",
-          "catalysts": [
-            {
-              "type": "ORDER_OR_CAPEX",
-              "text": "Announced Capacity addition on 2026-11-04 (19:42).",
-              "category": "Capacity addition",
-              "date": "2026-11-04",
-              "ts": "2026-11-04T19:42:44",
-              "subject": "KSH International Limited has informed the Exchange about Capacity addition"
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "BLUEJET",
-          "ret": 8.37,
-          "adr": 3.33,
-          "ret_adr": 2.51,
-          "turnover_lacs": 61831.2,
-          "med_turnover_cr": 12.81,
-          "med_trades": 14107,
-          "wick_noise": 0.494,
-          "circuit_count_60d": 0,
-          "sub": "Pharmaceuticals",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-05.",
-              "filing_day": "2026-11-05",
-              "timing": "During",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            },
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Pharmaceuticals: 4 liquid peers gained >= +1.5 ADR today (AUROPHARMA, BIOCON, BLUEJET, SUNPHARMA).",
-              "theme": "Pharmaceuticals",
-              "peer_count": 4,
-              "peers": [
-                "AUROPHARMA",
-                "BIOCON",
-                "BLUEJET",
-                "SUNPHARMA"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "PRESENCE_HIT",
-            "reason": "On 2026-11-04 presence tier BUILDING rank 61 (score 0.484, 3 exceptions); results in 1 session (meeting 05-Nov, intimated 29-Oct).",
-            "miss_gate": null,
-            "miss_distance": null,
-            "alsoCaughtBy": [
-              "INTRADAY_FILING"
-            ],
-            "presence": {
-              "tier": "BUILDING",
-              "score": 0.484,
-              "rank": 61,
-              "exceptionCount": 3,
-              "catalystWindow": "results in 1 session (meeting 05-Nov, intimated 29-Oct)"
-            }
-          }
-        },
-        {
-          "symbol": "PRICOLLTD",
-          "ret": 7.58,
-          "adr": 3.06,
-          "ret_adr": 2.48,
-          "turnover_lacs": 11731.0,
-          "med_turnover_cr": 21.41,
-          "med_trades": 19384,
-          "wick_noise": 0.65,
-          "circuit_count_60d": 0,
-          "sub": "Auto Components & Equipments",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-04.",
-              "filing_day": "2026-11-04",
-              "timing": "After",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            },
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Auto Components & Equipments: 7 liquid peers gained >= +1.5 ADR today (ASKAUTOLTD, LUMAXTECH, MOTHERSON, PRICOLLTD).",
-              "theme": "Auto Components & Equipments",
-              "peer_count": 7,
-              "peers": [
-                "ASKAUTOLTD",
-                "LUMAXTECH",
-                "MOTHERSON",
-                "PRICOLLTD",
-                "ROLEXRINGS",
-                "UNOMINDA",
-                "ZFCVINDIA"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "PATANJALI",
-          "ret": 6.98,
-          "adr": 2.85,
-          "ret_adr": 2.45,
-          "turnover_lacs": 59576.3,
-          "med_turnover_cr": 126.6,
-          "med_trades": 22794,
-          "wick_noise": 0.5216,
-          "circuit_count_60d": 0,
-          "sub": "Edible Oil",
-          "catalysts": [],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS5 was 55.1 (not in pullback), No compression (coil 2.2 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "TMPV",
-          "ret": 5.46,
-          "adr": 2.23,
-          "ret_adr": 2.44,
-          "turnover_lacs": 47527.6,
-          "med_turnover_cr": 206.44,
-          "med_trades": 75084,
-          "wick_noise": 0.4737,
-          "circuit_count_60d": 0,
-          "sub": "Passenger Cars & Utility Vehicles",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Passenger Cars & Utility Vehicles: 3 liquid peers gained >= +1.5 ADR today (M&M, MARUTI, TMPV).",
-              "theme": "Passenger Cars & Utility Vehicles",
-              "peer_count": 3,
-              "peers": [
-                "M&M",
-                "MARUTI",
-                "TMPV"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: Close 278.5 was below SMA50 291.2, SMA50 was declining, No compression (coil 2.2 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "360ONE",
-          "ret": 6.76,
-          "adr": 2.79,
-          "ret_adr": 2.42,
-          "turnover_lacs": 20830.5,
-          "med_turnover_cr": 47.46,
-          "med_trades": 22338,
-          "wick_noise": 0.3581,
-          "circuit_count_60d": 0,
-          "sub": "Stockbroking & Allied",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Stockbroking & Allied: 3 liquid peers gained >= +1.5 ADR today (360ONE, GROWW, MOTILALOFS).",
-              "theme": "Stockbroking & Allied",
-              "peer_count": 3,
-              "peers": [
-                "360ONE",
-                "GROWW",
-                "MOTILALOFS"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 42.2 (< 70), RS5 was 81.5 (not in pullback), Close 1068.7 was below SMA50 1079.5, SMA50 was declining, No compression (coil 3.4 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "INDIGO",
-          "ret": 5.43,
-          "adr": 2.33,
-          "ret_adr": 2.33,
-          "turnover_lacs": 121316.3,
-          "med_turnover_cr": 272.65,
-          "med_trades": 51110,
-          "wick_noise": 0.6327,
-          "circuit_count_60d": 0,
-          "sub": "Airline",
-          "catalysts": [
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.8 and trades z-score +2.5 (no public filings).",
-              "dvz": 2.83,
-              "tz": 2.48,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "MAHABANK",
-          "ret": 6.9,
-          "adr": 2.98,
-          "ret_adr": 2.32,
-          "turnover_lacs": 26890.4,
-          "med_turnover_cr": 95.22,
-          "med_trades": 42176,
-          "wick_noise": 0.5305,
-          "circuit_count_60d": 0,
-          "sub": "Public Sector Bank",
-          "catalysts": [
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.1 and trades z-score +1.5 (no public filings).",
-              "dvz": 2.09,
-              "tz": 1.46,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 65.2 (< 70), Close 79.6 was below SMA50 81.8, SMA50 was declining.",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "CHOLAFIN",
-          "ret": 6.15,
-          "adr": 2.71,
-          "ret_adr": 2.27,
-          "turnover_lacs": 69082.0,
-          "med_turnover_cr": 257.53,
-          "med_trades": 61460,
-          "wick_noise": 0.4805,
-          "circuit_count_60d": 0,
-          "sub": "Non Banking Financial Company (NBFC)",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Non Banking Financial Company (NBFC): 12 liquid peers gained >= +1.5 ADR today (AIIL, AYE, BAJFINANCE, CHOLAFIN).",
-              "theme": "Non Banking Financial Company (NBFC)",
-              "peer_count": 12,
-              "peers": [
-                "AIIL",
-                "AYE",
-                "BAJFINANCE",
-                "CHOLAFIN",
-                "FIVESTAR",
-                "HDBFS",
-                "LTF",
-                "MASFIN",
-                "MUTHOOTFIN",
-                "SBICARD",
-                "SHRIRAMFIN",
-                "SUNDARMFIN"
-              ]
-            },
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.1 and trades z-score +1.6 (no public filings).",
-              "dvz": 2.12,
-              "tz": 1.58,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 31.6 (< 70), RS5 was 79.1 (not in pullback), Close 1658.0 was below SMA50 1688.8, SMA50 was declining, No compression (coil 1.8 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "PARAGMILK",
-          "ret": 10.88,
-          "adr": 4.83,
-          "ret_adr": 2.25,
-          "turnover_lacs": 69567.6,
-          "med_turnover_cr": 28.98,
-          "med_trades": 20164,
-          "wick_noise": 0.4819,
-          "circuit_count_60d": 0,
-          "sub": "Dairy Products",
-          "catalysts": [
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.4 and trades z-score +2.7 (no public filings).",
-              "dvz": 2.44,
-              "tz": 2.73,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "PRESENCE_HIT",
-            "reason": "On 2026-11-04 presence tier IGNITED rank 17 (score 0.614, 7 exceptions).",
-            "miss_gate": null,
-            "miss_distance": null,
-            "alsoCaughtBy": [
-              "CAUGHT_ON_T_MINUS_1"
-            ],
-            "presence": {
-              "tier": "IGNITED",
-              "score": 0.614,
-              "rank": 17,
-              "exceptionCount": 7,
-              "catalystWindow": null
-            }
-          }
-        },
-        {
-          "symbol": "FIVESTAR",
-          "ret": 8.23,
-          "adr": 3.86,
-          "ret_adr": 2.13,
-          "turnover_lacs": 16392.5,
-          "med_turnover_cr": 23.85,
-          "med_trades": 29593,
-          "wick_noise": 0.7527,
-          "circuit_count_60d": 0,
-          "sub": "Non Banking Financial Company (NBFC)",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Non Banking Financial Company (NBFC): 12 liquid peers gained >= +1.5 ADR today (AIIL, AYE, BAJFINANCE, CHOLAFIN).",
-              "theme": "Non Banking Financial Company (NBFC)",
-              "peer_count": 12,
-              "peers": [
-                "AIIL",
-                "AYE",
-                "BAJFINANCE",
-                "CHOLAFIN",
-                "FIVESTAR",
-                "HDBFS",
-                "LTF",
-                "MASFIN",
-                "MUTHOOTFIN",
-                "SBICARD",
-                "SHRIRAMFIN",
-                "SUNDARMFIN"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 4.7 (< 70), Close 397.1 was below SMA50 499.8, SMA50 was declining, No compression (coil 1.8 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "LGEINDIA",
-          "ret": 5.11,
-          "adr": 2.41,
-          "ret_adr": 2.12,
-          "turnover_lacs": 49091.9,
-          "med_turnover_cr": 42.98,
-          "med_trades": 33126,
-          "wick_noise": 0.5263,
-          "circuit_count_60d": 0,
-          "sub": "Household Appliances",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-05.",
-              "filing_day": "2026-11-05",
-              "timing": "During",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "INDUSINDBK",
-          "ret": 5.35,
-          "adr": 2.56,
-          "ret_adr": 2.09,
-          "turnover_lacs": 72631.8,
-          "med_turnover_cr": 168.35,
-          "med_trades": 56616,
-          "wick_noise": 0.36,
-          "circuit_count_60d": 0,
-          "sub": "Private Sector Bank",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Private Sector Bank: 5 liquid peers gained >= +1.5 ADR today (AXISBANK, HDFCBANK, ICICIBANK, IDFCFIRSTB).",
-              "theme": "Private Sector Bank",
-              "peer_count": 5,
-              "peers": [
-                "AXISBANK",
-                "HDFCBANK",
-                "ICICIBANK",
-                "IDFCFIRSTB",
-                "INDUSINDBK"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 20.9 (< 70), Close 865.1 was below SMA50 921.1, SMA50 was declining, No compression (coil 1.6 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "SBICARD",
-          "ret": 5.79,
-          "adr": 2.76,
-          "ret_adr": 2.09,
-          "turnover_lacs": 14675.6,
-          "med_turnover_cr": 53.23,
-          "med_trades": 25504,
-          "wick_noise": 0.4943,
-          "circuit_count_60d": 0,
-          "sub": "Non Banking Financial Company (NBFC)",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Non Banking Financial Company (NBFC): 12 liquid peers gained >= +1.5 ADR today (AIIL, AYE, BAJFINANCE, CHOLAFIN).",
-              "theme": "Non Banking Financial Company (NBFC)",
-              "peer_count": 12,
-              "peers": [
-                "AIIL",
-                "AYE",
-                "BAJFINANCE",
-                "CHOLAFIN",
-                "FIVESTAR",
-                "HDBFS",
-                "LTF",
-                "MASFIN",
-                "MUTHOOTFIN",
-                "SBICARD",
-                "SHRIRAMFIN",
-                "SUNDARMFIN"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 20.3 (< 70), RS5 was 62.7 (not in pullback), Close 553.0 was below SMA50 598.9, SMA50 was declining, No compression (coil 1.8 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "ASIANPAINT",
-          "ret": 4.36,
-          "adr": 2.1,
-          "ret_adr": 2.07,
-          "turnover_lacs": 60212.7,
-          "med_turnover_cr": 175.06,
-          "med_trades": 54528,
-          "wick_noise": 0.6325,
-          "circuit_count_60d": 0,
-          "sub": "Paints",
-          "catalysts": [
-            {
-              "type": "FNO_LONG_SQUEEZE",
-              "text": "Futures OI surged 15.6% (z-score 5.6) with price up on 2026-11-05.",
-              "oi_chg_pct": 15.6,
-              "oi_z": 5.62,
-              "date": "2026-11-05"
-            },
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.7 and trades z-score +1.9 (no public filings).",
-              "dvz": 2.75,
-              "tz": 1.92,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "MISSED_SILENT_ACCUM_COIL",
-            "reason": "On T-1, stock had tight coil (coil=2.17 ADR, inside=True, nr7=True) and positive delivery/pocket pivot, but was excluded from snipes because RS63 28.4 < 70.",
-            "miss_gate": "rs63_min",
-            "miss_distance": 41.56
-          }
-        },
-        {
-          "symbol": "TMCV",
-          "ret": 6.52,
-          "adr": 3.15,
-          "ret_adr": 2.07,
-          "turnover_lacs": 100085.7,
-          "med_turnover_cr": 227.84,
-          "med_trades": 97182,
-          "wick_noise": 0.708,
-          "circuit_count_60d": 0,
-          "sub": "Commercial Vehicles",
-          "catalysts": [
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.0 and trades z-score +1.5 (no public filings).",
-              "dvz": 2.04,
-              "tz": 1.46,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: Close 402.8 was below SMA50 431.6, SMA50 was declining.",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "HDFCAMC",
-          "ret": 5.39,
-          "adr": 2.62,
-          "ret_adr": 2.06,
-          "turnover_lacs": 64011.4,
-          "med_turnover_cr": 175.83,
-          "med_trades": 43995,
-          "wick_noise": 0.5035,
-          "circuit_count_60d": 0,
-          "sub": "Asset Management Company",
-          "catalysts": [
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.8 and trades z-score +1.9 (no public filings).",
-              "dvz": 2.78,
-              "tz": 1.92,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 56.9 (< 70), RS5 was 87.3 (not in pullback), SMA50 was declining, No compression (coil 3.3 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "MOTILALOFS",
-          "ret": 8.09,
-          "adr": 3.94,
-          "ret_adr": 2.06,
-          "turnover_lacs": 32000.8,
-          "med_turnover_cr": 87.48,
-          "med_trades": 33066,
-          "wick_noise": 0.3902,
-          "circuit_count_60d": 0,
-          "sub": "Stockbroking & Allied",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Stockbroking & Allied: 3 liquid peers gained >= +1.5 ADR today (360ONE, GROWW, MOTILALOFS).",
-              "theme": "Stockbroking & Allied",
-              "peer_count": 3,
-              "peers": [
-                "360ONE",
-                "GROWW",
-                "MOTILALOFS"
-              ]
-            },
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.0 and trades z-score +1.8 (no public filings).",
-              "dvz": 2.01,
-              "tz": 1.78,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "MOTHERSON",
-          "ret": 5.34,
-          "adr": 2.6,
-          "ret_adr": 2.05,
-          "turnover_lacs": 92880.4,
-          "med_turnover_cr": 153.25,
-          "med_trades": 72449,
-          "wick_noise": 0.613,
-          "circuit_count_60d": 0,
-          "sub": "Auto Components & Equipments",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-05.",
-              "filing_day": "2026-11-05",
-              "timing": "During",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            },
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Auto Components & Equipments: 7 liquid peers gained >= +1.5 ADR today (ASKAUTOLTD, LUMAXTECH, MOTHERSON, PRICOLLTD).",
-              "theme": "Auto Components & Equipments",
-              "peer_count": 7,
-              "peers": [
-                "ASKAUTOLTD",
-                "LUMAXTECH",
-                "MOTHERSON",
-                "PRICOLLTD",
-                "ROLEXRINGS",
-                "UNOMINDA",
-                "ZFCVINDIA"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "INTRADAY_FILING",
-            "reason": "Q22027 results filed during the 2026-11-05 session on 2026-11-05 (14:58); not knowable from the T-1 close, routed to DELAYED_EP stalk list.",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "BAJAJFINSV",
-          "ret": 4.47,
-          "adr": 2.19,
-          "ret_adr": 2.04,
-          "turnover_lacs": 28437.5,
-          "med_turnover_cr": 187.82,
-          "med_trades": 51088,
-          "wick_noise": 0.4718,
-          "circuit_count_60d": 0,
-          "sub": "Holding Company",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-03.",
-              "filing_day": "2026-11-03",
-              "timing": "During",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 19.1 (< 70), RS5 was 72.7 (not in pullback), Close 1756.5 was below SMA50 1812.4, SMA50 was declining, No compression (coil 3.5 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "ROLEXRINGS",
-          "ret": 8.92,
-          "adr": 4.51,
-          "ret_adr": 1.98,
-          "turnover_lacs": 28566.2,
-          "med_turnover_cr": 24.53,
-          "med_trades": 25124,
-          "wick_noise": 0.5142,
-          "circuit_count_60d": 0,
-          "sub": "Auto Components & Equipments",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-04.",
-              "filing_day": "2026-11-04",
-              "timing": "During",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            },
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Auto Components & Equipments: 7 liquid peers gained >= +1.5 ADR today (ASKAUTOLTD, LUMAXTECH, MOTHERSON, PRICOLLTD).",
-              "theme": "Auto Components & Equipments",
-              "peer_count": 7,
-              "peers": [
-                "ASKAUTOLTD",
-                "LUMAXTECH",
-                "MOTHERSON",
-                "PRICOLLTD",
-                "ROLEXRINGS",
-                "UNOMINDA",
-                "ZFCVINDIA"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "PRESENCE_HIT",
-            "reason": "On 2026-11-04 presence tier IGNITED rank 13 (score 0.642, 6 exceptions); results filed today.",
-            "miss_gate": null,
-            "miss_distance": null,
-            "alsoCaughtBy": [
-              "CAUGHT_ON_T_MINUS_1"
-            ],
-            "presence": {
-              "tier": "IGNITED",
-              "score": 0.642,
-              "rank": 13,
-              "exceptionCount": 6,
-              "catalystWindow": "results filed today"
-            }
-          }
-        },
-        {
-          "symbol": "SUNDARMFIN",
-          "ret": 5.5,
-          "adr": 2.78,
-          "ret_adr": 1.98,
-          "turnover_lacs": 5833.4,
-          "med_turnover_cr": 16.67,
-          "med_trades": 10232,
-          "wick_noise": 0.5783,
-          "circuit_count_60d": 0,
-          "sub": "Non Banking Financial Company (NBFC)",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-04.",
-              "filing_day": "2026-11-04",
-              "timing": "During",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            },
-            {
-              "type": "ORDER_OR_CAPEX",
-              "text": "Announced Acquisition on 2026-11-04 (14:35).",
-              "category": "Acquisition",
-              "date": "2026-11-04",
-              "ts": "2026-11-04T14:35:23",
-              "subject": "Sundaram Finance Limited has informed the Exchange regarding the approval granted for acquisition of 100% stake in Sundaram Alternate Assets Limited from Sundaram Asset Management Company Limited"
-            },
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Non Banking Financial Company (NBFC): 12 liquid peers gained >= +1.5 ADR today (AIIL, AYE, BAJFINANCE, CHOLAFIN).",
-              "theme": "Non Banking Financial Company (NBFC)",
-              "peer_count": 12,
-              "peers": [
-                "AIIL",
-                "AYE",
-                "BAJFINANCE",
-                "CHOLAFIN",
-                "FIVESTAR",
-                "HDBFS",
-                "LTF",
-                "MASFIN",
-                "MUTHOOTFIN",
-                "SBICARD",
-                "SHRIRAMFIN",
-                "SUNDARMFIN"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "AUROPHARMA",
-          "ret": 4.69,
-          "adr": 2.39,
-          "ret_adr": 1.96,
-          "turnover_lacs": 54032.6,
-          "med_turnover_cr": 130.06,
-          "med_trades": 52718,
-          "wick_noise": 0.3966,
-          "circuit_count_60d": 0,
-          "sub": "Pharmaceuticals",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-04.",
-              "filing_day": "2026-11-04",
-              "timing": "After",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            },
-            {
-              "type": "ORDER_OR_CAPEX",
-              "text": "Announced Acquisition on 2026-11-04 (20:31).",
-              "category": "Acquisition",
-              "date": "2026-11-04",
-              "ts": "2026-11-04T20:31:29",
-              "subject": "Aurobindo Pharma Limited has informed the Exchange about transfer ownership of Auro Pharma LLC, Russia, from Auro Active Pharma Private Limited to Auropharm Overseas Limited, wholly owned subsidiaries of the Company"
-            },
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Pharmaceuticals: 4 liquid peers gained >= +1.5 ADR today (AUROPHARMA, BIOCON, BLUEJET, SUNPHARMA).",
-              "theme": "Pharmaceuticals",
-              "peer_count": 4,
-              "peers": [
-                "AUROPHARMA",
-                "BIOCON",
-                "BLUEJET",
-                "SUNPHARMA"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "BSE",
-          "ret": 5.23,
-          "adr": 2.67,
-          "ret_adr": 1.96,
-          "turnover_lacs": 393154.4,
-          "med_turnover_cr": 1092.19,
-          "med_trades": 143904,
-          "wick_noise": 0.4855,
-          "circuit_count_60d": 0,
-          "sub": "Exchange and Data Platform",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-04.",
-              "filing_day": "2026-11-04",
-              "timing": "After",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "NAM-INDIA",
-          "ret": 6.88,
-          "adr": 3.51,
-          "ret_adr": 1.96,
-          "turnover_lacs": 24973.5,
-          "med_turnover_cr": 90.23,
-          "med_trades": 41459,
-          "wick_noise": 0.3981,
-          "circuit_count_60d": 0,
-          "sub": "Asset Management Company",
-          "catalysts": [],
-          "hindcast": {
-            "bucket": "MISSED_SILENT_ACCUM_COIL",
-            "reason": "On T-1, stock had tight coil (coil=2.58 ADR, inside=False, nr7=False) and positive delivery/pocket pivot, but was excluded from snipes because RS63 18.7 < 70.",
-            "miss_gate": "rs63_min",
-            "miss_distance": 51.33
-          }
-        },
-        {
-          "symbol": "BIOCON",
-          "ret": 5.1,
-          "adr": 2.61,
-          "ret_adr": 1.95,
-          "turnover_lacs": 24386.1,
-          "med_turnover_cr": 95.7,
-          "med_trades": 35793,
-          "wick_noise": 0.5145,
-          "circuit_count_60d": 0,
-          "sub": "Pharmaceuticals",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-04.",
-              "filing_day": "2026-11-04",
-              "timing": "During",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            },
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Pharmaceuticals: 4 liquid peers gained >= +1.5 ADR today (AUROPHARMA, BIOCON, BLUEJET, SUNPHARMA).",
-              "theme": "Pharmaceuticals",
-              "peer_count": 4,
-              "peers": [
-                "AUROPHARMA",
-                "BIOCON",
-                "BLUEJET",
-                "SUNPHARMA"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "TECHNOE",
-          "ret": 6.6,
-          "adr": 3.44,
-          "ret_adr": 1.92,
-          "turnover_lacs": 13796.3,
-          "med_turnover_cr": 12.37,
-          "med_trades": 13856,
-          "wick_noise": 0.5662,
-          "circuit_count_60d": 0,
-          "sub": "Civil Construction",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Civil Construction: 4 liquid peers gained >= +1.5 ADR today (HGINFRA, MBEL, TECHNOE, WELENT).",
-              "theme": "Civil Construction",
-              "peer_count": 4,
-              "peers": [
-                "HGINFRA",
-                "MBEL",
-                "TECHNOE",
-                "WELENT"
-              ]
-            },
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.5 and trades z-score +2.0 (no public filings).",
-              "dvz": 2.51,
-              "tz": 2.05,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 34.8 (< 70), RS5 was 56.6 (not in pullback), Close 884.4 was below SMA50 952.2, SMA50 was declining, No compression (coil 2.5 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "MGL",
-          "ret": 4.42,
-          "adr": 2.32,
-          "ret_adr": 1.9,
-          "turnover_lacs": 3858.3,
-          "med_turnover_cr": 12.25,
-          "med_trades": 15472,
-          "wick_noise": 0.5323,
-          "circuit_count_60d": 0,
-          "sub": "LPG/CNG/PNG/LNG Supplier",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-03.",
-              "filing_day": "2026-11-03",
-              "timing": "During",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 49.0 (< 70), Close 1059.2 was below SMA50 1064.0, SMA50 was declining, No compression (coil 3.2 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "JUBLFOOD",
-          "ret": 5.01,
-          "adr": 2.69,
-          "ret_adr": 1.87,
-          "turnover_lacs": 19287.8,
-          "med_turnover_cr": 59.31,
-          "med_trades": 32788,
-          "wick_noise": 0.4409,
-          "circuit_count_60d": 0,
-          "sub": "Restaurants",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Restaurants: 3 liquid peers gained >= +1.5 ADR today (DEVYANI, JUBLFOOD, SAPPHIRE).",
-              "theme": "Restaurants",
-              "peer_count": 3,
-              "peers": [
-                "DEVYANI",
-                "JUBLFOOD",
-                "SAPPHIRE"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "PRESENCE_HIT",
-            "reason": "On 2026-11-04 presence tier BUILDING rank 134 (score 0.4, 1 exceptions); results in 2 sessions (meeting 06-Nov, intimated 26-Oct).",
-            "miss_gate": null,
-            "miss_distance": null,
-            "alsoCaughtBy": [],
-            "presence": {
-              "tier": "BUILDING",
-              "score": 0.4,
-              "rank": 134,
-              "exceptionCount": 1,
-              "catalystWindow": "results in 2 sessions (meeting 06-Nov, intimated 26-Oct)"
-            }
-          }
-        },
-        {
-          "symbol": "LTF",
-          "ret": 5.65,
-          "adr": 3.03,
-          "ret_adr": 1.87,
-          "turnover_lacs": 23379.1,
-          "med_turnover_cr": 114.51,
-          "med_trades": 46421,
-          "wick_noise": 0.3964,
-          "circuit_count_60d": 0,
-          "sub": "Non Banking Financial Company (NBFC)",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Non Banking Financial Company (NBFC): 12 liquid peers gained >= +1.5 ADR today (AIIL, AYE, BAJFINANCE, CHOLAFIN).",
-              "theme": "Non Banking Financial Company (NBFC)",
-              "peer_count": 12,
-              "peers": [
-                "AIIL",
-                "AYE",
-                "BAJFINANCE",
-                "CHOLAFIN",
-                "FIVESTAR",
-                "HDBFS",
-                "LTF",
-                "MASFIN",
-                "MUTHOOTFIN",
-                "SBICARD",
-                "SHRIRAMFIN",
-                "SUNDARMFIN"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 18.2 (< 70), RS5 was 77.6 (not in pullback), Close 263.7 was below SMA50 281.6, SMA50 was declining, No compression (coil 2.2 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "AEROPLANE",
-          "ret": 8.95,
-          "adr": 4.82,
-          "ret_adr": 1.86,
-          "turnover_lacs": 5284.9,
-          "med_turnover_cr": 22.15,
-          "med_trades": 13154,
-          "wick_noise": 0.5608,
-          "circuit_count_60d": 0,
-          "sub": "Other Agricultural Products",
-          "catalysts": [
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.2 and trades z-score +1.8 (no public filings).",
-              "dvz": 2.21,
-              "tz": 1.77,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "CAUGHT_ON_T_MINUS_1",
-            "reason": "Present on 2026-11-04 in candidate lists (snipes/archetypes/in_play).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "LUMAXTECH",
-          "ret": 7.41,
-          "adr": 4.06,
-          "ret_adr": 1.83,
-          "turnover_lacs": 10914.7,
-          "med_turnover_cr": 26.11,
-          "med_trades": 18962,
-          "wick_noise": 0.5929,
-          "circuit_count_60d": 0,
-          "sub": "Auto Components & Equipments",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Auto Components & Equipments: 7 liquid peers gained >= +1.5 ADR today (ASKAUTOLTD, LUMAXTECH, MOTHERSON, PRICOLLTD).",
-              "theme": "Auto Components & Equipments",
-              "peer_count": 7,
-              "peers": [
-                "ASKAUTOLTD",
-                "LUMAXTECH",
-                "MOTHERSON",
-                "PRICOLLTD",
-                "ROLEXRINGS",
-                "UNOMINDA",
-                "ZFCVINDIA"
-              ]
-            },
-            {
-              "type": "UNANNOUNCED_INST_ACCUMULATION",
-              "text": "Pure institutional tape accumulation on 2026-11-05 with delivery z-score +2.2 and trades z-score +1.5 (no public filings).",
-              "dvz": 2.19,
-              "tz": 1.53,
-              "date": "2026-11-05"
-            }
-          ],
-          "hindcast": {
-            "bucket": "MISSED_NEAR_THRESHOLD",
-            "reason": "Missed single LP gate 'rising_sma50' by 0.3% (SMA50 declining (1964.6 <= 1970.2)).",
-            "miss_gate": "rising_sma50",
-            "miss_distance": 0.0
-          }
-        },
-        {
-          "symbol": "SHRIRAMFIN",
-          "ret": 6.08,
-          "adr": 3.34,
-          "ret_adr": 1.82,
-          "turnover_lacs": 108047.9,
-          "med_turnover_cr": 529.87,
-          "med_trades": 106198,
-          "wick_noise": 0.3378,
-          "circuit_count_60d": 0,
-          "sub": "Non Banking Financial Company (NBFC)",
-          "catalysts": [
-            {
-              "type": "THEME_WAVE",
-              "text": "Theme wave in Non Banking Financial Company (NBFC): 12 liquid peers gained >= +1.5 ADR today (AIIL, AYE, BAJFINANCE, CHOLAFIN).",
-              "theme": "Non Banking Financial Company (NBFC)",
-              "peer_count": 12,
-              "peers": [
-                "AIIL",
-                "AYE",
-                "BAJFINANCE",
-                "CHOLAFIN",
-                "FIVESTAR",
-                "HDBFS",
-                "LTF",
-                "MASFIN",
-                "MUTHOOTFIN",
-                "SBICARD",
-                "SHRIRAMFIN",
-                "SUNDARMFIN"
-              ]
-            }
-          ],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 19.6 (< 70), RS5 was 88.4 (not in pullback), Close 908.8 was below SMA50 975.4, SMA50 was declining, No compression (coil 2.6 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "GICRE",
-          "ret": 4.76,
-          "adr": 2.63,
-          "ret_adr": 1.81,
-          "turnover_lacs": 2846.2,
-          "med_turnover_cr": 20.55,
-          "med_trades": 22515,
-          "wick_noise": 0.5836,
-          "circuit_count_60d": 0,
-          "sub": "General Insurance",
-          "catalysts": [],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 35.4 (< 70), Close 323.9 was below SMA50 334.2, SMA50 was declining, No compression (coil 1.9 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "KALYANKJIL",
-          "ret": 5.85,
-          "adr": 3.24,
-          "ret_adr": 1.8,
-          "turnover_lacs": 32644.7,
-          "med_turnover_cr": 208.93,
-          "med_trades": 46822,
-          "wick_noise": 0.4894,
-          "circuit_count_60d": 0,
-          "sub": "Gems, Jewellery And Watches",
-          "catalysts": [],
-          "hindcast": {
-            "bucket": "OTHER_UNCLASSIFIED",
-            "reason": "Chart state on T-1: RS63 was 33.6 (< 70), RS5 was 53.8 (not in pullback), Close 529.0 was below SMA50 566.6, SMA50 was declining, No compression (coil 2.2 ADR).",
-            "miss_gate": null,
-            "miss_distance": null
-          }
-        },
-        {
-          "symbol": "RAMCOCEM",
-          "ret": 5.27,
-          "adr": 2.92,
-          "ret_adr": 1.8,
-          "turnover_lacs": 2607.2,
-          "med_turnover_cr": 10.36,
-          "med_trades": 13934,
-          "wick_noise": 0.4265,
-          "circuit_count_60d": 0,
-          "sub": "Cement & Cement Products",
-          "catalysts": [
-            {
-              "type": "EARNINGS_SURPRISE",
-              "text": "Filed Q22027 financial results on 2026-11-05.",
-              "filing_day": "2026-11-05",
-              "timing": "After",
-              "quarter": "Q22027",
-              "revenue_yoy": null,
-              "eps_yoy": null,
-              "quality": null
-            }
-          ],
-          "hindcast": {
-            "bucket": "PRESENCE_HIT",
-            "reason": "On 2026-11-04 presence tier BUILDING rank 40 (score 0.537, 3 exceptions); results in 1 session (meeting 05-Nov, intimated 24-Oct).",
-            "miss_gate": null,
-            "miss_distance": null,
-            "alsoCaughtBy": [
-              "INTRADAY_FILING"
-            ],
-            "presence": {
-              "tier": "BUILDING",
-              "score": 0.537,
-              "rank": 40,
-              "exceptionCount": 3,
-              "catalystWindow": "results in 1 session (meeting 05-Nov, intimated 24-Oct)"
-            }
           }
         }
       ]

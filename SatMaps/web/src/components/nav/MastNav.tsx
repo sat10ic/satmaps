@@ -12,7 +12,7 @@ import "./nav.css";
 
 export interface NavGroup { stage: string; items: [label: string, key: string][] }
 export const NAV_GROUPS: readonly NavGroup[] = [
-  { stage: "routine", items: [["TONIGHT", "tonight"]] },
+  { stage: "routine", items: [["DESK", "desk"], ["TONIGHT", "tonight"]] },
   { stage: "1 WEATHER", items: [["MARKET", "market"], ["TODAY", "today"], ["MAP", "map"], ["RADAR", "radar"]] },
   { stage: "2 UNUSUAL", items: [["COMMAND", "command"], ["FLOW", "flow"]] },
   { stage: "3 ENTRY", items: [["EP", "ep"], ["IPO", "ipo"], ["SETUPS", "setups"]] },

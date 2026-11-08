@@ -15,7 +15,7 @@ Data (read-only):
   mapping / phases         web/public/data/today_slice.json, web/public/data/edge.json
 """
 import csv, json, os, re, statistics as st, datetime as dt, hashlib
-import special_sessions as SS
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import special_sessions as SS  # folder on sys.path first (nightly)
 import sys
 import pyarrow.parquet as pq, pyarrow as pa
 

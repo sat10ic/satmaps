@@ -14,7 +14,7 @@ Verdict  : four checks -> 4 ATTACK, 3 SELECTIVE, 2 DEFENSIVE, 0-1 STAND ASIDE; t
            holds K sessions in a row (K tuned so the average spell is >= 20 sessions). Percentiles are vs every session since 2016.
 End of day only."""
 import os, sys, json, glob, math
-import special_sessions as SS
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import special_sessions as SS  # folder on sys.path first (nightly)
 import numpy as np, pandas as pd, pyarrow.parquet as pq, pyarrow as pa
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import weights as W
 from atomic_io import write_json_atomic

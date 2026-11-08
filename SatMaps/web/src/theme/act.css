@@ -7,6 +7,21 @@
 [data-act="1"].cm-snipes, [data-act="1"] .cm-snipes { box-shadow: var(--shadow-signal); }
 [data-act="1"] .lf-hero, [data-act="1"] .plan-run { fill: var(--signal); background: var(--signal); }
 
+/* DESK block 4: the one blue element on the desk is the Copy order button */
+[data-act="1"] .desk-copy { background: var(--signal); color: var(--on-signal); }
+[data-act="1"] .desk-copy:hover:not(:disabled) { background: var(--signal-hover); }
+
+/* TONIGHT v2 block 4: the order count turns blue only when at least one pinned name is an ACT order (data-act set by the view) */
+[data-act="1"].t2-orders { color: var(--signal); font-weight: 600; }
+
+/* COMMAND v2 (8 Nov 2026): a big-buyer row turns blue only when its decision record is ACT (data-act set by the view; none tonight) */
+[data-act="1"].c2-row .t2-sym { color: var(--signal); border-bottom-color: var(--signal); }
+[data-act="1"].c2-row .c2-sbar i { background: var(--signal); }
+
 /* COMMAND (moved from views/command/command.css, 8 Nov 2026): the ACT chip and the ACT call cell in the lane bars */
 .cm-root .cm-chip[data-act="1"] { background: var(--signal); border-color: var(--signal); color: var(--on-solid); }
 .cm-root .cm-bar-row[data-act="1"] .cm-bar-call { background: var(--signal); color: var(--on-solid); }
+
+/* CARDS v2 (8 Nov 2026): the one blue element on the stock card is Copy order; its wrapper carries data-act="1" only when the row reads Ready */
+[data-act="1"] .scv-copy { background: var(--signal); color: var(--on-signal); }
+[data-act="1"] .scv-copy:hover { background: var(--signal-hover); }

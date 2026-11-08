@@ -24,6 +24,7 @@ import { HonestyLine } from "@/components/foundation/HonestyLine";
 import { GlobalKeys } from "@/components/foundation/GlobalKeys";
 import { Masthead } from "@/components/nav/MastNav";
 import { TonightScreen } from "@/views/tonight/TonightScreen";
+import { DeskScreen } from "@/views/desk/DeskScreen";
 import { REDIRECT, resolveRoute, type TabKey } from "@/lib/routes";
 import { useThemeVersion } from "@/theme/theme";
 
@@ -64,7 +65,8 @@ export default function App() {
   if (typeof window !== "undefined" && window.location.hash === "#lieflat") return <LieflatGallery />; // port-vs-template harness, not in the nav
   const onNav = nav;
   let screen: ReactNode = null;
-  if (tab === "tonight" || tab === "holdings") screen = <TonightScreen key={tv} onNav={onNav} initialStep={tab === "holdings" ? "holdings" : "weather"} />;
+  if (tab === "desk") screen = <DeskScreen key={tv} onNav={onNav} />;
+  else if (tab === "tonight" || tab === "holdings") screen =<TonightScreen key={tv} onNav={onNav} initialStep={tab === "holdings" ? "holdings" : "weather"} />;
   else if (tab === "command") screen = <CommandScreen key={tv} onNav={onNav} />;
   else if (tab === "radar") screen = <RadarScreen key={tv} onNav={onNav} />;
   else if (tab === "lab") screen = <LabScreen key={tv} onNav={onNav} />;

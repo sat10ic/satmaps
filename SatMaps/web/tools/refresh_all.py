@@ -498,6 +498,16 @@ def lab_provenance_step(env):  # A1: after decisions and lanes, so LAB's lane ma
     """tools/build_lab_provenance.py writes web/public/data/lab_provenance.json. A failure is recorded as FAILED and the nightly carries on."""
     run_optional('lab provenance', [PY, os.path.join(SAT, 'tools', 'build_lab_provenance.py')], env=env)
 
+def mood_calendar_step(E, env):  # DATA_BY_MOOD 2026-11-08: after market_state (it reads market_state.json); non-fatal
+    """web/tools/mood_calendar.py --session E writes public/data/mood_calendar.json (one mood per session, from the router history plus tonight)."""
+    run_optional('mood calendar', [PY, os.path.join(H, 'mood_calendar.py'), '--session', E.isoformat()], env=env)
+
+def evidence_cells_step(E, env):  # DATA_BY_MOOD 2026-11-08: after lane ledger and LAB; before the decision strip reads it; non-fatal
+    """study_by_mood.py adds byMood to the SELECTION_VS_RANDOM census; evidence_cells.py regenerates design/data/evidence_cells.json from it and
+    the lane ledger. A failure keeps the previous files; the decision strip then reads what exists."""
+    run_optional('study by mood', [PY, os.path.join(H, 'study_by_mood.py')], env=env)
+    run_optional('evidence cells', [PY, os.path.join(H, 'evidence_cells.py')], env=env)
+
 def decision_strip_step(E, env, run_id):
     """web/tools/decision_strip.py --session E writes public/data/decision_strip.json (the TONIGHT read). It runs after the
     lane pieces and LAB provenance, and is non-fatal and stamped like its neighbours: a failed run keeps the previous file."""
@@ -909,6 +919,7 @@ def main():
         # PE block: structure (after W4c: needs rs_quality) -> market_state -> kalman -> archetypes/theme_tells/event_guard/presence
         structure_step(E, env, run_id)     # EGE_W3 / PE_FOOTPRINT: detectors + flow scores; non-fatal; reads features + W4c, not presence
         market_state_step(E, env, run_id)  # PE_STATE: regime router, breadth, VIX, calendar; non-fatal
+        mood_calendar_step(E, env)         # DATA_BY_MOOD: one mood per session (after market_state); non-fatal
         flow_panel_step(E, env, run_id)    # FLOW-P1: observed context only; non-fatal
         kalman_step(E, env, run_id)        # PE_KALMAN: liquid-universe level/velocity; non-fatal; before archetypes
         w2_wire(E, env, run_id)            # archetypes -> theme_tells -> event_guard -> presence: after in_play (W4c)
@@ -931,6 +942,7 @@ def main():
         lanes_step(E, env, run_id)       # RB_LANES: after decisions; STALE (not a crash) while lanes.run does not exist
         lane_ledger_step(E, env, run_id) # RB_LANES forward paper: after lanes, before LAB; non-fatal (FAILED is recorded)
         lab_provenance_step(env)         # A1: after decisions and lanes; non-fatal (FAILED is recorded, the nightly continues)
+        evidence_cells_step(E, env)      # DATA_BY_MOOD: byMood census + generated evidence cells; before the decision strip reads them
         decision_strip_step(E, env, run_id)  # TONIGHT read: after lanes, lane ledger and LAB provenance; non-fatal, stamped
         snipe_ledger_step(E, env, run_id)  # W3: AFTER decisions (RB_OPS 2); non-fatal; refreshes setups.json ledgerSummary for the next run
 

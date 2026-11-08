@@ -10,7 +10,8 @@ import { cpPlot } from "@/lib/constructive";
 import { twAvg } from "@/lib/groupStats";
 import * as PlotNS from "@observablehq/plot";
 import type { Row } from "@/lib/todaySlice";
-import { edgeVerdictWord } from "@/lib/plain";
+import { edgeVerdictWord, oldEdgeScoreLine } from "@/lib/plain";
+import { ReportCardHero, ThemeCardHero, OldScoreLine, ContextTheme, type CardHero } from "./StockCardHero";
 import "./edge.css";
 import { useLeaders, useRsSeries } from "@/lib/leaders";
 import { StockSetups, rsPane, GroupTTLine } from "../leaders/LeaderPanel";
@@ -35,6 +36,8 @@ import { EdgeStrip } from "./EdgeStrip";
 import { StockCharacter } from "./StockCharacter";
 import { PeerScatter, type PeerPoint } from "./PeerScatter";
 import { WhyFiredBlockLive } from "@/components/pe/PeLinks";
+import { StockCardV2 } from "./StockCardV2";
+import { ThemeCardV2, type RowWin } from "./ThemeCardV2";
 
 // Plot's option types are very strict for channel callbacks; the charts below are typed at the data level instead.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -231,8 +234,9 @@ function LpPanel({ lp }: { lp: LpContext }) {
   );
 }
 
-export function EdgeStockDrawer({ sym, r, e: e0, edge, rowsBy, onGroup, onClose, legacy, plan, lp, arch, archData }: { sym: string; r: Row | undefined; e: EdgeStock | undefined; edge: EdgeData; rowsBy: Map<string, Row>; onGroup: (n: string) => void; onClose: () => void; legacy: ReactNode; plan?: PlanOverride; lp?: LpContext; arch?: ArchCand; archData?: ArchData }) {
+export function EdgeStockDrawer({ sym, r, e: e0, edge, rowsBy, onGroup, onClose, legacy, plan, lp, arch, archData, card }: { sym: string; r: Row | undefined; e: EdgeStock | undefined; edge: EdgeData; rowsBy: Map<string, Row>; onGroup: (n: string) => void; onClose: () => void; legacy: ReactNode; plan?: PlanOverride; lp?: LpContext; arch?: ArchCand; archData?: ArchData; card?: CardHero }) {
   const RD = useReadings();
+  const [moreOpen, setMoreOpen] = useState(false);
   const setupData = useSetups();
   const KDR = useDecisionRows(); const KST = useStructure();
   const planCard = setupData?.cards[sym];
@@ -270,22 +274,64 @@ export function EdgeStockDrawer({ sym, r, e: e0, edge, rowsBy, onGroup, onClose,
     return wrap;
   };
   const heroBottom = (w: number) => { const s = S as Series, wrap = document.createElement("div"); wrap.append(cpPlot(s, from0, w, 52, MR)); if (RSS && RSS !== "none") wrap.append(rsPane(s, from0, w, 52, MR, RSS)); return wrap; };
+  /* CARDS v2 (8 Nov 2026): a card opened from a desk row gets the designed face (StockCardV2: hero, ladder, mother/child chart, big buyers,
+     why, exit, backdrop, group, older-signal ticks). Every v1 panel keeps a place one tier down in "Everything else on this name";
+     the v1 "Where is the edge?" chart became the mother/child chart (not repeated); the five tiles and the trend-template / base / RS /
+     burst boxes are ticks on the face and full panels in LAB > Retired. */
+  if (card) return (
+    <div className="ed-root sc-card scv-root">
+      <StockCardV2 sym={sym} r={r} e={e} card={card} S={S} FP={FP} onGroup={onGroup} onClose={onClose} />
+      <details className="scv-more" data-el="SC-MORE" onToggle={(ev) => setMoreOpen((ev.currentTarget as HTMLDetailsElement).open)}>
+        <summary title="The v1 panels, unchanged: dates, context, weekly structure, selection, shared analysis, call tape, why-fired block, edge strip, barfi, closes strip and RS line, stock character, readings, KPIs, forensics, plan chart">Everything else on this name ▸</summary>
+        {moreOpen && <>
+          <div className="kit-drawer" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", padding: "2px 0" }}><KitRow rows={KDR} sym={sym} /><FlowChip st={KST} sym={sym} /></div>
+          <StockDates eDate={e.eDate} />
+          <CandidateContext sym={sym} hideScore />
+          {S && S !== "none" && <StructureLayers series={S} reference={e.pivot} stop={e.risk}/>}
+          <SelectionSummary selection={planCard?.selection ?? setupData?.stocks[sym]?.selection} />
+          <SharedAnalysisStock session={setupData?.session ?? ""} symbol={sym} hideWhenPending />
+          <Verdict v={e.verdict} gatesPass={gatesPass} />
+          {planCard && <AdvTape s={sym} c={planCard} />}
+          <WhyFiredBlockLive sym={sym} />
+          <EdgeStrip sym={sym} theme={r.sub} rs63={r.rs63Pctile} fields={lp?.cand ?? arch} exitPlan={arch?.exitPlan} />
+          <BarfiPanel s={sym} />
+          {S && S !== "none" && <div className="ed-hero"><h3><span className="ed-h3t">Closes strip and RS line (v1)</span></h3><PlotBox make={heroBottom} deps={[sym, S, RSS]} />{FP.status !== "ok" && <FootprintNone state={FP.status} />}</div>}
+          <StockCharacter sym={sym} />
+          <div className="sc-prose"><PiNote s={sym} /><ChartNote s={sym} /></div>
+          {(() => { const R0 = RD?.stocks[sym]; return <ReadingPanel r={R0} g={R0?.theme ? RD?.groups.theme[R0.theme] : undefined} />; })()}
+          <div className="ed-kpis">
+            <Kpi label="PRICE · 1D" value={`₹${e.c}`} delta={pct(d1, 2)} good={d1 == null ? null : d1 >= 0} spark={S && S !== "none" ? S.c.slice(-40) : undefined} />
+            <Kpi label="RS PERCENTILE" value={`${Math.round(r.rs63Pctile ?? 0)}`} delta={(r.rs63Pctile ?? 0) >= R.leaderRs ? "leader" : `needs ${R.leaderRs}`} good={(r.rs63Pctile ?? 0) >= R.leaderRs} />
+            <Kpi label="TREND INTENSITY" value={(e.ind.ti ?? 0).toFixed(2)} delta={e.ind.tiRising ? "▲ rising" : "▼ falling"} good={e.ind.tiRising} spark={S && S !== "none" ? S.ti.slice(-40) : undefined} />
+            <Kpi label="ADR vs ADRMAX" value={`${e.ind.adr20}%`} delta={`max ${e.ind.adrmax ?? "—"}%`} good={null} />
+            <Kpi label="RVOL" value={`${e.ind.rvol20 ?? "—"}×`} delta={(e.ind.rvol20 ?? 0) >= 1.5 ? "busy" : "quiet"} good={(e.ind.rvol20 ?? 0) >= 1.5 ? true : null} spark={S && S !== "none" ? S.v.slice(-40) : undefined} />
+            <Kpi label="REACTOR" value={r.reactor != null ? r.reactor.toFixed(1) : "—"} delta={`${e.nA}▲ ${e.nD}▼ surges`} good={e.nA > e.nD ? true : e.nD > e.nA ? false : null} />
+            <Kpi label="DCR10" value={e.ind.dcr10.toFixed(2)} delta={e.ind.dcr10 >= 0.6 ? "strong closes" : e.ind.dcr10 <= 0.4 ? "weak closes" : "mixed"} good={e.ind.dcr10 >= 0.6 ? true : e.ind.dcr10 <= 0.4 ? false : null} spark={S && S !== "none" ? S.dcr : undefined} />
+          </div>
+          {S && S !== "none" && <StockDetails S={S} e={e} r={r} edge={edge} rowsBy={rowsBy} fp={FP} />}
+          {S && S !== "none" && <StockPlan S={S} e={e} r={r} />}
+          <div className="ed-legacy">{legacy}</div>
+        </>}
+      </details>
+    </div>
+  );
   return (
-    <div className="ed-root">
-      <div className="kit-drawer" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", padding: "2px 0" }}><KitRow rows={KDR} sym={sym} /><FlowChip st={KST} sym={sym} /></div>
+    <div className={"ed-root" + (card ? " sc-card" : "")}>
+      {!card && <div className="kit-drawer" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", padding: "2px 0" }}><KitRow rows={KDR} sym={sym} /><FlowChip st={KST} sym={sym} /></div>}
       <Head title={sym} onClose={onClose} right={<><span className="ed-px">₹{e.c} <span className={d1 != null && d1 < 0 ? "down" : "up"}>{pct(d1, 2)}</span></span><EventChip ev={ev} head /></>}
         sub={<>{r.sector} › {r.ind} › <button type="button" className="ed-link" onClick={() => onGroup(r.sub)}>{r.sub}</button></>} />
+      {card && <ReportCardHero card={card} />}
       <StockDates eDate={e.eDate} />
-      <CandidateContext sym={sym} />
+      <CandidateContext sym={sym} hideScore={!!card} />
       {S && S !== "none" && <StructureLayers series={S} reference={e.pivot} stop={e.risk}/>}
-      {!ctx && <SelectionSummary selection={planCard?.selection ?? setupData?.stocks[sym]?.selection} />}
+      {!ctx && !card && <SelectionSummary selection={planCard?.selection ?? setupData?.stocks[sym]?.selection} />}
       <SharedAnalysisStock session={setupData?.session ?? ""} symbol={sym} hideWhenPending />
-      {arch ? <ArchPanel a={arch} data={archData} regime={regimeNow} /> : lp ? <LpPanel lp={lp} /> : <Verdict v={e.verdict} gatesPass={gatesPass} />}
-      {!ctx && planCard && <AdvTape s={sym} c={planCard} />}
-      <WhyFiredBlockLive sym={sym} />
+      {arch ? <ArchPanel a={arch} data={archData} regime={regimeNow} /> : lp ? <LpPanel lp={lp} /> : card ? <OldScoreLine passes={e.passes} checks={e.checks} /> : <Verdict v={e.verdict} gatesPass={gatesPass} />}
+      {!ctx && !card && planCard && <AdvTape s={sym} c={planCard} />}
+      {!card && <WhyFiredBlockLive sym={sym} />}
       {plan && <div className="ed-levels" title={plan.listLine}><span><b>₹{plan.pivot}</b> trigger</span><span><b>₹{plan.stop}</b> stop</span></div>}
-      {!ctx && <Strip checks={e.checks} viz={viz} why={why} />}
-      <EdgeStrip sym={sym} theme={r.sub} rs63={r.rs63Pctile} fields={lp?.cand ?? arch} exitPlan={arch?.exitPlan} />
+      {!ctx && !card && <Strip checks={e.checks} viz={viz} why={why} />}
+      {card ? <ContextTheme sym={sym} theme={r.sub} /> : <EdgeStrip sym={sym} theme={r.sub} rs63={r.rs63Pctile} fields={lp?.cand ?? arch} exitPlan={arch?.exitPlan} />}
       <BarfiPanel s={sym} />
       {!ctx && <StockSetups sym={sym} L={LD} />}
       <div className="ed-hero"><h3><span className="ed-h3t">Where is the edge?</span>
@@ -302,7 +348,7 @@ export function EdgeStockDrawer({ sym, r, e: e0, edge, rowsBy, onGroup, onClose,
           <PlotBox make={heroBottom} deps={[sym, S, RSS]} />
         </>}
       </div>
-      <details className="ed-details ed-layer2" open={ctx}><summary title="Plain words about how this stock usually behaves, then the raw readings behind the verdict (theme tailwind, trend quality, coil) and the 7 raw tiles. Untested, descriptive only.">LAYER 2 ▸ stock character and raw readings: how this stock usually behaves, the readings bars, the 7 raw tiles</summary><StockCharacter sym={sym} />
+      <details className="ed-details ed-layer2" open={ctx}><summary title="Plain words about how this stock usually behaves, then the raw readings behind the verdict (theme tailwind, trend quality, coil) and the 7 raw tiles. Untested, descriptive only.">{card ? "Stock character ▸" : "LAYER 2 ▸ stock character and raw readings: how this stock usually behaves, the readings bars, the 7 raw tiles"}</summary><StockCharacter sym={sym} />
       <div className="sc-prose"><PiNote s={sym} /><ChartNote s={sym} /></div>
       {(() => { const R = RD?.stocks[sym]; return <ReadingPanel r={R} g={R?.theme ? RD?.groups.theme[R.theme] : undefined} />; })()}
       <div className="ed-kpis">
@@ -316,8 +362,8 @@ export function EdgeStockDrawer({ sym, r, e: e0, edge, rowsBy, onGroup, onClose,
       </div>
 </details>
       {ctx && <details className="ed-details ed-layer2"><summary title="The breakout checklist (Minervini trend template, base shape, RS line). It is the rubric for breakouts, so it sits here and never decides a pullback or reclaim setup.">LAYER 2 ▸ the breakout checklist: trend template 8/8, base, RS line</summary><StockSetups sym={sym} L={LD} /></details>}
-      {S && S !== "none" && <details className="ed-details ed-layer2"><summary title="Descriptive tiles: they explain the stock, they never reject it">LAYER 2 ▸ forensics: the 8 stock tiles (fresh or spent, big players, closes, peers, entry ruler)</summary><StockDetails S={S} e={e} r={r} edge={edge} rowsBy={rowsBy} fp={FP} /></details>}
-      <details className="ed-details"><summary>MORE ▸ plan chart (6 months) and the previous panel</summary>{S && S !== "none" && <StockPlan S={S} e={e} r={r} />}<div className="ed-legacy">{legacy}</div></details>
+      {S && S !== "none" && <details className="ed-details ed-layer2"><summary title="Descriptive tiles: they explain the stock, they never reject it">{card ? "Forensics ▸" : "LAYER 2 ▸ forensics: the 8 stock tiles (fresh or spent, big players, closes, peers, entry ruler)"}</summary><StockDetails S={S} e={e} r={r} edge={edge} rowsBy={rowsBy} fp={FP} /></details>}
+      <details className="ed-details"><summary>{card ? "More ▸" : "MORE ▸ plan chart (6 months) and the previous panel"}</summary>{S && S !== "none" && <StockPlan S={S} e={e} r={r} />}<div className="ed-legacy">{legacy}</div></details>
     </div>
   );
 }
@@ -430,9 +476,10 @@ function StockPlan({ S, e, r }: { S: Series; e: EdgeStock; r: Row }) {
 }
 
 /* =============================== THEME =============================== */
-export function EdgeThemeDrawer({ kind, name, t, edge, rowsBy, members, meta, parents, onStock, onClose, legacy }: { parents: { ind?: string; sector?: string }; kind: "theme" | "industry"; name: string; t: EdgeTheme | undefined; edge: EdgeData; rowsBy: Map<string, Row>; members: string[]; meta: ReactNode; onStock: (s: string) => void; onClose: () => void; legacy: ReactNode }) {
+export function EdgeThemeDrawer({ kind, name, t, edge, rowsBy, members, meta, parents, onStock, onClose, legacy, rowRank, rowWin }: { rowRank?: number; rowWin?: RowWin; parents: { ind?: string; sector?: string }; kind: "theme" | "industry"; name: string; t: EdgeTheme | undefined; edge: EdgeData; rowsBy: Map<string, Row>; members: string[]; meta: ReactNode; onStock: (s: string) => void; onClose: () => void; legacy: ReactNode }) {
   const RD = useReadings();
   const LD = useLeaders();
+  const [moreOpen, setMoreOpen] = useState(false);
   if (!t) return <><Head title={name} sub={meta} onClose={onClose} /><div className="ed-empty">No edge signals for this group.</div><div className="ed-legacy">{legacy}</div></>;
   const R = edge.rules, D = edge.rankDates, uni = Object.keys(kind === "industry" ? edge.industries : edge.themes).length, par = kind === "industry" ? "sector" : "industry";
   const why = [`derived rank up ≥ ${R.climbPlaces} places in ${R.climbWindow} sessions`, `≥ ${R.broadPct}% of members above the 50-day average, not falling`, `members: strong-close surges > weak, at least ${R.minAccum}`, `money-weighted 20-day return above its ${par}'s`, `≥ 1 member: leader, ≥ ${R.tradeablePasses}/5 stock signals, ₹${R.minAdtvCr} Cr+/day`];
@@ -459,9 +506,13 @@ export function EdgeThemeDrawer({ kind, name, t, edge, rowsBy, members, meta, pa
         Plot.tip(SU, Plot.pointerX({ x: "i", y: 7, ...tip, title: (s: { s: string; i: number; dir: string }) => `${s.s} surge ${md(D[s.i]!)}\n${s.dir === "A" ? "strong" : "weak"} close` }))] }));
     return wrap; };
   return (
-    <div className="ed-root">
-      <Head title={name} sub={meta} onClose={onClose} />
-      <Verdict v={t.verdict} />
+    <div className="ed-root sc-card tcv-root">
+      {/* CARDS v2 (8 Nov 2026): the designed theme face; every v1 panel below keeps its place in "Everything else on this group" */}
+      <ThemeCardV2 kind={kind} name={name} t={t} edge={edge} rowsBy={rowsBy} members={members} meta={meta} rowRank={rowRank} rowWin={rowWin} onStock={onStock} onClose={onClose} />
+      <details className="tcv-more" data-el="TC-MORE" onToggle={(ev) => setMoreOpen((ev.currentTarget as HTMLDetailsElement).open)}>
+      <summary title="The v1 panels, unchanged: phase note, trend-template line, the five group checks, tailwind, 7 KPIs, rank and breadth chart, top 3, members and details, the previous panel">Everything else on this group ▸</summary>
+      {moreOpen && <>
+      <p className="sc-old">{`Share above the 50-day average ${Math.round(b0)}% · strong-close surges ${t.nA}, weak ${t.nD} · ${oldEdgeScoreLine(t.passes, t.checks.length)}`}</p>
       <PhaseNote p={(kind === "industry" ? edge.phase?.industries : edge.phase?.themes)?.[name]} />
       <GroupTTLine g={(kind === "industry" ? LD?.industries : LD?.themes)?.[name]} name={name} />
       <Strip checks={t.checks} viz={viz} why={why} />
@@ -488,7 +539,9 @@ export function EdgeThemeDrawer({ kind, name, t, edge, rowsBy, members, meta, pa
             <small>₹{r?.px ?? "—"} · RS {Math.round(r?.rs63Pctile ?? 0)} · <span className="ed-pd">{[0, 1, 2, 3, 4].map((k) => <i key={k} className={k < p ? "on" : ""} />)}</span> {p}/5</small></div>; }) : <div className="ed-empty">No members with data.</div>}</div>
       </div>
       <ThemeDetails kind={kind} name={name} parents={parents} members={members} rowsBy={rowsBy} edge={edge} onStock={onStock} />
-      <details className="ed-details"><summary>MORE ▸ the previous panel</summary><div className="ed-legacy">{legacy}</div></details>
+      <div className="ed-legacy">{legacy}</div>
+      </>}
+      </details>
     </div>
   );
 }

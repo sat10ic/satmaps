@@ -37,6 +37,7 @@ import { RowSpark } from "./RowSpark";
 import { TopBand } from "./TopBand";
 import { EngineFilterPill, useEngFilter } from "@/components/pe/PeLinks";
 import { GroupsCard, type Radar, type PosCopilot } from "./GroupsCard";
+import { CommandV2 } from "./CommandV2";
 import "../today/newsprint_screens.scoped.css";
 import "../today/today.css";
 import "./command.css";
@@ -125,7 +126,10 @@ export function SnipeTable({ sn, regime, brake, onOpen, events, rvol, actFor }: 
 const lpOf = (sn: Snipes | null, sym: string): LpContext | undefined => { const cand = sn?.candidates.find((x) => x.s === sym), blocked = sn?.blocked.find((x) => x.s === sym); return cand || blocked ? { s: sym, cand, blocked } : undefined; };
 
 /* ---------------------------------------------------------------- screen */
-export function CommandScreen({ onNav }: { onNav: (tab: string) => void }) {
+/* Overhaul v2 (8 Nov 2026): #command renders CommandV2 (brief design/ux_overhaul/briefs/V2_COMMAND_2026-11.md). The v1 screen is kept whole below as CommandScreenV1;
+   its panels are mounted unchanged inside the v2 drawers, and the v1 big-buyer header + bars live in LAB › Retired. */
+export function CommandScreen({ onNav }: { onNav: (tab: string) => void }) { return <CommandV2 onNav={onNav} />; }
+export function CommandScreenV1({ onNav }: { onNav: (tab: string) => void }) {
   const { regime, snipes, brake } = useRegimeEngine(); const edge = useEdge(); const { P, replay, failed } = usePresence();
   const [slice, setSlice] = useState<Slice | null>(null); const [radar, setRadar] = useState<Radar | null>(null); const [alerts, setAlerts] = useState<{ latestSession: string; events: AlertEv[] } | null>(null);
   const [pos, setPos] = useState<PosCopilot | null>(null); const [sym, setSymRaw] = useState<string | null>(null); const [arch, setArch] = useState<ArchCand | null>(null); const [h, setH] = useState(window.innerHeight);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { deskVerdictWord, oldEdgeScoreLine } from "./plain";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StateCard } from "@/components/StateCard";
@@ -207,5 +208,42 @@ describe("themeLabelPlain (RADAR reason labels)", () => {
   it("turns day counts and ADR into plain words", () => {
     expect(themeLabelPlain("follow-through 36% vs 61% over 60d")).toBe("follow-through 36% vs 61% over 60 sessions");
     expect(themeLabelPlain("leader ANTELOPUS lagged the market by 1.5 ADR over 3 sessions")).toBe("leader ANTELOPUS lagged the market by 1.5 normal days' moves over 3 sessions");
+  });
+});
+describe("stock card verdict (UX stock-card brief)", () => {
+  it("the desk verdict word carries the mood", () => {
+    expect(deskVerdictWord("STRICT_READY", "CHOPPY")).toBe("Ready in a bumpy market");
+    expect(deskVerdictWord("WATCH", "EXPANDING")).toBe("Watch in a sunny market");
+    expect(deskVerdictWord("STRICT_READY", null)).toBe("Ready in a market not read yet");
+  });
+  it("the old five-signal score is named as older and being retired", () => {
+    expect(oldEdgeScoreLine(2)).toBe("Older edge score (momentum, accumulation, catalyst, …): 2 of 5 — being retired");
+    expect(oldEdgeScoreLine(null)).toContain("– of 5");
+  });
+});
+describe("MAP v2 words", () => {
+  it("lead word reads 20 sessions against the last 5", async () => {
+    const { mapLeadWord } = await import("./plain");
+    expect(mapLeadWord(4, 1)).toBe("still leading");
+    expect(mapLeadWord(4, -1)).toBe("leading, fading");
+    expect(mapLeadWord(-2, 0.5)).toBe("new: turning up");
+    expect(mapLeadWord(-2, -0.5)).toBe("still lagging");
+    expect(mapLeadWord(null, 1)).toBe("not read");
+  });
+  it("phase words are plain and the edge status names both counts", async () => {
+    const { mapPhaseWord, mapEdgeStatus, MAP_V2_EXPLAIN } = await import("./plain");
+    expect(mapPhaseWord("COOLING OFF")).toBe("cooling off");
+    expect(mapPhaseWord(null)).toBe("no phase");
+    expect(mapEdgeStatus(0, 1)).toBe("edge engine likes 0 industries, watches 1");
+    expect(mapEdgeStatus(1, 0)).toBe("edge engine likes 1 industry, watches 0");
+    expect(mapEdgeStatus(null, null)).toBe("edge engine not read");
+    expect(MAP_V2_EXPLAIN.split(" · ")).toHaveLength(3);
+  });
+  it("hero ranks by money moved, not money traded", async () => {
+    const { mapFlowHero } = await import("./plain");
+    const h = mapFlowHero([{ label: "Finance", ret: 0.1, v: 9000 }, { label: "Industrial Products", ret: 2, v: 3000 }, { label: "Cement", ret: 1, v: 500 }, { label: "Banks", ret: -0.2, v: 10000 }, { label: "IT", ret: -1, v: 300 }], "today");
+    expect(h.text).toBe("Money went to Industrial Products and Finance today; Banks and IT lost.");
+    expect(h.title).toContain("Ranked by money moved");
+    expect(mapFlowHero([], "today").text).toBe("No group has a return for this window yet.");
   });
 });

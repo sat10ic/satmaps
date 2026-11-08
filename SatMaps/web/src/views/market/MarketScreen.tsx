@@ -34,6 +34,9 @@ import { ChartCard } from "@/components/lieflat/core";
 import { F2HairlineLine, F2Spark, type F2Event } from "@/components/lieflat/F2HairlineLine";
 
 import { F5TickRows } from "@/components/lieflat/F5TickRows";
+import { MarketV2Face, type V2Docs } from "./MarketV2Face";
+import { MARKET_V2_EXPLAIN } from "@/lib/plain";
+import { loadJson } from "@/lib/fileMeta";
 
 type Name = [string, number | null, string | null];
 interface Input { k: string; label: string; ok: boolean; val: string; pct: number | null }
@@ -90,6 +93,9 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
   const [labOpen, setLabOpen] = useState(() => takeLabIntent("market-breadth")); const [moveOpen, setMoveOpen] = useState(() => takeLabIntent("market-move")); const [learn, setLearn] = useState(false); const [range, setRange] = useState(252);
   const [setupOpen, setSetupOpen] = useState(() => new URLSearchParams(window.location.hash.split("?")[1]).get("panel") === "state");
   const [indexOpen, setIndexOpen] = useState(false);
+  const [allOpen, setAllOpen] = useState(false);
+  const [v2, setV2] = useState<{ ds: V2Docs["ds"]; cal: V2Docs["cal"]; fresh: unknown }>({ ds: null, cal: null, fresh: null });
+  useEffect(() => { let live = true; Promise.all([loadJson<V2Docs["ds"]>("decision_strip.json"), loadJson<V2Docs["cal"]>("mood_calendar.json"), loadJson("freshness.json")]).then(([ds, cal, fresh]) => { if (live) setV2({ ds, cal, fresh }); }); return () => { live = false; }; }, []);
   const [clW, setClW] = useState<"1" | "5">("5"); const [clDir, setClDir] = useState<"up" | "dn">("up"); const [clOpen, setClOpen] = useState<Cluster | null>(null);
   const { h } = useZoom();
   useEffect(() => { fetch("/data/monitor.json").then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(setD).catch((e: unknown) => setErr(String(e))); }, []);
@@ -117,12 +123,17 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
   const currentState = engineStateModel(marketState.doc, null);
   const mDays = marketState.ready ? at(marketState.doc, "days_since_flush", "value") : null;
   const nA = Hh.a50.length; /* B2: the headline breadth is regime.breadthPct (regime.py), the number COMMAND / TODAY / MAP print. No canonical 5-session history exists yet, so the hollow "ago" bead is dropped rather than mixed in from the older monitor series (chart.a50 is a different universe rule). */ const a50Now = regime?.breadthPct ?? null; const typA50 = D.bands.a50?.p50 ?? null;
+  /* v2 face (overhaul v2 grammar pass): MarketV2Face answers on the face; every v1 panel below lives in a "Read more" drawer, unchanged. */
   return (
-    <div className="sm-root ip-root ep-root mm-root mk-root mk-overhaul" style={rootStyle}>
+    <div className="sm-root ip-root ep-root mm-root mk-root mk-overhaul mk2-root" style={rootStyle}>
       <Masthead current="market" onNav={onNav} />
-      <HonestyLine screen="market" what="how strong the market is" doText="decide how much risk to take" />
-      <div className="mm-scroll">
-        <div className="mk-weather-grid">
+      <HonestyLine screen="market" what="where the market is" doText="read before sizing" />
+      <MarketV2Face docs={{ ms: marketState.doc, ds: v2.ds, cal: v2.cal, mon: D, flow: flow.doc, fresh: v2.fresh }} />
+      <p className="coherence-explainer mk2-explain" data-explains="market">{MARKET_V2_EXPLAIN}</p>
+      <div>
+        <div className="mk2-more" data-el="MK2-MORE">
+        <details className="mk-lab mk-evidence"><summary>Why this state</summary>
+          <div className="mk-weather-grid mk2-old-state">
           <StateCard pct={a50Now} sessions={Hh.d} lastFlush={regime?.lastFlush} phase={regime?.state ?? null} marketState={marketState.doc}>
             <h1><HoverTerm term={`Older headline: ${HL.head}`} detail={`${V.verdict}: ${V.inputs.filter(i => i.ok).length} of 4 checks. ${V_PLAIN[V.verdict] ?? ""}. Older regime: ${regime?.label ?? regime?.state ?? "not read"}; day ${mDays ?? "not read"} after the flush.`}>{stateSentence(marketState.doc)}</HoverTerm></h1>
             <p className="mk-size"><HoverTerm term="Size guidance" detail={`${brake?.reason ?? "Size brake not read"}. Current engine headline: ${currentState?.head ?? "not read"}. Current engine explanation: ${routerSentence(marketState.doc) ?? "not read"}. Older call: ${HL.todo}`}>{sizeWord(snipes?.sizeMultiplier ?? (brake?.active == null ? null : brake.active ? brake.strikeMultiplier ?? 0.5 : 1), brake)}</HoverTerm></p>
@@ -130,22 +141,16 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
               <HoverTerm term="INDIA VIX" detail={`${typeof at(marketState.doc,"vix","close","value") === "number" ? Number(at(marketState.doc,"vix","close","value")).toFixed(1) : "VIX not read"}, higher than ${at(marketState.doc,"vix","pctile_1y","value") ?? "not read"}% of the last year's sessions; the older rule called anything under 18 calm. Display thirds: calm / normal / high; never a sizing rule.`}>Nerves: {typeof at(marketState.doc,"vix","pctile_1y","value") !== "number" ? "not read" : Number(at(marketState.doc,"vix","pctile_1y","value")) < 33 ? "calm" : Number(at(marketState.doc,"vix","pctile_1y","value")) > 67 ? "high" : "normal"}<Band value={typeof at(marketState.doc,"vix","pctile_1y","value") === "number" ? Number(at(marketState.doc,"vix","pctile_1y","value")) : null} label="Market nerves: calm / normal / high versus its own year" /></HoverTerm>
             </div>
             <p>{moodLabel(String(at(marketState.doc,"router","state","value") ?? "not read"))}</p>
-            <BreadthRiverPanel compact currentPct={a50Now} typical={typA50} />
             <p className="mk-governance"><HoverTerm term="Context, not a trigger" detail={`${flow.doc?.governance_banner ?? "Governance banner not read"}; stamps L0?L2 state vector; never gates or sizes trades`}>These panels describe the weather. They never pick a stock or change your size.</HoverTerm></p>
           </StateCard>
-          <FlowPanel data={flow.doc} />
-        </div>
-        <p className="coherence-explainer" data-explains="market">{explainer("market")}</p>
-        <StockBehaviour docs={[marketState.doc, flow.doc, D]} />
-        <div className="mk-drawers">
-        <details className="mk-lab mk-evidence"><summary>Why this state</summary>
+          </div>
+          <p className="mk2-cap">{explainer("market")}</p>
           <div className="mk-lamps">{V.inputs.map(i => <HoverTerm key={i.k} term={i.label} detail={i.val}>{i.ok ? "✓" : "✗"} {i.label}</HoverTerm>)}</div>
           <p><HoverTerm term={V.verdict} detail={`Since ${V.since}; ${V.sessions} sessions; ${V.calmK} consecutive sessions to change; ${V.flipsPerYear} changes per year since 2016. Raw checks: ${V.raw}`}>Older rule’s call: {V.verdict === "ATTACK" ? "broad and rising" : V.verdict === "SELECTIVE" ? "be selective" : V.verdict === "DEFENSIVE" ? "be defensive" : "stand aside"}</HoverTerm></p>
           <ul>{currentState?.tests.map(t => <li key={t.label}><HoverTerm term={t.label} detail={t.word}>{t.pass === true ? "✓" : t.pass === false ? "✗" : "–"} {t.label.replace(/\s*\(R\d+\)/g, "").replace(/Post-flush/gi,"After-washout")}: {t.word === "UNDER_TEST" ? verdictWord(t.word) : t.word}</HoverTerm></li>)}</ul>
           <ul>{D.changed.map(text => <li key={text}>{text}</li>)}</ul>
         </details>
-        <details className="mk-lab mk-evidence"><summary>Nine market gauges</summary><MarketGauges ms={marketState.doc} /></details>
-        <details className="mk-lab mk-evidence" open={setupOpen} onToggle={e => setSetupOpen(e.currentTarget.open)}><summary>Which setups fire today <span className="mk-caption">&middot; {verdictWord("UNDER_TEST", String(at(marketState.doc,"router","state","value") ?? "")).toLowerCase()} &middot; attention only</span></summary>{setupOpen && <MarketEngineBlock onOpenGroupChart={openGroupChart} />}</details>
+        <details className="mk-lab mk-evidence" open={setupOpen} onToggle={e => setSetupOpen(e.currentTarget.open)}><summary title={`${verdictWord("UNDER_TEST", String(at(marketState.doc,"router","state","value") ?? ""))} · attention only`}>Which setups fire today</summary>{setupOpen && <MarketEngineBlock onOpenGroupChart={openGroupChart} />}</details>
         <details className="mk-lab mk-evidence" onToggle={e => setIndexOpen(e.currentTarget.open)}><summary>Index lines</summary>
         {indexOpen && <>
         <div className="mk-rangebar"><span className="mk-bl" title={`${Hh.d[0]} to ${last(Hh.d)}`}>CHARTS</span><details className="mk-how"><summary>how to read</summary><p>Grey band = the usual range (10th to 90th percentile since 2016). The crosshair is shared across charts. Drag inside a chart to zoom all of them.</p></details>
@@ -160,6 +165,7 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
         <details className="mk-lab" open={labOpen} onToggle={(e) => setLabOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary title="Six numbers and five breadth charts, for when you want the evidence">Breadth in detail</summary>
           {labOpen && <>
+        <BreadthRiverPanel compact currentPct={a50Now} typical={typA50} />
         <section className="mk-kpis" aria-label="Key numbers">{D.kpis.map((k0) => { /* B2: the breadth tile is regime.breadthPct too. Its old history, percentile and "typical" belong to a different universe rule, so they are dropped for this tile and the words use the gauge zones (weak under 40, strong over 60). */ const k = k0.k === "a50" && regime?.breadthPct != null ? { ...k0, v: regime.breadthPct, pct: Math.round(regime.breadthPct), spark: [], d5: null, sub: "" } : k0; return <KpiTile key={k.k} k={k} pt={plainTile(k, Hh as unknown as Record<string, (number | null)[]>, k0.k === "a50" && regime?.breadthPct != null ? null : typA50, last as (a: (number | null)[]) => number | null | undefined)} onOpen={() => jump("mk-" + k.k)} />; })}</section>
             <section className="mk-grid" aria-label="Breadth charts">
           <div className="mk-panel" id="mk-ad10">{panelHead(4, "STOCKS RISING VS FALLING EACH DAY", <>10-day net <b className={(last(Hh.ad10) ?? 0) >= 0 ? "up" : "down"}>{sgn(last(Hh.ad10))}</b></>)}<EChart group="mk" height={200} option={opts.ad} /></div>
@@ -180,9 +186,14 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
             {!cl.length && <div className="sm-empty">No theme had 2+ stocks moving 4%.</div>}</div>
         </section>}
         </details>
+        <details className="mk-lab mk-evidence" onToggle={e => setAllOpen(e.currentTarget.open)}><summary>Read all values</summary>{allOpen && <>
+          <FlowPanel data={flow.doc} />
+          <MarketGauges ms={marketState.doc} />
+          <StockBehaviour docs={[marketState.doc, flow.doc, D]} />
+        </>}</details>
         <details className="mk-lab mk-evidence" open={learn} onToggle={e => setLearn(e.currentTarget.open)}><summary>Learn</summary>{learn && <Learn D={D} inline onClose={() => setLearn(false)} />}</details>
         </div>
-        <div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Computed from end-of-day NSE data ({D.universe.rule}); percentiles compare with every session since 2016.</div>
+        <div className="sm-footer mk2-footer" title={`Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Computed from end-of-day NSE data (${D.universe.rule}); percentiles compare with every session since 2016.`}>Analytics, not advice</div>
       </div>
 
       {cell && <NamesDrawer cell={cell} D={D} onClose={() => setCell(null)} onStock={openStock} />}

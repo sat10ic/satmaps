@@ -663,9 +663,31 @@ def _teacher_lanes_from_decisions(path: Optional[str] = None) -> Set[str]:
             if isinstance(r, dict) and str(r.get("lane") or "").startswith(TEACHER_PREFIXES)}
 
 
+def _mood_by_lane(entries: Dict[str, dict], res: Dict[str, dict], cal: Optional[dict]) -> dict:
+    """byMood for one lane (DATA_BY_MOOD 2026-11-08). A fill counts in the mood of its ENTRY session. Each cell: n, mean_r, ci95,
+    last40, insufficient (n < 20). UNASSIGNED = entry session with no mood. Fills only (filled and netR numeric)."""
+    import mood_calendar as MC
+    fills = []
+    for eid, r in res.items():
+        e = entries.get(eid)
+        if e is None or not (r.get("filled") and _num(r.get("netR"))): continue
+        fills.append(dict(session=e["session"], netR=float(r["netR"])))
+    fills.sort(key=lambda x: (x["session"], x["netR"]))
+    out = {}
+    for m in MC.MOODS + ("ALL", "UNASSIGNED"):
+        rows = [f for f in fills if m == "ALL" or (MC.mood_for(cal, f["session"]) is None if m == "UNASSIGNED"
+                                                   else MC.mood_for(cal, f["session"]) == m)]
+        st = _stats(rows)
+        out[m] = dict(n=st["n"], mean_r=st["meanR"], ci95=st["ci95"], winPct=st["winPct"],
+                      last40=_stats(rows[-40:]), insufficient=st["n"] < MC.MIN_N)
+    return out
+
+
 def summarize(asof: Optional[str] = None, lane_dir: Optional[str] = None, decisions_json: Optional[str] = None,
-              backfill: Optional[dict] = None) -> dict:
+              backfill: Optional[dict] = None, calendar: Optional[dict] = None) -> dict:
     """The per-lane summary LAB reads. A lane with no ledger yet is present with n_frozen=0 and note "no lane ledger yet"."""
+    import mood_calendar as MC
+    cal = MC.load() if calendar is None else calendar
     entries_by_lane, res_by_lane, files = _blocks(lane_dir)
     report = backfill if backfill is not None else collect_entries(asof=asof)[1]
     lanes: Dict[str, dict] = {}
@@ -704,6 +726,8 @@ def summarize(asof: Optional[str] = None, lane_dir: Optional[str] = None, decisi
                                   for e in entries.values() if e.get("router_state") is not None},
                    source_file=(os.path.relpath(files[lane], SAT).replace("\\", "/") if lane in files else None),
                    note=note)
+        # DATA_BY_MOOD 2026-11-08: the lane's resolved fills by the mood of each entry's session (mood_calendar.json).
+        blk["byMood"] = _mood_by_lane(entries, res_by_lane.get(lane, {}), cal)
         lanes[lane] = blk
     return dict(
         schema=SCHEMA, asof=asof, generated=_now_ist().isoformat(timespec="seconds"),

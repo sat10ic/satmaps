@@ -1,5 +1,5 @@
 <!-- SCREEN OWNERSHIP (claim before editing a screen's files; update when done) -->
-SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD=done(local, grammar residue) · TONIGHT=LOCAL-OPUS (running) · MARKET=LOCAL-OPUS (running) · COMMAND, TODAY, MAP, RADAR, FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = free (cloud sessions may claim, one screen per session, Opus model)
+SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = free (cloud sessions may claim, one screen per session, Opus model)
 
 # SatMaps task record
 
