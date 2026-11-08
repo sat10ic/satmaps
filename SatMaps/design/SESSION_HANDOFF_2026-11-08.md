@@ -13,6 +13,17 @@ Written by the orchestrator (Claude Fable 5.1) at 21:50 IST for whoever continue
 - **Mean reversion question (owner 19:15):** answered from ledgers: lift vs random exists, absolute R does not (W5A −0.075R CI crosses 0; live dip-buy ledger last 40 −0.33R). The hand-typed "−0.58R over 40 trades" in `design/data/evidence_cells.json` is unsupported (lane ledger 0 fills) → replaced by generated cells in the by-mood brief.
 - **Muhurat 8 Nov:** special session calendar + volume masking done on the data side (`web/tools/special_sessions.py`, `design/data/special_sessions.json`); UI flag pending; 7 Nov and 8 Nov bhavcopies not ingested. Local machine task.
 
+## 1a. Who owns what while the owner travels (binding, 8 Nov 22:05)
+
+- **Cloud sessions own `SatMaps/web/src`** (the desk route, state band, grammar pass) plus their briefs, reports, captures and ledger lines.
+- **The local session owns the data side**: `web/tools`, `tools/`, `design/data`, `web/public/data` payloads, the nightly, feeds, studies, the by-mood ledgers, comps rebuilt on fresh data. It pushes to this repo after each landed piece (payloads included) with a note appended to §5 below.
+- Neither edits the other's area. A cloud session that needs a payload field asks for it in `SatMaps/TASKS.md` under "ASK LOCAL"; the local session reads that list each wave. A local change to `web/src` happens only for a payload-contract fix and is named in §5.
+- Pull before starting any wave (`git pull --rebase`); the local session does the same before pushing.
+
+## 5. Local session log (append-only; newest last)
+
+- 8 Nov 21:40 — per-mood ledger brief dispatched locally (Haiku). Expect `web/public/data/mood_calendar.json`, `byMood` in ledgers, generated `design/data/evidence_cells.json`, `decision_strip.lanes[].by_mood`.
+
 ## 2. What the cloud session should do next (in order)
 
 1. Read `.claude/memory/MEMORY.md`, this file, `design/ux_overhaul/OVERHAUL_V2_DIRECTION_2026-11-08.md`, `VISUAL_STANDARD_2026-11-08.md` (both amendments), `COHERENCE_ADDENDUM_2026-11-08.md`.
