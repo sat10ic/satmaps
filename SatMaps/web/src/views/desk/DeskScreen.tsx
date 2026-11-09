@@ -210,7 +210,7 @@ function Lanes({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t
   return (
     <Block n={2} title={`What works in ${mood} markets?`} open={["lab", "LAB"]} onNav={onNav}>
       <p className="desk-answer" data-el="D2-ANSWER">{worksSentence(drawn, thin)}</p>
-      <p className="desk-scope" data-el="D2-SCOPE" title={`Tonight's mood = small and mid state (decision_strip.json state.effective_state); other moods drawn beside it from the same lanes[].by_mood fields`}>in this state ({mood}, outlined) · all states beside it · studies to {shortDay(asof)}</p>
+      <p className="desk-scope" data-el="D2-SCOPE" title={`Tonight's mood = small and mid state (decision_strip.json state.effective_state); other moods drawn beside it from the same lanes[].by_mood fields`}>in this state (outlined) · all states beside it · studies to {shortDay(asof)}</p>
       {drawn.length > 0 ? (
         <div className="desk-sm" data-el="D2-SM" role="table" aria-label="Lanes by market mood">
           <div className="desk-sm-h" role="row" data-chart-label="1">
@@ -275,7 +275,7 @@ function Qualify({ d, onNav, onOpen }: { d: Data; onNav: (t: string) => void; on
   return (
     <Block n={3} title="Who qualifies tonight?" open={["setups", "SETUPS"]} onNav={onNav}>
       <p className="desk-answer" data-el="D3-HEAD">{nReady} {nReady === 1 ? "name is" : "names are"} ready tonight{best ? `; best report card: ${best.s}, ${score1(best.score)}` : ""}.</p>
-      <p className="desk-scope" data-rank-header title="setups.json readyAll, ranked by stocks[s].graded.score_0_100">ready tonight, ranked by report card 0–100 · all states (no per-mood data yet)</p>
+      <p className="desk-scope" data-rank-header title="setups.json readyAll, ranked by stocks[s].graded.score_0_100">ready tonight, ranked by report card · all states (no per-mood data yet)</p>
       {!d.pr && <Missing>Big-buyer list missing tonight: no big-buyer marks.</Missing>}
       <div className="desk-swarm" data-el="D3-SWARM" role="img" aria-label={`${graded.length} graded names on a 0 to 100 report card; ${ready.length} ready names in ink`} style={{ height: `${BOX}px` }}>
         {sw.dots.map((t) => <i key={t.s} className={`${t.ready ? "is-ready" : ""}${t.big ? " is-big" : ""}`} title={`${t.s} · report card ${score1(t.score)}${t.ready ? " · ready tonight" : ""}${t.big ? " · big buyers" : ""}`} style={{ left: `calc(${t.x}% + ${(t.dx * (t.size / 2 + 0.5)).toFixed(1)}px)`, bottom: `${t.y}px`, width: `${t.size}px`, height: `${t.size}px` }} />)}
