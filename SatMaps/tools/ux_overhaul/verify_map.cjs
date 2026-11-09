@@ -88,7 +88,7 @@ function faceWords() {
     const qOf = (x, y) => (x > 0 ? (y > 0 ? 'lead' : 'fade') : y > 0 ? 'new' : 'lag');
     check(dots.every((d) => d.q === qOf(d.x, d.y)), 'Every dot sits in the quadrant its two leads name (same rule as mapLeadWord)');
     check(dots.every((d) => d.tail === 4), 'Every dot has a 3-session tail (4 points) from real per-session idx history', dots.map((d) => d.tail));
-    const qn = await page.locator('[data-el=M2-SEC] [data-quad-name]').allInnerTexts();
+    const qn = await page.locator('[data-el=M2-SEC] [data-quad-name]').evaluateAll((els) => els.map((e) => e.textContent));
     check(qn.length === 4 && new Set(qn).size === 4, 'Quadrant names printed once each', qn);
     const b2text = await page.locator('[data-el=M2-B2]').innerText();
     check((b2text.match(/still lagging/g) || []).length === 1, 'Block 2 says "still lagging" once (was 8 times)', (b2text.match(/still lagging/g) || []).length);
@@ -129,7 +129,7 @@ function faceWords() {
       check(await d.locator(sel).count() >= 1, `Drawer ${el} mounts its v1 component`, sel);
       if (el === 'M2-D-LEAD') { const rows = await d.locator('li.m2-srow').count(); check(rows === secs.length && (await d.locator('[data-cell]').count()) === 20 * rows, 'Drawer "Sector lead, 20 sessions" keeps the running-lead bars (20 per sector)', rows); check(/today vs index/.test(await d.innerText()), 'Drawer names its today column "today vs index" (not the map\'s plain return)'); }
       if (el === 'M2-D-SUB') { const h4 = await d.locator('h4').innerText(); check(/sub-industries/i.test(h4), 'Drawer "Sub-industries climbing" opens on sub-industries', h4);
-        const deltas = await d.locator('svg text[text-anchor=end]').allInnerTexts(); const dl = deltas.filter((t) => /^[▲▼]/.test(t)); check(dl.length > 0 && dl.every((t) => t.startsWith('▲')), 'Drawer climbs print ▲ (top 8 climbers)', dl);
+        const deltas = await d.locator('svg text').evaluateAll((els) => els.map((e) => e.textContent.trim())); const dl = deltas.filter((t) => /^[▲▼]/.test(t)); check(dl.length > 0 && dl.every((t) => t.startsWith('▲')), 'Drawer climbs print ▲ (top 8 climbers)', dl);
         check((await d.locator('circle[fill*="signal"], circle[fill="#1f3bff"], circle[fill="var(--signal)"]').count()) === 0, 'No Electric Blue row in the drawer'); }
       await d.locator('summary').click();
     }
@@ -187,6 +187,8 @@ function faceWords() {
     }
     // LAB › Retired still mounts
     await p2.goto(`${BASE}/#lab`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+    const outer = p2.locator('[data-el=LB2-RETIRED] > summary'); /* LAB v2 wraps every retired view in one closed drawer: open it first */
+    if (await outer.count()) { await outer.first().waitFor({ timeout: 30000 }); await outer.first().click(); await p2.waitForTimeout(800); }
     const ret = p2.locator('summary', { hasText: 'Retired MAP views' });
     await ret.first().waitFor({ timeout: 30000 }); await ret.first().click(); await p2.waitForTimeout(1500);
     check(await p2.locator('.lb-retired .mp-panel').count() >= 1, 'LAB › Retired mounts the CLASSIC sector dot plot');

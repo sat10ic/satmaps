@@ -170,7 +170,7 @@ export function GroupMultiples({ ranked, small, onOpenSymbol, onOpenInd, narrow 
         <div className="f2-g is-lead f2-ghead" aria-hidden="true" data-chart-label>
           <span>where the {lead.reduce((s, g) => s + g.edge, 0)} tight and strong names are</span><span>coiling</span>
           <span className="f2-ax"><b>← looser</b><b>tightness today</b><b>tighter →</b></span>
-          <span className="f2-hx"><b>{d0[0]?.slice(5) ?? ""}</b><b>stocks up: green = most rose</b><b>{d0[d0.length - 1]?.slice(5) ?? ""}</b></span>
+          <span className="f2-hx"><b>{d0[0]?.slice(5) ?? ""}</b><b>green = most up</b><b>{d0[d0.length - 1]?.slice(5) ?? ""}</b></span>
         </div>
         <ol className="f2-glist">
           {lead.map((g) => <GroupLine key={g.name} g={g} lead rank={rankOf.get(g.name) ?? null} onOpenSymbol={onOpenSymbol} onOpenInd={onOpenInd} />)}

@@ -156,12 +156,12 @@ export type BarRow = { k: string; label: string; n: number };
 export function RestBar({ total, rows, onPick, legend }: { total: number; rows: BarRow[]; onPick: (k: string) => void; legend?: boolean }) {
   return (
     <div className="ipv2-bar" data-el="I2-RESTBAR">
-      <div className="ipv2-track" role="group" aria-label={`${total} not near a buy point`} title={`${total} not near a buy point. Resting = building a base, sideways after the listing run. Rising or falling = above or below its 20-session average. Tap a part to list those names.`}>
+      <div className="ipv2-track" role="group" aria-label={`${total} not near their 20-session high`} title={`${total} not near their 20-session high (the price rule behind the tiles). Resting = building a base, sideways after the listing run. Rising or falling = above or below its 20-session average. Tap a part to list those names.`}>
         {rows.filter((r) => r.n > 0).map((r) => (
           <button key={r.k} type="button" className={`ipv2-seg is-${r.k}`} style={{ width: `${(100 * r.n) / Math.max(1, total)}%` }}
             onClick={() => onPick(r.k)} title={`${r.n} ${r.label}: list them`} data-chart-label>{r.n} {r.label}</button>))}
       </div>
-      {legend ? <p className="t2-cap ipv2-legend" data-chart-label><span><i className="sw is-rest" />resting = building a base</span><span><i className="sw is-up" />rising = above its 20-session average</span><span><i className="sw is-down" />falling = below it</span><span>tap a part to list it</span></p>
+      {legend ? <p className="t2-cap ipv2-legend" data-chart-label><span><i className="sw is-rest" />resting = in a base, not near its high</span><span><i className="sw is-up" />rising = above its 20-session average</span><span><i className="sw is-down" />falling = below it</span><span>tap a part to list it</span></p>
         : <p className="ipv2-note">{total} not near a buy point. Resting = building a base, sideways after the listing run. Rising or falling = above or below its 20-session average. Tap a part to list those names.</p>}
     </div>
   );

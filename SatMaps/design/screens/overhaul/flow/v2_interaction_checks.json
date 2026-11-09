@@ -1,7 +1,7 @@
 {
   "pass": true,
-  "count": 44,
-  "passed": 44,
+  "count": 50,
+  "passed": 50,
   "payload": {
     "total": 609,
     "ULTRA": 17,
@@ -132,46 +132,94 @@
     },
     {
       "pass": true,
-      "message": "Rows ordered by share coiling, highest first",
-      "details": [
-        1,
-        0.714,
-        0.7,
-        0.6,
-        0.577,
-        0.571,
-        0.563,
-        0.55,
-        0.538,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.478,
-        0.429,
-        0.417,
-        0.417,
-        0.4,
-        0.364,
-        0.364,
-        0.361,
-        0.346,
-        0.333,
-        0.333,
-        0.333,
-        0.308,
-        0.286,
-        0.286,
-        0.286,
-        0.273,
-        0.263,
-        0.2,
-        0.2,
-        0.167,
-        0.167
-      ]
+      "message": "Lead group = exactly the industries holding a tight-and-strong name; every industry appears once",
+      "details": {
+        "lead": [
+          "Gas",
+          "Pharmaceuticals & Biotechnology",
+          "Agricultural Food & other Products",
+          "Leisure Services",
+          "Realty",
+          "Auto Components",
+          "Finance",
+          "Industrial Products",
+          "Consumer Durables",
+          "Industrial Manufacturing"
+        ],
+        "edgeInds": [
+          "Finance",
+          "Industrial Products",
+          "Pharmaceuticals & Biotechnology",
+          "Realty",
+          "Leisure Services",
+          "Auto Components",
+          "Consumer Durables",
+          "Gas",
+          "Agricultural Food & other Products",
+          "Industrial Manufacturing"
+        ]
+      }
+    },
+    {
+      "pass": true,
+      "message": "Lead rows and quiet rows each ordered by share coiling, highest first",
+      "details": {
+        "lead": [
+          0.714,
+          0.571,
+          0.563,
+          0.538,
+          0.5,
+          0.364,
+          0.361,
+          0.346,
+          0.308,
+          0.263
+        ],
+        "quiet": [
+          1,
+          0.7,
+          0.6,
+          0.577,
+          0.55,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.478,
+          0.429,
+          0.417,
+          0.417,
+          0.4,
+          0.364,
+          0.333,
+          0.333,
+          0.333,
+          0.286,
+          0.286,
+          0.286,
+          0.273,
+          0.2,
+          0.2,
+          0.167,
+          0.167
+        ]
+      }
+    },
+    {
+      "pass": true,
+      "message": "Lead group sits above the quiet groups"
+    },
+    {
+      "pass": true,
+      "message": "Lead industry names are readable in full (no ellipsis)",
+      "details": []
+    },
+    {
+      "pass": true,
+      "message": "Together row: one up/down bar per session (20)",
+      "details": 20
     },
     {
       "pass": true,
@@ -196,7 +244,7 @@
     },
     {
       "pass": true,
-      "message": "Heat strip: 20 sessions where up20 exists",
+      "message": "Aligned heat matrix: 20 sessions on every lead row, none on quiet rows (their series in hover and Read all values)",
       "details": []
     },
     {
@@ -211,7 +259,7 @@
     {
       "pass": true,
       "message": "Block 1 header states rank basis and state scope",
-      "details": "ranked by share coiling today · groups of 5+ names · all states (no per-mood data yet)"
+      "details": "ranked by share coiling today, groups holding a tight-and-strong name first · groups of 5+ names · all states (no per-mood data yet)"
     },
     {
       "pass": true,
@@ -261,7 +309,39 @@
     },
     {
       "pass": true,
-      "message": "Every block 2 row has a tightness ruler dot and a strength bar"
+      "message": "Zoomed plot: one dot and one label per tight-and-strong name",
+      "details": {
+        "dots": 18,
+        "labels": 18
+      }
+    },
+    {
+      "pass": true,
+      "message": "Ranked list keeps every tightness and strength value",
+      "details": [
+        "7.0 · 94",
+        "9.8 · 83",
+        "10.5 · 97",
+        "10.5 · 81",
+        "11.2 · 95",
+        "11.3 · 77",
+        "12.2 · 98",
+        "13.1 · 78",
+        "13.8 · 98",
+        "13.9 · 96",
+        "13.9 · 95",
+        "14.2 · 87",
+        "14.5 · 83",
+        "14.7 · 98",
+        "14.8 · 98",
+        "14.8 · 100",
+        "14.9 · 97",
+        "15.0 · 76"
+      ]
+    },
+    {
+      "pass": true,
+      "message": "Volume in the row hovers is marked as a short special session (8 Nov)"
     },
     {
       "pass": true,
@@ -300,7 +380,7 @@
     },
     {
       "pass": true,
-      "message": "Face words 131 (<= 180; 283 counting chart labels)",
+      "message": "Face words 137 (<= 180; 292 counting chart labels)",
       "details": [
         "Mood: bumpy for small and mid caps (choppy)",
         "large caps sunny (expanding)",
@@ -313,7 +393,7 @@
         ".",
         "1",
         "Which groups are coiling together?",
-        "ranked by share coiling today · groups of",
+        "ranked by share coiling today, groups holding a tight-and-strong name first · groups of",
         "5",
         "+ names ·",
         "all states (no per-mood data yet)",
@@ -345,10 +425,10 @@
       "pass": true,
       "message": "An industry name opens the coil map drawer zoomed into that industry",
       "details": {
-        "first": "Oil",
+        "first": "Gas",
         "zoom": {
           "open": true,
-          "title": "Oil: names by tightness and relative strength"
+          "title": "Gas: names by tightness and relative strength"
         }
       }
     },

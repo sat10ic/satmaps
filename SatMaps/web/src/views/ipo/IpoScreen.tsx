@@ -151,8 +151,8 @@ export function IpoScreen({ onNav }: { onNav: (t: string) => void }) {
         </section>
         <Block n={1} q={nNear ? "Which listings are near their 20-session high?" : "Which listings are closest to their 20-session high?"} el="I2-B1"
           side={<p className="t2-list-h" data-rank-header data-scope="pooled" title="Sorted worth watching first, then by distance to the 20-session high. The word at the top right of each tile is the IPO rules' call (decisions.json IPO_WINDOW lane), else the IPO specialist word.">sorted: worth watching first · all states (no per-mood data yet)</p>}>
-          <TileLegend />
           <CountStrip xs={cardXs} worth={(x) => isWorth(x, callOf(x.s))} />
+          <TileLegend />
           <div className="ipv2-cards">{cardXs.map((x) => <NearCard key={x.s} x={x} closest={!nNear} callWord={callOf(x.s)} onOpen={setSel} />)}</div>
         </Block>
         <div className="i2-row">
@@ -341,7 +341,7 @@ export function IpoPanel({ x, onClose, onFull }: { x: IpoItem; onClose: () => vo
     <div className="ed-root">
       <Head title={x.s} onClose={onClose} right={<span className="ed-px">₹{x.close} <span className={(x.retI ?? x.retL) < 0 ? "down" : "up"}>{pct(x.retI ?? x.retL, 1)} {x.issue ? "vs issue" : "vs day-1"}</span></span>} sub={<>{x.company ?? ""} · {x.sector ?? "sector not mapped"}{onFull && <> · <button type="button" className="ed-link" onClick={onFull}>open the full stock panel ▸</button></>}</>} />
       {x.kind === "ipo"
-        ? <><div className="sm-flag-bar">What the IPO rules say</div><div className="ed-verdict"><span className={`ed-stamp ${x.v === "EDGE" ? "is-edge" : "is-wait"}`} title={sp.hover}>{sp.body}</span><div className="ed-vtext">{x.why}</div></div></>
+        ? <><div className="sm-flag-bar">What the IPO rules say</div><div className="ed-verdict"><span className={`ed-stamp ${x.v === "EDGE" ? "is-edge" : "is-wait"}`} title={sp.hover}>{x.v === "EDGE" ? "setup ready" : sp.body}</span><div className="ed-vtext">{x.why}</div></div></>
         : <div className="ed-verdict"><span className="ed-stamp is-wait" title={ipoSpecialistWord("NOT AN IPO").hover}>not an IPO</span><div className="ed-vtext">{x.why}</div></div>}
       <SelectionSummary selection={x.selection} /><SpecialistNote kind="IPO" text={ipoLine(x)} />
       <PiNote s={x.s} />

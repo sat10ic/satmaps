@@ -309,7 +309,7 @@ function Sectors({ sec }: { sec: { d: string[]; rows: { sector: string; n: numbe
   const d = sec!.d;
   return (
     <section className="mk2-sec" data-el="MK2-SECTORS">
-      <h2 data-rank-header="1">Which sectors lead? <span className="mk2-cap" title={`monitor.secHeat: share of each sector's stocks above their 50-day average, wider NSE list, ${d[0]} to ${d[d.length - 1]}; darker green = more of the sector's stocks above, paper = few; scope ${SCOPE}`}>ranked by share above 50-day · {d.length} sessions · <span data-scope="1">{SCOPE}</span></span></h2>
+      <h2 data-rank-header="1">Which sectors lead? <span className="mk2-cap" title={`monitor.secHeat: share of each sector's stocks above their 50-day average, wider NSE list, ${d[0]} to ${d[d.length - 1]}; darker green = more of the sector's stocks above, paper = few; scope ${SCOPE}`}>ranked by share above 50-day · {d.length} sessions · <span className="mk2-scope" data-scope="1">{SCOPE}</span></span></h2>
       <div className="mk2-heat" role="img" aria-label="Sectors by session, green = most stocks above their 50-day average">
         {rows.map((r) => (
           <div key={r.sector} className="mk2-hr" data-sector={r.sector}>
@@ -332,7 +332,7 @@ function Industries({ ms }: { ms: unknown }) {
   if (!bars.length) return <section className="mk2-ind" data-el="MK2-INDUSTRIES"><p className="mk2-grey">Industry leaders not in payload.</p></section>;
   return (
     <section className="mk2-ind" data-el="MK2-INDUSTRIES">
-      <h2 data-rank-header="1">Industries leading and lagging <span className="mk2-cap" title={`market_state.groups 20d top / bottom, ${uni ?? "?"}-name list (market_state.breadth.universe); (unmapped) left out; scope ${SCOPE}`}>ranked by share up, 20 sessions · <span data-scope="1">{SCOPE}</span></span></h2>
+      <h2 data-rank-header="1">Industries leading and lagging <span className="mk2-cap" title={`market_state.groups 20d top / bottom, ${uni ?? "?"}-name list (market_state.breadth.universe); (unmapped) left out; scope ${SCOPE}`}>ranked by share up, 20 sessions · <span className="mk2-scope" data-scope="1">{SCOPE}</span></span></h2>
       <div className="mk2-bars">
         {bars.map((b) => (
           <div key={b.name} className={`mk2-ib s-${b.side}${b.small ? " is-small" : ""}`} data-share="1" data-n={b.n} data-unranked={b.small ? "true" : "false"} title={`${b.name}: ${b.share.toFixed(1)} of 100 up over 20 sessions; ${b.d5 != null ? `${b.d5.toFixed(0)} of 100 over 5 sessions; ` : ""}${b.n} stocks`}>

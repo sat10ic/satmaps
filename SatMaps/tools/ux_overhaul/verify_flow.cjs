@@ -92,7 +92,10 @@ function faceWords(withLabels) {
       const li = [...document.querySelectorAll('[data-el=F2-GROUPS] li[data-ind]')];
       const small = document.querySelector('[data-el=F2-GROUPS] li[data-small]');
       return {
-        rows: li.map((e) => ({ ind: e.dataset.ind, share: +e.dataset.share, n: +e.dataset.n, dots: e.querySelectorAll('circle[data-sym]').length, heat: e.querySelectorAll('.f2-heat rect[data-cell]').length })),
+        rows: li.map((e) => ({ ind: e.dataset.ind, lead: e.dataset.lead === 'true', share: +e.dataset.share, n: +e.dataset.n, dots: e.querySelectorAll('circle[data-sym]').length, heat: e.querySelectorAll('.f2-heat rect[data-cell]').length,
+          nameCut: e.dataset.lead === 'true' ? (() => { const b = e.querySelector('.f2-gname'); return b.scrollWidth > b.clientWidth + 1; })() : false, edgeDots: e.querySelectorAll('circle[data-kind=edge]').length })),
+        together: document.querySelectorAll('[data-el=F2-TOGETHER] rect.f2-tu').length,
+        leadTop: (document.querySelector('[data-el=F2-LEAD]')?.getBoundingClientRect().top ?? 0) < (document.querySelector('[data-el=F2-QUIET]')?.getBoundingClientRect().top ?? 0),
         dots: document.querySelectorAll('[data-el=F2-GROUPS] circle[data-sym]').length,
         rust: [...document.querySelectorAll('[data-el=F2-GROUPS] circle[data-kind=edge]')].map((c) => c.dataset.sym).sort(),
         small: small ? { text: small.textContent, unranked: small.dataset.unranked, dots: small.querySelectorAll('circle[data-sym]').length } : null,
@@ -100,21 +103,33 @@ function faceWords(withLabels) {
       };
     });
     check(g.rows.length === P.ranked, 'One ranked row per industry with 5+ names', { rows: g.rows.length, expected: P.ranked });
-    check(g.rows.every((r, i) => i === 0 || g.rows[i - 1].share >= r.share), 'Rows ordered by share coiling, highest first', g.rows.map((r) => r.share));
+    const lead = g.rows.filter((r) => r.lead), quiet = g.rows.filter((r) => !r.lead);
+    const desc = (a) => a.every((r, i) => i === 0 || a[i - 1].share >= r.share);
+    const edgeInds = new Set(edges.map((x) => x.ind));
+    check(lead.length === edgeInds.size && lead.every((r) => edgeInds.has(r.ind) && r.edgeDots > 0) && quiet.every((r) => !edgeInds.has(r.ind)), 'Lead group = exactly the industries holding a tight-and-strong name; every industry appears once', { lead: lead.map((r) => r.ind), edgeInds: [...edgeInds] });
+    check(desc(lead) && desc(quiet), 'Lead rows and quiet rows each ordered by share coiling, highest first', { lead: lead.map((r) => r.share), quiet: quiet.map((r) => r.share) });
+    check(g.leadTop, 'Lead group sits above the quiet groups');
+    check(lead.every((r) => !r.nameCut), 'Lead industry names are readable in full (no ellipsis)', lead.filter((r) => r.nameCut).map((r) => r.ind));
+    check(g.together === 20, 'Together row: one up/down bar per session (20)', g.together);
     check(g.rows.every((r) => r.dots === r.n && r.n >= 5), 'Every row draws one dot per name', g.rows.filter((r) => r.dots !== r.n));
     check(g.dots === P.total, 'Block 1 draws every name on the list (ranked rows + small-group row)', { dots: g.dots, total: P.total });
     check(JSON.stringify(g.rust) === JSON.stringify(edges.map((e) => e.s).sort()), 'Rust dots are exactly the tight-and-strong names', { rust: g.rust.length, edges: P.edges });
-    check(g.rows.every((r) => r.heat === (up20.has(r.ind) ? 20 : 0)), 'Heat strip: 20 sessions where up20 exists', g.rows.filter((r) => r.heat !== (up20.has(r.ind) ? 20 : 0)));
+    check(g.rows.every((r) => r.heat === (r.lead && up20.has(r.ind) ? 20 : 0)), 'Aligned heat matrix: 20 sessions on every lead row, none on quiet rows (their series in hover and Read all values)', g.rows.filter((r) => r.heat !== (r.lead && up20.has(r.ind) ? 20 : 0)));
     check(P.small === 0 ? g.small == null : g.small && g.small.text.includes('n too small') && g.small.unranked === 'true', 'Small groups fold into one row marked n too small, not ranked', g.small);
     check(/ranked by/i.test(g.header) && g.header.includes('all states (no per-mood data yet)'), 'Block 1 header states rank basis and state scope', g.header);
 
     // block 2: ranked rulers
     const e = await page.evaluate(() => ({
-      rows: [...document.querySelectorAll('[data-el=F2-EDGES] li[data-sym]')].map((li) => ({ s: li.dataset.sym, rmv: +li.dataset.rmv, ruler: li.querySelectorAll('svg.f2-ruler circle.f2-dot').length, rs: li.querySelectorAll('svg.f2-rs').length })),
+      rows: [...document.querySelectorAll('[data-el=F2-EDGES] li[data-sym]')].map((li) => ({ s: li.dataset.sym, rmv: +li.dataset.rmv, vals: li.querySelector('.f2-tv')?.textContent ?? '', flag: (li.getAttribute('title') || '').includes('short special session') })),
+      plotDots: [...document.querySelectorAll('[data-el=F2-EDGES] svg.f2-eplot g[data-sym]')].map((g) => g.dataset.sym).sort(),
+      labels: [...document.querySelectorAll('[data-el=F2-EDGES] svg.f2-eplot text.f2-plab')].map((t) => t.textContent).sort(),
       header: document.querySelector('[data-el=F2-EDGES] [data-rank-header]')?.textContent ?? '',
     }));
     check(e.rows.map((r) => r.s).join() === edges.map((x) => x.s).join(), 'Block 2 lists every tight-and-strong name, ranked by tightness', { got: e.rows.map((r) => r.s), expected: edges.map((x) => x.s) });
-    check(e.rows.every((r) => r.ruler === 1 && r.rs === 1), 'Every block 2 row has a tightness ruler dot and a strength bar');
+    const want = edges.map((x) => x.s).sort();
+    check(JSON.stringify(e.plotDots) === JSON.stringify(want) && JSON.stringify(e.labels) === JSON.stringify(want), 'Zoomed plot: one dot and one label per tight-and-strong name', { dots: e.plotDots.length, labels: e.labels.length });
+    check(e.rows.every((r, i) => r.vals === `${edges[i].rmvTrue.toFixed(1)} · ${Math.round(edges[i].rsPct)}`), 'Ranked list keeps every tightness and strength value', e.rows.map((r) => r.vals));
+    check(setups.flowCohortAsOf !== '2026-11-08' || e.rows.every((r) => r.flag), 'Volume in the row hovers is marked as a short special session (8 Nov)');
     check(/ranked by tightness/i.test(e.header) && e.header.includes('all states (no per-mood data yet)'), 'Block 2 header states rank basis and state scope', e.header);
 
     // grammar: no black bars, no diamond, no blue, words, height

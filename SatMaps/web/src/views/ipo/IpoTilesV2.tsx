@@ -35,14 +35,14 @@ export function VolGlyph({ r }: { r: number | null }) {
 export function ChangedTile({ L, on, filter }: { L: IpoItem[]; on: (s: string) => void; filter: (s: Set<string>, label: string) => void }) {
   const X = L.filter(live) as X[];
   const G: [string, string, X[], (x: X) => string][] = [
-    ["NEWLY NEAR A BUY POINT", "is-edge", X.filter((x) => x.v === "EDGE" && x.vWk !== "EDGE"), (x) => (x.bo ? "breakout" : `${x.dist?.toFixed(1)}% to go`)],
+    ["NEWLY SETUP READY (SPECIALIST)", "is-edge", X.filter((x) => x.v === "EDGE" && x.vWk !== "EDGE"), (x) => (x.bo ? "breakout" : `${x.dist?.toFixed(1)}% to go`)],
     ["BROKE OUT", "is-bo", X.filter((x) => x.boWk.length).sort((a, b) => Math.max(...b.boWk.map((q) => q[1])) - Math.max(...a.boWk.map((q) => q[1]))), (x) => { const q = x.boWk[x.boWk.length - 1]!; return `${q[0].slice(8)}/${q[0].slice(5, 7)} ${q[1].toFixed(1)}× vol`; }],
     ["BASE FAILED", "is-broke", X.filter((x) => x.brokeWk), (x) => `under ₹${Math.round(x.baseLow)}`],
-    ["NO LONGER NEAR A BUY POINT", "is-lost", X.filter((x) => x.vWk === "EDGE" && x.v !== "EDGE"), (x) => x.v.toLowerCase()],
+    ["NO LONGER SETUP READY (SPECIALIST)", "is-lost", X.filter((x) => x.vWk === "EDGE" && x.v !== "EDGE"), (x) => x.v.toLowerCase()],
   ];
   return (
     <details className="ip-tile iv-changed ip-chg" open>
-      <summary><b>What changed since last week?</b> {G.map(([t, , A]) => `${A.length} ${({ "NEWLY NEAR A BUY POINT": "new", "BROKE OUT": "broke out", "BASE FAILED": "failed", "NO LONGER NEAR A BUY POINT": "dropped out" } as Record<string, string>)[t] ?? t.toLowerCase()}`).join(" · ")}</summary>
+      <summary><b>What changed since last week?</b> {G.map(([t, , A]) => `${A.length} ${({ "NEWLY SETUP READY (SPECIALIST)": "new", "BROKE OUT": "broke out", "BASE FAILED": "failed", "NO LONGER SETUP READY (SPECIALIST)": "dropped out" } as Record<string, string>)[t] ?? t.toLowerCase()}`).join(" · ")}</summary>
       <div className="iv-cgrid">{G.map(([t, cls, A, note]) => (
         <div key={t} className={"iv-cg " + cls}>
           <div className="iv-cgh"><b>{t}{t === "BROKE OUT" && <small className="iv-rankbasis"> · sorted by volume on the day</small>}</b><span>{A.length}</span></div>

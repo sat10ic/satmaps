@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildCoil } from "@/lib/conceptCoil";
-import { FLOW_V2_EXPLAIN, groupRows, heatFill, stackCounts, swarm, tx, dotKind, AXIS_MAX } from "./flowV2";
+import { FLOW_V2_EXPLAIN, groupRows, heatFill, stackCounts, swarm, tx, dotKind, AXIS_MAX, specialFlag } from "./flowV2";
 import type { Up20 } from "@/lib/up20";
 
 /* Fixture: Pharma has 5 names (ranked), Autos 2 (small, folded). */
@@ -64,5 +64,9 @@ describe("FLOW v2 face data", () => {
   it("explainer is one line with three terms", () => {
     expect(FLOW_V2_EXPLAIN.split(" · ")).toHaveLength(3);
     expect(FLOW_V2_EXPLAIN).not.toMatch(/\n/);
+  });
+  it("8 Nov volume is marked from the shared special-session list; other days are not", () => {
+    expect(specialFlag("2026-11-08")).toContain("short special session");
+    expect(specialFlag("2026-11-06")).toBe("");
   });
 });
