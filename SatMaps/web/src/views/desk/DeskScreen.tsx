@@ -228,7 +228,7 @@ function Lanes({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t
           {nullTonight.length > 0 && <span className="desk-thin-i">{nullTonight.map((r) => cap(r.short)).join(", ")} <em className="desk-nc">tonight not counted</em></span>}
         </p>
       )}
-      <p className="desk-legend" data-chart-label="1" data-explains="1"><i className="desk-lg-dot" /> average <i className="desk-lg-wh" /> likely range · right of centre = better than random picks (dip-buys: R per trade)</p>
+      <p className="desk-legend" data-chart-label="1" data-explains="1"><i className="desk-lg-dot" /> average <i className="desk-lg-wh" /> likely range · right of centre = better than random picks (leaders bought on a dip: R per trade)</p>
     </Block>
   );
 }
@@ -238,7 +238,7 @@ function SmRowView({ r, mood }: { r: SmRow; mood: Mood }) {
     <div className="desk-sm-r" role="row" data-lane={r.id} data-tone={r.tone}>
       <span className="desk-sm-n"><b data-chart-label="1">{r.name}</b><em className={`desk-vw tone-${r.tone}`}>{c.verdict}</em></span>
       {MOODS.map((m) => <CellView key={m} c={r.cells[m]} unit={r.unit} tonight={m === mood} />)}
-      <span className="desk-sm-t">{r.id === "LEADER_PULLBACK" ? <em className="desk-nc" title="The dip-buy ledger has no count of names tonight" data-chart-label="1">—</em> : <Squares n={r.tonight} />}</span>
+      <span className="desk-sm-t">{r.id === "LEADER_PULLBACK" ? <em className="desk-nc" title="The leader dip ledger has no count of names tonight" data-chart-label="1">—</em> : <Squares n={r.tonight} />}</span>
     </div>
   );
 }
@@ -318,9 +318,9 @@ function Size({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t:
   const copy = async () => { try { await navigator.clipboard?.writeText(text); setCopied(true); } catch { setCopied(false); } };
   return (
     <Block n={4} title="How much?" open={["tonight", "TONIGHT"]} onNav={onNav}>
-      {ok ? <p className="desk-size" data-el="D4-SIZE">{pct(p.size)} of capital per trade</p> : <Missing el="D4-SIZE">Size not read tonight: the setups file or its mood multiplier is missing.</Missing>}
+      {ok ? <p className="desk-size" data-el="D4-SIZE">{`${pct(p.size)} of capital per trade`}</p> : <Missing el="D4-SIZE">Size not read tonight: the setups file or its mood multiplier is missing.</Missing>}
       {!d.lp && <Missing>Lab file missing: evidence step assumed at full size.</Missing>}
-      {!d.sb && <Missing>Dip-buy ledger missing: brake step assumed off.</Missing>}
+      {!d.sb && <Missing>Leader dip ledger missing: brake step assumed off.</Missing>}
       {ok && <Waterfall steps={steps} base={p.base} />}
       <div className="desk-order" data-act="1" data-el="D4-ORDER">
         {top ? (
@@ -424,7 +424,7 @@ function Drawer({ d, effMood, missing }: { d: Data; effMood: Mood | null; missin
         <p>Stocks moving together: {d.ms?.absorption?.tercile_label ?? "n/a"} ({d.ms?.absorption?.fixed_bucket_label ?? "n/a"}), share {d.ms?.absorption?.pc1_share_20d ?? "n/a"}, cuts {(d.ms?.absorption?.tercile_cuts_pct ?? []).join(" / ")}.</p>
         <h3>What works, every mood</h3>
         <ul>{(d.ds?.lanes ?? []).map((l) => <li key={l.id}>{l.label}: {MOODS.map((m) => `${m} ${l.by_mood?.[m]?.word ?? "n/a"} — ${l.by_mood?.[m]?.number ?? "no row"}`).join(" | ")}</li>)}
-          {d.sb?.byMood && <li>Dip-buys on leaders (snipe_ledger_summary.json byMood, last 40 trades): {MOODS.map((m) => { const w = d.sb!.byMood![m]?.last40; return `${m} n ${w?.n ?? "?"}, ${w?.meanR ?? "?"}R, CI ${w?.ci95?.join(" to ") ?? "n/a"}, ${w?.sessions ?? "?"} sessions ${shortDay(w?.from)}–${shortDay(w?.to)}`; }).join(" | ")}</li>}
+          {d.sb?.byMood && <li>Leaders bought on a dip (snipe_ledger_summary.json byMood, last 40 trades): {MOODS.map((m) => { const w = d.sb!.byMood![m]?.last40; return `${m} n ${w?.n ?? "?"}, ${w?.meanR ?? "?"}R, CI ${w?.ci95?.join(" to ") ?? "n/a"}, ${w?.sessions ?? "?"} sessions ${shortDay(w?.from)}–${shortDay(w?.to)}`; }).join(" | ")}</li>}
         </ul>
         <p>Tonight's column = {mood} (small and mid state, decision_strip.json state.effective_state). Lane figures are lift vs random picks at 20 sessions, not R. Coaches: pooled across all moods (setups.json setupTypeEdge), not split by mood yet, so not drawn on the desk.</p>
         <h3>Who qualifies</h3>

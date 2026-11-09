@@ -154,15 +154,15 @@ function Weather({ ds, mult, brake, coach }: { ds: Strip | null; mult: number | 
       <div className="t2-w2">
         {caps.length > 0 && (
           <div className="t2-caps" data-el="T2-CAPS" title="1 month: decision_strip.json state.nifty_1m_pct (Nifty 50, large caps) and state.smallcap_1m_pct (Smallcap 250)">
-            <svg viewBox="0 0 400 50" role="img" aria-label={caps.map((c) => `${c.label} ${c.pct.toFixed(1)} percent over the last month`).join(", ")}>
-              <line x1="200" x2="200" y1="0" y2="46" stroke="var(--text)" />
+            <svg viewBox="0 0 280 50" role="img" aria-label={caps.map((c) => `${c.label} ${c.pct.toFixed(1)} percent over the last month`).join(", ")}>
+              <line x1="92" x2="92" y1="0" y2="46" stroke="var(--text)" />
               {caps.map((c, i) => {
-                /* 9 Nov repair: the bar stops at 120 units so the end label ("+12.4%") stays inside the 400-unit box at 390 */
+                /* 9 Nov repair: the bar stops at 120 units so the end label ("+12.4%") stays inside the 280-unit box (92 + 120 + label), also at 390 */
                 const w = (Math.abs(c.pct) / maxAbs) * 120, y = 4 + i * 23;
                 return <g key={c.key}>
                   <text data-chart-label x="0" y={y + 12}>{c.label}</text>
-                  <rect x={c.pct >= 0 ? 200 : 200 - w} y={y} width={w} height="15" className={c.pct >= 0 ? "t2-up" : "t2-down"} />
-                  <text data-chart-label x={c.pct >= 0 ? 204 + w : 196 - w} y={y + 12} textAnchor={c.pct >= 0 ? "start" : "end"}>{c.pct >= 0 ? "+" : "−"}{Math.abs(c.pct).toFixed(1)}%</text>
+                  <rect x={c.pct >= 0 ? 92 : 92 - w} y={y} width={w} height="15" className={c.pct >= 0 ? "t2-up" : "t2-down"} />
+                  <text data-chart-label x={c.pct >= 0 ? 96 + w : 88 - w} y={y + 12} textAnchor={c.pct >= 0 ? "start" : "end"}>{c.pct >= 0 ? "+" : "−"}{Math.abs(c.pct).toFixed(1)}%</text>
                 </g>;
               })}
             </svg>
@@ -316,10 +316,9 @@ function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOp
           {models.length === 0 && <p className="t2-grey t2-ghosth" title="Tonight's top three big-buyer names (block 3) with their own levels; + pins one">Nothing pinned:</p>}
           {list.length > 0 && (
             <ul className="t2-pins">{list.map((m, i) => (
-              <li key={m.sym} title={m.hover} className={models.length ? "" : "is-ghost"} data-el={models.length ? "T2-PIN" : "T2-GHOST"}>
+              <li key={m.sym} title={`${m.hover}\n${m.risk} · ${m.reason}`} className={models.length ? "" : "is-ghost"} data-el={models.length ? "T2-PIN" : "T2-GHOST"}>
                 <button type="button" className="t2-sym" onClick={() => onOpen(m.sym)}>{m.sym}</button>
                 <PinRulerView r={rulers[i] ?? null} scale={scale} ghost={!models.length} />
-                <span className="t2-risk" data-chart-label title={`${m.risk} · ${m.reason}`}>{rulers[i] ? `−${rulers[i]!.riskPct.toFixed(1)}%` : "no levels"}</span>
                 {models.length ? <button type="button" className="t2-unpin" onClick={() => toast(toggleSymbol(m.sym).toast)} aria-label={`Unpin ${m.sym}`}>unpin</button>
                   : <button type="button" className="t2-unpin" onClick={() => toast(toggleSymbol(m.sym).toast)} aria-label={`Pin ${m.sym}`} title={`Pin ${m.sym}`}>+</button>}
               </li>))}

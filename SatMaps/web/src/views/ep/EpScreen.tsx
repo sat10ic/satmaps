@@ -113,7 +113,7 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
           <p className="t2-explain coherence-explainer" data-explains="ep">{EP_V2_EXPLAIN}</p>
           <div className="t2-drow">
             <details className="t2-drawer e2-drawer" data-el="E2-FULL" open={epTable} onToggle={(ev) => setEpTable((ev.currentTarget as HTMLDetailsElement).open)}><summary>Full study</summary>
-              {epTable && <div className="t2-dbody e2-dbody"><FullStudy D={D} currentRouterState={currentRouterState} /></div>}</details>
+              {epTable && <div className="t2-dbody e2-dbody"><FullStudy D={D} currentRouterState={ds.doc?.state.effective_state ?? currentRouterState} /></div>}</details>
             <details className="t2-drawer e2-drawer" data-el="E2-VALUES" onToggle={(ev) => setValsOpen((ev.currentTarget as HTMLDetailsElement).open)}><summary>Read all values</summary>
               {valsOpen && <div className="t2-dbody"><ReadAll D={D} lane={lane} readyN={readyN} topG={topG.length} /></div>}</details>
             <button type="button" className="t2-open" data-el="E2-LEARN" onClick={() => setLearn(true)}>Learn: how a jump is found →</button>

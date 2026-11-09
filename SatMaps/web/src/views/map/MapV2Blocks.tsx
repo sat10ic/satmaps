@@ -79,7 +79,7 @@ export function SectorHeat({ rows, onOpen, moodOf }: { rows: SectorStrip[]; onOp
   const cmax = Math.max(0.5, ...rows.filter((r) => !r.small).flatMap((r) => r.cum.map((v) => Math.abs(v ?? 0))));
   const d = rows[0]!.dates;
   return (
-    <div className="m2-sec" data-el="M2-SEC">
+    <div className="m2-sec" data-el="M2-SEC-BARS">
       <p className="t2-list-h" data-rank-header>ranked by lead over Nifty 500 · all states (no per-mood data yet)</p>
       <div className="m2-srow m2-shead" aria-hidden="true" data-chart-label><span /><span className="m2-mood" title="Market mood each of these sessions (mood_calendar, large-cap basis); the bars below are the sector's running lead over the Nifty 500">{d.map((x) => { const m = moodOf?.(x) ?? null; return <i key={x} data-mood={m ?? "none"} className={m ? `m-${m}` : "m-none"} title={`${x}: ${m ?? "mood not recorded"}`} />; })}</span><span title="today's session return minus the Nifty 500's (not the plain return the map shows)">today vs index</span><span /></div>
       <ol className="m2-slist">

@@ -16,7 +16,7 @@ export interface SmRow { id: string; name: string; short: string; unit: "lift" |
 /* Short names for the answer sentence (plain words; the row label is the long name). */
 export const SHORT: Record<string, string> = {
   IPO_SHALLOW_NARROW: "new listings", EP_8_12_GAP: "8–12% results jumps", A1_PULLBACK_RECLAIM: "pullback reclaims",
-  WASHOUT: "washout dips", PRESENCE: "unusual buying", LEADER_PULLBACK: "dip-buys on leaders",
+  WASHOUT: "washout dips", PRESENCE: "unusual buying", LEADER_PULLBACK: "leaders bought on a dip",
 };
 const toneOf = (verdict: string, lo: number | null, hi: number | null): Tone =>
   verdict.startsWith("Works") ? "up" : verdict.startsWith("Not working") || (hi !== null && hi < 0) ? "down" : "ink";
@@ -35,7 +35,7 @@ export function laneCell(lane: DeskLane, mood: Mood): Cell {
   };
 }
 
-/* Snipe ledger (dip-buys on leaders): last40 = the last 40 TRADES in that mood (sessions/from/to name the span). R, not lift.
+/* Snipe ledger (leaders bought on a dip): last40 = the last 40 TRADES in that mood (sessions/from/to name the span). R, not lift.
    No evidence word in this payload: the verdict follows the likely range (wholly below 0 = not working, wholly above = works). */
 export interface SnipeWindow { n?: number; meanR?: number | null; ci95?: [number, number] | null; insufficient?: boolean; sessions?: number; from?: string; to?: string }
 export function snipeCell(byMood: Record<string, { last40?: SnipeWindow }> | null | undefined, mood: Mood): Cell {
@@ -64,7 +64,7 @@ export function smRows(
   });
   if (snipe) {
     const cells = Object.fromEntries(MOODS.map((m) => [m, snipeCell(snipe, m)])) as Record<Mood, Cell>;
-    rows.push({ id: "LEADER_PULLBACK", name: "Dip-buys on leaders · last 40 trades", short: SHORT.LEADER_PULLBACK!, unit: "R", cells, tonight: null, verdict: cells[mood].verdict, tone: cells[mood].tone });
+    rows.push({ id: "LEADER_PULLBACK", name: "Leaders bought on a dip · last 40 trades", short: SHORT.LEADER_PULLBACK!, unit: "R", cells, tonight: null, verdict: cells[mood].verdict, tone: cells[mood].tone });
   }
   const rank = (r: SmRow) => (r.tone === "up" ? 0 : r.tone === "down" ? 2 : 1);
   return {
@@ -73,7 +73,7 @@ export function smRows(
   };
 }
 
-/* Plain answer: "New listings work; dip-buys on leaders lose; the other 4 are unproven." */
+/* Plain answer: "New listings work; leaders bought on a dip lose; the other 4 are unproven." */
 export function worksSentence(drawn: SmRow[], thin: SmRow[]): string {
   const works = drawn.filter((r) => r.tone === "up"), lose = drawn.filter((r) => r.tone === "down");
   const rest = drawn.length + thin.length - works.length - lose.length;

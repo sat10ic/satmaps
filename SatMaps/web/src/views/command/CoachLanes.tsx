@@ -21,13 +21,13 @@ export function CoachLanes({ big, ready, mood, onOpen }: { big: Set<string>; rea
   const maxBin = Math.max(1, ...lanes.flatMap((l) => binsOf(l)));
   return (
     <div className="c2-coach5" data-el="C2-COACH" data-linked={linked.size}>
-      <p className="c2-verdict" title={`teachers.json status: ${t.doc.status ?? "not read"}`}><b>{moodVerdictWord(coachEvidence(t.doc), mood, null)}</b> · {linked.size} of {big.size} big-buyer names also flagged</p>
-      <p className="t2-list-h" data-rank-header>graded 0–100 · sorted by middle grade · all states (no per-mood data yet)</p>
+      <p className="c2-verdict" title={`teachers.json status: ${t.doc.status ?? "not read"}`}><b>{moodVerdictWord(coachEvidence(t.doc), mood, null)}</b> · {linked.size} of {big.size} also flagged</p>
+      <p className="t2-list-h" data-rank-header>graded 0–100 · all states (no per-mood data yet)</p>
       <div className="c2-lanes">
         {lanes.map((l) => <Lane key={l.key} l={l} maxBin={maxBin} onOpen={onOpen} />)}
         <div className="c2-lane is-axis" aria-hidden="true"><span /><Axis /><span className="c2-lkey" data-chart-label><i className="c2-k-ink" /> big buyers <i className="c2-k-tick" /> middle</span></div>
       </div>
-      {held > 0 && <p className="t2-grey" data-el="C2-COACH-GATE" title={lanes.flatMap((l) => l.held.map((h) => `${teacherName(h.id)}: ${h.why}`)).join("\n")}>{held} bumpy-market setups off: the file gates on the large-cap mood ({router ? MOOD_OF_STATE[router] ?? router.toLowerCase() : "not read"})</p>}
+      {held > 0 && <p className="t2-grey" data-el="C2-COACH-GATE" title={lanes.flatMap((l) => l.held.map((h) => `${teacherName(h.id)}: ${h.why}`)).join("\n")}>{held} setups held off by the file's large-cap mood ({router ? MOOD_OF_STATE[router] ?? router.toLowerCase() : "not read"})</p>}
     </div>
   );
 }

@@ -28,11 +28,11 @@ export function signTally(rows: Pick<PresRow, "exceptions">[]): { key: string; n
 export function heroNoFootprint(n: number, tally: { key: string; n: number }[], onReady: number): string {
   if (n === 0) return "No stock stood out today.";
   const top = [...tally].filter((t) => t.n > 0).sort((a, b) => b.n - a.n || SIGN_KEYS.indexOf(a.key) - SIGN_KEYS.indexOf(b.key)).slice(0, 2).map((t) => SIGN_PHRASE[t.key] ?? SIGN_NAME[t.key] ?? t.key);
-  const why = top.length === 2 ? `, mostly on ${top[0]} and ${top[1]}` : top.length === 1 ? `, mostly on ${top[0]}` : "";
+  const why = top.length === 2 ? `, mostly ${top[0]} and ${top[1]}` : top.length === 1 ? `, mostly ${top[0]}` : "";
   const ready = onReady === 0 ? "none is on the ready list" : `${onReady} ${onReady === 1 ? "is" : "are"} on the ready list`;
   return `${n} ${n === 1 ? "name" : "names"} stood out${why}; ${ready}.`;
 }
-export const NO_FP_EXPLAIN = "Signs = ten checks against the stock's own normal; delivery and order size lead when published · cost = their six-month average price · other setups = patterns still forming";
+export const NO_FP_EXPLAIN = "Big buyers = top 2% on ten signs incl. delivery vs own normal · cost = their six-month average price · other setups = patterns still forming";
 
 /* ---------- deal buyers: computed from microTells (T4 = block-deal day), not a fixed sentence ---------- */
 export function dealLine(rows: Pick<PresRow, "s" | "microTells">[]): string {

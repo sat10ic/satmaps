@@ -196,7 +196,7 @@ export function MoreLine({ shown, total, what, onMore }: { shown: number; total:
    One shared stop line at the left; each name's dot sits at its distance (usual daily moves); the first daily move is shaded as the near zone. ---------- */
 export const NEAR_ADR = 1;
 export function BuyBars({ R, onOpen, small, limit, onMore, listRef }: { R: EpEvent[]; onOpen: (s: string) => void; small?: boolean; limit?: number; onMore?: () => void; listRef?: React.Ref<HTMLOListElement> }) {
-  const VB = small ? 140 : 220, X0 = 6, XM = VB - 46; /* 390: narrower viewBox so labels keep 12 px instead of scaling down */
+  const VB = small ? 140 : 220, X0 = 6, XM = VB - 46, DZ = small ? 10 : 22; /* 390: narrower viewBox so labels keep 12 px instead of scaling down */
   const all = buyRows(R), rows = limit != null ? all.slice(0, limit) : all;
   if (!all.length) return <p className="t2-grey" data-el="E2-BUY">None can be bought today: no jump sits near its jump-day close.</p>;
   const mx = Math.max(2, ...all.map((e) => e.riskAdr ?? 0)), dmx = Math.max(5, ...all.map((e) => Math.abs(e.drift)));
@@ -207,7 +207,7 @@ export function BuyBars({ R, onOpen, small, limit, onMore, listRef }: { R: EpEve
       <div className="e2-bh" data-chart-label aria-hidden="true"><span /><span /><span>stop ┃ shaded = 1 usual day's move</span><span>since jump</span><span>delayed</span></div>
       <ol className="e2-blist" ref={listRef}>
         {rows.map((e, i) => {
-          const near = (e.riskAdr ?? 99) <= NEAR_ADR, dw = (Math.min(dmx, Math.abs(e.drift)) / dmx) * 20, cx = sx(e.riskAdr ?? 0);
+          const near = (e.riskAdr ?? 99) <= NEAR_ADR, dw = (Math.min(dmx, Math.abs(e.drift)) / dmx) * (small ? 8 : 20), cx = sx(e.riskAdr ?? 0);
           return (
             <li key={e.s} className={`e2-brow${near ? " is-near" : ""}`} data-rank={i + 1} data-risk-adr={e.riskAdr ?? ""} data-drift={e.drift} title={`${e.s}: ${STATE_PLAIN[e.state].toLowerCase()}. Today's close down to the jump-day low (the stop) is ${e.risk.toFixed(1)}%, or ${e.riskAdr?.toFixed(2) ?? "–"} usual daily moves (ADR). ${sgn(e.drift)}% since the jump-day close.${e.delayed ? ` Delayed jump: still holding on day ${e.age}.` : ""}`}>
               <span className="e2-rk" data-chart-label>{i + 1}</span>
@@ -219,8 +219,8 @@ export function BuyBars({ R, onOpen, small, limit, onMore, listRef }: { R: EpEve
                 <Glyph state={e.state} x={cx} y={9} r={4.6} />
                 <text x={cx + 8} y={13} className="e2-bl">{`${e.risk.toFixed(0)}%`}</text>
               </svg>
-              <svg viewBox="0 0 90 18" className="e2-dbar" aria-hidden="true">
-                <line x1={22} x2={22} y1={2} y2={16} className="e2-zero" /><rect x={e.drift >= 0 ? 22 : 22 - dw} y={5} width={Math.max(1, dw)} height={8} className={e.drift >= 0 ? "e2-up" : "e2-dn"} /><text x={50} y={13} className="e2-bl">{`${sgn(e.drift)}%`}</text>
+              <svg viewBox={`0 0 ${small ? 64 : 90} 18`} className="e2-dbar" aria-hidden="true">
+                <line x1={DZ} x2={DZ} y1={2} y2={16} className="e2-zero" /><rect x={e.drift >= 0 ? DZ : DZ - dw} y={5} width={Math.max(1, dw)} height={8} className={e.drift >= 0 ? "e2-up" : "e2-dn"} /><text x={small ? 22 : 50} y={13} className="e2-bl">{`${sgn(e.drift)}%`}</text>
               </svg>
               <svg viewBox="0 0 48 18" className="e2-late" aria-hidden="true">{e.delayed && <text x={2} y={13} className="e2-bl">{`day ${e.age}`}</text>}</svg>
             </li>

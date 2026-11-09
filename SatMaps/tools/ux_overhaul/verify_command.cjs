@@ -112,7 +112,7 @@ function visuals() {
     const rh = await page.locator('[data-el=C2-RANK] [data-rank-header]').innerText();
     check(/ranked by/.test(rh) && /(in this state|all states \(no per-mood data yet\))/.test(rh), 'Ranked list states rank basis and state window', rh);
     const cardDots = await page.locator('[data-el=C2-RANK] .c2-cdot').count();
-    const shownScored = expectOrder.filter(s => typeof S.stocks?.[s]?.graded?.score_0_100 === 'number').length;
+    const shownScored = allRows.map(r => r.sym).filter(s => typeof S.stocks?.[s]?.graded?.score_0_100 === 'number').length;
     check(cardDots === shownScored, 'Report-card dot drawn exactly for shown names with a graded score', {cardDots, shownScored});
     // block 2
     const rd = await page.locator('[data-el=C2-READY]').evaluate(e => ({scored:+e.dataset.scored, big:+e.dataset.big, grey:e.querySelectorAll('circle.c2-sw').length, ink:e.querySelectorAll('circle.c2-big').length}));
@@ -214,7 +214,9 @@ function visuals() {
     // LAB › Retired keeps the v1 face
     const c2 = await browser.newContext({viewport:{width:1600,height:1000}}); const p2 = await c2.newPage();
     await p2.goto(`${BASE}/#lab`, {waitUntil:'domcontentloaded', timeout:90000}); const ret = p2.locator('summary', {hasText:'Retired COMMAND drawings'});
-    await ret.waitFor({timeout:60000}); await ret.click(); await p2.locator('[data-el=C-PH-WHEEL]').first().waitFor({timeout:30000}).catch(()=>{});
+    await ret.waitFor({state:'attached', timeout:60000});
+    await ret.evaluate(e => { for (let d = e.parentElement?.parentElement?.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true; }); /* LAB may nest Retired inside a closed drawer */
+    await ret.click(); await p2.locator('[data-el=C-PH-WHEEL]').first().waitFor({timeout:30000}).catch(()=>{});
     check(await p2.locator('[data-el=C-PH-WHEEL]').count() >= 1, 'LAB › Retired mounts the v1 big-buyer header and bars');
     await c2.close();
     check(errors.length===0, 'No runtime page errors', errors);

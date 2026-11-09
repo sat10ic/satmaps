@@ -87,17 +87,18 @@ export function CapMeterView({ m }: { m: CapMeter }) {
 
 /* ---------- block 4: one ruler per name, on a shared % scale: stop ▪ at the left, today's close ●, entry ◆ at the right ---------- */
 export function PinRulerView({ r, scale, ghost }: { r: PinRuler | null; scale: number; ghost?: boolean }) {
-  const W = 160, x0 = 6, x1 = W - 8;
-  if (!r) return <svg className="t2-pr" viewBox={`0 0 ${W} 16`} aria-label="no levels on file"><line x1={x0} x2={x1} y1="8" y2="8" stroke="var(--hair-strong)" strokeDasharray="2 3" /></svg>;
+  const W = 160, x0 = 6, x1 = W - 8, VW = W + 52;
+  if (!r) return <svg className="t2-pr" viewBox={`0 0 ${VW} 16`} aria-label="no levels on file"><line x1={x0} x2={x1} y1="8" y2="8" stroke="var(--hair-strong)" strokeDasharray="2 3" /><text x={W + 4} y="12" className="t2-prt">no levels</text></svg>;
   const xs = x1 - (Math.min(r.riskPct, scale) / scale) * (x1 - x0), xc = r.closeFrac == null ? null : xs + r.closeFrac * (x1 - xs);
   const ink = ghost ? "var(--text-muted)" : "var(--text)";
   return (
-    <svg className={`t2-pr${ghost ? " is-ghost" : ""}`} viewBox={`0 0 ${W} 16`} role="img" aria-label={`stop ${r.riskPct.toFixed(1)}% below the entry`}>
+    <svg className={`t2-pr${ghost ? " is-ghost" : ""}`} viewBox={`0 0 ${VW} 16`} role="img" aria-label={`stop ${r.riskPct.toFixed(1)}% below the entry`}>
       <line x1={x0} x2={x1} y1="8" y2="8" stroke="var(--hair)" />
       <line x1={xs} x2={x1} y1="8" y2="8" stroke={ink} strokeWidth="3" />
       <rect x={xs - 3} y="4" width="6" height="8" fill={ink} />
       {xc != null && <circle cx={xc} cy="8" r="3" fill="var(--page)" stroke={ink} strokeWidth="1.5" />}
       <path d={`M${x1},3 L${x1 + 5},8 L${x1},13 L${x1 - 5},8 Z`} fill={ink} />
+      <text x={W + 4} y="12" className="t2-prt" data-risk="1">−{r.riskPct.toFixed(1)}%</text>
     </svg>
   );
 }

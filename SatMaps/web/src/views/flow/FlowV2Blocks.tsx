@@ -126,7 +126,7 @@ function GroupLine({ g, rank, lead, onOpenSymbol, onOpenInd }: { g: GroupRow; ra
       data-share={g.small ? undefined : g.share.toFixed(3)} data-n={g.small ? undefined : g.n} data-small={g.small ? "true" : undefined} data-unranked={g.small ? "true" : undefined} title={hoverOf(g)}>
       {g.small
         ? <span className="f2-gname" data-chart-label>{g.name}<em> · n too small</em></span>
-        : <button type="button" className="f2-gname" data-chart-label title={g.name} onClick={() => onOpenInd(g.name)}>{g.name}{lead && <em className="f2-ecount"> · {g.edge} tight and strong</em>}</button>}
+        : <button type="button" className="f2-gname" data-chart-label title={g.name} onClick={() => onOpenInd(g.name)}>{g.name}{lead && <em className="f2-ecount" aria-label={`${g.edge} tight and strong`}>{Array.from({ length: g.edge }, (_, k) => <i key={k} />)}</em>}</button>}
       <span className="f2-share" data-chart-label>
         <i className={g.small ? "is-hatch" : ""}><b style={{ width: `${Math.round(g.share * 100)}%` }} /></i>
         <em>{g.coiling}/{g.n}</em>
@@ -147,7 +147,7 @@ function Together({ lead }: { lead: GroupRow[] }) {
     <li className="f2-g is-lead f2-together" aria-label="How many of these groups rose each session" data-el="F2-TOGETHER">
       <span className="f2-gname is-cap" data-chart-label>all {n} groups together</span>
       <span />
-      <span className="f2-tcap" data-chart-label>bars: how many of the {n} rose (up) or fell (down) that session →</span>
+      <span className="f2-tcap" data-chart-label>how many rose ↑ / fell ↓ each session →</span>
       <svg className="f2-heat" viewBox={`0 0 ${dates.length * HC} ${H}`} width={dates.length * HC} height={H} role="img" aria-label="Groups rising and falling together, each session">
         <line x1={0} x2={dates.length * HC} y1={H / 2} y2={H / 2} className="f2-base" />
         {cols.map((c, i) => <g key={c.d}><rect className="f2-tu" x={i * HC + 1} y={H / 2 - (c.up / n) * (H / 2)} width={HC - 2} height={(c.up / n) * (H / 2)} /><rect className="f2-td" x={i * HC + 1} y={H / 2} width={HC - 2} height={(c.down / n) * (H / 2)} /><title>{`${c.d}: ${c.up} of ${c.n} groups had more than half their stocks up; ${c.down} had fewer than half`}</title></g>)}
@@ -170,7 +170,7 @@ export function GroupMultiples({ ranked, small, onOpenSymbol, onOpenInd, narrow 
         <div className="f2-g is-lead f2-ghead" aria-hidden="true" data-chart-label>
           <span>where the {lead.reduce((s, g) => s + g.edge, 0)} tight and strong names are</span><span>coiling</span>
           <span className="f2-ax"><b>← looser</b><b>tightness today</b><b>tighter →</b></span>
-          <span className="f2-hx"><b>{d0[0]?.slice(5) ?? ""}</b><b>stocks up each session: green = most rose</b><b>{d0[d0.length - 1]?.slice(5) ?? ""}</b></span>
+          <span className="f2-hx"><b>{d0[0]?.slice(5) ?? ""}</b><b>stocks up: green = most rose</b><b>{d0[d0.length - 1]?.slice(5) ?? ""}</b></span>
         </div>
         <ol className="f2-glist">
           {lead.map((g) => <GroupLine key={g.name} g={g} lead rank={rankOf.get(g.name) ?? null} onOpenSymbol={onOpenSymbol} onOpenInd={onOpenInd} />)}
@@ -207,7 +207,7 @@ function placeAll(pts: { s: string; x: number; y: number }[], W: number, H: numb
         const cx = p.x + dx * rr, cy = p.y + dy * rr * 0.7;
         const x1 = dx > 0 ? cx : dx < 0 ? cx - w : cx - w / 2, y1 = cy - h / 2;
         const a = { x1, y1, x2: x1 + w, y2: y1 + h };
-        if (x1 < box.l + 2 || a.x2 > W - 2 || y1 < 2 || a.y2 > box.b - 2) continue;
+        if (x1 < box.l + 2 || a.x2 > W - 2 || y1 < box.t + 1 || a.y2 > box.b - 2) continue;
         if (hit(a)) continue;
         best = { s: p.s, x: p.x, y: p.y, lx: x1, ly: y1, w, lead: rr > 8 }; break;
       }
@@ -220,7 +220,7 @@ function placeAll(pts: { s: string; x: number; y: number }[], W: number, H: numb
   return out;
 }
 function EdgePlot({ m, W, onOpenSymbol, flag }: { m: CoilModel; W: number; onOpenSymbol: (s: string) => void; flag: string }) {
-  const H = 330, box = { l: 34, r: W - 8, t: 8, b: H - 32 };
+  const H = 300, box = { l: 34, r: W - 8, t: 20, b: H - 32 };
   const x = (v: number) => box.l + ((XT[0] - Math.max(XT[1], Math.min(XT[0], v))) / (XT[0] - XT[1])) * (box.r - box.l);
   const y = (v: number) => box.b - ((Math.max(YS[0], Math.min(YS[1], v)) - YS[0]) / (YS[1] - YS[0])) * (box.b - box.t);
   const pts = m.edges.map((c) => ({ s: c.s, x: x(c.rmvTrue ?? XT[0]), y: y(c.rs ?? YS[0]), c }));
@@ -233,12 +233,12 @@ function EdgePlot({ m, W, onOpenSymbol, flag }: { m: CoilModel; W: number; onOpe
       <line className="f2-zl" x1={box.l} x2={box.r} y1={y(DEFINITIONS.tightestStrength)} y2={y(DEFINITIONS.tightestStrength)} />
       <line className="f2-zl" x1={x(DEFINITIONS.ultra)} x2={x(DEFINITIONS.ultra)} y1={box.t} y2={box.b} />
       <rect className="f2-pframe" x={box.l} y={box.t} width={box.r - box.l} height={box.b - box.t} />
-      <text className="f2-pt is-c" x={box.r - 4} y={box.b - 4} textAnchor="end">ultra tight (10 or less) →</text>
-      <text className="f2-pt is-c" x={box.l + 4} y={y(DEFINITIONS.tightestStrength) - 4}>tightest zone: strength 85+</text>
+      <text className="f2-pt is-c" x={box.r - 4} y={box.b - 4} textAnchor="end">tightness 10 or less →</text>
+      <text className="f2-pt is-c" x={box.l + 4} y={y(DEFINITIONS.tightestStrength) - 4}>strength 85+</text>
       {[16, 14, 12, 10, 8, 6].map((v) => <text key={"x" + v} className="f2-pt" x={x(v)} y={box.b + 14} textAnchor="middle">{v}</text>)}
       {[75, 85, 95, 100].map((v) => <text key={"y" + v} className="f2-pt" x={box.l - 4} y={y(v) + 4} textAnchor="end">{v}</text>)}
-      <text className="f2-pt" x={box.l} y={H - 2}>← looser · tightness today (zoomed: 6 to 16) · tighter →</text>
-      <text className="f2-pt" x={box.l + 4} y={box.t + 12}>↑ stronger (strength over 3 months, zoomed: 74 to 100)</text>
+      <text className="f2-pt" x={box.l} y={H - 2}>← looser · tightness today (6–16) · tighter →</text>
+      <text className="f2-pt" x={4} y={12}>↑ strength, 3 months (74 to 100) · ring = 85+</text>
       {labs.map((l) => l.lead && <line key={"l" + l.s} className="f2-lead-l" x1={l.x} y1={l.y} x2={l.lx < l.x ? l.lx + l.w : l.lx} y2={l.ly + 6} />)}
       {pts.map((p) => (
         <g key={p.s} data-sym={p.s} className="f2-ep" onClick={() => onOpenSymbol(p.s)}>
@@ -258,7 +258,7 @@ export function EdgeRulers({ m, onOpenSymbol, narrow }: { m: CoilModel; onOpenSy
   return (
     <div className="f2-edges" data-el="F2-EDGES">
       <p className="t2-list-h" data-rank-header title={`Tight = tightness score ${DEFINITIONS.tight} or less today; strong = strength ${DEFINITIONS.strong}+ over 3 months. Ring = tightest zone (strength ${DEFINITIONS.tightestStrength}+): ${m.counts.prime} names.`}>ranked by tightness today · {FLOW_V2_STATE_TAG}</p>
-      {m.edges.length === 0 ? <p className="t2-grey">No name is both tight and strong today.</p> : <EdgePlot m={m} W={narrow ? 358 : 470} onOpenSymbol={onOpenSymbol} flag={flag} />}
+      {m.edges.length === 0 ? <p className="t2-grey">No name is both tight and strong today.</p> : <EdgePlot m={m} W={narrow ? 336 : 470} onOpenSymbol={onOpenSymbol} flag={flag} />}
       <ol className="f2-elist">
         {m.edges.map((c, i) => (
           <li key={c.s} className="f2-e" data-sym={c.s} data-rank={i + 1} data-rmv={c.rmvTrue ?? ""} title={edgeHover(c, flag)}>

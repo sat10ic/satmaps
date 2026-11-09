@@ -94,10 +94,10 @@ export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
         <Hero P={P} failed={failed} rows={rows} link={link} ds={ds.doc} mood={mood} stale={stale} replay={replay} expected={F ? dayLabel(F.expected) : null} fp={fp} tally={tally} />
         <div className="c2-grid">
           <div className="c2-left">
-            <Block n={1} q={fp === "none" ? "Who stood out most, strongest first?" : "Who are the big buyers, strongest first?"} open={["setups", "SETUPS"]} onNav={onNav} el="C2-B1" wide>
+            <Block n={1} q={fp === "none" ? "Who stood out, strongest first?" : "Who are the big buyers, strongest first?"} open={["setups", "SETUPS"]} onNav={onNav} el="C2-B1" wide>
               <Ranked rows={rows} P={P} drFor={drFor} replay={!!replay} drm={drm} onOpen={setSym} fp={fp} tally={tally} />
             </Block>
-            <Block n={5} q="Which coaches also flag them, and how strongly?" el="C2-B5">
+            <Block n={5} q="Which coaches also flag them?" el="C2-B5">
               <CoachLanes big={bigSet} ready={readySet} mood={mood} onOpen={setSym} />
             </Block>
           </div>
@@ -267,17 +267,17 @@ function ReadyStrip({ stocks, readyAll, rows, link, loaded }: { stocks: SetupsDo
   const X = (u: number) => 10 + u * (W - 20);
   const placed = stackLabels(bigDots.map((d) => ({ s: d.s, x: X(d.x) })), 3, 7.3, 10, 2, W - 2);
   const lrows = Math.max(1, ...placed.map((p) => p.row + 1));
-  const top = 4 + lrows * 14, H = top + 74, base = H - 26, maxK = Math.max(...dots.map((d) => d.k));
+  const top = 4 + lrows * 16, H = top + 72, base = H - 26, maxK = Math.max(...dots.map((d) => d.k));
   const step = Math.min(5, (base - top - 10) / Math.max(1, maxK));
   return (
     <div className="c2-ready" data-el="C2-READY" data-scored={dots.length} data-big={bigDots.length} ref={ref}>
-      <p className="t2-list-h" data-rank-header>sorted by report card · ready list tonight · all states (no per-mood data yet)</p>
+      <p className="t2-list-h" data-rank-header>sorted by report card · all states (no per-mood data yet)</p>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${dots.length} stocks with a report card; ${bigDots.length} of them had big buyers; ${link.onReady} big-buyer names on the ready list`}>
         <line x1="10" x2={W - 10} y1={base + 4} y2={base + 4} stroke="var(--text)" strokeWidth="1" />
         {[0, 50, 100].map((v) => <g key={v}><line x1={X(v / 100)} x2={X(v / 100)} y1={base + 2} y2={base + 8} stroke="var(--text)" /><text data-chart-label x={X(v / 100)} y={H - 4} textAnchor={v === 0 ? "start" : v === 100 ? "end" : "middle"}>{v}</text></g>)}
         {dots.filter((d) => !d.big).map((d) => <circle key={d.s} cx={X(d.x)} cy={base - d.k * step} r="2.2" className={d.ready ? "c2-sw is-ready" : "c2-sw"}><title>{`${d.s}: report card ${d.score.toFixed(0)}${d.ready ? " · on the ready list" : ""}`}</title></circle>)}
         {bigDots.map((d) => {
-          const p = placed.find((q) => q.s === d.s)!, x = X(d.x), y = base - d.k * step, ly = 14 + p.row * 14, lx = p.x + (d.s.length * 7.3) / 2;
+          const p = placed.find((q) => q.s === d.s)!, x = X(d.x), y = base - d.k * step, ly = 14 + p.row * 16, lx = p.x + (d.s.length * 7.3) / 2;
           return <g key={d.s} data-big-dot={d.s} data-ready={d.ready ? "1" : undefined}>
             <polyline points={`${x},${y - 5} ${x},${ly + 6} ${lx},${ly + 3}`} fill="none" stroke="var(--text-2)" strokeWidth="0.8" />
             {d.ready && <circle cx={x} cy={y} r="8" className="c2-ring" />}

@@ -23,7 +23,7 @@ import { mapEdgeWord, MAP_REACTOR_CHIPS, MAP_V2_EXPLAIN, mapEdgeStatus, moodVerd
 import { windowPhrase } from "../today/todayWords";
 import { MOOD_OF_STATE, type Mood } from "@/lib/deskData";
 import { Band, Block, Above50, SectorHeat, IndustrySlope, PhaseShiftBlock, type Strip, type MoodCal, type MState } from "./MapV2Blocks";
-import { edgeCounts, industrySlopes, phaseShift, sectorStrips, mapHeroWords } from "./mapV2Data";
+import { edgeCounts, industrySlopes, phaseShift, sectorStrips, mapHeroWords, fitBand } from "./mapV2Data";
 import { RotationMap } from "./RotationMap";
 import { SectorPanels } from "./SectorLead";
 import "../tonight/tonight-v2.css";
@@ -70,17 +70,6 @@ function reactorColour(v: number | null | undefined) {
 }
 const EDGE_FILL: Record<string, string> = { EDGE: Tv.up, WAIT: BLUE, WATCH: Tv.skyTint, NARROW: Tv.skyTint, CHECK: Tv.amber, THIN: Tv.sunken, "NO EDGE": Tv.sunken };
 const EDGE_LEGEND = ["EDGE", "WAIT", "WATCH", "CHECK", "NO EDGE", "THIN"] as const;
-
-/* 9 Nov (review FIX-1): a sector band names itself first. On a narrow band the ₹ figure goes, then the return, then the title is cut with an ellipsis; the dropped numbers stay in the band's hover.
-   Widths at the 12 px band font: title bold caps ~8.6 px a letter, mono figures ~7.3 px, 8 px gaps, 3 px padding each side. */
-export function fitBand(title: string, sub: string | undefined, value: string, w: number): { title: string; sub: string | undefined; value: string | undefined } {
-  const T = (t: string) => t.length * 8.6, M = (t: string) => t.length * 7.3 + 8, room = w - 8;
-  if (T(title) + (sub ? M(sub) : 0) + M(value) <= room) return { title, sub, value };
-  if (T(title) + M(value) <= room) return { title, sub: undefined, value };
-  if (T(title) <= room) return { title, sub: undefined, value: undefined };
-  const k = Math.max(3, Math.floor((room - 9) / 8.6));
-  return { title: `${title.slice(0, k).trimEnd()}…`, sub: undefined, value: undefined };
-}
 
 /* Squarified treemap (Bruls et al.), no dependency: items with value > 0 laid out in rect. */
 type Rect = { x: number; y: number; w: number; h: number };
