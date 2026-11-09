@@ -1,5 +1,6 @@
+CLOUD ACTIVE 2026-11-09 v2-flow,ep,ipo,setups,holdings,lab (branch ccr-4138f02b-agagxt, not main)
 <!-- SCREEN OWNERSHIP (claim before editing a screen's files; update when done) -->
-SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = free (cloud sessions may claim, one screen per session, Opus model)
+SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = CLOUD-OPUS (claimed 2026-11-09 by cloud session on branch ccr-4138f02b-agagxt; one Opus executor per screen, cloud orchestrator gates; local session: do not edit these screens' files until released here)
 
 # SatMaps task record
 
