@@ -5,9 +5,12 @@ import { RetiredMapViews } from "@/views/map/RetiredMapViews";
 import { RetiredRadarViews } from "@/views/radar/RetiredRadarViews";
 import { RetiredTonightViews } from "@/views/tonight/RetiredTonightViews";
 import { RetiredCardViews } from "@/views/today/edge/RetiredCardViews";
-/* LAB (W7-F): evidence and research, kept off the daily screens. The live ledger (net R by regime with intervals, the size brake and its history),
-   the feature registry, and one door to every collapsed section and legacy screen. Sources: snipe_ledger_summary.json, design/data/feature_registry.json, public/data/lab_provenance.json. */
-import { Fragment, useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent } from "react";
+/* LAB v2 (overhaul v2 grammar pass, 9 Nov 2026). Brief: design/ux_overhaul/briefs/V2_LAB_2026-11.md.
+   One question: is the edge working, and how sure are we? Face = band + hero + four pictures (LabV2Face.tsx). Depth = the v1 sections, unchanged,
+   in drawers that mount on open (every lane, every study, ledger detail, engine, feeds, pullback map, feature registry, doors) and LAB › Retired.
+   Sources: lab_provenance.json, snipe_ledger_summary.json, decision_strip.json, mood_calendar.json, lane_ledgers.json, market_state.json, structure.json,
+   design/data/feature_registry.json. No numbers live in this file. */
+import { Fragment, useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Masthead } from "@/components/nav/MastNav";
 import { HonestyLine } from "@/components/foundation/HonestyLine";
 import { CalmState } from "@/components/foundation/CalmState";
@@ -15,9 +18,10 @@ import { EvidenceBadge } from "@/components/evidence/EvidenceBadge";
 import { formatStudyVerdict } from "@/lib/finetune";
 import { featureOf, allFeatures, provenGate, statusMeaning } from "@/lib/featureRegistry";
 import { setLabIntent } from "@/lib/labIntent";
-import { brakeLine, fmtR, type BrakeLike, type LedgerCutLike } from "@/lib/regimeSay";
+import { brakeLine, type BrakeLike, type LedgerCutLike } from "@/lib/regimeSay";
 import { ChartCard } from "@/components/lieflat/core";
 import { useRegimeEngine } from "@/components/regime/RegimeClock";
+import { usePeDoc } from "@/components/pe/PeEngine";
 import type { Snipes } from "@/lib/snipes";
 import { PullbackMap } from "../command/PullbackMap";
 import { F12DumbbellQueue } from "@/components/lieflat/F12DumbbellQueue";
@@ -27,6 +31,8 @@ import "../today/today.css";
 import "../command/command.css";
 import "./lab.css";
 import { LabEngineBlock } from "@/components/pe/PeLinks";
+import { Block, LabBand, LabHero, Ladder, MoodStrip, Forest, LedgerFace, LAB_V2_EXPLAIN, type LabStrip, type LabCal, type LabLedger } from "./LabV2Face";
+import type { LedgerLaneLike } from "./labV2";
 
 const act = (f: () => void) => ({ role: "button", tabIndex: 0, onClick: f, onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } } });
 interface Cut extends LedgerCutLike { from?: string; to?: string }
@@ -105,6 +111,7 @@ interface StudyProvenance {
   prereg_sha256?: string;
   metrics?: Record<string, unknown>;
   families?: StudyFamily[];
+  headline_cell?: string;
 }
 
 interface FeedProvenance { id: string; status: string; source_file?: string; reason?: string | null }
@@ -144,18 +151,39 @@ export function RungChip({ maturity, source }: { maturity: string; source?: "his
   return <span className="cm-chip is-quiet" style={{ fontWeight: 600 }}>Not yet proven</span>;
 }
 
+/* A closed drawer whose body mounts only when opened (no fetches, no charts until asked). */
+function Drawer({ k, title, children }: { k: string; title: string; children: () => ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details className="lb2-drawer" data-drawer={k} onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>{title}</summary>
+      {open && <div className="cm-root lb2-dbody">{children()}</div>}
+    </details>
+  );
+}
+
+const SMALL = "(max-width: 760px)";
+function useSmall(): boolean {
+  const q = () => typeof window !== "undefined" && window.matchMedia?.(SMALL).matches === true;
+  const [s, set] = useState(q);
+  useEffect(() => { const m = window.matchMedia?.(SMALL); if (!m) return; const f = () => set(m.matches); m.addEventListener?.("change", f); return () => m.removeEventListener?.("change", f); }, []);
+  return s;
+}
+const FEED_TONE: Record<string, string> = { OK: "ok", PARTIAL: "partial", BLOCKED: "bad", FAILED: "bad" };
+
 export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
   const [L, setL] = useState<Ledger | null>(null);
+  const [ledgerFailed, setLedgerFailed] = useState(false);
   const [lanes, setLanes] = useState<LaneProvenance[]>(DEFAULT_LANES);
   const [studies, setStudies] = useState<StudyProvenance[]>(DEFAULT_STUDIES);
-  const [h, setH] = useState(window.innerHeight);
   const { snipes } = useRegimeEngine();
+  const ds = usePeDoc<LabStrip>("decision_strip.json"), cal = usePeDoc<LabCal>("mood_calendar.json");
+  const ms = usePeDoc<{ phase?: { value?: string } }>("market_state.json"), led = usePeDoc<{ lanes?: Record<string, LedgerLaneLike> }>("lane_ledgers.json");
+  const small = useSmall();
 
-  useEffect(() => { const f = () => setH(window.innerHeight); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
-  useEffect(() => { fetch("/data/snipe_ledger_summary.json").then((r) => (r.ok ? r.json() : null)).then(setL).catch(() => undefined); }, []);
+  useEffect(() => { fetch("/data/snipe_ledger_summary.json").then((r) => (r.ok ? r.json() : null)).then((d) => { setL(d); if (!d) setLedgerFailed(true); }).catch(() => setLedgerFailed(true)); }, []);
   const [feeds, setFeeds] = useState<FeedProvenance[]>([]);
   const [structure, setStructure] = useState<StructureLike | null>(null);
-  const washLane = lanes.find((l) => l.id === "WASHOUT");
   useEffect(() => {
     fetch("/data/lab_provenance.json")
       .then((r) => (r.ok ? r.json() : null))
@@ -175,21 +203,24 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
 
   const feats = useMemo(() => allFeatures(), []);
   const ORDER: Record<string, number> = { PROVEN: 0, PROMISING: 1, UNPROVEN: 2, UNTESTED: 3 };
-  const rootStyle = { minHeight: h, maxWidth: 1600, width: "100%", margin: "0 auto" } as CSSProperties;
   const go = (d: (typeof DOORS)[number]) => { setLabIntent(d.k); onNav(d.to); };
 
   return (
-    <div className="sm-root cm-root lb-root" style={rootStyle}>
-      <Masthead current="lab" onNav={onNav} />
-      <HonestyLine screen="lab" what="proof: what is tested and what is not" doText="read this before trusting a signal" />
-      <div className="lb-body">
-        <div className="lb-ans" style={{ padding: "8px 12px", border: "2px solid var(--ink)", background: "var(--paper)", fontWeight: 700, fontSize: 13, marginBottom: 12 }}>
-          {lanes.length === 0
-            ? "Study provenance not loaded: nothing on this page is read yet."
-            : `Nothing is proven yet: ${lanes.filter((l) => l.maturity === "SUPPORTED").length} of ${lanes.length} lanes passed the live test${washLane?.paper_n ? `; the washout (dip-buy) lane shows ${rr(washLane.mean_r)} over its last ${washLane.paper_n} strike-window buys` : ""}.`}
+    <div className="satmaps-app lb2-root" data-screen="lab-v2">
+      <div className="sm-root"><Masthead current="lab" onNav={onNav} /></div>
+      <HonestyLine screen="lab" el="LB-HON" what="proof: what is tested and what is not" doText="read this before trusting a signal" />
+      <main className="lb2">
+        <LabBand ds={ds.doc} cal={cal.doc} phase={ms.doc?.phase?.value ?? ds.doc?.state?.phase ?? null} small={small} />
+        <LabHero lanes={lanes} />
+        <div className="lb2-grid">
+          <Block n={1} q="Where does each idea stand?"><Ladder lanes={lanes} ledgers={led.doc?.lanes ?? null} /></Block>
+          <Block n={2} q="Does it work in this mood?"><MoodStrip ds={ds.doc} ledger={L as LabLedger | null} /></Block>
+          <Block n={3} q="What did the studies find?"><Forest studies={studies} /></Block>
+          <Block n={4} q="Is buying the dip in leaders making money?"><LedgerFace L={L as LabLedger | null} failed={ledgerFailed} /></Block>
         </div>
-
-        {/* 1. Maturity ladder: DR decision lanes, rung from the lane's own record */}
+        <p className="coherence-explainer lb2-explain" data-explains="lab">{LAB_V2_EXPLAIN}</p>
+        <div className="lb2-drow" data-el="LB2-DRAWERS">
+          <Drawer k="lanes" title="Every lane">{() => (
         <section className="cm-card lb-ladder" aria-label="Maturity ladder">
           <div className="cm-h">
             <h2>Maturity ladder: {lanes.length} decision lanes</h2>
@@ -215,8 +246,8 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
             </div>
           ))}
         </section>
-
-        {/* 2. Studies: what we tested. Each row: the study's own label, the maturity stamp, the numbers, the file. */}
+          )}</Drawer>
+          <Drawer k="studies" title="Every study">{() => (
         <section className="cm-card lb-studies" aria-label="Studies: what we tested">
           <div className="cm-h">
             <h2>Studies: what we tested</h2>
@@ -259,36 +290,31 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
             );
           })}
         </section>
-
-        {/* 3. Live ledger */}
+          )}</Drawer>
+          <Drawer k="ledger" title="Ledger detail">{() => (<>
         <section className="cm-card lb-ledger" aria-label="Live ledger">
           <div className="cm-h"><h2>Live ledger: net R by regime</h2><EvidenceBadge id="lp_post_flush" /><span className="cm-sub" title={L?.definition}>after costs</span></div>
           {L && <LedgerDumbbells L={L} />}
           {!L && <div className="cm-empty">Loading the ledger…</div>}
           {L && <div className="lb-foot">{L.counted} counted of {L.records} records since {L.firstSession} · {L.voided} voided · repeats inside 4 sessions are not counted</div>}
         </section>
-
-        {/* 4. Size brake */}
         <section className="cm-card lb-brake" aria-label="Size brake">
           <div className="cm-h"><h2>Size brake (current ledger)</h2><span className={"cm-chip " + (L?.brake?.active ? "is-exit" : "is-quiet")}>{L?.brake?.active ? "ON" : "OFF"}</span></div>
           <p className="lb-say">{brakeLine(L?.brake) ?? "No brake read yet."}</p>
           <p className="lb-sub" title={L?.brake?.reason}>Rule: when the last {L?.brake?.window ?? 40} resolved strike buys average below zero, new size in the strike window is cut to ×{L?.brake?.strikeMultiplier ?? 0.5}. It needs at least {L?.brake?.minTrades ?? 20} trades to speak.</p>
           {L && <BrakeHistory L={L} />}
         </section>
-
-        <LabEngineBlock />
-        <RetiredMarketViews />
-        <RetiredCommandViews />
-        <RetiredTodayViews />
-        <RetiredMapViews />
-        <RetiredRadarViews />
-        <RetiredTonightViews />
-        <RetiredCardViews />
-        {/* 5. Feeds health strip & Detectors block */}
+          </>)}</Drawer>
+          <Drawer k="engine" title="Engine">{() => <LabEngineBlock />}</Drawer>
+          <Drawer k="feeds" title="Feeds and detectors">{() => (
         <section className="cm-card lb-feeds" aria-label="Feeds health & Detectors">
           <div className="cm-h">
             <h2>Feeds health & Detectors</h2>
             <span className="cm-sub">source integrity · structure detector status</span>
+          </div>
+          <div className="lb2-feedstrip" data-el="LB2-FEEDS" aria-label="One square per feed: ink = working, grey = partial, rust = blocked or failed">
+            {feeds.map((f) => <i key={f.id} className={`f-${FEED_TONE[f.status] ?? "partial"}`} title={`${f.id}: ${f.status}${f.reason ? ` · ${f.reason}` : ""}`} />)}
+            <span data-chart-label>{feeds.filter((f) => f.status === "OK").length} of {feeds.length} feeds working · ink = working, grey = partial, rust = blocked or failed</span>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 16, padding: "8px 0" }}>
             <div>
@@ -310,11 +336,9 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
             </div>
           </div>
         </section>
-
-        {/* 6. Leader pullback map */}
-        <div className="lb-map" aria-label="Leader pullback map (moved here from COMMAND)"><PullbackMap sn={snipes as Snipes | null} /></div>
-
-        {/* 7. Feature registry: plain maturity word, amber source missing */}
+          )}</Drawer>
+          <Drawer k="pullback" title="Pullback map">{() => <div className="lb-map" aria-label="Leader pullback map (moved here from COMMAND)"><PullbackMap sn={snipes as Snipes | null} /></div>}</Drawer>
+          <Drawer k="registry" title="Feature registry">{() => (
         <section className="cm-card lb-reg" aria-label="Feature registry">
           <div className="cm-h"><h2>Feature registry: what is proven</h2><span className="cm-sub">{feats.length} analytics · source design/data/feature_registry.json</span></div>
           <div className="lb-rth"><span>Analytic</span><span>Maturity</span><span>Role</span><span>What we know</span></div>
@@ -339,8 +363,8 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
           })}
           {!featureOf("lp_post_flush") && <div className="cm-empty">The registry file did not load.</div>}
         </section>
-
-        {/* 8. Doors to research and older screens */}
+          )}</Drawer>
+          <Drawer k="doors" title="More research">{() => (
         <section className="cm-card lb-doors" aria-label="More research">
           <div className="cm-h"><h2>More research and older screens</h2><span className="cm-sub">kept, not deleted · each opens its screen with the section already open</span></div>
           <div className="lb-grid">
@@ -350,7 +374,21 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
               </button>))}
           </div>
         </section>
-      </div>
+          )}</Drawer>
+        </div>
+      {/* LAB › Retired: every screen's retired v1 views mount here, one line each, unchanged API (each is its own <details className="cm-card lb-retired">). */}
+      <details className="lb2-drawer lb2-retired" data-el="LB2-RETIRED">
+      <summary>LAB › Retired views</summary>
+      <p className="lb2-rnote">Older drawings, kept whole. Each opens in place; nothing here feeds the screens above.</p>
+        <RetiredMarketViews />
+        <RetiredCommandViews />
+        <RetiredTodayViews />
+        <RetiredMapViews />
+        <RetiredRadarViews />
+        <RetiredTonightViews />
+        <RetiredCardViews />
+      </details>
+      </main>
     </div>
   );
 }

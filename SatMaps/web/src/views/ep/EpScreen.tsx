@@ -19,15 +19,13 @@ import { Masthead } from "@/components/nav/MastNav";
 import { EvidenceBadge } from "@/components/evidence/EvidenceBadge";
 import { takeLabIntent } from "@/lib/labIntent";
 import { Tv } from "@/theme/theme";
-import { ChartCard } from "@/components/lieflat/core";
-import { G4DotWaffle, WAFFLE_FILL, type WaffleSeg } from "@/components/lieflat/G4DotWaffle";
 import { OutcomeHorizonLadder } from "@/components/outcomes/OutcomeHorizonLadder";
 import { adaptEPLadder, type EPLadderSource } from "@/components/outcomes/epLadderAdapter";
 import { usePeDoc } from "@/components/pe/PeEngine";
 import { at } from "@/lib/polyEngine";
 import { HoverTerm } from "@/components/HoverTerm";
 import { MOOD_OF_STATE, type Mood } from "@/lib/deskData";
-import { Band, Block, BuyBars, Holders, JumpList, Multiples, NextDay, EP_V2_EXPLAIN, type MState, type MoodCal, type ShowF, type SortF, type StF, type Strip, type TypF } from "./EpV2";
+import { Band, Block, BuyBars, Holders, JumpList, Multiples, NextDay, EP_V2_EXPLAIN, type MState, type MoodCal, type ShowF, type SortF, type StF, type Strip as EpStrip, type TypF } from "./EpV2";
 import { brokeShare, epVerdict, type EpLane, type Ladder } from "./epV2Data";
 import "../tonight/tonight-v2.css";
 import "./ep-v2.css";
@@ -40,9 +38,14 @@ export interface EpEvent { s: string; d: string; type: "EP" | "Thrust" | "Unknow
 interface StudyRow { dim: string; b: string; n: number; [k: string]: number | string | null }
 interface EpData { session: string; nInd: number; rules: Record<string, number | string>; counts: Record<string, any>; study: { all: StudyRow; rows: StudyRow[]; sessions: number; from_: string; to: string; ladder: EPLadderSource }; recent: EpEvent[] }
 
-const ARTBOARD = 1600;
 const act = (f: () => void) => ({ role: "button", tabIndex: 0, onClick: (e: { stopPropagation: () => void }) => { e.stopPropagation(); f(); }, onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } } });
-function useZoom() { const c = () => ({ z: 1, h: window.innerHeight }); const [s, set] = useState(c); useEffect(() => { const f = () => set(c()); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []); return s; }
+const SMALL = "(max-width: 760px)";
+function useSmall(): boolean {
+  const q = () => typeof window !== "undefined" && window.matchMedia?.(SMALL).matches === true;
+  const [s, set] = useState(q);
+  useEffect(() => { const m = window.matchMedia?.(SMALL); if (!m) return; const f = () => set(m.matches); m.addEventListener?.("change", f); return () => m.removeEventListener?.("change", f); }, []);
+  return s;
+}
 const ST_CLS: Record<string, string> = { Holding: "is-hold", "Pulled back": "is-pb", Broken: "is-brk" };
 const TYPE_WORD: Record<string, string> = { EP: "EP · news", Thrust: "THRUST · no news", Unknown: "no news data" };
 const TYPE_PLAIN: Record<string, string> = { EP: "on news (results or an order)", Thrust: "without news", Unknown: "(news not checked)" };
@@ -50,7 +53,6 @@ const dm = (d: string) => `${d.slice(8)}/${d.slice(5, 7)}`;
 const ST_WORD: Record<string, string> = { Holding: "HOLDING", "Pulled back": "PULLED BACK", Broken: "GAVE IT BACK" };
 const ST_TIP: Record<string, string> = { Holding: "Holding most of the jump: above the 70% line of the jump day and above the 20-day average.", "Pulled back": "Gave back some, still above the jump-day low: under the 70% line, above the event low.", Broken: "Gave it all back: closed under the jump-day low." };
 export function StateStamp({ s }: { s: string }) { return <span className={"ep-st " + (ST_CLS[s] ?? "")} title={ST_TIP[s]}>{ST_WORD[s] ?? s.toUpperCase()}</span>; }
-function Name({ e, on, note }: { e: EpEvent; on: (s: string) => void; note?: string }) { return <span className="iv-name" {...act(() => on(e.s))}><b>{e.s}</b>{note && <em>{note}</em>}</span>; }
 /* Hold bar: today's close against the jump day. Left end = jump-day low (the stop), right end = jump-day high, dashed = 70% line. */
 export function HoldBar({ e }: { e: EpEvent }) {
   const lo = Math.min(e.l, e.close), hi = Math.max(e.h, e.close), sc = (v: number) => 2 + ((v - lo) / (hi - lo || 1)) * 66, cx = sc(e.close);
@@ -58,8 +60,6 @@ export function HoldBar({ e }: { e: EpEvent }) {
     <rect x={sc(e.l)} y="4" width={Math.max(2, sc(e.h) - sc(e.l))} height="6" fill={Tv.g2} stroke={NP.ink} strokeWidth=".8" /><line x1={sc(e.hold)} x2={sc(e.hold)} y1="2" y2="12" stroke={Tv.g4} strokeDasharray="2 2" />
     {e.state === "Broken" ? <path d={`M${cx - 3.5},3.5 L${cx + 3.5},10.5 M${cx + 3.5},3.5 L${cx - 3.5},10.5`} stroke={NP.ink} strokeWidth="2" /> : <circle cx={cx} cy="7" r="4" fill={e.state === "Holding" ? Tv.signal : "var(--card)"} stroke={NP.ink} strokeWidth="1.2" />}</svg>;
 }
-/* close-in-range bar: where the event day closed inside its range (1 = the high) */
-function ClBar({ v }: { v: number }) { return <svg width="44" height="12" viewBox="0 0 44 12" aria-label={`closed at ${Math.round(v * 100)}% of the day range`}><rect x="1" y="3" width="42" height="6" fill={Tv.g2} stroke={NP.ink} strokeWidth=".8" /><rect x="1" y="3" width={42 * 0.55} height="6" fill="none" stroke={Tv.g4} strokeDasharray="2 2" /><line x1={1 + 42 * v} x2={1 + 42 * v} y1="0" y2="12" stroke={v >= 0.55 ? NP.ink : NP.down} strokeWidth="2.5" /></svg>; }
 const sv = (r: StudyRow | undefined, k: string) => (r ? (r[k] as number | null) : null);
 const sp = (v: number | null) => (v == null ? "-" : `${v > 0 ? "+" : ""}${v.toFixed(1)}%`);
 
@@ -67,7 +67,7 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
   const DR = useDecisionRows();
   const [D, setD] = useState<EpData | null>(null); const [err, setErr] = useState<string | null>(null);
   const shared = useSetups();
-  const ds = usePeDoc<Strip>("decision_strip.json"), cal = usePeDoc<MoodCal>("mood_calendar.json"), ms = usePeDoc<MState & { router?: { state?: { value?: string } } }>("market_state.json");
+  const ds = usePeDoc<EpStrip>("decision_strip.json"), cal = usePeDoc<MoodCal>("mood_calendar.json"), ms = usePeDoc<MState & { router?: { state?: { value?: string } } }>("market_state.json");
   const routerValue = at(ms.doc, "router", "state", "value");
   const currentRouterState = typeof routerValue === "string" ? routerValue : null;
   const small = useSmall();
@@ -173,14 +173,18 @@ function ReadAll({ D, lane, readyN, topG }: { D: EpData; lane: EpLane | null; re
 
 type EpSeries = { d: string[]; o: number[]; h: number[]; l: number[]; c: number[]; v: number[]; ma20: (number | null)[]; ma50: (number | null)[]; cp?: number[] };
 function useEpSeries(sym: string) { const [s, set] = useState<EpSeries | null | "none">(null); useEffect(() => { set(null); fetch(`/data/ep_series/${encodeURIComponent(sym)}.json`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then(set).catch(() => set("none")); }, [sym]); return s; }
-export function EpPanel({ e, onClose }: { e: EpEvent; onClose: () => void }) {
+export function EpPanel({ e, onClose, rules }: { e: EpEvent; onClose: () => void; rules?: Record<string, number | string> }) {
   const shared = useSetups();
   const S = useEpSeries(e.s);
+  /* coherence C-17/C-18: the first check reads the same floors build_ep.py uses (ep.json rules), gap AND day move, each with its ADR alternative */
+  const rn = (k: string, d: number) => (typeof rules?.[k] === "number" ? (rules[k] as number) : d), adr = e.adr ?? null;
+  const gapMin = rn("gapMin", 6), moveMin = rn("moveMin", 8), burstMin = rn("burstMin", 10);
+  const gapOk = e.gap >= gapMin || (adr != null && e.gap >= rn("gapAdr", 1.5) * adr), moveOk = e.move >= moveMin || (adr != null && e.move >= rn("moveAdr", 2) * adr), burstOk = e.move >= burstMin || (adr != null && e.move >= rn("burstAdr", 2.5) * adr);
   const checks: [string, boolean, string][] = [
-    [e.shape === "Gap" ? "Gap up" : "Big move", e.shape === "Gap" ? e.gap >= 6 : e.move >= 10, e.shape === "Gap" ? `gap ${pct(e.gap)}, day ${pct(e.move)}` : `day ${pct(e.move)}, no gap`],
+    [e.shape === "Gap" ? "Gap up" : "Big move", e.shape === "Gap" ? gapOk && moveOk : burstOk, e.shape === "Gap" ? `gap ${pct(e.gap)}, day ${pct(e.move)}` : `day ${pct(e.move)}, no gap`],
     ["Heavy volume", e.rvol >= 2.5, `${e.rvol}× normal`], ["Strong close", e.cl >= 0.55, `closed at ${Math.round(e.cl * 100)}% of the range`],
     ["Above the 70% line", e.close >= e.hold, `₹${e.close} vs ₹${e.hold}`], ["Above 20-day avg", e.sma20 != null && e.close >= e.sma20, e.sma20 ? `₹${e.close} vs ₹${e.sma20}` : "-"]];
-  const viz = [<Bullet v={e.shape === "Gap" ? e.gap : e.move} lo={0} hi={30} okLo={e.shape === "Gap" ? 6 : 10} okHi={30} label={e.shape === "Gap" ? "≥6%" : "≥10%"} />, <Bullet v={Math.min(e.rvol, 20)} lo={0} hi={20} okLo={2.5} okHi={20} label="≥2.5×" />,
+  const viz = [<Bullet v={e.shape === "Gap" ? e.gap : e.move} lo={0} hi={30} okLo={e.shape === "Gap" ? gapMin : burstMin} okHi={30} label={e.shape === "Gap" ? `≥${gapMin}%` : `≥${burstMin}%`} />, <Bullet v={Math.min(e.rvol, 20)} lo={0} hi={20} okLo={2.5} okHi={20} label="≥2.5×" />,
     <Bullet v={e.cl * 100} lo={0} hi={100} okLo={55} okHi={100} label="≥55%" />, <Bullet v={((e.close - e.l) / Math.max(0.01, e.h - e.l)) * 100} lo={-50} hi={150} okLo={70} okHi={150} label="≥70%" />, <Bullet v={e.sma20 ? (e.close / e.sma20 - 1) * 100 : 0} lo={-15} hi={15} okLo={0} okHi={15} label="≥0" />];
   const why = ["a gap of 6%+ (or 1.5 ADR) and a day of 8%+, or a 10%+ burst from a tight week", "at least 2.5× the 50-day average volume", "close in the top 45% of the day range", "close at or above event low + 70% of the event range", "close at or above the 20-day average"];
   const hero = (w: number) => {

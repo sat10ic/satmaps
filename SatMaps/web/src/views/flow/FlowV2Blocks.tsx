@@ -77,7 +77,7 @@ export function StackBar({ s, missing }: { s: Stack; missing: string[] }) {
 }
 
 /* ---------- block 1: which groups are coiling together (ranked small multiples) ---------- */
-const STRIP_W = 200, STRIP_H = 22, DOT_R = 2.4, LANES = 5;
+const STRIP_W = 190, STRIP_H = 22, DOT_R = 2.4, LANES = 5;
 const CELL = 5;
 function GroupStrip({ g, onOpenSymbol }: { g: GroupRow; onOpenSymbol: (s: string) => void }) {
   const xs = g.arr.map((c) => tx(c.rmvTrue, STRIP_W - 6) + 3);
@@ -116,7 +116,7 @@ function GroupLine({ g, rank, onOpenSymbol, onOpenInd }: { g: GroupRow; rank: nu
     <li className={`f2-g${g.small ? " is-small" : ""}`} data-ind={g.small ? undefined : g.name} data-rank={rank ?? undefined} data-share={g.small ? undefined : g.share.toFixed(3)} data-n={g.small ? undefined : g.n}
       data-small={g.small ? "true" : undefined} data-unranked={g.small ? "true" : undefined} title={hover}>
       {g.small
-        ? <span className="f2-gname" data-chart-label>{g.name}<em> · n too small</em></span>
+        ? <span className="f2-gname" data-chart-label>{g.name}<em> · n too small, not ranked</em></span>
         : <button type="button" className="f2-gname" data-chart-label onClick={() => onOpenInd(g.name)}>{g.name}</button>}
       <span className="f2-share" data-chart-label>
         <i className={g.small ? "is-hatch" : ""}><b style={{ width: `${Math.round(g.share * 100)}%` }} /></i>
@@ -131,11 +131,12 @@ export function GroupMultiples({ ranked, small, onOpenSymbol, onOpenInd, narrow 
   if (!ranked.length && !small) return <p className="t2-grey" data-el="F2-GROUPS">Flow list not built tonight.</p>;
   const half = narrow ? ranked.length : Math.ceil((ranked.length + (small ? 1 : 0)) / 2);
   const cols: GroupRow[][] = narrow ? [ranked] : [ranked.slice(0, half), ranked.slice(half)];
-  const head = (
+  /* the second column's header repeats only short axis words (no repeated sentence) */
+  const head = (first: boolean) => (
     <div className="f2-g f2-ghead" aria-hidden="true" data-chart-label>
       <span>industry</span><span>coiling</span>
       <span className="f2-ax"><b>← looser</b><b>tighter →</b></span>
-      <span>stocks up, {HEAT_N} sessions</span>
+      <span>{first ? `up · ${HEAT_N} sessions` : `${HEAT_N} sessions`}</span>
     </div>
   );
   return (
@@ -144,7 +145,7 @@ export function GroupMultiples({ ranked, small, onOpenSymbol, onOpenInd, narrow 
       <div className="f2-cols">
         {cols.map((c, ci) => (
           <div className="f2-col" key={ci}>
-            {head}
+            {head(ci === 0)}
             <ol className="f2-glist">
               {c.map((g, i) => <GroupLine key={g.name} g={g} rank={ci === 0 ? i + 1 : half + i + 1} onOpenSymbol={onOpenSymbol} onOpenInd={onOpenInd} />)}
               {small && ci === cols.length - 1 && <GroupLine g={small} rank={null} onOpenSymbol={onOpenSymbol} onOpenInd={onOpenInd} />}
@@ -158,7 +159,7 @@ export function GroupMultiples({ ranked, small, onOpenSymbol, onOpenInd, narrow 
 }
 
 /* ---------- block 2: which names are tight and strong (ranked rulers) ---------- */
-const RW = 220, RH = 18;
+const RW = 190, RH = 18;
 function Ruler({ c }: { c: CoilRow }) {
   const x = (v: number) => tx(v, RW - 12, RULER_MAX) + 6;
   return (
@@ -173,7 +174,7 @@ function Ruler({ c }: { c: CoilRow }) {
   );
 }
 function StrengthBar({ rs }: { rs: number | null }) {
-  const W = 104, v = Math.max(0, Math.min(100, rs ?? 0));
+  const W = 84, v = Math.max(0, Math.min(100, rs ?? 0));
   return (
     <svg className="f2-rs" viewBox={`0 0 ${W} ${RH}`} width={W} height={RH} role="img" aria-label={strengthWord(rs)}>
       <rect className="f2-rs-t" x={0} y={6} width={W} height={6} />
@@ -192,7 +193,7 @@ export function EdgeRulers({ m, onOpenSymbol }: { m: CoilModel; onOpenSymbol: (s
         <span>name</span>
         <span className="f2-rax">{[RULER_MAX, DEFINITIONS.coiled, DEFINITIONS.tight, DEFINITIONS.ultra, 0].map((v) => <b key={v} style={{ left: `${((tx(v, RW - 12, RULER_MAX) + 6) / RW) * 100}%` }}>{v}</b>)}</span>
         <span className="f2-tv">score</span>
-        <span>strength 0–100</span>
+        <span>strength</span>
       </div>
       {m.edges.length === 0 && <p className="t2-grey">No name is both tight and strong today.</p>}
       <ol className="f2-elist">

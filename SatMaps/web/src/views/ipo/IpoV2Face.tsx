@@ -73,8 +73,8 @@ export function moodRows(lane: (DeskLane & { action?: string }) | null | undefin
 export function actionWords(action: string | null | undefined): string | null {
   const m = /^\s*([A-Z]+)\s*([\d.]+)\s*×/.exec(action ?? "");
   if (!m) return action ? action.toLowerCase() : null;
-  const k = Number(m[2]); const amt = k === 0.25 ? "a quarter of" : k === 0.5 ? "half" : k === 1 ? "full" : `${k}×`;
-  return `${m[1]!.toLowerCase()} at ${amt} normal size`;
+  const k = Number(m[2]); const amt = k === 0.25 ? "quarter" : k === 0.5 ? "half" : k === 1 ? "full" : `${k}×`;
+  return `${m[1]!.toLowerCase()} at ${amt} size`;
 }
 
 function LiftBar({ r }: { r: MoodRow }) {
@@ -102,7 +102,7 @@ export function IpoMoodBlock({ ds }: { ds: IpoStrip | null }) {
   return (
     <Block n={2} q={q} el="I2-B2" side={rows.length > 1 ? <button type="button" className="i2-scope" aria-pressed={all} onClick={() => setAll(!all)} data-el="I2-ALLSTATES">{all ? "this state only" : "all states"}</button> : null}>
       {!lane || !rows.length ? <p className="t2-grey">No IPO lane by mood yet · built when the nightly conditions IPO studies by state.</p> : <>
-        <p className="t2-list-h" data-scope={all ? "all" : "state"}>{all ? "all states" : "in this state"} · studies to {short(asof)} · 20 sessions after the buy</p>
+        <p className="t2-list-h" data-scope={all ? "all" : "state"}>{all ? "all states" : "in this state"} · studies to {short(asof)} · 20 sessions later</p>
         <div className="i2-lanes" data-el="I2-LANE">
           {shown.map((r) => (
             <div key={r.mood} className={`i2-lrow${r.mood === mood ? " is-now" : ""}`} data-mood={r.mood} data-n={r.n ?? ""} title={r.hover}>
@@ -113,9 +113,9 @@ export function IpoMoodBlock({ ds }: { ds: IpoStrip | null }) {
             </div>))}
           <p className="t2-cap i2-axis" data-chart-label><span>bar = gain over random picks, in daily ranges · line = likely range · centre rule = no better than random</span></p>
         </div>
-        <p className="i2-line">{lane.tonight_count} on this list tonight{act ? ` · if one triggers: ${act}` : ""}</p>
+        <p className="i2-line" title={lane.action ? `decision_strip.json lanes[${lane.id}].action = ${lane.action}` : undefined}>{lane.tonight_count} tonight{act ? ` · ${act}` : ""}</p>
       </>}
-      <p className="i2-line i2-rule" data-el="I2-YOUNG"><HoverTerm term="Wider bands for young listings (owner rule)" detail="A new listing has only a few sessions of history, so its usual daily range (ADR, from as few as 5 sessions) is wide. It is graded and re-planned on its own range, never blocked for being young. Each tile's hover shows its own usual daily range.">Young listings swing wider: graded and re-planned, never blocked for age.</HoverTerm></p>
+      <p className="i2-line i2-rule" data-el="I2-YOUNG"><HoverTerm term="Wider bands for young listings (owner rule)" detail="A new listing has only a few sessions of history, so its usual daily range (ADR, from as few as 5 sessions) is wide. It is graded and re-planned on its own range, never blocked for being young. Each tile's hover shows its own usual daily range.">Young listings swing wider: graded, never blocked.</HoverTerm></p>
     </Block>
   );
 }

@@ -172,7 +172,7 @@ const WORD = { EXPANDING: 'expanding', CHOPPY: 'choppy', CHOP: 'choppy', FLUSH: 
     const todo = await page.$$eval('.ipv2-dbody .ipv2-todo tbody tr', (rs) => rs.map((r) => r.querySelector('td').textContent.replace('SME', '').trim()));
     check(todo.join() === tileInfo.map((t) => t.s).join(), 'What-to-do table rows = tiles, same order', { todo });
     await open('What to do (table)');
-    for (const [re, sel] of [['What changed', '.iv-changed'], ['IPOs leading', '.iv-rs'], ['What usually happens', '[data-lf="IPO-OUTCOME-HORIZONS"]'], ['Learn', '.ip-learn-body']]) {
+    for (const [re, sel] of [['Changed this week', '.iv-changed'], ['Leading before price', '.iv-rs'], ['After a breakout', '[data-lf="IPO-OUTCOME-HORIZONS"]'], ['Learn', '.ip-learn-body']]) {
       await open(re);
       let ok = true; try { await page.locator(`.ipv2-dbody ${sel}`).first().waitFor({ timeout: 15000 }); } catch (e) { ok = false; }
       check(ok, `Drawer "${re}" opens and renders`);
