@@ -126,7 +126,7 @@ function Hero({ f, ready, held, stale, expected, vx, small, onOpen }: { f: PosFi
 }
 /* the two regions every track carries, said once */
 function ZoneKey() {
-  return <p className="h2-zkey" data-chart-label><span><i className="h2-sw is-danger" />below your stop: exit zone</span><span><i className="h2-sw is-profit" />past the first sale: profit zone</span><span><i className="h2-sw is-dot" />today</span></p>;
+  return <p className="h2-zkey" data-chart-label><span><i className="h2-zsw is-danger" />below your stop: exit zone</span><span><i className="h2-zsw is-profit" />past the first sale: profit zone</span><span><i className="h2-zsw is-dot" />today</span></p>;
 }
 
 function Tile({ p, t, sc, stale, w, h, onOpen }: { p: Position; t: Track; sc: [number, number]; stale: boolean; w: number; h: number; onOpen: (s: string) => void }) {

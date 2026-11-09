@@ -145,7 +145,7 @@ function Where({ d, small, effMood, onNav }: { d: Data; small: boolean; effMood:
               <Tile large={largeMood} small={effMood} />
             </div>
           ) : <Missing el="D1-RIBBON">Mood history missing tonight (mood calendar file not loaded).</Missing>}
-          {ribbon && <p className="desk-cap" data-chart-label="1"><span><Key m="sunny" /> sunny <Key m="bumpy" /> bumpy <Key m="stormy" /> stormy</span><span>large-cap mood · last {ribbon.length - 1} sessions</span><span>tonight: large / small and mid</span></p>}
+          {ribbon && <p className="desk-cap" data-chart-label="1"><span><Key m="sunny" /> sunny <Key m="bumpy" /> bumpy <Key m="stormy" /> stormy</span><span>large-cap mood · last {ribbon.length} sessions</span><span>tonight, two tiers →</span></p>}
           <div className="desk-where-meters">
             {ms ? <Absorb a={ms.absorption} /> : null}
             {ms ? <OddsStrip t={ms.transitions} router={router} /> : <Missing>Market state file missing: no backdrop, gauge or odds tonight.</Missing>}
@@ -162,8 +162,8 @@ const Key = ({ m }: { m: Mood }) => <i className={`desk-key m-${m}`} aria-hidden
 function Tile({ large, small }: { large: Mood | null; small: Mood | null }) {
   return (
     <div className="desk-tile" data-el="D1-TILE" role="img" aria-label={`tonight: large caps ${large ?? "not read"}, small and mid caps ${small ?? "not read"}`}>
-      <span className={`m-${large ?? "none"}`} data-tier="large" title={`Large caps tonight: ${large ?? "not read"} (decision_strip.json tonight_mood.mood)`}><b data-chart-label="1">L</b></span>
-      <span className={`m-${small ?? "none"}`} data-tier="small" title={`Small and mid caps tonight: ${small ?? "not read"} (decision_strip.json tonight_mood.effective_mood)`}><b data-chart-label="1">S</b></span>
+      <span className={`m-${large ?? "none"}`} data-tier="large" title={`Large caps tonight: ${large ?? "not read"} (decision_strip.json tonight_mood.mood)`}><b data-chart-label="1">large</b></span>
+      <span className={`m-${small ?? "none"}`} data-tier="small" title={`Small and mid caps tonight: ${small ?? "not read"} (decision_strip.json tonight_mood.effective_mood)`}><b data-chart-label="1">small·mid</b></span>
     </div>
   );
 }
@@ -254,11 +254,11 @@ function CellView({ c, unit, tonight }: { c: Cell; unit: SmRow["unit"]; tonight:
 }
 function Squares({ n }: { n: number | null }) {
   if (n === null) return <em className="desk-nc">not counted</em>;
-  return <span className="desk-sq" aria-label={`${n} tonight`} data-chart-label="1">{Array.from({ length: Math.min(n, 12) }, (_, i) => <i key={i} />)}<em>{n > 12 ? "+" : ""}{n}</em></span>;
+  return <span className="desk-sq" aria-label={`${n} tonight`} data-chart-label="1">{Array.from({ length: Math.min(n, 12) }, (_, i) => <i key={i} />)}{n > 12 && <b className="desk-sq-more">+</b>}<em>{n}</em></span>;
 }
 
 /* ---------- block 3: who qualifies tonight ---------- */
-const BOX = 48;
+const BOX = 56;
 function Qualify({ d, onNav, onOpen }: { d: Data; onNav: (t: string) => void; onOpen: (s: string) => void }) {
   const st = d.st;
   const big = useMemo(() => new Set((d.pr?.rows ?? []).filter((r) => r.tier === "PRESENT" || r.tier === "IGNITED").map((r) => r.s)), [d]);
@@ -278,10 +278,10 @@ function Qualify({ d, onNav, onOpen }: { d: Data; onNav: (t: string) => void; on
       <p className="desk-scope" data-rank-header title="setups.json readyAll, ranked by stocks[s].graded.score_0_100">ready tonight, ranked by report card 0–100 · all states (no per-mood data yet)</p>
       {!d.pr && <Missing>Big-buyer list missing tonight: no big-buyer marks.</Missing>}
       <div className="desk-swarm" data-el="D3-SWARM" role="img" aria-label={`${graded.length} graded names on a 0 to 100 report card; ${ready.length} ready names in ink`} style={{ height: `${BOX}px` }}>
-        {sw.dots.map((t) => <i key={t.s} className={`${t.ready ? "is-ready" : ""}${t.big ? " is-big" : ""}`} title={`${t.s} · report card ${score1(t.score)}${t.ready ? " · ready tonight" : ""}${t.big ? " · big buyers" : ""}`} style={{ left: `${t.x}%`, bottom: `${t.y}px`, width: `${t.size}px`, height: `${t.size}px` }} />)}
+        {sw.dots.map((t) => <i key={t.s} className={`${t.ready ? "is-ready" : ""}${t.big ? " is-big" : ""}`} title={`${t.s} · report card ${score1(t.score)}${t.ready ? " · ready tonight" : ""}${t.big ? " · big buyers" : ""}`} style={{ left: `calc(${t.x}% + ${(t.dx * (t.size / 2 + 0.5)).toFixed(1)}px)`, bottom: `${t.y}px`, width: `${t.size}px`, height: `${t.size}px` }} />)}
       </div>
       <p className="desk-axis" data-chart-label="1"><span>0</span><span>50</span><span>100</span></p>
-      <p className="desk-legend" data-chart-label="1"><i className="desk-lg-ink" /> ready tonight ({ready.length}) <i className="desk-lg-hollow" /> report card, not ready ({graded.length - ready.length}) · ■ big buyers · ticks = base, mover, readiness, big buyers</p>
+      <p className="desk-legend" data-chart-label="1"><i className="desk-lg-ink" /> ready ({ready.length}) <i className="desk-lg-hollow" /> not ready ({graded.length - ready.length}) · ■ big buyers · ticks = base, mover, readiness, big buyers</p>
       <ol className="desk-top" data-el="D3-TOP">
         {top.map((c) => <ReadyRow key={c.s} c={c} board={board0?.s === c.s} onOpen={onOpen} />)}
         {boardRow && <ReadyRow c={boardRow} board onOpen={onOpen} of={ready.length} />}
@@ -378,7 +378,7 @@ function Hold({ d, onNav }: { d: Data; onNav: (t: string) => void }) {
                 <span className="desk-ml" data-chart-label="1">loss so far</span>
                 <span className="desk-lims">{room.limits.map((l) => (
                   <span key={l.key} className={`desk-lim${l.hit ? " is-hit" : ""}`} data-limit={l.key} data-chart-label="1">
-                    <span className="desk-lg"><i style={{ width: `${(l.used * 100).toFixed(0)}%` }} /></span>{l.label} {l.limit}%
+                    <span className="desk-lg"><i style={{ width: `${(l.used * 100).toFixed(0)}%` }} /></span>{l.label} {String(l.limit).replace("-", "−")}%
                   </span>
                 ))}</span>
               </div>

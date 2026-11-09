@@ -208,12 +208,12 @@ function Ranked({ rows, P, drFor, replay, drm, onOpen, fp, tally }: { rows: FpRo
           const u = um.get(r.s); const act = !replay && !!u?.act && !!drm.get(`PRESENCE:${r.s}`);
           /* "below their cost" is already the rust dot on the cost strip: only the delivery / order-size reasons are printed */
           const why = (r.weakReason ?? "").split(" · ").filter((w) => w && w !== "below their cost").join(" · ") || null;
-          const weak = r.rank <= 5 && !!r.weakReason, pinned = i >= ROWS;
+          const weak = r.rank <= 5 && !!why, pinned = i >= ROWS;
           const ex = new Set(byS.get(r.s)?.exceptions ?? []);
           return (
-            <li key={r.s} className={`c2-rgrid c2-row${pinned ? " is-pinned" : ""}`} data-rank={r.rank} data-sym={r.s} {...(pinned ? { "data-pinned": "ready" } : {})} {...(act ? { "data-act": "1" } : {})} {...(weak ? { "data-weak": "true", "data-weak-reason": r.weakReason! } : {})}
+            <li key={r.s} className={`c2-rgrid c2-row${pinned ? " is-pinned" : ""}`} data-rank={r.rank} data-sym={r.s} {...(pinned ? { "data-pinned": "ready" } : {})} {...(act ? { "data-act": "1" } : {})} {...(weak ? { "data-weak": "true", "data-weak-reason": why! } : {})} {...(r.rank <= 5 && r.weakReason && !why ? { "data-weak-glyph": "below their cost (rust dot)" } : {})}
               title={`${r.s} · rank ${r.rank} · big-buyer score ${r.score100} of 100 · ${r.signs} of 10 signs on today · ${u?.call?.toLowerCase() ?? "watch"}${r.weakReason ? ` · ${r.weakReason}` : ""}\n${r.hover}${u ? `\n${u.hover}` : ""}`}>
-              <span className="c2-name">{pinned && <em className="c2-pin" data-chart-label>#{r.rank}</em>}<button type="button" className="t2-sym" data-chart-label onClick={() => onOpen(r.s)}>{r.s}</button>{weak && why && <small className="c2-why">{why}</small>}</span>
+              <span className="c2-name">{pinned && <em className="c2-pin" data-chart-label>#{r.rank}</em>}<button type="button" className="t2-sym" data-chart-label onClick={() => onOpen(r.s)}>{r.s}</button>{weak && <small className="c2-why">{why}</small>}</span>
               <span className="c2-score"><span className="c2-sbar"><i style={{ width: `${Math.max(2, r.score100)}%` }} /></span><em data-chart-label>{r.signs}/10</em></span>
               {none ? (
                 <><span className="c2-cells" data-k="signs">{SIGN_KEYS.map((k) => { const gone = k === "dvz" || k === "tz"; return <span key={k} className={`c2-scell${gone ? " is-gone" : ex.has(k) ? " is-on" : ""}`} title={`${SIGN_NAME[k]}: ${gone ? "not in tonight's file" : ex.has(k) ? "on today" : "off"}`} />; })}</span><FpStrip s={r.strips[2]!} /></>

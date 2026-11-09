@@ -104,17 +104,20 @@ export function readyRanked(readyAll: string[] | null | undefined, stocks: Recor
 export const score1 = (v: number): string => (Math.floor(v * 10) / 10).toFixed(1);
 
 export interface Dot { s: string; score: number; x: number; y: number; size: number; ready: boolean; big: boolean }
-/* Beeswarm in 2-point bins. The dot pitch shrinks so the tallest bin fits the box height; nothing draws outside the box. Ready dots stack first. */
+/* Beeswarm in 2-point bins, two dots side by side per bin. The dot size shrinks so the tallest bin fits the box height;
+   nothing draws outside the box. Ready dots stack first (bottom). x = bin centre in %, dx = -1 | +1 half-dot offset, y = px from the bottom. */
+export interface Dot { s: string; score: number; x: number; dx: number; y: number; size: number; ready: boolean; big: boolean }
 export function swarm(all: { s: string; score: number; big: boolean }[], ready: Set<string>, boxH: number): { dots: Dot[]; maxBin: number } {
   const bins = new Map<number, { s: string; score: number; big: boolean }[]>();
   for (const c of all) { const b = Math.max(0, Math.min(49, Math.floor(c.score / 2))); (bins.get(b) ?? bins.set(b, []).get(b)!).push(c); }
   const maxBin = Math.max(1, ...[...bins.values()].map((v) => v.length));
-  const size = Math.max(3, Math.min(6, Math.floor(boxH / maxBin)));
-  const pitch = maxBin > 1 ? Math.min(size + 1, (boxH - size) / (maxBin - 1)) : 0;
+  const rows = Math.ceil(maxBin / 2);
+  const size = Math.max(3, Math.min(7, Math.floor(boxH / rows) - 1));
+  const pitch = rows > 1 ? Math.min(size + 1, (boxH - size) / (rows - 1)) : 0;
   const dots: Dot[] = [];
   for (const [b, cs] of bins) {
     cs.sort((a, z) => Number(ready.has(z.s)) - Number(ready.has(a.s)) || z.score - a.score);
-    cs.forEach((c, k) => dots.push({ s: c.s, score: c.score, x: b * 2 + 1, y: Math.round(k * pitch * 10) / 10, size, ready: ready.has(c.s), big: c.big }));
+    cs.forEach((c, k) => dots.push({ s: c.s, score: c.score, x: b * 2 + 1, dx: k % 2 === 0 ? -1 : 1, y: Math.round(Math.floor(k / 2) * pitch * 10) / 10, size, ready: ready.has(c.s), big: c.big }));
   }
   return { dots, maxBin };
 }
