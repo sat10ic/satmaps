@@ -36,7 +36,9 @@ function faceWords() {
   for (let t = walker.nextNode(); t; t = walker.nextNode()) {
     const el = t.parentElement; const s = t.textContent.trim(); if (!s || !el) continue;
     if (el.closest('svg,[data-chart-label],.hover-card,[role=tooltip]')) continue;
-    const d = el.closest('details:not([open])'); if (d && !d.querySelector(':scope > summary')?.contains(el)) continue;
+    // every closed <details> ancestor hides el unless el sits in that details' own summary (nested drawers: LAB › Retired)
+    let hidden = false; for (let d = el.closest('details:not([open])'); d; d = d.parentElement?.closest('details:not([open])')) { if (!d.querySelector(':scope > summary')?.contains(el)) { hidden = true; break; } }
+    if (hidden) continue;
     const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || !el.getClientRects().length) continue;
     const w = s.split(/\s+/).filter((x) => /[A-Za-z]/.test(x)).length; n += w; parts.push(s);
   }
@@ -87,7 +89,8 @@ function visuals() {
 
     // lane x mood
     const mood = await page.evaluate(() => ({ rows: [...document.querySelectorAll('[data-el=LB2-MOOD] .lb2-mrow')].map((r) => ({ id: r.dataset.row, cells: [...r.querySelectorAll('.lb2-cell')].map((c) => ({ m: c.dataset.mood, n: c.dataset.n === '' ? null : +c.dataset.n, thin: c.dataset.thin === '1', dot: !!c.querySelector('.lb2-dot'), today: c.classList.contains('is-today'), dim: c.classList.contains('is-dim') })) })), head: document.querySelector('[data-el=LB2-MOOD] [data-rank-header]')?.textContent || '' }));
-    check(mood.rows.length >= strip.lanes.length + 1 && mood.rows.every((r) => r.cells.length === 3), 'mood strip: every decision lane + the live ledger, 3 moods each', mood.rows.map((r) => r.id));
+    const emptyRows = await page.evaluate(() => (document.querySelector('[data-el=LB2-MOOD-EMPTY]')?.dataset.rows || '').split(',').filter(Boolean));
+    check(mood.rows.length + emptyRows.length === strip.lanes.length + 1 && mood.rows.every((r) => r.cells.length === 3), 'mood strip: every decision lane + the live ledger (drawn rows, 3 moods each, plus the named no-cases line)', { drawn: mood.rows.map((r) => r.id), empty: emptyRows });
     const cells = mood.rows.flatMap((r) => r.cells);
     check(cells.every((c) => (c.n == null || c.n < 20) ? (c.thin && !c.dot) : true), 'n < 20 cells hatched, no dot', cells.filter((c) => (c.n == null || c.n < 20) && (!c.thin || c.dot)));
     check(cells.filter((c) => c.today).every((c) => c.m === effMood) && cells.some((c) => c.today), `today column outlined = ${effMood}`, null);
@@ -97,7 +100,7 @@ function visuals() {
     check(/^all states/.test(mood2.head) && mood2.dim === 0, 'one click: all states (no dimming)', mood2);
     await page.click('[data-el=LB2-SCOPE]'); await page.waitForTimeout(250);
     const proofCells = cells.filter((c) => c.n != null && c.n >= 20).length;
-    check(proofCells * 2 >= cells.length, 'LAB table rule: at least half the mood cells drawable', { proofCells, cells: cells.length });
+    check(proofCells * 2 >= cells.length, 'table rule: at least half the drawn mood cells drawable (empty rows collapsed to one line)', { proofCells, cells: cells.length });
 
     // forest
     const forest = await page.evaluate(() => ({ rows: [...document.querySelectorAll('[data-el=LB2-FOREST] [data-study]')].map((r) => ({ id: r.dataset.study, dot: !!r.querySelector('.lb2-dot'), fams: r.querySelectorAll('.lb2-fam').length, count: !!r.querySelector('.lb2-fcount') })) }));
@@ -158,7 +161,7 @@ function visuals() {
 
     // 390
     await page.setViewportSize({ width: 390, height: 1000 }); await page.reload(); await page.waitForSelector('[data-el=LB2-LADDER][data-total]', { timeout: 60000 }); await page.waitForTimeout(800);
-    const m = await page.evaluate(() => ({ cells: document.querySelectorAll('[data-el=LB2-BAND] [data-ribbon] .sr-cell').length, over: [...document.querySelectorAll('main.lb2 *')].filter((e) => { if (e.closest('details:not([open])') && !e.closest('summary')) return false; const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1); }).map((e) => e.className).slice(0, 10), minFont: Math.min(...[...document.querySelectorAll('main.lb2 *')].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length && !e.closest('details:not([open])')).map((e) => parseFloat(getComputedStyle(e).fontSize))) }));
+    const m = await page.evaluate(() => ({ cells: document.querySelectorAll('[data-el=LB2-BAND] [data-ribbon] .sr-cell').length, over: [...document.querySelectorAll('main.lb2 *')].filter((e) => { if (e.closest('details:not([open])') && !e.closest('summary')) return false; const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1 || e.scrollWidth > e.clientWidth + 1); }).map((e) => e.className).slice(0, 10), minFont: Math.min(...[...document.querySelectorAll('main.lb2 *')].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length && !e.closest('details:not([open])')).map((e) => parseFloat(getComputedStyle(e).fontSize))) }));
     check(m.cells === 40, 'ribbon 40 cells at 390', m.cells);
     check(m.over.length === 0, 'no horizontal overflow in the LAB body at 390', m.over);
     check(m.minFont >= 12, `LAB body min font ${m.minFont} px >= 12 at 390`, m.minFont);

@@ -106,6 +106,8 @@ export function MoodStrip({ ds, ledger }: { ds: LabStrip | null; ledger: LabLedg
   const rows = moodRows(ds?.lanes, ledger?.byMood ?? null, today);
   if (!rows.length) return <p className="lb2-grey" data-el="LB2-MOOD">No study by mood yet · built when the nightly conditions setups by state.</p>;
   const asof = rows.map((r) => r.asof).filter(Boolean).sort()[0] ?? null;
+  /* Visual-standard amendment: a row with no drawable cell in any mood collapses into one quiet line (names kept, nothing hidden). */
+  const drawn = rows.filter((r) => r.cells.some((c) => c.tone !== "thin")), empty = rows.filter((r) => r.cells.every((c) => c.tone === "thin"));
   return (
     <div className="lb2-mood" data-el="LB2-MOOD" data-scope={all ? "all" : "state"}>
       <div className="lb2-mh">
@@ -118,7 +120,9 @@ export function MoodStrip({ ds, ledger }: { ds: LabStrip | null; ledger: LabLedg
         <span />
         {MOODS.map((m) => <span key={m} className={`lb2-mcol${m === today ? " is-today" : ""}`}>{m}{m === today ? " · now" : ""}</span>)}
       </div>
-      {rows.map((r) => <MoodRowV key={r.id} r={r} today={today} all={all} />)}
+      {drawn.filter((r) => r.unit !== "R").map((r) => <MoodRowV key={r.id} r={r} today={today} all={all} />)}
+      {empty.length > 0 && <p className="lb2-mempty" data-el="LB2-MOOD-EMPTY" data-rows={empty.map((r) => r.id).join(",")} title={empty.map((r) => r.cells.map((c) => c.hover).join(" | ")).join("\n")}>No cases in any mood yet: <span data-chart-label>{empty.map((r) => r.name).join(" · ")}</span></p>}
+      {drawn.filter((r) => r.unit === "R").map((r) => <MoodRowV key={r.id} r={r} today={today} all={all} />)}
       <p className="lb2-legend" data-chart-label><i className="lb2-cellkey t-thin" /> Not enough proof yet (fewer than 20 cases) <i className="lb2-cellkey t-up" /> PROMISING <i className="lb2-cellkey t-ink" /> UNTESTED · dot = average, line = likely range, dashed = zero</p>
     </div>
   );

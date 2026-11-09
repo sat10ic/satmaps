@@ -36,6 +36,12 @@ describe("TONIGHT step navigation", () => {
     const d = lastWeekdays("2026-10-28", 20); expect(d).toHaveLength(20); expect(d[19]).toBe("2026-10-28"); expect(d.every((x) => ![0, 6].includes(new Date(`${x}T00:00:00Z`).getUTCDay()))).toBe(true);
     const st = memStore(); markDone("2026-10-28", st); markDone("2026-10-28", st); expect(loadDone(st)).toEqual(["2026-10-28"]);
   });
+  it("a special session on a weekend (Muhurat, Sunday 8 Nov 2026) is on the strip and can be marked done", () => {
+    expect(lastWeekdays("2026-11-08", 20)).not.toContain("2026-11-08");
+    const d = lastWeekdays("2026-11-08", 20, ["2026-11-08"]); expect(d).toHaveLength(20); expect(d[19]).toBe("2026-11-08"); expect(d[18]).toBe("2026-11-06");
+    const next = lastWeekdays("2026-11-09", 20, ["2026-11-08"]); expect(next.slice(-2)).toEqual(["2026-11-08", "2026-11-09"]); expect(next).not.toContain("2026-11-07");
+    const st = memStore(); markDone("2026-11-08", st); expect(d.filter((x) => loadDone(st).includes(x))).toEqual(["2026-11-08"]);
+  });
 });
 
 describe("pins (key p): max 5, satmaps.mylist, never throws", () => {

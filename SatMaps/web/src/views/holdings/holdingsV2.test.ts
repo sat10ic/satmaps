@@ -1,15 +1,17 @@
 /* HOLDINGS v2 pure functions. Positions below are a CLEARLY SYNTHETIC fixture (symbols FIXTURE*), shaped like web/tools/copilot.py output; never real holdings. */
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { heroSentence, legOf, limitBars, orderText, policyOf, scaleOf, sortPositions, sourcesOf, trackOf, verdictOf, type PosFile, type Position } from "./holdingsV2";
 
 const fx = (symbol: string, state: string | null, action: string | null, qty_action: number | null, r_now = 0.5): Position => ({
   symbol, qty: 100, avg_price: 100, trade: { close: 100 + r_now * 5, r_now, mfe_r: 1.2, days_held: 3 },
   levels: { trading_stop: 95, R_per_share: 5, catastrophic: { level: 90, r_at_level: -2 } }, decision: { state, action, qty_action, exit_policy: { router_state: "CHOPPY", version: "poly_default" } },
 });
-const vx = JSON.parse(readFileSync(resolve(__dirname, "../../../public/data/exit_versions.json"), "utf8"));
-const realPos = JSON.parse(readFileSync(resolve(__dirname, "../../../public/data/positions_copilot.json"), "utf8")) as PosFile;
+const nodeFs = "node:fs", nodeUrl = "node:url";
+const { readFileSync } = (await import(/* @vite-ignore */ nodeFs)) as { readFileSync: (p: string, enc: "utf8") => string };
+const { fileURLToPath } = (await import(/* @vite-ignore */ nodeUrl)) as { fileURLToPath: (u: URL) => string };
+const data = <T,>(f: string): T => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../public/data/${f}`, import.meta.url)), "utf8")) as T;
+const vx = data<unknown>("exit_versions.json");
+const realPos = data<PosFile>("positions_copilot.json");
 
 describe("verdict words never soften an exit", () => {
   it("every EXIT-family state reads as exit", () => {

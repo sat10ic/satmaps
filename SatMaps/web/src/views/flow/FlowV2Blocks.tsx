@@ -89,6 +89,7 @@ function GroupStrip({ g, onOpenSymbol }: { g: GroupRow; onOpenSymbol: (s: string
       <rect className="f2-zc" x={tx(DEFINITIONS.coiled, STRIP_W - 6) + 3} y={0} width={STRIP_W - 3 - (tx(DEFINITIONS.coiled, STRIP_W - 6) + 3)} height={STRIP_H} />
       <rect className="f2-zt" x={tx(DEFINITIONS.tight, STRIP_W - 6) + 3} y={0} width={STRIP_W - 3 - (tx(DEFINITIONS.tight, STRIP_W - 6) + 3)} height={STRIP_H} />
       <line className="f2-base" x1={0} x2={STRIP_W} y1={mid} y2={mid} />
+      <line className="f2-zl" x1={tx(DEFINITIONS.coiled, STRIP_W - 6) + 3} x2={tx(DEFINITIONS.coiled, STRIP_W - 6) + 3} y1={0} y2={STRIP_H} />
       {order.map(({ c, i, k }) => (
         <circle key={c.s} data-sym={c.s} data-kind={k} className={`f2-dot is-${k}`} cx={xs[i]} cy={mid + lanes[i]! * step} r={k === "edge" ? DOT_R + 1.1 : DOT_R} onClick={() => onOpenSymbol(c.s)}>
           <title>{`${c.s} · tightness ${fx1(c.rmvTrue)} today (${c.tight ? COIL_WORD[c.tight] : "not read"}) · ${strengthWord(c.rs)}${c.prime ? " · in the tightest zone" : ""} · ${flowTierWord(c.tier).body}`}</title>
@@ -153,7 +154,7 @@ export function GroupMultiples({ ranked, small, onOpenSymbol, onOpenInd, narrow 
           </div>
         ))}
       </div>
-      <p className="t2-legend f2-key" data-chart-label><i className="f2-k is-edge" />tight and strong <i className="f2-k is-strong" />strong <i className="f2-k is-weak" />not strong <i className="f2-kz" />coiling zone <i className="f2-kh up" /><i className="f2-kh down" />more / fewer than half of the industry up, each of the last {HEAT_N} sessions</p>
+      <p className="t2-legend f2-key" data-chart-label><i className="f2-k is-edge" />tight and strong <i className="f2-k is-strong" />strong <i className="f2-k is-weak" />not strong <i className="f2-kz" />coiling zone (25 or less) <i className="f2-kz is-t" />tight (15 or less) <i className="f2-kh up" /><i className="f2-kh down" />more / fewer than half of the industry up, each of the last {HEAT_N} sessions</p>
     </div>
   );
 }

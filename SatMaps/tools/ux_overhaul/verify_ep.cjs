@@ -109,7 +109,7 @@ function visuals() {
     const d2 = ep.recent.filter(e=>e.age>=1&&e.age<=10);
     const dots = await page.locator('[data-el=E2-D2] g.e2-hit').evaluateAll(els=>els.map(e=>e.dataset.ft));
     check(dots.length === d2.length && dots.filter(x=>x==='1').length === d2.filter(e=>e.ft).length, 'Next-day strip = jumps aged 1-10, filled = ft', {dots:dots.length, yes:dots.filter(x=>x==='1').length});
-    check(await page.locator('[data-el=E2-D2] svg.e2-ndbars rect').count() === 2, 'Next-day history: two bars');
+    check(await page.locator('[data-el=E2-D2] .e2-ndbars rect').count() === 2, 'Next-day history: two bars');
     // drawers
     const sums = await page.locator('[data-el=E2-DRAWERS] summary').allInnerTexts();
     check(JSON.stringify(sums)===JSON.stringify(['Full study','Read all values']) && await page.locator('[data-el=E2-DRAWERS] details[open]').count()===0, 'Two drawers, closed', sums);
@@ -137,7 +137,7 @@ function visuals() {
     await page.locator('[data-el=E2-BUY] .t2-sym').first().click(); await page.waitForTimeout(400);
     check(await page.getByRole('dialog').isVisible(), 'A name opens the EP stock panel');
     const strip = await page.locator('[role=dialog]').innerText();
-    check(/Heavy volume/.test(strip), 'Panel keeps the five checks', strip.slice(0,80));
+    check(/heavy volume/i.test(strip), 'Panel keeps the five checks', strip.slice(0,80));
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     check(await page.getByRole('dialog').count()===0, 'Escape closes the panel');
     await page.locator('[data-el=E2-LEARN]').click(); await page.waitForTimeout(300);

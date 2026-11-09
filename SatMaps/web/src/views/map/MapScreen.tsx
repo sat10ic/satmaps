@@ -19,11 +19,12 @@ import { F13NestedTreemap, type TmBlock } from "@/components/lieflat/F13NestedTr
 import { F12DumbbellQueue } from "@/components/lieflat/F12DumbbellQueue";
 import { HoverTerm } from "@/components/HoverTerm";
 import { usePeDoc } from "@/components/pe/PeEngine";
-import { mapEdgeWord, mapFlowHero, MAP_REACTOR_CHIPS, MAP_V2_EXPLAIN, mapEdgeStatus, moodVerdictWord } from "@/lib/plain";
+import { mapEdgeWord, MAP_REACTOR_CHIPS, MAP_V2_EXPLAIN, mapEdgeStatus, moodVerdictWord } from "@/lib/plain";
 import { windowPhrase } from "../today/todayWords";
 import { MOOD_OF_STATE, type Mood } from "@/lib/deskData";
 import { Band, Block, SectorHeat, IndustrySlope, PhaseShiftBlock, type Strip, type MoodCal, type MState } from "./MapV2Blocks";
-import { edgeCounts, industrySlopes, phaseShift, sectorStrips } from "./mapV2Data";
+import { edgeCounts, industrySlopes, phaseShift, sectorStrips, mapHeroWords } from "./mapV2Data";
+import { RotationMap } from "./RotationMap";
 import { SectorPanels } from "./SectorLead";
 import "../tonight/tonight-v2.css";
 import "./map-v2.css";
@@ -69,6 +70,17 @@ function reactorColour(v: number | null | undefined) {
 }
 const EDGE_FILL: Record<string, string> = { EDGE: Tv.up, WAIT: BLUE, WATCH: Tv.skyTint, NARROW: Tv.skyTint, CHECK: Tv.amber, THIN: Tv.sunken, "NO EDGE": Tv.sunken };
 const EDGE_LEGEND = ["EDGE", "WAIT", "WATCH", "CHECK", "NO EDGE", "THIN"] as const;
+
+/* 9 Nov (review FIX-1): a sector band names itself first. On a narrow band the ₹ figure goes, then the return, then the title is cut with an ellipsis; the dropped numbers stay in the band's hover.
+   Widths at the 12 px band font: title bold caps ~8.6 px a letter, mono figures ~7.3 px, 8 px gaps, 3 px padding each side. */
+export function fitBand(title: string, sub: string | undefined, value: string, w: number): { title: string; sub: string | undefined; value: string | undefined } {
+  const T = (t: string) => t.length * 8.6, M = (t: string) => t.length * 7.3 + 8, room = w - 8;
+  if (T(title) + (sub ? M(sub) : 0) + M(value) <= room) return { title, sub, value };
+  if (T(title) + M(value) <= room) return { title, sub: undefined, value };
+  if (T(title) <= room) return { title, sub: undefined, value: undefined };
+  const k = Math.max(3, Math.floor((room - 9) / 8.6));
+  return { title: `${title.slice(0, k).trimEnd()}…`, sub: undefined, value: undefined };
+}
 
 /* Squarified treemap (Bruls et al.), no dependency: items with value > 0 laid out in rect. */
 type Rect = { x: number; y: number; w: number; h: number };
@@ -125,7 +137,7 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
   const [stack, setStack] = useState<Level[]>([{ kind: "all" }]);
   const [groupBy, setGroupBy] = useState<GroupBy>("sector");
   const RD = useReadings();
-  const [slopeOf, setSlopeOf] = useState<"industries" | "themes">("industries");
+  const [slopeOf, setSlopeOf] = useState<"industries" | "themes">("themes"); /* 9 Nov: the drawer is "Sub-industries climbing", so it opens on sub-industries (review FIX-5); industries stay one click away */
   const [theme, setTheme] = useState("");
   const [universe, setUniverse] = useState<"all" | "ipo">("all");
   const [liq, setLiq] = useState(0);
@@ -268,9 +280,11 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
   const slopes = useMemo(() => industrySlopes(edge?.industries ?? null, (n) => indBy.has(n)), [edge, indBy]);
   const shift = useMemo(() => phaseShift(edge?.phase?.sectors ?? null, edge?.phase?.industries ?? null), [edge]);
   const rootStyle = { minHeight: "100vh" } as CSSProperties;
-  if (err) return <div className="sm-root" style={rootStyle}><div className="sm-empty">Map data did not load ({err}).</div></div>;
+  /* 9 Nov fix (review FIX-6): every hook runs before the early returns, so a missing today_slice.json shows the sentence below instead of a blank page. */
   const breadthBy = useMemo(() => { const m = new Map<string, { up: number; n: number }>(); for (const r of slice?.rows ?? []) { const v = r.ret[period]; if (v == null) continue; for (const k of [`ind:${r.ind}`, `sub:${r.sub}`, `sec:${r.sector}`]) { const e = m.get(k) ?? { up: 0, n: 0 }; e.n += 1; if (v > 0) e.up += 1; m.set(k, e); } } return m; }, [slice, period]);
   const topKeys = useMemo(() => new Set(view.blocks.flatMap((b) => b.tiles).filter((t) => t.kind !== "more" && t.ret[period] != null).sort((a, b) => Math.abs(b.ret[period] ?? 0) * b.v - Math.abs(a.ret[period] ?? 0) * a.v).slice(0, 8).map((t) => t.key)), [view, period]);
+  const secMoney = useMemo(() => new Map(tree.map((t) => [t.sec, t.v])), [tree]);
+  if (err) return <div className="satmaps-app t2-root m2-root" style={rootStyle} data-screen="map-v2"><div className="sm-root"><Masthead current="map" onNav={onNav} /></div><main className="t2 m2"><p className="t2-grey" data-el="M2-NODATA">The money map could not load today's prices (today_slice.json: {err}). Nothing on this screen can be drawn without it; the nightly build writes it.</p></main></div>;
   if (!slice) return <div className="sm-root" style={rootStyle}><div className="sm-empty" aria-busy="true">Loading map…</div></div>;
   const S = slice.statRow; const needle = q.trim().toUpperCase();
   const totalCr = uni.ok.reduce((a, r) => a + (r.adtvCr ?? 0), 0);
@@ -282,7 +296,9 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
   const mood: Mood | null = eff ? MOOD_OF_STATE[eff] ?? null : null;
   /* No payload carries an edge-engine ledger by mood (decision_strip.lanes has no MAP lane): n = 0, so the word is "Not enough proof yet in <mood> markets". */
   const edgeVerdict = moodVerdictWord(undefined, mood, 0);
-  const hero = mapFlowHero(view.listAll.filter((it) => it.kind !== "stock" && it.kind !== "more").map((it) => ({ label: it.label, ret: it.ret[period] ?? null, v: it.v })), windowPhrase(period));
+  const upKey = (it: Item) => (it.kind === "industry" ? `ind:${it.label}` : it.kind === "sub" ? `sub:${it.label}` : `sec:${it.label}`);
+  const hero = mapHeroWords(view.listAll.filter((it) => it.kind !== "stock" && it.kind !== "more").map((it) => { const e = breadthBy.get(upKey(it)); return { label: it.label, ret: it.ret[period] ?? null, v: it.v, up: e?.up ?? null, n: e?.n ?? null }; }), windowPhrase(period));
+  const moodOf = (d: string): Mood | null => { const s = cal.doc?.sessions?.[d]; return ((s?.mood as Mood | undefined) ?? (s?.router ? MOOD_OF_STATE[s.router] : undefined)) ?? null; };
   const moreOn = (theme ? 1 : 0) + (universe !== "all" ? 1 : 0) + (liq > 0 ? 1 : 0) + (q ? 1 : 0);
 
   const colourKey = colour === "edge" ? <>edge engine: {EDGE_LEGEND.map((v) => { const w = mapEdgeWord(v); return <i key={v} title={`Raw code ${v}. ${w.hover}`} style={{ background: EDGE_FILL[v] }} className={v === "WAIT" || v === "EDGE" ? "is-dark" : ""}>{w.body}</i>; })}</>
@@ -297,6 +313,7 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
       <p className="coherence-explainer t2-explain" data-explains="map" data-el="M2-EXPLAIN">{MAP_V2_EXPLAIN}</p>
       <div className="t2-drow">
         <Lazy label={`Read all values (${view.listAll.length})`} el="M2-D-VALUES">{() => <ValueTable items={view.listAll} mkt={mkt} onOpen={openItem} />}</Lazy>
+        <Lazy label="Sector lead, 20 sessions" el="M2-D-LEAD">{() => <SectorHeat rows={secRows} moodOf={moodOf} onOpen={(s) => setStack([{ kind: "all" }, { kind: "sector", name: s }])} />}</Lazy>
         <Lazy label="Sector returns 1D · 1M · 3M" el="M2-D-SECTORS">{() => <SectorPanels tree={tree} onOpen={(s) => setStack([{ kind: "all" }, { kind: "sector", name: s }])} />}</Lazy>
         <Lazy label={`All moves this week (${shift.moves.length})`} el="M2-D-MOVES">{() => (edge?.phase ? <NewLost edge={edge} known={subBy} onOpen={(k, n) => (k === "sector" ? setStack([{ kind: "all" }, { kind: "sector", name: n }]) : setPanel({ kind: k === "industry" ? "industry" : "theme", name: n }))} /> : <p className="t2-grey">Phase data not read.</p>)}</Lazy>
         <Lazy label="Sub-industries climbing" el="M2-D-SUB">{() => (edge ? <RankSlope edge={edge} of={slopeOf} setOf={setSlopeOf} known={slopeOf === "industries" ? indBy : subBy} onOpen={(n) => setPanel({ kind: slopeOf === "industries" ? "industry" : "theme", name: n })} /> : <p className="t2-grey">Rank data not read.</p>)}</Lazy>
@@ -310,7 +327,8 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
     if (t.more) return t.label;
     if (t.w < 56 || t.h < 30) return "";
     const s = `${signGlyph(t)}${t.label}`; const big = t.w >= 110 && t.h >= 50; const fit = Math.floor((t.w - 12) / (big ? 8.8 : 7.8));
-    return fit >= s.length ? s : fit >= 6 ? `${s.slice(0, fit - 1)}…` : "";
+    /* 9 Nov (review): a stub such as "Insu…" names nothing, so a name is cut only when 10 or more letters still show; otherwise the tile carries no text and the name is in its hover */
+    return fit >= s.length ? s : fit - 1 >= 12 ? `${s.slice(0, fit - 1)}…` : "";
   };
   const notDrawn = `${uni.unm} unmapped · ${uni.noT.length} with no turnover${uni.filtered ? ` · ${uni.filtered} filtered out` : ""}${uni.noT.length ? `. No turnover: ${uni.noT.slice(0, 20).join(", ")}` : ""}`;
 
@@ -319,7 +337,7 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
       <div className="sm-root"><Masthead current="map" onNav={onNav} /></div>
       <HonestyLine screen="map" what="where today's money went" doText="find the groups that led" />
       <main className="t2 m2">
-        <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} hover={stateHover} />
+        <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} hover={stateHover} b50={RGM?.breadthPct} b50Hover={`${b50.hover} regime.breadthPct (the one breadth number every screen prints). Weak below 40, mixed 40-60, strong above 60. Risers minus fallers today: ${S.netBreadth > 0 ? "+" : ""}${S.netBreadth}.`} />
         <section className="m2-hero" data-el="M2-HERO-BLOCK">
           <h1 className="m2-h" data-el="M2-HERO" title={hero.title}>{hero.text}</h1>
           <p className="m2-status" data-el="M2-STATUS" data-edge={edgeLikes ?? ""} data-watch={edgeWatch ?? ""}>
@@ -334,6 +352,7 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
               <span className="m2-crumbs">{crumbs.map((c, i) => <span key={c.i}>{i > 0 && " › "}<button type="button" className={c.i === crumbs.length - 1 ? "is-on" : ""} onClick={() => setStack((s) => s.slice(0, c.i + 1))}>{c.t}</button></span>)}</span>
               <span>· area = <HoverTerm term="Names not drawn" detail={notDrawn}>money traded a day</HoverTerm></span>
               {colour === "ret" || colour === "rel" ? <span data-chart-label title={`Nifty 500 ${windowPhrase(period)} ${fmtPct(mkt[period], 2)}`}>· {colour === "rel" ? "vs Nifty 500" : "return"} <span className="m2-ramp" aria-hidden="true">{RAMP.map((c) => <i key={c} style={{ background: c }} />)}</span> −{SPAN[period]}% … +{SPAN[period]}% {windowPhrase(period)}</span> : <span className="m2-ckey" data-chart-label>· colour = {colourKey}</span>}
+              <span data-el="M2-SCOPE">· all states (no per-mood data yet)</span>
               <details className="m2-pop" data-el="M2-POP">
                 <summary>Colour and grouping ▸{moreOn > 0 || colour !== "ret" || groupBy !== "sector" ? ` (${colourWord}${moreOn ? `, ${moreOn} filters` : ""})` : ""}</summary>
                 <div className="m2-pop-body">
@@ -354,9 +373,11 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
           <div className="m2-map" style={{ width: W + 4, height: H + 4 }}>
           <div className="mp-map" style={{ width: W + 4, height: H + 4, position: "relative" }}>
             <F13NestedTreemap width={W} height={H} style={{ margin: 0 }}
-              blocks={view.blocks.map((b): TmBlock => ({ key: b.title, title: b.title, sub: b.sub, rect: { x: b.rect.x + 1, y: b.rect.y + 1, w: b.rect.w - 2, h: b.rect.h - 2 }, thin: b.thin, onHead: b.onHead, headTitle: b.onHead ? (lvl.kind === "industry" ? "Open the industry edge panel" : lvl.kind === "sub" ? "Open the theme edge panel" : `Zoom into ${b.title}`) : undefined,
+              blocks={view.blocks.map((b): TmBlock => { const value = b.ret == null ? "–" : `${b.ret >= 0 ? "▲" : "▼"} ${fmtPct(b.ret, 1)} ${windowPhrase(period)}`; const f = lvl.kind === "all" ? fitBand(b.title, b.sub, value, b.rect.w - 2) : { title: b.title, sub: b.sub, value };
+                const nums = `${b.title}${b.sub ? ` · ${b.sub}` : ""} · ${value}`;
+                return { key: b.title, title: f.title, sub: f.sub, rect: { x: b.rect.x + 1, y: b.rect.y + 1, w: b.rect.w - 2, h: b.rect.h - 2 }, thin: b.thin, onHead: b.onHead, headTitle: b.onHead ? `${nums}. ${lvl.kind === "industry" ? "Open the industry edge panel" : lvl.kind === "sub" ? "Open the theme edge panel" : `Zoom into ${b.title}`}` : nums,
                 extra: <>{(lvl.kind === "industry" || lvl.kind === "sub") && <TailwindBar g={RD?.groups[lvl.kind === "sub" ? "theme" : "industry"][b.title]} w={40} />}{(lvl.kind === "industry" || (lvl.kind === "sub" && b.onHead)) && <u className="mp-edge-link">{lvl.kind === "sub" ? "THEME" : "INDUSTRY"} EDGE PANEL ▸</u>}</>,
-                value: b.ret == null ? "–" : `${b.ret >= 0 ? "▲" : "▼"} ${fmtPct(b.ret, 1)} ${windowPhrase(period)}` }))}
+                value: f.value }; })}
               tiles={view.blocks.flatMap((b) => b.tiles).map((t) => ({ ...t, more: t.kind === "more" }))}
               fill={(t) => fill(t)} dark={(t) => [BLUE, Tv.up, RAMP[8], RAMP[0], RAMP[1], Tv.down].includes(fill(t))}
               name={tileName}
@@ -382,13 +403,14 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
             </div>
           </div>
           </div>
+          <p className="m2-tkey" data-el="M2-TKEY" data-chart-label><span><i className="k-more" />+N more = small groups folded together, click to open</span><span><i className="k-one" />stripes = one stock made most of the move</span></p>
           </Block>
           {!small && drawers}
           {!small && footer}
           </div>
           <div className="m2-right">
             <Block n={2} q="Which sectors lead, new or continuing?" el="M2-B2">
-              <SectorHeat rows={secRows} moodOf={(d) => { const s = cal.doc?.sessions?.[d]; return ((s?.mood as Mood | undefined) ?? (s?.router ? MOOD_OF_STATE[s.router] : undefined)) ?? null; }} onOpen={(s) => setStack([{ kind: "all" }, { kind: "sector", name: s }])} />
+              <RotationMap rows={secRows} money={secMoney} small={small} moodOf={moodOf} onOpen={(s) => setStack([{ kind: "all" }, { kind: "sector", name: s }])} />
             </Block>
             <Block n={3} q="Which industries are climbing the ranks?" el="M2-B3">
               <IndustrySlope rows={slopes.rows} N={slopes.N} climbed10={slopes.climbed10} onOpen={(n) => setPanel({ kind: "industry", name: n })} />
@@ -479,8 +501,10 @@ function RankSlope({ edge, of, setOf, known, onOpen }: { edge: EdgeData; of: "in
   return (
     <div className="mp-panel"><h4>Which {of === "industries" ? "industries" : "sub-industries"} are rising? <span className="mp-pseg">{(["industries", "themes"] as const).map((k) => <i key={k} className={k === of ? "is-on" : ""} {...act(() => setOf(k))}>{k === "themes" ? "sub-ind." : "industries"}</i>)}</span></h4><div className="mp-psub-gap" />
       <ChartCard id="F12" flush title={top[0] ? `${top[0].n} climbed ${top[0].c} places in 20 sessions; ${L.filter((x) => x.c >= 10).length} ${of === "industries" ? "industries" : "sub-industries"} climbed 10 or more` : "No group has a rank history"} sub={`top 8 by 3-month strength · hollow = rank 20 sessions ago · solid = rank now · 1 = strongest`} src="Dumbbell queue · edge engine ranks">
-        <F12DumbbellQueue rows={top.map((d, i) => ({ key: d.n, label: d.n, from: d.a, to: d.b, hero: i === 0, title: `${d.n}: rank ${d.a} twenty sessions ago, rank ${d.b} now (▲ ${d.c} places)${d.v === "WATCH" || d.v === "EDGE" ? " · " + d.v : ""}` }))}
-          domain={[N, 1]} unit={beadUnit} fmt={(v) => `#${Math.round(v)}`} delta={(r) => String(Math.abs(r.from - r.to))} onRow={onOpen} labelW={150} rowH={30} deltaW={52} />
+        {/* 9 Nov (review FIX-5): ranks are passed negated (−rank), so F12's sign (to − from) equals places climbed and a 35-place climb prints "▲ 35", not "▼ 35"; positions are unchanged
+            (domain −N … −1 = rank N at the left, 1 at the right). hero: false = no Electric Blue row (MAP has no ACT). */}
+        <F12DumbbellQueue rows={top.map((d) => ({ key: d.n, label: d.n, from: -d.a, to: -d.b, hero: false, title: `${d.n}: rank ${d.a} twenty sessions ago, rank ${d.b} now (${d.c >= 0 ? "▲" : "▼"} ${Math.abs(d.c)} places)${d.v === "WATCH" || d.v === "EDGE" ? " · " + d.v : ""}` }))}
+          domain={[-N, -1]} unit={beadUnit} fmt={(v) => `#${Math.round(-v)}`} delta={(r) => String(Math.abs(r.from - r.to))} onRow={onOpen} labelW={150} rowH={30} deltaW={52} />
       </ChartCard>
     </div>
   );

@@ -4,9 +4,12 @@
 // The v1 verifier (runtime JSON for the v1 face) is superseded; v1 runs stay in design/agent_briefs/_ux_market_runtime.json.
 // Usage: node tools/ux_overhaul/verify_market.cjs [--base http://127.0.0.1:5197]
 // Exit 0 when every check passes, 1 when any fails, 2 on bad usage. Writes nothing; prints a PASS/FAIL table.
-const { chromium } = require('C:/Users/satta/AppData/Roaming/npm/node_modules/playwright');
+// 9 Nov repair: runs on Windows (desktop Playwright paths) and Linux (global Playwright, bundled Chromium); payload-honesty checks added
+// (null hold count, NOT-COVERED reasons, special-session flag, foreign-cash noise band, explainer count, scope words, ribbon gaps, today cell).
+const WIN = process.platform === 'win32';
+const { chromium } = require(WIN ? 'C:/Users/satta/AppData/Roaming/npm/node_modules/playwright' : (() => { try { return require.resolve('playwright'); } catch { return '/opt/node22/lib/node_modules/playwright'; } })());
 
-const EXE = 'C:/Users/satta/AppData/Local/ms-playwright/chromium_headless_shell-1187/chrome-win/headless_shell.exe';
+const EXE = WIN ? 'C:/Users/satta/AppData/Local/ms-playwright/chromium_headless_shell-1187/chrome-win/headless_shell.exe' : undefined;
 const argv = process.argv.slice(2);
 let base = 'http://127.0.0.1:5197';
 for (let i = 0; i < argv.length; i++) { if (argv[i] === '--base') base = String(argv[++i] || ''); else { console.error('usage: node tools/ux_overhaul/verify_market.cjs [--base URL]'); process.exit(2); } }
@@ -40,7 +43,20 @@ function manifest() {
     layers: qa('[data-el="MK2-BACKDROP"] [data-layer]').map((e) => e.getAttribute('data-layer')).join(','),
     l1band: !!q('[data-layer="L1"] .mk2-band i'),
     riverUp: qa('[data-el="MK2-RIVER"] [data-up]').length, riverDn: qa('[data-el="MK2-RIVER"] [data-dn]').length, todayDot: !!q('[data-today-dot]'),
-    holdDots: qa('[data-el="MK2-HOLD"] [data-p]').length, holdGrey: txt('[data-el="MK2-HOLD"] .mk2-grey'),
+    holdDots: qa('[data-el="MK2-HOLD"] [data-p]').length, holdGrey: txt('[data-el="MK2-HOLD"] .mk2-grey'), holdKind: q('[data-el="MK2-HOLD"]')?.getAttribute('data-hold') ?? '',
+    betsReason: txt('[data-el="MK2-BETS-REASON"]'), moneyText: txt('[data-el="MK2-MONEY"]'),
+    moneyFigOk: qa('[data-el="MK2-MONEY"] figure').every((f) => !!f.querySelector('svg') || !!f.querySelector('.mk2-grey')),
+    scopes: qa('[data-scope="1"]').filter((e) => /all states \(no per-mood data yet\)/.test(e.textContent)).length,
+    ribbonLabel: txt('[data-el="MK2-RIBBON-LABEL"]'),
+    todayClass: ribbon?.querySelector('.sr-cell.is-today')?.className ?? '',
+    ribbonDates: ribbon ? [...ribbon.querySelectorAll('.sr-cell')].map((e) => e.getAttribute('data-date')) : [],
+    gapCells: ribbon ? ribbon.querySelectorAll('.sr-cell.m-none:not(.is-today)').length : 0,
+    riverSpecial: qa('[data-el="MK2-RIVER"] [data-special]').map((e) => e.getAttribute('data-special')),
+    cashSpecial: qa('[data-el="MK2-MONEY"] [data-special]').map((e) => e.getAttribute('data-special')),
+    hon: txt('[data-hon="1"]'),
+    fiiWord: txt('[data-el="MK2-GAUGES"] [data-k="fii"] .mk2-gw'),
+    longFloats: qa('[data-el="MK2-GAUGES"] .mk2-g').filter((e) => /Band position -?\d+\.\d/.test(e.getAttribute('title') || '')).length,
+    gaugeAria: q('[data-el="MK2-GAUGES"]')?.getAttribute('aria-label') ?? '',
     gauges: qa('[data-el="MK2-GAUGES"] .mk2-g').length, gaugeBands: qa('[data-el="MK2-GAUGES"] .mk2-band').length,
     herd: qa('[data-el="MK2-GAUGES"] .mk2-gl').some((e) => /herd/i.test(e.textContent)) && (!!q('[data-el="MK2-HERD"] .mk2-grey') || !q('[data-el="MK2-HERD"]')),
     corrOnFace: qa('[data-el="MK2-GAUGES"] .mk2-gl').some((e) => /^Moving together$/.test(e.textContent.trim())),
@@ -57,7 +73,7 @@ function manifest() {
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: EXE, args: ['--no-zygote', '--disable-gpu'] });
+  const browser = await chromium.launch({ ...(EXE ? { executablePath: EXE } : {}), args: ['--no-zygote', '--disable-gpu'] });
   const rows = [];
   const add = (check, value, ok) => rows.push([check, String(value), ok ? 'PASS' : 'FAIL']);
   try {
@@ -68,7 +84,13 @@ function manifest() {
       await page.waitForSelector('[data-market-v2="1"] [data-el="MK2-SECTORS"]', { timeout: 60000 });
       await page.waitForTimeout(800);
       const m = await page.evaluate(manifest);
+      const P = await page.evaluate(async () => { const j = async (f) => (await fetch(`/data/${f}`)).json(); return { ms: await j('market_state.json'), mon: await j('monitor.json'), ds: await j('decision_strip.json') }; });
       const t = String(width);
+      const tr = P.ms.transitions || {};
+      const session = String(P.ms.session || '');
+      const special = session === '2026-11-08'; // the one special session on the stopgap list (web/src/lib/specialSessions.ts)
+      const effMood = P.ds?.tonight_mood?.effective_mood || '';
+      const histTail = P.mon.hist.d.filter((d) => d < session).slice(-(m.ribbonDates.length - 1));
       add(`${t} headline prints the small/mid tier`, m.head, /^Mood: .+ for small and mid caps \(.+\)$/.test(m.head));
       add(`${t} large-cap tier beside it`, m.large, /large caps/.test(m.large));
       add(`${t} ribbon cells (120 / 40)`, m.cells, m.cells === (width === 1600 ? 120 : 40));
@@ -78,10 +100,26 @@ function manifest() {
       add(`${t} river rising + falling bars`, `${m.riverUp} / ${m.riverDn}`, m.riverUp >= 50 && m.riverDn >= 50);
       add(`${t} river today dot`, m.todayDot, m.todayDot);
       add(`${t} hold: three dots or one grey line`, m.holdDots || m.holdGrey, m.holdDots === 3 || m.holdGrey.length > 0);
+      add(`${t} hold: a null run count is never printed as a count`, `${m.holdKind} · ${m.holdGrey.slice(0, 60)}`, tr.n_runs == null ? m.holdKind === 'none' && !/\d+ past runs/.test(m.holdGrey) && m.holdGrey.length > 0 : m.holdKind !== 'none');
+      add(`${t} foreign futures: NOT-COVERED prints its reason, never "0 sessions"`, m.betsReason || 'line drawn', P.ms && (m.betsReason ? !/\b0 sessions|no history yet/.test(m.moneyText) : !/\b0 sessions/.test(m.moneyText)));
+      add(`${t} scope words on river, money, sectors, industries`, m.scopes, m.scopes >= 4);
+      add(`${t} ribbon basis label on the face`, m.ribbonLabel.slice(0, 60), /large caps, by session/.test(m.ribbonLabel));
+      add(`${t} ribbon today cell = effective mood (${effMood})`, m.todayClass, !effMood || m.todayClass.includes(`m-${effMood}`));
+      add(`${t} ribbon covers every session (gaps drawn, not skipped)`, `${m.gapCells} gap cells`, JSON.stringify(m.ribbonDates.slice(0, -1)) === JSON.stringify(histTail));
+      if (special) {
+        add(`${t} special session hatched in the river`, m.riverSpecial.join(','), m.riverSpecial.includes(session));
+        add(`${t} special session hatched in the cash bars`, m.cashSpecial.join(','), m.cashSpecial.includes(session));
+        add(`${t} special session on the calendar line`, m.cal.slice(0, 60), /Muhurat/.test(m.cal));
+        add(`${t} special session on the honesty line`, m.hon.slice(0, 80), /Muhurat/.test(m.hon));
+      }
+      add(`${t} foreign cash word matches the noise band`, m.fiiWord, P.ms.fii_dii?.fii_noise_band?.value === true || special ? m.fiiWord === 'flat' : m.fiiWord !== 'flat');
+      add(`${t} explainer name count = market_state.breadth.universe`, m.explainer.match(/\d+ liquid/)?.[0] ?? 'none', m.explainer.includes(`${P.ms.breadth?.universe?.value} liquid`));
+      add(`${t} gauge hovers round the band position`, m.longFloats, m.longFloats === 0);
+      add(`${t} gauge block claim matches its derivation`, m.gaugeAria.slice(0, 60), !/against their own normal$/.test(m.gaugeAria) && /thirds of 100/.test(m.gaugeAria));
       add(`${t} nine readings with bands`, `${m.gauges} / ${m.gaugeBands}`, m.gauges === 9 && m.gaugeBands === 9);
       add(`${t} herd reading in the row; missing sensors = one grey line`, m.herd, m.herd);
       add(`${t} one "moving together" definition (fixed-scale correlation off the face)`, m.corrOnFace, !m.corrOnFace);
-      add(`${t} river headline names its window`, m.riverHead, /of the last \d+ sessions$/.test(m.riverHead));
+      add(`${t} river headline names its window`, m.riverHead, /of the last \d+ sessions( all states \(no per-mood data yet\))?$/.test(m.riverHead));
       add(`${t} sectors heat 12 x 30`, `${m.secRows} x ${m.secCells}`, m.secRows === 12 && m.secCells === 30);
       add(`${t} sectors header names its rank basis`, m.secHead.slice(0, 60), /ranked by/.test(m.secHead));
       add(`${t} industries bars (<= 10)`, m.indBars, m.indBars >= 6 && m.indBars <= 10);
@@ -91,8 +129,9 @@ function manifest() {
       add(`${t} calendar line`, m.cal.slice(0, 80), /^Calendar:/.test(m.cal));
       add(`${t} read-more drawers (7, closed)`, `${m.drawers} / open ${m.drawersOpen}`, m.drawers === 7 && m.drawersOpen === 0);
       add(`${t} one explainer line`, m.explainer.slice(0, 60), m.explainer.length > 0);
-      add(`${t} picture blocks on the face (8: ribbon, backdrop, river, hold, readings, sectors, industries, money)`, m.visuals, m.visuals >= 8);
-      add(`${t} money small multiples drawn (4 svgs)`, m.moneySvgs, m.moneySvgs === 4 || m.moneyGrey.length > 0);
+      // the hold block keeps a picture only when the payload carries the odds; on a NOT-COVERED session it is a payload reason (7 + reason)
+      add(`${t} picture blocks on the face (8: ribbon, backdrop, river, hold, readings, sectors, industries, money; 7 when hold is not computed)`, m.visuals, m.visuals >= (m.holdKind === 'none' ? 7 : 8));
+      add(`${t} money small multiples: each a picture or a payload reason`, `${m.moneySvgs} svgs`, m.money === 4 && m.moneyFigOk);
       add(`${t} blue on MARKET (0)`, m.blue, m.blue === 0);
       add(`${t} no horizontal scroll`, `${m.scrollW} / ${m.innerW}`, m.scrollW <= m.innerW);
       if (width === 1600) {

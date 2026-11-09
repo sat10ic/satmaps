@@ -1,6 +1,6 @@
 /* FLOW v2 (overhaul v2 grammar, 9 Nov 2026). Builds on tonight-v2.css (band, blocks, drawers). Rules, not boxes; no black bars;
    no blue (FLOW has no ACT). Paper and ink from tokens.css; rust = tight and strong everywhere on this face (one rule). */
-.f2-root { --f2-rust: #b3412b; --f2-green: #2f7d4f; --f2-zc: rgba(18,17,16,.06); --f2-zt: rgba(18,17,16,.11); --f2-zu: rgba(18,17,16,.17); --f2-near: #c9c1ad; }
+.f2-root { --f2-rust: #b3412b; --f2-green: #2f7d4f; --f2-zc: rgba(18,17,16,.08); --f2-zt: rgba(18,17,16,.15); --f2-zu: rgba(18,17,16,.17); --f2-near: #c9c1ad; }
 .f2 { padding-bottom: 0; }
 /* masthead at 12 px and re-flowed under 850 px, as v1 FLOW did under .fl-root (scoped to this screen) */
 .f2-root .sm-stage { font-size: 12px; }
@@ -65,6 +65,7 @@ span.f2-gname { cursor: default; font-weight: 400; color: var(--text-2); white-s
 .f2-zt { fill: var(--f2-zt); }
 .f2-zu { fill: var(--f2-zu); }
 .f2-base { stroke: var(--hair-strong); stroke-width: 1; }
+.f2-zl { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 2 2; }
 .f2-dot.is-weak { fill: var(--page); stroke: var(--text-2); stroke-width: 0.9; }
 .f2-dot.is-strong { fill: var(--text); stroke: var(--text); stroke-width: 0.5; }
 .f2-dot.is-edge { fill: var(--f2-rust); stroke: var(--text); stroke-width: 0.8; }
@@ -77,7 +78,8 @@ span.f2-gname { cursor: default; font-weight: 400; color: var(--text-2); white-s
 .f2-k.is-edge { background: var(--f2-rust); border: 1px solid var(--text); margin-left: 0; }
 .f2-k.is-strong { background: var(--text); }
 .f2-k.is-weak { border: 1px solid var(--text-2); background: var(--page); }
-.f2-kz { display: inline-block; width: 18px; height: 10px; background: var(--f2-zt); margin-left: 6px; }
+.f2-kz { display: inline-block; width: 18px; height: 10px; background: var(--f2-zc); margin-left: 6px; }
+.f2-kz.is-t { background: var(--f2-zt); }
 .f2-kh { display: inline-block; width: 6px; height: 10px; }
 .f2-kh.up { background: rgba(47,125,79,.7); margin-left: 6px; } .f2-kh.down { background: rgba(179,65,43,.7); }
 
@@ -113,9 +115,10 @@ span.f2-gname { cursor: default; font-weight: 400; color: var(--text-2); white-s
   .f2 .fl-hero { font-size: 19px; }
   .f2-grid { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
   .f2-cols { grid-template-columns: minmax(0, 1fr); }
-  .f2-g { grid-template-columns: minmax(0, 1fr) 76px; row-gap: 2px; padding: 3px 0; }
-  .f2-g .f2-strip { grid-column: 1 / -1; width: 100%; height: auto; }
-  .f2-g .f2-heat { grid-column: 1 / -1; }
+  .f2-g { grid-template-columns: 196px minmax(0, 1fr); row-gap: 2px; padding: 3px 0; }
+  .f2-g .f2-share { justify-self: end; }
+  .f2-g .f2-gname { white-space: normal; overflow: visible; line-height: 1.2; }
+  .f2-g .f2-heat { justify-self: end; }
   .f2-ghead { display: none; }
   .f2-e { grid-template-columns: 92px minmax(0, 1fr) 34px; row-gap: 2px; padding: 2px 0; }
   .f2-e .f2-ruler { width: 100%; height: auto; }

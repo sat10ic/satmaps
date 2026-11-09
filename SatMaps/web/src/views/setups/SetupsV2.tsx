@@ -100,7 +100,7 @@ function SubBars({ x }: { x: V2Row }) {
   const weak = weakFace(g);
   const rows: [keyof typeof SUB_FACE, number | null | undefined][] = g ? [["base", g.base], ["nature", g.nature], ["readiness", g.readiness], ["presence", g.presence]] : [];
   return (
-    <svg className="su2-subs" viewBox="0 0 210 24" role="img" aria-label={g ? rows.map(([k, v]) => `${SUB_FACE[k]} ${subFaceWord(k, v, g.presence_state)}`).join(", ") : "scored by the older rules"}>
+    <svg className="su2-subs" viewBox="0 0 232 24" role="img" aria-label={g ? rows.map(([k, v]) => `${SUB_FACE[k]} ${subFaceWord(k, v, g.presence_state)}`).join(", ") : "scored by the older rules"}>
       {rows.map(([k, v], i) => {
         const na = v == null || !Number.isFinite(v), absent = k === "presence" && g?.presence_state === "absent_from_presence_list";
         const h = na ? 0 : Math.max(1.5, Math.min(1, v as number) * 20);
@@ -151,9 +151,9 @@ function Ruler({ x }: { x: V2Row }) {
   );
 }
 
-export function DeskList({ rows, stocks, onOpen, onNav, basis, small }: {
+export function DeskList({ rows, stocks, onOpen, onNav, basis, basisHover, small }: {
   rows: V2Row[]; stocks: Record<string, { graded?: { score_0_100?: number | null } | null }>; small?: boolean;
-  onOpen: (s: string) => void; onNav: (t: string) => void; basis: string;
+  onOpen: (s: string) => void; onNav: (t: string) => void; basis: string; basisHover?: string;
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const desk = useMemo(() => new Set(rows.map((r) => r.s)), [rows]);
@@ -164,7 +164,7 @@ export function DeskList({ rows, stocks, onOpen, onNav, basis, small }: {
   const H = Math.max(28, sw.maxStack * step + 16), SW = small ? 360 : 840, SX = SW - 40;
   return (
     <div className="su2-desk" data-el="S2-DESK">
-      <p className="su2-list-h" data-rank-header>tonight · {basis} · all states (no per-mood data yet) · {Object.entries(byVerdict).map(([v, n]) => `${v}: ${n}`).join(" · ")}</p>
+      <p className="su2-list-h" data-rank-header>tonight · <span title={basisHover}>{basis}</span> · all states (no per-mood data yet) · {Object.entries(byVerdict).map(([v, n]) => `${v}: ${n}`).join(" · ")}</p>
       <svg className="su2-swarm" data-el="S2-SWARM" viewBox={`0 0 ${SW} ${H}`} role="img" aria-label={`${sw.n} report cards from 0 to 100; the ${rows.length} desk names are inked`} data-n={sw.n} data-desk={rows.length}>
         <line x1="20" x2={SW - 20} y1={H - 10} y2={H - 10} stroke="var(--hair-strong)" />
         {[...sw.bins.entries()].flatMap(([b, arr]) => arr.map((d, i) => (
@@ -244,7 +244,7 @@ export function Coaches({ rows, mood, fireDate }: { rows: CoachRow[]; mood: Mood
   );
   return (
     <div className="su2-coaches" data-el="S2-COACH">
-      <p className="su2-list-h" data-rank-header>{all ? "all states" : "in this state"} · studies to {shortDate(asof)} · fired {fireDate} · ordered by proof <button type="button" className="su2-scope" data-el="S2-COACH-SCOPE" aria-pressed={all} onClick={() => setAll(!all)}>{all ? "this state" : "all states"}</button></p>
+      <p className="su2-list-h" data-rank-header>{all ? "all states" : "in this state"} · studies to {shortDate(asof)} · fired {fireDate} · ranked by proof <button type="button" className="su2-scope" data-el="S2-COACH-SCOPE" aria-pressed={all} onClick={() => setAll(!all)}>{all ? "this state" : "all states"}</button></p>
       <div className="su2-cgrid su2-chead" aria-hidden="true" data-chart-label><span /><span className="su2-axis"><span>worse than random</span><span>better</span></span><span>fired today</span><span>on desk</span></div>
       {proof.map((c) => row(c, false))}
       {thin.length > 0 && <p className="su2-thin-h">Not enough proof yet in {mood ?? "this"} markets</p>}
@@ -262,7 +262,7 @@ export function Triggers({ rows, stats, sessions, small }: { rows: { s: string; 
   const pc = (k: number) => (stats.n ? Math.round((100 * k) / stats.n) : 0);
   return (
     <div className="su2-trig" data-el="S2-TRIG" data-n={rows.length}>
-      <p className="su2-list-h" data-rank-header>all states (no per-mood data yet) · last {sessions} sessions · sorted by result</p>
+      <p className="su2-list-h" data-el="S2-TRIG-H">all states (no per-mood data yet) · last {sessions} sessions</p>
       <svg viewBox={`0 0 ${W} ${H}`} className="su2-tsv" role="img" aria-label={`${rows.length} past triggers by result: ${stats.stopped} hit their stop, ${stats.up1} reached one risk-unit or more`}>
         <line x1={(trigX(0) / 100) * W} x2={(trigX(0) / 100) * W} y1="0" y2={H - 12} stroke="var(--hair-strong)" />
         {t.dots.map((d, i) => <circle key={d.s + i} cx={d.col * cw + 3 + (d.stack % per) * 5.4} cy={H - 16 - Math.floor(d.stack / per) * step} r="2.2" className={`su2-t-${d.kind}`} data-kind={d.kind}><title>{`${d.s}: ${sgn(d.r)} risk-units at its last close${d.stopped ? " · stopped" : ""}`}</title></circle>)}
@@ -289,7 +289,7 @@ export function Ledger({ ls, mood }: { ls: Parameters<typeof ledgerView>[0]; moo
   const zero = ledX(0);
   return (
     <div className="su2-ledger" data-el="S2-LEDGER" data-scope={scope} data-n={v.n} title={`Leader dip-buy rule, paper trades (setups.json ledgerSummary): ${v.n} trades ${v.from ?? "?"} to ${v.to ?? "?"}, mean ${v.mean == null ? "–" : sgn(v.mean, 3)} risk-units a trade, likely range ${v.lo == null ? "–" : sgn(v.lo, 2)} to ${v.hi == null ? "–" : sgn(v.hi, 2)}, ${v.win ?? "–"} in 100 won. Net of costs.`}>
-      <p className="su2-list-h" data-rank-header>leader dip-buy, paper · {v.label} <button type="button" className="su2-scope" data-el="S2-LEDGER-SCOPE" aria-pressed={scope === "all"} onClick={() => setScope(scope === "mood" ? "all" : "mood")}>{scope === "mood" ? "all states" : "this state"}</button></p>
+      <p className="su2-list-h">leader dip-buy, paper · {v.label} <button type="button" className="su2-scope" data-el="S2-LEDGER-SCOPE" aria-pressed={scope === "all"} onClick={() => setScope(scope === "mood" ? "all" : "mood")}>{scope === "mood" ? "all states" : "this state"}</button></p>
       {v.proof && v.mean != null ? (
         <svg viewBox="0 0 600 30" className="su2-lsv" role="img" aria-label={`${sgn(v.mean)} risk-units a trade`}>
           <rect x="0" y="6" width="600" height="10" fill="var(--sunken)" />

@@ -17,7 +17,26 @@ export function windowPct(series: (number | null)[], k: number): number | null {
   return a == null || b == null || a === 0 ? null : (b / a - 1) * 100;
 }
 
-export interface SectorStrip { sector: string; n: number; small: boolean; cells: (number | null)[]; cum: (number | null)[]; dates: string[]; today: number | null; rel20: number | null; rel5: number | null; word: string }
+export interface TailPt { date: string; x: number; y: number }
+export interface SectorStrip { sector: string; n: number; small: boolean; cells: (number | null)[]; cum: (number | null)[]; dates: string[]; today: number | null; rel20: number | null; rel5: number | null; word: string; tail: TailPt[] }
+/** Window return ending at session `end` (not only the last one): the same ratio as windowPct, moved back in time. */
+export function windowPctAt(series: (number | null)[], k: number, end: number): number | null {
+  if (end - k < 0 || end >= series.length) return null; const a = lvl(series[end - k]), b = lvl(series[end]);
+  return a == null || b == null || a === 0 ? null : (b / a - 1) * 100;
+}
+export const TAIL_N = 5;
+/** Rotation-map tail: (20-session lead, 5-session lead) recomputed at each of the last `t` sessions and today, from the same idx series (real per-session history, no interpolation).
+    Points that cannot be computed are left out; fewer than two points = no tail. */
+export function leadTail(s: (number | null)[], m: (number | null)[], dates: string[], k = STRIP_N, t = TAIL_N): TailPt[] {
+  const L = s.length; if (m.length !== L || dates.length !== L) return [];
+  const out: TailPt[] = [];
+  for (let j = t; j >= 0; j--) {
+    const e = L - 1 - j; const a = windowPctAt(s, k, e), b = windowPctAt(m, k, e), c = windowPctAt(s, 5, e), d = windowPctAt(m, 5, e);
+    if (a == null || b == null || c == null || d == null) continue;
+    out.push({ date: dates[e]!, x: a - b, y: c - d });
+  }
+  return out.length >= 2 ? out : [];
+}
 /** Running lead over the Nifty 500 inside the window: at each session, the sector's return since the window start minus the index's (percentage points). */
 export function cumulativeLead(s: (number | null)[], m: (number | null)[], k: number): (number | null)[] {
   const L = s.length; if (L <= k || m.length !== L) return [];
@@ -37,7 +56,7 @@ export function sectorStrips(idx: { market: (number | null)[]; sectors: Record<s
     const w20 = windowPct(s, k), w5 = windowPct(s, 5);
     const rel20 = w20 == null || m20 == null ? null : w20 - m20, rel5 = w5 == null || m5 == null ? null : w5 - m5;
     const n = counts.get(sector) ?? 0;
-    out.push({ sector, n, small: n < MIN_SHARE_N, cells, cum: cumulativeLead(s, idx.market, k), dates: dates.slice(dates.length - k), today: cells[cells.length - 1] ?? null, rel20, rel5, word: n < MIN_SHARE_N ? "n too small" : mapLeadWord(rel20, rel5) });
+    out.push({ sector, n, small: n < MIN_SHARE_N, cells, cum: cumulativeLead(s, idx.market, k), dates: dates.slice(dates.length - k), today: cells[cells.length - 1] ?? null, rel20, rel5, word: n < MIN_SHARE_N ? "n too small" : mapLeadWord(rel20, rel5), tail: leadTail(s, idx.market, dates) });
   }
   return out.sort((a, b) => Number(a.small) - Number(b.small) || (b.rel20 ?? -1e9) - (a.rel20 ?? -1e9));
 }
@@ -84,4 +103,25 @@ export function edgeCounts(inds: Record<string, { verdict: string[] }> | null | 
   if (!inds) return { likes: null, watch: null };
   const v = Object.values(inds).map((t) => t.verdict?.[0]);
   return { likes: v.filter((x) => x === "EDGE").length, watch: v.filter((x) => x === "WATCH").length };
+}
+
+/* Hero sentence (9 Nov redesign, review OD-1 note / item 3). The ranking is mapFlowHero's, unchanged (plain.ts:453-456: return × money traded a day, two up, two down).
+   Only the wording of the down side changes: no payload carries a flat or noise threshold for a group's return, so the down groups print their plain numbers instead of "lost",
+   and when most of their stocks rose (today_slice rows[].ret, the same count the treemap underline draws) the sentence says so. */
+export interface HeroBlock { label: string; ret: number | null; v: number; up?: number | null; n?: number | null }
+const pc = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
+export function mapHeroWords(blocks: HeroBlock[], windowWords: string): { text: string; title: string; ups: string[]; downs: string[] } {
+  const flow = (b: HeroBlock) => (b.ret ?? 0) * b.v;
+  const ups = blocks.filter((b) => b.ret != null && b.ret > 0).sort((a, b) => flow(b) - flow(a)).slice(0, 2);
+  const downs = blocks.filter((b) => b.ret != null && b.ret < 0).sort((a, b) => flow(a) - flow(b)).slice(0, 2);
+  const names = { ups: ups.map((b) => b.label), downs: downs.map((b) => b.label) };
+  if (!ups.length && !downs.length) return { text: "No group has a return for this window yet.", title: "No block has a money-weighted return for this window.", ...names };
+  const join = (xs: HeroBlock[]) => xs.map((x) => `${x.label} ${pc(x.ret!)}`).join(" and ");
+  const br = (b: HeroBlock) => (b.up != null && b.n ? ` (${b.up} of ${b.n} stocks rose)` : "");
+  const title = [...ups, ...downs].map((b) => `${b.label} ${pc(b.ret!)} on ${Math.round(b.v)} Cr a day${br(b)}`).join("; ") + ". Ranked by money moved (return × money traded a day). No payload sets a flat threshold for a group, so falls are printed as numbers, not called losses.";
+  const maj = downs.filter((b) => b.up != null && b.n ? b.up * 2 > b.n : false);
+  const yet = !downs.length || !maj.length ? "" : maj.length === downs.length ? `, yet most of ${downs.length > 1 ? "their" : "its"} stocks rose` : `; most of ${maj[0]!.label}'s stocks rose`;
+  if (ups.length && downs.length) return { text: `Money went to ${join(ups)} ${windowWords}; ${join(downs)}${yet}.`, title, ...names };
+  if (ups.length) return { text: `Money went to ${join(ups)} ${windowWords}; no group fell.`, title, ...names };
+  return { text: `No group gained ${windowWords}; ${join(downs)}${yet}.`, title, ...names };
 }

@@ -32,7 +32,8 @@ import { stateSentence, moodWord, edgeVerdictWord } from "@/lib/plain";
 import { StateCardCompact } from "@/components/StateCard";
 import { isSmallShare, shareWords, windowPhrase, heroSentence, netWords, riverModel, reasonLabel, EXPLAINER_TODAY, shortName, type RiverModel } from "./todayWords";
 import { TodayV2Face, type TodayV2Docs } from "./TodayV2Face";
-import { TODAY_V2_EXPLAIN } from "@/lib/plain";
+import { TODAY_V2_EXPLAIN, TODAY_V2_STATE_TAG } from "@/lib/plain";
+import { missingEnrichment } from "./todayV2Data";
 import { loadJson } from "@/lib/fileMeta";
 
 /* Layout and CSS are the 01 TODAY preview (design/previews/newsprint_screens.html, artboard 1600 px wide).
@@ -119,6 +120,10 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
   const flow = useMemo(() => computeFlow(groups), [groups]);
   const risingCount = useMemo(() => [...flow.values()].filter((f) => f.rising).length, [flow]);
   const themeFlow = useMemo(() => (slice ? computeFlow(slice.groups.theme) : new Map<string, Flow>()), [slice]);
+  /* Half-written today_slice.json (9 Nov repair): enrichment fields absent from every group. While tw is missing the list
+     is ordered by the median it prints (the money-weighted order cannot be known); with tw present nothing changes. */
+  const incomplete = useMemo(() => (slice ? missingEnrichment([...slice.groups.theme, ...slice.groups.industry]) : []), [slice]);
+  const noTw = incomplete.includes("tw");
 
   const ordered = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -133,7 +138,7 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
     const mEdge = (g: Group) => g.members.filter((s) => edge?.stocks[s]?.verdict[0] === "EDGE").length;
     if (edgeOnly) list = list.filter((g) => tv(g) === "EDGE" || tv(g) === "NARROW" || mEdge(g) > 0);
     const eKey = (g: Group) => (tv(g) === "EDGE" ? 0 : tv(g) === "NARROW" ? 1 : mEdge(g) > 0 ? 2 : 3);
-    const med = (g: Group) => g.win[period]?.tw ?? -Infinity;
+    const med = (g: Group) => (noTw ? g.win[period]?.median : g.win[period]?.tw) ?? -Infinity;
     const br = (g: Group) => { const w = g.win[period]; return w && w.n ? w.up / w.n : -1; };
     const inflow = (a: Group, b: Group) => Number(!!flow.get(b.name)?.rising) - Number(!!flow.get(a.name)?.rising) || (flow.get(b.name)?.climb ?? -999) - (flow.get(a.name)?.climb ?? -999);
     const cmp: Record<SortKey, (a: Group, b: Group) => number> = {
@@ -147,7 +152,7 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
     // Groups with 1-2 stocks go last (except A to Z): one stock is not a group trend.
     const small = (g: Group) => (sort !== "name" && g.count < 3 ? 1 : 0);
     return [...list].sort((a, b) => small(a) - small(b) || cmp[sort](a, b));
-  }, [groups, q, sort, period, flow, surgeOnly, edgeOnly, edge, grain]);
+  }, [groups, q, sort, period, flow, surgeOnly, edgeOnly, edge, grain, noTw]);
   const emerging = useMemo(() => (slice ? emergingThemes(slice.groups.theme, themeFlow) : []), [slice, themeFlow]);
   const turnRank = useMemo(() => { const L = groups.map((g) => g.turnoverCr).filter((x): x is number => x !== null).sort((a, b) => b - a); return { L, n: L.length }; }, [groups]);
   const expanded = showAll || !!q;
@@ -180,6 +185,7 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
   const S = slice.statRow;
   const advPct = S.advances + S.declines ? (100 * S.advances) / (S.advances + S.declines) : null;
   const rosePrint = formatBreadthPrint(advPct, "roseToday");
+  const above50 = formatBreadthPrint(RGM?.breadthPct, "above50"); /* v1 TD.stat.above50, restored 9 Nov (face mark + mood-line hover) */
   const msDoc = ms.ready ? ms.doc : null;
   const mState = (at(msDoc, "router", "state", "value") ?? at(msDoc, "state")) as string | null | undefined;
   const stateSay = msDoc ? stateSentence(msDoc) : "Market state not read yet.";
@@ -201,7 +207,7 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
         <input className="sm-input" placeholder="filter theme / ticker" aria-label="Filter groups or stocks" style={{ width: 220 }} value={q} onChange={(e) => setQ(e.target.value)} />
         <MoreFilters open={moreOpen} onToggle={() => setMoreOpen(!moreOpen)} sort={sort} setSort={(k) => { setSort(k); setShowAll(false); }} risingCount={risingCount}
           surgeOnly={surgeOnly} setSurgeOnly={(v) => { setSurgeOnly(v); setShowAll(false); }} edgeOnly={edgeOnly} setEdgeOnly={(v) => { setEdgeOnly(v); setShowAll(false); }} edgeReady={!!edge} />
-        <span className="sm-toolbar-title" style={{ marginLeft: "auto" }} title={formatSessionDate(slice.session).hover}>window: {PERIOD_WORDS[period]}</span>
+        <span className="sm-toolbar-title" data-el="TD2-SCOPE" style={{ marginLeft: "auto" }} title={`${formatSessionDate(slice.session).hover} · The three blocks below pool every market mood: no per-mood theme data in the payload yet.`}>window: {PERIOD_WORDS[period]} · lists: {TODAY_V2_STATE_TAG}</span>
       </div>
   );
 
@@ -213,9 +219,10 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
       {/* v2 face (overhaul v2 grammar pass, brief design/ux_overhaul/briefs/V2_TODAY_2026-11.md). The v1 river, emerging cards,
           top rows, small groups and full list moved into the "Read more" drawers below, code unchanged. */}
       <TodayV2Face docs={{ ds: v2.ds, cal: v2.cal, phase: (at(msDoc, "phase", "value") as string | null | undefined) ?? v2.ds?.state?.phase ?? null, bigBuyers: v2.big }}
-        session={slice.session} list={ordered} groups={groups} grainWord={groupWord} rankWord={RANK_WORD[sort]} leader={leader?.name ?? null} period={period} rowsBy={rowsBy}
+        session={slice.session} list={ordered} groups={groups} grainWord={groupWord} rankWord={noTw && sort === "strength" ? "median return (money-weighted not written yet)" : RANK_WORD[sort]}
+        incomplete={incomplete} emergingCount={emerging.length} above50={RGM?.breadthPct ?? null} above50Hover={above50.hover} leader={leader?.name ?? null} period={period} rowsBy={rowsBy}
         emerging={emerging} themeFlow={themeFlow} totalThemes={slice.groups.theme.length} advances={S.advances} declines={S.declines} n500={MON?.table[0]?.n500r ?? null} openTrades={S.openRisk}
-        stateHover={`${stateSay} ${netWords(S.netBreadth)}. ${rosePrint.hover} ${stateHover}`} firstRotation={firstRot}
+        stateHover={`${stateSay} ${netWords(S.netBreadth)}. ${rosePrint.hover} ${above50.hover} ${stateHover}`} firstRotation={firstRot}
         onOpen={(n, r) => openGroup(n, r)} onOpenTheme={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }}
         controls={controls} />
       <p className="td2-legend" data-chart-label="1">Cells: one per stock or session · green rose, rust fell (darker = more rose) · white dot = big buyers</p>
@@ -229,7 +236,7 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
         </details>
         <details onToggle={(e) => setEmOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary>Climbing themes in detail</summary>
-          {emOpen && <EmergingNew list={emerging} flow={themeFlow} onOpen={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }} />}
+          {emOpen && <EmergingNew list={emerging} flow={themeFlow} incomplete={incomplete.includes("surgeShare") || incomplete.includes("lead")} onOpen={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }} />}
         </details>
         <details onToggle={(e) => setSmallOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary title={`Groups under ${MICRO_MIN} stocks are not ranked`}>Small groups ({micro.length})</summary>
@@ -478,7 +485,7 @@ function Chip({ r, period, ev, selection, lead, onOpen }: { r: Row; period: Peri
 }
 
 /* Emerging (NEW only; CLASSIC lives in LAB › Retired): per theme, the share up today in words, a 10-session strip, the climb with its ranking basis, the busiest stock. */
-export function EmergingNew({ list, flow, onOpen }: { list: Group[]; flow: Map<string, Flow>; onOpen: (n: string) => void }) {
+export function EmergingNew({ list, flow, incomplete = false, onOpen }: { list: Group[]; flow: Map<string, Flow>; incomplete?: boolean; onOpen: (n: string) => void }) {
   const publish = useHoverPublisher();
   return (
     <section className="em-strip" aria-label="Emerging themes" title={EM_RULE}>
@@ -495,7 +502,7 @@ export function EmergingNew({ list, flow, onOpen }: { list: Group[]; flow: Map<s
               {g.reactorTop && <div className="em-busy" title="busiest = the stock with the highest unusual-activity score in this theme">busiest {g.reactorTop[0]}</div>}
             </div>
           ); })}
-        {!list.length && <div className="sm-empty">No theme is both busier than usual and climbing today.</div>}
+        {!list.length && <div className="sm-empty">{incomplete ? "Climbing themes are not in tonight's file yet; reload after the nightly finishes." : "No theme is both busier than usual and climbing today."}</div>}
       </div>
     </section>
   );

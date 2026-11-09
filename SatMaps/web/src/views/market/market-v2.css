@@ -113,3 +113,13 @@ svg.mk2-dots { max-width: 460px; }
   .mk2-explain, .mk2-more, .mk2-root .sm-footer.mk2-footer { padding-left: 16px; padding-right: 16px; }
   .mk2-band.is-wide { width: 110px; }
 }
+
+/* 9 Nov repair: ribbon basis label (chart label above the ribbon's right end), gap cells hatched, scope words */
+.mk2-ribbon { position: relative; overflow: visible; }
+.mk2-rlab { position: absolute; right: 0; bottom: 100%; margin-bottom: 4px; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); white-space: nowrap; background: var(--page); padding-left: 6px; }
+.mk2-ribbon .sr-cell.m-none { background: repeating-linear-gradient(135deg, #d8d2c4 0 3px, var(--page) 3px 5px); }
+.mk2-scope { white-space: nowrap; }
+@media (max-width: 760px) {
+  .mk2-ribbon { height: auto; }
+  .mk2-rlab { position: static; display: block; white-space: normal; padding: 0; margin: 0 0 2px; }
+}

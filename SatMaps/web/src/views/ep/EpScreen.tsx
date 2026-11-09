@@ -104,7 +104,7 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
           </Block>
         </div>
         <div className="e2-bot">
-          <Block n={3} q="Which can I still buy?" el="E2-B3" side={<span className="t2-side">{`${C.actionable} worth watching`}</span>}><BuyBars R={R} onOpen={setSel} /></Block>
+          <Block n={3} q="Which can I still buy?" el="E2-B3" side={<span className="t2-side">{`${C.actionable} worth watching`}</span>}><BuyBars R={R} onOpen={setSel} small={small} /></Block>
           <Block n={4} q="How is each jump doing?" el="E2-B4"><JumpList list={list} total={R.length} nAct={C.actionable} nGrp={topG.length} typ={typ} setTyp={setTyp} stF={stF} setStF={setStF} show={show} setShow={setShow} sort={sort} setSort={setSort} q={q} setQ={setQ} sel={sel} onOpen={setSel} callWord={(s) => callWordFor(DR, s, "EARNINGS_REACTION")} hoverExtra={(s) => k1Hover(DR, s, "EARNINGS_REACTION")} /></Block>
           <Block n={5} q="Did the next day confirm?" el="E2-B5"><NextDay R={R} rows={D.study.rows} onOpen={setSel} /></Block>
         </div>

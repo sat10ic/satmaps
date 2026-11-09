@@ -35,7 +35,9 @@ import { F2HairlineLine, F2Spark, type F2Event } from "@/components/lieflat/F2Ha
 
 import { F5TickRows } from "@/components/lieflat/F5TickRows";
 import { MarketV2Face, type V2Docs } from "./MarketV2Face";
-import { MARKET_V2_EXPLAIN } from "@/lib/plain";
+import { marketV2Explain } from "@/lib/plain";
+import { dayLabel } from "@/lib/honesty";
+import { specialSessions } from "./marketV2Data";
 import { loadJson } from "@/lib/fileMeta";
 
 type Name = [string, number | null, string | null];
@@ -123,13 +125,18 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
   const currentState = engineStateModel(marketState.doc, null);
   const mDays = marketState.ready ? at(marketState.doc, "days_since_flush", "value") : null;
   const nA = Hh.a50.length; /* B2: the headline breadth is regime.breadthPct (regime.py), the number COMMAND / TODAY / MAP print. No canonical 5-session history exists yet, so the hollow "ago" bead is dropped rather than mixed in from the older monitor series (chart.a50 is a different universe rule). */ const a50Now = regime?.breadthPct ?? null; const typA50 = D.bands.a50?.p50 ?? null;
+  /* 9 Nov repair: a special session (Muhurat, one hour) is flagged on the honesty line and in the two drawers whose counts need volume */
+  const msSession = String(at(marketState.doc, "session") ?? "");
+  const spT = specialSessions(v2.fresh)[msSession];
+  const spToday = spT ? `${dayLabel(msSession)} was a ${spT.kind.toLowerCase() === "muhurat" ? "Muhurat" : "special"} session${spT.minutes === 60 ? ", one hour" : ""}: volume not compared` : null;
+  const spNote = spToday ? <p className="mk2-cap" data-el="MK2-SPECIAL-NOTE">{spToday}. Counts that need volume (4% moves on higher volume) are not comparable for that session.</p> : null;
   /* v2 face (overhaul v2 grammar pass): MarketV2Face answers on the face; every v1 panel below lives in a "Read more" drawer, unchanged. */
   return (
     <div className="sm-root ip-root ep-root mm-root mk-root mk-overhaul mk2-root" style={rootStyle}>
       <Masthead current="market" onNav={onNav} />
-      <HonestyLine screen="market" what="where the market is" doText="read before sizing" />
+      <HonestyLine screen="market" what="where the market is" doText={spToday ? `read before sizing. ${spToday}` : "read before sizing"} />
       <MarketV2Face docs={{ ms: marketState.doc, ds: v2.ds, cal: v2.cal, mon: D, flow: flow.doc, fresh: v2.fresh }} />
-      <p className="coherence-explainer mk2-explain" data-explains="market">{MARKET_V2_EXPLAIN}</p>
+      <p className="coherence-explainer mk2-explain" data-explains="market">{marketV2Explain(typeof at(marketState.doc, "breadth", "universe", "value") === "number" ? Number(at(marketState.doc, "breadth", "universe", "value")) : null)}</p>
       <div>
         <div className="mk2-more" data-el="MK2-MORE">
         <details className="mk-lab mk-evidence"><summary>Why this state</summary>
@@ -164,7 +171,7 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
         </details>
         <details className="mk-lab" open={labOpen} onToggle={(e) => setLabOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary title="Six numbers and five breadth charts, for when you want the evidence">Breadth in detail</summary>
-          {labOpen && <>
+          {labOpen && <>{spNote}
         <BreadthRiverPanel compact currentPct={a50Now} typical={typA50} />
         <section className="mk-kpis" aria-label="Key numbers">{D.kpis.map((k0) => { /* B2: the breadth tile is regime.breadthPct too. Its old history, percentile and "typical" belong to a different universe rule, so they are dropped for this tile and the words use the gauge zones (weak under 40, strong over 60). */ const k = k0.k === "a50" && regime?.breadthPct != null ? { ...k0, v: regime.breadthPct, pct: Math.round(regime.breadthPct), spark: [], d5: null, sub: "" } : k0; return <KpiTile key={k.k} k={k} pt={plainTile(k, Hh as unknown as Record<string, (number | null)[]>, k0.k === "a50" && regime?.breadthPct != null ? null : typA50, last as (a: (number | null)[]) => number | null | undefined)} onOpen={() => jump("mk-" + k.k)} />; })}</section>
             <section className="mk-grid" aria-label="Breadth charts">
@@ -179,6 +186,7 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
         </details>
         <details id="mk-move" className="mk-lab" open={moveOpen} onToggle={(e) => setMoveOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary title="Which sectors and themes have the most stocks in an uptrend, and where the 4% movers are">Where the move is</summary>
+          {moveOpen && spNote}
           {moveOpen && <section className="mk-grid" aria-label="Where the move is">
           <div className="mk-panel" id="mk-sector">{panelHead(2, "SECTORS: SHARE OF STOCKS IN AN UPTREND, LAST 30 DAYS", <>darker = more stocks above</>)}<SectorHeat D={D} slice={slice} /></div>
           <div className="mk-panel" id="mk-clusters">{panelHead(3, "WHICH THEMES HAVE THE BIG MOVERS?", <><span className="sm-seg mk-mini" role="group" aria-label="Direction">{(["up", "dn"] as const).map((k) => <span key={k} className={k === clDir ? "is-selected" : ""} aria-pressed={k === clDir} {...act(() => setClDir(k))}>{k === "up" ? "up 4%" : "down 4%"}</span>)}</span><span className="sm-seg mk-mini" role="group" aria-label="Window">{(["1", "5"] as const).map((k) => <span key={k} className={k === clW ? "is-selected" : ""} aria-pressed={k === clW} {...act(() => setClW(k))}>{k === "1" ? "today" : "5 sessions"}</span>)}</span></>)}

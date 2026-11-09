@@ -58,7 +58,7 @@ function useSmall(): boolean {
   useEffect(() => { const m = window.matchMedia?.(SMALL); if (!m) return; const f = () => set(m.matches); m.addEventListener?.("change", f); return () => m.removeEventListener?.("change", f); }, []);
   return s;
 }
-const ROWS = 11; /* 9 Nov: 14 → 11 to make room for block 5 (coach lanes); ready-list names below the cut are pinned under the list */
+const ROWS = 10; /* 9 Nov: 14 → 10 to make room for block 5 (coach lanes); ready-list names below the cut are pinned under the list */
 const lpOf = (sn: Snipes | null, sym: string): LpContext | undefined => { const cand = sn?.candidates.find((x) => x.s === sym), blocked = sn?.blocked.find((x) => x.s === sym); return cand || blocked ? { s: sym, cand, blocked } : undefined; };
 
 export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
@@ -178,34 +178,53 @@ function Hero({ P, failed, rows, link, ds, mood, stale, replay, expected, fp, ta
 }
 
 /* ---------- block 1: ranked big buyers, footprint as small multiples ---------- */
-function Ranked({ rows, P, drFor, replay, drm, onOpen }: { rows: FpRow[]; P: Presence | null; drFor: (s: string) => ReturnType<ReturnType<typeof drMap>["get"]>; replay: boolean; drm: ReturnType<typeof drMap>; onOpen: (s: string) => void }) {
+function Ranked({ rows, P, drFor, replay, drm, onOpen, fp, tally }: { rows: FpRow[]; P: Presence | null; drFor: (s: string) => ReturnType<ReturnType<typeof drMap>["get"]>; replay: boolean; drm: ReturnType<typeof drMap>; onOpen: (s: string) => void; fp: FpState; tally: { key: string; n: number }[] }) {
   if (!P) return <p className="t2-grey">Big-buyer scan loading.</p>;
   if (!rows.length) return <p className="t2-grey">Quiet day: no stock had big buyers today.</p>;
   const um = new Map(unusualRows(P, drFor, false, 999).map((u) => [u.sym, u]));
+  const byS = new Map(P.rows.map((r) => [r.s, r]));
   const anyAll = P.rows.some((r) => r.state_used && !/pooled/i.test(r.state_used));
-  const shown = rows.slice(0, ROWS);
+  /* ready-list names below the cut are pinned under the list with their own rank, so "is it on the ready list" is always on the face (display only) */
+  const shown = [...rows.slice(0, ROWS), ...rows.slice(ROWS).filter((r) => r.ready)];
+  const none = fp === "none", partial = fp === "partial";
+  const tmax = Math.max(1, ...tally.map((t) => t.n));
   return (
-    <div className="c2-rank-b" data-el="C2-RANK">
+    <div className={`c2-rank-b${none ? " is-nofp" : ""}`} data-el="C2-RANK" data-fp={fp}>
       <p className="t2-list-h" data-rank-header>ranked by big-buyer score today · {anyAll ? "in this state" : "all states (no per-mood data yet)"}</p>
-      <div className="c2-rgrid c2-rhead" aria-hidden="true" data-chart-label><span /><span>score · signs on, of 10</span><span>delivery</span><span>order size</span><span>vs their cost</span><span>move</span><span>report card</span></div>
-      <div className="c2-rhead is-small" aria-hidden="true" data-chart-label><span>delivery</span><span>order size</span><span>vs their cost</span></div>
+      {none ? (
+        <>
+          <div className="c2-rgrid c2-rhead" aria-hidden="true" data-chart-label><span /><span>score · signs on, of 10</span><span className="c2-sighead">which signs · names with it</span><span>vs their cost</span><span>move</span><span>report card</span></div>
+          <div className="c2-rgrid c2-tally" data-el="C2-TALLY"><p className="c2-nofp" data-el="C2-NOFP"><i className="c2-k-hatch" /> delivery and order size: not in tonight's file</p>
+            <span className="c2-cells is-tally">{SIGN_KEYS.map((k) => { const n = tally.find((t) => t.key === k)?.n ?? 0, gone = k === "dvz" || k === "tz"; return <span key={k} className={`c2-tcell${gone ? " is-gone" : ""}`} title={`${SIGN_NAME[k]}: ${gone ? "not in tonight's file" : `${n} of ${rows.length} names`}`}><i style={{ height: `${gone ? 100 : Math.max(n ? 8 : 0, (n / tmax) * 100)}%` }} /><em data-chart-label>{gone ? "" : n}</em></span>; })}</span>
+            <span /><span /><span />
+          </div>
+        </>
+      ) : (
+        <div className="c2-rgrid c2-rhead" aria-hidden="true" data-chart-label><span /><span>score · signs on, of 10</span><span>delivery</span><span>order size</span><span>vs their cost</span><span>move</span><span>report card</span></div>
+      )}
+      <div className="c2-rhead is-small" aria-hidden="true" data-chart-label>{none ? <><span>which signs</span><span /><span>vs their cost</span></> : <><span>delivery</span><span>order size</span><span>vs their cost</span></>}</div>
       <ol className="c2-rank">
-        {shown.map((r) => {
+        {shown.map((r, i) => {
           const u = um.get(r.s); const act = !replay && !!u?.act && !!drm.get(`PRESENCE:${r.s}`);
-          const weak = r.rank <= 5 && !!r.weakReason;
+          /* "below their cost" is already the rust dot on the cost strip: only the delivery / order-size reasons are printed */
+          const why = (r.weakReason ?? "").split(" · ").filter((w) => w && w !== "below their cost").join(" · ") || null;
+          const weak = r.rank <= 5 && !!r.weakReason, pinned = i >= ROWS;
+          const ex = new Set(byS.get(r.s)?.exceptions ?? []);
           return (
-            <li key={r.s} className="c2-rgrid c2-row" data-rank={r.rank} data-sym={r.s} {...(act ? { "data-act": "1" } : {})} {...(weak ? { "data-weak": "true", "data-weak-reason": r.weakReason! } : {})}
-              title={`${r.s} · rank ${r.rank} · big-buyer score ${r.score100} of 100 · ${r.signs} of 10 signs on today · ${u?.call?.toLowerCase() ?? "watch"}\n${r.hover}${u ? `\n${u.hover}` : ""}`}>
-              <span className="c2-name"><button type="button" className="t2-sym" data-chart-label onClick={() => onOpen(r.s)}>{r.s}</button>{weak && <small className="c2-why">{r.weakReason}</small>}</span>
+            <li key={r.s} className={`c2-rgrid c2-row${pinned ? " is-pinned" : ""}`} data-rank={r.rank} data-sym={r.s} {...(pinned ? { "data-pinned": "ready" } : {})} {...(act ? { "data-act": "1" } : {})} {...(weak ? { "data-weak": "true", "data-weak-reason": r.weakReason! } : {})}
+              title={`${r.s} · rank ${r.rank} · big-buyer score ${r.score100} of 100 · ${r.signs} of 10 signs on today · ${u?.call?.toLowerCase() ?? "watch"}${r.weakReason ? ` · ${r.weakReason}` : ""}\n${r.hover}${u ? `\n${u.hover}` : ""}`}>
+              <span className="c2-name">{pinned && <em className="c2-pin" data-chart-label>#{r.rank}</em>}<button type="button" className="t2-sym" data-chart-label onClick={() => onOpen(r.s)}>{r.s}</button>{weak && why && <small className="c2-why">{why}</small>}</span>
               <span className="c2-score"><span className="c2-sbar"><i style={{ width: `${Math.max(2, r.score100)}%` }} /></span><em data-chart-label>{r.signs}/10</em></span>
-              {r.strips.map((s) => <FpStrip key={s.key} s={s} />)}
+              {none ? (
+                <><span className="c2-cells" data-k="signs">{SIGN_KEYS.map((k) => { const gone = k === "dvz" || k === "tz"; return <span key={k} className={`c2-scell${gone ? " is-gone" : ex.has(k) ? " is-on" : ""}`} title={`${SIGN_NAME[k]}: ${gone ? "not in tonight's file" : ex.has(k) ? "on today" : "off"}`} />; })}</span><FpStrip s={r.strips[2]!} /></>
+              ) : r.strips.map((s) => <FpStrip key={s.key} s={s} />)}
               <MoveBar v={r.move} />
               <CardTrack g={r.graded} ready={r.ready} />
             </li>
           );
         })}
       </ol>
-      <p className="c2-foot" data-chart-label><span className="c2-key-band" /> normal for this stock <span className="c2-key-dot" /> today{rows.length > ROWS ? ` · +${rows.length - ROWS} more under “All big-buyer names”` : ""}</p>
+      <p className="c2-foot" data-chart-label>{none ? <><span className="c2-key-cell" /> sign on <span className="c2-key-band" /> at their cost <span className="c2-key-dot is-rust" /> below</> : <><span className="c2-key-band" /> normal for this stock <span className="c2-key-dot" /> today{partial ? <><span className="c2-key-dash" /> not read</> : null}</>}<span className="c2-key-ring" /> ready list{rows.length > shown.length ? ` · +${rows.length - shown.length} more under “All big-buyer names”` : ""}</p>
     </div>
   );
 }
@@ -240,24 +259,34 @@ function ReadyStrip({ stocks, readyAll, rows, link, loaded }: { stocks: SetupsDo
   const big = useMemo(() => new Set(rows.map((r) => r.s)), [rows]);
   const ready = useMemo(() => new Set(readyAll ?? []), [readyAll]);
   const dots = useMemo(() => swarm(stocks, big, ready), [stocks, big, ready]);
+  const [ref, W] = useWidth<HTMLDivElement>(500);
   if (!loaded) return <p className="t2-grey">Report cards loading.</p>;
   if (!dots.length) return <p className="t2-grey">No report cards built tonight.</p>;
-  const H = 96, base = 70, maxK = Math.max(...dots.map((d) => d.k));
-  const step = Math.min(5, (base - 22) / Math.max(1, maxK));
+  /* 9 Nov: the svg is drawn at its measured width (labels stay 12 px at 390), labels sit in greedy rows so none overlap, and a ready-list big-buyer dot carries a page-coloured gap and an outer ring */
   const bigDots = dots.filter((d) => d.big).sort((a, b) => a.score - b.score);
+  const X = (u: number) => 10 + u * (W - 20);
+  const placed = stackLabels(bigDots.map((d) => ({ s: d.s, x: X(d.x) })), 3, 7.3, 10, 2, W - 2);
+  const lrows = Math.max(1, ...placed.map((p) => p.row + 1));
+  const top = 4 + lrows * 14, H = top + 74, base = H - 26, maxK = Math.max(...dots.map((d) => d.k));
+  const step = Math.min(5, (base - top - 10) / Math.max(1, maxK));
   return (
-    <div className="c2-ready" data-el="C2-READY" data-scored={dots.length} data-big={bigDots.length}>
-      <p className="t2-list-h" data-rank-header>sorted by report card · ready list tonight</p>
-      <svg viewBox={`0 0 500 ${H}`} role="img" aria-label={`${dots.length} stocks with a report card; ${bigDots.length} of them had big buyers; ${link.onReady} big-buyer names on the ready list`}>
-        <line x1="10" x2="490" y1={base + 4} y2={base + 4} stroke="var(--text)" strokeWidth="1" />
-        {[0, 50, 100].map((v) => <g key={v}><line x1={10 + v * 4.8} x2={10 + v * 4.8} y1={base + 2} y2={base + 8} stroke="var(--text)" /><text data-chart-label x={10 + v * 4.8} y={H - 4} textAnchor={v === 0 ? "start" : v === 100 ? "end" : "middle"}>{v}</text></g>)}
-        {dots.filter((d) => !d.big).map((d) => <circle key={d.s} cx={10 + d.x * 480} cy={base - d.k * step} r="2.2" className={d.ready ? "c2-sw is-ready" : "c2-sw"}><title>{`${d.s}: report card ${d.score.toFixed(0)}${d.ready ? " · on the ready list" : ""}`}</title></circle>)}
-        {bigDots.map((d, i) => {
-          const x = 10 + d.x * 480, y = base - d.k * step, ly = 12 + Math.floor(i / 2) * 13, left = i % 2 === 0;
-          return <g key={d.s}><line x1={x} x2={x} y1={y - 4} y2={ly - 4} stroke="var(--text-2)" strokeWidth="0.8" /><circle cx={x} cy={y} r="4.5" className={`c2-big${d.ready ? " is-ready" : ""}`}><title>{`${d.s}: big buyers today · report card ${d.score.toFixed(0)}`}</title></circle><text data-chart-label x={left ? x - 3 : x + 3} y={ly} textAnchor={left ? "end" : "start"} className="c2-blabel">{d.s}</text></g>;
+    <div className="c2-ready" data-el="C2-READY" data-scored={dots.length} data-big={bigDots.length} ref={ref}>
+      <p className="t2-list-h" data-rank-header>sorted by report card · ready list tonight · all states (no per-mood data yet)</p>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${dots.length} stocks with a report card; ${bigDots.length} of them had big buyers; ${link.onReady} big-buyer names on the ready list`}>
+        <line x1="10" x2={W - 10} y1={base + 4} y2={base + 4} stroke="var(--text)" strokeWidth="1" />
+        {[0, 50, 100].map((v) => <g key={v}><line x1={X(v / 100)} x2={X(v / 100)} y1={base + 2} y2={base + 8} stroke="var(--text)" /><text data-chart-label x={X(v / 100)} y={H - 4} textAnchor={v === 0 ? "start" : v === 100 ? "end" : "middle"}>{v}</text></g>)}
+        {dots.filter((d) => !d.big).map((d) => <circle key={d.s} cx={X(d.x)} cy={base - d.k * step} r="2.2" className={d.ready ? "c2-sw is-ready" : "c2-sw"}><title>{`${d.s}: report card ${d.score.toFixed(0)}${d.ready ? " · on the ready list" : ""}`}</title></circle>)}
+        {bigDots.map((d) => {
+          const p = placed.find((q) => q.s === d.s)!, x = X(d.x), y = base - d.k * step, ly = 14 + p.row * 14, lx = p.x + (d.s.length * 7.3) / 2;
+          return <g key={d.s} data-big-dot={d.s} data-ready={d.ready ? "1" : undefined}>
+            <polyline points={`${x},${y - 5} ${x},${ly + 6} ${lx},${ly + 3}`} fill="none" stroke="var(--text-2)" strokeWidth="0.8" />
+            {d.ready && <circle cx={x} cy={y} r="8" className="c2-ring" />}
+            <circle cx={x} cy={y} r="4.5" className={`c2-big${d.ready ? " is-ready" : ""}`}><title>{`${d.s}: big buyers today · report card ${d.score.toFixed(0)}${d.ready ? " · on the ready list" : ""}`}</title></circle>
+            <text data-chart-label x={p.x} y={ly} className={`c2-blabel${d.ready ? " is-ready" : ""}`}>{d.s}</text>
+          </g>;
         })}
       </svg>
-      <p className="c2-legend" data-chart-label><i className="c2-k-grey" /> scored stock <i className="c2-k-ring" /> ready list <i className="c2-k-ink" /> big buyers</p>
+      <p className="c2-legend" data-chart-label><i className="c2-k-grey" /> scored stock <i className="c2-k-ring" /> ready list <i className="c2-k-ink" /> big buyers <i className="c2-k-inkring" /> both</p>
       <p className="c2-line" data-el="C2-READY-LINE"><b>{link.onReady} of {link.total}</b> on the ready list · {link.scored} scored</p>
     </div>
   );
@@ -275,12 +304,12 @@ function Industries({ P, drFor, stale, onOpen }: { P: Presence | null; drFor: (s
   const shown = stacks.slice(0, 4);
   return (
     <div className="c2-ind" data-el="C2-IND">
-      <p className="t2-list-h" data-rank-header>sorted by signs on today</p>
+      <p className="t2-list-h" data-rank-header>sorted by signs on today · all states (no per-mood data yet)</p>
       {shown.map((g) => (
         <div key={g.ind} className="c2-irow" data-ind={g.ind} title={`${g.ind}: ${g.names.map((n) => `${n.s} ${n.signs} of 10`).join(" · ")}`}>
           <span className="c2-iname" data-chart-label>{g.ind}</span>
           <span className="c2-istack" style={{ width: `${((g.signs / max) * 100).toFixed(1)}%` }}>
-            {g.names.map((n) => <button type="button" key={n.s} className="c2-iseg" style={{ flexGrow: Math.max(1, n.signs) }} onClick={() => onOpen(n.s)} aria-label={`${n.s}, ${n.signs} of 10 signs`} title={`${n.s}: ${n.signs} of 10 signs on today`}><span data-chart-label>{n.s}</span></button>)}
+            {g.names.map((n, j) => <button type="button" key={n.s} className={`c2-iseg${j === 0 ? " is-widest" : ""}`} style={{ flexGrow: Math.max(1, n.signs) }} onClick={() => onOpen(n.s)} aria-label={`${n.s}, ${n.signs} of 10 signs`} title={`${n.s}: ${n.signs} of 10 signs on today`}><span data-chart-label>{n.s}</span></button>)}
           </span>
           <em data-chart-label>{g.names.length}</em>
         </div>
@@ -323,6 +352,7 @@ function Drawers(p: {
   P: Presence | null; replay: string | null; failed: boolean; drFor: (s: string) => ReturnType<ReturnType<typeof drMap>["get"]>; stale: boolean; sn: Snipes | null; regimeState: string | undefined; brake: ReturnType<typeof useRegimeEngine>["brake"]; regime: ReturnType<typeof useRegimeEngine>["regime"]; sizeMult?: number | null;
   events: ReturnType<typeof useEventGuard> extends infer E ? (E extends { byS: infer B } ? B : undefined) | undefined : undefined; rvol: (s: string) => number | null | undefined; actFor: (s: string) => boolean; arch: ReturnType<typeof useArchetypes>; archRegime: string | undefined;
   onOpen: (s: string) => void; onArch: (c: ArchCand) => void; expected: string | null; lastGood: string | null;
+  fp: FpState; big: Set<string>; ready: Set<string>; mood: Mood | null; eff: string | null;
 }) {
   const [weights, setWeights] = useState("flags are rough counts, not votes · weights: default (k/20 sessions)");
   useEffect(() => { void loadJson<{ fitDate?: string }>("presence_weights.json").then((j) => { if (j?.fitDate) setWeights(`flags are rough counts, not votes · weights: fitted ${dayLabel(j.fitDate)}`); }); }, []);
@@ -330,15 +360,15 @@ function Drawers(p: {
   const nForm = p.arch ? formingCount(p.arch.candidates) : null;
   return (
     <div className="t2-drawers c2-drawers" data-el="C2-DRAWERS">
-      <p className="coherence-explainer t2-explain" data-explains="command" data-el="C2-EXPLAIN">{COMMAND_V2_EXPLAIN}</p>
+      <p className="coherence-explainer t2-explain" data-explains="command" data-el="C2-EXPLAIN">{p.fp === "none" ? NO_FP_EXPLAIN : COMMAND_V2_EXPLAIN}</p>
       <div className="t2-drow">
         <Lazy label="All big-buyer names" el="C2-D-ALL">{() => <AllNames P={p.P} drFor={p.drFor} stale={p.stale} onOpen={p.onOpen} />}</Lazy>
         <Lazy label="Wheel view" el="C2-D-WHEEL">{() => <WheelDrawer P={p.P} drFor={p.drFor} stale={p.stale} failed={p.failed} onOpen={p.onOpen} />}</Lazy>
         <Lazy label={`Strong stocks that dipped (${p.sn?.candidates.length ?? "…"})`} el="C2-D-DIP">{() => <SnipeTable sn={p.sn} regime={p.regimeState} brake={p.brake} onOpen={p.onOpen} events={p.events as never} rvol={p.rvol} actFor={p.actFor} />}</Lazy>
         <Lazy label={`Other setups forming (${nForm ?? "…"})`} el="C2-D-OTHER">{() => <OtherSetups data={p.arch} events={p.events as never} regime={p.archRegime} onOpen={p.onArch} all />}</Lazy>
         <Lazy label="Groups moving together" el="C2-D-GROUPS">{() => <GroupsLoader lit={lit} onOpen={p.onOpen} />}</Lazy>
-        <Lazy label="Four specialist coaches" el="C2-D-COACH">{() => <div className="c2-coach"><TeacherLanes onOpen={p.onOpen} /></div>}</Lazy>
-        <Lazy label="Market today" el="C2-D-MARKET">{() => <TopBand regime={p.regime} brake={p.brake} sizeMult={p.sizeMult} />}</Lazy>
+        <Lazy label="Four specialist coaches" el="C2-D-COACH">{() => <div className="c2-coach"><TeacherLanes onOpen={p.onOpen} big={p.big} ready={p.ready} mood={p.mood} bare /></div>}</Lazy>
+        <Lazy label="Market today" el="C2-D-MARKET">{() => <div className="c2-market"><p data-el="C2-M-SMALL">{tierHeadline(p.eff, "small")}</p><p data-el="C2-M-LARGE">Below, the file's market read is for large caps:</p><div className="c2-engine" data-el="C2-ENGINE"><EngineStateLineLive /></div><TopBand regime={p.regime} brake={p.brake} sizeMult={p.sizeMult} /></div>}</Lazy>
         <Lazy label="Read all values" el="C2-D-VALUES">{() => <Values P={p.P} weights={weights} replay={p.replay} expected={p.expected} lastGood={p.lastGood} />}</Lazy>
       </div>
     </div>
@@ -375,7 +405,7 @@ function Values({ P, weights, replay, expected, lastGood }: { P: Presence | null
       {P.params?.presentRule && <p>List rule: {P.params.presentRule}</p>}
       {P.params?.buildingRule && <p>Building rule: {P.params.buildingRule}</p>}
       <p>Results due within three sessions: {(P.windowRows ?? []).map((w) => w.s).slice(0, 30).join(", ") || "none"}</p>
-      <p>Deal buyers: no block-deal tell on tonight's big-buyer names (presence.json microTells T4).</p>
+      <p data-el="C2-DEAL">{dealLine(P.rows.filter((r) => r.tier === "PRESENT" || r.tier === "IGNITED"))}</p>
       <p>{replay ? `Replay of ${replay}.` : ""} {expected ? `Expected session ${expected}.` : ""} {lastGood ? `Last good decisions: ${lastGood}.` : ""}</p>
       <p>{explainer("command")}</p>
       <p>{explainer("presence")}</p>

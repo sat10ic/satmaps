@@ -187,9 +187,12 @@ export function markDone(session: string, storage: Store | null = def()): string
 export function logStep(step: StepId, storage: Store | null = def(), now = Date.now()): void {
   try { const v: unknown = JSON.parse(storage?.getItem(LOG_KEY) ?? "[]"); const a = Array.isArray(v) ? v : []; a.push({ step, t: now }); storage?.setItem(LOG_KEY, JSON.stringify(a.slice(-200))); } catch { /* ignore */ }
 }
-/* Assumption: the strip is the last 20 weekdays ending at the expected session (holidays are not modelled), finished or not. Tell me if wrong. */
-export function lastWeekdays(end: string, n = 20): string[] {
+/* Assumption: the strip is the last 20 weekdays ending at the expected session (holidays are not modelled), finished or not. Tell me if wrong.
+   9 Nov repair: `extra` lists weekend dates that were sessions (Muhurat, special Saturdays: lib/specialSessions.ts, plus the payload's own session),
+   so a special session on a Sunday can be marked done. Without `extra` the result is unchanged. */
+export function lastWeekdays(end: string, n = 20, extra: readonly string[] = []): string[] {
   const out: string[] = []; const d = new Date(`${end}T00:00:00Z`); if (Number.isNaN(d.getTime())) return out;
-  while (out.length < n) { const w = d.getUTCDay(); if (w !== 0 && w !== 6) out.unshift(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() - 1); }
+  const plus = new Set(extra);
+  while (out.length < n) { const w = d.getUTCDay(), day = d.toISOString().slice(0, 10); if ((w !== 0 && w !== 6) || plus.has(day)) out.unshift(day); d.setUTCDate(d.getUTCDate() - 1); }
   return out;
 }

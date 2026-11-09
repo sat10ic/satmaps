@@ -164,3 +164,6 @@ export function ledgerView(ls: { byMood?: Record<string, { last20?: LedgerCell; 
 }
 /* x on the ledger axis, -1 to +1 R */
 export const ledX = (v: number): number => ((Math.max(-1, Math.min(1, v)) + 1) / 2) * 100;
+
+/* One explainer line, three terms (coherence rule 6). */
+export const SETUPS_V2_EXPLAIN = "ready = at its trigger · report card = 0–100 score · coach = one of four specialists";

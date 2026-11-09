@@ -95,7 +95,7 @@ export function ThemeCardV2({ kind, name, t, edge, rowsBy, members, meta, rowRan
           </div>
         </div>
         <div ref={slRef} data-el="TC-SLOPE" title={`Derived rank (the leaders' 63-session return vs every ${kind}), ${R.length} sessions: #${r0} on ${D[0] ?? ""} to #${rN} today; ${t.climb >= 0 ? "up" : "down"} ${Math.abs(t.climb)} places in 20 sessions.`}>
-          <p className="tcv-line">Rank over 3 months (of {uni}, top is better)</p>
+          <p className="tcv-line">Rank by 3-month return, each day for 3 months (of {uni}, top is better)</p>
           {slW > 0 && <svg width={slw} height={sh} role="img" aria-label={`rank ${r0} to ${rN}`}>
             <line x1="4" x2={slw - 70} y1={sly(Math.round(uni / 4))} y2={sly(Math.round(uni / 4))} stroke="var(--grey-5)" strokeDasharray="2 3" />
             <polyline points={R.map((rk, i) => `${slx(i).toFixed(1)},${sly(rk).toFixed(1)}`).join(" ")} fill="none" stroke="var(--text)" strokeWidth="1.6" />

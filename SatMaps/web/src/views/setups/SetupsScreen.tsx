@@ -29,7 +29,7 @@ const STUDY_FOR_TYPE: Record<string, string> = { MA_RECLAIM: "WASHOUT_W5A" };
 import { GatePillStrip } from "@/components/visual/GatePillStrip";
 import { CheckBars, type GateRow } from "./CheckBars";
 import { Band, Block, Coaches, DeskList, DrawerRow, Funnel, Ledger, Triggers, isSmall, moodOfStrip, type V2Cal, type V2MState, type V2Row, type V2Strip } from "./SetupsV2";
-import { actionFace, coachRows, funnelSteps, type LaneLike } from "./setupsV2Data";
+import { actionFace, coachRows, funnelSteps, SETUPS_V2_EXPLAIN, type LaneLike } from "./setupsV2Data";
 import { StateCard } from "@/components/StateCard";
 import { HoverTerm } from "@/components/HoverTerm";
 import { SetupFunnel, DeskRow, DeskHead, DeskCard, CoachBand, type DeskItem, type Graded, type TeacherRow } from "./EngineBoard";
@@ -218,14 +218,14 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
           <p className="su2-hero-h" data-el="S2-HERO">{deskHeadline(readyN, deskN, allUntested)}</p>
           <p className="su2-act" data-el="S2-ACTION"><HoverTerm term="How to buy now" detail={`setups.json styleWords (style ${D.style}): ${D.styleWords}.`}>{actionFace(D.styleWords)}</HoverTerm></p>
         </div>
-        <p className="su2-explain coherence-explainer" data-explains="ready report card coach">{SETUPS_EXPLAIN}</p>
+        <p className="su2-explain coherence-explainer" data-explains="ready report card coach">{SETUPS_V2_EXPLAIN}</p>
         <div className="su2-grid">
           <div className="su2-col">
-            <Block n={1} q="How many made it to the desk?" side={`${sessLabel} close · each bar hovers to its rule`}>
+            <Block n={1} q="How many made it to the desk?" side={`${sessLabel} close`}>
               <Funnel small={small} steps={funnelSteps({ names, cohorts: D.gateBottleneck?.cohorts, atTrigger: D.totals.ready, ready: tiers?.STRICT_READY, desk: deskN, almost: D.totals.almost, nearMiss: tiers?.NEAR_MISS_READY ?? null })} />
             </Block>
-            <Block n={2} q="Who is best tonight?" side={<HoverTerm term="Old rules' order" detail={`Shadow: the old rules' order, before the report card, is ${oldOrder || "not in the run"}.`}>old order in hover</HoverTerm>}>
-              <DeskList small={small} rows={v2rows} stocks={D.stocks} onOpen={setSym} onNav={onNav} basis={rankBasisWords(hasGraded).replace("graded score", "report card")} />
+            <Block n={2} q="Who is best tonight?">
+              <DeskList small={small} rows={v2rows} stocks={D.stocks} onOpen={setSym} onNav={onNav} basis={rankBasisWords(hasGraded).replace("graded score", "report card")} basisHover={`Shadow: the old rules' order, before the report card, is ${oldOrder || "not in the run"}.`} />
             </Block>
           </div>
           <div className="su2-col">
@@ -239,7 +239,7 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
           </div>
         </div>
         <footer className="su2-foot">
-          <DrawerRow items={GROUPS} open={drawer} onToggle={setDrawer} keys={<span className="su2-keys">analytics, not advice</span>} />
+          <DrawerRow items={GROUPS} open={drawer} onToggle={setDrawer} />
           {drawer && <section className="su2-dbody" id="su-drawer" aria-label={GROUPS.find(([k]) => k === drawer)?.[1]}>{(GROUP_BODY[drawer] ?? []).map((k) => <div key={k}>{body[k]}</div>)}{drawer === "lists" && <button type="button" className="su2-dsum" onClick={() => setAll(true)}>▸ All setups ({names})</button>}</section>}
           <div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels are computed from end-of-day NSE data; they are observations, not recommendations.</div>
         </footer>

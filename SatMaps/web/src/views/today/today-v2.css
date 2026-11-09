@@ -1,5 +1,5 @@
 /* TODAY v2 face. Paper and ink from tokens.css; green / rust as on MARKET v2 and the desk. No blue on this screen. */
-.sm-root.td2-root { --k-green: #2f7d4f; --k-rust: #b3412b; --k-grey: #8f8f86; height: auto !important; min-height: 100vh; overflow: visible; background: var(--page); color: var(--text); font-family: "Space Grotesk", "Public Sans", system-ui, sans-serif; }
+.sm-root.td2-root { --k-green: #2f7d4f; --k-rust: #b3412b; --k-grey: #8f8f86; --td2-sunny: #accab4; --td2-bumpy: #ece7da; --td2-bumpy-strip: #d8cfb9; --td2-stormy: #e1b2a5; --td2-none: #d8d2c4; height: auto !important; min-height: 100vh; overflow: visible; background: var(--page); color: var(--text); font-family: "Space Grotesk", "Public Sans", system-ui, sans-serif; }
 .td2 { width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; }
 .td2 h1, .td2 h2, .td2 p { margin: 0; }
 .td2 h2 { font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: 0; text-transform: none; }
@@ -15,6 +15,18 @@
 .td2-mood span { font-weight: 400; color: var(--text-2); }
 .td2-ribbon { height: 30px; overflow: hidden; }
 .td2-ribbon .sr-row:first-child { height: 22px; }
+/* 9 Nov repair: the shared ribbon reads its mood colours from --sr-*; TODAY feeds them from its own tokens so dark mode follows. */
+.td2-root .sr { --sr-sunny: var(--td2-sunny); --sr-bumpy: var(--td2-bumpy); --sr-stormy: var(--td2-stormy); --sr-none: var(--td2-none); }
+.td2-moodrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.td2-a50 { display: inline-flex; align-items: center; gap: 8px; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); }
+.td2-a50 svg { display: block; overflow: visible; }
+.td2-a50-bg { fill: var(--sunken); }
+.td2-a50-fill { fill: var(--text-2); }
+.td2-warn { font-size: 14px; font-weight: 600; color: var(--text); border-left: 4px solid var(--k-rust); padding: 4px 10px; background: var(--sunken); }
+.td2-m.m-sunny { fill: var(--td2-sunny); }
+.td2-m.m-bumpy { fill: var(--td2-bumpy-strip); }
+.td2-m.m-stormy { fill: var(--td2-stormy); }
+.td2-m.m-none { fill: none; }
 
 /* T1 answer */
 .td2-answer { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--text); padding-top: 6px; }
@@ -70,18 +82,29 @@
 .td2-share.is-small .td2-sl { color: var(--k-grey); }
 .td2-sl { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.td2-cap { display: grid; grid-template-columns: minmax(0, 1fr) 120px 52px 130px; gap: 10px; }
-.td2-cap span:first-child { grid-column: 2 / 4; }
-.td2-cap span:last-child { grid-column: 4; }
-.td2-crow { display: grid; grid-template-columns: minmax(0, 1fr) 120px 52px 130px; align-items: center; gap: 10px; height: 36px; border-bottom: 1px solid var(--hair); cursor: pointer; }
+.td2-ccap { display: grid; grid-template-columns: minmax(0, 1fr) 150px 84px 130px; gap: 10px; align-items: end; line-height: 1.2; }
+.td2-ccap span:nth-child(1) { grid-column: 1 / 3; text-align: right; }
+.td2-ccap span:nth-child(2) { grid-column: 3; }
+.td2-ccap span:nth-child(3) { grid-column: 4; }
+.td2-ckey { padding-top: 3px; }
+.td2-crow { display: grid; grid-template-columns: minmax(0, 1fr) 150px 84px 130px; align-items: center; gap: 10px; height: 40px; border-bottom: 1px solid var(--hair); cursor: pointer; }
+.td2-rank { display: block; overflow: visible; }
+.td2-start { stroke: var(--hair-strong); stroke-width: 1; stroke-dasharray: 2 3; }
+.td2-rl-now { fill: none; stroke: var(--text); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.td2-rd.is-end { fill: var(--text); }
+.td2-crow .td2-rd.is-now { fill: var(--page); stroke: var(--text); stroke-width: 1.4; }
+.td2-crow .td2-rd.is-now.is-back { stroke: var(--k-rust); stroke-width: 2; }
+.td2-crow.is-back .td2-cl { color: var(--k-grey); }
+.td2-back { display: block; font-style: normal; font-weight: 600; font-size: 12px; color: var(--k-rust); line-height: 1.1; }
 .td2-crow.is-small { color: var(--k-grey); }
 .td2-crow.is-small .td2-rl { stroke: var(--k-grey); }
 .td2-crow.is-small .td2-rd { fill: var(--k-grey); }
 .td2-in { font-style: normal; margin-right: 4px; color: var(--k-green); }
 .td2-rl { fill: none; stroke: var(--text); stroke-width: 1.4; }
 .td2-rd { fill: var(--text); }
-.td2-rd.is-now { fill: var(--k-green); stroke: var(--text); stroke-width: 1; }
-.td2-cl { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 13px; color: var(--k-green); }
+.td2-cl { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 13px; color: var(--k-green); line-height: 1.15; }
+.td2-qrow { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.td2-qrow .td2-ql { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 600; color: var(--text-2); }
 .td2-heat { display: flex; align-items: center; }
 
 /* T4 scatter */
@@ -132,12 +155,20 @@
   .td2-mrow .td2-ret { grid-column: 2; grid-row: 1; }
   .td2-mrow .td2-rib { grid-column: 1 / 3; grid-row: 2; width: 100%; height: 26px; }
   .td2-mrow .td2-share { grid-column: 1 / 3; grid-row: 3; }
-  .td2-cap { grid-template-columns: minmax(0, 1fr) 96px 44px; }
-  .td2-cap span:last-child { display: none; }
-  .td2-crow { grid-template-columns: minmax(0, 1fr) 96px 44px; grid-template-rows: auto auto; height: auto; padding: 4px 0; }
-  .td2-crow .td2-rank { width: 96px; }
+  .td2-ccap { grid-template-columns: minmax(0, 1fr) 104px 84px; }
+  .td2-ccap span:nth-child(3) { grid-column: 1 / 4; grid-row: 2; }
+  .td2-crow { grid-template-columns: minmax(0, 1fr) 104px 84px; grid-template-rows: auto auto; height: auto; padding: 4px 0; }
+  .td2-crow .td2-rank { width: 104px; }
   .td2-crow .td2-heat { grid-column: 1 / 4; }
   .td2-root .td-controls, .td2-legend, .td2-explain, .td2-more, .td2-root .sm-footer.td2-footer { padding-left: 16px; padding-right: 16px; }
   .td2-root .td-controls { gap: 8px 12px; }
   .td2-root .td-controls .sm-input { width: 150px !important; }
 }
+
+/* Dark theme (9 Nov repair): green / rust follow the theme tokens so the move ribbons show on black; mood fills become dark washes. */
+:root[data-theme="dark"] .sm-root.td2-root { --k-green: var(--up); --k-rust: var(--down); --k-grey: #8a857a; --td2-sunny: #1d4a33; --td2-bumpy: #39352b; --td2-bumpy-strip: #4a4538; --td2-stormy: #57241c; --td2-none: #1c1c1c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sm-root.td2-root { --k-green: var(--up); --k-rust: var(--down); --k-grey: #8a857a; --td2-sunny: #1d4a33; --td2-bumpy: #39352b; --td2-bumpy-strip: #4a4538; --td2-stormy: #57241c; --td2-none: #1c1c1c; }
+}
+:root[data-theme="dark"] .td2-b.is-up, :root[data-theme="dark"] .td2-b.is-dn { opacity: 0.6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .td2-b.is-up, :root:not([data-theme="light"]) .td2-b.is-dn { opacity: 0.6; } }

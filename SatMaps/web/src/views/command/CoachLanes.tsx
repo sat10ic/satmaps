@@ -8,7 +8,7 @@ import { moodVerdictWord, teacherName } from "@/lib/plain";
 import { MOOD_OF_STATE, type Mood } from "@/lib/deskData";
 import { coachLanes, laneLabels, useWidth, type CoachLane, type TeachersDoc } from "./commandFace";
 
-const BIN = 4, H = 38, BASE = 16, BAR = 13;
+const BIN = 4, H = 30, BASE = 13, BAR = 12; /* bar height = √(count / busiest bin), so a 3-name bin still shows next to a 70-name bin */
 export function coachEvidence(doc: TeachersDoc | null | undefined): string { return /EXPERIMENTAL|untested|no backtest/i.test(doc?.status ?? "") ? "UNDER_TEST" : "UNTESTED"; }
 
 export function CoachLanes({ big, ready, mood, onOpen }: { big: Set<string>; ready: Set<string>; mood: Mood | null; onOpen: (s: string) => void }) {
@@ -31,7 +31,7 @@ export function CoachLanes({ big, ready, mood, onOpen }: { big: Set<string>; rea
     </div>
   );
 }
-function binsOf(l: CoachLane): number[] { const b = new Array(Math.ceil(100 / BIN) + 1).fill(0) as number[]; for (const f of l.fires) if (f.g != null) b[Math.floor(f.g / BIN)]++; return b; }
+function binsOf(l: CoachLane): number[] { const b = new Array(Math.ceil(100 / BIN)).fill(0) as number[]; for (const f of l.fires) if (f.g != null) { const i = Math.min(b.length - 1, Math.floor(f.g / BIN)); b[i] = (b[i] ?? 0) + 1; } return b; }
 function Lane({ l, maxBin, onOpen }: { l: CoachLane; maxBin: number; onOpen: (s: string) => void }) {
   const [ref, w] = useWidth<HTMLSpanElement>(560);
   const X = (g: number) => 6 + (g / 100) * (w - 12);
@@ -43,7 +43,7 @@ function Lane({ l, maxBin, onOpen }: { l: CoachLane; maxBin: number; onOpen: (s:
       <span className="c2-lplot" ref={ref}>
         <svg width={w} height={H} viewBox={`0 0 ${w} ${H}`} role="img" aria-label={`${l.name}: ${l.fires.length} names by grade; ${l.big.length} also had big buyers`}>
           <line x1="6" x2={w - 6} y1={BASE} y2={BASE} stroke="var(--hair-strong)" strokeWidth="1" />
-          {bins.map((n, i) => n > 0 && <rect key={i} className="c2-lbin" x={X(i * BIN) + 0.5} y={BASE - Math.max(1.5, (n / maxBin) * BAR)} width={Math.max(1, X(BIN) - X(0) - 1)} height={Math.max(1.5, (n / maxBin) * BAR)}><title>{`${n} names graded ${i * BIN}–${i * BIN + BIN - 1}`}</title></rect>)}
+          {bins.map((n, i) => n > 0 && <rect key={i} className="c2-lbin" x={X(i * BIN) + 0.5} y={BASE - Math.max(2, Math.sqrt(n / maxBin) * BAR)} width={Math.max(1, X(BIN) - X(0) - 1)} height={Math.max(2, Math.sqrt(n / maxBin) * BAR)}><title>{`${n} names graded ${i * BIN}–${i * BIN + BIN - 1}`}</title></rect>)}
           {l.median != null && <line className="c2-lmed" x1={X(l.median)} x2={X(l.median)} y1={1} y2={BASE + 3}><title>{`middle grade ${l.median.toFixed(0)}`}</title></line>}
           {l.big.filter((f) => f.g != null).map((f) => (
             <g key={f.s} className="c2-ldot" onClick={() => onOpen(f.s)} style={{ cursor: "pointer" }}>

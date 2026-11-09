@@ -3,19 +3,19 @@
    No blue here (MARKET has no ACT). Green/rust = rising/falling and tailwind/headwind only. */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { StateRibbon } from "@/components/StateRibbon";
-import { buildRibbon, tierHeadline, MOOD_OF_STATE, PHASE_WORD, type Mood, type CalSession } from "@/lib/deskData";
+import { tierHeadline, MOOD_OF_STATE, PHASE_WORD, type Mood, type CalSession } from "@/lib/deskData";
 import { stateVector } from "@/lib/polyEngine";
 import { herdWord, MARKET_GAUGE_LABEL, marketGaugeWord } from "@/lib/plain";
 import {
-  backdropCells, betsSeries, blockBars, calendarLine, calendarShort, cashBars, herdBandPos, holdDots, industryBars, riverDays, risersWon, sectorRows, tierBars,
-  MIN_PROOF_N, type RiverDay,
+  backdropCells, betsCover, betsSeries, blockBars, calendarLine, calendarShort, cashBars, fiiWord, herdBandPos, holdDots, holdState, industryBars, ribbonWithGaps, riverDays, risersWon, sectorRows, specialSessions, tierBars,
+  type RiverDay, type Special,
 } from "./marketV2Data";
 import "./market-v2.css";
 
 type Ser = (number | null)[];
 export interface V2Docs {
   ms: unknown;
-  ds: { state?: { router?: string; effective_state?: string; small_mid_state?: string }; tonight_mood?: { mood?: string } } | null;
+  ds: { state?: { router?: string; effective_state?: string; small_mid_state?: string }; tonight_mood?: { mood?: string; effective_mood?: string } } | null;
   cal: { tonight_session?: string; sessions?: Record<string, CalSession> } | null;
   mon: { hist?: { d: string[]; adv: Ser; dec: Ser; a50: Ser }; bands?: Record<string, { p10: number; p50: number; p90: number }>; secHeat?: { d: string[]; rows: { sector: string; n: number; v: Ser }[] }; universe?: { n?: number } } | null;
   flow: unknown;
@@ -34,6 +34,15 @@ const get = (o: unknown, ...p: string[]): unknown => p.reduce<unknown>((a, k) =>
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const fmt = (v: number | null | undefined, d = 0) => (v == null ? "–" : v.toFixed(d));
 const sgn = (v: number | null | undefined, d = 0) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`);
+/* scope words (common brief): none of MARKET's lists or charts has per-mood data in the payload, so each stays pooled and says so */
+const SCOPE = "all states (no per-mood data yet)";
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dayWord = (d: string) => `${Number(d.slice(8))} ${MON[Number(d.slice(5, 7)) - 1] ?? ""}`;
+const spWord = (sp: Special) => `${sp.kind.toLowerCase() === "muhurat" ? "Muhurat" : sp.kind.toLowerCase().replace(/_/g, " ")}${sp.minutes === 60 ? ", one hour" : sp.minutes ? `, ${sp.minutes} min` : ""}`;
+/** Grey diagonal hatch for special-session columns (one-hour Muhurat etc.): a hatched column is never read as a full session. */
+function HatchDef({ id }: { id: string }) {
+  return <defs><pattern id={id} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="rgba(143,143,134,0.30)" /><line x1="0" y1="0" x2="0" y2="5" stroke="#8f8f86" strokeWidth="2" /></pattern></defs>;
+}
 
 export function MarketV2Face({ docs }: { docs: V2Docs }) {
   const small = useSmall();
@@ -43,26 +52,32 @@ export function MarketV2Face({ docs }: { docs: V2Docs }) {
   const phase = String(get(ms, "phase", "value") ?? "");
   const days = num(get(ms, "days_since_flush", "value"));
   const tonight = String(cal?.tonight_session ?? get(ms, "session") ?? "");
-  const tm = ds?.tonight_mood?.mood as Mood | undefined;
-  const ribbon = useMemo(() => buildRibbon(cal?.sessions ?? {}, tonight, small ? 40 : 120, { mood: tm ?? MOOD_OF_STATE[router] ?? null, router: router || null, phase: phase || null }), [cal, tonight, small, tm, router, phase]);
+  /* 9 Nov repair: today's cell carries the effective (small and mid) mood the headline names; the large-cap mood stays in its hover (router).
+     Sessions missing from mood_calendar (4-6 Nov) are gap cells over the real session list (monitor hist dates), never skipped. */
+  const effMood = (ds?.tonight_mood?.effective_mood as Mood | undefined) ?? (eff ? MOOD_OF_STATE[eff] : undefined) ?? (ds?.tonight_mood?.mood as Mood | undefined);
+  const hd = docs.mon?.hist?.d;
+  const ribbon = useMemo(() => ribbonWithGaps(cal?.sessions ?? {}, hd ?? [], tonight, small ? 40 : 120, { mood: effMood ?? MOOD_OF_STATE[router] ?? null, router: router || null, phase: phase || null }), [cal, hd, tonight, small, effMood, router, phase]);
+  const gaps = ribbon.filter((c) => !c.today && c.mood == null).map((c) => c.date);
+  const specials = useMemo(() => specialSessions(docs.fresh), [docs.fresh]);
   return (
     <main className="mk2" data-market-v2="1">
       <header className="mk2-head">
         <h1 data-el="MK2-HEAD" title={`decision_strip.state: small and mid ${ds?.state?.small_mid_state ?? "not read"}, effective ${eff ?? "not read"}, large caps ${router || "not read"}. Router sentence: ${String(get(ms, "router", "state", "label") ?? "not read")}`}>{tierHeadline(eff, "small")}</h1>
         <p className="mk2-tier" data-el="MK2-LARGE">{tierHeadline(router, "large")} · {PHASE_WORD[phase] ?? "phase not read"} · {days != null ? `${days} sessions since the last sharp fall` : "sessions since the last sharp fall not read"}</p>
       </header>
-      <div className="mk2-ribbon" title="Large-cap mood by session from mood_calendar (small and mid history not recorded yet); dotted top = bounce, tick = state changed; today outlined">
-        <StateRibbon cells={ribbon} label={`Last ${ribbon.length} sessions by mood, today at the right edge`} />
+      <div className="mk2-ribbon" title={`Large-cap mood by session from mood_calendar (small and mid history not recorded yet); today's outlined cell = the small and mid (effective) mood, ${effMood ?? "not read"}, with large caps ${MOOD_OF_STATE[router] ?? "not read"} in its hover. Dotted top = bounce, tick = state changed. Hatched grey = session with no mood_calendar row${gaps.length ? ` (${gaps.join(", ")})` : ""}.`}>
+        <span className="mk2-rlab" data-chart-label="1" data-el="MK2-RIBBON-LABEL">large caps, by session · today: small and mid{gaps.length ? " · hatched = no record" : ""}</span>
+        <StateRibbon cells={ribbon} label={`Last ${ribbon.length} sessions by large-cap mood; today at the right edge in the small and mid mood`} />
       </div>
       <Backdrop ms={ms} />
       <div className="mk2-mid">
-        <River docs={docs} small={small} />
+        <River docs={docs} small={small} specials={specials} />
         <div className="mk2-side">
           <Hold ms={ms} eff={eff} router={router} phase={phase} />
-          <Money flow={docs.flow} />
+          <Money flow={docs.flow} specials={specials} />
         </div>
       </div>
-      <Gauges ms={ms} />
+      <Gauges ms={ms} special={!!specials[tonight]} />
       <div className="mk2-lead">
         <Sectors sec={docs.mon?.secHeat} />
         <Industries ms={ms} />
@@ -93,7 +108,7 @@ function Backdrop({ ms }: { ms: unknown }) {
 
 /* ---------- B2 hero: breadth river ---------- */
 const MOOD_FILL: Record<Mood, string> = { sunny: "#accab4", bumpy: "#ece7da", stormy: "#e1b2a5" };
-function River({ docs, small }: { docs: V2Docs; small: boolean }) {
+function River({ docs, small, specials }: { docs: V2Docs; small: boolean; specials: Record<string, Special> }) {
   const count = small ? 60 : 120;
   const days: RiverDay[] = useMemo(() => riverDays(docs.mon?.hist ?? null, docs.cal?.sessions ?? null, count), [docs, count]);
   const band = docs.mon?.bands?.a50 ?? null;
@@ -106,10 +121,11 @@ function River({ docs, small }: { docs: V2Docs; small: boolean }) {
   const last = days[days.length - 1]!;
   const won = risersWon(days), won10 = risersWon(days.slice(-10));
   const firstOfMonth = days.map((x, i) => (i > 0 && x.d.slice(5, 7) !== days[i - 1]!.d.slice(5, 7) ? i : -1)).filter((i) => i >= 0);
-  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const spIdx = days.map((x, i) => (specials[x.d] ? i : -1)).filter((i) => i >= 0);
+  const spLast = spIdx.length ? specials[days[spIdx[spIdx.length - 1]!]!.d]! : null;
   return (
     <section className="mk2-river" data-el="MK2-RIVER">
-      <h2 title={`monitor.json hist.adv / hist.dec / hist.a50, last ${days.length} sessions; wider NSE list of ${docs.mon?.universe?.n ?? "?"} names (EQ/BE, ≥ ₹1 cr a day). Background = mood that session (mood_calendar, large-cap basis). More rose than fell on ${won} of the last ${days.length} sessions.`} data-el="MK2-RIVER-HEAD">More stocks rose than fell on {won10} of the last {Math.min(10, days.length)} sessions</h2>
+      <h2 title={`monitor.json hist.adv / hist.dec / hist.a50, last ${days.length} sessions; wider NSE list of ${docs.mon?.universe?.n ?? "?"} names (EQ/BE, ≥ ₹1 cr a day). Background = mood that session (mood_calendar, large-cap basis; no shading = no mood_calendar row). More rose than fell on ${won} of the last ${days.length} sessions. Scope: ${SCOPE}.${spLast ? ` Hatched column = ${spLast.date} ${spWord(spLast)}: prices count, the session is not a full one.` : ""}`} data-el="MK2-RIVER-HEAD">More stocks rose than fell on {won10} of the last {Math.min(10, days.length)} sessions <span className="mk2-cap mk2-scope" data-scope="1">{SCOPE}</span></h2>
       <svg viewBox={`0 0 ${W} ${H}`} className="mk2-svg" role="img" aria-label="Rising stocks above the line, falling below, by session">
         {days.map((x, i) => x.mood && <rect key={`m${x.d}`} x={i * bw} y={top} width={bw + 0.3} height={half * 2} fill={MOOD_FILL[x.mood]} opacity={0.55} />)}
         {days.map((x, i) => <rect key={`u${x.d}`} className="mk2-up" data-up="1" x={i * bw + bw * 0.15} y={mid - ((x.up ?? 0) / max) * half} width={bw * 0.7} height={((x.up ?? 0) / max) * half}><title>{`${x.d}: ${x.up ?? "–"} rose, ${x.dn ?? "–"} fell`}</title></rect>)}
@@ -124,6 +140,8 @@ function River({ docs, small }: { docs: V2Docs; small: boolean }) {
         <polyline points={pts} className="mk2-line" />
         {last.a50 != null && <><circle cx={W - bw / 2} cy={y50(last.a50)} r={4} className="mk2-dot" data-today-dot="1" /><text x={W - 6} y={y50(last.a50) - 8} textAnchor="end" className="mk2-tl mk2-tb" data-chart-label="1">{last.a50.toFixed(1)}% today</text></>}
         <text x={4} y={laneT + 12} className="mk2-tl mk2-halo" data-chart-label="1">above 50-day, wider list · grey = usual</text>
+        {spIdx.length > 0 && <><HatchDef id="mk2-hatch-river" />{spIdx.map((i) => <rect key={`sp${i}`} x={i * bw} y={top} width={bw} height={half * 2} fill="url(#mk2-hatch-river)" data-special={days[i]!.d}><title>{`${days[i]!.d}: ${spWord(specials[days[i]!.d]!)} special session, not a full one; prices count, volume not compared`}</title></rect>)}</>}
+        {spLast && <text x={W - 6} y={mid + half + 16} textAnchor="end" className="mk2-tl mk2-tb mk2-halo" data-chart-label="1" data-el="MK2-RIVER-SPECIAL">hatched: {dayWord(spLast.date)} {spWord(spLast)}</text>}
       </svg>
     </section>
   );
@@ -131,16 +149,18 @@ function River({ docs, small }: { docs: V2Docs; small: boolean }) {
 
 /* ---------- B3 will the mood hold ---------- */
 function Hold({ ms, eff, router, phase }: { ms: unknown; eff: string | null; router: string; phase: string }) {
-  const tr = get(ms, "transitions") as { p_holds?: Record<string, number | null>; median_run_sessions?: number; n_runs?: number; state?: string } | undefined;
+  const tr = get(ms, "transitions") as { p_holds?: Record<string, number | null>; median_run_sessions?: number | null; n_runs?: number | null; state?: string | null; not_covered?: string | null; asof?: string | null } | undefined;
   const dots = holdDots(tr);
   const runs = num(tr?.n_runs);
   const med = num(tr?.median_run_sessions);
   const stateWord = `large caps ${(MOOD_OF_STATE[router] ?? "not read")}, ${PHASE_WORD[phase] ?? "phase not read"}`;
-  const enough = runs != null && runs >= MIN_PROOF_N;
+  /* 9 Nov repair: a null n_runs is "not computed", never a count of 0 (review fix 1); no odds are carried forward from an older payload */
+  const hs = holdState(tr);
+  const asof = String(tr?.asof ?? get(ms, "session") ?? "");
   return (
-    <section className="mk2-hold" data-el="MK2-HOLD" title={`market_state.transitions: state ${tr?.state ?? "not read"}, ${runs ?? "?"} past runs, median ${med ?? "?"} sessions. Measured on the large-cap state; small and mid (${eff ?? "not read"}) has no transition history yet.`}>
+    <section className="mk2-hold" data-el="MK2-HOLD" data-hold={hs.kind} title={`market_state.transitions: state ${tr?.state ?? "null"}, n_runs ${tr?.n_runs ?? "null"}, median ${med ?? "null"} sessions${tr?.not_covered ? `, not_covered "${tr.not_covered}"` : ""}. Measured on the large-cap state; small and mid (${eff ?? "not read"}) has no transition history yet.`}>
       <h2>Will this mood hold?</h2>
-      {!tr ? <p className="mk2-grey">Mood-length history not computed yet.</p> : !enough ? <p className="mk2-grey">Not enough proof yet: {runs ?? 0} past runs of this state.</p> : (
+      {hs.kind === "none" ? <p className="mk2-grey">Not computed{asof ? ` for ${dayWord(asof)}` : ""}: {hs.reason}.</p> : hs.kind === "few" ? <p className="mk2-grey">Not enough proof yet: {hs.runs} past runs of this state.</p> : (
         <>
           <svg viewBox="0 0 440 50" className="mk2-svg mk2-dots" role="img" aria-label="Chance the mood still holds after 5, 10 and 20 sessions">
             {dots.map((d, i) => {
@@ -155,7 +175,7 @@ function Hold({ ms, eff, router, phase }: { ms: unknown; eff: string | null; rou
               );
             })}
           </svg>
-          <p className="mk2-cap" title={`state measured: ${stateWord}`}>Usually lasts {med ?? "–"} sessions (large-cap state)</p>
+          <p className="mk2-cap" title={`state measured: ${stateWord}; ${runs ?? "?"} past runs`}>Usually lasts {med ?? "–"} sessions (large-cap state)</p>
         </>
       )}
     </section>
@@ -163,19 +183,26 @@ function Hold({ ms, eff, router, phase }: { ms: unknown; eff: string | null; rou
 }
 
 /* ---------- B8 who is buying (context, never a gate) ---------- */
-function Money({ flow }: { flow: unknown }) {
+function Money({ flow, specials }: { flow: unknown; specials: Record<string, Special> }) {
   if (!flow) return <section className="mk2-money" data-el="MK2-MONEY"><h2>Who is buying?</h2><p className="mk2-grey">Money context not in payload (flow panel).</p></section>;
   const bets = betsSeries(flow), cash = cashBars(flow), tiers = tierBars(flow), blocks = blockBars(flow);
   const banner = String(get(flow, "governance_banner") ?? "Context, not a trigger");
+  const bc = betsCover(flow);
   return (
     <section className="mk2-money" data-el="MK2-MONEY" title={`${banner}: these readings describe the weather; they never pick a stock or change size. ${String(get(flow, "holistic_read") ?? "")}`}>
-      <h2>Who is buying?</h2>
+      <h2>Who is buying? <span className="mk2-cap mk2-scope" data-scope="1">{SCOPE}</span></h2>
       <div className="mk2-sm">
-        <Multiple cap={`Foreign futures long share, ${bets.pts.length} sessions`} hover={`flow_panel.positioning: long share ${fmt(bets.last, 1)} today; dashed = lowest tenth of its history (${fmt(bets.p10, 1)}); 5-session change ${fmt(num(get(flow, "positioning", "covering_change_5d_pp")), 1)} points`}>
-          <Line pts={bets.pts.map((p) => p.v)} ref10={bets.p10} label={bets.last != null ? `${bets.last.toFixed(0)} today` : ""} />
-        </Multiple>
-        <Multiple cap={`Foreign vs domestic cash, ${cash.length} sessions`} hover={`flow_panel.cash.daily_series (₹ cr net): ${cash.map((c) => `${c.d} foreign ${sgn(c.fii)} / domestic ${sgn(c.dii)}`).join("; ")}. ${String(get(flow, "cash", "reason") ?? "")}`}>
-          <PairBars rows={cash} />
+        {bc.covered ? (
+          <Multiple cap={`Foreign futures long share, ${bets.pts.length} sessions`} hover={`flow_panel.positioning: long share ${fmt(bets.last, 1)} today; dashed = lowest tenth of its history (${fmt(bets.p10, 1)}); 5-session change ${fmt(num(get(flow, "positioning", "covering_change_5d_pp")), 1)} points`}>
+            <Line pts={bets.pts.map((p) => p.v)} ref10={bets.p10} label={bets.last != null ? `${bets.last.toFixed(0)} today` : ""} />
+          </Multiple>
+        ) : (
+          <Multiple cap="Foreign futures long share" hover={`flow_panel.positioning.status NOT-COVERED; reason "${bc.raw ?? "not given"}". No line is drawn: no sessions on file in this payload.`}>
+            <p className="mk2-grey" data-el="MK2-BETS-REASON">{bc.reason}</p>
+          </Multiple>
+        )}
+        <Multiple cap={`Foreign vs domestic cash, ${cash.length} sessions`} hover={`flow_panel.cash.daily_series (₹ cr net): ${cash.map((c) => `${c.d} foreign ${sgn(c.fii)} / domestic ${sgn(c.dii)}${specials[c.d] ? ` (${spWord(specials[c.d]!)}, hatched)` : ""}`).join("; ")}. ${String(get(flow, "cash", "reason") ?? "")}`}>
+          <PairBars rows={cash} specials={specials} />
         </Multiple>
         <Multiple cap="Return by size, 20 sessions" hover={`flow_panel.cap_spread: ${String(get(flow, "cap_spread", "sentence") ?? "")}; ${tiers.map((t) => `${t.label} ${sgn(t.v, 1)}`).join(", ")}`}>
           <HBars rows={tiers} unit="%" />
@@ -207,7 +234,7 @@ function Line({ pts, ref10, label }: { pts: (number | null)[]; ref10: number | n
     </svg>
   );
 }
-function PairBars({ rows }: { rows: { d: string; fii: number | null; dii: number | null }[] }) {
+function PairBars({ rows, specials }: { rows: { d: string; fii: number | null; dii: number | null }[]; specials: Record<string, Special> }) {
   const W = 260, H = 70, mid = H / 2;
   if (!rows.length) return <p className="mk2-grey">no sessions on file</p>;
   const max = Math.max(1, ...rows.flatMap((r) => [Math.abs(r.fii ?? 0), Math.abs(r.dii ?? 0)]));
@@ -217,6 +244,8 @@ function PairBars({ rows }: { rows: { d: string; fii: number | null; dii: number
     <svg viewBox={`0 0 ${W} ${H}`} className="mk2-svg" role="img" aria-label="foreign and domestic cash bars">
       <line x1={0} x2={W} y1={mid} y2={mid} className="mk2-axis" />
       {rows.map((r, i) => <g key={r.d}>{bar(r.fii, i * gw + gw * 0.14, "mk2-fii")}{bar(r.dii, i * gw + gw * 0.5, "mk2-dii")}</g>)}
+      {rows.some((r) => specials[r.d]) && <HatchDef id="mk2-hatch-cash" />}
+      {rows.map((r, i) => specials[r.d] && <g key={`sp${r.d}`} data-special={r.d}><rect x={i * gw + 1} y={0} width={gw - 2} height={H} fill="url(#mk2-hatch-cash)"><title>{`${r.d}: ${spWord(specials[r.d]!)} special session; not a full session`}</title></rect><text x={W - 2} y={11} textAnchor="end" className="mk2-tl mk2-tb mk2-halo" data-chart-label="1">{specials[r.d]!.minutes === 60 ? "1 hr" : "special"}</text></g>)}
       <text x={2} y={11} className="mk2-tl mk2-tb mk2-halo" data-chart-label="1">foreign</text>
       <text x={2} y={H - 3} className="mk2-tl mk2-tg mk2-halo" data-chart-label="1">domestic</text>
     </svg>
@@ -239,19 +268,27 @@ function HBars({ rows, unit }: { rows: { label: string; v: number | null }[]; un
 }
 
 /* ---------- B4 nine readings ---------- */
-function Gauges({ ms }: { ms: unknown }) {
+function Gauges({ ms, special }: { ms: unknown; special: boolean }) {
   /* "Moving together" has one definition on this screen (coherence rule 1): the absorption reading against its own history.
      The fixed-scale pair correlation (stateVector corr) said "low" while absorption said "normal"; it moves to "Read all values". */
   const ab = get(ms, "absorption") as { pc1_share_20d?: number; tercile_label?: string; tercile_cuts_pct?: number[]; n_history?: number } | undefined;
   const pc = num(ab?.pc1_share_20d);
   const herd = { k: "herd", label: "Moving as a herd", value: pc == null ? "not read" : `${(pc * 100).toFixed(1)}`, tip: `market_state.absorption: the biggest common factor explains ${pc == null ? "?" : (pc * 100).toFixed(1)} of 100 parts of stock moves over 20 sessions; thirds cut at ${ab?.tercile_cuts_pct?.join(" / ") ?? "?"} over ${ab?.n_history ?? "?"} sessions`, pct: herdBandPos(pc == null ? null : pc * 100, ab?.tercile_cuts_pct) };
-  const cells = stateVector(ms).filter((c) => c.k !== "router" && c.k !== "phase").map((c) => (c.k === "corr" ? herd : c));
+  /* 9 Nov repair (review fix 4): inside the payload's own noise band (fii_dii.fii_noise_band) or on a special session, foreign cash reads "flat",
+     one word for one fact with the backdrop's "funds mixed"; its dot sits at the middle of the band. */
+  const fw = fiiWord(ms, special);
+  const cells = stateVector(ms).filter((c) => c.k !== "router" && c.k !== "phase").map((c) => (c.k === "corr" ? herd : c.k === "fii" && fw?.flat ? { ...c, pct: 50, tip: `${c.tip} Inside the ±1,500 cr noise band (fii_dii.fii_noise_band)${special ? " on a special session" : ""}: word = flat, dot at the middle` } : c));
+  /* 9 Nov repair (review fix 8): the payload carries no own-history percentiles for the three above-average shares (market_state.breadth
+     pct_above_20d/50d/200d, 771-name list); monitor.bands a20/a50/a200 are for the wider 1,772-name list, a different series. So those three
+     words stay thirds of 0-100 and the claim now says so; nerves and spread are against their own year, herd against its own thirds. */
+  const THIRDS = "word = thirds of 0–100 (under 33 low, over 67 high), not its own history: percentiles for this series are not in the payload";
+  const BASIS: Record<string, string> = { "breadth.pct_above_20d": THIRDS, "breadth.pct_above_50d": THIRDS, "breadth.pct_above_200d": THIRDS, vix: "word = thirds of its own year", dispersion: "word = thirds of its own year", herd: "word = thirds of its own history" };
   return (
-    <section className="mk2-gauges" data-el="MK2-GAUGES" aria-label="Nine readings against their own normal">
+    <section className="mk2-gauges" data-el="MK2-GAUGES" aria-label="Nine readings: nerves, spread and herd against their own history; the three above-average shares by thirds of 100">
       {cells.map((c) => (
-        <div key={c.k} className="mk2-g" title={`${c.label}: ${c.value}. ${c.tip}. Band position ${c.pct ?? "not read"} of 100; zones are descriptive, never a sizing rule.`}>
+        <div key={c.k} className="mk2-g" data-k={c.k} title={`${c.label}: ${c.value}. ${c.tip}. ${BASIS[c.k] ? `${BASIS[c.k]}. ` : ""}Band position ${c.pct == null ? "not read" : Math.round(c.pct)} of 100; zones are descriptive, never a sizing rule.`}>
           <span className="mk2-gl" data-chart-label="1">{MARKET_GAUGE_LABEL[c.k] ?? c.label}</span>
-          <b className="mk2-gw" data-chart-label="1">{c.k === "herd" ? herdWord(ab?.tercile_label) : marketGaugeWord(c.k, c.pct, c.value === "not read" ? null : Number.parseFloat(c.value))}</b>
+          <b className="mk2-gw" data-chart-label="1">{c.k === "herd" ? herdWord(ab?.tercile_label) : c.k === "fii" && fw ? fw.word : marketGaugeWord(c.k, c.pct, c.value === "not read" ? null : Number.parseFloat(c.value))}</b>
           <span className="mk2-band" aria-hidden="true">{c.pct != null && <i style={{ left: `${Math.max(0, Math.min(100, c.pct))}%` }} />}</span>
         </div>
       ))}
@@ -272,7 +309,7 @@ function Sectors({ sec }: { sec: { d: string[]; rows: { sector: string; n: numbe
   const d = sec!.d;
   return (
     <section className="mk2-sec" data-el="MK2-SECTORS">
-      <h2 data-rank-header="1">Which sectors lead? <span className="mk2-cap" title={`monitor.secHeat: share of each sector's stocks above their 50-day average, wider NSE list, ${d[0]} to ${d[d.length - 1]}; darker green = more of the sector's stocks above, paper = few`}>ranked by share above the 50-day today · {d.length} sessions</span></h2>
+      <h2 data-rank-header="1">Which sectors lead? <span className="mk2-cap" title={`monitor.secHeat: share of each sector's stocks above their 50-day average, wider NSE list, ${d[0]} to ${d[d.length - 1]}; darker green = more of the sector's stocks above, paper = few; scope ${SCOPE}`}>ranked by share above the 50-day · {d.length} sessions · <span data-scope="1">{SCOPE}</span></span></h2>
       <div className="mk2-heat" role="img" aria-label="Sectors by session, green = most stocks above their 50-day average">
         {rows.map((r) => (
           <div key={r.sector} className="mk2-hr" data-sector={r.sector}>
@@ -291,10 +328,11 @@ function Sectors({ sec }: { sec: { d: string[]; rows: { sector: string; n: numbe
 /* ---------- B7 industries lead / lag ---------- */
 function Industries({ ms }: { ms: unknown }) {
   const bars = industryBars(ms);
+  const uni = num(get(ms, "breadth", "universe", "value"));
   if (!bars.length) return <section className="mk2-ind" data-el="MK2-INDUSTRIES"><p className="mk2-grey">Industry leaders not in payload.</p></section>;
   return (
     <section className="mk2-ind" data-el="MK2-INDUSTRIES">
-      <h2 data-rank-header="1">Industries leading and lagging <span className="mk2-cap" title="market_state.groups 20d top / bottom, 785-name list; (unmapped) left out">ranked by share up over 20 sessions</span></h2>
+      <h2 data-rank-header="1">Industries leading and lagging <span className="mk2-cap" title={`market_state.groups 20d top / bottom, ${uni ?? "?"}-name list (market_state.breadth.universe); (unmapped) left out; scope ${SCOPE}`}>ranked by share up over 20 sessions · <span data-scope="1">{SCOPE}</span></span></h2>
       <div className="mk2-bars">
         {bars.map((b) => (
           <div key={b.name} className={`mk2-ib s-${b.side}${b.small ? " is-small" : ""}`} data-share="1" data-n={b.n} data-unranked={b.small ? "true" : "false"} title={`${b.name}: ${b.share.toFixed(1)} of 100 up over 20 sessions; ${b.d5 != null ? `${b.d5.toFixed(0)} of 100 over 5 sessions; ` : ""}${b.n} stocks`}>

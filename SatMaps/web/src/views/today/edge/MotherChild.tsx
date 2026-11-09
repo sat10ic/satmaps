@@ -9,7 +9,8 @@ import type { StockFootprint, Rail } from "./footprint";
 export interface Level { key: "buy" | "stop" | "sell" | "avwap-event" | "avwap-base"; label: string; short: string; y: number; style: "solid" | "dash" | "dot"; tone: "ink" | "green" | "rust" | "grey"; hover: string }
 
 // fable: no payload lists NSE special sessions; the shared stopgap list lives in lib/specialSessions.ts (also read by MARKET, 9 Nov).
-export { SPECIAL_SESSIONS } from "@/lib/specialSessions";
+import { SPECIAL_SESSIONS } from "@/lib/specialSessions";
+export { SPECIAL_SESSIONS };
 
 const GREEN = "#2f7d4f", RUST = "#b3412b", QUIET = "#c9c8bf";
 const TONE: Record<Level["tone"], string> = { ink: "var(--text)", green: GREEN, rust: RUST, grey: "var(--grey-5)" };

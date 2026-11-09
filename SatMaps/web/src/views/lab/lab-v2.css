@@ -170,3 +170,15 @@
 .lb2-stack, .lb2-need { height: 18px; }
 .lb2-frow, .lb2-drow2 { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.4fr) minmax(0, 1.1fr); }
 @media (max-width: 760px) { .lb2-sq { width: 15px; height: 15px; } .lb2-sqs { gap: 3px; } }
+.lb2-mempty { font-size: 13px; color: var(--text-2); margin: 0; padding: 6px 0 2px; border-top: 1px solid var(--hair); background: repeating-linear-gradient(135deg, var(--hair) 0 1px, transparent 1px 6px) left center / 22px 12px no-repeat; padding-left: 28px; }
+.lb2-mempty span { color: var(--text); }
+/* round 24: use the spare height at 1600 (taller mood rows, forest rows, brake curve); 390 text wraps instead of overflowing */
+.lb2-mrow { min-height: 48px; }
+.lb2-frow, .lb2-drow2 { min-height: 28px; }
+.lb2-spark svg { height: 48px; }
+@media (max-width: 760px) { .lb2-faxis .lb2-ftrack b:last-child { transform: translateX(-100%); } }
+@media (max-width: 760px) {
+  .lb2-fend, .lb2-rlab, .lb2-clab { white-space: normal; overflow: visible; text-overflow: clip; }
+  .lb2-spark .lb2-rlab { display: block; }
+}
+@media (max-width: 760px) { .lb2-fcount { position: static; white-space: normal; display: block; line-height: 14px; } .lb2-frow[data-study] .lb2-ftrack:has(.lb2-fcount) { height: auto; } }

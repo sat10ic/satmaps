@@ -134,8 +134,13 @@ function MultPanel({ p, ym, first }: { p: Panel; ym: number; first: boolean }) {
       {p.series.map((s) => {
         const pts = s.pts.map((q, i) => ({ ...q, i })).filter((q) => q.med != null && q.n > 0);
         const solid = pts.filter((q) => q.enough);
+        const cy = (v: number) => y(Math.max(-ym, Math.min(ym, v)));
+        /* one mood shown: shade the gap to zero, green above (kept going), rust below (faded); only solid points (20+ jumps) */
+        const area = p.series.length === 1 && solid.length > 1 ? `M${x(solid[0]!.i)},${y(0)} ${solid.map((q) => `L${x(q.i)},${cy(q.med!)}`).join(" ")} L${x(solid[solid.length - 1]!.i)},${y(0)} Z` : null;
         return (
           <g key={s.router} className={`e2-ser s-${s.router.toLowerCase()}`} data-router={s.router}>
+            {area && <><clipPath id={`e2u-${p.key}`}><rect x={0} y={0} width={SW} height={y(0)} /></clipPath><clipPath id={`e2d-${p.key}`}><rect x={0} y={y(0)} width={SW} height={SH} /></clipPath>
+              <path d={area} className="e2-area-up" clipPath={`url(#e2u-${p.key})`} /><path d={area} className="e2-area-dn" clipPath={`url(#e2d-${p.key})`} /></>}
             {solid.length > 1 && <polyline points={solid.map((q) => `${x(q.i)},${y(Math.max(-ym, Math.min(ym, q.med!)))}`).join(" ")} className="e2-line" />}
             {pts.map((q) => <circle key={q.h} cx={x(q.i)} cy={y(Math.max(-ym, Math.min(ym, q.med!)))} r={q.enough ? 2.8 : 2.4} className={q.enough ? "e2-pt" : "e2-pt is-thin"} data-n={q.n}><title>{`${p.label}, ${s.word}, ${HORIZON_WORD[q.h]}: median ${sgn(q.med, 2)}% from the next-day open${q.win != null ? `, ${q.win}% of jumps up` : ""} (n ${q.n})${q.enough ? "" : ` · fewer than ${N_MIN} cases: not enough to read`}`}</title></circle>)}
           </g>
@@ -170,7 +175,8 @@ export function Multiples({ ladder, eff, allStates, setAll }: { ladder: Ladder |
 }
 
 /* ---------- block 3: can still be bought, ranked bars (distance to the stop, closest first) ---------- */
-export function BuyBars({ R, onOpen }: { R: EpEvent[]; onOpen: (s: string) => void }) {
+export function BuyBars({ R, onOpen, small }: { R: EpEvent[]; onOpen: (s: string) => void; small?: boolean }) {
+  const VB = small ? 140 : 210, BM = small ? 86 : 150; /* 390: narrower viewBox so labels keep 12 px instead of scaling down */
   const rows = buyRows(R);
   if (!rows.length) return <p className="t2-grey" data-el="E2-BUY">None can be bought today: no jump sits near its jump-day close.</p>;
   const mx = Math.max(1, ...rows.map((e) => e.riskAdr ?? 0)), dmx = Math.max(5, ...rows.map((e) => Math.abs(e.drift)));
@@ -180,12 +186,12 @@ export function BuyBars({ R, onOpen }: { R: EpEvent[]; onOpen: (s: string) => vo
       <div className="e2-bh" data-chart-label aria-hidden="true"><span /><span /><span>to the stop today · % drop</span><span>since jump</span></div>
       <ol className="e2-blist">
         {rows.map((e, i) => {
-          const w = Math.max(3, ((e.riskAdr ?? 0) / mx) * 150), dw = (Math.min(dmx, Math.abs(e.drift)) / dmx) * 26;
+          const w = Math.max(3, ((e.riskAdr ?? 0) / mx) * BM), dw = (Math.min(dmx, Math.abs(e.drift)) / dmx) * 26;
           return (
             <li key={e.s} className="e2-brow" data-rank={i + 1} data-risk-adr={e.riskAdr ?? ""} title={`${e.s}: ${STATE_PLAIN[e.state].toLowerCase()}. Today's close down to the jump-day low (the stop) is ${e.risk.toFixed(1)}%, or ${e.riskAdr?.toFixed(2) ?? "–"} usual daily moves (ADR). ${e.delayed ? `Delayed jump: still holding on day ${e.age}.` : `${sgn(e.drift)}% since the jump.`}`}>
               <span className="e2-rk" data-chart-label>{i + 1}</span>
               <button type="button" className="t2-sym" data-chart-label onClick={() => onOpen(e.s)}>{e.s}</button>
-              <svg viewBox="0 0 210 18" className="e2-rbar" aria-hidden="true">
+              <svg viewBox={`0 0 ${VB} 18`} className="e2-rbar" aria-hidden="true">
                 <Glyph state={e.state} x={8} y={9} r={4.4} />
                 <rect x={20} y={4} width={w} height={10} className="e2-bar" />
                 <text x={24 + w} y={13} className="e2-bl">{`${e.risk.toFixed(0)}%`}</text>
