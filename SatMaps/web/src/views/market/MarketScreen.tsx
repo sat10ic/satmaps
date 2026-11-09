@@ -129,7 +129,7 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
   const msSession = String(at(marketState.doc, "session") ?? "");
   const spT = specialSessions(v2.fresh)[msSession];
   const spToday = spT ? `${dayLabel(msSession)} was a ${spT.kind.toLowerCase() === "muhurat" ? "Muhurat" : "special"} session${spT.minutes === 60 ? ", one hour" : ""}: volume not compared` : null;
-  const spFace = spT ? `${spT.kind.toLowerCase() === "muhurat" ? "Muhurat" : "special session"}${spT.minutes === 60 ? ", one hour" : ""}` : null;
+  const spFace = spT ? `${spT.minutes === 60 ? "one-hour " : ""}${spT.kind.toLowerCase() === "muhurat" ? "Muhurat" : "special session"}` : null;
   const spNote = spToday ? <p className="mk2-cap" data-el="MK2-SPECIAL-NOTE">{spToday}. Counts that need volume (4% moves on higher volume) are not comparable for that session.</p> : null;
   /* v2 face (overhaul v2 grammar pass): MarketV2Face answers on the face; every v1 panel below lives in a "Read more" drawer, unchanged. */
   return (

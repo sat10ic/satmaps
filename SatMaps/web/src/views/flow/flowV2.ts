@@ -4,6 +4,7 @@
 import { DEFINITIONS } from "@/lib/plain";
 import { isEdge, type CoilInd, type CoilModel, type CoilRow } from "@/lib/conceptCoil";
 import type { Up20 } from "@/lib/up20";
+import { SPECIAL_SESSION_INFO } from "@/lib/specialSessions";
 
 /* one line, three terms (coherence rule 6) */
 export const FLOW_V2_EXPLAIN = "Coiling = daily range shrunk to a tightness score of 25 or less · tight = 15 or less · strong = stronger than 75 of 100 stocks over 3 months";
@@ -82,3 +83,9 @@ export function heatFill(v: number | null): string {
 }
 
 export const fx1 = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "–" : v.toFixed(1));
+
+/* 8 Nov 2026 was a one-hour Muhurat session: volume figures for it are marked, from the shared lib/specialSessions constant (never a second copy) */
+export function specialFlag(date: string | null | undefined): string {
+  const s = date ? SPECIAL_SESSION_INFO[date] : undefined;
+  return s ? `${date} was a short special session (${s.kind === "MUHURAT" ? "Muhurat" : s.kind.toLowerCase()}${s.minutes ? `, ${s.minutes} minutes` : ""}): volume not comparable` : "";
+}

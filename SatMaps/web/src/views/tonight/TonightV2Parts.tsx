@@ -52,7 +52,7 @@ export function CoachStrip({ cols }: { cols: { teacher: string; fired: number }[
   const max = Math.max(1, ...cols.map((c) => c.fired));
   return (
     <div className="t2-coach" data-el="T2-COACH">
-      <p className="t2-cap-w">setups fired tonight, being tested</p>
+      <p className="t2-cap-w" title="Teacher setups that fired tonight; all four are being tested (no proven entry)">setups fired tonight</p>
       {cols.map((c) => (
         <a key={c.teacher} className="t2-crow" href="#market?panel=state" title={`${c.teacher}: ${c.fired} setup-stock fires today (teachers.json). Being tested: no proven entry. Open MARKET for the switchboard.`}>
           <em data-chart-label>{c.teacher}</em><span className="t2-ctrack"><i style={{ width: `${Math.round((c.fired / max) * 100)}%` }} /></span><b data-chart-label>{c.fired}</b>

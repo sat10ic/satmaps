@@ -120,8 +120,10 @@ export function MoodStrip({ ds, ledger }: { ds: LabStrip | null; ledger: LabLedg
         <span />
         {MOODS.map((m) => <span key={m} className={`lb2-mcol${m === today ? " is-today" : ""}`}>{m}{m === today ? " · now" : ""}</span>)}
       </div>
+      <p className="lb2-unit" data-el="LB2-UNIT-LIFT" data-chart-label>number = gain over random picks 20 sessions later, in normal days (study, history to {short(asof)})</p>
       {drawn.filter((r) => r.unit !== "R").map((r) => <MoodRowV key={r.id} r={r} today={today} all={all} />)}
       {empty.length > 0 && <p className="lb2-mempty" data-el="LB2-MOOD-EMPTY" data-rows={empty.map((r) => r.id).join(",")} title={empty.map((r) => r.cells.map((c) => c.hover).join(" | ")).join("\n")}>No cases in any mood yet: <span data-chart-label>{empty.map((r) => r.name).join(" · ")}</span></p>}
+      {drawn.some((r) => r.unit === "R") && <p className="lb2-unit" data-el="LB2-UNIT-R" data-chart-label>number = average result per ₹1 risked after costs, last 40 trades in that mood (live ledger)</p>}
       {drawn.filter((r) => r.unit === "R").map((r) => <MoodRowV key={r.id} r={r} today={today} all={all} />)}
       <p className="lb2-legend" data-chart-label><i className="lb2-cellkey t-thin" /> Not enough proof yet (fewer than 20 cases) <i className="lb2-cellkey t-up" /> PROMISING <i className="lb2-cellkey t-ink" /> UNTESTED · dot = average, line = likely range, dashed = zero</p>
     </div>

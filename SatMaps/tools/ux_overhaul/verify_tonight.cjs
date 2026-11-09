@@ -32,7 +32,7 @@ function faceWords() {
 }
 function visuals() {
   const blocks = [...document.querySelectorAll('section.t2-block')];
-  return blocks.map(b => ({block:b.dataset.el, svg:b.querySelectorAll('svg').length, bars:b.querySelectorAll('.t2-rtrack,.t2-sq,.t2-paper,.t2-dstrip,.t2-hatch').length}));
+  return blocks.map(b => ({block:b.dataset.el, svg:b.querySelectorAll('svg').length, bars:b.querySelectorAll('.t2-rtrack,.t2-sq,.t2-paper,.t2-dstrip,.t2-hatch,.t2-signs,.t2-capm,.t2-ctrack').length}));
 }
 
 (async () => {
@@ -48,7 +48,7 @@ function visuals() {
     // band
     check(await page.locator('[data-el=T2-BAND]').count()===1, 'Band mounted once under the masthead');
     const hs = await page.locator('[data-el=T2-HEAD-SMALL]').innerText(), hl = await page.locator('[data-el=T2-HEAD-LARGE]').innerText();
-    check(/small and mid caps/.test(hs) && /large caps/.test(hl), 'Two-tier headline: small/mid first, large caps second', {hs, hl});
+    check(/small and mid caps/i.test(hs) && /large caps/i.test(hl), 'Two-tier headline: small/mid first, large caps second', {hs, hl});
     const ds = await page.evaluate(async b => (await fetch(b + '/data/decision_strip.json')).json(), BASE);
     const eff = {CHOPPY:'bumpy', EXPANDING:'sunny', FLUSH:'stormy'}[ds.state.effective_state];
     check(hs.includes(eff), 'Headline mood = decision_strip.state.effective_state', {eff, hs});
@@ -115,10 +115,10 @@ function visuals() {
     check(dstrip.length===20 && dstrip[19]===ds.session, 'Finished-evenings strip: 20 sessions ending at tonight\'s session (special sessions included)', dstrip.slice(-3));
     // drawers
     const sums = await page.locator('[data-el=T2-DRAWERS] summary').allInnerTexts();
-    check(JSON.stringify(sums)===JSON.stringify(['Why this state','Engine tonight','Read all values']), 'Three drawers, closed', sums);
+    check(JSON.stringify(sums)===JSON.stringify(['Why this state','Engine tonight','All values']), 'Three drawers, closed', sums);
     check(await page.locator('[data-el=T2-COACH] .t2-crow').count()===4, 'Four coach lanes on the face (block 1)');
     check(await page.locator('[data-el=T2-BACKDROP] [data-layer]').count()===6, 'Backdrop L0-L5 as six marks in the band');
-    for (const t of ['Why this state','Engine tonight','Read all values']) await page.locator('[data-el=T2-DRAWERS] summary', {hasText:t}).click();
+    for (const t of ['Why this state','Engine tonight','All values']) await page.locator('[data-el=T2-DRAWERS] summary', {hasText:t}).click();
     await page.waitForTimeout(400);
     const why = await page.locator('[data-el=T2-WHY]').innerText(), eng = await page.locator('[data-el=T2-ENGINE]').innerText(), vals = await page.locator('[data-el=T2-VALUES]').innerText();
     check(why.includes('Forward paper'), 'Why this state keeps the forward-paper line');
@@ -129,7 +129,7 @@ function visuals() {
     const dk = await page.evaluate(() => { const d = document.querySelector('[data-el=T2-DRAWERS]'); const black = [...d.querySelectorAll('*')].filter(e => { const c = getComputedStyle(e).backgroundColor; const r = e.getBoundingClientRect(); return /rgb\(([0-3]?\d), ?([0-3]?\d), ?([0-3]?\d)\)/.test(c) && r.width > 100 && r.height > 14; }).length; const small = [...d.querySelectorAll('*')].filter(e => e.childNodes.length && [...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12).length; return {black, small}; });
     check(dk.black===0 && dk.small===0, 'Open drawers: no black bars, no type under 12 px', dk);
     if (ROUND) { const f = shot(`v2_r${ROUND}_drawers_1600.png`); if (f) await page.screenshot({path:f, fullPage:true}); }
-    for (const t of ['Why this state','Engine tonight','Read all values']) await page.locator('[data-el=T2-DRAWERS] summary', {hasText:t}).click();
+    for (const t of ['Why this state','Engine tonight','All values']) await page.locator('[data-el=T2-DRAWERS] summary', {hasText:t}).click();
     // grammar kill list
     const kill = await page.evaluate(() => {
       const main = document.querySelector('main.t2');

@@ -12,6 +12,7 @@ import { EDGE_RS, isEdge, useCoil, type CoilInd, type CoilModel, type CoilRow } 
 import { flowTierWord, strengthWord, TIGHTEST_ZONE, BOTH_TIGHT_STRONG, DEFINITIONS } from "@/lib/plain";
 import { HoverTerm } from "@/components/HoverTerm";
 import { COIL_WORD } from "@/components/viz/vizCore";
+import { specialFlag } from "./FlowV2Blocks";
 import "@/components/viz/concepts.css";
 
 const H = 640, SIDE = 318;
@@ -227,7 +228,7 @@ function CoilZoom({ model, cell, W, H, hovSym, setHovSym, focusSym, mc }: {
             <dt>Tightness score (0 to 100)</dt><dd>{fx(hovered.c.rmvTrue)}</dd>
             <dt>In the tightest zone</dt><dd>{hovered.c.prime ? "yes" : "no"}</dd>
             <dt>Strength</dt><dd>{strengthWord(hovered.c.rs)}</dd>
-            <dt>Volume vs 20-day usual</dt><dd>{fx(hovered.c.rvol)}x</dd>
+            <dt>Volume vs 20-day usual</dt><dd>{fx(hovered.c.rvol)}x{specialFlag(model.asOf) ? " (short special session)" : ""}</dd>
             <dt>Distance to pivot</dt><dd>{hovered.c.toPivot == null ? "missing" : `${hovered.c.toPivot > 0 ? "+" : ""}${hovered.c.toPivot.toFixed(1)}%`}</dd>
             <dt>Setup</dt><dd>{flowTierWord(hovered.c.tier).body}</dd>
           </dl>

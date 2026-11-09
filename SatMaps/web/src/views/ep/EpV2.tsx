@@ -2,7 +2,8 @@
    One question: of the stocks that jumped on news lately, which still hold the jump, and which can I still buy?
    Band (two-tier mood + StateRibbon) then five blocks; drawers hold the full study, every count and Learn.
    No black bars, no stamps, no chip rows, no tables on the face. No blue: EP has no ACT element (blue law, theme/act.css). */
-import { useMemo, useState, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import type React from "react";
 import { StateRibbon } from "@/components/StateRibbon";
 import { HoverTerm } from "@/components/HoverTerm";
 import { buildRibbon, tierHeadline, MOOD_OF_STATE, type CalSession, type Mood } from "@/lib/deskData";
@@ -60,7 +61,7 @@ export function Band({ ds, cal, ms, small, ready }: { ds: Strip | null; cal: Moo
       </div>
       <div className="t2-rib">
         {cells.length > 1 ? <StateRibbon cells={cells} label={`Large-cap mood by session, last ${cells.length} sessions, today outlined at the right`} /> : <p className="t2-grey">Mood history not built yet.</p>}
-        <p className="t2-cap" data-chart-label><span><i className="sw m-sunny" />sunny</span><span><i className="sw m-bumpy" />bumpy</span><span><i className="sw m-stormy" />stormy</span><span>large-cap mood · last {cells.length} sessions · today outlined</span></p>
+        <p className="t2-cap" data-chart-label><span><i className="sw m-sunny" />sunny</span><span><i className="sw m-bumpy" />bumpy</span><span><i className="sw m-stormy" />stormy</span><span>{small ? `large-cap mood · ${cells.length} sessions · today outlined` : `large-cap mood · last ${cells.length} sessions · today outlined`}</span></p>
       </div>
     </section>
   );
@@ -111,7 +112,7 @@ export function Holders({ R, all, lane, eff, large, onOpen, onState, stF, small 
       </p>
       <div className="e2-act-row">
         <p className="e2-action" data-el="E2-ACTION">Watch the ones still holding.</p>
-        <p className="e2-tier" data-el="E2-VERDICT-LARGE"><HoverTerm term={`Evidence ${vl.evidence} · ${vl.mood ?? "mood not read"}`} detail={`Large caps, by_mood.${vl.mood}: ${vl.number}`}>{`Large caps: ${vl.word.charAt(0).toLowerCase()}${vl.word.slice(1)}`}</HoverTerm></p>
+        <p className="e2-tier" data-el="E2-VERDICT-LARGE"><HoverTerm term={`Evidence ${vl.evidence} · ${vl.mood ?? "mood not read"}`} detail={`EP gap 8–12% lane, decision_strip.json by_mood.${vl.mood} (n ${vl.n ?? "–"}): ${vl.number}. Below 20 cases this reads "Not enough proof yet".`}>{`Same 8–12% setup in sunny markets (today's large-cap mood): ${vl.word.charAt(0).toLowerCase()}${vl.word.slice(1).replace(/ in sunny markets$/, "")}`}</HoverTerm></p>
       </div>
     </div>
   );
@@ -174,35 +175,59 @@ export function Multiples({ ladder, eff, allStates, setAll }: { ladder: Ladder |
   );
 }
 
-/* ---------- block 3: can still be bought, ranked bars (distance to the stop, closest first) ---------- */
-export function BuyBars({ R, onOpen, small }: { R: EpEvent[]; onOpen: (s: string) => void; small?: boolean }) {
-  const VB = small ? 140 : 210, BM = small ? 86 : 150; /* 390: narrower viewBox so labels keep 12 px instead of scaling down */
-  const rows = buyRows(R);
-  if (!rows.length) return <p className="t2-grey" data-el="E2-BUY">None can be bought today: no jump sits near its jump-day close.</p>;
-  const mx = Math.max(1, ...rows.map((e) => e.riskAdr ?? 0)), dmx = Math.max(5, ...rows.map((e) => Math.abs(e.drift)));
+/* ---------- fit: a list shows only whole rows that fit above the drawer row; the rest sit behind "+N more" (no inner scroll) ---------- */
+export const ROW_H = 23;
+export function useFitRows(small: boolean, ready: boolean, reserve = 96): [React.RefObject<HTMLOListElement | null>, number] {
+  const ref = useRef<HTMLOListElement | null>(null);
+  const [n, setN] = useState(small ? 10 : 12);
+  useLayoutEffect(() => {
+    if (small) { setN(10); return; }
+    const f = () => { const el = ref.current; if (!el) return; const top = el.getBoundingClientRect().top + window.scrollY; setN(Math.max(4, Math.floor((window.innerHeight - top - reserve) / ROW_H))); };
+    f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f);
+  }, [small, reserve, ready]);
+  return [ref, n];
+}
+export function MoreLine({ shown, total, what, onMore }: { shown: number; total: number; what: string; onMore: () => void }) {
+  if (total <= shown) return <p className="e2-more is-none" aria-hidden="true" />;
+  return <p className="e2-more"><button type="button" className="t2-open" data-el="E2-MORE" onClick={onMore}>{`+${total - shown} more · open the full list of ${total} ${what}`}</button></p>;
+}
+
+/* ---------- block 3: can still be bought, ranked by distance to the stop, closest first.
+   One shared stop line at the left; each name's dot sits at its distance (usual daily moves); the first daily move is shaded as the near zone. ---------- */
+export const NEAR_ADR = 1;
+export function BuyBars({ R, onOpen, small, limit, onMore, listRef }: { R: EpEvent[]; onOpen: (s: string) => void; small?: boolean; limit?: number; onMore?: () => void; listRef?: React.Ref<HTMLOListElement> }) {
+  const VB = small ? 140 : 220, X0 = 6, XM = VB - 46; /* 390: narrower viewBox so labels keep 12 px instead of scaling down */
+  const all = buyRows(R), rows = limit != null ? all.slice(0, limit) : all;
+  if (!all.length) return <p className="t2-grey" data-el="E2-BUY">None can be bought today: no jump sits near its jump-day close.</p>;
+  const mx = Math.max(2, ...all.map((e) => e.riskAdr ?? 0)), dmx = Math.max(5, ...all.map((e) => Math.abs(e.drift)));
+  const sx = (v: number) => X0 + (Math.min(mx, Math.max(0, v)) / mx) * (XM - X0);
   return (
     <div className="e2-buy" data-el="E2-BUY">
       <p className="t2-list-h" data-rank-header>ranked by stop distance, closest first · all states (no per-mood data yet)</p>
-      <div className="e2-bh" data-chart-label aria-hidden="true"><span /><span /><span>to the stop today · % drop</span><span>since jump</span></div>
-      <ol className="e2-blist">
+      <div className="e2-bh" data-chart-label aria-hidden="true"><span /><span /><span>stop ┃ shaded = 1 usual day's move</span><span>since jump</span><span>delayed</span></div>
+      <ol className="e2-blist" ref={listRef}>
         {rows.map((e, i) => {
-          const w = Math.max(3, ((e.riskAdr ?? 0) / mx) * BM), dw = (Math.min(dmx, Math.abs(e.drift)) / dmx) * 26;
+          const near = (e.riskAdr ?? 99) <= NEAR_ADR, dw = (Math.min(dmx, Math.abs(e.drift)) / dmx) * 20, cx = sx(e.riskAdr ?? 0);
           return (
-            <li key={e.s} className="e2-brow" data-rank={i + 1} data-risk-adr={e.riskAdr ?? ""} title={`${e.s}: ${STATE_PLAIN[e.state].toLowerCase()}. Today's close down to the jump-day low (the stop) is ${e.risk.toFixed(1)}%, or ${e.riskAdr?.toFixed(2) ?? "–"} usual daily moves (ADR). ${e.delayed ? `Delayed jump: still holding on day ${e.age}.` : `${sgn(e.drift)}% since the jump.`}`}>
+            <li key={e.s} className={`e2-brow${near ? " is-near" : ""}`} data-rank={i + 1} data-risk-adr={e.riskAdr ?? ""} data-drift={e.drift} title={`${e.s}: ${STATE_PLAIN[e.state].toLowerCase()}. Today's close down to the jump-day low (the stop) is ${e.risk.toFixed(1)}%, or ${e.riskAdr?.toFixed(2) ?? "–"} usual daily moves (ADR). ${sgn(e.drift)}% since the jump-day close.${e.delayed ? ` Delayed jump: still holding on day ${e.age}.` : ""}`}>
               <span className="e2-rk" data-chart-label>{i + 1}</span>
               <button type="button" className="t2-sym" data-chart-label onClick={() => onOpen(e.s)}>{e.s}</button>
               <svg viewBox={`0 0 ${VB} 18`} className="e2-rbar" aria-hidden="true">
-                <Glyph state={e.state} x={8} y={9} r={4.4} />
-                <rect x={20} y={4} width={w} height={10} className="e2-bar" />
-                <text x={24 + w} y={13} className="e2-bl">{`${e.risk.toFixed(0)}%`}</text>
+                <rect x={X0} y={0} width={sx(NEAR_ADR) - X0} height={18} className="e2-near" />
+                <line x1={X0} x2={X0} y1={0} y2={18} className="e2-stop" />
+                <line x1={X0} x2={cx} y1={9} y2={9} className="e2-dist" />
+                <Glyph state={e.state} x={cx} y={9} r={4.6} />
+                <text x={cx + 8} y={13} className="e2-bl">{`${e.risk.toFixed(0)}%`}</text>
               </svg>
-              <svg viewBox="0 0 96 18" className="e2-dbar" aria-hidden="true">
-                {e.delayed ? <text x={4} y={13} className="e2-bl">{`day ${e.age}`}</text> : <><line x1={28} x2={28} y1={2} y2={16} className="e2-zero" /><rect x={e.drift >= 0 ? 28 : 28 - dw} y={5} width={Math.max(1, dw)} height={8} className={e.drift >= 0 ? "e2-up" : "e2-dn"} /><text x={58} y={13} className="e2-bl" textAnchor="start">{`${sgn(e.drift)}%`}</text></>}
+              <svg viewBox="0 0 90 18" className="e2-dbar" aria-hidden="true">
+                <line x1={22} x2={22} y1={2} y2={16} className="e2-zero" /><rect x={e.drift >= 0 ? 22 : 22 - dw} y={5} width={Math.max(1, dw)} height={8} className={e.drift >= 0 ? "e2-up" : "e2-dn"} /><text x={50} y={13} className="e2-bl">{`${sgn(e.drift)}%`}</text>
               </svg>
+              <svg viewBox="0 0 48 18" className="e2-late" aria-hidden="true">{e.delayed && <text x={2} y={13} className="e2-bl">{`day ${e.age}`}</text>}</svg>
             </li>
           );
         })}
       </ol>
+      {limit != null && onMore && <MoreLine shown={rows.length} total={all.length} what="names" onMore={onMore} />}
     </div>
   );
 }
@@ -220,23 +245,29 @@ export function HoldBar2({ e }: { e: EpEvent }) {
   );
 }
 export type TypF = "all" | "EP" | "Thrust"; export type StF = "all" | HoldState; export type ShowF = "all" | "act" | "grp"; export type SortF = "new" | "gap" | "vol";
-export function JumpList({ list, total, nAct, nGrp, typ, setTyp, stF, setStF, show, setShow, sort, setSort, q, setQ, sel, onOpen, callWord, hoverExtra }: {
+export function JumpList({ list, total, nAct, nGrp, typ, setTyp, stF, setStF, show, setShow, sort, setSort, q, setQ, sel, onOpen, callWord, hoverExtra, limit, onMore, listRef }: {
+  limit?: number; onMore?: () => void; listRef?: React.Ref<HTMLOListElement>;
   list: EpEvent[]; total: number; nAct: number; nGrp: number; typ: TypF; setTyp: (v: TypF) => void; stF: StF; setStF: (v: StF) => void; show: ShowF; setShow: (v: ShowF) => void; sort: SortF; setSort: (v: SortF) => void; q: string; setQ: (v: string) => void; sel: string | null; onOpen: (s: string) => void; callWord: (s: string) => string | null; hoverExtra: (s: string) => string;
 }) {
   const SORT_WORD: Record<SortF, string> = { new: "newest first", gap: "biggest jump", vol: "most volume" };
+  const [fOpen, setFOpen] = useState(false);
+  const on = [typ !== "all", stF !== "all", show !== "all", sort !== "new", q.trim() !== ""].filter(Boolean).length;
+  const rows = limit != null ? list.slice(0, limit) : list;
   return (
     <div className="e2-jl" data-el="E2-LIST">
-      <div className="e2-filters">
+      <p className="e2-fbar"><button type="button" className="t2-open" data-el="E2-FILTER" aria-expanded={fOpen} onClick={() => setFOpen(!fOpen)}>{on ? `filter · ${on} on` : "filter"}</button>
+        {on > 0 && <button type="button" className="t2-open" onClick={() => { setTyp("all"); setStF("all"); setShow("all"); setSort("new"); setQ(""); }}>clear</button>}</p>
+      {fOpen && <div className="e2-filters">
         <select className="e2-sel" aria-label="Which jumps" value={typ} onChange={(e) => setTyp(e.target.value as TypF)}><option value="all">all jumps</option><option value="EP">jumped on news</option><option value="Thrust">jumped without news</option></select>
         <select className="e2-sel" aria-label="Hold state" value={stF} onChange={(e) => setStF(e.target.value as StF)}><option value="all">any state</option><option value="Holding">holding</option><option value="Pulled back">pulled back</option><option value="Broken">gave it back</option></select>
         <select className="e2-sel" aria-label="Show" value={show} onChange={(e) => setShow(e.target.value as ShowF)}><option value="all">show all</option><option value="act">{`worth watching only (${nAct})`}</option><option value="grp">{`in the strongest groups (${nGrp})`}</option></select>
         <select className="e2-sel" aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as SortF)}><option value="new">newest first</option><option value="gap">biggest jump</option><option value="vol">most volume</option></select>
         <input className="e2-sel e2-find" placeholder="find" aria-label="Find a stock" value={q} onChange={(e) => setQ(e.target.value)} />
-      </div>
+      </div>}
       <p className="t2-list-h" data-rank-header>{`sorted by ${SORT_WORD[sort]} · ${list.length} of ${total} · last 60 sessions · all states (no per-mood data yet)`}</p>
       <div className="e2-lh" data-chart-label aria-hidden="true"><span /><span /><span>jump-day low → high · tick = 70% line · glyph = today</span><span>jump</span></div>
-      <ol className="e2-llist">
-        {list.map((e) => {
+      <ol className="e2-llist" ref={listRef}>
+        {rows.map((e) => {
           const cw = callWord(e.s);
           return (
             <li key={e.s + e.d} className={`e2-lrow${sel === e.s ? " is-sel" : ""}`} data-state={e.state} data-act-row={e.actionable ? "1" : "0"} title={`${e.s}: jumped ${sgn(e.move, 0)}% on ${dm(e.d)} ${TYPE_PLAIN[e.type] ?? ""}${e.tag ? ` (${e.tag})` : ""}, ${e.rvol.toFixed(0)}× normal volume. ${ST_HOVER[e.state as HoldState]}${e.actionable ? " Can still be bought." : ""}${cw ? ` Call word: ${cw}.` : ""}${hoverExtra(e.s)}`}>
@@ -249,6 +280,7 @@ export function JumpList({ list, total, nAct, nGrp, typ, setTyp, stF, setStF, sh
         })}
       </ol>
       {!list.length && <p className="t2-grey">No jumps match. Clear the filters.</p>}
+      {limit != null && onMore && <MoreLine shown={rows.length} total={list.length} what="jumps" onMore={onMore} />}
     </div>
   );
 }

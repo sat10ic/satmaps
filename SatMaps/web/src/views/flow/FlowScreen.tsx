@@ -17,7 +17,7 @@ import { HoverTerm } from "@/components/HoverTerm";
 import { StockOverlay } from "@/components/foundation/StockOverlay";
 import { flowTierWord, strengthWord, TIGHTEST_ZONE, explainer, isTightest, moodVerdictWord } from "@/lib/plain";
 import { MOOD_OF_STATE } from "@/lib/deskData";
-import { Band, Block, StackBar, GroupMultiples, EdgeRulers, ValuesList, type Strip, type MoodCal, type MState } from "./FlowV2Blocks";
+import { Band, Block, StackBar, GroupMultiples, EdgeRulers, ValuesList, specialFlag, type Strip, type MoodCal, type MState } from "./FlowV2Blocks";
 import { FLOW_V2_EXPLAIN, FLOW_V2_WATCH, groupRows, stackCounts } from "./flowV2";
 import "../tonight/tonight-v2.css";
 import "./flow-v2.css";
@@ -156,6 +156,7 @@ function FlowScreenInner({ onNav, onOpenSymbol: onSelect }: { onNav: (t: string)
   if (!D) return <div className="sm-root" style={rootStyle}><div className="sm-empty" aria-busy="true">Loading flow…</div></div>;
 
   const breadth = D.regime?.breadthPct ?? null;
+  const volFlag = specialFlag(D.flowCohortAsOf ?? D.session);
 
   const ladderDrawer = (
     <div className="fl-body fl-body--ladder">
@@ -200,12 +201,12 @@ function FlowScreenInner({ onNav, onOpenSymbol: onSelect }: { onNav: (t: string)
             <text x={PAD.l} y={H - 12} fontSize="12" fill="var(--ink-muted)">← wider</text>
             <text x={(PAD.l + W - PAD.r) / 2} y={H - 12} textAnchor="middle" fontSize="12" fill="var(--ink-muted)">true tightness score (0–100)</text>
             <text x={W - PAD.r} y={H - 12} textAnchor="end" fontSize="12" fill="var(--ink-muted)">narrower →</text>
-            <text x={12} y={PAD.t - 16} fontSize="12" fill="var(--ink-muted)">{yMode === "rs" ? "strength (0–100) ↑" : "× usual volume (capped at 2×), 20 sessions ↑"}</text>
+            <text x={12} y={PAD.t - 16} fontSize="12" fill="var(--ink-muted)">{yMode === "rs" ? "strength (0–100) ↑" : `× usual volume (capped at 2×), 20 sessions ↑${volFlag ? ` · ${D.session}: short special session, volume not comparable` : ""}`}</text>
             {pool.map((r) => (
               <circle key={r.s} cx={x(r.rmvTrue ?? 100)} cy={y(yVal(r))} r={prime(r) ? 5 : 3.4}
                 fill={prime(r) ? "var(--text)" : r.tier === "STRICT_READY" ? "var(--up)" : "var(--ink)"} opacity={prime(r) ? 0.9 : 0.45}
                 onClick={() => onOpenSymbol(r.s)} style={{ cursor: "pointer" }}>
-                <title>{`${r.s} · ${r.ind ?? ""} · daily swing ${r.rmv.toFixed(1)}% · ${strengthWord(r.rsPct)} · ${flowTierWord(r.tier).body}`}</title>
+                <title>{`${r.s} · ${r.ind ?? ""} · daily swing ${r.rmv.toFixed(1)}% · ${strengthWord(r.rsPct)} · ${flowTierWord(r.tier).body}${yMode === "rvol" ? ` · volume ${(r.rvol20 ?? 0).toFixed(2)}x usual${volFlag ? ` (${volFlag})` : ""}` : ""}`}</title>
               </circle>
             ))}
             {labelled.map((l) => {
@@ -256,7 +257,7 @@ function FlowScreenInner({ onNav, onOpenSymbol: onSelect }: { onNav: (t: string)
             {groups ? <GroupMultiples ranked={groups.ranked} small={groups.small} onOpenSymbol={onOpenSymbol} onOpenInd={openInd} narrow={small} /> : <p className="t2-grey">Flow list loading.</p>}
           </Block>
           <Block n={2} q="Which names are tight and strong?" el="F2-B2">
-            {coil ? <EdgeRulers m={coil} onOpenSymbol={onOpenSymbol} /> : <p className="t2-grey">Flow list loading.</p>}
+            {coil ? <EdgeRulers m={coil} onOpenSymbol={onOpenSymbol} narrow={small} /> : <p className="t2-grey">Flow list loading.</p>}
           </Block>
         </div>
         <div className="t2-drawers f2-drawers">

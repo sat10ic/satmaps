@@ -63,7 +63,7 @@ export function MarketV2Face({ docs }: { docs: V2Docs }) {
     <main className="mk2" data-market-v2="1">
       <header className="mk2-head">
         <h1 data-el="MK2-HEAD" title={`decision_strip.state: small and mid ${ds?.state?.small_mid_state ?? "not read"}, effective ${eff ?? "not read"}, large caps ${router || "not read"}. Router sentence: ${String(get(ms, "router", "state", "label") ?? "not read")}`}>{tierHeadline(eff, "small")}</h1>
-        <p className="mk2-tier" data-el="MK2-LARGE">{tierHeadline(router, "large")} · {PHASE_WORD[phase] ?? "phase not read"} · {days != null ? `${days} sessions since last sharp fall` : "sessions since the last sharp fall not read"}</p>
+        <p className="mk2-tier" data-el="MK2-LARGE">{tierHeadline(router, "large")} · {PHASE_WORD[phase] ?? "phase not read"} · {days != null ? `${days} sessions since a sharp fall` : "sessions since the last sharp fall not read"}</p>
       </header>
       <div className="mk2-ribbon" title={`Large-cap mood by session from mood_calendar (small and mid history not recorded yet); today's outlined cell = the small and mid (effective) mood, ${effMood ?? "not read"}, with large caps ${MOOD_OF_STATE[router] ?? "not read"} in its hover. Dotted top = bounce, tick = state changed. Hatched grey = session with no mood_calendar row${gaps.length ? ` (${gaps.join(", ")})` : ""}.`}>
         <span className="mk2-rlab" data-chart-label="1" data-el="MK2-RIBBON-LABEL">large caps, by session · today: small and mid{gaps.length ? " · hatched = no record" : ""}</span>
@@ -141,7 +141,7 @@ function River({ docs, small, specials }: { docs: V2Docs; small: boolean; specia
         {last.a50 != null && <><circle cx={W - bw / 2} cy={y50(last.a50)} r={4} className="mk2-dot" data-today-dot="1" /><text x={W - 6} y={y50(last.a50) - 8} textAnchor="end" className="mk2-tl mk2-tb" data-chart-label="1">{last.a50.toFixed(1)}% today</text></>}
         <text x={4} y={laneT + 12} className="mk2-tl mk2-halo" data-chart-label="1">above 50-day, wider list · grey = usual</text>
         {spIdx.length > 0 && <><HatchDef id="mk2-hatch-river" />{spIdx.map((i) => <rect key={`sp${i}`} x={i * bw} y={top} width={bw} height={half * 2} fill="url(#mk2-hatch-river)" data-special={days[i]!.d}><title>{`${days[i]!.d}: ${spWord(specials[days[i]!.d]!)} special session, not a full one; prices count, volume not compared`}</title></rect>)}</>}
-        {spLast && <text x={W - 6} y={mid + half + 16} textAnchor="end" className="mk2-tl mk2-tb mk2-halo" data-chart-label="1" data-el="MK2-RIVER-SPECIAL">hatched: {dayWord(spLast.date)} {spWord(spLast)}</text>}
+        {spLast && <text x={W - 6} y={mid + half + 31} textAnchor="end" className="mk2-tl mk2-tb mk2-halo" data-chart-label="1" data-el="MK2-RIVER-SPECIAL">hatched: {dayWord(spLast.date)} {spWord(spLast)}</text>}
       </svg>
     </section>
   );
@@ -207,7 +207,7 @@ function Money({ flow, specials }: { flow: unknown; specials: Record<string, Spe
         <Multiple cap="Return by size, 20 sessions" hover={`flow_panel.cap_spread: ${String(get(flow, "cap_spread", "sentence") ?? "")}; ${tiers.map((t) => `${t.label} ${sgn(t.v, 1)}`).join(", ")}`}>
           <HBars rows={tiers} unit="%" />
         </Multiple>
-        <Multiple cap="Fund deals by size, 20 sessions" hover={`flow_panel.blocks: net ₹ cr by the stock's daily traded value (not market cap): ${blocks.map((b) => `${b.label} ${sgn(b.v)}`).join(", ")}. ${String(get(flow, "blocks", "classification_note") ?? "")}`}>
+        <Multiple cap="Fund deals, 20 sessions" hover={`flow_panel.blocks: net ₹ cr by the stock's daily traded value (not market cap): ${blocks.map((b) => `${b.label} ${sgn(b.v)}`).join(", ")}. ${String(get(flow, "blocks", "classification_note") ?? "")}`}>
           <HBars rows={blocks} unit="" />
         </Multiple>
       </div>
@@ -332,7 +332,7 @@ function Industries({ ms }: { ms: unknown }) {
   if (!bars.length) return <section className="mk2-ind" data-el="MK2-INDUSTRIES"><p className="mk2-grey">Industry leaders not in payload.</p></section>;
   return (
     <section className="mk2-ind" data-el="MK2-INDUSTRIES">
-      <h2 data-rank-header="1">Which industries lead and lag? <span className="mk2-cap" title={`market_state.groups 20d top / bottom, ${uni ?? "?"}-name list (market_state.breadth.universe); (unmapped) left out; scope ${SCOPE}`}>ranked by share up, 20 sessions · <span data-scope="1">{SCOPE}</span></span></h2>
+      <h2 data-rank-header="1">Industries leading and lagging <span className="mk2-cap" title={`market_state.groups 20d top / bottom, ${uni ?? "?"}-name list (market_state.breadth.universe); (unmapped) left out; scope ${SCOPE}`}>ranked by share up, 20 sessions · <span data-scope="1">{SCOPE}</span></span></h2>
       <div className="mk2-bars">
         {bars.map((b) => (
           <div key={b.name} className={`mk2-ib s-${b.side}${b.small ? " is-small" : ""}`} data-share="1" data-n={b.n} data-unranked={b.small ? "true" : "false"} title={`${b.name}: ${b.share.toFixed(1)} of 100 up over 20 sessions; ${b.d5 != null ? `${b.d5.toFixed(0)} of 100 over 5 sessions; ` : ""}${b.n} stocks`}>
@@ -353,7 +353,7 @@ function Herd({ ms }: { ms: unknown }) {
   if (!missing.length) return null;
   return (
     <div className="mk2-herd" data-el="MK2-HERD">
-      <span className="mk2-grey" title={`market_state.vol: ${String(get(ms, "vol", "not_covered") ?? "null")} · market_state.stop_trust: ${String(get(ms, "stop_trust", "not_covered") ?? "null")}`}>{missing.map((m, i) => (i === 0 ? m.charAt(0).toUpperCase() + m.slice(1) : m)).join(", ")}: not built yet</span>
+      <span className="mk2-grey" title={`market_state.vol: ${String(get(ms, "vol", "not_covered") ?? "null")} · market_state.stop_trust: ${String(get(ms, "stop_trust", "not_covered") ?? "null")}`}>{missing.map((m, i) => (i === 0 ? (m ?? "").charAt(0).toUpperCase() + (m ?? "").slice(1) : m)).join(", ")}: not built</span>
     </div>
   );
 }

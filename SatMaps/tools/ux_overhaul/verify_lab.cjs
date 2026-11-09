@@ -53,6 +53,7 @@ function visuals() {
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  const consoleErrors = []; page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)); });
   try {
     await page.goto(`${BASE}/#lab`);
     await page.waitForSelector('[data-el=LB2-LADDER][data-total]', { timeout: 60000 });
@@ -153,7 +154,23 @@ function visuals() {
     // LAB > Retired
     await page.click('[data-el=LB2-RETIRED] > summary'); await page.waitForTimeout(300);
     const ret = await page.evaluate(() => [...document.querySelectorAll('[data-el=LB2-RETIRED] > details.lb-retired > summary')].map((s) => s.textContent));
-    check(ret.length >= 7 && ret.every((t) => /Retired/.test(t)), `LAB › Retired lists ${ret.length} mounted views`, ret);
+    check(ret.length >= 8 && ret.every((t) => /Retired/.test(t)) && ret.some((t) => /Retired IPO/.test(t)), `LAB › Retired lists ${ret.length} mounted views (IPO included)`, ret);
+    const retDetails = (re) => `[data-el=LB2-RETIRED] > details.lb-retired:has(> summary:text-matches("${re}"))`;
+    // HOLDINGS v2 relies on this entry as the only home of the v1 holdings step
+    const ce0 = consoleErrors.length;
+    await page.click(`${retDetails('Retired TONIGHT v1 routine')} > summary`); await page.waitForTimeout(2500);
+    await page.click(`${retDetails('Retired TONIGHT v1 routine')} button[data-step=holdings]`); await page.waitForTimeout(1500);
+    const hold = await page.evaluate(() => { const d = [...document.querySelectorAll('[data-el=LB2-RETIRED] > details.lb-retired')].find((x) => /Retired TONIGHT v1 routine/.test(x.querySelector('summary')?.textContent || '')); const pnl = d?.querySelector('section.tn-panel[data-step=holdings]'); return { open: !!d?.open, h2: pnl?.querySelector('h2')?.textContent || '', body: (pnl?.querySelector('.tn-main')?.innerText || '').length }; });
+    check(hold.open && /④\s*Holdings/i.test(hold.h2) && hold.body > 0, 'Retired TONIGHT v1 routine opens and its "④ Holdings" step renders', hold);
+    await page.screenshot({ path: path.join(out, 'v2_r6_retired_tonight_holdings_1600.png'), fullPage: true });
+    await page.click(`${retDetails('Retired TONIGHT v1 routine')} > summary`); await page.waitForTimeout(200);
+    // the retired IPO drawings (never mounted before round 6)
+    await page.click(`${retDetails('Retired IPO')} > summary`); await page.waitForTimeout(3000);
+    const ipoR = await page.evaluate(() => { const d = [...document.querySelectorAll('[data-el=LB2-RETIRED] > details.lb-retired')].find((x) => /Retired IPO/.test(x.querySelector('summary')?.textContent || '')); return { open: !!d?.open, dots: d?.querySelectorAll('circle').length ?? 0, text: (d?.innerText || '').length }; });
+    check(ipoR.open && ipoR.dots > 0 && ipoR.text > 40, 'Retired IPO drawings open in place and draw dots', ipoR);
+    check(consoleErrors.length === ce0, 'no console errors while opening the TONIGHT and IPO retired views', consoleErrors.slice(ce0));
+    await page.screenshot({ path: path.join(out, 'v2_r6_retired_ipo_1600.png'), fullPage: true });
+    await page.click(`${retDetails('Retired IPO')} > summary`); await page.waitForTimeout(200);
     await page.click('[data-el=LB2-RETIRED] > details.lb-retired:last-of-type > summary'); await page.waitForTimeout(1500);
     const retOpen = await page.evaluate(() => { const d = [...document.querySelectorAll('[data-el=LB2-RETIRED] > details.lb-retired')].pop(); return d ? { open: d.open, text: (d.innerText || '').length } : null; });
     check(retOpen && retOpen.open && retOpen.text > 40, 'a retired view opens in place', retOpen);

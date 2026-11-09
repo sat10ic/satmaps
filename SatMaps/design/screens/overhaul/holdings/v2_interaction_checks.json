@@ -1,11 +1,11 @@
 {
   "summary": {
-    "realWords": 152,
+    "realWords": 170,
     "realVisuals": [
       {
         "block": "H2-B1",
         "svg": 1,
-        "marks": 3
+        "marks": 0
       },
       {
         "block": "H2-B2",
@@ -14,7 +14,7 @@
       },
       {
         "block": "H2-B3",
-        "svg": 1,
+        "svg": 2,
         "marks": 0
       }
     ]
@@ -137,8 +137,26 @@
     },
     {
       "pass": true,
+      "message": "real: no raw file names on the face (hover and drawer only)",
+      "details": []
+    },
+    {
+      "pass": true,
+      "message": "real: exit rule's mood vs tonight's mood drawn side by side, mismatch said once",
+      "details": {
+        "differ": "1",
+        "text": "tonight\nbumpy (small, mid)\n≠\nexit rule reads\nsunny (large caps)\n\nThe exit rule follows large caps, not tonight's mood.",
+        "svg": "Tonight's mood for small and mid caps: bumpy. The exit rule reads the large-cap mood: sunny. They differ."
+      }
+    },
+    {
+      "pass": true,
+      "message": "real: exit zone / profit zone key printed once"
+    },
+    {
+      "pass": true,
       "message": "real: exit rule says \"in this state\" with an \"all states\" click",
-      "details": "in this state · large caps sunny, the mood the exit rule reads · all states"
+      "details": "in this state · all states"
     },
     {
       "pass": true,
@@ -177,7 +195,7 @@
       "pass": true,
       "message": "real: face words <= 180",
       "details": {
-        "words": 152,
+        "words": 170,
         "parts": [
           "Mood: bumpy for small and mid caps (choppy)",
           "large caps sunny (expanding)",
@@ -189,10 +207,16 @@
           "held now · as of",
           "8 Nov",
           "· sorted exit, trim, hold · all states (no per-mood data yet)",
-          "Add holdings",
-          "Type them in",
-          "Zerodha holdings CSV",
-          "Dhan login",
+          "→",
+          "Next step: type in what you hold",
+          "name, shares, buy price, buy date, your stop",
+          "Or",
+          "import a Zerodha holdings export",
+          "· or",
+          "log in to Dhan yourself",
+          "(",
+          "off",
+          ")",
           "After the open: nothing sold on watch, no alerts, no cooldowns · as of",
           "8 Nov",
           "2",
@@ -202,10 +226,9 @@
           "3",
           "When do I leave in this mood?",
           "in this state",
-          "· large caps",
-          "sunny",
-          ", the mood the exit rule reads ·",
+          "·",
           "all states",
+          "The exit rule follows large caps, not tonight's mood.",
           "R = your risk per share (buy price minus stop) · first sale = the exit rule's first partial sell · open risk = what you lose if every stop hits",
           "How to add holdings",
           "Read all values"
@@ -219,7 +242,7 @@
         {
           "block": "H2-B1",
           "svg": 1,
-          "marks": 3
+          "marks": 0
         },
         {
           "block": "H2-B2",
@@ -228,7 +251,7 @@
         },
         {
           "block": "H2-B3",
-          "svg": 1,
+          "svg": 2,
           "marks": 0
         }
       ]
@@ -248,21 +271,28 @@
     },
     {
       "pass": true,
-      "message": "real: three ways to add holdings, status read from sources.manual / sources.dhan",
+      "message": "real: one next step (type in) + two secondary ways; file messages in their hovers",
       "details": [
         [
           "manual",
-          "Type them in positions.json missing"
+          "h2-next",
+          "positions.json does not exist (copy positions.example.json to positions.json and edit it)"
         ],
         [
           "zerodha",
-          "Zerodha holdings CSV fills the same file import"
+          "",
+          "python web/tools/positions.py --import-zerodha <holdings.csv> fills symbol, qty and average price into positions.json (positions_copilot.json summary.message)."
         ],
         [
           "dhan",
-          "Dhan login broker feed off"
+          "",
+          "Dhan not queried (disabled for this run)."
         ]
       ]
+    },
+    {
+      "pass": true,
+      "message": "real: the example track is drawn large (>= 600 px)"
     },
     {
       "pass": true,
@@ -298,7 +328,7 @@
       "pass": true,
       "message": "real: no horizontal overflow in the body at 390",
       "details": {
-        "main": 375,
+        "main": 376,
         "client": 375
       }
     },
@@ -379,8 +409,26 @@
     },
     {
       "pass": true,
+      "message": "fixture: no raw file names on the face (hover and drawer only)",
+      "details": []
+    },
+    {
+      "pass": true,
+      "message": "fixture: exit rule's mood vs tonight's mood drawn side by side, mismatch said once",
+      "details": {
+        "differ": "1",
+        "text": "tonight\nbumpy (small, mid)\n≠\nexit rule reads\nsunny (large caps)\n\nThe exit rule follows large caps, not tonight's mood.",
+        "svg": "Tonight's mood for small and mid caps: bumpy. The exit rule reads the large-cap mood: sunny. They differ."
+      }
+    },
+    {
+      "pass": true,
+      "message": "fixture: exit zone / profit zone key printed once"
+    },
+    {
+      "pass": true,
       "message": "fixture: exit rule says \"in this state\" with an \"all states\" click",
-      "details": "in this state · large caps sunny, the mood the exit rule reads · all states"
+      "details": "in this state · all states"
     },
     {
       "pass": true,
@@ -458,10 +506,9 @@
           "3",
           "When do I leave in this mood?",
           "in this state",
-          "· large caps",
-          "sunny",
-          ", the mood the exit rule reads ·",
+          "·",
           "all states",
+          "The exit rule follows large caps, not tonight's mood.",
           "R = your risk per share (buy price minus stop) · first sale = the exit rule's first partial sell · open risk = what you lose if every stop hits",
           "How to add holdings",
           "Read all values"
@@ -484,7 +531,7 @@
         },
         {
           "block": "H2-B3",
-          "svg": 1,
+          "svg": 2,
           "marks": 0
         }
       ]
@@ -527,6 +574,33 @@
           "act": false
         }
       ]
+    },
+    {
+      "pass": true,
+      "message": "fixture: the track itself shows exit (dot in the exit zone), profit (dot in the profit zone), hold (between)",
+      "details": {
+        "FIXTUREA": "danger",
+        "FIXTUREB": "profit",
+        "FIXTUREC": "hold",
+        "FIXTURED": "hold"
+      }
+    },
+    {
+      "pass": true,
+      "message": "fixture: every track carries an exit zone and a profit zone"
+    },
+    {
+      "pass": true,
+      "message": "fixture: each track is drawn large (>= 600 x 75 px at 1600)",
+      "details": {
+        "w": 640,
+        "h": 76
+      }
+    },
+    {
+      "pass": true,
+      "message": "fixture: no track label overlaps, is clipped, or sits under a button (1600)",
+      "details": []
     },
     {
       "pass": true,
@@ -601,13 +675,42 @@
       "pass": true,
       "message": "fixture: no horizontal overflow in the body at 390",
       "details": {
-        "main": 375,
+        "main": 376,
         "client": 375
       }
     },
     {
       "pass": true,
       "message": "fixture: chart labels stay legible at 390 (rendered >= 11 px box)",
+      "details": []
+    },
+    {
+      "pass": true,
+      "message": "fixture: no track label overlaps at 390",
+      "details": []
+    },
+    {
+      "pass": true,
+      "message": "fixture8: eight tiles"
+    },
+    {
+      "pass": true,
+      "message": "fixture8: eight holdings fit one 1600x1000 viewport",
+      "details": 1000
+    },
+    {
+      "pass": true,
+      "message": "fixture8: no track label overlaps, is clipped, or sits under a button",
+      "details": []
+    },
+    {
+      "pass": true,
+      "message": "fixture8: face words <= 180",
+      "details": 174
+    },
+    {
+      "pass": true,
+      "message": "fixture8: no track label overlaps at 390",
       "details": []
     },
     {

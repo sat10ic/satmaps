@@ -92,7 +92,7 @@ function Block({ n, cur, setCur, q, side, open, onNav, children }: { n: number; 
       <header className="t2-bh">
         <h2><span className="t2-num">{n}</span>{q}</h2>
         {side && <span className="t2-side">{side}</span>}
-        {open && onNav && <button type="button" className="t2-open" onClick={() => onNav(open[0])}>open {open[1]} →</button>}
+        {open && onNav && <button type="button" className="t2-open" onClick={() => onNav(open[0])} aria-label={`open ${open[1]}`}>{open[1]} →</button>}
       </header>
       {children}
     </section>
@@ -116,13 +116,13 @@ function Band({ ds, cal, ms, small, ready }: { ds: Strip | null; cal: MoodCal | 
   return (
     <section className="t2-band" data-el="T2-BAND">
       <div className="t2-head">
-        <p className="t2-h1" data-el="T2-HEAD-SMALL"><HoverTerm term={`Effective state ${eff ?? "not read"}`} detail={`decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${ds?.tonight_mood?.effective_mood ? `tonight_mood.effective_mood = ${ds.tonight_mood.effective_mood}` : ""}`}>{tierHeadline(eff, "small")}</HoverTerm></p>
-        <p className="t2-h2" data-el="T2-HEAD-LARGE" title={ms?.backdrop_sentence ? `Backdrop: ${ms.backdrop_sentence} (market_state.json backdrop_sentence)` : undefined}>{tierHeadline(router, "large")}{phase ? ` · ${PHASE_WORDS[phase] ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` · ${days} sessions since the washout` : ""}</p>
+        <p className="t2-h1" data-el="T2-HEAD-SMALL"><HoverTerm term={`Effective state ${eff ?? "not read"}`} detail={`${tierHeadline(eff, "small")}. decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${ds?.tonight_mood?.effective_mood ? `tonight_mood.effective_mood = ${ds.tonight_mood.effective_mood}` : ""}`}>Small and mid caps: {effMood ?? "not read"}</HoverTerm></p>
+        <p className="t2-h2" data-el="T2-HEAD-LARGE" title={`${tierHeadline(router, "large")}${typeof days === "number" ? ` · ${days} sessions since the washout` : ""}${ms?.backdrop_sentence ? `\nBackdrop: ${ms.backdrop_sentence} (market_state.json backdrop_sentence)` : ""}`}>large caps {largeMood ?? "not read"}{phase ? ` · ${PHASE_WORDS[phase] ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` day ${days}` : ""}</p>
         <BackdropStrip marks={marks} sentence={ms?.backdrop_sentence ?? null} />
       </div>
       <div className="t2-rib">
         {cells.length > 1 ? <TonightRibbon cells={cells} effWord={effMood ?? "not read"} largeWord={largeMood ?? "not read"} /> : <p className="t2-grey">Mood history not built yet.</p>}
-        <p className="t2-cap"><span data-chart-label><i className="sw m-sunny" />sunny</span><span data-chart-label><i className="sw m-bumpy" />bumpy</span><span data-chart-label><i className="sw m-stormy" />stormy</span>{gaps > 0 && <span data-chart-label title={`${gaps} weekday sessions after the calendar's last row have no mood recorded (mood_calendar.json)`}><i className="sw is-gap" />not recorded</span>}<span>large-cap mood · today: small/mid over large</span></p>
+        <p className="t2-cap"><span data-chart-label><i className="sw m-sunny" />sunny</span><span data-chart-label><i className="sw m-bumpy" />bumpy</span><span data-chart-label><i className="sw m-stormy" />stormy</span>{gaps > 0 && <span data-chart-label title={`${gaps} weekday sessions after the calendar's last row have no mood recorded (mood_calendar.json)`}><i className="sw is-gap" />not recorded</span>}<span title="Each past cell = that session's large-cap mood (mood_calendar.json, basis router). Tonight's tile: top = small and mid caps, bottom = large caps.">large-cap mood · today: small/mid over large</span></p>
       </div>
     </section>
   );
@@ -137,13 +137,13 @@ function Weather({ ds, mult, brake, coach }: { ds: Strip | null; mult: number | 
   const maxAbs = Math.max(5, ...caps.map((c) => Math.abs(c.pct)));
   return (
     <div className="t2-w">
-      <p className="t2-size" data-el="T2-SIZE-WORD"><HoverTerm term="Size guidance" detail={sw.hover}>{sw.face}</HoverTerm></p>
+      <p className="t2-size" data-el="T2-SIZE-WORD"><HoverTerm term="Size guidance" detail={`${sw.face}. ${sw.hover}`}>{sw.face.split(":")[0]}</HoverTerm></p>
       <svg className="t2-meter" data-el="T2-SIZE" viewBox="0 0 400 34" role="img" aria-label={`Size tonight: ${sw.face}`}>
         <line x1="12" x2="388" y1="12" y2="12" stroke="var(--hair-strong)" strokeWidth="2" />
         {SIZE_STOPS.map((s, i) => <g key={s.word}><line x1={12 + i * 125.3} x2={12 + i * 125.3} y1="6" y2="18" stroke="var(--text)" /><text data-chart-label x={12 + i * 125.3} y="31" textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}>{s.word}</text></g>)}
         {stop != null && <circle cx={12 + stop * 125.3} cy="12" r="7" fill="var(--text)" />}
       </svg>
-      <p className="t2-line" data-el="T2-BREADTH-WORD"><HoverTerm term={`Breadth ${pct == null ? "not read" : Math.round(pct)} of 100`} detail={`${breadthSentence(pct)}. 785-name list, share above the 50-day average, today. Weak below 40, mixed 40–60, strong above 60.`}>{pct == null ? "Breadth not read today" : `${Math.round(pct)} of 100 above their 50-day average: ${breadthWord(pct)}`}</HoverTerm></p>
+      <p className="t2-line" data-el="T2-BREADTH-WORD"><HoverTerm term={`Breadth ${pct == null ? "not read" : Math.round(pct)} of 100`} detail={`${breadthSentence(pct)}. 785-name list, share above the 50-day average, today. Weak below 40, mixed 40–60, strong above 60.`}>{pct == null ? "Breadth not read today" : `${Math.round(pct)} of 100 above 50-day average: ${breadthWord(pct)}`}</HoverTerm></p>
       {pct != null && (
         <svg className="t2-breadth" data-el="T2-BREADTH" viewBox="0 0 400 34" role="img" aria-label={`${Math.round(pct)} of 100 above the 50-day average today: ${breadthWord(pct)}`}>
           <rect x="12" y="7" width="376" height="10" fill="var(--sunken)" /><rect x={12 + 0.6 * 376} y="7" width={0.4 * 376} height="10" fill="var(--hair)" />
@@ -236,7 +236,8 @@ function LaneRowV2({ r, onOpen, thin, all, now }: { r: LaneV2; onOpen: (s: strin
           <span className="t2-sq" aria-label={`${r.tonight} tonight`}>{Array.from({ length: Math.min(r.tonight, 10) }, (_, i) => <i key={i} />)}{r.tonight > 10 && <b>+</b>}</span>
           <em data-chart-label>{r.tonight}</em>
         </>}
-        <span className="t2-names">{r.names.slice(0, 2).map((s) => <button type="button" key={s} className="t2-sym" onClick={() => onOpen(s)}>{s}</button>)}</span>
+        {/* the unusual-buying lane's names are block 3's rows: not repeated here (they stay in the row hover) */}
+        <span className="t2-names">{(r.id === "PRESENCE" ? [] : r.names).slice(0, 2).map((s) => <button type="button" key={s} className="t2-sym" onClick={() => onOpen(s)}>{s}</button>)}</span>
       </span>
     </div>
   );
@@ -251,7 +252,7 @@ function Paper({ p }: { p: PaperView | null }) {
 }
 
 /* ---------- block 3: who had big buyers (rank = score; the row's picture = its ten signs) ---------- */
-const SIGN_NAME: Record<string, string> = { dvz: "delivery", tz: "ticket-size" };
+const SIGN_NAME: Record<string, string> = { dvz: "delivery", tz: "ticket size" };
 function Unusual({ P, failed, drm, onOpen }: { P: Presence | null; failed: boolean; drm: ReturnType<typeof drMap>; onOpen: (s: string) => void }) {
   if (!P) return <p className="t2-grey">{failed ? "Big-buyer scan did not run tonight." : "Big-buyer scan loading."}</p>;
   const rows = unusualRows(P, (s) => drm.get(`PRESENCE:${s}`), false, 6);
@@ -262,7 +263,7 @@ function Unusual({ P, failed, drm, onOpen }: { P: Presence | null; failed: boole
   const maxOn = Math.max(...rows.map((r) => r.n));
   return (
     <div className="t2-un" data-el="T2-UNUSUAL">
-      <p className="t2-list-h" data-rank-header title="presence.json carries no mood tag per row yet, so this list is pooled across moods">ranked by big-buyer score today · all states (no per-mood data yet)</p>
+      <p className="t2-list-h" data-rank-header title="presence.json carries no mood tag per row yet, so this list is pooled across moods">ranked by big-buyer score · all states (no per-mood data yet)</p>
       <ol className="t2-rank">
         {rows.map((r, i) => {
           const pr = row(r.sym), sc = Math.round((pr?.score ?? 0) * 100);
@@ -277,8 +278,8 @@ function Unusual({ P, failed, drm, onOpen }: { P: Presence | null; failed: boole
       </ol>
       <p className="t2-sub3" title={`${unusualCount(P)} names had unusual buying today (presence.json counts) · each square is one of 10 signs, measured against the stock's own normal · end number = big-buyer score of 100`}>
         <span className="t2-lk" data-chart-label><i className="t2-sk is-on" />sign on</span>
-        {nd.length > 0 && <span className="t2-nd" data-el="T2-NODATA"><i className="t2-sk is-nd" />{nd.map((k) => SIGN_NAME[k] ?? k).join(" and ")} signs: no data tonight</span>}
-        <span>{unusualCount(P)} names today · {nAct === 0 ? "none a buy yet" : `${nAct} ready to buy`}</span>
+        {nd.length > 0 && <span className="t2-nd" data-el="T2-NODATA"><i className="t2-sk is-nd" />no data: {nd.map((k) => SIGN_NAME[k] ?? k).join(", ")}</span>}
+        <span>{unusualCount(P)} names · {nAct === 0 ? "none a buy yet" : `${nAct} ready to buy`}</span>
       </p>
     </div>
   );
@@ -306,13 +307,13 @@ function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOp
     <div className="t2-open-b">
       <div className="t2-ov">
         <p className="t2-ow" data-el="T2-ORDERS" {...(nOrders > 0 ? { "data-act": "1" } : {})} title={meter ? `Trades today ${pos?.guardrails?.trade_caps?.today?.count ?? 0} of ${meter.cap} (daily cap, positions_copilot.json guardrails.trade_caps.today) · ${meter.left} left for the next session` : "Trade log not read"}>{v.word}</p>
-        {meter ? <span className="t2-capw"><CapMeterView m={meter} /><span className="t2-cap-w">{meter.left} of {meter.cap} daily entries free</span></span> : <span className="t2-grey">daily cap not read</span>}
+        {meter ? <span className="t2-capw"><CapMeterView m={meter} /><span className="t2-cap-w" title={`${meter.left} of ${meter.cap} daily entries free for the next session`}>{meter.left}/{meter.cap} entries free</span></span> : <span className="t2-grey">daily cap not read</span>}
       </div>
       <p className="t2-act" data-el="T2-ACTION">{models.length > 0 ? `${v.why} ` : ""}{actionLine(ds?.sentence.implication)}</p>
       <div className={`t2-my${models.length ? "" : " is-empty"}`} data-el="T2-MYLIST" data-pinned={models.length}>
         <span className="t2-k">My list</span>
         <div className="t2-myb">
-          {models.length === 0 && <p className="t2-grey t2-ghosth">Nothing pinned · top names to plan:</p>}
+          {models.length === 0 && <p className="t2-grey t2-ghosth" title="Tonight's top three big-buyer names (block 3) with their own levels; + pins one">Nothing pinned:</p>}
           {list.length > 0 && (
             <ul className="t2-pins">{list.map((m, i) => (
               <li key={m.sym} title={m.hover} className={models.length ? "" : "is-ghost"} data-el={models.length ? "T2-PIN" : "T2-GHOST"}>
@@ -320,7 +321,7 @@ function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOp
                 <PinRulerView r={rulers[i] ?? null} scale={scale} ghost={!models.length} />
                 <span className="t2-risk" data-chart-label title={`${m.risk} · ${m.reason}`}>{rulers[i] ? `−${rulers[i]!.riskPct.toFixed(1)}%` : "no levels"}</span>
                 {models.length ? <button type="button" className="t2-unpin" onClick={() => toast(toggleSymbol(m.sym).toast)} aria-label={`Unpin ${m.sym}`}>unpin</button>
-                  : <button type="button" className="t2-unpin" onClick={() => toast(toggleSymbol(m.sym).toast)} aria-label={`Pin ${m.sym}`}>pin</button>}
+                  : <button type="button" className="t2-unpin" onClick={() => toast(toggleSymbol(m.sym).toast)} aria-label={`Pin ${m.sym}`} title={`Pin ${m.sym}`}>+</button>}
               </li>))}
             </ul>
           )}
@@ -329,7 +330,7 @@ function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOp
       </div>
       <div className="t2-my" data-el="T2-HOLD">
         <span className="t2-k">Holdings</span>
-        {!posReady ? <span className="t2-grey">loading</span> : !pos ? <span className="t2-grey">holdings file not read tonight</span> : held.length === 0 ? <span className="t2-grey">nothing held on file</span> : (
+        {!posReady ? <span className="t2-grey">loading</span> : !pos ? <span className="t2-grey">holdings file not read tonight</span> : held.length === 0 ? <span className="t2-grey" title="positions_copilot.json holds no positions">none on file</span> : (
           <ul className="t2-pins">{held.map((h) => {
             const sym = h.symbol ?? h.s ?? "?", stop = h.levels?.catastrophic?.level ?? h.levels?.trading_stop ?? null, close = h.trade?.close ?? null;
             const gap = stop != null && close ? Math.max(0, ((close - stop) / close) * 100) : null;
@@ -339,7 +340,7 @@ function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOp
       </div>
       <div className="t2-done" data-el="T2-DONE">
         <span className="t2-dstrip" aria-label="Finished evenings, last 20 sessions">{days.map((x) => <i key={x} className={doneDays.includes(x) ? "is-on" : ""} title={`${x}${SPECIAL_SESSIONS[x] ? ` · ${SPECIAL_SESSIONS[x]}` : ""}`} data-date={x} />)}</span>
-        <span className="t2-cap">finished evenings · last 20 sessions</span>
+        <span className="t2-cap" title="Finished evenings, last 20 sessions (weekdays plus special sessions)">done · last 20</span>
         <button type="button" className="t2-donebtn" onClick={onDone} disabled={!session || doneToday}>{doneToday ? "Done ✓" : "Mark done"}</button>
       </div>
     </div>
@@ -374,7 +375,7 @@ function Drawers({ ds, P, coach }: { ds: Strip | null; P: Presence | null; coach
             <p>All four are being tested: none is a proven entry. Open MARKET for the switchboard.</p>
           </div>
         </details>
-        <details className="t2-drawer"><summary>Read all values</summary>
+        <details className="t2-drawer"><summary>All values</summary>
           <div className="t2-dbody" data-el="T2-VALUES">
             <ul>{lanes.map((l) => <li key={l.id}><b>{laneV2(l, mood ?? "bumpy", null).name}</b> · names tonight: {typeof l.tonight_count === "number" ? l.tonight_count : "not read tonight"}{MOODS.map((m) => <div key={m} title={`${l.by_mood?.[m]?.word ?? "no row"} · ${l.by_mood?.[m]?.number ?? ""}`}>{laneWhy(l, m)}</div>)}</li>)}</ul>
             {P && <><p>{hindFace(P.hindcast)}</p><p>{moreLine(P, 6)}</p></>}

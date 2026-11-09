@@ -109,7 +109,7 @@ function Hero({ f, ready, held, stale, expected, vx, small, onOpen }: { f: PosFi
   if (!f) return <p className="t2-grey" data-el="H2-HERO">Holdings file not read tonight · positions_copilot.json is missing.</p>;
   const tracks = held.map((p) => trackOf(p, legOf(vx, policyOf(p)?.version, policyOf(p)?.router_state)));
   const sc = scaleOf(tracks);
-  const H = held.length <= 4 ? 84 : 66; /* the hero uses the height: taller tracks when fewer are held; 8 still fit 1000 px */
+  const H = held.length <= 4 ? 84 : 66; /* size class: roomy tracks up to 4 held, dense from 5 so 8 still fit 1000 px */
   return (
     <div className="h2-hero">
       <p className="h2-hsent" data-el="H2-HERO">{heroSentence(held)}</p>
@@ -118,7 +118,7 @@ function Hero({ f, ready, held, stale, expected, vx, small, onOpen }: { f: PosFi
       <ZoneKey />
       {held.length === 0 ? <Empty f={f} small={small} /> : (
         <ol className="h2-tiles" data-el="H2-TILES">
-          {held.map((p, i) => <Tile key={symOf(p)} p={p} t={tracks[i]!} sc={sc} stale={stale} w={small ? 350 : 640} h={small ? 74 : H} onOpen={onOpen} />)}
+          {held.map((p, i) => <Tile key={symOf(p)} p={p} t={tracks[i]!} sc={sc} stale={stale} w={small ? 350 : 640} h={small ? 66 : H} dense={held.length > 5} onOpen={onOpen} />)}
         </ol>
       )}
     </div>
@@ -129,10 +129,10 @@ function ZoneKey() {
   return <p className="h2-zkey" data-chart-label><span><i className="h2-zsw is-danger" />below your stop: exit zone</span><span><i className="h2-zsw is-profit" />past the first sale: profit zone</span><span><i className="h2-zsw is-dot" />today</span></p>;
 }
 
-function Tile({ p, t, sc, stale, w, h, onOpen }: { p: Position; t: Track; sc: [number, number]; stale: boolean; w: number; h: number; onOpen: (s: string) => void }) {
+function Tile({ p, t, sc, stale, w, h, dense, onOpen }: { p: Position; t: Track; sc: [number, number]; stale: boolean; w: number; h: number; dense: boolean; onOpen: (s: string) => void }) {
   const KST = useStructure();
   const sym = symOf(p), v = verdictOf(p.decision?.state, p.decision?.action), ord = orderText(p), pol = policyOf(p);
-  const hover = [p.decision?.headline, pol?.primary, damageWords(p.damage?.label) + exitSuffix(KST, sym)].filter(Boolean).join("\n");
+  const hover = [`${v.word}${p.trade?.days_held != null ? ` · day ${p.trade.days_held}` : ""}`, p.decision?.headline, pol?.primary, damageWords(p.damage?.label) + exitSuffix(KST, sym)].filter(Boolean).join("\n");
   const act = !!ord && !stale;
   const copy = async () => { try { await navigator.clipboard?.writeText(ord!); toast(`Copied: ${ord}`); } catch { toast(`Copy failed. Order: ${ord}`); } };
   return (
@@ -141,7 +141,8 @@ function Tile({ p, t, sc, stale, w, h, onOpen }: { p: Position; t: Track; sc: [n
         <span className={`h2-verdict is-${v.kind}`}>{v.word}</span>
         <span className="h2-mrow"><button type="button" className="t2-sym" onClick={() => onOpen(sym)}>{sym}</button>
           {ord && <span className="h2-copyw" {...(act ? { "data-act": "1" } : {})}><button type="button" className="h2-copy" onClick={() => void copy()} title={`${ord} (copies the order text; SatMaps never places orders)`}>Copy order</button></span>}</span>
-        <span className="h2-tl">{damageWords(p.damage?.label)}{p.trade?.days_held != null ? ` · day ${p.trade.days_held}` : ""}</span>
+        {/* above 5 holdings the why-line moves to the tile hover (text budget); it stays in the hover and in Read all values */}
+        {!dense && <span className="h2-tl">{damageWords(p.damage?.label)}{p.trade?.days_held != null ? ` · day ${p.trade.days_held}` : ""}</span>}
       </div>
       <TrackSvg t={t} sc={sc} kind={v.kind} w={w} h={h} />
     </li>
@@ -154,7 +155,8 @@ function Tile({ p, t, sc, stale, w, h, onOpen }: { p: Position; t: Track; sc: [n
 const CH = 7.3; /* IBM Plex Mono advance at 12 px */
 function TrackSvg({ t, sc, kind, w, h, example = false }: { t: Track; sc: [number, number]; kind: string; w: number; h: number; example?: boolean }) {
   const W = w, [lo, hi] = sc, X = (r: number) => 14 + ((Math.max(lo, Math.min(hi, r)) - lo) / (hi - lo)) * (W - 28);
-  const y = Math.round(h * 0.42), band = h >= 80 ? 20 : 16, lanes = [12, y + band / 2 + 14, y + band / 2 + 27];
+  /* h is a size class: >= 80 roomy (up to 4 held), else dense (5 to 8 held). Lanes sit 16 px apart so 12 px text never touches. */
+  const band = h >= 80 ? 22 : 14, by = h >= 80 ? 20 : 17, y = by + band / 2, lanes = [by - 5, by + band + 13, by + band + 29], H = by + band + 34;
   const placed: { lane: number; a: number; b: number; x: number; s: string; cls?: string }[] = [];
   const put = (x0: number, s: string, order: number[], cls?: string) => {
     const half = (s.length * CH) / 2 + 4, x = Math.max(half, Math.min(W - half, x0));
@@ -171,9 +173,8 @@ function TrackSvg({ t, sc, kind, w, h, example = false }: { t: Track; sc: [numbe
   const profitFrom = t.first ?? t.be;
   const zone = t.now == null ? "none" : t.stop != null && t.now < t.stop ? "danger" : profitFrom != null && t.now >= profitFrom ? "profit" : "hold";
   const tri = (x: number) => `M${x - 7},${y - 8} L${x + 7},${y} L${x - 7},${y + 8} Z`;
-  const by = y - band / 2;
   return (
-    <svg className={`h2-track${example ? " is-example" : ""}`} viewBox={`0 0 ${W} ${h}`} style={{ maxWidth: W }} role="img" data-example={example ? "1" : undefined} data-zone={zone}
+    <svg className={`h2-track${example ? " is-example" : ""}`} viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W }} role="img" data-example={example ? "1" : undefined} data-zone={zone}
       aria-label={example ? "Example layout, not a holding: exit zone below your stop, your buy, today, best so far, first sale and the profit zone on one line" : `${t.sym}: price ${t.now == null ? "not measured" : `${t.now.toFixed(1)} R from your buy`}, in the ${zone} zone, stop ${t.stopPctBelow ?? "?"}% below`}>
       {t.stop != null && <rect x="14" y={by} width={Math.max(0, X(t.stop) - 14)} height={band} className="h2-zdanger" />}
       {profitFrom != null && <rect x={X(profitFrom)} y={by} width={Math.max(0, W - 14 - X(profitFrom))} height={band} className="h2-zprofit" />}
@@ -185,7 +186,7 @@ function TrackSvg({ t, sc, kind, w, h, example = false }: { t: Track; sc: [numbe
       {t.be != null && <line x1={X(t.be)} x2={X(t.be)} y1={by - 3} y2={by + band + 3} className="h2-be" />}
       {t.first != null && <path d={tri(X(t.first))} className="h2-first" />}
       {t.best != null && <path d={`M${X(t.best) - 6},${by - 2} L${X(t.best)},${by - 9} L${X(t.best) + 6},${by - 2}`} className="h2-best" />}
-      {t.now != null && <circle cx={X(t.now)} cy={y} r={h >= 80 ? 9 : 8} className={`h2-now is-${zone}`} />}
+      {t.now != null && <circle cx={X(t.now)} cy={y} r={h >= 80 ? 9 : 7} className={`h2-now is-${zone}`} />}
       {placed.map((l) => <text key={l.s} data-chart-label x={l.x} y={lanes[l.lane]} textAnchor="middle" className={l.cls}>{l.s}</text>)}
     </svg>
   );
@@ -202,7 +203,7 @@ function Empty({ f, small }: { f: PosFile; small: boolean }) {
         <p className="h2-keycap" data-chart-label>example: each holding draws one track like this</p>
       </div>
       <div className="h2-add" data-el="H2-ADD">
-        <p className="h2-next" data-source="manual" title={man?.hover}><span className="h2-stepn" aria-hidden="true">→</span><span><b>Next step: type in what you hold</b><span className="h2-nsub">name, shares, buy price, buy date and your stop · the nightly then draws each track</span></span></p>
+        <p className="h2-next" data-source="manual" title={man?.hover}><span className="h2-stepn" aria-hidden="true">→</span><span><b>Next step: type in what you hold</b><span className="h2-nsub">name, shares, buy price, buy date, your stop</span></span></p>
         <p className="h2-alt">Or <span data-source="zerodha" title={zer?.hover}>import a Zerodha holdings export</span> · or <span data-source="dhan" title={dh?.hover}>log in to Dhan yourself</span> <span className="h2-ss">({dh?.status ?? "not read"})</span></p>
       </div>
     </div>
@@ -290,7 +291,7 @@ function ExitRule({ vx, ready, state, version, eff }: { vx: unknown; ready: bool
             <rect x="236" y="6" width="26" height="26" className={`h2-msw m-${ruleMood}`} />
             <text data-chart-label x="270" y="17">exit rule reads</text><text data-chart-label x="270" y="31" className="h2-mbig">{ruleMood} (large caps)</text>
           </svg>
-          {differ && <p className="h2-mline">The exit rule follows large caps, not tonight&apos;s small and mid mood.</p>}
+          {differ && <p className="h2-mline">The exit rule follows large caps, not tonight&apos;s mood.</p>}
         </div>
       )}
       <Ruler leg={leg} />

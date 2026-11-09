@@ -5,6 +5,7 @@ import { RetiredMapViews } from "@/views/map/RetiredMapViews";
 import { RetiredRadarViews } from "@/views/radar/RetiredRadarViews";
 import { RetiredTonightViews } from "@/views/tonight/RetiredTonightViews";
 import { RetiredCardViews } from "@/views/today/edge/RetiredCardViews";
+import { RetiredIpoViews } from "@/views/ipo/RetiredIpoViews";
 /* LAB v2 (overhaul v2 grammar pass, 9 Nov 2026). Brief: design/ux_overhaul/briefs/V2_LAB_2026-11.md.
    One question: is the edge working, and how sure are we? Face = band + hero + four pictures (LabV2Face.tsx). Depth = the v1 sections, unchanged,
    in drawers that mount on open (every lane, every study, ledger detail, engine, feeds, pullback map, feature registry, doors) and LAB › Retired.
@@ -31,6 +32,8 @@ import "../today/today.css";
 import "../command/command.css";
 import "./lab.css";
 import { LabEngineBlock } from "@/components/pe/PeLinks";
+import { StockOverlay } from "@/components/foundation/StockOverlay";
+import type { IpoData } from "@/views/ipo/IpoScreen";
 import { Block, LabBand, LabHero, Ladder, MoodStrip, Forest, LedgerFace, LAB_V2_EXPLAIN, type LabStrip, type LabCal, type LabLedger } from "./LabV2Face";
 import type { LedgerLaneLike } from "./labV2";
 
@@ -180,6 +183,11 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
   const ds = usePeDoc<LabStrip>("decision_strip.json"), cal = usePeDoc<LabCal>("mood_calendar.json");
   const ms = usePeDoc<{ phase?: { value?: string } }>("market_state.json"), led = usePeDoc<{ lanes?: Record<string, LedgerLaneLike> }>("lane_ledgers.json");
   const small = useSmall();
+  /* LAB › Retired IPO drawings need ipo.json; it is fetched only once the Retired drawer is first opened (mount on open). */
+  const [retiredOpen, setRetiredOpen] = useState(false);
+  const [ipo, setIpo] = useState<IpoData | null>(null);
+  const [overlay, setOverlay] = useState<string | null>(null);
+  useEffect(() => { if (!retiredOpen || ipo) return; fetch("/data/ipo.json").then((r) => (r.ok ? r.json() : null)).then((d) => d && setIpo(d)).catch(() => undefined); }, [retiredOpen, ipo]);
 
   useEffect(() => { fetch("/data/snipe_ledger_summary.json").then((r) => (r.ok ? r.json() : null)).then((d) => { setL(d); if (!d) setLedgerFailed(true); }).catch(() => setLedgerFailed(true)); }, []);
   const [feeds, setFeeds] = useState<FeedProvenance[]>([]);
@@ -377,7 +385,7 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
           )}</Drawer>
         </div>
       {/* LAB › Retired: every screen's retired v1 views mount here, one line each, unchanged API (each is its own <details className="cm-card lb-retired">). */}
-      <details className="lb2-drawer lb2-retired" data-el="LB2-RETIRED">
+      <details className="lb2-drawer lb2-retired" data-el="LB2-RETIRED" onToggle={(e) => { if (e.currentTarget.open) setRetiredOpen(true); }}>
       <summary>LAB › Retired views</summary>
       <p className="lb2-rnote">Older drawings, kept whole. Each opens in place; nothing here feeds the screens above.</p>
         <RetiredMarketViews />
@@ -387,8 +395,10 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
         <RetiredRadarViews />
         <RetiredTonightViews />
         <RetiredCardViews />
+        <RetiredIpoViews L={ipo?.items ?? []} onOpen={setOverlay} session={ipo?.session} />
       </details>
       </main>
+      {overlay && <StockOverlay sym={overlay} onClose={() => setOverlay(null)} />}
     </div>
   );
 }

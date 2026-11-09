@@ -282,7 +282,8 @@ export function Triggers({ rows, stats, sessions, small }: { rows: { s: string; 
   );
 }
 
-export function Ledger({ ls, mood }: { ls: Parameters<typeof ledgerView>[0]; mood: Mood | null }) {
+export function Ledger({ ls, mood, small }: { ls: Parameters<typeof ledgerView>[0]; mood: Mood | null; small?: boolean }) {
+  const W = small ? 360 : 600, K = W / 100;
   const [scope, setScope] = useState<"mood" | "all">("mood");
   const v: LedgerView | null = ledgerView(ls, mood, scope);
   if (!v) return <p className="su2-grey" data-el="S2-LEDGER">No paper ledger by mood yet · built when the nightly conditions trades by state.</p>;
@@ -291,14 +292,14 @@ export function Ledger({ ls, mood }: { ls: Parameters<typeof ledgerView>[0]; moo
     <div className="su2-ledger" data-el="S2-LEDGER" data-scope={scope} data-n={v.n} title={`Leader dip-buy rule, paper trades (setups.json ledgerSummary): ${v.n} trades ${v.from ?? "?"} to ${v.to ?? "?"}, mean ${v.mean == null ? "–" : sgn(v.mean, 3)} risk-units a trade, likely range ${v.lo == null ? "–" : sgn(v.lo, 2)} to ${v.hi == null ? "–" : sgn(v.hi, 2)}, ${v.win ?? "–"} in 100 won. Net of costs.`}>
       <p className="su2-list-h">leader dip-buy, paper · {v.label} <button type="button" className="su2-scope" data-el="S2-LEDGER-SCOPE" aria-pressed={scope === "all"} onClick={() => setScope(scope === "mood" ? "all" : "mood")}>{scope === "mood" ? "all states" : "this state"}</button></p>
       {v.proof && v.mean != null ? (
-        <svg viewBox="0 0 600 30" className="su2-lsv" role="img" aria-label={`${sgn(v.mean)} risk-units a trade`}>
-          <rect x="0" y="6" width="600" height="10" fill="var(--sunken)" />
-          <line x1={zero * 6} x2={zero * 6} y1="0" y2="20" stroke="var(--text)" />
-          {v.lo != null && v.hi != null && <line x1={ledX(v.lo) * 6} x2={ledX(v.hi) * 6} y1="11" y2="11" stroke="var(--text)" strokeWidth="1.5" />}
-          <rect x={Math.min(zero, ledX(v.mean)) * 6} y="7" width={Math.abs(ledX(v.mean) - zero) * 6} height="8" className={v.mean < 0 ? "su2-neg" : "su2-ink"} />
-          <text data-chart-label x={zero * 6 + 6} y="29" className="su2-ax">{`${sgn(v.mean)} a trade · ${v.win == null ? "–" : Math.round(v.win)} in 100 won`}</text>
-          <text data-chart-label x="0" y="29" className="su2-ax">−1</text>
-          <text data-chart-label x="600" y="29" textAnchor="end" className="su2-ax">+1</text>
+        <svg viewBox={`0 0 ${W} 30`} className="su2-lsv" role="img" aria-label={`${sgn(v.mean)} risk-units a trade`}>
+          <rect x="0" y="6" width={W} height="10" fill="var(--sunken)" />
+          <line x1={zero * K} x2={zero * K} y1="0" y2="20" stroke="var(--text)" />
+          {v.lo != null && v.hi != null && <line x1={ledX(v.lo) * K} x2={ledX(v.hi) * K} y1="11" y2="11" stroke="var(--text)" strokeWidth="1.5" />}
+          <rect x={Math.min(zero, ledX(v.mean)) * K} y="7" width={Math.abs(ledX(v.mean) - zero) * K} height="8" className={v.mean < 0 ? "su2-neg" : "su2-ink"} />
+          <text data-chart-label x={small ? 2 : zero * K + 6} y="29" className="su2-ax">{`${sgn(v.mean)} a trade · ${v.win == null ? "–" : Math.round(v.win)} in 100 won`}</text>
+          {!small && <text data-chart-label x="0" y="29" className="su2-ax">−1</text>}
+          <text data-chart-label x={W} y="29" textAnchor="end" className="su2-ax">+1</text>
         </svg>
       ) : <p className="su2-grey">Not enough proof yet: {v.n} trades.</p>}
     </div>

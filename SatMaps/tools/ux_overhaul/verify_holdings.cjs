@@ -15,7 +15,7 @@ const checks = [];
 const check = (ok, message, details) => { checks.push({ pass: !!ok, message, details }); };
 
 /* SYNTHETIC FIXTURE: shapes follow web/tools/copilot.py analyze()/decide(); values are invented for layout only. */
-function fixture(real) {
+function fixture(real, n8 = false) {
   const pos = (symbol, state, action, qty_action, r_now, mfe_r, cat_r, label, days, close, stop, headline) => ({
     symbol, qty: 100, avg_price: 100, entry_date: '2026-10-28', planned_stop: stop, setup: null, status: 'OK',
     trade: { close, ret_pct: close - 100, r_now, mfe_r, days_held: days },
@@ -31,8 +31,13 @@ function fixture(real) {
     pos('FIXTURED', 'HOLD_WATCH', 'NONE', null, 0.2, 0.9, -2, 'MIXED', 2, 101, 95, 'results soon'),
     pos('FIXTUREB', 'TAKE_PROFIT', 'SELL_TRANCHE', 33, 2.6, 2.8, -2, null, 9, 113, 95, 'first sale reached'),
   ];
-  return { ...real, status: 'OK', positions, summary: { ...real.summary, n: 4, exitToday: ['FIXTUREA'] },
-    limits: { ...real.limits, capacity: { ...real.limits.capacity, open_positions: 4, slots_free: 4, open_risk_pct: 3.1, open_risk_rs: 4650 },
+  if (n8) positions.push(
+    pos('FIXTUREE', 'EXIT_BEFORE', 'SELL_ALL', 100, -0.4, 1.1, -2, 'DISTRIBUTION', 7, 98, 95, 'results tomorrow'),
+    pos('FIXTUREF', 'TRIM_HALF_RECLAIM_WATCH', 'SELL_HALF', 50, -1.1, 0.2, -2, 'BETA_FLUSH', 3, 94.5, 95, 'stop broke, noise'),
+    pos('FIXTUREG', 'HOLD', 'NONE', null, 1.9, 2.3, -2, null, 12, 109.5, 95, 'hold'),
+    pos('FIXTUREH', 'HOLD', 'NONE', null, -0.1, 0.3, -2, null, 1, 99.5, 95, 'hold'));
+  return { ...real, status: 'OK', positions, summary: { ...real.summary, n: positions.length, exitToday: ['FIXTUREA'] },
+    limits: { ...real.limits, capacity: { ...real.limits.capacity, open_positions: positions.length, slots_free: 8 - positions.length, open_risk_pct: 3.1, open_risk_rs: 4650 },
       pnl: { ...real.limits.pnl, day: { ...real.limits.pnl.day, pct: -1.2 }, week: { ...real.limits.pnl.week, pct: -2.5 } } },
     guardrails: { ...real.guardrails, trade_caps: { ...real.guardrails.trade_caps, today: { count: 1, cap: 4 }, week: { count: 5, cap: 12 } } } };
 }
@@ -56,6 +61,28 @@ const killList = () => {
   const black = [...main.querySelectorAll('*')].filter(e => { const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return /rgb\((1[0-9]|2[0-9]|[0-9]), ?(1[0-9]|2[0-9]|[0-9]), ?(1[0-9]|2[0-9]|[0-9])\)/.test(cs.backgroundColor) && r.width > 200 && r.height > 18; }).length;
   return { black, v1: document.querySelectorAll('.tn-spine,.tn-kicker,.tn-h,.tn-verdict,.tn-next,.dr-call').length, tables: main.querySelectorAll('table,[role=table]').length };
 };
+const overlaps = () => {
+  const bad = [];
+  const ov = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+  for (const svg of document.querySelectorAll('main.h2 svg.h2-track')) {
+    const sb = svg.getBoundingClientRect(), ts = [...svg.querySelectorAll('text')].map(t => ({ s: t.textContent, r: t.getBoundingClientRect() }));
+    for (const t of ts) if (t.r.left < sb.left - 0.5 || t.r.right > sb.right + 0.5 || t.r.top < sb.top - 0.5 || t.r.bottom > sb.bottom + 0.5) bad.push(['clipped', t.s]);
+    for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) if (ov(ts[i].r, ts[j].r)) bad.push(['overlap', ts[i].s, ts[j].s]);
+    const btns = [...document.querySelectorAll('main.h2 .h2-copy, main.h2 .t2-sym')].map(b => b.getBoundingClientRect());
+    for (const t of ts) for (const b of btns) if (ov(t.r, b)) bad.push(['under a button', t.s]);
+  }
+  return bad;
+};
+const rawNames = () => {
+  const main = document.querySelector('main.h2'); const out = [];
+  const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    const el = t.parentElement; if (!el || el.closest('details:not([open]) > :not(summary)') || !el.getClientRects().length) continue;
+    if (el.closest('details') && !el.closest('details').open && !el.closest('summary')) continue;
+    if (/\.json\b|\.jsonl\b|\.py\b|broker feed|fills the same file/i.test(t.textContent)) out.push(t.textContent.trim().slice(0, 80));
+  }
+  return out;
+};
 const blueOutside = () => [...document.querySelectorAll('main.h2 *')].filter(e => { const c = getComputedStyle(e); return [c.color, c.backgroundColor].some(v => /rgb\(31, 59, 255\)|rgb\(90, 120, 255\)/.test(v)) && !e.closest('[data-act="1"]'); }).length;
 
 async function common(page, tag) {
@@ -78,6 +105,11 @@ async function common(page, tag) {
   check(await page.locator('[data-el=H2-SLOTS] .h2-sqs i').count() === pf.limits.capacity.max_positions, `${tag}: slot squares = limits.capacity.max_positions`, pf.limits.capacity.max_positions);
   check(await page.locator('[data-el=H2-SLOTS] .h2-sqs i.is-on').count() === pf.limits.capacity.open_positions, `${tag}: filled slots = open_positions`);
   check(await page.locator('[data-el=H2-ENTRIES] .h2-sqs i').count() === pf.guardrails.trade_caps.today.cap + pf.guardrails.trade_caps.week.cap, `${tag}: entry squares = today cap + week cap`);
+  check((await page.evaluate(rawNames)).length === 0, `${tag}: no raw file names on the face (hover and drawer only)`, await page.evaluate(rawNames));
+  const mm = await page.locator('[data-el=H2-MISMATCH]').evaluate(e => ({ differ: e.dataset.differ, text: e.innerText, svg: e.querySelector('svg').getAttribute('aria-label') }));
+  const ruleMood = { CHOPPY: 'bumpy', EXPANDING: 'sunny', FLUSH: 'stormy' }[ds.state.router];
+  check((mm.differ === '1') === (ruleMood !== eff) && mm.svg.includes(eff) && mm.svg.includes(ruleMood) && (ruleMood === eff || /follows large caps/.test(mm.text)), `${tag}: exit rule's mood vs tonight's mood drawn side by side, mismatch said once`, mm);
+  check(await page.locator('[data-el=H2-B1] .h2-zkey').count() === 1, `${tag}: exit zone / profit zone key printed once`);
   const xh = await page.locator('[data-el=H2-EXIT-H]').innerText();
   check(/in this state/.test(xh) && /all states/.test(xh), `${tag}: exit rule says "in this state" with an "all states" click`, xh);
   check(await page.locator('[data-el=H2-EXIT] figure.h2-ruler').count() === 1, `${tag}: one exit ruler in this state`);
@@ -117,8 +149,9 @@ async function at390(page, tag) {
     if ((real.pf.positions || []).length === 0) {
       check(/nothing on file/i.test(await page.locator('[data-el=H2-HERO]').innerText()), 'real: empty hero says nothing to sell / nothing on file');
       check(await page.locator('[data-el=H2-GHOST] svg[data-example="1"]').count() === 1 && await page.locator('[data-pos]').count() === 0, 'real: empty state shows the example key track and no invented positions');
-      const src = await page.locator('[data-el=H2-ADD] [data-source]').evaluateAll(els => els.map(e => [e.dataset.source, e.innerText.replace(/\s+/g, ' ')]));
-      check(src.length === 3 && /missing/.test(src[0][1]) && /off/.test(src[2][1]), 'real: three ways to add holdings, status read from sources.manual / sources.dhan', src);
+      const src = await page.locator('[data-el=H2-ADD] [data-source]').evaluateAll(els => els.map(e => [e.dataset.source, e.className, e.getAttribute('title') || '']));
+      check(src.length === 3 && src[0][0] === 'manual' && /h2-next/.test(src[0][1]) && src[0][2].length > 10 && src[2][2].length > 10, 'real: one next step (type in) + two secondary ways; file messages in their hovers', src);
+      check((await page.locator('[data-el=H2-GHOST] svg').evaluate(e => e.getBoundingClientRect().width)) >= 600, 'real: the example track is drawn large (>= 600 px)');
       check(await page.locator('[data-el=H2-AFTER]').count() === 1, 'real: after-the-open line present');
     }
     await page.locator('[data-el=H2-DRAWERS] summary', { hasText: 'How to add holdings' }).click();
@@ -150,6 +183,12 @@ async function at390(page, tag) {
     await common(p2, 'fixture');
     const tiles = await p2.locator('[data-pos]').evaluateAll(els => els.map(e => ({ s: e.dataset.pos, k: e.dataset.kind, track: !!e.querySelector('svg .h2-now') && !!e.querySelector('svg .h2-stop'), copy: !!e.querySelector('.h2-copy'), act: !!e.querySelector('[data-act="1"] .h2-copy') })));
     check(tiles.length === 4 && tiles.every(t => t.track), 'fixture: one tile per position, each with price and stop on its track', tiles);
+    const zones = await p2.locator('[data-pos]').evaluateAll(els => Object.fromEntries(els.map(e => [e.dataset.pos, e.querySelector('svg.h2-track').dataset.zone])));
+    check(zones.FIXTUREA === 'danger' && zones.FIXTUREB === 'profit' && zones.FIXTUREC === 'hold' && zones.FIXTURED === 'hold', 'fixture: the track itself shows exit (dot in the exit zone), profit (dot in the profit zone), hold (between)', zones);
+    check(await p2.locator('[data-pos] .h2-zdanger').count() === 4 && await p2.locator('[data-pos] .h2-zprofit').count() === 4, 'fixture: every track carries an exit zone and a profit zone');
+    const tw = await p2.locator('[data-pos] svg.h2-track').first().evaluate(e => e.getBoundingClientRect());
+    check(tw.width >= 600 && tw.height >= 75, 'fixture: each track is drawn large (>= 600 x 75 px at 1600)', { w: tw.width, h: tw.height });
+    const ovl = await p2.evaluate(overlaps); check(ovl.length === 0, 'fixture: no track label overlaps, is clipped, or sits under a button (1600)', ovl);
     const rank = { exit: 0, trim: 1, buy: 2, check: 3, hold: 4 };
     check(tiles.every((t, i) => i === 0 || rank[tiles[i - 1].k] <= rank[t.k]), 'fixture: tiles sorted exit, trim, hold', tiles.map(t => t.k));
     check(tiles.filter(t => t.copy).map(t => t.s).sort().join() === 'FIXTUREA,FIXTUREB', 'fixture: Copy order only on tiles whose decision carries a quantity', tiles);
@@ -165,8 +204,23 @@ async function at390(page, tag) {
     await p2.locator('[data-el=H2-DRAWERS] summary', { hasText: 'Read all values' }).click();
     if (ROUND) await p2.screenshot({ path: path.join(out, `v2_fixture_r${ROUND}_1600.png`) });
     await at390(p2, 'fixture');
+    const ovl390 = await p2.evaluate(overlaps); check(ovl390.length === 0, 'fixture: no track label overlaps at 390', ovl390);
     if (ROUND) await p2.screenshot({ path: path.join(out, `v2_fixture_r${ROUND}_390.png`), fullPage: true });
-    await c2.close();
+ await c2.close();
+    // ---------- pass 3: SYNTHETIC fixture at the slot maximum (8 positions) ----------
+    const c3 = await browser.newContext({ viewport: { width: 1600, height: 1000 } }); const p3 = await c3.newPage();
+    p3.on('pageerror', e => errors.push(e.message));
+    await p3.route('**/data/positions_copilot.json*', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture(realPf, true)) }));
+    await p3.goto(`${BASE}/#holdings`); await p3.locator('[data-pos]').first().waitFor({ timeout: 20000 }); await p3.waitForTimeout(1200);
+    check(await p3.locator('[data-pos]').count() === 8, 'fixture8: eight tiles');
+    const h8 = await p3.evaluate(() => document.documentElement.scrollHeight); check(h8 <= 1000, 'fixture8: eight holdings fit one 1600x1000 viewport', h8);
+    const o8 = await p3.evaluate(overlaps); check(o8.length === 0, 'fixture8: no track label overlaps, is clipped, or sits under a button', o8);
+    const fw8 = await p3.evaluate(faceWords); check(fw8.words <= 180, 'fixture8: face words <= 180', fw8.words);
+    if (ROUND) await p3.screenshot({ path: path.join(out, `v2_fixture8_r${ROUND}_1600.png`) });
+    await p3.setViewportSize({ width: 390, height: 1000 }); await p3.waitForTimeout(700);
+    const o8s = await p3.evaluate(overlaps); check(o8s.length === 0, 'fixture8: no track label overlaps at 390', o8s);
+    if (ROUND) await p3.screenshot({ path: path.join(out, `v2_fixture8_r${ROUND}_390.png`), fullPage: true });
+    await c3.close();
     summary = { realWords: real.words, realVisuals: real.visuals };
     check(errors.length === 0, 'No runtime page errors', errors);
   } catch (e) { checks.push({ pass: false, error: String(e.stack || e) }); }

@@ -47,14 +47,14 @@ export function CheckBars({ s, rs, gates }: { s: string; rs?: number | null; gat
 export function GateStrip({ gates }: { gates: GateRow[] }) {
   return (
     <span className="su2-gates" data-el="S2-GATES" title={gates.map((g) => `${g.label} ${g.value}: ${g.status.toLowerCase()}${g.soft ? " (soft margin, not pass or fail)" : ""}`).join(" · ")}>
-      <svg viewBox="0 0 300 30" className="su2-gs" role="img" aria-label={`Five hard gates: ${gates.filter((g) => g.status === "PASS").length} pass`}>
+      <svg viewBox="0 0 420 30" className="su2-gs" role="img" aria-label={`Five hard gates: ${gates.filter((g) => g.status === "PASS").length} pass`}>
         <defs><pattern id="su2-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="var(--text)" strokeWidth="1" /></pattern></defs>
         {gates.map((g, i) => {
-          const x0 = i * 60, w = (Math.max(0, Math.min(2, g.pctOfThreshold ?? (g.status === "PASS" ? 1 : 0.5))) / 2) * 52;
+          const x0 = i * 84, w = (Math.max(0, Math.min(2, g.pctOfThreshold ?? (g.status === "PASS" ? 1 : 0.5))) / 2) * 76;
           return (
             <g key={g.id} data-gate={g.id} data-status={g.status}>
-              <rect x={x0} y="2" width="52" height="8" fill="var(--sunken)" />
-              <line x1={x0 + 26} x2={x0 + 26} y1="0" y2="12" stroke="var(--hair-strong)" />
+              <rect x={x0} y="2" width="76" height="8" fill="var(--sunken)" />
+              <line x1={x0 + 38} x2={x0 + 38} y1="0" y2="12" stroke="var(--hair-strong)" />
               <rect x={x0} y="2" width={w} height="8" fill={g.status === "PASS" ? "var(--text)" : g.status === "NEAR" ? "url(#su2-hatch)" : "var(--page)"} stroke="var(--text)" strokeWidth={g.status === "FAIL" ? 1 : 0} />
               <text data-chart-label x={x0} y="24" className="su2-gt">{`${g.label} ${g.value}`}</text>
             </g>

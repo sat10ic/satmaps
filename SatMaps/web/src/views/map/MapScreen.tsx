@@ -156,7 +156,7 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
   /* The treemap is laid out at the column's own width (never scaled): 1600 → about 1000 × 590; 390 → phone width × 380 with sector tiles only. */
   useEffect(() => {
     const el = colRef.current; if (!el) return;
-    const f = () => { const w = Math.max(280, Math.floor(el.clientWidth) - 4); const H = small ? 380 : 596; setDim((d) => (d.W === w && d.H === H ? d : { W: w, H })); };
+    const f = () => { const w = Math.max(280, Math.floor(el.clientWidth) - 4); const H = small ? 380 : 580; /* 9 Nov: 596 → 580 to make room for the hatch key line under the map (1000 px fit) */ setDim((d) => (d.W === w && d.H === H ? d : { W: w, H })); };
     f(); const ro = new ResizeObserver(f); ro.observe(el); return () => ro.disconnect();
   }, [slice, small]);
   const { W, H } = dim;
@@ -310,7 +310,7 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
   const colourWord = COLOURS.find(([k]) => k === colour)?.[1] ?? "Return";
   const drawers = (
     <div className="t2-drawers m2-drawers" data-el="M2-DRAWERS">
-      <div className="m2-explrow"><p className="coherence-explainer t2-explain" data-explains="map" data-el="M2-EXPLAIN">{MAP_V2_EXPLAIN}</p><span className="t2-keys">Older views: LAB › Retired</span></div>
+      <p className="coherence-explainer t2-explain" data-explains="map" data-el="M2-EXPLAIN">{MAP_V2_EXPLAIN}</p>
       <div className="t2-drow">
         <Lazy label={`Read all values (${view.listAll.length})`} el="M2-D-VALUES">{() => <ValueTable items={view.listAll} mkt={mkt} onOpen={openItem} />}</Lazy>
         <Lazy label="Sector lead, 20 sessions" el="M2-D-LEAD">{() => <SectorHeat rows={secRows} moodOf={moodOf} onOpen={(s) => setStack([{ kind: "all" }, { kind: "sector", name: s }])} />}</Lazy>
@@ -403,7 +403,7 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
             </div>
           </div>
           </div>
-          <p className="m2-tkey" data-el="M2-TKEY" data-chart-label><span><i className="k-more" />+N more = small groups folded together, click to open</span><span><i className="k-one" />stripes = one stock made most of the move</span></p>
+          <p className="m2-tkey" data-el="M2-TKEY" data-chart-label><span><i className="k-more" />+N more = small groups folded together, click to open</span><span><i className="k-one" />stripes = one stock made most of the move</span><span className="t2-keys m2-older">Older views: LAB › Retired</span></p>
           </Block>
           {!small && drawers}
           {!small && footer}

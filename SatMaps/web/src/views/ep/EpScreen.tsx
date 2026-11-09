@@ -25,7 +25,7 @@ import { usePeDoc } from "@/components/pe/PeEngine";
 import { at } from "@/lib/polyEngine";
 import { HoverTerm } from "@/components/HoverTerm";
 import { MOOD_OF_STATE, type Mood } from "@/lib/deskData";
-import { Band, Block, BuyBars, Holders, JumpList, Multiples, NextDay, EP_V2_EXPLAIN, type MState, type MoodCal, type ShowF, type SortF, type StF, type Strip as EpStrip, type TypF } from "./EpV2";
+import { useFitRows, Band, Block, BuyBars, Holders, JumpList, Multiples, NextDay, EP_V2_EXPLAIN, type MState, type MoodCal, type ShowF, type SortF, type StF, type Strip as EpStrip, type TypF } from "./EpV2";
 import { brokeShare, epVerdict, type EpLane, type Ladder } from "./epV2Data";
 import "../tonight/tonight-v2.css";
 import "./ep-v2.css";
@@ -73,10 +73,11 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
   const small = useSmall();
   const [typ, setTyp] = useState<TypF>("all"); const [stF, setStF] = useState<StF>("all"); const [show, setShow] = useState<ShowF>("all");
   const [epTable, setEpTable] = useState(() => takeLabIntent("ep-table")); const [sort, setSort] = useState<SortF>("new"); const [q, setQ] = useState("");
-  const [allStates, setAllStates] = useState(false); const [valsOpen, setValsOpen] = useState(false);
+  const [allStates, setAllStates] = useState(false); const [more, setMore] = useState<"buy" | "list" | null>(null);
+  const [buyRef, buyN] = useFitRows(small, !!D); const [listRef, listN] = useFitRows(small, !!D); const [valsOpen, setValsOpen] = useState(false);
   const [sel, setSel] = useState<string | null>(null); const [learn, setLearn] = useState(false);
   useEffect(() => { fetch("/data/ep.json").then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(setD).catch((e: unknown) => setErr(String(e))); }, []);
-  useEffect(() => { const k = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") { if (sel) setSel(null); else setLearn(false); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [sel]);
+  useEffect(() => { const k = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") { if (sel) setSel(null); else if (more) setMore(null); else setLearn(false); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [sel, more]);
   const list = useMemo(() => {
     if (!D) return []; const n = q.trim().toUpperCase();
     const L = D.recent.filter((e) => (typ === "all" || e.type === typ) && (stF === "all" || e.state === stF) && (show !== "act" || e.actionable) && (show !== "grp" || (e.state !== "Broken" && e.rk != null && e.rk <= 20)) && (!n || e.s.includes(n)));
@@ -104,8 +105,8 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
           </Block>
         </div>
         <div className="e2-bot">
-          <Block n={3} q="Which can I still buy?" el="E2-B3" side={<span className="t2-side">{`${C.actionable} worth watching`}</span>}><BuyBars R={R} onOpen={setSel} small={small} /></Block>
-          <Block n={4} q="How is each jump doing?" el="E2-B4"><JumpList list={list} total={R.length} nAct={C.actionable} nGrp={topG.length} typ={typ} setTyp={setTyp} stF={stF} setStF={setStF} show={show} setShow={setShow} sort={sort} setSort={setSort} q={q} setQ={setQ} sel={sel} onOpen={setSel} callWord={(s) => callWordFor(DR, s, "EARNINGS_REACTION")} hoverExtra={(s) => k1Hover(DR, s, "EARNINGS_REACTION")} /></Block>
+          <Block n={3} q="Which can I still buy?" el="E2-B3" side={<span className="t2-side">{`${C.actionable} worth watching`}</span>}><BuyBars R={R} onOpen={setSel} small={small} limit={buyN} onMore={() => setMore("buy")} listRef={buyRef} /></Block>
+          <Block n={4} q="How is each jump doing?" el="E2-B4"><JumpList list={list} total={R.length} nAct={C.actionable} nGrp={topG.length} typ={typ} setTyp={setTyp} stF={stF} setStF={setStF} show={show} setShow={setShow} sort={sort} setSort={setSort} q={q} setQ={setQ} sel={sel} onOpen={setSel} callWord={(s) => callWordFor(DR, s, "EARNINGS_REACTION")} hoverExtra={(s) => k1Hover(DR, s, "EARNINGS_REACTION")} limit={listN} onMore={() => setMore("list")} listRef={listRef} /></Block>
           <Block n={5} q="Did the next day confirm?" el="E2-B5"><NextDay R={R} rows={D.study.rows} onOpen={setSel} /></Block>
         </div>
         <div className="t2-drawers" data-el="E2-DRAWERS">
@@ -127,6 +128,13 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
             </div>
           </div>)}
         {learn && <Learn D={D} onClose={() => setLearn(false)} />}
+        {more && !item && (
+          <div className="np-scrim" onClick={() => setMore(null)}>
+            <div className="sm-drawer ed-drawer e2-fulllist" role="dialog" aria-modal="true" aria-label={more === "buy" ? "Every name that can still be bought" : "Every jump, last 60 sessions"} onClick={(e) => e.stopPropagation()}>
+              <div className="e2 e2-fl"><p className="e2-flh"><b>{more === "buy" ? `Which can I still buy? · all ${C.actionable}` : `How is each jump doing? · ${list.length} of ${R.length}`}</b><button type="button" className="t2-open" onClick={() => setMore(null)}>close ✕</button></p>
+                {more === "buy" ? <BuyBars R={R} onOpen={setSel} small={small} /> : <JumpList list={list} total={R.length} nAct={C.actionable} nGrp={topG.length} typ={typ} setTyp={setTyp} stF={stF} setStF={setStF} show={show} setShow={setShow} sort={sort} setSort={setSort} q={q} setQ={setQ} sel={sel} onOpen={setSel} callWord={(s) => callWordFor(DR, s, "EARNINGS_REACTION")} hoverExtra={(s) => k1Hover(DR, s, "EARNINGS_REACTION")} />}</div>
+            </div>
+          </div>)}
       </div>
     </div>
   );

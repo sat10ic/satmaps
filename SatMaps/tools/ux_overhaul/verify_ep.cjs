@@ -76,6 +76,9 @@ function visuals() {
     check(vw === expect, 'Verdict word carries the mood (moodVerdictWord of by_mood[effective])', {vw, expect, word:bm?.word, n:bm?.n});
     const vtext = await page.locator('[data-el=E2-VERDICT]').evaluate(e => { const c = e.cloneNode(true); c.querySelectorAll('.hover-card').forEach(x=>x.remove()); return c.textContent; });
     check(!/PROVEN|UNTESTED|PROMISING|CONTRADICTED/.test(vtext), 'No evidence word on the face (hover only)', vtext);
+    const bl = lane?.by_mood?.[large];
+    const vlt = await page.locator('[data-el=E2-VERDICT-LARGE]').evaluate(e => { const c = e.cloneNode(true); c.querySelectorAll('.hover-card').forEach(x=>x.remove()); return c.textContent; });
+    check(/8–12%/.test(vlt) && vlt.includes(large) && ((bl?.n ?? 0) < 20 ? /not enough proof yet/i.test(vlt) : /being tested|works|not working/i.test(vlt)), 'Second verdict = same 8–12% lane, large-cap mood cell; "Not enough proof yet" when n < 20', {vlt, n:bl?.n, word:bl?.word});
     // block 2: small multiples
     const mp = await page.locator('[data-el=E2-MULT] svg.e2-mp').evaluateAll(els => els.map(e => ({k:e.dataset.panel, series:+e.dataset.series, pts:e.querySelectorAll('circle.e2-pt').length})));
     check(mp.length === 4 && mp.every(p => p.series <= 1), 'Small multiples: 4 panels, one mood line each in this state', mp);
@@ -88,23 +91,41 @@ function visuals() {
     const scopeAll = await page.locator('[data-el=E2-MULT-SCOPE]').innerText();
     check(mpAll.some(n=>n>1) && /all states/.test(scopeAll), 'One click "all states" draws every mood line', {mpAll, scopeAll: scopeAll.slice(0,80)});
     await page.locator('[data-el=E2-ALLSTATES]').click(); await page.waitForTimeout(200);
-    // block 3: ranked bars
-    const buy = await page.locator('[data-el=E2-BUY] li.e2-brow').evaluateAll(els => els.map(e => +e.dataset.riskAdr));
-    check(buy.length === ep.counts.actionable, 'Can-still-buy rows = counts.actionable', {rows:buy.length});
-    check(buy.every((v,i)=> i===0 || v >= buy[i-1]), 'Ranked by distance to the stop, closest first');
+    // block 3: stop-distance dot plot, whole rows + "+N more"
+    const buy = await page.locator('[data-el=E2-BUY] li.e2-brow').evaluateAll(els => els.map(e => ({adr:+e.dataset.riskAdr, drift:e.dataset.drift, dot:!!e.querySelector('svg.e2-rbar .e2-glyph'), stop:!!e.querySelector('svg.e2-rbar line.e2-stop'), bar:!!e.querySelector('svg.e2-rbar rect.e2-bar')})));
+    const actn = ep.recent.filter(e=>e.actionable).sort((a,b)=>(a.riskAdr??9)-(b.riskAdr??9));
+    check(buy.every((v,i)=> Math.abs(v.adr - actn[i].riskAdr) < 1e-9), 'Buy rows follow the riskAdr order of actionable names, closest first', buy.length);
+    check(buy.every(v=>v.dot && v.stop && !v.bar), 'Stop distance drawn as a dot from one shared stop line (no heavy bars)');
+    check(buy.every((v,i)=> v.drift !== '' && Number(v.drift) === actn[i].drift), 'Since-jump column = recent[].drift on every row (delayed rows included)');
     check(/ranked by/.test(await page.locator('[data-el=E2-BUY] [data-rank-header]').innerText()), 'Buy list states its rank basis');
-    // block 4: list + filters
+    const moreB = await page.locator('[data-el=E2-BUY] [data-el=E2-MORE]').innerText().catch(()=>'');
+    check(buy.length === ep.counts.actionable || moreB.includes(`+${ep.counts.actionable - buy.length} more`), 'Buy list: shown rows + "+N more" = counts.actionable', {shown:buy.length, moreB});
+    const whole = await page.evaluate(() => [...document.querySelectorAll('.e2-blist,.e2-llist')].map(ol => { const cs = getComputedStyle(ol); const last = ol.lastElementChild?.getBoundingClientRect(); return {scroll: ol.scrollHeight > ol.clientHeight + 1 || /auto|scroll/.test(cs.overflowY), lastBottom: last ? last.bottom : 0}; }));
+    check(whole.every(w => !w.scroll && w.lastBottom <= 1000), 'Lists end on a whole row inside the viewport, no inner scroll', whole);
+    await page.locator('[data-el=E2-BUY] [data-el=E2-MORE]').click(); await page.waitForTimeout(300);
+    check(await page.locator('[role=dialog] li.e2-brow').count() === ep.counts.actionable, '"+N more" opens the full buy list');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+    // block 4: list + filters (behind one filter control)
     const lrows = await page.locator('[data-el=E2-LIST] li.e2-lrow').count();
-    check(lrows === ep.recent.length, 'Jump list: every recent jump has a row', lrows);
+    const moreL = await page.locator('[data-el=E2-LIST] [data-el=E2-MORE]').innerText().catch(()=>'');
+    check(moreL.includes(`+${ep.recent.length - lrows} more`), 'Jump list: shown rows + "+N more" = recent.length', {lrows, moreL});
     check(await page.locator('[data-el=E2-LIST] li.e2-lrow svg.e2-hb').count() === lrows, 'Every row carries a hold bar');
+    check(await page.locator('[data-el=E2-LIST] select').count() === 0, 'Default face shows no dropdowns (one filter control)');
     const lh = await page.locator('[data-el=E2-LIST] [data-rank-header]').innerText();
     check(/sorted by/.test(lh) && /all states \(no per-mood data yet\)/.test(lh), 'List header: sort basis + "all states (no per-mood data yet)"', lh);
+    await page.locator('[data-el=E2-FILTER]').click();
     await page.locator('[data-el=E2-LIST] select[aria-label="Hold state"]').selectOption('Holding'); await page.waitForTimeout(200);
-    check(await page.locator('[data-el=E2-LIST] li.e2-lrow').count() === rs.Holding, 'State filter Holding = counts.recentStates.Holding');
+    const hn = Math.min(rs.Holding, lrows) ;
+    const hRows = await page.locator('[data-el=E2-LIST] li.e2-lrow').evaluateAll(els=>els.map(e=>e.dataset.state));
+    check(hRows.length === hn && hRows.every(x=>x==='Holding'), 'State filter Holding shows only holders', hRows.length);
     await page.locator('[data-el=E2-LIST] select[aria-label="Hold state"]').selectOption('all');
+    await page.locator('[data-el=E2-FILTER]').click();
     await page.locator('[data-group="Broken"] .e2-glabel').click(); await page.waitForTimeout(200);
-    check(await page.locator('[data-el=E2-LIST] li.e2-lrow').count() === rs.Broken, 'Waffle group label filters the list');
+    check((await page.locator('[data-el=E2-LIST] li.e2-lrow').evaluateAll(els=>els.map(e=>e.dataset.state))).every(x=>x==='Broken'), 'Waffle group label filters the list');
     await page.locator('[data-group="Broken"] .e2-glabel').click(); await page.waitForTimeout(200);
+    await page.locator('[data-el=E2-LIST] [data-el=E2-MORE]').click(); await page.waitForTimeout(300);
+    check(await page.locator('[role=dialog] li.e2-lrow').count() === ep.recent.length, '"+N more" opens the full jump list');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(200);
     // block 5
     const d2 = ep.recent.filter(e=>e.age>=1&&e.age<=10);
     const dots = await page.locator('[data-el=E2-D2] g.e2-hit').evaluateAll(els=>els.map(e=>e.dataset.ft));

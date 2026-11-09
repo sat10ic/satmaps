@@ -112,7 +112,7 @@ export function moodRows(lanes: DeskLane[] | null | undefined, snipe: Record<str
         hover: `${m}: ${tone === "thin" ? `Not enough proof yet (${n ?? 0} cases, need ${N_PROOF}). ` : ""}${bm?.word ?? "no row"} · ${bm?.number ?? "no study row for this mood"}` };
     });
     const asof = MOODS.map((m) => l.by_mood?.[m]?.asof).filter(Boolean).sort().pop() ?? null;
-    return { id: l.id, name: LANE_NAMES[l.label] ?? l.label, unit: "lift" as const, cells, asof, hover: `${l.label} (${l.id}) · source ${l.source ?? "?"} · lift = gain over random picks over 20 sessions, in normal days` };
+    return { id: l.id, name: LANE_NAMES[l.label] ?? l.label, unit: "lift" as const, cells, asof, hover: `${l.label} (${l.id}) · source ${l.source ?? "?"} · number = mean forward close return 20 sessions after the signal, in ADR20 units (normal days), minus the mean of 10 matched random picks (decision_strip.json lanes[].by_mood.<mood>.number)` };
   });
   const tm = today ?? "bumpy";
   rows.sort((a, b) => (b.cells.find((c) => c.mood === tm)?.n ?? -1) - (a.cells.find((c) => c.mood === tm)?.n ?? -1));
@@ -125,7 +125,7 @@ export function moodRows(lanes: DeskLane[] | null | undefined, snipe: Record<str
       return { mood: m, n, mean: tone === "thin" ? null : w!.meanR ?? null, lo: tone === "thin" ? null : w!.ci95?.[0] ?? null, hi: tone === "thin" ? null : w!.ci95?.[1] ?? null, tone, word: null,
         hover: `${m}: last ${n ?? 0} dip buys${w?.from ? ` ${w.from} to ${w.to}` : ""} · average ${w?.meanR != null ? `${w.meanR >= 0 ? "+" : "−"}${Math.abs(w.meanR).toFixed(2)}` : "–"} per ₹1 risked${w?.ci95 ? `, likely range ${w.ci95[0]} to ${w.ci95[1]}` : ", range needs more sessions"}` };
     });
-    rows.push({ id: "SNIPE_LEDGER", name: "Buying the dip in leaders (live ledger, per ₹1 risked)", unit: "R", cells, asof: null, hover: "snipe_ledger_summary.json byMood.<mood>.last40 · realised result per ₹1 risked after costs, last 40 trades in that mood; no evidence word per mood (the lane word is in block 1)" });
+    rows.push({ id: "SNIPE_LEDGER", name: "Buying the dip in leaders (live ledger)", unit: "R", cells, asof: null, hover: "snipe_ledger_summary.json byMood.<mood>.last40 · realised result per ₹1 risked after costs, last 40 trades in that mood; no evidence word per mood (the lane word is in block 1)" });
   }
   return rows;
 }

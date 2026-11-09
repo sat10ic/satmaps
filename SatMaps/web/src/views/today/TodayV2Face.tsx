@@ -224,7 +224,7 @@ function Climb({ rows, count, total, firstRotation, incomplete, small, onOpen }:
       </h2>
       {rows.length > 0 && (
         <p className="td2-cap td2-ccap" data-chart-label="1" title={`Rank by the top 3 stocks' return over each window, of ${total} themes; top of each line = best rank in this block (#${sc[0]}), bottom = worst (#${sc[1]}).`}>
-          <span>rank by return, 3 mo → 1 wk ● · today ○</span><span>▲ places 3 mo → 1 wk</span><span>stocks up, 10 sessions</span>
+          <span>rank by each window's return: 3 mo → 1 wk ● · today ○</span><span>▲ places 3 mo → 1 wk</span><span>stocks up, 10 sessions</span>
         </p>
       )}
       <div className="td2-crows">

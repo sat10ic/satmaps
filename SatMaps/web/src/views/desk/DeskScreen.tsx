@@ -145,7 +145,7 @@ function Where({ d, small, effMood, onNav }: { d: Data; small: boolean; effMood:
               <Tile large={largeMood} small={effMood} />
             </div>
           ) : <Missing el="D1-RIBBON">Mood history missing tonight (mood calendar file not loaded).</Missing>}
-          {ribbon && <p className="desk-cap" data-chart-label="1"><span><Key m="sunny" /> sunny <Key m="bumpy" /> bumpy <Key m="stormy" /> stormy</span><span>large-cap mood · last {ribbon.length} sessions</span><span>tonight, two tiers →</span></p>}
+          {ribbon && <p className="desk-cap" data-chart-label="1"><span><Key m="sunny" /> sunny <Key m="bumpy" /> bumpy <Key m="stormy" /> stormy</span><span>large-cap mood · last {ribbon.length} sessions</span><span className="desk-cap-tile">tonight, two tiers →</span></p>}
           <div className="desk-where-meters">
             {ms ? <Absorb a={ms.absorption} /> : null}
             {ms ? <OddsStrip t={ms.transitions} router={router} /> : <Missing>Market state file missing: no backdrop, gauge or odds tonight.</Missing>}
@@ -189,7 +189,7 @@ function Absorb({ a }: { a: MarketState["absorption"] }) {
 function OddsStrip({ t, router }: { t: MarketState["transitions"]; router: string | null }) {
   const o = oddsView(t);
   const day = shortDay(t?.asof);
-  if (!o.any) return <p className="desk-grey" data-el="D1-ODDS" title={`market_state.json transitions: ${t?.not_covered ?? "no fields"}`}>Odds the mood holds: not computed for {day}.</p>;
+  if (!o.any) return <p className="desk-grey" data-el="D1-ODDS" title={`market_state.json transitions: ${t?.not_covered ?? "no fields"}`}>Mood odds: not computed for {day}.</p>;
   return (
     <div className="desk-odds" data-el="D1-ODDS" title="market_state.json transitions.p_holds, median_run_sessions (large-cap router basis)">
       <span className="desk-ml" data-chart-label="1">large caps' {moodWord(t?.state ?? router)} spell holds</span>
@@ -210,7 +210,7 @@ function Lanes({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t
   return (
     <Block n={2} title={`What works in ${mood} markets?`} open={["lab", "LAB"]} onNav={onNav}>
       <p className="desk-answer" data-el="D2-ANSWER">{worksSentence(drawn, thin)}</p>
-      <p className="desk-scope" data-el="D2-SCOPE" title={`Tonight's mood = small and mid state (decision_strip.json state.effective_state); other moods drawn beside it from the same lanes[].by_mood fields`}>in this state ({mood}, outlined) · all states beside it · studies to {shortDay(asof)} · dip-buys: last 40 trades</p>
+      <p className="desk-scope" data-el="D2-SCOPE" title={`Tonight's mood = small and mid state (decision_strip.json state.effective_state); other moods drawn beside it from the same lanes[].by_mood fields`}>in this state ({mood}, outlined) · all states beside it · studies to {shortDay(asof)}</p>
       {drawn.length > 0 ? (
         <div className="desk-sm" data-el="D2-SM" role="table" aria-label="Lanes by market mood">
           <div className="desk-sm-h" role="row" data-chart-label="1">
@@ -223,7 +223,7 @@ function Lanes({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t
       ) : <Missing el="D2-SM">No lane has 20 or more cases in {mood} markets yet.</Missing>}
       {thin.length > 0 && (
         <p className="desk-thin" data-el="D2-THIN" title={thin.map((r) => r.cells[mood].hover).join("\n")}>
-          <span className="desk-thin-h">Not enough proof yet (under 20 cases):</span>{" "}
+          <span className="desk-thin-h" title="fewer than 20 cases in this mood">Not enough proof yet:</span>{" "}
           {countedThin.map((r) => <span key={r.id} className="desk-thin-i">{cap(r.short)} <Squares n={r.tonight} /></span>)}
           {nullTonight.length > 0 && <span className="desk-thin-i">{nullTonight.map((r) => cap(r.short)).join(", ")} <em className="desk-nc">tonight not counted</em></span>}
         </p>
@@ -238,7 +238,7 @@ function SmRowView({ r, mood }: { r: SmRow; mood: Mood }) {
     <div className="desk-sm-r" role="row" data-lane={r.id} data-tone={r.tone}>
       <span className="desk-sm-n"><b data-chart-label="1">{r.name}</b><em className={`desk-vw tone-${r.tone}`}>{c.verdict}</em></span>
       {MOODS.map((m) => <CellView key={m} c={r.cells[m]} unit={r.unit} tonight={m === mood} />)}
-      <span className="desk-sm-t">{r.tonight === null ? <em className="desk-nc" title="No tonight count in this payload">not counted</em> : <Squares n={r.tonight} />}</span>
+      <span className="desk-sm-t">{r.id === "LEADER_PULLBACK" ? <em className="desk-nc" title="The dip-buy ledger has no count of names tonight" data-chart-label="1">—</em> : <Squares n={r.tonight} />}</span>
     </div>
   );
 }
@@ -258,7 +258,7 @@ function Squares({ n }: { n: number | null }) {
 }
 
 /* ---------- block 3: who qualifies tonight ---------- */
-const BOX = 56;
+const BOX = 68;
 function Qualify({ d, onNav, onOpen }: { d: Data; onNav: (t: string) => void; onOpen: (s: string) => void }) {
   const st = d.st;
   const big = useMemo(() => new Set((d.pr?.rows ?? []).filter((r) => r.tier === "PRESENT" || r.tier === "IGNITED").map((r) => r.s)), [d]);
@@ -388,7 +388,7 @@ function Hold({ d, onNav }: { d: Data; onNav: (t: string) => void }) {
       )}
       {onTonight.length > 0 && (
         <p className="desk-grey" data-el="D5-EXIT" title={onTonight.map(exitLine).join("\n")}>
-          {noRule.length > 0 && <>No exit rule on file for tonight's lanes: {noRule.map((l) => SHORT_LANE(l)).join(", ")}.</>}
+          {noRule.length > 0 && <>No exit rule on file: {noRule.map((l, i) => (i ? SHORT_LANE(l).toLowerCase() : SHORT_LANE(l))).join(", ")}.</>}
           {withRule.length > 0 && <> {withRule.map((l) => `${SHORT_LANE(l)}: exit rule on file`).join("; ")}.</>}
         </p>
       )}

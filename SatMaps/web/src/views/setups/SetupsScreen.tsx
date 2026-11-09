@@ -234,7 +234,7 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
             </Block>
             <Block n={4} q="What happened after past triggers?">
               <Triggers small={small} rows={D.since.all ?? D.since.rows} stats={St} sessions={D.since.sessions} />
-              <Ledger ls={(D as unknown as { ledgerSummary?: Parameters<typeof Ledger>[0]["ls"] }).ledgerSummary ?? null} mood={moodOfStrip(ds.doc)} />
+              <Ledger small={small} ls={(D as unknown as { ledgerSummary?: Parameters<typeof Ledger>[0]["ls"] }).ledgerSummary ?? null} mood={moodOfStrip(ds.doc)} />
             </Block>
           </div>
         </div>

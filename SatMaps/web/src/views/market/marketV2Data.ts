@@ -160,7 +160,7 @@ export function calendarShort(ms: unknown, fresh: unknown): string {
   const v = (k: string) => (isObj(c[k]) ? (c[k] as Obj).value : null);
   const parts: string[] = [];
   const sp = flagged(ms, fresh);
-  if (sp) parts.push(`${kindWord(sp.kind)} ${ddmm(sp.date)}${lenWord(sp.minutes)}`);
+  if (sp) parts.push(`${kindWord(sp.kind)} ${ddmm(sp.date)}`); /* its length is on the honesty line and in the hover */
   const next = s(v("next_expiry"));
   if (v("fo_expiry_week") === true) parts.push("expiry this week");
   else if (next) parts.push(`expiry ${next.slice(8)}/${next.slice(5, 7)}`);
@@ -173,7 +173,7 @@ export function calendarShort(ms: unknown, fresh: unknown): string {
 export function plainReason(r: unknown): string | null {
   const t = s(r);
   if (!t) return null;
-  return t.replace(/^NOT-COVERED:\s*/i, "").replace(/\brouter state\b/gi, "large-cap state").replace(/\bparticipant OI\b/g, "data").trim();
+  return t.replace(/^NOT-COVERED:\s*/i, "").replace(/\brouter state\b/gi, "large-cap state").replace(/\bparticipant OI\b/g, "data").replace(/ for this session$/, " this session").replace(/\bstate recorded this session$/, "state this session").trim();
 }
 /** "Will this mood hold?" has three honest states: dots (runs >= MIN_PROOF_N), too few runs (a real count below it), or not computed (null). Null is never a count. */
 export type HoldState = { kind: "dots" } | { kind: "few"; runs: number } | { kind: "none"; reason: string };

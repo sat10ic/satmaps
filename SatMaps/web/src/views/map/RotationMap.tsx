@@ -88,8 +88,7 @@ export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: Sect
                 <rect className="q-new" x={L} y={T} width={zx - L} height={zy - T} /><rect className="q-lead" x={zx} y={T} width={Rr - zx} height={zy - T} />
                 <rect className="q-lag" x={L} y={zy} width={zx - L} height={B - zy} /><rect className="q-fade" x={zx} y={zy} width={Rr - zx} height={B - zy} />
                 <line className="m2-rz" x1={L} x2={Rr} y1={zy} y2={zy} /><line className="m2-rz" x1={zx} x2={zx} y1={T} y2={B} />
-                <text className="m2-rax" x={Rr} y={H - 5} textAnchor="end" data-chart-label>20-session lead over Nifty 500 → ({sg(geo.x0, 0)} … {sg(geo.x1, 0)} points)</text>
-                <text className="m2-rax" x={zx - 4} y={T + 12} textAnchor="end" data-chart-label>↑ 5-session lead</text>
+                <text className="m2-rax" x={Rr} y={H - 5} textAnchor="end" data-chart-label>→ lead over Nifty 500, 20 sessions · ↑ lead, last 5 sessions</text>
               </g>); })()}
             {geo.qn.map((q) => <text key={q.q} className={`m2-rqn q-${q.q}`} x={q.x} y={q.y} textAnchor={q.anchor} data-chart-label data-quad-name={q.q}>{QUAD_WORD[q.q]}</text>)}
             {geo.dots.map(({ r, cx, cy, rad }) => { const q = quadOf(r.rel20!, r.rel5!); const tp = r.tail.map((t) => `${geo.X(t.x).toFixed(1)},${geo.Y(t.y).toFixed(1)}`);
@@ -101,10 +100,10 @@ export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: Sect
                   role="button" tabIndex={0} onClick={() => onOpen(r.sector)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(r.sector); } }}>
                   <title>{title}</title>
                   <circle cx={cx} cy={cy} r={rad} />
-                  <text x={lb.x} y={lb.y} textAnchor={lb.anchor} className="m2-rlab" data-chart-label>{shortSector(r.sector)}</text>
                 </g>
               );
             })}
+            <g className="m2-rlabs">{geo.dots.map(({ r }) => { const lb = geo.labels.get(r.sector)!; const q = quadOf(r.rel20!, r.rel5!); return <text key={"l" + r.sector} x={lb.x} y={lb.y} textAnchor={lb.anchor} className={`m2-rlab q-${q}`} data-chart-label data-label-for={r.sector} onClick={() => onOpen(r.sector)}>{shortSector(r.sector)}</text>; })}</g>
           </svg>
         )}
       </div>

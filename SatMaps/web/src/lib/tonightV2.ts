@@ -219,7 +219,7 @@ export function capMeter(tc: { today?: { count?: number; cap?: number } | null; 
 export function openVerdict(nPinned: number, nOrders: number, meter: CapMeter | null): { word: string; why: string } {
   if (meter?.blocked) return { word: "No new entries", why: "The daily cap is used up." };
   if (nOrders > 0) return { word: `Place ${nOrders} ${nOrders === 1 ? "order" : "orders"}`, why: `${nOrders} pinned ${nOrders === 1 ? "name is" : "names are"} ready.` };
-  return { word: "No order at the open", why: nPinned === 0 ? "Nothing pinned." : "Nothing pinned is proven yet." };
+  return { word: "No order", why: nPinned === 0 ? "Nothing pinned." : "Nothing pinned is proven yet." };
 }
 /* Per-name ruler, data-scaled: stop at the left, entry at the right, both in % of the entry price, on one shared scale.
    close = presence parts.dcr (close as a share of the day's range); the day's range runs from the stop (today's low)

@@ -180,6 +180,15 @@
   },
   {
     "pass": true,
+    "message": "Second verdict = same 8–12% lane, large-cap mood cell; \"Not enough proof yet\" when n < 20",
+    "details": {
+      "vlt": "Same 8–12% setup in sunny markets (today's large-cap mood): being tested",
+      "n": 32,
+      "word": "UNTESTED"
+    }
+  },
+  {
+    "pass": true,
     "message": "Small multiples: 4 panels, one mood line each in this state",
     "details": [
       {
@@ -228,14 +237,16 @@
   },
   {
     "pass": true,
-    "message": "Can-still-buy rows = counts.actionable",
-    "details": {
-      "rows": 27
-    }
+    "message": "Buy rows follow the riskAdr order of actionable names, closest first",
+    "details": 13
   },
   {
     "pass": true,
-    "message": "Ranked by distance to the stop, closest first"
+    "message": "Stop distance drawn as a dot from one shared stop line (no heavy bars)"
+  },
+  {
+    "pass": true,
+    "message": "Since-jump column = recent[].drift on every row (delayed rows included)"
   },
   {
     "pass": true,
@@ -243,12 +254,45 @@
   },
   {
     "pass": true,
-    "message": "Jump list: every recent jump has a row",
-    "details": 75
+    "message": "Buy list: shown rows + \"+N more\" = counts.actionable",
+    "details": {
+      "shown": 13,
+      "moreB": "+14 more · open the full list of 27 names"
+    }
+  },
+  {
+    "pass": true,
+    "message": "Lists end on a whole row inside the viewport, no inner scroll",
+    "details": [
+      {
+        "scroll": false,
+        "lastBottom": 894.828125
+      },
+      {
+        "scroll": false,
+        "lastBottom": 900.828125
+      }
+    ]
+  },
+  {
+    "pass": true,
+    "message": "\"+N more\" opens the full buy list"
+  },
+  {
+    "pass": true,
+    "message": "Jump list: shown rows + \"+N more\" = recent.length",
+    "details": {
+      "lrows": 13,
+      "moreL": "+62 more · open the full list of 75 jumps"
+    }
   },
   {
     "pass": true,
     "message": "Every row carries a hold bar"
+  },
+  {
+    "pass": true,
+    "message": "Default face shows no dropdowns (one filter control)"
   },
   {
     "pass": true,
@@ -257,11 +301,16 @@
   },
   {
     "pass": true,
-    "message": "State filter Holding = counts.recentStates.Holding"
+    "message": "State filter Holding shows only holders",
+    "details": 13
   },
   {
     "pass": true,
     "message": "Waffle group label filters the list"
+  },
+  {
+    "pass": true,
+    "message": "\"+N more\" opens the full jump list"
   },
   {
     "pass": true,
@@ -310,10 +359,10 @@
     "details": 0
   },
   {
-    "pass": true,
+    "pass": false,
     "message": "Face words <= 180 (svg, chart labels, hovers, closed drawers, rows scrolled out of view excluded)",
     "details": {
-      "words": 178,
+      "words": 188,
       "parts": [
         "Mood: bumpy for small and mid caps (choppy)",
         "large caps sunny (expanding)",
@@ -326,7 +375,7 @@
         "Being tested in bumpy markets",
         "Jump days of 8–12% beat random picks so far, not yet by enough to trust.",
         "Watch the ones still holding.",
-        "Large caps: being tested in sunny markets",
+        "Same 8–12% setup in sunny markets (today's large-cap mood): being tested",
         "2",
         "What usually happens after a jump?",
         "all states",
@@ -335,9 +384,12 @@
         "Which can I still buy?",
         "27 worth watching",
         "ranked by stop distance, closest first · all states (no per-mood data yet)",
+        "+14 more · open the full list of 27 names",
         "4",
         "How is each jump doing?",
+        "filter",
         "sorted by newest first · 75 of 75 · last 60 sessions · all states (no per-mood data yet)",
+        "+62 more · open the full list of 75 jumps",
         "5",
         "Did the next day confirm?",
         "5 of 16 confirmed",
@@ -347,11 +399,7 @@
         "holding = still above 70% of the jump-day range · ring = can still be bought · stop = the jump-day low",
         "Full study",
         "Read all values",
-        "Learn: how a jump is found →",
-        "all jumps",
-        "any state",
-        "show all",
-        "newest first"
+        "Learn: how a jump is found →"
       ]
     }
   },
@@ -369,11 +417,11 @@
       },
       {
         "block": "E2-B3",
-        "svg": 54
+        "svg": 39
       },
       {
         "block": "E2-B4",
-        "svg": 225
+        "svg": 39
       },
       {
         "block": "E2-B5",
