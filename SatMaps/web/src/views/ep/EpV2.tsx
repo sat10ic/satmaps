@@ -112,7 +112,7 @@ export function Holders({ R, all, lane, eff, large, onOpen, onState, stF, small 
       </p>
       <div className="e2-act-row">
         <p className="e2-action" data-el="E2-ACTION">Watch the ones still holding.</p>
-        <p className="e2-tier" data-el="E2-VERDICT-LARGE"><HoverTerm term={`Evidence ${vl.evidence} · ${vl.mood ?? "mood not read"}`} detail={`EP gap 8–12% lane, decision_strip.json by_mood.${vl.mood} (n ${vl.n ?? "–"}): ${vl.number}. Below 20 cases this reads "Not enough proof yet".`}>{`Same 8–12% setup in sunny markets (today's large-cap mood): ${vl.word.charAt(0).toLowerCase()}${vl.word.slice(1).replace(/ in sunny markets$/, "")}`}</HoverTerm></p>
+        <p className="e2-tier" data-el="E2-VERDICT-LARGE"><HoverTerm term={`Evidence ${vl.evidence} · ${vl.mood ?? "mood not read"}`} detail={`EP gap 8–12% lane, decision_strip.json by_mood.${vl.mood} (n ${vl.n ?? "–"}): ${vl.number}. Below 20 cases this reads "Not enough proof yet".`}>{`8–12% jumps, sunny markets (large caps today): ${vl.word.charAt(0).toLowerCase()}${vl.word.slice(1).replace(/ in sunny markets$/, "")}`}</HoverTerm></p>
       </div>
     </div>
   );
@@ -189,7 +189,7 @@ export function useFitRows(small: boolean, ready: boolean, reserve = 96): [React
 }
 export function MoreLine({ shown, total, what, onMore }: { shown: number; total: number; what: string; onMore: () => void }) {
   if (total <= shown) return <p className="e2-more is-none" aria-hidden="true" />;
-  return <p className="e2-more"><button type="button" className="t2-open" data-el="E2-MORE" onClick={onMore}>{`+${total - shown} more · open the full list of ${total} ${what}`}</button></p>;
+  return <p className="e2-more"><button type="button" className="t2-open" data-el="E2-MORE" onClick={onMore}>{`+${total - shown} more · open all ${total}`}</button></p>;
 }
 
 /* ---------- block 3: can still be bought, ranked by distance to the stop, closest first.

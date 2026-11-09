@@ -132,3 +132,46 @@ span.f2-gname { cursor: default; font-weight: 400; color: var(--text-2); white-s
   .f2-slab .f2-sl.is-tight::before { background: #5b5750; } .f2-slab .f2-sl.is-ultra::before { background: var(--text); }
   .f2-slab .f2-sl.is-end { display: block; }
 }
+
+/* ---- round 7: emphasis (lead groups at full strength, the rest quieter), aligned heat matrix, zoomed edge plot ---- */
+.f2-g.is-lead { grid-template-columns: minmax(0, 1fr) 84px 420px 220px; min-height: 28px; }
+.f2-g.is-lead .f2-gname { font-size: 14px; white-space: normal; overflow: visible; line-height: 1.15; }
+.f2-g.is-lead .f2-ecount { font-style: normal; font-weight: 400; font-size: 12px; color: var(--f2-rust); }
+.f2-g.is-lead.f2-ghead { min-height: 16px; }
+.f2-ghead .f2-hx { display: flex; justify-content: space-between; gap: 6px; }
+.f2-ghead .f2-hx b { font-weight: 400; white-space: nowrap; }
+.f2-ghead .f2-ax b { white-space: nowrap; }
+.f2-together { border-bottom: 1px solid var(--text); }
+.f2-together .is-cap { font-size: 12px; font-weight: 600; color: var(--text-2); font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; cursor: default; }
+.f2-tcap { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); text-align: right; }
+.f2-tu { fill: rgba(47,125,79,.85); } .f2-td { fill: rgba(179,65,43,.85); }
+.f2-qh { margin: 8px 0 0; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--hair-strong); padding-bottom: 1px; }
+.f2-quiet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+.f2-g.is-quiet { grid-template-columns: minmax(0, 1fr) 66px 150px; min-height: 19px; opacity: .72; }
+.f2-g.is-quiet:hover { opacity: 1; }
+.f2-g.is-quiet .f2-gname { font-size: 12px; font-weight: 500; }
+.f2-g.is-quiet .f2-share i { width: 24px; height: 6px; }
+.f2-g.is-quiet.is-small .f2-gname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f2-eplot { display: block; margin-top: 2px; }
+.f2-pz { fill: var(--f2-zc); }
+.f2-pc { fill: var(--f2-zt); }
+.f2-pframe { fill: none; stroke: var(--hair-strong); }
+.f2-pt { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--text-muted); }
+.f2-pt.is-c { fill: var(--text-2); }
+.f2-plab { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 600; fill: var(--text); cursor: pointer; paint-order: stroke; stroke: var(--page); stroke-width: 3px; }
+.f2-lead-l { stroke: var(--text-muted); stroke-width: .8; }
+.f2-ep { cursor: pointer; }
+.f2-elist { columns: 3; column-gap: 14px; margin-top: 4px; }
+.f2-elist .f2-e { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 4px; min-height: 19px; break-inside: avoid; }
+.f2-elist .f2-e > em { font-style: normal; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); }
+.f2-elist .f2-sym { font-size: 12px; max-width: 100%; }
+@media (max-width: 760px) {
+  .f2-g.is-lead { grid-template-columns: minmax(0, 1fr) 84px; row-gap: 3px; padding: 4px 0; }
+  .f2-g.is-lead .f2-strip { grid-column: 1 / -1; width: 100%; height: auto; }
+  .f2-g.is-lead .f2-heat { grid-column: 1 / -1; justify-self: start; }
+  .f2-together .f2-tcap { grid-column: 1 / -1; text-align: left; }
+  .f2-quiet { grid-template-columns: minmax(0, 1fr); }
+  .f2-g.is-quiet { grid-template-columns: minmax(0, 1fr) 66px 150px; }
+  .f2-g.is-quiet .f2-gname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .f2-elist { columns: 2; }
+}

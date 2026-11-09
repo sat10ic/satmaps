@@ -29,7 +29,7 @@ export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: Sect
   const pts = useMemo(() => rows.filter((r) => r.rel20 != null && r.rel5 != null), [rows]);
   const geo = useMemo(() => {
     if (!W || !pts.length) return null;
-    const P = { l: 10, r: 10, t: 8, b: 20 };
+    const P = { l: 10, r: 10, t: 8, b: 4 };
     const xs = pts.flatMap((r) => [r.rel20!, ...r.tail.map((t) => t.x)]), ys = pts.flatMap((r) => [r.rel5!, ...r.tail.map((t) => t.y)]);
     const pad = (lo: number, hi: number) => { const s = Math.max(1, hi - lo) * 0.07; return [lo - s, hi + s] as const; };
     const [x0, x1] = pad(Math.min(0, ...xs), Math.max(0, ...xs)), [y0, y1] = pad(Math.min(0, ...ys), Math.max(0, ...ys));
@@ -88,7 +88,6 @@ export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: Sect
                 <rect className="q-new" x={L} y={T} width={zx - L} height={zy - T} /><rect className="q-lead" x={zx} y={T} width={Rr - zx} height={zy - T} />
                 <rect className="q-lag" x={L} y={zy} width={zx - L} height={B - zy} /><rect className="q-fade" x={zx} y={zy} width={Rr - zx} height={B - zy} />
                 <line className="m2-rz" x1={L} x2={Rr} y1={zy} y2={zy} /><line className="m2-rz" x1={zx} x2={zx} y1={T} y2={B} />
-                <text className="m2-rax" x={Rr} y={H - 5} textAnchor="end" data-chart-label>→ lead over Nifty 500, 20 sessions · ↑ lead, last 5 sessions</text>
               </g>); })()}
             {geo.qn.map((q) => <text key={q.q} className={`m2-rqn q-${q.q}`} x={q.x} y={q.y} textAnchor={q.anchor} data-chart-label data-quad-name={q.q}>{QUAD_WORD[q.q]}</text>)}
             {geo.dots.map(({ r, cx, cy, rad }) => { const q = quadOf(r.rel20!, r.rel5!); const tp = r.tail.map((t) => `${geo.X(t.x).toFixed(1)},${geo.Y(t.y).toFixed(1)}`);
@@ -107,7 +106,7 @@ export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: Sect
           </svg>
         )}
       </div>
-      <p className="m2-foot" data-chart-label>dot size = money traded a day · {tails ? `tail = last ${TAIL_N} sessions` : "no tail: fewer than two sessions of history"} · click to open</p>
+      <p className="m2-foot" data-chart-label>→ lead over Nifty 500, 20 sessions · ↑ lead, last 5 sessions · dot size = money traded a day · {tails ? `tail = last ${TAIL_N} sessions` : "no tail: fewer than two sessions of history"} · click to open</p>
     </div>
   );
 }

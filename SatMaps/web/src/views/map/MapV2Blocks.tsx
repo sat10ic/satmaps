@@ -27,9 +27,9 @@ export function Block({ n, q, el, side, children, className }: { n: number; q: s
 
 /* ---------- band: where is the market (same grammar as TONIGHT / COMMAND v2) ---------- */
 /* above-50 breadth as a 0-100 dot strip (review FIX-2: v1 r5 drew a gauge; v2 r7 had moved it into hover prose). Value = regime.breadthPct (bug B2: the one breadth number). */
-export function Above50({ pct, hover }: { pct: number | null | undefined; hover: string }) {
+export function Above50({ pct, hover, w = 200 }: { pct: number | null | undefined; hover: string; w?: number }) {
   if (pct == null || !Number.isFinite(pct)) return <span className="m2-b50" data-el="M2-B50" title={hover}>breadth not read</span>;
-  const w = 200, x = (v: number) => 6 + (Math.max(0, Math.min(100, v)) / 100) * (w - 12);
+  const x = (v: number) => 6 + (Math.max(0, Math.min(100, v)) / 100) * (w - 12);
   return (
     <span className="m2-b50" data-el="M2-B50" data-pct={pct} title={hover}>
       <svg width={w} height="14" viewBox={`0 0 ${w} 14`} role="img" aria-label={`${Math.round(pct)} in 100 stocks above their 50-day average: ${breadthWord(pct)}`}>
