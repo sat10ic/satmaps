@@ -124,13 +124,13 @@
     ]
   },
   {
-    "pass": false,
+    "pass": true,
     "message": "Quadrant names printed once each",
     "details": [
-      null,
-      null,
-      null,
-      null
+      "new: turning up",
+      "still leading",
+      "still lagging",
+      "leading, fading"
     ]
   },
   {
@@ -342,9 +342,18 @@
     "details": "Which sub-industries are rising?\nindustriessub-ind."
   },
   {
-    "pass": false,
+    "pass": true,
     "message": "Drawer climbs print ▲ (top 8 climbers)",
-    "details": []
+    "details": [
+      "▲ 145",
+      "▲ 88",
+      "▲ 86",
+      "▲ 80",
+      "▲ 78",
+      "▲ 77",
+      "▲ 71",
+      "▲ 60"
+    ]
   },
   {
     "pass": true,
@@ -568,22 +577,18 @@
     "message": "390: treemap is not scaled"
   },
   {
-    "pass": false,
+    "pass": true,
     "message": "390: no overflow inside the MAP body",
-    "details": [
-      "t2-band",
-      "t2-rib",
-      "t2-cap"
-    ]
+    "details": []
   },
   {
     "pass": true,
     "message": "390: blocks stack 1 → 4",
     "details": [
-      556.703125,
-      1194.6875,
-      1637.46875,
-      1933.046875
+      573.5,
+      1211.484375,
+      1654.265625,
+      1949.84375
     ]
   },
   {
@@ -595,16 +600,8 @@
     }
   },
   {
-    "pass": true,
-    "message": "Missing mood_calendar.json: plain sentence, no page error, no \"last 0 sessions\"",
-    "details": {
-      "txt": "Mood: bumpy for small and mid caps (choppy)\n\nlarge caps sunny (expanding) · rebounding · 10 sessions since the washout\n\n",
-      "pe": []
-    }
-  },
-  {
     "pass": false,
     "message": "verifier crashed",
-    "details": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('summary').filter({ hasText: 'Retired MAP views' }).first() to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <summary>Retired MAP views · moved 8 Nov 2026</summary>\u001b[22m\n\n    at /home/user/satmaps/SatMaps/tools/ux_overhaul/verify_map.cjs:191:23"
+    "details": "page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5226/#map\", waiting until \"load\"\u001b[22m\n\n    at /home/user/satmaps/SatMaps/tools/ux_overhaul/verify_map.cjs:183:65"
   }
 ]

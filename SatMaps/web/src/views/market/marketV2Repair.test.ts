@@ -7,7 +7,7 @@ import { SPECIAL_SESSIONS } from "@/lib/specialSessions";
 describe("MARKET v2 repair", () => {
   it("hold: a null run count is 'not computed' with the payload reason, never a count", () => {
     const tr = { state: null, n_runs: null, p_holds: null, median_run_sessions: null, not_covered: "no router state recorded for this session" };
-    expect(holdState(tr)).toEqual({ kind: "none", reason: "no large-cap state recorded this session" });
+    expect(holdState(tr)).toEqual({ kind: "none", reason: "no large-cap state this session" });
     expect(holdState({ state: "EXPANDING", n_runs: 7 })).toEqual({ kind: "few", runs: 7 });
     expect(holdState({ state: "EXPANDING", n_runs: 125 })).toEqual({ kind: "dots" });
     expect(holdState(undefined).kind).toBe("none");
