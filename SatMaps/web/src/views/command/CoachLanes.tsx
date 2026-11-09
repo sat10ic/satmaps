@@ -36,7 +36,7 @@ function Lane({ l, maxBin, onOpen }: { l: CoachLane; maxBin: number; onOpen: (s:
   const [ref, w] = useWidth<HTMLSpanElement>(560);
   const X = (g: number) => 6 + (g / 100) * (w - 12);
   const bins = binsOf(l), top = l.fires[0];
-  const labels = laneLabels(l.big.filter((f) => f.g != null).map((f) => ({ s: f.s, x: X(f.g!) - 3 })), 7.3, 8, w);
+  const labels = laneLabels(l.big.filter((f) => f.g != null).map((f) => ({ s: f.s, x: X(f.g!) - 3, pri: f.ready })), 7.3, 8, w);
   return (
     <div className="c2-lane" data-coach={l.key} data-n={l.fires.length} data-big={l.big.length} title={`${l.name}: ${l.edge}. ${l.fires.length} names flagged tonight, middle grade ${l.median?.toFixed(0) ?? "not read"} of 100.${l.held.length ? ` ${l.held.length} setups switched off by the file (${l.held.map((h) => teacherName(h.id)).join(", ")}).` : ""}`}>
       <span className="c2-lname" data-chart-label>{l.name}</span>

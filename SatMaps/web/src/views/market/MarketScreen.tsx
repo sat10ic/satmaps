@@ -129,12 +129,13 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
   const msSession = String(at(marketState.doc, "session") ?? "");
   const spT = specialSessions(v2.fresh)[msSession];
   const spToday = spT ? `${dayLabel(msSession)} was a ${spT.kind.toLowerCase() === "muhurat" ? "Muhurat" : "special"} session${spT.minutes === 60 ? ", one hour" : ""}: volume not compared` : null;
+  const spFace = spT ? `${spT.kind.toLowerCase() === "muhurat" ? "Muhurat" : "special session"}${spT.minutes === 60 ? ", one hour" : ""}` : null;
   const spNote = spToday ? <p className="mk2-cap" data-el="MK2-SPECIAL-NOTE">{spToday}. Counts that need volume (4% moves on higher volume) are not comparable for that session.</p> : null;
   /* v2 face (overhaul v2 grammar pass): MarketV2Face answers on the face; every v1 panel below lives in a "Read more" drawer, unchanged. */
   return (
     <div className="sm-root ip-root ep-root mm-root mk-root mk-overhaul mk2-root" style={rootStyle}>
       <Masthead current="market" onNav={onNav} />
-      <HonestyLine screen="market" what="where the market is" doText={spToday ? `read before sizing. ${spToday}` : "read before sizing"} />
+      <HonestyLine screen="market" what="where the market is" doText={spFace ? `read before sizing · ${spFace}` : "read before sizing"} />
       <MarketV2Face docs={{ ms: marketState.doc, ds: v2.ds, cal: v2.cal, mon: D, flow: flow.doc, fresh: v2.fresh }} />
       <p className="coherence-explainer mk2-explain" data-explains="market">{marketV2Explain(typeof at(marketState.doc, "breadth", "universe", "value") === "number" ? Number(at(marketState.doc, "breadth", "universe", "value")) : null)}</p>
       <div>

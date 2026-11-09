@@ -61,7 +61,7 @@ export function HoldingsV2({ onNav }: { onNav: (tab: string) => void }) {
           </Block>
           <div className="h2-col">
             <Block n={2} q="How much room is left?" el="H2-B2"><Room f={pos.doc} ready={pos.ready} /></Block>
-            <Block n={3} q="When do I leave in this mood?" el="H2-B3"><ExitRule vx={vx.doc} ready={vx.ready} state={legState} version={legVersion} /></Block>
+            <Block n={3} q="When do I leave in this mood?" el="H2-B3"><ExitRule vx={vx.doc} ready={vx.ready} state={legState} version={legVersion} eff={ds.doc?.state.effective_state ?? ds.doc?.state.small_mid_state ?? null} /></Block>
           </div>
         </div>
         <Drawers f={pos.doc} held={held} onNav={onNav} />
@@ -109,21 +109,27 @@ function Hero({ f, ready, held, stale, expected, vx, small, onOpen }: { f: PosFi
   if (!f) return <p className="t2-grey" data-el="H2-HERO">Holdings file not read tonight · positions_copilot.json is missing.</p>;
   const tracks = held.map((p) => trackOf(p, legOf(vx, policyOf(p)?.version, policyOf(p)?.router_state)));
   const sc = scaleOf(tracks);
+  const H = held.length <= 4 ? 84 : 66; /* the hero uses the height: taller tracks when fewer are held; 8 still fit 1000 px */
   return (
     <div className="h2-hero">
       <p className="h2-hsent" data-el="H2-HERO">{heroSentence(held)}</p>
       {stale && <p className="t2-grey" data-el="H2-STALE">Holdings as of {fmtDay(f.asof)}; the latest close is {fmtDay(expected)}.</p>}
       <p className="t2-list-h" data-rank-header>held now · as of {fmtDay(f.asof)} · sorted exit, trim, hold · all states (no per-mood data yet)</p>
+      <ZoneKey />
       {held.length === 0 ? <Empty f={f} small={small} /> : (
         <ol className="h2-tiles" data-el="H2-TILES">
-          {held.map((p, i) => <Tile key={symOf(p)} p={p} t={tracks[i]!} sc={sc} stale={stale} w={small ? 350 : 420} onOpen={onOpen} />)}
+          {held.map((p, i) => <Tile key={symOf(p)} p={p} t={tracks[i]!} sc={sc} stale={stale} w={small ? 350 : 640} h={small ? 74 : H} onOpen={onOpen} />)}
         </ol>
       )}
     </div>
   );
 }
+/* the two regions every track carries, said once */
+function ZoneKey() {
+  return <p className="h2-zkey" data-chart-label><span><i className="h2-sw is-danger" />below your stop: exit zone</span><span><i className="h2-sw is-profit" />past the first sale: profit zone</span><span><i className="h2-sw is-dot" />today</span></p>;
+}
 
-function Tile({ p, t, sc, stale, w, onOpen }: { p: Position; t: Track; sc: [number, number]; stale: boolean; w: number; onOpen: (s: string) => void }) {
+function Tile({ p, t, sc, stale, w, h, onOpen }: { p: Position; t: Track; sc: [number, number]; stale: boolean; w: number; h: number; onOpen: (s: string) => void }) {
   const KST = useStructure();
   const sym = symOf(p), v = verdictOf(p.decision?.state, p.decision?.action), ord = orderText(p), pol = policyOf(p);
   const hover = [p.decision?.headline, pol?.primary, damageWords(p.damage?.label) + exitSuffix(KST, sym)].filter(Boolean).join("\n");
@@ -131,67 +137,73 @@ function Tile({ p, t, sc, stale, w, onOpen }: { p: Position; t: Track; sc: [numb
   const copy = async () => { try { await navigator.clipboard?.writeText(ord!); toast(`Copied: ${ord}`); } catch { toast(`Copy failed. Order: ${ord}`); } };
   return (
     <li className={`h2-tile is-${v.kind}`} data-pos={sym} data-kind={v.kind} title={hover}>
-      <div className="h2-th">
+      <div className="h2-meta">
         <span className={`h2-verdict is-${v.kind}`}>{v.word}</span>
-        <button type="button" className="t2-sym" onClick={() => onOpen(sym)}>{sym}</button>
-        {ord && <span className="h2-copyw" {...(act ? { "data-act": "1" } : {})}><button type="button" className="h2-copy" onClick={() => void copy()} title={`${ord} (copies the order text; SatMaps never places orders)`}>Copy order</button></span>}
+        <span className="h2-mrow"><button type="button" className="t2-sym" onClick={() => onOpen(sym)}>{sym}</button>
+          {ord && <span className="h2-copyw" {...(act ? { "data-act": "1" } : {})}><button type="button" className="h2-copy" onClick={() => void copy()} title={`${ord} (copies the order text; SatMaps never places orders)`}>Copy order</button></span>}</span>
+        <span className="h2-tl">{damageWords(p.damage?.label)}{p.trade?.days_held != null ? ` · day ${p.trade.days_held}` : ""}</span>
       </div>
-      <TrackSvg t={t} sc={sc} kind={v.kind} w={w} />
-      <p className="h2-tl">{damageWords(p.damage?.label)}{p.trade?.days_held != null ? ` · day ${p.trade.days_held}` : ""}</p>
+      <TrackSvg t={t} sc={sc} kind={v.kind} w={w} h={h} />
     </li>
   );
 }
 
-/* w = the pixel width the track is drawn for (tile, key or phone), so 12 px labels stay 12 px; labels that would overlap are dropped (the hover keeps them) */
-function TrackSvg({ t, sc, kind, w, example = false }: { t: Track; sc: [number, number]; kind: string; w: number; example?: boolean }) {
-  const W = w, [lo, hi] = sc, X = (r: number) => 12 + ((Math.max(lo, Math.min(hi, r)) - lo) / (hi - lo)) * (W - 24);
-  const y = 22, lbl: { x: number; s: string; cls?: string }[] = [];
-  const half = (s: string) => s.length * 3.7 + 4, edge = (x: number, s: string) => Math.max(half(s), Math.min(W - half(s), x));
-  const push = (x0: number, s: string, cls?: string) => { const x = edge(x0, s); if (lbl.every((l) => (l.cls === "is-now") !== (cls === "is-now") || Math.abs(l.x - x) > half(l.s) + half(s))) lbl.push({ x, s, cls }); };
-  if (t.now != null) push(X(t.now), example ? "today" : `today ${t.now >= 0 ? "+" : "−"}${Math.abs(t.now).toFixed(1)}R`, "is-now");
-  if (t.stop != null) push(X(t.stop), example ? "your stop" : t.stopPctBelow == null ? "your stop" : t.stopPctBelow >= 0 ? `stop ${t.stopPctBelow}% below` : `${Math.abs(t.stopPctBelow)}% under stop`);
-  push(X(0), "your buy");
-  if (t.first != null) push(X(t.first), "first sale");
-  if (t.be != null) push(X(t.be), "stop to buy");
-  if (t.best != null) push(X(t.best), "best so far");
-  if (t.cat != null) push(X(t.cat), "hard stop");
-  const tri = (x: number) => `M${x - 6},${y - 7} L${x + 6},${y} L${x - 6},${y + 7} Z`;
+/* One holding on one line, in R from your buy. Regions: exit zone (below your stop, rust wash) | hold zone (paper) | profit zone (past the
+   first sale, or past the stop-to-buy point when the leg has no partial; green wash). w/h = the pixel box it is drawn for, so 12 px labels stay 12 px.
+   Labels go into three lanes (one above, two below) and never overlap; a label with no free lane is left to the hover. */
+const CH = 7.3; /* IBM Plex Mono advance at 12 px */
+function TrackSvg({ t, sc, kind, w, h, example = false }: { t: Track; sc: [number, number]; kind: string; w: number; h: number; example?: boolean }) {
+  const W = w, [lo, hi] = sc, X = (r: number) => 14 + ((Math.max(lo, Math.min(hi, r)) - lo) / (hi - lo)) * (W - 28);
+  const y = Math.round(h * 0.42), band = h >= 80 ? 20 : 16, lanes = [12, y + band / 2 + 14, y + band / 2 + 27];
+  const placed: { lane: number; a: number; b: number; x: number; s: string; cls?: string }[] = [];
+  const put = (x0: number, s: string, order: number[], cls?: string) => {
+    const half = (s.length * CH) / 2 + 4, x = Math.max(half, Math.min(W - half, x0));
+    for (const lane of order) if (placed.every((p) => p.lane !== lane || x + half < p.a || x - half > p.b)) { placed.push({ lane, a: x - half, b: x + half, x, s, cls }); return; }
+  };
+  const fmtR = (r: number) => `${r >= 0 ? "+" : "−"}${Math.abs(r).toFixed(1)}R`;
+  if (t.now != null) put(X(t.now), example ? "today" : `today ${fmtR(t.now)}`, [0, 1, 2], "is-now");
+  if (t.stop != null) put(X(t.stop), example ? "your stop" : t.stopPctBelow == null ? "your stop" : t.stopPctBelow >= 0 ? `stop ${t.stopPctBelow}% below` : `${Math.abs(t.stopPctBelow)}% under stop`, [1, 2, 0]);
+  put(X(0), "your buy", [1, 2, 0]);
+  if (t.first != null) put(X(t.first), "first sale", [1, 2, 0]);
+  if (t.be != null) put(X(t.be), "stop to buy", [1, 2, 0]);
+  if (t.best != null) put(X(t.best), "best so far", [2, 1, 0]);
+  if (t.cat != null) put(X(t.cat), "hard stop", [2, 1, 0]);
+  const profitFrom = t.first ?? t.be;
+  const zone = t.now == null ? "none" : t.stop != null && t.now < t.stop ? "danger" : profitFrom != null && t.now >= profitFrom ? "profit" : "hold";
+  const tri = (x: number) => `M${x - 7},${y - 8} L${x + 7},${y} L${x - 7},${y + 8} Z`;
+  const by = y - band / 2;
   return (
-    <svg className={`h2-track${example ? " is-example" : ""}`} viewBox={`0 0 ${W} 46`} style={{ maxWidth: W }} role="img" data-example={example ? "1" : undefined}
-      aria-label={example ? "Example layout, not a holding: hard stop, your stop, your buy, today, best so far, first sale on one line" : `${t.sym}: price ${t.now == null ? "not measured" : `${t.now.toFixed(1)} R from your buy`}, stop ${t.stopPctBelow ?? "?"}% below`}>
-      {t.cat != null && t.stop != null && <rect x={X(t.cat)} y={y - 5} width={Math.max(0, X(t.stop) - X(t.cat))} height="10" className="h2-danger" />}
-      <line x1="10" x2={W - 10} y1={y} y2={y} className="h2-axis" />
-      {t.now != null && <line x1={X(0)} x2={X(t.now)} y1={y} y2={y} className={`h2-run is-${kind}`} />}
+    <svg className={`h2-track${example ? " is-example" : ""}`} viewBox={`0 0 ${W} ${h}`} style={{ maxWidth: W }} role="img" data-example={example ? "1" : undefined} data-zone={zone}
+      aria-label={example ? "Example layout, not a holding: exit zone below your stop, your buy, today, best so far, first sale and the profit zone on one line" : `${t.sym}: price ${t.now == null ? "not measured" : `${t.now.toFixed(1)} R from your buy`}, in the ${zone} zone, stop ${t.stopPctBelow ?? "?"}% below`}>
+      {t.stop != null && <rect x="14" y={by} width={Math.max(0, X(t.stop) - 14)} height={band} className="h2-zdanger" />}
+      {profitFrom != null && <rect x={X(profitFrom)} y={by} width={Math.max(0, W - 14 - X(profitFrom))} height={band} className="h2-zprofit" />}
+      <line x1="14" x2={W - 14} y1={y} y2={y} className="h2-axis" />
+      {t.now != null && <line x1={X(0)} x2={X(t.now)} y1={y} y2={y} className={`h2-run is-${zone}`} />}
       {t.cat != null && <rect x={X(t.cat) - 5} y={y - 5} width="10" height="10" className="h2-cat" />}
-      {t.stop != null && <rect x={X(t.stop) - 5} y={y - 5} width="10" height="10" className="h2-stop" />}
-      <path d={`M${X(0)},${y - 7} L${X(0) + 7},${y} L${X(0)},${y + 7} L${X(0) - 7},${y} Z`} className="h2-buy" />
-      {t.be != null && <line x1={X(t.be)} x2={X(t.be)} y1={y - 9} y2={y + 9} className="h2-be" />}
+      {t.stop != null && <rect x={X(t.stop) - 2} y={by - 3} width="4" height={band + 6} className="h2-stop" />}
+      <path d={`M${X(0)},${y - 8} L${X(0) + 8},${y} L${X(0)},${y + 8} L${X(0) - 8},${y} Z`} className="h2-buy" />
+      {t.be != null && <line x1={X(t.be)} x2={X(t.be)} y1={by - 3} y2={by + band + 3} className="h2-be" />}
       {t.first != null && <path d={tri(X(t.first))} className="h2-first" />}
-      {t.best != null && <path d={`M${X(t.best) - 6},${y - 3} L${X(t.best)},${y - 11} L${X(t.best) + 6},${y - 3}`} className="h2-best" />}
-      {t.now != null && <circle cx={X(t.now)} cy={y} r="7" className={`h2-now is-${kind}`} />}
-      {lbl.map((l) => <text key={l.s} data-chart-label x={l.x} y={l.cls === "is-now" ? 8 : 44} textAnchor="middle" className={l.cls}>{l.s}</text>)}
+      {t.best != null && <path d={`M${X(t.best) - 6},${by - 2} L${X(t.best)},${by - 9} L${X(t.best) + 6},${by - 2}`} className="h2-best" />}
+      {t.now != null && <circle cx={X(t.now)} cy={y} r={h >= 80 ? 9 : 8} className={`h2-now is-${zone}`} />}
+      {placed.map((l) => <text key={l.s} data-chart-label x={l.x} y={lanes[l.lane]} textAnchor="middle" className={l.cls}>{l.s}</text>)}
     </svg>
   );
 }
 
-/* the empty state: a key (no symbol, no numbers) and the three ways to add holdings */
-const KEY: Track = { sym: "example", cat: -2, stop: -1, now: 0.6, best: 1.6, first: 2.4, be: null, stopPctBelow: null };
+/* the empty state: a key (no symbol, no numbers) and one next step to get holdings in; the other two ways are secondary */
+const KEY: Track = { sym: "example", cat: -2, stop: -1, now: 0.6, best: 1.3, first: 2.2, be: null, stopPctBelow: null };
 function Empty({ f, small }: { f: PosFile; small: boolean }) {
-  const src = sourcesOf(f);
+  const src = sourcesOf(f), man = src.find((s) => s.id === "manual"), zer = src.find((s) => s.id === "zerodha"), dh = src.find((s) => s.id === "dhan");
   return (
     <div className="h2-empty">
       <div className="h2-key" data-el="H2-GHOST">
-        <TrackSvg t={KEY} sc={[-2.4, 2.9]} kind="hold" w={small ? 330 : 620} example />
-        <p className="h2-keycap" data-chart-label>each holding draws one track like this · stop on the left, first sale on the right</p>
+        <TrackSvg t={KEY} sc={[-2.4, 2.9]} kind="hold" w={small ? 330 : 640} h={84} example />
+        <p className="h2-keycap" data-chart-label>example: each holding draws one track like this</p>
       </div>
       <div className="h2-add" data-el="H2-ADD">
-        <p className="h2-addh">Add holdings</p>
-        <ul>{src.map((s) => (
-          <li key={s.id} data-source={s.id} title={s.hover}>
-            <i className={`h2-sdot${s.on ? " is-on" : ""}`} aria-hidden="true" />
-            <span className="h2-sn">{s.name}</span><span className="h2-sw" data-chart-label>{s.where}</span><span className="h2-ss" data-chart-label>{s.status}</span>
-          </li>))}
-        </ul>
+        <p className="h2-next" data-source="manual" title={man?.hover}><span className="h2-stepn" aria-hidden="true">→</span><span><b>Next step: type in what you hold</b><span className="h2-nsub">name, shares, buy price, buy date and your stop · the nightly then draws each track</span></span></p>
+        <p className="h2-alt">Or <span data-source="zerodha" title={zer?.hover}>import a Zerodha holdings export</span> · or <span data-source="dhan" title={dh?.hover}>log in to Dhan yourself</span> <span className="h2-ss">({dh?.status ?? "not read"})</span></p>
       </div>
     </div>
   );
@@ -256,18 +268,31 @@ function Room({ f, ready }: { f: PosFile | null; ready: boolean }) {
 }
 
 /* ---------- block 3: the exit rule in this mood ---------- */
-function ExitRule({ vx, ready, state, version }: { vx: unknown; ready: boolean; state: string | null; version: string }) {
+function ExitRule({ vx, ready, state, version, eff }: { vx: unknown; ready: boolean; state: string | null; version: string; eff: string | null }) {
   const [all, setAll] = useState(false);
   if (!ready) return <p className="t2-grey">Exit rule loading.</p>;
   const leg = legOf(vx, version, state);
   if (!vx || !leg) return <p className="t2-grey" data-el="H2-EXIT">Exit rule not read · exit_versions.json {vx ? `has no ${version} leg for ${state ?? "this state"}` : "is missing"}.</p>;
   const other = legOf(vx, version, state === "CHOPPY" ? "EXPANDING" : "CHOPPY");
+  const ruleMood = MOOD_OF_STATE[state ?? ""] ?? null, effMood = MOOD_OF_STATE[eff ?? ""] ?? null, differ = !!ruleMood && !!effMood && ruleMood !== effMood;
   return (
     <div className="h2-exit" data-el="H2-EXIT">
       <p className="t2-list-h" data-el="H2-EXIT-H">
-        <span title={`The copilot's exit leg reads the large-cap (router) state: ${state}. Version ${version}: ${leg.label ?? ""}`}>in this state</span> · large caps {MOOD_OF_STATE[state ?? ""] ?? "?"}, the mood the exit rule reads ·{" "}
+        <span title={`The copilot's exit leg reads the large-cap (router) state: ${state}. Tonight's effective (small and mid) state: ${eff}. Version ${version}: ${leg.label ?? ""}`}>in this state</span> ·{" "}
         <button type="button" className="h2-all" aria-pressed={all} onClick={() => setAll((x) => !x)}>{all ? "this state only" : "all states"}</button>
       </p>
+      {ruleMood && effMood && (
+        <div className={`h2-mm${differ ? " is-differ" : ""}`} data-el="H2-MISMATCH" data-differ={differ ? "1" : "0"}>
+          <svg viewBox="0 0 420 40" role="img" aria-label={`Tonight's mood for small and mid caps: ${effMood}. The exit rule reads the large-cap mood: ${ruleMood}.${differ ? " They differ." : ""}`}>
+            <rect x="2" y="6" width="26" height="26" className={`h2-msw m-${effMood}`} />
+            <text data-chart-label x="36" y="17">tonight</text><text data-chart-label x="36" y="31" className="h2-mbig">{effMood} (small, mid)</text>
+            <text data-chart-label x="210" y="29" textAnchor="middle" className={differ ? "h2-mne" : "h2-meq"}>{differ ? "≠" : "="}</text>
+            <rect x="236" y="6" width="26" height="26" className={`h2-msw m-${ruleMood}`} />
+            <text data-chart-label x="270" y="17">exit rule reads</text><text data-chart-label x="270" y="31" className="h2-mbig">{ruleMood} (large caps)</text>
+          </svg>
+          {differ && <p className="h2-mline">The exit rule follows large caps, not tonight&apos;s small and mid mood.</p>}
+        </div>
+      )}
       <Ruler leg={leg} />
       {all && other && <Ruler leg={other} />}
     </div>

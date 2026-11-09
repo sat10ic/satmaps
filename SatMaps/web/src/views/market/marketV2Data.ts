@@ -173,7 +173,7 @@ export function calendarShort(ms: unknown, fresh: unknown): string {
 export function plainReason(r: unknown): string | null {
   const t = s(r);
   if (!t) return null;
-  return t.replace(/^NOT-COVERED:\s*/i, "").replace(/\brouter state\b/gi, "large-cap state").replace(/\bparticipant OI\b/g, "foreign futures data").trim();
+  return t.replace(/^NOT-COVERED:\s*/i, "").replace(/\brouter state\b/gi, "large-cap state").replace(/\bparticipant OI\b/g, "data").trim();
 }
 /** "Will this mood hold?" has three honest states: dots (runs >= MIN_PROOF_N), too few runs (a real count below it), or not computed (null). Null is never a count. */
 export type HoldState = { kind: "dots" } | { kind: "few"; runs: number } | { kind: "none"; reason: string };

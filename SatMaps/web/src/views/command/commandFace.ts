@@ -1,7 +1,7 @@
 /* COMMAND v2, 9 Nov redesign: pure display helpers (brief design/ux_overhaul/briefs/V2_COMMAND_2026-11.md §9).
    Display only: no score, rank or qualifying rule changes. Sources: presence.json rows (exceptions, deliv_z_20d, ticket_z_20d, microTells),
    teachers.json (stocks[].fired[].grade.score, setups[].teacher, suppressed_by_state, status, market.router). */
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useState } from "react";
 import type { PresRow } from "@/lib/presence";
 import type { FpRow } from "@/lib/commandV2";
 import { EXC_ORDER } from "@/lib/attention";
@@ -82,16 +82,17 @@ export function coachLanes(doc: TeachersDoc | null | undefined, big: Set<string>
     return { ...c, fires, median: median(fires.flatMap((f) => (f.g == null ? [] : [f.g]))), big: fires.filter((f) => f.big), held };
   }).sort((a, b) => (b.median ?? -1) - (a.median ?? -1) || b.fires.length - a.fires.length);
 }
-/* labels under a lane: left to right; a label that would overlap the previous one folds into it as "+k" */
-export function laneLabels(dots: { s: string; x: number }[], charW = 7.3, gap = 8, maxX = Infinity): { x: number; text: string; names: string[] }[] {
-  const out: { x: number; text: string; names: string[]; end: number }[] = [];
+/* labels under a lane: left to right; a label that would overlap the previous one folds into it as "+k" (a ready-list name leads its group so it is never hidden) */
+export function laneLabels(dots: { s: string; x: number; pri?: boolean }[], charW = 7.3, gap = 8, maxX = Infinity): { x: number; text: string; names: string[] }[] {
+  const out: { x: number; names: string[]; lead: string; end: number }[] = [];
+  const txt = (g: { names: string[]; lead: string }) => (g.names.length > 1 ? `${g.lead} +${g.names.length - 1}` : g.lead);
   for (const d of [...dots].sort((a, b) => a.x - b.x || a.s.localeCompare(b.s))) {
     const last = out[out.length - 1];
     const x = Math.min(d.x, maxX - d.s.length * charW);
-    if (last && x < last.end + gap) { last.names.push(d.s); last.text = `${last.names[0]} +${last.names.length - 1}`; last.end = last.x + last.text.length * charW; continue; }
-    out.push({ x, text: d.s, names: [d.s], end: x + d.s.length * charW });
+    if (last && x < last.end + gap) { last.names.push(d.s); if (d.pri && !dots.find((q) => q.s === last.lead)?.pri) last.lead = d.s; last.end = last.x + txt(last).length * charW; continue; }
+    out.push({ x, names: [d.s], lead: d.s, end: x + d.s.length * charW });
   }
-  return out.map(({ x, text, names }) => ({ x, text, names }));
+  return out.map((g) => ({ x: g.x, text: txt(g), names: [g.lead, ...g.names.filter((n) => n !== g.lead)] }));
 }
 /* block 2 labels: greedy rows so no two labels overlap (fix for the IRCTC / AVTNPL collision) */
 export function stackLabels(dots: { s: string; x: number }[], rows: number, charW = 7.3, gap = 10, lo = 0, hi = Infinity): { s: string; x: number; row: number }[] {
@@ -104,14 +105,14 @@ export function stackLabels(dots: { s: string; x: number }[], rows: number, char
   });
 }
 
-/* measured width so svg text renders at its stated size at 1600 and at 390 */
-export function useWidth<T extends HTMLElement>(fallback: number): [RefObject<T | null>, number] {
-  const ref = useRef<T | null>(null);
+/* measured width so svg text renders at its stated size at 1600 and at 390 (callback ref: works when the element mounts after a loading state) */
+export function useWidth<T extends HTMLElement>(fallback: number): [(el: T | null) => void, number] {
+  const [el, setEl] = useState<T | null>(null);
   const [w, setW] = useState(fallback);
   useEffect(() => {
-    const el = ref.current; if (!el) return;
+    if (!el) return;
     const f = () => { const x = Math.round(el.getBoundingClientRect().width); if (x > 0) setW(x); };
     f(); if (typeof ResizeObserver === "undefined") return; const ro = new ResizeObserver(f); ro.observe(el); return () => ro.disconnect();
-  }, []);
-  return [ref, w];
+  }, [el]);
+  return [setEl, w];
 }

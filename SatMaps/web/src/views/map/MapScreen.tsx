@@ -22,7 +22,7 @@ import { usePeDoc } from "@/components/pe/PeEngine";
 import { mapEdgeWord, MAP_REACTOR_CHIPS, MAP_V2_EXPLAIN, mapEdgeStatus, moodVerdictWord } from "@/lib/plain";
 import { windowPhrase } from "../today/todayWords";
 import { MOOD_OF_STATE, type Mood } from "@/lib/deskData";
-import { Band, Block, SectorHeat, IndustrySlope, PhaseShiftBlock, type Strip, type MoodCal, type MState } from "./MapV2Blocks";
+import { Band, Block, Above50, SectorHeat, IndustrySlope, PhaseShiftBlock, type Strip, type MoodCal, type MState } from "./MapV2Blocks";
 import { edgeCounts, industrySlopes, phaseShift, sectorStrips, mapHeroWords } from "./mapV2Data";
 import { RotationMap } from "./RotationMap";
 import { SectorPanels } from "./SectorLead";
@@ -310,14 +310,13 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
   const colourWord = COLOURS.find(([k]) => k === colour)?.[1] ?? "Return";
   const drawers = (
     <div className="t2-drawers m2-drawers" data-el="M2-DRAWERS">
-      <p className="coherence-explainer t2-explain" data-explains="map" data-el="M2-EXPLAIN">{MAP_V2_EXPLAIN}</p>
+      <div className="m2-explrow"><p className="coherence-explainer t2-explain" data-explains="map" data-el="M2-EXPLAIN">{MAP_V2_EXPLAIN}</p><span className="t2-keys">Older views: LAB › Retired</span></div>
       <div className="t2-drow">
         <Lazy label={`Read all values (${view.listAll.length})`} el="M2-D-VALUES">{() => <ValueTable items={view.listAll} mkt={mkt} onOpen={openItem} />}</Lazy>
         <Lazy label="Sector lead, 20 sessions" el="M2-D-LEAD">{() => <SectorHeat rows={secRows} moodOf={moodOf} onOpen={(s) => setStack([{ kind: "all" }, { kind: "sector", name: s }])} />}</Lazy>
         <Lazy label="Sector returns 1D · 1M · 3M" el="M2-D-SECTORS">{() => <SectorPanels tree={tree} onOpen={(s) => setStack([{ kind: "all" }, { kind: "sector", name: s }])} />}</Lazy>
         <Lazy label={`All moves this week (${shift.moves.length})`} el="M2-D-MOVES">{() => (edge?.phase ? <NewLost edge={edge} known={subBy} onOpen={(k, n) => (k === "sector" ? setStack([{ kind: "all" }, { kind: "sector", name: n }]) : setPanel({ kind: k === "industry" ? "industry" : "theme", name: n }))} /> : <p className="t2-grey">Phase data not read.</p>)}</Lazy>
         <Lazy label="Sub-industries climbing" el="M2-D-SUB">{() => (edge ? <RankSlope edge={edge} of={slopeOf} setOf={setSlopeOf} known={slopeOf === "industries" ? indBy : subBy} onOpen={(n) => setPanel({ kind: slopeOf === "industries" ? "industry" : "theme", name: n })} /> : <p className="t2-grey">Rank data not read.</p>)}</Lazy>
-        <span className="t2-keys">Older views: LAB › Retired</span>
       </div>
     </div>
   );
@@ -337,11 +336,12 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
       <div className="sm-root"><Masthead current="map" onNav={onNav} /></div>
       <HonestyLine screen="map" what="where today's money went" doText="find the groups that led" />
       <main className="t2 m2">
-        <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} hover={stateHover} b50={RGM?.breadthPct} b50Hover={`${b50.hover} regime.breadthPct (the one breadth number every screen prints). Weak below 40, mixed 40-60, strong above 60. Risers minus fallers today: ${S.netBreadth > 0 ? "+" : ""}${S.netBreadth}.`} />
+        <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} hover={stateHover} />
         <section className="m2-hero" data-el="M2-HERO-BLOCK">
           <h1 className="m2-h" data-el="M2-HERO" title={hero.title}>{hero.text}</h1>
           <p className="m2-status" data-el="M2-STATUS" data-edge={edgeLikes ?? ""} data-watch={edgeWatch ?? ""}>
             <span title={`${uni.ok.length} mapped stocks with 20-day traded value (today_slice.json rows adtvCr)`}><b>{cr(totalCr)}</b> a day on the map</span>
+            <Above50 pct={RGM?.breadthPct} hover={`${b50.hover} regime.breadthPct (the one breadth number every screen prints). Weak below 40, mixed 40-60, strong above 60. Risers minus fallers today: ${S.netBreadth > 0 ? "+" : ""}${S.netBreadth}.`} />
             <span title={`Industries with an EDGE verdict: ${edgeLikes ?? "not read"}; with WATCH: ${edgeWatch ?? "not read"} (edge.json industries[].verdict). Evidence: no ledger of edge-engine verdicts by mood exists yet.`}>{mapEdgeStatus(edgeLikes, edgeWatch)} · <b>{edgeVerdict}</b></span>
           </p>
         </section>

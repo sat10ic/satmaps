@@ -24,7 +24,7 @@ export function windowPctAt(series: (number | null)[], k: number, end: number): 
   if (end - k < 0 || end >= series.length) return null; const a = lvl(series[end - k]), b = lvl(series[end]);
   return a == null || b == null || a === 0 ? null : (b / a - 1) * 100;
 }
-export const TAIL_N = 5;
+export const TAIL_N = 3; /* "short tails" (orchestrator, 9 Nov): 5-session tails tangled twelve sectors into a knot at 1600; three sessions keep the direction readable */
 /** Rotation-map tail: (20-session lead, 5-session lead) recomputed at each of the last `t` sessions and today, from the same idx series (real per-session history, no interpolation).
     Points that cannot be computed are left out; fewer than two points = no tail. */
 export function leadTail(s: (number | null)[], m: (number | null)[], dates: string[], k = STRIP_N, t = TAIL_N): TailPt[] {

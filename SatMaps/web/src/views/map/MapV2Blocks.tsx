@@ -27,22 +27,22 @@ export function Block({ n, q, el, side, children, className }: { n: number; q: s
 
 /* ---------- band: where is the market (same grammar as TONIGHT / COMMAND v2) ---------- */
 /* above-50 breadth as a 0-100 dot strip (review FIX-2: v1 r5 drew a gauge; v2 r7 had moved it into hover prose). Value = regime.breadthPct (bug B2: the one breadth number). */
-function Above50({ pct, hover }: { pct: number | null | undefined; hover: string }) {
-  if (pct == null || !Number.isFinite(pct)) return <p className="m2-b50" data-el="M2-B50" title={hover}>breadth not read</p>;
+export function Above50({ pct, hover }: { pct: number | null | undefined; hover: string }) {
+  if (pct == null || !Number.isFinite(pct)) return <span className="m2-b50" data-el="M2-B50" title={hover}>breadth not read</span>;
   const w = 200, x = (v: number) => 6 + (Math.max(0, Math.min(100, v)) / 100) * (w - 12);
   return (
-    <p className="m2-b50" data-el="M2-B50" data-pct={pct} title={hover}>
+    <span className="m2-b50" data-el="M2-B50" data-pct={pct} title={hover}>
       <svg width={w} height="14" viewBox={`0 0 ${w} 14`} role="img" aria-label={`${Math.round(pct)} in 100 stocks above their 50-day average: ${breadthWord(pct)}`}>
         <line className="tr" x1={x(0)} x2={x(100)} y1="7" y2="7" />
         {[0, 40, 60, 100].map((t) => <line key={t} className="tk" x1={x(t)} x2={x(t)} y1="3" y2="11" />)}
         <circle className="dt" cx={x(pct)} cy="7" r="5" />
       </svg>
       <span data-chart-label>{Math.round(pct)} in 100 above the 50-day average: {breadthWord(pct)}</span>
-    </p>
+    </span>
   );
 }
 
-export function Band({ ds, cal, ms, small, ready, hover, b50, b50Hover }: { ds: Strip | null; cal: MoodCal | null; ms: MState | null; small: boolean; ready: boolean; hover: string; b50?: number | null; b50Hover?: string }) {
+export function Band({ ds, cal, ms, small, ready, hover }: { ds: Strip | null; cal: MoodCal | null; ms: MState | null; small: boolean; ready: boolean; hover: string }) {
   const router = ds?.state.router ?? ms?.router?.state?.value ?? null;
   const eff = ds?.state.effective_state ?? ds?.state.small_mid_state ?? null;
   const phase = ms?.phase?.value ?? ds?.state.phase ?? null, days = ms?.days_since_flush?.value;
@@ -56,7 +56,6 @@ export function Band({ ds, cal, ms, small, ready, hover, b50, b50Hover }: { ds: 
       <div className="t2-head">
         <p className="t2-h1" data-el="M2-HEAD-SMALL"><HoverTerm term={`Effective state ${eff ?? "not read"}`} detail={`decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${hover}`}>{tierHeadline(eff, "small")}</HoverTerm></p>
         <p className="t2-h2" data-el="M2-HEAD-LARGE">{tierHeadline(router, "large")}{phase ? ` · ${PHASE_PLAIN[phase] ?? PHASE_WORDS[phase] ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` · ${days} sessions since the washout` : ""}</p>
-        <Above50 pct={b50} hover={b50Hover ?? ""} />
       </div>
       <div className="t2-rib">
         {cells.length > 1 ? <StateRibbon cells={cells} label={`Large-cap mood by session, last ${cells.length} sessions, today outlined at the right`} /> : <p className="t2-grey">Mood history not built yet.</p>}

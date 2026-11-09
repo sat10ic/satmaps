@@ -174,7 +174,7 @@ export function DeskList({ rows, stocks, onOpen, onNav, basis, basisHover, small
         <text data-chart-label x={SW / 2} y={H - 1} textAnchor="middle" className="su2-ax">{small ? `${sw.n} report cards · filled = desk` : `all ${sw.n} report cards · filled = on the desk tonight`}</text>
         <text data-chart-label x={SW - 20} y={H - 1} textAnchor="end" className="su2-ax">100</text>
       </svg>
-      <div className="su2-rgrid su2-rhead" aria-hidden="true" data-chart-label><span /><span /><span>report card 0–100</span><span>{`${SUB_FACE.base} · ${SUB_FACE.nature} · ${SUB_FACE.readiness} · ${SUB_FACE.presence} · ↓ weakest`}</span><span><RulerKey /></span><span>buy at</span><span>wrong below · % under buy</span></div>
+      <div className="su2-rgrid su2-rhead" aria-hidden="true" data-chart-label><span /><span /><span>report card 0–100</span><span>{`${SUB_FACE.base} · ${SUB_FACE.nature} · ${SUB_FACE.readiness} · ${SUB_FACE.presence} · ↓ weakest`}</span><span>price ladder</span><span>buy at</span><span>wrong below · % under buy</span></div>
       <ol className="su2-rows">
         {rows.map((x) => {
           const g = x.graded, score = g?.score_0_100 ?? null, weak = weakFace(g), isOpen = open === x.s;
@@ -198,7 +198,7 @@ export function DeskList({ rows, stocks, onOpen, onNav, basis, basisHover, small
       </ol>
       {!rows.length && <p className="su2-grey">No name is on the desk tonight.</p>}
       <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}><defs><pattern id="su2-hatch-sub" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="var(--text-muted)" strokeWidth="1" /></pattern></defs></svg>
-      <p className="su2-legend" data-chart-label>{legend.map(([k, n]) => <span key={k}><Sketch k={k} />{n.toLowerCase()}</span>)}<span>· hollow rank = one gate near · click a row for its card</span></p>
+      <p className="su2-legend" data-chart-label><RulerKey />{legend.map(([k, n]) => <span key={k}><Sketch k={k} />{n.toLowerCase()}</span>)}<span>· hollow rank = one gate near · click a row for its card</span></p>
     </div>
   );
 }

@@ -4,7 +4,7 @@
    sessions (mapV2Data.leadTail, real per-session history; no tail when fewer than two points). Quadrant names are printed once. n < 5 = hollow, unranked. No blue (MAP has no ACT). */
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type { Mood } from "@/lib/deskData";
-import type { SectorStrip } from "./mapV2Data";
+import { TAIL_N, type SectorStrip } from "./mapV2Data";
 
 const SHORT: Record<string, string> = { "Fast Moving Consumer Goods": "FMCG", "Consumer Discretionary": "Consumer disc.", "Information Technology": "IT", "Telecommunication": "Telecom", "Financial Services": "Financials" };
 export const shortSector = (s: string) => SHORT[s] ?? s;
@@ -25,7 +25,7 @@ const CH = 6.7, LH = 14; /* label metrics at 12 px */
 
 export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: SectorStrip[]; money: Map<string, number>; moodOf?: (d: string) => Mood | null; onOpen: (s: string) => void; small: boolean }) {
   const [ref, W] = useWidth<HTMLDivElement>();
-  const H = small ? 300 : 262;
+  const H = small ? 300 : 236;
   const pts = useMemo(() => rows.filter((r) => r.rel20 != null && r.rel5 != null), [rows]);
   const geo = useMemo(() => {
     if (!W || !pts.length) return null;
@@ -44,6 +44,7 @@ export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: Sect
     const obst: Box[] = qn.map((q) => { const w = QUAD_WORD[q.q].length * CH; return { x: q.anchor === "start" ? q.x : q.x - w, y: q.y - 11, w, h: LH }; });
     const dots = pts.map((r) => ({ r, cx: X(r.rel20!), cy: Y(r.rel5!), rad: R(r.sector) }));
     for (const d of dots) obst.push({ x: d.cx - d.rad, y: d.cy - d.rad, w: d.rad * 2, h: d.rad * 2 });
+    const zx = X(0), zy = Y(0);
     const placed: Box[] = [];
     const labels = new Map<string, { x: number; y: number; anchor: "start" | "end" | "middle" }>();
     for (const d of [...dots].sort((a, b) => b.rad - a.rad)) {
@@ -59,7 +60,9 @@ export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: Sect
         const b: Box = { x: c.bx, y: c.y - 11, w, h: LH };
         const out = (b.x < 0 ? -b.x : 0) + (b.x + b.w > W ? b.x + b.w - W : 0) + (b.y < 0 ? -b.y : 0) + (b.y + b.h > H ? b.y + b.h - H : 0);
         const own = { x: d.cx - d.rad, y: d.cy - d.rad, w: d.rad * 2, h: d.rad * 2 };
-        const s = out * 40 + [...placed, ...obst].reduce((a, o) => (o.x === own.x && o.y === own.y && o.w === own.w ? a : a + overlap(b, o)), 0);
+        const q = quadOf(d.r.rel20!, d.r.rel5!), right = q === "lead" || q === "fade", top = q === "lead" || q === "new";
+        const cross = (right ? Math.max(0, zx - b.x) : Math.max(0, b.x + b.w - zx)) * LH + (top ? Math.max(0, b.y + b.h - zy) : Math.max(0, zy - b.y)) * w;
+        const s = out * 40 + cross * 2 + [...placed, ...obst].reduce((a, o) => (o.x === own.x && o.y === own.y && o.w === own.w ? a : a + overlap(b, o)), 0);
         if (s < score) { score = s; best = c; if (s === 0) break; }
       }
       placed.push({ x: best.bx, y: best.y - 11, w, h: LH });
@@ -71,7 +74,7 @@ export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: Sect
   if (!rows.length) return <p className="t2-grey" data-el="M2-SEC">Sector history not in the edge file yet.</p>;
   const d = rows[0]!.dates; const tails = rows.some((r) => r.tail.length >= 2);
   return (
-    <div className="m2-rot" data-el="M2-SEC" data-tails={tails ? "5" : "0"}>
+    <div className="m2-rot" data-el="M2-SEC" data-tails={tails ? String(TAIL_N) : "0"}>
       <p className="t2-list-h" data-rank-header>sorted by lead over Nifty 500 · all states (no per-mood data yet)</p>
       <div className="m2-rmood" aria-hidden="true" data-chart-label title="Market mood each of the last 20 sessions (mood_calendar, large-cap basis)">
         <span className="m2-mood">{d.map((x) => { const m = moodOf?.(x) ?? null; return <i key={x} data-mood={m ?? "none"} className={m ? `m-${m}` : "m-none"} title={`${x}: ${m ?? "mood not recorded"}`} />; })}</span>
@@ -86,7 +89,7 @@ export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: Sect
                 <rect className="q-lag" x={L} y={zy} width={zx - L} height={B - zy} /><rect className="q-fade" x={zx} y={zy} width={Rr - zx} height={B - zy} />
                 <line className="m2-rz" x1={L} x2={Rr} y1={zy} y2={zy} /><line className="m2-rz" x1={zx} x2={zx} y1={T} y2={B} />
                 <text className="m2-rax" x={Rr} y={H - 5} textAnchor="end" data-chart-label>20-session lead over Nifty 500 → ({sg(geo.x0, 0)} … {sg(geo.x1, 0)} points)</text>
-                <text className="m2-rax" x={zx + 4} y={T + 26} data-chart-label>↑ 5-session lead</text>
+                <text className="m2-rax" x={zx - 4} y={T + 12} textAnchor="end" data-chart-label>↑ 5-session lead</text>
               </g>); })()}
             {geo.qn.map((q) => <text key={q.q} className={`m2-rqn q-${q.q}`} x={q.x} y={q.y} textAnchor={q.anchor} data-chart-label data-quad-name={q.q}>{QUAD_WORD[q.q]}</text>)}
             {geo.dots.map(({ r, cx, cy, rad }) => { const q = quadOf(r.rel20!, r.rel5!); const tp = r.tail.map((t) => `${geo.X(t.x).toFixed(1)},${geo.Y(t.y).toFixed(1)}`);
@@ -105,7 +108,7 @@ export function RotationMap({ rows, money, moodOf, onOpen, small }: { rows: Sect
           </svg>
         )}
       </div>
-      <p className="m2-foot" data-chart-label>dot size = money traded a day · {tails ? "tail = last 5 sessions" : "no tail: fewer than two sessions of history"} · click a dot to open the sector</p>
+      <p className="m2-foot" data-chart-label>dot size = money traded a day · {tails ? `tail = last ${TAIL_N} sessions` : "no tail: fewer than two sessions of history"} · click to open</p>
     </div>
   );
 }
