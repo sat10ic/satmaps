@@ -1,7 +1,7 @@
 /* EP tab: episodic pivots found from price + volume (chartforge rule, web/tools/build_ep.py -> /data/ep.json, /data/ep_series/<SYM>.json).
    Every tile names stocks. Price: Plot Deepvue OHLC bars. Learn: diagram-design flowchart + state diagram, full drift study. */
 import { useDecisionRows, k1Hover, callWordFor } from "@/lib/chips";
-import { useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { NP } from "@/lib/echart";
 import { PlotBox, ohlcMarks, volPlot, Strip, Bullet, Head, md, pct, type Series } from "../today/edge/EdgeDrawer";
 import { candlestickEl } from "@/components/lieflat/F17Candlestick";
@@ -25,6 +25,12 @@ import { OutcomeHorizonLadder } from "@/components/outcomes/OutcomeHorizonLadder
 import { adaptEPLadder, type EPLadderSource } from "@/components/outcomes/epLadderAdapter";
 import { usePeDoc } from "@/components/pe/PeEngine";
 import { at } from "@/lib/polyEngine";
+import { HoverTerm } from "@/components/HoverTerm";
+import { MOOD_OF_STATE, type Mood } from "@/lib/deskData";
+import { Band, Block, BuyBars, Holders, JumpList, Multiples, NextDay, EP_V2_EXPLAIN, type MState, type MoodCal, type ShowF, type SortF, type StF, type Strip, type TypF } from "./EpV2";
+import { brokeShare, epVerdict, type EpLane, type Ladder } from "./epV2Data";
+import "../tonight/tonight-v2.css";
+import "./ep-v2.css";
 
 type Fwd = Record<string, number | null>;
 export interface EpEvent { s: string; d: string; type: "EP" | "Thrust" | "Unknown"; shape: "Gap" | "Burst"; tag: string | null; q: string | null; gap: number; move: number; rvol: number; cl: number; adr: number | null;
@@ -61,113 +67,107 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
   const DR = useDecisionRows();
   const [D, setD] = useState<EpData | null>(null); const [err, setErr] = useState<string | null>(null);
   const shared = useSetups();
-  const marketState = usePeDoc<unknown>("market_state.json");
-  const routerValue = at(marketState.doc, "router", "state", "value");
+  const ds = usePeDoc<Strip>("decision_strip.json"), cal = usePeDoc<MoodCal>("mood_calendar.json"), ms = usePeDoc<MState & { router?: { state?: { value?: string } } }>("market_state.json");
+  const routerValue = at(ms.doc, "router", "state", "value");
   const currentRouterState = typeof routerValue === "string" ? routerValue : null;
-  const [typ, setTyp] = useState<"all" | "EP" | "Thrust">("all"); const [stF, setStF] = useState<"all" | "Holding" | "Pulled back" | "Broken">("all");
-  const [epTable, setEpTable] = useState(() => takeLabIntent("ep-table")); const [onlyAct, setOnlyAct] = useState(false); const [grpOnly, setGrpOnly] = useState(false); const [sort, setSort] = useState<"new" | "gap" | "vol">("new"); const [q, setQ] = useState("");
-  const [sel, setSel] = useState<string | null>(null); const [learn, setLearn] = useState(false); const { z, h } = useZoom();
+  const small = useSmall();
+  const [typ, setTyp] = useState<TypF>("all"); const [stF, setStF] = useState<StF>("all"); const [show, setShow] = useState<ShowF>("all");
+  const [epTable, setEpTable] = useState(() => takeLabIntent("ep-table")); const [sort, setSort] = useState<SortF>("new"); const [q, setQ] = useState("");
+  const [allStates, setAllStates] = useState(false);
+  const [sel, setSel] = useState<string | null>(null); const [learn, setLearn] = useState(false);
   useEffect(() => { fetch("/data/ep.json").then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(setD).catch((e: unknown) => setErr(String(e))); }, []);
   useEffect(() => { const k = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") { if (sel) setSel(null); else setLearn(false); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [sel]);
   const list = useMemo(() => {
     if (!D) return []; const n = q.trim().toUpperCase();
-    const L = D.recent.filter((e) => (typ === "all" || e.type === typ) && (stF === "all" || e.state === stF) && (!onlyAct || e.actionable) && (!grpOnly || (e.state !== "Broken" && e.rk != null && e.rk <= 20)) && (!n || e.s.includes(n)));
+    const L = D.recent.filter((e) => (typ === "all" || e.type === typ) && (stF === "all" || e.state === stF) && (show !== "act" || e.actionable) && (show !== "grp" || (e.state !== "Broken" && e.rk != null && e.rk <= 20)) && (!n || e.s.includes(n)));
     const key = (e: EpEvent) => (sort === "gap" ? -e.move : sort === "vol" ? -e.rvol : e.age);
     return [...L].sort((a, b) => key(a) - key(b));
-  }, [D, typ, stF, onlyAct, grpOnly, q, sort]);
+  }, [D, typ, stF, show, q, sort]);
   if (err) return <div className="sm-root"><div className="sm-empty">EP data did not load ({err}). Run web/tools/build_ep.py.</div></div>;
   if (!D) return <div className="sm-root"><div className="sm-empty" aria-busy="true">Loading EPs.</div></div>;
   const R = D.recent, C = D.counts, item = sel ? R.find((e) => e.s === sel) ?? null : null;
-  const rootStyle = { minHeight: h, maxWidth: ARTBOARD, width: "100%", margin: "0 auto" } as CSSProperties;
-  const actn = R.filter((e) => e.actionable).sort((a, b) => (a.riskAdr ?? 9) - (b.riskAdr ?? 9));
-  const topG = R.filter((e) => e.state !== "Broken" && e.rk != null && e.rk <= 20).sort((a, b) => a.rk! - b.rk! || a.age - b.age);
-  const day2 = R.filter((e) => e.age >= 1 && e.age <= 10).sort((a, b) => a.age - b.age);
-  const row = (dim: string, b: string) => D.study.rows.find((r) => r.dim.startsWith(dim) && r.b === b);
-  const gapR = row("Shape", "Gap"), burR = row("Shape", "Burst"), ft1 = row("Second day", "Followed through"), ft0 = row("Second day", "No follow-through");
-  const nHold = C.recentStates?.Holding ?? 0, nPb = C.recentStates?.["Pulled back"] ?? 0, nBrk = C.recentStates?.Broken ?? 0;
-  const sample = (st: string) => R.find((e) => e.state === st)?.s;
-  const gapMed = sv(gapR, "med20"), burMed = sv(burR, "med20");
+  const topG = R.filter((e) => e.state !== "Broken" && e.rk != null && e.rk <= 20);
   const readyN = R.filter((e) => shared?.stocks[e.s]?.selection?.status === "READY" && shared?.stocks[e.s]?.selection?.eligible).length;
+  const eff = (() => { const s = ds.doc?.state.effective_state ?? ds.doc?.state.small_mid_state; return s ? MOOD_OF_STATE[s] ?? null : null; })();
+  const large = (() => { const s = ds.doc?.state.router ?? ms.doc?.router?.state?.value; return s ? MOOD_OF_STATE[s] ?? null : null; })();
+  const lane = ds.doc?.lanes?.find((l) => l.id === "EP_8_12_GAP") ?? null;
   return (
-    <div className="sm-root ip-root ep-root" style={rootStyle}>
-      <Masthead current="ep" onNav={onNav} />
-      <HonestyLine screen="ep" what="stocks that jumped on results" doText="watch the ones that hold" />
-      <section className="ep-hero" aria-label="Stocks that jumped on news, in plain words">
-        <div className="ep-hsay">
-          <h2 className="ep-h2">{R.length} stocks jumped sharply in the last 60 days.</h2>
-          <p className="ep-say">{nHold} still hold the jump, {nPb} pulled back. Study: 38 in 100 give it all back within a month; last 60 sessions: {nBrk} of {R.length}. <b>Watch the ones still holding.</b></p>
-          <div className="ep-confirm" style={{ marginBottom: 6, fontSize: "12px", color: "var(--ink-muted)" }}>Did the next day confirm? <b>{day2.filter((e) => e.ft).length} of {day2.length} did.</b></div>
-          <ChartCard id="G4" flush className="ep-wf" title={`${nHold} still hold the jump, ${nBrk} gave it all back`} sub="one dot = one stock · click a dot for its panel, click a row to filter the list" src="Dot waffle · EP scan · last 60 sessions">
-            <G4DotWaffle cols={22} cell={14} legendW={250} segs={([["Holding", nHold, WAFFLE_FILL.hero, "Holding"], ["Pulled back", nPb, WAFFLE_FILL.ink, "Pulled back"], ["Broken", nBrk, WAFFLE_FILL.light, "Gave it back"]] as const).map(([st, n, fill, word]): WaffleSeg => ({
-              key: st, label: word, fill, sub: sample(st) ? `e.g. ${sample(st)}` : "none", title: `${ST_TIP[st]} Click to show only these (${n}).`, active: stF === st, onLegend: () => setStF(stF === st ? "all" : st),
-              dots: R.filter((e) => e.state === st).map((e) => ({ key: e.s + e.d, title: `${e.s}: jumped ${pct(e.move, 0)} on ${dm(e.d)}, ${ST_WORD[e.state]}`, onClick: () => setSel(e.s) })) }))} />
-          </ChartCard>
+    <div className="satmaps-app t2-root e2-root" data-screen="ep-v2">
+      <div className="sm-root"><Masthead current="ep" onNav={onNav} /></div>
+      <HonestyLine screen="ep" el="E-HON" what="stocks that jumped on news" doText="watch the ones that hold" files={["ep.json", "decision_strip.json", "mood_calendar.json"]} primary="ep.json" />
+      <main className="t2 e2">
+        <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} />
+        <div className="e2-top">
+          <Block n={1} q="Which recent jumps still hold?" el="E2-B1"><Holders R={R} all={D.study.all} lane={lane} eff={eff} large={large} onOpen={setSel} onState={(s) => setStF(stF === s ? "all" : s)} stF={stF} /></Block>
+          <Block n={2} q="What usually happens after a jump?" el="E2-B2" side={<button type="button" className="t2-open" data-el="E2-ALLSTATES" aria-pressed={allStates} onClick={() => setAllStates(!allStates)}>{allStates ? "in this state only" : "all states"}</button>}>
+            <Multiples ladder={D.study.ladder as unknown as Ladder} eff={eff} allStates={allStates} setAll={setAllStates} />
+          </Block>
         </div>
-        <div className="ep-evid">
-          <div className="ep-evl">Legacy pooled study context · 20 days · mixed router history <EvidenceBadge id="ep" /></div>
-          <p>In the legacy pooled table, the 20-day median was <b className={(gapMed ?? 0) >= 0 ? "up" : "down"}>{sp(gapMed)}</b> after a gap and <b className={(burMed ?? 0) >= 0 ? "up" : "down"}>{sp(burMed)}</b> after a no-gap burst. These pooled figures do not answer the selected router-state view above.</p>
-          <details className="ep-more" open={epTable} onToggle={(ev) => setEpTable((ev.currentTarget as HTMLDetailsElement).open)}><summary title={`Legacy pooled outcomes: ${D.study.all.n} price-pattern observations over ${D.study.sessions} sessions`}>the full legacy table</summary><p className="ep-head">Legacy pooled 20-day median: after a <b>gap</b> event it was <b className={(sv(gapR, "med20") ?? 0) >= 0 ? "up" : "down"}>{sp(sv(gapR, "med20"))}</b> (n {sv(gapR, "n20")}); after a no-gap <b>burst</b> it was <b className={(sv(burR, "med20") ?? 0) >= 0 ? "up" : "down"}>{sp(sv(burR, "med20"))}</b> (n {sv(burR, "n20")}). Router-history strata are not applied to these legacy figures.</p>
-              <table className="ep-tbl"><thead><tr><th></th><th>n</th><th>5d</th><th>20d</th><th>60d</th><th>up at 20d</th><th>broken by 20d</th></tr></thead>
-                <tbody>{D.study.rows.filter((r) => !r.dim.startsWith("Second") && !r.dim.startsWith("Volume")).map((r, i) => (
-                  <tr key={i}><td><em>{String(r.dim).split(" (")[0]!.replace("Gap at the open", "Gap").replace("Group phase on the day", "Phase")}</em> {String(r.b).toLowerCase()}</td><td>{r.n}</td>
-                    {["med5", "med20", "med60"].map((k) => <td key={k} className={(sv(r, k) ?? 0) >= 0 ? "up" : "down"}>{sp(sv(r, k))}</td>)}<td>{sv(r, "win20") ?? "-"}%</td><td>{sv(r, "brk20") ?? "-"}%</td></tr>))}</tbody></table>
-              <p className="ip-tv"><span>News rows cover Apr 2026 on only (feed start). Full table with volume buckets in Learn.</span></p></details>
-          <div className="ep-chips">
-            <button type="button" className={"ep-chip" + (onlyAct ? " is-on" : "")} aria-pressed={onlyAct} onClick={() => setOnlyAct(!onlyAct)} title={`Can still be bought: within 1 average daily range of the jump-day close, or a delayed jump holding. ${readyN} also pass the shared stock check. ${C.delayed} are delayed jumps. ${C.topGroup} are in a top-20 group. Click to show only these.`}>Worth watching: <b>{C.actionable}</b></button>
-            <button type="button" className={"ep-chip" + (grpOnly ? " is-on" : "")} aria-pressed={grpOnly} onClick={() => setGrpOnly(!grpOnly)} title={`Not gave-it-back, and in a group ranked top 20 of ${D.nInd}. Click to show only these.`}>In the strongest groups: <b>{topG.length}</b></button>
+        <div className="e2-bot">
+          <Block n={3} q="Which can I still buy?" el="E2-B3" side={<span className="t2-side">{`${C.actionable} worth watching`}</span>}><BuyBars R={R} onOpen={setSel} /></Block>
+          <Block n={4} q="How is each jump doing?" el="E2-B4"><JumpList list={list} total={R.length} nAct={C.actionable} nGrp={topG.length} typ={typ} setTyp={setTyp} stF={stF} setStF={setStF} show={show} setShow={setShow} sort={sort} setSort={setSort} q={q} setQ={setQ} sel={sel} onOpen={setSel} callWord={(s) => callWordFor(DR, s, "EARNINGS_REACTION")} hoverExtra={(s) => k1Hover(DR, s, "EARNINGS_REACTION")} /></Block>
+          <Block n={5} q="Did the next day confirm?" el="E2-B5"><NextDay R={R} rows={D.study.rows} onOpen={setSel} /></Block>
+        </div>
+        <div className="t2-drawers" data-el="E2-DRAWERS">
+          <p className="t2-explain coherence-explainer" data-explains="ep">{EP_V2_EXPLAIN}</p>
+          <div className="t2-drow">
+            <details className="t2-drawer e2-drawer" data-el="E2-FULL" open={epTable} onToggle={(ev) => setEpTable((ev.currentTarget as HTMLDetailsElement).open)}><summary>Full study</summary>
+              <div className="t2-dbody e2-dbody"><FullStudy D={D} currentRouterState={currentRouterState} /></div></details>
+            <details className="t2-drawer e2-drawer" data-el="E2-VALUES"><summary>Read all values</summary>
+              <div className="t2-dbody"><ReadAll D={D} lane={lane} readyN={readyN} topG={topG.length} /></div></details>
+            <button type="button" className="t2-open" data-el="E2-LEARN" onClick={() => setLearn(true)}>Learn: how a jump is found →</button>
           </div>
         </div>
-      </section>
-      <section className="ep-ladder-row" aria-label="EP outcome horizons">
-        <div className="mk-panel mk-wide" data-lf="OUTCOME-HORIZONS">
-          <OutcomeHorizonLadder ladder={adaptEPLadder(D.study.ladder)} currentRouterState={currentRouterState} />
-          <div className="lf-src">EP outcome ladder · observed price-pattern outcomes</div>
-        </div>
-      </section>
-      <div className="sm-toolbar mp-toolbar ip-toolbar">
-        <div className="sm-seg" role="group" aria-label="Type">{([["all", "All jumps"], ["EP", "Jumped on news"], ["Thrust", "Jumped without news"]] as const).map(([k, t]) => <span key={k} className={k === typ ? "is-selected" : ""} aria-pressed={k === typ} {...act(() => setTyp(k))}>{t}</span>)}</div>
-        <div className="sm-seg" role="group" aria-label="Hold state">{(["all", "Holding", "Pulled back", "Broken"] as const).map((k) => <span key={k} className={k === stF ? "is-selected" : ""} aria-pressed={k === stF} {...act(() => setStF(k))}>{k === "all" ? "Any state" : ST_WORD[k]!.charAt(0) + ST_WORD[k]!.slice(1).toLowerCase()}</span>)}</div>
-        <div className="sm-seg" role="group" aria-label="Actionable only"><span className={onlyAct ? "is-selected" : ""} aria-pressed={onlyAct} {...act(() => setOnlyAct(!onlyAct))}>Worth watching only</span></div>
-        <select className="sm-select" aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as "new")}><option value="new">newest first</option><option value="gap">biggest jump</option><option value="vol">most volume</option></select>
-        <input className="sm-input" placeholder="find stock" aria-label="Find a stock" style={{ width: 120 }} value={q} onChange={(e) => setQ(e.target.value)} />
-        <span className="ip-learn" {...act(() => setLearn(true))}>LEARN ▸ how a jump is found, the hold rule</span>
+      </main>
+      <div className="sm-root ip-root ep-root e2-modals">
+        {item && (
+          <div className="np-scrim" onClick={() => setSel(null)}>
+            <div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={item.s} onClick={(e) => e.stopPropagation()}>
+              <EpPanel e={item} rules={D.rules} onClose={() => setSel(null)} />
+            </div>
+          </div>)}
+        {learn && <Learn D={D} onClose={() => setLearn(false)} />}
       </div>
-      <div className="ip-main ep-main">
-        <div className="ip-list ep-list" aria-label="Recent EPs">
-          <div className="ip-lh"><span>jumpers · last 60 sessions</span><span title="Bar: today's close against the jump day. Left end = jump-day low (the stop). Right end = jump-day high. Dashed = 70% line.">bar = vs jump day</span></div>
-          {list.map((e) => (
-            <div key={e.s + e.d} className={"ep-row" + (sel === e.s ? " is-sel" : "")} {...act(() => setSel(e.s))} title={`${e.s}: ${TYPE_WORD[e.type]}${e.tag ? ` (${e.tag})` : ""}, ${e.state}${k1Hover(DR, e.s, "EARNINGS_REACTION")}`}>
-              <StateStamp s={e.state} />
-              <div className="ep-line"><b>{e.s}</b>{(() => { const cw = callWordFor(DR, e.s, "EARNINGS_REACTION"); return cw ? <span className="ep-cw" title="Call word from decisions.json (EARNINGS_REACTION lane)">{cw}</span> : null; })()}{e.actionable && <i className="ep-act" title="Worth watching: can still be bought">●</i>} jumped <b className="ep-mv">{pct(e.move, 0)}</b> on {dm(e.d)}, {e.rvol.toFixed(0)}× volume </div>
-              <HoldBar e={e} />
-            </div>))}
-          {!list.length && <div className="sm-empty">No EPs match. Clear the filters.</div>}
-        </div>
-        <div className="iv-grid ep-grid">
-          <div className="iv-col">
-            <div className="ip-tile ep-tile ep-actn"><h4 title="Within 1 average daily range of the jump-day close, or a delayed jump that is holding. Lowest risk first.">Worth watching: can still be bought</h4>
-              <div className="iv-rows">{actn.map((e, i) => (
-                <div key={e.s} className="iv-row ep-arow" {...act(() => setSel(e.s))}>
-                  <span className="iv-rank">{i + 1}</span><StateStamp s={e.state} /><span className="iv-sym"><b>{e.s}</b></span>
-                  <span>{e.delayed ? <b className="ep-delay">delayed, day {e.age}</b> : <>{sp(e.drift)} <em>since jump</em></>}</span>
-                  <span title={`Risk: today's close down to the jump-day low (the stop) is ${e.risk.toFixed(0)}%, or ${e.riskAdr?.toFixed(1)} average daily ranges`}>risk <b>{e.risk.toFixed(0)}%</b></span>
-                </div>))}{!actn.length && <span className="iv-none">none today</span>}</div></div>
-          </div>
-          <div className="iv-col">
-            <details className="ip-more"><summary title="Jumps from the last 10 sessions">Did the next day confirm? {day2.filter((e) => e.ft).length} of {day2.length} did.</summary><div className="ip-tile ep-tile ep-d2"><h4>Did the next day confirm? <span>jumps from the last 10 sessions</span></h4>
-              <div className="iv-chips">{day2.map((e) => <Name key={e.s} e={e} on={setSel} note={e.ft ? "✓ confirmed" : "✕ no"} />)}</div>
-              <p className="ip-tv"><span>History: buying on a follow-through day 2 gave {sp(sv(ft1, "med20"))} at 20 days (n {sv(ft1, "n20")}) vs {sp(sv(ft0, "med20"))} without (n {sv(ft0, "n20")}). Day 2 is not an edge here.</span></p></div></details>
-          </div>
-        </div>
-      </div>
-      {item && (
-        <div className="np-scrim" onClick={() => setSel(null)}>
-          <div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={item.s} onClick={(e) => e.stopPropagation()}>
-            <EpPanel e={item} onClose={() => setSel(null)} />
-          </div>
-        </div>)}
-      {learn && <Learn D={D} onClose={() => setLearn(false)} />}
     </div>
+  );
+}
+
+/* Full study drawer: the v1 legacy pooled box, the legacy table and the whole outcome ladder (five selects), kept whole. */
+function FullStudy({ D, currentRouterState }: { D: EpData; currentRouterState: string | null }) {
+  const row = (dim: string, b: string) => D.study.rows.find((r) => r.dim.startsWith(dim) && r.b === b);
+  const gapR = row("Shape", "Gap"), burR = row("Shape", "Burst");
+  const share = brokeShare(D.study.all as { brk20?: number; n20?: number });
+  return (
+    <div className="sm-root ip-root ep-root e2-legacy">
+      <div className="ep-evid">
+        {share && <p data-el="E2-SHARE">{`History: ${share}, ${D.study.from_} to ${D.study.to}.`}</p>}
+        <div className="ep-evl">Older pooled study · 20 days · all market moods mixed <EvidenceBadge id="ep" /></div>
+        <p>In the older pooled table, the 20-day median was <b className={(sv(gapR, "med20") ?? 0) >= 0 ? "up" : "down"}>{sp(sv(gapR, "med20"))}</b> after a gap (n {sv(gapR, "n20")}) and <b className={(sv(burR, "med20") ?? 0) >= 0 ? "up" : "down"}>{sp(sv(burR, "med20"))}</b> after a no-gap burst (n {sv(burR, "n20")}). These pooled figures mix every market mood; the ladder below splits them by mood. Legacy pooled outcomes: {D.study.all.n} price-pattern observations over {D.study.sessions} sessions.</p>
+        <table className="ep-tbl"><thead><tr><th></th><th>n</th><th>5d</th><th>20d</th><th>60d</th><th>up at 20d</th><th>broken by 20d</th></tr></thead>
+          <tbody>{D.study.rows.filter((r) => !r.dim.startsWith("Second") && !r.dim.startsWith("Volume")).map((r, i) => (
+            <tr key={i}><td><em>{String(r.dim).split(" (")[0]!.replace("Gap at the open", "Gap").replace("Group phase on the day", "Phase")}</em> {String(r.b).toLowerCase()}</td><td>{r.n}</td>
+              {["med5", "med20", "med60"].map((k) => <td key={k} className={(sv(r, k) ?? 0) >= 0 ? "up" : "down"}>{sp(sv(r, k))}</td>)}<td>{sv(r, "win20") ?? "-"}%</td><td>{sv(r, "brk20") ?? "-"}%</td></tr>))}</tbody></table>
+        <p className="ip-tv"><span>{`News rows cover ${String(D.rules.newsFrom)} on only (feed start). Full table with volume buckets in Learn.`}</span></p>
+      </div>
+      <div className="mk-panel mk-wide" data-lf="OUTCOME-HORIZONS">
+        <OutcomeHorizonLadder ladder={adaptEPLadder(D.study.ladder)} currentRouterState={currentRouterState} />
+        <div className="lf-src">EP outcome ladder · observed price-pattern outcomes</div>
+      </div>
+    </div>
+  );
+}
+
+/* Read all values: every count v1 printed in chips and tooltips, and the verdict for all three moods (evidence words in hovers). */
+function ReadAll({ D, lane, readyN, topG }: { D: EpData; lane: EpLane | null; readyN: number; topG: number }) {
+  const C = D.counts;
+  return (
+    <ul className="e2-values">
+      <li>{`Worth watching (can still be bought: within 1 usual daily move of the jump-day close, or a delayed jump holding): ${C.actionable}. Of these, ${readyN} also pass the shared stock check.`}</li>
+      <li>{`Delayed jumps (still holding on day ${D.rules.dEpMin}–${D.rules.dEpMax}): ${C.delayed}. In a top-20 group of ${D.nInd}: ${C.topGroup} (not gave-it-back: ${topG}).`}</li>
+      <li>{`Jumped on news: ${C.recentTypes?.EP ?? 0} · without news: ${C.recentTypes?.Thrust ?? 0} · news checked from ${String(D.rules.newsFrom)}.`}</li>
+      <li>{`Every jump in the study: ${C.events} (gap ${C.shapes?.Gap ?? 0}, burst ${C.shapes?.Burst ?? 0}); last 60 sessions: ${C.recent}, ${C.brokenShareRecent}% gave it back so far.`}</li>
+      {(["sunny", "bumpy", "stormy"] as Mood[]).map((m) => { const v = epVerdict(lane, m); return <li key={m}><HoverTerm term={`Evidence ${v.evidence} · ${m}`} detail={v.number}>{`Jumps of 8–12% in ${m} markets: ${v.word}.`}</HoverTerm></li>; })}
+    </ul>
   );
 }
 

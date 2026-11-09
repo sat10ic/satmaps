@@ -1,0 +1,96 @@
+/* HOLDINGS v2 (overhaul v2 grammar). Builds on TONIGHT v2's .t2-* house style (band, blocks, drawers); only the h2-* parts live here.
+   Paper and ink from tokens.css; rust = exit only. Blue only through theme/act.css under [data-act="1"]. */
+.h2-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 32px; row-gap: 10px; margin-top: 8px; }
+.h2-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.h2-block { gap: 6px; }
+
+/* block 1 */
+.h2-hero { display: flex; flex-direction: column; gap: 6px; }
+.h2-hsent { font-size: 24px; line-height: 1.2; font-weight: 600; margin: 2px 0 2px; }
+.h2-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 8px; }
+.h2-tile { border-top: 1px solid var(--hair); padding: 6px 0 2px; min-width: 0; }
+.h2-tile.is-exit { border-top: 2px solid var(--t2-rust); }
+.h2-th { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.h2-verdict { font-size: 17px; font-weight: 600; }
+.h2-verdict.is-exit { color: var(--t2-rust); }
+.h2-verdict.is-check { color: var(--text-2); }
+.h2-copyw { margin-left: auto; }
+.h2-copy { font: inherit; font-size: 12px; padding: 3px 10px; border: 1px solid var(--text); background: transparent; color: var(--text); cursor: pointer; }
+.h2-tl { font-size: 12px; color: var(--text-2); margin: 0; }
+.h2-track { width: 100%; height: auto; display: block; }
+.h2-track text { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--text-2); }
+.h2-track text.is-now { fill: var(--text); font-weight: 600; }
+.h2-axis { stroke: var(--hair-strong); stroke-width: 2; }
+.h2-run { stroke: var(--text); stroke-width: 3; }
+.h2-run.is-exit { stroke: var(--t2-rust); }
+.h2-danger { fill: #e1b2a5; opacity: 0.6; }
+.h2-cat { fill: var(--t2-rust); }
+.h2-stop { fill: var(--text); }
+.h2-buy { fill: var(--text); }
+.h2-first { fill: var(--card, #fffdf7); stroke: var(--text); stroke-width: 1.5; }
+.h2-be { stroke: var(--text); stroke-width: 2; stroke-dasharray: 3 2; }
+.h2-best { fill: none; stroke: var(--text-2); stroke-width: 1.5; }
+.h2-now { fill: var(--text); stroke: var(--page); stroke-width: 2; }
+.h2-now.is-exit { fill: var(--t2-rust); }
+/* the empty-state key: grey and dashed, plainly not a holding */
+.h2-key { border: 1px dashed var(--hair-strong); padding: 6px 12px 4px; max-width: 660px; }
+.h2-track.is-example .h2-axis { stroke-dasharray: 4 4; }
+.h2-track.is-example .h2-stop, .h2-track.is-example .h2-buy, .h2-track.is-example .h2-now, .h2-track.is-example .h2-cat { fill: var(--t2-grey); }
+.h2-track.is-example .h2-run { stroke: var(--t2-grey); }
+.h2-track.is-example .h2-danger { fill: var(--sunken); opacity: 1; }
+.h2-track.is-example .h2-first, .h2-track.is-example .h2-best { stroke: var(--t2-grey); }
+.h2-keycap { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); margin: 2px 0 0; }
+.h2-empty { display: flex; flex-direction: column; gap: 12px; }
+.h2-add { max-width: 660px; }
+.h2-addh { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+.h2-add ul { list-style: none; margin: 0; padding: 0; }
+.h2-add li { display: grid; grid-template-columns: 16px minmax(0, 1.2fr) minmax(0, 1fr) 80px; column-gap: 10px; align-items: center; min-height: 32px; border-bottom: 1px solid var(--hair); font-size: 14px; }
+.h2-sdot { display: block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--text-2); box-sizing: border-box; }
+.h2-sdot.is-on { background: var(--text); border-color: var(--text); }
+.h2-sw, .h2-ss { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); }
+.h2-ss { color: var(--text-2); }
+.h2-after { margin: 8px 0 0; font-size: 13px; }
+.h2-aft { margin-right: 16px; }
+
+/* block 2 */
+.h2-room { display: flex; flex-direction: column; gap: 4px; }
+.h2-rw { font-size: 18px; font-weight: 600; margin: 2px 0 2px; }
+.h2-limits { width: 100%; max-width: 480px; height: auto; display: block; }
+.h2-limits text, .h2-ruler text { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--text-2); }
+.h2-ltrack { fill: var(--sunken); }
+.h2-lfill { fill: var(--text); }
+.h2-lhit { fill: var(--t2-rust); }
+.h2-lcap { stroke: var(--text); stroke-width: 1.5; }
+.h2-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; min-height: 24px; max-width: 480px; }
+.h2-k, .h2-v { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); }
+.h2-hbar { display: block; height: 10px; background: var(--sunken); }
+.h2-hbar i { display: block; height: 100%; background: var(--text); }
+.h2-sqs { display: inline-flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+.h2-sqs i { display: block; width: 9px; height: 9px; border: 1px solid var(--text-2); box-sizing: border-box; }
+.h2-sqs i.big { width: 14px; height: 14px; }
+.h2-sqs i.sm { width: 6px; height: 6px; }
+.h2-sqs i.is-on { background: var(--text); border-color: var(--text); }
+.h2-sqs b { display: inline-block; width: 8px; }
+
+/* block 3 */
+.h2-exit { display: flex; flex-direction: column; gap: 2px; }
+.h2-all { font: inherit; font-size: 12px; color: var(--text-2); background: none; border: 0; border-bottom: 1px solid var(--hair-strong); padding: 0; cursor: pointer; }
+.h2-all:hover, .h2-all:focus-visible { color: var(--text); border-bottom-color: var(--text); outline: none; }
+.h2-ruler { margin: 0; max-width: 520px; }
+.h2-ruler svg { width: 100%; height: auto; display: block; }
+.h2-ruler .h2-rmood { fill: var(--text); font-weight: 600; }
+.h2-trail { fill: var(--hair); }
+
+/* drawers */
+.h2-hv { border-bottom: 1px solid var(--hair); padding: 4px 0; }
+.h2-hv p { margin: 2px 0; }
+
+/* 390: one scroll, no horizontal overflow */
+@media (max-width: 760px) {
+  .h2-grid { grid-template-columns: minmax(0, 1fr); }
+  .h2-tiles { grid-template-columns: minmax(0, 1fr); }
+  .h2-hsent { font-size: 20px; }
+  .h2-add li { grid-template-columns: 16px minmax(0, 1fr) 64px; }
+  .h2-sw { display: none; }
+  .h2-limits text, .h2-ruler text { font-size: 14px; }
+}

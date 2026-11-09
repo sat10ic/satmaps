@@ -25,6 +25,7 @@ import { GlobalKeys } from "@/components/foundation/GlobalKeys";
 import { Masthead } from "@/components/nav/MastNav";
 import { TonightScreen } from "@/views/tonight/TonightScreen";
 import { DeskScreen } from "@/views/desk/DeskScreen";
+import { HoldingsV2 } from "@/views/holdings/HoldingsV2";
 import { REDIRECT, resolveRoute, type TabKey } from "@/lib/routes";
 import { useThemeVersion } from "@/theme/theme";
 
@@ -66,7 +67,8 @@ export default function App() {
   const onNav = nav;
   let screen: ReactNode = null;
   if (tab === "desk") screen = <DeskScreen key={tv} onNav={onNav} />;
-  else if (tab === "tonight" || tab === "holdings") screen =<TonightScreen key={tv} onNav={onNav} initialStep={tab === "holdings" ? "holdings" : "weather"} />;
+  else if (tab === "holdings") screen = <HoldingsV2 key={tv} onNav={onNav} />; // HOLDINGS v2 (9 Nov 2026); v1 holdings step lives in LAB › Retired (TONIGHT v1 routine)
+  else if (tab === "tonight") screen =<TonightScreen key={tv} onNav={onNav} initialStep="weather" />;
   else if (tab === "command") screen = <CommandScreen key={tv} onNav={onNav} />;
   else if (tab === "radar") screen = <RadarScreen key={tv} onNav={onNav} />;
   else if (tab === "lab") screen = <LabScreen key={tv} onNav={onNav} />;

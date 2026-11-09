@@ -23,14 +23,15 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
 type TNode = CoilInd | { children: TNode[] };
 type SimNode = SimulationNodeDatum & { c: CoilRow; r: number; tx: number; ty: number; edge: boolean };
 
-export function CoilMapPanel() {
+/* initialZoom (FLOW v2): an industry name clicked on the face opens this drawer already zoomed into that block */
+export function CoilMapPanel({ initialZoom = null }: { initialZoom?: string | null } = {}) {
   const { model, err } = useCoil();
   if (err) return <div className="cv-root" data-el="FL-COIL">Coil map did not load ({err}).</div>;
   if (!model) return <div className="cv-root" data-el="FL-COIL" aria-busy="true">Loading the flow cohort.</div>;
-  return <CoilMap model={model} />;
+  return <CoilMap model={model} initialZoom={initialZoom} />;
 }
 
-export function CoilMap({ model, width = 1100 }: { model: CoilModel; width?: number }) {
+export function CoilMap({ model, width = 1100, initialZoom = null }: { model: CoilModel; width?: number; initialZoom?: string | null }) {
   const reduced = useReducedMotion() ?? false;
   const [ref, W0] = useStageWidth<HTMLDivElement>(width);
   /* narrow stage (phone): the list stacks under the map instead of forcing a 640 px map into a 390 px screen */
@@ -39,7 +40,7 @@ export function CoilMap({ model, width = 1100 }: { model: CoilModel; width?: num
   const TW = narrow ? W : W - SIDE;
   const mc = motionClass(reduced);
   const [hov, setHov] = useState<string | null>(null);
-  const [zoomInd, setZoomInd] = useState<string | null>(null);
+  const [zoomInd, setZoomInd] = useState<string | null>(initialZoom);
   const [hovSym, setHovSym] = useState<string | null>(null);
   const [focusSym, setFocusSym] = useState<string | null>(null);
   /* Esc leaves an open block (the How to read text promises it) */

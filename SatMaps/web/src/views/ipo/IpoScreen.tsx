@@ -30,14 +30,15 @@ import { IpoClassChipView, usePeDoc } from "@/components/pe/PeEngine";
 import { OutcomeHorizonLadder } from "@/components/outcomes/OutcomeHorizonLadder";
 import { adaptIpoLadder, type IpoLadderSource } from "@/components/outcomes/ipoLadderAdapter";
 import { ipoClassFor } from "@/lib/polyEngine";
-import { StateCard } from "@/components/StateCard";
 import { HoverTerm } from "@/components/HoverTerm";
+import { IpoBand, IpoMoodBlock, Block, type IpoStrip, type IpoCal, type IpoMState } from "./IpoV2Face";
+import "../tonight/tonight-v2.css";
 import { breadthSentence, stateSentence, ipoSpecialistWord, shapeWord } from "@/lib/plain";
 
 export type Check = [string, boolean, string];
 export interface IpoItem { s: string; baseClass?: string | null;kind: "ipo" | "other" | "unconfirmed"; sme: boolean; listed: string; company: string | null; issue: number | null; cf: string | null;
   v: string; why: string; checks: Check[]; passes: number; age: number; close: number; ldh: number; ldl: number; ldc: number; retI: number | null; retL: number; turn: number | null; liq: boolean;
-  top: number; since: number; depth: number | null; shape: string | null; fast: boolean; pivot: number | null; pause: number | null; dist: number | null; rvol: number | null; bo: boolean; sma20: number | null; sq: number; pk: number; inBase: boolean;
+  top: number; since: number; depth: number | null; adr?: number | null; shape: string | null; fast: boolean; pivot: number | null; pause: number | null; dist: number | null; rvol: number | null; bo: boolean; sma20: number | null; sq: number; pk: number; inBase: boolean;
   volTrend?: number | null; baseLow?: number | null; cpBase?: [number, number, number] | null; cp10?: number; cp20?: number; tt?: { checks: [string, boolean | null][]; pass_: number; can: number }; rsPct?: number | null; rsNhBefore?: boolean; hist: [string, string, boolean, boolean, boolean][]; sector: string | null; ind: string | null; sub: string | null; phase: string | null; months: number; mkt: number | null; vsMkt: number | null; selection?: SelectionDecision }
 export interface IpoData { session: string; classRules?: unknown;nseListAsOf: string; windowFrom: string; rules: Record<string, number>; sources: Record<string, string>; counts: Record<string, unknown>; cohort: { m: string; n: number; ret: number; mkt: number; up: number }[]; items: IpoItem[]; history?: { rows: HistRow[]; listings: number; fromYear: string | null; events: number; note: string }; study?: { ladder?: IpoLadderSource } }
 interface Casebook { categories: { id: string; label: string; definition: string }[]; cases: { uid: string; title: string; facts: string[]; groups: string[] }[] }
@@ -50,9 +51,9 @@ const KIND_WORD = { ipo: "IPO", other: "Not an IPO", unconfirmed: "Not on IPO li
 const SORT_WORD: Record<Sort, string> = { edge: "near a buy point first, then distance to the buy point", near: "distance to the buy point", new: "newest listing first" };
 type Sort = "edge" | "new" | "near";
 type Filt = { shape?: string; v?: string; step?: number; syms?: Set<string>; label?: string; state?: IpoState } | null;
-type DrawerKey = "all" | "changed" | "rs" | "ladder" | "learn";
+type DrawerKey = "all" | "todo" | "changed" | "rs" | "ladder" | "learn";
 
-function useZoom() { const c = () => ({ z: 1, h: window.innerHeight }); const [s, set] = useState(c); useEffect(() => { const f = () => set(c()); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []); return s; }
+function useZoom() { const c = () => ({ z: 1, h: window.innerHeight, w: window.innerWidth }); const [s, set] = useState(c); useEffect(() => { const f = () => set(c()); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []); return s; }
 const monthsAgo = (session: string, n: number) => { const d = new Date(session + "T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() - n); return d.toISOString().slice(0, 10); };
 export const FUNNEL = ["Real IPOs in window", "Above issue price", "Base formed", "Within 5% of buy point", "Tradeable (₹1 Cr/day)"];
 // steps use checks: 0 above issue, 2 base formed, 3 near buy point, 4 tradeable (the listing-day-high check is a context signal, not a funnel step)
@@ -86,9 +87,10 @@ export function IpoScreen({ onNav }: { onNav: (t: string) => void }) {
   const [win, setWin] = useState(6); const [seg, setSeg] = useState<"all" | "main" | "sme">("all"); const [kinds, setKinds] = useState<"ipo" | "all">("ipo");
   const [rsOpen] = useState(() => takeLabIntent("ipo-research")); const [edgeOnly, setEdgeOnly] = useState(false); const [sort, setSort] = useState<Sort>("edge"); const [q, setQ] = useState("");
   const [filt, setFilt] = useState<Filt>(null); const [sel, setSel] = useState<string | null>(null); const [full, setFull] = useState(false);
-  const edge = useEdge(); const shared = useSetups(); const { z, h } = useZoom();
+  const edge = useEdge(); const shared = useSetups(); const { z, h, w } = useZoom(); const small = w < 760;
   const [drawer, setDrawer] = useState<DrawerKey | null>(() => (rsOpen ? "rs" : null));
   const marketStateDoc = usePeDoc<unknown>("market_state.json");
+  const strip = usePeDoc<IpoStrip>("decision_strip.json"), cal = usePeDoc<IpoCal>("mood_calendar.json");
   const stateValue = (marketStateDoc.doc as { router?: { state?: { value?: unknown } } } | null)?.router?.state?.value;
   const currentRouterState = typeof stateValue === "string" ? stateValue : null;
   const breadth = (shared as unknown as { regime?: { context?: { breadthPct?: number | null } } } | null)?.regime?.context?.breadthPct ?? null;
@@ -135,28 +137,38 @@ export function IpoScreen({ onNav }: { onNav: (t: string) => void }) {
   const cardXs = near6.length ? near6 : closestL;
   const barRows: BarRow[] = (["rest", "up", "down"] as const).map((k) => ({ k, label: ({ rest: "resting", up: "rising", down: "falling" } as Record<string, string>)[k]!, n: restL.filter((x) => ipoState(x) === k).length }));
   const pickState = (k: string) => { setFilt({ state: k as IpoState }); setDrawer("all"); };
-  const DRAWERS: [DrawerKey, string][] = [["all", `All ${real.length} listings`], ["changed", "What changed since last week"], ["rs", "IPOs leading before their price"], ["ladder", "What usually happens after an IPO breakout"], ["learn", "Learn: the record, the steps, the base shapes"]];
+  const DRAWERS: [DrawerKey, string][] = [["all", `All ${real.length} listings`], ["todo", "What to do (table)"], ["changed", "What changed since last week"], ["rs", "IPOs leading before their price"], ["ladder", "What usually happens after an IPO breakout"], ["learn", "Learn: the record, the steps, the base shapes"]];
   return (
     <div className="sm-root ip-root" style={rootStyle}>
       <Masthead current="ipo" onNav={onNav} />
       <HonestyLine screen="ipo" what="recent IPOs and how they trade" doText="watch the ones holding up" />
-      <div className="ip-state">
-        <StateCard density="compact" pct={breadth} sessions={[]} phase={null} marketState={marketStateDoc.doc}>
-          <HoverTerm term="Market state (market_state.json)" detail="The engine's market state, the same sentence the other screens print.">{stateSentence(marketStateDoc.doc)}</HoverTerm>
-          <HoverTerm term="Breadth" detail="Share of liquid stocks above their 50-day average today. Rounded share: weak below 40, mixed 40–60, strong above 60.">{breadthSentence(breadth)}</HoverTerm>
-        </StateCard>
-      </div>
-      <section className="ipv2-hero" aria-label="New listings: which are near a buy point tonight">
-        <h2 className="ipv2-h2">{nNear ? `${nNear} new ${nNear === 1 ? "listing is" : "listings are"} near a buy point tonight: ${worthN ? `${worthN} ${worthN === 1 ? "is" : "are"} worth watching` : "none is worth watching"}. ${others} others are not.` : "No new listing is near a buy point tonight. Wait."}</h2>
-        <p className="ipv2-exp">Near a buy point = within 5% below its buy point (highest price of the prior 20 sessions) or breaking out, above the IPO price, ₹1 Cr a day traded. Worth watching = IPO rules say Watch. As of the {asOf} close.</p>
-        <div className="ipv2-cards">{cardXs.map((x) => <NearCard key={x.s} x={x} closest={!nNear} callWord={callOf(x.s)} onOpen={setSel} />)}</div>
-        <RestBar total={restL.length} rows={barRows} onPick={pickState} />
-        <WhatToDo xs={cardXs} closest={!nNear} onOpen={setSel} />
-      </section>
+      <main className="i2" data-el="I2-FACE">
+        <IpoBand ds={strip.doc} cal={cal.doc} ms={marketStateDoc.doc as IpoMState | null} small={small} ready={strip.ready && cal.ready && marketStateDoc.ready}
+          hover={`${stateSentence(marketStateDoc.doc)} ${breadthSentence(breadth)} (breadth: share of liquid stocks above their 50-day average today). IPO data as of the ${asOf} close.`} />
+        <section className="i2-answer" aria-label="Answer">
+          <h1 className="ipv2-h2" data-el="I2-ANSWER">{nNear ? `${nNear} new ${nNear === 1 ? "listing is" : "listings are"} near a buy point tonight; ${worthN ? `${worthN} ${worthN === 1 ? "is" : "are"} worth watching` : "none is worth watching"}.` : "No new listing is near a buy point tonight. Wait."}</h1>
+          <p className="ipv2-exp coherence-explainer" data-explains="buy point">buy point = highest price of the prior 20 sessions · near = within 5% below it, liquid, above IPO price · worth watching = IPO rules say Watch</p>
+        </section>
+        <Block n={1} q={nNear ? "Which new listings are near a buy point?" : "Which listings are closest to a buy point?"} el="I2-B1"
+          side={<p className="t2-list-h" data-rank-header data-scope="pooled">word = IPO rules · sorted worth watching first, then distance · all states (no per-mood data yet)</p>}>
+          <div className="ipv2-cards">{cardXs.map((x) => <NearCard key={x.s} x={x} closest={!nNear} callWord={callOf(x.s)} onOpen={setSel} />)}</div>
+        </Block>
+        <div className="i2-row">
+          <IpoMoodBlock ds={strip.doc} />
+          <Block n={3} q={`What are the other ${restL.length} doing?`} el="I2-B3">
+            <p className="t2-list-h" data-scope="pooled">today · all states (no per-mood data yet)</p>
+            <RestBar total={restL.length} rows={barRows} onPick={pickState} legend />
+          </Block>
+        </div>
+      </main>
       <nav className="ipv2-drawers" aria-label="More on this screen">
         {DRAWERS.map(([k, t]) => <button key={k} type="button" className={"ipv2-dbtn" + (drawer === k ? " is-open" : "")} aria-expanded={drawer === k} onClick={() => { if (drawer === k) setDrawer(null); else { if (k === "all") setFilt((f) => (f?.state ? null : f)); setDrawer(k); } }}>{drawer === k ? "▾ " : "▸ "}{t}</button>)}
       </nav>
       {drawer && <section className="ipv2-dbody" aria-label="Drawer contents">
+        {drawer === "todo" && <>
+          <p className="ipv2-note">{stateSentence(marketStateDoc.doc)} · {breadthSentence(breadth)} · as of the {asOf} close.</p>
+          <WhatToDo xs={cardXs} closest={!nNear} onOpen={setSel} />
+        </>}
         {drawer === "all" && <>
         <DotStrip L={base0} onOpen={setSel} session={D.session} />
         <div className="ip-hchips">

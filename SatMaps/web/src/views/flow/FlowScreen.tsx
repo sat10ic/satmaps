@@ -13,16 +13,20 @@ import { buildLadder, DEFAULT_LADDER, type LadderIn, type LadderOpts } from "@/l
 import { CoilLadder } from "./CoilLadder";
 import { EngineFilterPill, useEngFilter } from "@/components/pe/PeLinks";
 import { usePeDoc } from "@/components/pe/PeEngine";
-import { StateCard } from "@/components/StateCard";
 import { HoverTerm } from "@/components/HoverTerm";
-import { breadthWord } from "@/lib/glossary";
-import { stateSentence, flowTierWord, strengthWord, TIGHTEST_ZONE, breadthSentence, explainer, isTightest } from "@/lib/plain";
+import { flowTierWord, strengthWord, TIGHTEST_ZONE, explainer, isTightest, moodVerdictWord } from "@/lib/plain";
+import { MOOD_OF_STATE } from "@/lib/deskData";
+import { Band, Block, StackBar, GroupMultiples, EdgeRulers, ValuesList, type Strip, type MoodCal, type MState } from "./FlowV2Blocks";
+import { FLOW_V2_EXPLAIN, FLOW_V2_WATCH, groupRows, stackCounts } from "./flowV2";
+import "../tonight/tonight-v2.css";
+import "./flow-v2.css";
 
 interface SliceRow { s: string; ind: string | null; sub: string | null; rs63Pctile: number | null; rmv: number | null; adtvCr: number | null; ret?: { "1D"?: number | null } }
 interface SliceGroup { name: string; rankTrajectory?: number[]; win?: { "1D"?: { upPct?: number | null } }; up20?: [string, number | null, number | null][] }
 interface SliceDoc { rows: SliceRow[]; groups: { industry: SliceGroup[] } }
 
-/* FLOW: the coil map is the answer (hero sentence + map). The coil ladder and the strength scatter are drawers with their own controls.
+/* FLOW v2 (9 Nov 2026, brief design/ux_overhaul/briefs/V2_FLOW_2026-11.md): band, hero sentence + verdict + stacked bar, block 1 ranked small multiples
+   (which groups are coiling together), block 2 ranked rulers (tight and strong names). The v1 coil map, the coil ladder and the strength scatter are drawers.
    Data: setups.json flowCohort (the list), today_slice.json (true tightness score, groups), structure.json (shape words), market_state.json (weather). */
 
 interface FlowRow {
@@ -35,12 +39,25 @@ interface SetupsFlow { session: string; flowCohortAsOf?: string; flowCohort?: Fl
 const W = 880, H = 480, PAD = { l: 74, r: 24, t: 54, b: 56 };
 const act = (f: () => void) => ({ role: "button" as const, tabIndex: 0, onClick: f, onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } } });
 const TIER_ORDER: Record<string, number> = { STRICT_READY: 0, NEAR_MISS_READY: 1, FORMING_WATCH: 2, VETOED: 3 };
-const HOW_TO_READ = "A darker rust block has more of its names coiled (anything not LOOSE). Each small square inside is one name: solid = tight or ultra-tight, mid grey = near, hollow = loose. A diamond marks a block with an edge case. Click a block, then hover any dot. Esc goes back.";
+const HOW_TO_READ = "Coil map by industry: a darker rust block has more of its names coiled (anything not LOOSE). Each small square inside is one name: solid = tight or ultra-tight, mid grey = near, hollow = loose. A diamond marks a block with an edge case. Click a block, then hover any dot. Esc goes back.";
 
 /* One drawer: its content mounts only when opened, so closed drawers cost nothing and print nothing. */
-function FlDrawer({ title, children }: { title: string; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  return <details className="fl-drawer" onToggle={(e) => setOpen(e.currentTarget.open)}><summary>{title}</summary>{open && children}</details>;
+function FlDrawer({ title, el, children, open: openP, onOpen }: { title: string; el: string; children: ReactNode; open?: boolean; onOpen?: (o: boolean) => void }) {
+  const [openS, setOpenS] = useState(false);
+  const open = openP ?? openS;
+  return (
+    <details className="t2-drawer f2-drawer" data-el={el} open={open} onToggle={(e) => { const o = e.currentTarget.open; if (o !== open) { setOpenS(o); onOpen?.(o); } }}>
+      <summary>{title}</summary>
+      {open && <div className="sm-root fl-root f2-dbody">{children}</div>}
+    </details>
+  );
+}
+const SMALL = "(max-width: 760px)";
+function useSmall(): boolean {
+  const q = () => typeof window !== "undefined" && window.matchMedia?.(SMALL).matches === true;
+  const [s, set] = useState(q);
+  useEffect(() => { const m = window.matchMedia?.(SMALL); if (!m) return; const f = () => set(m.matches); m.addEventListener?.("change", f); return () => m.removeEventListener?.("change", f); }, []);
+  return s;
 }
 
 /* Screen wrapper: one hover bus per screen, so a group hovered on the ladder lights its rail rows (M2). */
@@ -60,6 +77,11 @@ function FlowScreenInner({ onNav, onOpenSymbol }: { onNav: (t: string) => void; 
   const [primeOnly, setPrimeOnly] = useState(false);
   const [h, setH] = useState(1150);
   const [shapes, setShapes] = useState<Record<string, string[]> | null>(null);
+  const ds = usePeDoc<Strip>("decision_strip.json"), cal = usePeDoc<MoodCal>("mood_calendar.json");
+  const small = useSmall();
+  const [mapOpen, setMapOpen] = useState(false);
+  const [mapZoom, setMapZoom] = useState<string | null>(null);
+  const openInd = (name: string) => { setMapZoom(name); setMapOpen(true); requestAnimationFrame(() => document.querySelector("[data-el=F2-D-MAP]")?.scrollIntoView({ block: "start" })); };
 
   useEffect(() => { const f = () => setH(window.innerHeight); f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
   useEffect(() => { fetch("/data/setups.json").then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(setD).catch((e: unknown) => setErr(String(e))); }, []);
@@ -86,6 +108,11 @@ function FlowScreenInner({ onNav, onOpenSymbol }: { onNav: (t: string) => void; 
   const ladder = useMemo(() => buildLadder(ladderIn, readySet, ladderOpts, groupRank, upByGroup), [ladderIn, readySet, ladderOpts, groupRank, upByGroup]);
   const sliceChecked = slice.data?.rows.length ?? 0;
   const up20ByGroup = useMemo(() => { const m = new Map<string, [string, number | null, number | null][]>(); for (const g of slice.data?.groups.industry ?? []) { if (g.up20 && g.up20.length) m.set(g.name, g.up20); } return m; }, [slice.data]);
+  const stack = useMemo(() => (coil ? stackCounts(coil) : null), [coil]);
+  const groups = useMemo(() => (coil ? groupRows(coil, up20ByGroup) : null), [coil, up20ByGroup]);
+  const msDoc = marketState.doc as MState | null;
+  const eff = ds.doc?.state.effective_state ?? ds.doc?.state.small_mid_state ?? null;
+  const verdict = moodVerdictWord(undefined, eff ? MOOD_OF_STATE[eff] ?? null : null);
 
   const dom = { lo: 0, hi: 100 };
 
@@ -210,27 +237,36 @@ function FlowScreenInner({ onNav, onOpenSymbol }: { onNav: (t: string) => void; 
   );
 
   return (
-    <div className="sm-root fl-root" style={rootStyle}>
-      <Masthead current="flow" onNav={onNav} />
+    <div className="satmaps-app t2-root f2-root" data-screen="flow-v2">
+      <div className="sm-root"><Masthead current="flow" onNav={onNav} /></div>
       <HonestyLine screen="flow" what="which strong stocks are coiling tight" doText="wait for the tight ones" />
-
-      <div className="fl-top">
-        <StateCard density="compact" pct={breadth} sessions={[]} phase={null} marketState={marketState.doc}>
-          <HoverTerm term="Market state (market_state.json)" detail="The engine's market state, the same sentence the other screens print.">{stateSentence(marketState.doc)}</HoverTerm>
-          <HoverTerm term="Breadth" detail="Share of liquid stocks closing above their own 50-session average. Weak below 40, mixed from 40 to 60 inclusive, strong above 60 (rounded share).">{breadth == null ? "Breadth not read" : breadthSentence(breadth)}</HoverTerm>
-        </StateCard>
-      </div>
-
-      <h1 className="fl-hero">{coilSentence(coil)}</h1>
-      <p className="coherence-explainer" data-explains="flow">{explainer("flow")}</p>
-      <CoilMapPanel />
-
-      <div className="fl-drawers">
-        <FlDrawer title="Coil ladder by group">{ladderDrawer}</FlDrawer>
-        <FlDrawer title="Tight base vs strength">{scatterDrawer}</FlDrawer>
-        <FlDrawer title="How to read"><p className="fl-howto">{HOW_TO_READ}</p></FlDrawer>
-      </div>
-      <div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Levels are computed from end-of-day public data.</div>
+      <main className="t2 f2">
+        <Band ds={ds.doc} cal={cal.doc} ms={msDoc} small={small} ready={ds.ready && cal.ready && marketState.ready} breadth={breadth} />
+        <section className="f2-hero" data-el="F2-HERO">
+          <h1 className="fl-hero">{coilSentence(coil)}</h1>
+          <p className="f2-verdict" data-el="F2-VERDICT"><HoverTerm term="Why this word" detail="No coil or tightness lane in decision_strip.json lanes, and no study of coils by market mood yet, so the proof word cannot be higher. Evidence words live in LAB.">{verdict}</HoverTerm> · {FLOW_V2_WATCH}.</p>
+          {stack && coil ? <StackBar s={stack} missing={coil.missing} /> : <p className="t2-grey">Flow list loading.</p>}
+        </section>
+        <div className="f2-grid">
+          <Block n={1} q="Which groups are coiling together?" el="F2-B1">
+            {groups ? <GroupMultiples ranked={groups.ranked} small={groups.small} onOpenSymbol={onOpenSymbol} onOpenInd={openInd} narrow={small} /> : <p className="t2-grey">Flow list loading.</p>}
+          </Block>
+          <Block n={2} q="Which names are tight and strong?" el="F2-B2">
+            {coil ? <EdgeRulers m={coil} onOpenSymbol={onOpenSymbol} /> : <p className="t2-grey">Flow list loading.</p>}
+          </Block>
+        </div>
+        <div className="t2-drawers f2-drawers">
+          <p className="t2-explain coherence-explainer" data-explains="flow">{FLOW_V2_EXPLAIN}</p>
+          <div className="t2-drow" id="f2-drawers">
+            <FlDrawer title="Coil map by industry" el="F2-D-MAP" open={mapOpen} onOpen={(o) => { setMapOpen(o); if (!o) setMapZoom(null); }}><CoilMapPanel key={mapZoom ?? "all"} initialZoom={mapZoom} /></FlDrawer>
+            <FlDrawer title="Coil ladder by group" el="F2-D-LADDER">{ladderDrawer}</FlDrawer>
+            <FlDrawer title="Tight base vs strength" el="F2-D-SCATTER">{scatterDrawer}</FlDrawer>
+            <FlDrawer title="Read all values" el="F2-D-VALUES">{groups && coil ? <ValuesList ranked={groups.ranked} smallNames={groups.smallNames} smallRows={groups.smallRows} breadth={breadth} missing={coil.missing} /> : null}</FlDrawer>
+            <FlDrawer title="How to read" el="F2-D-HOW"><p className="fl-howto">{HOW_TO_READ}</p><p className="fl-howto">{explainer("flow")}</p></FlDrawer>
+          </div>
+        </div>
+        <div className="f2-footer"><div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Levels are computed from end-of-day public data.</div></div>
+      </main>
     </div>
   );
 }
