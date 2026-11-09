@@ -14,6 +14,7 @@ import { CoilLadder } from "./CoilLadder";
 import { EngineFilterPill, useEngFilter } from "@/components/pe/PeLinks";
 import { usePeDoc } from "@/components/pe/PeEngine";
 import { HoverTerm } from "@/components/HoverTerm";
+import { StockOverlay } from "@/components/foundation/StockOverlay";
 import { flowTierWord, strengthWord, TIGHTEST_ZONE, explainer, isTightest, moodVerdictWord } from "@/lib/plain";
 import { MOOD_OF_STATE } from "@/lib/deskData";
 import { Band, Block, StackBar, GroupMultiples, EdgeRulers, ValuesList, type Strip, type MoodCal, type MState } from "./FlowV2Blocks";
@@ -65,7 +66,10 @@ export function FlowScreen(props: { onNav: (t: string) => void; onOpenSymbol: (s
   return <FlowScreenInner {...props} />;
 }
 
-function FlowScreenInner({ onNav, onOpenSymbol }: { onNav: (t: string) => void; onOpenSymbol: (s: string) => void }) {
+function FlowScreenInner({ onNav, onOpenSymbol: onSelect }: { onNav: (t: string) => void; onOpenSymbol: (s: string) => void }) {
+  /* a name anywhere on FLOW opens the shared stock overlay (as on TONIGHT v2) and still sets the app selection */
+  const [openSym, setOpenSym] = useState<string | null>(null);
+  const onOpenSymbol = (s: string) => { setOpenSym(s); onSelect(s); };
   const [ladderOpts, setLadderOpts] = useState<LadderOpts>(DEFAULT_LADDER);
   const slice = useJsonOnce<SliceDoc>("/data/today_slice.json");
   const coil = useCoil().model;
@@ -267,6 +271,7 @@ function FlowScreenInner({ onNav, onOpenSymbol }: { onNav: (t: string) => void; 
         </div>
         <div className="f2-footer"><div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Levels are computed from end-of-day public data.</div></div>
       </main>
+      {openSym && <StockOverlay sym={openSym} onClose={() => setOpenSym(null)} />}
     </div>
   );
 }

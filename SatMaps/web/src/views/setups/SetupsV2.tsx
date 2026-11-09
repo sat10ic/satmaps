@@ -65,13 +65,13 @@ export function Band({ ds, cal, ms, small, ready, legacy }: { ds: V2Strip | null
 }
 
 /* ---------- block 1: funnel ---------- */
-export function Funnel({ steps }: { steps: FunnelStep[] }) {
-  const W = 760, rowH = 15;
+export function Funnel({ steps, small }: { steps: FunnelStep[]; small?: boolean }) {
+  const W = small ? 360 : 760, rowH = 15, BW = small ? 200 : 560;
   return (
     <div className="su2-funnel" data-el="S2-FUNNEL">
       <svg viewBox={`0 0 ${W} ${steps.length * rowH + 2}`} className="su2-fsvg" role="img" aria-label={steps.map((s) => `${s.n ?? "–"} ${s.label}`).join(", ")}>
         {steps.map((s, i) => {
-          const w = s.n == null ? 0 : Math.max(2, s.share * 560);
+          const w = s.n == null ? 0 : Math.max(2, s.share * BW);
           return (
             <g key={s.key} data-step={s.key} data-n={s.n ?? ""}>
               <title>{s.hover}</title>
@@ -100,7 +100,7 @@ function SubBars({ x }: { x: V2Row }) {
   const weak = weakFace(g);
   const rows: [keyof typeof SUB_FACE, number | null | undefined][] = g ? [["base", g.base], ["nature", g.nature], ["readiness", g.readiness], ["presence", g.presence]] : [];
   return (
-    <svg className="su2-subs" viewBox="0 0 168 24" role="img" aria-label={g ? rows.map(([k, v]) => `${SUB_FACE[k]} ${subFaceWord(k, v, g.presence_state)}`).join(", ") : "scored by the older rules"}>
+    <svg className="su2-subs" viewBox="0 0 210 24" role="img" aria-label={g ? rows.map(([k, v]) => `${SUB_FACE[k]} ${subFaceWord(k, v, g.presence_state)}`).join(", ") : "scored by the older rules"}>
       {rows.map(([k, v], i) => {
         const na = v == null || !Number.isFinite(v), absent = k === "presence" && g?.presence_state === "absent_from_presence_list";
         const h = na ? 0 : Math.max(1.5, Math.min(1, v as number) * 20);
@@ -114,7 +114,19 @@ function SubBars({ x }: { x: V2Row }) {
         );
       })}
       {!g && <text x="0" y="16" className="su2-wk">older rules</text>}
-      {weak && <text x="48" y="16" className="su2-wk">{`weak · ${weak}`}</text>}
+      {weak && <text x="48" y="16" className="su2-wk">{`↓ ${weak}`}</text>}
+    </svg>
+  );
+}
+
+function RulerKey() {
+  return (
+    <svg className="su2-rkey" viewBox="0 0 250 14" aria-label="square wrong below, dot price, diamond buy, box base top, triangle first sell">
+      <rect x="1" y="4" width="6" height="6" fill="var(--text)" /><text x="10" y="11">wrong</text>
+      <circle cx="52" cy="7" r="3" fill="var(--page)" stroke="var(--text)" /><text x="58" y="11">price</text>
+      <path d="M102 2 L107 7 L102 12 L97 7 Z" fill="var(--text)" /><text x="110" y="11">buy</text>
+      <rect x="140" y="1" width="5" height="12" fill="none" stroke="var(--text)" /><text x="149" y="11">base top</text>
+      <path d="M210 2 L217 7 L210 12 Z" fill="var(--text)" /><text x="220" y="11">sell</text>
     </svg>
   );
 }
@@ -135,13 +147,12 @@ function Ruler({ x }: { x: V2Row }) {
       {px && <circle cx={X(px.v)} cy="11" r="3" fill="var(--page)" stroke="var(--text)" strokeWidth="1.2" />}
       <path d={`M${X(buy.v)} 5 L${X(buy.v) + 5} 11 L${X(buy.v)} 17 L${X(buy.v) - 5} 11 Z`} fill="var(--text)" />
       {sell && <path d={`M${X(sell.v) - 4} 6 L${X(sell.v) + 3} 11 L${X(sell.v) - 4} 16 Z`} fill="var(--text)" />}
-      {sell && <text data-chart-label x={Math.min(198, X(sell.v) + 1)} y="25" textAnchor="end" className="su2-rl">{`₹${fmt(sell.v)}`}</text>}
     </svg>
   );
 }
 
-export function DeskList({ rows, stocks, verdict, onOpen, onNav, basis }: {
-  rows: V2Row[]; stocks: Record<string, { graded?: { score_0_100?: number | null } | null }>; verdict: string;
+export function DeskList({ rows, stocks, onOpen, onNav, basis, small }: {
+  rows: V2Row[]; stocks: Record<string, { graded?: { score_0_100?: number | null } | null }>; small?: boolean;
   onOpen: (s: string) => void; onNav: (t: string) => void; basis: string;
 }) {
   const [open, setOpen] = useState<string | null>(null);
@@ -149,21 +160,21 @@ export function DeskList({ rows, stocks, verdict, onOpen, onNav, basis }: {
   const sw = useMemo(() => swarm(stocks, desk), [stocks, desk]);
   const byVerdict = rows.reduce<Record<string, number>>((m, r) => { const v = r.verdict ?? ""; m[v] = (m[v] ?? 0) + 1; return m; }, {});
   const legend = [...new Map(rows.map((r) => [r.setupKey, r.typeName])).entries()];
-  const dotR = 3, step = 7;
-  const H = Math.max(28, sw.maxStack * step + 14);
+  const dotR = 2.6, step = 5.6;
+  const H = Math.max(28, sw.maxStack * step + 16), SW = small ? 360 : 840, SX = SW - 40;
   return (
     <div className="su2-desk" data-el="S2-DESK">
       <p className="su2-list-h" data-rank-header>tonight · {basis} · all states (no per-mood data yet) · {Object.entries(byVerdict).map(([v, n]) => `${v}: ${n}`).join(" · ")}</p>
-      <svg className="su2-swarm" data-el="S2-SWARM" viewBox={`0 0 840 ${H}`} role="img" aria-label={`${sw.n} report cards from 0 to 100; the ${rows.length} desk names are inked`} data-n={sw.n} data-desk={rows.length}>
-        <line x1="20" x2="820" y1={H - 10} y2={H - 10} stroke="var(--hair-strong)" />
+      <svg className="su2-swarm" data-el="S2-SWARM" viewBox={`0 0 ${SW} ${H}`} role="img" aria-label={`${sw.n} report cards from 0 to 100; the ${rows.length} desk names are inked`} data-n={sw.n} data-desk={rows.length}>
+        <line x1="20" x2={SW - 20} y1={H - 10} y2={H - 10} stroke="var(--hair-strong)" />
         {[...sw.bins.entries()].flatMap(([b, arr]) => arr.map((d, i) => (
-          <circle key={d.s} cx={20 + ((b + 1) / 100) * 800} cy={H - 14 - i * step} r={dotR} className={d.desk ? "su2-dd" : "su2-do"} data-desk={d.desk ? "1" : "0"}><title>{`${d.s}: report card ${Math.round(d.score)} of 100${d.desk ? " · on the desk" : ""}`}</title></circle>
+          <circle key={d.s} cx={20 + ((b + 1) / 100) * SX} cy={H - 14 - i * step} r={dotR} className={d.desk ? "su2-dd" : "su2-do"} data-desk={d.desk ? "1" : "0"}><title>{`${d.s}: report card ${Math.round(d.score)} of 100${d.desk ? " · on the desk" : ""}`}</title></circle>
         )))}
         <text data-chart-label x="20" y={H - 1} className="su2-ax">0</text>
-        <text data-chart-label x="420" y={H - 1} textAnchor="middle" className="su2-ax">{`all ${sw.n} report cards · filled = on the desk tonight`}</text>
-        <text data-chart-label x="820" y={H - 1} textAnchor="end" className="su2-ax">100</text>
+        <text data-chart-label x={SW / 2} y={H - 1} textAnchor="middle" className="su2-ax">{small ? `${sw.n} report cards · filled = desk` : `all ${sw.n} report cards · filled = on the desk tonight`}</text>
+        <text data-chart-label x={SW - 20} y={H - 1} textAnchor="end" className="su2-ax">100</text>
       </svg>
-      <div className="su2-rgrid su2-rhead" aria-hidden="true" data-chart-label><span /><span /><span>report card 0–100</span><span>{`${SUB_FACE.base} · ${SUB_FACE.nature} · ${SUB_FACE.readiness} · ${SUB_FACE.presence}`}</span><span>▪ wrong below ◆ buy ▯ base top ▷ first sell</span><span>buy at</span><span>wrong below</span></div>
+      <div className="su2-rgrid su2-rhead" aria-hidden="true" data-chart-label><span /><span /><span>report card 0–100</span><span>{`${SUB_FACE.base} · ${SUB_FACE.nature} · ${SUB_FACE.readiness} · ${SUB_FACE.presence} · ↓ weakest`}</span><span><RulerKey /></span><span>buy at</span><span>wrong below · % under buy</span></div>
       <ol className="su2-rows">
         {rows.map((x) => {
           const g = x.graded, score = g?.score_0_100 ?? null, weak = weakFace(g), isOpen = open === x.s;
@@ -177,8 +188,8 @@ export function DeskList({ rows, stocks, verdict, onOpen, onNav, basis }: {
                 <span className="su2-sc">{score == null ? <span className="su2-grey">older rules {fmt(x.legacyScore, 0)}</span> : <><i className="su2-strack"><em style={{ width: `${Math.max(0, Math.min(100, score))}%` }} /></i><b data-chart-label>{Math.round(score)}</b></>}</span>
                 <SubBars x={x} />
                 <Ruler x={x} />
-                <span className="su2-px" data-chart-label>{`₹${fmt(x.pivot)}`}</span>
-                <span className="su2-px" data-chart-label>{`₹${fmt(x.stop)}`}{x.stopPct != null && <small>{` ${fmt(x.stopPct, 1)}% below buy`}</small>}</span>
+                <span className="su2-px su2-buy" data-chart-label>{`₹${fmt(x.pivot)}`}</span>
+                <span className="su2-px su2-stop" data-chart-label>{`₹${fmt(x.stop)}`}{x.stopPct != null && <svg className="su2-pct" viewBox="0 0 44 14" aria-label={`${fmt(x.stopPct, 1)} percent below buy`}><text x="2" y="11">{`−${fmt(x.stopPct, 1)}%`}</text></svg>}</span>
               </div>
               {isOpen && <div className="su2-card"><DeskCard x={x} onOpen={onOpen} onNav={onNav} onCollapse={() => setOpen(null)} /></div>}
             </li>
@@ -243,10 +254,10 @@ export function Coaches({ rows, mood, fireDate }: { rows: CoachRow[]; mood: Mood
 }
 
 /* ---------- block 4: past triggers + paper ledger ---------- */
-export function Triggers({ rows, stats, sessions }: { rows: { s: string; now: number; stopped: boolean }[]; stats: { n: number; up1: number; stopped: number }; sessions: number }) {
+export function Triggers({ rows, stats, sessions, small }: { rows: { s: string; now: number; stopped: boolean }[]; stats: { n: number; up1: number; stopped: number }; sessions: number; small?: boolean }) {
   const t = useMemo(() => triggerDots(rows), [rows]);
-  const step = 5.2, H = Math.max(40, t.maxStack * step + 22), W = 600;
-  const cw = W / t.cols;
+  const W = small ? 360 : 600, cw = W / t.cols, per = Math.max(1, Math.floor(cw / 5.4)), step = 5.4;
+  const H = Math.max(40, Math.ceil(t.maxStack / per) * step + 24);
   const med = t.median;
   const pc = (k: number) => (stats.n ? Math.round((100 * k) / stats.n) : 0);
   return (
@@ -254,13 +265,13 @@ export function Triggers({ rows, stats, sessions }: { rows: { s: string; now: nu
       <p className="su2-list-h" data-rank-header>all states (no per-mood data yet) · last {sessions} sessions · sorted by result</p>
       <svg viewBox={`0 0 ${W} ${H}`} className="su2-tsv" role="img" aria-label={`${rows.length} past triggers by result: ${stats.stopped} hit their stop, ${stats.up1} reached one risk-unit or more`}>
         <line x1={(trigX(0) / 100) * W} x2={(trigX(0) / 100) * W} y1="0" y2={H - 12} stroke="var(--hair-strong)" />
-        {t.dots.map((d, i) => <circle key={d.s + i} cx={d.col * cw + cw / 2} cy={H - 16 - d.stack * step} r="2.3" className={`su2-t-${d.kind}`} data-kind={d.kind}><title>{`${d.s}: ${sgn(d.r)} risk-units at its last close${d.stopped ? " · stopped" : ""}`}</title></circle>)}
+        {t.dots.map((d, i) => <circle key={d.s + i} cx={d.col * cw + 3 + (d.stack % per) * 5.4} cy={H - 16 - Math.floor(d.stack / per) * step} r="2.2" className={`su2-t-${d.kind}`} data-kind={d.kind}><title>{`${d.s}: ${sgn(d.r)} risk-units at its last close${d.stopped ? " · stopped" : ""}`}</title></circle>)}
         {med != null && <line x1={(trigX(med) / 100) * W} x2={(trigX(med) / 100) * W} y1="2" y2={H - 12} stroke="var(--text)" strokeDasharray="2 2" />}
         {med != null && <text data-chart-label x={(trigX(med) / 100) * W + 3} y="9" className="su2-ax">{`median ${sgn(med, 1)}`}</text>}
         <text data-chart-label x="0" y={H - 1} className="su2-ax">{`${TRIG_MIN}`}</text>
         <text data-chart-label x={(trigX(0) / 100) * W} y={H - 1} textAnchor="middle" className="su2-ax">0</text>
         <text data-chart-label x={(trigX(1) / 100) * W} y={H - 1} textAnchor="middle" className="su2-ax">+1</text>
-        <text data-chart-label x={W} y={H - 1} textAnchor="end" className="su2-ax">{`+${TRIG_MAX}${t.over ? ` (+${t.over} beyond)` : ""} risk-units`}</text>
+        <text data-chart-label x={W} y={H - 1} textAnchor="end" className="su2-ax">{`+${TRIG_MAX}${t.over ? ` (+${t.over} beyond)` : ""}${small ? "" : " risk-units"}`}</text>
       </svg>
       <p className="su2-tkey" data-chart-label title={`Of the last ${stats.n} triggers over ${sessions} sessions (setups.json since.stats).`}>
         <span><i className="su2-k su2-t-stop" />{`${pc(stats.stopped)} in 100 hit their stop`}</span>
@@ -285,7 +296,7 @@ export function Ledger({ ls, mood }: { ls: Parameters<typeof ledgerView>[0]; moo
           <line x1={zero * 6} x2={zero * 6} y1="0" y2="20" stroke="var(--text)" />
           {v.lo != null && v.hi != null && <line x1={ledX(v.lo) * 6} x2={ledX(v.hi) * 6} y1="11" y2="11" stroke="var(--text)" strokeWidth="1.5" />}
           <rect x={Math.min(zero, ledX(v.mean)) * 6} y="7" width={Math.abs(ledX(v.mean) - zero) * 6} height="8" className={v.mean < 0 ? "su2-neg" : "su2-ink"} />
-          <text data-chart-label x={ledX(v.mean) * 6} y="29" textAnchor={v.mean < 0 ? "end" : "start"} className="su2-ax">{`${sgn(v.mean)} a trade · ${v.win == null ? "–" : Math.round(v.win)} in 100 won`}</text>
+          <text data-chart-label x={zero * 6 + 6} y="29" className="su2-ax">{`${sgn(v.mean)} a trade · ${v.win == null ? "–" : Math.round(v.win)} in 100 won`}</text>
           <text data-chart-label x="0" y="29" className="su2-ax">−1</text>
           <text data-chart-label x="600" y="29" textAnchor="end" className="su2-ax">+1</text>
         </svg>

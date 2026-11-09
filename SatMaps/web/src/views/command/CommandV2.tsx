@@ -36,6 +36,9 @@ import { TopBand } from "./TopBand";
 import { TeacherLanes } from "./TeacherLanes";
 import { OtherSetups } from "./OtherSetups";
 import { GroupsCard, type Radar, type PosCopilot } from "./GroupsCard";
+import { CoachLanes } from "./CoachLanes";
+import { EngineStateLineLive } from "@/components/pe/PeLinks";
+import { dealLine, footprintState, heroNoFootprint, NO_FP_EXPLAIN, signTally, SIGN_GROUPS, SIGN_KEYS, SIGN_NAME, stackLabels, useWidth, type FpState } from "./commandFace";
 import "../today/newsprint_screens.scoped.css";
 import "../today/today.css";
 import "./command.css";
@@ -55,7 +58,7 @@ function useSmall(): boolean {
   useEffect(() => { const m = window.matchMedia?.(SMALL); if (!m) return; const f = () => set(m.matches); m.addEventListener?.("change", f); return () => m.removeEventListener?.("change", f); }, []);
   return s;
 }
-const ROWS = 14;
+const ROWS = 11; /* 9 Nov: 14 → 11 to make room for block 5 (coach lanes); ready-list names below the cut are pinned under the list */
 const lpOf = (sn: Snipes | null, sym: string): LpContext | undefined => { const cand = sn?.candidates.find((x) => x.s === sym), blocked = sn?.blocked.find((x) => x.s === sym); return cand || blocked ? { s: sym, cand, blocked } : undefined; };
 
 export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
@@ -77,6 +80,10 @@ export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
   const mood: Mood | null = eff ? MOOD_OF_STATE[eff] ?? null : null;
   const rows = useMemo(() => (P ? fpRows(P.rows, st.doc?.stocks, st.doc?.readyAll) : []), [P, st.doc]);
   const link = readyLink(rows);
+  const fp: FpState = footprintState(rows);
+  const tally = useMemo(() => signTally((P?.rows ?? []).filter((r) => rows.some((x) => x.s === r.s))), [P, rows]);
+  const bigSet = useMemo(() => new Set(rows.map((r) => r.s)), [rows]);
+  const readySet = useMemo(() => new Set(st.doc?.readyAll ?? []), [st.doc]);
   const sn = snipes as Snipes | null;
   return (
     <div className="satmaps-app t2-root c2-root" data-screen="command-v2">
@@ -84,11 +91,16 @@ export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
       <HonestyLine screen="command" el="C-HON" what="who had big buyers today" doText="watch them; none is an entry on its own" files={["presence.json", "setups.json", "decision_strip.json", "snipe_ledger_summary.json"]} primary="presence.json" />
       <main className="t2 c2">
         <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} size={sizeWords(snipes?.sizeMultiplier ?? (brake?.active == null ? null : brake.active ? brake.strikeMultiplier ?? 0.5 : 1), brake)} />
-        <Hero P={P} failed={failed} rows={rows} link={link} ds={ds.doc} mood={mood} stale={stale} replay={replay} expected={F ? dayLabel(F.expected) : null} />
+        <Hero P={P} failed={failed} rows={rows} link={link} ds={ds.doc} mood={mood} stale={stale} replay={replay} expected={F ? dayLabel(F.expected) : null} fp={fp} tally={tally} />
         <div className="c2-grid">
-          <Block n={1} q="Who are the big buyers, strongest first?" open={["setups", "SETUPS"]} onNav={onNav} el="C2-B1" wide>
-            <Ranked rows={rows} P={P} drFor={drFor} replay={!!replay} drm={drm} onOpen={setSym} />
-          </Block>
+          <div className="c2-left">
+            <Block n={1} q={fp === "none" ? "Who stood out most, strongest first?" : "Who are the big buyers, strongest first?"} open={["setups", "SETUPS"]} onNav={onNav} el="C2-B1" wide>
+              <Ranked rows={rows} P={P} drFor={drFor} replay={!!replay} drm={drm} onOpen={setSym} fp={fp} tally={tally} />
+            </Block>
+            <Block n={5} q="Which coaches also flag them, and how strongly?" el="C2-B5">
+              <CoachLanes big={bigSet} ready={readySet} mood={mood} onOpen={setSym} />
+            </Block>
+          </div>
           <div className="c2-right">
             <Block n={2} q="Which are also on the ready list?" el="C2-B2">
               <ReadyStrip stocks={st.doc?.stocks} readyAll={st.doc?.readyAll} rows={rows} link={link} loaded={st.ready} />
@@ -102,7 +114,8 @@ export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
           </div>
         </div>
         <Drawers P={P} replay={replay} failed={failed} drFor={drFor} stale={stale} sn={sn} regimeState={regime?.state} brake={brake} regime={regime} sizeMult={snipes?.sizeMultiplier}
-          events={EV?.byS} rvol={(x) => edge?.stocks[x]?.ind.rvol20} actFor={(x) => !replay && actOfRow(drm.get(`LEADER_PULLBACK:${x}`))} arch={ARCH} archRegime={ARCH?.regime?.state ?? regime?.state} onOpen={setSym} onArch={openArch} expected={F ? dayLabel(F.expected) : null} lastGood={DRL && DRL.kind !== "unavailable" ? dayLabel(DRL.doc.lastGoodSession ?? undefined) : null} />
+          events={EV?.byS} rvol={(x) => edge?.stocks[x]?.ind.rvol20} actFor={(x) => !replay && actOfRow(drm.get(`LEADER_PULLBACK:${x}`))} arch={ARCH} archRegime={ARCH?.regime?.state ?? regime?.state} onOpen={setSym} onArch={openArch} expected={F ? dayLabel(F.expected) : null} lastGood={DRL && DRL.kind !== "unavailable" ? dayLabel(DRL.doc.lastGoodSession ?? undefined) : null}
+          fp={fp} big={bigSet} ready={readySet} mood={mood} eff={eff} />
       </main>
       {sym && edge && slice && (
         <div className="np-scrim" onClick={() => setSym(null)}>
@@ -148,13 +161,15 @@ function Band({ ds, cal, ms, small, ready, size }: { ds: Strip | null; cal: Mood
 }
 
 /* ---------- hero: the answer, and the watch rule said once ---------- */
-function Hero({ P, failed, rows, link, ds, mood, stale, replay, expected }: { P: Presence | null; failed: boolean; rows: FpRow[]; link: ReturnType<typeof readyLink>; ds: Strip | null; mood: Mood | null; stale: boolean; replay: string | null; expected: string | null }) {
+function Hero({ P, failed, rows, link, ds, mood, stale, replay, expected, fp, tally }: { P: Presence | null; failed: boolean; rows: FpRow[]; link: ReturnType<typeof readyLink>; ds: Strip | null; mood: Mood | null; stale: boolean; replay: string | null; expected: string | null; fp: FpState; tally: { key: string; n: number }[] }) {
   const lane = ds?.lanes?.find((l) => l.id === "PRESENCE") ?? null;
   const bm = mood ? lane?.by_mood?.[mood] : undefined;
   const verdict = moodVerdictWord(bm?.word ?? "UNTESTED", mood, typeof bm?.n === "number" ? bm.n : 0);
+  /* 9 Nov: with no delivery / order-size field on any big-buyer row, the hero names tonight's actual signs and never says "big buyers" by a definition with no data */
+  const head = fp === "none" ? heroNoFootprint(rows.length, tally, link.onReady) : commandV2Hero(rows.length, link.scored, link.onReady);
   return (
-    <section className="c2-hero" data-el="C2-HERO-BLOCK">
-      <p className="c2-h" data-el="C2-HERO">{!P ? (failed ? "The big-buyer scan did not run tonight." : "Reading tonight's big buyers…") : commandV2Hero(rows.length, link.scored, link.onReady)}</p>
+    <section className="c2-hero" data-el="C2-HERO-BLOCK" data-fp={fp}>
+      <p className="c2-h" data-el="C2-HERO" title={fp === "none" ? `Signs on tonight across the ${rows.length} names: ${tally.filter((t) => t.n > 0).sort((a, b) => b.n - a.n).map((t) => `${SIGN_NAME[t.key]} ${t.n}`).join(" · ")}. Delivery and order size (presence.json deliv_z_20d, ticket_z_20d) are empty on every row; ${link.scored} of the names have a report card.` : undefined}>{!P ? (failed ? "The big-buyer scan did not run tonight." : "Reading tonight's big buyers…") : head}</p>
       <p className="c2-watch" data-el="C2-WATCH"><HoverTerm term={`Evidence ${bm?.word ?? "UNTESTED"} · ${mood ?? "mood not read"}`} detail={`${bm?.number ?? "decision_strip.json has no PRESENCE lane row for tonight's mood."} ${P ? hindFace(P.hindcast) : ""} ${P?.status ?? ""}`}>{COMMAND_V2_WATCH} · <b>{verdict}</b></HoverTerm></p>
       {replay && P && <p className="t2-grey" data-el="C2-STALE">Replay of {replay}, not tonight's file.</p>}
       {stale && !replay && P && <span hidden data-el="C2-STALE" data-stale={`Big-buyer file is from ${dayLabel(P.session)}; tonight expects ${expected ?? "a newer close"} (the honesty line says so).`} />}

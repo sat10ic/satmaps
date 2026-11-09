@@ -75,9 +75,9 @@ export const dotKind = (c: CoilRow): DotKind => (isEdge(c) ? "edge" : c.rs != nu
 
 /* heat cell: share of the industry's stocks up that session. Green above half, rust below, paper at half; null = hatched */
 export function heatFill(v: number | null): string {
-  if (v == null) return "url(#f2-hatch)";
+  if (v == null) return "rgba(18,17,16,0.05)"; /* session not recorded: faint, never a share */
   const d = (v - 50) / 50;
-  const a = (0.1 + 0.8 * Math.min(1, Math.abs(d))).toFixed(2);
+  const a = (0.08 + 0.62 * Math.min(1, Math.abs(d))).toFixed(2);
   return d >= 0 ? `rgba(47,125,79,${a})` : `rgba(179,65,43,${a})`;
 }
 

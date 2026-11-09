@@ -78,7 +78,7 @@ async function common(page, tag) {
   check(await page.locator('[data-el=H2-SLOTS] .h2-sqs i').count() === pf.limits.capacity.max_positions, `${tag}: slot squares = limits.capacity.max_positions`, pf.limits.capacity.max_positions);
   check(await page.locator('[data-el=H2-SLOTS] .h2-sqs i.is-on').count() === pf.limits.capacity.open_positions, `${tag}: filled slots = open_positions`);
   check(await page.locator('[data-el=H2-ENTRIES] .h2-sqs i').count() === pf.guardrails.trade_caps.today.cap + pf.guardrails.trade_caps.week.cap, `${tag}: entry squares = today cap + week cap`);
-  const xh = await page.locator('[data-el=H2-EXIT] [data-rank-header]').innerText();
+  const xh = await page.locator('[data-el=H2-EXIT-H]').innerText();
   check(/in this state/.test(xh) && /all states/.test(xh), `${tag}: exit rule says "in this state" with an "all states" click`, xh);
   check(await page.locator('[data-el=H2-EXIT] figure.h2-ruler').count() === 1, `${tag}: one exit ruler in this state`);
   await page.locator('[data-el=H2-EXIT] .h2-all').click();
@@ -130,7 +130,8 @@ async function at390(page, tag) {
     check(/#lab$/.test(page.url()), 'real: drawer link goes to LAB', page.url());
     // LAB › Retired still opens the v1 routine, and its holdings step
     const ret = page.locator('details.lb-retired', { hasText: 'Retired TONIGHT v1 routine' });
-    await ret.locator('summary').click(); await page.waitForTimeout(800);
+    await ret.evaluate(e => { for (let a = e.parentElement; a; a = a.parentElement) if (a.tagName === 'DETAILS' && !a.open) a.open = true; }); // LAB v2 may nest Retired in a drawer
+    await page.waitForTimeout(400); await ret.locator(':scope > summary').click(); await page.waitForTimeout(800);
     await ret.locator('.tn-it[data-step=holdings]').click(); await page.waitForTimeout(300);
     check((await ret.locator('.tn-panel').getAttribute('data-step')) === 'holdings' && (await ret.locator('.tn-panel').innerText()).includes('HOLDINGS'), 'real: LAB › Retired TONIGHT v1 routine opens and reaches its holdings step');
     // TONIGHT v2 block 4 link lands here

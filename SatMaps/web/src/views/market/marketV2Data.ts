@@ -1,7 +1,8 @@
 /* MARKET v2 data layer (overhaul v2 grammar pass). Pure functions: payload -> drawable rows. No DOM, no fetch.
    Every value on the v2 face passes through one of these, so tests can pin each to its payload field. */
-import { MOOD_OF_STATE, type Mood } from "@/lib/deskData";
+import { MOOD_OF_STATE, type Mood, type RibbonCell } from "@/lib/deskData";
 import { holdOddsWord } from "@/lib/plain";
+import { SPECIAL_SESSION_INFO } from "@/lib/specialSessions";
 
 export const MIN_SHARE_N = 5; /* coherence rule 3: shares need n >= 5 */
 export const MIN_PROOF_N = 20; /* "Not enough proof yet" below this */
@@ -122,6 +123,25 @@ export function blockBars(flow: unknown): { label: string; v: number | null }[] 
 }
 
 /* ---------- B9 calendar ---------- */
+export interface Special { date: string; kind: string; minutes: number | null; source: "payload" | "stopgap" }
+/** Special sessions by date: freshness.json special_session when the payload carries it, else the shared stopgap list (lib/specialSessions.ts). */
+export function specialSessions(fresh: unknown): Record<string, Special> {
+  const out: Record<string, Special> = {};
+  for (const [d, x] of Object.entries(SPECIAL_SESSION_INFO)) out[d] = { date: d, kind: x.kind, minutes: x.minutes, source: "stopgap" };
+  const sp = isObj(fresh) && isObj(fresh.special_session) ? (fresh.special_session as Obj) : null;
+  if (sp && s(sp.kind) && s(sp.date)) out[String(sp.date)] = { date: String(sp.date), kind: String(sp.kind), minutes: n(sp.minutes), source: "payload" };
+  return out;
+}
+const kindWord = (k: string) => (k.toLowerCase() === "muhurat" ? "Muhurat" : k.toLowerCase().replace(/_/g, " "));
+const ddmm = (d: string) => `${d.slice(8)}/${d.slice(5, 7)}`;
+/** The special session the calendar flags: the payload's own, else tonight's session if it is on the stopgap list. */
+function flagged(ms: unknown, fresh: unknown): Special | null {
+  const sp = isObj(fresh) && isObj(fresh.special_session) ? (fresh.special_session as Obj) : null;
+  if (sp && s(sp.kind)) return { date: String(sp.date ?? ""), kind: String(sp.kind), minutes: n(sp.minutes), source: "payload" };
+  const d = isObj(ms) ? s(ms.session) : null;
+  return d ? specialSessions(null)[d] ?? null : null;
+}
+const lenWord = (m: number | null) => (m == null ? "" : m === 60 ? ", one hour" : `, ${m} minutes`);
 export function calendarLine(ms: unknown, fresh: unknown): string {
   const c = isObj(ms) && isObj(ms.calendar) ? (ms.calendar as Obj) : {};
   const v = (k: string) => (isObj(c[k]) ? (c[k] as Obj).value : null);
@@ -130,20 +150,70 @@ export function calendarLine(ms: unknown, fresh: unknown): string {
   if (v("fo_expiry_week") === true) parts.push("expiry this week");
   else if (next) parts.push(`next monthly expiry ${next.slice(8)}/${next.slice(5, 7)}${days != null ? ` (in ${days} days)` : ""}`);
   if (v("results_season") === true) parts.push(`results season (${n(v("results_filings_21d")) ?? "many"} companies filed in 21 days)`);
-  const sp = isObj(fresh) && isObj(fresh.special_session) ? (fresh.special_session as Obj) : null;
-  if (sp && s(sp.kind)) parts.push(`${String(sp.kind).toLowerCase() === "muhurat" ? "Muhurat" : String(sp.kind).toLowerCase()} session ${String(sp.date ?? "").slice(8)}/${String(sp.date ?? "").slice(5, 7)}: prices counted, volume not compared`);
+  const sp = flagged(ms, fresh);
+  if (sp) parts.push(`${kindWord(sp.kind)} session ${ddmm(sp.date)}${lenWord(sp.minutes)}: prices counted, volume not compared${sp.source === "stopgap" ? " (special-session list not in payload yet; app stopgap)" : ""}`);
   return parts.length ? `Calendar: ${parts.join(" · ")}` : "Calendar: not in payload";
 }
-/** Face form of the calendar line: the three facts in a few words; the full line is the hover. */
+/** Face form of the calendar line: the special session first, then expiry and season in a few words; the full line is the hover. */
 export function calendarShort(ms: unknown, fresh: unknown): string {
   const c = isObj(ms) && isObj(ms.calendar) ? (ms.calendar as Obj) : {};
   const v = (k: string) => (isObj(c[k]) ? (c[k] as Obj).value : null);
   const parts: string[] = [];
+  const sp = flagged(ms, fresh);
+  if (sp) parts.push(`${kindWord(sp.kind)} ${ddmm(sp.date)}${lenWord(sp.minutes)}`);
   const next = s(v("next_expiry"));
   if (v("fo_expiry_week") === true) parts.push("expiry this week");
   else if (next) parts.push(`expiry ${next.slice(8)}/${next.slice(5, 7)}`);
   if (v("results_season") === true) parts.push("results season");
-  const sp = isObj(fresh) && isObj(fresh.special_session) ? (fresh.special_session as Obj) : null;
-  if (sp && s(sp.kind)) parts.push(`${String(sp.kind).toLowerCase() === "muhurat" ? "Muhurat" : String(sp.kind).toLowerCase()} ${String(sp.date ?? "").slice(8)}/${String(sp.date ?? "").slice(5, 7)}`);
   return parts.length ? `Calendar: ${parts.join(" · ")}` : "Calendar: not in payload";
+}
+
+/* ---------- 9 Nov repair helpers ---------- */
+/** A payload NOT-COVERED reason in plain words: the status prefix goes, two terms are translated; the verbatim text stays in the hover. */
+export function plainReason(r: unknown): string | null {
+  const t = s(r);
+  if (!t) return null;
+  return t.replace(/^NOT-COVERED:\s*/i, "").replace(/\brouter state\b/gi, "large-cap state").replace(/\bparticipant OI\b/g, "foreign futures data").trim();
+}
+/** "Will this mood hold?" has three honest states: dots (runs >= MIN_PROOF_N), too few runs (a real count below it), or not computed (null). Null is never a count. */
+export type HoldState = { kind: "dots" } | { kind: "few"; runs: number } | { kind: "none"; reason: string };
+export function holdState(tr: { n_runs?: number | null; state?: string | null; not_covered?: string | null } | null | undefined): HoldState {
+  if (!tr) return { kind: "none", reason: "mood-length history not in payload" };
+  const runs = n(tr.n_runs);
+  if (runs == null || tr.state == null) return { kind: "none", reason: plainReason(tr.not_covered) ?? "mood-length history not computed for this session" };
+  return runs >= MIN_PROOF_N ? { kind: "dots" } : { kind: "few", runs };
+}
+/** Foreign futures multiple: a payload NOT-COVERED status prints its reason, never "0 sessions". */
+export function betsCover(flow: unknown): { covered: boolean; reason: string | null; raw: string | null } {
+  const p = isObj(flow) && isObj(flow.positioning) ? (flow.positioning as Obj) : null;
+  const status = p ? s(p.status) : null;
+  const raw = p ? s(p.reason) : null;
+  if (status && /NOT-COVERED/i.test(status)) return { covered: false, reason: plainReason(raw) ?? "not published for this session", raw };
+  return { covered: true, reason: null, raw };
+}
+/** Foreign cash word: inside the payload's own noise band (fii_dii.fii_noise_band) or on a special session the word is "flat",
+    matching the backdrop's "funds mixed"; outside it the sign decides. Display only; the reading itself is unchanged. */
+export function fiiWord(ms: unknown, special: boolean): { word: string; flat: boolean } | null {
+  const f = isObj(ms) && isObj(ms.fii_dii) ? (ms.fii_dii as Obj) : null;
+  const net = f && isObj(f.fii_net_cr) ? n((f.fii_net_cr as Obj).value) : null;
+  if (net == null) return null;
+  const band = f && isObj(f.fii_noise_band) ? (f.fii_noise_band as Obj).value === true : false;
+  if (band || special) return { word: "flat", flat: true };
+  return { word: net > 0 ? "buying" : "selling", flat: false };
+}
+/** Ribbon cells over the real session list (monitor hist dates): a session with no mood_calendar row is a gap cell (mood null), never skipped. */
+export function ribbonWithGaps(sessions: Record<string, { mood?: string | null; router?: string | null; phase?: string | null }>, histDates: string[], tonight: string, count: number, today: { mood: Mood | null; router: string | null; phase: string | null }): RibbonCell[] {
+  const dates = [...new Set([...histDates, ...Object.keys(sessions)])].filter((d) => d < tonight).sort();
+  const tail = dates.slice(-(Math.max(1, count) - 1));
+  const out: RibbonCell[] = [];
+  let prevRouter: string | null = null;
+  for (const d of tail) {
+    const c = sessions[d];
+    const mood = c ? ((c.mood as Mood | null | undefined) ?? (c.router ? MOOD_OF_STATE[c.router] ?? null : null)) : null;
+    const router = c?.router ?? null;
+    out.push({ date: d, mood: mood ?? null, router, phase: c?.phase ?? null, tick: prevRouter !== null && router !== null && prevRouter !== router });
+    if (router) prevRouter = router;
+  }
+  out.push({ date: tonight, mood: today.mood, router: today.router, phase: today.phase, tick: prevRouter !== null && today.router !== null && prevRouter !== today.router, today: true });
+  return out;
 }

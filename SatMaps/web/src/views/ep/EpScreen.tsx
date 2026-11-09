@@ -73,7 +73,7 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
   const small = useSmall();
   const [typ, setTyp] = useState<TypF>("all"); const [stF, setStF] = useState<StF>("all"); const [show, setShow] = useState<ShowF>("all");
   const [epTable, setEpTable] = useState(() => takeLabIntent("ep-table")); const [sort, setSort] = useState<SortF>("new"); const [q, setQ] = useState("");
-  const [allStates, setAllStates] = useState(false);
+  const [allStates, setAllStates] = useState(false); const [valsOpen, setValsOpen] = useState(false);
   const [sel, setSel] = useState<string | null>(null); const [learn, setLearn] = useState(false);
   useEffect(() => { fetch("/data/ep.json").then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(setD).catch((e: unknown) => setErr(String(e))); }, []);
   useEffect(() => { const k = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") { if (sel) setSel(null); else setLearn(false); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [sel]);
@@ -98,7 +98,7 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
       <main className="t2 e2">
         <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} />
         <div className="e2-top">
-          <Block n={1} q="Which recent jumps still hold?" el="E2-B1"><Holders R={R} all={D.study.all} lane={lane} eff={eff} large={large} onOpen={setSel} onState={(s) => setStF(stF === s ? "all" : s)} stF={stF} /></Block>
+          <Block n={1} q="Which recent jumps still hold?" el="E2-B1"><Holders R={R} all={D.study.all} lane={lane} eff={eff} large={large} onOpen={setSel} onState={(s) => setStF(stF === s ? "all" : s)} stF={stF} small={small} /></Block>
           <Block n={2} q="What usually happens after a jump?" el="E2-B2" side={<button type="button" className="t2-open" data-el="E2-ALLSTATES" aria-pressed={allStates} onClick={() => setAllStates(!allStates)}>{allStates ? "in this state only" : "all states"}</button>}>
             <Multiples ladder={D.study.ladder as unknown as Ladder} eff={eff} allStates={allStates} setAll={setAllStates} />
           </Block>
@@ -112,9 +112,9 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
           <p className="t2-explain coherence-explainer" data-explains="ep">{EP_V2_EXPLAIN}</p>
           <div className="t2-drow">
             <details className="t2-drawer e2-drawer" data-el="E2-FULL" open={epTable} onToggle={(ev) => setEpTable((ev.currentTarget as HTMLDetailsElement).open)}><summary>Full study</summary>
-              <div className="t2-dbody e2-dbody"><FullStudy D={D} currentRouterState={currentRouterState} /></div></details>
-            <details className="t2-drawer e2-drawer" data-el="E2-VALUES"><summary>Read all values</summary>
-              <div className="t2-dbody"><ReadAll D={D} lane={lane} readyN={readyN} topG={topG.length} /></div></details>
+              {epTable && <div className="t2-dbody e2-dbody"><FullStudy D={D} currentRouterState={currentRouterState} /></div>}</details>
+            <details className="t2-drawer e2-drawer" data-el="E2-VALUES" onToggle={(ev) => setValsOpen((ev.currentTarget as HTMLDetailsElement).open)}><summary>Read all values</summary>
+              {valsOpen && <div className="t2-dbody"><ReadAll D={D} lane={lane} readyN={readyN} topG={topG.length} /></div>}</details>
             <button type="button" className="t2-open" data-el="E2-LEARN" onClick={() => setLearn(true)}>Learn: how a jump is found →</button>
           </div>
         </div>

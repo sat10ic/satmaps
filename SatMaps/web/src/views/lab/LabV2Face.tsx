@@ -84,12 +84,12 @@ export function Ladder({ lanes, ledgers }: { lanes: LaneLike[]; ledgers: Record<
       <p className="lb2-legend" data-chart-label><i className="lb2-sq is-wait" /> paper entries waiting <i className="lb2-sq" /> no paper entries <i className="lb2-sq m-history-no" /> a history study said no <i className="lb2-sq m-history-studied" /> studied in history</p>
       <div className="lb2-race" data-el="LB2-RACE" data-frozen={R.frozen} data-open={R.open} data-scored={R.scored} data-unscorable={R.unscorable}
         title={`lane_ledgers.json: ${fmtN(R.frozen)} paper entries frozen before the open in ${R.lanesWithEntries} of ${R.lanes} ledgers since ${R.since ?? "?"}; ${fmtN(R.scored)} scored, ${fmtN(R.open)} still open, ${fmtN(R.unscorable)} could not be scored. An idea needs ${20} scored fills before its live verdict can speak.`}>
-        <span className="lb2-k">Paper trades since {short(R.since)}</span>
+        <span className="lb2-k">Paper since {short(R.since)}</span>
         <span className="lb2-stack" aria-label={`${R.scored} scored, ${R.open} open, ${R.unscorable} could not be scored`}>
           <i className="s-scored" style={{ width: `${seg(R.scored)}%` }} /><i className="s-open" style={{ width: `${seg(R.open)}%` }} /><i className="s-void" style={{ width: `${seg(R.unscorable)}%` }} />
         </span>
         <span className="lb2-rlab" data-chart-label>{fmtN(R.scored)} scored · {fmtN(R.open)} waiting · {fmtN(R.unscorable)} unscorable</span>
-        <span className="lb2-k">Scored fills, best idea</span>
+        <span className="lb2-k">Scored, best idea</span>
         <span className="lb2-need" aria-label={`best idea has ${R.bestScored} of 20 scored fills`}><i style={{ width: `${Math.min(100, (R.bestScored / 20) * 100)}%` }} /></span>
         <span className="lb2-rlab" data-chart-label>{R.bestScored} of 20 needed</span>
       </div>
@@ -119,7 +119,7 @@ export function MoodStrip({ ds, ledger }: { ds: LabStrip | null; ledger: LabLedg
         {MOODS.map((m) => <span key={m} className={`lb2-mcol${m === today ? " is-today" : ""}`}>{m}{m === today ? " · now" : ""}</span>)}
       </div>
       {rows.map((r) => <MoodRowV key={r.id} r={r} today={today} all={all} />)}
-      <p className="lb2-legend" data-chart-label><i className="lb2-cellkey t-thin" /> Not enough proof yet (fewer than 20 cases) <i className="lb2-cellkey t-up" /> whole range above zero <i className="lb2-cellkey t-down" /> whole range below zero <i className="lb2-cellkey t-ink" /> range crosses zero · dot = average, line = likely range</p>
+      <p className="lb2-legend" data-chart-label><i className="lb2-cellkey t-thin" /> Not enough proof yet (fewer than 20 cases) <i className="lb2-cellkey t-up" /> PROMISING <i className="lb2-cellkey t-ink" /> UNTESTED · dot = average, line = likely range, dashed = zero</p>
     </div>
   );
 }
@@ -130,12 +130,15 @@ function MoodRowV({ r, today, all }: { r: MoodRow; today: Mood | null; all: bool
       <span className="lb2-mname" data-chart-label>{r.name}</span>
       {r.cells.map((c) => (
         <span key={c.mood} className={`lb2-cell t-${c.tone}${c.mood === today ? " is-today" : ""}${!all && c.mood !== today ? " is-dim" : ""}`} data-mood={c.mood} data-n={c.n ?? ""} data-thin={c.tone === "thin" ? "1" : undefined} title={c.hover}>
-          <span className="lb2-ctrack">
-            <i className="lb2-zero" style={{ left: `${pos(0, D)}%` }} />
-            {c.mean != null && c.lo != null && c.hi != null && <i className="lb2-wh" style={{ left: `${pos(c.lo, D)}%`, width: `${pos(c.hi, D) - pos(c.lo, D)}%` }} />}
-            {c.mean != null && <i className="lb2-dot" style={{ left: `${pos(c.mean, D)}%` }} />}
+          <span className={`lb2-ctop${c.word ? ` w-${c.word.toLowerCase()}` : ""}`} data-chart-label>{c.word ? `${c.word} · ` : ""}{c.n ?? 0} {r.unit === "R" ? "trades" : "cases"}</span>
+          <span className="lb2-cbot">
+            <span className="lb2-ctrack">
+              <i className="lb2-zero" style={{ left: `${pos(0, D)}%` }} />
+              {c.mean != null && c.lo != null && c.hi != null && <i className="lb2-wh" style={{ left: `${pos(c.lo, D)}%`, width: `${pos(c.hi, D) - pos(c.lo, D)}%` }} />}
+              {c.mean != null && <i className="lb2-dot" style={{ left: `${pos(c.mean, D)}%` }} />}
+            </span>
+            {c.mean != null && <span className="lb2-clab" data-chart-label>{sg(c.mean)}</span>}
           </span>
-          <span className="lb2-clab" data-chart-label>{c.mean != null ? `${sg(c.mean)}${r.unit === "R" ? " per ₹1" : ""} · ` : ""}{c.n ?? 0} {r.unit === "R" ? "trades" : "cases"}</span>
         </span>
       ))}
     </div>
@@ -161,7 +164,7 @@ export function Forest({ studies }: { studies: StudyLike[] }) {
             {r.mean != null && <i className="lb2-dot" data-mean={r.mean} style={{ left: `${pos(r.mean, F_D)}%` }} />}
             {r.countText && <span className="lb2-fcount" data-chart-label>{r.countText}</span>}
           </span>
-          <span className="lb2-fend" data-chart-label>{r.word}{r.n != null ? ` · ${fmtN(r.n)} cases` : ""}</span>
+          <span className="lb2-fend" data-chart-label>{r.word} · {r.n != null ? `${fmtN(r.n)} cases` : r.countText ? "count only" : "no case count"}</span>
         </div>
       ))}
       <div className="lb2-frow lb2-faxis" data-chart-label aria-hidden="true">
@@ -200,7 +203,7 @@ export function LedgerFace({ L, failed }: { L: LabLedger | null; failed: boolean
       ))}
       <div className="lb2-drow2 lb2-faxis" data-chart-label aria-hidden="true">
         <span><i className="lb2-dot is-hollow is-key" /> all history <i className="lb2-dot is-key" /> last 40</span>
-        <span className="lb2-ftrack">{[-1, -0.5, 0, 0.5].map((t) => <b key={t} style={{ left: `${pos(t, L_D)}%` }}>{t === 0 ? "0" : sg(t, 1)}</b>)}</span>
+        <span className="lb2-ftrack">{[-1, -0.5, 0].map((t) => <b key={t} style={{ left: `${pos(t, L_D)}%` }}>{t === 0 ? "0" : sg(t, 1)}</b>)}</span>
         <span>per ₹1 risked</span>
       </div>
       {v.length >= 2 ? (

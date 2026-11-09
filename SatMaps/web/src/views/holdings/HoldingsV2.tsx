@@ -149,7 +149,7 @@ function TrackSvg({ t, sc, kind, w, example = false }: { t: Track; sc: [number, 
   const half = (s: string) => s.length * 3.7 + 4, edge = (x: number, s: string) => Math.max(half(s), Math.min(W - half(s), x));
   const push = (x0: number, s: string, cls?: string) => { const x = edge(x0, s); if (lbl.every((l) => (l.cls === "is-now") !== (cls === "is-now") || Math.abs(l.x - x) > half(l.s) + half(s))) lbl.push({ x, s, cls }); };
   if (t.now != null) push(X(t.now), example ? "today" : `today ${t.now >= 0 ? "+" : "−"}${Math.abs(t.now).toFixed(1)}R`, "is-now");
-  if (t.stop != null) push(X(t.stop), example ? "your stop" : t.stopPctBelow != null ? `stop ${t.stopPctBelow}% below` : "your stop");
+  if (t.stop != null) push(X(t.stop), example ? "your stop" : t.stopPctBelow == null ? "your stop" : t.stopPctBelow >= 0 ? `stop ${t.stopPctBelow}% below` : `${Math.abs(t.stopPctBelow)}% under stop`);
   push(X(0), "your buy");
   if (t.first != null) push(X(t.first), "first sale");
   if (t.be != null) push(X(t.be), "stop to buy");
@@ -217,7 +217,7 @@ function Room({ f, ready }: { f: PosFile | null; ready: boolean }) {
   return (
     <div className="h2-room">
       <p className="h2-rw" title={`positions_copilot.json limits.state = ${l.state}; ${l.reason ?? ""} Profile ${l.profile ?? "?"}, capital Rs ${l.capital?.toLocaleString("en-IN") ?? "?"}. ${l.status ?? ""}`}>{roomWord(l)}</p>
-      <p className="t2-list-h" data-rank-header>loss so far vs each limit · sorted today, week, month, peak · all states (no per-mood data yet)</p>
+      <p className="t2-list-h" data-rank-header>loss vs each limit · sorted by window · all states (no per-mood data yet)</p>
       <svg className="h2-limits" data-el="H2-LIMITS" viewBox={`0 0 400 ${bars.length * 20 + 2}`} role="img" aria-label={bars.map((b) => `${b.label}: ${b.pct}% of a ${b.limit}% limit`).join("; ")}>
         {bars.map((b, i) => {
           const w = (Math.abs(b.limit) / maxLim) * 250, fill = b.pct < 0 ? Math.min(1, Math.abs(b.pct) / Math.abs(b.limit)) * w : 0, y = 2 + i * 20;
@@ -264,7 +264,7 @@ function ExitRule({ vx, ready, state, version }: { vx: unknown; ready: boolean; 
   const other = legOf(vx, version, state === "CHOPPY" ? "EXPANDING" : "CHOPPY");
   return (
     <div className="h2-exit" data-el="H2-EXIT">
-      <p className="t2-list-h" data-rank-header>
+      <p className="t2-list-h" data-el="H2-EXIT-H">
         <span title={`The copilot's exit leg reads the large-cap (router) state: ${state}. Version ${version}: ${leg.label ?? ""}`}>in this state</span> · large caps {MOOD_OF_STATE[state ?? ""] ?? "?"}, the mood the exit rule reads ·{" "}
         <button type="button" className="h2-all" aria-pressed={all} onClick={() => setAll((x) => !x)}>{all ? "this state only" : "all states"}</button>
       </p>
@@ -290,7 +290,7 @@ function Ruler({ leg }: { leg: Leg }) {
         <path d={`M${X(0)},${y - 7} L${X(0) + 7},${y} L${X(0)},${y + 7} L${X(0) - 7},${y} Z`} className="h2-buy" />
         {firstX != null && <path d={`M${firstX - 6},${y - 7} L${firstX + 6},${y} L${firstX - 6},${y + 7} Z`} className="h2-first" />}
         {beX != null && <line x1={beX} x2={beX} y1={y - 9} y2={y + 9} className="h2-be" />}
-        <text data-chart-label x={X(-1)} y={y + 34} textAnchor="middle">stop: sell all</text>
+        <text data-chart-label x="12" y={y + 34} textAnchor="start">stop: sell all</text>
         {firstX != null && <text data-chart-label x={firstX} y="10" textAnchor="middle">sell {fracWord(leg.frac)}{leg.beAfterFirst ? ", stop to buy" : ""}</text>}
         {beX != null && <text data-chart-label x={beX} y="10" textAnchor="middle">stop to buy</text>}
         <text data-chart-label x="388" y={y + 34} textAnchor="end">trail the rest</text>

@@ -400,6 +400,11 @@ export function holdOddsWord(p: number | null | undefined): string {
   return `about 1 in ${Math.max(1, Math.round(1 / p))}`;
 }
 export const MARKET_V2_EXPLAIN = "Nerves = India VIX against its own year · above 50-day (breadth) = share of the 785 liquid names above their 50-day average.";
+/** MARKET v2 repair (9 Nov): the same line with the name count read from the payload (market_state.breadth.universe.value), not the constant above. */
+export function marketV2Explain(universeN: number | null | undefined): string {
+  const n = typeof universeN === "number" && Number.isFinite(universeN) ? `${Math.round(universeN)} ` : "";
+  return `Nerves = India VIX against its own year · above 50-day (breadth) = share of the ${n}liquid names above their 50-day average.`;
+}
 /* TONIGHT v2 (8 Nov 2026): the verdict word in the plain mood register (sunny / bumpy / stormy), with the minimum count.
    n below 20 always reads "Not enough proof yet in <mood> markets", whatever the study word says. */
 export function moodVerdictWord(evidenceWord: string | null | undefined, mood: "sunny" | "bumpy" | "stormy" | string | null | undefined, n?: number | null): string {

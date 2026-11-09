@@ -80,14 +80,25 @@ export function paperRace(ledgers: Record<string, LedgerLaneLike> | null | undef
 
 /* ---------- lane x mood ---------- */
 export type Tone = "up" | "down" | "ink" | "thin";
-export interface MoodCell { mood: Mood; n: number | null; mean: number | null; lo: number | null; hi: number | null; tone: Tone; hover: string }
+export interface MoodCell { mood: Mood; n: number | null; mean: number | null; lo: number | null; hi: number | null; tone: Tone; word: Rung | null; hover: string }
 export interface MoodRow { id: string; name: string; unit: "lift" | "R"; cells: MoodCell[]; asof: string | null; hover: string }
-/* Interval sign only: green = whole likely range above zero, rust = whole range below, ink = crosses zero; n < 20 = thin (hatched, no dot). */
-export function toneOf(n: number | null, lo: number | null, hi: number | null, mean: number | null): Tone {
+/* Cell shade = the payload's evidence word for that mood (display only): PROVEN / PROMISING = green, CONTRADICTED = rust, anything else = plain;
+   n < 20 = thin (hatched, no dot, "Not enough proof yet"). The dot and likely range show the interval; they never change the shade. */
+export function toneOf(n: number | null, word: string | null | undefined, mean: number | null): Tone {
   if (n == null || n < N_PROOF || mean == null) return "thin";
-  if (lo != null && lo > 0) return "up";
-  if (hi != null && hi < 0) return "down";
+  const w = (word ?? "").toUpperCase();
+  if (/CONTRADICTED|WEAK-IN-STATE|FAILED/.test(w)) return "down";
+  if (w.startsWith("PROMISING") || ((/PROVEN|SUPPORTED/.test(w)) && !/UNPROVEN/.test(w))) return "up";
   return "ink";
+}
+/* Evidence word as printed in LAB: PROVEN / PROMISING / UNTESTED / CONTRADICTED (payload word normalised, never re-graded). */
+export function evidenceWord(word: string | null | undefined): Rung | null {
+  const w = (word ?? "").toUpperCase();
+  if (!w) return null;
+  if (/CONTRADICTED|WEAK-IN-STATE|FAILED/.test(w)) return "CONTRADICTED";
+  if (w.startsWith("PROMISING")) return "PROMISING";
+  if (/PROVEN|SUPPORTED/.test(w) && !/UNPROVEN/.test(w)) return "PROVEN";
+  return "UNTESTED";
 }
 export interface SnipeWin { n?: number | null; meanR?: number | null; ci95?: [number, number] | null; from?: string | null; to?: string | null; insufficient?: boolean }
 export function moodRows(lanes: DeskLane[] | null | undefined, snipe: Record<string, { last40?: SnipeWin }> | null | undefined, today: Mood | null): MoodRow[] {
@@ -96,8 +107,8 @@ export function moodRows(lanes: DeskLane[] | null | undefined, snipe: Record<str
       const bm = l.by_mood?.[m];
       const n = typeof bm?.n === "number" ? bm.n : null;
       const p = bm && bm.insufficient !== true ? liftOf(bm.number) : { mean: null, lo: null, hi: null };
-      const tone = toneOf(n, p.lo, p.hi, p.mean);
-      return { mood: m, n, mean: tone === "thin" ? null : p.mean, lo: tone === "thin" ? null : p.lo, hi: tone === "thin" ? null : p.hi, tone,
+      const tone = toneOf(n, bm?.word, p.mean);
+      return { mood: m, n, mean: tone === "thin" ? null : p.mean, lo: tone === "thin" ? null : p.lo, hi: tone === "thin" ? null : p.hi, tone, word: tone === "thin" ? null : evidenceWord(bm?.word),
         hover: `${m}: ${tone === "thin" ? `Not enough proof yet (${n ?? 0} cases, need ${N_PROOF}). ` : ""}${bm?.word ?? "no row"} · ${bm?.number ?? "no study row for this mood"}` };
     });
     const asof = MOODS.map((m) => l.by_mood?.[m]?.asof).filter(Boolean).sort().pop() ?? null;
@@ -110,11 +121,11 @@ export function moodRows(lanes: DeskLane[] | null | undefined, snipe: Record<str
       const w = snipe[m]?.last40;
       const n = typeof w?.n === "number" ? w.n : null;
       const ok = !!w && w.insufficient !== true;
-      const tone = ok ? toneOf(n, w!.ci95?.[0] ?? null, w!.ci95?.[1] ?? null, w!.meanR ?? null) : "thin";
-      return { mood: m, n, mean: tone === "thin" ? null : w!.meanR ?? null, lo: tone === "thin" ? null : w!.ci95?.[0] ?? null, hi: tone === "thin" ? null : w!.ci95?.[1] ?? null, tone,
+      const tone: Tone = ok && n != null && n >= N_PROOF && w!.meanR != null ? "ink" : "thin";
+      return { mood: m, n, mean: tone === "thin" ? null : w!.meanR ?? null, lo: tone === "thin" ? null : w!.ci95?.[0] ?? null, hi: tone === "thin" ? null : w!.ci95?.[1] ?? null, tone, word: null,
         hover: `${m}: last ${n ?? 0} dip buys${w?.from ? ` ${w.from} to ${w.to}` : ""} · average ${w?.meanR != null ? `${w.meanR >= 0 ? "+" : "−"}${Math.abs(w.meanR).toFixed(2)}` : "–"} per ₹1 risked${w?.ci95 ? `, likely range ${w.ci95[0]} to ${w.ci95[1]}` : ", range needs more sessions"}` };
     });
-    rows.push({ id: "SNIPE_LEDGER", name: "Buying the dip in leaders (live ledger)", unit: "R", cells, asof: null, hover: "snipe_ledger_summary.json byMood.<mood>.last40 · realised result per ₹1 risked after costs, last 40 trades in that mood" });
+    rows.push({ id: "SNIPE_LEDGER", name: "Buying the dip in leaders (live ledger, per ₹1 risked)", unit: "R", cells, asof: null, hover: "snipe_ledger_summary.json byMood.<mood>.last40 · realised result per ₹1 risked after costs, last 40 trades in that mood; no evidence word per mood (the lane word is in block 1)" });
   }
   return rows;
 }

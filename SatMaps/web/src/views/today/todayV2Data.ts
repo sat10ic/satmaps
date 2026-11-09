@@ -18,7 +18,7 @@ export const ranked = (g: Group): boolean => g.name !== "(unmapped)" && g.count 
 
 export interface MoveDay { d: string; v: number | null }
 export interface MemberCell { s: string; v: number | null; big: boolean }
-export interface MoveRow { name: string; count: number; ret: number | null; up: number; n: number; days: MoveDay[]; cells: MemberCell[]; small: boolean }
+export interface MoveRow { name: string; count: number; ret: number | null; up: number; n: number; days: MoveDay[]; cells: MemberCell[]; small: boolean; state: string | null }
 
 /* The last N sessions of the group's daily money-weighted move (seq20tw, else seq20), oldest first. */
 export function moveDays(g: Group, n = RIBBON_DAYS): MoveDay[] {
@@ -36,7 +36,7 @@ export function memberCells(g: Group, rowsBy: Map<string, Row>, p: Period, bigBu
 export function moveRows(list: Group[], rowsBy: Map<string, Row>, p: Period, bigBuyers: Set<string>, n = HERO_ROWS): MoveRow[] {
   return list.slice(0, n).map((g) => {
     const w = g.win[p];
-    return { name: g.name, count: g.count, ret: groupRet(g, p), up: w?.up ?? 0, n: w?.n ?? 0, days: moveDays(g), cells: memberCells(g, rowsBy, p, bigBuyers), small: isSmallShare(w?.n ?? 0) };
+    return { name: g.name, count: g.count, ret: groupRet(g, p), up: w?.up ?? 0, n: w?.n ?? 0, days: moveDays(g), cells: memberCells(g, rowsBy, p, bigBuyers), small: isSmallShare(w?.n ?? 0), state: g.state ?? null };
   });
 }
 
@@ -46,14 +46,28 @@ export function groupsRose(groups: Group[], p: Period): { rose: number; of: numb
   return { rose: L.filter((v) => v > 0).length, of: L.length };
 }
 
-/* Day type from the share of groups that rose: broad rise (60%+), broad fall (40% or less rose), else mixed. */
-export function dayType(rose: number, of: number): "Broad rise" | "Broad fall" | "Mixed day" | null {
+/* Day type from the share of groups that rose: rising day (60%+), falling day (40% or less rose), else mixed.
+   Thresholds unchanged (9 Nov repair); the words changed from "Broad rise / Broad fall" so "broad" means one thing on the screen:
+   the scatter's "broad" = half or more of a theme's own stocks moved with it. */
+export function dayType(rose: number, of: number): "Rising day" | "Falling day" | "Mixed day" | null {
   if (of <= 0) return null;
   const s = rose / of;
-  return s >= 0.6 ? "Broad rise" : s <= 0.4 ? "Broad fall" : "Mixed day";
+  return s >= 0.6 ? "Rising day" : s <= 0.4 ? "Falling day" : "Mixed day";
 }
 
-export interface ClimbRow { name: string; count: number; small: boolean; ranks: (number | null)[]; climb: number; rising: boolean; cells: (number | null)[] | null; surge: number | null; busiest: string | null; up: number; n: number }
+/* Half-written payload (9 Nov repair): the nightly writes today_slice.json in two steps; between them the enrichment
+   fields are absent on every group. Read from the fields themselves: a field counts as missing when no group carries it. */
+export const ENRICH_FIELDS = ["tw", "lead", "seq20tw", "surgeShare", "up20", "reactorTop"] as const;
+export function missingEnrichment(groups: Group[]): string[] {
+  if (!groups.length) return [];
+  const has = (f: string) => groups.some((g) => {
+    if (f === "tw" || f === "lead") return Object.values(g.win ?? {}).some((w) => (w as unknown as Record<string, unknown> | undefined)?.[f] != null);
+    return (g as unknown as Record<string, unknown>)[f] != null;
+  });
+  return ENRICH_FIELDS.filter((f) => !has(f));
+}
+
+export interface ClimbRow { name: string; count: number; small: boolean; ranks: (number | null)[]; climb: number; rising: boolean; fellBack: boolean; cells: (number | null)[] | null; surge: number | null; busiest: string | null; up: number; n: number }
 /* Emerging themes (producer rule unchanged, todaySlice.emergingThemes) as rank lines: 3 months, 1 month, 1 week, today. */
 export function climbRows(emerging: Group[], flow: Map<string, Flow>, n = CLIMB_ROWS): ClimbRow[] {
   return emerging.slice(0, n).map((g) => {
@@ -62,6 +76,8 @@ export function climbRows(emerging: Group[], flow: Map<string, Flow>, n = CLIMB_
     return {
       name: g.name, count: g.count, small: g.count < MIN_GROUP,
       ranks: [f?.r3M ?? null, f?.r1M ?? null, f?.r5D ?? null, f?.r1D ?? null], climb: f?.climb ?? 0, rising: !!f?.rising,
+      /* today's rank worse than its 3-month rank (payload ranks, display only) */
+      fellBack: f?.r1D != null && f?.r3M != null && f.r1D > f.r3M,
       cells: up20Cells(g.up20 as Up20 | undefined, 10), surge: g.surgeShare ?? null, busiest: g.reactorTop?.[0] ?? null, up: w?.up ?? 0, n: w?.n ?? 0,
     };
   });
@@ -92,3 +108,12 @@ export function quadrantCounts(dots: Dot[]): Record<ReturnType<typeof quadrant>,
 
 /* Rank-line geometry helper: y position for a rank (1 = top) within [0, h]. */
 export const rankY = (r: number, worst: number, h: number, pad = 3): number => pad + ((Math.max(1, r) - 1) / Math.max(1, worst - 1)) * (h - 2 * pad);
+/* One rank scale for the climb block (9 Nov repair): best and worst rank across the rows' four points, padded, so a
+   60-place move fills a visible share of the line height instead of a 185-rank axis that flattens it. */
+export function climbScale(rows: ClimbRow[], pad = 4): [number, number] {
+  const ks = rows.flatMap((r) => r.ranks).filter((k): k is number => k != null);
+  if (!ks.length) return [1, 2];
+  const lo = Math.max(1, Math.min(...ks) - pad), hi = Math.max(...ks) + pad;
+  return [lo, Math.max(hi, lo + 1)];
+}
+export const rankYIn = (r: number, [lo, hi]: [number, number], h: number, pad = 3): number => pad + ((Math.min(hi, Math.max(lo, r)) - lo) / (hi - lo)) * (h - 2 * pad);

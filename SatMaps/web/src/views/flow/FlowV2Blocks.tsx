@@ -116,7 +116,7 @@ function GroupLine({ g, rank, onOpenSymbol, onOpenInd }: { g: GroupRow; rank: nu
     <li className={`f2-g${g.small ? " is-small" : ""}`} data-ind={g.small ? undefined : g.name} data-rank={rank ?? undefined} data-share={g.small ? undefined : g.share.toFixed(3)} data-n={g.small ? undefined : g.n}
       data-small={g.small ? "true" : undefined} data-unranked={g.small ? "true" : undefined} title={hover}>
       {g.small
-        ? <span className="f2-gname" data-chart-label>{g.name}<em> · n too small, not ranked</em></span>
+        ? <span className="f2-gname" data-chart-label>{g.name}<em> · n too small</em></span>
         : <button type="button" className="f2-gname" data-chart-label onClick={() => onOpenInd(g.name)}>{g.name}</button>}
       <span className="f2-share" data-chart-label>
         <i className={g.small ? "is-hatch" : ""}><b style={{ width: `${Math.round(g.share * 100)}%` }} /></i>
@@ -131,12 +131,12 @@ export function GroupMultiples({ ranked, small, onOpenSymbol, onOpenInd, narrow 
   if (!ranked.length && !small) return <p className="t2-grey" data-el="F2-GROUPS">Flow list not built tonight.</p>;
   const half = narrow ? ranked.length : Math.ceil((ranked.length + (small ? 1 : 0)) / 2);
   const cols: GroupRow[][] = narrow ? [ranked] : [ranked.slice(0, half), ranked.slice(half)];
-  /* the second column's header repeats only short axis words (no repeated sentence) */
-  const head = (first: boolean) => (
+  /* both column headers carry only short axis words (no repeated sentence); the window sits in the key line */
+  const head = (
     <div className="f2-g f2-ghead" aria-hidden="true" data-chart-label>
       <span>industry</span><span>coiling</span>
       <span className="f2-ax"><b>← looser</b><b>tighter →</b></span>
-      <span>{first ? `up · ${HEAT_N} sessions` : `${HEAT_N} sessions`}</span>
+      <span>stocks up</span>
     </div>
   );
   return (
@@ -145,7 +145,7 @@ export function GroupMultiples({ ranked, small, onOpenSymbol, onOpenInd, narrow 
       <div className="f2-cols">
         {cols.map((c, ci) => (
           <div className="f2-col" key={ci}>
-            {head(ci === 0)}
+            {head}
             <ol className="f2-glist">
               {c.map((g, i) => <GroupLine key={g.name} g={g} rank={ci === 0 ? i + 1 : half + i + 1} onOpenSymbol={onOpenSymbol} onOpenInd={onOpenInd} />)}
               {small && ci === cols.length - 1 && <GroupLine g={small} rank={null} onOpenSymbol={onOpenSymbol} onOpenInd={onOpenInd} />}
@@ -153,7 +153,7 @@ export function GroupMultiples({ ranked, small, onOpenSymbol, onOpenInd, narrow 
           </div>
         ))}
       </div>
-      <p className="t2-legend f2-key" data-chart-label><i className="f2-k is-edge" />tight and strong <i className="f2-k is-strong" />strong <i className="f2-k is-weak" />not strong <i className="f2-kz" />coiling zone <i className="f2-kh up" /><i className="f2-kh down" />more / fewer than half up</p>
+      <p className="t2-legend f2-key" data-chart-label><i className="f2-k is-edge" />tight and strong <i className="f2-k is-strong" />strong <i className="f2-k is-weak" />not strong <i className="f2-kz" />coiling zone <i className="f2-kh up" /><i className="f2-kh down" />more / fewer than half of the industry up, each of the last {HEAT_N} sessions</p>
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { HoverTerm } from "@/components/HoverTerm";
 import { COACHES, subWord, SUB_LABEL, isWeakSub, whyLine, type CoachId, type SubKind } from "@/lib/plain";
 import { PiNote, ChartNote } from "./advisor";
-import { GateChips } from "./GateChips";
+import { CheckBars, type GateRow } from "./CheckBars";
 
 export interface Graded { score_0_100: number | null; base: number | null; nature: number | null; readiness: number | null; presence: number | null; presence_state?: string; not_covered?: string[]; rescued_by_graded?: boolean; legacy_pass?: boolean; graded_rank?: number | null }
 export interface DeskItem {
@@ -13,6 +13,8 @@ export interface DeskItem {
   /* One verdict word per row, shared with the stock card it opens (deskVerdictWord in plain.ts). */
   verdict?: string;
   px?: number | null;
+  /* deskBoard[].gates: the five hard gates, drawn by CheckBars in the opened card (v2). */
+  gates?: GateRow[] | null;
 }
 export interface TeacherRow { id: string; name: string; fired: number | null }
 
@@ -154,7 +156,7 @@ export function DeskCard({ x, onOpen, onNav, onCollapse }: { x: DeskItem; onOpen
           <details className="su-why">
             <summary>▸ Why</summary>
             <div className="su-why-body">
-              <p><GateChips s={x.s} /></p>
+              <div><CheckBars s={x.s} rs={x.rs} gates={x.gates ?? null} /></div>
               <p>{x.typeVerdict} · {x.rr == null ? "no target on the plan" : `${fmt(x.rr)} risk-units to the first sell point`}</p>
               {x.graded && <p>Presence: {x.graded.presence_state ?? "not read"}{notCovered.length ? ` · not measured yet: ${notCovered.length} inputs` : ""}</p>}
               {notCovered.length > 0 && <p className="su-nc">{notCovered.map((k) => k.replace(/_/g, " ")).join(", ")}</p>}

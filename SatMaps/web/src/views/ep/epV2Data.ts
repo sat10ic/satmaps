@@ -33,11 +33,11 @@ export function epVerdict(lane: EpLane | null | undefined, mood: Mood | null): V
   const word = moodVerdictWord(evidence, mood, n ?? 0);
   const lift = liftOf(c?.number).mean;
   let sentence: string;
-  if (!c || n == null || n < N_MIN) sentence = `Fewer than ${N_MIN} past 8–12% jumps in this mood to judge.`;
-  else if (word.startsWith("Works")) sentence = "Jumps of 8–12% beat random picks in this mood.";
-  else if (word.startsWith("Not working")) sentence = "Jumps of 8–12% did worse than random picks in this mood.";
-  else if (lift != null && lift > 0) sentence = "Jumps of 8–12% beat random picks so far, but not by enough to trust yet.";
-  else sentence = "Jumps of 8–12% show no clear gain over random picks yet.";
+  if (!c || n == null || n < N_MIN) sentence = `Fewer than ${N_MIN} past 8–12% jump days in this mood to judge.`;
+  else if (word.startsWith("Works")) sentence = "Jump days of 8–12% beat random picks in this mood.";
+  else if (word.startsWith("Not working")) sentence = "Jump days of 8–12% did worse than random picks in this mood.";
+  else if (lift != null && lift > 0) sentence = "Jump days of 8–12% beat random picks so far, not yet by enough to trust.";
+  else sentence = "Jump days of 8–12% show no clear gain over random picks yet.";
   return { mood, word, sentence, evidence, number: c?.number ?? "no row for this mood in decision_strip.json", n };
 }
 
@@ -49,10 +49,10 @@ export interface HorizonCell { n?: number; median_return_pct?: number | null; wi
 export interface LadderCell { cohort: string; router_state: string; gap_bucket: string; shape: string; n_candidates: number; day2_open?: { n_filled?: number; horizons?: Record<string, HorizonCell> } }
 export interface Ladder { horizons?: string[]; cells?: LadderCell[]; sample_window?: { from?: string; to?: string } }
 export const PANELS = [
-  { key: "6-8", label: "gap 6–8%", bucket: "6-8%", shape: "gap", lane: false },
-  { key: "8-12", label: "gap 8–12%", bucket: "8-12%", shape: "gap", lane: true },
-  { key: "12-20", label: "gap 12–20%", bucket: "12-20%", shape: "gap", lane: false },
-  { key: "burst", label: "no gap, burst", bucket: "<6%", shape: "no_gap", lane: false },
+  { key: "6-8", label: "6–8% gap day", bucket: "6-8%", shape: "gap", lane: false },
+  { key: "8-12", label: "8–12% gap day", bucket: "8-12%", shape: "gap", lane: true },
+  { key: "12-20", label: "12–20% gap day", bucket: "12-20%", shape: "gap", lane: false },
+  { key: "burst", label: "no gap, burst day", bucket: "<6%", shape: "no_gap", lane: false },
 ] as const;
 /* router state in the ladder → mood word (mood_calendar rule: CHOPPY → bumpy, EXPANDING → sunny; FLUSH days sit inside CHOPPY in this ladder) */
 export const ROUTER_MOOD: Record<string, Mood> = { CHOPPY: "bumpy", EXPANDING: "sunny" };

@@ -167,11 +167,11 @@ const WORD = { EXPANDING: 'expanding', CHOPPY: 'choppy', CHOP: 'choppy', FLUSH: 
     check(await page.locator('.ipv2-dbody .ip-list .ip-entry').count() === p.rest, 'Resting part lists exactly the resting names', { rest: p.rest });
     check(/resting, not near a buy point/.test(await page.locator('.ip-lh').first().textContent()), 'List header names the filtered group');
     await open(/All \d+ listings/);
-    await open('What to do (table)');
+    await open(/^▸ What to do$|What to do$/);
     await page.locator('.ipv2-dbody .ipv2-todo').waitFor({ timeout: 15000 });
     const todo = await page.$$eval('.ipv2-dbody .ipv2-todo tbody tr', (rs) => rs.map((r) => r.querySelector('td').textContent.replace('SME', '').trim()));
     check(todo.join() === tileInfo.map((t) => t.s).join(), 'What-to-do table rows = tiles, same order', { todo });
-    await open('What to do (table)');
+    await open(/^▸ What to do$|What to do$/);
     for (const [re, sel] of [['Changed this week', '.iv-changed'], ['Leading before price', '.iv-rs'], ['After a breakout', '[data-lf="IPO-OUTCOME-HORIZONS"]'], ['Learn', '.ip-learn-body']]) {
       await open(re);
       let ok = true; try { await page.locator(`.ipv2-dbody ${sel}`).first().waitFor({ timeout: 15000 }); } catch (e) { ok = false; }

@@ -27,7 +27,9 @@ import { useStudies } from "@/lib/chips";
 /* setup type -> the lab study that tested the same thing, matched by name. Assumption: tell me if wrong. Types with no entry read "not studied". */
 const STUDY_FOR_TYPE: Record<string, string> = { MA_RECLAIM: "WASHOUT_W5A" };
 import { GatePillStrip } from "@/components/visual/GatePillStrip";
-import { GateChips } from "./GateChips";
+import { CheckBars, type GateRow } from "./CheckBars";
+import { Band, Block, Coaches, DeskList, DrawerRow, Funnel, Ledger, Triggers, isSmall, moodOfStrip, type V2Cal, type V2MState, type V2Row, type V2Strip } from "./SetupsV2";
+import { actionFace, coachRows, funnelSteps, type LaneLike } from "./setupsV2Data";
 import { StateCard } from "@/components/StateCard";
 import { HoverTerm } from "@/components/HoverTerm";
 import { SetupFunnel, DeskRow, DeskHead, DeskCard, CoachBand, type DeskItem, type Graded, type TeacherRow } from "./EngineBoard";
@@ -78,7 +80,9 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
   const [D, setD] = useState<SetupsData | null>(null); const [err, setErr] = useState<string | null>(null);
   const [slice, setSlice] = useState<Slice | null>(null); const edge = useEdge(); const { z, h } = useZoom(); const studies = useStudies();
   const ms = usePeDoc<Record<string, unknown>>("market_state.json");
-  const ds = usePeDoc<{ tonight_mood?: { effective_mood?: string }; state?: { effective_state?: string } }>("decision_strip.json");
+  const ds = usePeDoc<V2Strip & { lanes?: LaneLike[] | null }>("decision_strip.json"); const cal = usePeDoc<V2Cal>("mood_calendar.json");
+  const [small, setSmall] = useState<boolean>(isSmall);
+  useEffect(() => { const m = window.matchMedia?.("(max-width: 760px)"); if (!m) return; const f = () => setSmall(m.matches); m.addEventListener?.("change", f); return () => m.removeEventListener?.("change", f); }, []);
   const studyOf = (t: string): { label: string; tip: string } | null => {
     if (studies === undefined) return { label: "loading", tip: "lab_provenance.json loading" };
     const id = STUDY_FOR_TYPE[t]; const s = id ? studies?.find((x) => x.id === id) : undefined;
@@ -122,6 +126,7 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
   const trend = typeof trendRaw === "string" ? trendRaw : (trendRaw as { value?: string } | undefined)?.value ?? null;
   // Tonight's desk: the graded board (rank by graded score), filtered by the strict toggle. The old gate filter is gone.
   const boardRows = (D.deskBoard ?? []).filter((r) => (strictOnly ? r.tier === "STRICT_READY" : true));
+  const effMood = ds.doc?.tonight_mood?.effective_mood ?? ds.doc?.state?.effective_state ?? trend;
   const hasGraded = boardRows.some((r) => !!((r as DeskRowX).graded ?? D.stocks[r.s]?.graded));
   const desk: DeskItem[] = boardRows.map((r) => {
     const row = r as DeskRowX; const st = D.stocks[r.s]; const p = st?.plan ?? null;
@@ -133,11 +138,21 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
       graded: (row.graded ?? st?.graded ?? null) as Graded | null, rank: null,
       pivot: p?.pivot ?? null, stop: p?.stop ?? null, stopPct: p?.stopPct ?? null, target: p?.target ?? null, rr: p?.rr ?? null,
       state: STATE_WORD[p?.state ?? ""] ?? "watching the trigger", legacyScore: st?.score ?? null, trend: st?.tp ?? null, rs: st?.rs ?? null, cp10: st?.cp10 ?? null,
-      backdrop: row.backdrop?.backdrop_sentence ?? st?.backdrop?.backdrop_sentence ?? null, px: (r as { px?: number | null }).px ?? null, verdict: deskVerdictWord(r.tier, ds.doc?.tonight_mood?.effective_mood ?? ds.doc?.state?.effective_state ?? trend),
+      backdrop: row.backdrop?.backdrop_sentence ?? st?.backdrop?.backdrop_sentence ?? null, px: (r as { px?: number | null }).px ?? null, verdict: deskVerdictWord(r.tier, effMood), gates: (r.gates ?? null) as GateRow[] | null,
     };
   });
   const gradedKey = (x: DeskItem) => x.graded?.graded_rank ?? Number.MAX_SAFE_INTEGER;
   desk.sort((a, b) => gradedKey(a) - gradedKey(b)); desk.forEach((x, i) => { x.rank = i + 1; });
+  /* v2 face rows: every desk row (no strict filter), graded order, with the row's tier, setup sketch key, mother level and hover. */
+  const v2rows: V2Row[] = (D.deskBoard ?? []).map((r) => {
+    const st = D.stocks[r.s]; const x = desk.find((d) => d.s === r.s) ?? null; const typeKey = r.setupType ?? st?.owner ?? "";
+    const row = r as DeskRowX; const bd = (row.backdrop ?? {}) as Record<string, string | null | undefined>;
+    const base: DeskItem = x ?? { s: r.s, typeName: nm(typeKey), coach: coachOf(typeKey), group: TY.get(typeKey)?.group ?? "", ep: !!st?.ep, ipo: !!st?.ipo, typeVerdict: "Not enough proof in any mood yet", graded: (row.graded ?? st?.graded ?? null) as Graded | null, rank: null, pivot: st?.plan?.pivot ?? null, stop: st?.plan?.stop ?? null, stopPct: st?.plan?.stopPct ?? null, target: st?.plan?.target ?? null, rr: st?.plan?.rr ?? null, state: STATE_WORD[st?.plan?.state ?? ""] ?? "watching the trigger", legacyScore: st?.score ?? null, trend: st?.tp ?? null, rs: st?.rs ?? null, cp10: st?.cp10 ?? null, backdrop: bd.backdrop_sentence ?? null, px: r.px ?? null, verdict: deskVerdictWord(r.tier, effMood), gates: (r.gates ?? null) as GateRow[] | null };
+    const g = base.graded;
+    return { ...base, tier: r.tier, setupKey: typeKey, mother: st?.basePivot ?? null, motherWord: st?.base ?? null,
+      hover: `${r.s} · ${nm(typeKey)} (${COACHES.find((c) => c.id === coachOf(typeKey))?.name ?? "no coach"}) · ${base.verdict ?? ""} · ${base.state}\nreport card ${g?.score_0_100 == null ? "–" : Math.round(g.score_0_100)} of 100, rank ${g?.graded_rank ?? "–"} of all report cards · gates ${r.gatesPassed} of 4${r.gatesNear ? `, ${r.gatesNear} near` : ""} · ${r.status ?? ""} · trigger ${r.distToTriggerPct == null ? "–" : `${r.distToTriggerPct}%`} away · room ${r.roomR ?? "–"} risk-units\nfirst sell ₹${st?.plan?.target ?? "–"} (${st?.plan?.tsrc ?? "no source"}) · base ${st?.base ?? "–"}, top ₹${st?.basePivot ?? "–"} · theme ${st?.th ?? "–"}${st?.themeRank ? ` (#${st.themeRank})` : ""}\n${bd.backdrop_sentence ?? ""}` };
+  }).sort((a, b) => (a.graded?.graded_rank ?? Number.MAX_SAFE_INTEGER) - (b.graded?.graded_rank ?? Number.MAX_SAFE_INTEGER));
+  v2rows.forEach((x, i) => { x.rank = i + 1; });
   const isOpen = (s: string) => (openSet ? openSet.has(s) : desk[0]?.s === s);
   const toggleOpen = (s: string) => { const cur = new Set(desk.filter((x) => isOpen(x.s)).map((x) => x.s)); if (cur.has(s)) cur.delete(s); else cur.add(s); setOpenSet(cur); };
   // The payload's own order (before the graded re-rank) is the old rules' order, shown in the desk title hover.
@@ -161,7 +176,7 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
       <Mini c={D.candles[x.s] ?? []} p={x.plan} w={big ? 440 : 262} h={big ? 170 : 104} big={big} />
       <div className="su-why">{x.plan ? <>{STATE_WORD[x.plan.state ?? ""] ?? ""} · stop {f2(x.plan.stopPct, 1)}% ({f2(x.plan.stopAdr, 1)} days) · {x.plan.rr != null ? `${f2(x.plan.rr, 1)}R to target` : "no target"}</> : null}
         {big && <> · trend {x.tp ?? "–"}/8 · RS {x.rs != null ? x.rs.toFixed(0) : "–"} · {x.th ?? "–"}{x.themeRank ? ` (#${x.themeRank})` : ""} · {x.cp10 ?? "–"}/10 constructive days{x.base ? ` · base: ${x.base}` : ""}</>}
-        {big ? <><PiNote s={x.s} /><ChartNote s={x.s} /></> : <GateChips s={x.s} rs={x.rs} />}
+        {big ? <><PiNote s={x.s} /><ChartNote s={x.s} /></> : <CheckBars s={x.s} rs={x.rs} />}
         {(() => { const g = TY.get(x.owner ?? "")?.group; const to = g === "event" && x.ep ? "ep" : g === "ipo" ? "ipo" : null; return to ? <span className="su-link" {...act(() => onNav(to))}>{to === "ep" ? "EP tab →" : "IPO tab →"}</span> : null; })()}</div>
     </div>);
   const namesForType = (name: string) => Object.values(D.stocks).filter((x) => TY.get(x.owner ?? "")?.name === name).slice(0, 40).map((x) => x.s);
@@ -169,13 +184,10 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
   const engTeach = teach?.setups ? (engT.doc as { stocks?: Record<string, { fired?: { setup_id?: string }[] }> } | null)?.stocks ?? null : null;
   const engSyms = eng && engTeach ? Object.entries(engTeach).filter(([, v]) => (v.fired ?? []).some((f) => f.setup_id === eng)).map(([s]) => s) : null;
   const more = engSyms ? engSyms.map((s) => D.stocks[s]).filter((x): x is Stk => !!x) : D.watch.slice(0, 12).map((s) => D.stocks[s]!).filter(Boolean);
-  const DRAWERS: [string, string][] = [
-    ["types", "Which setup types work in this market"], ["since", "After the trigger"], ["leaders", "Leaders: the four lists"], ["matrix", "Where the setups are"],
-    ["dist", "How close to the trigger"], ["rr", "Risk vs room"], ["funnel", "Every setup type: all hits to ready"], ["skip", "Why the rest were skipped"],
-    ["watch", `WATCH NEXT (${D.watch.length})`], ["learn", "What these setups mean"],
-  ];
+  const GROUPS: [string, string][] = [["types", "Setup types and results"], ["where", "Where and how close"], ["lists", "Lists"], ["values", "Read all values"], ["learn", "What these setups mean"]];
+  const GROUP_BODY: Record<string, string[]> = { types: ["types", "since", "funnel", "skip"], where: ["matrix", "dist", "rr", "leaders"], lists: ["watch"], values: ["values"], learn: ["learn"] };
   const body: Record<string, ReactNode> = {
-    types: <div className="mk-panel mk-wide">{ph(8, "WHICH SETUP TYPES WORK IN THIS MARKET", <>median 15-session result per trigger · n = triggers seen · ready + near = tonight</>)}
+    types: <div className="mk-panel mk-wide">{ph(8, "WHICH SETUP TYPES WORK IN THIS MARKET", <>all states (no per-mood data yet) · median 15-session result per trigger · n = triggers seen · ready + near = tonight</>)}
       <SetupEdgeChart rows={D.setupTypeEdge} studyOf={studyOf} onPick={(name) => setCell({ title: name, names: namesForType(name) })} /></div>,
     since: <div className="mk-panel mk-wide" id="su-since">{ph(6, `AFTER THE TRIGGER · LAST ${D.since.sessions} SESSIONS`, <>R = gain per unit of risk · pink = stopped</>)}<SinceOutcome classicNote={sinceNote} rows={D.since.all ?? D.since.rows} total={D.since.all ? D.since.all.length : D.since.stats.n} classic={<EChart height={500} option={opts.since} onEvents={{ click: (p: { seriesName?: string }) => p.seriesName && D.stocks[p.seriesName] && setSym(p.seriesName) }} /> } /></div>,
     leaders: <div className="mk-panel mk-wide">{ph(9, "LEADERS · THE FOUR LISTS BY THEME (MOVED FROM TODAY)", <>dot = a stock by RS · hollow = hard to sell · ink = on the Focus list · click a name or theme</>)}
@@ -189,61 +201,49 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
     skip: <div className="mk-panel">{ph(7, "WHY THE REST WERE SKIPPED", <>click a bar for names</>)}<EChart height={300} option={opts.skip} onEvents={{ click: (p: { name?: string }) => { const k = Object.keys(WHY_WORD).find((w) => WHY_WORD[w] === p.name); if (k && D.skip[k]) setCell({ title: p.name!, names: D.skip[k]!.names }); } }} /></div>,
     watch: <div className="mk-panel mk-wide">{ph(1, `WATCH NEXT (${D.watch.length}) · watch only, nothing here is ready`, <>past picks: {D.score.n} since {D.score.since}, {D.score.triggered} triggered, {D.score.above1r} above +1R, {D.score.stopped} stopped</>)}
       <EngineFilterPill eng={eng} label={eng ? `${eng.split("_").slice(1).join(" ").toLowerCase()} (${engSyms?.length ?? 0} stocks)` : undefined} onClear={() => setEng(null)} /><div className="su-row su-small">{more.map((x) => card(x, false))}</div></div>,
+    values: <ValuesDrawer D={D} ds={ds.doc} desk={desk} strictOnly={strictOnly} setStrictOnly={setStrictOnly} isOpen={isOpen} toggleOpen={toggleOpen} setSym={setSym} onNav={onNav}
+      rankBasis={rankBasisWords(hasGraded)} oldOrder={oldOrder} coaches={COACHES.map((c) => <CoachBand key={c.id} name={c.name} edge={c.edge} verdict={coachVerdict(edgeRows.filter((r) => c.types.includes(r.setupType)))} onDesk={desk.filter((x) => x.coach === c.id).length} teacherRows={teacherRowsFor(c.teacher)} session={sessLabel} />)}
+      funnel={<SetupFunnel steps={steps} sentence={triggerSentence(St.n, St.up1, St.stopped, D.since.sessions)} basis={`Desk as of the ${sessLabel} close. Each step hovers to its rule.`} />} />,
     learn: <section className="su-learn" aria-label="What these setups mean">{([["Theme tailwind", READ_EXPLAIN.tailwind], ["Trend quality", READ_EXPLAIN.tq], ["Coil", READ_EXPLAIN.coil], ["Selling into rallies (warning)", READ_EXPLAIN.kell]] as const).map(([n, e]) => <div key={n} className="su-lc"><div /><div><b>{n}</b><em> reading</em><p>{e}</p></div></div>)}{D.types.map((t) => <div key={t.k} className="su-lc"><Sketch k={t.k} /><div><b>{t.name}</b>{t.evidence ? <em> signal only</em> : null}<p>{t.explain}</p></div></div>)}
       <p className="su-lnote">Ink dashed line = trigger (entry), pink dashed = stop. Signal-only types say something about the stock but carry no trade plan.</p></section>,
   };
   return (
-    <div className="sm-root ip-root ep-root mm-root mk-root su-root" style={rootStyle}>
+    <div className="sm-root ip-root ep-root mm-root mk-root su-root su2-root" style={rootStyle}>
       <Masthead current="setups" onNav={onNav} />
       <HonestyLine screen="setups" what="setups forming, by type" doText="check the trigger before you act" />
-      <div className="mm-scroll">
-        <section className={"mk-banner su-banner " + (V_CLS[D.verdict] ?? "")} aria-label="Setups verdict">
-          <div className="su-state">
-            <StateCard density="compact" pct={D.regime?.breadthPct ?? null} sessions={[]} phase={null} marketState={ms.doc}>
-              <HoverTerm term={`Legacy verdict: ${legacyVerdictFace(D.verdict)}`} detail="The older verdict word (ATTACK, SELECTIVE and so on) is kept here; the desk reads the four coaches and the funnel.">{stateSentence(ms.doc)}</HoverTerm>
-              <span>{moodWord(trend)} · {moodLabel(trend)}</span>
-              {marketSentence && <span className="su-bd">{marketSentence}</span>}
-            </StateCard>
+      <main className="su2" data-screen="setups-v2">
+        <Band ds={ds.doc} cal={cal.doc} ms={ms.doc as V2MState | null} small={small} ready={ds.ready && cal.ready && ms.ready}
+          legacy={`Legacy verdict: ${legacyVerdictFace(D.verdict)} (setups.json verdict; the older word is kept here). ${stateSentence(ms.doc)} ${moodWord(trend)} · ${moodLabel(trend)}.`} />
+        <div className="su2-hero" data-el="S2-HERO-ROW">
+          <p className="su2-hero-h" data-el="S2-HERO">{deskHeadline(readyN, deskN, allUntested)}</p>
+          <p className="su2-act" data-el="S2-ACTION"><HoverTerm term="How to buy now" detail={`setups.json styleWords (style ${D.style}): ${D.styleWords}.`}>{actionFace(D.styleWords)}</HoverTerm></p>
+        </div>
+        <p className="su2-explain coherence-explainer" data-explains="ready report card coach">{SETUPS_EXPLAIN}</p>
+        <div className="su2-grid">
+          <div className="su2-col">
+            <Block n={1} q="How many made it to the desk?" side={`${sessLabel} close · each bar hovers to its rule`}>
+              <Funnel small={small} steps={funnelSteps({ names, cohorts: D.gateBottleneck?.cohorts, atTrigger: D.totals.ready, ready: tiers?.STRICT_READY, desk: deskN, almost: D.totals.almost, nearMiss: tiers?.NEAR_MISS_READY ?? null })} />
+            </Block>
+            <Block n={2} q="Who is best tonight?" side={<HoverTerm term="Old rules' order" detail={`Shadow: the old rules' order, before the report card, is ${oldOrder || "not in the run"}.`}>old order in hover</HoverTerm>}>
+              <DeskList small={small} rows={v2rows} stocks={D.stocks} onOpen={setSym} onNav={onNav} basis={rankBasisWords(hasGraded).replace("graded score", "report card")} />
+            </Block>
           </div>
-          <div className="su-hero">
-            <p className="su-h1">{deskHeadline(readyN, deskN, allUntested)}</p>
-            <p className="su-h2">How to buy now: {D.styleWords}.</p>
-            <p className="su-h3">{SETUPS_EXPLAIN}</p>
-            <SetupFunnel steps={steps} sentence={triggerSentence(St.n, St.up1, St.stopped, D.since.sessions)} basis={`Desk as of the ${sessLabel} close. Each step hovers to its rule.`} />
+          <div className="su2-col">
+            <Block n={3} q={`Which coach works in ${moodOfStrip(ds.doc) ?? "this"} markets?`}>
+              <Coaches rows={coachRows(ds.doc?.lanes, moodOfStrip(ds.doc), D.deskBoard ?? [], teach, nm)} mood={moodOfStrip(ds.doc)} fireDate={sessLabel} />
+            </Block>
+            <Block n={4} q="What happened after past triggers?">
+              <Triggers small={small} rows={D.since.all ?? D.since.rows} stats={St} sessions={D.since.sessions} />
+              <Ledger ls={(D as unknown as { ledgerSummary?: Parameters<typeof Ledger>[0]["ls"] }).ledgerSummary ?? null} mood={moodOfStrip(ds.doc)} />
+            </Block>
           </div>
-        </section>
-
-        <section className="su-board" aria-label="Tonight's desk, ranked">
-          <div className="su-boardhead list-header">
-            <b>TONIGHT&rsquo;S DESK</b>
-            <span>· {desk.length} names ·</span>
-            <HoverTerm term={rankBasisWords(hasGraded)} detail={`Shadow: the old rules' order, before the report card, is ${oldOrder || "not in the run"}.`}><span>{rankBasisWords(hasGraded)}</span></HoverTerm>
-            <span className="su-togs">
-              <span className={"su-toggle" + (strictOnly ? " is-on" : "")} {...act(() => setStrictOnly(true))}>Strict: 4 of 4 hard gates</span>
-              <span className={"su-toggle" + (!strictOnly ? " is-on" : "")} {...act(() => setStrictOnly(false))}>4 of 4 + one gate near</span>
-            </span>
-          </div>
-          <div className="su-desk">
-            <DeskHead />
-            {desk.map((x) => (isOpen(x.s)
-              ? <DeskCard key={x.s} x={x} onOpen={setSym} onNav={onNav} onCollapse={() => toggleOpen(x.s)} />
-              : <DeskRow key={x.s} x={x} onOpen={setSym} onToggle={() => toggleOpen(x.s)} />))}
-            {!desk.length && <p className="su-none">No name is on the desk tonight.</p>}
-          </div>
-          <div className="su-band" aria-label="The four coaches">
-            {COACHES.map((c) => (
-              <CoachBand key={c.id} name={c.name} edge={c.edge} verdict={coachVerdict(edgeRows.filter((r) => c.types.includes(r.setupType)))} onDesk={desk.filter((x) => x.coach === c.id).length} teacherRows={teacherRowsFor(c.teacher)} session={sessLabel} />
-            ))}
-          </div>
-        </section>
-
-        <nav className="su-drawers" aria-label="More on this screen">
-          {DRAWERS.map(([k, t]) => <span key={k} className={"mk-tog" + (drawer === k ? " is-on" : "")} aria-expanded={drawer === k} {...act(() => setDrawer(drawer === k ? null : k))}>{drawer === k ? "▾" : "▸"} {t}</span>)}
-          <span className="mk-tog" {...act(() => setAll(true))}>▸ All setups ({names})</span>
-        </nav>
-        {drawer && body[drawer] && <section className="su-drawer" id="su-drawer" aria-label={DRAWERS.find(([k]) => k === drawer)?.[1]}>{body[drawer]}</section>}
-        <div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels are computed from end-of-day NSE data; they are observations, not recommendations.</div>
-      </div>
+        </div>
+        <footer className="su2-foot">
+          <DrawerRow items={GROUPS} open={drawer} onToggle={setDrawer} keys={<span className="su2-keys">analytics, not advice</span>} />
+          {drawer && <section className="su2-dbody" id="su-drawer" aria-label={GROUPS.find(([k]) => k === drawer)?.[1]}>{(GROUP_BODY[drawer] ?? []).map((k) => <div key={k}>{body[k]}</div>)}{drawer === "lists" && <button type="button" className="su2-dsum" onClick={() => setAll(true)}>▸ All setups ({names})</button>}</section>}
+          <div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels are computed from end-of-day NSE data; they are observations, not recommendations.</div>
+        </footer>
+      </main>
 
       {cell && <div className="np-scrim" onClick={() => setCell(null)}><div className="sm-drawer mm-names" role="dialog" aria-modal="true" aria-label={cell.title} onClick={(e) => e.stopPropagation()}>
         <div className="mm-nh"><h2>{cell.title}</h2><span className="mk-tog" {...act(() => setCell(null))}>CLOSE ✕</span></div>
@@ -256,6 +256,41 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
         <EdgeThemeDrawer kind="theme" name={theme} rowWin={g ? { ret: g.win["1D"]?.tw ?? g.win["1D"]?.median ?? null, up: g.win["1D"]?.up ?? 0, n: g.win["1D"]?.n ?? 0, word: "today" } : undefined} t={edge.themes[theme]} edge={edge} rowsBy={rowsBy} members={g?.members ?? []} parents={{ ind: g?.ind ?? undefined, sector: g?.sector ?? undefined }}
           meta={g ? `${g.sector} › ${g.ind} · theme · ${g.count} stocks · ₹${g.turnoverCr ?? "—"} Cr/day` : "theme"} onStock={(s) => { setTheme(null); setSym(s); }} onClose={() => setTheme(null)} legacy={<div className="sm-empty">The previous panel is on Today.</div>} /></div></div>; })()}
     </div>);
+}
+
+/* "Read all values" (v2): the v1 desk table with its strict toggle, the v1 funnel tiles and coach band, every lane string for every mood,
+   the paper ledger by day type, the legacy verdict, the backtest status and the past-picks score. Tables live here, never on the face. */
+function ValuesDrawer({ D, ds, desk, strictOnly, setStrictOnly, isOpen, toggleOpen, setSym, onNav, rankBasis, oldOrder, coaches, funnel }: {
+  D: SetupsData; ds: (V2Strip & { lanes?: LaneLike[] | null }) | null; desk: DeskItem[]; strictOnly: boolean; setStrictOnly: (v: boolean) => void; isOpen: (s: string) => boolean; toggleOpen: (s: string) => void;
+  setSym: (s: string) => void; onNav: (t: string) => void; rankBasis: string; oldOrder: string; coaches: ReactNode; funnel: ReactNode;
+}) {
+  const ls = (D as unknown as { ledgerSummary?: { byState?: Record<string, { all?: { n?: number; meanR?: number; winPct?: number; from?: string; to?: string } }> } }).ledgerSummary;
+  return (
+    <div className="su2-vals" data-el="S2-VALUES">
+      <h3>Tonight&rsquo;s desk, every value ({rankBasis}; old order: {oldOrder || "not in the run"})</h3>
+      <span className="su-togs">
+        <span className={"su-toggle" + (strictOnly ? " is-on" : "")} {...act(() => setStrictOnly(true))}>Strict: 4 of 4 hard gates</span>
+        <span className={"su-toggle" + (!strictOnly ? " is-on" : "")} {...act(() => setStrictOnly(false))}>4 of 4 + one gate near</span>
+      </span>
+      <div className="su-desk">
+        <DeskHead />
+        {desk.map((x) => (isOpen(x.s) ? <DeskCard key={x.s} x={x} onOpen={setSym} onNav={onNav} onCollapse={() => toggleOpen(x.s)} /> : <DeskRow key={x.s} x={x} onOpen={setSym} onToggle={() => toggleOpen(x.s)} />))}
+      </div>
+      <h3>From the names to the desk</h3>{funnel}
+      <h3>The four coaches (pooled type counts and fired checks)</h3><div className="su-band">{coaches}</div>
+      <h3>Study lanes, every mood (decision_strip.json)</h3>
+      <ul>{(ds?.lanes ?? []).map((l) => <li key={l.id}><b>{l.label}</b>: {Object.entries(l.by_mood ?? {}).map(([m, c]) => `${m}: ${c.word ?? ""} · ${c.number ?? ""}`).join(" | ")}</li>)}</ul>
+      <h3>Leader dip-buy paper ledger by day type (setups.json ledgerSummary.byState)</h3>
+      <ul>{Object.entries(ls?.byState ?? {}).map(([k, v]) => <li key={k}>{k.toLowerCase()}: {v.all?.n ?? 0} trades, mean {v.all?.meanR ?? "–"} risk-units, {v.all?.winPct ?? "–"} in 100 won ({v.all?.from ?? "?"} to {v.all?.to ?? "?"})</li>)}</ul>
+      <h3>Other values</h3>
+      <ul>
+        <li>Legacy verdict: {legacyVerdictFace(D.verdict)} ({D.verdict})</li>
+        <li>Almost at the trigger: {D.totals.almost}</li>
+        <li>Backtest: {D.backtest.status} · {D.backtest.note}</li>
+        <li>Past picks: {D.score.n} since {D.score.since}, {D.score.triggered} triggered, {D.score.above1r} above one risk-unit, {D.score.stopped} stopped</li>
+      </ul>
+    </div>
+  );
 }
 
 function AllDrawer({ D, nm, TY, onClose, onStock }: { D: SetupsData; nm: (k: string | null) => string; TY: Map<string, Type>; onClose: () => void; onStock: (s: string) => void }) {

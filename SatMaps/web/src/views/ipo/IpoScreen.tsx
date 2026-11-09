@@ -137,7 +137,7 @@ export function IpoScreen({ onNav }: { onNav: (t: string) => void }) {
   const cardXs = near6.length ? near6 : closestL;
   const barRows: BarRow[] = (["rest", "up", "down"] as const).map((k) => ({ k, label: ({ rest: "resting", up: "rising", down: "falling" } as Record<string, string>)[k]!, n: restL.filter((x) => ipoState(x) === k).length }));
   const pickState = (k: string) => { setFilt({ state: k as IpoState }); setDrawer("all"); };
-  const DRAWERS: [DrawerKey, string][] = [["all", `All ${real.length} listings`], ["todo", "What to do (table)"], ["changed", "Changed this week"], ["rs", "Leading before price"], ["ladder", "After a breakout"], ["learn", "Learn: bases, record"]];
+  const DRAWERS: [DrawerKey, string][] = [["all", `All ${real.length} listings`], ["todo", "What to do"], ["changed", "Changed this week"], ["rs", "Leading before price"], ["ladder", "After a breakout"], ["learn", "Learn the bases"]];
   return (
     <div className="sm-root ip-root" style={rootStyle}>
       <Masthead current="ipo" onNav={onNav} />
@@ -147,7 +147,7 @@ export function IpoScreen({ onNav }: { onNav: (t: string) => void }) {
           hover={`${stateSentence(marketStateDoc.doc)} ${breadthSentence(breadth)} (breadth: share of liquid stocks above their 50-day average today). IPO data as of the ${asOf} close.`} />
         <section className="i2-answer" aria-label="Answer">
           <h1 className="ipv2-h2" data-el="I2-ANSWER">{nNear ? `${nNear} new ${nNear === 1 ? "listing is" : "listings are"} near a buy point tonight; ${worthN ? `${worthN} ${worthN === 1 ? "is" : "are"} worth watching` : "none is worth watching"}.` : "No new listing is near a buy point tonight. Wait."}</h1>
-          <p className="ipv2-exp coherence-explainer" data-explains="buy point">buy point = prior 20-session high · <HoverTerm term="Near a buy point" detail="Within 5% below its buy point (the highest price of the prior 20 sessions) or breaking out today, above the IPO price, and at least ₹1 Cr traded a day. Rule: ipoPlain.tsx nearBuy, unchanged.">near = within 5% below</HoverTerm> · worth watching = IPO rules say Watch</p>
+          <p className="ipv2-exp coherence-explainer" data-explains="buy point">buy point = prior 20-session high · <HoverTerm term="Near a buy point" detail="Within 5% below its buy point (the highest price of the prior 20 sessions) or breaking out today, above the IPO price, and at least ₹1 Cr traded a day. Rule: ipoPlain.tsx nearBuy, unchanged.">near = within 5% below</HoverTerm> · worth watching = IPO rules: Watch</p>
         </section>
         <Block n={1} q={nNear ? "Which new listings are near a buy point?" : "Which listings are closest to a buy point?"} el="I2-B1"
           side={<p className="t2-list-h" data-rank-header data-scope="pooled" title="The word at the top right of each tile is the IPO rules' call (decisions.json IPO_WINDOW lane), else the IPO specialist word.">sorted worth watching first, then distance · all states (no per-mood data yet)</p>}>

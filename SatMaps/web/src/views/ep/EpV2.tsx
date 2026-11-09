@@ -29,6 +29,11 @@ export function Glyph({ state, ring, x, y, r = 5 }: { state: HoldState; ring?: b
   );
 }
 
+/* legend keys as HTML (wraps at 390, never scales down) */
+function Key({ items }: { items: [ReactNode, string][] }) {
+  return <div className="e2-keys" data-chart-label aria-hidden="true">{items.map(([g, t]) => <span key={t} className="e2-ki"><svg viewBox="0 0 18 18" width="18" height="18">{g}</svg>{t}</span>)}</div>;
+}
+
 export function Block({ n, q, el, side, children, className }: { n: number; q: string; el: string; side?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section className={`t2-block e2-block${className ? ` ${className}` : ""}`} data-el={el} data-step={n} aria-label={q}>
@@ -62,11 +67,14 @@ export function Band({ ds, cal, ms, small, ready }: { ds: Strip | null; cal: Moo
 }
 
 /* ---------- block 1: grouped waffle (how many of each) + verdict with the mood ---------- */
-export function Holders({ R, all, lane, eff, large, onOpen, onState, stF }: { R: EpEvent[]; all: StudyRow | null; lane: EpLane | null; eff: Mood | null; large: Mood | null; onOpen: (s: string) => void; onState: (s: HoldState) => void; stF: string }) {
+export function Holders({ R, all, lane, eff, large, onOpen, onState, stF, small }: { small?: boolean; R: EpEvent[]; all: StudyRow | null; lane: EpLane | null; eff: Mood | null; large: Mood | null; onOpen: (s: string) => void; onState: (s: HoldState) => void; stF: string }) {
   const G = waffleGroups(R), nAct = R.filter((e) => e.actionable).length, nHold = G[0]!.items.length;
-  const cols = 10, cell = 18, gw = cols * cell, gap = 34, top = 34;
-  const rows = Math.max(...G.map((g) => Math.ceil(g.items.length / cols)), 1);
-  const W = G.length * gw + (G.length - 1) * gap, H = top + rows * cell + 6;
+  /* 1600: three groups side by side; 390: groups stacked, same dot size (re-flow, never scaled below legibility) */
+  const cols = small ? 19 : 13, cell = small ? 18 : 16, gw = cols * cell, gap = 26, top = 34;
+  const rowsOf = (g: { items: unknown[] }) => Math.max(1, Math.ceil(g.items.length / cols));
+  const rows = Math.max(...G.map(rowsOf), 1);
+  const yOff = G.map((_, gi) => (small ? G.slice(0, gi).reduce((a, g) => a + top + rowsOf(g) * cell + 8, 0) : 0));
+  const W = small ? gw : G.length * gw + (G.length - 1) * gap, H = small ? yOff[G.length - 1]! + top + rowsOf(G[G.length - 1]!) * cell + 6 : top + rows * cell + 6;
   const share = brokeShare(all as { brk20?: number; n20?: number } | null);
   const v = epVerdict(lane, eff), vl = epVerdict(lane, large);
   return (
@@ -74,17 +82,17 @@ export function Holders({ R, all, lane, eff, large, onOpen, onState, stF }: { R:
       <p className="e2-answer" data-el="E2-ANSWER">{`${nHold} of ${R.length} still hold the jump`}<span className="e2-win"> · last 60 sessions</span></p>
       <svg className="e2-waffle" data-el="E2-WAFFLE" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={`One dot per stock that jumped in the last 60 sessions: ${G.map((g) => `${g.label} ${g.items.length}`).join(", ")}; ${nAct} ringed can still be bought`}>
         {G.map((g, gi) => {
-          const x0 = gi * (gw + gap);
+          const x0 = small ? 0 : gi * (gw + gap), y0 = yOff[gi]!;
           const hover = `${ST_HOVER[g.state]}${g.state === "Broken" && share ? ` History: ${share}.` : ""} ${g.ringed} of these can still be bought. Click to show only these in the list.`;
           return (
             <g key={g.state} data-group={g.state} data-count={g.items.length}>
               <g className={`e2-glabel${stF === g.state ? " is-on" : ""}`} role="button" tabIndex={0} aria-pressed={stF === g.state} onClick={() => onState(g.state)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onState(g.state); } }}>
                 <title>{hover}</title>
-                <text x={x0} y={14} className="e2-gl">{g.label}</text>
-                <text x={x0} y={30} className="e2-gn">{g.items.length}</text>
+                <text x={x0} y={y0 + 14} className="e2-gl">{g.label}</text>
+                <text x={x0} y={y0 + 30} className="e2-gn">{g.items.length}</text>
               </g>
               {g.items.map((e, k) => {
-                const cx = x0 + (k % cols) * cell + cell / 2, cy = top + Math.floor(k / cols) * cell + cell / 2;
+                const cx = x0 + (k % cols) * cell + cell / 2, cy = y0 + top + Math.floor(k / cols) * cell + cell / 2;
                 return (
                   <g key={e.s + e.d} className="e2-hit" role="button" tabIndex={0} aria-label={`${e.s}, ${STATE_PLAIN[e.state]}`} data-ring={e.actionable ? "1" : "0"} onClick={() => onOpen(e.s)} onKeyDown={(ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); onOpen(e.s); } }}>
                     <title>{`${e.s}: jumped ${sgn(e.move, 0)}% on ${dm(e.d)} (${TYPE_PLAIN[e.type] ?? e.type}), ${STATE_PLAIN[e.state].toLowerCase()} today${e.actionable ? "; can still be bought" : ""}. Click for its chart.`}</title>
@@ -96,17 +104,15 @@ export function Holders({ R, all, lane, eff, large, onOpen, onState, stF }: { R:
           );
         })}
       </svg>
-      <svg className="e2-key" viewBox="0 0 420 18" width="420" height="18" data-chart-label aria-hidden="true">
-        <Glyph state="Holding" ring x={9} y={9} r={4.2} /><text x={22} y={13}>{`ring = can still be bought (${nAct})`}</text>
-        <Glyph state="Pulled back" x={232} y={9} r={4.2} /><text x={244} y={13}>pulled back</text>
-        <Glyph state="Broken" x={340} y={9} r={4.2} /><text x={352} y={13}>gave it back</text>
-      </svg>
+      <Key items={[[<Glyph state="Holding" x={9} y={9} r={4.2} />, "holding"], [<Glyph state="Pulled back" x={9} y={9} r={4.2} />, "pulled back"], [<Glyph state="Broken" x={9} y={9} r={4.2} />, "gave it back"], [<Glyph state="Holding" ring x={9} y={9} r={4.2} />, `ring = can still be bought (${nAct})`]]} />
       <p className="e2-verdict" data-el="E2-VERDICT" data-word={v.word}>
         <HoverTerm term={`Evidence ${v.evidence} · ${v.mood ?? "mood not read"}`} detail={`EP gap 8–12% lane, decision_strip.json by_mood.${v.mood}: ${v.number}`}><b>{v.word}</b></HoverTerm>
         <span>{` ${v.sentence}`}</span>
       </p>
-      <p className="e2-tier" data-el="E2-VERDICT-LARGE"><HoverTerm term={`Evidence ${vl.evidence} · ${vl.mood ?? "mood not read"}`} detail={`Large caps, by_mood.${vl.mood}: ${vl.number}`}>{`Large caps: ${vl.word.charAt(0).toLowerCase()}${vl.word.slice(1)}.`}</HoverTerm></p>
-      <p className="e2-action" data-el="E2-ACTION">Watch the ones still holding.</p>
+      <div className="e2-act-row">
+        <p className="e2-action" data-el="E2-ACTION">Watch the ones still holding.</p>
+        <p className="e2-tier" data-el="E2-VERDICT-LARGE"><HoverTerm term={`Evidence ${vl.evidence} · ${vl.mood ?? "mood not read"}`} detail={`Large caps, by_mood.${vl.mood}: ${vl.number}`}>{`Large caps: ${vl.word.charAt(0).toLowerCase()}${vl.word.slice(1)}`}</HoverTerm></p>
+      </div>
     </div>
   );
 }
@@ -120,9 +126,9 @@ function MultPanel({ p, ym, first }: { p: Panel; ym: number; first: boolean }) {
   return (
     <svg className={`e2-mp${p.lane ? " is-lane" : ""}`} viewBox={`0 0 ${SW} ${SH}`} role="img" aria-label={`${p.label}: median return after buying at the next open, next day to 3 months`} data-panel={p.key} data-series={p.series.length}>
       {p.lane && <rect x={0.5} y={0.5} width={SW - 1} height={SH - 1} className="e2-lanebox" />}
-      <text x={PL} y={14} className="e2-mt">{p.label}{p.lane ? " · tracked setup" : ""}</text>
+      <text x={PL} y={14} className="e2-mt">{p.label}</text>
       <line x1={PL} x2={SW - PR} y1={y(0)} y2={y(0)} className="e2-zero" />
-      {first && <><text x={SW - PR} y={PT + 9} className="e2-yt" textAnchor="end">{`+${ym}%`}</text><text x={SW - PR} y={SH - PB - 2} className="e2-yt" textAnchor="end">{`−${ym}%`}</text></>}
+      {first && <><text x={PL} y={PT + 9} className="e2-yt">{`+${ym}%`}</text><text x={PL} y={SH - PB - 3} className="e2-yt">{`−${ym}%`}</text></>}
       {["D1", "D3", "D5", "D10", "D20", "D60"].map((h, i) => <text key={h} x={x(i)} y={SH - 5} className="e2-xt" textAnchor={i === 0 ? "start" : i === 5 ? "end" : "middle"}>{HORIZON_TICK[h]}</text>)}
       {!p.series.length && <text x={SW / 2} y={y(0) - 6} className="e2-none" textAnchor="middle">no cases</text>}
       {p.series.map((s) => {
@@ -153,12 +159,12 @@ export function Multiples({ ladder, eff, allStates, setAll }: { ladder: Ladder |
         </HoverTerm>
       </p>
       <div className="e2-mgrid">{panels.map((p, i) => <MultPanel key={p.key} p={p} ym={ym} first={i === 0} />)}</div>
-      <svg className="e2-mkey" viewBox="0 0 520 16" width="520" height="16" data-chart-label aria-hidden="true">
-        <line x1={2} x2={20} y1={8} y2={8} className="e2-line k-choppy" /><text x={24} y={12}>bumpy</text>
-        {allStates && <><line x1={84} x2={102} y1={8} y2={8} className="e2-line k-expanding" /><text x={106} y={12}>sunny</text><line x1={160} x2={178} y1={8} y2={8} className="e2-line k-unknown" /><text x={182} y={12}>mood not read</text></>}
-        <circle cx={allStates ? 290 : 90} cy={8} r={2.4} className="e2-pt is-thin" /><text x={allStates ? 297 : 97} y={12}>{`fewer than ${N_MIN} jumps`}</text>
-        <text x={allStates ? 420 : 230} y={12}>1d … 3m after buying</text>
-      </svg>
+      <Key items={[
+        [<line x1={0} x2={18} y1={9} y2={9} className="e2-line k-choppy" />, "bumpy"],
+        ...(allStates ? [[<line x1={0} x2={18} y1={9} y2={9} className="e2-line k-expanding" />, "sunny"], [<line x1={0} x2={18} y1={9} y2={9} className="e2-line k-unknown" />, "mood not read"]] as [ReactNode, string][] : []),
+        [<circle cx={9} cy={9} r={2.6} className="e2-pt is-thin" />, `fewer than ${N_MIN} jumps`],
+        [<rect x={1} y={3} width={16} height={12} className="e2-lanebox" />, "the setup TONIGHT tracks"],
+      ]} />
     </div>
   );
 }
@@ -170,11 +176,11 @@ export function BuyBars({ R, onOpen }: { R: EpEvent[]; onOpen: (s: string) => vo
   const mx = Math.max(1, ...rows.map((e) => e.riskAdr ?? 0)), dmx = Math.max(5, ...rows.map((e) => Math.abs(e.drift)));
   return (
     <div className="e2-buy" data-el="E2-BUY">
-      <p className="t2-list-h" data-rank-header>ranked by distance to the stop, closest first · today's close · all states (no per-mood data yet)</p>
-      <div className="e2-bh" data-chart-label aria-hidden="true"><span /><span /><span>how far to the stop · % drop</span><span>since the jump</span></div>
+      <p className="t2-list-h" data-rank-header>ranked by stop distance, closest first · all states (no per-mood data yet)</p>
+      <div className="e2-bh" data-chart-label aria-hidden="true"><span /><span /><span>to the stop today · % drop</span><span>since jump</span></div>
       <ol className="e2-blist">
         {rows.map((e, i) => {
-          const w = Math.max(3, ((e.riskAdr ?? 0) / mx) * 150), dw = (Math.min(dmx, Math.abs(e.drift)) / dmx) * 34;
+          const w = Math.max(3, ((e.riskAdr ?? 0) / mx) * 150), dw = (Math.min(dmx, Math.abs(e.drift)) / dmx) * 26;
           return (
             <li key={e.s} className="e2-brow" data-rank={i + 1} data-risk-adr={e.riskAdr ?? ""} title={`${e.s}: ${STATE_PLAIN[e.state].toLowerCase()}. Today's close down to the jump-day low (the stop) is ${e.risk.toFixed(1)}%, or ${e.riskAdr?.toFixed(2) ?? "–"} usual daily moves (ADR). ${e.delayed ? `Delayed jump: still holding on day ${e.age}.` : `${sgn(e.drift)}% since the jump.`}`}>
               <span className="e2-rk" data-chart-label>{i + 1}</span>
@@ -185,7 +191,7 @@ export function BuyBars({ R, onOpen }: { R: EpEvent[]; onOpen: (s: string) => vo
                 <text x={24 + w} y={13} className="e2-bl">{`${e.risk.toFixed(0)}%`}</text>
               </svg>
               <svg viewBox="0 0 96 18" className="e2-dbar" aria-hidden="true">
-                {e.delayed ? <text x={4} y={13} className="e2-bl">{`day ${e.age}`}</text> : <><line x1={40} x2={40} y1={2} y2={16} className="e2-zero" /><rect x={e.drift >= 0 ? 40 : 40 - dw} y={5} width={Math.max(1, dw)} height={8} className={e.drift >= 0 ? "e2-up" : "e2-dn"} /><text x={78} y={13} className="e2-bl" textAnchor="start">{`${sgn(e.drift)}%`}</text></>}
+                {e.delayed ? <text x={4} y={13} className="e2-bl">{`day ${e.age}`}</text> : <><line x1={28} x2={28} y1={2} y2={16} className="e2-zero" /><rect x={e.drift >= 0 ? 28 : 28 - dw} y={5} width={Math.max(1, dw)} height={8} className={e.drift >= 0 ? "e2-up" : "e2-dn"} /><text x={58} y={13} className="e2-bl" textAnchor="start">{`${sgn(e.drift)}%`}</text></>}
               </svg>
             </li>
           );
@@ -222,7 +228,7 @@ export function JumpList({ list, total, nAct, nGrp, typ, setTyp, stF, setStF, sh
         <input className="e2-sel e2-find" placeholder="find" aria-label="Find a stock" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <p className="t2-list-h" data-rank-header>{`sorted by ${SORT_WORD[sort]} · ${list.length} of ${total} · last 60 sessions · all states (no per-mood data yet)`}</p>
-      <div className="e2-lh" data-chart-label aria-hidden="true"><span /><span>jump-day low → high · bar = 70% line · dot = today</span><span>jump</span></div>
+      <div className="e2-lh" data-chart-label aria-hidden="true"><span /><span /><span>jump-day low → high · tick = 70% line · glyph = today</span><span>jump</span></div>
       <ol className="e2-llist">
         {list.map((e) => {
           const cw = callWord(e.s);
@@ -246,7 +252,7 @@ export function NextDay({ R, rows, onOpen }: { R: EpEvent[]; rows: StudyRow[]; o
   const D = day2(R), yes = D.filter((e) => e.ft).length, H = day2History(rows);
   const sp = 22, W = Math.max(200, D.length * sp + 4);
   const mx = Math.max(5, Math.abs(H?.yes.med ?? 0), Math.abs(H?.no.med ?? 0));
-  const bx = (v: number) => 150 + (v / mx) * 110;
+  const ZX = 120, bx = (v: number) => ZX + (v / mx) * 110;
   return (
     <div className="e2-nd" data-el="E2-D2">
       <p className="e2-ndh">{`${yes} of ${D.length} confirmed`}<span className="e2-win"> · jumps from the last 10 sessions</span></p>
@@ -258,19 +264,20 @@ export function NextDay({ R, rows, onOpen }: { R: EpEvent[]; rows: StudyRow[]; o
           </g>
         ))}
       </svg>
-      <svg className="e2-key" viewBox="0 0 300 16" width="300" height="16" data-chart-label aria-hidden="true"><circle cx={7} cy={8} r={5} className="e2-g-hold" /><text x={18} y={12}>confirmed</text><circle cx={100} cy={8} r={4.4} className="e2-g-pb" /><text x={111} y={12}>no confirmation</text></svg>
+      <Key items={[[<circle cx={9} cy={9} r={5} className="e2-g-hold" />, "confirmed"], [<circle cx={9} cy={9} r={4.4} className="e2-g-pb" />, "no confirmation"]]} />
       {H ? (
         <>
-          <svg viewBox="0 0 300 58" className="e2-ndbars" role="img" aria-label={H.sentence}>
-            <title>{`ep.json study.rows "Second day": returns measured from the day-2 close, median at 20 sessions. Confirmed n ${H.yes.n}, not confirmed n ${H.no.n}.`}</title>
-            <line x1={150} x2={150} y1={2} y2={56} className="e2-zero" />
-            {([["confirmed", H.yes.med, 6], ["not confirmed", H.no.med, 32]] as const).map(([w, v, yy]) => (
-              <g key={w}>
-                <text x={0} y={yy + 13} className="e2-bt">{w}</text>
-                {v != null && <><rect x={Math.min(150, bx(v))} y={yy + 2} width={Math.max(1, Math.abs(bx(v) - 150))} height={14} className={v >= 0 ? "e2-up" : "e2-dn"} /><text x={v >= 0 ? bx(v) + 4 : bx(v) - 4} y={yy + 13} textAnchor={v >= 0 ? "start" : "end"} className="e2-bl">{`${sgn(v)}%`}</text></>}
-              </g>
+          <div className="e2-ndbars" role="img" aria-label={H.sentence} title={`ep.json study.rows "Second day": returns measured from the day-2 close, median at 20 sessions. Confirmed n ${H.yes.n}, not confirmed n ${H.no.n}.`}>
+            {([["confirmed", H.yes.med], ["not confirmed", H.no.med]] as const).map(([w, v]) => (
+              <div key={w} className="e2-ndrow" data-chart-label>
+                <span>{w}</span>
+                <svg viewBox="0 0 180 18" className="e2-ndbar" aria-hidden="true">
+                  <line x1={ZX} x2={ZX} y1={0} y2={18} className="e2-zero" />
+                  {v != null && <><rect x={Math.min(ZX, bx(v))} y={2} width={Math.max(1, Math.abs(bx(v) - ZX))} height={14} className={v >= 0 ? "e2-up" : "e2-dn"} /><text x={v >= 0 ? bx(v) + 4 : ZX + 4} y={13} className="e2-bl">{`${sgn(v)}%`}</text></>}
+                </svg>
+              </div>
             ))}
-          </svg>
+          </div>
           <p className="e2-ndsay">{H.sentence}<span className="e2-win"> · all states (no per-mood data yet)</span></p>
         </>
       ) : <p className="t2-grey">Next-day history not in the study yet.</p>}

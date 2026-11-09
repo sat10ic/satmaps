@@ -81,7 +81,6 @@
 /* block 5 */
 .e2-ndh { font-size: 18px; font-weight: 600; margin: 2px 0 2px; }
 .e2-strip { width: 100%; height: auto; display: block; overflow: visible; }
-.e2-ndbars { width: 100%; max-width: 320px; height: auto; display: block; margin-top: 6px; }
 .e2 .e2-bt { fill: var(--text-2); }
 .e2-ndsay { font-size: 13px; margin: 2px 0 0; }
 
@@ -102,3 +101,13 @@
   .e2-dbar { width: 80px; }
   .e2-lh, .e2-lrow { grid-template-columns: 18px 96px minmax(0, 1fr) 44px; }
 }
+.e2-act-row { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.e2-root { --e2-list-h: max(220px, calc(100vh - 640px)); }
+.e2-keys { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); }
+.e2-ki { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.e2-ki svg { overflow: visible; }
+.e2-root { --e2-list-h: max(220px, calc(100vh - 664px)); }
+@media (max-width: 760px) { .e2-root { --e2-list-h: 300px; } }
+.e2-ndbars { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; max-width: 330px; }
+.e2-ndrow { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); }
+.e2-ndbar { width: 100%; max-width: 180px; height: 18px; display: block; }
