@@ -9,7 +9,7 @@ import { ipoSpecialistWord, shapeWord } from "@/lib/plain";
 type Ser = { d: string[]; c: number[] };
 /* the five checks in words, same order as the payload's checks[] (index 0..4) */
 export const CHECK_WORDS = ["above its IPO price", "above its listing-day high", "a named base has formed", "within 5% below its buy point, or breaking out", "trades at least ₹1 Cr a day"];
-const W = 360, H = 136, L = 8, R = 352, T = 40, B = 116; // v2: taller price area (the hero), label lanes unchanged
+const W = 360, H = 136, L = 8, R = 352, T = 24, B = 130; // v2 r4: one label lane; the price area is the largest thing in the tile
 /** Two reserved label lanes: nudge into the second lane on collision; price paths stay below them. */
 export function chartLabels(labels: { text: string; right?: boolean }[]): { text: string; x: number; y: number; right?: boolean }[] {
   const boxes: { x: number; y: number; w: number }[] = [];
@@ -41,6 +41,11 @@ export const watchOrder = (x: IpoItem, call: string | null) => (isReady(x) ? -10
 export const distWords = (x: IpoItem) => (x.dist == null ? "buy point not read" : x.dist >= 0 ? `${x.dist.toFixed(1)}% below buy point` : `broke out, ${(-x.dist).toFixed(1)}% above buy point`);
 const checkWords = (x: IpoItem) => x.checks.map((c, i) => `${c[1] ? "✓" : "✕"} ${CHECK_WORDS[i] ?? c[0]}: ${c[2]}`).join("\n");
 
+/* IPO base class names (ipo.json items[].baseClass; labels as in study.ladder.classes). Null = the class rules have not read a base yet. */
+export const CLASS_LABEL: Record<string, string> = { SHALLOW_NARROW: "Shallow narrow", SHALLOW_WIDE: "Shallow wide", DEEP_NARROW: "Deep narrow", DEEP_WIDE: "Deep wide", IPO_FLAG: "IPO flag", J_CURVE: "J-curve", BOTTOM_CARVING: "Long repair base" };
+/* the diamond is a buy point only once a base has formed (inBase); before that it is just the prior 20-session high */
+export const pivotWord = (x: IpoItem) => (x.inBase ? "buy point" : "20-session high");
+
 export function NearCard({ x, closest, callWord, onOpen }: { x: IpoItem; closest: boolean; callWord: string | null; onOpen: (s: string) => void }) {
   const [S, setS] = useState<Ser | null>(null);
   useEffect(() => {
@@ -57,72 +62,91 @@ export function NearCard({ x, closest, callWord, onOpen }: { x: IpoItem; closest
   let lo = Math.min(...all) - 1.5, hi = Math.max(...all) + 1.5;
   if (hi - lo < 8) { const m = (hi + lo) / 2; lo = m - 4; hi = m + 4; }
   const X = (i: number) => L + (n <= 1 ? 1 : i / (n - 1)) * (R - L), Y = (v: number) => B - ((v - lo) / (hi - lo)) * (B - T);
-  const body = shapeWord(x.shape).body.toLowerCase();
+  const body = shapeWord(x.shape).body;
   const rest = x.shape === "Listing week" ? "no base yet (listing week)" : !x.shape || !x.inBase ? "no base yet" : `${body}, ${x.depth?.toFixed(0) ?? "?"}% below its high`;
   const vol = x.volTrend == null ? "volume too young to read" : x.volTrend < 0.8 ? "volume drying up ✓ (10 vs 40 sessions)" : x.volTrend > 1.25 ? "volume rising (10 vs 40 sessions)" : "volume flat (10 vs 40 sessions)";
   const ready = isReady(x), verdict = watchLabel(x, callWord), worth = isWorth(x, callWord);
   const gain = sg(x.retI ?? x.retL);
-  const label = `${x.s}, ${ageWord(x)}, ${gain} since the IPO price. Buy point ₹${pivot}.`;
-  /* v2 (brief V2_IPO_2026-11): the boxed why-chip, the boxed verdict pill and the two caption lines left the tile;
-     the verdict is a plain word, the reason one label phrase, the distance a ruler; every sentence is in the tile hover. */
+  const pw = pivotWord(x);
+  const label = `${x.s}, ${ageWord(x)}, ${gain} since the IPO price. ${pw} ₹${fmtP(pivot)}.`;
+  /* v2 r4 (review F1-F7): ≤ 7 text fragments per tile (symbol, verdict, 2 chart labels, 2 ruler labels, base class); the repeated
+     keys are one legend in the block header; the five IPO checks are a pip strip; every sentence stays in the tile hover. */
   const word = verdictWord(x, callWord);
-  const hover = [`${x.s} · ${ageWord(x)} · ${gain} since the IPO price`, `${distWords(x)} · base: ${rest} · ${vol}`,
-    x.adr != null ? `usual daily range ${x.adr.toFixed(1)}% (ADR, own history; young listings swing wider and are graded on it)` : "usual daily range not read yet",
-    `verdict: ${verdict}`, x.why, checkWords(x)].join("\n");
+  const passes = x.checks.filter((c) => c[1]).length;
+  const hover = [`${x.s} · ${ageWord(x)} · ${gain} since the IPO price · today ₹${fmtP(x.close)}`, `${distWords(x).replace("buy point", pw)} · base: ${rest} · ${vol}`,
+    `base class: ${x.baseClass ? CLASS_LABEL[x.baseClass] ?? x.baseClass : "none read yet"}${x.depth != null ? `, ${x.depth.toFixed(0)}% below its high` : ""}${x.classNote ? ` (${x.classNote})` : ""}`,
+    x.adr != null ? `usual daily range ${x.adr.toFixed(1)}% (ADR, own history)` : "usual daily range not read yet (fewer than 5 sessions)",
+    `verdict: ${verdict}${callWord ? "" : " (no IPO-rules row; IPO specialist word)"}`, x.why, `${passes} of 5 IPO checks pass:`, checkWords(x)].join("\n");
+  const labs = chartLabels([{ text: `${x.inBase ? "buy" : "high"} ₹${fmtP(pivot)}` }, { text: `${x.issue ? "IPO" : "day-1"} ₹${fmtP(ref)}, ${gain} since`, right: true }]);
   return (
     <figure className={"ipv2-card" + (closest ? " is-closest" : "") + (!closest && !worth ? " is-muted" : "")} role="button" tabIndex={0} aria-label={label} title={hover}
-      data-worth={worth ? "1" : "0"} data-sym={x.s}
+      data-worth={worth ? "1" : "0"} data-sym={x.s} data-class={x.baseClass ?? ""}
       onClick={() => onOpen(x.s)} onKeyDown={(e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(x.s); } }}>
       <header><b>{x.s}</b>{closest && <em>closest, not there yet</em>}<span className={"ipv2-vw" + (ready ? " is-ready" : "") + (worth ? " is-worth" : "")} data-el="I2-VERDICT">{word}</span></header>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
-        <title>{`${x.s}: price since listing against the IPO price. Buy point ₹${pivot}, close ₹${x.close}, wrong below ₹${x.baseLow ?? "?"}.`}</title>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="ipv2-chart">
+        <title>{`${x.s}: price since listing (${ageWord(x)}) against the IPO price. ${pw} ₹${fmtP(pivot)}, close ₹${fmtP(x.close)}.`}</title>
         <rect x={L} y={Y(pivP)} width={R - L} height={Math.max(1, Y(zoneP) - Y(pivP))} className="ipv2-zone" />
         <line x1={L} x2={R} y1={Y(0)} y2={Y(0)} className="ipv2-ipo" />
         <line x1={L} x2={R} y1={Y(pivP)} y2={Y(pivP)} className="ipv2-buy" />
         <polyline points={pts.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")} className="ipv2-path" />
         <circle cx={X(n - 1)} cy={Y(last)} r={4.5} className="ipv2-dot" />
-        {chartLabels([{text:`buy point ₹${fmtP(pivot)}`}, {text:`today ₹${fmtP(x.close)}`,right:true}, {text:x.issue ? `IPO price ₹${x.issue} · ${gain} since` : `day-1 close ₹${x.ldc} · ${gain} since`}, {text:"5% zone",right:true}]).map(l => <text key={l.text} x={l.x} y={l.y} textAnchor={l.right ? "end" : "start"} className="ipv2-lab is-strong" data-chart-label>{l.text}</text>)}
-        <text x={L} y={H - 3} className="ipv2-lab" data-chart-label>{ageWord(x)}</text>
-        <text x={R} y={H - 3} textAnchor="end" className="ipv2-lab" data-chart-label>today</text>
+        {labs.map((l) => <text key={l.text} x={l.x} y={l.y} textAnchor={l.right ? "end" : "start"} className={"ipv2-lab" + (l.right ? "" : " is-strong")} data-chart-label>{l.text}</text>)}
       </svg>
       <Ruler x={x} pivot={pivot} />
-      <p className="ipv2-phrase" data-el="I2-PHRASE">{phraseOf(x)}</p>
+      <p className="ipv2-phrase"><Pips x={x} /><span data-el="I2-PHRASE">{phraseOf(x)}</span></p>
     </figure>
   );
 }
 
-/* tile verdict word: the IPO_WINDOW call word (or the specialist word), without the "(IPO rules)" suffix, printed once in the block header */
-export const verdictWord = (x: IpoItem, call: string | null) => watchLabel(x, call).replace(/ \(IPO rules\)$/, "");
-/* one label phrase per tile (≤ 6 words): the reason, plus "drying volume" only when volume is drying up */
-export function phraseOf(x: IpoItem): string {
-  const d = x.depth != null ? `${x.depth.toFixed(0)}% below high` : "";
-  let p: string;
-  if (x.shape === "Listing week") p = "listing week, no base yet";
-  else if ((x.dist ?? 0) < 0) p = "past the buy point: wait";
-  else if ((x.depth ?? 0) > 35 || shapeWord(x.shape).body.toLowerCase().includes("deep")) p = `deep base${d ? `, ${d}` : ""}, no pocket`;
-  else if (!x.shape || !x.inBase) p = "no base yet";
-  else p = `${shapeWord(x.shape).body.toLowerCase()}${d ? `, ${d}` : ""}`;
-  return x.volTrend != null && x.volTrend < 0.8 ? `${p} · drying volume` : p;
+/* five-pip strip: the five IPO checks (ipo.json items[].checks), filled = pass. The graded part of this screen. */
+export function Pips({ x }: { x: IpoItem }) {
+  const passes = x.checks.filter((c) => c[1]).length;
+  return (
+    <span className="ipv2-pips" role="img" aria-label={`${passes} of 5 IPO checks pass`} title={checkWords(x)} data-el="I2-PIPS" data-passes={passes}>
+      {x.checks.map((c, i) => <i key={i} className={c[1] ? "is-pass" : "is-fail"} title={`${c[1] ? "✓" : "✕"} ${CHECK_WORDS[i] ?? c[0]}: ${c[2]}`} />)}
+    </span>
+  );
 }
 
-/* Ruler under the tile chart: wrong below (base low) ▪ … 5% zone … buy point ◆, today ●. Same numbers as the v1 what-to-do table. */
+/* tile verdict word. Rules unchanged (watchLabel / isWorth): the IPO_WINDOW call word when the listing has an IPO-rules row, else the IPO
+   specialist word. Words only: specialist EDGE reads "Setup ready" (its payload meaning: a permitted class base within 5% under the buy point,
+   above its 20-day average), not "near a buy point", which every tile is; call word "Expired" reads "Window over". */
+export function verdictWord(x: IpoItem, call: string | null): string {
+  if (isReady(x)) return "Ready, untested";
+  if (!call && x.v === "EDGE") return "Setup ready";
+  if (call && /^expired$/i.test(call)) return "Window over";
+  return watchLabel(x, call).replace(/ \(IPO rules\)$/, "");
+}
+/* one label phrase per tile: the base class (the same name block 2 uses), or why there is none yet */
+export function phraseOf(x: IpoItem): string {
+  if (x.shape === "Listing week") return "listing week, no base";
+  if (x.baseClass) return CLASS_LABEL[x.baseClass] ?? x.baseClass;
+  return "no base class yet";
+}
+
+/* Ruler under the tile chart: wrong below (base low) ▪ … 5% zone … buy point ◆ (20-session high before a base forms), today ●. */
 const RW = 360, RH = 34, RL = 8, RR = 352;
+export function rulerWords(x: IpoItem): { left: string; right: string } {
+  const pw = pivotWord(x), bl = x.baseLow ?? null;
+  const right = x.dist == null ? `${pw} not read` : x.dist >= 0 ? `${x.dist.toFixed(1)}% below ${pw}` : `${(-x.dist).toFixed(1)}% above ${pw}`;
+  const left = bl == null ? "no base low yet" : x.inBase ? `wrong below ₹${fmtP(bl)}` : `low since the high ₹${fmtP(bl)}`;
+  return { left, right };
+}
 export function Ruler({ x, pivot }: { x: IpoItem; pivot: number }) {
   const zone = pivot * 0.95, bl = x.baseLow ?? null;
   const vals = [pivot, zone, x.close, ...(bl != null ? [bl] : [])];
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || pivot * 0.01; lo -= pad; hi += pad;
   const X = (v: number) => RL + ((v - lo) / (hi - lo)) * (RR - RL), y = 12;
-  const dw = x.dist == null ? "buy point not read" : x.dist >= 0 ? `${x.dist.toFixed(1)}% below buy point` : `${(-x.dist).toFixed(1)}% above buy point`;
-  const wl = bl != null ? `wrong below ₹${fmtP(bl)}` : "no base low yet";
+  const { left, right } = rulerWords(x);
   return (
-    <svg viewBox={`0 0 ${RW} ${RH}`} className="ipv2-ruler" role="img" aria-label={`${wl}; buy point ₹${fmtP(pivot)}; today ₹${fmtP(x.close)}; ${dw}`} data-el="I2-RULER">
+    <svg viewBox={`0 0 ${RW} ${RH}`} className="ipv2-ruler" role="img" aria-label={`${left}; ${pivotWord(x)} ₹${fmtP(pivot)}; today ₹${fmtP(x.close)}; ${right}`} data-el="I2-RULER">
       <line x1={RL} x2={RR} y1={y} y2={y} className="ipv2-rline" />
       <rect x={X(zone)} y={y - 5} width={Math.max(1, X(pivot) - X(zone))} height={10} className="ipv2-zone" />
-      {bl != null && <rect x={X(bl) - 1.5} y={y - 7} width={3} height={14} className="ipv2-wrong" data-mark="wrong" />}
-      <path d={`M${X(pivot)} ${y - 6} L${X(pivot) + 6} ${y} L${X(pivot)} ${y + 6} L${X(pivot) - 6} ${y} Z`} className="ipv2-buyd" data-mark="buy" />
+      {bl != null && <rect x={X(bl) - 1.5} y={y - 7} width={3} height={14} className={"ipv2-wrong" + (x.inBase ? "" : " is-nobase")} data-mark="wrong" />}
+      <path d={`M${X(pivot)} ${y - 6} L${X(pivot) + 6} ${y} L${X(pivot)} ${y + 6} L${X(pivot) - 6} ${y} Z`} className={"ipv2-buyd" + (x.inBase ? "" : " is-high")} data-mark="buy" />
       <circle cx={X(x.close)} cy={y} r={4.5} className="ipv2-dot" data-mark="today" />
-      <text x={RL} y={RH - 2} className="ipv2-lab" data-chart-label>{wl}</text>
-      <text x={RR} y={RH - 2} textAnchor="end" className="ipv2-lab is-strong" data-chart-label>{dw}</text>
+      <text x={RL} y={RH - 2} className="ipv2-lab" data-chart-label>{left}</text>
+      <text x={RR} y={RH - 2} textAnchor="end" className="ipv2-lab is-strong" data-chart-label>{right}</text>
     </svg>
   );
 }

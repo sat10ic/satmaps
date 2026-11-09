@@ -80,8 +80,9 @@ function visuals() {
     }
     check(hero.split(/\s+/).length <= 20, 'Hero sentence <= 20 words', hero.split(/\s+/).length);
     const watch = await page.locator('[data-el=C2-WATCH]').innerText();
-    check(/never an entry on their own/.test(watch) && watch.includes(`${mood} markets`), 'Watch rule said once, verdict word carries the mood', watch);
-    check((await page.locator('main.c2').innerText()).match(/never an entry on their own/g)?.length === 1, 'The watch-only rule appears exactly once on the face');
+    check(watch.includes(`${mood} markets`), 'Big-buyer verdict word carries the mood', watch);
+    const ruleN = ((await page.locator('body').innerText()).match(/entry on (its|their) own/g) || []).length;
+    check(ruleN === 1 && /entry on its own/.test(await page.locator('[data-el=C-HON]').first().innerText()), 'The watch-only rule appears exactly once on the face (honesty line under the masthead; 9 Nov: the second copy in main was a duplicate)', ruleN);
     // block 1
     const allRows = await page.locator('[data-el=C2-RANK] .c2-row').evaluateAll(els => els.map(e => ({sym:e.dataset.sym, rank:+e.dataset.rank, pinned:e.dataset.pinned||null, strips:e.querySelectorAll('.c2-fp svg').length, dots:e.querySelectorAll('.c2-fp .c2-dot').length, nodots:e.querySelectorAll('.c2-fp .c2-nodot').length, bands:e.querySelectorAll('.c2-fp rect.c2-band').length, cells:e.querySelectorAll('.c2-cells > span').length, gone:e.querySelectorAll('.c2-cells > .is-gone').length, on:e.querySelectorAll('.c2-cells > .is-on').length, why:e.querySelector('.c2-why')?.textContent||'', score:!!e.querySelector('.c2-sbar i'), move:!!e.querySelector('.c2-move'), card:!!e.querySelector('.c2-card')})));
     const rows = allRows.filter(r => !r.pinned), pinned = allRows.filter(r => r.pinned);

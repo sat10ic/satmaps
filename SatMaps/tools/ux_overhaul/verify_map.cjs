@@ -1,8 +1,9 @@
-﻿// MAP v2 verifier (overhaul v2, 8 Nov 2026). Element manifest from design/ux_overhaul/briefs/V2_MAP_2026-11.md section 7.
-// Usage: UX_CDP=http://127.0.0.1:9251 UX_BASE=http://127.0.0.1:5251 node tools/ux_overhaul/verify_map.cjs
-// Read-only against the app; writes design/screens/overhaul/map/v2_interaction_checks.json (v1 r* files untouched).
+// MAP v2 verifier (overhaul v2, 8 Nov 2026). Element manifest from design/ux_overhaul/briefs/V2_MAP_2026-11.md section 7.
+// Usage: UX_BASE=http://127.0.0.1:5226 [UX_CDP=http://127.0.0.1:9251] [UX_OUT=v2_r91_verify.json] node tools/ux_overhaul/verify_map.cjs
+// Read-only against the app; writes design/screens/overhaul/map/<UX_OUT> (default v2_interaction_checks.json; v1 r* files untouched).
+// 9 Nov: runs on Windows and Linux (Playwright from PLAYWRIGHT_PATH, the local install, the Windows npm path or /opt/node22); launches its own Chromium when UX_CDP is not set.
 const { verifyCoherence } = require('./coherence_verify.cjs');
-const { chromium } = require('C:/Users/satta/AppData/Roaming/npm/node_modules/playwright');
+const { chromium } = (() => { for (const m of [process.env.PLAYWRIGHT_PATH, 'playwright', 'C:/Users/satta/AppData/Roaming/npm/node_modules/playwright', '/opt/node22/lib/node_modules/playwright']) { if (!m) continue; try { return require(m); } catch {} } throw new Error('playwright not found: set PLAYWRIGHT_PATH'); })();
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
@@ -30,14 +31,14 @@ function faceWords() {
 
 (async () => {
   const edge = J('edge.json'), ds = J('decision_strip.json');
-  const browser = await chromium.connectOverCDP(process.env.UX_CDP || 'http://127.0.0.1:9251');
+  const browser = process.env.UX_CDP ? await chromium.connectOverCDP(process.env.UX_CDP) : await chromium.launch({ headless: true });
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   try {
     await page.goto(`${BASE}/#map`);
     await page.locator('[data-el=M2-B1] .lf-tm-tile').first().waitFor({ timeout: 30000 });
-    await page.locator('[data-el=M2-SEC] .m2-srow[data-sector]').first().waitFor({ timeout: 30000 });
+    await page.locator('[data-el=M2-SEC] .m2-rdot[data-sector]').first().waitFor({ timeout: 30000 });
     await page.locator('[data-el=M2-BAND] [data-ribbon]').waitFor({ timeout: 30000 });
 
     // band
@@ -52,9 +53,10 @@ function faceWords() {
 
     // hero + status
     const hero = await page.locator('[data-el=M2-HERO]').innerText();
-    check(hero.split(/\s+/).length <= 18 && /^(Money went to|Nothing gained|No group)/.test(hero), 'Hero sentence <= 18 words from the largest blocks', hero);
+    check(hero.split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).length <= 22 && /^(Money went to|No group)/.test(hero), 'Hero sentence <= 22 words from the largest blocks', hero);
+    check(!/\blost\b/.test(hero), '9 Nov: the hero never calls a group a loser (no payload flat threshold; falls print as numbers)', hero);
     const heroTitle = await page.locator('[data-el=M2-HERO]').getAttribute('title');
-    check(/Ranked by money moved/.test(heroTitle || ''), 'Hero hover lists each block with its return and money (ranked by return × money)', heroTitle);
+    check(/Ranked by money moved/.test(heroTitle || '') && /stocks rose/.test(heroTitle || ''), 'Hero hover lists each block with its return and money (ranked by return × money)', heroTitle);
     // hero names = the largest money-moved rising and falling blocks at this level (recomputed from the value table)
     await page.locator('[data-el=M2-D-VALUES] summary').click(); await page.waitForTimeout(300);
     const vt = await page.locator('[data-el=M2-D-VALUES] table.mp-vt tbody tr').evaluateAll((trs) => trs.map((tr) => { const td = [...tr.querySelectorAll('td')].map((x) => x.textContent.trim()); return { n: td[0], v: parseFloat(td[2]), r: parseFloat(td[3]) }; }));
@@ -76,17 +78,26 @@ function faceWords() {
     const mapTx = await page.locator('[data-el=M2-B1] .mp-map').evaluate((e) => getComputedStyle(e).transform);
     check(mapTx === 'none', 'Treemap is not scaled', mapTx);
 
-    // block 2: sector heat strip
-    const sec = await page.locator('[data-el=M2-SEC] li.m2-srow').evaluateAll((els) => els.map((e) => ({ s: e.dataset.sector, rel: e.dataset.rel20 === '' ? null : +e.dataset.rel20, small: e.dataset.unranked === 'true', cells: e.querySelectorAll('[data-cell]').length, word: e.querySelector('.m2-word')?.textContent })));
-    const ranked = sec.filter((r) => !r.small);
-    check(ranked.every((r, i) => i === 0 || (ranked[i - 1].rel ?? -1e9) >= (r.rel ?? -1e9)), 'Sectors sorted by 20-session lead over the Nifty 500 (n >= 5 first)', sec.map((r) => `${r.s} ${r.rel?.toFixed(2)}`));
-    check(sec.length >= 10 && sec.every((r) => r.cells === 20), 'Every sector row draws 20 sessions', sec.map((r) => r.cells));
-    check(sec.every((r) => r.small ? r.word === 'n too small' : /still leading|leading, fading|new: turning up|still lagging/.test(r.word)), 'Every sector carries a lead word (n too small when under 5)', sec.map((r) => r.word));
-    const L = edge.idx.market.length, k = 20;
-    const lead = (s) => ((1 + s[L - 1] / 100) / (1 + s[L - 1 - k] / 100) - (1 + edge.idx.market[L - 1] / 100) / (1 + edge.idx.market[L - 1 - k] / 100)) * 100;
-    const firstSec = ranked[0];
-    check(firstSec && Math.abs(lead(edge.idx.sectors[firstSec.s]) - firstSec.rel) < 0.01, 'Top sector lead equals edge.json idx (sector vs market, 20 sessions)', { s: firstSec?.s, page: firstSec?.rel, payload: firstSec && lead(edge.idx.sectors[firstSec.s]) });
-
+    // block 2 (9 Nov redesign): sector rotation map, x = 20-session lead, y = 5-session lead over the Nifty 500
+    const dots = await page.locator('[data-el=M2-SEC] .m2-rdot').evaluateAll((els) => els.map((e) => ({ s: e.dataset.sector, x: +e.dataset.x, y: +e.dataset.y, q: e.dataset.quad, tail: +e.dataset.tail, r: +e.dataset.r })));
+    const L = edge.idx.market.length, k = 20, M = edge.idx.market;
+    const lead = (s, kk, end = L - 1) => ((1 + s[end] / 100) / (1 + s[end - kk] / 100) - (1 + M[end] / 100) / (1 + M[end - kk] / 100)) * 100;
+    const secs = Object.keys(edge.idx.sectors).filter((x) => !x.startsWith('('));
+    check(dots.length === secs.length && dots.length >= 10, 'One dot per mapped sector', { page: dots.length, payload: secs.length });
+    check(dots.every((d) => Math.abs(lead(edge.idx.sectors[d.s], 20) - d.x) < 0.001 && Math.abs(lead(edge.idx.sectors[d.s], 5) - d.y) < 0.001), 'Every dot: x = 20-session lead, y = 5-session lead (edge.json idx, sector vs market)', dots.map((d) => `${d.s} ${d.x.toFixed(2)},${d.y.toFixed(2)}`));
+    const qOf = (x, y) => (x > 0 ? (y > 0 ? 'lead' : 'fade') : y > 0 ? 'new' : 'lag');
+    check(dots.every((d) => d.q === qOf(d.x, d.y)), 'Every dot sits in the quadrant its two leads name (same rule as mapLeadWord)');
+    check(dots.every((d) => d.tail === 4), 'Every dot has a 3-session tail (4 points) from real per-session idx history', dots.map((d) => d.tail));
+    const qn = await page.locator('[data-el=M2-SEC] [data-quad-name]').allInnerTexts();
+    check(qn.length === 4 && new Set(qn).size === 4, 'Quadrant names printed once each', qn);
+    const b2text = await page.locator('[data-el=M2-B2]').innerText();
+    check((b2text.match(/still lagging/g) || []).length === 1, 'Block 2 says "still lagging" once (was 8 times)', (b2text.match(/still lagging/g) || []).length);
+    const labs = await page.locator('[data-el=M2-SEC] .m2-rlab').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { t: e.textContent, x: r.x, y: r.y, w: r.width, h: r.height }; }));
+    const ov2 = []; for (let a = 0; a < labs.length; a++) for (let b = a + 1; b < labs.length; b++) { const A = labs[a], B = labs[b]; const o = Math.max(0, Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x)) * Math.max(0, Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y)); if (o > 4) ov2.push(`${A.t}/${B.t} ${o.toFixed(0)}`); }
+    check(labs.length === dots.length && ov2.length === 0, 'Every sector dot is labelled and no two labels overlap', ov2);
+    const money = new Map(); for (const r of J('today_slice.json').rows) { if (!r.sector || r.sector.startsWith('(') || !r.ind || r.ind.startsWith('(') || !(r.adtvCr > 0)) continue; money.set(r.sector, (money.get(r.sector) || 0) + r.adtvCr); }
+    const byR = [...dots].sort((a, b) => b.r - a.r), byM = [...dots].sort((a, b) => (money.get(b.s) || 0) - (money.get(a.s) || 0));
+    check(byR[0].s === byM[0].s, 'Biggest dot = most money traded a day (today_slice rows adtvCr)', { dot: byR[0].s, money: byM[0].s });
     // block 3: industry rank slope (20 sessions back, not the series start)
     const ind = await page.locator('[data-el=M2-IND] li.m2-irow').evaluateAll((els) => els.map((e) => ({ n: e.dataset.ind, from: +e.dataset.from, mid: +e.dataset.mid, now: +e.dataset.now })));
     check(ind.length === 8, 'Rank slope shows the top 8 climbers', ind.length);
@@ -104,6 +115,7 @@ function faceWords() {
 
     // lists name their state; coherence gates
     const heads = await page.locator('main.m2 [data-rank-header]').allInnerTexts();
+    check(/all states \(no per-mood data yet\)/.test(await page.locator('[data-el=M2-SCOPE]').innerText()), 'Treemap caption carries its scope words');
     check(heads.length >= 3 && heads.every((h) => /in this state · last \d+|all states \(no per-mood data yet\)/.test(h)), 'Every list prints its state tag', heads);
     await verifyCoherence(page, 'map', (ok, m, d) => check(ok, 'coherence: ' + m, d));
     const ex = await page.locator('[data-el=M2-EXPLAIN]').innerText();
@@ -111,13 +123,26 @@ function faceWords() {
 
     // drawers closed; each mounts its v1 body
     const dr = page.locator('[data-el=M2-DRAWERS] details');
-    check(await dr.count() === 4 && (await dr.evaluateAll((els) => els.every((d) => !d.open))), 'Four drawers, all closed', await dr.count());
-    for (const [el, sel] of [['M2-D-VALUES', 'table.mp-vt'], ['M2-D-SECTORS', '.mp-smf'], ['M2-D-MOVES', '.mp-nl'], ['M2-D-SUB', '.lf-card, svg']]) {
+    check(await dr.count() === 5 && (await dr.evaluateAll((els) => els.every((d) => !d.open))), 'Five drawers, all closed', await dr.count());
+    for (const [el, sel] of [['M2-D-VALUES', 'table.mp-vt'], ['M2-D-LEAD', '[data-el=M2-SEC-BARS] [data-cell]'], ['M2-D-SECTORS', '.mp-smf'], ['M2-D-MOVES', '.mp-nl'], ['M2-D-SUB', '.lf-card, svg']]) {
       const d = page.locator(`[data-el=${el}]`); await d.locator('summary').click(); await page.waitForTimeout(300);
       check(await d.locator(sel).count() >= 1, `Drawer ${el} mounts its v1 component`, sel);
+      if (el === 'M2-D-LEAD') { const rows = await d.locator('li.m2-srow').count(); check(rows === secs.length && (await d.locator('[data-cell]').count()) === 20 * rows, 'Drawer "Sector lead, 20 sessions" keeps the running-lead bars (20 per sector)', rows); check(/today vs index/.test(await d.innerText()), 'Drawer names its today column "today vs index" (not the map\'s plain return)'); }
+      if (el === 'M2-D-SUB') { const h4 = await d.locator('h4').innerText(); check(/sub-industries/i.test(h4), 'Drawer "Sub-industries climbing" opens on sub-industries', h4);
+        const deltas = await d.locator('svg text[text-anchor=end]').allInnerTexts(); const dl = deltas.filter((t) => /^[▲▼]/.test(t)); check(dl.length > 0 && dl.every((t) => t.startsWith('▲')), 'Drawer climbs print ▲ (top 8 climbers)', dl);
+        check((await d.locator('circle[fill*="signal"], circle[fill="#1f3bff"], circle[fill="var(--signal)"]').count()) === 0, 'No Electric Blue row in the drawer'); }
       await d.locator('summary').click();
     }
 
+    const mvs = await page.locator('[data-el=M2-PH] .m2-move em').evaluateAll((els) => els.map((e) => ({ t: e.textContent, c: e.className })));
+    check(mvs.every((m) => (m.c.includes('is-down') ? /^▼ slipped to/.test(m.t) : /^▲ rose to/.test(m.t))), 'Phase moves say their direction; rust only with "slipped"', mvs);
+    check(await page.locator('[data-el=M2-B50] svg circle').count() === 1 && /\d+ in 100 above the 50-day average/.test(await page.locator('[data-el=M2-B50]').innerText()), 'Above-50 breadth is a dot strip on the face');
+    check(new RegExp(`today, small and mid: ${mood}`).test(await page.locator('[data-el=M2-RIB-SMALL]').innerText()), 'Ribbon caption shows today\'s small and mid-cap mood beside the large-cap cells');
+    const bands = await page.locator('[data-el=M2-B1] .lf-tm-band > span').evaluateAll((els) => els.map((e) => ({ t: e.textContent, clip: e.scrollWidth > e.clientWidth + 1 })));
+    check(bands.length >= 10 && bands.every((b) => b.t && b.t.length >= 4 && !b.clip), 'Every sector band names itself, none clipped mid-word', bands);
+    const stubs = await page.locator('[data-el=M2-B1] .lf-tm-name').evaluateAll((els) => els.map((e) => e.textContent).filter((t) => /…$/.test(t) && t.replace(/^[▲▼] /, '').length - 1 < 10));
+    check(stubs.length === 0, 'No stub tile names (fewer than 10 letters before the ellipsis)', stubs);
+    check(/\+N more/.test(await page.locator('[data-el=M2-TKEY]').innerText()), 'Key says what the hatched "+N more" tiles are');
     // grammar: no black header bars, no tables or chips on the face; blue law
     const blackBars = await page.evaluate(() => [...document.querySelectorAll('main.m2 h2, main.m2 h4, main.m2 summary, main.m2 .lf-tm-band')].filter((e) => { const c = getComputedStyle(e).backgroundColor; return c === 'rgb(0, 0, 0)' || c === 'rgb(17, 17, 17)' || c === 'rgb(10, 10, 10)'; }).length);
     check(blackBars === 0, 'No black header bars on the face', blackBars);
@@ -152,6 +177,14 @@ function faceWords() {
     const order = await p2.evaluate(() => ['M2-B1', 'M2-B2', 'M2-B3', 'M2-B4'].map((id) => document.querySelector(`[data-el=${id}]`)?.getBoundingClientRect().top ?? -1));
     check(order.every((y, i) => y > 0 && (i === 0 || y > order[i - 1])), '390: blocks stack 1 → 4', order);
 
+    // missing payloads: plain sentences, never a blank page
+    for (const [file, sel, re] of [['today_slice.json', '[data-el=M2-NODATA]', /could not load/], ['mood_calendar.json', '[data-el=M2-BAND]', /Mood history not built yet/]]) {
+      const pm = await ctx.newPage(); const pe = []; pm.on('pageerror', (e) => pe.push(e.message)); await pm.setViewportSize({ width: 1600, height: 1000 });
+      await pm.route(`**/${file}*`, (r) => r.abort()); await pm.goto(`${BASE}/#map`); await pm.waitForTimeout(4000);
+      const txt = await pm.locator(sel).innerText().catch(() => '');
+      check(re.test(txt) && pe.length === 0 && !/last 0 sessions/.test(await pm.locator('body').innerText()), `Missing ${file}: plain sentence, no page error, no "last 0 sessions"`, { txt: txt.slice(0, 120), pe });
+      await pm.close();
+    }
     // LAB › Retired still mounts
     await p2.goto(`${BASE}/#lab`, { waitUntil: 'domcontentloaded', timeout: 90000 });
     const ret = p2.locator('summary', { hasText: 'Retired MAP views' });
@@ -160,8 +193,8 @@ function faceWords() {
     check(errors.length === 0, 'No page errors', errors);
   } catch (e) {
     check(false, 'verifier crashed', String(e && e.stack || e));
-  } finally { try { await ctx.close(); } catch {} }
-  fs.writeFileSync(path.join(out, 'v2_interaction_checks.json'), JSON.stringify(checks, null, 2));
+  } finally { try { await ctx.close(); } catch {} if (!process.env.UX_CDP) { try { await browser.close(); } catch {} } }
+  fs.writeFileSync(path.join(out, process.env.UX_OUT || 'v2_interaction_checks.json'), JSON.stringify(checks, null, 2));
   const fails = checks.filter((c) => !c.pass);
   console.log(`${checks.length - fails.length} of ${checks.length} PASS`);
   for (const f of fails) console.log('FAIL', f.message, JSON.stringify(f.details ?? '').slice(0, 300));

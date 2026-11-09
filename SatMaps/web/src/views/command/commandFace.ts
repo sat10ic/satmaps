@@ -32,7 +32,7 @@ export function heroNoFootprint(n: number, tally: { key: string; n: number }[], 
   const ready = onReady === 0 ? "none is on the ready list" : `${onReady} ${onReady === 1 ? "is" : "are"} on the ready list`;
   return `${n} ${n === 1 ? "name" : "names"} stood out${why}; ${ready}.`;
 }
-export const NO_FP_EXPLAIN = "Big buyers = top 2% on ten signs incl. delivery vs own normal · cost = their six-month average price · other setups = patterns still forming";
+export const NO_FP_EXPLAIN = "Big buyers = top 2% on ten signs incl. delivery · cost = their six-month average price · other setups = patterns still forming";
 
 /* ---------- deal buyers: computed from microTells (T4 = block-deal day), not a fixed sentence ---------- */
 export function dealLine(rows: Pick<PresRow, "s" | "microTells">[]): string {

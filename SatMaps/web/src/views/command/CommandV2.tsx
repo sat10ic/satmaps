@@ -102,13 +102,13 @@ export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
             </Block>
           </div>
           <div className="c2-right">
-            <Block n={2} q="Which are also on the ready list?" el="C2-B2">
+            <Block n={2} q="On the ready list?" el="C2-B2">
               <ReadyStrip stocks={st.doc?.stocks} readyAll={st.doc?.readyAll} rows={rows} link={link} loaded={st.ready} />
             </Block>
-            <Block n={3} q="Do they bunch in one industry?" el="C2-B3">
+            <Block n={3} q="Bunched in one industry?" el="C2-B3">
               <Industries P={P} drFor={drFor} stale={stale} onOpen={setSym} />
             </Block>
-            <Block n={4} q="And the strong stocks that dipped?" el="C2-B4">
+            <Block n={4} q="Strong stocks that dipped?" el="C2-B4">
               <Dipped sn={sn} byMood={sb.doc?.byMood} mood={mood} onOpen={setSym} />
             </Block>
           </div>
@@ -170,7 +170,7 @@ function Hero({ P, failed, rows, link, ds, mood, stale, replay, expected, fp, ta
   return (
     <section className="c2-hero" data-el="C2-HERO-BLOCK" data-fp={fp}>
       <p className="c2-h" data-el="C2-HERO" title={fp === "none" ? `Signs on tonight across the ${rows.length} names: ${tally.filter((t) => t.n > 0).sort((a, b) => b.n - a.n).map((t) => `${SIGN_NAME[t.key]} ${t.n}`).join(" · ")}. Delivery and order size (presence.json deliv_z_20d, ticket_z_20d) are empty on every row; ${link.scored} of the names have a report card.` : undefined}>{!P ? (failed ? "The big-buyer scan did not run tonight." : "Reading tonight's big buyers…") : head}</p>
-      <p className="c2-watch" data-el="C2-WATCH"><HoverTerm term={`Evidence ${bm?.word ?? "UNTESTED"} · ${mood ?? "mood not read"}`} detail={`${bm?.number ?? "decision_strip.json has no PRESENCE lane row for tonight's mood."} ${P ? hindFace(P.hindcast) : ""} ${P?.status ?? ""}`}>{COMMAND_V2_WATCH} · <b>{verdict}</b></HoverTerm></p>
+      <p className="c2-watch" data-el="C2-WATCH"><HoverTerm term={`Evidence ${bm?.word ?? "UNTESTED"} · ${mood ?? "mood not read"}`} detail={`${COMMAND_V2_WATCH} (said once on the face, in the line under the masthead). ${bm?.number ?? "decision_strip.json has no PRESENCE lane row for tonight's mood."} ${P ? hindFace(P.hindcast) : ""} ${P?.status ?? ""}`}>Big-buyer signal: <b>{verdict}</b></HoverTerm></p>
       {replay && P && <p className="t2-grey" data-el="C2-STALE">Replay of {replay}, not tonight's file.</p>}
       {stale && !replay && P && <span hidden data-el="C2-STALE" data-stale={`Big-buyer file is from ${dayLabel(P.session)}; tonight expects ${expected ?? "a newer close"} (the honesty line says so).`} />}
     </section>
@@ -190,11 +190,11 @@ function Ranked({ rows, P, drFor, replay, drm, onOpen, fp, tally }: { rows: FpRo
   const tmax = Math.max(1, ...tally.map((t) => t.n));
   return (
     <div className={`c2-rank-b${none ? " is-nofp" : ""}`} data-el="C2-RANK" data-fp={fp}>
-      <p className="t2-list-h" data-rank-header>ranked by big-buyer score today · {anyAll ? "in this state" : "all states (no per-mood data yet)"}</p>
+      <p className="t2-list-h" data-rank-header>ranked by big-buyer score · {anyAll ? "in this state" : "all states (no per-mood data yet)"}</p>
       {none ? (
         <>
           <div className="c2-rgrid c2-rhead" aria-hidden="true" data-chart-label><span /><span>score · signs on, of 10</span><span className="c2-sighead">which signs · names with it</span><span>vs their cost</span><span>move</span><span>report card</span></div>
-          <div className="c2-rgrid c2-tally" data-el="C2-TALLY"><p className="c2-nofp" data-el="C2-NOFP"><i className="c2-k-hatch" /> delivery and order size: not in tonight's file</p>
+          <div className="c2-rgrid c2-tally" data-el="C2-TALLY"><p className="c2-nofp" data-el="C2-NOFP"><i className="c2-k-hatch" /> delivery, order size: not in tonight's file</p>
             <span className="c2-cells is-tally">{SIGN_KEYS.map((k) => { const n = tally.find((t) => t.key === k)?.n ?? 0, gone = k === "dvz" || k === "tz"; return <span key={k} className={`c2-tcell${gone ? " is-gone" : ""}`} title={`${SIGN_NAME[k]}: ${gone ? "not in tonight's file" : `${n} of ${rows.length} names`}`}><i style={{ height: `${gone ? 100 : Math.max(n ? 8 : 0, (n / tmax) * 100)}%` }} /><em data-chart-label>{gone ? "" : n}</em></span>; })}</span>
             <span /><span /><span />
           </div>
@@ -286,8 +286,7 @@ function ReadyStrip({ stocks, readyAll, rows, link, loaded }: { stocks: SetupsDo
           </g>;
         })}
       </svg>
-      <p className="c2-legend" data-chart-label><i className="c2-k-grey" /> scored stock <i className="c2-k-ring" /> ready list <i className="c2-k-ink" /> big buyers <i className="c2-k-inkring" /> both</p>
-      <p className="c2-line" data-el="C2-READY-LINE"><b>{link.onReady} of {link.total}</b> on the ready list · {link.scored} scored</p>
+      <p className="c2-legend" data-chart-label><i className="c2-k-grey" /> scored stock <i className="c2-k-ring" /> ready list <i className="c2-k-ink" /> big buyers <i className="c2-k-inkring" /> both <span className="c2-line" data-el="C2-READY-LINE">· <b>{link.onReady} of {link.total}</b> on the ready list · {link.scored} scored</span></p>
     </div>
   );
 }
@@ -304,7 +303,7 @@ function Industries({ P, drFor, stale, onOpen }: { P: Presence | null; drFor: (s
   const shown = stacks.slice(0, 4);
   return (
     <div className="c2-ind" data-el="C2-IND">
-      <p className="t2-list-h" data-rank-header>sorted by signs on today · all states (no per-mood data yet)</p>
+      <p className="t2-list-h" data-rank-header>sorted by signs · all states (no per-mood data yet)</p>
       {shown.map((g) => (
         <div key={g.ind} className="c2-irow" data-ind={g.ind} title={`${g.ind}: ${g.names.map((n) => `${n.s} ${n.signs} of 10`).join(" · ")}`}>
           <span className="c2-iname" data-chart-label>{g.ind}</span>
@@ -327,7 +326,7 @@ function Dipped({ sn, byMood, mood, onOpen }: { sn: Snipes | null; byMood: Snipe
   return (
     <div className="c2-dip" data-el="C2-DIP">
       <p className="c2-verdict" title={v.hover}><b className={/Not working/.test(v.word) ? "is-rust" : ""}>{v.word}</b></p>
-      <p className="t2-list-h" data-rank-header>ranked by pullback rank today · {v.window}</p>
+      <p className="t2-list-h" data-rank-header>ranked by pullback rank · {v.window}</p>
       {c.length === 0 ? <p className="t2-grey">No strong stock dipped today.</p> : (
         <ol className="c2-dlist">
           {c.slice(0, 3).map((x) => (

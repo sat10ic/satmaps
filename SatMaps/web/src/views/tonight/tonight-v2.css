@@ -37,7 +37,7 @@
 .t2-meter, .t2-breadth { width: 100%; max-width: 520px; height: auto; display: block; }
 .t2-meter text, .t2-breadth text, .t2-caps text { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--text-2); }
 .t2-caps { margin-top: 10px; max-width: 520px; }
-.t2-caps svg { width: 100%; max-width: 340px; height: auto; display: block; }
+.t2-caps svg { width: 100%; max-width: 300px; height: auto; display: block; }
 .t2-caps .t2-up { fill: var(--t2-green); } .t2-caps .t2-down { fill: var(--t2-rust); }
 .t2-cap-w { font-size: 12px; color: var(--text-muted); margin: 0; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
 
@@ -130,7 +130,7 @@
   .t2-my { grid-template-columns: minmax(0, 1fr); }
   .t2-keys { margin-left: 0; }
   .t2-meter text, .t2-breadth text { font-size: 14px; }
-  .t2-caps text { font-size: 12px; } /* the caps box is 280 units wide: 12 units render at about 14 px at 390 */
+  .t2-caps svg { max-width: 280px; } /* 1 unit = 1 px at 390: labels render at 12 px and never past their box */
 }
 
 /* ======================= 9 Nov repair ======================= */

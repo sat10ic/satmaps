@@ -74,7 +74,7 @@ export function cellFill(v: number | null): string {
 }
 /* 9 Nov: the running-lead bars moved off the face into the drawer "Sector lead, 20 sessions" (block 2 is now RotationMap.tsx). Unchanged data. */
 export function SectorHeat({ rows, onOpen, moodOf }: { rows: SectorStrip[]; onOpen: (s: string) => void; moodOf?: (d: string) => Mood | null }) {
-  if (!rows.length) return <p className="t2-grey" data-el="M2-SEC">Sector history not in the edge file yet.</p>;
+  if (!rows.length) return <p className="t2-grey" data-el="M2-SEC-BARS">Sector history not in the edge file yet.</p>;
   const max = Math.max(0.3, ...rows.filter((r) => !r.small).map((r) => Math.abs(r.today ?? 0)));
   const cmax = Math.max(0.5, ...rows.filter((r) => !r.small).flatMap((r) => r.cum.map((v) => Math.abs(v ?? 0))));
   const d = rows[0]!.dates;
