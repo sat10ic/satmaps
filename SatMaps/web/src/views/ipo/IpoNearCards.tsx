@@ -189,3 +189,31 @@ export function WhatToDo({ xs, closest, onOpen }: { xs: IpoItem[]; closest: bool
     </div>
   );
 }
+
+/* answer line (review F2): the worth-watching count first; the rest are only near the 20-session high (price rule), not a buy by the IPO rules */
+export function answerLine(nNear: number, worthN: number): string {
+  if (!nNear) return "No new listing is within 5% of its 20-session high tonight. Wait.";
+  const more = nNear - worthN;
+  const head = worthN ? `${worthN} new ${worthN === 1 ? "listing is" : "listings are"} worth watching tonight` : "No new listing is worth watching tonight";
+  return more ? `${head}; ${more} more ${more === 1 ? "is" : "are"} only near ${more === 1 ? "its" : "their"} 20-session high.` : `${head}.`;
+}
+
+/* one legend for the keys every tile repeats (review F5): printed once in the block 1 header, as chart labels */
+export function TileLegend() {
+  return (
+    <p className="t2-cap ipv2-tlegend" data-chart-label data-el="I2-LEGEND">
+      <span><i className="lg-path" />price since listing</span><span><i className="lg-dot" />today</span>
+      <span><i className="lg-buy" />buy point (20-session high once a base forms)</span><span><i className="lg-zone" />5% below it</span>
+      <span><i className="lg-ipo" />IPO price</span><span><i className="lg-wrong" />wrong below (base low)</span><span><i className="lg-pip" />IPO check passed, of 5</span>
+    </p>
+  );
+}
+
+/* phone count strip (shown at ≤ 760 px only): one square per tile, dark = worth watching, with its name, so "how many, which" is above the fold */
+export function CountStrip({ xs, worth }: { xs: IpoItem[]; worth: (x: IpoItem) => boolean }) {
+  return (
+    <p className="ipv2-count" data-el="I2-COUNT" aria-label={`${xs.filter(worth).length} of ${xs.length} worth watching`}>
+      {xs.map((x) => <span key={x.s} className={worth(x) ? "is-worth" : ""} data-chart-label><i />{x.s}</span>)}
+    </p>
+  );
+}

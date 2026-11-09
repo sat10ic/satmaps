@@ -63,7 +63,7 @@ export function MarketV2Face({ docs }: { docs: V2Docs }) {
     <main className="mk2" data-market-v2="1">
       <header className="mk2-head">
         <h1 data-el="MK2-HEAD" title={`decision_strip.state: small and mid ${ds?.state?.small_mid_state ?? "not read"}, effective ${eff ?? "not read"}, large caps ${router || "not read"}. Router sentence: ${String(get(ms, "router", "state", "label") ?? "not read")}`}>{tierHeadline(eff, "small")}</h1>
-        <p className="mk2-tier" data-el="MK2-LARGE">{tierHeadline(router, "large")} · {PHASE_WORD[phase] ?? "phase not read"} · {days != null ? `${days} sessions since a sharp fall` : "sessions since the last sharp fall not read"}</p>
+        <p className="mk2-tier" data-el="MK2-LARGE">{tierHeadline(router, "large")} · {PHASE_WORD[phase] ?? "phase not read"} · {days != null ? `${days} sessions since sharp fall` : "sessions since the last sharp fall not read"}</p>
       </header>
       <div className="mk2-ribbon" title={`Large-cap mood by session from mood_calendar (small and mid history not recorded yet); today's outlined cell = the small and mid (effective) mood, ${effMood ?? "not read"}, with large caps ${MOOD_OF_STATE[router] ?? "not read"} in its hover. Dotted top = bounce, tick = state changed. Hatched grey = session with no mood_calendar row${gaps.length ? ` (${gaps.join(", ")})` : ""}.`}>
         <span className="mk2-rlab" data-chart-label="1" data-el="MK2-RIBBON-LABEL">large caps, by session · today: small and mid{gaps.length ? " · hatched = no record" : ""}</span>

@@ -23,7 +23,7 @@ import { RowDetails } from "../setups/rowChips";
 import { EvidenceBadge } from "@/components/evidence/EvidenceBadge";
 import { takeLabIntent } from "@/lib/labIntent";
 import { IpoChip, DotStrip, ipoVerdict, nearBuy, IPO_VERDICT, ageWord, ipoState, type IpoState } from "./ipoPlain";
-import { NearCard, RestBar, WhatToDo, watchOrder, isWorth, type BarRow } from "./IpoNearCards";
+import { NearCard, RestBar, WhatToDo, watchOrder, isWorth, TileLegend, CountStrip, answerLine, type BarRow } from "./IpoNearCards";
 import { LockChip } from "./ipoLock";
 import { Tc } from "@/theme/theme";
 import { IpoClassChipView, usePeDoc } from "@/components/pe/PeEngine";
@@ -146,15 +146,17 @@ export function IpoScreen({ onNav }: { onNav: (t: string) => void }) {
         <IpoBand ds={strip.doc} cal={cal.doc} ms={marketStateDoc.doc as IpoMState | null} small={small} ready={strip.ready && cal.ready && marketStateDoc.ready}
           hover={`${stateSentence(marketStateDoc.doc)} ${breadthSentence(breadth)} (breadth: share of liquid stocks above their 50-day average today). IPO data as of the ${asOf} close.`} />
         <section className="i2-answer" aria-label="Answer">
-          <h1 className="ipv2-h2" data-el="I2-ANSWER">{nNear ? `${nNear} new ${nNear === 1 ? "listing is" : "listings are"} near a buy point tonight; ${worthN ? `${worthN} ${worthN === 1 ? "is" : "are"} worth watching` : "none is worth watching"}.` : "No new listing is near a buy point tonight. Wait."}</h1>
-          <p className="ipv2-exp coherence-explainer" data-explains="buy point">buy point = prior 20-session high · <HoverTerm term="Near a buy point" detail="Within 5% below its buy point (the highest price of the prior 20 sessions) or breaking out today, above the IPO price, and at least ₹1 Cr traded a day. Rule: ipoPlain.tsx nearBuy, unchanged.">near = within 5% below</HoverTerm> · worth watching = IPO rules: Watch</p>
+          <h1 className="ipv2-h2" data-el="I2-ANSWER">{answerLine(nNear, worthN)}</h1>
+          <p className="ipv2-exp coherence-explainer" data-explains="buy point"><HoverTerm term="Near (price rule)" detail="Within 5% below the highest price of the prior 20 sessions, or breaking out today, above the IPO price, at least ₹1 Cr traded a day (ipoPlain.tsx nearBuy, unchanged). No base is needed, so this alone is not a buy. That high is called the buy point only once a base has formed.">near = within 5% below the 20-session high</HoverTerm> · <HoverTerm term="Worth watching" detail="The IPO rules (decisions.json IPO_WINDOW lane) say Watch; or, when a listing has no IPO-rules row, the IPO specialist rates its base setup ready (ipo.json v = EDGE); or the shared check says Ready. Rule: IpoNearCards.tsx isWorth, unchanged.">worth watching = IPO rules: Watch, or setup ready</HoverTerm></p>
         </section>
-        <Block n={1} q={nNear ? "Which new listings are near a buy point?" : "Which listings are closest to a buy point?"} el="I2-B1"
-          side={<p className="t2-list-h" data-rank-header data-scope="pooled" title="The word at the top right of each tile is the IPO rules' call (decisions.json IPO_WINDOW lane), else the IPO specialist word.">sorted worth watching first, then distance · all states (no per-mood data yet)</p>}>
+        <Block n={1} q={nNear ? "Which listings are near their 20-session high?" : "Which listings are closest to their 20-session high?"} el="I2-B1"
+          side={<p className="t2-list-h" data-rank-header data-scope="pooled" title="Sorted worth watching first, then by distance to the 20-session high. The word at the top right of each tile is the IPO rules' call (decisions.json IPO_WINDOW lane), else the IPO specialist word.">sorted: worth watching first · all states (no per-mood data yet)</p>}>
+          <TileLegend />
+          <CountStrip xs={cardXs} worth={(x) => isWorth(x, callOf(x.s))} />
           <div className="ipv2-cards">{cardXs.map((x) => <NearCard key={x.s} x={x} closest={!nNear} callWord={callOf(x.s)} onOpen={setSel} />)}</div>
         </Block>
         <div className="i2-row">
-          <IpoMoodBlock ds={strip.doc} />
+          <IpoMoodBlock ds={strip.doc} tiles={cardXs} />
           <Block n={3} q={`What are the other ${restL.length} doing?`} el="I2-B3">
             <p className="t2-list-h" data-scope="pooled">today · all states (no per-mood data yet)</p>
             <RestBar total={restL.length} rows={barRows} onPick={pickState} legend />
@@ -173,7 +175,8 @@ export function IpoScreen({ onNav }: { onNav: (t: string) => void }) {
         <DotStrip L={base0} onOpen={setSel} session={D.session} />
         <div className="ip-hchips">
           <HoverTerm term="Above first-day high" detail={`Of the ${grown.length} IPOs at least 5 sessions old, the share closing above their listing-day high now. ${dlt(sLdh, " pts")}`}>Above first-day high, IPOs 5+ sessions old: <b>{grown.length < 5 ? "n too small" : `${share((x) => x.checks[1]![1], grown)} in 100`}</b></HoverTerm>
-          <HoverTerm term="Resting" detail={`Building a base: moving sideways after the listing run. ${dlt(sBase, "")}`}>Resting now: <b>{nBase}</b></HoverTerm>
+          <HoverTerm term="Resting" detail={`Building a base: moving sideways after the listing run. ${dlt(sBase, "")}`}>Resting in a base: <b>{nBase}</b> ({nBase - restL.filter((x) => x.inBase).length} of them near their 20-session high, on the face; block 3 counts the other {restL.filter((x) => x.inBase).length})</HoverTerm>
+          <HoverTerm term="Above the IPO price" detail="Real IPOs in this window whose close is above their IPO price (ipo.json items[].retI > 0), out of those with an IPO price on file.">Trade above their IPO price: <b>{nAbovePrice} of {pricedIpos.length}</b> IPOs</HoverTerm>
           <HoverTerm term="Near a buy point" detail={`${nEdge} also rate EDGE on the IPO specialist, ${nSharedReady} pass the shared stock check. ${dlt(sEdge, "")}`}>Near a buy point now: <b>{nNear}</b> · <EvidenceBadge id="ipo_near_buy_point" label="Being tested" className="ip-evb" /></HoverTerm>
         </div>
       <div className="sm-toolbar ip-toolbar" role="toolbar" aria-label="IPO list controls">
