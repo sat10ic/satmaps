@@ -14,6 +14,7 @@ import {
   cap, cellX, inr, isMood, MOODS, oddsView, pct, readyRanked, roomView, score1, setupName, shortDay, sizeSteps, smRows, swarm, worksSentence,
   type Cell, type SmRow, type SnipeWindow,
 } from "./deskV2Data";
+import { EdgeBook, type EdgeBookFile } from "./EdgeBook";
 import "./desk.css";
 
 /* ---------- payload shapes (only the fields the desk reads) ---------- */
@@ -48,9 +49,9 @@ interface Positions {
   guardrails?: { trade_caps?: { today?: { count?: number; cap?: number }; week?: { count?: number; cap?: number } } };
   limits?: { pnl?: Record<string, { pct?: number; drawdown_pct?: number; limit_pct?: number; used_fraction?: number; hit?: boolean }>; state?: string };
 }
-interface Data { ms: MarketState | null; ds: DecisionStrip | null; cal: MoodCal | null; st: Setups | null; pr: Presence | null; sb: Snipe | null; lp: LabProv | null; pos: Positions | null }
+interface Data { ms: MarketState | null; ds: DecisionStrip | null; cal: MoodCal | null; st: Setups | null; pr: Presence | null; sb: Snipe | null; lp: LabProv | null; pos: Positions | null; eb: EdgeBookFile | null }
 
-const FILES = { ms: "market_state.json", ds: "decision_strip.json", cal: "mood_calendar.json", st: "setups.json", pr: "presence.json", sb: "snipe_ledger_summary.json", lp: "lab_provenance.json", pos: "positions_copilot.json" } as const;
+const FILES = { ms: "market_state.json", ds: "decision_strip.json", cal: "mood_calendar.json", st: "setups.json", pr: "presence.json", sb: "snipe_ledger_summary.json", lp: "lab_provenance.json", pos: "positions_copilot.json", eb: "edge_book.json" } as const;
 type Key = keyof typeof FILES;
 
 const SMALL = "(max-width: 760px)";
@@ -91,6 +92,7 @@ function DeskBody({ d, small, onNav, onOpen, missing }: { d: Data; small: boolea
     <main className="desk" data-desk-body="1">
       <div className="desk-grid">
         <Where d={d} small={small} effMood={effMood} onNav={onNav} />
+        <EdgeBook book={d.eb} onNav={onNav} onOpen={onOpen} />
         <Lanes d={d} effMood={effMood} onNav={onNav} />
         <Qualify d={d} onNav={onNav} onOpen={onOpen} />
         <Size d={d} effMood={effMood} onNav={onNav} />
@@ -210,7 +212,7 @@ function Lanes({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t
   return (
     <Block n={2} title={`What works in ${mood} markets?`} open={["lab", "LAB"]} onNav={onNav}>
       <p className="desk-answer" data-el="D2-ANSWER">{worksSentence(drawn, thin)}</p>
-      <p className="desk-scope" data-el="D2-SCOPE" title={`Tonight's mood = small and mid state (decision_strip.json state.effective_state); other moods drawn beside it from the same lanes[].by_mood fields`}>in this state (outlined) · all states beside it · studies to {shortDay(asof)}</p>
+      <p className="desk-scope" data-el="D2-SCOPE" title={`Tonight's mood = small and mid state (decision_strip.json state.effective_state); other moods drawn beside it from the same lanes[].by_mood fields`}>in this state (outlined) · studies to {shortDay(asof)}</p>
       {drawn.length > 0 ? (
         <div className="desk-sm" data-el="D2-SM" role="table" aria-label="Lanes by market mood">
           <div className="desk-sm-h" role="row" data-chart-label="1">
@@ -258,7 +260,7 @@ function Squares({ n }: { n: number | null }) {
 }
 
 /* ---------- block 3: who qualifies tonight ---------- */
-const BOX = 68;
+const BOX = 40;
 function Qualify({ d, onNav, onOpen }: { d: Data; onNav: (t: string) => void; onOpen: (s: string) => void }) {
   const st = d.st;
   const big = useMemo(() => new Set((d.pr?.rows ?? []).filter((r) => r.tier === "PRESENT" || r.tier === "IGNITED").map((r) => r.s)), [d]);
@@ -336,7 +338,7 @@ function Size({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t:
 /* Step-down waterfall: outlined bar = size kept after the step, dashed box = the part the step removed, solid bar = tonight's size.
    Labels = the running size (2% → 1% → 0.25% → 0.25%); the factor word sits under each bar. SVG with % x so text never scales. */
 function Waterfall({ steps, base }: { steps: ReturnType<typeof sizeSteps>; base: number }) {
-  const H = 58, Y0 = 18, h = (v: number) => Math.max(1.5, (v / base) * H);
+  const H = 24, Y0 = 16, h = (v: number) => Math.max(1.5, (v / base) * H);
   return (
     <svg className="desk-wf" data-el="D4-WF" width="100%" height={Y0 + H + 22} role="img" aria-label={`size steps ${steps.map((s) => pct(s.run)).join(" → ")}`}>
       <line x1="0" x2="100%" y1={Y0 + H} y2={Y0 + H} className="desk-wf-base" />
