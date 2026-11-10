@@ -33,7 +33,9 @@ export function edgeSentence(b: EdgeBookFile): string {
   const here = fams.filter((f) => f.tonight_word === "edge here");
   const reg = b.regime?.label ? REGIME_WORD[b.regime.label] ?? b.regime.label.toLowerCase() : null;
   const dk = b.desk_check;
-  const desk = dk && dk.total > 0 ? ` ${dk.with_edge_here === 0 ? "None" : dk.with_edge_here} of tonight's ${dk.total} desk names ${dk.with_edge_here <= 1 ? "is" : "are"} one of them.` : "";
+  // Owner decision 10 Nov 2026: the watch list is drawn only from these types; the old board's overlap stays in the hover.
+  const desk = " The watch list below is drawn only from them.";
+  void dk;
   if (!reg) return "Market regime not read tonight: the edge table cannot be matched.";
   if (here.length === 0) return `No setup type has an edge in a ${reg} market.${desk}`;
   return `${here.length} setup type${here.length === 1 ? " has" : "s have"} an edge in a ${reg} market.${desk}`;
@@ -82,7 +84,7 @@ export function EdgeBook({ book, onNav, onOpen }: { book: EdgeBookFile | null; o
         </span>
         <button type="button" className="desk-open" onClick={() => onNav("lab")} data-open="lab">open LAB →</button>
       </header>
-      <p className="desk-answer" data-el="DE-ANSWER">{edgeSentence(book)}</p>
+      <p className="desk-answer" data-el="DE-ANSWER" title={book.desk_check ? `Old desk board: ${book.desk_check.with_edge_here} of ${book.desk_check.total} names belonged to a type with an edge here (${book.desk_check.rows.map((r) => `${r.s} ${r.family}`).join(", ")}).` : undefined}>{edgeSentence(book)}</p>
       <div className="dke-row" data-el="DE-ROW">{fams.map((f) => <Tile key={f.family} f={f} regime={regime} onOpen={onOpen} />)}</div>
       <p className="desk-grey dke-key" data-el="DE-KEY">
         <span title={book.entry_words?.E2}>Buy the strong close above the trigger</span>, <span title={book.exit_words?.P6}>trail under 3-day lows</span> · ● closed strong

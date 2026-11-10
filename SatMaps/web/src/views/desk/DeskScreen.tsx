@@ -317,8 +317,14 @@ function Size({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t:
   const ok = !!st && typeof st.snipes?.sizeMultiplier === "number";
   const p = sizeParts(Number(st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
   const steps = sizeSteps(p, maturity, d.sb?.brake?.reason, effMood);
-  const top = st?.deskBoard?.[0];
-  const text = orderText(top, p.size);
+  /* Owner decision 10 Nov 2026: the desk's candidate comes from the setup types with an edge in tonight's market
+     (conviction.json focus[0]); the old board top (setups.json deskBoard[0]) is the fallback and stays in the hover. */
+  const cv0 = d.cv?.focus?.[0];
+  const board0 = st?.deskBoard?.[0];
+  const top = cv0 ? { s: cv0.s, setupType: cv0.setup, pivot: cv0.trigger, stop: cv0.stop } : board0;
+  const text = cv0
+    ? `Buy ${cv0.s} only on a strong close between ${cv0.trigger} and ${cv0.max_buy} (above the trigger, near the day's high, checked near 3:15 pm); stop ${cv0.stop}; ${p.size.toFixed(2)}% of capital (${cv0.setup}, confidence ${cv0.score}). Analytics, not advice.`
+    : orderText(board0, p.size);
   const copy = async () => { try { await navigator.clipboard?.writeText(text); setCopied(true); } catch { setCopied(false); } };
   return (
     <Block n={4} title="How much?" open={["tonight", "TONIGHT"]} onNav={onNav}>
@@ -328,9 +334,11 @@ function Size({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t:
       {ok && <Waterfall steps={steps} base={p.base} />}
       <div className="desk-order" data-act="1" data-el="D4-ORDER">
         {top ? (
-          <span className="desk-otext" title={`setups.json deskBoard[0] (ranked by alpha rank ${top.alphaRank ?? "n/a"}); ${text}`}>
-            <b>{top.s}</b> · {setupName(top.setupType, st?.setupTypeEdge)} · buy above {inr(top.pivot)} · wrong below {inr(top.stop)}
-            {(() => { const w = d.eb?.desk_check?.rows.find((r) => r.s === top.s)?.tonight_word; return w && w !== "edge here" ? <em className="desk-noedge" data-el="D4-NOEDGE" title="edge_book.json desk_check: this name's setup type against the 16-year after-cost table in tonight's regime"> · this setup type: {w}</em> : null; })()}
+          <span className="desk-otext" data-el="D4-TEXT" data-source={cv0 ? "conviction" : "board"} title={`${cv0 ? "conviction.json focus[0]" : "setups.json deskBoard[0]"}; old board top: ${board0?.s ?? "none"}; ${text}`}>
+            {cv0
+              ? <><b>{cv0.s}</b> · {cv0.setup} · confidence {cv0.score} · buy a strong close in {inr(cv0.trigger)}–{inr(cv0.max_buy)} · wrong below {inr(cv0.stop)}</>
+              : <><b>{top!.s}</b> · {setupName(top!.setupType, st?.setupTypeEdge)} · buy above {inr(top!.pivot)} · wrong below {inr(top!.stop)}
+                {(() => { const w = d.eb?.desk_check?.rows.find((r) => r.s === top!.s)?.tonight_word; return w && w !== "edge here" ? <em className="desk-noedge" data-el="D4-NOEDGE"> · this setup type: {w}</em> : null; })()}</>}
           </span>
         ) : <span className="desk-grey">No name on the setups board tonight.</span>}
         <button type="button" className="desk-copy" onClick={copy} disabled={!top} data-act-button="1">{copied ? "Copied" : "Copy order"}</button>

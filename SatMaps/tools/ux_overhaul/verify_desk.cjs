@@ -183,7 +183,9 @@ async function payloads(page) {
         const here = eb.families.filter((f) => f.tonight_word === 'edge here').map((f) => f.family).sort().join(',');
         add(`${t} edge book regime = payload`, `${ui.regime} vs ${eb.regime.label}`, ui.regime === eb.regime.label);
         add(`${t} edge tiles marked "edge here" = payload`, ui.tiles.filter((x) => x[1] === 'edge here').map((x) => x[0]).sort().join(','), ui.tiles.filter((x) => x[1] === 'edge here').map((x) => x[0]).sort().join(',') === here);
-        add(`${t} edge answer states the desk count from the payload`, ui.edge, ui.edge.includes(String(eb.desk_check.total)));
+        add(`${t} edge answer counts the types with an edge from the payload`, ui.edge, ui.edge.startsWith(String(eb.families.filter((f) => f.tonight_word === 'edge here').length)));
+        const d4 = await page.evaluate(() => { const e = document.querySelector('[data-el="D4-TEXT"]'); return e ? [e.getAttribute('data-source'), e.textContent] : null; });
+        add(`${t} D4 order names the top conviction name (owner decision 10 Nov)`, d4 ? d4.join(' | ') : 'none', !!d4 && (cv.focus.length === 0 ? d4[0] === 'board' : d4[0] === 'conviction' && d4[1].includes(cv.focus[0].s)));
         add(`${t} D3 rows = conviction focus, same order and scores`, ui.rows.map((r) => `${r.s} ${r.score}`).join(' | '), ui.rows.length === cv.focus.length && cv.focus.every((f, i) => ui.rows[i]?.s === f.s && Number(ui.rows[i]?.score) === f.score && ui.rows[i]?.c === f.confidence));
         add(`${t} D3 every row: stacked bar + ruler + trigger and stop numbers`, ui.rows.map((r) => `${r.segs}seg`).join(' '), ui.rows.every((r, i) => r.segs >= 3 && r.ruler && r.text.replace(/,/g, '').includes(String(Math.round(cv.focus[i].stop)).slice(0, 3))));
         add(`${t} D3 answer states the high-confidence count from the payload`, ui.answer, cv.counts.high === 0 || ui.answer.startsWith(String(cv.counts.high)));
