@@ -199,7 +199,7 @@ async function payloads(page) {
       await ctx.close();
     }
     // degrade: block one payload at a time; the desk must render all five blocks and print plain lines, never go blank
-    for (const [file, expectLines] of [['presence.json', 0], ['decision_strip.json', 2], ['snipe_ledger_summary.json', 1], ['positions_copilot.json', 1], ['setups.json', 1], ['market_state.json', 1], ['conviction.json', 1], ['edge_book.json', 1]]) {
+    for (const [file, expectLines] of [['presence.json', 0], ['decision_strip.json', 1], ['snipe_ledger_summary.json', 1], ['positions_copilot.json', 1], ['setups.json', 1], ['market_state.json', 1], ['conviction.json', 1], ['edge_book.json', 1]]) {
       const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', (e) => errors.push(String(e.message || e)));

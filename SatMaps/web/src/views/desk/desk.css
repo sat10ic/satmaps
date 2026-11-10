@@ -189,11 +189,11 @@
 
 /* conviction list (10 Nov): stacked confidence bar + price ruler + instruction per row */
 .dkc-rows { display: flex; flex-direction: column; margin-top: 2px; }
-.dkc-row { display: grid; grid-template-columns: 104px minmax(90px, 1fr) 26px minmax(80px, 1fr) 132px 70px; align-items: center; column-gap: 10px; min-height: 22px; border-bottom: 1px solid var(--hair); font-size: 13px; }
+.dkc-row { display: grid; grid-template-columns: 120px minmax(150px, 280px) minmax(140px, 1.2fr) 30px minmax(140px, 1.2fr) 150px 80px; align-items: center; column-gap: 14px; min-height: 30px; border-bottom: 1px solid var(--hair); font-size: 13px; }
 .dkc-row.is-low { opacity: .7; }
 .dkc-sym { all: unset; cursor: pointer; font: 600 13px/1.2 var(--dk-mono); text-decoration: underline; text-underline-offset: 2px; }
 .dkc-sym:focus-visible, .dkc-b:focus-visible { outline: 2px solid var(--text); }
-.dkc-bar { position: relative; display: block; height: 12px; background: var(--sunken); }
+.dkc-bar { position: relative; display: block; height: 14px; background: var(--sunken); }
 .dkc-seg { position: absolute; top: 0; bottom: 0; border-right: 1px solid var(--page); box-sizing: border-box; }
 .dkc-seg.s0, .dkc-seg-k.s0 { background: var(--dk-green); }
 .dkc-seg.s1, .dkc-seg-k.s1 { background: var(--text); }
@@ -222,3 +222,5 @@
 .dkc-k.k-stop { background: var(--dk-rust); } .dkc-k.k-trig { background: var(--text); transform: rotate(45deg) scale(.8); } .dkc-k.k-last { border: 1.2px solid var(--text); border-radius: 50%; box-sizing: border-box; }
 .dkc-key, .dkc-bench { overflow-wrap: anywhere; } .desk-edge, .dkc-rows { min-width: 0; max-width: 100%; }
 .desk-noedge { font-style: normal; color: var(--dk-rust); font-weight: 600; }
+.dkc-what { font-size: 12.5px; color: var(--text-2); min-width: 0; line-height: 1.2; }
+@media (max-width: 760px) { .dkc-what { grid-column: 1 / -1; } }

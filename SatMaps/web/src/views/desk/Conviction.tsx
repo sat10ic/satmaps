@@ -55,27 +55,28 @@ function Ruler({ r }: { r: ConvRow }) {
 
 export function Conviction({ file, onNav, onOpen }: { file: ConvictionFile | null; onNav: (t: string) => void; onOpen: (s: string) => void }): ReactNode {
   const head = (side?: ReactNode) => (
-    <header className="desk-bt"><h2><span className="desk-num">3</span> Which few do I watch tomorrow?</h2>{side}<button type="button" className="desk-open" onClick={() => onNav("setups")} data-open="setups">open SETUPS →</button></header>
+    <header className="desk-bt"><h2><span className="desk-num">3</span> Which few do I watch?</h2>{side}<button type="button" className="desk-open" onClick={() => onNav("setups")} data-open="setups">open SETUPS →</button></header>
   );
   if (!file || !file.focus) {
-    return <section className="desk-block" data-desk-block="3" data-el="D3">{head()}<p className="desk-grey" data-missing="1" data-el="D3-ANSWER">Conviction list not built tonight: run web/tools/build_conviction.py.</p></section>;
+    return <section className="desk-block is-wide" data-desk-block="3" data-el="D3">{head()}<p className="desk-grey" data-missing="1" data-el="D3-ANSWER">Conviction list not built tonight: run web/tools/build_conviction.py.</p></section>;
   }
   const c = file.counts, focus = file.focus, bench = file.bench ?? [];
   const high = focus.filter((r) => r.confidence === "high").length;
   const answer = focus.length === 0
     ? "No name is at a trigger in a setup type with an edge here: nothing to watch."
-    : high > 0 ? `${c?.high ?? high} of ${c?.considered ?? "?"} names earn high confidence: an edge here plus a strong close.`
+    : high > 0 ? `${c?.high ?? high} of ${c?.considered ?? "?"} names earn high confidence.`
       : `No name earns high confidence tonight; the best ${focus.length} are below.`;
   return (
-    <section className="desk-block" data-desk-block="3" data-el="D3">
+    <section className="desk-block is-wide" data-desk-block="3" data-el="D3">
       {head()}
       <p className="desk-answer" data-el="D3-ANSWER">{answer}</p>
-      <p className="desk-scope" data-el="D3-SCOPE" data-rank-header title={`${file._meta?.note ?? ""} ${file.rank_finding?.text ?? ""} (${file.rank_finding?.source ?? ""})`}>in this state · ranked by confidence, 0–100 · hover a bar for its reasons</p>
+      <p className="desk-scope" data-el="D3-SCOPE" data-rank-header title={`${file._meta?.note ?? ""} ${file.rank_finding?.text ?? ""} (${file.rank_finding?.source ?? ""})`}>in this state · ranked by confidence, 0–100</p>
       <div className="dkc-rows" data-el="D3-ROWS">
-        <div className="dkc-row dkc-head" data-chart-label="1"><span>name</span><span>confidence</span><span /><span>stop · trigger · last</span><span>buy a strong close in</span><span>out below</span></div>
+        <div className="dkc-row dkc-head" data-chart-label="1"><span>name</span><span>setup · group</span><span>confidence</span><span /><span>stop · trigger · last</span><span>buy a strong close in</span><span>out below</span></div>
         {focus.map((r) => (
           <div key={r.s} className={`dkc-row is-${r.confidence}`} data-el="D3-ROW" data-sym={r.s} data-confidence={r.confidence}>
             <button type="button" className="dkc-sym" onClick={() => onOpen(r.s)} title={`${r.setup} · ${r.theme ?? ""}`}>{r.s}</button>
+            <span className="dkc-what" data-chart-label="1" title={`${r.setup} · ${r.theme ?? ""} · ${r.days_in_top20} session(s) in the top 20 of the daily list`}>{r.setup} · {r.theme ?? "group not read"}</span>
             <Bar r={r} />
             <b className="dkc-score" data-chart-label="1">{r.score}</b>
             <Ruler r={r} />
@@ -90,7 +91,7 @@ export function Conviction({ file, onNav, onOpen }: { file: ConvictionFile | nul
       {bench.length > 0 && (
         <p className="desk-grey dkc-bench" data-el="D3-BENCH">next: {bench.map((r) => <button key={r.s} type="button" className="dkc-b" onClick={() => onOpen(r.s)} title={`${r.setup}: ${r.watch} ${r.wrong}`}>{r.s} {r.score}</button>)}</p>
       )}
-      <p className="desk-grey" data-el="D3-RULES">Strong close = above the trigger near the day’s high, checked near 3:15 pm · trail under 3-day lows · drop an idea after 5 sessions{file.special_session ? " · one-hour session tonight" : ""}</p>
+      <p className="desk-grey" data-el="D3-RULES">Buy only a strong close: above the trigger, near the day’s high, near 3:15 pm · trail under 3-day lows · expire in 5 sessions{file.special_session ? " · one-hour session" : ""}</p>
     </section>
   );
 }

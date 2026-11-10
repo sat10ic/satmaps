@@ -34,11 +34,11 @@ export function edgeSentence(b: EdgeBookFile): string {
   const reg = b.regime?.label ? REGIME_WORD[b.regime.label] ?? b.regime.label.toLowerCase() : null;
   const dk = b.desk_check;
   // Owner decision 10 Nov 2026: the watch list is drawn only from these types; the old board's overlap stays in the hover.
-  const desk = " The watch list below is drawn only from them.";
+  const desk = ".";
   void dk;
   if (!reg) return "Market regime not read tonight: the edge table cannot be matched.";
-  if (here.length === 0) return `No setup type has an edge in a ${reg} market.${desk}`;
-  return `${here.length} setup type${here.length === 1 ? " has" : "s have"} an edge in a ${reg} market.${desk}`;
+  if (here.length === 0) return `No setup type has an edge in a ${reg} market: no watch list tonight.`;
+  return `${here.length} setup type${here.length === 1 ? " has" : "s have"} an edge in a ${reg} market${desk}`;
 }
 
 function Tile({ f, regime, onOpen }: { f: EdgeFamily; regime: string | null; onOpen: (s: string) => void }) {
@@ -70,24 +70,24 @@ function Tile({ f, regime, onOpen }: { f: EdgeFamily; regime: string | null; onO
 
 export function EdgeBook({ book, onNav, onOpen }: { book: EdgeBookFile | null; onNav: (t: string) => void; onOpen: (s: string) => void }): ReactNode {
   if (!book || !book.families) {
-    return <section className="desk-block is-wide desk-edge" data-el="D-EDGE" data-desk-extra="1"><header className="desk-bt"><h2>What has an edge in this market?</h2></header><p className="desk-grey" data-missing="1">Edge book not built tonight: run web/tools/build_edge_book.py.</p></section>;
+    return <section className="desk-block is-wide desk-edge" data-el="D-EDGE" data-desk-block="2"><header className="desk-bt"><h2><span className="desk-num">2</span> What has an edge here?</h2></header><p className="desk-grey" data-missing="1">Edge book not built tonight: run web/tools/build_edge_book.py.</p></section>;
   }
   const regime = book.regime?.label ?? null;
   const fams = book.families.filter((f) => f.family !== "AVWAP_PP" || f.tonight.with_plan > 0);
   const worst = book.dip_buy_by_washout_age?.buckets.find((k) => k.sessions_since_washout === "21+");
   return (
-    <section className="desk-block is-wide desk-edge" data-el="D-EDGE" data-regime={regime ?? ""}>
+    <section className="desk-block is-wide desk-edge" data-el="D-EDGE" data-desk-block="2" data-regime={regime ?? ""}>
       <header className="desk-bt">
-        <h2>What has an edge in this market?</h2>
+        <h2><span className="desk-num">2</span> What has an edge here?</h2>
         <span className="desk-scope" data-el="DE-SCOPE" title={`${book.regime?.rule ?? ""}. ${book.regime?.breadth_pct ?? "n/a"} in 100 above their 50-day average tonight. Table: every trade since ${book.table?.val_start ?? "2020"}, ${book.table?.unit ?? "net R"}; edge = ${book.table?.keep_rule ?? "CI low above 0"}; n = trades.${book.special_session ? " Tonight was a one-hour special session: closes are thin." : ""}`}>
-          in this state · backtest since 2020, after costs
+          backtest since 2020, after costs
         </span>
         <button type="button" className="desk-open" onClick={() => onNav("lab")} data-open="lab">open LAB →</button>
       </header>
-      <p className="desk-answer" data-el="DE-ANSWER" title={book.desk_check ? `Old desk board: ${book.desk_check.with_edge_here} of ${book.desk_check.total} names belonged to a type with an edge here (${book.desk_check.rows.map((r) => `${r.s} ${r.family}`).join(", ")}).` : undefined}>{edgeSentence(book)}</p>
+      <p className="desk-answer" data-el="DE-ANSWER" title={book.desk_check ? `The watch list below is drawn only from these types. Old desk board: ${book.desk_check.with_edge_here} of ${book.desk_check.total} names belonged to a type with an edge here (${book.desk_check.rows.map((r) => `${r.s} ${r.family}`).join(", ")}).` : undefined}>{edgeSentence(book)}</p>
       <div className="dke-row" data-el="DE-ROW">{fams.map((f) => <Tile key={f.family} f={f} regime={regime} onOpen={onOpen} />)}</div>
       <p className="desk-grey dke-key" data-el="DE-KEY">
-        <span title={book.entry_words?.E2}>Buy the strong close above the trigger</span>, <span title={book.exit_words?.P6}>trail under 3-day lows</span> · ● closed strong
+        <span title={`${book.entry_words?.E2 ?? ""}. ${book.exit_words?.P6 ?? ""}`}>● closed strong</span>
         {worst && worst.ci90_by_episode[1] < 0 ? <> · <span data-el="DE-AVOID" title={`Leader dip-buy paper ledger: ${worst.n} trades entered 21 or more sessions after a washout day lost ${Math.abs(worst.mean_net_r).toFixed(2)} R a trade; ${worst.episodes_positive} of ${worst.episodes} episodes positive; likely range ${signed(worst.ci90_by_episode[0])} to ${signed(worst.ci90_by_episode[1])}.`}>avoid dip-buys 21+ sessions after a washout ({signed(worst.mean_net_r)} R)</span></> : null}
       </p>
     </section>

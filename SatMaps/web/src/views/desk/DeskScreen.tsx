@@ -94,13 +94,13 @@ function DeskBody({ d, small, onNav, onOpen, missing }: { d: Data; small: boolea
       <div className="desk-grid">
         <Where d={d} small={small} effMood={effMood} onNav={onNav} />
         <EdgeBook book={d.eb} onNav={onNav} onOpen={onOpen} />
-        <Lanes d={d} effMood={effMood} onNav={onNav} />
         <Conviction file={d.cv} onNav={onNav} onOpen={onOpen} />
         <Size d={d} effMood={effMood} onNav={onNav} />
         <Hold d={d} onNav={onNav} />
       </div>
       <footer className="desk-foot">
-        <details className="desk-old" data-el="D3-OLD-DRAWER"><summary>All ready names by report card ({d.st?.totals?.ready ?? d.st?.readyAll?.length ?? 0})</summary><Qualify d={d} onNav={onNav} onOpen={onOpen} /></details>
+        <details className="desk-old" data-el="D2-OLD-DRAWER"><summary title={`Forward paper by mood, ${d.ds?.lanes?.length ?? 0} lanes`}>Forward paper</summary><Lanes d={d} effMood={effMood} onNav={onNav} /></details>
+        <details className="desk-old" data-el="D3-OLD-DRAWER"><summary title="All ready names, ranked by report card (the older list)">All {d.st?.totals?.ready ?? d.st?.readyAll?.length ?? 0} ready names</summary><Qualify d={d} onNav={onNav} onOpen={onOpen} /></details>
         <Drawer d={d} effMood={effMood} missing={missing} />
         <span className="desk-foot-r">analytics, not advice</span>
       </footer>
@@ -129,7 +129,7 @@ function Where({ d, small, effMood, onNav }: { d: Data; small: boolean; effMood:
   const ribbon = useMemo(() => (d.cal?.sessions ? buildRibbon(d.cal.sessions, tonight, small ? 40 : 120, { mood: largeMood, router, phase: ms?.phase?.value ?? null }) : null), [d, tonight, small, largeMood, router, ms]);
   const phase = ms?.phase?.value ? PHASE_WORD[ms.phase.value] ?? ms.phase.value.toLowerCase() : null;
   const days = ms?.days_since_flush?.value;
-  const sub = [router ? `large caps ${moodWord(router)}` : null, phase, typeof days === "number" ? `${days} sessions since the washout` : null].filter(Boolean).join(" · ");
+  const sub = [router ? `large caps ${moodWord(router)}` : null, phase === "bounce" ? "rebounding" : phase, typeof days === "number" ? `${days} sessions since the washout` : null].filter(Boolean).join(" · ");
   return (
     <Block n={1} title="Where is the market?" open={["market", "MARKET"]} onNav={onNav} wide>
       <div className="desk-where">
@@ -193,7 +193,7 @@ function Absorb({ a }: { a: MarketState["absorption"] }) {
 function OddsStrip({ t, router }: { t: MarketState["transitions"]; router: string | null }) {
   const o = oddsView(t);
   const day = shortDay(t?.asof);
-  if (!o.any) return <p className="desk-grey" data-el="D1-ODDS" title={`market_state.json transitions: ${t?.not_covered ?? "no fields"}`}>Mood odds: not computed for {day}.</p>;
+  if (!o.any) return <p className="desk-grey" data-el="D1-ODDS" title={`market_state.json transitions: ${t?.not_covered ?? "no fields"}`}>Mood odds not computed.</p>;
   return (
     <div className="desk-odds" data-el="D1-ODDS" title="market_state.json transitions.p_holds, median_run_sessions (large-cap router basis)">
       <span className="desk-ml" data-chart-label="1">large caps' {moodWord(t?.state ?? router)} spell holds</span>
@@ -208,11 +208,11 @@ function Lanes({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t
   const mood: Mood = effMood ?? "bumpy";
   const { drawn, thin } = useMemo(() => smRows(d.ds?.lanes, d.sb?.byMood ?? null, mood), [d, mood]);
   const asof = d.ds?.lanes?.map((l) => l.by_mood?.[mood]?.asof).filter((x): x is string => !!x && x.length >= 10).sort()[0];
-  if (!d.ds?.lanes) return <Block n={2} title="What works here?" open={["lab", "LAB"]} onNav={onNav}><Missing el="D2-ONE-LINE">Lane file missing tonight: what works by mood cannot be drawn.</Missing></Block>;
+  if (!d.ds?.lanes) return <Block n={2} old title="What works here?" open={["lab", "LAB"]} onNav={onNav}><Missing el="D2-ONE-LINE">Lane file missing tonight: what works by mood cannot be drawn.</Missing></Block>;
   const nullTonight = thin.filter((r) => r.tonight === null && r.id !== "LEADER_PULLBACK");
   const countedThin = thin.filter((r) => r.tonight !== null);
   return (
-    <Block n={2} title={`What works in ${mood} markets?`} open={["lab", "LAB"]} onNav={onNav}>
+    <Block n={2} old title={`Forward paper: what works in ${mood} markets?`} open={["lab", "LAB"]} onNav={onNav}>
       <p className="desk-answer" data-el="D2-ANSWER">{worksSentence(drawn, thin)}</p>
       <p className="desk-scope" data-el="D2-SCOPE" title={`Tonight's mood = small and mid state (decision_strip.json state.effective_state); other moods drawn beside it from the same lanes[].by_mood fields`}>in this state (outlined) · studies to {shortDay(asof)}</p>
       {drawn.length > 0 ? (
@@ -336,7 +336,7 @@ function Size({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t:
         {top ? (
           <span className="desk-otext" data-el="D4-TEXT" data-source={cv0 ? "conviction" : "board"} title={`${cv0 ? "conviction.json focus[0]" : "setups.json deskBoard[0]"}; old board top: ${board0?.s ?? "none"}; ${text}`}>
             {cv0
-              ? <><b>{cv0.s}</b> · {cv0.setup} · confidence {cv0.score} · buy a strong close in {inr(cv0.trigger)}–{inr(cv0.max_buy)} · wrong below {inr(cv0.stop)}</>
+              ? <><b>{cv0.s}</b> · confidence {cv0.score} · {inr(cv0.trigger)}–{inr(cv0.max_buy)} · out below {inr(cv0.stop)}</>
               : <><b>{top!.s}</b> · {setupName(top!.setupType, st?.setupTypeEdge)} · buy above {inr(top!.pivot)} · wrong below {inr(top!.stop)}
                 {(() => { const w = d.eb?.desk_check?.rows.find((r) => r.s === top!.s)?.tonight_word; return w && w !== "edge here" ? <em className="desk-noedge" data-el="D4-NOEDGE"> · this setup type: {w}</em> : null; })()}</>}
           </span>
@@ -401,7 +401,7 @@ function Hold({ d, onNav }: { d: Data; onNav: (t: string) => void }) {
       )}
       {onTonight.length > 0 && (
         <p className="desk-grey" data-el="D5-EXIT" title={onTonight.map(exitLine).join("\n")}>
-          {noRule.length > 0 && <>No exit rule on file: {noRule.map((l, i) => (i ? SHORT_LANE(l).toLowerCase() : SHORT_LANE(l))).join(", ")}.</>}
+          {noRule.length > 0 && <span data-chart-label="1" title={`No exit rule on file: ${noRule.map((l) => SHORT_LANE(l)).join(", ")}`} />}
           {withRule.length > 0 && <> {withRule.map((l) => `${SHORT_LANE(l)}: exit rule on file`).join("; ")}.</>}
         </p>
       )}

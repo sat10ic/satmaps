@@ -50,3 +50,10 @@ Tests: `tsc` 0; vitest 775 of 776 (the one failure is `lab_provenance.test.ts`, 
 3. **Move effort to the data side (local machine), in this order:** score the forward paper (`PE_FORWARD_PAPER`: 2,604 entries waiting is the single biggest reason the tool looks empty); make the state route the desk (`AR_R4_EDGE_BOOK`, `FUNNEL_GRADED`); one state basis for small and mid caps across producers, with history; special-session handling; N_eff and FDR q on every cell.
 4. **Change the acceptance rule.** No screen is accepted by its builder. Acceptance = a second reader traces eight values and every claim word to payload fields on the newest payload, plus the owner's eye on the capture.
 5. **Owner decisions waiting** (all quantified in `design/agent_briefs/_V2_*_REVIEW_2026-11-09.md` and the builder reports): MAP hero ranking rule; MAP 20-session window; TODAY climb-count window; HOLDINGS exit rule reading the large-cap mood; young-IPO block vs "grade, never block"; FLOW group ranking (Oil 5 of 5 above Pharma 28 of 49); EP "being tested" vs the FDR gate; whether the desk should be the gate list or the top report cards.
+
+## 6. Addendum, later on 10 Nov: what changed after this audit
+
+- Section 1 point 1 was incomplete. The repo held a 16-year after-cost edge table (`design/data/EDGE_TABLE_V2_CELLS_NET_R_2026-10-04.json`, 74 KEEP cells) that no screen read; "nothing proven" was true of forward paper only. It is now routed by regime (`web/tools/build_edge_book.py`) and shown on DESK, SETUPS and LAB.
+- Section 1 point 2 is closed on the display side: the DESK watch list and order line are drawn from setup types with an edge in tonight's regime (`web/tools/build_conviction.py`). The producer's own desk board is unchanged (local task).
+- Section 3 is superseded: all 12 screens pass their checker and verifier (pass counts in `SatMaps/TASKS.md`, 10 Nov finish-pass entry).
+- Measured on the track record (132 sessions): the daily list's rank carried no information and names 5+ days in the top 20 lagged; this is why the list is now five names with a confidence score and a 5-session expiry.
