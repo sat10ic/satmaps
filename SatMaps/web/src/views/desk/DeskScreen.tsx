@@ -15,7 +15,9 @@ import {
   type Cell, type SmRow, type SnipeWindow,
 } from "./deskV2Data";
 import { EdgeBook, type EdgeBookFile } from "./EdgeBook";
-import { Conviction, type ConvictionFile } from "./Conviction";
+import { Conviction, num, type ConvictionFile } from "./Conviction";
+import { MarketGauge, TipProvider } from "./dash";
+import { REGIME_WORD } from "./EdgeBook";
 import "./desk.css";
 
 /* ---------- payload shapes (only the fields the desk reads) ---------- */
@@ -89,13 +91,16 @@ export function DeskScreen({ onNav }: { onNav: (t: string) => void }) {
 function DeskBody({ d, small, onNav, onOpen, missing }: { d: Data; small: boolean; onNav: (t: string) => void; onOpen: (s: string) => void; missing: string[] }) {
   const eff = d.ds?.state?.effective_state ?? null;
   const effMood: Mood | null = (eff ? MOOD_OF_STATE[eff] : null) ?? (isMood(d.ds?.tonight_mood?.effective_mood) ? d.ds!.tonight_mood!.effective_mood as Mood : null);
+  const [sel, setSel] = useState<string | null>(null);   // selected watch card (block 3) -> sized in block 4
+  const [fam, setFam] = useState<string | null>(null);   // selected setup type (block 2) -> dims other cards
   return (
+    <TipProvider>
     <main className="desk" data-desk-body="1">
-      <div className="desk-grid">
+      <div className="desk-grid is-dash">
         <Where d={d} small={small} effMood={effMood} onNav={onNav} />
-        <EdgeBook book={d.eb} onNav={onNav} onOpen={onOpen} />
-        <Conviction file={d.cv} onNav={onNav} onOpen={onOpen} />
-        <Size d={d} effMood={effMood} onNav={onNav} />
+        <EdgeBook book={d.eb} onNav={onNav} onOpen={onOpen} fam={fam} setFam={setFam} />
+        <Conviction file={d.cv} onNav={onNav} onOpen={onOpen} sel={sel} setSel={setSel} fam={fam} />
+        <Size d={d} effMood={effMood} onNav={onNav} sel={sel} />
         <Hold d={d} onNav={onNav} />
       </div>
       <footer className="desk-foot">
@@ -105,6 +110,7 @@ function DeskBody({ d, small, onNav, onOpen, missing }: { d: Data; small: boolea
         <span className="desk-foot-r">analytics, not advice</span>
       </footer>
     </main>
+    </TipProvider>
   );
 }
 
@@ -132,6 +138,7 @@ function Where({ d, small, effMood, onNav }: { d: Data; small: boolean; effMood:
   const sub = [router ? `large caps ${moodWord(router)}` : null, phase === "bounce" ? "rebounding" : phase, typeof days === "number" ? `${days} sessions since the washout` : null].filter(Boolean).join(" · ");
   return (
     <Block n={1} title="Where is the market?" open={["market", "MARKET"]} onNav={onNav} wide>
+      <div className="dk-where"><MarketGauge value={d.eb?.regime?.breadth_pct ?? null} label={d.eb?.regime?.label ? REGIME_WORD[d.eb.regime.label] ?? null : null} />
       <div className="desk-where">
         <div className="desk-where-l">
           {eff(d) ? (
@@ -155,6 +162,7 @@ function Where({ d, small, effMood, onNav }: { d: Data; small: boolean; effMood:
             {ms ? <OddsStrip t={ms.transitions} router={router} /> : <Missing>Market state file missing: no backdrop, gauge or odds tonight.</Missing>}
           </div>
         </div>
+      </div>
       </div>
     </Block>
   );
@@ -310,8 +318,11 @@ function ReadyRow({ c, board, onOpen, of }: { c: ReturnType<typeof readyRanked>[
 }
 
 /* ---------- block 4: how much ---------- */
-function Size({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t: string) => void }) {
+function Size({ d, effMood, onNav, sel }: { d: Data; effMood: Mood | null; onNav: (t: string) => void; sel: string | null }) {
   const [copied, setCopied] = useState(false);
+  /* account size for the sizer: typed by the owner, kept in this browser only (never sent anywhere, never in a payload) */
+  const [capital, setCapital] = useState<number>(() => { try { const v = Number(window.localStorage.getItem("satmaps.capital")); return Number.isFinite(v) && v > 0 ? v : 150000; } catch { return 150000; } });
+  const saveCapital = (v: number) => { setCapital(v); try { window.localStorage.setItem("satmaps.capital", String(v)); } catch { /* private mode: keep it in memory */ } };
   const st = d.st;
   const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
   const ok = !!st && typeof st.snipes?.sizeMultiplier === "number";
@@ -319,19 +330,36 @@ function Size({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t:
   const steps = sizeSteps(p, maturity, d.sb?.brake?.reason, effMood);
   /* Owner decision 10 Nov 2026: the desk's candidate comes from the setup types with an edge in tonight's market
      (conviction.json focus[0]); the old board top (setups.json deskBoard[0]) is the fallback and stays in the hover. */
-  const cv0 = d.cv?.focus?.[0];
+  const cv0 = d.cv?.focus?.find((r) => r.s === sel) ?? d.cv?.focus?.[0];
   const board0 = st?.deskBoard?.[0];
   const top = cv0 ? { s: cv0.s, setupType: cv0.setup, pivot: cv0.trigger, stop: cv0.stop } : board0;
   const text = cv0
-    ? `Buy ${cv0.s} only on a strong close between ${cv0.trigger} and ${cv0.max_buy} (above the trigger, near the day's high, checked near 3:15 pm); stop ${cv0.stop}; ${p.size.toFixed(2)}% of capital (${cv0.setup}, confidence ${cv0.score}). Analytics, not advice.`
+    ? `Buy ${cv0.s} only on a strong close between ${cv0.trigger} and ${cv0.max_buy} (above the trigger, near the day's high, checked near 3:15 pm); stop ${cv0.stop}; ${p.size.toFixed(2)}% of capital = ${Math.max(0, Math.floor((capital * p.size / 100) / Math.max(0.01, cv0.trigger - cv0.stop)))} shares on ₹${capital} (${cv0.setup}, confidence ${cv0.score}). Analytics, not advice.`
     : orderText(board0, p.size);
   const copy = async () => { try { await navigator.clipboard?.writeText(text); setCopied(true); } catch { setCopied(false); } };
   return (
     <Block n={4} title="How much?" open={["tonight", "TONIGHT"]} onNav={onNav}>
+      <div className="dk-size2"><div>
       {ok ? <p className="desk-size" data-el="D4-SIZE">{`${pct(p.size)} of capital per trade`}</p> : <Missing el="D4-SIZE">Size not read tonight: the setups file or its mood multiplier is missing.</Missing>}
       {!d.lp && <Missing>Lab file missing: evidence step assumed at full size.</Missing>}
       {!d.sb && <Missing>Leader dip ledger missing: brake step assumed off.</Missing>}
       {ok && <Waterfall steps={steps} base={p.base} />}
+      </div><div>
+      {ok && cv0 && (() => {
+        const perShare = cv0.trigger - cv0.stop, riskRs = capital * p.size / 100;
+        const shares = perShare > 0 ? Math.floor(riskRs / perShare) : 0, value = shares * cv0.trigger, atRisk = shares * perShare;
+        const vPct = capital > 0 ? Math.min(100, (value / capital) * 100) : 0, rPct = capital > 0 ? Math.min(100, (atRisk / capital) * 100) : 0;
+        return (
+          <div className="dk-sizer" data-el="D4-SIZER" data-shares={shares} data-chart-label="1">
+            <label className="dk-sz-in">my account ₹ <input type="number" min={10000} step={10000} value={capital} onChange={(e) => saveCapital(Math.max(0, Number(e.target.value) || 0))} aria-label="Account size in rupees" data-el="D4-CAPITAL" />
+              <input type="range" min={50000} max={2000000} step={10000} value={Math.min(2000000, Math.max(50000, capital))} onChange={(e) => saveCapital(Number(e.target.value))} aria-label="Account size slider" /></label>
+            <p className="dk-sz-big" data-el="D4-SHARES">{shares > 0 ? <>{shares.toLocaleString("en-IN")} shares of {cv0.s}</> : <>Too small for 1 share of {cv0.s}</>}</p>
+            <div className="dk-sz-bar" role="img" aria-label={`position ₹${num(Math.round(value))} is ${vPct.toFixed(0)}% of the account; ₹${num(Math.round(atRisk))} at risk`} title={`Risk a trade = ${pct(p.size)} of ₹${num(capital)} = ₹${num(Math.round(riskRs))}; risk a share = trigger − stop = ₹${num(Number(perShare.toFixed(2)))}; shares = floor(risk ÷ risk a share).`}><i style={{ width: `${vPct}%` }} /><em style={{ width: `${rPct}%` }} /></div>
+            <span className="desk-grey">₹{num(Math.round(value))} position ({vPct.toFixed(0)}% of account) · ₹{num(Math.round(atRisk))} lost if the stop hits</span>
+          </div>
+        );
+      })()}
+      </div></div>
       <div className="desk-order" data-act="1" data-el="D4-ORDER">
         {top ? (
           <span className="desk-otext" data-el="D4-TEXT" data-source={cv0 ? "conviction" : "board"} title={`${cv0 ? "conviction.json focus[0]" : "setups.json deskBoard[0]"}; old board top: ${board0?.s ?? "none"}; ${text}`}>

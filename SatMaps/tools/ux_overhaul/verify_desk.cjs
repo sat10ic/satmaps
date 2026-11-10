@@ -177,7 +177,7 @@ async function payloads(page) {
         const ui = await page.evaluate(() => ({
           tiles: [...document.querySelectorAll('[data-el="DE-TILE"]')].map((t) => [t.getAttribute('data-family'), t.getAttribute('data-word')]),
           regime: document.querySelector('[data-el="D-EDGE"]')?.getAttribute('data-regime'),
-          rows: [...document.querySelectorAll('[data-el="D3-ROW"]')].map((r) => ({ s: r.getAttribute('data-sym'), c: r.getAttribute('data-confidence'), score: r.querySelector('[data-el="D3-BAR"]')?.getAttribute('data-score'), segs: r.querySelectorAll('.dkc-seg').length, ruler: !!r.querySelector('[data-el="D3-RULER"]'), text: r.innerText })),
+          rows: [...document.querySelectorAll('[data-el="D3-ROW"]')].map((r) => ({ s: r.getAttribute('data-sym'), c: r.getAttribute('data-confidence'), score: r.getAttribute('data-score'), segs: r.querySelectorAll('.dk-ring-seg').length, ruler: !!r.querySelector('[data-el="D3-SPARK"]'), text: r.innerText })),
           answer: document.querySelector('[data-el="D3-ANSWER"]')?.textContent ?? '', edge: document.querySelector('[data-el="DE-ANSWER"]')?.textContent ?? '',
         }));
         const here = eb.families.filter((f) => f.tonight_word === 'edge here').map((f) => f.family).sort().join(',');
@@ -187,7 +187,31 @@ async function payloads(page) {
         const d4 = await page.evaluate(() => { const e = document.querySelector('[data-el="D4-TEXT"]'); return e ? [e.getAttribute('data-source'), e.textContent] : null; });
         add(`${t} D4 order names the top conviction name (owner decision 10 Nov)`, d4 ? d4.join(' | ') : 'none', !!d4 && (cv.focus.length === 0 ? d4[0] === 'board' : d4[0] === 'conviction' && d4[1].includes(cv.focus[0].s)));
         add(`${t} D3 rows = conviction focus, same order and scores`, ui.rows.map((r) => `${r.s} ${r.score}`).join(' | '), ui.rows.length === cv.focus.length && cv.focus.every((f, i) => ui.rows[i]?.s === f.s && Number(ui.rows[i]?.score) === f.score && ui.rows[i]?.c === f.confidence));
-        add(`${t} D3 every row: stacked bar + ruler + trigger and stop numbers`, ui.rows.map((r) => `${r.segs}seg`).join(' '), ui.rows.every((r, i) => r.segs >= 3 && r.ruler && r.text.replace(/,/g, '').includes(String(Math.round(cv.focus[i].stop)).slice(0, 3))));
+        add(`${t} D3 every card: confidence ring (3+ arcs) + price line + trigger and stop numbers`, ui.rows.map((r) => `${r.segs}seg`).join(' '), ui.rows.every((r, i) => r.segs >= 3 && r.ruler && r.text.replace(/,/g, '').includes(String(Math.round(cv.focus[i].stop)).slice(0, 3))));
+        // dashboard pass (10 Nov): gauge, matrix selection, card selection -> sizer, hover readout
+        const dash = await page.evaluate(() => ({ gauge: document.querySelector('[data-el="D1-GAUGE"]')?.getAttribute('data-value'), det: document.querySelector('[data-el="DE-DETAIL"]')?.getAttribute('data-family'), shares: document.querySelector('[data-el="D4-SIZER"]')?.getAttribute('data-shares'), sharesText: document.querySelector('[data-el="D4-SHARES"]')?.textContent ?? '', cap: document.querySelector('[data-el="D4-CAPITAL"]')?.value, sizeText: document.querySelector('[data-el="D4-SIZE"]')?.textContent ?? '', sparks: [...document.querySelectorAll('[data-el="D3-SPARK"]')].map((e) => Number(e.getAttribute('data-n'))) }));
+        add(`${t} D1 gauge value = edge_book regime.breadth_pct`, `${dash.gauge} vs ${eb.regime.breadth_pct}`, Number(dash.gauge) === eb.regime.breadth_pct);
+        const sizePct = parseFloat(dash.sizeText), f0 = cv.focus[0];
+        const expShares = f0 ? Math.floor((Number(dash.cap) * sizePct / 100) / (f0.trigger - f0.stop)) : null;
+        add(`${t} D4 sizer shares = floor(account x size% / (trigger - stop)) for the selected card`, `${dash.shares} vs ${expShares} (${dash.sharesText})`, !f0 || (Number(dash.shares) === expShares && dash.sharesText.includes(f0.s)));
+        add(`${t} D3 every card draws a price line from the footprint file (2+ closes)`, dash.sparks.join(','), dash.sparks.length === cv.focus.length && dash.sparks.every((n) => n >= 2));
+        if (cv.focus.length > 1) {
+          await page.locator('[data-el="D3-ROW"]').nth(1).click(); await page.waitForTimeout(200);
+          const after = await page.evaluate(() => [document.querySelector('[data-el="D4-SHARES"]')?.textContent ?? '', document.querySelector('[data-el="D4-TEXT"]')?.textContent ?? '', document.querySelectorAll('[data-el="D3-ROW"].is-sel').length]);
+          add(`${t} click a card: sizer and order line switch to that name`, after.join(' | '), after[0].includes(cv.focus[1].s) && after[1].includes(cv.focus[1].s) && after[2] === 1);
+          await page.locator('[data-el="D3-ROW"]').nth(0).click(); await page.waitForTimeout(150);
+        }
+        const other = eb.families.find((f) => f.family !== dash.det && (f.family !== 'AVWAP_PP' || f.tonight.with_plan > 0));
+        if (other) {
+          await page.locator(`[data-el="DE-TILE"][data-family="${other.family}"] .dk-mx-name`).click(); await page.waitForTimeout(200);
+          const det2 = await page.evaluate(() => document.querySelector('[data-el="DE-DETAIL"]')?.getAttribute('data-family'));
+          add(`${t} click a setup type: detail panel switches to it`, `${dash.det} -> ${det2}`, det2 === other.family);
+          await page.locator(`[data-el="DE-TILE"][data-family="${other.family}"] .dk-mx-name`).click(); await page.waitForTimeout(150);
+        }
+        await page.locator('.dk-mx-cell').first().hover(); await page.waitForTimeout(150);
+        const tipText = await page.evaluate(() => document.querySelector('[data-el="DK-TIP"]')?.textContent ?? '');
+        add(`${t} hover a matrix cell: tooltip names trades and likely range`, tipText.slice(0, 90), /trades since 2020/.test(tipText) && /likely range/.test(tipText));
+        await page.mouse.move(5, 5);
         add(`${t} D3 answer states the high-confidence count from the payload`, ui.answer, cv.counts.high === 0 || ui.answer.startsWith(String(cv.counts.high)));
       }
       if (width === 1600) {
