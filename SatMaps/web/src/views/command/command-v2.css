@@ -58,11 +58,15 @@
 
 /* block 3: industries as stacked bars */
 .c2-ind { display: flex; flex-direction: column; gap: 3px; }
-.c2-irow { display: grid; grid-template-columns: 170px minmax(0, 1fr) 20px; column-gap: 10px; align-items: center; min-height: 24px; }
-.c2-iname { font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c2-irow { display: grid; grid-template-columns: 170px 110px minmax(0, 1fr) 20px; column-gap: 10px; align-items: center; min-height: 24px; }
+.c2-itrack { display: block; min-width: 0; }
+.c2-inames { display: flex; flex-wrap: wrap; gap: 0 8px; min-width: 0; }
+.c2-ibtn { all: unset; cursor: pointer; font: 600 12px/1.35 "IBM Plex Mono", ui-monospace, Consolas, monospace; text-decoration: underline; text-underline-offset: 2px; }
+.c2-ibtn:focus-visible { outline: 2px solid var(--text); }
+.c2-iname { font-size: 12px; color: var(--text-2); line-height: 1.15; }
 .c2-irow em { font-style: normal; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); }
 .c2-istack { display: flex; height: 18px; gap: 2px; min-width: 40px; }
-.c2-iseg { flex-basis: 0; min-width: 0; background: var(--text); border: 0; padding: 0 3px; cursor: pointer; overflow: hidden; display: flex; align-items: center; }
+.c2-iseg { flex-basis: 0; min-width: 0; background: var(--text); display: block; }
 .c2-iseg span { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--page); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .c2-iseg:hover, .c2-iseg:focus-visible { background: var(--text-2); outline: none; }
 
@@ -82,7 +86,7 @@
 
 /* ---------- 9 Nov redesign ---------- */
 .c2-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.c2-left .c2-row { min-height: 28px; }
+.c2-left .c2-row { min-height: 27px; }
 .c2-nofp { grid-column: 1 / 3; align-self: end; line-height: 1.2; }
 .c2-key-ring { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--page), 0 0 0 3.5px var(--text); margin: 0 2px 0 12px; }
 .c2-key-dash { display: inline-block; width: 18px; border-top: 1px dashed var(--text-2); margin-left: 10px; }
@@ -141,13 +145,11 @@
   .c2-score { grid-column: 2 / -1; }
   .c2-fp { grid-column: auto; }
   .c2-move { grid-column: 1; } .c2-card { grid-column: 2 / -1; }
-  .c2-irow { grid-template-columns: 110px minmax(0, 1fr) 16px; }
+  .c2-irow { grid-template-columns: 104px 60px minmax(0, 1fr) 14px; column-gap: 6px; }
   .c2-iname { white-space: normal; overflow: visible; line-height: 1.15; }
-  .c2-iseg span { display: none; }
   .c2-why { white-space: normal; overflow: visible; }
   .c2-rhead.is-small { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .c2-drow { grid-template-columns: 96px minmax(0, 1fr); }
-  .c2-iseg.is-widest span { display: inline; }
   .c2-cells, .c2-sighead { grid-column: 1 / 3; }
   .c2-tally > span:not(.c2-cells) { display: none; }
   .c2-nofp { grid-column: 1 / -1; }
@@ -158,3 +160,5 @@
   .c2-lane.is-axis > span:first-child { display: none; }
   .c2-ruler { grid-column: 1 / -1; }
 }
+@media (max-width: 760px) { .c2 .t2-cap { flex-wrap: wrap; white-space: normal; min-width: 0; max-width: 100%; } .c2 .t2-cap > * { min-width: 0; } .c2 .t2-rib { min-width: 0; max-width: 100%; overflow: hidden; } }
+@media (max-width: 760px) { .c2 .t2-cap > span { white-space: normal; overflow-wrap: anywhere; flex: 1 1 100%; } }

@@ -6,6 +6,7 @@ import { RetiredRadarViews } from "@/views/radar/RetiredRadarViews";
 import { RetiredTonightViews } from "@/views/tonight/RetiredTonightViews";
 import { RetiredCardViews } from "@/views/today/edge/RetiredCardViews";
 import { RetiredIpoViews } from "@/views/ipo/RetiredIpoViews";
+import { EdgeTable, EdgePointer } from "./EdgeTable";
 /* LAB v2 (overhaul v2 grammar pass, 9 Nov 2026). Brief: design/ux_overhaul/briefs/V2_LAB_2026-11.md.
    One question: is the edge working, and how sure are we? Face = band + hero + four pictures (LabV2Face.tsx). Depth = the v1 sections, unchanged,
    in drawers that mount on open (every lane, every study, ledger detail, engine, feeds, pullback map, feature registry, doors) and LAB › Retired.
@@ -220,6 +221,7 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
       <main className="lb2">
         <LabBand ds={ds.doc} cal={cal.doc} phase={ms.doc?.phase?.value ?? ds.doc?.state?.phase ?? null} small={small} />
         <LabHero lanes={lanes} />
+        <EdgePointer />
         <div className="lb2-grid">
           <Block n={1} q="Where does each idea stand?"><Ladder lanes={lanes} ledgers={led.doc?.lanes ?? null} /></Block>
           <Block n={2} q="Does it work in this mood?"><MoodStrip ds={ds.doc} ledger={L as LabLedger | null} /></Block>
@@ -228,6 +230,7 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
         </div>
         <p className="coherence-explainer lb2-explain" data-explains="lab">{LAB_V2_EXPLAIN}</p>
         <div className="lb2-drow" data-el="LB2-DRAWERS">
+          <Drawer k="edge" title="Edge table (16 years)">{() => <EdgeTable />}</Drawer>
           <Drawer k="lanes" title="Every lane">{() => (
         <section className="cm-card lb-ladder" aria-label="Maturity ladder">
           <div className="cm-h">

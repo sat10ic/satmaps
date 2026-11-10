@@ -53,7 +53,7 @@ export function Band({ ds, cal, ms, small, ready, legacy }: { ds: V2Strip | null
     <section className="su2-band" data-el="S2-BAND">
       <div className="su2-head">
         <p className="su2-h1" data-el="S2-HEAD-SMALL"><HoverTerm term={`Effective state ${eff ?? "not read"}`} detail={`decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${legacy}`}>{tierHeadline(eff, "small")}</HoverTerm></p>
-        <p className="su2-h2" data-el="S2-HEAD-LARGE">{tierHeadline(router, "large")}{phase ? ` · ${PHASE_WORDS[phase] ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` · ${days} sessions since the washout` : ""}</p>
+        <p className="su2-h2" data-el="S2-HEAD-LARGE">{tierHeadline(router, "large")}{phase ? ` · ${(phase === "BOUNCE" ? "rebounding" : PHASE_WORDS[phase]) ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` · ${days} sessions since the washout` : ""}</p>
         {ms?.backdrop_sentence && <p className="su2-back" data-el="S2-BACKDROP" title="Backdrop L0–L4 from market_state.json backdrop_sentence; each desk row adds its own holdings (L5) and pattern (L6) in its hover.">{ms.backdrop_sentence}</p>}
       </div>
       <div className="su2-rib">
@@ -151,8 +151,8 @@ function Ruler({ x }: { x: V2Row }) {
   );
 }
 
-export function DeskList({ rows, stocks, onOpen, onNav, basis, basisHover, small }: {
-  rows: V2Row[]; stocks: Record<string, { graded?: { score_0_100?: number | null } | null }>; small?: boolean;
+export function DeskList({ rows, stocks, onOpen, onNav, basis, basisHover, small, edgeWord }: {
+  rows: V2Row[]; stocks: Record<string, { graded?: { score_0_100?: number | null } | null }>; small?: boolean; edgeWord?: Record<string, string>;
   onOpen: (s: string) => void; onNav: (t: string) => void; basis: string; basisHover?: string;
 }) {
   const [open, setOpen] = useState<string | null>(null);
@@ -184,7 +184,7 @@ export function DeskList({ rows, stocks, onOpen, onNav, basis, basisHover, small
                 data-weak={weak ? "true" : "false"} data-weak-reason={weak ?? undefined} data-tier={x.tier} title={x.hover}
                 onClick={() => setOpen(isOpen ? null : x.s)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(isOpen ? null : x.s); } }}>
                 <span className={"su2-rk" + (x.tier === "STRICT_READY" ? "" : " is-near")} data-chart-label>{x.rank}</span>
-                <span className="su2-nm"><button type="button" className="su2-sym" onClick={(e) => { e.stopPropagation(); onOpen(x.s); }}>{x.s}</button><Sketch k={x.setupKey} /></span>
+                <span className="su2-nm"><button type="button" className="su2-sym" onClick={(e) => { e.stopPropagation(); onOpen(x.s); }}>{x.s}</button><Sketch k={x.setupKey} />{edgeWord?.[x.s] && <i className={"su2-edge" + (edgeWord[x.s] === "edge here" ? " is-here" : edgeWord[x.s] === "no edge on file" ? " is-none" : "")} data-el="S2-EDGE" data-word={edgeWord[x.s]} title={`This setup type in tonight's market: ${edgeWord[x.s]} (16-year after-cost table, edge_book.json)`} />}</span>
                 <span className="su2-sc">{score == null ? <span className="su2-grey">older rules {fmt(x.legacyScore, 0)}</span> : <><i className="su2-strack"><em style={{ width: `${Math.max(0, Math.min(100, score))}%` }} /></i><b data-chart-label>{Math.round(score)}</b></>}</span>
                 <SubBars x={x} />
                 <Ruler x={x} />

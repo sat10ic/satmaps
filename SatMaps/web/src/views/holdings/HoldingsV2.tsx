@@ -93,7 +93,7 @@ function Band({ ds, cal, ms, small, ready }: { ds: Strip | null; cal: MoodCal | 
     <section className="t2-band" data-el="H2-BAND">
       <div className="t2-head">
         <p className="t2-h1" data-el="H2-HEAD-SMALL"><HoverTerm term={`Effective state ${eff ?? "not read"}`} detail={`decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}.`}>{tierHeadline(eff, "small")}</HoverTerm></p>
-        <p className="t2-h2" data-el="H2-HEAD-LARGE">{tierHeadline(router, "large")}{phase ? ` · ${PHASE_WORDS[phase] ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` · ${days} sessions since the washout` : ""}</p>
+        <p className="t2-h2" data-el="H2-HEAD-LARGE">{tierHeadline(router, "large")}{phase ? ` · ${(phase === "BOUNCE" ? "rebounding" : PHASE_WORDS[phase]) ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` · ${days} sessions since the washout` : ""}</p>
       </div>
       <div className="t2-rib">
         {cells.length > 1 ? <StateRibbon cells={cells} label="Large-cap mood by session, last 120 sessions, today outlined at the right" /> : <p className="t2-grey">Mood history not built yet.</p>}

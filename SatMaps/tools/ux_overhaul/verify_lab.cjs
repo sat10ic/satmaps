@@ -139,7 +139,17 @@ function visuals() {
 
     // drawers: closed by default, each opens and renders
     const dk = await page.evaluate(() => [...document.querySelectorAll('[data-el=LB2-DRAWERS] > details[data-drawer]')].map((d) => ({ k: d.dataset.drawer, open: d.open })));
-    check(dk.length === 8 && dk.every((d) => !d.open), 'eight drawers, all closed', dk);
+    check(dk.length === 9 && dk.every((d) => !d.open), 'nine drawers (edge table added 10 Nov), all closed', dk);
+    { // edge table drawer: opens, counts equal edge_book.json
+      const fs = require('fs'), path = require('path'); const eb = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'web', 'public', 'data', 'edge_book.json'), 'utf8'));
+      const REG = ['BULL', 'CHOP', 'BEAR']; const keep = eb.families.reduce((n, f) => n + REG.filter((r) => f.by_regime[r] && f.by_regime[r].verdict === 'KEEP').length, 0);
+      const ptr = await page.locator('[data-el=LB2-EDGEPTR]').innerText().catch(() => '');
+      check(ptr.includes(`${keep} of `), 'LAB face pointer states the edge-cell count from edge_book.json', ptr);
+      await page.locator('details[data-drawer="edge"] > summary').click(); await page.waitForSelector('[data-el=LBE]', { timeout: 15000 });
+      const t = await page.evaluate(() => ({ rows: document.querySelectorAll('[data-el=LBE] .lbe-grid:first-of-type .lbe-row[data-family]').length, keep: document.querySelectorAll('[data-el=LBE] .lbe-row[data-family] .lbe-cell[data-verdict=KEEP]').length, now: document.querySelectorAll('[data-el=LBE] .lbe-row[data-family] .lbe-cell.is-now').length }));
+      check(t.rows === eb.families.length && t.keep === keep && t.now === eb.families.length, 'Edge table drawer: one row per setup type, green cells = payload edge cells, tonight column outlined', t);
+      await page.locator('details[data-drawer="edge"] > summary').click();
+    }
     const opened = [];
     for (const d of dk) {
       await page.click(`details[data-drawer=${d.k}] > summary`); await page.waitForTimeout(d.k === 'pullback' || d.k === 'engine' ? 1500 : 300);

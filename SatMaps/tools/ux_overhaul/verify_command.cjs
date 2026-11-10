@@ -206,11 +206,11 @@ function visuals() {
     check(w390.main <= w390.client + 1, 'COMMAND body has no horizontal overflow at 390 (shared masthead excluded)', w390);
     const f390 = await page.evaluate(() => {
       const sz = sel => [...document.querySelectorAll(sel)].map(t => { const svg = t.ownerSVGElement, vb = svg.viewBox.baseVal, sc = vb && vb.width ? svg.getBoundingClientRect().width / vb.width : 1; return +(parseFloat(getComputedStyle(t).fontSize) * sc).toFixed(1); });
-      const seg = [...document.querySelectorAll('[data-el=C2-IND] .c2-iseg.is-widest span')].filter(s => getComputedStyle(s).display !== 'none').length;
+      const seg = [...document.querySelectorAll('[data-el=C2-IND] .c2-irow')].filter(r => { const b = [...r.querySelectorAll('.c2-inames .c2-ibtn')]; return b.length > 0 && b.length === r.querySelectorAll('.c2-iseg').length && b.every(x => x.getBoundingClientRect().right <= 391); }).length;
       return {ready:sz('[data-el=C2-READY] svg text'), lanes:sz('[data-el=C2-COACH] svg text'), seg, rows:document.querySelectorAll('[data-el=C2-IND] .c2-irow').length};
     });
     check([...f390.ready, ...f390.lanes].every(x => x >= 12), 'At 390 block 2 and block 5 labels render at >= 12 px', f390);
-    check(f390.seg === f390.rows, 'At 390 each industry bar names its widest segment', f390);
+    check(f390.seg === f390.rows, 'At 390 each industry row prints every name whole beside its bar (no clipped names)', f390);
     await ctx.close();
     // LAB › Retired keeps the v1 face
     const c2 = await browser.newContext({viewport:{width:1600,height:1000}}); const p2 = await c2.newPage();

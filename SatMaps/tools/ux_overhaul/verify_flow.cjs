@@ -49,7 +49,7 @@ function faceWords(withLabels) {
   const up20 = new Set((slice.groups?.industry || []).filter((g) => Array.isArray(g.up20) && g.up20.length).map((g) => g.name));
   const eff = ds.state?.effective_state ?? ds.state?.small_mid_state; const mood = MOOD[eff] ?? null;
 
-  const browser = await chromium.connectOverCDP(CDP);
+  const browser = process.env.UX_CDP ? await chromium.connectOverCDP(CDP) : await chromium.launch({ headless: true }); // no CDP endpoint given: launch a browser (cloud / CI)
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));

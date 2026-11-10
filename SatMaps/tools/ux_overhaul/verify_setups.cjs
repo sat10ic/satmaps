@@ -60,7 +60,13 @@ function faceWords() {
     // hero
     const ready = D.gateBottleneck?.tiers?.STRICT_READY ?? 0, deskN = (D.deskBoard||[]).length;
     const hero = await page.locator('[data-el=S2-HERO]').innerText();
-    check(hero.startsWith(`${ready} setups are ready tonight; ${deskN} are on the desk.`), 'Hero numbers = tiers.STRICT_READY and deskBoard length', hero);
+    { // 10 Nov: with the edge book present the hero reads "<ready> setups ready; <k> of <desk> desk names have an edge here." (k from edge_book.json desk_check)
+      const fs = require('fs'), path = require('path'); let eb = null; try { eb = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'web', 'public', 'data', 'edge_book.json'), 'utf8')); } catch { eb = null; }
+      const exp = eb?.desk_check ? `${ready} setups ready; ${eb.desk_check.with_edge_here} of ${eb.desk_check.total} desk names have an edge here.` : null;
+      check(exp ? hero === exp && eb.desk_check.total === deskN : hero.startsWith(`${ready} setups are ready tonight; ${deskN} are on the desk.`), 'Hero numbers = tiers.STRICT_READY, deskBoard length and edge_book desk_check', { hero, exp });
+      const marks = await page.$$eval('[data-el=S2-EDGE]', (els) => els.map((e) => e.getAttribute('data-word')));
+      check(!eb?.desk_check || (marks.length === eb.desk_check.rows.length && marks.filter((w) => w === 'edge here').length === eb.desk_check.with_edge_here), 'Every desk row carries its edge mark = edge_book desk_check', marks);
+    }
     // blocks
     const order = await page.locator('section.su2-block').evaluateAll(els => els.map(e => [e.dataset.el, e.querySelector('h2')?.innerText ?? '']));
     check(JSON.stringify(order.map(o=>o[0]))===JSON.stringify(['S2-B1','S2-B2','S2-B3','S2-B4']) && order.every(o=>o[1].trim().endsWith('?')), 'Four blocks in order, each a question', order);

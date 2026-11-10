@@ -2,22 +2,699 @@
   "route": "ipo",
   "contract": "V2_IPO_2026-11",
   "base": "http://127.0.0.1:5300",
-  "generatedAt": "2026-11-10T20:17:55.569Z",
-  "passed": 0,
-  "total": 2,
+  "generatedAt": "2026-11-10T21:03:16.962Z",
+  "passed": 53,
+  "total": 53,
   "results": [
     {
-      "pass": false,
-      "message": "Verifier ran to completion",
+      "pass": true,
+      "message": "Fits one 1600x1000 viewport (drawers closed)",
       "details": {
-        "error": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5300/#ipo\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5300/#ipo\", waiting until \"domcontentloaded\"\u001b[22m\n"
+        "scrollH": 1000
       }
     },
     {
-      "pass": false,
-      "message": "Mobile verifier ran to completion",
+      "pass": true,
+      "message": "Band headline = effective_state (small and mid caps)",
       "details": {
-        "error": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5300/#ipo\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5300/#ipo\", waiting until \"domcontentloaded\"\u001b[22m\n"
+        "hs": "Mood: bumpy for small and mid caps (choppy)",
+        "eff": "CHOPPY"
+      }
+    },
+    {
+      "pass": true,
+      "message": "Band side line = router (large caps)",
+      "details": {
+        "hl": "large caps sunny (expanding) · rebounding · 10 sessions since the washout",
+        "router": "EXPANDING"
+      }
+    },
+    {
+      "pass": true,
+      "message": "Ribbon: 120 sessions at 1600, 40 px, today outlined last",
+      "details": {
+        "n": 120,
+        "today": true,
+        "h": 40
+      }
+    },
+    {
+      "pass": true,
+      "message": "Three blocks in order, each headed by a question",
+      "details": [
+        {
+          "el": "I2-B1",
+          "q": "1Which listings are near their 20-session high?"
+        },
+        {
+          "el": "I2-B2",
+          "q": "2Does the shallow-narrow base work in bumpy markets?"
+        },
+        {
+          "el": "I2-B3",
+          "q": "3What are the other 126 doing?"
+        }
+      ]
+    },
+    {
+      "pass": true,
+      "message": "Answer line = worth-watching tiles first, then the count that is only near its 20-session high (payload nearBuy)",
+      "details": {
+        "ans": "3 new listings are worth watching tonight; 4 more are only near their 20-session high.",
+        "near": 7,
+        "worthN": 3,
+        "restN": 4
+      }
+    },
+    {
+      "pass": true,
+      "message": "Tiles = the payload nearBuy set (names equal)",
+      "details": {
+        "tiles": [
+          "LALITHAA",
+          "JPL",
+          "INDOMIM",
+          "CREDENT",
+          "CMRGREEN",
+          "BONFIG",
+          "ZETWERK"
+        ],
+        "expected": [
+          "BONFIG",
+          "CMRGREEN",
+          "CREDENT",
+          "INDOMIM",
+          "JPL",
+          "LALITHAA",
+          "ZETWERK"
+        ]
+      }
+    },
+    {
+      "pass": true,
+      "message": "Worth-watching tiles come first (rank basis)",
+      "details": [
+        [
+          "LALITHAA",
+          true
+        ],
+        [
+          "JPL",
+          true
+        ],
+        [
+          "INDOMIM",
+          true
+        ],
+        [
+          "CREDENT",
+          false
+        ],
+        [
+          "CMRGREEN",
+          false
+        ],
+        [
+          "BONFIG",
+          false
+        ],
+        [
+          "ZETWERK",
+          false
+        ]
+      ]
+    },
+    {
+      "pass": true,
+      "message": "Each tile chart: price path, IPO-price and buy-point rules, 5% zone, today dot",
+      "details": [
+        {
+          "rules": 2,
+          "zone": true,
+          "dot": true,
+          "path": true
+        },
+        {
+          "rules": 2,
+          "zone": true,
+          "dot": true,
+          "path": true
+        },
+        {
+          "rules": 2,
+          "zone": true,
+          "dot": true,
+          "path": true
+        },
+        {
+          "rules": 2,
+          "zone": true,
+          "dot": true,
+          "path": true
+        },
+        {
+          "rules": 2,
+          "zone": true,
+          "dot": true,
+          "path": true
+        },
+        {
+          "rules": 2,
+          "zone": true,
+          "dot": true,
+          "path": true
+        },
+        {
+          "rules": 2,
+          "zone": true,
+          "dot": true,
+          "path": true
+        }
+      ]
+    },
+    {
+      "pass": true,
+      "message": "Tile chart labels do not collide",
+      "details": []
+    },
+    {
+      "pass": true,
+      "message": "Each tile ruler: buy-point diamond, today dot, wrong-below tick when a base low exists, distance label = payload dist",
+      "details": [
+        {
+          "s": "LALITHAA",
+          "ok": true,
+          "buy": true,
+          "today": true,
+          "wrong": true,
+          "end": [
+            "wrong below ₹334",
+            "4.1% below buy point"
+          ]
+        },
+        {
+          "s": "JPL",
+          "ok": true,
+          "buy": true,
+          "today": true,
+          "wrong": true,
+          "end": [
+            "wrong below ₹1381",
+            "4.6% below buy point"
+          ]
+        },
+        {
+          "s": "INDOMIM",
+          "ok": true,
+          "buy": true,
+          "today": true,
+          "wrong": true,
+          "end": [
+            "wrong below ₹1032",
+            "4.7% below buy point"
+          ]
+        },
+        {
+          "s": "CREDENT",
+          "ok": true,
+          "buy": true,
+          "today": true,
+          "wrong": true,
+          "end": [
+            "wrong below ₹292",
+            "0.3% below buy point"
+          ]
+        },
+        {
+          "s": "CMRGREEN",
+          "ok": true,
+          "buy": true,
+          "today": true,
+          "wrong": true,
+          "end": [
+            "wrong below ₹191",
+            "1.4% below buy point"
+          ]
+        },
+        {
+          "s": "BONFIG",
+          "ok": true,
+          "buy": true,
+          "today": true,
+          "wrong": true,
+          "end": [
+            "low since the high ₹658",
+            "1.9% below 20-session high"
+          ]
+        },
+        {
+          "s": "ZETWERK",
+          "ok": true,
+          "buy": true,
+          "today": true,
+          "wrong": true,
+          "end": [
+            "low since the high ₹155",
+            "4.2% below 20-session high"
+          ]
+        }
+      ]
+    },
+    {
+      "pass": true,
+      "message": "No boxed why-chips or verdict pills on the face"
+    },
+    {
+      "pass": true,
+      "message": "Verdict word is plain text (no border)",
+      "details": [
+        [
+          "LALITHAA",
+          "Setup ready",
+          "none"
+        ],
+        [
+          "JPL",
+          "Watch",
+          "none"
+        ],
+        [
+          "INDOMIM",
+          "Watch",
+          "none"
+        ],
+        [
+          "CREDENT",
+          "Wait",
+          "none"
+        ],
+        [
+          "CMRGREEN",
+          "No setup",
+          "none"
+        ],
+        [
+          "BONFIG",
+          "Window over",
+          "none"
+        ],
+        [
+          "ZETWERK",
+          "Window over",
+          "none"
+        ]
+      ]
+    },
+    {
+      "pass": true,
+      "message": "One label phrase per tile, at most 6 words",
+      "details": [
+        "Shallow wide",
+        "IPO flag",
+        "Deep narrow",
+        "Deep wide",
+        "Deep wide",
+        "no base class yet",
+        "no base class yet"
+      ]
+    },
+    {
+      "pass": true,
+      "message": "Block 1 header: rank basis + \"all states (no per-mood data yet)\"",
+      "details": {
+        "b1": "sorted: worth watching first · all states (no per-mood data yet)"
+      }
+    },
+    {
+      "pass": true,
+      "message": "Block 3 prints \"all states (no per-mood data yet)\""
+    },
+    {
+      "pass": true,
+      "message": "Block 2 prints \"in this state\"",
+      "details": {
+        "b2": "2Does the shallow-narrow base work in bumpy markets?\nall states\n\nin this state · studies to 3 Nov\n\nShallow narrow\nWorks in bumpy markets\n159 cases\n\nbar = gain over random picks 20 sessions later, in d"
+      }
+    },
+    {
+      "pass": true,
+      "message": "Block 2 shows this mood only by default, n from by_mood",
+      "details": {
+        "rows": [
+          {
+            "mood": "bumpy",
+            "n": 159,
+            "bar": true,
+            "works": true,
+            "verdict": "Works in bumpy markets"
+          }
+        ],
+        "mood": "bumpy",
+        "n": 159
+      }
+    },
+    {
+      "pass": true,
+      "message": "Verdict word carries the mood",
+      "details": {
+        "got": "Works in bumpy markets",
+        "expV": "Works in bumpy markets"
+      }
+    },
+    {
+      "pass": true,
+      "message": "Bar drawn only when n >= 20; green only on Works",
+      "details": [
+        {
+          "mood": "bumpy",
+          "n": 159,
+          "bar": true,
+          "works": true,
+          "verdict": "Works in bumpy markets"
+        }
+      ]
+    },
+    {
+      "pass": true,
+      "message": "One click \"all states\" shows every mood row with its own n",
+      "details": [
+        {
+          "mood": "sunny",
+          "n": 93,
+          "bar": true,
+          "works": true,
+          "verdict": "Works in sunny markets"
+        },
+        {
+          "mood": "bumpy",
+          "n": 159,
+          "bar": true,
+          "works": true,
+          "verdict": "Works in bumpy markets"
+        },
+        {
+          "mood": "stormy",
+          "n": 24,
+          "bar": true,
+          "works": false,
+          "verdict": "Being tested in stormy markets"
+        }
+      ]
+    },
+    {
+      "pass": true,
+      "message": "Scope line switches to \"all states\""
+    },
+    {
+      "pass": true,
+      "message": "Second click returns to this state only"
+    },
+    {
+      "pass": true,
+      "message": "Young-listing rule line displayed (graded, never blocked)"
+    },
+    {
+      "pass": true,
+      "message": "Stacked bar sums to the others and matches the payload split",
+      "details": {
+        "seg": [
+          {
+            "k": "ipv2-seg is-rest",
+            "n": 72
+          },
+          {
+            "k": "ipv2-seg is-up",
+            "n": 24
+          },
+          {
+            "k": "ipv2-seg is-down",
+            "n": 30
+          }
+        ],
+        "payload": {
+          "others": 126,
+          "rest": 72,
+          "up": 24,
+          "down": 30
+        }
+      }
+    },
+    {
+      "pass": true,
+      "message": "Block 3 question carries the count of the others",
+      "details": {
+        "q3": "3What are the other 126 doing?"
+      }
+    },
+    {
+      "pass": true,
+      "message": "Face words <= 180 (svg, chart labels, hovers, closed drawers and shared honesty line excluded)",
+      "details": {
+        "words": 171,
+        "main": 154,
+        "drawers": 17,
+        "parts": [
+          "Mood: bumpy for small and mid caps (choppy)",
+          "large caps sunny (expanding)",
+          "· rebounding",
+          "· 10 sessions since the washout",
+          "3 new listings are worth watching tonight; 4 more are only near their 20-session high.",
+          "near = within 5% below the 20-session high",
+          "·",
+          "worth watching = IPO rules: Watch, or setup ready",
+          "1",
+          "Which listings are near their 20-session high?",
+          "sorted: worth watching first · all states (no per-mood data yet)",
+          "LALITHAA",
+          "Setup ready",
+          "Shallow wide",
+          "JPL",
+          "Watch",
+          "IPO flag",
+          "INDOMIM",
+          "Watch",
+          "Deep narrow",
+          "CREDENT",
+          "Wait",
+          "Deep wide",
+          "CMRGREEN",
+          "No setup",
+          "Deep wide",
+          "BONFIG",
+          "Window over",
+          "no base class yet",
+          "ZETWERK",
+          "Window over",
+          "no base class yet",
+          "2",
+          "Does the shallow-narrow base work in bumpy markets?",
+          "all states",
+          "in this state",
+          "· studies to",
+          "3 Nov",
+          "Shallow narrow",
+          "Works in bumpy markets",
+          "0",
+          "shallow-narrow setups tonight;",
+          "none of the 7",
+          "tiles",
+          "Young listings: watch-only for 5 sessions; no breakout before a 5-session base; tightness band max(12%, 2.2× daily range).",
+          "3",
+          "What are the other 126 doing?",
+          "today · all states (no per-mood data yet)"
+        ]
+      }
+    },
+    {
+      "pass": true,
+      "message": "Visuals on face >= v1 (v1: 7 tile charts + 1 stacked bar = 8)",
+      "details": {
+        "ribbon": 1,
+        "tileCharts": 7,
+        "rulers": 7,
+        "lift": 1,
+        "stacked": 1,
+        "vTotal": 17
+      }
+    },
+    {
+      "pass": true,
+      "message": "No Electric Blue on the face (no ACT on IPO)",
+      "details": {
+        "blueFace": 0
+      }
+    },
+    {
+      "pass": true,
+      "message": "ipo: rankBasis coherence gate",
+      "details": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "pass": true,
+      "message": "ipo: explainers coherence gate",
+      "details": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "pass": true,
+      "message": "ipo: glyphMeanings coherence gate",
+      "details": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "pass": true,
+      "message": "ipo: minN coherence gate",
+      "details": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "pass": true,
+      "message": "ipo: weakReasons coherence gate",
+      "details": {
+        "count": 0,
+        "items": []
+      }
+    },
+    {
+      "pass": true,
+      "message": "ipo: top-five weak sub-scores carry visible reasons",
+      "details": []
+    },
+    {
+      "pass": true,
+      "message": "Six drawer links"
+    },
+    {
+      "pass": true,
+      "message": "No drawer body mounted while closed"
+    },
+    {
+      "pass": true,
+      "message": "Drawer links are plain text (no boxes)",
+      "details": [
+        "none/rgba(0, 0, 0, 0)",
+        "none/rgba(0, 0, 0, 0)",
+        "none/rgba(0, 0, 0, 0)",
+        "none/rgba(0, 0, 0, 0)",
+        "none/rgba(0, 0, 0, 0)",
+        "none/rgba(0, 0, 0, 0)"
+      ]
+    },
+    {
+      "pass": true,
+      "message": "All-listings drawer lists every IPO in the window",
+      "details": {
+        "real": 133
+      }
+    },
+    {
+      "pass": true,
+      "message": "Resting part lists exactly the resting names",
+      "details": {
+        "rest": 72
+      }
+    },
+    {
+      "pass": true,
+      "message": "List header names the filtered group"
+    },
+    {
+      "pass": true,
+      "message": "What-to-do table rows = tiles, same order",
+      "details": {
+        "todo": [
+          "LALITHAA",
+          "JPL",
+          "INDOMIM",
+          "CREDENT",
+          "CMRGREEN",
+          "BONFIG",
+          "ZETWERK"
+        ]
+      }
+    },
+    {
+      "pass": true,
+      "message": "Drawer \"Changed this week\" opens and renders"
+    },
+    {
+      "pass": true,
+      "message": "Drawer \"Leading before price\" opens and renders"
+    },
+    {
+      "pass": true,
+      "message": "Drawer \"After a breakout\" opens and renders"
+    },
+    {
+      "pass": true,
+      "message": "Drawer \"Learn\" opens and renders"
+    },
+    {
+      "pass": true,
+      "message": "Clicking a tile opens the IPO panel"
+    },
+    {
+      "pass": true,
+      "message": "Escape closes the IPO panel"
+    },
+    {
+      "pass": true,
+      "message": "No runtime errors",
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "pass": true,
+      "message": "No horizontal overflow at 390 (IPO body)",
+      "details": {
+        "sw": 390,
+        "cols": 1,
+        "cells": 40,
+        "bodyOverflow": 0,
+        "minFont": 12
+      }
+    },
+    {
+      "pass": true,
+      "message": "Tiles stack one per row at 390",
+      "details": {
+        "sw": 390,
+        "cols": 1,
+        "cells": 40,
+        "bodyOverflow": 0,
+        "minFont": 12
+      }
+    },
+    {
+      "pass": true,
+      "message": "Ribbon shows 40 sessions at 390",
+      "details": {
+        "sw": 390,
+        "cols": 1,
+        "cells": 40,
+        "bodyOverflow": 0,
+        "minFont": 12
+      }
+    },
+    {
+      "pass": true,
+      "message": "Nothing on the face below 12 px at 390",
+      "details": {
+        "sw": 390,
+        "cols": 1,
+        "cells": 40,
+        "bodyOverflow": 0,
+        "minFont": 12
       }
     }
   ]

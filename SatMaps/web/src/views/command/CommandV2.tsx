@@ -97,7 +97,7 @@ export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
             <Block n={1} q={fp === "none" ? "Who stood out, strongest first?" : "Who are the big buyers, strongest first?"} open={["setups", "SETUPS"]} onNav={onNav} el="C2-B1" wide>
               <Ranked rows={rows} P={P} drFor={drFor} replay={!!replay} drm={drm} onOpen={setSym} fp={fp} tally={tally} />
             </Block>
-            <Block n={5} q="Which coaches also flag them?" el="C2-B5">
+            <Block n={5} q="Which coaches flag them?" el="C2-B5">
               <CoachLanes big={bigSet} ready={readySet} mood={mood} onOpen={setSym} />
             </Block>
           </div>
@@ -194,7 +194,7 @@ function Ranked({ rows, P, drFor, replay, drm, onOpen, fp, tally }: { rows: FpRo
       {none ? (
         <>
           <div className="c2-rgrid c2-rhead" aria-hidden="true" data-chart-label><span /><span>score · signs on, of 10</span><span className="c2-sighead">which signs · names with it</span><span>vs their cost</span><span>move</span><span>report card</span></div>
-          <div className="c2-rgrid c2-tally" data-el="C2-TALLY"><p className="c2-nofp" data-el="C2-NOFP"><i className="c2-k-hatch" /> delivery, order size: not in tonight's file</p>
+          <div className="c2-rgrid c2-tally" data-el="C2-TALLY"><p className="c2-nofp" data-el="C2-NOFP"><i className="c2-k-hatch" /> delivery and order size: not in tonight's file</p>
             <span className="c2-cells is-tally">{SIGN_KEYS.map((k) => { const n = tally.find((t) => t.key === k)?.n ?? 0, gone = k === "dvz" || k === "tz"; return <span key={k} className={`c2-tcell${gone ? " is-gone" : ""}`} title={`${SIGN_NAME[k]}: ${gone ? "not in tonight's file" : `${n} of ${rows.length} names`}`}><i style={{ height: `${gone ? 100 : Math.max(n ? 8 : 0, (n / tmax) * 100)}%` }} /><em data-chart-label>{gone ? "" : n}</em></span>; })}</span>
             <span /><span /><span />
           </div>
@@ -307,9 +307,11 @@ function Industries({ P, drFor, stale, onOpen }: { P: Presence | null; drFor: (s
       {shown.map((g) => (
         <div key={g.ind} className="c2-irow" data-ind={g.ind} title={`${g.ind}: ${g.names.map((n) => `${n.s} ${n.signs} of 10`).join(" · ")}`}>
           <span className="c2-iname" data-chart-label>{g.ind}</span>
-          <span className="c2-istack" style={{ width: `${((g.signs / max) * 100).toFixed(1)}%` }}>
-            {g.names.map((n, j) => <button type="button" key={n.s} className={`c2-iseg${j === 0 ? " is-widest" : ""}`} style={{ flexGrow: Math.max(1, n.signs) }} onClick={() => onOpen(n.s)} aria-label={`${n.s}, ${n.signs} of 10 signs`} title={`${n.s}: ${n.signs} of 10 signs on today`}><span data-chart-label>{n.s}</span></button>)}
-          </span>
+          {/* bars carry size only; names sit beside them as whole words (no clipped stubs at any width) */}
+          <span className="c2-itrack"><span className="c2-istack" style={{ width: `${((g.signs / max) * 100).toFixed(1)}%` }}>
+            {g.names.map((n) => <i key={n.s} className="c2-iseg" style={{ flexGrow: Math.max(1, n.signs) }} title={`${n.s}: ${n.signs} of 10 signs on today`} />)}
+          </span></span>
+          <span className="c2-inames" data-chart-label>{g.names.map((n) => <button type="button" key={n.s} className="c2-ibtn" onClick={() => onOpen(n.s)} aria-label={`${n.s}, ${n.signs} of 10 signs`} title={`${n.s}: ${n.signs} of 10 signs on today`}>{n.s}</button>)}</span>
           <em data-chart-label>{g.names.length}</em>
         </div>
       ))}

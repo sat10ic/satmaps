@@ -28,6 +28,8 @@ import { useStudies } from "@/lib/chips";
 const STUDY_FOR_TYPE: Record<string, string> = { MA_RECLAIM: "WASHOUT_W5A" };
 import { GatePillStrip } from "@/components/visual/GatePillStrip";
 import { CheckBars, type GateRow } from "./CheckBars";
+import type { EdgeBookFile } from "../desk/EdgeBook";
+import type { ConvictionFile } from "../desk/Conviction";
 import { Band, Block, Coaches, DeskList, DrawerRow, Funnel, Ledger, Triggers, isSmall, moodOfStrip, type V2Cal, type V2MState, type V2Row, type V2Strip } from "./SetupsV2";
 import { actionFace, coachRows, funnelSteps, SETUPS_V2_EXPLAIN, type LaneLike } from "./setupsV2Data";
 import { StateCard } from "@/components/StateCard";
@@ -78,6 +80,9 @@ type DeskRowX = NonNullable<SetupsData["deskBoard"]>[number] & { graded?: Graded
 
 export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
   const [D, setD] = useState<SetupsData | null>(null); const [err, setErr] = useState<string | null>(null);
+  /* edge book + conviction list (10 Nov 2026, owner decision: the watch list is drawn from setup types with an edge in tonight's market) */
+  const [eb, setEb] = useState<EdgeBookFile | null>(null); const [cv, setCv] = useState<ConvictionFile | null>(null);
+  useEffect(() => { fetch("/data/edge_book.json").then((r) => (r.ok ? r.json() : null)).then(setEb).catch(() => setEb(null)); fetch("/data/conviction.json").then((r) => (r.ok ? r.json() : null)).then(setCv).catch(() => setCv(null)); }, []);
   const [slice, setSlice] = useState<Slice | null>(null); const edge = useEdge(); const { z, h } = useZoom(); const studies = useStudies();
   const ms = usePeDoc<Record<string, unknown>>("market_state.json");
   const ds = usePeDoc<V2Strip & { lanes?: LaneLike[] | null }>("decision_strip.json"); const cal = usePeDoc<V2Cal>("mood_calendar.json");
@@ -215,7 +220,7 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
         <Band ds={ds.doc} cal={cal.doc} ms={ms.doc as V2MState | null} small={small} ready={ds.ready && cal.ready && ms.ready}
           legacy={`Legacy verdict: ${legacyVerdictFace(D.verdict)} (setups.json verdict; the older word is kept here). ${stateSentence(ms.doc)} ${moodWord(trend)} · ${moodLabel(trend)}.`} />
         <div className="su2-hero" data-el="S2-HERO-ROW">
-          <p className="su2-hero-h" data-el="S2-HERO">{deskHeadline(readyN, deskN, allUntested)}</p>
+          <p className="su2-hero-h" data-el="S2-HERO" title={eb?.desk_check ? deskHeadline(readyN, deskN, allUntested) : undefined}>{eb?.desk_check ? `${readyN} setups ready; ${eb.desk_check.with_edge_here} of ${eb.desk_check.total} desk names have an edge here.` : deskHeadline(readyN, deskN, allUntested)}</p>
           <p className="su2-act" data-el="S2-ACTION"><HoverTerm term="How to buy now" detail={`setups.json styleWords (style ${D.style}): ${D.styleWords}.`}>{actionFace(D.styleWords)}</HoverTerm></p>
         </div>
         <p className="su2-explain coherence-explainer" data-explains="ready report card coach">{SETUPS_V2_EXPLAIN}</p>
@@ -224,8 +229,15 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
             <Block n={1} q="How many made it to the desk?" side={`${sessLabel} close`}>
               <Funnel small={small} steps={funnelSteps({ names, cohorts: D.gateBottleneck?.cohorts, atTrigger: D.totals.ready, ready: tiers?.STRICT_READY, desk: deskN, almost: D.totals.almost, nearMiss: tiers?.NEAR_MISS_READY ?? null })} />
             </Block>
-            <Block n={2} q="Who is best tonight?">
-              <DeskList small={small} rows={v2rows} stocks={D.stocks} onOpen={setSym} onNav={onNav} basis={rankBasisWords(hasGraded).replace("graded score", "report card")} basisHover={`Shadow: the old rules' order, before the report card, is ${oldOrder || "not in the run"}.`} />
+            <Block n={2} q="Which names passed every gate?">
+              {cv?.focus && cv.focus.length > 0 && (
+                <p className="su2-watch" data-el="S2-WATCH" title={`conviction.json: confidence 0-100 from evidence-backed components; drawn only from setup types with an after-cost edge in a ${eb?.regime?.label ?? "?"} market (edge_book.json). ${cv._meta?.note ?? ""}`}>
+                  <b>Watch list, edge here:</b>{" "}
+                  <span data-chart-label>{cv.focus.map((r) => <button key={r.s} type="button" className="su2-wbtn" onClick={() => setSym(r.s)} title={`${r.setup}: ${r.watch} ${r.wrong}`}>{r.s} {r.score}</button>)}{(cv.bench ?? []).slice(0, 3).map((r) => <button key={r.s} type="button" className="su2-wbtn is-bench" onClick={() => setSym(r.s)} title={`${r.setup}: ${r.watch} ${r.wrong}`}>{r.s} {r.score}</button>)}</span>
+                  <span className="su2-wkey" data-chart-label data-explains="1"><i className="su2-edge is-here" /> = edge here <i className="su2-edge is-none" /> = none</span>
+                </p>
+              )}
+              <DeskList edgeWord={Object.fromEntries((eb?.desk_check?.rows ?? []).map((r) => [r.s, r.tonight_word]))} small={small} rows={v2rows} stocks={D.stocks} onOpen={setSym} onNav={onNav} basis={rankBasisWords(hasGraded).replace("graded score", "report card")} basisHover={`Shadow: the old rules' order, before the report card, is ${oldOrder || "not in the run"}.`} />
             </Block>
           </div>
           <div className="su2-col">

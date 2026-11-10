@@ -136,7 +136,7 @@ async function at390(page, tag) {
 }
 
 (async () => {
-  const browser = await chromium.connectOverCDP(process.env.UX_CDP || 'http://127.0.0.1:9205');
+  const browser = process.env.UX_CDP ? await chromium.connectOverCDP(process.env.UX_CDP || 'http://127.0.0.1:9205') : await chromium.launch({ headless: true }); // no CDP endpoint given: launch a browser (cloud / CI)
   const errors = []; let summary = {};
   try {
     // ---------- pass 1: real payloads ----------

@@ -81,7 +81,10 @@ const WORD = { EXPANDING: 'expanding', CHOPPY: 'choppy', CHOP: 'choppy', FLUSH: 
     const worthN = tileInfo.filter((t) => t.worth).length;
     const ans = (await page.locator('[data-el=I2-ANSWER]').innerText()).trim();
     const expAns = p.near ? `${p.near} new ${p.near === 1 ? 'listing is' : 'listings are'} near a buy point tonight; ${worthN ? `${worthN} ${worthN === 1 ? 'is' : 'are'} worth watching` : 'none is worth watching'}.` : 'No new listing is near a buy point tonight. Wait.';
-    check(ans === expAns, 'Answer line = payload nearBuy count and the worth-watching tiles', { ans, expAns });
+    // round 4 (review F2): the answer leads with the worth-watching count and says the rest only sit near their 20-session high
+    const restN = (p.near || 0) - worthN;
+    const ansOk = !p.near ? ans === expAns : ans.startsWith(`${worthN ? worthN : 'No'} `) && /worth watching/.test(ans) && (restN <= 0 || ans.includes(`${restN} more`)) && !/near a buy point/.test(ans);
+    check(ansOk, 'Answer line = worth-watching tiles first, then the count that is only near its 20-session high (payload nearBuy)', { ans, near: p.near, worthN, restN });
 
     // hero tiles (kept form)
     if (p.near) {
@@ -98,7 +101,7 @@ const WORD = { EXPANDING: 'expanding', CHOPPY: 'choppy', CHOP: 'choppy', FLUSH: 
     }));
     check(collisions.length === 0, 'Tile chart labels do not collide', collisions);
     const rulers = await page.$$eval('main.i2 .ipv2-card', (els) => els.map((e) => { const r = e.querySelector('[data-el=I2-RULER]'); return { s: e.dataset.sym, ok: !!r, buy: !!r?.querySelector('[data-mark=buy]'), today: !!r?.querySelector('[data-mark=today]'), wrong: !!r?.querySelector('[data-mark=wrong]'), end: r ? [...r.querySelectorAll('text')].map((t) => t.textContent) : [] }; }));
-    const rulerOk = rulers.every((r) => { const x = p.byS[r.s]; if (!x) return r.ok; const dw = x.dist == null ? 'buy point not read' : x.dist >= 0 ? `${x.dist.toFixed(1)}% below buy point` : `${(-x.dist).toFixed(1)}% above buy point`; return r.ok && r.buy && r.today && r.wrong === (x.baseLow != null) && r.end.includes(dw); });
+    const rulerOk = rulers.every((r) => { const x = p.byS[r.s]; if (!x) return r.ok; const dw = x.dist == null ? 'buy point not read' : x.dist >= 0 ? `${x.dist.toFixed(1)}% below buy point` : `${(-x.dist).toFixed(1)}% above buy point`; return r.ok && r.buy && r.today && r.wrong === (x.baseLow != null) && (r.end.includes(dw) || r.end.includes(dw.replace('buy point', '20-session high'))); }); // no base yet: the diamond is the 20-session high (review F2)
     check(rulerOk, 'Each tile ruler: buy-point diamond, today dot, wrong-below tick when a base low exists, distance label = payload dist', rulers);
     check(await page.locator('main.i2 .ipv2-why-chip, main.i2 .ipv2-pill').count() === 0, 'No boxed why-chips or verdict pills on the face');
     check(tileInfo.every((t) => t.vw && t.vwBorder === 'none'), 'Verdict word is plain text (no border)', tileInfo.map((t) => [t.s, t.vw, t.vwBorder]));

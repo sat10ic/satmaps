@@ -215,9 +215,9 @@ def main():
                   "tally": table.get("tally"), "trade_tape": table.get("source")},
         "entry_words": ENTRY_WORDS, "exit_words": EXIT_WORDS,
         "cautions": [
-            "Most of the close-entry edge is the overnight move: across the close-entry KEEP cells the trade made +0.291 R filled at the close and +0.013 R filled at the next open. Buy in the last minutes or the post-close session, not next morning.",
-            "After multiple-testing correction about 12 to 18 of the 74 KEEP cells survive; base-on-base in a BULL market is the one family that survives the strictest test.",
-            "45 of the 74 KEEP cells lost money in 2010-19. Read the era columns before trusting a cell.",
+            "Most of the close-entry edge is the overnight move: across the close-entry cells with an edge the trade made +0.291 R filled at the close and +0.013 R filled at the next open. Buy in the last minutes or the post-close session, not next morning.",
+            "After multiple-testing correction about 12 to 18 of the 74 cells with an edge survive; base on base in a rising market is the one family that survives the strictest test.",
+            "45 of those 74 cells lost money in 2010-19. Read the era columns before trusting a cell.",
             "8.27% of simulated stop exits fall on a locked (circuit) day where no sale could fill.",
         ],
         "cautions_source": AUDIT_SOURCE,

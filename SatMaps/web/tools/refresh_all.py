@@ -508,6 +508,15 @@ def evidence_cells_step(E, env):  # DATA_BY_MOOD 2026-11-08: after lane ledger a
     run_optional('study by mood', [PY, os.path.join(H, 'study_by_mood.py')], env=env)
     run_optional('evidence cells', [PY, os.path.join(H, 'evidence_cells.py')], env=env)
 
+def edge_book_step(env):
+    """Edge book then conviction list (10 Nov 2026). build_edge_book.py routes the 16-year after-cost edge table by tonight's regime
+    (reads setups.json); build_conviction.py scores tonight's names (reads edge_book.json, setups.json, features.json and the track record)
+    and appends tonight's list to design/data/conviction_ledger.jsonl. Both run after build_setups and features; non-fatal: a failed run
+    keeps the previous files, and the DESK prints a plain line when a file is missing."""
+    run_optional('edge book', [PY, os.path.join(H, 'build_edge_book.py')], env=env)
+    run_optional('conviction list', [PY, os.path.join(H, 'build_conviction.py')], env=env)
+    run_optional('conviction score', [PY, os.path.join(H, 'score_conviction_ledger.py')], env=env)  # grades earlier nights once their horizons close
+
 def decision_strip_step(E, env, run_id):
     """web/tools/decision_strip.py --session E writes public/data/decision_strip.json (the TONIGHT read). It runs after the
     lane pieces and LAB provenance, and is non-fatal and stamped like its neighbours: a failed run keeps the previous file."""
@@ -944,6 +953,7 @@ def main():
         lab_provenance_step(env)         # A1: after decisions and lanes; non-fatal (FAILED is recorded, the nightly continues)
         evidence_cells_step(E, env)      # DATA_BY_MOOD: byMood census + generated evidence cells; before the decision strip reads them
         decision_strip_step(E, env, run_id)  # TONIGHT read: after lanes, lane ledger and LAB provenance; non-fatal, stamped
+        edge_book_step(env)  # DESK edge book + conviction list: after build_setups, features and the track record; non-fatal
         snipe_ledger_step(E, env, run_id)  # W3: AFTER decisions (RB_OPS 2); non-fatal; refreshes setups.json ledgerSummary for the next run
 
         # W6 notify no longer runs here (wave 2d): alerts go out only after `today final` succeeded and the run is committed, see send_alerts() below.
