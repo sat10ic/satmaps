@@ -68,7 +68,7 @@ function Tile({ f, regime, onOpen }: { f: EdgeFamily; regime: string | null; onO
 
 export function EdgeBook({ book, onNav, onOpen }: { book: EdgeBookFile | null; onNav: (t: string) => void; onOpen: (s: string) => void }): ReactNode {
   if (!book || !book.families) {
-    return <section className="desk-block is-wide desk-edge" data-el="D-EDGE"><header className="desk-bt"><h2>What has an edge in this market?</h2></header><p className="desk-grey" data-missing="1">Edge book not built tonight: run web/tools/build_edge_book.py.</p></section>;
+    return <section className="desk-block is-wide desk-edge" data-el="D-EDGE" data-desk-extra="1"><header className="desk-bt"><h2>What has an edge in this market?</h2></header><p className="desk-grey" data-missing="1">Edge book not built tonight: run web/tools/build_edge_book.py.</p></section>;
   }
   const regime = book.regime?.label ?? null;
   const fams = book.families.filter((f) => f.family !== "AVWAP_PP" || f.tonight.with_plan > 0);

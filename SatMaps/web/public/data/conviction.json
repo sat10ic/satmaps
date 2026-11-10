@@ -1,0 +1,727 @@
+{
+ "_meta": {
+  "built_by": "web/tools/build_conviction.py",
+  "session": "2026-11-08",
+  "streak_asof": "2026-11-08",
+  "note": "Confidence is a 0-100 sum of evidence-backed components, not a probability. The composite is not backtested; conviction_ledger.jsonl grades it forward.",
+  "sources": [
+   "web/public/data/edge_book.json",
+   "web/public/data/setups.json",
+   "web/public/data/features.json",
+   "design/data/track_record_full.json",
+   "design/data/factor_ic_2026-10-26_v2.json"
+  ]
+ },
+ "regime": {
+  "label": "CHOP",
+  "breadth_pct": 47.9,
+  "rule": "share of liquid names above their 50-day average: 60 or more = BULL, 40 or less = BEAR, else CHOP"
+ },
+ "special_session": "MUHURAT",
+ "components": [
+  {
+   "k": "setup edge",
+   "max": 35
+  },
+  {
+   "k": "strong close",
+   "max": 20
+  },
+  {
+   "k": "group",
+   "max": 15
+  },
+  {
+   "k": "strong, not chased",
+   "max": 15
+  },
+  {
+   "k": "clean risk",
+   "max": 10
+  },
+  {
+   "k": "freshness",
+   "max": 5,
+   "min": -10
+  }
+ ],
+ "bands": {
+  "high": 85,
+  "medium": 70,
+  "high_needs": "a strong close above the trigger"
+ },
+ "counts": {
+  "considered": 114,
+  "high": 5,
+  "medium": 16,
+  "low": 93
+ },
+ "focus": [
+  {
+   "s": "PPLPHARMA",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 91,
+   "confidence": "high",
+   "past_adr": 0.36,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 20,
+     "why": "closed above the trigger in the top 16% of the day's range"
+    },
+    {
+     "k": "group",
+     "points": 15,
+     "why": "72 in 100 of Pharmaceuticals names beat the median stock this month"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 12,
+     "why": "stronger than 87 in 100 stocks over 3 months; not a fresh spike; its group's leader (leaders lag the second line)"
+    },
+    {
+     "k": "clean risk",
+     "points": 4,
+     "why": "stop 6.1% away (1.75 normal days); trades Rs 259.04 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "0 sessions in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 243.2,
+   "stop": 231.28,
+   "last": 246.2,
+   "max_buy": 247.42,
+   "risk_per_share": 11.92,
+   "stop_pct": 6.1,
+   "state": "closed strong",
+   "theme": "Pharmaceuticals",
+   "days_in_top20": 0,
+   "adtv_cr": 259.04,
+   "watch": "Closed strong above 243.2 today: that close was the entry. If you missed it, buy only on a later strong close that is still under 247.42; do not buy the open.",
+   "wrong": "Out if it closes below 231.28.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  },
+  {
+   "s": "IGIL",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 91,
+   "confidence": "high",
+   "past_adr": 0.54,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 20,
+     "why": "closed above the trigger in the top 10% of the day's range"
+    },
+    {
+     "k": "group",
+     "points": 15,
+     "why": "67 in 100 of Diversified Commercial Services names beat the median stock this month"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 12,
+     "why": "stronger than 89 in 100 stocks over 3 months; not a fresh spike; its group's leader (leaders lag the second line)"
+    },
+    {
+     "k": "clean risk",
+     "points": 4,
+     "why": "stop 9.1% away (2.38 normal days); trades Rs 102.55 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "0 sessions in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 420.6,
+   "stop": 390.32,
+   "last": 429.25,
+   "max_buy": 428.61,
+   "risk_per_share": 30.28,
+   "stop_pct": 9.1,
+   "state": "closed strong",
+   "theme": "Diversified Commercial Services",
+   "days_in_top20": 0,
+   "adtv_cr": 102.55,
+   "watch": "Closed strong above 420.6 today: that close was the entry. If you missed it, buy only on a later strong close that is still under 428.61; do not buy the open.",
+   "wrong": "Out if it closes below 390.32.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  },
+  {
+   "s": "ITCHOTELS",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 91,
+   "confidence": "high",
+   "past_adr": 0.55,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 20,
+     "why": "closed above the trigger in the top 27% of the day's range"
+    },
+    {
+     "k": "group",
+     "points": 15,
+     "why": "100 in 100 of Hotels & Resorts names beat the median stock this month"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 12,
+     "why": "stronger than 72 in 100 stocks over 3 months; not a fresh spike; not its group's leader"
+    },
+    {
+     "k": "clean risk",
+     "points": 4,
+     "why": "stop 8.0% away (2.67 normal days); trades Rs 72.85 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "1 session in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 174.4,
+   "stop": 163.06,
+   "last": 177.28,
+   "max_buy": 177.02,
+   "risk_per_share": 11.34,
+   "stop_pct": 8.0,
+   "state": "closed strong",
+   "theme": "Hotels & Resorts",
+   "days_in_top20": 1,
+   "adtv_cr": 72.85,
+   "watch": "Closed strong above 174.4 today: that close was the entry. If you missed it, buy only on a later strong close that is still under 177.02; do not buy the open.",
+   "wrong": "Out if it closes below 163.06.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  },
+  {
+   "s": "SUDEEPPHRM",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 91,
+   "confidence": "high",
+   "past_adr": 0.84,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 20,
+     "why": "closed above the trigger in the top 23% of the day's range"
+    },
+    {
+     "k": "group",
+     "points": 15,
+     "why": "72 in 100 of Pharmaceuticals names beat the median stock this month"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 12,
+     "why": "stronger than 92 in 100 stocks over 3 months; not a fresh spike; its group's leader (leaders lag the second line)"
+    },
+    {
+     "k": "clean risk",
+     "points": 4,
+     "why": "stop 13.2% away (2.61 normal days); trades Rs 31.47 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "0 sessions in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 1162.5,
+   "stop": 1052.06,
+   "last": 1212.0,
+   "max_buy": 1191.91,
+   "risk_per_share": 110.44,
+   "stop_pct": 13.2,
+   "state": "closed strong",
+   "theme": "Pharmaceuticals",
+   "days_in_top20": 0,
+   "adtv_cr": 31.47,
+   "watch": "Closed strong above 1162.5 today: that close was the entry. If you missed it, buy only on a later strong close that is still under 1191.91; do not buy the open.",
+   "wrong": "Out if it closes below 1052.06.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  },
+  {
+   "s": "MANKIND",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 88,
+   "confidence": "high",
+   "past_adr": 0.49,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 20,
+     "why": "closed above the trigger in the top 19% of the day's range"
+    },
+    {
+     "k": "group",
+     "points": 15,
+     "why": "72 in 100 of Pharmaceuticals names beat the median stock this month"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 9,
+     "why": "stronger than 74 in 100 stocks over 3 months; not a fresh spike; its group's leader (leaders lag the second line)"
+    },
+    {
+     "k": "clean risk",
+     "points": 4,
+     "why": "stop 4.9% away (1.8 normal days); trades Rs 175.62 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "1 session in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 2549.0,
+   "stop": 2457.24,
+   "last": 2582.9,
+   "max_buy": 2583.54,
+   "risk_per_share": 91.76,
+   "stop_pct": 4.9,
+   "state": "closed strong",
+   "theme": "Pharmaceuticals",
+   "days_in_top20": 1,
+   "adtv_cr": 175.62,
+   "watch": "Closed strong above 2549 today: that close was the entry. If you missed it, buy only on a later strong close that is still under 2583.54; do not buy the open.",
+   "wrong": "Out if it closes below 2457.24.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  }
+ ],
+ "bench": [
+  {
+   "s": "SHADOWFAX",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 84,
+   "confidence": "medium",
+   "past_adr": -0.41,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 10,
+     "why": "closed near the day's high, just under the trigger"
+    },
+    {
+     "k": "group",
+     "points": 15,
+     "why": "100 in 100 of Logistics Solution Provider names beat the median stock this month"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 15,
+     "why": "stronger than 90 in 100 stocks over 3 months; not a fresh spike; not its group's leader"
+    },
+    {
+     "k": "clean risk",
+     "points": 4,
+     "why": "stop 13.1% away (2.81 normal days); trades Rs 127.72 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "0 sessions in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 301.75,
+   "stop": 262.22,
+   "last": 296.05,
+   "max_buy": 308.78,
+   "risk_per_share": 39.53,
+   "stop_pct": 13.1,
+   "state": "at trigger",
+   "theme": "Logistics Solution Provider",
+   "days_in_top20": 0,
+   "adtv_cr": 127.72,
+   "watch": "Near 3:15 pm, buy only if it is above 301.75 and near the day's high. An intraday poke that fades is not a signal.",
+   "wrong": "Out if it closes below 262.22.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  },
+  {
+   "s": "TFCILTD",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 82,
+   "confidence": "medium",
+   "past_adr": 0.96,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 20,
+     "why": "closed above the trigger in the top 17% of the day's range"
+    },
+    {
+     "k": "group",
+     "points": 6,
+     "why": "group too small to judge"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 12,
+     "why": "stronger than 97 in 100 stocks over 3 months; not a fresh spike; its group's leader (leaders lag the second line)"
+    },
+    {
+     "k": "clean risk",
+     "points": 4,
+     "why": "stop 9.9% away (2.69 normal days); trades Rs 207.62 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "0 sessions in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 162.0,
+   "stop": 151.15,
+   "last": 167.67,
+   "max_buy": 164.96,
+   "risk_per_share": 10.85,
+   "stop_pct": 9.9,
+   "state": "closed strong",
+   "theme": "Financial Institution",
+   "days_in_top20": 0,
+   "adtv_cr": 207.62,
+   "watch": "Closed strong above 162 today: that close was the entry. If you missed it, buy only on a later strong close that is still under 164.96; do not buy the open.",
+   "wrong": "Out if it closes below 151.15.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  },
+  {
+   "s": "SYNGENE",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 82,
+   "confidence": "medium",
+   "past_adr": 0.98,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 20,
+     "why": "closed above the trigger in the top 22% of the day's range"
+    },
+    {
+     "k": "group",
+     "points": 6,
+     "why": "group too small to judge"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 12,
+     "why": "stronger than 77 in 100 stocks over 3 months; not a fresh spike; not its group's leader"
+    },
+    {
+     "k": "clean risk",
+     "points": 4,
+     "why": "stop 13.9% away (3.58 normal days); trades Rs 110.2 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "0 sessions in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 418.85,
+   "stop": 374.45,
+   "last": 434.7,
+   "max_buy": 426.95,
+   "risk_per_share": 44.4,
+   "stop_pct": 13.9,
+   "state": "closed strong",
+   "theme": "Healthcare Research, Analytics & Technology",
+   "days_in_top20": 0,
+   "adtv_cr": 110.2,
+   "watch": "Closed strong above 418.85 today: that close was the entry. If you missed it, buy only on a later strong close that is still under 426.95; do not buy the open.",
+   "wrong": "Out if it closes below 374.45.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  },
+  {
+   "s": "TEXINFRA",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 79,
+   "confidence": "medium",
+   "past_adr": -0.3,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 10,
+     "why": "closed near the day's high, just under the trigger"
+    },
+    {
+     "k": "group",
+     "points": 15,
+     "why": "67 in 100 of Diversified Commercial Services names beat the median stock this month"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 12,
+     "why": "stronger than 84 in 100 stocks over 3 months; not a fresh spike; its group's leader (leaders lag the second line)"
+    },
+    {
+     "k": "clean risk",
+     "points": 2,
+     "why": "stop 14.7% away (3.33 normal days); trades Rs 8.41 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "0 sessions in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 130.78,
+   "stop": 111.56,
+   "last": 129.04,
+   "max_buy": 133.66,
+   "risk_per_share": 19.22,
+   "stop_pct": 14.7,
+   "state": "at trigger",
+   "theme": "Diversified Commercial Services",
+   "days_in_top20": 0,
+   "adtv_cr": 8.41,
+   "watch": "Near 3:15 pm, buy only if it is above 130.78 and near the day's high. An intraday poke that fades is not a signal.",
+   "wrong": "Out if it closes below 111.56.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  },
+  {
+   "s": "WIPRO",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 79,
+   "confidence": "medium",
+   "past_adr": -0.48,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 5,
+     "why": "at the trigger, did not close near the day's high"
+    },
+    {
+     "k": "group",
+     "points": 15,
+     "why": "88 in 100 of Computers - Software & Consulting names beat the median stock this month"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 12,
+     "why": "stronger than 74 in 100 stocks over 3 months; not a fresh spike; not its group's leader"
+    },
+    {
+     "k": "clean risk",
+     "points": 7,
+     "why": "stop 3.9% away (1.47 normal days); trades Rs 384.0 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "1 session in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 200.11,
+   "stop": 192.31,
+   "last": 197.55,
+   "max_buy": 202.76,
+   "risk_per_share": 7.8,
+   "stop_pct": 3.9,
+   "state": "at trigger",
+   "theme": "Computers - Software & Consulting",
+   "days_in_top20": 1,
+   "adtv_cr": 384.0,
+   "watch": "Near 3:15 pm, buy only if it is above 200.11 and near the day's high. An intraday poke that fades is not a signal.",
+   "wrong": "Out if it closes below 192.31.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  },
+  {
+   "s": "NUVAMA",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 76,
+   "confidence": "medium",
+   "past_adr": -0.01,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 5,
+     "why": "at the trigger, did not close near the day's high"
+    },
+    {
+     "k": "group",
+     "points": 15,
+     "why": "78 in 100 of Stockbroking & Allied names beat the median stock this month"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 12,
+     "why": "stronger than 85 in 100 stocks over 3 months; not a fresh spike; its group's leader (leaders lag the second line)"
+    },
+    {
+     "k": "clean risk",
+     "points": 4,
+     "why": "stop 15.2% away (3.9 normal days); trades Rs 54.4 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "0 sessions in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 1881.9,
+   "stop": 1595.85,
+   "last": 1881.0,
+   "max_buy": 1918.6,
+   "risk_per_share": 286.05,
+   "stop_pct": 15.2,
+   "state": "at trigger",
+   "theme": "Stockbroking & Allied",
+   "days_in_top20": 0,
+   "adtv_cr": 54.4,
+   "watch": "Near 3:15 pm, buy only if it is above 1881.9 and near the day's high. An intraday poke that fades is not a signal.",
+   "wrong": "Out if it closes below 1595.85.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  },
+  {
+   "s": "SSWL",
+   "family": "BASE_ON_BASE",
+   "setup": "Base on base",
+   "plan": "BASE_ON_BASE",
+   "score": 76,
+   "confidence": "medium",
+   "past_adr": -0.18,
+   "parts": [
+    {
+     "k": "setup edge",
+     "points": 35,
+     "why": "Base on base in a CHOP market: +0.55 R a trade after costs, 856 trades since 2020"
+    },
+    {
+     "k": "strong close",
+     "points": 5,
+     "why": "at the trigger, did not close near the day's high"
+    },
+    {
+     "k": "group",
+     "points": 15,
+     "why": "69 in 100 of Auto Components & Equipments names beat the median stock this month"
+    },
+    {
+     "k": "strong, not chased",
+     "points": 12,
+     "why": "stronger than 99 in 100 stocks over 3 months; not a fresh spike; its group's leader (leaders lag the second line)"
+    },
+    {
+     "k": "clean risk",
+     "points": 4,
+     "why": "stop 16.0% away (2.86 normal days); trades Rs 199.47 Cr a day"
+    },
+    {
+     "k": "freshness",
+     "points": 5,
+     "why": "0 sessions in the top 20 of the daily list"
+    }
+   ],
+   "trigger": 558.7,
+   "stop": 469.31,
+   "last": 552.95,
+   "max_buy": 574.32,
+   "risk_per_share": 89.39,
+   "stop_pct": 16.0,
+   "state": "at trigger",
+   "theme": "Auto Components & Equipments",
+   "days_in_top20": 0,
+   "adtv_cr": 199.47,
+   "watch": "Near 3:15 pm, buy only if it is above 558.7 and near the day's high. An intraday poke that fades is not a signal.",
+   "wrong": "Out if it closes below 469.31.",
+   "drop": "Drop the idea after 5 sessions without a strong close above the trigger.",
+   "manage": "Once a close is 1R up, trail the stop under the lowest low of the last 3 finished days. No early sale, no move to breakeven."
+  }
+ ],
+ "rank_finding": {
+  "text": "The daily list's own rank 1-5 beat the rest of the list by -0.01% over 10 sessions (CI90 -0.42 to +0.40), and names 5+ days in the top 20 lagged by 1.73%.",
+  "source": "design/data/track_record_full.json, 132 sessions, day-block bootstrap"
+ }
+}

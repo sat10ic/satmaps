@@ -168,6 +168,26 @@ async function payloads(page) {
       add(`${t} D5 four limit gauges`, m.limits, m.limits === 4);
       add(`${t} no raw field ids / evidence words on the face`, m.rawHits.join(' | ') || 'none', m.rawHits.length === 0);
       add(`${t} no page errors`, errors.join(' | ') || 'none', errors.length === 0);
+      // edge book + conviction list (10 Nov): counts and numbers must equal the payloads they are drawn from
+      {
+        const fs = require('fs'), path = require('path');
+        const dataDir = path.resolve(__dirname, '..', '..', 'web', 'public', 'data');
+        const eb = JSON.parse(fs.readFileSync(path.join(dataDir, 'edge_book.json'), 'utf8'));
+        const cv = JSON.parse(fs.readFileSync(path.join(dataDir, 'conviction.json'), 'utf8'));
+        const ui = await page.evaluate(() => ({
+          tiles: [...document.querySelectorAll('[data-el="DE-TILE"]')].map((t) => [t.getAttribute('data-family'), t.getAttribute('data-word')]),
+          regime: document.querySelector('[data-el="D-EDGE"]')?.getAttribute('data-regime'),
+          rows: [...document.querySelectorAll('[data-el="D3-ROW"]')].map((r) => ({ s: r.getAttribute('data-sym'), c: r.getAttribute('data-confidence'), score: r.querySelector('[data-el="D3-BAR"]')?.getAttribute('data-score'), segs: r.querySelectorAll('.dkc-seg').length, ruler: !!r.querySelector('[data-el="D3-RULER"]'), text: r.innerText })),
+          answer: document.querySelector('[data-el="D3-ANSWER"]')?.textContent ?? '', edge: document.querySelector('[data-el="DE-ANSWER"]')?.textContent ?? '',
+        }));
+        const here = eb.families.filter((f) => f.tonight_word === 'edge here').map((f) => f.family).sort().join(',');
+        add(`${t} edge book regime = payload`, `${ui.regime} vs ${eb.regime.label}`, ui.regime === eb.regime.label);
+        add(`${t} edge tiles marked "edge here" = payload`, ui.tiles.filter((x) => x[1] === 'edge here').map((x) => x[0]).sort().join(','), ui.tiles.filter((x) => x[1] === 'edge here').map((x) => x[0]).sort().join(',') === here);
+        add(`${t} edge answer states the desk count from the payload`, ui.edge, ui.edge.includes(String(eb.desk_check.total)));
+        add(`${t} D3 rows = conviction focus, same order and scores`, ui.rows.map((r) => `${r.s} ${r.score}`).join(' | '), ui.rows.length === cv.focus.length && cv.focus.every((f, i) => ui.rows[i]?.s === f.s && Number(ui.rows[i]?.score) === f.score && ui.rows[i]?.c === f.confidence));
+        add(`${t} D3 every row: stacked bar + ruler + trigger and stop numbers`, ui.rows.map((r) => `${r.segs}seg`).join(' '), ui.rows.every((r, i) => r.segs >= 3 && r.ruler && r.text.replace(/,/g, '').includes(String(Math.round(cv.focus[i].stop)).slice(0, 3))));
+        add(`${t} D3 answer states the high-confidence count from the payload`, ui.answer, cv.counts.high === 0 || ui.answer.startsWith(String(cv.counts.high)));
+      }
       if (width === 1600) {
         add('1600 face words <= 180 (chart labels, svg, closed drawer excluded)', m.words, m.words <= 180);
         add('1600 fits one viewport (height <= 1000)', m.height, m.height <= 1000);
@@ -177,7 +197,7 @@ async function payloads(page) {
       await ctx.close();
     }
     // degrade: block one payload at a time; the desk must render all five blocks and print plain lines, never go blank
-    for (const [file, expectLines] of [['presence.json', 1], ['decision_strip.json', 2], ['snipe_ledger_summary.json', 1], ['positions_copilot.json', 1], ['setups.json', 2], ['market_state.json', 1]]) {
+    for (const [file, expectLines] of [['presence.json', 0], ['decision_strip.json', 2], ['snipe_ledger_summary.json', 1], ['positions_copilot.json', 1], ['setups.json', 1], ['market_state.json', 1], ['conviction.json', 1], ['edge_book.json', 1]]) {
       const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', (e) => errors.push(String(e.message || e)));
@@ -186,7 +206,7 @@ async function payloads(page) {
       const ok = await page.waitForSelector('[data-desk-block="5"]', { timeout: 30000 }).then(() => true).catch(() => false);
       await page.waitForTimeout(400);
       const m = ok ? await manifest(page) : { blocks: [] };
-      const lines = (m.blocks ?? []).reduce((s, b) => s + b.missingLines, 0);
+      const lines = (m.blocks ?? []).reduce((s, b) => s + b.missingLines, 0) + (ok ? await page.evaluate(() => document.querySelectorAll('[data-el="D-EDGE"] [data-missing]').length) : 0);
       add(`blocked ${file}: 5 blocks render, >= ${expectLines} plain line(s), no page error`, `${(m.blocks ?? []).length} blocks · ${lines} lines · ${errors.join(' | ') || 'no errors'}`, (m.blocks ?? []).length === 5 && lines >= expectLines && errors.length === 0);
       await ctx.close();
     }

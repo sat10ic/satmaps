@@ -15,6 +15,7 @@ import {
   type Cell, type SmRow, type SnipeWindow,
 } from "./deskV2Data";
 import { EdgeBook, type EdgeBookFile } from "./EdgeBook";
+import { Conviction, type ConvictionFile } from "./Conviction";
 import "./desk.css";
 
 /* ---------- payload shapes (only the fields the desk reads) ---------- */
@@ -49,9 +50,9 @@ interface Positions {
   guardrails?: { trade_caps?: { today?: { count?: number; cap?: number }; week?: { count?: number; cap?: number } } };
   limits?: { pnl?: Record<string, { pct?: number; drawdown_pct?: number; limit_pct?: number; used_fraction?: number; hit?: boolean }>; state?: string };
 }
-interface Data { ms: MarketState | null; ds: DecisionStrip | null; cal: MoodCal | null; st: Setups | null; pr: Presence | null; sb: Snipe | null; lp: LabProv | null; pos: Positions | null; eb: EdgeBookFile | null }
+interface Data { ms: MarketState | null; ds: DecisionStrip | null; cal: MoodCal | null; st: Setups | null; pr: Presence | null; sb: Snipe | null; lp: LabProv | null; pos: Positions | null; eb: EdgeBookFile | null; cv: ConvictionFile | null }
 
-const FILES = { ms: "market_state.json", ds: "decision_strip.json", cal: "mood_calendar.json", st: "setups.json", pr: "presence.json", sb: "snipe_ledger_summary.json", lp: "lab_provenance.json", pos: "positions_copilot.json", eb: "edge_book.json" } as const;
+const FILES = { ms: "market_state.json", ds: "decision_strip.json", cal: "mood_calendar.json", st: "setups.json", pr: "presence.json", sb: "snipe_ledger_summary.json", lp: "lab_provenance.json", pos: "positions_copilot.json", eb: "edge_book.json", cv: "conviction.json" } as const;
 type Key = keyof typeof FILES;
 
 const SMALL = "(max-width: 760px)";
@@ -94,11 +95,12 @@ function DeskBody({ d, small, onNav, onOpen, missing }: { d: Data; small: boolea
         <Where d={d} small={small} effMood={effMood} onNav={onNav} />
         <EdgeBook book={d.eb} onNav={onNav} onOpen={onOpen} />
         <Lanes d={d} effMood={effMood} onNav={onNav} />
-        <Qualify d={d} onNav={onNav} onOpen={onOpen} />
+        <Conviction file={d.cv} onNav={onNav} onOpen={onOpen} />
         <Size d={d} effMood={effMood} onNav={onNav} />
         <Hold d={d} onNav={onNav} />
       </div>
       <footer className="desk-foot">
+        <details className="desk-old" data-el="D3-OLD-DRAWER"><summary>All ready names by report card ({d.st?.totals?.ready ?? d.st?.readyAll?.length ?? 0})</summary><Qualify d={d} onNav={onNav} onOpen={onOpen} /></details>
         <Drawer d={d} effMood={effMood} missing={missing} />
         <span className="desk-foot-r">analytics, not advice</span>
       </footer>
@@ -107,10 +109,10 @@ function DeskBody({ d, small, onNav, onOpen, missing }: { d: Data; small: boolea
 }
 
 /* ---------- shared pieces ---------- */
-function Block({ n, title, open, onNav, children, wide, side }: { n: number; title: string; open: [string, string]; onNav: (t: string) => void; children: ReactNode; wide?: boolean; side?: ReactNode }) {
+function Block({ n, title, open, onNav, children, wide, side, old }: { n: number; title: string; open: [string, string]; onNav: (t: string) => void; children: ReactNode; wide?: boolean; side?: ReactNode; old?: boolean }) {
   return (
-    <section className={`desk-block${wide ? " is-wide" : ""}`} data-desk-block={String(n)} data-el={`D${n}`}>
-      <header className="desk-bt"><h2><span className="desk-num">{n}</span> {title}</h2>{side}<button type="button" className="desk-open" onClick={() => onNav(open[0])} data-open={open[0]}>open {open[1]} →</button></header>
+    <section className={`desk-block${wide ? " is-wide" : ""}`} data-desk-block={old ? undefined : String(n)} data-el={old ? `D${n}-OLD` : `D${n}`}>
+      <header className="desk-bt"><h2>{!old && <span className="desk-num">{n}</span>} {title}</h2>{side}<button type="button" className="desk-open" onClick={() => onNav(open[0])} data-open={open[0]}>open {open[1]} →</button></header>
       {children}
     </section>
   );
@@ -268,14 +270,14 @@ function Qualify({ d, onNav, onOpen }: { d: Data; onNav: (t: string) => void; on
   const readySet = useMemo(() => new Set(ready.map((r) => r.s)), [ready]);
   const graded = useMemo(() => Object.entries(st?.stocks ?? {}).flatMap(([s, v]) => (typeof v.graded?.score_0_100 === "number" ? [{ s, score: v.graded.score_0_100, big: big.has(s) }] : [])), [st, big]);
   const sw = useMemo(() => swarm(graded, readySet, BOX), [graded, readySet]);
-  if (!st) return <Block n={3} title="Who qualifies tonight?" open={["setups", "SETUPS"]} onNav={onNav}><Missing el="D3-TOP">Setups file missing tonight: no ready list.</Missing></Block>;
+  if (!st) return <Block n={3} old title="All ready names by report card" open={["setups", "SETUPS"]} onNav={onNav}><Missing el="D3-TOP">Setups file missing tonight: no ready list.</Missing></Block>;
   const nReady = st.totals?.ready ?? st.readyAll?.length ?? 0;
   const top = ready.slice(0, 6);
   const board0 = st.deskBoard?.[0];
   const boardRow = board0 && !top.some((r) => r.s === board0.s) ? ready.find((r) => r.s === board0.s) ?? null : null;
   const best = ready[0];
   return (
-    <Block n={3} title="Who qualifies tonight?" open={["setups", "SETUPS"]} onNav={onNav}>
+    <Block n={3} old title="All ready names by report card" open={["setups", "SETUPS"]} onNav={onNav}>
       <p className="desk-answer" data-el="D3-HEAD">{nReady} {nReady === 1 ? "name is" : "names are"} ready tonight{best ? `; best report card: ${best.s}, ${score1(best.score)}` : ""}.</p>
       <p className="desk-scope" data-rank-header title="setups.json readyAll, ranked by stocks[s].graded.score_0_100">ready tonight, ranked by report card · all states (no per-mood data yet)</p>
       {!d.pr && <Missing>Big-buyer list missing tonight: no big-buyer marks.</Missing>}
@@ -328,6 +330,7 @@ function Size({ d, effMood, onNav }: { d: Data; effMood: Mood | null; onNav: (t:
         {top ? (
           <span className="desk-otext" title={`setups.json deskBoard[0] (ranked by alpha rank ${top.alphaRank ?? "n/a"}); ${text}`}>
             <b>{top.s}</b> · {setupName(top.setupType, st?.setupTypeEdge)} · buy above {inr(top.pivot)} · wrong below {inr(top.stop)}
+            {(() => { const w = d.eb?.desk_check?.rows.find((r) => r.s === top.s)?.tonight_word; return w && w !== "edge here" ? <em className="desk-noedge" data-el="D4-NOEDGE" title="edge_book.json desk_check: this name's setup type against the 16-year after-cost table in tonight's regime"> · this setup type: {w}</em> : null; })()}
           </span>
         ) : <span className="desk-grey">No name on the setups board tonight.</span>}
         <button type="button" className="desk-copy" onClick={copy} disabled={!top} data-act-button="1">{copied ? "Copied" : "Copy order"}</button>
