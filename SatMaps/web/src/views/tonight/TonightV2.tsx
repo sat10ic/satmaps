@@ -4,6 +4,7 @@
    No black bars, no chips, no tables, no pills. Blue only on ACT (theme/act.css, [data-act="1"]): an order count above zero.
    9 Nov repair (design/agent_briefs/_V2_TONIGHT_REVIEW_2026-11-09.md, brief section "9 Nov repair"): null counts read "not read tonight",
    own ribbon with gaps and a split today tile, block 3 = sign strips, block 4 = order meter + data-scaled rulers, scope words, backdrop marks. */
+import { WatchStrip } from "@/components/dash/WatchStrip";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Masthead } from "@/components/nav/MastNav";
 import { HonestyLine } from "@/components/foundation/HonestyLine";
@@ -311,10 +312,11 @@ function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOp
       </div>
       <p className="t2-act" data-el="T2-ACTION">{models.length > 0 ? `${v.why} ` : ""}{actionLine(ds?.sentence.implication)}</p>
       <div className={`t2-my${models.length ? "" : " is-empty"}`} data-el="T2-MYLIST" data-pinned={models.length}>
-        <span className="t2-k">My list</span>
+        <span className="t2-k">{models.length ? "My list" : "Watch list"}</span>
         <div className="t2-myb">
-          {models.length === 0 && <p className="t2-grey t2-ghosth" title="Tonight's top three big-buyer names (block 3) with their own levels; + pins one">Nothing pinned:</p>}
-          {list.length > 0 && (
+          {/* dashboard pass (11 Nov): with nothing pinned, the block shows the DESK's watch list (conviction.json), not a second ranking */}
+          {models.length === 0 && <WatchStrip n={3} onOpen={onOpen} el="T2-WATCH" />}
+          {models.length > 0 && list.length > 0 && (
             <ul className="t2-pins">{list.map((m, i) => (
               <li key={m.sym} title={`${m.hover}\n${m.risk} · ${m.reason}`} className={models.length ? "" : "is-ghost"} data-el={models.length ? "T2-PIN" : "T2-GHOST"}>
                 <button type="button" className="t2-sym" onClick={() => onOpen(m.sym)}>{m.sym}</button>
@@ -324,7 +326,7 @@ function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOp
               </li>))}
             </ul>
           )}
-          {list.length > 0 && <p className="t2-legend t2-rk"><span className="t2-lk" data-chart-label><i className="t2-rs" />stop</span><span className="t2-lk" data-chart-label><i className="t2-rc" />close</span><span className="t2-lk" data-chart-label><i className="t2-re" />entry</span><span className="t2-lk" data-chart-label>scale 0–{scale}%</span></p>}
+          {models.length > 0 && list.length > 0 && <p className="t2-legend t2-rk"><span className="t2-lk" data-chart-label><i className="t2-rs" />stop</span><span className="t2-lk" data-chart-label><i className="t2-rc" />close</span><span className="t2-lk" data-chart-label><i className="t2-re" />entry</span><span className="t2-lk" data-chart-label>scale 0–{scale}%</span></p>}
         </div>
       </div>
       <div className="t2-my" data-el="T2-HOLD">

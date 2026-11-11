@@ -109,8 +109,13 @@ function visuals() {
     const sq = await page.locator('[data-el=T2-CAPM] .t2-capsq').count();
     check(sq === tc.today?.cap, 'Order meter: one square per daily-cap entry', {sq, cap: tc.today?.cap});
     check(/order|entries/i.test(await page.locator('[data-el=T2-ORDERS]').innerText()), 'Block 4 verdict word', await page.locator('[data-el=T2-ORDERS]').innerText());
-    const ghosts = await page.locator('[data-el=T2-GHOST] svg.t2-pr rect').count();
-    check(ghosts >= 1, 'Empty my-list is a designed face: top names drawn as rulers, ready to pin', ghosts);
+    { // 11 Nov: with nothing pinned the block shows the DESK watch list (conviction.json focus), not a second ranking
+      const fs = require('fs'), path = require('path'); let cv = null; try { cv = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'web', 'public', 'data', 'conviction.json'), 'utf8')); } catch { cv = null; }
+      await page.waitForSelector('[data-el=T2-WATCH]', { timeout: 15000 }).catch(() => null);
+      const got = await page.$$eval('[data-el=T2-WATCH] [data-sym]', (els) => els.map((e) => `${e.getAttribute('data-sym')} ${e.getAttribute('data-score')}`));
+      const exp = (cv?.focus ?? []).slice(0, 3).map((r) => `${r.s} ${r.score}`);
+      check(got.length >= 1 && JSON.stringify(got) === JSON.stringify(exp), 'Empty my-list is a designed face: the watch list top three as ring cards = conviction.json focus', { got, exp });
+    }
     const dstrip = await page.locator('[data-el=T2-DONE] .t2-dstrip i').evaluateAll(els => els.map(e => e.dataset.date));
     check(dstrip.length===20 && dstrip[19]===ds.session, 'Finished-evenings strip: 20 sessions ending at tonight\'s session (special sessions included)', dstrip.slice(-3));
     // drawers

@@ -3,6 +3,7 @@
    Band (state ribbon + two-tier mood), then 1 the hero (one track per holding on a shared R scale, verdict word on top), 2 account room, 3 the exit rule in this mood.
    No black bars, no pills, no tables. Blue only on ACT (theme/act.css [data-act="1"] .h2-copy): a Copy order button whose decision asks for a quantity.
    The v1 holdings step stays whole inside the v1 routine in LAB › Retired (views/tonight/RetiredTonightViews.tsx). */
+import { WatchStrip } from "@/components/dash/WatchStrip";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Masthead } from "@/components/nav/MastNav";
 import { HonestyLine } from "@/components/foundation/HonestyLine";
@@ -121,6 +122,8 @@ function Hero({ f, ready, held, stale, expected, vx, small, onOpen }: { f: PosFi
           {held.map((p, i) => <Tile key={symOf(p)} p={p} t={tracks[i]!} sc={sc} stale={stale} w={small ? 350 : 640} h={small ? 66 : H} dense={held.length > 5} onOpen={onOpen} />)}
         </ol>
       )}
+      {/* dashboard pass (11 Nov): with nothing held, show what could be bought next: the DESK watch list (conviction.json) */}
+      {ready && held.length === 0 && <div className="h2-watch" data-el="H2-WATCH"><p className="t2-list-h">watch list · confidence 0–100 · in this state</p><WatchStrip n={4} onOpen={onOpen} el="H2-WATCH-STRIP" /></div>}
     </div>
   );
 }

@@ -75,7 +75,7 @@ export function ConfidenceRing({ score, parts, size = 92 }: { score: number; par
           strokeDasharray={`${Math.max(0, (w / 100) * c - 2)} ${c}`} strokeDashoffset={-(start / 100) * c} transform={`rotate(-90 ${size / 2} ${size / 2})`}
           {...tipProps(tip, `${k}: +${p.points}`, [[p.why]])} />;
       })}
-      <text x={size / 2} y={size / 2 + 8} textAnchor="middle" className="dk-ring-n">{score}</text>
+      <text x={size / 2} y={size / 2 + 1} textAnchor="middle" dominantBaseline="central" className="dk-ring-n">{score}</text>
     </svg>
   );
 }
