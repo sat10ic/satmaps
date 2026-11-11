@@ -66,18 +66,22 @@ export function Band({ ds, cal, ms, small, ready, legacy }: { ds: V2Strip | null
 
 /* ---------- block 1: funnel ---------- */
 export function Funnel({ steps, small }: { steps: FunnelStep[]; small?: boolean }) {
-  const W = small ? 360 : 760, rowH = 15, BW = small ? 200 : 560;
+  /* dashboard pass (11 Nov): a left-to-right funnel. One stage per box, the count as the big number, the filled column's
+     height = square root of its share of all names (so 8 of 1,118 is still visible); hover a stage for what it dropped. */
+  const W = small ? 360 : 760, H = small ? 74 : 70, n = Math.max(1, steps.length), cw = W / n, colH = H - 30;
   return (
     <div className="su2-funnel" data-el="S2-FUNNEL">
-      <svg viewBox={`0 0 ${W} ${steps.length * rowH + 2}`} className="su2-fsvg" role="img" aria-label={steps.map((s) => `${s.n ?? "–"} ${s.label}`).join(", ")}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="su2-fsvg" role="img" aria-label={steps.map((s) => `${s.n ?? "–"} ${s.label}`).join(", ")}>
         {steps.map((s, i) => {
-          const w = s.n == null ? 0 : Math.max(2, s.share * BW);
+          const h = s.n == null ? 0 : Math.max(3, Math.sqrt(Math.max(0, s.share)) * colH), x = i * cw, last = i === steps.length - 1;
           return (
-            <g key={s.key} data-step={s.key} data-n={s.n ?? ""}>
+            <g key={s.key} data-step={s.key} data-n={s.n ?? ""} className="su2-fstage" tabIndex={0}>
               <title>{s.hover}</title>
-              <text data-chart-label x="44" y={i * rowH + 11} textAnchor="end" className="su2-fn">{s.n ?? "–"}</text>
-              <rect x="52" y={i * rowH + 2} width={w} height={rowH - 4} className={i === steps.length - 1 ? "su2-fdesk" : "su2-fbar"} />
-              <text data-chart-label x={56 + w} y={i * rowH + 11} className="su2-fl">{s.label}</text>
+              <rect x={x} y={0} width={cw - 14} height={colH} className="su2-ftrack" />
+              <rect x={x} y={colH - h} width={cw - 14} height={h} className={last ? "su2-fdesk" : "su2-fbar"} />
+              <text data-chart-label x={x + 8} y={small ? 20 : 24} className={"su2-fn" + (h > 26 ? " is-on-ink" : "")}>{s.n == null ? "–" : s.n.toLocaleString("en-IN")}</text>
+              <text data-chart-label x={x} y={colH + 16} className="su2-fl">{s.label}</text>
+              {!last && <path d={`M ${x + cw - 11} ${colH / 2 - 6} l 6 6 l -6 6`} className="su2-farrow" />}
             </g>
           );
         })}

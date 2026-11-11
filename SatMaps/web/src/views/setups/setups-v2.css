@@ -39,9 +39,9 @@
 .su2 svg text { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--text-2); }
 
 /* block 1 */
-.su2-fsvg { width: 100%; height: auto; display: block; max-height: 80px; }
+.su2-fsvg { width: 100%; height: auto; display: block; max-height: 84px; }
 .su2-fbar { fill: var(--text); } .su2-fdesk { fill: var(--text); }
-.su2 svg .su2-fn { font-weight: 600; fill: var(--text); }
+.su2 svg .su2-fn { font: 700 20px/1 "Space Grotesk", var(--font-ui); fill: var(--text); paint-order: stroke; stroke: var(--page); stroke-width: 3px; }
 
 /* block 2 */
 .su2-desk { display: flex; flex-direction: column; gap: 2px; }
@@ -176,3 +176,38 @@
 .su2-edge.is-here { background: #2f7d4f; border-color: #2f7d4f; }
 .su2-edge.is-none { border-color: #b3412b; }
 .su2-wkey { font: 400 12px/1.4 "IBM Plex Mono", ui-monospace, Consolas, monospace; color: var(--text-muted); white-space: nowrap; }
+
+/* dashboard pass (11 Nov 2026): funnel as stages; gate list as cards; watch list as chips. DOM unchanged below 761px rules. */
+.su2-ftrack { fill: var(--sunken); } .su2-fdesk { fill: #2f7d4f; } .su2-farrow { fill: none; stroke: var(--hair-strong); stroke-width: 2; }
+.su2-fstage { outline: none; cursor: default; } .su2-fstage:hover .su2-ftrack, .su2-fstage:focus-visible .su2-ftrack { fill: var(--hair); }
+.su2 svg .su2-fl { font-size: 12px; fill: var(--text-2); }
+.su2-watch { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.su2-watch > span[data-chart-label] { display: contents; }
+.su2-wbtn { margin-right: 0; padding: 4px 8px; border: 1px solid var(--hair-strong); text-decoration: none; background: var(--text); color: var(--page); }
+.su2-wbtn.is-bench { background: transparent; color: var(--text); }
+.su2-wbtn:hover { transform: translateY(-1px); box-shadow: 2px 2px 0 var(--hair-strong); }
+@media (min-width: 761px) {
+  .su2-desk .su2-rhead { display: none; }
+  .su2-desk .su2-rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px; margin-top: 4px; }
+  .su2-desk .su2-row { border: 2px solid var(--hair-strong); padding: 6px 8px 5px; min-width: 0; transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .su2-desk .su2-row:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--hair-strong); border-color: var(--text); }
+  .su2-desk .su2-row.is-open { grid-column: 1 / -1; border-color: var(--text); }
+  .su2-desk .su2-row:not(.is-open) .su2-rgrid { grid-template-columns: 18px minmax(0, 1fr) auto; grid-template-areas: "rk nm nm" "sc sc sc" "subs subs subs" "ruler ruler ruler" "buy buy stop"; row-gap: 2px; column-gap: 6px; }
+  .su2-desk .su2-r { min-height: 0; }
+  .su2-desk .su2-row:not(.is-open) .su2-rk { grid-area: rk; text-align: left; }
+  .su2-desk .su2-row:not(.is-open) .su2-nm { grid-area: nm; } .su2-desk .su2-row:not(.is-open) .su2-nm .su2-sym { font-size: 15px; font-weight: 700; }
+  .su2-desk .su2-row:not(.is-open) .su2-sc { grid-area: sc; } .su2-desk .su2-row:not(.is-open) .su2-sc .su2-strack { flex: 1 1 auto; }
+  .su2-desk .su2-row:not(.is-open) .su2-subs { grid-area: subs; width: 100%; height: 22px; }
+  .su2-desk .su2-row:not(.is-open) .su2-ruler { grid-area: ruler; height: 22px; }
+  .su2-desk .su2-row:not(.is-open) .su2-buy { grid-area: buy; } .su2-desk .su2-row:not(.is-open) .su2-stop { grid-area: stop; text-align: right; color: #b3412b; }
+  .su2-desk .su2-row:not(.is-open) .su2-buy::before { content: "buy at "; color: var(--text-muted); font-size: 12px; }
+  .su2-desk .su2-row:not(.is-open) .su2-stop::before { content: "out "; color: var(--text-muted); font-size: 12px; }
+  .su2-desk [data-sym]:hover { background-color: transparent; }
+}
+.su2 svg .su2-fn.is-on-ink { fill: var(--page); stroke: none; }
+.su2 .su2-watch .su2-wbtn { color: var(--page); } .su2 .su2-watch .su2-wbtn.is-bench { color: var(--text); }
+@media (min-width: 761px) {
+  .su2-desk .su2-row:not(.is-open) .su2-rgrid { grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "rk nm nm" "sc sc sc" "subs subs subs" "ruler ruler ruler" "buy buy stop"; }
+  .su2-desk .su2-row:not(.is-open) .su2-pct { display: none; }
+  .su2-desk .su2-row:not(.is-open) .su2-px { font-size: 12.5px; }
+}

@@ -4,6 +4,7 @@ import { MapView } from "@/views/MapView";
 import { MatrixView } from "@/views/MatrixView";
 import { SetupsScreen } from "@/views/setups/SetupsScreen";
 import { HoverGroupProvider, VizScope } from "@/components/viz";
+import { AutoTips } from "@/components/dash/AutoTips";
 import { RecordView } from "@/views/RecordView";
 import { FlowScreen } from "@/views/flow/FlowScreen";
 import { StockChart } from "@/views/StockChart";
@@ -82,11 +83,11 @@ export default function App() {
   // Flow is the newsprint compression map (VG-14), not the legacy arc shell.
   else if (tab === "flow") screen = <FlowScreen key={tv} onNav={onNav} onOpenSymbol={(s) => selectSymbol(s)} />;
   /* one hover bus and one hover layer for every redesigned chart on the screen (VISUAL_REDESIGN_SPEC 3.6) */
-  if (screen) return <HoverGroupProvider><VizScope><GlobalKeys onNav={onNav} />{screen}</VizScope></HoverGroupProvider>;
+  if (screen) return <HoverGroupProvider><VizScope><GlobalKeys onNav={onNav} /><AutoTips />{screen}</VizScope></HoverGroupProvider>;
 
   return (
     <div className="satmaps-app">
-      <GlobalKeys onNav={onNav} />
+      <GlobalKeys onNav={onNav} /><AutoTips />
       <div className="sm-root"><Masthead current={tab} onNav={onNav} /></div>
       <HonestyLine screen={tab === "matrix" ? "compare" : "record"} what={tab === "matrix" ? "the older compare matrix" : "the older record screen"} doText="read as history only" />
 

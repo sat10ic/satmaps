@@ -1,0 +1,31 @@
+/* Dashboard skin shared by every screen (11 Nov 2026). No layout change: hover states use box-shadow spread, not padding. */
+.dk-tip { position: fixed; z-index: 60; pointer-events: none; min-width: 180px; max-width: 340px; background: var(--text); color: var(--page); padding: 8px 10px; box-shadow: 4px 4px 0 var(--hair-strong); font: 400 12.5px/1.4 var(--font-ui); display: flex; flex-direction: column; gap: 2px; }
+.dk-tip[hidden] { display: none; }
+.dk-tip b { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+.dk-tip-row { display: flex; justify-content: space-between; gap: 14px; }
+.dk-tip-row em { font-style: normal; }
+.dk-tip-row em.is-sentence { font-family: var(--font-ui); font-weight: 400; text-align: left; }
+.dk-autotip .dk-tip-row + .dk-tip-row { border-top: 1px solid rgba(255, 255, 255, .14); padding-top: 2px; }
+
+/* blocks behave like panels: they lift on hover without moving anything */
+.t2-block, .su2-block, .lb2-block, .desk-block { transition: box-shadow .18s, background-color .18s; }
+.t2-block:hover, .su2-block:hover, .lb2-block:hover, .desk-block:hover { background-color: color-mix(in srgb, var(--card, #fbf9f4) 70%, transparent); box-shadow: 0 0 0 8px color-mix(in srgb, var(--card, #fbf9f4) 70%, transparent), 8px 8px 0 8px var(--hair); }
+
+/* rows and marks answer the pointer */
+[data-sym]:not(.dk-card):hover { background-color: var(--sunken); }
+svg circle, svg rect, svg path { transition: opacity .15s; }
+button, [role="button"], summary { transition: background-color .12s, color .12s, transform .12s; }
+button:active, [role="button"]:active { transform: translateY(1px); }
+details > summary { cursor: pointer; }
+details[open] > summary { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+
+/* entrance motion: panels rise in order, bars grow from their baseline. Off for automated browsers and reduced motion. */
+@keyframes dk-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes dk-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+:root[data-motion="on"] .t2-block, :root[data-motion="on"] .su2-block, :root[data-motion="on"] .lb2-block, :root[data-motion="on"] .desk-block, :root[data-motion="on"] .t2-band, :root[data-motion="on"] .su2-band { animation: dk-rise .42s cubic-bezier(.2, .8, .2, 1) both; }
+:root[data-motion="on"] .t2-block:nth-of-type(2), :root[data-motion="on"] .su2-block:nth-of-type(2), :root[data-motion="on"] .lb2-block:nth-of-type(2), :root[data-motion="on"] .desk-block:nth-of-type(2) { animation-delay: .06s; }
+:root[data-motion="on"] .t2-block:nth-of-type(3), :root[data-motion="on"] .su2-block:nth-of-type(3), :root[data-motion="on"] .lb2-block:nth-of-type(3), :root[data-motion="on"] .desk-block:nth-of-type(3) { animation-delay: .12s; }
+:root[data-motion="on"] .t2-block:nth-of-type(n+4), :root[data-motion="on"] .su2-block:nth-of-type(n+4), :root[data-motion="on"] .lb2-block:nth-of-type(n+4), :root[data-motion="on"] .desk-block:nth-of-type(n+4) { animation-delay: .18s; }
+:root[data-motion="on"] .c2-sbar i, :root[data-motion="on"] .su2-strack em, :root[data-motion="on"] .desk-cbar i, :root[data-motion="on"] .dk-sz-bar i, :root[data-motion="on"] .dk-mx-ton i { transform-origin: left center; animation: dk-grow .7s cubic-bezier(.2, .8, .2, 1) .15s both; }
+@media (prefers-reduced-motion: reduce) { .t2-block, .su2-block, .lb2-block, .desk-block { transition: none; } }
