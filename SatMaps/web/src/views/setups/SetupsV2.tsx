@@ -65,27 +65,42 @@ export function Band({ ds, cal, ms, small, ready, legacy }: { ds: V2Strip | null
 }
 
 /* ---------- block 1: funnel ---------- */
-export function Funnel({ steps, small }: { steps: FunnelStep[]; small?: boolean }) {
-  /* dashboard pass (11 Nov): a left-to-right funnel. One stage per box, the count as the big number, the filled column's
-     height = square root of its share of all names (so 8 of 1,118 is still visible); hover a stage for what it dropped. */
-  const W = small ? 360 : 760, H = small ? 74 : 70, n = Math.max(1, steps.length), cw = W / n, colH = H - 30;
+/* Block 1 (11 Nov, owner: no funnel graphic). Two parts, both from setups.json:
+   - the five counts as one plain chain of numbers (no shapes);
+   - the chart that carries information: for the liquid names, how many pass, nearly pass or fail each of the five checks
+     (gateBottleneck.gates), worst check first. It answers "which check stops the most names", which a funnel cannot.
+   Gate words: Assumption from the payload's own reason strings (ids kept in the hover); tell me if a word is wrong. */
+export interface GateCount { pass: number; near: number; fail: number; total: number; soft?: boolean }
+const GATE_WORD: Record<string, [string, string]> = {
+  path: ["Smooth climb", "path efficiency over the last 60 changes; a soft check, it never blocks on its own"],
+  tight: ["Tight base", "the base has closed tight for three sessions and the stop sits inside the band"],
+  room: ["Room to the stop", "at least half a normal day between price and stop, and the stop no wider than 1.5 normal days"],
+  vol: ["Range has expanded", "its widest days are at least 1.5 times its normal day"],
+  cap: ["Trades enough", "liquidity floor"],
+};
+export function Funnel({ steps, gates }: { steps: FunnelStep[]; small?: boolean; gates?: Record<string, GateCount> | null }) {
+  const rows = Object.entries(gates ?? {}).map(([id, g]) => ({ id, g, name: GATE_WORD[id]?.[0] ?? id, what: GATE_WORD[id]?.[1] ?? "" })).sort((a, b) => b.g.fail - a.g.fail);
   return (
     <div className="su2-funnel" data-el="S2-FUNNEL">
-      <svg viewBox={`0 0 ${W} ${H}`} className="su2-fsvg" role="img" aria-label={steps.map((s) => `${s.n ?? "–"} ${s.label}`).join(", ")}>
-        {steps.map((s, i) => {
-          const h = s.n == null ? 0 : Math.max(3, Math.sqrt(Math.max(0, s.share)) * colH), x = i * cw, last = i === steps.length - 1;
-          return (
-            <g key={s.key} data-step={s.key} data-n={s.n ?? ""} className="su2-fstage" tabIndex={0}>
-              <title>{s.hover}</title>
-              <rect x={x} y={0} width={cw - 14} height={colH} className="su2-ftrack" />
-              <rect x={x} y={colH - h} width={cw - 14} height={h} className={last ? "su2-fdesk" : "su2-fbar"} />
-              <text data-chart-label x={x + 8} y={small ? 20 : 24} className={"su2-fn" + (h > 26 ? " is-on-ink" : "")}>{s.n == null ? "–" : s.n.toLocaleString("en-IN")}</text>
-              <text data-chart-label x={x} y={colH + 16} className="su2-fl">{s.label}</text>
-              {!last && <path d={`M ${x + cw - 11} ${colH / 2 - 6} l 6 6 l -6 6`} className="su2-farrow" />}
-            </g>
-          );
-        })}
-      </svg>
+      <p className="su2-chain" data-chart-label>
+        {steps.map((s, i) => <span key={s.key} data-step={s.key} data-n={s.n ?? ""} title={s.hover}>{i > 0 && <i aria-hidden="true">›</i>}<b>{s.n == null ? "–" : s.n.toLocaleString("en-IN")}</b> {s.label}</span>)}
+      </p>
+      {rows.length > 0 && (
+        <div className="su2-gatebars" data-el="S2-GATEBARS" role="img" aria-label={rows.map((r) => `${r.name}: ${r.g.fail} of ${r.g.total} fail`).join(", ")}>
+          {rows.map(({ id, g, name, what }) => (
+            <div key={id} className="su2-gb" data-gate={id} data-fail={g.fail} data-pass={g.pass} data-near={g.near}>
+              <span className="su2-gb-n" data-chart-label>{name}{g.soft ? " (soft)" : ""}</span>
+              <span className="su2-gb-bar">
+                {g.pass > 0 && <i className="is-pass" style={{ flexGrow: g.pass }} title={`${name}: ${g.pass} of ${g.total} liquid names pass\n${what}\nsetups.json gateBottleneck.gates.${id}`} />}
+                {g.near > 0 && <i className="is-near" style={{ flexGrow: g.near }} title={`${name}: ${g.near} of ${g.total} nearly pass`} />}
+                {g.fail > 0 && <i className="is-fail" style={{ flexGrow: g.fail }} title={`${name}: ${g.fail} of ${g.total} liquid names fail\n${what}${g.soft ? "\nsoft check: a fail here does not block a name" : ""}`} />}
+              </span>
+              <span className="su2-gb-v" data-chart-label>{g.fail} fail</span>
+            </div>
+          ))}
+          <p className="su2-legend" data-chart-label data-explains="1"><i className="su2-gk is-pass" /> pass <i className="su2-gk is-near" /> nearly <i className="su2-gk is-fail" /> fail · of the liquid names · worst check first</p>
+        </div>
+      )}
     </div>
   );
 }

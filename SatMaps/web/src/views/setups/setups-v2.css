@@ -211,3 +211,22 @@
   .su2-desk .su2-row:not(.is-open) .su2-pct { display: none; }
   .su2-desk .su2-row:not(.is-open) .su2-px { font-size: 12.5px; }
 }
+
+/* block 1 without a funnel (11 Nov): a number chain and five pass / nearly / fail bars */
+.su2-chain { margin: 0 0 3px; font-size: 13px; color: var(--text-2); display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.su2-chain b { font: 700 16px/1.2 "Space Grotesk", var(--font-ui); color: var(--text); } .su2-chain i { font-style: normal; color: var(--text-muted); margin-right: 8px; }
+.su2-gatebars { display: flex; flex-direction: column; gap: 1px; }
+.su2-gb { display: grid; grid-template-columns: 150px minmax(0, 1fr) 58px; column-gap: 10px; align-items: center; font-size: 13px; }
+.su2-gb-bar { display: flex; height: 11px; gap: 2px; }
+.su2-gb-bar i { display: block; min-width: 2px; transition: opacity .15s; }
+.su2-gb-bar i:hover { opacity: .75; }
+.su2-gb-bar .is-pass, .su2-gk.is-pass { background: #2f7d4f; } .su2-gb-bar .is-fail, .su2-gk.is-fail { background: #b3412b; }
+.su2-gb-bar .is-near, .su2-gk.is-near { background: repeating-linear-gradient(135deg, var(--hair-strong) 0 2px, var(--sunken) 2px 5px); }
+.su2-gb-v { font: 400 12px/1 "IBM Plex Mono", ui-monospace, Consolas, monospace; color: var(--text-2); text-align: right; }
+.su2-gk { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 8px; vertical-align: -1px; }
+@media (max-width: 760px) { .su2-gb { grid-template-columns: 112px minmax(0, 1fr) 50px; } }
+.su2-gatebars .su2-legend { margin: 1px 0 0; }
+.su2-desk .su2-row { padding: 4px 8px 3px; }
+.su2-gb { min-height: 0; line-height: 1.25; font-size: 12.5px; } .su2-gb-bar { height: 10px; }
+@media (min-width: 761px) { .su2-desk .su2-rows { gap: 6px 10px; } }
+@media (min-width: 761px) { .su2-desk .su2-row:not(.is-open) .su2-px { font-size: 12px; letter-spacing: -0.01em; } .su2-desk .su2-row:not(.is-open) .su2-buy::before { content: "buy "; } }

@@ -226,8 +226,8 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
         <p className="su2-explain coherence-explainer" data-explains="ready report card coach">{SETUPS_V2_EXPLAIN}</p>
         <div className="su2-grid">
           <div className="su2-col">
-            <Block n={1} q="How many made it to the desk?" side={`${sessLabel} close`}>
-              <Funnel small={small} steps={funnelSteps({ names, cohorts: D.gateBottleneck?.cohorts, atTrigger: D.totals.ready, ready: tiers?.STRICT_READY, desk: deskN, almost: D.totals.almost, nearMiss: tiers?.NEAR_MISS_READY ?? null })} />
+            <Block n={1} q="Which check stops the most names?" side={`${sessLabel} close`}>
+              <Funnel small={small} gates={D.gateBottleneck?.gates ?? null} steps={funnelSteps({ names, cohorts: D.gateBottleneck?.cohorts, atTrigger: D.totals.ready, ready: tiers?.STRICT_READY, desk: deskN, almost: D.totals.almost, nearMiss: tiers?.NEAR_MISS_READY ?? null })} />
             </Block>
             <Block n={2} q="Which names passed every gate?">
               {cv?.focus && cv.focus.length > 0 && (

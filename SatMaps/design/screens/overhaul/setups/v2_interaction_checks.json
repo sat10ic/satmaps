@@ -134,7 +134,7 @@
     "details": [
       [
         "S2-B1",
-        "1How many made it to the desk?"
+        "1Which check stops the most names?"
       ],
       [
         "S2-B2",
@@ -152,7 +152,7 @@
   },
   {
     "pass": true,
-    "message": "Funnel: five bars with the payload counts",
+    "message": "Count chain: five numbers = the payload counts",
     "details": {
       "fs5": [
         1118,
@@ -172,13 +172,54 @@
   },
   {
     "pass": true,
-    "message": "Funnel is monotone",
+    "message": "Count chain is monotone",
     "details": [
       1118,
       128,
       29,
       17,
       8
+    ]
+  },
+  {
+    "pass": true,
+    "message": "Check bars: one row per gate, pass / nearly / fail = payload, worst first",
+    "details": [
+      {
+        "id": "path",
+        "pass": 3,
+        "near": 4,
+        "fail": 121,
+        "segs": 3
+      },
+      {
+        "id": "tight",
+        "pass": 34,
+        "near": 4,
+        "fail": 90,
+        "segs": 3
+      },
+      {
+        "id": "room",
+        "pass": 49,
+        "near": 4,
+        "fail": 75,
+        "segs": 3
+      },
+      {
+        "id": "vol",
+        "pass": 120,
+        "near": 7,
+        "fail": 1,
+        "segs": 3
+      },
+      {
+        "id": "cap",
+        "pass": 128,
+        "near": 0,
+        "fail": 0,
+        "segs": 1
+      }
     ]
   },
   {
@@ -553,7 +594,7 @@
     "pass": true,
     "message": "Face words <= 180 (svg, chart labels, hovers, footer disclaimer excluded)",
     "details": {
-      "words": 178
+      "words": 177
     }
   },
   {
@@ -562,8 +603,8 @@
     "details": [
       {
         "b": "S2-B1",
-        "svg": 1,
-        "bars": 0
+        "svg": 0,
+        "bars": 13
       },
       {
         "b": "S2-B2",
@@ -585,7 +626,7 @@
   {
     "pass": true,
     "message": "Visuals on the face (svg + bars + ribbon)",
-    "details": 54
+    "details": 53
   },
   {
     "pass": true,

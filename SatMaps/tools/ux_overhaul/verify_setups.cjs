@@ -73,8 +73,13 @@ function faceWords() {
     // block 1 funnel
     const fs5 = await page.locator('[data-el=S2-FUNNEL] [data-step]').evaluateAll(els=>els.map(e=>Number(e.dataset.n)));
     const want = [D.totals.names, D.gateBottleneck?.cohorts, D.totals.ready, ready, deskN];
-    check(JSON.stringify(fs5)===JSON.stringify(want), 'Funnel: five bars with the payload counts', {fs5, want});
-    check(fs5.every((v,i)=>i===0||v<=fs5[i-1]), 'Funnel is monotone', fs5);
+    check(JSON.stringify(fs5)===JSON.stringify(want), 'Count chain: five numbers = the payload counts', {fs5, want});
+    check(fs5.every((v,i)=>i===0||v<=fs5[i-1]), 'Count chain is monotone', fs5);
+    { // 11 Nov: block 1 chart = pass / nearly / fail per check, counts equal gateBottleneck.gates, worst check first
+      const gb = await page.$$eval('[data-el=S2-GATEBARS] .su2-gb', (els) => els.map((e) => ({ id: e.dataset.gate, pass: Number(e.dataset.pass), near: Number(e.dataset.near), fail: Number(e.dataset.fail), segs: e.querySelectorAll('.su2-gb-bar i').length })));
+      const G = D.gateBottleneck?.gates ?? {};
+      check(gb.length === Object.keys(G).length && gb.every((r) => G[r.id] && G[r.id].pass === r.pass && G[r.id].near === r.near && G[r.id].fail === r.fail && r.segs >= 1) && gb.every((r, i) => i === 0 || r.fail <= gb[i - 1].fail), 'Check bars: one row per gate, pass / nearly / fail = payload, worst first', gb);
+    }
     // block 2
     const graded = Object.values(D.stocks).filter(x=>x.graded && x.graded.score_0_100!=null).length;
     const sw = await page.locator('[data-el=S2-SWARM]').evaluate(e=>({n:e.querySelectorAll('circle').length, desk:e.querySelectorAll('circle[data-desk="1"]').length}));
@@ -132,7 +137,7 @@ function faceWords() {
     const blue = await page.evaluate(() => [...document.querySelectorAll('main.su2 *')].filter(e => { const c = getComputedStyle(e); return [c.color, c.backgroundColor].some(v => /rgb\(31, 59, 255\)|rgb\(90, 120, 255\)/.test(v)) && !e.closest('[data-act="1"]'); }).length);
     check(blue===0, 'Blue only inside [data-act="1"]', blue);
     const fw = await page.evaluate(faceWords); check(fw.words>0 && fw.words<=180, 'Face words <= 180 (svg, chart labels, hovers, footer disclaimer excluded)', {words:fw.words});
-    const vis = await page.evaluate(() => [...document.querySelectorAll('section.su2-block')].map(b => ({b:b.dataset.el, svg:b.querySelectorAll('svg').length, bars:b.querySelectorAll('.su2-strack,.su2-sq i,.su2-hatch').length})));
+    const vis = await page.evaluate(() => [...document.querySelectorAll('section.su2-block')].map(b => ({b:b.dataset.el, svg:b.querySelectorAll('svg').length, bars:b.querySelectorAll('.su2-strack,.su2-sq i,.su2-hatch,.su2-gb-bar i').length})));
     check(vis.every(v=>v.svg+v.bars>0), 'Every block carries a visual', vis);
     const vcount = await page.evaluate(() => document.querySelectorAll('main.su2 svg:not([width="0"]), main.su2 .su2-strack, main.su2 .sr').length);
     check(vcount>0, 'Visuals on the face (svg + bars + ribbon)', vcount);
