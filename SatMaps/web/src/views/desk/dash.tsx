@@ -39,22 +39,39 @@ export function tipProps(api: TipApi, title: string, lines: TipLine[]) {
   return { onPointerMove: (e: RPE) => api.show(e, title, lines), onPointerLeave: api.hide, onFocus: (e: RFE) => api.show(e, title, lines), onBlur: api.hide };
 }
 
-/* ---------- market gauge: share of stocks above their 50-day average, three market zones ---------- */
-export function MarketGauge({ value, label }: { value: number | null; label: string | null }) {
+/* ---------- breadth strip (11 Nov, owner: no dial): where the market sits on one 0-100 scale ----------
+   Three marks on the same scale: the share of liquid stocks above their 20-, 50- and 200-day averages (market_state.json breadth).
+   The 50-day mark is the one that names the market (40 or less = falling, 60 or more = rising, between = choppy); the other two
+   show which way it is leaning: short-term above long-term = recovering, below = weakening. */
+export interface BreadthMark { k: string; v: number | null; main?: boolean }
+export function BreadthStrip({ marks, label }: { marks: BreadthMark[]; label: string | null }) {
   const tip = useTip();
-  const W = 236, H = 150, cx = W / 2, cy = 104, R = 86;
-  const pt = (v: number, r = R): [number, number] => { const a = Math.PI * (1 - v / 100); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
-  const arc = (a: number, b: number, r = R) => { const [x1, y1] = pt(a, r), [x2, y2] = pt(b, r); return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
-  const zones: [number, number, string, string, string][] = [[0, 40, "is-fall", "falling market", "40 or fewer in 100 above their 50-day average"], [40, 60, "is-chop", "choppy market", "between 40 and 60 in 100"], [60, 100, "is-rise", "rising market", "60 or more in 100"]];
-  const ang = value == null ? 0 : -90 + (Math.max(0, Math.min(100, value)) / 100) * 180;
+  const W = 560, H = 62, L = 6, R = 6, Y = 30, BH = 12;
+  const X = (v: number) => L + (Math.max(0, Math.min(100, v)) / 100) * (W - L - R);
+  const zones: [number, number, string, string][] = [[0, 40, "is-fall", "falling"], [40, 60, "is-chop", "choppy"], [60, 100, "is-rise", "rising"]];
+  const main = marks.find((m) => m.main && m.v != null);
+  const drawn = marks.filter((m) => m.v != null).sort((a, b) => a.v! - b.v!);
+  /* stagger labels that would collide: alternate two heights when neighbours are closer than 9 points */
+  let lastX = -99, up = false;
+  const pos = drawn.map((m) => { const x = X(m.v!); up = x - lastX < 52 ? !up : false; lastX = x; return { m, x, y: up ? 9 : 19 }; });
   return (
-    <svg className="dk-gauge" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" data-el="D1-GAUGE" data-value={value ?? ""} aria-label={value == null ? "Market breadth not read" : `${Math.round(value)} in 100 stocks are above their 50-day average: a ${label ?? "?"} market`}>
-      {zones.map(([a, b, cls, name, rule]) => (
-        <path key={cls} d={arc(a + 0.6, b - 0.6)} className={`dk-gz ${cls}${label && name.startsWith(label) ? " is-now" : ""}`} tabIndex={0} {...tipProps(tip, name, [[rule, "rule"], [value == null ? "not read" : `${Math.round(value)} in 100`, "tonight"]])} />
+    <svg className="dk-bstrip" viewBox={`0 0 ${W} ${H}`} width="100%" height={H} preserveAspectRatio="xMidYMid meet" role="img" data-el="D1-GAUGE" data-value={main?.v ?? ""}
+      aria-label={main ? `${Math.round(main.v!)} in 100 stocks are above their 50-day average: a ${label ?? "?"} market. ${marks.filter((m) => !m.main && m.v != null).map((m) => `${m.k}: ${Math.round(m.v!)}`).join(", ")}` : "Market breadth not read"}>
+      {zones.map(([a, b, cls, name]) => (
+        <g key={cls}>
+          <rect x={X(a) + 1} y={Y} width={X(b) - X(a) - 2} height={BH} className={`dk-bz ${cls}${label === name ? " is-now" : ""}`} tabIndex={0}
+            {...tipProps(tip, `${name} market`, [[a === 0 ? "40 or fewer in 100 above their 50-day average" : a === 40 ? "between 40 and 60 in 100" : "60 or more in 100", "rule"], [main ? `${Math.round(main.v!)} in 100` : "not read", "tonight"]])} />
+          <text x={(X(a) + X(b)) / 2} y={Y + BH + 14} textAnchor="middle" className={`dk-bzl${label === name ? " is-now" : ""}`}>{name}</text>
+        </g>
       ))}
-      {[0, 40, 60, 100].map((v) => { const [x, y] = pt(v, R + 13); return <text key={v} x={x} y={y + 4} textAnchor="middle" className="dk-gt">{v}</text>; })}
-      {value != null && <g className="dk-needle" style={{ transform: `rotate(${ang}deg)`, transformOrigin: `${cx}px ${cy}px` }}><line x1={cx} y1={cy} x2={cx} y2={cy - R + 16} /><circle cx={cx} cy={cy} r="5" /></g>}
-      <text x={cx} y={cy + 32} textAnchor="middle" className="dk-gv">{value == null ? "–" : Math.round(value)}<tspan className="dk-gl" dx="6">in 100 above their 50-day</tspan></text>
+      {pos.map(({ m, x, y }) => (
+        <g key={m.k} className={`dk-bm${m.main ? " is-main" : ""}`} tabIndex={0} {...tipProps(tip, `${Math.round(m.v!)} in 100 stocks above their ${m.k} average`, [[m.main ? "this mark names the market" : m.k === "20-day" ? "short term: where it is leaning now" : "long term: the bigger backdrop"]])}>
+          <line x1={x} x2={x} y1={y + 3} y2={Y + BH} />
+          <circle cx={x} cy={Y + BH / 2} r={m.main ? 6 : 4} />
+          <text x={x} y={y} textAnchor="middle">{m.k} {Math.round(m.v!)}</text>
+        </g>
+      ))}
+      {!main && <text x={W / 2} y={Y - 6} textAnchor="middle" className="dk-bzl">breadth not read tonight</text>}
     </svg>
   );
 }

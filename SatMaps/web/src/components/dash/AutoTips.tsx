@@ -21,7 +21,16 @@ export function AutoTips() {
     document.body.appendChild(box);
     let cur: Element | null = null;
 
+    /* SVG marks carry their readout in a child <title>. Its text is moved to data-dk-tip on that <title> (and to aria-label on
+       the mark when it has none) so the browser's own box does not show; if React later rewrites the text, the next hover moves it again. */
+    const svgTitle = (el: Element): Element | null => { for (const c of Array.from(el.children)) if (c.tagName.toLowerCase() === "title") return c; return null; };
     const textOf = (el: Element): string | null => {
+      const st = el instanceof SVGElement ? svgTitle(el) : null;
+      if (st) {
+        const raw = st.textContent ?? "";
+        if (raw.trim()) { st.setAttribute("data-dk-tip", raw); st.textContent = ""; if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", raw); }
+        const v = st.getAttribute("data-dk-tip"); if (v && v.trim()) return v;
+      }
       const t = el.getAttribute("title");
       if (t && t.trim()) { el.setAttribute("data-dk-tip", t); el.removeAttribute("title"); if (!el.getAttribute("aria-description")) el.setAttribute("aria-description", t); }
       const v = el.getAttribute("data-dk-tip");
@@ -32,6 +41,7 @@ export function AutoTips() {
       while (el && el !== document.body) {
         if (el.matches(SKIP)) return null;
         if (el.hasAttribute("title") || el.hasAttribute("data-dk-tip")) return el;
+        if (el instanceof SVGElement && el.tagName.toLowerCase() !== "svg" && svgTitle(el)) return el;
         el = el.parentElement;
       }
       return null;
@@ -59,6 +69,28 @@ export function AutoTips() {
     };
     const hide = () => { cur = null; box.hidden = true; };
 
+    /* 3. One watch list on every screen: any symbol button whose name is on tonight's conviction list (conviction.json focus or
+          bench) gets a small green mark and, when it has no readout of its own, the watch-list line. Marks only; no rank changes. */
+    let watch: Map<string, string> | null = null, timer = 0;
+    const markAll = () => {
+      if (!watch || watch.size === 0) return;
+      document.querySelectorAll<HTMLElement>("main button, main [role='button'] > b, .desk button").forEach((b) => {
+        if (b.dataset.watch || b.closest("[data-el='D3-ROW'], .dkw, [data-el='D3-BENCH'], [data-el='S2-WATCH'], [data-el='DE-NAMES'], [data-el='D4-ORDER']")) return;
+        const t = (b.textContent ?? "").trim(); const line = t.length >= 2 && t.length <= 14 ? watch!.get(t) : undefined;
+        if (!line) return;
+        b.dataset.watch = "1";
+        if (!b.getAttribute("title") && !b.getAttribute("data-dk-tip")) b.setAttribute("data-dk-tip", `${t}\n${line}`);
+      });
+    };
+    const schedule = () => { window.clearTimeout(timer); timer = window.setTimeout(markAll, 250); };
+    fetch("/data/conviction.json").then((r) => (r.ok ? r.json() : null)).then((j: { focus?: { s: string; score: number; trigger: number; max_buy: number; stop: number }[]; bench?: { s: string; score: number; trigger: number; max_buy: number; stop: number }[] } | null) => {
+      if (!j) return;
+      watch = new Map([...(j.focus ?? []), ...(j.bench ?? [])].map((r) => [r.s, `On tonight's watch list · confidence ${r.score} of 100 · buy a strong close in ${r.trigger}–${r.max_buy} · out below ${r.stop}`]));
+      markAll();
+    }).catch(() => undefined);
+    const mo = new MutationObserver(schedule);
+    mo.observe(document.body, { childList: true, subtree: true });
+
     const over = (e: PointerEvent) => { const el = find(e.target); if (el) show(el, e.clientX, e.clientY); else if (cur) hide(); };
     const focusIn = (e: FocusEvent) => { const el = find(e.target); if (el) { const r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.bottom); } };
     document.addEventListener("pointermove", over, { passive: true });
@@ -71,6 +103,7 @@ export function AutoTips() {
       document.removeEventListener("pointermove", over); document.removeEventListener("pointerleave", hide, true);
       document.removeEventListener("focusin", focusIn); document.removeEventListener("focusout", hide);
       document.removeEventListener("scroll", hide, true); document.removeEventListener("keydown", hide);
+      mo.disconnect(); window.clearTimeout(timer);
       box.remove();
     };
   }, []);

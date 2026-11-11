@@ -139,3 +139,15 @@
 .dk-avoid { margin: 6px 0 0 19px; }
 @media (max-width: 760px) { .dk-avoid { margin-left: 0; } .dk-mx-row { min-width: 0; } .dk-mx-cell { min-width: 0; font-size: 12px; } .dk-card { width: 100%; } .dk-bench > * { min-width: 0; } .dk-bench .desk-legend { white-space: normal; } }
 @media (max-width: 760px) { .dk-mx-row { grid-template-columns: 104px repeat(3, minmax(0, 1fr)) 52px; column-gap: 2px; } .dk-mx-head { font-size: 12px; } }
+
+/* breadth strip (replaces the dial) */
+.dk-bstrip { display: block; max-width: 620px; }
+.dk-bz { stroke: none; outline: none; } .dk-bz.is-fall { fill: #ecd3ca; } .dk-bz.is-chop { fill: #e3ddcc; } .dk-bz.is-rise { fill: #cfe0d2; }
+.dk-bz.is-now.is-fall { fill: #d99a89; } .dk-bz.is-now.is-chop { fill: #bdb6a3; } .dk-bz.is-now.is-rise { fill: #8fbf9c; }
+.dk-bz:hover, .dk-bz:focus-visible { stroke: var(--text); stroke-width: 1.5; }
+.dk-bzl { font: 400 12px/1 "IBM Plex Mono", ui-monospace, Consolas, monospace; fill: var(--text-muted); } .dk-bzl.is-now { fill: var(--text); font-weight: 600; }
+.dk-bm { outline: none; cursor: default; } .dk-bm line { stroke: var(--text-2); stroke-width: 1; }
+.dk-bm circle { fill: var(--page); stroke: var(--text); stroke-width: 2; transition: r .15s; } .dk-bm.is-main circle { fill: var(--text); }
+.dk-bm text { font: 400 12px/1 "IBM Plex Mono", ui-monospace, Consolas, monospace; fill: var(--text-2); } .dk-bm.is-main text { font-weight: 700; fill: var(--text); }
+.dk-bm:hover circle, .dk-bm:focus-visible circle { stroke-width: 3; }
+@media (min-width: 761px) { .is-dash .dk-where { grid-template-columns: minmax(0, 1fr); row-gap: 4px; } .is-dash .dk-where .dk-bstrip { order: 2; } .is-dash .dk-where .desk-where-l { order: 1; } .is-dash .dk-where .desk-where-r { order: 3; } }

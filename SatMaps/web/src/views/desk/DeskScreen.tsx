@@ -16,7 +16,7 @@ import {
 } from "./deskV2Data";
 import { EdgeBook, type EdgeBookFile } from "./EdgeBook";
 import { Conviction, num, type ConvictionFile } from "./Conviction";
-import { MarketGauge, TipProvider } from "./dash";
+import { BreadthStrip, TipProvider } from "./dash";
 import { REGIME_WORD } from "./EdgeBook";
 import "./desk.css";
 
@@ -138,7 +138,10 @@ function Where({ d, small, effMood, onNav }: { d: Data; small: boolean; effMood:
   const sub = [router ? `large caps ${moodWord(router)}` : null, phase === "bounce" ? "rebounding" : phase, typeof days === "number" ? `${days} sessions since the washout` : null].filter(Boolean).join(" · ");
   return (
     <Block n={1} title="Where is the market?" open={["market", "MARKET"]} onNav={onNav} wide>
-      <div className="dk-where"><MarketGauge value={d.eb?.regime?.breadth_pct ?? null} label={d.eb?.regime?.label ? REGIME_WORD[d.eb.regime.label] ?? null : null} />
+      <div className="dk-where"><BreadthStrip label={d.eb?.regime?.label ? REGIME_WORD[d.eb.regime.label] ?? null : null} marks={[
+        { k: "20-day", v: (d.ms as { breadth?: Record<string, { value?: number }> } | null)?.breadth?.pct_above_20d?.value ?? null },
+        { k: "50-day", v: d.eb?.regime?.breadth_pct ?? (d.ms as { breadth?: Record<string, { value?: number }> } | null)?.breadth?.pct_above_50d?.value ?? null, main: true },
+        { k: "200-day", v: (d.ms as { breadth?: Record<string, { value?: number }> } | null)?.breadth?.pct_above_200d?.value ?? null }]} />
       <div className="desk-where">
         <div className="desk-where-l">
           {eff(d) ? (

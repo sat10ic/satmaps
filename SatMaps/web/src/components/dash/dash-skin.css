@@ -29,3 +29,6 @@ details[open] > summary { font-weight: 600; }
 :root[data-motion="on"] .t2-block:nth-of-type(n+4), :root[data-motion="on"] .su2-block:nth-of-type(n+4), :root[data-motion="on"] .lb2-block:nth-of-type(n+4), :root[data-motion="on"] .desk-block:nth-of-type(n+4) { animation-delay: .18s; }
 :root[data-motion="on"] .c2-sbar i, :root[data-motion="on"] .su2-strack em, :root[data-motion="on"] .desk-cbar i, :root[data-motion="on"] .dk-sz-bar i, :root[data-motion="on"] .dk-mx-ton i { transform-origin: left center; animation: dk-grow .7s cubic-bezier(.2, .8, .2, 1) .15s both; }
 @media (prefers-reduced-motion: reduce) { .t2-block, .su2-block, .lb2-block, .desk-block { transition: none; } }
+
+/* names on tonight's watch list carry one small green mark wherever their symbol is a button */
+[data-watch="1"]::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 4px; background: #2f7d4f; vertical-align: 1px; flex: none; }
