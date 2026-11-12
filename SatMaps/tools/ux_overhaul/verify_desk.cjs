@@ -131,7 +131,7 @@ async function payloads(page) {
       const ctx = await browser.newContext({ viewport: { width, height: width === 1600 ? 1000 : 844 } });
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', (e) => errors.push(String(e.message || e)));
-      await page.goto(`${base}/#desk`, { waitUntil: 'load', timeout: 60000 });
+      await page.goto(`${base}/?desk=classic#desk`, { waitUntil: 'load', timeout: 60000 });
       await page.waitForSelector('[data-desk-block="5"]', { timeout: 60000 });
       await page.waitForTimeout(400);
       const m = await manifest(page);
@@ -228,7 +228,7 @@ async function payloads(page) {
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', (e) => errors.push(String(e.message || e)));
       await page.route(`**/data/${file}*`, (r) => r.abort());
-      await page.goto(`${base}/#desk`, { waitUntil: 'load', timeout: 60000 });
+      await page.goto(`${base}/?desk=classic#desk`, { waitUntil: 'load', timeout: 60000 });
       const ok = await page.waitForSelector('[data-desk-block="5"]', { timeout: 30000 }).then(() => true).catch(() => false);
       await page.waitForTimeout(400);
       const m = ok ? await manifest(page) : { blocks: [] };

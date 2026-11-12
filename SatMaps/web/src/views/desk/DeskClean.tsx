@@ -1,0 +1,271 @@
+/* DESK, clean theme (12 Nov 2026). Owner's reference: light page, soft panels, a row of big-number tiles, one titled chart per
+   card with a one-line subtitle, two data colours, direct labels, hover readouts, a segmented filter, vertical scroll.
+   Same payloads and the same numbers as the classic desk (one click away in the header switch); nothing is computed differently.
+   Colour: teal = has an edge / good, amber = loses / where you are wrong, grey = not enough to judge. Pair validated with the
+   dataviz validator on the light and dark surfaces. Blue stays on the one action (Copy order). */
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { sizeParts } from "@/lib/deskData";
+import { PART_ORDER, tipProps, TipProvider, useTip } from "./dash";
+import { Candles } from "@/components/charts/Candles";
+import { loadBars, type BarSet } from "@/lib/bars";
+import { REGIME_WORD, type EdgeBookFile, type EdgeFamily } from "./EdgeBook";
+import { num, type ConvictionFile, type ConvRow } from "./Conviction";
+import "./desk-clean.css";
+
+interface CleanData {
+  ms: { session?: string; breadth?: Record<string, { value?: number }>; backdrop_sentence?: string; absorption?: { pc1_share_20d?: number; tercile_label?: string; tercile_cuts_pct?: number[] }; transitions?: { p_holds?: Record<string, number | null> | null; median_run_sessions?: number | null; not_covered?: string } } | null;
+  ds: { state?: { effective_state?: string }; tonight_mood?: { effective_mood?: string; mood?: string } } | null;
+  cal: { tonight_session?: string; sessions?: Record<string, { mood?: string | null }> } | null;
+  st: { session?: string; snipes?: { sizeMultiplier?: number } } | null;
+  sb: { brake?: { active?: boolean; strikeMultiplier?: number; reason?: string } } | null;
+  lp: { lanes?: { id: string; maturity?: string }[] } | null;
+  pos: { positions?: unknown[]; guardrails?: { trade_caps?: { today?: { count?: number; cap?: number }; week?: { count?: number; cap?: number } } } } | null;
+  eb: EdgeBookFile | null; cv: ConvictionFile | null;
+}
+const REG = ["BULL", "CHOP", "BEAR"] as const;
+const sg = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}`;
+const day = (iso?: string) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
+const cap1 = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function Card({ title, sub, children, el, span, side }: { title: string; sub?: ReactNode; children: ReactNode; el: string; span?: string; side?: ReactNode }) {
+  return <section className={`dc-card${span ? ` ${span}` : ""}`} data-el={el}><header className="dc-card-h"><div><h2>{title}</h2>{sub && <p className="dc-sub">{sub}</p>}</div>{side}</header>{children}</section>;
+}
+function Tile({ label, value, sub, tone, el }: { label: string; value: ReactNode; sub: ReactNode; tone?: "teal" | "amber" | "ink"; el: string }) {
+  return <div className={`dc-tile is-${tone ?? "ink"}`} data-el={el}><span className="dc-tile-l">{label}</span><b className="dc-tile-v">{value}</b><span className="dc-tile-s">{sub}</span></div>;
+}
+function Seg<T extends string>({ value, set, options, label }: { value: T; set: (v: T) => void; options: [T, string][]; label: string }) {
+  return <div className="dc-seg" role="group" aria-label={label}>{options.map(([k, w]) => <button key={k} type="button" aria-pressed={k === value} className={k === value ? "is-on" : ""} onClick={() => set(k)}>{w}</button>)}</div>;
+}
+
+/* ---- what works: one bar per setup type for the chosen market, zero line in the middle, likely range as a whisker ---- */
+function EdgeBars({ fams, regime, fam, setFam }: { fams: EdgeFamily[]; regime: string; fam: string | null; setFam: (f: string | null) => void }) {
+  const tip = useTip();
+  const rows = fams.map((f) => ({ f, c: f.by_regime[regime] })).map(({ f, c }) => ({ f, c, few: !c || c.mean_net_r == null || c.verdict === "INSUFFICIENT" }))
+    .sort((a, b) => (a.few ? -9 : a.c!.mean_net_r!) < (b.few ? -9 : b.c!.mean_net_r!) ? 1 : -1);
+  const LO = -0.4, HI = 1.1, X = (v: number) => `${((Math.max(LO, Math.min(HI, v)) - LO) / (HI - LO)) * 100}%`, W = (a: number, b: number) => `${((Math.min(HI, Math.max(a, b)) - Math.max(LO, Math.min(a, b))) / (HI - LO)) * 100}%`;
+  return (
+    <div className="dc-bars" data-el="DC-EDGE-BARS" data-regime={regime} role="list">
+      {rows.map(({ f, c, few }) => {
+        const tone = few ? "is-few" : c!.verdict === "KEEP" ? "is-teal" : (c!.ci_high ?? 0) < 0 ? "is-amber" : "is-grey";
+        const m = few ? 0 : c!.mean_net_r!;
+        return (
+          <button key={f.family} type="button" role="listitem" className={`dc-bar ${tone}${fam === f.family ? " is-sel" : ""}${fam && fam !== f.family ? " is-dim" : ""}`} data-family={f.family} data-verdict={c?.verdict ?? ""} data-mean={few ? "" : m}
+            onClick={() => setFam(fam === f.family ? null : f.family)} aria-pressed={fam === f.family}
+            {...tipProps(tip, `${f.name} · ${REGIME_WORD[regime]} market`, c ? [[few ? "not enough trades" : `${sg(m)} R`, "average a trade"], [few ? "n/a" : `${sg(c.ci_low ?? 0)} to ${sg(c.ci_high ?? 0)}`, "likely range"], [`${(c.n ?? 0).toLocaleString("en-IN")}`, "trades since 2020"], [c.verdict === "KEEP" ? "has an edge" : few ? "too few to judge" : "no edge", "verdict"]] : [["no row in the table"]])}>
+            <span className="dc-bar-n">{f.name}</span>
+            <span className="dc-bar-t">
+              <i className="dc-zero" style={{ left: X(0) }} />
+              {!few && <i className="dc-fill" style={{ left: X(Math.min(0, m)), width: W(0, m) }} />}
+              {!few && <i className="dc-whisk" style={{ left: X(c!.ci_low ?? m), width: W(c!.ci_low ?? m, c!.ci_high ?? m) }} />}
+              {!few && <i className="dc-dot" style={{ left: X(m) }} />}
+            </span>
+            <span className="dc-bar-v">{few ? `only ${(c?.n ?? 0).toLocaleString("en-IN")} trades` : `${sg(m)} R`}</span>
+            <span className="dc-bar-c">{(c?.n ?? 0).toLocaleString("en-IN")}</span>
+            <span className="dc-bar-c" title={`${f.tonight.at_trigger} at the trigger, ${f.tonight.closed_strong_today} closed strong, ${f.tonight.with_plan} with a plan tonight`}>{f.tonight.at_trigger + f.tonight.closed_strong_today}</span>
+          </button>
+        );
+      })}
+      <div className="dc-bar dc-bar-axis" aria-hidden="true"><span /><span className="dc-bar-t"><em style={{ left: X(0) }}>0</em><em style={{ left: X(0.5) }}>+0.5</em><em className="is-r" style={{ left: X(1) }}>+1 R</em><em className="is-l" style={{ left: X(LO) }}>← loses</em></span><span /><span className="dc-bar-c">trades</span><span className="dc-bar-c">tonight</span></div>
+    </div>
+  );
+}
+
+/* ---- the chosen setup type in tonight's market: did it hold in every era, and which names are in it tonight ---- */
+function EdgeDetail({ f, regime, onOpen }: { f: EdgeFamily; regime: string; onOpen: (s: string) => void }) {
+  const tip = useTip();
+  const c = f.by_regime[regime], e = c?.eras && c.eras.val_2023_26 ? c.eras : null;
+  const eras: [string, [number, number] | undefined][] = e ? [["2010–19", e.disc_2010_19], ["2020–22", e.val_2020_22], ["2023–26", e.val_2023_26]] : [];
+  const mx = Math.max(0.2, ...eras.map(([, v]) => Math.abs(v?.[0] ?? 0)));
+  const names = f.tonight.names.filter((n) => n.closed_strong_today || n.state === "at").slice(0, 10);
+  return (
+    <div className="dc-detail" data-el="DC-EDGE-DETAIL" data-family={f.family}>
+      <div className="dc-detail-e">
+        <p className="dc-sub">{f.name} in a {REGIME_WORD[regime]} market, by era</p>
+        {e ? <div className="dc-eras">{eras.map(([k, v]) => <span key={k} className={`dc-era${(v?.[0] ?? 0) < 0 ? " is-neg" : ""}`} tabIndex={0} {...tipProps(tip, `${f.name}, ${k}`, [[v ? `${sg(v[0])} R` : "n/a", "average a trade"], [v ? `${sg(v[1])} R` : "n/a", "low end"], [k === "2010–19" ? "years never used to pick setups" : "test years"]])}><b>{v ? sg(v[0]) : "n/a"}</b><i style={{ height: `${Math.max(3, (Math.abs(v?.[0] ?? 0) / mx) * 34)}px` }} /><em>{k}</em></span>)}</div> : <p className="dc-none">era split not measured for this cell (see LAB)</p>}
+      </div>
+      <div className="dc-detail-n">
+        <p className="dc-sub">In it tonight: {f.tonight.closed_strong_today} closed strong, {f.tonight.at_trigger} at the trigger, {f.tonight.with_plan} with a plan</p>
+        <div className="dc-names">{names.length ? names.map((n) => <button key={n.s} type="button" className={n.closed_strong_today ? "is-on" : ""} onClick={() => onOpen(n.s)} {...tipProps(tip, n.s, [[n.closed_strong_today ? "closed strong above the trigger" : "at the trigger, not through it"], [String(n.pivot ?? "n/a"), "trigger"], [String(n.stop ?? "n/a"), "stop"], [String(n.px ?? "n/a"), "last"]])}>{n.s}</button>) : <span className="dc-none">no name at a trigger</span>}</div>
+      </div>
+    </div>
+  );
+}
+/* ---- leader dip-buys by sessions since the last washout day: where the old habit loses ---- */
+function DipBars({ eb }: { eb: EdgeBookFile }) {
+  const tip = useTip(); const bk = eb.dip_buy_by_washout_age?.buckets ?? [];
+  const LO = -0.5, HI = 0.5, X = (v: number) => `${((Math.max(LO, Math.min(HI, v)) - LO) / (HI - LO)) * 100}%`, W = (a: number, b: number) => `${((Math.min(HI, Math.max(a, b)) - Math.max(LO, Math.min(a, b))) / (HI - LO)) * 100}%`;
+  return (
+    <div className="dc-bars" data-el="DC-DIP-BARS">
+      {bk.map((k) => { const tone = k.ci90_by_episode[1] < 0 ? "is-amber" : k.ci90_by_episode[0] > 0 ? "is-teal" : "is-grey"; return (
+        <div key={k.sessions_since_washout} className={`dc-bar dc-bar-static ${tone}`} tabIndex={0} data-bucket={k.sessions_since_washout} data-mean={k.mean_net_r} {...tipProps(tip, `${k.sessions_since_washout} sessions after a washout`, [[`${sg(k.mean_net_r)} R`, "average a trade"], [`${sg(k.ci90_by_episode[0])} to ${sg(k.ci90_by_episode[1])}`, "likely range"], [k.n.toLocaleString("en-IN"), "paper trades"], [`${k.episodes_positive} of ${k.episodes}`, "episodes that made money"]])}>
+          <span className="dc-bar-n">{k.sessions_since_washout} sessions</span>
+          <span className="dc-bar-t"><i className="dc-zero" style={{ left: X(0) }} /><i className="dc-fill" style={{ left: X(Math.min(0, k.mean_net_r)), width: W(0, k.mean_net_r) }} /><i className="dc-whisk" style={{ left: X(k.ci90_by_episode[0]), width: W(k.ci90_by_episode[0], k.ci90_by_episode[1]) }} /><i className="dc-dot" style={{ left: X(k.mean_net_r) }} /></span>
+          <span className="dc-bar-v">{sg(k.mean_net_r)} R</span><span className="dc-bar-c">{k.n.toLocaleString("en-IN")}</span><span className="dc-bar-c">{k.episodes_positive}/{k.episodes}</span>
+        </div>); })}
+      <div className="dc-bar dc-bar-axis" aria-hidden="true"><span /><span className="dc-bar-t"><em style={{ left: X(0) }}>0</em><em className="is-r" style={{ left: X(0.4) }}>+0.4 R</em><em className="is-l" style={{ left: X(LO) }}>← loses</em></span><span /><span className="dc-bar-c">trades</span><span className="dc-bar-c">good runs</span></div>
+    </div>
+  );
+}
+
+/* ---- where the market sits: three breadth marks on one scale + the mood of each of the last 120 sessions ---- */
+function Market({ d, regime }: { d: CleanData; regime: string | null }) {
+  const tip = useTip();
+  const b = d.ms?.breadth, marks: [string, number | null, boolean][] = [["20-day", b?.pct_above_20d?.value ?? null, false], ["50-day", d.eb?.regime?.breadth_pct ?? b?.pct_above_50d?.value ?? null, true], ["200-day", b?.pct_above_200d?.value ?? null, false]];
+  const keys = Object.keys(d.cal?.sessions ?? {}).sort().slice(-120), tonight = d.cal?.tonight_session ?? keys[keys.length - 1];
+  const eff = d.ds?.tonight_mood?.effective_mood ?? null;
+  const zones: [number, number, string][] = [[0, 40, "falling"], [40, 60, "choppy"], [60, 100, "rising"]];
+  /* market_state.json absorption.pc1_share_20d is a share: 0.26 = 26% (the cut-offs are already in percent) */
+  const rawShare = d.ms?.absorption?.pc1_share_20d, sharePct = typeof rawShare === "number" ? (rawShare <= 1 ? rawShare * 100 : rawShare) : 0;
+  return (<>
+    <div className="dc-scale" data-el="DC-BREADTH" role="img" aria-label={marks.map(([k, v]) => `${k}: ${v == null ? "not read" : Math.round(v)} in 100`).join(", ")}>
+      <div className="dc-scale-m">{marks.filter(([, v]) => v != null).map(([k, v, main]) => <span key={k} className={`dc-mark${main ? " is-main" : ""}`} style={{ left: `${v}%` }} tabIndex={0} {...tipProps(tip, `${Math.round(v!)} in 100 stocks above their ${k} average`, [[main ? "this mark names the market" : k === "20-day" ? "short term: which way it leans now" : "long term: the bigger backdrop"]])}><b>{Math.round(v!)}</b><em>{k}</em></span>)}</div>
+      <div className="dc-scale-z">{zones.map(([a, z, name]) => <span key={name} className={`dc-zone is-${name}${regime && REGIME_WORD[regime] === name ? " is-now" : ""}`} style={{ width: `${z - a}%` }} title={`${name} market`} />)}</div>
+      <div className="dc-scale-a"><span style={{ left: "0%" }}>0</span><span style={{ left: "40%" }}>40</span><span style={{ left: "60%" }}>60</span><span style={{ left: "100%" }}>100</span></div>
+    </div>
+    <p className="dc-sub dc-mt">Mood of each session, last {keys.length} · today is small and mid caps, earlier days large caps</p>
+    <div className="dc-ribbon" data-el="DC-RIBBON" data-n={keys.length} role="img" aria-label={`Market mood for the last ${keys.length} sessions`}>
+      {keys.map((k) => { const m = k === tonight && eff ? eff : d.cal!.sessions![k]?.mood ?? null; return <i key={k} className={`is-${m ?? "none"}${k === tonight ? " is-today" : ""}`} {...tipProps(tip, day(k), [[m ?? "not recorded", k === tonight ? "tonight, small and mid caps" : "large-cap mood"]])} />; })}
+    </div>
+    <p className="dc-legend"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span></p>
+    {d.ms?.backdrop_sentence && <div className="dc-chips" data-el="DC-BACKDROP">{d.ms.backdrop_sentence.split(" · ").map((c) => { const [k, ...v] = c.split(": "); return <span key={c} className="dc-chip">{v.length ? <><i>{k}</i>{v.join(": ")}</> : c}</span>; })}</div>}
+    <div className="dc-mini" data-el="DC-TOGETHER">
+      <span className="dc-mini-l">Stocks moving together</span>
+      {typeof d.ms?.absorption?.pc1_share_20d === "number" ? <><span className="dc-mini-t" {...tipProps(tip, "Stocks moving together", [[`${Math.round(sharePct)}% of the last 20 days' moves came from one common push`], [(d.ms.absorption.tercile_cuts_pct ?? []).map((c) => `${c}%`).join(" and "), "low / high cut-offs"], ["high = stock picking matters less, the market carries everything"]])}><i style={{ width: `${Math.min(100, (sharePct / 50) * 100)}%` }} />{(d.ms.absorption.tercile_cuts_pct ?? []).map((c) => <em key={c} style={{ left: `${Math.min(100, (c / 50) * 100)}%` }} />)}</span><b>{d.ms.absorption.tercile_label ?? ""} · {Math.round(sharePct)}%</b></> : <b className="dc-none">not in tonight’s file</b>}
+    </div>
+    <div className="dc-mini" data-el="DC-ODDS"><span className="dc-mini-l">Odds this mood holds</span>
+      {d.ms?.transitions?.p_holds && Object.values(d.ms.transitions.p_holds).some((v) => typeof v === "number") ? <b>{Object.entries(d.ms.transitions.p_holds).filter(([, v]) => typeof v === "number").map(([k, v]) => `${k} sessions ${Math.round((v as number) * 100)}%`).join(" · ")}</b> : <b className="dc-none" title={d.ms?.transitions?.not_covered}>not computed tonight</b>}
+    </div>
+  </>);
+}
+
+/* ---- one watch card: big price line with the trigger and the stop labelled at the right edge ---- */
+function useBars(rows: ConvRow[]): Record<string, BarSet | null> {
+  const [m, setM] = useState<Record<string, BarSet | null>>({}); const key = rows.map((r) => r.s).join(",");
+  useEffect(() => { let live = true; rows.forEach((r) => { void loadBars(r.s, r.last).then((b) => { if (live) setM((p) => ({ ...p, [r.s]: b })); }); }); return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return m;
+}
+function WatchCard({ r, set, sel, dim, onSelect }: { r: ConvRow; set: BarSet | null | undefined; sel: boolean; dim: boolean; onSelect: () => void }) {
+  const tip = useTip(); const [hi, setHi] = useState<number | null>(null);
+  const W = 300, H = 132, L = 4, R = 86, T = 10, B = 10;
+  const bars = (set?.bars ?? []).slice(-60), n = bars.length;
+  const lo = Math.min(r.stop, ...bars.map((x) => x.l)) * 0.99, top = Math.max(r.max_buy, ...bars.map((x) => x.h)) * 1.01;
+  const step = n ? (W - L - R) / n : 1, bw = Math.max(1.5, step * 0.62);
+  const X = (i: number) => L + (i + 0.5) * step, Y = (v: number) => T + (1 - (v - lo) / (top - lo)) * (H - T - B);
+  const yT = Y(r.trigger), yS = Y(r.stop), gap = Math.abs(yT - yS) < 13;
+  return (
+    <div role="button" tabIndex={0} className={`dc-watch${sel ? " is-sel" : ""}${dim ? " is-dim" : ""}`} data-el="DC-WATCH" data-sym={r.s} data-score={r.score} data-confidence={r.confidence} aria-pressed={sel}
+      onClick={onSelect} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(); } }}>
+      <div className="dc-watch-h"><div><b className="dc-watch-s">{r.s}</b><span className="dc-sub" data-share="label">{r.theme ?? "group not read"}</span></div><div className="dc-conf"><b>{r.score}</b><span>confidence</span></div></div>
+      <svg className="dc-line" viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" data-n={n} data-kind={set?.kind ?? "none"} aria-label={`${r.s}: ${n} daily ${set?.kind === "ohlc" ? "candles" : "close-to-close bars"}; trigger ${num(r.trigger)}, stop ${num(r.stop)}, last ${num(r.last)}`}
+        onPointerMove={(e) => { const box = e.currentTarget.getBoundingClientRect(); if (!n) return; const i = Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - box.left) / box.width * W - L) / step))); setHi(i); const b = bars[i]!; tip.show(e, `${r.s} · ${day(b.t)}`, [...(set?.kind === "ohlc" ? [[num(b.h), "high"], [num(b.l), "low"]] as [string, string][] : []), [num(Number(b.c.toFixed(2))), "close"], [`${((b.c / b.o - 1) * 100).toFixed(1)}%`, set?.kind === "ohlc" ? "open to close" : "day’s move"], [`${((b.c / r.trigger - 1) * 100).toFixed(1)}%`, "vs trigger"]]); }}
+        onPointerLeave={() => { setHi(null); tip.hide(); }}>
+        <rect x={L} width={W - L - R} y={Y(r.max_buy)} height={Math.max(2, yT - Y(r.max_buy))} className="dc-zone-buy" />
+        <line x1={L} x2={W - R} y1={yT} y2={yT} className="dc-trig" /><line x1={L} x2={W - R} y1={yS} y2={yS} className="dc-stop" />
+        {bars.map((b, i) => { const up = b.c >= b.o; return <g key={b.t} className={`dc-cdl ${up ? "is-up" : "is-down"}${hi === i ? " is-hi" : ""}`}>
+          {b.h > Math.max(b.o, b.c) || b.l < Math.min(b.o, b.c) ? <line x1={X(i)} x2={X(i)} y1={Y(b.h)} y2={Y(b.l)} /> : null}
+          <rect x={X(i) - bw / 2} width={bw} y={Y(Math.max(b.o, b.c))} height={Math.max(1, Math.abs(Y(b.o) - Y(b.c)))} /></g>; })}
+        <text x={W - R + 6} y={yT + (gap ? -3 : 4)} className="dc-lab">trigger {num(r.trigger)}</text>
+        <text x={W - R + 6} y={yS + (gap ? 11 : 4)} className="dc-lab is-stop">stop {num(r.stop)}</text>
+      </svg>
+      <p className="dc-watch-f" data-chart-label="1"><span><i>buy in</i><b>{num(r.trigger)}–{num(r.max_buy)}</b></span><span><i>out below</i><b className="is-stop">{num(r.stop)}</b></span>{r.state !== "closed strong" && <em>not through the trigger yet</em>}</p>
+    </div>
+  );
+}
+
+export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: { d: unknown; onNav: (t: string) => void; onOpen: (s: string) => void; switchTheme: ReactNode; steps?: { key: string; word: string; run: number; hover: string }[]; extra?: ReactNode }) {
+  const d = raw as CleanData;
+  const eb = d.eb, cv = d.cv, tonightReg = eb?.regime?.label ?? null;
+  const [reg, setReg] = useState<string>(tonightReg ?? "CHOP");
+  const [fam, setFam] = useState<string | null>(null);
+  const [sel, setSel] = useState<string | null>(null);
+  const [capital, setCapital] = useState<number>(() => { try { const v = Number(window.localStorage.getItem("satmaps.capital")); return Number.isFinite(v) && v > 0 ? v : 150000; } catch { return 150000; } });
+  const saveCapital = (v: number) => { setCapital(v); try { window.localStorage.setItem("satmaps.capital", String(v)); } catch { /* memory only */ } };
+  const [copied, setCopied] = useState(false);
+  const fams = useMemo(() => (eb?.families ?? []).filter((f) => f.family !== "AVWAP_PP" || f.tonight.with_plan > 0), [eb]);
+  const here = fams.filter((f) => f.tonight_word === "edge here");
+  const best = [...here].sort((a, b) => (b.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0) - (a.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0))[0];
+  const bestCell = best && tonightReg ? best.by_regime[tonightReg] : undefined;
+  const focus = cv?.focus ?? [], bench = cv?.bench ?? [];
+  const barsets = useBars(focus);
+  const cur = focus.find((r) => r.s === sel) ?? focus[0] ?? null;
+  const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
+  const p = sizeParts(Number(d.st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
+  const sizeOk = !!d.st && typeof d.st.snipes?.sizeMultiplier === "number";
+  const riskRs = capital * p.size / 100, perShare = cur ? cur.trigger - cur.stop : 0;
+  const shares = cur && perShare > 0 && sizeOk ? Math.floor(riskRs / perShare) : 0, value = cur ? shares * cur.trigger : 0, atRisk = shares * perShare;
+  const caps = d.pos?.guardrails?.trade_caps, held = d.pos?.positions?.length ?? null;
+  const orderText = cur ? `Buy ${cur.s} only on a strong close between ${cur.trigger} and ${cur.max_buy} (above the trigger, near the day's high, checked near 3:15 pm); stop ${cur.stop}; ${p.size.toFixed(2)}% of capital = ${shares} shares on ₹${capital} (${cur.setup}, confidence ${cur.score}). Analytics, not advice.` : "";
+  const copy = async () => { try { await navigator.clipboard?.writeText(orderText); setCopied(true); } catch { setCopied(false); } };
+  const regWord = tonightReg ? REGIME_WORD[tonightReg] ?? tonightReg.toLowerCase() : null;
+  const session = d.st?.session ?? d.ms?.session;
+  return (
+    <TipProvider>
+      <main className="dc" data-desk-clean="1" data-el="DC">
+        <header className="dc-head">
+          <div><h1>Tonight’s desk</h1><p className="dc-meta" data-el="DC-META">{day(session)} close · {regWord ? `${regWord} market` : "market not read"}{eb?.special_session ? " · one-hour special session" : ""}</p></div>
+          {switchTheme}
+        </header>
+
+        <div className="dc-tiles" data-el="DC-TILES">
+          <Tile el="DC-T-MARKET" label="Market" value={regWord ? cap1(regWord) : "Not read"} sub={eb?.regime?.breadth_pct != null ? <>{Math.round(eb.regime.breadth_pct)} in 100 stocks above their 50-day average</> : "breadth not read tonight"} />
+          <Tile el="DC-T-TYPES" tone="teal" label="Setup types that work now" value={eb ? <>{here.length}<small> of {fams.length}</small></> : "–"} sub={regWord ? `have an edge in a ${regWord} market` : "edge book not built"} />
+          <Tile el="DC-T-BEST" tone="teal" label="Best type tonight" value={bestCell?.mean_net_r != null ? <>{sg(bestCell.mean_net_r)}<small> R a trade</small></> : "–"} sub={best ? `${best.name}, ${(bestCell?.n ?? 0).toLocaleString("en-IN")} trades since 2020` : "no type has an edge here"} />
+          <Tile el="DC-T-HIGH" tone="teal" label="Names worth watching" value={cv?.counts ? cv.counts.high : "–"} sub={cv?.counts ? `high confidence, of ${cv.counts.considered} considered` : "watch list not built"} />
+          <Tile el="DC-T-TOP" label="Top name" value={focus[0]?.s ?? "None"} sub={focus[0] ? `confidence ${focus[0].score} of 100 tonight` : "nothing at a trigger tonight"} />
+          <Tile el="DC-T-RISK" tone="amber" label="Each trade" value={sizeOk ? `${p.size.toFixed(2)}% risk` : "–"} sub={sizeOk ? `₹${num(Math.round(riskRs))} on a ₹${num(capital)} account` : "size not read tonight"} />
+        </div>
+
+        <div className="dc-grid">
+          <Card el="DC-EDGE" span="is-7" title="What works in this market" sub={<>Average result a trade for each setup type, after costs, every trade since 2020 · line = likely range · R = the risk you took</>}
+            side={<Seg label="Market" value={reg} set={setReg} options={REG.map((r) => [r, `${cap1(REGIME_WORD[r]!)}${r === tonightReg ? " · now" : ""}`] as [string, string])} />}>
+            {eb ? <EdgeBars fams={fams} regime={reg} fam={fam} setFam={setFam} /> : <p className="dc-empty" data-missing="1">Edge book not built tonight.</p>}
+            {eb && (fams.find((f) => f.family === fam) ?? best ?? fams[0]) && <EdgeDetail f={(fams.find((f) => f.family === fam) ?? best ?? fams[0])!} regime={reg} onOpen={onOpen} />}
+            <p className="dc-legend"><span><i className="is-teal" />has an edge</span><span><i className="is-grey" />no clear edge</span><span><i className="is-amber" />loses</span><span className="dc-link"><button type="button" onClick={() => onNav("lab")}>every cell and era in LAB →</button></span></p>
+          </Card>
+          <Card el="DC-MARKET" span="is-5" title="Where the market sits" sub="Share of stocks above their 20-, 50- and 200-day averages, on one scale">
+            <Market d={d} regime={tonightReg} />
+          </Card>
+
+          <Card el="DC-WATCHLIST" span="is-12" title={focus.length ? `${focus.length === 1 ? "One name" : `${focus.length} names`} to watch` : "Nothing to watch tonight"}
+            sub={focus.length ? <>Ranked by confidence, 0–100 · each bar is one day · dark line = trigger, green band = still buyable, dashed = stop · click a card to chart and size it</> : "No name is at a trigger in a setup type that works in this market."}
+            side={<button type="button" className="dc-ghost" onClick={() => onNav("setups")}>all setups →</button>}>
+            <div className="dc-watches" data-el="DC-WATCHES">{focus.map((r) => <WatchCard key={r.s} r={r} set={barsets[r.s]} sel={r.s === cur?.s} dim={!!fam && !!r.family && r.family !== fam} onSelect={() => setSel(r.s)} />)}</div>
+            {cur && <div className="dc-chart" data-el="DC-CHART-BOX"><h3 className="dc-chart-h">{cur.s}<span className="dc-sub">{cur.setup} · one bar a day</span></h3>
+              <Candles key={cur.s} sym={cur.s} last={cur.last} el="DC-CHART" height={300} levels={[{ k: "trigger", price: cur.trigger, tone: "trigger" }, { k: "buy up to", price: cur.max_buy, tone: "zone" }, { k: "stop", price: cur.stop, tone: "stop" }]} /></div>}
+            {bench.length > 0 && <p className="dc-bench" data-el="DC-BENCH"><span className="dc-sub">Next in line</span>{bench.map((r) => <button key={r.s} type="button" onClick={() => onOpen(r.s)}>{r.s}<i>{r.score}</i></button>)}</p>}
+          </Card>
+
+          <Card el="DC-SIZE" span="is-7" title={cur ? `How much ${cur.s} to buy` : "How much to buy"} sub={sizeOk ? <>Risk {p.size.toFixed(2)}% of the account a trade · shares = risk ÷ (trigger − stop)</> : "Size not read tonight"}>
+            {cur && sizeOk ? (
+              <div className="dc-size" data-el="DC-SIZER" data-shares={shares}>
+                <label className="dc-acct">My account ₹ <input type="number" min={10000} step={10000} value={capital} onChange={(e) => saveCapital(Math.max(0, Number(e.target.value) || 0))} data-el="DC-CAPITAL" aria-label="Account size in rupees" />
+                  <input type="range" min={50000} max={2000000} step={10000} value={Math.min(2000000, Math.max(50000, capital))} onChange={(e) => saveCapital(Number(e.target.value))} aria-label="Account size slider" /></label>
+                <div className="dc-size-n"><div><b data-el="DC-SHARES">{shares.toLocaleString("en-IN")}</b><span>shares</span></div><div><b>₹{num(Math.round(value))}</b><span>position, {capital > 0 ? Math.round((value / capital) * 100) : 0}% of account</span></div><div className="is-amber"><b>₹{num(Math.round(atRisk))}</b><span>lost if the stop hits</span></div></div>
+                {steps && steps.length > 0 && <div className="dc-steps" data-el="DC-STEPS">{steps.map((st, i) => <span key={st.key} className={i === steps.length - 1 ? "is-now" : ""} title={st.hover}>{i > 0 && <i aria-hidden="true">→</i>}<b>{st.run.toFixed(2).replace(/\.?0+$/, "")}%</b> {st.word}</span>)}</div>}
+                <div className="dc-acctbar" role="img" aria-label={`position is ${capital > 0 ? Math.round((value / capital) * 100) : 0}% of the account`}><i style={{ width: `${capital > 0 ? Math.min(100, (value / capital) * 100) : 0}%` }} /><em style={{ width: `${capital > 0 ? Math.min(100, (atRisk / capital) * 100) : 0}%` }} /></div>
+                <div className="dc-order" data-act="1" data-el="DC-ORDER"><span data-el="DC-ORDER-TEXT">Only on a strong close near 3:15 pm · the idea expires in 5 sessions · trail the stop under 3-day lows once the gain equals the risk</span><button type="button" className="dc-copy" onClick={copy} data-act-button="1">{copied ? "Copied" : "Copy order"}</button></div>
+              </div>
+            ) : <p className="dc-empty" data-missing="1">{cur ? "Size not read tonight: the setups file is missing." : "No name selected."}</p>}
+          </Card>
+          <Card el="DC-WHY" span="is-5" title={cur ? `Why ${cur.s} scores ${cur.score}` : "Why a name scores what it does"} sub="Points earned of the points on offer, by reason · hover a row for the detail">
+            {cur ? <div className="dc-why" data-el="DC-WHY-ROWS">{PART_ORDER.map((k) => { const part = cur.parts.find((q) => q.k === k); const max = k === "setup edge" ? 35 : k === "strong close" ? 20 : k === "group" ? 15 : k === "strong, not chased" ? 15 : k === "clean risk" ? 10 : 5; const pts = part?.points ?? 0; return <WhyRow key={k} k={k} pts={pts} max={max} why={part?.why ?? "not scored"} />; })}</div> : <p className="dc-empty">Nothing selected.</p>}
+          </Card>
+
+          {eb?.dip_buy_by_washout_age && <Card el="DC-DIP" span="is-12" title="When buying dips in leaders has paid" sub="Average result a trade on the paper ledger, by how many sessions had passed since the last washout day · line = likely range across whole washout episodes"><DipBars eb={eb} /></Card>}
+          <Card el="DC-ROOM" span="is-12" title="Your room" sub="Entries left under your own caps, and what you hold">
+            <div className="dc-room"><div><b>{caps?.today ? `${(caps.today.cap ?? 0) - (caps.today.count ?? 0)} of ${caps.today.cap ?? 0}` : "–"}</b><span>entries left today</span></div><div><b>{caps?.week ? `${(caps.week.cap ?? 0) - (caps.week.count ?? 0)} of ${caps.week.cap ?? 0}` : "–"}</b><span>entries left this week</span></div><div><b>{held == null ? "–" : held}</b><span>{held === 1 ? "position held" : "positions held"}</span></div>
+              <div className="dc-room-l"><button type="button" className="dc-ghost" onClick={() => onNav("holdings")}>holdings →</button><button type="button" className="dc-ghost" onClick={() => onNav("market")}>market →</button><button type="button" className="dc-ghost" onClick={() => onNav("tonight")}>tonight’s routine →</button></div></div>
+          </Card>
+        </div>
+        {extra && <section className="dc-more" data-el="DC-MORE"><h2 className="dc-more-h">More on the desk</h2><div className="dc-more-g">{extra}</div></section>}
+        <p className="dc-foot">Backtest evidence since 2020, after costs; not a forecast. Analytics, not advice.</p>
+      </main>
+    </TipProvider>
+  );
+}
+function WhyRow({ k, pts, max, why }: { k: string; pts: number; max: number; why: string }) {
+  const tip = useTip(); const neg = pts < 0;
+  return <div className={`dc-whyr${neg ? " is-neg" : ""}`} tabIndex={0} data-k={k} data-points={pts} {...tipProps(tip, `${cap1(k)}: ${pts >= 0 ? "+" : ""}${pts} of ${max}`, [[why]])}><span>{cap1(k)}</span><span className="dc-whyt"><i style={{ width: `${Math.max(0, Math.min(100, (Math.abs(pts) / max) * 100))}%` }} /></span><b>{pts >= 0 ? "+" : ""}{pts}<small> / {max}</small></b></div>;
+}

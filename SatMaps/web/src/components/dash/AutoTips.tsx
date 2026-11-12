@@ -75,7 +75,7 @@ export function AutoTips() {
     const markAll = () => {
       if (!watch || watch.size === 0) return;
       document.querySelectorAll<HTMLElement>("main button, main [role='button'] > b, .desk button").forEach((b) => {
-        if (b.dataset.watch || b.closest("[data-el='D3-ROW'], .dkw, [data-el='D3-BENCH'], [data-el='S2-WATCH'], [data-el='DE-NAMES'], [data-el='D4-ORDER']")) return;
+        if (b.dataset.watch || b.closest("[data-el='D3-ROW'], .dkw, [data-el='D3-BENCH'], [data-el='S2-WATCH'], [data-el='DE-NAMES'], [data-el='D4-ORDER'], [data-el='DC-EDGE-DETAIL'], [data-el='DC-BENCH'], [data-el='DC-WATCHES']")) return;
         const t = (b.textContent ?? "").trim(); const line = t.length >= 2 && t.length <= 14 ? watch!.get(t) : undefined;
         if (!line) return;
         b.dataset.watch = "1";

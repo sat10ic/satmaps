@@ -1,0 +1,106 @@
+// DESK, clean look (12 Nov 2026): every number on the face equals its payload field, the interactions work, nothing errors.
+// Usage: UX_BASE=http://127.0.0.1:5300 node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_desk_clean.cjs
+const fs = require('fs'), path = require('path');
+const { chromium } = (() => { for (const p of [process.env.UX_PW, 'playwright', '/opt/node22/lib/node_modules/playwright', 'C:/Users/satta/AppData/Roaming/npm/node_modules/playwright']) { try { if (p) return require(p); } catch { /* next */ } } throw new Error('playwright not found'); })();
+const base = process.env.UX_BASE || 'http://127.0.0.1:5300';
+const data = (f) => JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'web', 'public', 'data', f), 'utf8'));
+const rows = []; const check = (ok, name, got) => { rows.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}  ${typeof got === 'string' ? got : JSON.stringify(got)}`.slice(0, 300)); };
+const fmt = (v) => (v >= 1000 ? String(Math.round(v)) : String(Number(v.toFixed(2)))); // the face's rule: no decimals from 1,000 up
+const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
+(async () => {
+  const eb = data('edge_book.json'), cv = data('conviction.json'), ms = data('market_state.json');
+  const REG = ['BULL', 'CHOP', 'BEAR'], WORD = { BULL: 'rising', CHOP: 'choppy', BEAR: 'falling' };
+  const fams = eb.families.filter((f) => f.family !== 'AVWAP_PP' || f.tonight.with_plan > 0);
+  const here = fams.filter((f) => f.tonight_word === 'edge here');
+  const browser = await chromium.launch({ headless: true });
+  for (const width of [1600, 390]) {
+    const ctx = await browser.newContext({ viewport: { width, height: width === 1600 ? 1000 : 844 } });
+    const page = await ctx.newPage(); const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e.message || e))); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(`${base}/?desk=clean#desk`, { waitUntil: 'load' }); await page.waitForSelector('[data-el=DC-WATCHES]', { timeout: 30000 }); await page.waitForTimeout(900);
+    const t = `${width}`;
+    const txt = async (el) => (await page.locator(`[data-el=${el}]`).innerText()).replace(/\s+/g, ' ');
+    check((await txt('DC-T-MARKET')).toLowerCase().includes(WORD[eb.regime.label]) && (await txt('DC-T-MARKET')).includes(String(Math.round(eb.regime.breadth_pct))), `${t} tile Market = regime word and breadth`, await txt('DC-T-MARKET'));
+    check((await txt('DC-T-TYPES')).includes(`${here.length} of ${fams.length}`), `${t} tile setup types = edge-here count of families`, await txt('DC-T-TYPES'));
+    const best = [...here].sort((a, b) => b.by_regime[eb.regime.label].mean_net_r - a.by_regime[eb.regime.label].mean_net_r)[0];
+    check(!best || ((await txt('DC-T-BEST')).includes(sg(best.by_regime[eb.regime.label].mean_net_r)) && (await txt('DC-T-BEST')).includes(best.name)), `${t} tile best type = top edge cell`, await txt('DC-T-BEST'));
+    check((await txt('DC-T-HIGH')).startsWith(`Names worth watching ${cv.counts.high}`) && (await txt('DC-T-HIGH')).includes(String(cv.counts.considered)), `${t} tile names = conviction counts`, await txt('DC-T-HIGH'));
+    check(!cv.focus[0] || ((await txt('DC-T-TOP')).includes(cv.focus[0].s) && (await txt('DC-T-TOP')).includes(String(cv.focus[0].score))), `${t} tile top name = conviction focus[0]`, await txt('DC-T-TOP'));
+    for (const r of REG) {
+      await page.locator('[data-el=DC-EDGE] .dc-seg button').nth(REG.indexOf(r)).click(); await page.waitForTimeout(150);
+      const ui = await page.$$eval('[data-el=DC-EDGE-BARS] .dc-bar[data-family]', (els) => els.map((e) => [e.dataset.family, e.dataset.verdict, e.dataset.mean]));
+      const ok = ui.length === fams.length && ui.every(([f, v, m]) => { const c = fams.find((x) => x.family === f).by_regime[r]; const few = !c || c.mean_net_r == null || c.verdict === 'INSUFFICIENT'; return (c?.verdict ?? '') === v && (few ? m === '' : Number(m) === c.mean_net_r); });
+      check(ok, `${t} bars, ${WORD[r]} market: one per setup type, verdict and mean = edge_book`, ui.slice(0, 3));
+    }
+    await page.locator('[data-el=DC-EDGE] .dc-seg button').nth(REG.indexOf(eb.regime.label)).click();
+    const other = fams.find((f) => f.family !== (best?.family));
+    await page.locator(`[data-el=DC-EDGE-BARS] .dc-bar[data-family="${other.family}"]`).click(); await page.waitForTimeout(150);
+    check((await page.locator('[data-el=DC-EDGE-DETAIL]').getAttribute('data-family')) === other.family, `${t} click a bar: detail switches to that setup type`, other.family);
+    await page.locator(`[data-el=DC-EDGE-BARS] .dc-bar[data-family="${other.family}"]`).click();
+    const marks = await page.$$eval('[data-el=DC-BREADTH] .dc-mark b', (els) => els.map((e) => Number(e.textContent)));
+    const want = ['pct_above_20d', 'pct_above_50d', 'pct_above_200d'].map((k) => Math.round(ms.breadth[k].value));
+    check(want.every((v) => marks.includes(v)), `${t} breadth marks = market_state 20/50/200-day shares`, { marks, want });
+    check(Number(await page.locator('[data-el=DC-RIBBON]').getAttribute('data-n')) >= 20, `${t} mood ribbon drawn`, await page.locator('[data-el=DC-RIBBON]').getAttribute('data-n'));
+    const cards = await page.$$eval('[data-el=DC-WATCH]', (els) => els.map((e) => ({ s: e.dataset.sym, score: Number(e.dataset.score), n: Number(e.querySelector('svg')?.getAttribute('data-n')), text: e.innerText.replace(/,/g, '') })));
+    check(cards.length === cv.focus.length && cv.focus.every((f, i) => cards[i].s === f.s && cards[i].score === f.score && cards[i].n >= 2 && cards[i].text.replace(/,/g, '').includes(fmt(f.trigger)) && cards[i].text.replace(/,/g, '').includes(fmt(f.stop))), `${t} watch cards = conviction focus: order, score, price line, trigger and stop`, cards.map((c) => `${c.s} ${c.score} n${c.n}`));
+    /* candle chart of the selected name: real open/high/low/close where a series file exists, close-to-close bars (and a note saying so) where it does not */
+    {
+      const fs = require('fs'), path = require('path'); const dataDir = path.join(__dirname, '..', '..', 'web', 'public', 'data');
+      const want = (sym) => { for (const d of ['ipo_series', 'ep_series']) { const f = path.join(dataDir, d, `${sym}.json`); if (fs.existsSync(f)) { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return { kind: 'ohlc', n: j.d.length, lastC: j.c[j.c.length - 1] }; } } return { kind: 'closes' }; };
+      const chart = page.locator('[data-el=DC-CHART]');
+      await page.waitForFunction(() => { const k = document.querySelector('[data-el=DC-CHART]')?.getAttribute('data-kind'); return k === 'ohlc' || k === 'closes'; }, null, { timeout: 8000 }).catch(() => {});
+      const s0 = cv.focus[0]?.s, w0 = s0 ? want(s0) : null;
+      if (s0) {
+        const got = { sym: await chart.getAttribute('data-sym'), kind: await chart.getAttribute('data-kind'), n: Number(await chart.getAttribute('data-bars')), last: Number(await chart.getAttribute('data-last')) };
+        check(got.sym === s0 && got.kind === w0.kind && (w0.kind !== 'ohlc' || (got.n === w0.n && Math.abs(got.last - w0.lastC) < 0.006)), `${t} chart = first watch name, ${w0.kind} bars from the file`, JSON.stringify(got));
+        check(await page.locator('[data-el=DC-CHART] canvas').count() >= 1, `${t} chart canvas drawn`, '');
+        const chips = page.locator('[data-el=DC-CHART-CHIPS] button'); const nc = await chips.count();
+        if (nc) { const before = await chips.first().getAttribute('aria-pressed'); await chips.first().click(); const after = await chips.first().getAttribute('aria-pressed'); await chips.first().click(); check(before !== after, `${t} overlay chip switches an overlay`, `${nc} chips, ${before} -> ${after}`); }
+        else check(false, `${t} overlay chips present`, '0');
+      }
+      const other = cv.focus.find((f) => want(f.s).kind !== (w0 && w0.kind));
+      if (other) {
+        await page.locator(`[data-el=DC-WATCH][data-sym="${other.s}"]`).click();
+        await page.waitForFunction((sym) => { const e = document.querySelector('[data-el=DC-CHART]'); return e?.getAttribute('data-sym') === sym && ['ohlc', 'closes'].includes(e.getAttribute('data-kind')); }, other.s, { timeout: 8000 }).catch(() => {});
+        const k = await chart.getAttribute('data-kind'), note = await page.locator('[data-el=DC-CHART-NOTE]').count();
+        check(k === want(other.s).kind && (k !== 'closes' || note === 1), `${t} chart follows the selected card and says when highs and lows are missing`, `${other.s} ${k} note ${note}`);
+        if (s0) await page.locator(`[data-el=DC-WATCH][data-sym="${s0}"]`).click();
+      }
+    }
+    const capital = Number(await page.locator('[data-el=DC-CAPITAL]').inputValue()), sizePct = parseFloat((await txt('DC-T-RISK')).replace('Each trade ', ''));
+    const f0 = cv.focus[0], exp = f0 ? Math.floor((capital * sizePct / 100) / (f0.trigger - f0.stop)) : 0;
+    check(!f0 || Number(await page.locator('[data-el=DC-SIZER]').getAttribute('data-shares')) === exp, `${t} sizer shares = floor(account x risk% / (trigger - stop))`, { exp, capital, sizePct });
+    if (cv.focus.length > 1) {
+      await page.locator('[data-el=DC-WATCH]').nth(1).click(); await page.waitForTimeout(150);
+      const f1 = cv.focus[1], after = [await txt('DC-SIZE'), await txt('DC-WHY')];
+      check(after[0].includes(f1.s) && after[1].includes(f1.s) && after[1].includes(String(f1.score)), `${t} click a card: sizer and score breakdown switch to it`, f1.s);
+      const pts = await page.$$eval('[data-el=DC-WHY-ROWS] .dc-whyr', (els) => els.map((e) => [e.dataset.k, Number(e.dataset.points)]));
+      check(f1.parts.every((p) => pts.some(([k, v]) => k === p.k && v === p.points)) && pts.reduce((a, [, v]) => a + v, 0) === f1.score, `${t} score breakdown rows = conviction parts and sum to the score`, pts);
+      await page.locator('[data-el=DC-WATCH]').nth(0).click();
+    }
+    const dip = await page.$$eval('[data-el=DC-DIP-BARS] .dc-bar[data-bucket]', (els) => els.map((e) => [e.dataset.bucket, Number(e.dataset.mean)]));
+    check(dip.length === eb.dip_buy_by_washout_age.buckets.length && eb.dip_buy_by_washout_age.buckets.every((b, i) => dip[i][0] === b.sessions_since_washout && dip[i][1] === b.mean_net_r), `${t} dip-buy bars = edge_book buckets`, dip);
+    const more = await page.evaluate(() => ({ lanes: document.querySelectorAll('[data-el=DC-MORE] [data-el=D2-OLD] .desk-sm-r, [data-el=DC-MORE] .desk-sm-r').length, ready: document.querySelectorAll('[data-el=DC-MORE] [data-el=D3-TOP] li').length, limits: document.querySelectorAll('[data-el=DC-MORE] [data-desk-block="5"] *').length, steps: document.querySelectorAll('[data-el=DC-STEPS] > span').length, chips: document.querySelectorAll('[data-el=DC-BACKDROP] .dc-chip').length }));
+    check(more.lanes >= 1 && more.ready >= 1 && more.limits >= 5 && more.steps === 4 && more.chips >= 3, `${t} nothing dropped: forward-paper lanes, ready list, limits, size steps, backdrop all present`, more);
+    if (width === 1600) { await page.locator('[data-el=DC-EDGE-BARS] .dc-bar[data-family]').first().hover(); await page.waitForTimeout(150); const tip = await page.evaluate(() => document.querySelector('[data-el=DK-TIP]')?.textContent ?? ''); check(/trades since 2020/.test(tip) && /likely range/.test(tip), `${t} hover a bar: readout names trades and likely range`, tip.slice(0, 80)); await page.mouse.move(4, 4); }
+    const blue = await page.evaluate(() => [...document.querySelectorAll('main.dc *')].filter((e) => { const c = getComputedStyle(e); return [c.color, c.backgroundColor].some((v) => /rgb\(31, 59, 255\)/.test(v)) && !e.closest('[data-act="1"]'); }).length);
+    check(blue === 0, `${t} blue only on the action`, blue);
+    const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(ov <= 0, `${t} no horizontal overflow`, ov);
+    const small = await page.evaluate(() => [...document.querySelectorAll('main.dc *')].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 11.5 && e.getClientRects().length).length);
+    check(small === 0, `${t} no text below 11.5 px`, small);
+    check(errors.length === 0, `${t} no page or console errors`, errors.slice(0, 2));
+    await ctx.close();
+  }
+  for (const file of ['edge_book.json', 'conviction.json', 'market_state.json', 'mood_calendar.json', 'setups.json']) {
+    const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } }); const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e.message || e)));
+    await page.route(`**/data/${file}*`, (r) => r.abort()); await page.goto(`${base}/?desk=clean#desk`, { waitUntil: 'load' });
+    const ok = await page.waitForSelector('[data-el=DC-TILES]', { timeout: 30000 }).then(() => true).catch(() => false); await page.waitForTimeout(500);
+    const tiles = ok ? await page.$$eval('[data-el=DC-TILES] .dc-tile', (e) => e.length) : 0;
+    check(ok && tiles === 6 && errors.length === 0, `blocked ${file}: page renders six tiles, no error`, { tiles, errors: errors.slice(0, 1) });
+    await ctx.close();
+  }
+  await browser.close();
+  console.log(`${rows.filter(Boolean).length} of ${rows.length} PASS`);
+  process.exit(rows.every(Boolean) ? 0 : 1);
+})();

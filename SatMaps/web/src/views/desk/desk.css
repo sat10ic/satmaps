@@ -224,3 +224,11 @@
 .desk-noedge { font-style: normal; color: var(--dk-rust); font-weight: 600; }
 .dkc-what { font-size: 12.5px; color: var(--text-2); min-width: 0; line-height: 1.2; }
 @media (max-width: 760px) { .dkc-what { grid-column: 1 / -1; } }
+
+/* look switch on the classic desk */
+.desk-lookbar { display: flex; justify-content: flex-end; padding: 6px 24px 0; }
+.desk-look.dc-seg { display: inline-flex; border: 1.5px solid var(--text); border-radius: 4px; overflow: hidden; }
+.desk-look.dc-seg button { all: unset; cursor: pointer; padding: 5px 11px; font: 500 13px/1.2 var(--font-ui); border-left: 1.5px solid var(--text); }
+.desk-look.dc-seg button:first-child { border-left: 0; } .desk-look.dc-seg button.is-on { background: var(--text); color: var(--page); }
+.desk-root { position: relative; } .desk-lookbar { position: absolute; right: 24px; top: 68px; padding: 0; z-index: 3; }
+@media (max-width: 760px) { .desk-lookbar { position: static; display: flex; justify-content: flex-end; padding: 6px 16px 0; } }

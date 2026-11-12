@@ -18,6 +18,7 @@ import { EdgeBook, type EdgeBookFile } from "./EdgeBook";
 import { Conviction, num, type ConvictionFile } from "./Conviction";
 import { BreadthStrip, TipProvider } from "./dash";
 import { REGIME_WORD } from "./EdgeBook";
+import { DeskClean } from "./DeskClean";
 import "./desk.css";
 
 /* ---------- payload shapes (only the fields the desk reads) ---------- */
@@ -77,15 +78,37 @@ export function DeskScreen({ onNav }: { onNav: (t: string) => void }) {
     return () => { live = false; };
   }, []);
   const missing = d ? (Object.keys(FILES) as Key[]).filter((k) => !d[k]).map((k) => FILES[k]) : [];
+  /* two looks for the same desk (owner, 12 Nov 2026): "clean" (default) and "classic" (the newsprint desk). The choice is kept
+     in this browser; ?desk=classic or ?desk=clean in the address forces one, which is how the verifiers pin the look they test. */
+  const [look, setLook] = useState<"clean" | "classic">(() => {
+    try { const q = new URLSearchParams(window.location.search).get("desk"); if (q === "classic" || q === "clean") return q; const v = window.localStorage.getItem("satmaps.deskLook"); return v === "classic" ? "classic" : "clean"; } catch { return "clean"; }
+  });
+  const pick = (v: "clean" | "classic") => { setLook(v); try { window.localStorage.setItem("satmaps.deskLook", v); } catch { /* memory only */ } };
+  const switcher = (
+    <div className="dc-seg desk-look" role="group" aria-label="Desk look" data-el="DESK-LOOK">
+      <button type="button" aria-pressed={look === "clean"} className={look === "clean" ? "is-on" : ""} onClick={() => pick("clean")}>Clean</button>
+      <button type="button" aria-pressed={look === "classic"} className={look === "classic" ? "is-on" : ""} onClick={() => pick("classic")}>Classic</button>
+    </div>
+  );
   return (
-    <div className="satmaps-app desk-root" data-desk="1">
+    <div className={`satmaps-app desk-root${look === "clean" ? " dc-root" : ""}`} data-desk="1" data-look={look}>
       <div className="sm-root"><Masthead current="desk" onNav={onNav} /></div>
       <HonestyLine screen="desk" what="where the market is, what works in it, who qualifies" doText="size it and hold it" files={["decision_strip.json", "market_state.json", "mood_calendar.json", "setups.json"]} primary="decision_strip.json" />
       {!d && <div className="desk-wait" role="status">Loading the desk…</div>}
-      {d && <DeskBody d={d} small={small} onNav={onNav} onOpen={setOpen} missing={missing} />}
+      {d && look === "clean" && <DeskClean d={d} onNav={onNav} onOpen={setOpen} switchTheme={switcher} steps={cleanSteps(d)}
+        extra={<><Lanes d={d} effMood={effOf(d)} onNav={onNav} /><Qualify d={d} onNav={onNav} onOpen={setOpen} /><Hold d={d} onNav={onNav} /></>} />}
+      {d && look === "classic" && <><div className="desk-lookbar">{switcher}</div><DeskBody d={d} small={small} onNav={onNav} onOpen={setOpen} missing={missing} /></>}
       {open && <StockOverlay sym={open} onClose={() => setOpen(null)} />}
     </div>
   );
+}
+
+/* helpers for the clean look: the same mood and size steps the classic blocks compute */
+const effOf = (d: Data): Mood | null => { const eff = d.ds?.state?.effective_state ?? null; return (eff ? MOOD_OF_STATE[eff] : null) ?? (isMood(d.ds?.tonight_mood?.effective_mood) ? d.ds!.tonight_mood!.effective_mood as Mood : null); };
+function cleanSteps(d: Data) {
+  if (!d.st || typeof d.st.snipes?.sizeMultiplier !== "number") return [];
+  const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
+  return sizeSteps(sizeParts(Number(d.st.snipes.sizeMultiplier), maturity, d.sb?.brake ?? null), maturity, d.sb?.brake?.reason, effOf(d)).map((s) => ({ key: s.key, word: s.word, run: s.run, hover: s.hover }));
 }
 
 function DeskBody({ d, small, onNav, onOpen, missing }: { d: Data; small: boolean; onNav: (t: string) => void; onOpen: (s: string) => void; missing: string[] }) {
