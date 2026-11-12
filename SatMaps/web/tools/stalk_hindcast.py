@@ -64,7 +64,7 @@ def main():
         fire = S["liq"] & (AC[t] >= pivot) & (cir[t] >= 0.7) & np.isfinite(AC[t + H]) & np.isfinite(P.AO[t + 1])
         if recent_top:
             fw_c, fw_o = AC[t + H] / AC[t] - 1, AC[t + H] / P.AO[t + 1] - 1
-            mc, mo = np.nanmedian(fw_c[S["liq"]]), np.nanmedian(fw_o[S["liq"]])
+            mc, mo = np.nanmean(fw_c[S["liq"]]), np.nanmean(fw_o[S["liq"]])   # average liquid stock
             st_f = AL[t]; rk = AC[t] - st_f; hit_f = np.nanmin(AL[t + 1:t + H + 1], axis=0) <= st_f
             r_f = np.where(rk > 0, np.where(hit_f, -1.0, (AC[t + H] - AC[t]) / rk), np.nan); gap = P.AO[t + 1] / AC[t] - 1
             listed = np.zeros(N, bool); cand = np.zeros(N, bool)
@@ -92,7 +92,7 @@ def main():
         g = np.where(gate & np.isfinite(fwd))[0]
         if g.size < TOP_N + 8: continue
         order = g[np.argsort(-score[g], kind="stable")]; top, rest = order[:TOP_N], order[TOP_N:]
-        med = np.nanmedian(fwd[g]); d = dates[t]
+        med = np.nanmean(fwd[g]); d = dates[t]      # benchmark = the AVERAGE candidate (audit 12 Nov: the median understated it by about 0.5%)
         # owner decision 12 Nov: test tightness only where it should matter: in a base (20-session range no deeper than the day's median
         # candidate, in normal days) and within one normal day under the trigger
         depth = (np.nanmax(AH[t - 19:t + 1], axis=0) / np.nanmin(AL[t - 19:t + 1], axis=0) - 1) * 100 / adr

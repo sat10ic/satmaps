@@ -78,7 +78,7 @@ def main():
         ty = np.where(young, 0, np.where((f["from_hi120_pct"] <= -30) & (S["rs"] < 50), 1, np.where((f["ret20_pct"] >= 20) | ((S["rs"] >= 90) & (S["below"] <= 0)), 2,
                       np.where((S["rs"] >= 70) & (S["below"] > 0) & (S["below"] <= 3), 3, np.where((S["rs"] >= 70) & (S["below"] > 3), 4, 5)))))
         d = {k: v[j] for k, v in f.items()}
-        m10o = np.nanmedian((AC[t + BIG_H] / AO[t + 1] - 1)[j])
+        m10o = np.nanmean((AC[t + BIG_H] / AO[t + 1] - 1)[j])   # benchmark = the average liquid stock
         d.update(t=t, state=S["state"], ty=ty[j], fast=(fmax5[j] >= FAST_X), big=(fmax10[j] >= BIG_X), crash=(np.nanmin(AC[t + 1:t + FAST_H + 1], axis=0)[j] / AC[t, j] - 1 <= -0.10),
                  x10o=(AC[t + BIG_H, j] / AO[t + 1, j] - 1) - m10o, r10o=(AC[t + BIG_H, j] / AO[t + 1, j] - 1), clean=np.isfinite(RET[t + 1:t + BIG_H + 1][:, j]).all(axis=0), day1=RET[t + 1, j], sym=j)
         rows.append(d)

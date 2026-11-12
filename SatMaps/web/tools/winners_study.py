@@ -54,6 +54,9 @@ def main():
              "stretch_adr": S["stretch"], "today_adr": RET[t] * 100 / adr, "vol_x": V[t] / np.nanmedian(V[t - 49:t + 1], axis=0), "close_in_range": cir[t], "price": C[t], "turnover_cr": np.nanmedian(TO[t - 19:t + 1], axis=0) / 100,
              "up_days5": (RET[t - 4:t + 1] > 0).sum(axis=0).astype(float)}
         d = {k: v[j] for k, v in f.items()}
+        fastn = (fmax5 >= 3 * adr / 100)                       # range-adjusted label: best close 3+ normal days above (audit: is the daily-range effect just arithmetic)
+        newfast = (fmax5 >= FAST_X) & ~((np.nanmax(AC[t:t + FAST_H], axis=0) / AC[t - 1] - 1) >= FAST_X)   # a winner tonight that was not already one last night
+        d.update(fastn=fastn[j], newfast=newfast[j])
         d.update(t=t, j=j, state=S["state"], fast=(fmax5[j] >= FAST_X), big=(fmax10[j] >= BIG_X), gate=S["gate"][j], top=np.array([x in top for x in j]), rank=rank[j], score=S["score"][j],
                  g_rs=(S["rs"][j] >= 70), g_adr=((adr[j] >= 2) & (adr[j] <= 9)), g_under=(S["below"][j] > 0), g_near=(S["below"][j] <= 3), g_stretch=(S["stretch"][j] <= 1.5),
                  fwd5=(AC[t + 5, j] / AC[t, j] - 1), fwd10=(AC[t + 10, j] / AC[t, j] - 1), fwd5o=(AC[t + 5, j] / AO[t + 1, j] - 1), fwd10o=(AC[t + 10, j] / AO[t + 1, j] - 1),
@@ -66,6 +69,16 @@ def main():
     out["base"] = {"fast_pct": round(100 * fast.mean(), 3), "big_pct": round(100 * big.mean(), 3), "fast_a_day": round(fast.sum() / days, 1), "big_a_day": round(big.sum() / days, 1),
                    "by_state": {s: {"days": sum(1 for r in rows if r["state"] == s), "fast_pct": round(100 * np.concatenate([r["fast"] for r in rows if r["state"] == s]).mean(), 3), "big_pct": round(100 * np.concatenate([r["big"] for r in rows if r["state"] == s]).mean(), 3),
                                         "fast_a_day": round(np.concatenate([r["fast"] for r in rows if r["state"] == s]).sum() / max(1, sum(1 for r in rows if r["state"] == s)), 1)} for s in ("rising", "choppy", "falling")}}
+    # audit additions (12 Nov): distinct new winners, the tightness effect inside one daily-range band, traits against a range-adjusted label
+    fastn, newfast = cat("fastn"), cat("newfast")
+    out["base"]["new_fast_a_day"] = round(float(newfast.sum()) / days, 1); out["base"]["fastn_pct"] = round(100 * float(fastn.mean()), 3)
+    adrv, coilv, crv = cat("adr_pct"), cat("coil3"), np.concatenate([r["crash"] for r in rows])
+    out["tight_within_range_band"] = [{"adr_from": lo, "adr_to": hi, **{nm: {"n": int(m.sum()), "fast_pct": round(100 * float(fast[m].mean()), 2), "crash_pct": round(100 * float(crv[m].mean()), 2), "fastn_pct": round(100 * float(fastn[m].mean()), 2)}
+                                       for nm, m in (("tight (3-day span up to 1 normal day)", (adrv >= lo) & (adrv < hi) & (coilv <= 1.0)), ("middle (1 to 1.8)", (adrv >= lo) & (adrv < hi) & (coilv > 1.0) & (coilv <= 1.8)), ("loose (over 1.8)", (adrv >= lo) & (adrv < hi) & (coilv > 1.8)))}} for lo, hi in ((3, 4), (4, 5), (5, 6.5))]
+    base_n = fastn.mean(); tn = {}
+    for k in ("adr_pct", "ret5_pct", "ret20_pct", "rs63", "from_hi120_pct", "coil3", "vol_x", "stretch_adr", "below_adr"):
+        x = cat(k); bb = np.digitize(x, BINS[k][1:-1]); tn[k] = [{"from": BINS[k][i], "to": BINS[k][i + 1], "fastn_pct": round(100 * float(fastn[(bb == i) & np.isfinite(x)].mean()), 2), "lift": round(float(fastn[(bb == i) & np.isfinite(x)].mean() / base_n), 2)} for i in range(len(BINS[k]) - 1) if ((bb == i) & np.isfinite(x)).sum() >= 300]
+    out["traits_range_adjusted"] = tn
     # 2. traits the evening before: rate in each bin and lift over the base rate
     base_f, base_b = fast.mean(), big.mean(); traits = {}
     for k, edges in BINS.items():
@@ -112,6 +125,7 @@ def main():
             if np.isfinite(x): outp.append(x / e - 1)
         return outp
     sim = {f"{who}_{k}_{st}": [] for who in ("model", "stalk") for k in ("nostop", "stop1", "stop15") for st in ("up", "falling")}; simtr = {k: [] for k in sim}
+    uniq, base_raw = set(), {"up": [], "falling": []}
     res = {k: [] for k in ("model", "stalk", "chance", "model_big", "stalk_big", "chance_big", "model_recall", "model_mean5", "stalk_mean5", "all_mean5",
                            "model_crash", "stalk_crash", "chance_crash", "model_x5", "model_x10", "model_x5o", "model_x10o", "stalk_x5", "stalk_x10", "model_x10o_rising", "model_x10o_choppy", "model_x10o_falling", "model_med10o", "model_win10o")}; picks = []
     for r in te:
@@ -119,12 +133,12 @@ def main():
         res["model"].append(r["fast"][o].mean()); res["chance"].append(r["fast"].mean()); res["model_big"].append(r["big"][o].mean()); res["chance_big"].append(r["big"].mean())
         res["model_recall"].append(r["fast"][o].sum() / max(1, r["fast"].sum())); res["model_mean5"].append(np.nanmean(r["fmax5"][o])); res["all_mean5"].append(np.nanmean(r["fmax5"]))
         if r["top"].any(): res["stalk"].append(r["fast"][r["top"]].mean()); res["stalk_big"].append(r["big"][r["top"]].mean()); res["stalk_mean5"].append(np.nanmean(r["fmax5"][r["top"]]))
-        m5, m10, m5o, m10o = (np.nanmedian(r[k]) for k in ("fwd5", "fwd10", "fwd5o", "fwd10o"))
+        m5, m10, m5o, m10o = (np.nanmean(r[k]) for k in ("fwd5", "fwd10", "fwd5o", "fwd10o"))   # benchmark = the average liquid stock
         res["model_crash"].append(r["crash"][o].mean()); res["chance_crash"].append(r["crash"].mean()); res["model_x5"].append(np.nanmean(r["fwd5"][o]) - m5); res["model_x10"].append(np.nanmean(r["fwd10"][o]) - m10)
         res["model_x5o"].append(np.nanmean(r["fwd5o"][o]) - m5o); res["model_x10o"].append(np.nanmean(r["fwd10o"][o]) - m10o); res[f"model_x10o_{r['state']}"].append(np.nanmean(r["fwd10o"][o]) - m10o)
         res["model_med10o"].append(np.nanmedian(r["fwd10o"][o]) - m10o); res["model_win10o"].append(float((r["fwd10o"][o] > m10o).mean()))
         if r["top"].any(): res["stalk_crash"].append(r["crash"][r["top"]].mean()); res["stalk_x5"].append(np.nanmean(r["fwd5"][r["top"]]) - m5); res["stalk_x10"].append(np.nanmean(r["fwd10"][r["top"]]) - m10)
-        grp = "falling" if r["state"] == "falling" else "up"
+        grp = "falling" if r["state"] == "falling" else "up"; uniq.update(int(x) for x in r["j"][o]); base_raw[grp].append(float(np.nanmean(r["fwd10o"])))
         for who, js in (("model", r["j"][o]), ("stalk", r["j"][r["top"]])):
             for nm, ks in (("nostop", 0), ("stop1", 1.0), ("stop15", 1.5)):
                 tr_ = trade(r["t"], js, ks)
@@ -132,6 +146,12 @@ def main():
         picks.append((r["t"], o))
     out["out_of_sample"] = {"fit_days": cut, "test_days": len(te), "test_from": P.dates[te[0]["t"]], "test_to": P.dates[te[-1]["t"]], "traits_used": use, "weights": {k: [round(float(x), 2) for x in w[k]] for k in use},
                             **{k: boot(v) for k, v in res.items()}, "model_minus_chance": boot([a - b for a, b in zip(res["model"], res["chance"])]), "model_minus_stalk": boot([a - b for a, b in zip(res["model"][:len(res["stalk"])], res["stalk"])])}
+    runs = []; 
+    for r in te:
+        if not runs or runs[-1][0] != r["state"]: runs.append([r["state"], 0])
+        runs[-1][1] += 1
+    out["audit"] = {"distinct_stocks_in_model_picks": len(uniq), "model_picks": len(te) * TOP_N, "test_state_runs": [{"state": s_, "sessions": n_} for s_, n_ in runs],
+                    "average_stock_raw10_next_open": {k: boot(v) for k, v in base_raw.items()}}
     out["trade_sim"] = {"rule": "buy the next open, stop 1 or 1.5 normal days under the entry (filled at the stop, or at the open when it opens below), out at the close of session 10; no costs; 'up' = rising or choppy market",
                         **{k: {"per_day": boot(sim[k]), "trades": len(simtr[k]), "win_pct": round(100 * float(np.mean(np.array(simtr[k]) > 0)), 1) if simtr[k] else None, "avg_win_pct": round(100 * float(np.mean([x for x in simtr[k] if x > 0])), 2) if simtr[k] else None,
                                "avg_loss_pct": round(100 * float(np.mean([x for x in simtr[k] if x <= 0])), 2) if simtr[k] else None, "best_pct": round(100 * float(np.max(simtr[k])), 1) if simtr[k] else None, "worst_pct": round(100 * float(np.min(simtr[k])), 1) if simtr[k] else None,
@@ -152,6 +172,10 @@ def main():
     print("  stalk, move over the median stock: 5 sessions", pf(o["stalk_x5"]), "| 10 sessions", pf(o["stalk_x10"]))
     for k, v in out["trade_sim"].items():
         if k != "rule": print(f"  SIM {k:22} per day {pf(v['per_day'])} | trades {v['trades']} win {v['win_pct']}% avg win {v['avg_win_pct']}% avg loss {v['avg_loss_pct']}% best {v['best_pct']}% worst {v['worst_pct']}% | top tenth of trades = {v['share_of_gain_from_top_tenth_pct']}% of all gains")
+    au = out["audit"]; print("  AUDIT new winners a day", out["base"]["new_fast_a_day"], "| range-adjusted base", out["base"]["fastn_pct"], "| distinct stocks in model picks", au["distinct_stocks_in_model_picks"], "of", au["model_picks"], "| average stock raw 10 from next open: up", pf(au["average_stock_raw10_next_open"]["up"]), "falling", pf(au["average_stock_raw10_next_open"]["falling"]))
+    print("  AUDIT test state runs", [(x["state"], x["sessions"]) for x in au["test_state_runs"]])
+    for b_ in out["tight_within_range_band"]: print("  AUDIT range", b_["adr_from"], "-", b_["adr_to"], {k: (v["n"], v["fast_pct"], v["crash_pct"], v["fastn_pct"]) for k, v in b_.items() if isinstance(v, dict)})
+    for k, tab in out["traits_range_adjusted"].items(): print(f"  ADJ {k:15}" + " | ".join(f"{b['from']:g}..{b['to']:g}: x{b['lift']:.1f}" for b in tab))
     print("  mean best 5-session gain: model", pf(o["model_mean5"]), "| stalk", pf(o["stalk_mean5"]), "| all liquid", pf(o["all_mean5"]))
 
 if __name__ == "__main__":

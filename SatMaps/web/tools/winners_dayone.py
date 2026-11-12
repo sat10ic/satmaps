@@ -56,7 +56,7 @@ def main():
         young = (t - 1 - first) <= 120
         ty = np.where(young, 0, np.where((fhb <= -30) & (B["rs"] < 50), 1, np.where((r20b >= 20) | ((B["rs"] >= 90) & (B["below"] <= 0)), 2, np.where((B["rs"] >= 70) & (B["below"] > 0) & (B["below"] <= 3), 3, np.where((B["rs"] >= 70) & (B["below"] > 3), 4, 5)))))
         e = AO[t + 1]; best5 = np.nanmax(AC[t + 1:t + H5 + 1], axis=0) / e - 1; worst5 = np.nanmin(AC[t + 1:t + H5 + 1], axis=0) / e - 1
-        liq_all = S["liq"] & np.isfinite(AO[t + 1]) & np.isfinite(AC[t + H10]); m10 = np.nanmedian((AC[t + H10] / AO[t + 1] - 1)[liq_all])
+        liq_all = S["liq"] & np.isfinite(AO[t + 1]) & np.isfinite(AC[t + H10]); m10 = np.nanmean((AC[t + H10] / AO[t + 1] - 1)[liq_all])   # benchmark = the average liquid stock
         def sim(stop):
             out = AC[t + H10] / e - 1
             if stop is None: return out

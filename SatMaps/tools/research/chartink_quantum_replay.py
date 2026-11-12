@@ -51,7 +51,7 @@ def main():
     for d, path in ss:
         day = {}
         for r in B.rows(path):
-            if r.get("ser") not in ("EQ", "BE") or None in (r.get("o"), r.get("h"), r.get("l"), r.get("c"), r.get("prev")) or r["c"] <= 0 or r["prev"] <= 0: continue
+            if r.get("ser") not in ("EQ", "BE") or None in (r.get("o"), r.get("h"), r.get("l"), r.get("c"), r.get("prev")) or r["c"] <= 0 or r["prev"] <= 0 or r["sym"].endswith("-RE"): continue
             day[r["sym"]] = r
             if r["sym"] not in idx: idx[r["sym"]] = len(syms); syms.append(r["sym"])
         raw.append(day)
@@ -59,10 +59,10 @@ def main():
     for t, day in enumerate(raw):
         for s, r in day.items():
             j = idx[s]; O[t, j], Hh[t, j], L[t, j], C[t, j] = r["o"], r["h"], r["l"], r["c"]; V[t, j] = r.get("v") or np.nan; RET[t, j] = r["c"] / r["prev"] - 1
-    del raw; RET[np.abs(RET) > 0.25] = np.nan
+    del raw; CA = np.abs(RET) > 0.25; RET[CA] = np.nan      # corporate actions: carry the chain across the day (audit 12 Nov)
     AC = np.full((T, N), np.nan); AC[-1] = C[-1]
     for t in range(T - 2, -1, -1):
-        nxt = AC[t + 1] / (1 + RET[t + 1]); AC[t] = np.where(np.isfinite(nxt), nxt, C[t])
+        nxt = np.where(CA[t + 1], AC[t + 1], AC[t + 1] / (1 + RET[t + 1])); AC[t] = np.where(np.isfinite(nxt) & np.isfinite(C[t]), nxt, C[t])
     F = AC / C; AO, AH, AL = O * F, Hh * F, L * F
     e5, e20, e50, e150, e200 = (ema(AC, n) for n in (5, 20, 50, 150, 200)); s200 = sma(AC, 200)
     v20, v50, ve20, ve100 = sma(V, 20), sma(V, 50), ema(V, 20), ema(V, 100)
@@ -100,7 +100,7 @@ def main():
     for k, hm in hits.items():
         per = {"close": {}, "open": {}, "n": {}, "repeat": {}, "pos": {}}
         for t in range(start, T - H):
-            liq = turn20[t] > 1e8; fwd = AC[t + H] / AC[t] - 1; fo = AC[t + H] / AO[t + 1] - 1; med = np.nanmedian(fwd[liq]); medo = np.nanmedian(fo[liq])
+            liq = turn20[t] > 1e8; fwd = AC[t + H] / AC[t] - 1; fo = AC[t + H] / AO[t + 1] - 1; med = np.nanmean(fwd[liq]); medo = np.nanmean(fo[liq])   # benchmark = the average liquid stock (audit 12 Nov)
             h = hm[t] & np.isfinite(fwd); per["n"][t] = int(h.sum())
             if h.sum() >= 3:
                 per["close"][t] = float(np.nanmean(fwd[h]) - med); per["open"][t] = float(np.nanmean(fo[h & np.isfinite(fo)]) - medo); per["pos"][t] = float((fwd[h] > med).mean())

@@ -10,6 +10,21 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — AUDIT of the high-movers study: two material errors found, fixed, everything re-run (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-highmovers-audit-20261112-024
+
+Owner, 12 Nov: "Audit this study... see if you did the study in an accurate manner, or missed out on anything".
+
+- [x] **Error 1, corporate actions.** NSE's previous-close field is not adjusted for splits and bonuses (PCJEWELLER 16 Dec 2024 prints -89.5%, NMDC 27 Dec 2024 -67.7%). The first version dropped those days but left earlier prices unadjusted: 350 such days, 3.28% of liquid stock-days within 120 sessions after one, **18.72% of "Bounce"-typed stock-days were stocks that had merely split**. Fixed in `web/tools/stalk_core.py` (chain carried across any day beyond 25%; `-RE` rights symbols removed) and in `tools/research/chartink_quantum_replay.py`; 1 Jan 2025 session added (475 sessions).
+- [x] **Error 2, benchmark.** Picks were averaged but compared with the MEDIAN stock; the average liquid stock beats the median by +0.50% over 10 sessions (measured). Every "over the median stock" figure reported on 12 Nov was flattered by about that much. All five scripts now use the equal-weight average.
+- [x] **Results that changed (first version -> corrected)**: stalk list, listed vs candidates, 10-session move +0.6% (+0.1 to +1.1) -> **-0.1% (-0.5 to +0.4)**; fire-rate advantage unchanged, +7.1 in 100 (+4.8 to +9.3); listed names that fired, next open +1.04% -> **+0.14% (-0.66 to +1.07)**, rising +1.76% -> +0.73% (-0.19 to +1.97); pooled winner ranking +1.1% -> +0.4% (-0.7 to +1.4), choppy +2.5% -> +1.4% (+0.5 to +2.4); cell rankings: near high in choppy +3.5% -> +1.9% (+0.5 to +4.7), in motion in choppy +2.5% -> +1.8% (+0.4 to +5.3), near high in rising +2.1% -> +0.5% (-0.2 to +1.5), quiet in rising +1.7% -> +0.9% (+0.1 to +1.6), bounce in choppy +1.0% -> -0.8%; routed list +1.6% -> +0.2% (-0.8 to +1.4); day-one ignitions +0.21% -> -0.44% (-0.81 to +0.03); Chartink scan +0.81% -> +0.35% (-0.30 to +0.92), its block D +1.06% -> +0.83% (-0.38 to +1.75). Hit and crash rates barely moved.
+- [x] **Claims I made in chat that are now withdrawn**: "the stalk list's names gain about 1% more"; "acting on a fire is supported in rising markets"; "the Chartink scan has a small real tilt"; "stand aside in falling markets is the most robust rule" (the unseen falling sessions are ONE 22-session episode, and two cells had paid in earlier falling sessions); "large daily range is the cleanest sign" (mostly arithmetic: measured in the stock's own normal days the 6.5-9% band falls to 0.6x).
+- [x] **Other audit checks**: tightness holds inside every daily-range band (tight below middle below loose, for hits and crashes); about 20 winners are visible on an evening but about 7.8 are new; the pooled ranking's 1,632 unseen picks were 399 distinct stocks; the unseen window's states are, in order, mostly one rising run, one 21-session choppy run and one 22-session falling run; no look-ahead found in traits or labels; soft leaks: types and bin edges were chosen after seeing pooled results that include the unseen window, and the theme map is tonight's.
+- [x] Report regenerated with the audit as section 2: `design/HIGH_MOVERS_STUDY_2026-11-12.md` (15 sections). DESK stalk card now states that firing more often did not become a bigger move (`DC-STALK-NOEDGE`), and its wording says "average", not "median". Stalk list and follow-up rebuilt on corrected prices (12 Nov list: ACUTAAS and SSWL in, INDHOTEL and SHUKRAPHAR out).
+- [ ] **Still not done**: costs; catalyst join; walk-forward (more than one split); other exits; a 5-8 position portfolio; 5%-band stocks whose big moves are locked days; history before Dec 2024. ASK LOCAL: all of it on the 2010+ store.
+- [ ] OWNER DECISIONS (report section 14): no "movers" lane yet; drop tightness points; group ignition as a scored input; say on the DESK that the stalk list has no measured return edge (done as a flag; the wider wording is yours).
+
 ## 12 Nov 2026 — day-one study and the high-movers report (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-highmovers-report-20261112-023

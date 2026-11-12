@@ -30,6 +30,7 @@ def load_panel():
         day = {}
         for r in B.rows(path):
             if r.get("ser") not in ("EQ", "BE") or None in (r.get("o"), r.get("h"), r.get("l"), r.get("c"), r.get("prev")) or r["c"] <= 0 or r["prev"] <= 0: continue
+            if r["sym"].endswith("-RE") or r["sym"].endswith("-RE1"): continue        # rights entitlements trade in EQ/BE but are not shares (audit 12 Nov)
             day[r["sym"]] = r
             if r["sym"] not in idx: idx[r["sym"]] = len(syms); syms.append(r["sym"])
         raw.append(day)
@@ -41,18 +42,24 @@ def load_panel():
             j = idx[s]; O[t, j], Hh[t, j], L[t, j], C[t, j] = r["o"], r["h"], r["l"], r["c"]; V[t, j] = r.get("v") or np.nan; TO[t, j] = r.get("turn") or np.nan; RET[t, j] = r["c"] / r["prev"] - 1
             DQ[t, j] = r.get("dq") or np.nan; NT[t, j] = r.get("trades") or np.nan; AV[t, j] = r.get("avg") or np.nan
     del raw
-    RET[np.abs(RET) > 0.25] = np.nan                              # corporate actions and bad prints
-    # chained close: last raw close, walked backwards by each day's own return
+    # Corporate actions (audit, 12 Nov 2026). NSE's previous-close field is NOT adjusted for splits and bonuses, so a 1:10 split
+    # prints as -90%. Any day beyond 25% against that field is treated as a corporate action (or a listing / relisting print):
+    # the day's return is dropped AND the price chain is carried across it unchanged, so every earlier price is rescaled to the
+    # new share count. (The first version dropped the day but left earlier prices unadjusted: a stock that had split then looked
+    # 50-90% under its own high for months.) A genuine one-day move beyond 25% is rare on NSE (20% is the widest band).
+    CA = np.abs(RET) > 0.25
+    RET[CA] = np.nan
     AC = np.full((T, N), np.nan); AC[-1] = C[-1]
     for t in range(T - 2, -1, -1):
-        nxt = AC[t + 1] / (1 + RET[t + 1]); AC[t] = np.where(np.isfinite(nxt), nxt, C[t])
+        nxt = np.where(CA[t + 1], AC[t + 1], AC[t + 1] / (1 + RET[t + 1]))
+        AC[t] = np.where(np.isfinite(nxt) & np.isfinite(C[t]), nxt, C[t])
     F = AC / C; AO, AH, AL = O * F, Hh * F, L * F
     rng = (AH / AL - 1) * 100
     cir = np.where(AH > AL, (AC - AL) / (AH - AL), np.nan)        # close in range, 0-1
     lnc = np.log(AC)
     theme_ids = {}; th = np.array([theme_ids.setdefault(th_map.get(s) or "?", len(theme_ids)) for s in syms]); q_id = theme_ids.get("?", -1)
     mkt = np.nanmedian(RET, axis=1)
-    for k, v in dict(dates=dates, T=T, N=N, syms=syms, th_map=th_map, th=th, q_id=q_id, theme_ids=theme_ids, O=O, Hh=Hh, L=L, C=C, V=V, TO=TO, RET=RET, AC=AC, AO=AO, AH=AH, AL=AL, rng=rng, cir=cir, lnc=lnc, mkt=mkt, DQ=DQ, NT=NT, AV=AV).items(): setattr(P, k, v)
+    for k, v in dict(dates=dates, T=T, N=N, syms=syms, th_map=th_map, th=th, q_id=q_id, theme_ids=theme_ids, O=O, Hh=Hh, L=L, C=C, V=V, TO=TO, RET=RET, AC=AC, AO=AO, AH=AH, AL=AL, rng=rng, cir=cir, lnc=lnc, mkt=mkt, DQ=DQ, NT=NT, AV=AV, CA=CA).items(): setattr(P, k, v)
     return P
 
 def score_day(P, t):
