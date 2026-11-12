@@ -43,6 +43,27 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
     check(Number(await page.locator('[data-el=DC-RIBBON]').getAttribute('data-n')) >= 20, `${t} mood ribbon drawn`, await page.locator('[data-el=DC-RIBBON]').getAttribute('data-n'));
     const cards = await page.$$eval('[data-el=DC-WATCH]', (els) => els.map((e) => ({ s: e.dataset.sym, score: Number(e.dataset.score), n: Number(e.querySelector('svg')?.getAttribute('data-n')), text: e.innerText.replace(/,/g, '') })));
     check(cards.length === cv.focus.length && cv.focus.every((f, i) => cards[i].s === f.s && cards[i].score === f.score && cards[i].n >= 2 && cards[i].text.replace(/,/g, '').includes(fmt(f.trigger)) && cards[i].text.replace(/,/g, '').includes(fmt(f.stop))), `${t} watch cards = conviction focus: order, score, price line, trigger and stop`, cards.map((c) => `${c.s} ${c.score} n${c.n}`));
+    /* state machine card: rule counts, lane totals, the other state's playbook, the exit plan and per-stock engines, all against teachers.json / exit_versions.json */
+    {
+      const fs = require('fs'), path = require('path'); const dd = path.join(__dirname, '..', '..', 'web', 'public', 'data');
+      const T = JSON.parse(fs.readFileSync(path.join(dd, 'teachers.json'), 'utf8')), X = JSON.parse(fs.readFileSync(path.join(dd, 'exit_versions.json'), 'utf8'));
+      await page.waitForSelector('[data-el=DC-ROUTER-BODY][data-total]', { timeout: 15000 }).catch(() => {});
+      const gate = T.market.router === 'CHOPPY' ? 'CHOPPY' : 'EXPANDING', other = gate === 'CHOPPY' ? 'EXPANDING' : 'CHOPPY';
+      const onIn = (r, st) => !r.disabled_reason && (r.intended_states || []).includes(st);
+      const read = async () => ({ ...(await page.locator('[data-el=DC-ROUTER-BODY]').evaluate((e) => ({ view: e.dataset.view, on: Number(e.dataset.on), total: Number(e.dataset.total) }))), lanes: await page.$$eval('[data-el=DC-LANES] [data-lane]', (els) => Object.fromEntries(els.map((e) => [e.dataset.lane, { n: Number(e.dataset.count), on: Number(e.dataset.on), sq: e.querySelectorAll('.dc-sq').length, sqOn: e.querySelectorAll('.dc-sq.is-on').length }]))), be: await page.locator('[data-el=DC-EXIT]').getAttribute('data-be'), partial: await page.locator('[data-el=DC-EXIT]').getAttribute('data-partial') });
+      const g = await read();
+      check(g.view === gate && g.total === T.setups.length && g.on === T.setups.filter((r) => onIn(r, gate)).length, `${t} switchboard: tonight's state and rules on = file`, JSON.stringify({ view: g.view, on: g.on, total: g.total }));
+      check(Object.entries(T.counts.by_teacher).every(([k, v]) => g.lanes[k] && g.lanes[k].n === v) && Object.entries(g.lanes).every(([k, l]) => l.sq === T.setups.filter((r) => r.teacher === k).length && l.sqOn === l.on), `${t} switchboard: lane totals = signals by coach, one square per rule`, JSON.stringify(g.lanes));
+      const xg = X.poly_default[gate], beWant = (x) => String(typeof x.be === 'number' ? x.be : x.partial ? 1 : '');
+      check(g.be === beWant(xg) && g.partial === (xg.partial ? '1' : '0'), `${t} exit plan for tonight's state = exit_versions`, `${g.be} / ${g.partial}`);
+      await page.locator(`[data-el=DC-ROUTER-SEG] button[data-state=${other}]`).click(); await page.waitForTimeout(250);
+      const o = await read(), xo = X.poly_default[other];
+      const wantLane = (k) => T.setups.filter((r) => r.teacher === k && onIn(r, other)).reduce((a, r) => a + (onIn(r, gate) ? (T.fire_rates[r.setup_id]?.fired ?? 0) : (T.shadow_would_fire[r.setup_id] ?? 0)), 0);
+      check(o.view === other && o.on === T.setups.filter((r) => onIn(r, other)).length && Object.keys(o.lanes).every((k) => o.lanes[k].n === wantLane(k)) && o.be === beWant(xo) && o.partial === (xo.partial ? '1' : '0'), `${t} flipping the state shows the other playbook (rules, would-fire counts, exit plan)`, JSON.stringify({ on: o.on, lanes: Object.fromEntries(Object.entries(o.lanes).map(([k, l]) => [k, l.n])), be: o.be }));
+      await page.locator(`[data-el=DC-ROUTER-SEG] button[data-state=${gate}]`).click();
+      const engs = await page.$$eval('[data-el=DC-WATCH]', (els) => els.map((e) => [e.dataset.sym, Number(e.querySelector('[data-el=DC-ENGS]')?.dataset.n ?? 0), [...e.querySelectorAll('.dc-eng')].map((x) => x.dataset.coach).sort().join(',')]));
+      check(engs.every(([sym, n, coaches]) => { const f = T.stocks[sym]?.fired ?? []; return n === f.length && coaches === [...new Set(f.map((r) => r.teacher))].sort().join(','); }), `${t} watch cards name the coach engines that fired on each stock`, JSON.stringify(engs));
+    }
     /* candle chart of the selected name: real open/high/low/close where a series file exists, close-to-close bars (and a note saying so) where it does not */
     {
       const fs = require('fs'), path = require('path'); const dataDir = path.join(__dirname, '..', '..', 'web', 'public', 'data');

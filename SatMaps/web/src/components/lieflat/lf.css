@@ -7,7 +7,7 @@
 .lf-chart svg text { font-family: var(--font-mono); }
 .lf-chart svg text.lf-ui { font-family: var(--font-ui); }
 .lf-hit { cursor: pointer; }
-.lf-hit:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.lf-hit:focus-visible { outline: var(--bw2, 2px) solid var(--frame2, var(--text)); outline-offset: 2px; }
 .lf-fade, .lf-pop, .lf-draw { animation-play-state: paused; }
 .lf-chart.is-in .lf-fade, .lf-chart.is-in .lf-pop, .lf-chart.is-in .lf-draw { animation-play-state: running; }
 .lf-fade { animation: lf-fade .9s cubic-bezier(.165, .84, .44, 1) both; }
@@ -34,7 +34,7 @@
 /* F13 nested treemap painter: paper gaps, paper parent bands, flat leaves, ink emphasis (basics-gallery C9 grammar) */
 .lf-tm { position: relative; background: var(--card); flex: none; }
 .lf-tm-block { position: absolute; box-sizing: border-box; pointer-events: none; }
-.lf-tm-band { position: absolute; left: 0; right: 0; top: 0; height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 3px; background: var(--card); color: var(--text); font: 700 11px var(--font-ui); letter-spacing: .04em; text-transform: uppercase; overflow: hidden; white-space: nowrap; pointer-events: auto; border-top: 2px solid var(--text); }
+.lf-tm-band { position: absolute; left: 0; right: 0; top: 0; height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 3px; background: var(--card); color: var(--text); font: 700 11px var(--font-ui); letter-spacing: .04em; text-transform: uppercase; overflow: hidden; white-space: nowrap; pointer-events: auto; border-top: var(--bw2, 2px) solid var(--frame2, var(--text)); }
 .lf-tm-band.is-thin { height: 17px; }
 .lf-tm-band > span { overflow: hidden; text-overflow: clip; min-width: 0; }
 .lf-tm-band em { font: 11px var(--font-mono); font-style: normal; color: var(--text-muted); text-transform: none; letter-spacing: 0; }

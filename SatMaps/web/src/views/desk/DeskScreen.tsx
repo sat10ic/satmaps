@@ -3,6 +3,7 @@
    Each block: one hero picture that answers its question, one plain sentence, one "open" link into the drill-down.
    Brief: design/ux_overhaul/briefs/V2_DESK_2026-11.md. Data: web/public/data payloads only; the math is in ./deskV2Data.ts and lib/deskData.ts.
    Each block reads only its own payloads and prints one plain sentence when one is missing; the desk never goes blank. */
+import { applyLook } from "@/theme/init";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Masthead } from "@/components/nav/MastNav";
 import { HonestyLine } from "@/components/foundation/HonestyLine";
@@ -83,7 +84,7 @@ export function DeskScreen({ onNav }: { onNav: (t: string) => void }) {
   const [look, setLook] = useState<"clean" | "classic">(() => {
     try { const q = new URLSearchParams(window.location.search).get("desk"); if (q === "classic" || q === "clean") return q; const v = window.localStorage.getItem("satmaps.deskLook"); return v === "classic" ? "classic" : "clean"; } catch { return "clean"; }
   });
-  const pick = (v: "clean" | "classic") => { setLook(v); try { window.localStorage.setItem("satmaps.deskLook", v); } catch { /* memory only */ } };
+  const pick = (v: "clean" | "classic") => { setLook(v); applyLook(v, true); };
   const switcher = (
     <div className="dc-seg desk-look" role="group" aria-label="Desk look" data-el="DESK-LOOK">
       <button type="button" aria-pressed={look === "clean"} className={look === "clean" ? "is-on" : ""} onClick={() => pick("clean")}>Clean</button>

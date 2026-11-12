@@ -10,6 +10,17 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — polymorphic state machine on the DESK + clean look app-wide (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-router-skin-20261112-008
+
+- [x] **State machine card on the DESK** (`web/src/views/desk/Router.tsx`, card `DC-ROUTER`, first card after the tiles). Reads `teachers.json` and `exit_versions.json`, which the nightly already builds but no face showed: 51 coach rules in lanes (Manas, Umang, Sakata & Dalton, Chhirag, Shared), one square per rule, filled = switched on by the state, hatched = switched off. 8 Nov payload: trending gate, 36 of 51 rules on, 951 signals on 681 stocks (Manas 449, Chhirag 244, Umang 196, Sakata & Dalton 62). A state switch shows the other playbook: choppy = 19 of 51 rules, counts from `shadow_would_fire`. Exit track per state from `exit_versions.poly_default`: trending = first stop kept until the gain is 2.5x the risk, no early sale; choppy = bank a third when the gain equals the risk or at +5%, then stop to the buy price. Each watch card names the coach engines that fired on that stock. Evidence: `verify_desk_clean.cjs` 66 of 66 (lane totals, rules on, flipped-state counts, exit plan and per-stock engines all compared with the files).
+- [x] **Conflict shown, not hidden**: the rule switch reads large caps (trending) while small and mid caps read choppy on 8 Nov; the card says so in one flagged line. OWNER DECISION still open (logged 9 Nov): should the rule gate read the small/mid-cap state.
+- [x] **Clean look app-wide as a skin** (`web/src/theme/clean-skin.css`, `data-look` on the root, set in `theme/init.ts`; the DESK switch flips every screen). No markup or data change on the 11 other screens: frames (382 ink borders), mono type (145 declarations) and 7 hard-coded screen colours now read tokens whose fallback is the classic value. Evidence: with `UX_LOOK=classic` all 12 verifiers pass in full (tonight 61, market 82, today 79, map 73, command 64, flow 50, ep 55, ipo 53, setups 54, holdings 89, lab 45, desk 97); vitest 775/776 (known `lab_provenance` baseline); `tsc` 0.
+- [~] **Clean look vs the classic one-viewport rule**: in the clean look 7 screens run 4 to 46 px past 1000 px (today 1023, map 1026, command 1017, setups 1020, holdings 1004 with eight holdings, lab 1016) and the DESK scrolls by design. Also open in the clean look: COMMAND block 2 one label overlap, MAP phone-width overflow in block 1, HOLDINGS verifier expects the classic rust colour. Verifiers are unchanged; `tools/ux_overhaul/pw_shim_linux.cjs` takes `UX_LOOK=classic|clean`.
+- [ ] **Candles on EP and IPO** (both hold open/high/low/close series) and per-screen clean layouts beyond the skin (tiles, one chart per card) are not done.
+- [ ] **ASK LOCAL**: a per-state size table (the size on the desk is one number; the spec's state-conditioned sizing has no payload), and rule-level evidence for the 51 coach rules (teachers.json status: every rule untested).
+
 ## 12 Nov 2026 — DESK clean look (default) + candle charts (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-desk-clean-candles-20261112-007

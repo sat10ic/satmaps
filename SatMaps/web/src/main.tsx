@@ -10,6 +10,7 @@ import "@/theme/skin.css";
 import "@/theme/ux2.css";
 import "@/theme/chrome.css";
 import "@/theme/act.css";
+import "@/theme/clean-skin.css";
 import { installPanelScroll } from "@/lib/panelScroll";
 installPanelScroll();
 

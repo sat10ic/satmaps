@@ -1,5 +1,5 @@
 /* StateRibbon: paper and ink only. Mood colours are the desk ramps (sunny green wash, bumpy paper, stormy rust wash). */
-.sr { --sr-sunny: #accab4; --sr-bumpy: #ece7da; --sr-stormy: #e1b2a5; --sr-none: #d8d2c4; --sr-ink: var(--text, #121212); min-width: 0; }
+.sr { --sr-sunny: var(--cx-sunny, #accab4); --sr-bumpy: var(--cx-cream, #ece7da); --sr-stormy: var(--cx-stormy, #e1b2a5); --sr-none: var(--cx-cream2, #d8d2c4); --sr-ink: var(--text, #121212); min-width: 0; }
 .sr-row { display: grid; column-gap: 1px; height: 34px; }
 .sr-ticks { height: 8px; }
 .sr-cell { display: block; height: 100%; border-top: 4px solid transparent; min-width: 0; }
@@ -7,11 +7,11 @@
 .sr-cell.m-bumpy { background: var(--sr-bumpy); }
 .sr-cell.m-stormy { background: var(--sr-stormy); }
 .sr-cell.m-none { background: var(--sr-none); }
-.sr-cell.ph-flush { border-top-color: #b3412b; }
+.sr-cell.ph-flush { border-top-color: var(--cx-rust, #b3412b); }
 .sr-cell.ph-failed_rally { border-top: 4px dashed var(--sr-ink); }
 .sr-cell.ph-bounce { border-top: 4px dotted var(--sr-ink); }
 .sr-cell.ph-rotation { border-top: 1px solid var(--sr-ink); }
-.sr-cell.ph-trend { border-top-color: #2f7d4f; }
+.sr-cell.ph-trend { border-top-color: var(--cx-green, #2f7d4f); }
 .sr-cell.is-today { outline: 2px solid var(--sr-ink); outline-offset: -2px; }
 .sr-tick { display: block; justify-self: center; width: 1px; height: 6px; background: var(--sr-ink); }
 @media (max-width: 760px) { .sr-row { height: 26px; } }

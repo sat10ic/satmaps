@@ -1,0 +1,55 @@
+/* Clean look, app-wide (12 Nov 2026, owner OK for a complete redesign: "visualize it better and cleaner", nothing removed).
+   A skin, not a rebuild: every screen keeps its markup, data attributes and numbers; this file only changes surfaces, frames,
+   corner radius and the two accent colours. Classic look = no data-look attribute (or "classic"); nothing here applies to it.
+   Frames: every "Npx solid ink" border in the app reads --bwN / --frameN with the classic value as its fallback. */
+:root[data-look="clean"] {
+  --page: #ffffff; --card: #f6f6f4; --sunken: #ecebe7; --hair: #e4e3df; --hair-strong: #a9a8a2;
+  --text: #141413; --text-2: #4f4e4a; --text-muted: #6f6e68; --ink-dim: #8a8983; --on-solid: #ffffff;
+  --up: #087f81; --up-mark: #0b9a9c; --up-tint: #cfe9e9;
+  --down: #b03a25; --down-tint: #f3d6cf;
+  --amber: #a86400; --amber-tint: #f6dfb8;
+  --grey-1: #ecebe7; --grey-2: #e4e3df; --grey-3: #d2d1cb; --grey-4: #a9a8a2; --grey-5: #6f6e68;
+  --frame3: #141413; --bw3: 2px;          /* the one structural rule a screen has */
+  --frame2: #dcdbd5; --bw2: 1px;          /* section frames become quiet outlines */
+  --frame1: #c9c8c1;                      /* inner ink hairlines */
+  --rule-structural: 2px solid var(--text); --rule-frame: 1px solid #dcdbd5; --rule-hair: 1px solid var(--hair);
+  --radius-card: 8px; --radius-ctl: 6px; --radius-pill: 999px;
+  --shadow-overlay: 0 8px 28px rgba(20, 20, 19, .14);
+  --tex-dot: color-mix(in srgb, var(--text) 14%, transparent);
+}
+:root[data-look="clean"][data-theme="dark"] {
+  --page: #121211; --card: #1c1c1a; --sunken: #262624; --hair: #2e2e2b; --hair-strong: #77766f;
+  --text: #f2f1ec; --text-2: #c6c5bd; --text-muted: #a3a29a; --ink-dim: #8e8d86; --on-solid: #121211;
+  --up: #2fc4c6; --up-mark: #2fc4c6; --up-tint: #15393a; --down: #f0826c; --down-tint: #40201a; --amber: #e59a2a; --amber-tint: #3d2c10;
+  --grey-1: #262624; --grey-2: #2e2e2b; --grey-3: #3a3a36; --grey-4: #77766f; --grey-5: #a3a29a;
+  --frame3: #f2f1ec; --frame2: #34342f; --frame1: #4a4a44; --rule-frame: 1px solid #34342f;
+}
+:root[data-look="clean"] body { background: var(--page); }
+
+/* type: one sans family with aligned numerals (the classic look's mono labels read as a terminal, not a dashboard) */
+:root[data-look="clean"] { --font-mono: var(--font-ui); --dk-mono: var(--font-ui); --cv-mono: var(--font-ui); }
+:root[data-look="clean"] body { font-variant-numeric: tabular-nums; }
+
+/* blocks become soft panels: the same card on every screen (one question per card, title on top) */
+:root[data-look="clean"] :is(.t2-block, .mk2-river, .mk2-hold, .mk2-money, .mk2-sec, .mk2-ind, .td2-moves, .td2-climb, .td2-scatter, .su2-block, .lb2-block) {
+  background: var(--card); border: 0; border-radius: var(--radius-card); padding: 8px 14px; min-width: 0;
+}
+/* a panel inside a panel sits on the page colour so nesting stays readable */
+:root[data-look="clean"] :is(.t2-block, .su2-block, .lb2-block) :is(.t2-block, .su2-block, .lb2-block) { background: var(--page); }
+:root[data-look="clean"] :is(.t2-block, .mk2-river, .mk2-hold, .mk2-money, .mk2-sec, .mk2-ind, .td2-moves, .td2-climb, .td2-scatter, .su2-block, .lb2-block) h2 { font-weight: 600; letter-spacing: -0.01em; }
+
+/* screen-level colours that were hard-coded for newsprint now read a token (classic value is the fallback) */
+:root[data-look="clean"] { --cx-green: #0b9a9c; --cx-rust: #c2452d; --cx-sunny: #9fd1c4; --cx-stormy: #e9b98a; --cx-cream: #e9e8e3; --cx-cream2: #dcdbd5; --cx-paper: #ffffff; }
+:root[data-look="clean"][data-theme="dark"] { --cx-green: #0fa3a5; --cx-rust: #e0705a; --cx-sunny: #2f6f66; --cx-stormy: #7a5326; --cx-cream: #2a2a27; --cx-cream2: #34342f; --cx-paper: #121211; }
+
+/* same dark values when the system asks for dark and no theme is pinned */
+@media (prefers-color-scheme: dark) {
+  :root[data-look="clean"]:not([data-theme="light"]) {
+  --page: #121211; --card: #1c1c1a; --sunken: #262624; --hair: #2e2e2b; --hair-strong: #77766f;
+  --text: #f2f1ec; --text-2: #c6c5bd; --text-muted: #a3a29a; --ink-dim: #8e8d86; --on-solid: #121211;
+  --up: #2fc4c6; --up-mark: #2fc4c6; --up-tint: #15393a; --down: #f0826c; --down-tint: #40201a; --amber: #e59a2a; --amber-tint: #3d2c10;
+  --grey-1: #262624; --grey-2: #2e2e2b; --grey-3: #3a3a36; --grey-4: #77766f; --grey-5: #a3a29a;
+  --frame3: #f2f1ec; --frame2: #34342f; --frame1: #4a4a44; --rule-frame: 1px solid #34342f;
+    --cx-green: #0fa3a5; --cx-rust: #e0705a; --cx-sunny: #2f6f66; --cx-stormy: #7a5326; --cx-cream: #2a2a27; --cx-cream2: #34342f; --cx-paper: #121211;
+  }
+}

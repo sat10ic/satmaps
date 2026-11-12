@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { sizeParts } from "@/lib/deskData";
 import { PART_ORDER, tipProps, TipProvider, useTip } from "./dash";
 import { Candles } from "@/components/charts/Candles";
+import { EngineChips, Router, useJson, type ExitFile, type TeachersFile } from "./Router";
 import { loadBars, type BarSet } from "@/lib/bars";
 import { REGIME_WORD, type EdgeBookFile, type EdgeFamily } from "./EdgeBook";
 import { num, type ConvictionFile, type ConvRow } from "./Conviction";
@@ -146,7 +147,7 @@ function useBars(rows: ConvRow[]): Record<string, BarSet | null> {
   }, [key]);
   return m;
 }
-function WatchCard({ r, set, sel, dim, onSelect }: { r: ConvRow; set: BarSet | null | undefined; sel: boolean; dim: boolean; onSelect: () => void }) {
+function WatchCard({ r, set, sel, dim, onSelect, teachers }: { r: ConvRow; set: BarSet | null | undefined; sel: boolean; dim: boolean; onSelect: () => void; teachers: TeachersFile | null | undefined }) {
   const tip = useTip(); const [hi, setHi] = useState<number | null>(null);
   const W = 300, H = 132, L = 4, R = 86, T = 10, B = 10;
   const bars = (set?.bars ?? []).slice(-60), n = bars.length;
@@ -169,6 +170,7 @@ function WatchCard({ r, set, sel, dim, onSelect }: { r: ConvRow; set: BarSet | n
         <text x={W - R + 6} y={yT + (gap ? -3 : 4)} className="dc-lab">trigger {num(r.trigger)}</text>
         <text x={W - R + 6} y={yS + (gap ? 11 : 4)} className="dc-lab is-stop">stop {num(r.stop)}</text>
       </svg>
+      <EngineChips t={teachers} sym={r.s} />
       <p className="dc-watch-f" data-chart-label="1"><span><i>buy in</i><b>{num(r.trigger)}–{num(r.max_buy)}</b></span><span><i>out below</i><b className="is-stop">{num(r.stop)}</b></span>{r.state !== "closed strong" && <em>not through the trigger yet</em>}</p>
     </div>
   );
@@ -188,7 +190,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   const best = [...here].sort((a, b) => (b.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0) - (a.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0))[0];
   const bestCell = best && tonightReg ? best.by_regime[tonightReg] : undefined;
   const focus = cv?.focus ?? [], bench = cv?.bench ?? [];
-  const barsets = useBars(focus);
+  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json");
   const cur = focus.find((r) => r.s === sel) ?? focus[0] ?? null;
   const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
   const p = sizeParts(Number(d.st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
@@ -218,6 +220,10 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
         </div>
 
         <div className="dc-grid">
+          <Card el="DC-ROUTER" span="is-12" title="Tonight’s market state decides which rules run" sub={<>One square per rule, in four coach lanes · the state switches rules on and off and changes how a trade is managed · flip the state to see the other playbook · coach rules are untested here: they point attention, the edge card below is the evidence</>}>
+            <Router t={teachers} x={exits} smallMid={(d.ds?.state?.effective_state as string | undefined) ?? null} />
+          </Card>
+
           <Card el="DC-EDGE" span="is-7" title="What works in this market" sub={<>Average result a trade for each setup type, after costs, every trade since 2020 · line = likely range · R = the risk you took</>}
             side={<Seg label="Market" value={reg} set={setReg} options={REG.map((r) => [r, `${cap1(REGIME_WORD[r]!)}${r === tonightReg ? " · now" : ""}`] as [string, string])} />}>
             {eb ? <EdgeBars fams={fams} regime={reg} fam={fam} setFam={setFam} /> : <p className="dc-empty" data-missing="1">Edge book not built tonight.</p>}
@@ -231,7 +237,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
           <Card el="DC-WATCHLIST" span="is-12" title={focus.length ? `${focus.length === 1 ? "One name" : `${focus.length} names`} to watch` : "Nothing to watch tonight"}
             sub={focus.length ? <>Ranked by confidence, 0–100 · each bar is one day · dark line = trigger, green band = still buyable, dashed = stop · click a card to chart and size it</> : "No name is at a trigger in a setup type that works in this market."}
             side={<button type="button" className="dc-ghost" onClick={() => onNav("setups")}>all setups →</button>}>
-            <div className="dc-watches" data-el="DC-WATCHES">{focus.map((r) => <WatchCard key={r.s} r={r} set={barsets[r.s]} sel={r.s === cur?.s} dim={!!fam && !!r.family && r.family !== fam} onSelect={() => setSel(r.s)} />)}</div>
+            <div className="dc-watches" data-el="DC-WATCHES">{focus.map((r) => <WatchCard key={r.s} r={r} set={barsets[r.s]} teachers={teachers} sel={r.s === cur?.s} dim={!!fam && !!r.family && r.family !== fam} onSelect={() => setSel(r.s)} />)}</div>
             {cur && <div className="dc-chart" data-el="DC-CHART-BOX"><h3 className="dc-chart-h">{cur.s}<span className="dc-sub">{cur.setup} · one bar a day</span></h3>
               <Candles key={cur.s} sym={cur.s} last={cur.last} el="DC-CHART" height={300} levels={[{ k: "trigger", price: cur.trigger, tone: "trigger" }, { k: "buy up to", price: cur.max_buy, tone: "zone" }, { k: "stop", price: cur.stop, tone: "stop" }]} /></div>}
             {bench.length > 0 && <p className="dc-bench" data-el="DC-BENCH"><span className="dc-sub">Next in line</span>{bench.map((r) => <button key={r.s} type="button" onClick={() => onOpen(r.s)}>{r.s}<i>{r.score}</i></button>)}</p>}

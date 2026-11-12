@@ -12,7 +12,7 @@
 .rd-seis-svg { display: block; flex: none; }
 .rd-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .rd-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.rd-ch { font: 700 var(--fs-floor) var(--font-mono); text-transform: uppercase; letter-spacing: .03em; padding: 3px 6px; border: 2px solid var(--text); display: flex; justify-content: space-between; }
+.rd-ch { font: 700 var(--fs-floor) var(--font-mono); text-transform: uppercase; letter-spacing: .03em; padding: 3px 6px; border: var(--bw2, 2px) solid var(--frame2, var(--text)); display: flex; justify-content: space-between; }
 .rd-ch.is-up { color: var(--up); border-color: var(--up); } .rd-ch.is-down { color: var(--down); border-color: var(--down); } .rd-ch.is-amber { color: var(--amber); border-color: var(--amber); } .rd-ch.is-quiet { color: var(--text-muted); border-style: dashed; }
 .rd-chip { font: 600 12px/1.15 var(--font-ui); text-align: left; padding: 3px 6px; border: 0; border-bottom: var(--rule-hair); background: transparent; color: var(--text); cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rd-chip:hover, .rd-chip.is-sel { background: var(--hover); box-shadow: inset 4px 0 0 var(--text); }
@@ -30,7 +30,7 @@
 .rd-ill { font: var(--fs-floor) var(--font-mono); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; grid-column: 3 / 5; }
 
 .rd-exr u { background: var(--text); }
-.rd-exr u.is-neg { background: repeating-linear-gradient(135deg, var(--text) 0 2px, var(--card) 2px 4px); outline: 1px solid var(--text); outline-offset: -1px; }
+.rd-exr u.is-neg { background: repeating-linear-gradient(135deg, var(--text) 0 2px, var(--card) 2px 4px); outline: var(--bw1, 1px) solid var(--frame1, var(--text)); outline-offset: -1px; }
 .rd-seis .lf-chart { flex: none; }
 .rd-life .lf-card { margin: 0; }
 /* Lifecycle board scrolls inside its own card (60% of the screen height), so the cards below it stay reachable. */
@@ -46,10 +46,10 @@
 .rt-wrap { border-bottom: var(--rule-hair); } .rt-wrap:last-child { border-bottom: 0; }
 .rt-wrap.is-open { background: var(--sunken); }
 .rt-row { display: grid; grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.5fr) 150px minmax(0, 1.4fr); gap: 12px; align-items: center; min-height: 34px; cursor: pointer; padding: 2px 6px; }
-.rt-row:hover { background: var(--sunken); } .rt-row:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.rt-row:hover { background: var(--sunken); } .rt-row:focus-visible { outline: var(--bw2, 2px) solid var(--frame2, var(--text)); outline-offset: -2px; }
 .rt-name { font: 600 14px/1.2 var(--font-ui); display: flex; align-items: baseline; gap: 8px; min-width: 0; } .rt-name i { font-style: normal; width: 12px; color: var(--text-muted); } .rt-name em { font: 11px var(--font-ui); font-style: normal; color: var(--text-muted); white-space: nowrap; }
 .rt-badges { display: flex; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
-.rt-b { display: inline-block; font: 700 11px/1.3 var(--font-ui); letter-spacing: .03em; padding: 1px 7px; border: 2px solid var(--text); color: var(--text); background: transparent; white-space: nowrap; cursor: help; }
+.rt-b { display: inline-block; font: 700 11px/1.3 var(--font-ui); letter-spacing: .03em; padding: 1px 7px; border: var(--bw2, 2px) solid var(--frame2, var(--text)); color: var(--text); background: transparent; white-space: nowrap; cursor: help; }
 .rt-b.is-down { color: var(--down); border-color: var(--down); } .rt-b.is-up { color: var(--up); border-color: var(--up); } .rt-b.is-up-soft { color: var(--up); border-color: var(--up); border-style: dashed; }
 .rt-b.is-amber { color: var(--amber); border-color: var(--amber); } .rt-b.is-ink { color: var(--text); border-color: var(--text); } .rt-b.is-quiet { color: var(--text-muted); border-style: dashed; border-color: var(--hair-strong); }
 .rt-heat { display: flex; align-items: center; gap: 6px; } .rt-heat .lf-chart { width: auto !important; flex: none; } .rt-heat b { font: 700 12px var(--font-mono); }
@@ -59,7 +59,7 @@
 .rt-m { display: grid; grid-template-columns: 130px 100px 140px 110px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 28px; border-top: 1px dashed var(--hair); }
 .rt-sym { text-align: left; font: 600 13px var(--font-ui); } .rt-role, .rt-stage { font: 12px var(--font-ui); color: var(--text-2); }
 .rt-exit { justify-self: start; } .rt-veto { font: 700 11px var(--font-ui); color: var(--amber); cursor: help; }
-.rt-more { align-self: flex-start; margin-top: 6px; background: none; border: 2px solid var(--text); color: var(--text); font: 700 11px var(--font-mono); padding: 3px 10px; cursor: pointer; letter-spacing: .04em; text-transform: uppercase; } .rt-more:hover { box-shadow: var(--shadow-overlay); }
+.rt-more { align-self: flex-start; margin-top: 6px; background: none; border: var(--bw2, 2px) solid var(--frame2, var(--text)); color: var(--text); font: 700 11px var(--font-mono); padding: 3px 10px; cursor: pointer; letter-spacing: .04em; text-transform: uppercase; } .rt-more:hover { box-shadow: var(--shadow-overlay); }
 .rt-row.rt-head { min-height: 16px; cursor: default; padding-bottom: 0; } .rt-row.rt-head:hover { background: none; }
 .rt-hn { display: flex; } .rt-hn i { width: 24px; text-align: center; font: 700 11px var(--font-mono); font-style: normal; color: var(--text-muted); }
 /* RADAR scrolls inside its body: the generic COMMAND rule `.cm-root > :not(.cm-body) { flex: none }` must not stop the body from shrinking to the screen, or the lower cards are clipped and unreachable. */

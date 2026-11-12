@@ -28,7 +28,7 @@
 .vz-pillar { display: grid; grid-template-columns: 86px 1fr 34px; align-items: center; gap: 5px;
   font-family: var(--font-mono, monospace); font-size: 11px; color: var(--ink); }
 .vz-pillar b { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; overflow: hidden; text-overflow: ellipsis; }
-.vz-pillar i { position: relative; display: block; height: 8px; background: var(--newsprint); border: 1px solid var(--ink); }
+.vz-pillar i { position: relative; display: block; height: 8px; background: var(--newsprint); border: var(--bw1, 1px) solid var(--frame1, var(--ink)); }
 .vz-pillar i em { position: absolute; inset: 0 auto 0 0; background: var(--text); }
 .vz-pillar i em.is-trend { background: var(--up); }
 .vz-pillar i em.is-part { background: var(--ink); }
@@ -42,7 +42,7 @@
   font-weight: 700; color: var(--ink); }
 .vz-rr-head span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vz-rr-head .is-muted { color: var(--ink-muted); font-weight: 500; }
-.vz-rr-track { position: relative; display: flex; height: 18px; margin-top: 9px; border: 2px solid var(--ink); }
+.vz-rr-track { position: relative; display: flex; height: 18px; margin-top: 9px; border: var(--bw2, 2px) solid var(--frame2, var(--ink)); }
 .vz-rr-risk { display: flex; align-items: center; justify-content: center; background: var(--down); color: var(--paper);
   font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 700; overflow: hidden; white-space: nowrap; }
 .vz-rr-reward { display: flex; align-items: center; justify-content: center; background: var(--up); color: var(--paper);
@@ -58,7 +58,7 @@
 
 /* Volume-at-price supply profile (4 bins from -1R to +4R). */
 .vz-vosr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; align-items: end; height: 34px; }
-.vz-vosr i { position: relative; background: var(--newsprint); border: 1px solid var(--ink); height: 100%; }
+.vz-vosr i { position: relative; background: var(--newsprint); border: var(--bw1, 1px) solid var(--frame1, var(--ink)); height: 100%; }
 .vz-vosr i em { position: absolute; left: 0; right: 0; bottom: 0; background: var(--warn, var(--amber)); }
 .vz-vosr i.is-over em { background: var(--down); }
 .vz-vosr-cap { display: flex; justify-content: space-between; font-family: var(--font-mono, monospace); font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
@@ -74,10 +74,10 @@
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vz-flow .is-up { color: var(--up); font-weight: 700; }
 .vz-flow .is-down { color: var(--down); font-weight: 700; }
-.vz-gauge { position: relative; height: 8px; margin: 3px 0 2px; background: var(--newsprint); border: 1px solid var(--ink); }
+.vz-gauge { position: relative; height: 8px; margin: 3px 0 2px; background: var(--newsprint); border: var(--bw1, 1px) solid var(--frame1, var(--ink)); }
 .vz-gauge em { position: absolute; left: 0; top: 0; bottom: 0; background: var(--text); }
 .vz-gauge u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
-.vz-tug { display: flex; height: 8px; margin: 3px 0 2px; border: 1px solid var(--ink); background: var(--newsprint); }
+.vz-tug { display: flex; height: 8px; margin: 3px 0 2px; border: var(--bw1, 1px) solid var(--frame1, var(--ink)); background: var(--newsprint); }
 .vz-tug em { display: block; height: 100%; background: var(--up); }
 .vz-tug em.is-down { background: var(--down); }
 
@@ -92,10 +92,10 @@
 .vz-fgate { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "l l" "s v"; gap: 1px 5px; align-items: center;
   background: var(--paper); border: 1.5px solid var(--ink); padding: 3px 5px; cursor: pointer; text-align: left; }
 .vz-fgate.is-label .vz-fstack em { background: var(--hair-strong); opacity: .5; }
-.vz-fgate:hover, .vz-fgate.is-active { outline: 2px solid var(--text); outline-offset: 1px; }
+.vz-fgate:hover, .vz-fgate.is-active { outline: var(--bw2, 2px) solid var(--frame2, var(--text)); outline-offset: 1px; }
 .vz-fgate-l { grid-area: l; font-family: var(--font-mono, monospace); font-size: 11px; font-weight: 700; color: var(--ink);
   text-transform: uppercase; letter-spacing: .02em; }
-.vz-fstack { grid-area: s; display: flex; height: 9px; border: 1px solid var(--ink); background: var(--newsprint); }
+.vz-fstack { grid-area: s; display: flex; height: 9px; border: var(--bw1, 1px) solid var(--frame1, var(--ink)); background: var(--newsprint); }
 .vz-fstack em { display: block; height: 100%; }
 .vz-fstack .is-pass { background: var(--up); }
 .vz-fstack .is-near { background: var(--warn, var(--amber)); }
@@ -111,7 +111,7 @@
 .vz-erow:hover { background: var(--hover, var(--sunken)); }
 .vz-ename { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vz-en { text-align: right; color: var(--ink-muted); }
-.vz-ebar { position: relative; display: block; height: 12px; background: var(--newsprint); border: 1px solid var(--ink); }
+.vz-ebar { position: relative; display: block; height: 12px; background: var(--newsprint); border: var(--bw1, 1px) solid var(--frame1, var(--ink)); }
 .vz-ebar i { position: absolute; top: 0; bottom: 0; }
 .vz-ebar u { position: absolute; top: -2px; bottom: -2px; width: 1.5px; background: var(--ink); }
 .vz-eval { text-align: right; font-weight: 700; }

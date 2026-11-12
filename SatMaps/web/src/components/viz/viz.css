@@ -1,8 +1,8 @@
 /* Shared viz components (3.1-3.5). Tokens only: newsprint and ink. No blue here: data blue is allowed only inside [data-act="1"] (UX v2 2.3, bluelaw test). Ready is marked with a diamond and an outline. Green and red mean up and down. */
 
-.viz-seg { display: inline-flex; border: 1px solid var(--text); background: var(--card); }
+.viz-seg { display: inline-flex; border: var(--bw1, 1px) solid var(--frame1, var(--text)); background: var(--card); }
 .viz-seg-opt { font: 700 11px/1 var(--font-ui); letter-spacing: .06em; padding: 5px 9px; cursor: pointer; color: var(--text); user-select: none; }
-.viz-seg-opt + .viz-seg-opt { border-left: 1px solid var(--text); }
+.viz-seg-opt + .viz-seg-opt { border-left: var(--bw1, 1px) solid var(--frame1, var(--text)); }
 .viz-seg-opt.is-selected { background: var(--text); color: var(--card); }
 .viz-seg-opt:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 .viz-swap { width: 100%; }
@@ -27,7 +27,7 @@
 .viz-hs-sort { font-size: 11px; color: var(--text-muted); padding-bottom: 4px; }
 .viz-hs-row { display: flex; align-items: center; gap: 8px; min-height: 20px; cursor: default; }
 .viz-hs-row[role="row"]:hover, .viz-hs-row.is-on { background: var(--sunken); }
-.viz-hs-row.is-sel { outline: 1px solid var(--text); }
+.viz-hs-row.is-sel { outline: var(--bw1, 1px) solid var(--frame1, var(--text)); }
 .viz-hs-name { font-weight: 600; white-space: nowrap; overflow: hidden; display: flex; align-items: center; gap: 6px; }
 .viz-hs-few { font: 400 10px/1 var(--font-ui); font-style: normal; color: var(--text-muted); border: 1px solid var(--hair-strong); padding: 1px 3px; }
 .viz-hs-row.is-few .viz-hs-name { color: var(--text-muted); }
@@ -50,7 +50,7 @@
 .viz-es-note { font-size: 11px; color: var(--text-muted); padding-top: 4px; }
 
 /* hover card */
-.viz-hc { position: absolute; z-index: 30; width: 280px; box-sizing: border-box; background: var(--card); border: 2px solid var(--text); box-shadow: var(--shadow-overlay); padding: 10px 12px; font-size: 12px; pointer-events: auto; }
+.viz-hc { position: absolute; z-index: 30; width: 280px; box-sizing: border-box; background: var(--card); border: var(--bw2, 2px) solid var(--frame2, var(--text)); box-shadow: var(--shadow-overlay); padding: 10px 12px; font-size: 12px; pointer-events: auto; }
 .viz-hc.is-pinned { box-shadow: var(--shadow-overlay), 0 0 0 2px var(--card); }
 .viz-hc-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
 .viz-hc-line { color: var(--text-2); line-height: 1.35; }
@@ -60,7 +60,7 @@
 /* small-multiple frame (3.4) */
 .viz-smf { display: grid; gap: 12px; }
 .viz-smf-panel { min-width: 0; }
-.viz-smf-head { font-size: 11px; font-weight: 700; letter-spacing: .06em; border-bottom: 1px solid var(--text); padding-bottom: 3px; margin-bottom: 6px; }
+.viz-smf-head { font-size: 11px; font-weight: 700; letter-spacing: .06em; border-bottom: var(--bw1, 1px) solid var(--frame1, var(--text)); padding-bottom: 3px; margin-bottom: 6px; }
 
 @media (prefers-reduced-motion: reduce) { .viz-rbl-row, .viz-swap { transition: none !important; } }
 

@@ -1,9 +1,9 @@
 /* TODAY v2 face. Paper and ink from tokens.css; green / rust as on MARKET v2 and the desk. No blue on this screen. */
-.sm-root.td2-root { --k-green: #2f7d4f; --k-rust: #b3412b; --k-grey: #8f8f86; --td2-sunny: #accab4; --td2-bumpy: #ece7da; --td2-bumpy-strip: #d8cfb9; --td2-stormy: #e1b2a5; --td2-none: #d8d2c4; height: auto !important; min-height: 100vh; overflow: visible; background: var(--page); color: var(--text); font-family: "Space Grotesk", "Public Sans", system-ui, sans-serif; }
+.sm-root.td2-root { --k-green: var(--cx-green, #2f7d4f); --k-rust: var(--cx-rust, #b3412b); --k-grey: #8f8f86; --td2-sunny: var(--cx-sunny, #accab4); --td2-bumpy: var(--cx-cream, #ece7da); --td2-bumpy-strip: #d8cfb9; --td2-stormy: var(--cx-stormy, #e1b2a5); --td2-none: var(--cx-cream2, #d8d2c4); height: auto !important; min-height: 100vh; overflow: visible; background: var(--page); color: var(--text); font-family: "Space Grotesk", "Public Sans", system-ui, sans-serif; }
 .td2 { width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; }
 .td2 h1, .td2 h2, .td2 p { margin: 0; }
 .td2 h2 { font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: 0; text-transform: none; }
-.td2-basis, .td2-cap, .td2-grey { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.td2-basis, .td2-cap, .td2-grey { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; font-weight: 400; color: var(--text-muted); }
 .td2-basis { margin-left: 8px; }
 .td2-grey { color: var(--k-grey); padding: 6px 0; }
 .td2 .up { color: var(--k-green); }
@@ -18,7 +18,7 @@
 /* 9 Nov repair: the shared ribbon reads its mood colours from --sr-*; TODAY feeds them from its own tokens so dark mode follows. */
 .td2-root .sr { --sr-sunny: var(--td2-sunny); --sr-bumpy: var(--td2-bumpy); --sr-stormy: var(--td2-stormy); --sr-none: var(--td2-none); }
 .td2-moodrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.td2-a50 { display: inline-flex; align-items: center; gap: 8px; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); }
+.td2-a50 { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; color: var(--text-2); }
 .td2-a50 svg { display: block; overflow: visible; }
 .td2-a50-bg { fill: var(--sunken); }
 .td2-a50-fill { fill: var(--text-2); }
@@ -29,19 +29,19 @@
 .td2-m.m-none { fill: none; }
 
 /* T1 answer */
-.td2-answer { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--text); padding-top: 6px; }
+.td2-answer { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; border-top: var(--bw1, 1px) solid var(--frame1, var(--text)); padding-top: 6px; }
 .td2-answer h1 { font-size: 22px; font-weight: 600; line-height: 1.2; flex: 1 1 560px; }
 .td2-breadth { display: flex; align-items: center; gap: 10px; flex: 0 1 auto; }
 .td2-bbar { display: inline-flex; width: 220px; height: 12px; background: var(--sunken); }
 .td2-bup { background: var(--k-green); display: block; height: 100%; }
 .td2-bdn { background: var(--k-rust); display: block; height: 100%; }
-.td2-blab { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.td2-blab { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; color: var(--text-2); white-space: nowrap; }
 .td2-blab b { font-weight: 600; }
 
 /* controls: same controls, text-tab grammar (underline = selected), no black boxes */
 .td2-root .td-controls { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; max-width: 1600px; width: 100%; margin: 0 auto; padding: 2px 24px; box-sizing: border-box; border: 0; background: transparent; }
 .td2-root .td-controls .sm-seg { display: inline-flex; gap: 2px; border: 0; background: transparent; box-shadow: none; }
-.td2-root .td-controls .sm-seg > span { border: 0; background: transparent !important; color: var(--text-muted) !important; padding: 1px 5px; font: 500 13px "IBM Plex Mono", ui-monospace, Consolas, monospace; border-bottom: 2px solid transparent; min-height: 0; height: auto; line-height: 18px; }
+.td2-root .td-controls .sm-seg > span { border: 0; background: transparent !important; color: var(--text-muted) !important; padding: 1px 5px; font: 500 13px var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); border-bottom: 2px solid transparent; min-height: 0; height: auto; line-height: 18px; }
 .td2-root .td-controls .sm-seg > span.is-selected { color: var(--text) !important; border-bottom-color: var(--text); font-weight: 700; }
 .td2-root .td-controls .sm-seg > span:hover:not(.is-selected) { color: var(--text) !important; }
 .td2-root .td-controls .sm-input { height: 24px; border: 0; border-bottom: 1px solid var(--hair-strong); background: transparent; font-size: 13px; padding: 0 2px; }
@@ -49,14 +49,14 @@
 .td2-root .td-controls .sm-toolbar-title { font-size: 12px; color: var(--text-muted); }
 
 /* T2 / T3 */
-.td2-mid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 28px; border-top: 1px solid var(--text); padding-top: 6px; }
+.td2-mid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 28px; border-top: var(--bw1, 1px) solid var(--frame1, var(--text)); padding-top: 6px; }
 .td2-moves, .td2-climb { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .td2-mrows, .td2-crows { display: flex; flex-direction: column; }
 .td2-mrow { display: grid; grid-template-columns: 210px 280px 64px minmax(0, 1fr); align-items: center; gap: 10px; height: 36px; border-bottom: 1px solid var(--hair); cursor: pointer; }
 .td2-mrow:hover, .td2-crow:hover { background: var(--sunken); }
-.td2-mrow:focus-visible, .td2-crow:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.td2-mrow:focus-visible, .td2-crow:focus-visible { outline: var(--bw2, 2px) solid var(--frame2, var(--text)); outline-offset: -2px; }
 .td2-mn, .td2-cn { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.td2-mn em, .td2-cn em { font-style: normal; font-weight: 400; color: var(--text-muted); margin-left: 6px; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; }
+.td2-mn em, .td2-cn em { font-style: normal; font-weight: 400; color: var(--text-muted); margin-left: 6px; font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; }
 .td2-rib { display: block; }
 .td2-axis { stroke: var(--text); stroke-width: 1; }
 .td2-axis-l { stroke: var(--hair-strong); stroke-width: 1; }
@@ -64,7 +64,7 @@
 .td2-b.is-dn { fill: var(--k-rust); opacity: 0.45; }
 .td2-b.is-today { opacity: 1; stroke: var(--text); stroke-width: 1; }
 .td2-ret { display: block; justify-self: end; }
-.td2-rt { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 700; }
+.td2-rt { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 15px; font-weight: 700; }
 .td2-rt.is-up { fill: var(--k-green); }
 .td2-rt.is-dn { fill: var(--k-rust); }
 .td2-mrow.td2-mhead { height: 16px; border-bottom: 0; cursor: default; overflow: hidden; }
@@ -80,7 +80,7 @@
 .td2-cells i u { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--paper, #fff); }
 .td2-hatch { display: block; height: 100%; background: repeating-linear-gradient(135deg, transparent 0 3px, var(--hair-strong) 3px 4px); }
 .td2-share.is-small .td2-sl { color: var(--k-grey); }
-.td2-sl { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td2-sl { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .td2-ccap { display: grid; grid-template-columns: minmax(0, 1fr) 150px 84px 130px; gap: 10px; align-items: end; line-height: 1.2; }
 .td2-ccap span:nth-child(1) { grid-column: 1 / 3; text-align: right; }
@@ -103,18 +103,18 @@
 .td2-in { font-style: normal; margin-right: 4px; color: var(--k-green); }
 .td2-rl { fill: none; stroke: var(--text); stroke-width: 1.4; }
 .td2-rd { fill: var(--text); }
-.td2-cl { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 13px; color: var(--k-green); line-height: 1.15; }
+.td2-cl { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 13px; color: var(--k-green); line-height: 1.15; }
 .td2-qrow { display: flex; flex-wrap: wrap; gap: 2px 14px; }
-.td2-qrow .td2-ql { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.td2-qrow .td2-ql { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; font-weight: 600; color: var(--text-2); }
 .td2-heat { display: flex; align-items: center; }
 
 /* T4 scatter */
-.td2-scatter { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--text); padding-top: 6px; }
+.td2-scatter { display: flex; flex-direction: column; gap: 2px; border-top: var(--bw1, 1px) solid var(--frame1, var(--text)); padding-top: 6px; }
 .td2-ssvg { display: block; width: 100%; height: auto; overflow: visible; }
 .td2-q-br { fill: rgba(47, 125, 79, 0.07); }
 .td2-q-bf { fill: rgba(179, 65, 43, 0.07); }
-.td2-ql { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--text-2); font-weight: 600; }
-.td2-tl { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--text-muted); }
+.td2-ql { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; fill: var(--text-2); font-weight: 600; }
+.td2-tl { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; fill: var(--text-muted); }
 .td2-dot { cursor: pointer; stroke: var(--page); stroke-width: 0.6; }
 .td2-dot.is-up { fill: var(--k-green); fill-opacity: 0.55; }
 .td2-dot.is-dn { fill: var(--k-rust); fill-opacity: 0.55; }
@@ -123,9 +123,9 @@
 .td2-halo { paint-order: stroke; stroke: var(--page); stroke-width: 4px; stroke-linejoin: round; }
 
 /* legend, explainer, read more, footer */
-.td2-legend, .td2-explain { max-width: 1600px; width: 100%; margin: 0 auto; padding: 0 24px; box-sizing: border-box; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); }
-.td2-more { max-width: 1600px; width: 100%; margin: 4px auto 0; padding: 4px 24px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; border-top: 1px solid var(--text); }
-.td2-more > span { font-size: 12px; color: var(--text-muted); font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+.td2-legend, .td2-explain { max-width: 1600px; width: 100%; margin: 0 auto; padding: 0 24px; box-sizing: border-box; font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; color: var(--text-muted); }
+.td2-more { max-width: 1600px; width: 100%; margin: 4px auto 0; padding: 4px 24px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; border-top: var(--bw1, 1px) solid var(--frame1, var(--text)); }
+.td2-more > span { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); }
 .td2-more > details { min-width: 0; margin: 0; border: 0; background: transparent; }
 .td2-more > details > summary { cursor: pointer; padding: 0 0 1px; margin: 0; font: 400 13px "Space Grotesk", "Public Sans", system-ui, sans-serif; color: var(--text-2); list-style: none; border-bottom: 1px solid var(--hair-strong); }
 .td2-more > details > summary::-webkit-details-marker { display: none; }

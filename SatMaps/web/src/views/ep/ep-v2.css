@@ -3,7 +3,7 @@
 .e2-top { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); column-gap: 32px; margin-top: 8px; }
 .e2-bot { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) minmax(0, 0.78fr); column-gap: 28px; margin-top: 10px; }
 .e2-block { min-height: 0; }
-.e2 svg text { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; fill: var(--text-2); }
+.e2 svg text { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; fill: var(--text-2); }
 .e2-win { color: var(--text-muted); font-size: 13px; font-weight: 400; }
 
 /* glyphs: one per hold state, everywhere on the screen */
@@ -53,11 +53,11 @@
 
 /* block 3: ranked bars */
 .e2-buy, .e2-jl, .e2-nd { display: flex; flex-direction: column; gap: 2px; min-height: 0; }
-.e2-bh, .e2-lh { display: grid; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--hair); padding-bottom: 2px; }
+.e2-bh, .e2-lh { display: grid; font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--hair); padding-bottom: 2px; }
 .e2-bh { grid-template-columns: 22px 104px minmax(0, 1fr) 96px; column-gap: 6px; }
 .e2-blist, .e2-llist { list-style: none; margin: 0; padding: 0; overflow-y: auto; scrollbar-width: thin; max-height: var(--e2-list-h, 352px); }
 .e2-brow { display: grid; grid-template-columns: 22px 104px minmax(0, 1fr) 96px; column-gap: 6px; align-items: center; min-height: 22px; border-bottom: 1px solid var(--hair); }
-.e2-rk { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-muted); text-align: right; }
+.e2-rk { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; color: var(--text-muted); text-align: right; }
 .e2-rbar { width: 100%; max-width: 230px; height: 18px; display: block; }
 .e2-dbar { width: 96px; height: 18px; display: block; }
 .e2-bar { fill: var(--text); }
@@ -67,7 +67,7 @@
 
 /* block 4: list of hold bars */
 .e2-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 2px; }
-.e2-sel { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--hair-strong); padding: 1px 2px; max-width: 100%; }
+.e2-sel { font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--hair-strong); padding: 1px 2px; max-width: 100%; }
 .e2-find { width: 72px; }
 .e2-lh { grid-template-columns: 18px 104px minmax(0, 1fr) 44px; column-gap: 6px; }
 .e2-lrow { display: grid; grid-template-columns: 18px 104px minmax(0, 1fr) 44px; column-gap: 6px; align-items: center; min-height: 22px; border-bottom: 1px solid var(--hair); }
@@ -103,13 +103,13 @@
 }
 .e2-act-row { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
 .e2-root { --e2-list-h: max(220px, calc(100vh - 640px)); }
-.e2-keys { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); }
+.e2-keys { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; color: var(--text-2); }
 .e2-ki { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .e2-ki svg { overflow: visible; }
 .e2-root { --e2-list-h: max(220px, calc(100vh - 664px)); }
 @media (max-width: 760px) { .e2-root { --e2-list-h: 300px; } }
 .e2-ndbars { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; max-width: 330px; }
-.e2-ndrow { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text-2); }
+.e2-ndrow { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; font-family: var(--font-mono, "IBM Plex Mono", ui-monospace, Consolas, monospace); font-size: 12px; color: var(--text-2); }
 .e2-ndbar { width: 100%; max-width: 180px; height: 18px; display: block; }
 .e2-area-up { fill: var(--t2-green); fill-opacity: 0.22; }
 .e2-area-dn { fill: var(--t2-rust); fill-opacity: 0.2; }

@@ -18,7 +18,7 @@ button, [role="button"], summary { transition: background-color .12s, color .12s
 button:active, [role="button"]:active { transform: translateY(1px); }
 details > summary { cursor: pointer; }
 details[open] > summary { font-weight: 600; }
-:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+:focus-visible { outline: var(--bw2, 2px) solid var(--frame2, var(--text)); outline-offset: 1px; }
 
 /* entrance motion: panels rise in order, bars grow from their baseline. Off for automated browsers and reduced motion. */
 @keyframes dk-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -31,4 +31,4 @@ details[open] > summary { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .t2-block, .su2-block, .lb2-block, .desk-block { transition: none; } }
 
 /* names on tonight's watch list carry one small green mark wherever their symbol is a button */
-[data-watch="1"]::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 4px; background: #2f7d4f; vertical-align: 1px; flex: none; }
+[data-watch="1"]::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 4px; background: var(--cx-green, #2f7d4f); vertical-align: 1px; flex: none; }

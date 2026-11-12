@@ -2,7 +2,7 @@
    Ink only. Blue lives in theme/chrome.css (chrome) and theme/act.css (ACT rows); nothing here names a blue token. */
 
 /* ---- G-HON ---- */
-.hon { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; padding: 5px 16px; min-height: 28px; max-height: none; font: 13px/1.4 var(--font-ui); color: var(--text-2); background: var(--card); border-bottom: 1px solid var(--text); overflow: visible; }
+.hon { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; padding: 5px 16px; min-height: 28px; max-height: none; font: 13px/1.4 var(--font-ui); color: var(--text-2); background: var(--card); border-bottom: var(--bw1, 1px) solid var(--frame1, var(--text)); overflow: visible; }
 .hon b { color: var(--text); font-weight: 700; }
 .hon > span + span::before { content: "·"; margin-right: 14px; color: var(--text-muted); }
 .hon .is-warn { color: var(--amber); font-weight: 600; }
@@ -36,7 +36,7 @@
 .dr:hover, .dr:focus-visible { background: var(--sunken); }
 .dr.is-sel { background: var(--sunken); }
 .dr-bar { display: inline-flex; gap: 2px; align-items: center; }
-.dr-bar i { display: block; width: 8px; height: 10px; border: 1px solid var(--text); background: transparent; }
+.dr-bar i { display: block; width: 8px; height: 10px; border: var(--bw1, 1px) solid var(--frame1, var(--text)); background: transparent; }
 .dr-bar i.is-on { background: var(--text); }
 .dr-bar em { font: 11px var(--font-mono); font-style: normal; color: var(--text-muted); margin-left: 6px; }
 .dr-ruler { display: block; }
@@ -45,21 +45,21 @@
 @media (prefers-reduced-motion: reduce) { .dr.lf-pop-row, .dr.lf-fade { animation: none; } }
 
 /* ---- L1 hover card (2 px ink frame, ink offset shadow, mono) ---- */
-.hv { position: fixed; z-index: 400; max-width: 460px; padding: 8px 10px; background: var(--card); color: var(--text); border: 2px solid var(--text); box-shadow: var(--shadow-overlay); font: 12px/1.45 var(--font-mono); pointer-events: none; }
+.hv { position: fixed; z-index: 400; max-width: 460px; padding: 8px 10px; background: var(--card); color: var(--text); border: var(--bw2, 2px) solid var(--frame2, var(--text)); box-shadow: var(--shadow-overlay); font: 12px/1.45 var(--font-mono); pointer-events: none; }
 .hv div + div { margin-top: 3px; }
 .hv div:first-child { font-weight: 700; }
 
 /* ---- key map ---- */
 .km-scrim { position: fixed; inset: 0; z-index: 500; background: color-mix(in srgb, var(--page) 70%, transparent); display: flex; align-items: center; justify-content: center; }
-.km { width: min(620px, 92vw); background: var(--card); color: var(--text); border: 2px solid var(--text); box-shadow: var(--shadow-overlay); padding: 14px 18px 18px; }
+.km { width: min(620px, 92vw); background: var(--card); color: var(--text); border: var(--bw2, 2px) solid var(--frame2, var(--text)); box-shadow: var(--shadow-overlay); padding: 14px 18px 18px; }
 .km h2 { margin: 0 0 10px; font: 700 12px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
-.km-x { font: 600 11px var(--font-mono); background: transparent; color: var(--text); border: 2px solid var(--text); padding: 2px 8px; cursor: pointer; }
+.km-x { font: 600 11px var(--font-mono); background: transparent; color: var(--text); border: var(--bw2, 2px) solid var(--frame2, var(--text)); padding: 2px 8px; cursor: pointer; }
 .km dl { margin: 0; display: grid; gap: 6px; }
 .km dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--hair); padding-bottom: 5px; }
 .km dt { font: 700 13px var(--font-mono); } .km dd { margin: 0; font: 13px/1.35 var(--font-ui); color: var(--text-2); }
 
 /* ---- toast ---- */
-.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 450; padding: 8px 14px; background: var(--text); color: var(--page); font: 600 13px var(--font-mono); border: 2px solid var(--text); box-shadow: var(--shadow-overlay); }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 450; padding: 8px 14px; background: var(--text); color: var(--page); font: 600 13px var(--font-mono); border: var(--bw2, 2px) solid var(--frame2, var(--text)); box-shadow: var(--shadow-overlay); }
 
 /* ---- focus mode (f): dim, never hide ----
    Everything outside [data-focus-panel] drops to --ink-dim (3.3:1 or better, never opacity < 1 on text); charts go to 40% saturation; a hovered element returns to full ink.
@@ -71,5 +71,5 @@ html[data-focus="1"]:has([data-focus-panel]) .sm-root [data-el]:not([data-focus-
 html[data-focus="1"]:has([data-focus-panel]) .sm-root a:hover { color: var(--text) !important; }
 html[data-focus="1"]:has([data-focus-panel]) .sm-root [data-el]:hover :is(svg, canvas) { filter: none; }
 .dr[hidden] { display: none; }
-.cm-mt { font: 600 11px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; border: 1px solid var(--text); color: var(--text); background-color: var(--card); }
+.cm-mt { font: 600 11px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; border: var(--bw1, 1px) solid var(--frame1, var(--text)); color: var(--text); background-color: var(--card); }
 .pr-more { width: 100%; text-align: left; }

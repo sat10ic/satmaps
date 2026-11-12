@@ -16,7 +16,7 @@
 .sm-root.td-root > :not(.sm-layout) { flex: none; }
 .sm-root.cm-root > :not(.cm-body) { flex: none; }
 .np-scrim { position: fixed; inset: 0; }
-.sm-root .sm-drawer { box-shadow: -12px 0 0 var(--text); border-left: 2px solid var(--text); }
+.sm-root .sm-drawer { box-shadow: -12px 0 0 var(--text); border-left: var(--bw2, 2px) solid var(--frame2, var(--text)); }
 
 /* ---- sections: 2px ink frame, square, a black flag bar on top ---- */
 .sm-root .cm-card, .sm-root .ep-evid, .sm-root .td-v1, .sm-root .td-rail-clock, .sm-root .td-all, .sm-root .td-themes, .sm-root .mk-lab, .sm-root .ip-chg, .sm-root .ip-more-box {
@@ -31,11 +31,11 @@
 .sm-root .cm-tr:hover, .sm-root .cm-pr:hover { background: var(--hover); box-shadow: inset 4px 0 0 var(--text); }
 /* the decision element gets the blue hard shadow: the snipe table */
 .sm-root .cm-snipes { box-shadow: var(--shadow-overlay); }
-.sm-root .cm-chip { border: 2px solid var(--text); background: transparent; color: var(--text); text-transform: uppercase; letter-spacing: .04em; }
+.sm-root .cm-chip { border: var(--bw2, 2px) solid var(--frame2, var(--text)); background: transparent; color: var(--text); text-transform: uppercase; letter-spacing: .04em; }
 .sm-root .cm-chip.is-act { background: var(--text); border-color: var(--text); color: var(--on-solid); }
 .sm-root .cm-chip.is-exit { color: var(--down); border-color: var(--down); }
 .sm-root .cm-chip.is-quiet { border-style: dashed; border-color: var(--text-muted); color: var(--text-muted); }
-.sm-root .cm-state { border: 2px solid var(--text); text-transform: uppercase; letter-spacing: .03em; }
+.sm-root .cm-state { border: var(--bw2, 2px) solid var(--frame2, var(--text)); text-transform: uppercase; letter-spacing: .03em; }
 .sm-root .cm-state.is-up { color: var(--up); border-color: var(--up); } .sm-root .cm-state.is-down { color: var(--down); border-color: var(--down); }
 .sm-root .cm-state.is-amber { color: var(--amber); border-color: var(--amber); } .sm-root .cm-state.is-quiet { color: var(--text-muted); border-style: dashed; border-color: var(--text-muted); }
 .sm-root .cm-room, .sm-root .cm-acc, .sm-root .cm-dist, .sm-root .cm-slip { border-radius: 0; background: var(--sunken); }
@@ -53,7 +53,7 @@
 .sm-root .ep-seg.is-hold em { color: var(--on-solid); opacity: .85; }
 .sm-root .ep-seg.is-pb { background: var(--sunken); border-color: var(--text); }
 .sm-root .ep-seg.is-brk { background: var(--down-tint); border-color: var(--down); }
-.sm-root .ep-seg.is-on { outline: 3px solid var(--text); }
+.sm-root .ep-seg.is-on { outline: var(--bw3, 3px) solid var(--frame3, var(--text)); }
 .sm-root .ep-seg, .sm-root .ep-chip, .sm-root .ip-hc, .sm-root .ipv-chip, .sm-root .ep-st, .sm-root .td-mchip, .sm-root .td-view button, .sm-root .td-flag-btn { border-radius: 0; border-width: 2px; border-color: var(--text); }
 .sm-root .ep-chip.is-on { background: var(--text); color: var(--page); }
 .sm-root .ipv-chip.is-rest { background: var(--sunken); }
