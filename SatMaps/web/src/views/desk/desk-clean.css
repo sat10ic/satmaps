@@ -280,3 +280,7 @@
 .dc-pp-w { color: var(--dc-ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dc-pp-r.is-gap { opacity: 0.55; } .dc-pp-r.is-no-entry .dc-fw-s { font-weight: 400; color: var(--dc-ink3); }
 @media (max-width: 1100px) { .dc-pp { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .dc-pp-r { grid-template-columns: 96px minmax(0, 1fr); } .dc-pp-w { grid-column: 1 / -1; white-space: normal; overflow: visible; margin-top: -2px; } }
+/* DESK tabs: one group of cards at a time; "all" is the long page */
+.dc-tabs { margin: 14px 0 10px; } .dc-grid[data-tab="today"] .dc-card:not([data-group="today"]):not([data-group="all"]), .dc-grid[data-tab="stalk"] .dc-card:not([data-group="stalk"]):not([data-group="all"]), .dc-grid[data-tab="rules"] .dc-card:not([data-group="rules"]):not([data-group="all"]) { display: none; }
+.dc-grid[data-tab="today"] .dc-card[data-el="DC-WATCHLIST"] { order: -1; }
+@media (max-width: 640px) { .dc-tabs .dc-seg { display: flex; flex-wrap: wrap; } .dc-tabs .dc-seg button { flex: 1 1 45%; text-align: center; border-top: 1.5px solid var(--dc-ink); margin-top: -1.5px; } }

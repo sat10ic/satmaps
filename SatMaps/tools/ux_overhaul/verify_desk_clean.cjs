@@ -17,7 +17,7 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
     const ctx = await browser.newContext({ viewport: { width, height: width === 1600 ? 1000 : 844 } });
     const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', (e) => errors.push(String(e.message || e))); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    await page.goto(`${base}/?desk=clean#desk`, { waitUntil: 'load' }); await page.waitForSelector('[data-el=DC-WATCHES]', { timeout: 30000 }); await page.waitForTimeout(900);
+    await page.goto(`${base}/?desk=clean&deskTab=all#desk`, { waitUntil: 'load' }); await page.waitForSelector('[data-el=DC-WATCHES]', { timeout: 30000 }); await page.waitForTimeout(900);
     const t = `${width}`;
     const txt = async (el) => (await page.locator(`[data-el=${el}]`).innerText()).replace(/\s+/g, ' ');
     check((await txt('DC-T-MARKET')).toLowerCase().includes(WORD[eb.regime.label]) && (await txt('DC-T-MARKET')).includes(String(Math.round(eb.regime.breadth_pct))), `${t} tile Market = regime word and breadth`, await txt('DC-T-MARKET'));
@@ -95,6 +95,16 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
       const ttl = await page.locator('[data-el=DC-FOLLOW] h2').innerText(), bl = FU.counts.by_list;
       check(Object.keys(fr).length === FU.rows.length && FU.rows.every((r) => { const u = fr[`${r.list}|${r.s}`]; return u && u[0] === r.last && u[1] === r.status && u[2] === r.move_pct; }) && ttl.startsWith(`${FU._meta.sessions_after.length} `) && ttl.includes(`${bl['stalk list'].triggered} of ${bl['stalk list'].n} stalk names`) && ttl.includes(`${bl['watch list'].stopped} of ${bl['watch list'].n} watch names`), `${t} follow-up rows and headline = followup.json (latest close, status, move, counts by list)`, ttl);
     }
+    /* tabs: every card belongs to one tab or to all; each tab shows exactly its own cards */
+    {
+      const groups = await page.$$eval('.dc-grid > .dc-card', (els) => els.map((e) => [e.dataset.el, e.dataset.group]));
+      let okTabs = groups.length >= 14 && groups.every(([, g]) => ['today', 'stalk', 'rules', 'all'].includes(g));
+      for (const [i, k] of [[0, 'today'], [1, 'stalk'], [2, 'rules']]) { await page.locator('[data-el=DC-TABS] button').nth(i).click(); await page.waitForTimeout(150);
+        const vis = await page.$$eval('.dc-grid > .dc-card', (els) => els.filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.dataset.group));
+        okTabs = okTabs && vis.length === groups.filter(([, g]) => g === k || g === 'all').length && vis.every((g) => g === k || g === 'all'); }
+      await page.locator('[data-el=DC-TABS] button').nth(3).click(); await page.waitForTimeout(150);
+      check(okTabs, `${t} desk tabs: all ${groups.length} cards reachable, each tab shows only its own`);
+    }
     /* paper ledger: headline counts, per-rule counts and every drawn row against paper_ledger.json */
     {
       const PL = data('paper_ledger.json'); await page.waitForSelector('[data-el=DC-PAPER] [data-sym]', { timeout: 15000 }).catch(() => {});
@@ -145,7 +155,7 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
       const st = await page.locator('[data-el=DESK-STRIP]').evaluate((e) => ({ sym: e.dataset.sym, score: Number(e.dataset.score), zone: e.dataset.zone, where: e.dataset.where, parts: [...e.querySelectorAll('[data-el=DESK-STRIP-PARTS] i')].map((x) => [x.dataset.k, Number(x.dataset.points)]), text: e.innerText.replace(/,/g, '') })).catch(() => null);
       check(!!st && st.sym === pz.s && st.score === pz.score && st.zone === 'past' && st.where === 'past its buy zone' && pz.parts.every((q) => st.parts.some(([k, n]) => k === q.k && n === q.points)) && st.text.includes(fmt(pz.trigger)) && st.text.includes(fmt(pz.stop)), `${t} stock card carries the desk verdict (score, parts, zone, buy zone, stop)`, st ? `${st.sym} ${st.score} ${st.zone}` : 'no band');
       await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-      if (await page.locator('[data-el=DESK-STRIP]').count()) { await page.goto(`${base}/?desk=clean#desk`, { waitUntil: "load" }); await page.waitForSelector("[data-el=DC-WATCHES]", { timeout: 30000 }); await page.waitForTimeout(1500); }
+      if (await page.locator('[data-el=DESK-STRIP]').count()) { await page.goto(`${base}/?desk=clean&deskTab=all#desk`, { waitUntil: "load" }); await page.waitForSelector("[data-el=DC-WATCHES]", { timeout: 30000 }); await page.waitForTimeout(1500); }
     }
     /* candle chart of the selected name: real open/high/low/close where a series file exists, close-to-close bars (and a note saying so) where it does not */
     {
@@ -198,7 +208,7 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
   }
   for (const file of ['edge_book.json', 'conviction.json', 'market_state.json', 'mood_calendar.json', 'setups.json']) {
     const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } }); const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e.message || e)));
-    await page.route(`**/data/${file}*`, (r) => r.abort()); await page.goto(`${base}/?desk=clean#desk`, { waitUntil: 'load' });
+    await page.route(`**/data/${file}*`, (r) => r.abort()); await page.goto(`${base}/?desk=clean&deskTab=all#desk`, { waitUntil: 'load' });
     const ok = await page.waitForSelector('[data-el=DC-TILES]', { timeout: 30000 }).then(() => true).catch(() => false); await page.waitForTimeout(500);
     const tiles = ok ? await page.$$eval('[data-el=DC-TILES] .dc-tile', (e) => e.length) : 0;
     check(ok && tiles === 6 && errors.length === 0, `blocked ${file}: page renders six tiles, no error`, { tiles, errors: errors.slice(0, 1) });

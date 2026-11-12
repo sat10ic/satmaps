@@ -31,8 +31,14 @@ const sg = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}`;
 const day = (iso?: string) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 const cap1 = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** DESK tabs (12 Nov 2026): the page had grown to seven screens tall. Every card sits in exactly one tab; "Everything" is the old long page. */
+type DeskTab = "today" | "stalk" | "rules" | "all";
+const GROUP: Record<string, DeskTab> = { "DC-WATCHLIST": "today", "DC-SIZE": "today", "DC-DIP": "today", "DC-MARKET": "today", "DC-TIMING": "today", "DC-ROOM": "today",
+  "DC-STALK": "stalk", "DC-THEMES": "stalk", "DC-FIRED": "stalk", "DC-FOLLOW": "stalk", "DC-PAPER": "stalk", "DC-ROUTER": "rules", "DC-EDGE": "rules", "DC-WHY": "rules" };
+const TABS: [DeskTab, string][] = [["today", "Tonight’s trades"], ["stalk", "Stalk list & paper trades"], ["rules", "Rules & proof"], ["all", "Everything"]];
+function readTab(): DeskTab { try { const q = new URLSearchParams(window.location.search).get("deskTab") ?? window.localStorage.getItem("satmaps.deskTab"); if (q && TABS.some(([k]) => k === q)) return q as DeskTab; } catch { /* storage blocked */ } return "today"; }
 function Card({ title, sub, children, el, span, side }: { title: string; sub?: ReactNode; children: ReactNode; el: string; span?: string; side?: ReactNode }) {
-  return <section className={`dc-card${span ? ` ${span}` : ""}`} data-el={el}><header className="dc-card-h"><div><h2>{title}</h2>{sub && <p className="dc-sub">{sub}</p>}</div>{side}</header>{children}</section>;
+  return <section className={`dc-card${span ? ` ${span}` : ""}`} data-el={el} data-group={GROUP[el] ?? "all"}><header className="dc-card-h"><div><h2>{title}</h2>{sub && <p className="dc-sub">{sub}</p>}</div>{side}</header>{children}</section>;
 }
 function Tile({ label, value, sub, tone, el }: { label: string; value: ReactNode; sub: ReactNode; tone?: "teal" | "amber" | "ink"; el: string }) {
   return <div className={`dc-tile is-${tone ?? "ink"}`} data-el={el}><span className="dc-tile-l">{label}</span><b className="dc-tile-v">{value}</b><span className="dc-tile-s">{sub}</span></div>;
@@ -193,7 +199,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   const best = [...here].sort((a, b) => (b.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0) - (a.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0))[0];
   const bestCell = best && tonightReg ? best.by_regime[tonightReg] : undefined;
   const focus = cv?.focus ?? [], bench = cv?.bench ?? [];
-  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"), stalk = useJson<StalkFile>("stalk.json"), follow = useJson<FollowFile>("followup.json"); const paper = useJson<PaperFile>("paper_ledger.json"); const [stk, setStk] = useState<string | null>(null); const hotThemes = (stalk?.themes ?? []).filter((x) => x.state.startsWith("quiet buying, price")); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
+  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"), stalk = useJson<StalkFile>("stalk.json"), follow = useJson<FollowFile>("followup.json"); const paper = useJson<PaperFile>("paper_ledger.json"); const [stk, setStk] = useState<string | null>(null); const [tab, setTab] = useState<DeskTab>(readTab); const hotThemes = (stalk?.themes ?? []).filter((x) => x.state.startsWith("quiet buying, price")); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
   const cur = focus.find((r) => r.s === sel) ?? focus[0] ?? null;
   const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
   const p = sizeParts(Number(d.st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
@@ -222,7 +228,8 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
           <Tile el="DC-T-RISK" tone="amber" label="Each trade" value={sizeOk ? `${p.size.toFixed(2)}% risk` : "–"} sub={sizeOk ? `₹${num(Math.round(riskRs))} on a ₹${num(capital)} account` : "size not read tonight"} />
         </div>
 
-        <div className="dc-grid">
+        <div className="dc-tabs" data-el="DC-TABS"><Seg label="Desk section" value={tab} set={(v) => { setTab(v); try { window.localStorage.setItem("satmaps.deskTab", v); } catch { /* storage blocked */ } }} options={TABS} /></div>
+        <div className="dc-grid" data-tab={tab}>
           {stalk?.stocks?.length ? <>
           <Card el="DC-STALK" span="is-7" title={`${stalk.stocks.length} strong stocks still under their trigger, worth stalking`}
             sub={<><b data-el="DC-STALK-ASOF">As of the {day(stalk._meta?.session)} close.</b> Of {stalk.counts?.liquid.toLocaleString("en-IN")} liquid stocks, {stalk.counts?.passed_gates} are strong, within three normal days under a trigger and not stretched; these score highest · filled = its theme has quiet buying and has not moved yet{stalk.hindcast ? <> · replayed on {stalk.hindcast._meta.scored_days} sessions, {day(stalk.hindcast._meta.scored_from)} to {day(stalk.hindcast._meta.scored_to)}</> : <> · score not yet replayed on history</>}</>}>
