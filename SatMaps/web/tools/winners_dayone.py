@@ -11,7 +11,9 @@ market state, and read against the ignition's own traits (size, gap share, volum
 whether it broke the 20-session high). Out of sample: traits fitted on the first 60% of sessions, top 4 ignitions a day scored on the
 last 40%, with three exits (no stop; stop at the ignition day's low; stop at its midpoint). Before costs.
 """
-import json, random
+import json, os, random
+PEN = float(os.environ.get('CRASH_PEN', '0.5'))     # weight of the crash rate in a trait's score; 1.0 = pure hit-to-crash ratio (critique, 12 Nov)
+OUT_SUFFIX = os.environ.get('OUT_SUFFIX', '')
 import numpy as np
 from stalk_core import load_panel, score_day, DATA
 
@@ -112,7 +114,7 @@ def main():
         x = np.concatenate([r[k] for r in tr]); bb = np.digitize(x, e[1:-1]); ww = np.zeros(len(e) - 1)
         for i in range(len(e) - 1):
             m = (bb == i) & np.isfinite(x)
-            if m.sum() >= 100: ww[i] = np.log(((f_[m].sum() + 5 * b0) / (m.sum() + 5)) / b0) - 0.5 * np.log(((c_[m].sum() + 5 * c0) / (m.sum() + 5)) / c0)
+            if m.sum() >= 100: ww[i] = np.log(((f_[m].sum() + 5 * b0) / (m.sum() + 5)) / b0) - PEN * np.log(((c_[m].sum() + 5 * c0) / (m.sum() + 5)) / c0)
         w[k] = ww
     def score(r): return sum(np.where(np.isfinite(r[k]), w[k][np.digitize(r[k], BINS[k][1:-1])], 0.0) for k in BINS)
     acc = {k: [] for k in ("hit10", "hit15", "crash", "x10", "r10", "s_low", "s_mid", "all_x10", "all_hit15", "all_crash")}; by = {s: {"x10": [], "all_x10": [], "r10": [], "s_low": []} for s in STATES}
@@ -125,7 +127,7 @@ def main():
     top = sorted(((float(np.ptp(w[k])), k) for k in BINS), reverse=True)[:6]
     out["out_of_sample"] = {"fit_sessions": len(tr), "test_sessions": len(acc["x10"]), "test_from": P.dates[te[0]["t"]], "test_to": P.dates[te[-1]["t"]], "picks_a_day": K, **{k: boot(v) for k, v in acc.items()},
                             "by_state": {s: {k: boot(v) for k, v in d.items()} for s, d in by.items()}, "what_ranks_them": [{"trait": k, "spread": round(sp, 2), "best_range": f"{BINS[k][int(np.argmax(w[k]))]:g} to {BINS[k][int(np.argmax(w[k])) + 1]:g}", "worst_range": f"{BINS[k][int(np.argmin(w[k]))]:g} to {BINS[k][int(np.argmin(w[k])) + 1]:g}"} for sp, k in top]}
-    (DATA / "winners_dayone.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (DATA / f"winners_dayone{OUT_SUFFIX}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     pf = lambda x: "n/a" if not x else f"{100*x['mean']:+.2f}% [{100*x['lo']:+.2f},{100*x['hi']:+.2f}]"
     a = out["all_ignitions"]; print(out["_meta"]["first"], "->", out["_meta"]["last"], out["_meta"]["ignitions"], "ignitions,", out["_meta"]["ignitions_a_day"], "a day; winners seen on day one", out["winners_seen_on_day_one"])
     print(f"ALL hit10 {a['hit10_pct']}% (any stock {a['any_stock_hit10_pct']}%) hit15 {a['hit15_pct']}% ({a['any_stock_hit15_pct']}%) crash {a['crash_pct']}% ({a['any_stock_crash_pct']}%) | x10 {pf(a['x10'])} median {a['median_x10_pct']}% beat {a['beat_median_stock_pct']}% | gap next open {a['next_open_gap_pct']}% locked {a['locked_next_day_pct']}%")

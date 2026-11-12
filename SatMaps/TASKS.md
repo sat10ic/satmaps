@@ -10,6 +10,24 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — trailing exits on the AVWAP setup, and the critique's rules tested (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-asymmetry-engines-20261112-026
+
+Owner: "Yes, test it with a trailing exit", plus a pasted critique of the high-movers study (volatility detector vs asymmetry detector; five "asymmetric" signals; three claimed flaws: crash penalty of 0.5, horizon mismatch between a 5-session label and a 10-session hold, tightness as a pooling illusion; proposed anti-crash gate, Engine A, Engine B, strong-start entry, velocity-harvest exit).
+
+- [x] `tools/research/asymmetry_engines.py` -> `design/data/asymmetry_engines.json`. Signals 17 Jun 2025 to 10 Sep 2026 (each trade has 40 sessions of data after entry); 8 entry sets x 2 entries x 5 exits; excess = trade minus the average liquid stock over the same entry-to-exit window; before costs. The critique's rules were chosen from full-period tables, so early / late halves are not a clean out-of-sample test.
+- **AVWAP setup with trailing exits (58 trades, 56 stocks)**: 10-session hold +0.50% (range -1.23 to +2.69); stop then 10 sessions +0.50%; trail under 3-day lows +0.17% (-1.10 to +1.50); out on a close under the 10-day average +0.36% (-1.72 to +3.28), 32.8% winners, average win +9.2%, average loss -5.3%; harvest -0.36%. **No exit makes it clear of zero.** Very tight variant: 14 trades, 10-day-average exit raw +5.9% (average win +20.0%, 42.9% winners), 9 rising-market trades +10.3% excess: too few to rely on.
+- **Stronger crash penalty** (CRASH_PEN env in `winners_polymorphic.py` / `winners_dayone.py`; 0.5 as reported, 1.0, 1.5): the day-one ranker's crash rate falls 12.5% -> 8.1% -> 5.8% and its result moves -0.91% -> -0.22% -> +0.49% (-0.23 to +1.32); the cell rankings get safer and duller (routed list +0.2% -> -0.2% -> -0.5%; near high in choppy +1.9% -> +0.9% -> +0.9%; quiet in rising +0.9% -> -0.5% -> -0.6%). The critique is right that 0.5 let the day-one ranker chase crashers; a heavier penalty removes the loss, it does not create a gain.
+- **Anti-crash gate** (1,689 gated ignitions vs 3,782 all): 10-session hold +0.00% (-0.47 to +0.54) against -0.40% (-0.79 to +0.03); trades losing 10%+ 9.4% against 10.3%. Removes the negative; no edge.
+- **Harvest exit** (half off at +12%, day-3 time stop, 2-day-low trail): cuts both tails, does not raise the average anywhere (all ignitions -0.29%, Engine B +0.00%, A-core next open -0.08%). The horizon-mismatch claim is not supported as the hidden edge.
+- **Engine A**: core (quiet or near-high stock, first ignition, +5-9%, volume 2-5x; 647 trades) at the next open -0.27% (-0.99 to +0.47). With the **strong-start entry** (205 trades, 189 stocks): hold +0.58% (-0.48 to +1.70); **stop at the ignition midpoint then 10 sessions +1.10% (+0.25 to +2.19)**, 1.0% of trades lose 10%+, 5.4% gain 15%+; harvest +0.68% (+0.06 to +1.38). Early half -0.5%, late half +2.0%: not stable. With group thrust: 60 trades next open -0.30%; 14 with a strong start (too few). **The full conjunction as written (plus close band, open share, delivery z) produced 1 trade in 15 months.**
+- **Engine B** (near high + 4 heavy-delivery up-closes + range 4-6.5% + theme ahead; 194 trades, 145 stocks): stop then 10 sessions +0.89% (-0.43 to +2.29), 2.6% lose 10%+, 9.3% gain 15%+; hold +0.75% (-0.58 to +2.14); early 0.0%, late +1.9%. Positive, not clear of zero, and its rules came from this sample.
+- **Strong-start entry in general** improves on the next open (all ignitions -0.40% -> -0.05%; gated +0.00% -> +0.48%).
+- Where the critique is wrong or unsupported: its scoring example is arithmetically backwards (its "safe" stock scores higher under the formula it criticises) and the formula used log multiples, not rates; "never buy in falling markets" repeats a claim I withdrew (one episode); "tightness is a pooling illusion" ignores the conditional test already run (tight vs loose inside a base near the trigger among strong stocks: 48.1 vs 50.4 fired in 100).
+- Reading: the framing (find asymmetry, not volatility) is right and matches the audit. The best result of everything tested on 12 Nov is a moderate first ignition from a quiet or near-high stock, confirmed by a strong second day, with the stop at the ignition day's midpoint. It is clear of zero on the whole sample, negative in the early half, and selected in-sample. It needs forward evidence.
+- [ ] OWNER DECISION: start a forward paper ledger for (a) Engine A core with strong start and midpoint stop, (b) Engine B, (c) the AVWAP setup, written by the evening cloud sync, graded automatically. That is the only clean test available in the cloud.
+
 ## 12 Nov 2026 — "contraction above AVWAP" setup replayed (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-avwap-setup-20261112-025

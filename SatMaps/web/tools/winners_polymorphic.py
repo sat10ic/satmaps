@@ -23,7 +23,9 @@ an out-of-sample test of a cell-specific ranking (traits fitted on the first 60%
 hit rate, crash rate, 10-session move over the median stock from the next open. A routed list (only cells that paid on the early
 sessions) is compared with the pooled ranking of winners_study.py.
 """
-import json, random
+import json, os, random
+PEN = float(os.environ.get('CRASH_PEN', '0.5'))     # weight of the crash rate in a trait's score; 1.0 = pure hit-to-crash ratio (critique, 12 Nov)
+OUT_SUFFIX = os.environ.get('OUT_SUFFIX', '')
 import numpy as np
 from stalk_core import load_panel, score_day, DATA
 
@@ -117,7 +119,7 @@ def main():
             for i in range(len(e) - 1):
                 m = (bb == i) & np.isfinite(x)
                 if m.sum() >= 150:                                      # reward traits that raise the hit rate more than they raise the crash rate
-                    ww[i] = np.log(((f_[m].sum() + 5 * b0) / (m.sum() + 5)) / b0) - 0.5 * np.log(((c_[m].sum() + 5 * c0) / (m.sum() + 5)) / c0)
+                    ww[i] = np.log(((f_[m].sum() + 5 * b0) / (m.sum() + 5)) / b0) - PEN * np.log(((c_[m].sum() + 5 * c0) / (m.sum() + 5)) / c0)
             w[k] = ww
         return w
     def score(r, w): return sum(np.where(np.isfinite(r[k]), w[k][np.digitize(r[k], BINS[k][1:-1])], 0.0) for k in BINS)
@@ -155,7 +157,7 @@ def main():
         rr["fast"].append(r["fast"][o].mean()); rr["big"].append(r["big"][o].mean()); rr["crash"].append(r["crash"][o].mean()); rr["x10o"].append(np.nanmean(r["x10o"][o])); rr["r10o"].append(np.nanmean(r["r10o"][o])); rr["n"].append(o.size); by[r["state"]].append(np.nanmean(r["x10o"][o]))
     out["routed"] = {"cells_used": sorted(k for k, v in cell_res.items() if v["train_x10o"] is not None and v["train_x10o"] > 1.0 and v["train_days"] >= 20), "days_with_picks": len(rr["fast"]), "test_days": len(te), "picks_a_day": round(float(np.mean(rr["n"])), 1) if rr["n"] else 0,
                      "fast": boot(rr["fast"]), "big": boot(rr["big"]), "crash": boot(rr["crash"]), "x10_next_open": boot(rr["x10o"]), "raw10_next_open": boot(rr["r10o"]), "by_state_x10": {s: boot(v) for s, v in by.items()}}
-    (DATA / "winners_polymorphic.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (DATA / f"winners_polymorphic{OUT_SUFFIX}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     pf = lambda x: "n/a" if not x else f"{100*x['mean']:.1f}% [{100*x['lo']:.1f},{100*x['hi']:.1f}]"
     print(out["_meta"]["first"], "->", out["_meta"]["last"], days, "days; base fast", out["_meta"]["base_fast_pct"], "big", out["_meta"]["base_big_pct"])
     for tn, v in out["types"].items(): print(f"TYPE {tn:10} {v['share_of_stock_days_pct']:5.1f}% of stock-days | fast {v['fast_pct']:5.2f}% big {v['big_pct']:5.2f}% crash {v['crash_pct']:5.2f}% | holds {v['share_of_all_fast_pct']:4.1f}% of fast, {v['share_of_all_big_pct']:4.1f}% of big winners")

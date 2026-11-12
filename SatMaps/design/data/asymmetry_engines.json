@@ -1,0 +1,2786 @@
+{
+ "_meta": {
+  "built_by": "tools/research/asymmetry_engines.py",
+  "first": "2025-06-17",
+  "last_signal": "2026-09-10",
+  "split_at": "2026-03-16",
+  "signals": {
+   "AVWAP": 58,
+   "AVWAP_TIGHT": 14,
+   "A_CORE": 664,
+   "A_FULL": 1,
+   "A_GROUP": 60,
+   "ENGINE_B": 195,
+   "GATED": 1725,
+   "IGN": 3847
+  },
+  "note": "excess = trade return minus the average liquid stock from the same entry to the same exit; before costs; the critique's rules were chosen from full-period tables, so early / late is not a clean out-of-sample test"
+ },
+ "results": [
+  {
+   "set": "AVWAP",
+   "entry": "NEXT_OPEN",
+   "exit": "EMA10",
+   "trades": 58,
+   "stocks": 56,
+   "days": 47,
+   "excess": {
+    "mean": 0.00362,
+    "lo": -0.01722,
+    "hi": 0.03284,
+    "days": 47
+   },
+   "mean_excess_pct": -0.09,
+   "median_excess_pct": -1.78,
+   "raw_mean_pct": -0.53,
+   "win_pct": 32.8,
+   "avg_win_pct": 9.22,
+   "avg_loss_pct": -5.28,
+   "lost_10pct_or_more_pct": 5.2,
+   "gained_15pct_or_more_pct": 5.2,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 28,
+    "mean_excess_pct": 0.47,
+    "lost_10pct_or_more_pct": 3.6
+   },
+   "late": {
+    "trades": 30,
+    "mean_excess_pct": -0.61,
+    "lost_10pct_or_more_pct": 6.7
+   },
+   "rising": {
+    "trades": 38,
+    "mean_excess_pct": 0.77,
+    "lost_10pct_or_more_pct": 5.3
+   },
+   "choppy": {
+    "trades": 12,
+    "mean_excess_pct": -1.81,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "AVWAP",
+   "entry": "NEXT_OPEN",
+   "exit": "HARVEST",
+   "trades": 58,
+   "stocks": 56,
+   "days": 47,
+   "excess": {
+    "mean": -0.00363,
+    "lo": -0.01373,
+    "hi": 0.00839,
+    "days": 47
+   },
+   "mean_excess_pct": -0.7,
+   "median_excess_pct": -0.86,
+   "raw_mean_pct": -0.74,
+   "win_pct": 39.7,
+   "avg_win_pct": 4.23,
+   "avg_loss_pct": -4.0,
+   "lost_10pct_or_more_pct": 1.7,
+   "gained_15pct_or_more_pct": 1.7,
+   "avg_hold": 3.6,
+   "early": {
+    "trades": 28,
+    "mean_excess_pct": -1.05,
+    "lost_10pct_or_more_pct": 3.6
+   },
+   "late": {
+    "trades": 30,
+    "mean_excess_pct": -0.37,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 38,
+    "mean_excess_pct": 0.35,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": {
+    "trades": 12,
+    "mean_excess_pct": -1.46,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "AVWAP",
+   "entry": "NEXT_OPEN",
+   "exit": "HOLD10",
+   "trades": 58,
+   "stocks": 56,
+   "days": 47,
+   "excess": {
+    "mean": 0.00504,
+    "lo": -0.01227,
+    "hi": 0.02691,
+    "days": 47
+   },
+   "mean_excess_pct": 0.03,
+   "median_excess_pct": -0.4,
+   "raw_mean_pct": -0.3,
+   "win_pct": 48.3,
+   "avg_win_pct": 6.05,
+   "avg_loss_pct": -6.23,
+   "lost_10pct_or_more_pct": 6.9,
+   "gained_15pct_or_more_pct": 5.2,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 28,
+    "mean_excess_pct": -0.46,
+    "lost_10pct_or_more_pct": 7.1
+   },
+   "late": {
+    "trades": 30,
+    "mean_excess_pct": 0.49,
+    "lost_10pct_or_more_pct": 6.7
+   },
+   "rising": {
+    "trades": 38,
+    "mean_excess_pct": 0.25,
+    "lost_10pct_or_more_pct": 7.9
+   },
+   "choppy": {
+    "trades": 12,
+    "mean_excess_pct": -1.36,
+    "lost_10pct_or_more_pct": 8.3
+   }
+  },
+  {
+   "set": "AVWAP",
+   "entry": "NEXT_OPEN",
+   "exit": "STOP10",
+   "trades": 58,
+   "stocks": 56,
+   "days": 47,
+   "excess": {
+    "mean": 0.00501,
+    "lo": -0.0107,
+    "hi": 0.02498,
+    "days": 47
+   },
+   "mean_excess_pct": -0.07,
+   "median_excess_pct": -0.83,
+   "raw_mean_pct": -0.56,
+   "win_pct": 44.8,
+   "avg_win_pct": 6.46,
+   "avg_loss_pct": -6.28,
+   "lost_10pct_or_more_pct": 10.3,
+   "gained_15pct_or_more_pct": 5.2,
+   "avg_hold": 8.7,
+   "early": {
+    "trades": 28,
+    "mean_excess_pct": -0.18,
+    "lost_10pct_or_more_pct": 10.7
+   },
+   "late": {
+    "trades": 30,
+    "mean_excess_pct": 0.03,
+    "lost_10pct_or_more_pct": 10.0
+   },
+   "rising": {
+    "trades": 38,
+    "mean_excess_pct": 0.2,
+    "lost_10pct_or_more_pct": 7.9
+   },
+   "choppy": {
+    "trades": 12,
+    "mean_excess_pct": -1.37,
+    "lost_10pct_or_more_pct": 16.7
+   }
+  },
+  {
+   "set": "AVWAP",
+   "entry": "NEXT_OPEN",
+   "exit": "TRAIL3",
+   "trades": 58,
+   "stocks": 56,
+   "days": 47,
+   "excess": {
+    "mean": 0.00174,
+    "lo": -0.01098,
+    "hi": 0.01498,
+    "days": 47
+   },
+   "mean_excess_pct": -0.27,
+   "median_excess_pct": -0.51,
+   "raw_mean_pct": -0.47,
+   "win_pct": 41.4,
+   "avg_win_pct": 5.27,
+   "avg_loss_pct": -4.53,
+   "lost_10pct_or_more_pct": 3.4,
+   "gained_15pct_or_more_pct": 1.7,
+   "avg_hold": 7.1,
+   "early": {
+    "trades": 28,
+    "mean_excess_pct": -0.33,
+    "lost_10pct_or_more_pct": 3.6
+   },
+   "late": {
+    "trades": 30,
+    "mean_excess_pct": -0.21,
+    "lost_10pct_or_more_pct": 3.3
+   },
+   "rising": {
+    "trades": 38,
+    "mean_excess_pct": 0.16,
+    "lost_10pct_or_more_pct": 2.6
+   },
+   "choppy": {
+    "trades": 12,
+    "mean_excess_pct": -0.85,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "AVWAP",
+   "entry": "STRONG_START",
+   "exit": "EMA10",
+   "trades": 19,
+   "stocks": 18,
+   "days": 18,
+   "excess": {
+    "mean": 0.01467,
+    "lo": -0.0193,
+    "hi": 0.05965,
+    "days": 18
+   },
+   "mean_excess_pct": 1.57,
+   "median_excess_pct": -2.43,
+   "raw_mean_pct": 2.1,
+   "win_pct": 36.8,
+   "avg_win_pct": 12.59,
+   "avg_loss_pct": -4.02,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 10.5,
+   "avg_hold": 13.1,
+   "early": null,
+   "late": {
+    "trades": 13,
+    "mean_excess_pct": -0.87,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 13,
+    "mean_excess_pct": 4.04,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": null
+  },
+  {
+   "set": "AVWAP",
+   "entry": "STRONG_START",
+   "exit": "HARVEST",
+   "trades": 19,
+   "stocks": 18,
+   "days": 18,
+   "excess": {
+    "mean": 0.00342,
+    "lo": -0.00793,
+    "hi": 0.0173,
+    "days": 18
+   },
+   "mean_excess_pct": 0.35,
+   "median_excess_pct": -1.04,
+   "raw_mean_pct": 0.35,
+   "win_pct": 47.4,
+   "avg_win_pct": 3.86,
+   "avg_loss_pct": -2.82,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 3.9,
+   "early": null,
+   "late": {
+    "trades": 13,
+    "mean_excess_pct": -0.25,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 13,
+    "mean_excess_pct": 1.59,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": null
+  },
+  {
+   "set": "AVWAP",
+   "entry": "STRONG_START",
+   "exit": "HOLD10",
+   "trades": 19,
+   "stocks": 18,
+   "days": 18,
+   "excess": {
+    "mean": 0.00069,
+    "lo": -0.01852,
+    "hi": 0.02951,
+    "days": 18
+   },
+   "mean_excess_pct": 0.31,
+   "median_excess_pct": -0.06,
+   "raw_mean_pct": 0.43,
+   "win_pct": 52.6,
+   "avg_win_pct": 6.71,
+   "avg_loss_pct": -6.55,
+   "lost_10pct_or_more_pct": 10.5,
+   "gained_15pct_or_more_pct": 5.3,
+   "avg_hold": 10.0,
+   "early": null,
+   "late": {
+    "trades": 13,
+    "mean_excess_pct": 0.61,
+    "lost_10pct_or_more_pct": 7.7
+   },
+   "rising": {
+    "trades": 13,
+    "mean_excess_pct": 2.32,
+    "lost_10pct_or_more_pct": 7.7
+   },
+   "choppy": null
+  },
+  {
+   "set": "AVWAP",
+   "entry": "STRONG_START",
+   "exit": "STOP10",
+   "trades": 19,
+   "stocks": 18,
+   "days": 18,
+   "excess": {
+    "mean": 0.00552,
+    "lo": -0.00897,
+    "hi": 0.03237,
+    "days": 18
+   },
+   "mean_excess_pct": 0.77,
+   "median_excess_pct": -0.06,
+   "raw_mean_pct": 1.13,
+   "win_pct": 52.6,
+   "avg_win_pct": 6.71,
+   "avg_loss_pct": -5.08,
+   "lost_10pct_or_more_pct": 5.3,
+   "gained_15pct_or_more_pct": 5.3,
+   "avg_hold": 9.5,
+   "early": null,
+   "late": {
+    "trades": 13,
+    "mean_excess_pct": 0.99,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 13,
+    "mean_excess_pct": 2.7,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": null
+  },
+  {
+   "set": "AVWAP",
+   "entry": "STRONG_START",
+   "exit": "TRAIL3",
+   "trades": 19,
+   "stocks": 18,
+   "days": 18,
+   "excess": {
+    "mean": 0.00161,
+    "lo": -0.01132,
+    "hi": 0.02029,
+    "days": 18
+   },
+   "mean_excess_pct": 0.44,
+   "median_excess_pct": 0.02,
+   "raw_mean_pct": 0.62,
+   "win_pct": 52.6,
+   "avg_win_pct": 4.56,
+   "avg_loss_pct": -3.76,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 5.3,
+   "avg_hold": 8.0,
+   "early": null,
+   "late": {
+    "trades": 13,
+    "mean_excess_pct": 0.03,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 13,
+    "mean_excess_pct": 2.03,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": null
+  },
+  {
+   "set": "AVWAP_TIGHT",
+   "entry": "NEXT_OPEN",
+   "exit": "EMA10",
+   "trades": 14,
+   "stocks": 14,
+   "days": 11,
+   "excess": null,
+   "mean_excess_pct": 6.04,
+   "median_excess_pct": -1.2,
+   "raw_mean_pct": 5.9,
+   "win_pct": 42.9,
+   "avg_win_pct": 19.98,
+   "avg_loss_pct": -4.65,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 14.3,
+   "avg_hold": 13.2,
+   "early": {
+    "trades": 8,
+    "mean_excess_pct": 6.36,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": null,
+   "rising": {
+    "trades": 9,
+    "mean_excess_pct": 10.3,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": null
+  },
+  {
+   "set": "AVWAP_TIGHT",
+   "entry": "NEXT_OPEN",
+   "exit": "HARVEST",
+   "trades": 14,
+   "stocks": 14,
+   "days": 11,
+   "excess": null,
+   "mean_excess_pct": 0.42,
+   "median_excess_pct": -0.99,
+   "raw_mean_pct": 0.28,
+   "win_pct": 28.6,
+   "avg_win_pct": 8.8,
+   "avg_loss_pct": -3.13,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 7.1,
+   "avg_hold": 4.4,
+   "early": {
+    "trades": 8,
+    "mean_excess_pct": -0.59,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": null,
+   "rising": {
+    "trades": 9,
+    "mean_excess_pct": 3.1,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": null
+  },
+  {
+   "set": "AVWAP_TIGHT",
+   "entry": "NEXT_OPEN",
+   "exit": "HOLD10",
+   "trades": 14,
+   "stocks": 14,
+   "days": 11,
+   "excess": null,
+   "mean_excess_pct": 2.59,
+   "median_excess_pct": -0.4,
+   "raw_mean_pct": 2.25,
+   "win_pct": 64.3,
+   "avg_win_pct": 6.84,
+   "avg_loss_pct": -6.02,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 7.1,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 8,
+    "mean_excess_pct": 1.26,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": null,
+   "rising": {
+    "trades": 9,
+    "mean_excess_pct": 4.94,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": null
+  },
+  {
+   "set": "AVWAP_TIGHT",
+   "entry": "NEXT_OPEN",
+   "exit": "STOP10",
+   "trades": 14,
+   "stocks": 14,
+   "days": 11,
+   "excess": null,
+   "mean_excess_pct": 2.07,
+   "median_excess_pct": -1.08,
+   "raw_mean_pct": 1.74,
+   "win_pct": 57.1,
+   "avg_win_pct": 7.61,
+   "avg_loss_pct": -6.07,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 7.1,
+   "avg_hold": 9.1,
+   "early": {
+    "trades": 8,
+    "mean_excess_pct": 1.28,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": null,
+   "rising": {
+    "trades": 9,
+    "mean_excess_pct": 4.12,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": null
+  },
+  {
+   "set": "AVWAP_TIGHT",
+   "entry": "NEXT_OPEN",
+   "exit": "TRAIL3",
+   "trades": 14,
+   "stocks": 14,
+   "days": 11,
+   "excess": null,
+   "mean_excess_pct": 1.34,
+   "median_excess_pct": -0.14,
+   "raw_mean_pct": 1.56,
+   "win_pct": 50.0,
+   "avg_win_pct": 7.21,
+   "avg_loss_pct": -4.09,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 7.1,
+   "avg_hold": 7.9,
+   "early": {
+    "trades": 8,
+    "mean_excess_pct": 0.86,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": null,
+   "rising": {
+    "trades": 9,
+    "mean_excess_pct": 3.97,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": null
+  },
+  {
+   "set": "AVWAP_TIGHT",
+   "entry": "STRONG_START",
+   "exit": "EMA10",
+   "trades": 3,
+   "stocks": 3,
+   "days": 3,
+   "excess": null,
+   "mean_excess_pct": 19.8,
+   "median_excess_pct": 6.37,
+   "raw_mean_pct": 21.63,
+   "win_pct": 100.0,
+   "avg_win_pct": 21.63,
+   "avg_loss_pct": null,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 33.3,
+   "avg_hold": 27.0,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "AVWAP_TIGHT",
+   "entry": "STRONG_START",
+   "exit": "HARVEST",
+   "trades": 3,
+   "stocks": 3,
+   "days": 3,
+   "excess": null,
+   "mean_excess_pct": 4.7,
+   "median_excess_pct": 2.13,
+   "raw_mean_pct": 4.64,
+   "win_pct": 66.7,
+   "avg_win_pct": 8.11,
+   "avg_loss_pct": -2.28,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 6.7,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "AVWAP_TIGHT",
+   "entry": "STRONG_START",
+   "exit": "HOLD10",
+   "trades": 3,
+   "stocks": 3,
+   "days": 3,
+   "excess": null,
+   "mean_excess_pct": 7.0,
+   "median_excess_pct": 8.9,
+   "raw_mean_pct": 7.24,
+   "win_pct": 66.7,
+   "avg_win_pct": 12.58,
+   "avg_loss_pct": -3.44,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 33.3,
+   "avg_hold": 10.0,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "AVWAP_TIGHT",
+   "entry": "STRONG_START",
+   "exit": "STOP10",
+   "trades": 3,
+   "stocks": 3,
+   "days": 3,
+   "excess": null,
+   "mean_excess_pct": 7.0,
+   "median_excess_pct": 8.9,
+   "raw_mean_pct": 7.24,
+   "win_pct": 66.7,
+   "avg_win_pct": 12.58,
+   "avg_loss_pct": -3.44,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 33.3,
+   "avg_hold": 10.0,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "AVWAP_TIGHT",
+   "entry": "STRONG_START",
+   "exit": "TRAIL3",
+   "trades": 3,
+   "stocks": 3,
+   "days": 3,
+   "excess": null,
+   "mean_excess_pct": 6.23,
+   "median_excess_pct": 6.15,
+   "raw_mean_pct": 6.79,
+   "win_pct": 66.7,
+   "avg_win_pct": 11.69,
+   "avg_loss_pct": -3.02,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 33.3,
+   "avg_hold": 11.3,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "A_CORE",
+   "entry": "NEXT_OPEN",
+   "exit": "EMA10",
+   "trades": 647,
+   "stocks": 491,
+   "days": 185,
+   "excess": {
+    "mean": 0.00167,
+    "lo": -0.00386,
+    "hi": 0.00707,
+    "days": 185
+   },
+   "mean_excess_pct": 0.37,
+   "median_excess_pct": -1.65,
+   "raw_mean_pct": 0.23,
+   "win_pct": 25.7,
+   "avg_win_pct": 8.15,
+   "avg_loss_pct": -2.51,
+   "lost_10pct_or_more_pct": 0.2,
+   "gained_15pct_or_more_pct": 3.2,
+   "avg_hold": 6.0,
+   "early": {
+    "trades": 255,
+    "mean_excess_pct": -0.51,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 392,
+    "mean_excess_pct": 0.94,
+    "lost_10pct_or_more_pct": 0.3
+   },
+   "rising": {
+    "trades": 367,
+    "mean_excess_pct": 0.67,
+    "lost_10pct_or_more_pct": 0.3
+   },
+   "choppy": {
+    "trades": 280,
+    "mean_excess_pct": -0.02,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_CORE",
+   "entry": "NEXT_OPEN",
+   "exit": "HARVEST",
+   "trades": 647,
+   "stocks": 491,
+   "days": 185,
+   "excess": {
+    "mean": -0.00078,
+    "lo": -0.00352,
+    "hi": 0.00253,
+    "days": 185
+   },
+   "mean_excess_pct": 0.06,
+   "median_excess_pct": -1.21,
+   "raw_mean_pct": -0.11,
+   "win_pct": 32.0,
+   "avg_win_pct": 4.43,
+   "avg_loss_pct": -2.24,
+   "lost_10pct_or_more_pct": 0.2,
+   "gained_15pct_or_more_pct": 0.8,
+   "avg_hold": 2.8,
+   "early": {
+    "trades": 255,
+    "mean_excess_pct": -0.3,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 392,
+    "mean_excess_pct": 0.29,
+    "lost_10pct_or_more_pct": 0.3
+   },
+   "rising": {
+    "trades": 367,
+    "mean_excess_pct": 0.22,
+    "lost_10pct_or_more_pct": 0.3
+   },
+   "choppy": {
+    "trades": 280,
+    "mean_excess_pct": -0.16,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_CORE",
+   "entry": "NEXT_OPEN",
+   "exit": "HOLD10",
+   "trades": 647,
+   "stocks": 491,
+   "days": 185,
+   "excess": {
+    "mean": -0.00272,
+    "lo": -0.00991,
+    "hi": 0.00471,
+    "days": 185
+   },
+   "mean_excess_pct": 0.11,
+   "median_excess_pct": -0.74,
+   "raw_mean_pct": 0.22,
+   "win_pct": 47.4,
+   "avg_win_pct": 6.72,
+   "avg_loss_pct": -5.65,
+   "lost_10pct_or_more_pct": 7.0,
+   "gained_15pct_or_more_pct": 5.1,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 255,
+    "mean_excess_pct": -0.5,
+    "lost_10pct_or_more_pct": 8.2
+   },
+   "late": {
+    "trades": 392,
+    "mean_excess_pct": 0.5,
+    "lost_10pct_or_more_pct": 6.1
+   },
+   "rising": {
+    "trades": 367,
+    "mean_excess_pct": 0.32,
+    "lost_10pct_or_more_pct": 7.4
+   },
+   "choppy": {
+    "trades": 280,
+    "mean_excess_pct": -0.17,
+    "lost_10pct_or_more_pct": 6.4
+   }
+  },
+  {
+   "set": "A_CORE",
+   "entry": "NEXT_OPEN",
+   "exit": "STOP10",
+   "trades": 647,
+   "stocks": 491,
+   "days": 185,
+   "excess": {
+    "mean": -0.00016,
+    "lo": -0.00462,
+    "hi": 0.00474,
+    "days": 185
+   },
+   "mean_excess_pct": 0.24,
+   "median_excess_pct": -1.7,
+   "raw_mean_pct": 0.16,
+   "win_pct": 26.7,
+   "avg_win_pct": 7.75,
+   "avg_loss_pct": -2.61,
+   "lost_10pct_or_more_pct": 0.2,
+   "gained_15pct_or_more_pct": 3.4,
+   "avg_hold": 4.7,
+   "early": {
+    "trades": 255,
+    "mean_excess_pct": -0.65,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 392,
+    "mean_excess_pct": 0.81,
+    "lost_10pct_or_more_pct": 0.3
+   },
+   "rising": {
+    "trades": 367,
+    "mean_excess_pct": 0.65,
+    "lost_10pct_or_more_pct": 0.3
+   },
+   "choppy": {
+    "trades": 280,
+    "mean_excess_pct": -0.31,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_CORE",
+   "entry": "NEXT_OPEN",
+   "exit": "TRAIL3",
+   "trades": 647,
+   "stocks": 491,
+   "days": 185,
+   "excess": {
+    "mean": -0.00051,
+    "lo": -0.0047,
+    "hi": 0.00431,
+    "days": 185
+   },
+   "mean_excess_pct": 0.04,
+   "median_excess_pct": -1.52,
+   "raw_mean_pct": -0.08,
+   "win_pct": 26.6,
+   "avg_win_pct": 6.21,
+   "avg_loss_pct": -2.36,
+   "lost_10pct_or_more_pct": 0.2,
+   "gained_15pct_or_more_pct": 1.7,
+   "avg_hold": 4.3,
+   "early": {
+    "trades": 255,
+    "mean_excess_pct": -0.6,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 392,
+    "mean_excess_pct": 0.45,
+    "lost_10pct_or_more_pct": 0.3
+   },
+   "rising": {
+    "trades": 367,
+    "mean_excess_pct": 0.2,
+    "lost_10pct_or_more_pct": 0.3
+   },
+   "choppy": {
+    "trades": 280,
+    "mean_excess_pct": -0.18,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_CORE",
+   "entry": "STRONG_START",
+   "exit": "EMA10",
+   "trades": 205,
+   "stocks": 189,
+   "days": 116,
+   "excess": {
+    "mean": 0.00568,
+    "lo": -0.00289,
+    "hi": 0.01622,
+    "days": 116
+   },
+   "mean_excess_pct": 0.76,
+   "median_excess_pct": -1.65,
+   "raw_mean_pct": 0.76,
+   "win_pct": 37.1,
+   "avg_win_pct": 7.92,
+   "avg_loss_pct": -3.46,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 4.4,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 71,
+    "mean_excess_pct": -0.56,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 134,
+    "mean_excess_pct": 1.46,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 122,
+    "mean_excess_pct": 1.08,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": {
+    "trades": 83,
+    "mean_excess_pct": 0.29,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_CORE",
+   "entry": "STRONG_START",
+   "exit": "HARVEST",
+   "trades": 205,
+   "stocks": 189,
+   "days": 116,
+   "excess": {
+    "mean": 0.00681,
+    "lo": 0.00055,
+    "hi": 0.01382,
+    "days": 116
+   },
+   "mean_excess_pct": 0.79,
+   "median_excess_pct": -0.03,
+   "raw_mean_pct": 0.69,
+   "win_pct": 47.3,
+   "avg_win_pct": 4.05,
+   "avg_loss_pct": -2.32,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 2.0,
+   "avg_hold": 3.7,
+   "early": {
+    "trades": 71,
+    "mean_excess_pct": 0.32,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 134,
+    "mean_excess_pct": 1.03,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 122,
+    "mean_excess_pct": 0.89,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": {
+    "trades": 83,
+    "mean_excess_pct": 0.63,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_CORE",
+   "entry": "STRONG_START",
+   "exit": "HOLD10",
+   "trades": 205,
+   "stocks": 189,
+   "days": 116,
+   "excess": {
+    "mean": 0.00582,
+    "lo": -0.00481,
+    "hi": 0.01696,
+    "days": 116
+   },
+   "mean_excess_pct": 0.6,
+   "median_excess_pct": 0.15,
+   "raw_mean_pct": 0.68,
+   "win_pct": 50.2,
+   "avg_win_pct": 7.02,
+   "avg_loss_pct": -5.71,
+   "lost_10pct_or_more_pct": 8.8,
+   "gained_15pct_or_more_pct": 5.4,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 71,
+    "mean_excess_pct": -0.94,
+    "lost_10pct_or_more_pct": 11.3
+   },
+   "late": {
+    "trades": 134,
+    "mean_excess_pct": 1.41,
+    "lost_10pct_or_more_pct": 7.5
+   },
+   "rising": {
+    "trades": 122,
+    "mean_excess_pct": 0.86,
+    "lost_10pct_or_more_pct": 9.0
+   },
+   "choppy": {
+    "trades": 83,
+    "mean_excess_pct": 0.21,
+    "lost_10pct_or_more_pct": 8.4
+   }
+  },
+  {
+   "set": "A_CORE",
+   "entry": "STRONG_START",
+   "exit": "STOP10",
+   "trades": 205,
+   "stocks": 189,
+   "days": 116,
+   "excess": {
+    "mean": 0.01105,
+    "lo": 0.00248,
+    "hi": 0.02191,
+    "days": 116
+   },
+   "mean_excess_pct": 1.13,
+   "median_excess_pct": -0.98,
+   "raw_mean_pct": 1.22,
+   "win_pct": 44.9,
+   "avg_win_pct": 7.59,
+   "avg_loss_pct": -3.97,
+   "lost_10pct_or_more_pct": 1.0,
+   "gained_15pct_or_more_pct": 5.4,
+   "avg_hold": 8.0,
+   "early": {
+    "trades": 71,
+    "mean_excess_pct": -0.49,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 134,
+    "mean_excess_pct": 1.99,
+    "lost_10pct_or_more_pct": 1.5
+   },
+   "rising": {
+    "trades": 122,
+    "mean_excess_pct": 1.79,
+    "lost_10pct_or_more_pct": 1.6
+   },
+   "choppy": {
+    "trades": 83,
+    "mean_excess_pct": 0.16,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_CORE",
+   "entry": "STRONG_START",
+   "exit": "TRAIL3",
+   "trades": 205,
+   "stocks": 189,
+   "days": 116,
+   "excess": {
+    "mean": 0.00382,
+    "lo": -0.00393,
+    "hi": 0.01208,
+    "days": 116
+   },
+   "mean_excess_pct": 0.42,
+   "median_excess_pct": -1.12,
+   "raw_mean_pct": 0.4,
+   "win_pct": 36.6,
+   "avg_win_pct": 6.07,
+   "avg_loss_pct": -2.87,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 2.4,
+   "avg_hold": 6.9,
+   "early": {
+    "trades": 71,
+    "mean_excess_pct": -0.45,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 134,
+    "mean_excess_pct": 0.87,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 122,
+    "mean_excess_pct": 0.74,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": {
+    "trades": 83,
+    "mean_excess_pct": -0.05,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_FULL",
+   "entry": "NEXT_OPEN",
+   "exit": "EMA10",
+   "trades": 1,
+   "stocks": 1,
+   "days": 1,
+   "excess": null,
+   "mean_excess_pct": -0.25,
+   "median_excess_pct": -0.25,
+   "raw_mean_pct": -0.34,
+   "win_pct": 0.0,
+   "avg_win_pct": null,
+   "avg_loss_pct": -0.34,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 1.0,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "A_FULL",
+   "entry": "NEXT_OPEN",
+   "exit": "HARVEST",
+   "trades": 1,
+   "stocks": 1,
+   "days": 1,
+   "excess": null,
+   "mean_excess_pct": -0.25,
+   "median_excess_pct": -0.25,
+   "raw_mean_pct": -0.34,
+   "win_pct": 0.0,
+   "avg_win_pct": null,
+   "avg_loss_pct": -0.34,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 1.0,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "A_FULL",
+   "entry": "NEXT_OPEN",
+   "exit": "HOLD10",
+   "trades": 1,
+   "stocks": 1,
+   "days": 1,
+   "excess": null,
+   "mean_excess_pct": -3.91,
+   "median_excess_pct": -3.91,
+   "raw_mean_pct": 3.58,
+   "win_pct": 100.0,
+   "avg_win_pct": 3.58,
+   "avg_loss_pct": null,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 10.0,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "A_FULL",
+   "entry": "NEXT_OPEN",
+   "exit": "STOP10",
+   "trades": 1,
+   "stocks": 1,
+   "days": 1,
+   "excess": null,
+   "mean_excess_pct": -0.25,
+   "median_excess_pct": -0.25,
+   "raw_mean_pct": -0.34,
+   "win_pct": 0.0,
+   "avg_win_pct": null,
+   "avg_loss_pct": -0.34,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 1.0,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "A_FULL",
+   "entry": "NEXT_OPEN",
+   "exit": "TRAIL3",
+   "trades": 1,
+   "stocks": 1,
+   "days": 1,
+   "excess": null,
+   "mean_excess_pct": -0.25,
+   "median_excess_pct": -0.25,
+   "raw_mean_pct": -0.34,
+   "win_pct": 0.0,
+   "avg_win_pct": null,
+   "avg_loss_pct": -0.34,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 1.0,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "A_GROUP",
+   "entry": "NEXT_OPEN",
+   "exit": "EMA10",
+   "trades": 60,
+   "stocks": 55,
+   "days": 32,
+   "excess": {
+    "mean": -0.00274,
+    "lo": -0.01459,
+    "hi": 0.01133,
+    "days": 32
+   },
+   "mean_excess_pct": -0.12,
+   "median_excess_pct": -1.88,
+   "raw_mean_pct": -0.19,
+   "win_pct": 15.0,
+   "avg_win_pct": 11.24,
+   "avg_loss_pct": -2.2,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 3.3,
+   "avg_hold": 5.2,
+   "early": {
+    "trades": 19,
+    "mean_excess_pct": -2.04,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 41,
+    "mean_excess_pct": 0.77,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 27,
+    "mean_excess_pct": -0.15,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": {
+    "trades": 33,
+    "mean_excess_pct": -0.1,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_GROUP",
+   "entry": "NEXT_OPEN",
+   "exit": "HARVEST",
+   "trades": 60,
+   "stocks": 55,
+   "days": 32,
+   "excess": {
+    "mean": -0.00395,
+    "lo": -0.0128,
+    "hi": 0.00626,
+    "days": 32
+   },
+   "mean_excess_pct": -0.22,
+   "median_excess_pct": -1.14,
+   "raw_mean_pct": -0.42,
+   "win_pct": 25.0,
+   "avg_win_pct": 4.34,
+   "avg_loss_pct": -2.0,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 2.8,
+   "early": {
+    "trades": 19,
+    "mean_excess_pct": -1.28,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 41,
+    "mean_excess_pct": 0.26,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 27,
+    "mean_excess_pct": -0.77,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": {
+    "trades": 33,
+    "mean_excess_pct": 0.22,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_GROUP",
+   "entry": "NEXT_OPEN",
+   "exit": "HOLD10",
+   "trades": 60,
+   "stocks": 55,
+   "days": 32,
+   "excess": {
+    "mean": -0.00301,
+    "lo": -0.02785,
+    "hi": 0.02061,
+    "days": 32
+   },
+   "mean_excess_pct": -0.76,
+   "median_excess_pct": -2.31,
+   "raw_mean_pct": 0.14,
+   "win_pct": 46.7,
+   "avg_win_pct": 6.63,
+   "avg_loss_pct": -5.55,
+   "lost_10pct_or_more_pct": 8.3,
+   "gained_15pct_or_more_pct": 6.7,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 19,
+    "mean_excess_pct": -3.49,
+    "lost_10pct_or_more_pct": 10.5
+   },
+   "late": {
+    "trades": 41,
+    "mean_excess_pct": 0.51,
+    "lost_10pct_or_more_pct": 7.3
+   },
+   "rising": {
+    "trades": 27,
+    "mean_excess_pct": -1.43,
+    "lost_10pct_or_more_pct": 14.8
+   },
+   "choppy": {
+    "trades": 33,
+    "mean_excess_pct": -0.2,
+    "lost_10pct_or_more_pct": 3.0
+   }
+  },
+  {
+   "set": "A_GROUP",
+   "entry": "NEXT_OPEN",
+   "exit": "STOP10",
+   "trades": 60,
+   "stocks": 55,
+   "days": 32,
+   "excess": {
+    "mean": -0.00362,
+    "lo": -0.01482,
+    "hi": 0.01132,
+    "days": 32
+   },
+   "mean_excess_pct": -0.28,
+   "median_excess_pct": -1.88,
+   "raw_mean_pct": -0.35,
+   "win_pct": 20.0,
+   "avg_win_pct": 7.84,
+   "avg_loss_pct": -2.4,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 3.3,
+   "avg_hold": 4.0,
+   "early": {
+    "trades": 19,
+    "mean_excess_pct": -2.07,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 41,
+    "mean_excess_pct": 0.55,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 27,
+    "mean_excess_pct": -0.6,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": {
+    "trades": 33,
+    "mean_excess_pct": -0.01,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_GROUP",
+   "entry": "NEXT_OPEN",
+   "exit": "TRAIL3",
+   "trades": 60,
+   "stocks": 55,
+   "days": 32,
+   "excess": {
+    "mean": -0.00542,
+    "lo": -0.01547,
+    "hi": 0.00696,
+    "days": 32
+   },
+   "mean_excess_pct": -0.32,
+   "median_excess_pct": -1.74,
+   "raw_mean_pct": -0.4,
+   "win_pct": 15.0,
+   "avg_win_pct": 9.01,
+   "avg_loss_pct": -2.07,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 3.3,
+   "avg_hold": 4.1,
+   "early": {
+    "trades": 19,
+    "mean_excess_pct": -1.83,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 41,
+    "mean_excess_pct": 0.38,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 27,
+    "mean_excess_pct": -0.38,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": {
+    "trades": 33,
+    "mean_excess_pct": -0.27,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "A_GROUP",
+   "entry": "STRONG_START",
+   "exit": "EMA10",
+   "trades": 14,
+   "stocks": 14,
+   "days": 9,
+   "excess": null,
+   "mean_excess_pct": 0.7,
+   "median_excess_pct": -0.62,
+   "raw_mean_pct": 1.34,
+   "win_pct": 42.9,
+   "avg_win_pct": 7.32,
+   "avg_loss_pct": -3.14,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 9.7,
+   "early": null,
+   "late": {
+    "trades": 12,
+    "mean_excess_pct": 1.14,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "A_GROUP",
+   "entry": "STRONG_START",
+   "exit": "HARVEST",
+   "trades": 14,
+   "stocks": 14,
+   "days": 9,
+   "excess": null,
+   "mean_excess_pct": 0.5,
+   "median_excess_pct": 0.24,
+   "raw_mean_pct": 0.18,
+   "win_pct": 42.9,
+   "avg_win_pct": 3.56,
+   "avg_loss_pct": -2.35,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 3.7,
+   "early": null,
+   "late": {
+    "trades": 12,
+    "mean_excess_pct": 0.8,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "A_GROUP",
+   "entry": "STRONG_START",
+   "exit": "HOLD10",
+   "trades": 14,
+   "stocks": 14,
+   "days": 9,
+   "excess": null,
+   "mean_excess_pct": 1.36,
+   "median_excess_pct": 2.07,
+   "raw_mean_pct": 1.63,
+   "win_pct": 64.3,
+   "avg_win_pct": 6.99,
+   "avg_loss_pct": -8.02,
+   "lost_10pct_or_more_pct": 14.3,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 10.0,
+   "early": null,
+   "late": {
+    "trades": 12,
+    "mean_excess_pct": 2.24,
+    "lost_10pct_or_more_pct": 16.7
+   },
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "A_GROUP",
+   "entry": "STRONG_START",
+   "exit": "STOP10",
+   "trades": 14,
+   "stocks": 14,
+   "days": 9,
+   "excess": null,
+   "mean_excess_pct": 1.94,
+   "median_excess_pct": 1.36,
+   "raw_mean_pct": 2.52,
+   "win_pct": 57.1,
+   "avg_win_pct": 7.57,
+   "avg_loss_pct": -4.21,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 7.3,
+   "early": null,
+   "late": {
+    "trades": 12,
+    "mean_excess_pct": 2.58,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "A_GROUP",
+   "entry": "STRONG_START",
+   "exit": "TRAIL3",
+   "trades": 14,
+   "stocks": 14,
+   "days": 9,
+   "excess": null,
+   "mean_excess_pct": 0.51,
+   "median_excess_pct": 0.44,
+   "raw_mean_pct": 0.74,
+   "win_pct": 42.9,
+   "avg_win_pct": 5.85,
+   "avg_loss_pct": -3.09,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 0.0,
+   "avg_hold": 7.4,
+   "early": null,
+   "late": {
+    "trades": 12,
+    "mean_excess_pct": 0.91,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": null,
+   "choppy": null
+  },
+  {
+   "set": "ENGINE_B",
+   "entry": "NEXT_OPEN",
+   "exit": "EMA10",
+   "trades": 194,
+   "stocks": 145,
+   "days": 122,
+   "excess": {
+    "mean": 0.00478,
+    "lo": -0.00951,
+    "hi": 0.01729,
+    "days": 122
+   },
+   "mean_excess_pct": 1.19,
+   "median_excess_pct": -2.58,
+   "raw_mean_pct": 1.14,
+   "win_pct": 36.1,
+   "avg_win_pct": 12.42,
+   "avg_loss_pct": -5.22,
+   "lost_10pct_or_more_pct": 1.0,
+   "gained_15pct_or_more_pct": 10.8,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 73,
+    "mean_excess_pct": 0.48,
+    "lost_10pct_or_more_pct": 1.4
+   },
+   "late": {
+    "trades": 121,
+    "mean_excess_pct": 1.62,
+    "lost_10pct_or_more_pct": 0.8
+   },
+   "rising": {
+    "trades": 103,
+    "mean_excess_pct": 1.65,
+    "lost_10pct_or_more_pct": 1.0
+   },
+   "choppy": {
+    "trades": 91,
+    "mean_excess_pct": 0.67,
+    "lost_10pct_or_more_pct": 1.1
+   }
+  },
+  {
+   "set": "ENGINE_B",
+   "entry": "NEXT_OPEN",
+   "exit": "HARVEST",
+   "trades": 194,
+   "stocks": 145,
+   "days": 122,
+   "excess": {
+    "mean": 0.0,
+    "lo": -0.0068,
+    "hi": 0.00637,
+    "days": 122
+   },
+   "mean_excess_pct": 0.21,
+   "median_excess_pct": -0.44,
+   "raw_mean_pct": 0.11,
+   "win_pct": 42.3,
+   "avg_win_pct": 5.22,
+   "avg_loss_pct": -3.63,
+   "lost_10pct_or_more_pct": 0.5,
+   "gained_15pct_or_more_pct": 3.1,
+   "avg_hold": 3.8,
+   "early": {
+    "trades": 73,
+    "mean_excess_pct": -0.23,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 121,
+    "mean_excess_pct": 0.49,
+    "lost_10pct_or_more_pct": 0.8
+   },
+   "rising": {
+    "trades": 103,
+    "mean_excess_pct": 0.15,
+    "lost_10pct_or_more_pct": 1.0
+   },
+   "choppy": {
+    "trades": 91,
+    "mean_excess_pct": 0.29,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "ENGINE_B",
+   "entry": "NEXT_OPEN",
+   "exit": "HOLD10",
+   "trades": 194,
+   "stocks": 145,
+   "days": 122,
+   "excess": {
+    "mean": 0.00753,
+    "lo": -0.00583,
+    "hi": 0.02135,
+    "days": 122
+   },
+   "mean_excess_pct": 1.2,
+   "median_excess_pct": -0.96,
+   "raw_mean_pct": 1.32,
+   "win_pct": 49.0,
+   "avg_win_pct": 9.89,
+   "avg_loss_pct": -6.9,
+   "lost_10pct_or_more_pct": 12.4,
+   "gained_15pct_or_more_pct": 9.8,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 73,
+    "mean_excess_pct": -0.46,
+    "lost_10pct_or_more_pct": 19.2
+   },
+   "late": {
+    "trades": 121,
+    "mean_excess_pct": 2.2,
+    "lost_10pct_or_more_pct": 8.3
+   },
+   "rising": {
+    "trades": 103,
+    "mean_excess_pct": 1.12,
+    "lost_10pct_or_more_pct": 11.7
+   },
+   "choppy": {
+    "trades": 91,
+    "mean_excess_pct": 1.29,
+    "lost_10pct_or_more_pct": 13.2
+   }
+  },
+  {
+   "set": "ENGINE_B",
+   "entry": "NEXT_OPEN",
+   "exit": "STOP10",
+   "trades": 194,
+   "stocks": 145,
+   "days": 122,
+   "excess": {
+    "mean": 0.00886,
+    "lo": -0.00425,
+    "hi": 0.02287,
+    "days": 122
+   },
+   "mean_excess_pct": 1.14,
+   "median_excess_pct": -2.13,
+   "raw_mean_pct": 1.14,
+   "win_pct": 43.8,
+   "avg_win_pct": 10.55,
+   "avg_loss_pct": -6.2,
+   "lost_10pct_or_more_pct": 2.6,
+   "gained_15pct_or_more_pct": 9.3,
+   "avg_hold": 8.2,
+   "early": {
+    "trades": 73,
+    "mean_excess_pct": -0.03,
+    "lost_10pct_or_more_pct": 2.7
+   },
+   "late": {
+    "trades": 121,
+    "mean_excess_pct": 1.85,
+    "lost_10pct_or_more_pct": 2.5
+   },
+   "rising": {
+    "trades": 103,
+    "mean_excess_pct": 1.03,
+    "lost_10pct_or_more_pct": 2.9
+   },
+   "choppy": {
+    "trades": 91,
+    "mean_excess_pct": 1.26,
+    "lost_10pct_or_more_pct": 2.2
+   }
+  },
+  {
+   "set": "ENGINE_B",
+   "entry": "NEXT_OPEN",
+   "exit": "TRAIL3",
+   "trades": 194,
+   "stocks": 145,
+   "days": 122,
+   "excess": {
+    "mean": 0.0006,
+    "lo": -0.01137,
+    "hi": 0.00848,
+    "days": 122
+   },
+   "mean_excess_pct": 0.38,
+   "median_excess_pct": -1.99,
+   "raw_mean_pct": 0.36,
+   "win_pct": 32.5,
+   "avg_win_pct": 9.27,
+   "avg_loss_pct": -3.92,
+   "lost_10pct_or_more_pct": 0.5,
+   "gained_15pct_or_more_pct": 5.7,
+   "avg_hold": 5.9,
+   "early": {
+    "trades": 73,
+    "mean_excess_pct": -0.49,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 121,
+    "mean_excess_pct": 0.91,
+    "lost_10pct_or_more_pct": 0.8
+   },
+   "rising": {
+    "trades": 103,
+    "mean_excess_pct": 0.58,
+    "lost_10pct_or_more_pct": 1.0
+   },
+   "choppy": {
+    "trades": 91,
+    "mean_excess_pct": 0.16,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "ENGINE_B",
+   "entry": "STRONG_START",
+   "exit": "EMA10",
+   "trades": 13,
+   "stocks": 12,
+   "days": 13,
+   "excess": {
+    "mean": 0.01009,
+    "lo": -0.04616,
+    "hi": 0.02864,
+    "days": 13
+   },
+   "mean_excess_pct": 1.01,
+   "median_excess_pct": -2.78,
+   "raw_mean_pct": 1.31,
+   "win_pct": 46.2,
+   "avg_win_pct": 11.02,
+   "avg_loss_pct": -7.01,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 15.4,
+   "avg_hold": 10.7,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": {
+    "trades": 11,
+    "mean_excess_pct": 1.11,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "ENGINE_B",
+   "entry": "STRONG_START",
+   "exit": "HARVEST",
+   "trades": 13,
+   "stocks": 12,
+   "days": 13,
+   "excess": {
+    "mean": 0.00603,
+    "lo": -0.0235,
+    "hi": 0.01242,
+    "days": 13
+   },
+   "mean_excess_pct": 0.6,
+   "median_excess_pct": -1.19,
+   "raw_mean_pct": 0.74,
+   "win_pct": 46.2,
+   "avg_win_pct": 6.34,
+   "avg_loss_pct": -4.05,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 7.7,
+   "avg_hold": 4.1,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": {
+    "trades": 11,
+    "mean_excess_pct": 0.98,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "ENGINE_B",
+   "entry": "STRONG_START",
+   "exit": "HOLD10",
+   "trades": 13,
+   "stocks": 12,
+   "days": 13,
+   "excess": {
+    "mean": 0.03649,
+    "lo": -0.02776,
+    "hi": 0.06779,
+    "days": 13
+   },
+   "mean_excess_pct": 3.65,
+   "median_excess_pct": 1.79,
+   "raw_mean_pct": 3.36,
+   "win_pct": 53.8,
+   "avg_win_pct": 13.56,
+   "avg_loss_pct": -8.55,
+   "lost_10pct_or_more_pct": 23.1,
+   "gained_15pct_or_more_pct": 15.4,
+   "avg_hold": 10.0,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": {
+    "trades": 11,
+    "mean_excess_pct": 3.39,
+    "lost_10pct_or_more_pct": 27.3
+   }
+  },
+  {
+   "set": "ENGINE_B",
+   "entry": "STRONG_START",
+   "exit": "STOP10",
+   "trades": 13,
+   "stocks": 12,
+   "days": 13,
+   "excess": {
+    "mean": 0.04033,
+    "lo": -0.02231,
+    "hi": 0.06819,
+    "days": 13
+   },
+   "mean_excess_pct": 4.03,
+   "median_excess_pct": 1.79,
+   "raw_mean_pct": 3.79,
+   "win_pct": 53.8,
+   "avg_win_pct": 13.56,
+   "avg_loss_pct": -7.6,
+   "lost_10pct_or_more_pct": 15.4,
+   "gained_15pct_or_more_pct": 15.4,
+   "avg_hold": 9.3,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": {
+    "trades": 11,
+    "mean_excess_pct": 3.84,
+    "lost_10pct_or_more_pct": 18.2
+   }
+  },
+  {
+   "set": "ENGINE_B",
+   "entry": "STRONG_START",
+   "exit": "TRAIL3",
+   "trades": 13,
+   "stocks": 12,
+   "days": 13,
+   "excess": {
+    "mean": 0.00124,
+    "lo": -0.04334,
+    "hi": 0.00758,
+    "days": 13
+   },
+   "mean_excess_pct": 0.12,
+   "median_excess_pct": -3.41,
+   "raw_mean_pct": -0.24,
+   "win_pct": 23.1,
+   "avg_win_pct": 14.44,
+   "avg_loss_pct": -4.64,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 7.7,
+   "avg_hold": 5.7,
+   "early": null,
+   "late": null,
+   "rising": null,
+   "choppy": {
+    "trades": 11,
+    "mean_excess_pct": 0.82,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "GATED",
+   "entry": "NEXT_OPEN",
+   "exit": "EMA10",
+   "trades": 1689,
+   "stocks": 883,
+   "days": 222,
+   "excess": {
+    "mean": -0.00079,
+    "lo": -0.00404,
+    "hi": 0.00271,
+    "days": 222
+   },
+   "mean_excess_pct": 0.05,
+   "median_excess_pct": -1.8,
+   "raw_mean_pct": -0.11,
+   "win_pct": 22.0,
+   "avg_win_pct": 8.86,
+   "avg_loss_pct": -2.64,
+   "lost_10pct_or_more_pct": 0.1,
+   "gained_15pct_or_more_pct": 3.4,
+   "avg_hold": 5.5,
+   "early": {
+    "trades": 674,
+    "mean_excess_pct": -0.43,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 1015,
+    "mean_excess_pct": 0.37,
+    "lost_10pct_or_more_pct": 0.2
+   },
+   "rising": {
+    "trades": 945,
+    "mean_excess_pct": 0.34,
+    "lost_10pct_or_more_pct": 0.2
+   },
+   "choppy": {
+    "trades": 744,
+    "mean_excess_pct": -0.32,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "GATED",
+   "entry": "NEXT_OPEN",
+   "exit": "HARVEST",
+   "trades": 1689,
+   "stocks": 883,
+   "days": 222,
+   "excess": {
+    "mean": -9e-05,
+    "lo": -0.00251,
+    "hi": 0.00265,
+    "days": 222
+   },
+   "mean_excess_pct": 0.01,
+   "median_excess_pct": -1.27,
+   "raw_mean_pct": -0.13,
+   "win_pct": 30.9,
+   "avg_win_pct": 4.8,
+   "avg_loss_pct": -2.33,
+   "lost_10pct_or_more_pct": 0.1,
+   "gained_15pct_or_more_pct": 1.2,
+   "avg_hold": 2.7,
+   "early": {
+    "trades": 674,
+    "mean_excess_pct": -0.22,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 1015,
+    "mean_excess_pct": 0.16,
+    "lost_10pct_or_more_pct": 0.1
+   },
+   "rising": {
+    "trades": 945,
+    "mean_excess_pct": 0.16,
+    "lost_10pct_or_more_pct": 0.1
+   },
+   "choppy": {
+    "trades": 744,
+    "mean_excess_pct": -0.18,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "GATED",
+   "entry": "NEXT_OPEN",
+   "exit": "HOLD10",
+   "trades": 1689,
+   "stocks": 883,
+   "days": 222,
+   "excess": {
+    "mean": 1e-05,
+    "lo": -0.00475,
+    "hi": 0.00538,
+    "days": 222
+   },
+   "mean_excess_pct": 0.04,
+   "median_excess_pct": -0.97,
+   "raw_mean_pct": 0.12,
+   "win_pct": 46.2,
+   "avg_win_pct": 7.39,
+   "avg_loss_pct": -6.12,
+   "lost_10pct_or_more_pct": 9.4,
+   "gained_15pct_or_more_pct": 5.4,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 674,
+    "mean_excess_pct": -0.51,
+    "lost_10pct_or_more_pct": 12.3
+   },
+   "late": {
+    "trades": 1015,
+    "mean_excess_pct": 0.4,
+    "lost_10pct_or_more_pct": 7.5
+   },
+   "rising": {
+    "trades": 945,
+    "mean_excess_pct": 0.07,
+    "lost_10pct_or_more_pct": 9.3
+   },
+   "choppy": {
+    "trades": 744,
+    "mean_excess_pct": 0.0,
+    "lost_10pct_or_more_pct": 9.5
+   }
+  },
+  {
+   "set": "GATED",
+   "entry": "NEXT_OPEN",
+   "exit": "STOP10",
+   "trades": 1689,
+   "stocks": 883,
+   "days": 222,
+   "excess": {
+    "mean": -8e-05,
+    "lo": -0.00327,
+    "hi": 0.00347,
+    "days": 222
+   },
+   "mean_excess_pct": 0.02,
+   "median_excess_pct": -1.84,
+   "raw_mean_pct": -0.1,
+   "win_pct": 22.6,
+   "avg_win_pct": 8.97,
+   "avg_loss_pct": -2.75,
+   "lost_10pct_or_more_pct": 0.1,
+   "gained_15pct_or_more_pct": 3.7,
+   "avg_hold": 4.5,
+   "early": {
+    "trades": 674,
+    "mean_excess_pct": -0.5,
+    "lost_10pct_or_more_pct": 0.1
+   },
+   "late": {
+    "trades": 1015,
+    "mean_excess_pct": 0.37,
+    "lost_10pct_or_more_pct": 0.1
+   },
+   "rising": {
+    "trades": 945,
+    "mean_excess_pct": 0.29,
+    "lost_10pct_or_more_pct": 0.2
+   },
+   "choppy": {
+    "trades": 744,
+    "mean_excess_pct": -0.32,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "GATED",
+   "entry": "NEXT_OPEN",
+   "exit": "TRAIL3",
+   "trades": 1689,
+   "stocks": 883,
+   "days": 222,
+   "excess": {
+    "mean": 0.00023,
+    "lo": -0.00287,
+    "hi": 0.00389,
+    "days": 222
+   },
+   "mean_excess_pct": -0.03,
+   "median_excess_pct": -1.62,
+   "raw_mean_pct": -0.16,
+   "win_pct": 24.2,
+   "avg_win_pct": 7.04,
+   "avg_loss_pct": -2.47,
+   "lost_10pct_or_more_pct": 0.1,
+   "gained_15pct_or_more_pct": 2.7,
+   "avg_hold": 4.1,
+   "early": {
+    "trades": 674,
+    "mean_excess_pct": -0.41,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 1015,
+    "mean_excess_pct": 0.22,
+    "lost_10pct_or_more_pct": 0.2
+   },
+   "rising": {
+    "trades": 945,
+    "mean_excess_pct": 0.08,
+    "lost_10pct_or_more_pct": 0.2
+   },
+   "choppy": {
+    "trades": 744,
+    "mean_excess_pct": -0.18,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "GATED",
+   "entry": "STRONG_START",
+   "exit": "EMA10",
+   "trades": 536,
+   "stocks": 432,
+   "days": 177,
+   "excess": {
+    "mean": 0.00151,
+    "lo": -0.00477,
+    "hi": 0.00947,
+    "days": 177
+   },
+   "mean_excess_pct": 0.25,
+   "median_excess_pct": -2.25,
+   "raw_mean_pct": 0.31,
+   "win_pct": 33.6,
+   "avg_win_pct": 9.02,
+   "avg_loss_pct": -4.1,
+   "lost_10pct_or_more_pct": 1.5,
+   "gained_15pct_or_more_pct": 5.2,
+   "avg_hold": 9.5,
+   "early": {
+    "trades": 203,
+    "mean_excess_pct": -0.47,
+    "lost_10pct_or_more_pct": 0.5
+   },
+   "late": {
+    "trades": 333,
+    "mean_excess_pct": 0.7,
+    "lost_10pct_or_more_pct": 2.1
+   },
+   "rising": {
+    "trades": 313,
+    "mean_excess_pct": 0.5,
+    "lost_10pct_or_more_pct": 2.2
+   },
+   "choppy": {
+    "trades": 223,
+    "mean_excess_pct": -0.1,
+    "lost_10pct_or_more_pct": 0.4
+   }
+  },
+  {
+   "set": "GATED",
+   "entry": "STRONG_START",
+   "exit": "HARVEST",
+   "trades": 536,
+   "stocks": 432,
+   "days": 177,
+   "excess": {
+    "mean": 0.00297,
+    "lo": -0.00087,
+    "hi": 0.00717,
+    "days": 177
+   },
+   "mean_excess_pct": 0.33,
+   "median_excess_pct": -0.49,
+   "raw_mean_pct": 0.35,
+   "win_pct": 44.4,
+   "avg_win_pct": 4.01,
+   "avg_loss_pct": -2.58,
+   "lost_10pct_or_more_pct": 0.0,
+   "gained_15pct_or_more_pct": 1.3,
+   "avg_hold": 3.6,
+   "early": {
+    "trades": 203,
+    "mean_excess_pct": 0.21,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 333,
+    "mean_excess_pct": 0.41,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "rising": {
+    "trades": 313,
+    "mean_excess_pct": 0.38,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "choppy": {
+    "trades": 223,
+    "mean_excess_pct": 0.27,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "GATED",
+   "entry": "STRONG_START",
+   "exit": "HOLD10",
+   "trades": 536,
+   "stocks": 432,
+   "days": 177,
+   "excess": {
+    "mean": 0.00483,
+    "lo": -0.00376,
+    "hi": 0.01256,
+    "days": 177
+   },
+   "mean_excess_pct": 0.24,
+   "median_excess_pct": -0.66,
+   "raw_mean_pct": 0.39,
+   "win_pct": 48.3,
+   "avg_win_pct": 7.93,
+   "avg_loss_pct": -6.67,
+   "lost_10pct_or_more_pct": 11.2,
+   "gained_15pct_or_more_pct": 6.9,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 203,
+    "mean_excess_pct": -0.42,
+    "lost_10pct_or_more_pct": 12.3
+   },
+   "late": {
+    "trades": 333,
+    "mean_excess_pct": 0.64,
+    "lost_10pct_or_more_pct": 10.5
+   },
+   "rising": {
+    "trades": 313,
+    "mean_excess_pct": 0.21,
+    "lost_10pct_or_more_pct": 12.5
+   },
+   "choppy": {
+    "trades": 223,
+    "mean_excess_pct": 0.27,
+    "lost_10pct_or_more_pct": 9.4
+   }
+  },
+  {
+   "set": "GATED",
+   "entry": "STRONG_START",
+   "exit": "STOP10",
+   "trades": 536,
+   "stocks": 432,
+   "days": 177,
+   "excess": {
+    "mean": 0.00581,
+    "lo": -0.00126,
+    "hi": 0.01327,
+    "days": 177
+   },
+   "mean_excess_pct": 0.53,
+   "median_excess_pct": -2.11,
+   "raw_mean_pct": 0.62,
+   "win_pct": 39.2,
+   "avg_win_pct": 8.74,
+   "avg_loss_pct": -4.61,
+   "lost_10pct_or_more_pct": 1.9,
+   "gained_15pct_or_more_pct": 6.5,
+   "avg_hold": 7.7,
+   "early": {
+    "trades": 203,
+    "mean_excess_pct": -0.34,
+    "lost_10pct_or_more_pct": 0.5
+   },
+   "late": {
+    "trades": 333,
+    "mean_excess_pct": 1.06,
+    "lost_10pct_or_more_pct": 2.7
+   },
+   "rising": {
+    "trades": 313,
+    "mean_excess_pct": 0.79,
+    "lost_10pct_or_more_pct": 2.9
+   },
+   "choppy": {
+    "trades": 223,
+    "mean_excess_pct": 0.16,
+    "lost_10pct_or_more_pct": 0.4
+   }
+  },
+  {
+   "set": "GATED",
+   "entry": "STRONG_START",
+   "exit": "TRAIL3",
+   "trades": 536,
+   "stocks": 432,
+   "days": 177,
+   "excess": {
+    "mean": 0.00447,
+    "lo": -0.00102,
+    "hi": 0.01097,
+    "days": 177
+   },
+   "mean_excess_pct": 0.31,
+   "median_excess_pct": -1.76,
+   "raw_mean_pct": 0.43,
+   "win_pct": 33.6,
+   "avg_win_pct": 7.78,
+   "avg_loss_pct": -3.29,
+   "lost_10pct_or_more_pct": 0.4,
+   "gained_15pct_or_more_pct": 4.1,
+   "avg_hold": 6.8,
+   "early": {
+    "trades": 203,
+    "mean_excess_pct": -0.21,
+    "lost_10pct_or_more_pct": 0.0
+   },
+   "late": {
+    "trades": 333,
+    "mean_excess_pct": 0.64,
+    "lost_10pct_or_more_pct": 0.6
+   },
+   "rising": {
+    "trades": 313,
+    "mean_excess_pct": 0.35,
+    "lost_10pct_or_more_pct": 0.6
+   },
+   "choppy": {
+    "trades": 223,
+    "mean_excess_pct": 0.26,
+    "lost_10pct_or_more_pct": 0.0
+   }
+  },
+  {
+   "set": "IGN",
+   "entry": "NEXT_OPEN",
+   "exit": "EMA10",
+   "trades": 3782,
+   "stocks": 1208,
+   "days": 300,
+   "excess": {
+    "mean": -0.00392,
+    "lo": -0.00651,
+    "hi": -0.00119,
+    "days": 300
+   },
+   "mean_excess_pct": -0.11,
+   "median_excess_pct": -1.86,
+   "raw_mean_pct": -0.19,
+   "win_pct": 21.7,
+   "avg_win_pct": 9.73,
+   "avg_loss_pct": -2.94,
+   "lost_10pct_or_more_pct": 0.7,
+   "gained_15pct_or_more_pct": 4.5,
+   "avg_hold": 5.6,
+   "early": {
+    "trades": 1871,
+    "mean_excess_pct": -0.39,
+    "lost_10pct_or_more_pct": 0.7
+   },
+   "late": {
+    "trades": 1911,
+    "mean_excess_pct": 0.17,
+    "lost_10pct_or_more_pct": 0.6
+   },
+   "rising": {
+    "trades": 1645,
+    "mean_excess_pct": 0.22,
+    "lost_10pct_or_more_pct": 0.7
+   },
+   "choppy": {
+    "trades": 1326,
+    "mean_excess_pct": -0.51,
+    "lost_10pct_or_more_pct": 0.6
+   }
+  },
+  {
+   "set": "IGN",
+   "entry": "NEXT_OPEN",
+   "exit": "HARVEST",
+   "trades": 3782,
+   "stocks": 1208,
+   "days": 300,
+   "excess": {
+    "mean": -0.00294,
+    "lo": -0.00459,
+    "hi": -0.00127,
+    "days": 300
+   },
+   "mean_excess_pct": -0.13,
+   "median_excess_pct": -1.34,
+   "raw_mean_pct": -0.24,
+   "win_pct": 29.1,
+   "avg_win_pct": 5.4,
+   "avg_loss_pct": -2.55,
+   "lost_10pct_or_more_pct": 0.4,
+   "gained_15pct_or_more_pct": 1.4,
+   "avg_hold": 2.7,
+   "early": {
+    "trades": 1871,
+    "mean_excess_pct": -0.27,
+    "lost_10pct_or_more_pct": 0.5
+   },
+   "late": {
+    "trades": 1911,
+    "mean_excess_pct": -0.0,
+    "lost_10pct_or_more_pct": 0.4
+   },
+   "rising": {
+    "trades": 1645,
+    "mean_excess_pct": 0.07,
+    "lost_10pct_or_more_pct": 0.5
+   },
+   "choppy": {
+    "trades": 1326,
+    "mean_excess_pct": -0.32,
+    "lost_10pct_or_more_pct": 0.4
+   }
+  },
+  {
+   "set": "IGN",
+   "entry": "NEXT_OPEN",
+   "exit": "HOLD10",
+   "trades": 3782,
+   "stocks": 1208,
+   "days": 300,
+   "excess": {
+    "mean": -0.00403,
+    "lo": -0.00793,
+    "hi": 0.00026,
+    "days": 300
+   },
+   "mean_excess_pct": 0.09,
+   "median_excess_pct": -1.01,
+   "raw_mean_pct": 0.64,
+   "win_pct": 47.7,
+   "avg_win_pct": 8.39,
+   "avg_loss_pct": -6.44,
+   "lost_10pct_or_more_pct": 10.3,
+   "gained_15pct_or_more_pct": 7.9,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 1871,
+    "mean_excess_pct": -0.41,
+    "lost_10pct_or_more_pct": 12.7
+   },
+   "late": {
+    "trades": 1911,
+    "mean_excess_pct": 0.57,
+    "lost_10pct_or_more_pct": 8.1
+   },
+   "rising": {
+    "trades": 1645,
+    "mean_excess_pct": 0.32,
+    "lost_10pct_or_more_pct": 10.1
+   },
+   "choppy": {
+    "trades": 1326,
+    "mean_excess_pct": -0.32,
+    "lost_10pct_or_more_pct": 11.0
+   }
+  },
+  {
+   "set": "IGN",
+   "entry": "NEXT_OPEN",
+   "exit": "STOP10",
+   "trades": 3782,
+   "stocks": 1208,
+   "days": 300,
+   "excess": {
+    "mean": -0.00329,
+    "lo": -0.00603,
+    "hi": -0.00049,
+    "days": 300
+   },
+   "mean_excess_pct": -0.07,
+   "median_excess_pct": -1.86,
+   "raw_mean_pct": -0.1,
+   "win_pct": 22.7,
+   "avg_win_pct": 9.94,
+   "avg_loss_pct": -3.05,
+   "lost_10pct_or_more_pct": 0.8,
+   "gained_15pct_or_more_pct": 4.6,
+   "avg_hold": 4.5,
+   "early": {
+    "trades": 1871,
+    "mean_excess_pct": -0.41,
+    "lost_10pct_or_more_pct": 1.0
+   },
+   "late": {
+    "trades": 1911,
+    "mean_excess_pct": 0.26,
+    "lost_10pct_or_more_pct": 0.6
+   },
+   "rising": {
+    "trades": 1645,
+    "mean_excess_pct": 0.28,
+    "lost_10pct_or_more_pct": 0.6
+   },
+   "choppy": {
+    "trades": 1326,
+    "mean_excess_pct": -0.42,
+    "lost_10pct_or_more_pct": 0.8
+   }
+  },
+  {
+   "set": "IGN",
+   "entry": "NEXT_OPEN",
+   "exit": "TRAIL3",
+   "trades": 3782,
+   "stocks": 1208,
+   "days": 300,
+   "excess": {
+    "mean": -0.00345,
+    "lo": -0.00574,
+    "hi": -0.00088,
+    "days": 300
+   },
+   "mean_excess_pct": -0.14,
+   "median_excess_pct": -1.69,
+   "raw_mean_pct": -0.22,
+   "win_pct": 24.0,
+   "avg_win_pct": 7.65,
+   "avg_loss_pct": -2.71,
+   "lost_10pct_or_more_pct": 0.6,
+   "gained_15pct_or_more_pct": 3.2,
+   "avg_hold": 4.1,
+   "early": {
+    "trades": 1871,
+    "mean_excess_pct": -0.37,
+    "lost_10pct_or_more_pct": 0.7
+   },
+   "late": {
+    "trades": 1911,
+    "mean_excess_pct": 0.08,
+    "lost_10pct_or_more_pct": 0.5
+   },
+   "rising": {
+    "trades": 1645,
+    "mean_excess_pct": 0.09,
+    "lost_10pct_or_more_pct": 0.6
+   },
+   "choppy": {
+    "trades": 1326,
+    "mean_excess_pct": -0.36,
+    "lost_10pct_or_more_pct": 0.5
+   }
+  },
+  {
+   "set": "IGN",
+   "entry": "STRONG_START",
+   "exit": "EMA10",
+   "trades": 1159,
+   "stocks": 744,
+   "days": 269,
+   "excess": {
+    "mean": -0.00295,
+    "lo": -0.00988,
+    "hi": 0.00558,
+    "days": 269
+   },
+   "mean_excess_pct": 0.05,
+   "median_excess_pct": -2.43,
+   "raw_mean_pct": 0.16,
+   "win_pct": 33.3,
+   "avg_win_pct": 10.19,
+   "avg_loss_pct": -4.85,
+   "lost_10pct_or_more_pct": 3.4,
+   "gained_15pct_or_more_pct": 6.9,
+   "avg_hold": 9.8,
+   "early": {
+    "trades": 545,
+    "mean_excess_pct": -0.29,
+    "lost_10pct_or_more_pct": 2.8
+   },
+   "late": {
+    "trades": 614,
+    "mean_excess_pct": 0.36,
+    "lost_10pct_or_more_pct": 3.9
+   },
+   "rising": {
+    "trades": 546,
+    "mean_excess_pct": 0.36,
+    "lost_10pct_or_more_pct": 3.7
+   },
+   "choppy": {
+    "trades": 396,
+    "mean_excess_pct": -0.69,
+    "lost_10pct_or_more_pct": 3.3
+   }
+  },
+  {
+   "set": "IGN",
+   "entry": "STRONG_START",
+   "exit": "HARVEST",
+   "trades": 1159,
+   "stocks": 744,
+   "days": 269,
+   "excess": {
+    "mean": -0.00211,
+    "lo": -0.00529,
+    "hi": 0.00137,
+    "days": 269
+   },
+   "mean_excess_pct": 0.09,
+   "median_excess_pct": -0.81,
+   "raw_mean_pct": 0.06,
+   "win_pct": 42.7,
+   "avg_win_pct": 4.47,
+   "avg_loss_pct": -3.24,
+   "lost_10pct_or_more_pct": 0.5,
+   "gained_15pct_or_more_pct": 1.9,
+   "avg_hold": 3.6,
+   "early": {
+    "trades": 545,
+    "mean_excess_pct": 0.07,
+    "lost_10pct_or_more_pct": 0.6
+   },
+   "late": {
+    "trades": 614,
+    "mean_excess_pct": 0.11,
+    "lost_10pct_or_more_pct": 0.5
+   },
+   "rising": {
+    "trades": 546,
+    "mean_excess_pct": 0.02,
+    "lost_10pct_or_more_pct": 0.7
+   },
+   "choppy": {
+    "trades": 396,
+    "mean_excess_pct": 0.04,
+    "lost_10pct_or_more_pct": 0.5
+   }
+  },
+  {
+   "set": "IGN",
+   "entry": "STRONG_START",
+   "exit": "HOLD10",
+   "trades": 1159,
+   "stocks": 744,
+   "days": 269,
+   "excess": {
+    "mean": -0.0005,
+    "lo": -0.00695,
+    "hi": 0.00584,
+    "days": 269
+   },
+   "mean_excess_pct": 0.38,
+   "median_excess_pct": -0.83,
+   "raw_mean_pct": 0.8,
+   "win_pct": 48.9,
+   "avg_win_pct": 8.73,
+   "avg_loss_pct": -6.81,
+   "lost_10pct_or_more_pct": 11.2,
+   "gained_15pct_or_more_pct": 8.9,
+   "avg_hold": 10.0,
+   "early": {
+    "trades": 545,
+    "mean_excess_pct": 0.06,
+    "lost_10pct_or_more_pct": 12.7
+   },
+   "late": {
+    "trades": 614,
+    "mean_excess_pct": 0.66,
+    "lost_10pct_or_more_pct": 9.9
+   },
+   "rising": {
+    "trades": 546,
+    "mean_excess_pct": 0.49,
+    "lost_10pct_or_more_pct": 11.5
+   },
+   "choppy": {
+    "trades": 396,
+    "mean_excess_pct": -0.09,
+    "lost_10pct_or_more_pct": 11.9
+   }
+  },
+  {
+   "set": "IGN",
+   "entry": "STRONG_START",
+   "exit": "STOP10",
+   "trades": 1159,
+   "stocks": 744,
+   "days": 269,
+   "excess": {
+    "mean": -0.00115,
+    "lo": -0.00695,
+    "hi": 0.00439,
+    "days": 269
+   },
+   "mean_excess_pct": 0.38,
+   "median_excess_pct": -2.11,
+   "raw_mean_pct": 0.61,
+   "win_pct": 39.9,
+   "avg_win_pct": 9.57,
+   "avg_loss_pct": -5.35,
+   "lost_10pct_or_more_pct": 4.7,
+   "gained_15pct_or_more_pct": 8.4,
+   "avg_hold": 7.8,
+   "early": {
+    "trades": 545,
+    "mean_excess_pct": -0.01,
+    "lost_10pct_or_more_pct": 3.9
+   },
+   "late": {
+    "trades": 614,
+    "mean_excess_pct": 0.72,
+    "lost_10pct_or_more_pct": 5.5
+   },
+   "rising": {
+    "trades": 546,
+    "mean_excess_pct": 0.73,
+    "lost_10pct_or_more_pct": 5.3
+   },
+   "choppy": {
+    "trades": 396,
+    "mean_excess_pct": -0.29,
+    "lost_10pct_or_more_pct": 3.5
+   }
+  },
+  {
+   "set": "IGN",
+   "entry": "STRONG_START",
+   "exit": "TRAIL3",
+   "trades": 1159,
+   "stocks": 744,
+   "days": 269,
+   "excess": {
+    "mean": -0.00142,
+    "lo": -0.00774,
+    "hi": 0.00676,
+    "days": 269
+   },
+   "mean_excess_pct": 0.08,
+   "median_excess_pct": -1.84,
+   "raw_mean_pct": 0.2,
+   "win_pct": 32.8,
+   "avg_win_pct": 8.64,
+   "avg_loss_pct": -3.91,
+   "lost_10pct_or_more_pct": 2.1,
+   "gained_15pct_or_more_pct": 5.1,
+   "avg_hold": 6.8,
+   "early": {
+    "trades": 545,
+    "mean_excess_pct": -0.09,
+    "lost_10pct_or_more_pct": 1.8
+   },
+   "late": {
+    "trades": 614,
+    "mean_excess_pct": 0.24,
+    "lost_10pct_or_more_pct": 2.3
+   },
+   "rising": {
+    "trades": 546,
+    "mean_excess_pct": 0.21,
+    "lost_10pct_or_more_pct": 1.8
+   },
+   "choppy": {
+    "trades": 396,
+    "mean_excess_pct": -0.33,
+    "lost_10pct_or_more_pct": 2.3
+   }
+  }
+ ]
+}
