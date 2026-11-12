@@ -12,7 +12,7 @@ export interface StalkPart { k: string; points: number; max: number; why: string
 export interface StalkRow { s: string; theme: string | null; score: number; parts: StalkPart[]; last: number; trigger: number; below_adr: number; adr_pct: number; coil3_adr: number; linear_pct: number | null; rs63: number; quiet_signs: number; early_stop_pct: number; plan_stop_pct: number | null; quiet_run: number; theme_state: string | null; early_entry_tested: boolean; days_on_list: number }
 export interface StalkTheme { theme: string; n: number; quiet_n: number; quiet_pct: number; move10_pct: number | null; strong_pct: number; state: string; stalk_names: string[] }
 export interface StalkFile { _meta?: { session?: string; note?: string; ledger_sessions?: number }; evidence?: Record<string, string>; gates?: string; counts?: { liquid: number; passed_gates: number; listed: number; themes: number; themes_quiet_unmoved: number };
-  early_entry?: { name: string; regime: string; verdict: string; mean_net_r: number; n: number } | null; theme_cuts?: { quiet_pct_top_quarter: number; market_move10_pct: number; rule: string }; sign_rule?: string; stocks?: StalkRow[]; themes?: StalkTheme[] }
+  early_entry?: { name: string; regime: string; verdict: string; mean_net_r: number; n: number } | null; theme_cuts?: { quiet_pct_top_quarter: number; market_move10_pct: number; rule: string }; sign_rule?: string; stocks?: StalkRow[]; themes?: StalkTheme[]; hindcast?: Hindcast | null; regime?: { label?: string } | null }
 
 const n2 = (v: number) => v.toLocaleString("en-IN", { maximumFractionDigits: v >= 1000 ? 0 : 2 });
 type Box = { x0: number; y0: number; x1: number; y1: number };
@@ -58,13 +58,13 @@ export function StalkRows({ rows, sel, onPick, onOpen }: { rows: StalkRow[]; sel
   const tip = useTip();
   return (
     <div className="dc-stalkrows" data-el="DC-STALK-ROWS" role="list">
-      <div className="dc-sr is-head" aria-hidden="true"><span /><span className="dc-sr-key">{SEG.map((k, i) => <i key={k}><b className={`q${i}`} />{k}</i>)}</span><span>under trigger</span><span>early stop</span><span>on list</span></div>
+      <div className="dc-sr is-head" aria-hidden="true"><span /><span className="dc-sr-key">{SEG.map((k, i) => <i key={k}><b className={`q${i}`} />{k}</i>)}</span><span>under trigger</span><span>3-day stop</span><span>on list</span></div>
       {rows.map((r) => (
         <div key={r.s} role="listitem" className={`dc-sr${sel === r.s ? " is-sel" : ""}`} data-sym={r.s} data-score={r.score} data-days={r.days_on_list} onPointerEnter={() => onPick(r.s)}>
           <button type="button" className="dc-sr-s" onClick={() => onOpen(r.s)} title={`${r.s}: last ${n2(r.last)}, trigger ${n2(r.trigger)}. ${r.theme ?? ""}`}>{r.s}<i>{r.score}</i></button>
           <span className="dc-sr-bar" role="img" aria-label={`stalk score ${r.score} of 100`}>{SEG.map((k, i) => { const p = r.parts.find((q) => q.k === k); return <i key={k} className={`q${i}`} style={{ width: `${p?.points ?? 0}%` }} data-k={k} data-points={p?.points ?? 0} tabIndex={0} {...tipProps(tip, `${k}: ${p?.points ?? 0} of ${p?.max ?? 0}`, [[p?.why ?? ""]])} />; })}</span>
           <span className="dc-sr-n" title="Normal days from the last close up to its trigger">{r.below_adr.toFixed(2)} days<em className="dc-sr-m"> under</em></span>
-          <span className={`dc-sr-n${r.plan_stop_pct != null && r.early_stop_pct < r.plan_stop_pct ? " is-tight" : ""}`} title={`A stop under the last 3 days’ low is at most ${r.early_stop_pct}% away${r.plan_stop_pct != null ? `; the trigger plan’s stop is ${r.plan_stop_pct}% away` : ""}${r.early_entry_tested ? ". This name has a flat-base early-entry plan, a type with a tested edge here." : ""}`}><em className="dc-sr-m">stop </em>≤ {r.early_stop_pct.toFixed(1)}%{r.early_entry_tested && <b className="dc-sr-t" aria-label="tested early-entry type" />}</span>
+          <span className="dc-sr-n" title={`A stop under the last 3 days’ low is at most ${r.early_stop_pct}% away${r.plan_stop_pct != null ? `; the trigger plan’s stop is ${r.plan_stop_pct}% away` : ""}${r.early_entry_tested ? ". This name has a flat-base early-entry plan, a type with a tested edge here." : ""}`}><em className="dc-sr-m">stop </em>≤ {r.early_stop_pct.toFixed(1)}%{r.early_entry_tested && <b className="dc-sr-t" aria-label="tested early-entry type" />}</span>
           <span className="dc-sr-n" title={`${r.quiet_run} quiet closes in a row`}>day {r.days_on_list}</span>
         </div>))}
     </div>
@@ -127,6 +127,50 @@ export function FollowUp({ f, onOpen }: { f: FollowFile; onOpen: (s: string) => 
             </div>); })}
         </div>))}
       <p className="dc-key" data-chart-label="1"><span><i className="dc-fw-ka" />close on {dm(f._meta!.base_session)}</span><span><i className="dc-fw-kb" />close on {dm(f._meta!.asof)}</span><span><i className="dc-fw-kt" />its trigger</span><span><i className="dc-fw-kz" />buy zone</span><span><i className="dc-fw-ks" />stop</span><span className="dc-key-r">scale: {LO}% to +{HI}% from the trigger</span></p>
+    </div>
+  );
+}
+
+/* ---- replay evidence for the stalk score (stalk.json hindcast, web/tools/stalk_hindcast.py) ----
+   Left: in each market state, how often the day's listed names closed strong above their trigger within 10 sessions (dot) against
+   the other candidates that passed the same gates (ring). Right: which part of the score lined up with firing (rank link, with its
+   90% range). Numbers are the file's; nothing is recomputed here. */
+interface HcStat { mean: number; lo: number; hi: number; days: number }
+type HcBlock = { days: number; note?: string } & Partial<Record<string, HcStat>>;
+export interface Hindcast { _meta: { scored_days: number; scored_from: string; scored_to: string; horizon_sessions: number; list_size: number; replica_note: string; interval: string }; states: Record<string, number>; all: HcBlock; by_state: Record<string, HcBlock> }
+export function StalkEvidence({ hc, now }: { hc: Hindcast; now: string | null }) {
+  const tip = useTip(); const a = hc.all; if (!a.fired_top || !a.fired_rest) return null;
+  const rowsS: [string, HcBlock][] = [["all sessions", a], ...(["rising", "choppy", "falling"] as const).map((k) => [k, hc.by_state[k]!] as [string, HcBlock])];
+  const LO = 20, HI = 55, P = (v: number) => `${((Math.max(LO, Math.min(HI, v * 100)) - LO) / (HI - LO)) * 100}%`;
+  const parts: [string, string][] = [["theme", "icf_theme"], ["quiet buying", "icf_quiet"], ["strong", "icf_strong"], ["linear", "icf_linear"], ["tight", "icf_tight"]];
+  const M = 0.32, Q = (v: number) => `${((Math.max(-0.05, Math.min(M, v)) + 0.05) / (M + 0.05)) * 100}%`;
+  return (
+    <div className="dc-evid" data-el="DC-STALK-EVID" data-days={a.days}>
+      <div className="dc-evid-c">
+        <h3 className="dc-h3 dc-evid-h">Did listed names fire more often? Yes, {Math.round((a.fired_diff?.mean ?? 0) * 100)} more in 100</h3>
+        {rowsS.map(([k, b]) => b.fired_top && b.fired_rest ? (
+          <div key={k} className={`dc-ev${k === now ? " is-now" : ""}`} data-state={k} data-top={b.fired_top.mean} data-rest={b.fired_rest.mean}>
+            <span className="dc-ev-k" data-chart-label="1">{k}{k === now ? " · now" : ""}</span>
+            <span className="dc-ev-t" tabIndex={0} {...tipProps(tip, `${k}: ${b.days} sessions`, [[`${Math.round(b.fired_top.mean * 100)} in 100`, "listed names fired"], [`${Math.round(b.fired_rest.mean * 100)} in 100`, "other candidates fired"], [`${(b.fired_diff!.mean * 100).toFixed(1)} (${(b.fired_diff!.lo * 100).toFixed(1)} to ${(b.fired_diff!.hi * 100).toFixed(1)})`, "difference, likely range"], [`${b.exc_top!.mean >= 0 ? "+" : "−"}${Math.abs(b.exc_top!.mean * 100).toFixed(1)}% (${(b.exc_top!.lo * 100).toFixed(1)} to ${(b.exc_top!.hi * 100).toFixed(1)})`, "extra 10-session move"]])}>
+              <i className="dc-ev-l" style={{ left: P(b.fired_rest.mean), width: `calc(${P(b.fired_top.mean)} - ${P(b.fired_rest.mean)})` }} /><i className="dc-ev-r" style={{ left: P(b.fired_rest.mean) }} /><i className="dc-ev-d" style={{ left: P(b.fired_top.mean) }} />
+            </span>
+            <span className="dc-ev-v" data-chart-label="1">{Math.round(b.fired_rest.mean * 100)} → <b>{Math.round(b.fired_top.mean * 100)}</b></span>
+            <span className={`dc-ev-x${b.exc_top!.lo > 0 ? " is-good" : ""}`} data-chart-label="1">{b.exc_top!.mean >= 0 ? "+" : "−"}{Math.abs(b.exc_top!.mean * 100).toFixed(1)}%</span>
+          </div>) : null)}
+        <p className="dc-key" data-chart-label="1"><span><i className="dc-fw-ka" />other candidates</span><span><i className="dc-ev-kd" />listed names</span><span>fired in 100, within {hc._meta.horizon_sessions} sessions</span><span className="dc-key-r">last column = extra move over the median candidate</span></p>
+      </div>
+      <div className="dc-evid-c">
+        <h3 className="dc-h3 dc-evid-h">Which part of the score lined up with firing?</h3>
+        {parts.map(([k, key]) => { const x = a[key]; if (!x) return null; const good = x.lo > 0; return (
+          <div key={k} className={`dc-ep${good ? " is-good" : ""}`} data-part={k} data-ic={x.mean} data-share="label">
+            <span className="dc-ev-k" data-chart-label="1">{k}</span>
+            <span className="dc-ev-t" tabIndex={0} {...tipProps(tip, `${k} and firing within ${hc._meta.horizon_sessions} sessions`, [[x.mean.toFixed(3), "rank link, 0 = none"], [`${x.lo.toFixed(3)} to ${x.hi.toFixed(3)}`, "likely range"], [`${(a[key.replace("icf_", "ic_")]?.mean ?? 0).toFixed(3)}`, "rank link with the 10-session move"]])}>
+              <i className="dc-ep-0" style={{ left: Q(0) }} /><i className="dc-ep-w" style={{ left: Q(x.lo), width: `calc(${Q(x.hi)} - ${Q(x.lo)})` }} /><i className="dc-ep-b" style={{ left: Q(Math.min(0, x.mean)), width: `calc(${Q(Math.max(0, x.mean))} - ${Q(Math.min(0, x.mean))})` }} /><i className="dc-ep-d" style={{ left: Q(x.mean) }} />
+            </span>
+            <span className="dc-ev-v" data-chart-label="1">{x.mean >= 0 ? "+" : "−"}{Math.abs(x.mean).toFixed(2)}</span>
+          </div>); })}
+        <p className="dc-sub" data-el="DC-STALK-EARLY-EVID">Buying early did not pay in the replay: a stop under the last 3 days’ low was touched in {Math.round((a.stop_top?.mean ?? 0) * 100)} of 100 cases within {hc._meta.horizon_sessions} sessions, and wider stops ({Math.round((a.stop_low10?.mean ?? 0) * 100)} and {Math.round((a.stop_adr15?.mean ?? 0) * 100)} in 100) gave no result clear of zero. Stalk, then act on the strong close above the trigger.</p>
+      </div>
     </div>
   );
 }

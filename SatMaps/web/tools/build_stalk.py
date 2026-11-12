@@ -143,10 +143,17 @@ def main():
     ledger.write_text("\n".join(json.dumps(x) for x in sorted(lines, key=lambda x: x["session"])) + "\n", encoding="utf-8")
     for t in themes.values(): t["stalk_names"] = [r["s"] for r in top if r["theme"] == t["theme"]]
     tlist = sorted(themes.values(), key=lambda t: (not t["state"].startswith("quiet buying, price"), not t["state"].startswith("quiet buying"), -t["quiet_pct"], -t["n"]))
+    # replay evidence, when web/tools/stalk_hindcast.py has been run (design/data/stalk_hindcast.json): carried whole, never recomputed here
+    hc_path = DATA / "stalk_hindcast.json"; hc = json.loads(hc_path.read_text(encoding="utf-8")) if hc_path.exists() else None
+    if hc and "fired_diff" in hc.get("all", {}):
+        a = hc["all"]
+        word = lambda x: "measured: helps" if x and x["lo"] > 0 else "measured: hurts" if x and x["hi"] < 0 else "measured: no clear effect"
+        for k, key in (("strong", "strong"), ("tight", "tight"), ("linear", "linear"), ("quiet buying", "quiet"), ("theme", "theme")):
+            EVID[k] = f"firing within 10 sessions: {word(a.get('icf_' + key))} (rank link {a['icf_' + key]['mean']:+.2f}); 10-session move: {word(a.get('ic_' + key))} (rank link {a['ic_' + key]['mean']:+.2f}); replay of {a['days']} sessions"
     out = {"_meta": {"built_by": "web/tools/build_stalk.py", "session": session, "ledger_sessions": len(lines),
                      "note": "Stalk score orders attention among strong stocks still under their trigger. Parts other than 'strong' and theme breadth are untested in this repo. Not a probability; nothing is sized by it.",
                      "sources": ["features.json", "setups.json", "leaders.json", "member_history.json", "edge_book.json"]},
-           "regime": book.get("regime"), "evidence": EVID,
+           "regime": book.get("regime"), "evidence": EVID, "hindcast": hc,
            "gates": "liquid (Rs 5 Cr a day or more), 3-month strength 70 or more, last close under its trigger by at most 3 normal days, not stretched more than 1.5 normal days above its 10-day average, normal day between 2% and 9%",
            "early_entry": None if not cheat_cell else {"family": "FLAT_BASE_CHEAT", "name": cheat["name"], "regime": regime, "verdict": cheat_cell.get("verdict"), "mean_net_r": cheat_cell.get("mean_net_r"), "n": cheat_cell.get("n"), "ci_low": cheat_cell.get("ci_low"), "ci_high": cheat_cell.get("ci_high")},
            "counts": {"liquid": len(liquid), "passed_gates": len(rows), "listed": len(top), "themes": len(themes), "themes_quiet_unmoved": sum(1 for t in themes.values() if t["state"].startswith("quiet buying, price"))},

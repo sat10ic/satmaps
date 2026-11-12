@@ -10,6 +10,18 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — stalk score replayed on 218 sessions (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-stalk-hindcast-20261112-015
+
+- [x] **`web/tools/stalk_hindcast.py` -> `design/data/stalk_hindcast.json`** (BHAV=<folder>; 22 s). Replica of the stalk score from NSE daily files, scored 9 Dec 2025 to 28 Oct 2026 (218 sessions: 74 rising, 71 choppy, 73 falling), 10-session outcomes, 90% ranges from a 10-session block bootstrap. Stated differences from the nightly: trigger = prior 20-session high, no base-contracting points, tonight's theme map applied to the past, early-entry results gross of costs.
+- [x] **Result, listed 12 vs the other gate-passers that day**: closed strong above the trigger within 10 sessions 42.0 vs 35.1 in 100, difference +7.0 (range +4.2 to +9.6), positive in every state (rising +5.8, choppy +8.4, falling +6.9). Extra 10-session move over the median candidate +1.0% (+0.3 to +1.8); choppy +1.8% (+0.6 to +3.3), rising +1.2% (+0.2 to +2.3), falling -0.1% (-1.0 to +0.6).
+- [x] **Parts, rank link with firing**: theme +0.27, quiet buying +0.11, strong +0.08, linear +0.08, all clear of zero; **tight 0.00 (-0.01 to +0.01)**. Rank link with the 10-session move: only strong and quiet buying are clear of zero, and only in rising and choppy states; quiet buying is negative in falling states (-0.044, range -0.073 to -0.002).
+- [x] **Early entry did not pay in this window**: a stop under the last 3 days' low (median risk 2.9%) was touched in 71.5 of 100 cases within 10 sessions, average +0.16 R (range -0.10 to +0.40); under the 10-day low 33 in 100, +0.06 R (-0.09 to +0.20); 1.5 normal days under the close 41 in 100, +0.07 R (-0.10 to +0.21). None clear of zero, gross of costs.
+- [x] DESK stalk card shows this (`DC-STALK-EVID`: fire rate listed vs others by market state, part links with ranges, the early-entry sentence); `build_stalk.py` carries the file and words each part's evidence from it. The "early stop" column is now a neutral "3-day stop". Evidence: `verify_desk_clean.cjs` 85 of 85; vitest 775/776 (known baseline).
+- [ ] **OWNER DECISION**: tightness carries 20 of 100 points and showed no link in this replay. I left the weights alone (one 11-month window, a replica trigger, and your rule that a study is not a veto). Options: keep; halve tight and give the points to theme and quiet buying; or test tightness only where it should matter (inside a base near the trigger, by market state) on the 16-year tape first.
+- [ ] Limits: 11 months, one pass, replica not the nightly's own pivots; many statistics read at once, so the smaller links are suggestive only. ASK LOCAL: run the same script on the full bhavcopy store (2010 onward) with plan pivots.
+
 ## 12 Nov 2026 — bhavcopy download in the cloud, follow-up since 8 Nov, real candles (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-bhav-followup-20261112-014

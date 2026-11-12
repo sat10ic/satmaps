@@ -64,6 +64,19 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
       const engs = await page.$$eval('[data-el=DC-WATCH]', (els) => els.map((e) => [e.dataset.sym, Number(e.querySelector('[data-el=DC-ENGS]')?.dataset.n ?? 0), [...e.querySelectorAll('.dc-eng')].map((x) => x.dataset.coach).sort().join(',')]));
       check(engs.every(([sym, n, coaches]) => { const f = T.stocks[sym]?.fired ?? []; return n === f.length && coaches === [...new Set(f.map((r) => r.teacher))].sort().join(','); }), `${t} watch cards name the coach engines that fired on each stock`, JSON.stringify(engs));
     }
+    /* stalk replay evidence: every state row and part row against stalk.json hindcast */
+    {
+      const SKh = data('stalk.json').hindcast;
+      if (SKh) {
+        const ev = await page.$$eval('[data-el=DC-STALK-EVID] .dc-ev', (els) => Object.fromEntries(els.map((e) => [e.dataset.state, [Number(e.dataset.top), Number(e.dataset.rest), e.innerText]])));
+        const blocks = { 'all sessions': SKh.all, rising: SKh.by_state.rising, choppy: SKh.by_state.choppy, falling: SKh.by_state.falling };
+        const okS = Object.entries(blocks).every(([k, b]) => !b.fired_top || (ev[k] && ev[k][0] === b.fired_top.mean && ev[k][1] === b.fired_rest.mean && ev[k][2].includes(String(Math.round(b.fired_top.mean * 100))) && ev[k][2].includes(`${Math.abs(b.exc_top.mean * 100).toFixed(1)}%`)));
+        const ep = await page.$$eval('[data-el=DC-STALK-EVID] .dc-ep', (els) => Object.fromEntries(els.map((e) => [e.dataset.part, Number(e.dataset.ic)])));
+        const okP = [['theme', 'icf_theme'], ['quiet buying', 'icf_quiet'], ['strong', 'icf_strong'], ['linear', 'icf_linear'], ['tight', 'icf_tight']].every(([k, key]) => ep[k] === SKh.all[key].mean);
+        const early = await page.locator('[data-el=DC-STALK-EARLY-EVID]').innerText();
+        check(okS && okP && early.includes(`${Math.round(SKh.all.stop_top.mean * 100)} of 100`) && (await page.locator('[data-el=DC-STALK-EVID] h3').first().innerText()).includes(`${Math.round(SKh.all.fired_diff.mean * 100)} more in 100`), `${t} stalk replay evidence = hindcast file (fire rates by market state, extra move, part links, early-stop rate)`, JSON.stringify(Object.fromEntries(Object.entries(ev).map(([k, v]) => [k, `${Math.round(v[1] * 100)}>${Math.round(v[0] * 100)}`]))));
+      }
+    }
     /* follow-up since the list session: every row against followup.json; the headline counts are the file's */
     {
       const FU = data('followup.json'); await page.waitForSelector('[data-el=DC-FOLLOW-ROWS] [data-sym]', { timeout: 15000 }).catch(() => {});

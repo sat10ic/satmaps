@@ -8,7 +8,7 @@ import { sizeParts } from "@/lib/deskData";
 import { PART_ORDER, tipProps, TipProvider, useTip } from "./dash";
 import { Candles } from "@/components/charts/Candles";
 import { BreadthLine, EdgeSlopes, Timing, type MonitorFile } from "./DeskForms";
-import { FollowUp, StalkMap, StalkRows, ThemeMap, type FollowFile, type StalkFile } from "./DeskStalk";
+import { FollowUp, StalkEvidence, StalkMap, StalkRows, ThemeMap, type FollowFile, type StalkFile } from "./DeskStalk";
 import { EngineChips, Router, useJson, type ExitFile, type TeachersFile } from "./Router";
 import { loadBars, type BarSet } from "@/lib/bars";
 import { REGIME_WORD, type EdgeBookFile, type EdgeFamily } from "./EdgeBook";
@@ -224,10 +224,11 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
         <div className="dc-grid">
           {stalk?.stocks?.length ? <>
           <Card el="DC-STALK" span="is-7" title={`${stalk.stocks.length} strong stocks still under their trigger, worth stalking`}
-            sub={<>Of {stalk.counts?.liquid.toLocaleString("en-IN")} liquid stocks, {stalk.counts?.passed_gates} are strong, within three normal days under a trigger and not stretched; these score highest · filled = its theme has quiet buying and has not moved yet · only strength and theme breadth are measured here, tightness, straightness and quiet buying are not yet tested</>}>
+            sub={<>Of {stalk.counts?.liquid.toLocaleString("en-IN")} liquid stocks, {stalk.counts?.passed_gates} are strong, within three normal days under a trigger and not stretched; these score highest · filled = its theme has quiet buying and has not moved yet{stalk.hindcast ? <> · replayed on {stalk.hindcast._meta.scored_days} sessions, {day(stalk.hindcast._meta.scored_from)} to {day(stalk.hindcast._meta.scored_to)}</> : <> · score not yet replayed on history</>}</>}>
             <StalkMap rows={stalk.stocks} sel={stk} onPick={setStk} />
             <StalkRows rows={stalk.stocks} sel={stk} onPick={setStk} onOpen={onOpen} />
-            {stalk.early_entry && stalk.early_entry.verdict === "KEEP" && <p className="dc-sub" data-el="DC-STALK-EARLY"><b className="dc-sr-t" /> has a {stalk.early_entry.name.toLowerCase()} plan: that type made {sg(stalk.early_entry.mean_net_r)} R a trade in a {REGIME_WORD[stalk.early_entry.regime]} market over {stalk.early_entry.n.toLocaleString("en-IN")} trades since 2020 · early stop = under the last 3 days’ low</p>}
+            {stalk.hindcast && <StalkEvidence hc={stalk.hindcast} now={stalk.regime?.label ? REGIME_WORD[stalk.regime.label] ?? null : null} />}
+            {stalk.early_entry && stalk.early_entry.verdict === "KEEP" && <p className="dc-sub" data-el="DC-STALK-EARLY"><b className="dc-sr-t" /> has a {stalk.early_entry.name.toLowerCase()} plan: that type made {sg(stalk.early_entry.mean_net_r)} R a trade in a {REGIME_WORD[stalk.early_entry.regime]} market over {stalk.early_entry.n.toLocaleString("en-IN")} trades since 2020 · 3-day stop = distance to the last 3 days’ low</p>}
           </Card>
           <Card el="DC-THEMES" span="is-5" title={hotThemes.length ? `${hotThemes.length} ${hotThemes.length === 1 ? "theme has" : "themes have"} quiet buying before the price moved` : "No theme shows quiet buying ahead of price tonight"}
             sub={<>Each dot is a theme of five or more liquid stocks · up = share of members with three or more of five quiet-buying signs · across = the median member’s move over 10 sessions</>}>
