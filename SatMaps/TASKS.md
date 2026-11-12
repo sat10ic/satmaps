@@ -10,6 +10,17 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — tightness decision, contradictions fixed, lists and candles carried to other screens (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-contradictions-marks-20261112-016
+
+- [x] **OWNER DECISION (12 Nov): option 3, test tightness inside a base near the trigger on the 16-year store before touching the weights.** Interim run here on 218 sessions (`stalk_hindcast.py`, `tight_in_base`): among candidates within one normal day under the trigger whose 20-session range is no deeper than the day's median (33 names a day), tight names (3-day span of one normal day or less) fired 49.4 in 100 vs 52.5 for loose, difference -3.0 (range -8.0 to +2.4); rank link with firing -0.004 (-0.032 to +0.015). No effect in rising or choppy states either; falling too few. Weights unchanged. ASK LOCAL: same script on the full bhavcopy store with plan pivots.
+- [x] **C1 SETUPS headline**: "17 ready; 0 of 8 have an edge. Use watch list." (the long form is in the hover). **C2 TONIGHT action line** now comes from the tested table (`edgeAction`): "Tested here: favour base on base and results-day jump; skip 10/20-day pullback." The nightly's own line ("favour liquid pullback reclaims; skip small-cap breakouts") is kept in the hover and marked as not shown because the table disagrees. **C4** the dip-buy brake sentence no longer says "full size" ("so brake off"). C3 (rule gate reads large caps) and C5 (LAB's two evidence lines) unchanged: C3 is an owner decision, C5 already prints both lines.
+- [x] **Lists follow a stock to every screen** (`components/dash/AutoTips.tsx`): watch list / next in line = square, stalk list = ring, past its buy zone = amber square, on any symbol button; the hover carries the desk verdict (score, trigger or buy zone, stop, theme money, and the move and status since the list). SETUPS rows use an underline instead of a trailing mark (phone width).
+- [x] **IPO cards draw candles** from `ipo_series` open/high/low/close (line kept only when a series lacks them).
+- Evidence: classic look, all 12 screen verifiers pass (tonight 61, market 82, today 79, map 73, command 64, flow 50, ep 55, ipo 53, setups 54, holdings 89, lab 45, desk 97); clean DESK 85 of 85; vitest 775/776 (known baseline); `tsc` 0.
+- [ ] Not done: a visible verdict strip (not just hover) on SETUPS / FLOW / EP / COMMAND rows; candles on EP (its face has no price panel; candles are in the stock card band); theme rows counting their listed names. LAB's checker flags the word "UNTESTED" in a legend: present before this change, left as is (LAB is where evidence words belong).
+
 ## 12 Nov 2026 — stalk score replayed on 218 sessions (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-stalk-hindcast-20261112-015

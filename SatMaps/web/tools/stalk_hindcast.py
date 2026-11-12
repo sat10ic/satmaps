@@ -154,10 +154,19 @@ def main():
         if g.size < TOP_N + 8: continue
         order = g[np.argsort(-score[g], kind="stable")]; top, rest = order[:TOP_N], order[TOP_N:]
         med = np.nanmedian(fwd[g]); d = dates[t]
+        # owner decision 12 Nov: test tightness only where it should matter: in a base (20-session range no deeper than the day's median
+        # candidate, in normal days) and within one normal day under the trigger
+        depth = (np.nanmax(AH[t - 19:t + 1], axis=0) / np.nanmin(AL[t - 19:t + 1], axis=0) - 1) * 100 / adr
+        nb = g[(below[g] <= 1.0) & (depth[g] <= np.nanmedian(depth[g]))]
+        tb = {"n": int(nb.size)}
+        if nb.size >= 10:
+            tg, ls = nb[coil[nb] <= 1.0], nb[coil[nb] > 1.0]
+            tb.update({"ic_fired": spearman(-coil[nb], fired[nb].astype(float)), "ic_fwd": spearman(-coil[nb], fwd[nb])})
+            if tg.size >= 3 and ls.size >= 3: tb.update({"fired_tight": float(fired[tg].mean()), "fired_loose": float(fired[ls].mean()), "fired_diff": float(fired[tg].mean() - fired[ls].mean()), "fwd_diff": float(np.nanmean(fwd[tg]) - np.nanmean(fwd[ls])), "n_tight": int(tg.size), "n_loose": int(ls.size)})
         day_stats[d] = {"n": int(g.size), "fired_top": float(fired[top].mean()), "fired_rest": float(fired[rest].mean()), "fired_diff": float(fired[top].mean() - fired[rest].mean()),
                         "exc_top": float(np.nanmean(fwd[top]) - med), "exc_rest": float(np.nanmean(fwd[rest]) - med), "fwd_top": float(np.nanmean(fwd[top])), "fwd_rest": float(np.nanmean(fwd[rest])),
                         "r_top": float(np.nanmean(r_mult[top])), "r_rest": float(np.nanmean(r_mult[rest])), "stop_top": float(hit[top].mean()), "stop_rest": float(hit[rest].mean()),
-                        "risk3_pct": float(np.nanmedian((risk / AC[t] * 100)[top])),
+                        "risk3_pct": float(np.nanmedian((risk / AC[t] * 100)[top])), **{f"tb_{k}": v for k, v in tb.items()},
                         **{f"stop_{nm}": float(v[0][top].mean()) for nm, v in alt.items()}, **{f"r_{nm}": float(np.nanmean(v[1][top])) for nm, v in alt.items()}, **{f"risk_{nm}_pct": float(np.nanmedian(v[2][top])) for nm, v in alt.items()},
                         "ic_score": spearman(score[g], fwd[g]), "ic_strong": spearman(rs[g], fwd[g]), "ic_tight": spearman(-coil[g], fwd[g]), "ic_linear": spearman(lin[g], fwd[g]),
                         "ic_quiet": spearman(signs[g].astype(float), fwd[g]), "ic_theme": spearman(p_theme[g], fwd[g]),
@@ -170,6 +179,9 @@ def main():
         for k in ("risk3_pct", "stop_low10", "r_low10", "risk_low10_pct", "stop_adr15", "r_adr15", "risk_adr15_pct", "fired_top", "fired_rest", "fired_diff", "exc_top", "fwd_top", "fwd_rest", "r_top", "r_rest", "stop_top", "stop_rest", "ic_score", "ic_strong", "ic_tight", "ic_linear", "ic_quiet", "ic_theme", "icf_score", "icf_strong", "icf_tight", "icf_linear", "icf_quiet", "icf_theme"):
             out[k] = boot({d: day_stats[d][k] for d in ds}, ds)
         dfr = {d: day_stats[d]["r_top"] - day_stats[d]["r_rest"] for d in ds}; out["r_diff"] = boot(dfr, ds)
+        out["tight_in_base"] = {k: boot({d: day_stats[d][f"tb_{k}"] for d in ds if f"tb_{k}" in day_stats[d]}, [d for d in ds if f"tb_{k}" in day_stats[d]]) for k in ("ic_fired", "ic_fwd", "fired_tight", "fired_loose", "fired_diff", "fwd_diff")}
+        out["tight_in_base"]["median_names_a_day"] = float(np.median([day_stats[d]["tb_n"] for d in ds]))
+        out["tight_in_base"]["rule"] = "candidates within one normal day under the trigger whose 20-session range is no deeper than the day's median candidate; tight = last 3 days span one normal day or less"
         return out
     doc = {"_meta": {"built_by": "web/tools/stalk_hindcast.py", "sessions_in_store": T, "first": dates[0], "last": dates[-1], "scored_days": len(days), "scored_from": days[0] if days else None, "scored_to": days[-1] if days else None,
                      "horizon_sessions": H, "list_size": TOP_N,
@@ -184,6 +196,8 @@ def main():
         print(f"{name:8} days {b['days']} | fired top {f('fired_top')} rest {f('fired_rest')} diff {f('fired_diff')} | excess10 top {f('exc_top')} | R top {f('r_top', False)} rest {f('r_rest', False)} diff {f('r_diff', False)} | stopped top {f('stop_top')} rest {f('stop_rest')}")
         print(f"         IC vs fwd10: score {f('ic_score', False)} strong {f('ic_strong', False)} tight {f('ic_tight', False)} linear {f('ic_linear', False)} quiet {f('ic_quiet', False)} theme {f('ic_theme', False)}")
         print(f"         stops (top 12): 3-day low {f('stop_top')} touched, risk {b['risk3_pct']['mean']:.1f}%, R {f('r_top', False)} | 10-day low {f('stop_low10')} risk {b['risk_low10_pct']['mean']:.1f}% R {f('r_low10', False)} | 1.5 normal days {f('stop_adr15')} risk {b['risk_adr15_pct']['mean']:.1f}% R {f('r_adr15', False)}")
+        tb = b["tight_in_base"]; g2 = lambda k, pct=False: (lambda x: "n/a" if x is None else (f"{100*x['mean']:+.1f}% [{100*x['lo']:+.1f},{100*x['hi']:+.1f}]" if pct else f"{x['mean']:+.3f} [{x['lo']:+.3f},{x['hi']:+.3f}]"))(tb.get(k))
+        print(f"         tight in a base near the trigger ({tb['median_names_a_day']:.0f} names a day): link with firing {g2('ic_fired')} with move {g2('ic_fwd')} | fired tight {g2('fired_tight', True)} loose {g2('fired_loose', True)} diff {g2('fired_diff', True)} | move diff {g2('fwd_diff', True)}")
         print(f"         IC vs fired: score {f('icf_score', False)} strong {f('icf_strong', False)} tight {f('icf_tight', False)} linear {f('icf_linear', False)} quiet {f('icf_quiet', False)} theme {f('icf_theme', False)}")
     print(doc["_meta"]["scored_from"], "->", doc["_meta"]["scored_to"], doc["_meta"]["scored_days"], "days", doc["states"])
     show("all", doc["all"])

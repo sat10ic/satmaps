@@ -26,6 +26,8 @@ import { toggleSymbol, usePins } from "@/lib/mylist";
 import { ignoreKey } from "@/lib/keys";
 import { laneEvidence, type DecisionStripDoc } from "./DecisionStrip";
 import { BackdropStrip, CapMeterView, CoachStrip, PinRulerView, SignStrip, TonightRibbon, useCoach } from "./TonightV2Parts";
+import { edgeAction, type EdgeBookFile } from "@/views/desk/EdgeBook";
+import { useJson } from "@/views/desk/Router";
 import "./tonight-v2.css";
 
 type Strip = Omit<DecisionStripDoc, "lanes" | "state"> & { state: DecisionStripDoc["state"] & { effective_state?: string | null }; tonight_mood?: { mood?: string; effective_mood?: string; large_cap_mood?: string } | null; lanes: (DeskLane & { examples: string[] })[] | null };
@@ -290,6 +292,7 @@ function Unusual({ P, failed, drm, onOpen }: { P: Presence | null; failed: boole
 function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOpen }: {
   ds: Strip | null; P: Presence | null; pins: string[]; drm: ReturnType<typeof drMap>; pos: PosFile | null; posReady: boolean; session: string; doneDays: string[]; onDone: () => void; onOpen: (s: string) => void;
 }) {
+  const ebDoc = useJson<EdgeBookFile>("edge_book.json"); const ebAct = ebDoc ? edgeAction(ebDoc) : null;
   const models = pins.map((s) => pinModel(s, P, drm.get(`PRESENCE:${s}`), false));
   const nOrders = models.filter((m) => m.act).length;
   const meter = capMeter(pos?.guardrails?.trade_caps, nOrders);
@@ -310,7 +313,7 @@ function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOp
         <p className="t2-ow" data-el="T2-ORDERS" {...(nOrders > 0 ? { "data-act": "1" } : {})} title={meter ? `Trades today ${pos?.guardrails?.trade_caps?.today?.count ?? 0} of ${meter.cap} (daily cap, positions_copilot.json guardrails.trade_caps.today) · ${meter.left} left for the next session` : "Trade log not read"}>{v.word}</p>
         {meter ? <span className="t2-capw"><CapMeterView m={meter} /><span className="t2-cap-w" title={`${meter.left} of ${meter.cap} daily entries free for the next session`}>{meter.left}/{meter.cap} entries free</span></span> : <span className="t2-grey">daily cap not read</span>}
       </div>
-      <p className="t2-act" data-el="T2-ACTION">{models.length > 0 ? `${v.why} ` : ""}{actionLine(ds?.sentence.implication)}</p>
+      <p className="t2-act" data-el="T2-ACTION" data-src={ebAct ? "edge_book" : "decision_strip"} title={ebAct && ds?.sentence.implication ? `The nightly's own line, kept for reference: ${actionLine(ds.sentence.implication)} It is not shown because the tested table disagrees with it.` : undefined}>{models.length > 0 ? `${v.why} ` : ""}{ebAct ?? actionLine(ds?.sentence.implication)}</p>
       <div className={`t2-my${models.length ? "" : " is-empty"}`} data-el="T2-MYLIST" data-pinned={models.length}>
         <span className="t2-k">{models.length ? "My list" : "Watch list"}</span>
         <div className="t2-myb">

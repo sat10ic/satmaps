@@ -71,23 +71,30 @@ export function AutoTips() {
 
     /* 3. One watch list on every screen: any symbol button whose name is on tonight's conviction list (conviction.json focus or
           bench) gets a small green mark and, when it has no readout of its own, the watch-list line. Marks only; no rank changes. */
-    let watch: Map<string, string> | null = null, timer = 0;
+    let watch: Map<string, string> | null = null, timer = 0; const kind = new Map<string, string>();   // "1" watch or next in line, "stalk", "past"
     const markAll = () => {
       if (!watch || watch.size === 0) return;
       document.querySelectorAll<HTMLElement>("main button, main [role='button'] > b, .desk button").forEach((b) => {
-        if (b.dataset.watch || b.closest("[data-el='D3-ROW'], .dkw, [data-el='D3-BENCH'], [data-el='S2-WATCH'], [data-el='DE-NAMES'], [data-el='D4-ORDER'], [data-el='DC-EDGE-DETAIL'], [data-el='DC-BENCH'], [data-el='DC-WATCHES']")) return;
+        if (b.dataset.watch || b.closest("[data-el='D3-ROW'], .dkw, [data-el='D3-BENCH'], [data-el='S2-WATCH'], [data-el='DE-NAMES'], [data-el='D4-ORDER'], [data-el='DC-EDGE-DETAIL'], [data-el='DC-BENCH'], [data-el='DC-WATCHES'], [data-el='DC-STALK'], [data-el='DC-THEMES'], [data-el='DC-FOLLOW'], [data-el='DC-PAST'], [data-el='DC-TIMING'], [data-el='DESK-STRIP']")) return;
         const t = (b.textContent ?? "").trim(); const line = t.length >= 2 && t.length <= 14 ? watch!.get(t) : undefined;
         if (!line) return;
-        b.dataset.watch = "1";
+        b.dataset.watch = kind.get(t) ?? "1";
         if (!b.getAttribute("title") && !b.getAttribute("data-dk-tip")) b.setAttribute("data-dk-tip", `${t}\n${line}`);
       });
     };
     const schedule = () => { window.clearTimeout(timer); timer = window.setTimeout(markAll, 250); };
-    fetch("/data/conviction.json").then((r) => (r.ok ? r.json() : null)).then((j: { focus?: { s: string; score: number; trigger: number; max_buy: number; stop: number }[]; bench?: { s: string; score: number; trigger: number; max_buy: number; stop: number }[] } | null) => {
-      if (!j) return;
-      watch = new Map([...(j.focus ?? []), ...(j.bench ?? [])].map((r) => [r.s, `On tonight's watch list · confidence ${r.score} of 100 · buy a strong close in ${r.trigger}–${r.max_buy} · out below ${r.stop}`]));
-      markAll();
-    }).catch(() => undefined);
+    /* 12 Nov: the same marks now cover three lists, and the hover carries the desk's verdict for that name on every screen:
+       watch list / next in line (square), stalk list (ring), past its buy zone (amber square), plus where it closed since the list. */
+    const get = (f: string) => fetch(`/data/${f}`).then((r) => (r.ok && !(r.headers.get("content-type") ?? "").includes("text/html") ? r.json() : null)).catch(() => null);
+    type CR = { s: string; score: number; trigger: number; max_buy: number; stop: number };
+    Promise.all([get("conviction.json"), get("stalk.json"), get("followup.json")]).then(([cv, sk, fu]: [{ focus?: CR[]; bench?: CR[]; past_zone?: CR[] } | null, { stocks?: { s: string; score: number; trigger: number; below_adr: number; days_on_list: number; theme_state: string | null }[] } | null, { _meta?: { asof?: string }; rows?: { s: string; status: string; move_pct: number }[] } | null]) => {
+      const m = new Map<string, string>(); const since = new Map((fu?.rows ?? []).map((r) => [r.s, ` · since the list: ${r.move_pct >= 0 ? "+" : "−"}${Math.abs(r.move_pct).toFixed(1)}%, ${r.status}`]));
+      for (const r of sk?.stocks ?? []) { m.set(r.s, `On the stalk list, day ${r.days_on_list} · stalk score ${r.score} of 100 · ${r.below_adr} normal days under its trigger ${r.trigger}${r.theme_state ? ` · theme: ${r.theme_state}` : ""}${since.get(r.s) ?? ""}`); kind.set(r.s, "stalk"); }
+      for (const r of cv?.past_zone ?? []) { m.set(r.s, `Closed past its buy zone · confidence ${r.score} of 100 · wait for a pullback into ${r.trigger}–${r.max_buy} · out below ${r.stop}${since.get(r.s) ?? ""}`); kind.set(r.s, "past"); }
+      for (const r of [...(cv?.focus ?? []), ...(cv?.bench ?? [])]) { m.set(r.s, `On tonight's watch list · confidence ${r.score} of 100 · buy a strong close in ${r.trigger}–${r.max_buy} · out below ${r.stop}${since.get(r.s) ?? ""}`); kind.set(r.s, "1"); }
+      if (m.size === 0) return;
+      watch = m; markAll();
+    });
     const mo = new MutationObserver(schedule);
     mo.observe(document.body, { childList: true, subtree: true });
 

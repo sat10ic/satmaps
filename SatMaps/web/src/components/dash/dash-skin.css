@@ -32,3 +32,11 @@ details[open] > summary { font-weight: 600; }
 
 /* names on tonight's watch list carry one small green mark wherever their symbol is a button */
 [data-watch="1"]::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 4px; background: var(--cx-green, #2f7d4f); vertical-align: 1px; flex: none; }
+
+/* stalk list and past-zone marks beside a symbol, on every screen (AutoTips) */
+[data-watch="stalk"]::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 4px; border: 1.5px solid var(--cx-green, #2f7d4f); border-radius: 50%; box-sizing: border-box; vertical-align: 1px; flex: none; }
+[data-watch="past"]::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 4px; background: #c77700; vertical-align: 1px; flex: none; }
+/* SETUPS rows are width-tight at phone size: the list mark is an underline there, not a trailing square */
+.su2-nm [data-watch]::after { display: none; }
+.su2-nm [data-watch="1"], .su2-nm [data-watch="stalk"] { box-shadow: inset 0 -2px 0 var(--cx-green, #2f7d4f); }
+.su2-nm [data-watch="past"] { box-shadow: inset 0 -2px 0 #c77700; }

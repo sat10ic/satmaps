@@ -36,6 +36,14 @@ const cellBg = (c: EdgeCell | undefined): string | undefined => {
 };
 
 /* The sentence a beginner reads first. Every count is a field of edge_book.json. */
+/* one action line from the tested table: what to favour and what to skip in tonight's market (best two with an edge, the types that lose) */
+export function edgeAction(b: EdgeBookFile): string | null {
+  const reg = b.regime?.label; if (!reg) return null;
+  const cells = (b.families ?? []).map((f) => ({ f, c: f.by_regime[reg] })).filter((x) => x.c && x.c.mean_net_r != null);
+  const keep = cells.filter((x) => x.c!.verdict === "KEEP").sort((p, q) => q.c!.mean_net_r! - p.c!.mean_net_r!).slice(0, 2), lose = cells.filter((x) => x.c!.verdict === "REJECT" && x.c!.mean_net_r! < 0);
+  if (!keep.length) return `No setup type has a tested edge in a ${REGIME_WORD[reg] ?? reg.toLowerCase()} market: stand aside.`;
+  return `Tested here: favour ${keep.map((x) => x.f.name.toLowerCase()).join(" and ")}${lose.length ? `; skip ${lose.map((x) => x.f.name.toLowerCase()).join(" and ")}` : ""}.`;
+}
 export function edgeSentence(b: EdgeBookFile): string {
   const here = (b.families ?? []).filter((f) => f.tonight_word === "edge here");
   const reg = b.regime?.label ? REGIME_WORD[b.regime.label] ?? b.regime.label.toLowerCase() : null;

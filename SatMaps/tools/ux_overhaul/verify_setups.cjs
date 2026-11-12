@@ -62,7 +62,7 @@ function faceWords() {
     const hero = await page.locator('[data-el=S2-HERO]').innerText();
     { // 10 Nov: with the edge book present the hero reads "<ready> setups ready; <k> of <desk> desk names have an edge here." (k from edge_book.json desk_check)
       const fs = require('fs'), path = require('path'); let eb = null; try { eb = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'web', 'public', 'data', 'edge_book.json'), 'utf8')); } catch { eb = null; }
-      const exp = eb?.desk_check ? `${ready} setups ready; ${eb.desk_check.with_edge_here} of ${eb.desk_check.total} desk names have an edge here.` : null;
+      const exp = eb?.desk_check ? `${ready} ready; ${eb.desk_check.with_edge_here} of ${eb.desk_check.total} have an edge. Use watch list.` : null;
       check(exp ? hero === exp && eb.desk_check.total === deskN : hero.startsWith(`${ready} setups are ready tonight; ${deskN} are on the desk.`), 'Hero numbers = tiers.STRICT_READY, deskBoard length and edge_book desk_check', { hero, exp });
       const marks = await page.$$eval('[data-el=S2-EDGE]', (els) => els.map((e) => e.getAttribute('data-word')));
       check(!eb?.desk_check || (marks.length === eb.desk_check.rows.length && marks.filter((w) => w === 'edge here').length === eb.desk_check.with_edge_here), 'Every desk row carries its edge mark = edge_book desk_check', marks);

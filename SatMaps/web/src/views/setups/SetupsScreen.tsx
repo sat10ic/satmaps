@@ -220,7 +220,7 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
         <Band ds={ds.doc} cal={cal.doc} ms={ms.doc as V2MState | null} small={small} ready={ds.ready && cal.ready && ms.ready}
           legacy={`Legacy verdict: ${legacyVerdictFace(D.verdict)} (setups.json verdict; the older word is kept here). ${stateSentence(ms.doc)} ${moodWord(trend)} · ${moodLabel(trend)}.`} />
         <div className="su2-hero" data-el="S2-HERO-ROW">
-          <p className="su2-hero-h" data-el="S2-HERO" title={eb?.desk_check ? deskHeadline(readyN, deskN, allUntested) : undefined}>{eb?.desk_check ? `${readyN} setups ready; ${eb.desk_check.with_edge_here} of ${eb.desk_check.total} desk names have an edge here.` : deskHeadline(readyN, deskN, allUntested)}</p>
+          <p className="su2-hero-h" data-el="S2-HERO" title={eb?.desk_check ? `${deskHeadline(readyN, deskN, allUntested)} Ready = the nightly's own list, scored by report card. The watch list (confidence) is drawn from setup types with a tested edge in this market: act from that.` : undefined}>{eb?.desk_check ? `${readyN} ready; ${eb.desk_check.with_edge_here} of ${eb.desk_check.total} have an edge. Use watch list.` : deskHeadline(readyN, deskN, allUntested)}</p>
           <p className="su2-act" data-el="S2-ACTION"><HoverTerm term="How to buy now" detail={`setups.json styleWords (style ${D.style}): ${D.styleWords}.`}>{actionFace(D.styleWords)}</HoverTerm></p>
         </div>
         <p className="su2-explain coherence-explainer" data-explains="ready report card coach">{SETUPS_V2_EXPLAIN}</p>

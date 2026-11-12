@@ -58,7 +58,10 @@ export function NearCard({ x, closest, callWord, onOpen }: { x: IpoItem; closest
   const ref = x.issue ?? x.ldc, P = (v: number) => (v / ref - 1) * 100;
   const pivot = x.pivot ?? x.close, pivP = P(pivot), zoneP = P(pivot * 0.95);
   const closes = S && S.c.length ? S.c : [x.close], n = closes.length, pts = closes.map(P), last = pts[n - 1] ?? 0;
-  const all = [...pts, pivP, zoneP, 0];
+  /* 12 Nov (owner: candles over lines): daily candles when the series file carries open, high and low for every bar */
+  const So = S as (Ser & { o?: number[]; h?: number[]; l?: number[] }) | null;
+  const ohlc = So && So.o && So.h && So.l && So.o.length === n && So.h.length === n && So.l.length === n && n > 1 ? { o: So.o.map(P), h: So.h.map(P), l: So.l.map(P) } : null;
+  const all = [...pts, ...(ohlc ? [...ohlc.h, ...ohlc.l] : []), pivP, zoneP, 0];
   let lo = Math.min(...all) - 1.5, hi = Math.max(...all) + 1.5;
   if (hi - lo < 8) { const m = (hi + lo) / 2; lo = m - 4; hi = m + 4; }
   const X = (i: number) => L + (n <= 1 ? 1 : i / (n - 1)) * (R - L), Y = (v: number) => B - ((v - lo) / (hi - lo)) * (B - T);
@@ -88,7 +91,8 @@ export function NearCard({ x, closest, callWord, onOpen }: { x: IpoItem; closest
         <rect x={L} y={Y(pivP)} width={R - L} height={Math.max(1, Y(zoneP) - Y(pivP))} className="ipv2-zone" />
         <line x1={L} x2={R} y1={Y(0)} y2={Y(0)} className="ipv2-ipo" />
         <line x1={L} x2={R} y1={Y(pivP)} y2={Y(pivP)} className="ipv2-buy" />
-        <polyline points={pts.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")} className="ipv2-path" />
+        {ohlc ? <g className="ipv2-path ipv2-candles" data-kind="ohlc" data-n={n}>{pts.map((c, i) => { const o = ohlc.o[i]!, up = c >= o, bw = Math.max(1.2, Math.min(7, ((R - L) / n) * 0.62)); return <g key={i} className={up ? "is-up" : "is-down"}><line x1={X(i)} x2={X(i)} y1={Y(ohlc.h[i]!)} y2={Y(ohlc.l[i]!)} /><rect x={X(i) - bw / 2} width={bw} y={Y(Math.max(o, c))} height={Math.max(0.8, Math.abs(Y(o) - Y(c)))} /></g>; })}</g>
+          : <polyline points={pts.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")} className="ipv2-path" data-kind="closes" />}
         <circle cx={X(n - 1)} cy={Y(last)} r={4.5} className="ipv2-dot" />
         {labs.map((l) => <text key={l.text} x={l.x} y={l.y} textAnchor={l.right ? "end" : "start"} className={"ipv2-lab" + (l.right ? "" : " is-strong")} data-chart-label>{l.text}</text>)}
       </svg>

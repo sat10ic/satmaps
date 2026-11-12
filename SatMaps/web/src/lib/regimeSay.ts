@@ -46,11 +46,11 @@ export function brakeLine(b: BrakeLike | null | undefined): string | null {
   const mult = b.strikeMultiplier ?? 1;
   const size = mult <= 0 ? "no new size" : mult < 1 ? (mult === 0.5 ? "size is halved" : `size is cut to ×${mult}`) : "full size";
   if (!b.active && b.sessions != null && b.minSessions != null && b.sessions < b.minSessions) {
-    return `Not enough sessions to judge the size brake yet (${b.sessions} of ${b.minSessions} needed), so full size`;
+    return `Not enough sessions to judge the size brake yet (${b.sessions} of ${b.minSessions} needed), so brake off`;
   }
   return b.active
     ? `Recent snipes have lost (${fmtR(b.meanR)} avg over ${b.n ?? b.window ?? "?"}), so ${size}`
-    : "Recent snipes are holding up, so full size";
+    : "Recent snipes are holding up, so brake off";
 }
 
 const PHASE_NAME: Record<string, string> = { STRIKE: "bounce window", RECOVERY: "recovering", NORMAL: "normal" };
