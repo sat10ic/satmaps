@@ -9,9 +9,9 @@ import { F10DotHeat } from "@/components/lieflat/F10DotHeat";
 import { plainName } from "@/lib/stories";
 import { themeBadgeWord, themeLabelPlain } from "@/lib/plain";
 
-interface TTMember { sym: string; role: string | null; stage: string | null; exitMode: string | null; exitWhy: string | null; rankDelta5?: number | null; laggardSpikeVeto?: boolean; retDayPct?: number | null; rsRank?: number | null; note?: string | null }
-interface Sign { on: boolean; label: string | null }
-interface TTTheme {
+export interface TTMember { sym: string; role: string | null; stage: string | null; exitMode: string | null; exitWhy: string | null; rankDelta5?: number | null; laggardSpikeVeto?: boolean; retDayPct?: number | null; rsRank?: number | null; note?: string | null }
+export interface Sign { on: boolean; label: string | null }
+export interface TTTheme {
   lens: string; name: string; n: number; members: TTMember[]; tag: string; followThroughRate: number | null; ftN: number; preRotation: boolean;
   silentSurge: { flag: boolean; daysAgo?: number | null; breadthUpPct?: number | null };
   exitPressure: { state: string; on: number; of: number; labels: string[]; rrg: Sign; breadth: Sign; followThrough: Sign; leader: Sign & { sym?: string | null } };
@@ -32,7 +32,7 @@ const dmon = (d: string) => `${Number(d.slice(8, 10))} ${MON[Number(d.slice(5, 7
 
 /* the five badges: a glyph and a word always travel with the colour */
 export type BadgeKey = "ROLLING" | "TRENDING" | "SILENT" | "EARLY" | "FADE";
-const BADGE: Record<BadgeKey, { word: string; glyph: string; cls: string; tip: string }> = {
+export const BADGE: Record<BadgeKey, { word: string; glyph: string; cls: string; tip: string }> = {
   ROLLING: { word: themeBadgeWord("ROLLING").body, glyph: "▼", cls: "is-down", tip: "Three or more of the four exit signs are on: the theme is turning down. If you hold stocks in it, take profits fast. (Tag ROLLING_OVER)" },
   TRENDING: { word: themeBadgeWord("TRENDING").body, glyph: "▲", cls: "is-up", tip: "Breakouts by this theme's stocks have mostly held over the last 60 sessions (over 60% still above the breakout close 5 sessions later)." },
   SILENT: { word: themeBadgeWord("SILENT").body, glyph: "◉", cls: "is-ink", tip: "On a flat or down market day the theme's typical stock rose a lot, most members were up and delivery was above normal: someone is buying it quietly. (Tag SILENT_SURGE)" },
@@ -49,17 +49,17 @@ export function badgesOf(t: TTTheme): BadgeKey[] {
   return b;
 }
 /* what to look at first: someone buying quietly, an early turn up, then the exit warnings (take profits), then what is trending */
-const SCORE: Record<BadgeKey, number> = { SILENT: 100, EARLY: 90, ROLLING: 70, TRENDING: 60, FADE: 8 };
-const FIRST = 5;
+export const SCORE: Record<BadgeKey, number> = { SILENT: 100, EARLY: 90, ROLLING: 70, TRENDING: 60, FADE: 8 };
+export const FIRST = 5;
 const COLLAPSED = 2;
 
-const ROLE: Record<string, string> = { ALPHA_LEADER: "leader", CHALLENGER: "challenger", SYMPATHY_LAGGARD: "laggard" };
-const STAGE: Record<string, string> = { BROKE_OUT: "broke out", COILING: "coiling tight", PULLING_BACK: "pulling back", BROKEN: "under its 50-day" };
-const EXIT: Record<string, { word: string; glyph: string; cls: string; tip: string }> = {
+export const ROLE: Record<string, string> = { ALPHA_LEADER: "leader", CHALLENGER: "challenger", SYMPATHY_LAGGARD: "laggard" };
+export const STAGE: Record<string, string> = { BROKE_OUT: "broke out", COILING: "coiling tight", PULLING_BACK: "pulling back", BROKEN: "under its 50-day" };
+export const EXIT: Record<string, { word: string; glyph: string; cls: string; tip: string }> = {
   FAST: { word: "FAST", glyph: "▼", cls: "is-down", tip: "Take profits fast." }, TIGHTEN: { word: "TIGHTEN", glyph: "", cls: "is-amber", tip: "Tighten the stop." },
   LET_RUN: { word: "LET RUN", glyph: "▲", cls: "is-up", tip: "Let it run." }, NORMAL: { word: "STANDARD", glyph: "■", cls: "is-quiet", tip: "The standard exit ladder." },
 };
-const SIGNS: [keyof Pick<TTTheme["exitPressure"], "rrg" | "breadth" | "followThrough" | "leader">, string, string][] = [
+export const SIGNS: [keyof Pick<TTTheme["exitPressure"], "rrg" | "breadth" | "followThrough" | "leader">, string, string][] = [
   ["rrg", "Rotation turning down", "the relative-rotation chart moved from leading to weakening, or its heading points down-left"],
   ["breadth", "Fewer stocks above their 20-day", "the share of members above their 20-day average fell sharply from its recent peak"],
   ["followThrough", "Breakouts not holding", "recent breakouts in this theme are failing to hold"],

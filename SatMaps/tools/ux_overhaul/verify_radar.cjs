@@ -1,12 +1,15 @@
 // RADAR verifier (UX overhaul brief 7). Usage: node tools/ux_overhaul/verify_radar.cjs [--base http://127.0.0.1:9228] [--measure OUT.json]
 // Read-only against the app: opens drawers and closes them again; never writes data. Exit 1 when any check fails.
 // --measure OUT.json writes words-on-face and visuals-on-face only (for each round's face counts).
-const { chromium } = require('C:/Users/satta/AppData/Roaming/npm/node_modules/playwright');
+// 12 Nov 2026: every #radar visit pins the classic look (?desk=classic); the clean look has its own verifier (verify_radar_clean.cjs).
+// UX_BASE sets the base (--base still wins); UX_OUT=/abs/or/relative.json writes the check results. Runs on Windows and Linux.
+const { chromium } = (() => { for (const m of [process.env.PLAYWRIGHT_PATH, 'playwright', 'C:/Users/satta/AppData/Roaming/npm/node_modules/playwright', '/opt/node22/lib/node_modules/playwright']) { if (!m) continue; try { return require(m); } catch {} } throw new Error('playwright not found: set PLAYWRIGHT_PATH'); })();
 const fs = require('node:fs');
 
-const EXE = 'C:/Users/satta/AppData/Local/ms-playwright/chromium_headless_shell-1187/chrome-win/headless_shell.exe';
+const WIN_EXE = 'C:/Users/satta/AppData/Local/ms-playwright/chromium_headless_shell-1187/chrome-win/headless_shell.exe';
+const EXE = process.platform === 'win32' && fs.existsSync(WIN_EXE) ? WIN_EXE : undefined;
 const argv = process.argv.slice(2);
-let base = 'http://127.0.0.1:9228', measureOut = null;
+let base = process.env.UX_BASE || 'http://127.0.0.1:9228', measureOut = null;
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--base') base = String(argv[++i]);
   else if (argv[i] === '--measure') measureOut = String(argv[++i]);
@@ -38,11 +41,11 @@ const FACE = () => {
 };
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: EXE, headless: true });
+  const browser = await chromium.launch(EXE ? { executablePath: EXE, headless: true } : { headless: true });
   try {
     const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
     const page = await ctx.newPage();
-    await page.goto(`${base}/#radar`, { waitUntil: 'load', timeout: 60000 });
+    await page.goto(`${base}/?desk=classic#radar`, { waitUntil: 'load', timeout: 60000 });
     await page.waitForSelector('.rd-root .rt-card', { timeout: 45000 });
     await page.waitForTimeout(1500);
     const radar = await page.evaluate(async () => (await fetch('/data/cluster_radar.json')).json());
@@ -105,6 +108,7 @@ const FACE = () => {
     const pass = results.filter((r) => r.ok).length;
     for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? '  [' + String(r.detail).slice(0, 140) + ']' : ''}`);
     console.log(`verify_radar: ${pass} of ${results.length} PASS`);
+    if (process.env.UX_OUT) fs.writeFileSync(process.env.UX_OUT, JSON.stringify({ base, pass, total: results.length, results, at: new Date().toISOString() }, null, 2));
     process.exitCode = pass === results.length ? 0 : 1;
   } finally {
     await browser.close();

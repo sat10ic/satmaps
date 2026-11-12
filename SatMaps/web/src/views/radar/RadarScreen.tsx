@@ -21,6 +21,7 @@ import { GroupConstellationPanel } from "./GroupConstellation";
 import { up20OnDates, type Up20 } from "@/lib/up20";
 import { RadarRRG } from "./RadarRRG";
 import { TickInline } from "@/components/lieflat/F5TickRows";
+import { RadarClean } from "./RadarClean";
 import type { Slice } from "@/lib/todaySlice";
 import "../today/newsprint_screens.scoped.css";
 import "../today/today.css";
@@ -30,8 +31,8 @@ import "./radar.css";
 const act = (f: () => void) => ({ role: "button", tabIndex: 0, onClick: f, onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } } });
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dmon = (d: string) => `${Number(d.slice(8, 10))} ${MON[Number(d.slice(5, 7)) - 1]}`;
-type Lens = "sub" | "super" | "emergent" | "industry" | "micro" | "illiquid";
-const LENSES: [Lens, string, string][] = [["sub", "Sub-industry", "The 87 ranked sub-industries (5+ liquid stocks)"], ["super", "Theme", "Hand-made super-themes (config/super_themes.json)"], ["emergent", "Data-found", "Clusters found from the data, across the taxonomy"], ["industry", "Industry", "The industry level"], ["micro", "Micro", "Groups under 5 stocks: shown, never ranked"], ["illiquid", "Illiquid", "Groups whose big movers trade under Rs 1 Cr a day: not scored"]];
+export type Lens = "sub" | "super" | "emergent" | "industry" | "micro" | "illiquid";
+export const LENSES: [Lens, string, string][] = [["sub", "Sub-industry", "The 87 ranked sub-industries (5+ liquid stocks)"], ["super", "Theme", "Hand-made super-themes (config/super_themes.json)"], ["emergent", "Data-found", "Clusters found from the data, across the taxonomy"], ["industry", "Industry", "The industry level"], ["micro", "Micro", "Groups under 5 stocks: shown, never ranked"], ["illiquid", "Illiquid", "Groups whose big movers trade under Rs 1 Cr a day: not scored"]];
 
 /* Seismograph: lieflat F10 Dot Heat (groups x last 30 sessions, dot area = how unusual, a tiny dot = normal or quieter, one dashed ring = the biggest spike, ink frame = moving together).
    The names and state chips stay as HTML beside it so every row is still a button. */
@@ -237,6 +238,18 @@ function RadarScreenInner({ onNav }: { onNav: (tab: string) => void }) {
   const tmGroups = useMemo(() => (R?.lenses.sub.groups ?? []).filter((g) => !g.smallN && g.rank != null).slice(0, 40), [R]);
   const rootStyle = { height: h, maxWidth: 1600, width: "100%", margin: "0 auto" } as CSSProperties;
   const a = cur?.metrics.accBreadth, dd = cur?.metrics.distBreadth;
+  const honesty = <HonestyLine screen="radar" unproven={nothingProven(["cluster_radar_states"])} what="which groups move together" doText="watch the group before its names" />;
+  const stockEl = <StockPanel sym={sym} slice={slice} onClose={() => setSym(null)} />;
+  /* clean look (12 Nov 2026): the same lens groups, states, rows and documents drawn natively in the DESK's language (RadarClean); this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app dc-root" data-screen="radar-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="radar" onNav={onNav} /></div>
+      {honesty}
+      <RadarClean R={R} lens={lens} setLens={(k) => { setLens(k); setSel(null); }} lenses={LENSES} groups={groups} cur={cur} onSel={setSel} onSym={setSym}
+        byState={byState} seisRows={seisRows} showSeis={showSeis} tmGroups={tmGroups} tradedBy={tradedBy} up20Map={up20Map}
+        eng={{ eng: ef.eng, pill: ef.pill, clear: () => ef.setEng(null) }} />
+      {stockEl}
+    </div>);
   return (
     <div className="sm-root cm-root rd-root" style={rootStyle}>
       <Masthead current="radar" onNav={onNav} />
