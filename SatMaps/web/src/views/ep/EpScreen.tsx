@@ -29,6 +29,7 @@ import { useFitRows, Band, Block, BuyBars, Holders, JumpList, Multiples, NextDay
 import { brokeShare, epVerdict, type EpLane, type Ladder } from "./epV2Data";
 import "../tonight/tonight-v2.css";
 import "./ep-v2.css";
+import { EpClean } from "./EpClean";
 
 type Fwd = Record<string, number | null>;
 export interface EpEvent { s: string; d: string; type: "EP" | "Thrust" | "Unknown"; shape: "Gap" | "Burst"; tag: string | null; q: string | null; gap: number; move: number; rvol: number; cl: number; adr: number | null;
@@ -36,7 +37,7 @@ export interface EpEvent { s: string; d: string; type: "EP" | "Thrust" | "Unknow
   age: number; state: "Holding" | "Pulled back" | "Broken"; close: number; sma20: number | null; drift: number; adrNow: number; risk: number; riskAdr: number | null; entryAdr: number | null; delayed: boolean; actionable: boolean;
   ind: string | null; sub: string | null; sector: string | null; ph: string | null; rk: number | null; rk20: number | null; rs: number | null; cpUp: number; cpDn: number; cpN: number; cp10: number; cp20: number }
 interface StudyRow { dim: string; b: string; n: number; [k: string]: number | string | null }
-interface EpData { session: string; nInd: number; rules: Record<string, number | string>; counts: Record<string, any>; study: { all: StudyRow; rows: StudyRow[]; sessions: number; from_: string; to: string; ladder: EPLadderSource }; recent: EpEvent[] }
+export interface EpData { session: string; nInd: number; rules: Record<string, number | string>; counts: Record<string, any>; study: { all: StudyRow; rows: StudyRow[]; sessions: number; from_: string; to: string; ladder: EPLadderSource }; recent: EpEvent[] }
 
 const act = (f: () => void) => ({ role: "button", tabIndex: 0, onClick: (e: { stopPropagation: () => void }) => { e.stopPropagation(); f(); }, onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } } });
 const SMALL = "(max-width: 760px)";
@@ -92,6 +93,46 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
   const eff = (() => { const s = ds.doc?.state.effective_state ?? ds.doc?.state.small_mid_state; return s ? MOOD_OF_STATE[s] ?? null : null; })();
   const large = (() => { const s = ds.doc?.state.router ?? ms.doc?.router?.state?.value; return s ? MOOD_OF_STATE[s] ?? null : null; })();
   const lane = ds.doc?.lanes?.find((l) => l.id === "EP_8_12_GAP") ?? null;
+  const drawersEl = (
+    <div className="t2-drawers" data-el="E2-DRAWERS">
+      <p className="t2-explain coherence-explainer" data-explains="ep">{EP_V2_EXPLAIN}</p>
+      <div className="t2-drow">
+        <details className="t2-drawer e2-drawer" data-el="E2-FULL" open={epTable} onToggle={(ev) => setEpTable((ev.currentTarget as HTMLDetailsElement).open)}><summary>Full study</summary>
+          {epTable && <div className="t2-dbody e2-dbody"><FullStudy D={D} currentRouterState={ds.doc?.state.effective_state ?? currentRouterState} /></div>}</details>
+        <details className="t2-drawer e2-drawer" data-el="E2-VALUES" onToggle={(ev) => setValsOpen((ev.currentTarget as HTMLDetailsElement).open)}><summary>Read all values</summary>
+          {valsOpen && <div className="t2-dbody"><ReadAll D={D} lane={lane} readyN={readyN} topG={topG.length} /></div>}</details>
+        <button type="button" className="t2-open" data-el="E2-LEARN" onClick={() => setLearn(true)}>Learn: how a jump is found →</button>
+      </div>
+    </div>
+  );
+  const modalsEl = (
+    <div className="sm-root ip-root ep-root e2-modals">
+      {item && (
+        <div className="np-scrim" onClick={() => setSel(null)}>
+          <div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={item.s} onClick={(e) => e.stopPropagation()}>
+            <EpPanel e={item} rules={D.rules} onClose={() => setSel(null)} />
+          </div>
+        </div>)}
+      {learn && <Learn D={D} onClose={() => setLearn(false)} />}
+      {more && !item && (
+        <div className="np-scrim" onClick={() => setMore(null)}>
+          <div className="sm-drawer ed-drawer e2-fulllist" role="dialog" aria-modal="true" aria-label={more === "buy" ? "Every name that can still be bought" : "Every jump, last 60 sessions"} onClick={(e) => e.stopPropagation()}>
+            <div className="e2 e2-fl"><p className="e2-flh"><b>{more === "buy" ? `Which can I still buy? · all ${C.actionable}` : `How is each jump doing? · ${list.length} of ${R.length}`}</b><button type="button" className="t2-open" onClick={() => setMore(null)}>close ✕</button></p>
+              {more === "buy" ? <BuyBars R={R} onOpen={setSel} small={small} /> : <JumpList list={list} total={R.length} nAct={C.actionable} nGrp={topG.length} typ={typ} setTyp={setTyp} stF={stF} setStF={setStF} show={show} setShow={setShow} sort={sort} setSort={setSort} q={q} setQ={setQ} sel={sel} onOpen={setSel} callWord={(s) => callWordFor(DR, s, "EARNINGS_REACTION")} hoverExtra={(s) => k1Hover(DR, s, "EARNINGS_REACTION")} />}</div>
+          </div>
+        </div>)}
+    </div>
+  );
+  /* clean look (12 Nov 2026): the same documents and the same computed rows drawn natively in the DESK's language (EpClean); this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app dc-root" data-screen="ep-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="ep" onNav={onNav} /></div>
+      <HonestyLine screen="ep" el="E-HON" what="stocks that jumped on news" doText="watch the ones that hold" files={["ep.json", "decision_strip.json", "mood_calendar.json"]} primary="ep.json" />
+      <EpClean D={D} list={list} ds={ds.doc} cal={cal.doc} ms={ms.doc} marketReady={ds.ready && cal.ready && ms.ready} eff={eff} large={large} lane={lane}
+        typ={typ} setTyp={setTyp} stF={stF} setStF={setStF} show={show} setShow={setShow} sort={sort} setSort={setSort} q={q} setQ={setQ} allStates={allStates} setAllStates={setAllStates} nGrp={topG.length}
+        callWord={(s) => callWordFor(DR, s, "EARNINGS_REACTION")} hoverExtra={(s) => k1Hover(DR, s, "EARNINGS_REACTION")} onOpen={setSel} drawers={drawersEl} />
+      {modalsEl}
+    </div>);
   return (
     <div className="satmaps-app t2-root e2-root" data-screen="ep-v2">
       <div className="sm-root"><Masthead current="ep" onNav={onNav} /></div>
@@ -109,33 +150,9 @@ export function EpScreen({ onNav }: { onNav: (t: string) => void }) {
           <Block n={4} q="How is each jump doing?" el="E2-B4"><JumpList list={list} total={R.length} nAct={C.actionable} nGrp={topG.length} typ={typ} setTyp={setTyp} stF={stF} setStF={setStF} show={show} setShow={setShow} sort={sort} setSort={setSort} q={q} setQ={setQ} sel={sel} onOpen={setSel} callWord={(s) => callWordFor(DR, s, "EARNINGS_REACTION")} hoverExtra={(s) => k1Hover(DR, s, "EARNINGS_REACTION")} limit={listN} onMore={() => setMore("list")} listRef={listRef} /></Block>
           <Block n={5} q="Did the next day confirm?" el="E2-B5"><NextDay R={R} rows={D.study.rows} onOpen={setSel} /></Block>
         </div>
-        <div className="t2-drawers" data-el="E2-DRAWERS">
-          <p className="t2-explain coherence-explainer" data-explains="ep">{EP_V2_EXPLAIN}</p>
-          <div className="t2-drow">
-            <details className="t2-drawer e2-drawer" data-el="E2-FULL" open={epTable} onToggle={(ev) => setEpTable((ev.currentTarget as HTMLDetailsElement).open)}><summary>Full study</summary>
-              {epTable && <div className="t2-dbody e2-dbody"><FullStudy D={D} currentRouterState={ds.doc?.state.effective_state ?? currentRouterState} /></div>}</details>
-            <details className="t2-drawer e2-drawer" data-el="E2-VALUES" onToggle={(ev) => setValsOpen((ev.currentTarget as HTMLDetailsElement).open)}><summary>Read all values</summary>
-              {valsOpen && <div className="t2-dbody"><ReadAll D={D} lane={lane} readyN={readyN} topG={topG.length} /></div>}</details>
-            <button type="button" className="t2-open" data-el="E2-LEARN" onClick={() => setLearn(true)}>Learn: how a jump is found →</button>
-          </div>
-        </div>
+        {drawersEl}
       </main>
-      <div className="sm-root ip-root ep-root e2-modals">
-        {item && (
-          <div className="np-scrim" onClick={() => setSel(null)}>
-            <div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={item.s} onClick={(e) => e.stopPropagation()}>
-              <EpPanel e={item} rules={D.rules} onClose={() => setSel(null)} />
-            </div>
-          </div>)}
-        {learn && <Learn D={D} onClose={() => setLearn(false)} />}
-        {more && !item && (
-          <div className="np-scrim" onClick={() => setMore(null)}>
-            <div className="sm-drawer ed-drawer e2-fulllist" role="dialog" aria-modal="true" aria-label={more === "buy" ? "Every name that can still be bought" : "Every jump, last 60 sessions"} onClick={(e) => e.stopPropagation()}>
-              <div className="e2 e2-fl"><p className="e2-flh"><b>{more === "buy" ? `Which can I still buy? · all ${C.actionable}` : `How is each jump doing? · ${list.length} of ${R.length}`}</b><button type="button" className="t2-open" onClick={() => setMore(null)}>close ✕</button></p>
-                {more === "buy" ? <BuyBars R={R} onOpen={setSel} small={small} /> : <JumpList list={list} total={R.length} nAct={C.actionable} nGrp={topG.length} typ={typ} setTyp={setTyp} stF={stF} setStF={setStF} show={show} setShow={setShow} sort={sort} setSort={setSort} q={q} setQ={setQ} sel={sel} onOpen={setSel} callWord={(s) => callWordFor(DR, s, "EARNINGS_REACTION")} hoverExtra={(s) => k1Hover(DR, s, "EARNINGS_REACTION")} />}</div>
-            </div>
-          </div>)}
-      </div>
+      {modalsEl}
     </div>
   );
 }

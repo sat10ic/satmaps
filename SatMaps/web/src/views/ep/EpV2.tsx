@@ -16,8 +16,8 @@ export interface MoodCal { tonight_session?: string; sessions?: Record<string, C
 export interface MState { session?: string; router?: { state?: { value?: string } }; phase?: { value?: string }; days_since_flush?: { value?: number } }
 
 const PHASE_PLAIN: Record<string, string> = { BOUNCE: "rebounding" };
-const dm = (d: string) => `${Number(d.slice(8))} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(d.slice(5, 7)) - 1]}`;
-const TYPE_PLAIN: Record<string, string> = { EP: "on news", Thrust: "without news", Unknown: "news not checked" };
+export const dm = (d: string) => `${Number(d.slice(8))} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(d.slice(5, 7)) - 1]}`;
+export const TYPE_PLAIN: Record<string, string> = { EP: "on news", Thrust: "without news", Unknown: "news not checked" };
 export const ST_HOVER: Record<HoldState, string> = { Holding: "Holding: above the 70% line of the jump day and above the 20-day average.", "Pulled back": "Pulled back: under the 70% line or the 20-day average, still above the jump-day low.", Broken: "Gave it back: closed under the jump-day low." };
 
 /* one glyph per hold state, used by the waffle, the buy bars, the list and the next-day strip */

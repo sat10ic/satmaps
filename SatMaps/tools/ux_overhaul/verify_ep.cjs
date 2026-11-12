@@ -1,12 +1,13 @@
 // EP v2 verifier (overhaul v2, 9 Nov 2026). Element manifest from design/ux_overhaul/briefs/V2_EP_2026-11.md section 7.
-// Usage: UX_BASE=http://127.0.0.1:5202 [UX_CDP=http://127.0.0.1:9223] node tools/ux_overhaul/verify_ep.cjs
+// Usage: UX_BASE=http://127.0.0.1:5202 [UX_OUT=<dir>] [UX_CDP=http://127.0.0.1:9223] node tools/ux_overhaul/verify_ep.cjs
+// The classic look is pinned with ?desk=classic (the clean look is checked by verify_ep_clean.cjs).
 // Read-only against the app; writes design/screens/overhaul/ep/v2_interaction_checks.json.
 const {verifyCoherence} = require('./coherence_verify.cjs');
 const { chromium } = require('C:/Users/satta/AppData/Roaming/npm/node_modules/playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
-const out = path.join(root, 'design/screens/overhaul/ep');
+const out = process.env.UX_OUT || path.join(root, 'design/screens/overhaul/ep');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:5197';
 const EXE = 'C:/Users/satta/AppData/Local/ms-playwright/chromium_headless_shell-1187/chrome-win/headless_shell.exe';
 const checks = [];
@@ -40,7 +41,7 @@ function visuals() {
   const page = await ctx.newPage();
   const errors=[]; page.on('pageerror', e=>errors.push(e.message));
   try {
-    await page.goto(`${BASE}/#ep`);
+    await page.goto(`${BASE}/?desk=classic#ep`);
     await page.locator('[data-el=E2-WAFFLE]').waitFor({timeout:20000});
     await page.locator('[data-ribbon]').first().waitFor({timeout:20000});
     await page.waitForTimeout(1200);
@@ -175,6 +176,7 @@ function visuals() {
     check(errors.length===0, 'No runtime page errors', errors);
   } catch(e) { checks.push({pass:false, error:String(e.stack||e)}); }
   finally { try { await ctx.close(); } catch {} if (!process.env.UX_CDP) await browser.close(); }
+  fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out,'v2_interaction_checks.json'), JSON.stringify(checks,null,2));
   for (const c of checks) console.log(`${c.pass?'PASS':'FAIL'}  ${c.message ?? c.error}${c.pass?'':'  '+JSON.stringify(c.details ?? '').slice(0,300)}`);
   console.log(`${checks.filter(c=>c.pass).length} of ${checks.length} PASS`);
