@@ -35,9 +35,11 @@ def load_panel():
         raw.append(day)
     N = len(syms)
     O, Hh, L, C, V, TO, RET = (np.full((T, N), np.nan) for _ in range(7))
+    DQ, NT, AV = (np.full((T, N), np.nan) for _ in range(3))     # delivered quantity, number of trades, the day's average price (footprint inputs; not used by the stalk score)
     for t, day in enumerate(raw):
         for s, r in day.items():
             j = idx[s]; O[t, j], Hh[t, j], L[t, j], C[t, j] = r["o"], r["h"], r["l"], r["c"]; V[t, j] = r.get("v") or np.nan; TO[t, j] = r.get("turn") or np.nan; RET[t, j] = r["c"] / r["prev"] - 1
+            DQ[t, j] = r.get("dq") or np.nan; NT[t, j] = r.get("trades") or np.nan; AV[t, j] = r.get("avg") or np.nan
     del raw
     RET[np.abs(RET) > 0.25] = np.nan                              # corporate actions and bad prints
     # chained close: last raw close, walked backwards by each day's own return
@@ -50,7 +52,7 @@ def load_panel():
     lnc = np.log(AC)
     theme_ids = {}; th = np.array([theme_ids.setdefault(th_map.get(s) or "?", len(theme_ids)) for s in syms]); q_id = theme_ids.get("?", -1)
     mkt = np.nanmedian(RET, axis=1)
-    for k, v in dict(dates=dates, T=T, N=N, syms=syms, th_map=th_map, th=th, q_id=q_id, theme_ids=theme_ids, O=O, Hh=Hh, L=L, C=C, V=V, TO=TO, RET=RET, AC=AC, AO=AO, AH=AH, AL=AL, rng=rng, cir=cir, lnc=lnc, mkt=mkt).items(): setattr(P, k, v)
+    for k, v in dict(dates=dates, T=T, N=N, syms=syms, th_map=th_map, th=th, q_id=q_id, theme_ids=theme_ids, O=O, Hh=Hh, L=L, C=C, V=V, TO=TO, RET=RET, AC=AC, AO=AO, AH=AH, AL=AL, rng=rng, cir=cir, lnc=lnc, mkt=mkt, DQ=DQ, NT=NT, AV=AV).items(): setattr(P, k, v)
     return P
 
 def score_day(P, t):

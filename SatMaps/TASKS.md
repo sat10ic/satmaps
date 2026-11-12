@@ -10,6 +10,21 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — polymorphic winner study: types x market state, with delivery and ticket-size traits (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-winners-poly-20261112-022
+
+Owner, 12 Nov: "adopt a polymorphic nature to figure out why those big moves happened, if there's any way it can be detected by our tool (current arsenal in our engine or something additional)".
+
+- [x] `web/tools/winners_polymorphic.py` -> `design/data/winners_polymorphic.json` (339 sessions, 332,589 liquid stock-days; base FAST 2.06%, BIG 0.77%). `stalk_core.load_panel` now also carries delivered quantity, trade count and the day's average price from the daily files.
+- **Where the winners come from (type the evening before: share of stock-days -> FAST rate, crash rate, share of all FAST winners)**: QUIET 57.3% -> 1.15%, 1.83%, **31.9% of winners**; BOUNCE 11.3% -> 4.22%, 5.12%, 23.1%; NEAR_HIGH 17.4% -> 2.27%, 3.78%, 19.2%; IN_MOTION 6.5% -> 4.95%, 8.93%, 15.7%; PULLBACK 5.1% -> 2.21%, 4.43%, 5.5%; YOUNG 2.4% -> 3.88%, 5.48%, 4.6%.
+- **State changes the type**: BOUNCE in falling markets 5.47% FAST and 9.1 winners a day (the largest single source); IN_MOTION in falling markets 8.41% FAST but 16.72% crash; NEAR_HIGH is the calmest (crash 2.91% in choppy).
+- **New traits from the daily files (FAST multiple, crash multiple)**: 5+ members of the same theme up 5%+ today: 2.3x, crash 1.1x (the one trait that raises hits without raising crashes); 4+ up-closes on heavy delivery in 10 sessions: 1.9x, crash 1.9x; ticket size 1.6x its own normal: 1.5x, crash 1.8x; delivery z above 1: 1.4x, crash 1.3-1.6x. Delivery-share lift and closing lift: no useful pattern pooled.
+- **Cell-specific rankings, out of sample** (fitted on the first 203 sessions inside each cell, scoring hit rate minus half the crash rate; top 4 a day on 15 Apr to 29 Oct 2026; 10-session move over the median stock from the next open): NEAR_HIGH|choppy +3.5% (range +1.6 to +6.8), BIG 4.4%, crash 3.8% (traits: daily range 5-6.5%, 4+ heavy-delivery up-closes, up 10-20% in 5 sessions); IN_MOTION|choppy +2.5% (+0.9 to +6.4), FAST 10.6% vs cell base 5.2%, crash 8.8% (loose range, up 20%+ in 5 sessions, delivery z 1-2, big day today); NEAR_HIGH|rising +2.1% (+0.8 to +3.2); QUIET|rising +1.7% (+0.6 to +2.5), FAST 3.9% vs base 1.3%; BOUNCE|choppy +1.0% (+0.1 to +1.9). **Every falling-market cell lost out of sample** (-1.0% to -3.0%, crash 7% to 21%) although three of them had paid on the early sessions. Cells with too few early winners to fit: YOUNG (all), IN_MOTION rising and falling, PULLBACK rising and choppy.
+- Routed list (cells that paid 1%+ early; 7.6 picks a day): +1.6% (+0.5 to +3.1); rising +1.9%, choppy +3.5%, falling -2.2%. Test window: 71 rising, 40 choppy, 25 falling sessions, so the choppy and falling cells rest on few days.
+- **Engine arsenal this maps to**: group ignition = `theme_tells.json` basketIgnition / breadthThrust / silentSurge (today marked UNTESTED, display only); heavy-delivery up-closes and ticket size = the Presence / footprint family; IN_MOTION = continuation rules (Umang recursion, Manas D2 continuation, EP hold); BOUNCE = the undercut / shakeout / oversold rules the gate switches off in a trending state; YOUNG = the IPO base lane. **Missing arsenal**: a catalyst feed. A third of winners come from QUIET stocks with nothing visible in price, volume or delivery the evening before; results, order wins and filings (the spec's Reg 30 order-drift item) are local-only data.
+- [ ] OWNER DECISIONS: (1) build a "movers" lane on the DESK routed by type x state, each cell with its own hit rate, crash rate and stand-aside rule in falling markets; (2) promote group ignition from display-only to a scored input; (3) next study: act on day one (82.8% of winners had 10%+ left after the first day); (4) ASK LOCAL: join the announcements archive to label QUIET winners with a catalyst.
+
 ## 12 Nov 2026 — winner-first study: who makes +15% in 5 sessions, and could it be seen the evening before (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-winners-20261112-021
