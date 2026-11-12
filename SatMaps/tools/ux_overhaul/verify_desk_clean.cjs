@@ -95,6 +95,17 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
       const ttl = await page.locator('[data-el=DC-FOLLOW] h2').innerText(), bl = FU.counts.by_list;
       check(Object.keys(fr).length === FU.rows.length && FU.rows.every((r) => { const u = fr[`${r.list}|${r.s}`]; return u && u[0] === r.last && u[1] === r.status && u[2] === r.move_pct; }) && ttl.startsWith(`${FU._meta.sessions_after.length} `) && ttl.includes(`${bl['stalk list'].triggered} of ${bl['stalk list'].n} stalk names`) && ttl.includes(`${bl['watch list'].stopped} of ${bl['watch list'].n} watch names`), `${t} follow-up rows and headline = followup.json (latest close, status, move, counts by list)`, ttl);
     }
+    /* paper ledger: headline counts, per-rule counts and every drawn row against paper_ledger.json */
+    {
+      const PL = data('paper_ledger.json'); await page.waitForSelector('[data-el=DC-PAPER] [data-sym]', { timeout: 15000 }).catch(() => {});
+      const f = PL.summary.filter((x) => x.window === 'forward'), tot = (k) => f.reduce((a, x) => a + x[k], 0);
+      const ttl = await page.locator('[data-el=DC-PAPER] h2').innerText();
+      const cols = await page.$$eval('[data-el=DC-PAPER-COLS] [data-engine][data-closed]', (els) => els.map((e) => [e.dataset.engine, Number(e.dataset.closed), Number(e.dataset.open), Number(e.dataset.waiting)]));
+      const rws = await page.$$eval('[data-el=DC-PAPER-COLS] .dc-pp-r', (els) => els.map((e) => [e.dataset.engine, e.dataset.sym, e.dataset.date, e.dataset.status, e.dataset.ret]));
+      const byKey = Object.fromEntries(PL.rows.map((r) => [`${r.engine}|${r.sym}|${r.signal_date}`, r]));
+      check(ttl.includes(`${tot('waiting')} waiting`) && ttl.includes(`${tot('open')} running`) && ttl.includes(`${tot('closed')} closed`) && cols.length === f.length && cols.every(([e, c, o, w]) => { const s = f.find((x) => x.engine === e); return s && s.closed === c && s.open === o && s.waiting === w; }), `${t} paper ledger headline and per-rule counts = paper_ledger.json`);
+      check(rws.length > 0 && rws.every(([e, s, d, st, ret]) => { const r = byKey[`${e}|${s}|${d}`]; return r && r.status === st && (r.ret_pct == null ? ret === '' : Number(ret) === r.ret_pct); }), `${t} every paper row drawn = its ledger row (status, move) (${rws.length} rows)`);
+    }
     /* stalk board: rows, map dots and the theme list against stalk.json */
     {
       const SK = data('stalk.json'); await page.waitForSelector('[data-el=DC-STALK-ROWS] [data-sym]', { timeout: 15000 }).catch(() => {});

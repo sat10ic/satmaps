@@ -22,7 +22,9 @@ class Panel: pass
 def load_panel():
     P = Panel()
     import os
-    ss = B.sessions(since=os.environ.get("STALK_SINCE") or None); dates = [d for d, _ in ss]; T = len(ss)   # STALK_SINCE=YYYY-MM-DD limits the window (regression runs)
+    ss = B.sessions(since=os.environ.get("STALK_SINCE") or None)
+    if os.environ.get("STALK_UNTIL"): ss = [x for x in ss if str(x[0]) <= os.environ["STALK_UNTIL"]]     # STALK_UNTIL=YYYY-MM-DD: frozen-rule tests on older history
+    dates = [d for d, _ in ss]; T = len(ss)   # STALK_SINCE=YYYY-MM-DD limits the window (regression runs)
     th_map = {s: v.get("th") for s, v in json.loads((PUB / "setups.json").read_text(encoding="utf-8"))["stocks"].items()}
     syms, idx = [], {}
     raw = []

@@ -4,6 +4,7 @@
      keys files by the date inside them, so duplicates are harmless)
   2. build_stalk_live.py    fresh stalk list on the latest session, saved under design/data/stalk_lists/
   3. sync_bhav_followup.py  candles for desk names, and where the payload session's lists closed since
+  4. paper_ledger.py        forward paper ledger for the three frozen candidates (no real orders)
   (--replay also re-runs stalk_hindcast.py; about 40 s)
 The nightly's own lists (watch list, plans, market state) are NOT rebuilt here: they need the local machine.
 Usage: BHAV=<folder> python web/tools/cloud_sync.py [--days 30] [--replay]
@@ -27,7 +28,7 @@ def main():
     if not BHAV: raise SystemExit("set BHAV to the folder that holds the bhavcopy files")
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 10
     fetch(days)
-    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py"]
+    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py"]
     for s in steps:
         r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(H, s)], capture_output=True, text=True)
         print(f"== {s}: rc {r.returncode}"); print("\n".join((r.stdout or r.stderr).strip().splitlines()[:3 if r.returncode == 0 else 12]))

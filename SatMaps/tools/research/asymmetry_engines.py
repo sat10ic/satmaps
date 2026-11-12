@@ -33,6 +33,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "web" / "tools"))
 from stalk_core import load_panel, score_day, DATA
+import engine_rules as ER
 MAXH = 40
 
 def boot(xs, n=2000, block=5, seed=6):
@@ -51,51 +52,14 @@ def main():
     k = 2 / 11; E10 = np.full((T, N), np.nan); e = np.full(N, np.nan)
     for t in range(T): e = np.where(np.isfinite(AC[t]), np.where(np.isfinite(e), k * AC[t] + (1 - k) * e, AC[t]), e); E10[t] = e
     first = np.array([np.argmax(np.isfinite(C[:, j])) if np.isfinite(C[:, j]).any() else T for j in range(N)])
-    sig = []; prevS = None; last_in = {}
-    def add(name, t, j, stop, adr, state, liq):
-        key = (name, j)
-        if key in last_in and t - last_in[key] <= 10: last_in[key] = t; return
-        last_in[key] = t; sig.append({"set": name, "t": t, "j": int(j), "stop": float(stop), "adr": float(adr), "state": state})
-    liq_of = {}
+    ctx = ER.prep(P); sig = []; prevS = None; lock = ER.Lockout(); liq_of = {}
     for t in range(126, T - MAXH - 2):
         S = score_day(P, t)
         if S is None or prevS is None: prevS = S; continue
-        B = prevS; adr = S["adr"]; liq_of[t] = S["liq"]
-        with np.errstate(all="ignore"):
-            vx = V[t] / np.nanmedian(V[t - 50:t], axis=0); dz = (lDQ[t] - np.nanmean(lDQ[t - 20:t], axis=0)) / np.nanstd(lDQ[t - 20:t], axis=0)
-            zs = np.stack([(lDQ[u] - np.nanmean(lDQ[u - 20:u], axis=0)) / np.nanstd(lDQ[u - 20:u], axis=0) for u in range(t - 9, t + 1)]); acc = ((zs > 1) & (RET[t - 9:t + 1] > 0)).sum(axis=0)
-        r5 = AC[t] / AC[t - 5] - 1; mk5 = np.nanmedian(r5[S["liq"]]); th5 = np.full(N, np.nan); thh = np.zeros(N)
-        for g in np.unique(P.th[S["liq"]]):
-            if g == P.q_id: continue
-            m = S["liq"] & (P.th == g)
-            if m.sum() >= 4: th5[m] = (np.nanmedian(r5[m]) - mk5) * 100; thh[m] = (RET[t][m] >= 0.05).sum()
-        thh_other = thh - (RET[t] >= 0.05)
-        fhb = (AC[t - 1] / np.nanmax(AH[t - 120:t], axis=0) - 1) * 100; r20b = (AC[t - 1] / AC[t - 21] - 1) * 100; young = (t - 1 - first) <= 120
-        ty = np.where(young, 0, np.where((fhb <= -30) & (B["rs"] < 50), 1, np.where((r20b >= 20) | ((B["rs"] >= 90) & (B["below"] <= 0)), 2, np.where((B["rs"] >= 70) & (B["below"] > 0) & (B["below"] <= 3), 3, np.where((B["rs"] >= 70) & (B["below"] > 3), 4, 5)))))
-        mid = (AH[t] + AL[t]) / 2; prior5 = (RET[t - 10:t] >= 0.05).sum(axis=0); ret5b = AC[t - 1] / AC[t - 6] - 1; gshare = (AO[t] / AC[t - 1] - 1) / RET[t]
-        ign = S["liq"] & (RET[t] >= 0.05) & (vx >= 2) & (cir[t] >= 0.7)
-        gated = ign & (S["state"] != "falling") & (ret5b <= 0.15) & (RET[t] <= 0.10) & (vx <= 8) & ~(dz > 3) & (prior5 < 2)
-        a_core = gated & ((ty == 5) | (ty == 3)) & (prior5 == 0) & (RET[t] <= 0.09) & (vx <= 5)
-        a_group = a_core & (thh_other >= 2)
-        a_full = a_group & (cir[t] >= 0.85) & (cir[t] <= 0.95) & (gshare >= 0.4) & (gshare <= 0.7) & (dz >= 1) & (dz <= 2.5)
-        for name, m in (("IGN", ign), ("GATED", gated), ("A_CORE", a_core), ("A_GROUP", a_group), ("A_FULL", a_full)):
-            for j in np.where(m)[0]: add(name, t, j, mid[j], adr[j], S["state"], None)
-        eb = S["liq"] & (S["rs"] >= 70) & (S["below"] > 0) & (S["below"] <= 3) & (acc >= 4) & (adr >= 4) & (adr <= 6.5) & (th5 > 0) & (S["state"] != "falling")
-        for j in np.where(eb)[0]: add("ENGINE_B", t, j, AC[t, j] * (1 - 1.5 * adr[j] / 100), adr[j], S["state"], None)
-        # AVWAP setup
-        hi5 = np.nanmax(AH[t - 5:t], axis=0); trig = S["liq"] & (RET[t] >= 0.04) & (AC[t] > hi5) & (cir[t] >= 0.6) & (vx >= 1.5)
-        for j in np.where(trig)[0]:
-            w = AH[t - 60:t, j]
-            if not np.isfinite(w).any(): continue
-            idx = t - 60 + int(np.nanargmax(w)); L = t - idx; hh = AH[idx, j]; lowp = np.nanmin(AL[max(0, idx - 30):idx + 1, j])
-            if not (lowp > 0 and hh / lowp - 1 >= 0.30 and 12 <= L <= 45): continue
-            if (hh - np.nanmin(AL[idx + 1:t, j])) / hh > 0.25: continue
-            vv = V[idx:t, j]; pv = AVa[idx:t, j] * vv
-            if not np.isfinite(pv).any(): continue
-            avwap = np.nansum(pv) / np.nansum(vv[np.isfinite(pv)]); span5 = (np.nanmax(AH[t - 5:t, j]) / np.nanmin(AL[t - 5:t, j]) - 1) * 100 / adr[j]
-            if not np.all(AC[t - 5:t, j] >= avwap) or span5 > 2.0: continue
-            cl = float(np.nanmin(AL[t - 5:t, j])); add("AVWAP", t, j, cl, adr[j], S["state"], None)
-            if span5 <= 1.2: add("AVWAP_TIGHT", t, j, cl, adr[j], S["state"], None)
+        liq_of[t] = S["liq"]
+        for name, rows in ER.day_signals(P, t, S, prevS, ctx).items():       # rules live in web/tools/engine_rules.py (shared with the paper ledger)
+            for j, stop, adr in rows:
+                if lock.take(name, t, j): sig.append({"set": name, "t": t, "j": j, "stop": stop, "adr": adr, "state": S["state"]})
         prevS = S
     def run_exit(j, e, entry, stop0, adr, mode):
         """returns (trade return, exit session index). e = entry session (fill at `entry` on that session)."""

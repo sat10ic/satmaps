@@ -268,3 +268,15 @@
 .dc-ep-0 { top: -1px; bottom: -1px; width: 1.5px; background: var(--dc-ink); } .dc-ep-w { top: 7px; height: 2px; background: var(--dc-ink3); } .dc-ep-b { top: 4px; height: 8px; background: var(--dc-grey); opacity: .5; } .dc-ep-d { background: var(--dc-grey); }
 .dc-ep.is-good .dc-ep-b, .dc-ep.is-good .dc-ep-d { background: var(--dc-teal); } .dc-ep.is-good .dc-ep-b { opacity: .35; }
 @media (max-width: 900px) { .dc-evid { grid-template-columns: minmax(0, 1fr); } }
+/* forward paper ledger */
+.dc-pp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.dc-pp-prog { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; font-size: 13px; } .dc-pp-prog > span { flex: 1; height: 6px; border-radius: 3px; background: var(--dc-grey-soft); overflow: hidden; } .dc-pp-prog i { display: block; height: 100%; background: var(--dc-ink); } .dc-pp-prog b { font-weight: 600; white-space: nowrap; }
+.dc-pp-res { margin: 0 0 8px; font-size: 13px; color: var(--dc-ink2); } .dc-pp-res b.is-up { color: var(--dc-teal); } .dc-pp-res b.is-dn { color: var(--dc-amber); }
+.dc-pp-r { display: grid; grid-template-columns: 96px minmax(40px, 1fr) minmax(0, 1.5fr); gap: 8px; align-items: center; padding: 3px 0; font-size: 13px; }
+.dc-pp-t { position: relative; height: 14px; border-radius: 3px; background: var(--dc-page); } .dc-pp-t > i { position: absolute; display: block; }
+.dc-pp-zero { top: -2px; bottom: -2px; width: 1.5px; background: var(--dc-ink); } .dc-pp-stop { top: 1px; bottom: 1px; width: 0; border-left: 2px dashed var(--dc-amber); }
+.dc-pp-bar { top: 5px; height: 4px; } .dc-pp-bar.is-up, .dc-pp-dot.is-up { background: var(--dc-teal); } .dc-pp-bar.is-dn, .dc-pp-dot.is-dn { background: var(--dc-amber); }
+.dc-pp-dot { top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; } .dc-pp-dot.is-closed { border-radius: 2px; }
+.dc-pp-w { color: var(--dc-ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dc-pp-r.is-gap { opacity: 0.55; } .dc-pp-r.is-no-entry .dc-fw-s { font-weight: 400; color: var(--dc-ink3); }
+@media (max-width: 1100px) { .dc-pp { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .dc-pp-r { grid-template-columns: 96px minmax(0, 1fr); } .dc-pp-w { grid-column: 1 / -1; white-space: normal; overflow: visible; margin-top: -2px; } }

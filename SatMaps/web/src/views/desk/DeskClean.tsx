@@ -9,6 +9,7 @@ import { PART_ORDER, tipProps, TipProvider, useTip } from "./dash";
 import { Candles } from "@/components/charts/Candles";
 import { BreadthLine, EdgeSlopes, Timing, type MonitorFile } from "./DeskForms";
 import { firedAsFollow, FollowUp, StalkEvidence, StalkMap, StalkRows, ThemeMap, type FollowFile, type StalkFile } from "./DeskStalk";
+import { PaperLedger, type PaperFile } from "./PaperLedger";
 import { EngineChips, Router, useJson, type ExitFile, type TeachersFile } from "./Router";
 import { loadBars, type BarSet } from "@/lib/bars";
 import { REGIME_WORD, type EdgeBookFile, type EdgeFamily } from "./EdgeBook";
@@ -192,7 +193,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   const best = [...here].sort((a, b) => (b.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0) - (a.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0))[0];
   const bestCell = best && tonightReg ? best.by_regime[tonightReg] : undefined;
   const focus = cv?.focus ?? [], bench = cv?.bench ?? [];
-  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"), stalk = useJson<StalkFile>("stalk.json"), follow = useJson<FollowFile>("followup.json"); const [stk, setStk] = useState<string | null>(null); const hotThemes = (stalk?.themes ?? []).filter((x) => x.state.startsWith("quiet buying, price")); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
+  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"), stalk = useJson<StalkFile>("stalk.json"), follow = useJson<FollowFile>("followup.json"); const paper = useJson<PaperFile>("paper_ledger.json"); const [stk, setStk] = useState<string | null>(null); const hotThemes = (stalk?.themes ?? []).filter((x) => x.state.startsWith("quiet buying, price")); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
   const cur = focus.find((r) => r.s === sel) ?? focus[0] ?? null;
   const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
   const p = sizeParts(Number(d.st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
@@ -253,6 +254,12 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
           <Card el="DC-FOLLOW" span="is-12" title={`${n} ${n === 1 ? "session" : "sessions"} on: ${st ? `${st.triggered} of ${st.n} stalk names closed strong above their trigger` : ""}${st && w ? "; " : ""}${w ? `${w.stopped} of ${w.n} watch names stopped out` : ""}`}
             sub={<>Lists made on the {day(follow._meta.base_session)} close, prices to {day(follow._meta.asof)} from NSE’s daily file · each line runs from the close then to the close now, measured from the name’s own trigger · the lists themselves are not rebuilt here · not enough sessions yet to judge the lists</>}>
             <FollowUp f={follow} onOpen={onOpen} />
+          </Card>); })() : null}
+
+          {paper?.rows?.length ? (() => { const f = paper.summary.filter((x) => x.window === "forward"), tot = (k: "waiting" | "open" | "closed") => f.reduce((a, x) => a + x[k], 0); return (
+          <Card el="DC-PAPER" span="is-12" title={`Paper trades, no real money: ${tot("waiting")} waiting, ${tot("open")} running, ${tot("closed")} closed`}
+            sub={<>Three rules fixed on the {day(paper._meta.frozen_on)} close and graded each evening from NSE’s daily file · bar = move since the paper entry, dashed = stop, square = finished · stop first, else sold at the 10th session close · faded = signalled before the rules were fixed, never counted</>}>
+            <PaperLedger p={paper} onOpen={onOpen} />
           </Card>); })() : null}
 
           <Card el="DC-ROUTER" span="is-12" title="Tonight’s market state decides which rules run" sub={<>One square per rule, in four coach lanes · the state switches rules on and off and changes how a trade is managed · flip the state to see the other playbook · coach rules are untested here: they point attention, the edge card below is the evidence</>}>
