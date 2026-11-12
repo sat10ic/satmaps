@@ -10,6 +10,18 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — day-one study and the high-movers report (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-highmovers-report-20261112-023
+
+- [x] `web/tools/winners_dayone.py` -> `design/data/winners_dayone.json`. Ignition = up 5%+ on at least twice the 50-session median volume, close in the top 30% of the range; entry at the next open. 20 Jun 2025 to 28 Oct 2026: 6,111 ignitions, 18.1 a day. Only 21.6% of the 6,800 FAST winners began with such a day.
+- From the next open: 10%+ within 5 sessions 11.93% (any liquid stock 5.21%); 15%+ 4.84% (1.77%); crash 8.49% (3.26%). 10-session move over the median stock +0.21% (range -0.21 to +0.71); median -0.55%; 47.3% beat the median stock. Raw result a trade: no stop -0.44% (-1.44 to +0.49); stop at the ignition day's low -0.50%; at its midpoint -0.52% (-0.95 to -0.12).
+- By state: rising +0.98% (+0.35 to +1.43), choppy -0.01%, falling -0.33%. Cells clear of zero: QUIET in rising +1.84% (+1.07 to +2.65); IN_MOTION in rising +2.18% (+0.43 to +3.59). Out-of-sample ranking of the day's ignitions (top 4): -0.28% (-1.00 to +0.95) against +0.89% for buying every ignition, crash 13.27% against 9.18%: the ranking made it worse.
+- Reading: a general day-one trigger has no edge; bigger ignition days and heavier volume multiples crash more; a first ignition (none in the prior 10 sessions) crashes least (5.9%).
+- [x] **Report: `design/HIGH_MOVERS_STUDY_2026-11-12.md`** (14 sections; generated from the three result files, so each table is the file's own numbers): base rates, why the stalk list missed the winners, traits the evening before, pooled ranking with crash rate and trade simulation, six types x three market states, delivery / ticket / group-ignition traits, cell rankings and routed list on unseen sessions, the day-one study, engine arsenal map, limits, decisions.
+- Correction to my chat summary of the polymorphic study: "Bounce in rising" was also not ranked (too few early winners); I had listed only young, in-motion and pullback cells.
+- [ ] OWNER DECISIONS carried in the report's section 13.
+
 ## 12 Nov 2026 — polymorphic winner study: types x market state, with delivery and ticket-size traits (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-winners-poly-20261112-022
