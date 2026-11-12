@@ -33,6 +33,7 @@ import { ipoClassFor } from "@/lib/polyEngine";
 import { HoverTerm } from "@/components/HoverTerm";
 import { IpoBand, IpoMoodBlock, Block, type IpoStrip, type IpoCal, type IpoMState } from "./IpoV2Face";
 import "../tonight/tonight-v2.css";
+import { IpoClean } from "./IpoClean";
 import { breadthSentence, stateSentence, ipoSpecialistWord, shapeWord } from "@/lib/plain";
 
 export type Check = [string, boolean, string];
@@ -138,31 +139,9 @@ export function IpoScreen({ onNav }: { onNav: (t: string) => void }) {
   const barRows: BarRow[] = (["rest", "up", "down"] as const).map((k) => ({ k, label: ({ rest: "resting", up: "rising", down: "falling" } as Record<string, string>)[k]!, n: restL.filter((x) => ipoState(x) === k).length }));
   const pickState = (k: string) => { setFilt({ state: k as IpoState }); setDrawer("all"); };
   const DRAWERS: [DrawerKey, string][] = [["all", `All ${real.length} listings`], ["todo", "What to do"], ["changed", "Changed this week"], ["rs", "Leading before price"], ["ladder", "After a breakout"], ["learn", "Learn the bases"]];
-  return (
-    <div className="sm-root ip-root" style={rootStyle}>
-      <Masthead current="ipo" onNav={onNav} />
-      <HonestyLine screen="ipo" what="recent IPOs and how they trade" doText="watch the ones holding up" />
-      <main className="i2" data-el="I2-FACE">
-        <IpoBand ds={strip.doc} cal={cal.doc} ms={marketStateDoc.doc as IpoMState | null} small={small} ready={strip.ready && cal.ready && marketStateDoc.ready}
-          hover={`${stateSentence(marketStateDoc.doc)} ${breadthSentence(breadth)} (breadth: share of liquid stocks above their 50-day average today). IPO data as of the ${asOf} close.`} />
-        <section className="i2-answer" aria-label="Answer">
-          <h1 className="ipv2-h2" data-el="I2-ANSWER">{answerLine(nNear, worthN)}</h1>
-          <p className="ipv2-exp coherence-explainer" data-explains="buy point"><HoverTerm term="Near (price rule)" detail="Within 5% below the highest price of the prior 20 sessions, or breaking out today, above the IPO price, at least ₹1 Cr traded a day (ipoPlain.tsx nearBuy, unchanged). No base is needed, so this alone is not a buy. That high is called the buy point only once a base has formed.">near = within 5% below the 20-session high</HoverTerm> · <HoverTerm term="Worth watching" detail="The IPO rules (decisions.json IPO_WINDOW lane) say Watch; or, when a listing has no IPO-rules row, the IPO specialist rates its base setup ready (ipo.json v = EDGE); or the shared check says Ready. Rule: IpoNearCards.tsx isWorth, unchanged.">worth watching = IPO rules: Watch, or setup ready</HoverTerm></p>
-        </section>
-        <Block n={1} q={nNear ? "Which listings are near their 20-session high?" : "Which listings are closest to their 20-session high?"} el="I2-B1"
-          side={<p className="t2-list-h" data-rank-header data-scope="pooled" title="Sorted worth watching first, then by distance to the 20-session high. The word at the top right of each tile is the IPO rules' call (decisions.json IPO_WINDOW lane), else the IPO specialist word.">sorted: worth watching first · all states (no per-mood data yet)</p>}>
-          <CountStrip xs={cardXs} worth={(x) => isWorth(x, callOf(x.s))} />
-          <TileLegend />
-          <div className="ipv2-cards">{cardXs.map((x) => <NearCard key={x.s} x={x} closest={!nNear} callWord={callOf(x.s)} onOpen={setSel} />)}</div>
-        </Block>
-        <div className="i2-row">
-          <IpoMoodBlock ds={strip.doc} tiles={cardXs} />
-          <Block n={3} q={`What are the other ${restL.length} doing?`} el="I2-B3">
-            <p className="t2-list-h" data-scope="pooled">today · all states (no per-mood data yet)</p>
-            <RestBar total={restL.length} rows={barRows} onPick={pickState} legend />
-          </Block>
-        </div>
-      </main>
+  const bandHover = `${stateSentence(marketStateDoc.doc)} ${breadthSentence(breadth)} (breadth: share of liquid stocks above their 50-day average today). IPO data as of the ${asOf} close.`;
+  /* drawers and the IPO panel are held in variables so both looks render the same elements */
+  const drawersEl = (<>
       <nav className="ipv2-drawers" aria-label="More on this screen">
         {DRAWERS.map(([k, t]) => <button key={k} type="button" className={"ipv2-dbtn" + (drawer === k ? " is-open" : "")} aria-expanded={drawer === k} onClick={() => { if (drawer === k) setDrawer(null); else { if (k === "all") setFilt((f) => (f?.state ? null : f)); setDrawer(k); } }}>{drawer === k ? "▾ " : "▸ "}{t}</button>)}
       </nav>
@@ -222,6 +201,8 @@ export function IpoScreen({ onNav }: { onNav: (t: string) => void }) {
           : <div className="sm-empty">No outcome ladder in the data yet.</div>)}
         {drawer === "learn" && <Learn D={D} cb={cb} L={base0} onStep={(k) => setFilt({ step: k })} />}
       </section>}
+  </>);
+  const overlayEl = (<>
       {item && (
         <div className="np-scrim" onClick={() => setSel(null)}>
           <div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={item.s} onClick={(e) => e.stopPropagation()}>
@@ -229,6 +210,46 @@ export function IpoScreen({ onNav }: { onNav: (t: string) => void }) {
               : <IpoPanel x={item} onClose={() => setSel(null)} onFull={edge?.stocks[item.s] ? () => setFull(true) : null} />}
           </div>
         </div>)}
+  </>);
+  /* clean look (12 Nov 2026): the same documents and the same computed lists drawn natively in the DESK's language (IpoClean); this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app dc-root" data-screen="ipo-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="ipo" onNav={onNav} /></div>
+      <HonestyLine screen="ipo" what="recent IPOs and how they trade" doText="watch the ones holding up" />
+      <IpoClean ds={strip.doc} cal={cal.doc} ms={marketStateDoc.doc as IpoMState | null} marketReady={strip.ready && cal.ready && marketStateDoc.ready} bandHover={bandHover}
+        session={D.session} answer={answerLine(nNear, worthN)} nNear={nNear} worthN={worthN} cards={cardXs} closest={!nNear} callOf={callOf}
+        real={real} base0={base0} restL={restL} barRows={barRows} nBase={nBase} nAbovePrice={nAbovePrice} nPriced={pricedIpos.length} winMonths={win}
+        classRules={(D.classRules ?? null) as Record<string, number> | null} onOpen={setSel} onPickState={pickState}
+        onFilter={(syms, label) => { setFilt({ syms, label }); setDrawer("all"); }} drawers={drawersEl} drawerOpen={drawer} />
+      {overlayEl}
+    </div>);
+  return (
+    <div className="sm-root ip-root" style={rootStyle}>
+      <Masthead current="ipo" onNav={onNav} />
+      <HonestyLine screen="ipo" what="recent IPOs and how they trade" doText="watch the ones holding up" />
+      <main className="i2" data-el="I2-FACE">
+        <IpoBand ds={strip.doc} cal={cal.doc} ms={marketStateDoc.doc as IpoMState | null} small={small} ready={strip.ready && cal.ready && marketStateDoc.ready}
+          hover={bandHover} />
+        <section className="i2-answer" aria-label="Answer">
+          <h1 className="ipv2-h2" data-el="I2-ANSWER">{answerLine(nNear, worthN)}</h1>
+          <p className="ipv2-exp coherence-explainer" data-explains="buy point"><HoverTerm term="Near (price rule)" detail="Within 5% below the highest price of the prior 20 sessions, or breaking out today, above the IPO price, at least ₹1 Cr traded a day (ipoPlain.tsx nearBuy, unchanged). No base is needed, so this alone is not a buy. That high is called the buy point only once a base has formed.">near = within 5% below the 20-session high</HoverTerm> · <HoverTerm term="Worth watching" detail="The IPO rules (decisions.json IPO_WINDOW lane) say Watch; or, when a listing has no IPO-rules row, the IPO specialist rates its base setup ready (ipo.json v = EDGE); or the shared check says Ready. Rule: IpoNearCards.tsx isWorth, unchanged.">worth watching = IPO rules: Watch, or setup ready</HoverTerm></p>
+        </section>
+        <Block n={1} q={nNear ? "Which listings are near their 20-session high?" : "Which listings are closest to their 20-session high?"} el="I2-B1"
+          side={<p className="t2-list-h" data-rank-header data-scope="pooled" title="Sorted worth watching first, then by distance to the 20-session high. The word at the top right of each tile is the IPO rules' call (decisions.json IPO_WINDOW lane), else the IPO specialist word.">sorted: worth watching first · all states (no per-mood data yet)</p>}>
+          <CountStrip xs={cardXs} worth={(x) => isWorth(x, callOf(x.s))} />
+          <TileLegend />
+          <div className="ipv2-cards">{cardXs.map((x) => <NearCard key={x.s} x={x} closest={!nNear} callWord={callOf(x.s)} onOpen={setSel} />)}</div>
+        </Block>
+        <div className="i2-row">
+          <IpoMoodBlock ds={strip.doc} tiles={cardXs} />
+          <Block n={3} q={`What are the other ${restL.length} doing?`} el="I2-B3">
+            <p className="t2-list-h" data-scope="pooled">today · all states (no per-mood data yet)</p>
+            <RestBar total={restL.length} rows={barRows} onPick={pickState} legend />
+          </Block>
+        </div>
+      </main>
+      {drawersEl}
+      {overlayEl}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 // IPO v2 verifier, from the element manifest in design/ux_overhaul/briefs/V2_IPO_2026-11.md §7.
-// Usage: UX_BASE=http://127.0.0.1:5203 [UX_CDP=http://127.0.0.1:9233] node tools/ux_overhaul/verify_ipo.cjs
+// Usage: UX_BASE=http://127.0.0.1:5203 [UX_CDP=http://127.0.0.1:9233] [UX_OUT=<dir>] node tools/ux_overhaul/verify_ipo.cjs
+// Pins the classic look (?desk=classic); the clean look has its own verifier, verify_ipo_clean.cjs.
 // With UX_CDP it uses that browser and closes only its own contexts; without it, it launches (and closes) its own headless browser.
 const { verifyCoherence } = require('./coherence_verify.cjs');
 let chromium;
@@ -7,7 +8,7 @@ try { ({ chromium } = require('C:/Users/satta/AppData/Roaming/npm/node_modules/p
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
-const out = path.join(root, 'design/screens/overhaul/ipo');
+const out = process.env.UX_OUT ? path.resolve(process.env.UX_OUT) : path.join(root, 'design/screens/overhaul/ipo');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:5197';
 const results = [];
 const check = (ok, message, details) => { results.push({ pass: !!ok, message, details }); };
@@ -39,7 +40,7 @@ const WORD = { EXPANDING: 'expanding', CHOPPY: 'choppy', CHOP: 'choppy', FLUSH: 
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   try {
-    await page.goto(`${BASE}/#ipo`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+    await page.goto(`${BASE}/?desk=classic#ipo`, { waitUntil: 'domcontentloaded', timeout: 90000 });
     await page.locator('[data-el=I2-ANSWER]').waitFor({ timeout: 60000 });
     await page.locator('[data-ribbon]').first().waitFor({ timeout: 30000 });
     await page.waitForTimeout(2000);
@@ -197,7 +198,7 @@ const WORD = { EXPANDING: 'expanding', CHOPPY: 'choppy', CHOP: 'choppy', FLUSH: 
   try {
     const m = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const mp = await m.newPage();
-    await mp.goto(`${BASE}/#ipo`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+    await mp.goto(`${BASE}/?desk=classic#ipo`, { waitUntil: 'domcontentloaded', timeout: 90000 });
     await mp.locator('[data-el=I2-ANSWER]').waitFor({ timeout: 60000 });
     await mp.locator('[data-ribbon]').first().waitFor({ timeout: 30000 });
     await mp.waitForTimeout(1500);

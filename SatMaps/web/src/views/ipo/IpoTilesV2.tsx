@@ -32,14 +32,19 @@ export function VolGlyph({ r }: { r: number | null }) {
 }
 
 /* ---------- 1. What changed this week ---------- */
-export function ChangedTile({ L, on, filter }: { L: IpoItem[]; on: (s: string) => void; filter: (s: Set<string>, label: string) => void }) {
+/* the four week-on-week groups (title, class, names, note); exported so the clean look reads the same lists */
+export type WeekX = X;
+export function changedGroups(L: IpoItem[]): [string, string, X[], (x: X) => string][] {
   const X = L.filter(live) as X[];
-  const G: [string, string, X[], (x: X) => string][] = [
+  return [
     ["NEWLY SETUP READY (SPECIALIST)", "is-edge", X.filter((x) => x.v === "EDGE" && x.vWk !== "EDGE"), (x) => (x.bo ? "breakout" : `${x.dist?.toFixed(1)}% to go`)],
     ["BROKE OUT", "is-bo", X.filter((x) => x.boWk.length).sort((a, b) => Math.max(...b.boWk.map((q) => q[1])) - Math.max(...a.boWk.map((q) => q[1]))), (x) => { const q = x.boWk[x.boWk.length - 1]!; return `${q[0].slice(8)}/${q[0].slice(5, 7)} ${q[1].toFixed(1)}× vol`; }],
     ["BASE FAILED", "is-broke", X.filter((x) => x.brokeWk), (x) => `under ₹${Math.round(x.baseLow)}`],
     ["NO LONGER SETUP READY (SPECIALIST)", "is-lost", X.filter((x) => x.vWk === "EDGE" && x.v !== "EDGE"), (x) => x.v.toLowerCase()],
   ];
+}
+export function ChangedTile({ L, on, filter }: { L: IpoItem[]; on: (s: string) => void; filter: (s: Set<string>, label: string) => void }) {
+  const G = changedGroups(L);
   return (
     <details className="ip-tile iv-changed ip-chg" open>
       <summary><b>What changed since last week?</b> {G.map(([t, , A]) => `${A.length} ${({ "NEWLY SETUP READY (SPECIALIST)": "new", "BROKE OUT": "broke out", "BASE FAILED": "failed", "NO LONGER SETUP READY (SPECIALIST)": "dropped out" } as Record<string, string>)[t] ?? t.toLowerCase()}`).join(" · ")}</summary>

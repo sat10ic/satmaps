@@ -28,9 +28,9 @@ export function mainWhy(x: IpoItem): string {
   if (!x.shape || !x.inBase) return "no base yet";
   return "near buy point";
 }
-const fmtP = (v: number) => (v >= 100 ? `${Math.round(v)}` : v.toFixed(1));
+export const fmtP = (v: number) => (v >= 100 ? `${Math.round(v)}` : v.toFixed(1));
 const minus = (s: string) => s.replace("-", "−");
-const sg = (v: number) => minus(`${v > 0 ? "+" : ""}${v.toFixed(0)}%`);
+export const sg = (v: number) => minus(`${v > 0 ? "+" : ""}${v.toFixed(0)}%`);
 /* sort key shared with the what-to-do table: breakouts first, then the smallest distance below the buy point */
 export const nearOrder = (x: IpoItem) => (x.dist == null ? 999 : x.bo && -x.dist <= 5 ? -100 + x.dist : x.dist >= 0 ? x.dist : 50 - x.dist);
 /* verdict on the card = the IPO_WINDOW call word when there is one, else the specialist word; "worth watching" = Watch (or Near) or Ready */
@@ -39,12 +39,23 @@ export const watchLabel = (x: IpoItem, call: string | null) => (isReady(x) ? "Re
 export const isWorth = (x: IpoItem, call: string | null) => isReady(x) || /^(watch|near)/i.test(call ?? ipoSpecialistWord(x.v).body);
 export const watchOrder = (x: IpoItem, call: string | null) => (isReady(x) ? -1000 : isWorth(x, call) ? 0 : 1000) + Math.min(999, nearOrder(x));
 export const distWords = (x: IpoItem) => (x.dist == null ? "buy point not read" : x.dist >= 0 ? `${x.dist.toFixed(1)}% below buy point` : `broke out, ${(-x.dist).toFixed(1)}% above buy point`);
-const checkWords = (x: IpoItem) => x.checks.map((c, i) => `${c[1] ? "✓" : "✕"} ${CHECK_WORDS[i] ?? c[0]}: ${c[2]}`).join("\n");
+export const checkWords = (x: IpoItem) => x.checks.map((c, i) => `${c[1] ? "✓" : "✕"} ${CHECK_WORDS[i] ?? c[0]}: ${c[2]}`).join("\n");
 
 /* IPO base class names (ipo.json items[].baseClass; labels as in study.ladder.classes). Null = the class rules have not read a base yet. */
 export const CLASS_LABEL: Record<string, string> = { SHALLOW_NARROW: "Shallow narrow", SHALLOW_WIDE: "Shallow wide", DEEP_NARROW: "Deep narrow", DEEP_WIDE: "Deep wide", IPO_FLAG: "IPO flag", J_CURVE: "J-curve", BOTTOM_CARVING: "Long repair base" };
 /* the diamond is a buy point only once a base has formed (inBase); before that it is just the prior 20-session high */
 export const pivotWord = (x: IpoItem) => (x.inBase ? "buy point" : "20-session high");
+
+/* the tile's hover text (every sentence of the tile); exported so the clean look carries the same words */
+export function nearHover(x: IpoItem, callWord: string | null): string {
+  const body = shapeWord(x.shape).body, pw = pivotWord(x), gain = sg(x.retI ?? x.retL), verdict = watchLabel(x, callWord), passes = x.checks.filter((c) => c[1]).length;
+  const rest = x.shape === "Listing week" ? "no base yet (listing week)" : !x.shape || !x.inBase ? "no base yet" : `${body}, ${x.depth?.toFixed(0) ?? "?"}% below its high`;
+  const vol = x.volTrend == null ? "volume too young to read" : x.volTrend < 0.8 ? "volume drying up ✓ (10 vs 40 sessions)" : x.volTrend > 1.25 ? "volume rising (10 vs 40 sessions)" : "volume flat (10 vs 40 sessions)";
+  return [`${x.s} · ${ageWord(x)} · ${gain} since the IPO price · today ₹${fmtP(x.close)}`, `${distWords(x).replace("buy point", pw)} · base: ${rest} · ${vol}`,
+    `base class: ${x.baseClass ? CLASS_LABEL[x.baseClass] ?? x.baseClass : "none read yet"}${x.depth != null ? `, ${x.depth.toFixed(0)}% below its high` : ""}${x.classNote ? ` (${x.classNote})` : ""}`,
+    x.adr != null ? `usual daily range ${x.adr.toFixed(1)}% (ADR, own history)` : "usual daily range not read yet (fewer than 5 sessions)",
+    `verdict: ${verdict}${callWord ? "" : " (no IPO-rules row; IPO specialist word)"}`, x.why, `${passes} of 5 IPO checks pass:`, checkWords(x)].join("\n");
+}
 
 export function NearCard({ x, closest, callWord, onOpen }: { x: IpoItem; closest: boolean; callWord: string | null; onOpen: (s: string) => void }) {
   const [S, setS] = useState<Ser | null>(null);
@@ -65,21 +76,14 @@ export function NearCard({ x, closest, callWord, onOpen }: { x: IpoItem; closest
   let lo = Math.min(...all) - 1.5, hi = Math.max(...all) + 1.5;
   if (hi - lo < 8) { const m = (hi + lo) / 2; lo = m - 4; hi = m + 4; }
   const X = (i: number) => L + (n <= 1 ? 1 : i / (n - 1)) * (R - L), Y = (v: number) => B - ((v - lo) / (hi - lo)) * (B - T);
-  const body = shapeWord(x.shape).body;
-  const rest = x.shape === "Listing week" ? "no base yet (listing week)" : !x.shape || !x.inBase ? "no base yet" : `${body}, ${x.depth?.toFixed(0) ?? "?"}% below its high`;
-  const vol = x.volTrend == null ? "volume too young to read" : x.volTrend < 0.8 ? "volume drying up ✓ (10 vs 40 sessions)" : x.volTrend > 1.25 ? "volume rising (10 vs 40 sessions)" : "volume flat (10 vs 40 sessions)";
-  const ready = isReady(x), verdict = watchLabel(x, callWord), worth = isWorth(x, callWord);
+  const ready = isReady(x), worth = isWorth(x, callWord);
   const gain = sg(x.retI ?? x.retL);
   const pw = pivotWord(x);
   const label = `${x.s}, ${ageWord(x)}, ${gain} since the IPO price. ${pw} ₹${fmtP(pivot)}.`;
   /* v2 r4 (review F1-F7): ≤ 7 text fragments per tile (symbol, verdict, 2 chart labels, 2 ruler labels, base class); the repeated
      keys are one legend in the block header; the five IPO checks are a pip strip; every sentence stays in the tile hover. */
   const word = verdictWord(x, callWord);
-  const passes = x.checks.filter((c) => c[1]).length;
-  const hover = [`${x.s} · ${ageWord(x)} · ${gain} since the IPO price · today ₹${fmtP(x.close)}`, `${distWords(x).replace("buy point", pw)} · base: ${rest} · ${vol}`,
-    `base class: ${x.baseClass ? CLASS_LABEL[x.baseClass] ?? x.baseClass : "none read yet"}${x.depth != null ? `, ${x.depth.toFixed(0)}% below its high` : ""}${x.classNote ? ` (${x.classNote})` : ""}`,
-    x.adr != null ? `usual daily range ${x.adr.toFixed(1)}% (ADR, own history)` : "usual daily range not read yet (fewer than 5 sessions)",
-    `verdict: ${verdict}${callWord ? "" : " (no IPO-rules row; IPO specialist word)"}`, x.why, `${passes} of 5 IPO checks pass:`, checkWords(x)].join("\n");
+  const hover = nearHover(x, callWord);
   const labs = chartLabels([{ text: `${x.inBase ? "buy" : "high"} ₹${fmtP(pivot)}` }, { text: `${x.issue ? "IPO" : "day-1"} ₹${fmtP(ref)}, ${gain} since`, right: true }]);
   return (
     <figure className={"ipv2-card" + (closest ? " is-closest" : "") + (!closest && !worth ? " is-muted" : "")} role="button" tabIndex={0} aria-label={label} title={hover}
