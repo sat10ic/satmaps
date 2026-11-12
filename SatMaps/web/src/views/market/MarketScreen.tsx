@@ -35,6 +35,7 @@ import { F2HairlineLine, F2Spark, type F2Event } from "@/components/lieflat/F2Ha
 
 import { F5TickRows } from "@/components/lieflat/F5TickRows";
 import { MarketV2Face, type V2Docs } from "./MarketV2Face";
+import { MarketClean } from "./MarketClean";
 import { marketV2Explain } from "@/lib/plain";
 import { dayLabel } from "@/lib/honesty";
 import { specialSessions } from "./marketV2Data";
@@ -132,13 +133,8 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
   const spFace = spT ? `${spT.minutes === 60 ? "one-hour " : ""}${spT.kind.toLowerCase() === "muhurat" ? "Muhurat" : "special session"}` : null;
   const spNote = spToday ? <p className="mk2-cap" data-el="MK2-SPECIAL-NOTE">{spToday}. Counts that need volume (4% moves on higher volume) are not comparable for that session.</p> : null;
   /* v2 face (overhaul v2 grammar pass): MarketV2Face answers on the face; every v1 panel below lives in a "Read more" drawer, unchanged. */
-  return (
-    <div className="sm-root ip-root ep-root mm-root mk-root mk-overhaul mk2-root" style={rootStyle}>
-      <Masthead current="market" onNav={onNav} />
-      <HonestyLine screen="market" what="where the market is" doText={spFace ? `read before sizing · ${spFace}` : "read before sizing"} />
-      <MarketV2Face docs={{ ms: marketState.doc, ds: v2.ds, cal: v2.cal, mon: D, flow: flow.doc, fresh: v2.fresh }} />
-      <p className="coherence-explainer mk2-explain" data-explains="market">{marketV2Explain(typeof at(marketState.doc, "breadth", "universe", "value") === "number" ? Number(at(marketState.doc, "breadth", "universe", "value")) : null)}</p>
-      <div>
+  const explainText = marketV2Explain(typeof at(marketState.doc, "breadth", "universe", "value") === "number" ? Number(at(marketState.doc, "breadth", "universe", "value")) : null);
+  const drawers = (
         <div className="mk2-more" data-el="MK2-MORE">
         <details className="mk-lab mk-evidence"><summary>Why this state</summary>
           <div className="mk-weather-grid mk2-old-state">
@@ -202,9 +198,11 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
         </>}</details>
         <details className="mk-lab mk-evidence" open={learn} onToggle={e => setLearn(e.currentTarget.open)}><summary>Learn</summary>{learn && <Learn D={D} inline onClose={() => setLearn(false)} />}</details>
         </div>
+  );
+  const footer = (
         <div className="sm-footer mk2-footer" title={`Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Computed from end-of-day NSE data (${D.universe.rule}); percentiles compare with every session since 2016.`}>Analytics, not advice</div>
-      </div>
-
+  );
+  const overlays = (<>
       {cell && <NamesDrawer cell={cell} D={D} onClose={() => setCell(null)} onStock={openStock} />}
       {clOpen && <ClusterDrawer c={clOpen} dir={clDir} w={clW} onClose={() => setClOpen(null)} onStock={openStock} onTheme={themeBy.has(clOpen.theme) ? () => setPanel({ kind: "theme", name: clOpen.theme }) : undefined} />}
       {panel && (
@@ -217,6 +215,28 @@ export function MarketScreen({ onNav }: { onNav: (t: string) => void }) {
                 onGroup={(n) => { if (themeBy.has(n)) setPanel({ kind: "theme", name: n }); }} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />}
           </div>
         </div>)}
+  </>);
+  /* clean look (12 Nov 2026): the same documents and the same lib functions drawn natively in the DESK's language (MarketClean.tsx);
+     the classic drawers, footer and overlays are handed in unchanged. This component stays the classic look. */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app dc-root" data-screen="market-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="market" onNav={onNav} /></div>
+      <HonestyLine screen="market" what="where the market is" doText={spFace ? `read before sizing · ${spFace}` : "read before sizing"} />
+      <MarketClean docs={{ ms: marketState.doc, ds: v2.ds, cal: v2.cal, mon: D, flow: flow.doc, fresh: v2.fresh }} explain={explainText} drawers={drawers} footer={footer} onNav={onNav} />
+      <div className="sm-root ip-root ep-root mm-root mk-root mk-overhaul mk2-root mc-overlays">{overlays}</div>
+    </div>);
+  return (
+    <div className="sm-root ip-root ep-root mm-root mk-root mk-overhaul mk2-root" style={rootStyle}>
+      <Masthead current="market" onNav={onNav} />
+      <HonestyLine screen="market" what="where the market is" doText={spFace ? `read before sizing · ${spFace}` : "read before sizing"} />
+      <MarketV2Face docs={{ ms: marketState.doc, ds: v2.ds, cal: v2.cal, mon: D, flow: flow.doc, fresh: v2.fresh }} />
+      <p className="coherence-explainer mk2-explain" data-explains="market">{explainText}</p>
+      <div>
+        {drawers}
+        {footer}
+      </div>
+
+      {overlays}
     </div>
   );
 }

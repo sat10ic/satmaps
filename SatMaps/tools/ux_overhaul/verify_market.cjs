@@ -3,6 +3,7 @@
 // the word budget (<= 180 words outside svg / hovers / closed drawers / chart labels), visuals on the face, height and blue.
 // The v1 verifier (runtime JSON for the v1 face) is superseded; v1 runs stay in design/agent_briefs/_ux_market_runtime.json.
 // Usage: node tools/ux_overhaul/verify_market.cjs [--base http://127.0.0.1:5197]
+// 12 Nov 2026: pinned to ?desk=classic (the clean look has its own verifier, verify_market_clean.cjs).
 // Exit 0 when every check passes, 1 when any fails, 2 on bad usage. Writes nothing; prints a PASS/FAIL table.
 // 9 Nov repair: runs on Windows (desktop Playwright paths) and Linux (global Playwright, bundled Chromium); payload-honesty checks added
 // (null hold count, NOT-COVERED reasons, special-session flag, foreign-cash noise band, explainer count, scope words, ribbon gaps, today cell).
@@ -11,7 +12,7 @@ const { chromium } = require(WIN ? 'C:/Users/satta/AppData/Roaming/npm/node_modu
 
 const EXE = WIN ? 'C:/Users/satta/AppData/Local/ms-playwright/chromium_headless_shell-1187/chrome-win/headless_shell.exe' : undefined;
 const argv = process.argv.slice(2);
-let base = 'http://127.0.0.1:5197';
+let base = process.env.UX_BASE || 'http://127.0.0.1:5197'; // 12 Nov 2026: UX_BASE env also accepted; --base still wins
 for (let i = 0; i < argv.length; i++) { if (argv[i] === '--base') base = String(argv[++i] || ''); else { console.error('usage: node tools/ux_overhaul/verify_market.cjs [--base URL]'); process.exit(2); } }
 base = base.replace(/\/+$/, '');
 
@@ -80,7 +81,7 @@ function manifest() {
     for (const width of [1600, 390]) {
       const ctx = await browser.newContext({ viewport: { width, height: width === 1600 ? 1000 : 844 } });
       const page = await ctx.newPage();
-      await page.goto(`${base}/#market`, { waitUntil: 'load', timeout: 60000 });
+      await page.goto(`${base}/?desk=classic#market`, { waitUntil: 'load', timeout: 60000 });
       await page.waitForSelector('[data-market-v2="1"] [data-el="MK2-SECTORS"]', { timeout: 60000 });
       await page.waitForTimeout(800);
       const m = await page.evaluate(manifest);

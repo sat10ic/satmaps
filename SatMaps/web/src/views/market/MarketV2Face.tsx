@@ -35,10 +35,10 @@ const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : n
 const fmt = (v: number | null | undefined, d = 0) => (v == null ? "–" : v.toFixed(d));
 const sgn = (v: number | null | undefined, d = 0) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`);
 /* scope words (common brief): none of MARKET's lists or charts has per-mood data in the payload, so each stays pooled and says so */
-const SCOPE = "all states (no per-mood data yet)";
+export const SCOPE = "all states (no per-mood data yet)";
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const dayWord = (d: string) => `${Number(d.slice(8))} ${MON[Number(d.slice(5, 7)) - 1] ?? ""}`;
-const spWord = (sp: Special) => `${sp.kind.toLowerCase() === "muhurat" ? "Muhurat" : sp.kind.toLowerCase().replace(/_/g, " ")}${sp.minutes === 60 ? ", one hour" : sp.minutes ? `, ${sp.minutes} min` : ""}`;
+export const dayWord = (d: string) => `${Number(d.slice(8))} ${MON[Number(d.slice(5, 7)) - 1] ?? ""}`;
+export const spWord = (sp: Special) => `${sp.kind.toLowerCase() === "muhurat" ? "Muhurat" : sp.kind.toLowerCase().replace(/_/g, " ")}${sp.minutes === 60 ? ", one hour" : sp.minutes ? `, ${sp.minutes} min` : ""}`;
 /** Grey diagonal hatch for special-session columns (one-hour Muhurat etc.): a hatched column is never read as a full session. */
 function HatchDef({ id }: { id: string }) {
   return <defs><pattern id={id} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="rgba(143,143,134,0.30)" /><line x1="0" y1="0" x2="0" y2="5" stroke="#8f8f86" strokeWidth="2" /></pattern></defs>;
@@ -268,7 +268,9 @@ function HBars({ rows, unit }: { rows: { label: string; v: number | null }[]; un
 }
 
 /* ---------- B4 nine readings ---------- */
-function Gauges({ ms, special }: { ms: unknown; special: boolean }) {
+/** The nine readings exactly as the classic face draws them (shared with the clean look, MarketClean.tsx, so no word or dot can differ). */
+export interface GaugeCell { k: string; label: string; value: string; word: string; pct: number | null; title: string }
+export function gaugeCells(ms: unknown, special: boolean): GaugeCell[] {
   /* "Moving together" has one definition on this screen (coherence rule 1): the absorption reading against its own history.
      The fixed-scale pair correlation (stateVector corr) said "low" while absorption said "normal"; it moves to "Read all values". */
   const ab = get(ms, "absorption") as { pc1_share_20d?: number; tercile_label?: string; tercile_cuts_pct?: number[]; n_history?: number } | undefined;
@@ -283,12 +285,18 @@ function Gauges({ ms, special }: { ms: unknown; special: boolean }) {
      words stay thirds of 0-100 and the claim now says so; nerves and spread are against their own year, herd against its own thirds. */
   const THIRDS = "word = thirds of 0–100 (under 33 low, over 67 high), not its own history: percentiles for this series are not in the payload";
   const BASIS: Record<string, string> = { "breadth.pct_above_20d": THIRDS, "breadth.pct_above_50d": THIRDS, "breadth.pct_above_200d": THIRDS, vix: "word = thirds of its own year", dispersion: "word = thirds of its own year", herd: "word = thirds of its own history" };
+  return cells.map((c) => ({ k: c.k, label: MARKET_GAUGE_LABEL[c.k] ?? c.label, value: c.value, pct: c.pct,
+    word: c.k === "herd" ? herdWord(ab?.tercile_label) : c.k === "fii" && fw ? fw.word : marketGaugeWord(c.k, c.pct, c.value === "not read" ? null : Number.parseFloat(c.value)),
+    title: `${c.label}: ${c.value}. ${c.tip}. ${BASIS[c.k] ? `${BASIS[c.k]}. ` : ""}Band position ${c.pct == null ? "not read" : Math.round(c.pct)} of 100; zones are descriptive, never a sizing rule.` }));
+}
+function Gauges({ ms, special }: { ms: unknown; special: boolean }) {
+  const cells = gaugeCells(ms, special);
   return (
     <section className="mk2-gauges" data-el="MK2-GAUGES" aria-label="Nine readings: nerves, spread and herd against their own history; the three above-average shares by thirds of 100">
       {cells.map((c) => (
-        <div key={c.k} className="mk2-g" data-k={c.k} title={`${c.label}: ${c.value}. ${c.tip}. ${BASIS[c.k] ? `${BASIS[c.k]}. ` : ""}Band position ${c.pct == null ? "not read" : Math.round(c.pct)} of 100; zones are descriptive, never a sizing rule.`}>
-          <span className="mk2-gl" data-chart-label="1">{MARKET_GAUGE_LABEL[c.k] ?? c.label}</span>
-          <b className="mk2-gw" data-chart-label="1">{c.k === "herd" ? herdWord(ab?.tercile_label) : c.k === "fii" && fw ? fw.word : marketGaugeWord(c.k, c.pct, c.value === "not read" ? null : Number.parseFloat(c.value))}</b>
+        <div key={c.k} className="mk2-g" data-k={c.k} title={c.title}>
+          <span className="mk2-gl" data-chart-label="1">{c.label}</span>
+          <b className="mk2-gw" data-chart-label="1">{c.word}</b>
           <span className="mk2-band" aria-hidden="true">{c.pct != null && <i style={{ left: `${Math.max(0, Math.min(100, c.pct))}%` }} />}</span>
         </div>
       ))}
@@ -297,7 +305,7 @@ function Gauges({ ms, special }: { ms: unknown; special: boolean }) {
 }
 
 /* ---------- B6 who leads: sector heat strip ---------- */
-const SHORT_SECTOR: Record<string, string> = { "Fast Moving Consumer Goods": "FMCG", "Consumer Discretionary": "Consumer disc.", "Information Technology": "IT", "Telecommunication": "Telecom", "Financial Services": "Financials" };
+export const SHORT_SECTOR: Record<string, string> = { "Fast Moving Consumer Goods": "FMCG", "Consumer Discretionary": "Consumer disc.", "Information Technology": "IT", "Telecommunication": "Telecom", "Financial Services": "Financials" };
 function shadeOf(v: number | null): string {
   /* sequential: darker green = more of the sector's stocks above their 50-day; leaders pop as dark rows, laggards fade to paper */
   if (v == null) return "transparent";
