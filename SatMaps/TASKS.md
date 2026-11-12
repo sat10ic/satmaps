@@ -10,6 +10,14 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — reader's audit as the trader (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-reader-audit-20261112-009
+
+- [x] `design/READER_AUDIT_TRADER_2026-11-12.md`: 12 screens + stock card read at 1600 x 1000 on the 8 Nov payload. Five cross-screen contradictions (C1 two lists and two scores, C2 TONIGHT sentence vs edge card, C3 rule gate vs small/mid mood, C4 three size words, C5 "nothing proven" vs edge bars); stock card carries none of the DESK verdict; DESK chart forms are flat while MARKET/TODAY/MAP/FLOW are not; late-exit and micro-size leaks have no working surface.
+- [ ] Fix C1-C5; stock strip + stock-card header; six DESK chart forms (audit section 5); candles on EP and IPO; cards in the clean look. Not opened in the audit: RADAR, theme card, phone width, dark variant.
+- OWNER CONSTRAINT (12 Nov): stock and theme card analytics stay whole; interlink them across the tool instead of standalone. Chart forms picked by question, varied like the bike-share reference; not bars everywhere.
+
 ## 12 Nov 2026 — polymorphic state machine on the DESK + clean look app-wide (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-router-skin-20261112-008
