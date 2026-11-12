@@ -28,6 +28,7 @@ import { RotationMap } from "./RotationMap";
 import { SectorPanels } from "./SectorLead";
 import "../tonight/tonight-v2.css";
 import "./map-v2.css";
+import { MapClean, type CleanBlock } from "./MapClean";
 
 /* MAP v2 (overhaul v2 grammar pass, 8 Nov 2026; brief design/ux_overhaul/briefs/V2_MAP_2026-11.md).
    One question: where did today's money go, which groups are leading or losing, and is that new or continuing?
@@ -43,7 +44,7 @@ function useSmall(): boolean {
   return s;
 }
 const SPAN: Record<Period, number> = { "1D": 3, "3D": 5, "5D": 6, "7D": 7, "14D": 9, "1M": 12, "3M": 20, "6M": 30 };
-type ColourBy = "ret" | "rel" | "phase" | "rank" | "reactor" | "edge" | "flow";
+export type ColourBy = "ret" | "rel" | "phase" | "rank" | "reactor" | "edge" | "flow";
 const COLOURS: [ColourBy, string][] = [["ret", "Return"], ["rel", "vs Nifty 500"], ["phase", "Phase"], ["rank", "Rank change"], ["reactor", "Volume surge"], ["edge", "Edge"], ["flow", "Flow"]];
 const LIQ: [number, string][] = [[0, "any size"], [0.5, "≥ ₹0.5 Cr/day"], [2, "≥ ₹2 Cr/day"], [10, "≥ ₹10 Cr/day"]];
 const mix = (c: string, p: number, w: string) => `color-mix(in srgb, ${c} ${p}%, ${w})`;
@@ -72,7 +73,7 @@ const EDGE_FILL: Record<string, string> = { EDGE: Tv.up, WAIT: BLUE, WATCH: Tv.s
 const EDGE_LEGEND = ["EDGE", "WAIT", "WATCH", "CHECK", "NO EDGE", "THIN"] as const;
 
 /* Squarified treemap (Bruls et al.), no dependency: items with value > 0 laid out in rect. */
-type Rect = { x: number; y: number; w: number; h: number };
+export type Rect = { x: number; y: number; w: number; h: number };
 export function squarify<T extends { v: number }>(items: T[], r: { x: number; y: number; w: number; h: number }): (T & { x: number; y: number; w: number; h: number })[] {
   const out: (T & Rect)[] = []; const tot = items.reduce((a, b) => a + b.v, 0); if (!tot || r.w <= 0 || r.h <= 0) return out;
   const scale = (r.w * r.h) / tot; let rest = [...items].sort((a, b) => b.v - a.v); let { x, y, w, h } = r;
@@ -88,7 +89,7 @@ export function squarify<T extends { v: number }>(items: T[], r: { x: number; y:
 }
 /* Every tile must be clickable: items whose share would draw smaller than MIN_W x MIN_H are folded into one "+N more" tile. */
 const MIN_W = 46, MIN_H = 30;
-type Item = { key: string; label: string; v: number; kind: "sector" | "industry" | "sub" | "stock" | "more"; ind?: string; pi?: PhaseInfo; val: number | null; ret: Record<string, number | null>; verdict?: string; reactor?: number | null; surge?: number | null; top?: string; parent?: string; members?: Item[]; n?: number };
+export type Item = { key: string; label: string; v: number; kind: "sector" | "industry" | "sub" | "stock" | "more"; ind?: string; pi?: PhaseInfo; val: number | null; ret: Record<string, number | null>; verdict?: string; reactor?: number | null; surge?: number | null; top?: string; parent?: string; members?: Item[]; n?: number };
 function foldSmall(items: Item[], r: Rect): Item[] {
   const s = [...items].sort((a, b) => b.v - a.v), tot = s.reduce((a, b) => a + b.v, 0), area = r.w * r.h; const keep: Item[] = []; let rest: Item[] = [];
   for (let i = 0; i < s.length; i++) { if (rest.length || (s[i]!.v / tot) * area < MIN_W * MIN_H * 1.6) rest = s.slice(i); else { keep.push(s[i]!); continue; } break; }
@@ -112,8 +113,8 @@ function layoutFolded(items: Item[], r: Rect): (Item & Rect)[] {
   }
   return squarify(cur, r);
 }
-type GroupBy = "sector" | "industry" | "sub";
-type Level = { kind: "all" } | { kind: "sector"; name: string } | { kind: "industry"; name: string; sector: string } | { kind: "sub"; name: string; ind: string; sector: string } | { kind: "more"; title: string; items: Item[] };
+export type GroupBy = "sector" | "industry" | "sub";
+export type Level = { kind: "all" } | { kind: "sector"; name: string } | { kind: "industry"; name: string; sector: string } | { kind: "sub"; name: string; ind: string; sector: string } | { kind: "more"; title: string; items: Item[] };
 type Panel = { kind: "industry"; name: string } | { kind: "theme"; name: string } | { kind: "stock"; sym: string } | null;
 
 export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
@@ -273,6 +274,8 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
   const breadthBy = useMemo(() => { const m = new Map<string, { up: number; n: number }>(); for (const r of slice?.rows ?? []) { const v = r.ret[period]; if (v == null) continue; for (const k of [`ind:${r.ind}`, `sub:${r.sub}`, `sec:${r.sector}`]) { const e = m.get(k) ?? { up: 0, n: 0 }; e.n += 1; if (v > 0) e.up += 1; m.set(k, e); } } return m; }, [slice, period]);
   const topKeys = useMemo(() => new Set(view.blocks.flatMap((b) => b.tiles).filter((t) => t.kind !== "more" && t.ret[period] != null).sort((a, b) => Math.abs(b.ret[period] ?? 0) * b.v - Math.abs(a.ret[period] ?? 0) * a.v).slice(0, 8).map((t) => t.key)), [view, period]);
   const secMoney = useMemo(() => new Map(tree.map((t) => [t.sec, t.v])), [tree]);
+  const nodata = `The money map could not load today's prices (today_slice.json: ${err}). Nothing on this screen can be drawn without it; the nightly build writes it.`;
+  if (err && typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return <div className="satmaps-app dc-root" data-screen="map-clean" data-look="clean"><div className="sm-root"><Masthead current="map" onNav={onNav} /></div><main className="dc pc" data-el="PC"><h1>Where the money went</h1><p className="dc-empty" data-el="M2-NODATA">{nodata}</p></main></div>;
   if (err) return <div className="satmaps-app t2-root m2-root" style={rootStyle} data-screen="map-v2"><div className="sm-root"><Masthead current="map" onNav={onNav} /></div><main className="t2 m2"><p className="t2-grey" data-el="M2-NODATA">The money map could not load today's prices (today_slice.json: {err}). Nothing on this screen can be drawn without it; the nightly build writes it.</p></main></div>;
   if (!slice) return <div className="sm-root" style={rootStyle}><div className="sm-empty" aria-busy="true">Loading map…</div></div>;
   const S = slice.statRow; const needle = q.trim().toUpperCase();
@@ -286,7 +289,8 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
   /* No payload carries an edge-engine ledger by mood (decision_strip.lanes has no MAP lane): n = 0, so the word is "Not enough proof yet in <mood> markets". */
   const edgeVerdict = moodVerdictWord(undefined, mood, 0);
   const upKey = (it: Item) => (it.kind === "industry" ? `ind:${it.label}` : it.kind === "sub" ? `sub:${it.label}` : `sec:${it.label}`);
-  const hero = mapHeroWords(view.listAll.filter((it) => it.kind !== "stock" && it.kind !== "more").map((it) => { const e = breadthBy.get(upKey(it)); return { label: it.label, ret: it.ret[period] ?? null, v: it.v, up: e?.up ?? null, n: e?.n ?? null }; }), windowPhrase(period));
+  const heroIn = view.listAll.filter((it) => it.kind !== "stock" && it.kind !== "more").map((it) => { const e = breadthBy.get(upKey(it)); return { label: it.label, ret: it.ret[period] ?? null, v: it.v, up: e?.up ?? null, n: e?.n ?? null }; });
+  const hero = mapHeroWords(heroIn, windowPhrase(period));
   const moodOf = (d: string): Mood | null => { const s = cal.doc?.sessions?.[d]; return ((s?.mood as Mood | undefined) ?? (s?.router ? MOOD_OF_STATE[s.router] : undefined)) ?? null; };
   const moreOn = (theme ? 1 : 0) + (universe !== "all" ? 1 : 0) + (liq > 0 ? 1 : 0) + (q ? 1 : 0);
 
@@ -318,7 +322,48 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
     /* 9 Nov (review): a stub such as "Insu…" names nothing, so a name is cut only when 10 or more letters still show; otherwise the tile carries no text and the name is in its hover */
     return fit >= s.length ? s : fit - 1 >= 12 ? `${s.slice(0, fit - 1)}…` : "";
   };
+  /* tile figure, band value and band hover: one expression each, shared by the classic and the clean look */
+  const figure = (t: Item) => colour === "reactor" ? (t.kind === "stock" ? (t.reactor != null ? `${t.reactor.toFixed(1)} today` : "—") : t.surge != null ? `${t.surge}% surging today` : "—") : colour === "rank" && t.pi ? `${(rankWin === "5D" ? t.pi.rk5 : t.pi.rk20) >= 0 ? "▲" : "▼"}${Math.abs(rankWin === "5D" ? t.pi.rk5 : t.pi.rk20)} in ${rankWin === "5D" ? "5 days" : "20 days"} · #${t.pi.rk}` : colour === "phase" && t.pi ? (t.pi.few ? "few stocks" : t.pi.ph ?? "—") : colour === "rel" ? `${fmtPct(t.val, 1)} ${windowPhrase(period)}` : `${fmtPct(t.ret[period] ?? null, 1)} ${windowPhrase(period)}`;
+  const bandValue = (b: CleanBlock) => (b.ret == null ? "–" : `${b.ret >= 0 ? "▲" : "▼"} ${fmtPct(b.ret, 1)} ${windowPhrase(period)}`);
+  const headTitleOf = (b: CleanBlock) => { const nums = `${b.title}${b.sub ? ` · ${b.sub}` : ""} · ${bandValue(b)}`; return b.onHead ? `${nums}. ${lvl.kind === "industry" ? "Open the industry edge panel" : lvl.kind === "sub" ? "Open the theme edge panel" : `Zoom into ${b.title}`}` : nums; };
+  const find = () => { if (!needle) return; const r = rowsBy.get(needle); if (r) setPanel({ kind: "stock", sym: r.s }); else { const g = slice.groups.industry.find((x) => x.name.toUpperCase().includes(needle) && !unmapped(x.name)); if (g) openItem({ key: "ind:" + g.name, label: g.name, parent: g.sector ?? "", kind: "industry", v: 0, val: null, ret: {} }); } };
+  const dimOf = (t: Item) => (liq > 0 && liqMode === "dim" && t.kind === "stock" && t.v < liq) || !!(needle && t.kind !== "more" && !t.label.toUpperCase().includes(needle));
   const notDrawn = `${uni.unm} unmapped · ${uni.noT.length} with no turnover${uni.filtered ? ` · ${uni.filtered} filtered out` : ""}${uni.noT.length ? `. No turnover: ${uni.noT.slice(0, 20).join(", ")}` : ""}`;
+
+  const panelEl = panel && (
+        <div className="np-scrim" onClick={() => setPanel(null)}>
+          <div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={"sym" in panel ? panel.sym : panel.name} onClick={(e) => e.stopPropagation()}>
+            {!edge ? <div className="sm-empty">Edge data is loading…</div> : panel.kind === "theme" ? (() => { const g = subBy.get(panel.name) as Group;
+              return <EdgeThemeDrawer parents={{ ind: g.ind ?? undefined, sector: g.sector ?? undefined }} kind="theme" name={panel.name} t={edge.themes[panel.name]} edge={edge} rowsBy={rowsBy} members={g.members}
+                meta={`${g.sector} › ${g.ind} · sub-industry · ${g.count} stocks · ₹${g.turnoverCr ?? "—"} Cr/day`} onStock={(s) => setPanel({ kind: "stock", sym: s })} onClose={() => setPanel(null)} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />; })() : panel.kind === "industry" ? (() => { const g = indBy.get(panel.name) as Group;
+              return <EdgeThemeDrawer parents={{ sector: g.sector ?? undefined }} kind="industry" name={panel.name} t={edge.industries[panel.name]} edge={edge} rowsBy={rowsBy} members={g.members}
+                meta={`${g.sector} · industry · ${g.count} stocks · ₹${g.turnoverCr ?? "—"} Cr/day`} onStock={(s) => setPanel({ kind: "stock", sym: s })} onClose={() => setPanel(null)} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />; })()
+              : <EdgeStockDrawer sym={panel.sym} r={rowsBy.get(panel.sym)} e={edge.stocks[panel.sym]} edge={edge} rowsBy={rowsBy} onClose={() => setPanel(null)}
+                onGroup={(n) => { if (subBy.has(n)) setPanel({ kind: "theme", name: n }); else if (indBy.has(n)) setPanel({ kind: "industry", name: n }); }} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />}
+          </div>
+        </div>
+);
+  /* clean look (12 Nov 2026): the same levels, lists and documents drawn natively in the DESK's language (MapClean); this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app dc-root" data-screen="map-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="map" onNav={onNav} /></div>
+      <HonestyLine screen="map" what="where today's money went" doText="find the groups that led" />
+      <MapClean docs={{ ds: ds.doc, cal: cal.doc, ms: ms.doc, ready: ds.ready && cal.ready && ms.ready }} session={slice.session} stateHover={stateHover}
+        hero={hero} heroIn={heroIn} money={{ text: cr(totalCr), title: `${uni.ok.length} mapped stocks with 20-day traded value (today_slice.json rows adtvCr)`, mapped: uni.ok.length }} cr={cr}
+        b50={{ pct: RGM?.breadthPct, hover: `${b50.hover} regime.breadthPct (the one breadth number every screen prints). Weak below 40, mixed 40-60, strong above 60. Risers minus fallers today: ${S.netBreadth > 0 ? "+" : ""}${S.netBreadth}.` }}
+        edge={{ status: mapEdgeStatus(edgeLikes, edgeWatch), verdict: edgeVerdict, likes: edgeLikes, watch: edgeWatch, title: `Industries with an EDGE verdict: ${edgeLikes ?? "not read"}; with WATCH: ${edgeWatch ?? "not read"} (edge.json industries[].verdict). Evidence: no ledger of edge-engine verdicts by mood exists yet.` }}
+        ctl={{ period, setPeriod, groupBy, setGroupBy: (k) => { setGroupBy(k); setStack([{ kind: "all" }]); }, colour, setColour, colours: COLOURS, rankWin, setRankWin, q, setQ, onFind: find,
+          theme, setTheme, themes: slice.groups.theme.filter((t) => t.count > 0 && !unmapped(t.name)).map((t) => t.name).sort(), universe, setUniverse, liq, setLiq, liqs: LIQ, liqMode, setLiqMode, reset: () => { setTheme(""); setUniverse("all"); setLiq(0); setQ(""); } }}
+        view={view} lvl={lvl} crumbs={crumbs} onCrumb={(i) => setStack((s) => s.slice(0, i + 1))} colRef={colRef} W={W} H={H} small={small} span={SPAN[period]} notDrawn={notDrawn}
+        headTitle={headTitleOf} bandValue={bandValue} tailwind={(b) => (lvl.kind === "industry" || lvl.kind === "sub" ? RD?.groups[lvl.kind === "sub" ? "theme" : "industry"][b.title] : undefined)}
+        figure={figure} dimOf={dimOf}
+        flowOn={(k) => flowFired(STRUCT, k)} flowReady={STRUCT !== null} breadthOf={(t) => { const e = breadthBy.get(upKey(t)); return e && e.n ? e : null; }} mkt={mkt} openItem={openItem}
+        secRows={secRows} secMoney={secMoney} moodOf={moodOf} onSector={(s) => setStack([{ kind: "all" }, { kind: "sector", name: s }])}
+        slopes={slopes} onIndustry={(n) => setPanel({ kind: "industry", name: n })}
+        shift={shift} onMove={(m) => (m.kind === "sector" ? setStack([{ kind: "all" }, { kind: "sector", name: m.name }]) : setPanel({ kind: "industry", name: m.name }))}
+        drawers={drawers} explain={MAP_V2_EXPLAIN} />
+      {panelEl}
+    </div>);
 
   return (
     <div className="satmaps-app t2-root m2-root" style={rootStyle} data-screen="map-v2">
@@ -349,7 +394,7 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
         <div className="sm-seg" role="group" aria-label="Colour by"><span className="mp-seglab">COLOUR</span>{COLOURS.map(([k, t]) => <span key={k} className={k === colour ? "is-selected" : ""} aria-pressed={k === colour} title={k === "reactor" ? "Volume surge (the Reactor score): it rises when trades are bigger than usual and more shares are taken for delivery. A usual day scores about 3.15; 5.0 or more is a surge. It does not say buy or sell." : undefined} {...act(() => setColour(k))}>{t}</span>)}</div>
         {colour === "rank" && <div className="sm-seg" role="group" aria-label="Rank change window">{(["5D", "20D"] as const).map((k) => <span key={k} className={k === rankWin ? "is-selected" : ""} {...act(() => setRankWin(k))}>{k === "5D" ? "5 days" : "20 days"}</span>)}</div>}
           <div className="m2-filters">
-            <input className="sm-input" placeholder="find ticker / industry" aria-label="Find a ticker or industry" style={{ width: 170 }} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && needle) { const r = rowsBy.get(needle); if (r) setPanel({ kind: "stock", sym: r.s }); else { const g = slice.groups.industry.find((x) => x.name.toUpperCase().includes(needle) && !unmapped(x.name)); if (g) openItem({ key: "ind:" + g.name, label: g.name, parent: g.sector ?? "", kind: "industry", v: 0, val: null, ret: {} }); } } }} />
+            <input className="sm-input" placeholder="find ticker / industry" aria-label="Find a ticker or industry" style={{ width: 170 }} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") find(); }} />
             <select className="sm-select" aria-label="Theme filter" value={theme} onChange={(e) => setTheme(e.target.value)}><option value="">all themes</option>{slice.groups.theme.filter((t) => t.count > 0 && !unmapped(t.name)).map((t) => t.name).sort().map((n) => <option key={n} value={n}>{n}</option>)}</select>
             <select className="sm-select" aria-label="Universe" value={universe} onChange={(e) => setUniverse(e.target.value as "all" | "ipo")}><option value="all">all stocks</option><option value="ipo">recent IPOs (1Y)</option></select>
             <select className="sm-select" aria-label="Minimum traded value" value={liq} onChange={(e) => setLiq(+e.target.value)}>{LIQ.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select>
@@ -362,16 +407,15 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
           <div className="m2-map" style={{ width: W + 4, height: H + 4 }}>
           <div className="mp-map" style={{ width: W + 4, height: H + 4, position: "relative" }}>
             <F13NestedTreemap width={W} height={H} style={{ margin: 0 }}
-              blocks={view.blocks.map((b): TmBlock => { const value = b.ret == null ? "–" : `${b.ret >= 0 ? "▲" : "▼"} ${fmtPct(b.ret, 1)} ${windowPhrase(period)}`; const f = lvl.kind === "all" ? fitBand(b.title, b.sub, value, b.rect.w - 2) : { title: b.title, sub: b.sub, value };
-                const nums = `${b.title}${b.sub ? ` · ${b.sub}` : ""} · ${value}`;
-                return { key: b.title, title: f.title, sub: f.sub, rect: { x: b.rect.x + 1, y: b.rect.y + 1, w: b.rect.w - 2, h: b.rect.h - 2 }, thin: b.thin, onHead: b.onHead, headTitle: b.onHead ? `${nums}. ${lvl.kind === "industry" ? "Open the industry edge panel" : lvl.kind === "sub" ? "Open the theme edge panel" : `Zoom into ${b.title}`}` : nums,
+              blocks={view.blocks.map((b): TmBlock => { const value = bandValue(b); const f = lvl.kind === "all" ? fitBand(b.title, b.sub, value, b.rect.w - 2) : { title: b.title, sub: b.sub, value };
+                return { key: b.title, title: f.title, sub: f.sub, rect: { x: b.rect.x + 1, y: b.rect.y + 1, w: b.rect.w - 2, h: b.rect.h - 2 }, thin: b.thin, onHead: b.onHead, headTitle: headTitleOf(b),
                 extra: <>{(lvl.kind === "industry" || lvl.kind === "sub") && <TailwindBar g={RD?.groups[lvl.kind === "sub" ? "theme" : "industry"][b.title]} w={40} />}{(lvl.kind === "industry" || (lvl.kind === "sub" && b.onHead)) && <u className="mp-edge-link">{lvl.kind === "sub" ? "THEME" : "INDUSTRY"} EDGE PANEL ▸</u>}</>,
                 value: f.value }; })}
               tiles={view.blocks.flatMap((b) => b.tiles).map((t) => ({ ...t, more: t.kind === "more" }))}
               fill={(t) => fill(t)} dark={(t) => [BLUE, Tv.up, RAMP[8], RAMP[0], RAMP[1], Tv.down].includes(fill(t))}
               name={tileName}
-              value={(t) => (!t.more && (!topKeys.has(t.key) || !tileName(t)) ? "" : /* 9 Nov: a figure is never drawn on a tile whose name is hidden */ t.more ? t.label : t.w < 100 ? "" : colour === "reactor" ? (t.kind === "stock" ? (t.reactor != null ? `${t.reactor.toFixed(1)} today` : "—") : t.surge != null ? `${t.surge}% surging today` : "—") : colour === "rank" && t.pi ? `${(rankWin === "5D" ? t.pi.rk5 : t.pi.rk20) >= 0 ? "▲" : "▼"}${Math.abs(rankWin === "5D" ? t.pi.rk5 : t.pi.rk20)} in ${rankWin === "5D" ? "5 days" : "20 days"} · #${t.pi.rk}` : colour === "phase" && t.pi ? (t.pi.few ? "few stocks" : t.pi.ph ?? "—") : colour === "rel" ? `${fmtPct(t.val, 1)} ${windowPhrase(period)}` : `${fmtPct(t.ret[period] ?? null, 1)} ${windowPhrase(period)}`)}
-              dim={(t) => (liq > 0 && liqMode === "dim" && t.kind === "stock" && t.v < liq) || !!(needle && t.kind !== "more" && !t.label.toUpperCase().includes(needle))}
+              value={(t) => (!t.more && (!topKeys.has(t.key) || !tileName(t)) ? "" : /* 9 Nov: a figure is never drawn on a tile whose name is hidden */ t.more ? t.label : t.w < 100 ? "" : figure(t))}
+              dim={dimOf}
               aria={(t) => `${t.label} ${t.kind === "more" ? "" : fmtPct(t.ret[period] ?? null, 1)}`} onTile={openItem}
               onHover={(t, e) => { if (!t || !e) { setHover(null); return; } const host = (e.currentTarget as HTMLElement).closest(".lf-tm") as HTMLElement; const r = host.getBoundingClientRect(); setHover({ it: t, x: (e.clientX - r.left) / z, y: (e.clientY - r.top) / z }); }}>
               {hover && <Tip it={hover.it} x={hover.x} y={hover.y} period={period} mkt={mkt} />}
@@ -414,19 +458,7 @@ export function MapScreen({ onNav }: { onNav: (tab: string) => void }) {
         {small && footer}
       </main>
 
-      {panel && (
-        <div className="np-scrim" onClick={() => setPanel(null)}>
-          <div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={"sym" in panel ? panel.sym : panel.name} onClick={(e) => e.stopPropagation()}>
-            {!edge ? <div className="sm-empty">Edge data is loading…</div> : panel.kind === "theme" ? (() => { const g = subBy.get(panel.name) as Group;
-              return <EdgeThemeDrawer parents={{ ind: g.ind ?? undefined, sector: g.sector ?? undefined }} kind="theme" name={panel.name} t={edge.themes[panel.name]} edge={edge} rowsBy={rowsBy} members={g.members}
-                meta={`${g.sector} › ${g.ind} · sub-industry · ${g.count} stocks · ₹${g.turnoverCr ?? "—"} Cr/day`} onStock={(s) => setPanel({ kind: "stock", sym: s })} onClose={() => setPanel(null)} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />; })() : panel.kind === "industry" ? (() => { const g = indBy.get(panel.name) as Group;
-              return <EdgeThemeDrawer parents={{ sector: g.sector ?? undefined }} kind="industry" name={panel.name} t={edge.industries[panel.name]} edge={edge} rowsBy={rowsBy} members={g.members}
-                meta={`${g.sector} · industry · ${g.count} stocks · ₹${g.turnoverCr ?? "—"} Cr/day`} onStock={(s) => setPanel({ kind: "stock", sym: s })} onClose={() => setPanel(null)} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />; })()
-              : <EdgeStockDrawer sym={panel.sym} r={rowsBy.get(panel.sym)} e={edge.stocks[panel.sym]} edge={edge} rowsBy={rowsBy} onClose={() => setPanel(null)}
-                onGroup={(n) => { if (subBy.has(n)) setPanel({ kind: "theme", name: n }); else if (indBy.has(n)) setPanel({ kind: "industry", name: n }); }} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />}
-          </div>
-        </div>
-      )}
+      {panelEl}
     </div>
   );
 }

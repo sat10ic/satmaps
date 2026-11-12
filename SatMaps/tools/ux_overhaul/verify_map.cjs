@@ -1,5 +1,6 @@
 // MAP v2 verifier (overhaul v2, 8 Nov 2026). Element manifest from design/ux_overhaul/briefs/V2_MAP_2026-11.md section 7.
-// Usage: UX_BASE=http://127.0.0.1:5226 [UX_CDP=http://127.0.0.1:9251] [UX_OUT=v2_r91_verify.json] node tools/ux_overhaul/verify_map.cjs
+// Usage: UX_BASE=http://127.0.0.1:5226 [UX_CDP=http://127.0.0.1:9251] [UX_OUT=v2_r91_verify.json | /abs/path.json] node tools/ux_overhaul/verify_map.cjs
+// 12 Nov: every #map visit pins the classic look (?desk=classic); the clean look has its own verifier (verify_map_clean.cjs). UX_OUT may be absolute.
 // Read-only against the app; writes design/screens/overhaul/map/<UX_OUT> (default v2_interaction_checks.json; v1 r* files untouched).
 // 9 Nov: runs on Windows and Linux (Playwright from PLAYWRIGHT_PATH, the local install, the Windows npm path or /opt/node22); launches its own Chromium when UX_CDP is not set.
 const { verifyCoherence } = require('./coherence_verify.cjs');
@@ -36,7 +37,7 @@ function faceWords() {
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   try {
-    await page.goto(`${BASE}/#map`);
+    await page.goto(`${BASE}/?desk=classic#map`);
     await page.locator('[data-el=M2-B1] .lf-tm-tile').first().waitFor({ timeout: 30000 });
     await page.locator('[data-el=M2-SEC] .m2-rdot[data-sector]').first().waitFor({ timeout: 30000 });
     await page.locator('[data-el=M2-BAND] [data-ribbon]').waitFor({ timeout: 30000 });
@@ -166,7 +167,7 @@ function faceWords() {
 
     // 390
     const p2 = await ctx.newPage(); await p2.setViewportSize({ width: 390, height: 900 });
-    await p2.goto(`${BASE}/#map`); await p2.locator('[data-el=M2-B1] .lf-tm-tile').first().waitFor({ timeout: 30000 });
+    await p2.goto(`${BASE}/?desk=classic#map`); await p2.locator('[data-el=M2-B1] .lf-tm-tile').first().waitFor({ timeout: 30000 });
     await p2.waitForTimeout(800);
     check(await p2.locator('[data-el=M2-BAND] .sr-cell').count() === 40, '390: ribbon has 40 cells');
     const kinds = await p2.locator('[data-el=M2-B1] .lf-tm-band').allInnerTexts();
@@ -180,7 +181,7 @@ function faceWords() {
     // missing payloads: plain sentences, never a blank page
     for (const [file, sel, re] of [['today_slice.json', '[data-el=M2-NODATA]', /could not load/], ['mood_calendar.json', '[data-el=M2-BAND]', /Mood history not built yet/]]) {
       const pm = await ctx.newPage(); const pe = []; pm.on('pageerror', (e) => pe.push(e.message)); await pm.setViewportSize({ width: 1600, height: 1000 });
-      await pm.route(`**/${file}*`, (r) => r.abort()); await pm.goto(`${BASE}/#map`); await pm.waitForTimeout(4000);
+      await pm.route(`**/${file}*`, (r) => r.abort()); await pm.goto(`${BASE}/?desk=classic#map`); await pm.waitForTimeout(4000);
       const txt = await pm.locator(sel).innerText().catch(() => '');
       check(re.test(txt) && pe.length === 0 && !/last 0 sessions/.test(await pm.locator('body').innerText()), `Missing ${file}: plain sentence, no page error, no "last 0 sessions"`, { txt: txt.slice(0, 120), pe });
       await pm.close();
@@ -196,7 +197,7 @@ function faceWords() {
   } catch (e) {
     check(false, 'verifier crashed', String(e && e.stack || e));
   } finally { try { await ctx.close(); } catch {} if (!process.env.UX_CDP) { try { await browser.close(); } catch {} } }
-  fs.writeFileSync(path.join(out, process.env.UX_OUT || 'v2_interaction_checks.json'), JSON.stringify(checks, null, 2));
+  fs.writeFileSync(path.resolve(out, process.env.UX_OUT || 'v2_interaction_checks.json'), JSON.stringify(checks, null, 2));
   const fails = checks.filter((c) => !c.pass);
   console.log(`${checks.length - fails.length} of ${checks.length} PASS`);
   for (const f of fails) console.log('FAIL', f.message, JSON.stringify(f.details ?? '').slice(0, 300));
