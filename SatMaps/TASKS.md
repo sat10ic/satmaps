@@ -10,6 +10,18 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026, evening — lists graded on the 12 Nov close (cloud session, scheduled run)
+
+Attribution-ID: attr-satmaps-cloud-evening-20261112-019
+
+- [x] `cloud_sync.py` downloaded the 12 Nov file, rebuilt the stalk list and the follow-up. Market median move on 12 Nov +0.20% (2,948 EQ/BE names); state choppy, 55.1 in 100 liquid stocks above the 50-day.
+- **Owner's mid-session read was right about the watch list**: 4 of 5 fell on 12 Nov (TEXINFRA -2.27%, WIPRO -0.90%, MANKIND -0.80%, PPLPHARMA -0.07%; SHADOWFAX +1.27%). Since 8 Nov: 1 of 5 up (MANKIND +2.16%), none fired, none stopped; TEXINFRA and WIPRO are back under their triggers.
+- 8 Nov next in line (7): 5 up, 3 fired (NAZARA 11 Nov; SSWL +5.52% and NUVOCO on 12 Nov). 8 Nov stalk list (11): 7 up, 4 fired (CUPID +12.28%, SUNTV +11.25%, KPL +7.13% since the list; LAURUSLABS fired 9 Nov and is back under); worst LOTUSDEV -2.81%, COFORGE -1.83%. 8 Nov past-zone (7): 2 up; CCAVENUE -7.37%.
+- 11 Nov stalk list, first session: 7 of 12 up, mean +0.43% vs market median +0.20%; none fired; FDC and ACUTAAS poked above the trigger and closed under; worst WELSPUNLIV -3.17%.
+- 12 Nov stalk list: SMSPHARMA 79 (day 3), GLENMARK 76, RATNAVEER 76 (day 4), LAURUSLABS 74, PPLPHARMA 72, INDHOTEL 71, DRREDDY 70, SHREEJISPG 70, FDC 69 (day 3), ORIENTHOT 69 (day 3), SHUKRAPHAR 69, SHYAMMETL 68. Themes with quiet buying before price: 2/3 Wheelers (5 of 6), Computers - Software & Consulting (10 of 16, group +0.33% in 10 sessions), Pharmaceuticals (26 of 45).
+- Evidence: `verify_desk_clean.cjs` result in the commit message. One to four sessions: no conclusion drawn from any of this.
+- [ ] The watch list (confidence 91/88 names) has done worse than the lower-ranked lists for four sessions; it is still the 8 Nov payload and cannot be rebuilt here.
+
 ## 12 Nov 2026 — live stalk list from NSE daily files; replay on 400 sessions (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-stalk-live-20261112-018
