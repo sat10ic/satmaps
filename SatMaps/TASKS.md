@@ -10,6 +10,20 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — "contraction above AVWAP" setup replayed (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-avwap-setup-20261112-025
+
+Owner sent a trader's post (strong prior uptrend; 3 to 4 weeks of base; price contracted above the anchored VWAP; range expansion = buy trigger; examples CUPID and AARTIPHARM, both 12 Nov) and asked "Is this also just fake, then".
+
+- [x] `tools/research/avwap_contraction_replay.py` -> `design/data/avwap_contraction_replay.json`. Trigger = up 4%+, close above the prior 5 sessions' high, top 40% of the range, volume 1.5x+; four rule flags from data to the day before (TREND: 30%+ run into the 60-session high; BASE: that high 12-45 sessions old, pullback 25% or less; AVWAP: last 5 closes at or above the VWAP anchored at that high, from the daily file's average price x volume; COIL: last 5 sessions within 2 normal days). 5 May 2025 to 29 Oct 2026: 9,505 triggers with an outcome; **81 met all four rules** (78 stocks, 62 days, about one a week). Corrected prices, average-stock benchmark, before costs.
+- **Both of the trader's examples are detected on 12 Nov** (CUPID, AARTIPHARM; also PAYTM), so the definition matches what he draws.
+- All four rules, bought at the next open: 10%+ within 5 sessions 8.6%, 15%+ 4.9%, crash 6.2%; 10-session move over the average stock +0.43% (range -0.84 to +2.26); median -0.64%; 46.9% beat the average stock. Triggers missing a rule: -0.01% (-0.37 to +0.45), crash 7.1%.
+- Which rule does something: BASE true +0.51% (+0.15 to +0.90), the only rule clear of zero; AVWAP true: crash 3.6% against 7.3% when false (move +0.23%, not clear of zero); COIL true -0.35% (-0.65 to +0.06); TREND true: more hits (13.4% vs 9.0%) and more crashes (9.6% vs 4.5%), no net.
+- Very tight variant (all four rules and the last 5 sessions within 1.2 normal days): 19 cases on 15 days, +3.73% (+3.12 to +7.03), 15%+ in 10.5%, no crash; but the median case is -0.16% and 47.4% beat the average stock, so a few large winners carry it. Too few to rely on.
+- By market state the setup has 56 cases in rising markets (+0.40%, -1.28 to +2.79), 13 in choppy, 12 in falling.
+- Reading: the pattern is real and the examples are genuine, not fabricated; as a mechanical rule over every occurrence its average result is not distinguishable from zero here. The post shows winners. Not tested: riding winners beyond 10 sessions with a trail (where this style claims its payoff), discretion in what counts as a healthy base, costs.
+
 ## 12 Nov 2026 — AUDIT of the high-movers study: two material errors found, fixed, everything re-run (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-highmovers-audit-20261112-024
