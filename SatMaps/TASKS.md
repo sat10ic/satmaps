@@ -10,6 +10,14 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — desk verdict travels to the stock card (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-desk-strip-20261112-012
+
+- [x] `web/src/views/desk/DeskStrip.tsx`, mounted above every stock card by a wrapper in `today/edge/EdgeDrawer.tsx` (the card itself, CARDS v2, is untouched): confidence and its parts as one stacked bar, which list the name is on, setup type with its tested result in tonight's market, zone (before / in / past the buy zone), buy zone, stop, coach engines, the builder's watch sentence, and candles with the levels drawn. Names on no list get candles and one plain line. Evidence: `verify_desk_clean.cjs` 77 of 77 (band compared with the file's row); classic look all 12 verifiers pass (EP 55/55 on re-run; one earlier run read 1016 px, a timing flake); vitest 775/776 (known baseline).
+- [ ] **C6, new contradiction found on the card (IGIL, 8 Nov)**: the band says buy zone 420.6 to 428.61 (plan trigger, `conviction.json`); the card's own verdict line says "wait for a pullback to ₹347.4–360.64" (a different pivot inside the card's data). One pivot per name is a producer decision: ASK LOCAL.
+- [ ] Still open from the reader's audit: C1–C5 wording and wiring, the same strip on SETUPS / FLOW / EP / COMMAND rows, theme rows counting their watch names, candles on EP and IPO, cards in the clean look, the Claude Data dashboard (owner said go on; not started).
+
 ## 12 Nov 2026 — watch list = what can still be acted on (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-actionable-list-20261112-011

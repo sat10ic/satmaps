@@ -1,0 +1,15 @@
+/* desk verdict band above the stock card: its own tokens so it reads the same from any screen */
+.dstrip { --ds-page: #ffffff; --ds-panel: #f6f6f4; --ds-line: #e4e3df; --ds-ink: #141413; --ds-ink2: #4f4e4a; --ds-ink3: #8a8983; --ds-teal: #0b9a9c; --ds-amber: #c77700; --ds-grey: #a9a8a2;
+  background: var(--ds-panel); color: var(--ds-ink); border-top: 3px solid var(--ds-grey); padding: 14px 18px 12px; margin: 0 0 12px; font-family: "Space Grotesk", "Public Sans", system-ui, sans-serif; }
+:root[data-theme="dark"] .dstrip { --ds-page: #121211; --ds-panel: #1c1c1a; --ds-line: #2e2e2b; --ds-ink: #f2f1ec; --ds-ink2: #c6c5bd; --ds-ink3: #8e8d86; --ds-teal: #0fa3a5; --ds-amber: #cf7c00; --ds-grey: #77766f; }
+.dstrip.is-high { border-top-color: var(--ds-teal); } .dstrip.is-medium { border-top-color: var(--ds-ink); }
+.dstrip-h h2 { margin: 0; font: 700 22px/1.1 "Space Grotesk", system-ui, sans-serif; letter-spacing: -0.02em; } .dstrip-h h2 span { font-weight: 400; font-size: 14px; color: var(--ds-ink3); letter-spacing: 0; }
+.dstrip-say { margin: 4px 0 0; font-size: 14px; color: var(--ds-ink2); } .dstrip-say b { color: var(--ds-ink); }
+.dstrip-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: center; margin-top: 12px; }
+.dstrip-parts { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--ds-line); } .dstrip-parts i { display: block; height: 100%; border-right: 2px solid var(--ds-panel); box-sizing: border-box; } .dstrip-parts em { display: block; }
+.dstrip-parts .s0 { background: #0b9a9c; } .dstrip-parts .s1 { background: #2f6fd0; } .dstrip-parts .s2 { background: #6d4fc4; } .dstrip-parts .s3 { background: #c77700; } .dstrip-parts .s4 { background: #5f6b73; } .dstrip-parts .s5 { background: #9aa39d; }
+.dstrip-facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; } .dstrip-facts div { display: flex; flex-direction: column; } .dstrip-facts dt { font-size: 12px; color: var(--ds-ink3); } .dstrip-facts dd { margin: 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dstrip-facts .is-in dd { color: var(--ds-teal); } .dstrip-facts .is-past dd, .dstrip-facts .is-stop dd { color: var(--ds-amber); }
+.dstrip-eng { display: inline-block; font-weight: 500; font-size: 12px; padding: 3px 7px; margin-right: 4px; border: 1px solid var(--ds-line); border-radius: 999px; background: var(--ds-page); }
+.dstrip-watch { margin: 10px 0 10px; font-size: 13px; color: var(--ds-ink2); }
+@media (max-width: 760px) { .dstrip-row { grid-template-columns: minmax(0, 1fr); } }

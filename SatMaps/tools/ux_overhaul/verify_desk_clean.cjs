@@ -84,6 +84,15 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
       const lowV = Math.min(...nums);
       check(bl.n === nums.length && bl.last === nums[nums.length - 1] && bl.low === lowV && bl.lowD === dts[a50.indexOf(lowV)], `${t} breadth line: sessions, today and the low = monitor.json`, JSON.stringify(bl));
     }
+    /* the desk verdict travels to the stock card: band above the card = the file's row for that name */
+    if (t === '1600' && (cv.past_zone || []).length) {
+      const pz = cv.past_zone[0]; await page.locator('[data-el=DC-PAST] button').first().click();
+      await page.waitForSelector('[data-el=DESK-STRIP][data-on="1"]', { timeout: 15000 }).catch(() => {});
+      const st = await page.locator('[data-el=DESK-STRIP]').evaluate((e) => ({ sym: e.dataset.sym, score: Number(e.dataset.score), zone: e.dataset.zone, where: e.dataset.where, parts: [...e.querySelectorAll('[data-el=DESK-STRIP-PARTS] i')].map((x) => [x.dataset.k, Number(x.dataset.points)]), text: e.innerText.replace(/,/g, '') })).catch(() => null);
+      check(!!st && st.sym === pz.s && st.score === pz.score && st.zone === 'past' && st.where === 'past its buy zone' && pz.parts.every((q) => st.parts.some(([k, n]) => k === q.k && n === q.points)) && st.text.includes(fmt(pz.trigger)) && st.text.includes(fmt(pz.stop)), `${t} stock card carries the desk verdict (score, parts, zone, buy zone, stop)`, st ? `${st.sym} ${st.score} ${st.zone}` : 'no band');
+      await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+      if (await page.locator('[data-el=DESK-STRIP]').count()) { await page.goto(`${base}/?desk=clean#desk`, { waitUntil: "load" }); await page.waitForSelector("[data-el=DC-WATCHES]", { timeout: 30000 }); await page.waitForTimeout(1500); }
+    }
     /* candle chart of the selected name: real open/high/low/close where a series file exists, close-to-close bars (and a note saying so) where it does not */
     {
       const fs = require('fs'), path = require('path'); const dataDir = path.join(__dirname, '..', '..', 'web', 'public', 'data');

@@ -36,6 +36,7 @@ import { EdgeStrip } from "./EdgeStrip";
 import { StockCharacter } from "./StockCharacter";
 import { PeerScatter, type PeerPoint } from "./PeerScatter";
 import { WhyFiredBlockLive } from "@/components/pe/PeLinks";
+import { DeskStrip } from "@/views/desk/DeskStrip";
 import { StockCardV2 } from "./StockCardV2";
 import { ThemeCardV2, type RowWin } from "./ThemeCardV2";
 
@@ -234,7 +235,11 @@ function LpPanel({ lp }: { lp: LpContext }) {
   );
 }
 
-export function EdgeStockDrawer({ sym, r, e: e0, edge, rowsBy, onGroup, onClose, legacy, plan, lp, arch, archData, card }: { sym: string; r: Row | undefined; e: EdgeStock | undefined; edge: EdgeData; rowsBy: Map<string, Row>; onGroup: (n: string) => void; onClose: () => void; legacy: ReactNode; plan?: PlanOverride; lp?: LpContext; arch?: ArchCand; archData?: ArchData; card?: CardHero }) {
+/* 12 Nov 2026: the desk's verdict band sits above every stock card (views/desk/DeskStrip.tsx); the card below is unchanged. */
+export function EdgeStockDrawer(props: { sym: string; r: Row | undefined; e: EdgeStock | undefined; edge: EdgeData; rowsBy: Map<string, Row>; onGroup: (n: string) => void; onClose: () => void; legacy: ReactNode; plan?: PlanOverride; lp?: LpContext; arch?: ArchCand; archData?: ArchData; card?: CardHero }) {
+  return <><DeskStrip sym={props.sym} last={typeof props.e?.c === "number" ? props.e.c : typeof props.r?.px === "number" ? props.r.px : null} /><EdgeStockDrawerCard {...props} /></>;
+}
+function EdgeStockDrawerCard({ sym, r, e: e0, edge, rowsBy, onGroup, onClose, legacy, plan, lp, arch, archData, card }: { sym: string; r: Row | undefined; e: EdgeStock | undefined; edge: EdgeData; rowsBy: Map<string, Row>; onGroup: (n: string) => void; onClose: () => void; legacy: ReactNode; plan?: PlanOverride; lp?: LpContext; arch?: ArchCand; archData?: ArchData; card?: CardHero }) {
   const RD = useReadings();
   const [moreOpen, setMoreOpen] = useState(false);
   const setupData = useSetups();

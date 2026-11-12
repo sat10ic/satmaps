@@ -1,7 +1,619 @@
 [
   {
-    "pass": false,
-    "message": "verifier crashed",
-    "details": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-el=M2-SEC] .m2-rdot[data-sector]').first() to be visible\u001b[22m\n\n    at /home/user/satmaps/SatMaps/tools/ux_overhaul/verify_map.cjs:41:74"
+    "pass": true,
+    "message": "Band headline = effective state in mood words",
+    "details": {
+      "head": "Mood: bumpy for small and mid caps (choppy)",
+      "eff": "CHOPPY"
+    }
+  },
+  {
+    "pass": true,
+    "message": "Ribbon has 120 cells at 1600"
+  },
+  {
+    "pass": true,
+    "message": "Ribbon outlines today once"
+  },
+  {
+    "pass": true,
+    "message": "Large-cap line has no jargon phase word",
+    "details": "large caps sunny (expanding) · rebounding · 10 sessions since the washout"
+  },
+  {
+    "pass": true,
+    "message": "Hero sentence <= 22 words from the largest blocks",
+    "details": "Money went to Industrial Products +2.0% and Electrical Equipment +1.4% today; Banks −0.2% and IT - Software −0.1%, yet most of their stocks rose."
+  },
+  {
+    "pass": true,
+    "message": "9 Nov: the hero never calls a group a loser (no payload flat threshold; falls print as numbers)",
+    "details": "Money went to Industrial Products +2.0% and Electrical Equipment +1.4% today; Banks −0.2% and IT - Software −0.1%, yet most of their stocks rose."
+  },
+  {
+    "pass": true,
+    "message": "Hero hover lists each block with its return and money (ranked by return × money)",
+    "details": "Industrial Products +2.0% on 3138 Cr a day (180 of 216 stocks rose); Electrical Equipment +1.4% on 3775 Cr a day (60 of 69 stocks rose); Banks −0.2% on 9507 Cr a day (25 of 41 stocks rose); IT - Software −0.1% on 6598 Cr a day (49 of 69 stocks rose). Ranked by money moved (return × money traded a day). No payload sets a flat threshold for a group, so falls are printed as numbers, not called losses."
+  },
+  {
+    "pass": true,
+    "message": "Hero names the biggest money mover up and down (1D, value table)",
+    "details": {
+      "up": "Industrial Products",
+      "dn": "Banks",
+      "hero": "Money went to Industrial Products +2.0% and Electrical Equipment +1.4% today; Banks −0.2% and IT - Software −0.1%, yet most of their stocks rose."
+    }
+  },
+  {
+    "pass": true,
+    "message": "Status counts EDGE and WATCH from edge.json, unmerged",
+    "details": {
+      "likes": 0,
+      "watch": 1
+    }
+  },
+  {
+    "pass": true,
+    "message": "Status names EDGE and WATCH and carries the mood verdict",
+    "details": "₹80.7k Cr a day on the map\n48 in 100 above the 50-day average: mixed\nedge engine likes 0 industries, watches 1 · Not enough proof yet in bumpy markets"
+  },
+  {
+    "pass": true,
+    "message": "Window row has 8 windows"
+  },
+  {
+    "pass": true,
+    "message": "Colour and grouping popover is closed by default"
+  },
+  {
+    "pass": true,
+    "message": "Tile labels are 12 px or larger",
+    "details": 12
+  },
+  {
+    "pass": true,
+    "message": "Treemap is not scaled",
+    "details": "none"
+  },
+  {
+    "pass": true,
+    "message": "One dot per mapped sector",
+    "details": {
+      "page": 12,
+      "payload": 12
+    }
+  },
+  {
+    "pass": true,
+    "message": "Every dot: x = 20-session lead, y = 5-session lead (edge.json idx, sector vs market)",
+    "details": [
+      "Information Technology 2.01,-4.59",
+      "Consumer Discretionary -0.32,0.73",
+      "Financial Services -0.90,2.16",
+      "Healthcare -1.26,-1.53",
+      "Energy -1.29,-2.21",
+      "Utilities -1.70,-3.28",
+      "Commodities -3.82,-0.87",
+      "Services -4.70,-0.46",
+      "Fast Moving Consumer Goods -5.57,0.46",
+      "Industrials -8.54,-2.80",
+      "Diversified -10.86,-4.64",
+      "Telecommunication -13.96,-5.96"
+    ]
+  },
+  {
+    "pass": true,
+    "message": "Every dot sits in the quadrant its two leads name (same rule as mapLeadWord)"
+  },
+  {
+    "pass": true,
+    "message": "Every dot has a 3-session tail (4 points) from real per-session idx history",
+    "details": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "pass": true,
+    "message": "Quadrant names printed once each",
+    "details": [
+      "new: turning up",
+      "still leading",
+      "still lagging",
+      "leading, fading"
+    ]
+  },
+  {
+    "pass": true,
+    "message": "Block 2 says \"still lagging\" once (was 8 times)",
+    "details": 1
+  },
+  {
+    "pass": true,
+    "message": "Every sector dot is labelled and no two labels overlap",
+    "details": []
+  },
+  {
+    "pass": true,
+    "message": "Biggest dot = most money traded a day (today_slice rows adtvCr)",
+    "details": {
+      "dot": "Financial Services",
+      "money": "Financial Services"
+    }
+  },
+  {
+    "pass": true,
+    "message": "Rank slope shows the top 8 climbers",
+    "details": 8
+  },
+  {
+    "pass": true,
+    "message": "Rank slope points equal edge.json rank[L-21], rank[L-6], rank[L-1] (= phase rk20)",
+    "details": [
+      {
+        "n": "Transport Infrastructure",
+        "from": 46,
+        "mid": 15,
+        "now": 11
+      },
+      {
+        "n": "Capital Markets",
+        "from": 29,
+        "mid": 23,
+        "now": 15
+      },
+      {
+        "n": "Ferrous Metals",
+        "from": 33,
+        "mid": 24,
+        "now": 19
+      },
+      {
+        "n": "Leisure Services",
+        "from": 34,
+        "mid": 18,
+        "now": 20
+      },
+      {
+        "n": "Finance",
+        "from": 38,
+        "mid": 33,
+        "now": 25
+      },
+      {
+        "n": "Food Products",
+        "from": 30,
+        "mid": 27,
+        "now": 18
+      },
+      {
+        "n": "Construction",
+        "from": 42,
+        "mid": 35,
+        "now": 30
+      },
+      {
+        "n": "Entertainment",
+        "from": 24,
+        "mid": 13,
+        "now": 13
+      }
+    ]
+  },
+  {
+    "pass": true,
+    "message": "Rank slope sorted by places climbed"
+  },
+  {
+    "pass": true,
+    "message": "Phase bars a week ago and now each sum to the same industries",
+    "details": {
+      "total": 57
+    }
+  },
+  {
+    "pass": true,
+    "message": "Phase total equals edge.json industries with a phase both times",
+    "details": {
+      "page": 57,
+      "payload": 57
+    }
+  },
+  {
+    "pass": true,
+    "message": "Phase moves drawn as swatch pairs on the face (1-4)",
+    "details": 2
+  },
+  {
+    "pass": true,
+    "message": "Treemap caption carries its scope words"
+  },
+  {
+    "pass": true,
+    "message": "Every list prints its state tag",
+    "details": [
+      "sorted by lead over Nifty 500 · all states (no per-mood data yet)",
+      "ranked by places climbed, 20 sessions · all states (no per-mood data yet)",
+      "57 industries sorted by phase · all states (no per-mood data yet)"
+    ]
+  },
+  {
+    "pass": true,
+    "message": "coherence: map: rankBasis coherence gate",
+    "details": {
+      "count": 0,
+      "items": []
+    }
+  },
+  {
+    "pass": true,
+    "message": "coherence: map: explainers coherence gate",
+    "details": {
+      "count": 0,
+      "items": []
+    }
+  },
+  {
+    "pass": true,
+    "message": "coherence: map: glyphMeanings coherence gate",
+    "details": {
+      "count": 0,
+      "items": []
+    }
+  },
+  {
+    "pass": true,
+    "message": "coherence: map: minN coherence gate",
+    "details": {
+      "count": 0,
+      "items": []
+    }
+  },
+  {
+    "pass": true,
+    "message": "coherence: map: weakReasons coherence gate",
+    "details": {
+      "count": 0,
+      "items": []
+    }
+  },
+  {
+    "pass": true,
+    "message": "coherence: map: top-five weak sub-scores carry visible reasons",
+    "details": []
+  },
+  {
+    "pass": true,
+    "message": "Explainer is one line of three terms",
+    "details": "Money-weighted = bigger trades count more · vs Nifty 500 = return minus the index · phase = where a group is in its 3-month trend"
+  },
+  {
+    "pass": true,
+    "message": "Five drawers, all closed",
+    "details": 5
+  },
+  {
+    "pass": true,
+    "message": "Drawer M2-D-VALUES mounts its v1 component",
+    "details": "table.mp-vt"
+  },
+  {
+    "pass": true,
+    "message": "Drawer M2-D-LEAD mounts its v1 component",
+    "details": "[data-el=M2-SEC-BARS] [data-cell]"
+  },
+  {
+    "pass": true,
+    "message": "Drawer \"Sector lead, 20 sessions\" keeps the running-lead bars (20 per sector)",
+    "details": 12
+  },
+  {
+    "pass": true,
+    "message": "Drawer names its today column \"today vs index\" (not the map's plain return)"
+  },
+  {
+    "pass": true,
+    "message": "Drawer M2-D-SECTORS mounts its v1 component",
+    "details": ".mp-smf"
+  },
+  {
+    "pass": true,
+    "message": "Drawer M2-D-MOVES mounts its v1 component",
+    "details": ".mp-nl"
+  },
+  {
+    "pass": true,
+    "message": "Drawer M2-D-SUB mounts its v1 component",
+    "details": ".lf-card, svg"
+  },
+  {
+    "pass": true,
+    "message": "Drawer \"Sub-industries climbing\" opens on sub-industries",
+    "details": "Which sub-industries are rising?\nindustriessub-ind."
+  },
+  {
+    "pass": true,
+    "message": "Drawer climbs print ▲ (top 8 climbers)",
+    "details": [
+      "▲ 145",
+      "▲ 88",
+      "▲ 86",
+      "▲ 80",
+      "▲ 78",
+      "▲ 77",
+      "▲ 71",
+      "▲ 60"
+    ]
+  },
+  {
+    "pass": true,
+    "message": "No Electric Blue row in the drawer"
+  },
+  {
+    "pass": true,
+    "message": "Phase moves say their direction; rust only with \"slipped\"",
+    "details": [
+      {
+        "t": "▼ slipped to turning up",
+        "c": "is-down"
+      },
+      {
+        "t": "▼ slipped to cooling off",
+        "c": "is-down"
+      }
+    ]
+  },
+  {
+    "pass": true,
+    "message": "Above-50 breadth is a dot strip on the face"
+  },
+  {
+    "pass": true,
+    "message": "Ribbon caption shows today's small and mid-cap mood beside the large-cap cells"
+  },
+  {
+    "pass": true,
+    "message": "Every sector band names itself, none clipped mid-word",
+    "details": [
+      {
+        "t": "Financial Services",
+        "clip": false
+      },
+      {
+        "t": "Consumer Discretionary",
+        "clip": false
+      },
+      {
+        "t": "Industrials",
+        "clip": false
+      },
+      {
+        "t": "Information Technology",
+        "clip": false
+      },
+      {
+        "t": "Commodities",
+        "clip": false
+      },
+      {
+        "t": "Healthcare",
+        "clip": false
+      },
+      {
+        "t": "Energy",
+        "clip": false
+      },
+      {
+        "t": "Fast Moving Co…",
+        "clip": false
+      },
+      {
+        "t": "Telecommunic…",
+        "clip": false
+      },
+      {
+        "t": "Utilities",
+        "clip": false
+      },
+      {
+        "t": "Services",
+        "clip": false
+      },
+      {
+        "t": "Diversif…",
+        "clip": false
+      }
+    ]
+  },
+  {
+    "pass": true,
+    "message": "No stub tile names (fewer than 10 letters before the ellipsis)",
+    "details": []
+  },
+  {
+    "pass": true,
+    "message": "Key says what the hatched \"+N more\" tiles are"
+  },
+  {
+    "pass": true,
+    "message": "No black header bars on the face",
+    "details": 0
+  },
+  {
+    "pass": true,
+    "message": "No table on the face"
+  },
+  {
+    "pass": true,
+    "message": "No chip rows or chip crumbs on the face"
+  },
+  {
+    "pass": true,
+    "message": "Face words <= 180 (chart labels, svg, tiles, hovers, closed drawers, footer excluded)",
+    "details": {
+      "words": 168,
+      "parts": [
+        "Mood: bumpy for small and mid caps (choppy)",
+        "large caps sunny (expanding)",
+        "· rebounding",
+        "· 10 sessions since the washout",
+        "Money went to Industrial Products +2.0% and Electrical Equipment +1.4% today; Banks −0.2% and IT - Software −0.1%, yet most of their stocks rose.",
+        "₹80.7k Cr",
+        "a day on the map",
+        "edge engine likes 0 industries, watches 1",
+        "·",
+        "Not enough proof yet in bumpy markets",
+        "1",
+        "Where did the money go?",
+        "1D",
+        "3D",
+        "5D",
+        "7D",
+        "14D",
+        "1M",
+        "3M",
+        "6M",
+        "All",
+        "· area =",
+        "money traded a day",
+        "· all states (no per-mood data yet)",
+        "Colour and grouping ▸",
+        "Money-weighted = bigger trades count more · vs Nifty 500 = return minus the index · phase = where a group is in its 3-month trend",
+        "Read all values (58)",
+        "Sector lead, 20 sessions",
+        "Sector returns 1D · 1M · 3M",
+        "All moves this week (10)",
+        "Sub-industries climbing",
+        "2",
+        "Which sectors lead, new or continuing?",
+        "sorted by lead over Nifty 500 · all states (no per-mood data yet)",
+        "3",
+        "Which industries are climbing the ranks?",
+        "ranked by places climbed, 20 sessions · all states (no per-mood data yet)",
+        "4",
+        "What changed this week?",
+        "57",
+        "industries sorted by phase · all states (no per-mood data yet)",
+        "→",
+        "→"
+      ]
+    }
+  },
+  {
+    "pass": true,
+    "message": "Every block has a visual",
+    "details": [
+      {
+        "block": "M2-B1",
+        "svg": 0,
+        "tiles": 42,
+        "bars": 0
+      },
+      {
+        "block": "M2-B2",
+        "svg": 1,
+        "tiles": 0,
+        "bars": 0
+      },
+      {
+        "block": "M2-B3",
+        "svg": 8,
+        "tiles": 0,
+        "bars": 0
+      },
+      {
+        "block": "M2-B4",
+        "svg": 0,
+        "tiles": 0,
+        "bars": 2
+      }
+    ]
+  },
+  {
+    "pass": true,
+    "message": "Fits one 1000 px viewport at 1600",
+    "details": 1000
+  },
+  {
+    "pass": true,
+    "message": "Clicking a sector band drills into it",
+    "details": "All › Financial Services"
+  },
+  {
+    "pass": true,
+    "message": "Esc returns to all sectors"
+  },
+  {
+    "pass": true,
+    "message": "An industry name opens its edge drawer"
+  },
+  {
+    "pass": true,
+    "message": "Esc closes the drawer"
+  },
+  {
+    "pass": true,
+    "message": "390: ribbon has 40 cells"
+  },
+  {
+    "pass": true,
+    "message": "390: treemap shows sector-level tiles only",
+    "details": [
+      "ALL SECTORS\n₹80.7k Cr\n–"
+    ]
+  },
+  {
+    "pass": true,
+    "message": "390: treemap is not scaled"
+  },
+  {
+    "pass": true,
+    "message": "390: no overflow inside the MAP body",
+    "details": []
+  },
+  {
+    "pass": true,
+    "message": "390: blocks stack 1 → 4",
+    "details": [
+      757.5,
+      1395.484375,
+      1838.265625,
+      2133.84375
+    ]
+  },
+  {
+    "pass": true,
+    "message": "Missing today_slice.json: plain sentence, no page error, no \"last 0 sessions\"",
+    "details": {
+      "txt": "The money map could not load today's prices (today_slice.json: TypeError: Failed to fetch). Nothing on this screen can b",
+      "pe": []
+    }
+  },
+  {
+    "pass": true,
+    "message": "Missing mood_calendar.json: plain sentence, no page error, no \"last 0 sessions\"",
+    "details": {
+      "txt": "Mood: bumpy for small and mid caps (choppy)\n\nlarge caps sunny (expanding) · rebounding · 10 sessions since the washout\n\n",
+      "pe": []
+    }
+  },
+  {
+    "pass": true,
+    "message": "LAB › Retired mounts the CLASSIC sector dot plot"
+  },
+  {
+    "pass": true,
+    "message": "No page errors",
+    "details": []
   }
 ]
