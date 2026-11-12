@@ -10,6 +10,15 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — Chartink "Quantum Fresh Stage 2 BO" scan replayed (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-chartink-replay-20261112-017
+
+- [x] Owner pasted the clause (four blocks joined by OR). `tools/research/chartink_quantum_replay.py` -> `design/data/chartink_quantum_replay.json`; 473 sessions downloaded (11 Dec 2024 to 11 Nov 2026), replayed 2 Jan to 28 Oct 2026 (201 sessions: 82 rising, 58 choppy, 61 falling); 10-session move in excess of the day's median liquid stock; 90% ranges by 10-session block bootstrap.
+- Combined scan: median 85 hits a day; 63% of a day's hits were hits the day before; excess +0.93% at the close (range +0.15 to +1.49), +0.81% from the next open (+0.06 to +1.36); 51% of hits beat the median stock.
+- By block (hits a day; repeats; excess from the next open): A weekly cross 24; 88%; +0.63% (+0.04 to +1.41). B burst day 14; 7%; +0.49% (+0.09 to +1.18). C trend + up-close 28; 20%; +0.49% (-0.10 to +0.95). D leader state 27; 82%; +1.06% (-0.33 to +2.01).
+- Not replicated: market cap > 1 (no data; excludes nothing liquid). Weekly bars built from daily closes. Before costs.
+
 ## 12 Nov 2026 — tightness decision, contradictions fixed, lists and candles carried to other screens (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-contradictions-marks-20261112-016
