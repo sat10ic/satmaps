@@ -1,5 +1,7 @@
 // HOLDINGS v2 verifier (overhaul v2, 9 Nov 2026). Element manifest from design/ux_overhaul/briefs/V2_HOLDINGS_2026-11.md section 7.
-// Usage: UX_CDP=http://127.0.0.1:9205 UX_BASE=http://127.0.0.1:5205 [UX_ROUND=N] node tools/ux_overhaul/verify_holdings.cjs
+// Usage: UX_CDP=http://127.0.0.1:9205 UX_BASE=http://127.0.0.1:5205 [UX_ROUND=N] [UX_OUT=dir] node tools/ux_overhaul/verify_holdings.cjs
+// Linux/cloud: UX_BASE=http://127.0.0.1:5300 node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_holdings.cjs
+// Every goto pins the classic look (?desk=classic): this script checks the classic face; verify_holdings_clean.cjs checks the clean one.
 // Read-only against the app. Two passes: (1) the real payloads; (2) a CLEARLY SYNTHETIC fixture (symbols FIXTUREA..D) served by request
 // interception for /data/positions_copilot.json only. The fixture lives in this script; nothing is written to web/public/data.
 // Writes design/screens/overhaul/holdings/v2_interaction_checks.json and, with UX_ROUND, v2_fixture_r<N>_1600.png / _390.png.
@@ -8,7 +10,8 @@ const { chromium } = require('C:/Users/satta/AppData/Roaming/npm/node_modules/pl
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
-const out = path.join(root, 'design/screens/overhaul/holdings');
+const out = process.env.UX_OUT ? path.resolve(process.env.UX_OUT) : path.join(root, 'design/screens/overhaul/holdings'); // UX_OUT: write the checks json and captures elsewhere
+fs.mkdirSync(out, { recursive: true });
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:5205';
 const ROUND = process.env.UX_ROUND || null;
 const checks = [];
@@ -142,7 +145,7 @@ async function at390(page, tag) {
     // ---------- pass 1: real payloads ----------
     const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } }); const page = await ctx.newPage();
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${BASE}/#holdings`);
+    await page.goto(`${BASE}/?desk=classic#holdings`);
     await page.locator('[data-el=H2-HERO]').waitFor({ timeout: 20000 }); await page.waitForTimeout(1500);
     await verifyCoherence(page, 'holdings', (ok, m, d) => check(ok, 'real: coherence: ' + m, d));
     const real = await common(page, 'real');
@@ -168,10 +171,10 @@ async function at390(page, tag) {
     await ret.locator('.tn-it[data-step=holdings]').click(); await page.waitForTimeout(300);
     check((await ret.locator('.tn-panel').getAttribute('data-step')) === 'holdings' && (await ret.locator('.tn-panel').innerText()).includes('HOLDINGS'), 'real: LAB › Retired TONIGHT v1 routine opens and reaches its holdings step');
     // TONIGHT v2 block 4 link lands here
-    await page.goto(`${BASE}/#tonight`); await page.locator('[data-el=T2-B4] .t2-open').waitFor({ timeout: 20000 });
+    await page.goto(`${BASE}/?desk=classic#tonight`); await page.locator('[data-el=T2-B4] .t2-open').waitFor({ timeout: 20000 });
     await page.locator('[data-el=T2-B4] .t2-open').click(); await page.locator('main.h2').waitFor({ timeout: 10000 });
     check(/#holdings$/.test(page.url()) && await page.locator('main.h2').count() === 1, 'real: TONIGHT v2 block 4 "open HOLDINGS" lands on HOLDINGS v2', page.url());
-    await page.goto(`${BASE}/#holdings`); await page.locator('[data-el=H2-HERO]').waitFor({ timeout: 20000 }); await page.waitForTimeout(800);
+    await page.goto(`${BASE}/?desk=classic#holdings`); await page.locator('[data-el=H2-HERO]').waitFor({ timeout: 20000 }); await page.waitForTimeout(800);
     await at390(page, 'real');
     await ctx.close();
     // ---------- pass 2: SYNTHETIC fixture ----------
@@ -179,7 +182,7 @@ async function at390(page, tag) {
     const c2 = await browser.newContext({ viewport: { width: 1600, height: 1000 } }); const p2 = await c2.newPage();
     p2.on('pageerror', e => errors.push(e.message));
     await p2.route('**/data/positions_copilot.json*', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture(realPf)) }));
-    await p2.goto(`${BASE}/#holdings`); await p2.locator('[data-pos]').first().waitFor({ timeout: 20000 }); await p2.waitForTimeout(1200);
+    await p2.goto(`${BASE}/?desk=classic#holdings`); await p2.locator('[data-pos]').first().waitFor({ timeout: 20000 }); await p2.waitForTimeout(1200);
     await common(p2, 'fixture');
     const tiles = await p2.locator('[data-pos]').evaluateAll(els => els.map(e => ({ s: e.dataset.pos, k: e.dataset.kind, track: !!e.querySelector('svg .h2-now') && !!e.querySelector('svg .h2-stop'), copy: !!e.querySelector('.h2-copy'), act: !!e.querySelector('[data-act="1"] .h2-copy') })));
     check(tiles.length === 4 && tiles.every(t => t.track), 'fixture: one tile per position, each with price and stop on its track', tiles);
@@ -211,7 +214,7 @@ async function at390(page, tag) {
     const c3 = await browser.newContext({ viewport: { width: 1600, height: 1000 } }); const p3 = await c3.newPage();
     p3.on('pageerror', e => errors.push(e.message));
     await p3.route('**/data/positions_copilot.json*', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture(realPf, true)) }));
-    await p3.goto(`${BASE}/#holdings`); await p3.locator('[data-pos]').first().waitFor({ timeout: 20000 }); await p3.waitForTimeout(1200);
+    await p3.goto(`${BASE}/?desk=classic#holdings`); await p3.locator('[data-pos]').first().waitFor({ timeout: 20000 }); await p3.waitForTimeout(1200);
     check(await p3.locator('[data-pos]').count() === 8, 'fixture8: eight tiles');
     const h8 = await p3.evaluate(() => document.documentElement.scrollHeight); check(h8 <= 1000, 'fixture8: eight holdings fit one 1600x1000 viewport', h8);
     const o8 = await p3.evaluate(overlaps); check(o8.length === 0, 'fixture8: no track label overlaps, is clipped, or sits under a button', o8);

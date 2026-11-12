@@ -24,11 +24,12 @@ import {
 } from "./holdingsV2";
 import "../tonight/tonight-v2.css"; /* house style (read-only reuse of the .t2-* band, block and drawer rules) */
 import "./holdings-v2.css";
+import { HoldingsClean } from "./HoldingsClean";
 
-interface Strip { session?: string; state: { router?: string | null; effective_state?: string | null; small_mid_state?: string | null; phase?: string | null }; tonight_mood?: { mood?: string } | null }
-interface MoodCal { tonight_session?: string; sessions?: Record<string, CalSession> }
-interface MState { session?: string; router?: { state?: { value?: string } }; phase?: { value?: string }; days_since_flush?: { value?: number } }
-interface Alerts { events?: unknown[] }
+export interface Strip { session?: string; state: { router?: string | null; effective_state?: string | null; small_mid_state?: string | null; phase?: string | null }; tonight_mood?: { mood?: string } | null }
+export interface MoodCal { tonight_session?: string; sessions?: Record<string, CalSession> }
+export interface MState { session?: string; router?: { state?: { value?: string } }; phase?: { value?: string }; days_since_flush?: { value?: number } }
+export interface Alerts { events?: unknown[] }
 
 const SMALL = "(max-width: 760px)";
 function useSmall(): boolean {
@@ -49,6 +50,15 @@ export function HoldingsV2({ onNav }: { onNav: (tab: string) => void }) {
   /* the exit leg the copilot reads: the position's own exit_policy (router state, version), else tonight's router state */
   const p0 = held.map(policyOf).find((x) => x?.router_state) ?? null;
   const legState = p0?.router_state ?? ds.doc?.state.router ?? null, legVersion = p0?.version ?? "poly_default";
+  /* clean look (12 Nov 2026): the same documents drawn natively in the DESK's language (HoldingsClean); this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app dc-root" data-screen="holdings-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="holdings" onNav={onNav} /></div>
+      <HonestyLine screen="holdings" el="H-HON" what="what I hold" doText="hold, trim or exit at the open" files={["positions_copilot.json", "exit_versions.json", "decision_strip.json"]} primary="positions_copilot.json" />
+      <HoldingsClean ds={ds.doc} cal={cal.doc} ms={ms.doc} marketReady={ds.ready && cal.ready && ms.ready} f={pos.doc} ready={pos.ready} held={held} stale={stale} expected={F?.expected ?? null}
+        vx={vx.doc} vxReady={vx.ready} alerts={pa.doc} legState={legState} legVersion={legVersion} onOpen={setOpen} onNav={onNav} drawers={<Drawers f={pos.doc} held={held} onNav={onNav} />} />
+      {open && <StockOverlay sym={open} onClose={() => setOpen(null)} />}
+    </div>);
   return (
     <div className="satmaps-app t2-root h2-root" data-screen="holdings-v2">
       <div className="sm-root"><Masthead current="holdings" onNav={onNav} /></div>
@@ -329,7 +339,7 @@ function Ruler({ leg }: { leg: Leg }) {
 }
 
 /* ---------- drawers ---------- */
-function Drawers({ f, held, onNav }: { f: PosFile | null; held: Position[]; onNav: (t: string) => void }) {
+export function Drawers({ f, held, onNav }: { f: PosFile | null; held: Position[]; onNav: (t: string) => void }) {
   const l = f?.limits, cap = l?.capacity, tc = f?.guardrails?.trade_caps;
   return (
     <div className="t2-drawers" data-el="H2-DRAWERS">
