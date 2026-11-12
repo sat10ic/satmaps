@@ -71,7 +71,7 @@ export function Band({ ds, cal, ms, small, ready, legacy }: { ds: V2Strip | null
      (gateBottleneck.gates), worst check first. It answers "which check stops the most names", which a funnel cannot.
    Gate words: Assumption from the payload's own reason strings (ids kept in the hover); tell me if a word is wrong. */
 export interface GateCount { pass: number; near: number; fail: number; total: number; soft?: boolean }
-const GATE_WORD: Record<string, [string, string]> = {
+export const GATE_WORD: Record<string, [string, string]> = {
   path: ["Smooth climb", "path efficiency over the last 60 changes; a soft check, it never blocks on its own"],
   tight: ["Tight base", "the base has closed tight for three sessions and the stop sits inside the band"],
   room: ["Room to the stop", "at least half a normal day between price and stop, and the stop no wider than 1.5 normal days"],

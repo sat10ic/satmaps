@@ -39,7 +39,7 @@ function faceWords() {
   const page = await ctx.newPage();
   const errors=[]; page.on('pageerror', e=>errors.push(e.message));
   try {
-    await page.goto(`${BASE}/#setups`);
+    await page.goto(`${BASE}/?desk=classic#setups`);
     await page.locator('[data-el=S2-DESK] [data-rank]').first().waitFor({timeout:20000});
     await page.waitForTimeout(1500);
     const D = await page.evaluate(async b => (await fetch(b + '/data/setups.json')).json(), BASE);

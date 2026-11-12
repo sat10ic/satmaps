@@ -38,6 +38,7 @@ import { OtherSetups } from "./OtherSetups";
 import { GroupsCard, type Radar, type PosCopilot } from "./GroupsCard";
 import { CoachLanes } from "./CoachLanes";
 import { EngineStateLineLive } from "@/components/pe/PeLinks";
+import { CommandClean } from "./CommandClean";
 import { dealLine, footprintState, heroNoFootprint, NO_FP_EXPLAIN, signTally, SIGN_GROUPS, SIGN_KEYS, SIGN_NAME, stackLabels, useWidth, type FpState } from "./commandFace";
 import "../today/newsprint_screens.scoped.css";
 import "../today/today.css";
@@ -85,12 +86,33 @@ export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
   const bigSet = useMemo(() => new Set(rows.map((r) => r.s)), [rows]);
   const readySet = useMemo(() => new Set(st.doc?.readyAll ?? []), [st.doc]);
   const sn = snipes as Snipes | null;
+  const size = sizeWords(snipes?.sizeMultiplier ?? (brake?.active == null ? null : brake.active ? brake.strikeMultiplier ?? 0.5 : 1), brake);
+  const drawers = <Drawers P={P} replay={replay} failed={failed} drFor={drFor} stale={stale} sn={sn} regimeState={regime?.state} brake={brake} regime={regime} sizeMult={snipes?.sizeMultiplier}
+    events={EV?.byS} rvol={(x) => edge?.stocks[x]?.ind.rvol20} actFor={(x) => !replay && actOfRow(drm.get(`LEADER_PULLBACK:${x}`))} arch={ARCH} archRegime={ARCH?.regime?.state ?? regime?.state} onOpen={setSym} onArch={openArch} expected={F ? dayLabel(F.expected) : null} lastGood={DRL && DRL.kind !== "unavailable" ? dayLabel(DRL.doc.lastGoodSession ?? undefined) : null}
+    fp={fp} big={bigSet} ready={readySet} mood={mood} eff={eff} />;
+  const stockDrawer = sym && edge && slice && (
+    <div className="np-scrim" onClick={() => setSym(null)}>
+      <div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={sym} onClick={(e) => e.stopPropagation()}>
+        <EdgeStockDrawer sym={sym} r={rowsBy.get(sym)} e={edge.stocks[sym]} edge={edge} rowsBy={rowsBy} onClose={() => setSym(null)} onGroup={() => undefined} lp={arch ? undefined : lpOf(sn, sym)} arch={arch ?? undefined} archData={ARCH ?? undefined} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />
+      </div>
+    </div>
+  );
+  /* clean look (12 Nov 2026): the same documents and the same rows drawn natively in the DESK's language; this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app t2-root dc-root" data-screen="command-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="command" onNav={onNav} /></div>
+      <HonestyLine screen="command" el="C-HON" what="who had big buyers today" doText="watch them; none is an entry on its own" files={["presence.json", "setups.json", "decision_strip.json", "snipe_ledger_summary.json"]} primary="presence.json" />
+      <CommandClean ds={ds.doc} cal={cal.doc} ms={ms.doc} ready={ds.ready && cal.ready && ms.ready} size={size} P={P} failed={failed} replay={replay} stale={stale} expected={F ? dayLabel(F.expected) : null}
+        rows={rows} link={link} fp={fp} tally={tally} stocks={st.doc?.stocks} readyAll={st.doc?.readyAll} stLoaded={st.ready} bigSet={bigSet} readySet={readySet}
+        sn={sn} byMood={sb.doc?.byMood} mood={mood} eff={eff} cut={ROWS} drFor={drFor} drm={drm} onOpen={setSym} onNav={onNav} drawers={drawers} />
+      {stockDrawer}
+    </div>);
   return (
     <div className="satmaps-app t2-root c2-root" data-screen="command-v2">
       <div className="sm-root"><Masthead current="command" onNav={onNav} /></div>
       <HonestyLine screen="command" el="C-HON" what="who had big buyers today" doText="watch them; none is an entry on its own" files={["presence.json", "setups.json", "decision_strip.json", "snipe_ledger_summary.json"]} primary="presence.json" />
       <main className="t2 c2">
-        <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} size={sizeWords(snipes?.sizeMultiplier ?? (brake?.active == null ? null : brake.active ? brake.strikeMultiplier ?? 0.5 : 1), brake)} />
+        <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} size={size} />
         <Hero P={P} failed={failed} rows={rows} link={link} ds={ds.doc} mood={mood} stale={stale} replay={replay} expected={F ? dayLabel(F.expected) : null} fp={fp} tally={tally} />
         <div className="c2-grid">
           <div className="c2-left">
@@ -113,17 +135,9 @@ export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
             </Block>
           </div>
         </div>
-        <Drawers P={P} replay={replay} failed={failed} drFor={drFor} stale={stale} sn={sn} regimeState={regime?.state} brake={brake} regime={regime} sizeMult={snipes?.sizeMultiplier}
-          events={EV?.byS} rvol={(x) => edge?.stocks[x]?.ind.rvol20} actFor={(x) => !replay && actOfRow(drm.get(`LEADER_PULLBACK:${x}`))} arch={ARCH} archRegime={ARCH?.regime?.state ?? regime?.state} onOpen={setSym} onArch={openArch} expected={F ? dayLabel(F.expected) : null} lastGood={DRL && DRL.kind !== "unavailable" ? dayLabel(DRL.doc.lastGoodSession ?? undefined) : null}
-          fp={fp} big={bigSet} ready={readySet} mood={mood} eff={eff} />
+        {drawers}
       </main>
-      {sym && edge && slice && (
-        <div className="np-scrim" onClick={() => setSym(null)}>
-          <div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={sym} onClick={(e) => e.stopPropagation()}>
-            <EdgeStockDrawer sym={sym} r={rowsBy.get(sym)} e={edge.stocks[sym]} edge={edge} rowsBy={rowsBy} onClose={() => setSym(null)} onGroup={() => undefined} lp={arch ? undefined : lpOf(sn, sym)} arch={arch ?? undefined} archData={ARCH ?? undefined} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />
-          </div>
-        </div>
-      )}
+      {stockDrawer}
     </div>
   );
 }
@@ -349,7 +363,7 @@ function Lazy({ label, el, children }: { label: string; el: string; children: ()
   const [open, setOpen] = useState(false);
   return <details className="t2-drawer c2-drawer" data-el={el} onToggle={(e) => setOpen(e.currentTarget.open)}><summary>{label}</summary>{open && <div className="t2-dbody c2-dbody">{children()}</div>}</details>;
 }
-function Drawers(p: {
+export function Drawers(p: {
   P: Presence | null; replay: string | null; failed: boolean; drFor: (s: string) => ReturnType<ReturnType<typeof drMap>["get"]>; stale: boolean; sn: Snipes | null; regimeState: string | undefined; brake: ReturnType<typeof useRegimeEngine>["brake"]; regime: ReturnType<typeof useRegimeEngine>["regime"]; sizeMult?: number | null;
   events: ReturnType<typeof useEventGuard> extends infer E ? (E extends { byS: infer B } ? B : undefined) | undefined : undefined; rvol: (s: string) => number | null | undefined; actFor: (s: string) => boolean; arch: ReturnType<typeof useArchetypes>; archRegime: string | undefined;
   onOpen: (s: string) => void; onArch: (c: ArchCand) => void; expected: string | null; lastGood: string | null;

@@ -49,7 +49,7 @@ function visuals() {
   const page = await ctx.newPage();
   const errors=[]; page.on('pageerror', e=>errors.push(e.message));
   try {
-    await page.goto(`${BASE}/#command`);
+    await page.goto(`${BASE}/?desk=classic#command`); /* 12 Nov: the classic look is what this verifier checks; the clean look has verify_command_clean.cjs */
     await page.locator('[data-el=C2-RANK] .c2-row').first().waitFor({timeout:30000});
     await page.locator('[data-el=C2-READY] svg').waitFor({timeout:30000});
     await page.waitForTimeout(2000);

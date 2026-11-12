@@ -33,6 +33,7 @@ import type { ConvictionFile } from "../desk/Conviction";
 import { Band, Block, Coaches, DeskList, DrawerRow, Funnel, Ledger, Triggers, isSmall, moodOfStrip, type V2Cal, type V2MState, type V2Row, type V2Strip } from "./SetupsV2";
 import { actionFace, coachRows, funnelSteps, SETUPS_V2_EXPLAIN, type LaneLike } from "./setupsV2Data";
 import { StateCard } from "@/components/StateCard";
+import { SetupsClean } from "./SetupsClean";
 import { HoverTerm } from "@/components/HoverTerm";
 import { SetupFunnel, DeskRow, DeskHead, DeskCard, CoachBand, type DeskItem, type Graded, type TeacherRow } from "./EngineBoard";
 import { COACHES, coachOf, coachVerdict, deskHeadline, deskVerdictWord, rankBasisWords, SETUPS_EXPLAIN, TEACHER_TYPE, teacherName, triggerSentence, verdictWord, stateSentence, moodWord, moodLabel } from "@/lib/plain";
@@ -212,51 +213,20 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
     learn: <section className="su-learn" aria-label="What these setups mean">{([["Theme tailwind", READ_EXPLAIN.tailwind], ["Trend quality", READ_EXPLAIN.tq], ["Coil", READ_EXPLAIN.coil], ["Selling into rallies (warning)", READ_EXPLAIN.kell]] as const).map(([n, e]) => <div key={n} className="su-lc"><div /><div><b>{n}</b><em> reading</em><p>{e}</p></div></div>)}{D.types.map((t) => <div key={t.k} className="su-lc"><Sketch k={t.k} /><div><b>{t.name}</b>{t.evidence ? <em> signal only</em> : null}<p>{t.explain}</p></div></div>)}
       <p className="su-lnote">Ink dashed line = trigger (entry), pink dashed = stop. Signal-only types say something about the stock but carry no trade plan.</p></section>,
   };
-  return (
-    <div className="sm-root ip-root ep-root mm-root mk-root su-root su2-root" style={rootStyle}>
-      <Masthead current="setups" onNav={onNav} />
-      <HonestyLine screen="setups" what="setups forming, by type" doText="check the trigger before you act" />
-      <main className="su2" data-screen="setups-v2">
-        <Band ds={ds.doc} cal={cal.doc} ms={ms.doc as V2MState | null} small={small} ready={ds.ready && cal.ready && ms.ready}
-          legacy={`Legacy verdict: ${legacyVerdictFace(D.verdict)} (setups.json verdict; the older word is kept here). ${stateSentence(ms.doc)} ${moodWord(trend)} · ${moodLabel(trend)}.`} />
-        <div className="su2-hero" data-el="S2-HERO-ROW">
-          <p className="su2-hero-h" data-el="S2-HERO" title={eb?.desk_check ? `${deskHeadline(readyN, deskN, allUntested)} Ready = the nightly's own list, scored by report card. The watch list (confidence) is drawn from setup types with a tested edge in this market: act from that.` : undefined}>{eb?.desk_check ? `${readyN} ready; ${eb.desk_check.with_edge_here} of ${eb.desk_check.total} have an edge. Use watch list.` : deskHeadline(readyN, deskN, allUntested)}</p>
-          <p className="su2-act" data-el="S2-ACTION"><HoverTerm term="How to buy now" detail={`setups.json styleWords (style ${D.style}): ${D.styleWords}.`}>{actionFace(D.styleWords)}</HoverTerm></p>
-        </div>
-        <p className="su2-explain coherence-explainer" data-explains="ready report card coach">{SETUPS_V2_EXPLAIN}</p>
-        <div className="su2-grid">
-          <div className="su2-col">
-            <Block n={1} q="Which check stops the most names?" side={`${sessLabel} close`}>
-              <Funnel small={small} gates={D.gateBottleneck?.gates ?? null} steps={funnelSteps({ names, cohorts: D.gateBottleneck?.cohorts, atTrigger: D.totals.ready, ready: tiers?.STRICT_READY, desk: deskN, almost: D.totals.almost, nearMiss: tiers?.NEAR_MISS_READY ?? null })} />
-            </Block>
-            <Block n={2} q="Which names passed every gate?">
-              {cv?.focus && cv.focus.length > 0 && (
-                <p className="su2-watch" data-el="S2-WATCH" title={`conviction.json: confidence 0-100 from evidence-backed components; drawn only from setup types with an after-cost edge in a ${eb?.regime?.label ?? "?"} market (edge_book.json). ${cv._meta?.note ?? ""}`}>
-                  <b>Watch list, edge here:</b>{" "}
-                  <span data-chart-label>{cv.focus.map((r) => <button key={r.s} type="button" className="su2-wbtn" onClick={() => setSym(r.s)} title={`${r.setup}: ${r.watch} ${r.wrong}`}>{r.s} {r.score}</button>)}{(cv.bench ?? []).slice(0, 3).map((r) => <button key={r.s} type="button" className="su2-wbtn is-bench" onClick={() => setSym(r.s)} title={`${r.setup}: ${r.watch} ${r.wrong}`}>{r.s} {r.score}</button>)}</span>
-                  <span className="su2-wkey" data-chart-label data-explains="1"><i className="su2-edge is-here" /> = edge here <i className="su2-edge is-none" /> = none</span>
-                </p>
-              )}
-              <DeskList edgeWord={Object.fromEntries((eb?.desk_check?.rows ?? []).map((r) => [r.s, r.tonight_word]))} small={small} rows={v2rows} stocks={D.stocks} onOpen={setSym} onNav={onNav} basis={rankBasisWords(hasGraded).replace("graded score", "report card")} basisHover={`Shadow: the old rules' order, before the report card, is ${oldOrder || "not in the run"}.`} />
-            </Block>
-          </div>
-          <div className="su2-col">
-            <Block n={3} q={`Which coach works in ${moodOfStrip(ds.doc) ?? "this"} markets?`}>
-              <Coaches rows={coachRows(ds.doc?.lanes, moodOfStrip(ds.doc), D.deskBoard ?? [], teach, nm)} mood={moodOfStrip(ds.doc)} fireDate={sessLabel} />
-            </Block>
-            <Block n={4} q="What happened after past triggers?">
-              <Triggers small={small} rows={D.since.all ?? D.since.rows} stats={St} sessions={D.since.sessions} />
-              <Ledger small={small} ls={(D as unknown as { ledgerSummary?: Parameters<typeof Ledger>[0]["ls"] }).ledgerSummary ?? null} mood={moodOfStrip(ds.doc)} />
-            </Block>
-          </div>
-        </div>
-        <footer className="su2-foot">
-          <DrawerRow items={GROUPS} open={drawer} onToggle={setDrawer} />
-          {drawer && <section className="su2-dbody" id="su-drawer" aria-label={GROUPS.find(([k]) => k === drawer)?.[1]}>{(GROUP_BODY[drawer] ?? []).map((k) => <div key={k}>{body[k]}</div>)}{drawer === "lists" && <button type="button" className="su2-dsum" onClick={() => setAll(true)}>▸ All setups ({names})</button>}</section>}
-          <div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels are computed from end-of-day NSE data; they are observations, not recommendations.</div>
-        </footer>
-      </main>
-
+  /* computed once, handed to both looks (classic face below, clean look in SetupsClean.tsx), so no number can differ */
+  const legacyWords = `Legacy verdict: ${legacyVerdictFace(D.verdict)} (setups.json verdict; the older word is kept here). ${stateSentence(ms.doc)} ${moodWord(trend)} · ${moodLabel(trend)}.`;
+  const heroTitle = eb?.desk_check ? `${deskHeadline(readyN, deskN, allUntested)} Ready = the nightly's own list, scored by report card. The watch list (confidence) is drawn from setup types with a tested edge in this market: act from that.` : undefined;
+  const heroText = eb?.desk_check ? `${readyN} ready; ${eb.desk_check.with_edge_here} of ${eb.desk_check.total} have an edge. Use watch list.` : deskHeadline(readyN, deskN, allUntested);
+  const fSteps = funnelSteps({ names, cohorts: D.gateBottleneck?.cohorts, atTrigger: D.totals.ready, ready: tiers?.STRICT_READY, desk: deskN, almost: D.totals.almost, nearMiss: tiers?.NEAR_MISS_READY ?? null });
+  const edgeWord = Object.fromEntries((eb?.desk_check?.rows ?? []).map((r) => [r.s, r.tonight_word]));
+  const deskBasis = rankBasisWords(hasGraded).replace("graded score", "report card"), deskBasisHover = `Shadow: the old rules' order, before the report card, is ${oldOrder || "not in the run"}.`;
+  const cRows = coachRows(ds.doc?.lanes, moodOfStrip(ds.doc), D.deskBoard ?? [], teach, nm);
+  const ledgerSum = (D as unknown as { ledgerSummary?: Parameters<typeof Ledger>[0]["ls"] }).ledgerSummary ?? null;
+  const drawerNode = <>
+    <DrawerRow items={GROUPS} open={drawer} onToggle={setDrawer} />
+    {drawer && <section className="su2-dbody" id="su-drawer" aria-label={GROUPS.find(([k]) => k === drawer)?.[1]}>{(GROUP_BODY[drawer] ?? []).map((k) => <div key={k}>{body[k]}</div>)}{drawer === "lists" && <button type="button" className="su2-dsum" onClick={() => setAll(true)}>▸ All setups ({names})</button>}</section>}
+  </>;
+  const overlays = <>
       {cell && <div className="np-scrim" onClick={() => setCell(null)}><div className="sm-drawer mm-names" role="dialog" aria-modal="true" aria-label={cell.title} onClick={(e) => e.stopPropagation()}>
         <div className="mm-nh"><h2>{cell.title}</h2><span className="mk-tog" {...act(() => setCell(null))}>CLOSE ✕</span></div>
         <div className="mm-chips">{cell.names.map((s) => <span key={s} className="mm-chip" {...act(() => { setCell(null); setSym(s); })}><b>{s}</b> {D.stocks[s] ? <i>{nm(D.stocks[s]!.owner)}</i> : null}</span>)}</div></div></div>}
@@ -267,6 +237,64 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
       {theme && edge && slice && (() => { const g = slice.groups.theme.find((x) => x.name === theme); return <div className="np-scrim" onClick={() => setTheme(null)}><div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={theme} onClick={(e) => e.stopPropagation()}>
         <EdgeThemeDrawer kind="theme" name={theme} rowWin={g ? { ret: g.win["1D"]?.tw ?? g.win["1D"]?.median ?? null, up: g.win["1D"]?.up ?? 0, n: g.win["1D"]?.n ?? 0, word: "today" } : undefined} t={edge.themes[theme]} edge={edge} rowsBy={rowsBy} members={g?.members ?? []} parents={{ ind: g?.ind ?? undefined, sector: g?.sector ?? undefined }}
           meta={g ? `${g.sector} › ${g.ind} · theme · ${g.count} stocks · ₹${g.turnoverCr ?? "—"} Cr/day` : "theme"} onStock={(s) => { setTheme(null); setSym(s); }} onClose={() => setTheme(null)} legacy={<div className="sm-empty">The previous panel is on Today.</div>} /></div></div>; })()}
+  </>;
+  /* clean look (12 Nov 2026): the same rows drawn natively in the DESK's language (SetupsClean.tsx); this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app dc-root" data-screen="setups-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="setups" onNav={onNav} /></div>
+      <HonestyLine screen="setups" what="setups forming, by type" doText="check the trigger before you act" />
+      <SetupsClean session={D.session} sessLabel={sessLabel} ds={ds.doc} cal={cal.doc} ms={ms.doc as V2MState | null} marketReady={ds.ready && cal.ready && ms.ready} legacy={legacyWords}
+        hero={heroText} heroTitle={heroTitle} action={actionFace(D.styleWords)} actionDetail={`setups.json styleWords (style ${D.style}): ${D.styleWords}.`} explain={SETUPS_V2_EXPLAIN}
+        steps={fSteps} gates={D.gateBottleneck?.gates ?? null} readyN={readyN} rows={v2rows} stocks={D.stocks} candles={D.candles} basis={deskBasis} basisHover={deskBasisHover} edgeWord={edgeWord} eb={eb} cv={cv}
+        coaches={cRows} mood={moodOfStrip(ds.doc)} trig={{ rows: D.since.all ?? D.since.rows, stats: St, sessions: D.since.sessions }} ledger={ledgerSum}
+        drawers={<div className="sm-root ip-root ep-root mm-root mk-root su-root sc-legacy">{drawerNode}</div>} onOpen={setSym} onNav={onNav} />
+      <div className="sm-root ip-root ep-root mm-root mk-root su-root" style={{ display: "contents" }}>{overlays}</div>
+    </div>);
+  return (
+    <div className="sm-root ip-root ep-root mm-root mk-root su-root su2-root" style={rootStyle}>
+      <Masthead current="setups" onNav={onNav} />
+      <HonestyLine screen="setups" what="setups forming, by type" doText="check the trigger before you act" />
+      <main className="su2" data-screen="setups-v2">
+        <Band ds={ds.doc} cal={cal.doc} ms={ms.doc as V2MState | null} small={small} ready={ds.ready && cal.ready && ms.ready}
+          legacy={legacyWords} />
+        <div className="su2-hero" data-el="S2-HERO-ROW">
+          <p className="su2-hero-h" data-el="S2-HERO" title={heroTitle}>{heroText}</p>
+          <p className="su2-act" data-el="S2-ACTION"><HoverTerm term="How to buy now" detail={`setups.json styleWords (style ${D.style}): ${D.styleWords}.`}>{actionFace(D.styleWords)}</HoverTerm></p>
+        </div>
+        <p className="su2-explain coherence-explainer" data-explains="ready report card coach">{SETUPS_V2_EXPLAIN}</p>
+        <div className="su2-grid">
+          <div className="su2-col">
+            <Block n={1} q="Which check stops the most names?" side={`${sessLabel} close`}>
+              <Funnel small={small} gates={D.gateBottleneck?.gates ?? null} steps={fSteps} />
+            </Block>
+            <Block n={2} q="Which names passed every gate?">
+              {cv?.focus && cv.focus.length > 0 && (
+                <p className="su2-watch" data-el="S2-WATCH" title={`conviction.json: confidence 0-100 from evidence-backed components; drawn only from setup types with an after-cost edge in a ${eb?.regime?.label ?? "?"} market (edge_book.json). ${cv._meta?.note ?? ""}`}>
+                  <b>Watch list, edge here:</b>{" "}
+                  <span data-chart-label>{cv.focus.map((r) => <button key={r.s} type="button" className="su2-wbtn" onClick={() => setSym(r.s)} title={`${r.setup}: ${r.watch} ${r.wrong}`}>{r.s} {r.score}</button>)}{(cv.bench ?? []).slice(0, 3).map((r) => <button key={r.s} type="button" className="su2-wbtn is-bench" onClick={() => setSym(r.s)} title={`${r.setup}: ${r.watch} ${r.wrong}`}>{r.s} {r.score}</button>)}</span>
+                  <span className="su2-wkey" data-chart-label data-explains="1"><i className="su2-edge is-here" /> = edge here <i className="su2-edge is-none" /> = none</span>
+                </p>
+              )}
+              <DeskList edgeWord={edgeWord} small={small} rows={v2rows} stocks={D.stocks} onOpen={setSym} onNav={onNav} basis={deskBasis} basisHover={deskBasisHover} />
+            </Block>
+          </div>
+          <div className="su2-col">
+            <Block n={3} q={`Which coach works in ${moodOfStrip(ds.doc) ?? "this"} markets?`}>
+              <Coaches rows={cRows} mood={moodOfStrip(ds.doc)} fireDate={sessLabel} />
+            </Block>
+            <Block n={4} q="What happened after past triggers?">
+              <Triggers small={small} rows={D.since.all ?? D.since.rows} stats={St} sessions={D.since.sessions} />
+              <Ledger small={small} ls={ledgerSum} mood={moodOfStrip(ds.doc)} />
+            </Block>
+          </div>
+        </div>
+        <footer className="su2-foot">
+          {drawerNode}
+          <div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels are computed from end-of-day NSE data; they are observations, not recommendations.</div>
+        </footer>
+      </main>
+
+      {overlays}
     </div>);
 }
 
