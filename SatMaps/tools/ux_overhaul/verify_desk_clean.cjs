@@ -64,6 +64,18 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
       const engs = await page.$$eval('[data-el=DC-WATCH]', (els) => els.map((e) => [e.dataset.sym, Number(e.querySelector('[data-el=DC-ENGS]')?.dataset.n ?? 0), [...e.querySelectorAll('.dc-eng')].map((x) => x.dataset.coach).sort().join(',')]));
       check(engs.every(([sym, n, coaches]) => { const f = T.stocks[sym]?.fired ?? []; return n === f.length && coaches === [...new Set(f.map((r) => r.teacher))].sort().join(','); }), `${t} watch cards name the coach engines that fired on each stock`, JSON.stringify(engs));
     }
+    /* stalk board: rows, map dots and the theme list against stalk.json */
+    {
+      const SK = data('stalk.json'); await page.waitForSelector('[data-el=DC-STALK-ROWS] [data-sym]', { timeout: 15000 }).catch(() => {});
+      const rows = await page.$$eval('[data-el=DC-STALK-ROWS] .dc-sr[data-sym]', (els) => els.map((e) => ({ s: e.dataset.sym, score: Number(e.dataset.score), days: Number(e.dataset.days), parts: [...e.querySelectorAll('.dc-sr-bar i')].map((x) => [x.dataset.k, Number(x.dataset.points)]), text: e.innerText })));
+      check(rows.length === SK.stocks.length && SK.stocks.every((r, i) => rows[i].s === r.s && rows[i].score === r.score && rows[i].days === r.days_on_list && r.parts.every((q) => rows[i].parts.some(([k, n]) => k === q.k && n === q.points)) && rows[i].parts.reduce((a, [, n]) => a + n, 0) === r.score && rows[i].text.includes(r.below_adr.toFixed(2)) && rows[i].text.includes(r.early_stop_pct.toFixed(1))), `${t} stalk rows = stalk.json: order, score, parts sum to the score, distance under trigger, early stop, days on list`, rows.slice(0, 4).map((r) => `${r.s} ${r.score}`).join(' '));
+      const dots = await page.$$eval('[data-el=DC-STALK-MAP] .dc-smdot', (els) => Object.fromEntries(els.map((e) => [e.dataset.sym, [Number(e.dataset.x), e.dataset.y === '' ? null : Number(e.dataset.y), e.dataset.hot]])));
+      check(SK.stocks.every((r) => dots[r.s] && dots[r.s][0] === r.coil3_adr && dots[r.s][1] === r.linear_pct && dots[r.s][2] === (String(r.theme_state || '').startsWith('quiet buying, price') ? '1' : '0')), `${t} stalk map: every name at its tightness and straightness, filled only where its theme has quiet buying before price`, Object.keys(dots).length);
+      const hotWant = SK.themes.filter((x) => x.state.startsWith('quiet buying, price')), ttl = await page.locator('[data-el=DC-THEMES] h2').innerText();
+      const hotUi = await page.$$eval('[data-el=DC-THEMES-HOT] li b:first-child', (els) => els.map((e) => e.textContent));
+      const td = await page.$$eval('[data-el=DC-THEME-MAP] .dc-tmdot', (els) => els.map((e) => [e.dataset.theme, e.dataset.state, Number(e.dataset.q), Number(e.dataset.m)]));
+      check(JSON.stringify(hotUi) === JSON.stringify(hotWant.map((x) => x.theme)) && ttl.startsWith(`${hotWant.length} `) && td.length === SK.themes.filter((x) => x.move10_pct != null).length && td.every(([th, st, q, m]) => { const w = SK.themes.find((x) => x.theme === th); return w && w.state === st && w.quiet_pct === q && w.move10_pct === m; }), `${t} theme map and list = stalk.json (state, share with quiet buying, 10-session move)`, `${hotUi.join(' | ')} · ${td.length} dots`);
+    }
     /* chart forms: timing map, slope lines, breadth line, all against the payload */
     {
       const fs = require('fs'), path = require('path'); const dd = path.join(__dirname, '..', '..', 'web', 'public', 'data');

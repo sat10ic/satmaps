@@ -515,6 +515,7 @@ def edge_book_step(env):
     keeps the previous files, and the DESK prints a plain line when a file is missing."""
     run_optional('edge book', [PY, os.path.join(H, 'build_edge_book.py')], env=env)
     run_optional('conviction list', [PY, os.path.join(H, 'build_conviction.py')], env=env)
+    run_optional('stalk list', [PY, os.path.join(H, 'build_stalk.py')], env=env)  # strong names still under their trigger + themes with quiet buying (reads features, setups, leaders, member_history)
     run_optional('conviction score', [PY, os.path.join(H, 'score_conviction_ledger.py')], env=env)  # grades earlier nights once their horizons close
 
 def decision_strip_step(E, env, run_id):

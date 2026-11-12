@@ -10,6 +10,19 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — stalk board: what to watch before it triggers (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-stalk-board-20261112-013
+
+Owner, 12 Nov: "difficult to decide what's worth stalking for a few days, or even taking an early risk in given its tightness, linearity, ADR (for stocks) and money flowing in recent days showing silent accumulation (for themes)".
+
+- [x] **`web/tools/build_stalk.py` -> `web/public/data/stalk.json`** (reads only `web/public/data`; wired into `refresh_all.py` after the conviction list; `design/data/stalk_ledger.jsonl` keeps one line a session for "days on the list"). Stalk score 0-100 = strong 25 + tight 20 + linear 20 + quiet buying 20 + theme 15, among liquid stocks with 3-month strength 70+, last close under a trigger by at most 3 normal days, not stretched, normal day 2-9%. 8 Nov: 596 liquid, 121 pass the gates, 12 listed: COFORGE 78, PERSISTENT 76, LAURUSLABS 74, RATNAVEER 71, CUPID 69, LOTUSDEV 69, WIPRO 69, SMSPHARMA 68, KOPRAN 68, SUNTV 65, KPL 65, JAYKAY 63.
+- [x] **Quiet buying rebuilt from populated measures.** The nightly `sas10` count was 0 for 1,274 of 1,522 stocks on 8 Nov (one-hour session, no delivery data), so it is carried but not used. Five signs instead, each = top third of liquid stocks tonight: strong closes beat weak closes (20 sessions), up days bigger than down days, beats the market on red days, up-days on standout volume, volume dries up on dips.
+- [x] **Themes**: quiet buying = share of members with 3+ of 5 signs in the top quarter of themes; "price not moved" = the theme's median member rose no more than the median liquid stock over 10 sessions (+7.93% on 8 Nov). 40 themes of five or more; 3 show quiet buying before price: Computers - Software & Consulting (9 of 16, group +2.45%; COFORGE, PERSISTENT, WIPRO on the stalk list), Public Sector Bank (3 of 7, +5.74%), Telecom - Cellular & Fixed line (2 of 5, +4.89%).
+- [x] **DESK**: two cards at the top (`DC-STALK`: tightness x straightness map, dot size = normal daily range, one row a name with the score's five parts, distance under trigger, early stop, day on list; `DC-THEMES`: quiet-buying share x 10-session move). Stock-card band knows the stalk list. Early stop = under the last 3 days' low, shown beside the trigger plan's stop. Evidence: `verify_desk_clean.cjs` 83 of 83; checker r192 all PASS except `fitsOneViewport`; vitest 775/776 (known baseline).
+- [ ] **Evidence gap, stated on the card**: only strength (IC +0.029) and theme breadth are measured in this repo; tight, linear and quiet buying are untested. ASK LOCAL: run the stalk score on the 16-year tape (does a high score precede a trigger within 10 sessions, and does the early entry beat the trigger entry after costs), by market state. The ledger starts grading forward from 8 Nov.
+- [ ] Persistence is one session deep (ledger began 8 Nov): "day 1" on every name until the nightly has run a few sessions.
+
 ## 12 Nov 2026 — desk verdict travels to the stock card (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-desk-strip-20261112-012

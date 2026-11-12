@@ -8,6 +8,7 @@ import { sizeParts } from "@/lib/deskData";
 import { PART_ORDER, tipProps, TipProvider, useTip } from "./dash";
 import { Candles } from "@/components/charts/Candles";
 import { BreadthLine, EdgeSlopes, Timing, type MonitorFile } from "./DeskForms";
+import { StalkMap, StalkRows, ThemeMap, type StalkFile } from "./DeskStalk";
 import { EngineChips, Router, useJson, type ExitFile, type TeachersFile } from "./Router";
 import { loadBars, type BarSet } from "@/lib/bars";
 import { REGIME_WORD, type EdgeBookFile, type EdgeFamily } from "./EdgeBook";
@@ -191,7 +192,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   const best = [...here].sort((a, b) => (b.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0) - (a.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0))[0];
   const bestCell = best && tonightReg ? best.by_regime[tonightReg] : undefined;
   const focus = cv?.focus ?? [], bench = cv?.bench ?? [];
-  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
+  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"), stalk = useJson<StalkFile>("stalk.json"); const [stk, setStk] = useState<string | null>(null); const hotThemes = (stalk?.themes ?? []).filter((x) => x.state.startsWith("quiet buying, price")); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
   const cur = focus.find((r) => r.s === sel) ?? focus[0] ?? null;
   const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
   const p = sizeParts(Number(d.st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
@@ -221,6 +222,21 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
         </div>
 
         <div className="dc-grid">
+          {stalk?.stocks?.length ? <>
+          <Card el="DC-STALK" span="is-7" title={`${stalk.stocks.length} strong stocks still under their trigger, worth stalking`}
+            sub={<>Of {stalk.counts?.liquid.toLocaleString("en-IN")} liquid stocks, {stalk.counts?.passed_gates} are strong, within three normal days under a trigger and not stretched; these score highest · filled = its theme has quiet buying and has not moved yet · only strength and theme breadth are measured here, tightness, straightness and quiet buying are not yet tested</>}>
+            <StalkMap rows={stalk.stocks} sel={stk} onPick={setStk} />
+            <StalkRows rows={stalk.stocks} sel={stk} onPick={setStk} onOpen={onOpen} />
+            {stalk.early_entry && stalk.early_entry.verdict === "KEEP" && <p className="dc-sub" data-el="DC-STALK-EARLY"><b className="dc-sr-t" /> has a {stalk.early_entry.name.toLowerCase()} plan: that type made {sg(stalk.early_entry.mean_net_r)} R a trade in a {REGIME_WORD[stalk.early_entry.regime]} market over {stalk.early_entry.n.toLocaleString("en-IN")} trades since 2020 · early stop = under the last 3 days’ low</p>}
+          </Card>
+          <Card el="DC-THEMES" span="is-5" title={hotThemes.length ? `${hotThemes.length} ${hotThemes.length === 1 ? "theme has" : "themes have"} quiet buying before the price moved` : "No theme shows quiet buying ahead of price tonight"}
+            sub={<>Each dot is a theme of five or more liquid stocks · up = share of members with three or more of five quiet-buying signs · across = the median member’s move over 10 sessions</>}>
+            <ThemeMap themes={stalk.themes ?? []} cuts={stalk.theme_cuts} />
+            {hotThemes.length > 0 && <ul className="dc-hot" data-el="DC-THEMES-HOT">{hotThemes.map((x) => <li key={x.theme}><b>{x.theme}</b><span>{x.quiet_n} of {x.n} members · group {x.move10_pct! >= 0 ? "+" : "−"}{Math.abs(x.move10_pct!).toFixed(1)}%{x.stalk_names.length ? <> · stalk: {x.stalk_names.map((n) => <button key={n} type="button" onClick={() => onOpen(n)}>{n}</button>)}</> : " · no member on the stalk list"}</span></li>)}</ul>}
+            <p className="dc-sub" title={stalk.sign_rule}>{stalk.theme_cuts?.rule}</p>
+          </Card>
+          </> : null}
+
           <Card el="DC-ROUTER" span="is-12" title="Tonight’s market state decides which rules run" sub={<>One square per rule, in four coach lanes · the state switches rules on and off and changes how a trade is managed · flip the state to see the other playbook · coach rules are untested here: they point attention, the edge card below is the evidence</>}>
             <Router t={teachers} x={exits} smallMid={(d.ds?.state?.effective_state as string | undefined) ?? null} />
           </Card>
