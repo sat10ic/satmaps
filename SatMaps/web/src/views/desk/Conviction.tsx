@@ -17,7 +17,7 @@ export interface ConvictionFile {
   special_session?: string | null;
   bands?: { high: number; medium: number };
   counts?: { considered: number; high: number; medium: number; low: number };
-  focus?: ConvRow[]; bench?: ConvRow[];
+  focus?: ConvRow[]; bench?: ConvRow[]; past_zone?: ConvRow[]; zone_counts?: { before: number; in: number; past: number }; zone_rule?: string;
   rank_finding?: { text: string; source: string };
   _meta?: { note?: string };
 }

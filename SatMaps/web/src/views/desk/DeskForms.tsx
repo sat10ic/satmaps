@@ -19,10 +19,10 @@ export const zonePos = (r: ConvRow) => (r.max_buy > r.trigger ? (r.last - r.trig
 export const zoneOf = (x: number): "early" | "buy" | "late" => (x < 0 ? "early" : x <= 1 ? "buy" : "late");
 export function timingCounts(rows: ConvRow[]) { const z = rows.map((r) => zoneOf(zonePos(r))); return { early: z.filter((k) => k === "early").length, buy: z.filter((k) => k === "buy").length, late: z.filter((k) => k === "late").length }; }
 
-export function Timing({ focus, bench, sel, onSelect, onOpen }: { focus: ConvRow[]; bench: ConvRow[]; sel: string | null; onSelect: (s: string) => void; onOpen: (s: string) => void }) {
+export function Timing({ focus, bench, past = [], sel, onSelect, onOpen }: { focus: ConvRow[]; bench: ConvRow[]; past?: ConvRow[]; sel: string | null; onSelect: (s: string) => void; onOpen: (s: string) => void }) {
   const tip = useTip();
   const W = 640, H = 300, L = 44, R = 16, T = 26, B = 42;
-  const all = [...focus.map((r) => ({ r, watch: true })), ...bench.map((r) => ({ r, watch: false }))].map((o) => ({ ...o, x: zonePos(o.r) }));
+  const all = [...focus.map((r) => ({ r, watch: true })), ...bench.map((r) => ({ r, watch: false })), ...past.map((r) => ({ r, watch: false }))].map((o) => ({ ...o, x: zonePos(o.r) }));
   if (!all.length) return <p className="dc-none" data-missing="1">No names at a trigger tonight.</p>;
   const x0 = Math.min(-1.5, ...all.map((o) => o.x)) - 0.25, x1 = Math.max(2.5, ...all.map((o) => o.x)) + 0.25;
   const s0 = Math.min(...all.map((o) => o.r.score)) - 4, s1 = Math.max(...all.map((o) => o.r.score)) + 4;

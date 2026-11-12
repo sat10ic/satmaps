@@ -10,6 +10,15 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — watch list = what can still be acted on (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-actionable-list-20261112-011
+
+- [x] **`web/tools/build_conviction.py`: zone per name** (before = under the trigger, in = trigger to the buy-up-to price, past = above it). The watch list and next-in-line now hold only before and in; names past their buy zone keep their score and move to `past_zone` with a wait-for-a-pullback plan. Reason: the tested entry is the close on the trigger day; a night reader cannot take it, and ranking those names first told him to chase (late-entry leak). Rebuilt on the 8 Nov payloads: 114 considered; zone counts before 101, in 5, past 8. Watch list now PPLPHARMA 91, MANKIND 88, SHADOWFAX 84, TEXINFRA 79, WIPRO 79; past zone IGIL, ITCHOTELS, SUDEEPPHRM, TFCILTD, SYNGENE, CCAVENUE, PNGJL. Scores and bands unchanged (high 5, medium 16, low 93).
+- [x] DESK: timing card headline "8 of 13 names that closed above their trigger are already past the buy zone"; past-zone names listed apart (`DC-PAST`) and drawn as amber rings on the map. Evidence: `verify_desk_clean.cjs` 76 of 76; classic `verify_desk.cjs` 97/97 (its stop-number comparison corrected to the face's own rounding); setups 54, tonight 61, holdings 89; checker r190 all PASS except `fitsOneViewport`; vitest 775/776 (known baseline).
+- [~] `design/data/conviction_ledger.jsonl` keeps the 8 Nov line written before this change (one line per session, not rewritten): the forward score for 8 Nov grades the old list.
+- [ ] OWNER DECISION (mine for now): actionable-first ordering. Alternative was docking the score; I kept the score as evidence and changed only which list a name sits in.
+
 ## 12 Nov 2026 — DESK chart forms by question (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-desk-forms-20261112-010

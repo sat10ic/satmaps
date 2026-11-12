@@ -124,14 +124,19 @@ def main():
                 score = max(0, min(100, sum(p[1] for p in parts)))
                 adr = s.get("adr") or 0
                 max_chase = round(pivot * (1 + 0.5 * adr / 100), 2)
-                if closed_strong:
+                # zone: where the last close sits against the buy zone (trigger to max_chase). "past" = the tested entry (today's close)
+                # is gone and the price is above what may still be bought: the plan becomes "wait for a pullback", never "chase".
+                zone = "before" if px < pivot else "in" if px <= max_chase else "past"
+                if zone == "past":
+                    watch = f"Closed strong above {pivot:g} today and already past {max_chase:g}: the tested entry was today's close. Do not chase. It is a buy again only on a strong close back inside {pivot:g} to {max_chase:g}."
+                elif closed_strong:
                     watch = f"Closed strong above {pivot:g} today: that close was the entry. If you missed it, buy only on a later strong close that is still under {max_chase:g}; do not buy the open."
                 else:
                     watch = f"Near 3:15 pm, buy only if it is above {pivot:g} and near the day's high. An intraday poke that fades is not a signal."
                 row = {"s": sym, "family": fam["family"], "setup": fam["name"], "plan": plan_key, "score": score,
                        # high needs the strong close itself: that is where the measured edge sits
                        "confidence": "high" if score >= 85 and closed_strong else "medium" if score >= 70 else "low",
-                       "past_adr": past,
+                       "past_adr": past, "zone": zone,
                        "parts": [{"k": k, "points": p, "why": w} for k, p, w in parts],
                        "trigger": pivot, "stop": stop, "last": px, "max_buy": max_chase, "risk_per_share": round(pivot - stop, 2),
                        "stop_pct": plan.get("stopPct"), "state": "closed strong" if closed_strong else "at trigger",
@@ -145,7 +150,10 @@ def main():
 
     # ties: the strong close first, then the entry nearest its trigger, then the tighter stop
     ranked = sorted(rows.values(), key=lambda r: (-r["score"], r["state"] != "closed strong", abs(r["past_adr"]), r["stop_pct"] or 99))
-    focus, bench = ranked[:FOCUS_N], ranked[FOCUS_N:FOCUS_N + BENCH_N]
+    # 12 Nov 2026: the watch list is what can still be acted on. A name that closed past its buy zone keeps its score (the evidence
+    # is unchanged) but moves to its own list with a wait-for-a-pullback plan; ranking it first told a late reader to chase.
+    actionable, past_zone = [r for r in ranked if r["zone"] != "past"], [r for r in ranked if r["zone"] == "past"]
+    focus, bench = actionable[:FOCUS_N], actionable[FOCUS_N:FOCUS_N + BENCH_N]
     out = {
         "_meta": {"built_by": "web/tools/build_conviction.py", "session": session, "streak_asof": streak_asof,
                   "note": "Confidence is a 0-100 sum of evidence-backed components, not a probability. The composite is not backtested; conviction_ledger.jsonl grades it forward.",
@@ -156,7 +164,9 @@ def main():
         "bands": {"high": 85, "medium": 70, "high_needs": "a strong close above the trigger"},
         "counts": {"considered": len(ranked), "high": sum(1 for r in ranked if r["confidence"] == "high"),
                    "medium": sum(1 for r in ranked if r["confidence"] == "medium"), "low": sum(1 for r in ranked if r["confidence"] == "low")},
-        "focus": focus, "bench": bench,
+        "focus": focus, "bench": bench, "past_zone": past_zone[:BENCH_N],
+        "zone_counts": {"before": sum(1 for r in ranked if r["zone"] == "before"), "in": sum(1 for r in ranked if r["zone"] == "in"), "past": len(past_zone)},
+        "zone_rule": "before = last close under the trigger; in = between the trigger and the buy-up-to price (trigger + half a normal day); past = above it. The watch list and next-in-line hold only before and in.",
         "rank_finding": {"text": "The daily list's own rank 1-5 beat the rest of the list by -0.01% over 10 sessions (CI90 -0.42 to +0.40), and names 5+ days in the top 20 lagged by 1.73%.",
                          "source": "design/data/track_record_full.json, 132 sessions, day-block bootstrap"},
     }

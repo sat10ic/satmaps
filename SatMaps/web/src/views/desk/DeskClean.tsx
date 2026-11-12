@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { sizeParts } from "@/lib/deskData";
 import { PART_ORDER, tipProps, TipProvider, useTip } from "./dash";
 import { Candles } from "@/components/charts/Candles";
-import { BreadthLine, EdgeSlopes, Timing, timingCounts, type MonitorFile } from "./DeskForms";
+import { BreadthLine, EdgeSlopes, Timing, type MonitorFile } from "./DeskForms";
 import { EngineChips, Router, useJson, type ExitFile, type TeachersFile } from "./Router";
 import { loadBars, type BarSet } from "@/lib/bars";
 import { REGIME_WORD, type EdgeBookFile, type EdgeFamily } from "./EdgeBook";
@@ -172,7 +172,7 @@ function WatchCard({ r, set, sel, dim, onSelect, teachers }: { r: ConvRow; set: 
         <text x={W - R + 6} y={yS + (gap ? 11 : 4)} className="dc-lab is-stop">stop {num(r.stop)}</text>
       </svg>
       <EngineChips t={teachers} sym={r.s} />
-      <p className="dc-watch-f" data-chart-label="1"><span><i>buy in</i><b>{num(r.trigger)}–{num(r.max_buy)}</b></span><span><i>out below</i><b className="is-stop">{num(r.stop)}</b></span>{r.state !== "closed strong" && <em>not through the trigger yet</em>}{r.last > r.max_buy && <em className="is-late" data-el="DC-LATE" title="Closed past the buy-up-to price: wait for a pullback into the buy zone">past zone</em>}</p>
+      <p className="dc-watch-f" data-chart-label="1"><span><i>buy in</i><b>{num(r.trigger)}–{num(r.max_buy)}</b></span><span><i>out below</i><b className="is-stop">{num(r.stop)}</b></span>{r.state !== "closed strong" && <em title="Has not closed above its trigger yet: watch for a strong close near 3:15 pm">not yet</em>}{r.last > r.max_buy && <em className="is-late" data-el="DC-LATE" title="Closed past the buy-up-to price: wait for a pullback into the buy zone">past zone</em>}</p>
     </div>
   );
 }
@@ -191,7 +191,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   const best = [...here].sort((a, b) => (b.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0) - (a.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0))[0];
   const bestCell = best && tonightReg ? best.by_regime[tonightReg] : undefined;
   const focus = cv?.focus ?? [], bench = cv?.bench ?? [];
-  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"); const tc = timingCounts(focus);
+  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
   const cur = focus.find((r) => r.s === sel) ?? focus[0] ?? null;
   const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
   const p = sizeParts(Number(d.st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
@@ -238,9 +238,9 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
             <p className="dc-sub">Line counts a wider list{mon?.universe?.n ? ` of ${mon.universe.n.toLocaleString("en-IN")} stocks` : ""}; the scale above counts liquid names only, so the two readings differ.</p>
           </Card>
 
-          <Card el="DC-TIMING" span="is-7" title={focus.length ? `${tc.buy} of ${focus.length} watch names closed inside their buy zone${tc.late ? `; ${tc.late} closed past it` : ""}` : "Early or late?"}
-            sub={<>Across = where the last close sits against each name’s own buy zone · up = confidence · filled = watch list, ring = next in line · click a dot</>}>
-            <Timing focus={focus} bench={bench} sel={cur?.s ?? null} onSelect={setSel} onOpen={onOpen} />
+          <Card el="DC-TIMING" span="is-7" title={zc ? `${zc.past} of ${zc.in + zc.past} names that closed above their trigger are already past the buy zone` : "Early or late?"}
+            sub={<>Across = where the last close sits against each name’s own buy zone · up = confidence · filled = watch list, ring = next in line or already past · click a dot</>}>
+            <Timing focus={focus} bench={bench} past={past} sel={cur?.s ?? null} onSelect={setSel} onOpen={onOpen} />
           </Card>
 
           <Card el="DC-WHY" span="is-5" title={cur ? `Why ${cur.s} scores ${cur.score}` : "Why a name scores what it does"} sub="Points earned of the points on offer, by reason · hover a row for the detail">
@@ -254,6 +254,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
             {cur && <div className="dc-chart" data-el="DC-CHART-BOX"><h3 className="dc-chart-h">{cur.s}<span className="dc-sub">{cur.setup} · one bar a day</span></h3>
               <Candles key={cur.s} sym={cur.s} last={cur.last} el="DC-CHART" height={300} levels={[{ k: "trigger", price: cur.trigger, tone: "trigger" }, { k: "buy up to", price: cur.max_buy, tone: "zone" }, { k: "stop", price: cur.stop, tone: "stop" }]} /></div>}
             {bench.length > 0 && <p className="dc-bench" data-el="DC-BENCH"><span className="dc-sub">Next in line</span>{bench.map((r) => <button key={r.s} type="button" onClick={() => onOpen(r.s)}>{r.s}<i>{r.score}</i></button>)}</p>}
+            {past.length > 0 && <p className="dc-bench is-past" data-el="DC-PAST" title={d.cv?.zone_rule ?? ""}><span className="dc-sub">Already past the buy zone · wait for a pullback</span>{past.map((r) => <button key={r.s} type="button" onClick={() => onOpen(r.s)} title={r.watch}>{r.s}<i>{r.score}</i></button>)}</p>}
           </Card>
 
           <Card el="DC-SIZE" span="is-7" title={cur ? `How much ${cur.s} to buy` : "How much to buy"} sub={sizeOk ? <>Risk {p.size.toFixed(2)}% of the account a trade · shares = risk ÷ (trigger − stop)</> : "Size not read tonight"}>
