@@ -114,7 +114,7 @@ function Heat({ g }: { g: GroupRow }) {
     </svg>
   );
 }
-function hoverOf(g: GroupRow): string {
+export function hoverOf(g: GroupRow): string {
   const tops = [...g.arr].sort((a, b) => (a.rmvTrue ?? 99) - (b.rmvTrue ?? 99)).slice(0, 3).map((t) => `${t.s} ${fx1(t.rmvTrue)}`).join(", ");
   return g.small
     ? `${g.name} (each under ${DEFINITIONS.minimumCount} names): n too small, not ranked. ${g.coiling} of ${g.n} names coiling today; ${g.edge} tight and strong. Every name is drawn.`
@@ -194,7 +194,7 @@ export function GroupMultiples({ ranked, small, onOpenSymbol, onOpenInd, narrow 
 const XT: [number, number] = [16, 6], YS: [number, number] = [74, 100];
 type Lab = { s: string; x: number; y: number; lx: number; ly: number; w: number; lead: boolean };
 /* deterministic label placement: each label tries rings of positions around its dot (nearest first); a label moved off its dot gets a leader line */
-function placeAll(pts: { s: string; x: number; y: number }[], W: number, H: number, box: { l: number; r: number; t: number; b: number }): Lab[] {
+export function placeAll(pts: { s: string; x: number; y: number }[], W: number, H: number, box: { l: number; r: number; t: number; b: number }): Lab[] {
   const taken: { x1: number; y1: number; x2: number; y2: number }[] = [];
   const out: Lab[] = [];
   const hit = (a: { x1: number; y1: number; x2: number; y2: number }) => taken.some((b) => !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2)) || pts.some((p) => p.x > a.x1 - 4 && p.x < a.x2 + 4 && p.y > a.y1 - 4 && p.y < a.y2 + 4);
@@ -251,7 +251,7 @@ function EdgePlot({ m, W, onOpenSymbol, flag }: { m: CoilModel; W: number; onOpe
     </svg>
   );
 }
-const edgeHover = (c: CoilRow, flag: string) => `${c.s} · ${c.ind} · tightness ${fx1(c.rmvTrue)} today (${c.tight ? COIL_WORD[c.tight] : "not read"}) · ${strengthWord(c.rs)}${c.prime ? " · in the tightest zone" : ""} · volume ${fx1(c.rvol)}x its 20-day usual${flag ? ` (${flag})` : ""} · distance to pivot ${c.toPivot == null ? "missing" : `${c.toPivot > 0 ? "+" : ""}${c.toPivot.toFixed(1)}%`} · ${flowTierWord(c.tier).body}`;
+export const edgeHover = (c: CoilRow, flag: string) => `${c.s} · ${c.ind} · tightness ${fx1(c.rmvTrue)} today (${c.tight ? COIL_WORD[c.tight] : "not read"}) · ${strengthWord(c.rs)}${c.prime ? " · in the tightest zone" : ""} · volume ${fx1(c.rvol)}x its 20-day usual${flag ? ` (${flag})` : ""} · distance to pivot ${c.toPivot == null ? "missing" : `${c.toPivot > 0 ? "+" : ""}${c.toPivot.toFixed(1)}%`} · ${flowTierWord(c.tier).body}`;
 export function EdgeRulers({ m, onOpenSymbol, narrow }: { m: CoilModel; onOpenSymbol: (s: string) => void; narrow: boolean }) {
   const notStrong = m.counts.tight - m.counts.edges;
   const flag = specialFlag(m.asOf);

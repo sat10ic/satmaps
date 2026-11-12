@@ -20,7 +20,7 @@ const { chromium } = pw;
 const EXE = isWin && fs.existsSync(WIN_EXE) ? WIN_EXE : undefined;
 const SLICE = path.resolve(__dirname, '..', '..', 'web', 'public', 'data', 'today_slice.json');
 const argv = process.argv.slice(2);
-let base = 'http://127.0.0.1:5197';
+let base = process.env.UX_BASE || 'http://127.0.0.1:5197';
 for (let i = 0; i < argv.length; i++) { if (argv[i] === '--base') base = String(argv[++i] || ''); else { console.error('usage: node tools/ux_overhaul/verify_today.cjs [--base URL]'); process.exit(2); } }
 base = base.replace(/\/+$/, '');
 
@@ -97,7 +97,7 @@ function manifest() {
       const ctx = await browser.newContext({ viewport: { width, height: width === 1600 ? 1000 : 844 } });
       const page = await ctx.newPage();
       const errs = []; page.on('pageerror', (e) => errs.push(String(e))); page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
-      await page.goto(`${base}/#today`, { waitUntil: 'load', timeout: 60000 });
+      await page.goto(`${base}/?desk=classic#today`, { waitUntil: 'load', timeout: 60000 });
       await page.waitForSelector('[data-today-v2="1"] [data-el="TD2-SCATTER"]', { timeout: 60000 });
       await page.waitForTimeout(1200);
       const m = await page.evaluate(manifest);
@@ -156,7 +156,7 @@ function manifest() {
     {
       const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 }, colorScheme: 'dark' });
       const page = await ctx.newPage();
-      await page.goto(`${base}/#today`, { waitUntil: 'load', timeout: 60000 });
+      await page.goto(`${base}/?desk=classic#today`, { waitUntil: 'load', timeout: 60000 });
       await page.waitForSelector('[data-today-v2="1"] [data-el="TD2-SCATTER"]', { timeout: 60000 }); await page.waitForTimeout(1200);
       const m = await page.evaluate(manifest);
       const rgb = (s) => (String(s).match(/[\d.]+/g) || []).slice(0, 3).map(Number);
@@ -178,7 +178,7 @@ function manifest() {
       const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
       const page = await ctx.newPage();
       await page.route('**/data/today_slice.json*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(full) }));
-      await page.goto(`${base}/#today`, { waitUntil: 'load', timeout: 60000 });
+      await page.goto(`${base}/?desk=classic#today`, { waitUntil: 'load', timeout: 60000 });
       await page.waitForSelector('[data-today-v2="1"] [data-el="TD2-SCATTER"]', { timeout: 60000 }); await page.waitForTimeout(1200);
       const m = await page.evaluate(manifest);
       add('step-1 payload: "still being written" line shown', m.incomplete.slice(0, 60), /still being written/.test(m.incomplete));
@@ -189,7 +189,7 @@ function manifest() {
       const c2 = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
       const p2 = await c2.newPage();
       for (const f of ['mood_calendar', 'decision_strip']) await p2.route(`**/data/${f}.json*`, (r) => r.fulfill({ status: 404, body: '' }));
-      await p2.goto(`${base}/#today`, { waitUntil: 'load', timeout: 60000 });
+      await p2.goto(`${base}/?desk=classic#today`, { waitUntil: 'load', timeout: 60000 });
       await p2.waitForSelector('[data-today-v2="1"] [data-el="TD2-SCATTER"]', { timeout: 60000 }); await p2.waitForTimeout(1200);
       const m2 = await p2.evaluate(manifest);
       add('missing mood files: "not read" said once', m2.mood.slice(0, 70), (m2.mood.match(/not read/g) || []).length === 1);

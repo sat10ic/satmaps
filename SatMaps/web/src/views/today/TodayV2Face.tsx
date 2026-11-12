@@ -50,7 +50,7 @@ function useSmall(): boolean {
   return s;
 }
 /* Mood line (9 Nov repair): one "not read" when the mood files are missing, not four. */
-function moodWords(eff: string | null, router: string | null): [string, string] {
+export function moodWords(eff: string | null, router: string | null): [string, string] {
   if (!eff && !router) return ["Mood: not read yet", "tonight's mood file is missing"];
   return [eff ? tierHeadline(eff, "small") : "Mood: small and mid caps not read", router ? tierHeadline(router, "large") : "large caps not read"];
 }

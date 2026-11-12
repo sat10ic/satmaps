@@ -6,7 +6,7 @@ const { chromium } = require('C:/Users/satta/AppData/Roaming/npm/node_modules/pl
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
-const out = path.join(root, 'design/screens/overhaul/flow');
+const out = process.env.UX_OUT || path.join(root, 'design/screens/overhaul/flow'); // UX_OUT: write captures elsewhere (e.g. a scratch folder)
 const data = path.join(root, 'web/public/data');
 const BASE = process.env.UX_BASE || process.env.FLOW_BASE || 'http://127.0.0.1:5197';
 const CDP = process.env.UX_CDP || process.env.FLOW_CDP || 'http://127.0.0.1:9226';
@@ -54,7 +54,7 @@ function faceWords(withLabels) {
   const page = await ctx.newPage();
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   try {
-    await page.goto(`${BASE}/#flow`);
+    await page.goto(`${BASE}/?desk=classic#flow`);
     await page.locator('[data-el=F2-GROUPS] li[data-ind]').first().waitFor({ timeout: 30000 });
     await page.locator('[data-el=F2-BAND] [data-ribbon]').waitFor({ timeout: 30000 });
     await page.waitForTimeout(600);
@@ -154,13 +154,13 @@ function faceWords(withLabels) {
     check(await page.locator('[role=dialog][aria-label="' + edges[0].s + '"]').count() === 1, 'A name in block 2 opens the stock overlay');
     await page.screenshot({ path: path.join(out, 'v2_overlay_1600.png') });
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
-    await page.goto(`${BASE}/#flow`); await page.locator('[data-el=F2-GROUPS] li[data-ind]').first().waitFor({ timeout: 30000 });
+    await page.goto(`${BASE}/?desk=classic#flow`); await page.locator('[data-el=F2-GROUPS] li[data-ind]').first().waitFor({ timeout: 30000 });
     const dotSym = await page.locator('[data-el=F2-GROUPS] circle[data-kind=edge]').first().getAttribute('data-sym');
     await page.locator('[data-el=F2-GROUPS] circle[data-kind=edge]').first().dispatchEvent('click');
     await page.waitForTimeout(400);
     check(await page.locator('[role=dialog][aria-label="' + dotSym + '"]').count() === 1, 'A dot in block 1 opens the stock overlay', dotSym);
     await page.keyboard.press('Escape'); await page.waitForTimeout(200);
-    await page.goto(`${BASE}/#flow`); await page.locator('[data-el=F2-GROUPS] li[data-ind]').first().waitFor({ timeout: 30000 });
+    await page.goto(`${BASE}/?desk=classic#flow`); await page.locator('[data-el=F2-GROUPS] li[data-ind]').first().waitFor({ timeout: 30000 });
 
     // industry name -> map drawer zoomed into that industry
     const first = g.rows[0].ind;
@@ -204,7 +204,7 @@ function faceWords(withLabels) {
     // 390
     const m = await browser.newContext({ viewport: { width: 390, height: 844 } }); const mp = await m.newPage();
     mp.on('pageerror', (er) => errors.push(er.message));
-    await mp.goto(`${BASE}/#flow`); await mp.locator('[data-el=F2-GROUPS] li[data-ind]').first().waitFor({ timeout: 30000 }); await mp.waitForTimeout(600);
+    await mp.goto(`${BASE}/?desk=classic#flow`); await mp.locator('[data-el=F2-GROUPS] li[data-ind]').first().waitFor({ timeout: 30000 }); await mp.waitForTimeout(600);
     const mob = await mp.evaluate(() => ({ sw: document.documentElement.scrollWidth, cells: document.querySelectorAll('[data-el=F2-BAND] [data-ribbon] .sr-cell').length, order: [...document.querySelectorAll('main.f2 [data-el]')].map((e) => e.dataset.el).filter((x) => /^F2-(BAND|HERO|STACK|B1|B2)$/.test(x)) }));
     check(mob.sw <= 390, 'No horizontal overflow at 390', mob);
     check(mob.cells === 40, 'Ribbon: 40 cells at 390', mob.cells);

@@ -32,6 +32,7 @@ import { stateSentence, moodWord, edgeVerdictWord } from "@/lib/plain";
 import { StateCardCompact } from "@/components/StateCard";
 import { isSmallShare, shareWords, windowPhrase, heroSentence, netWords, riverModel, reasonLabel, EXPLAINER_TODAY, shortName, type RiverModel } from "./todayWords";
 import { TodayV2Face, type TodayV2Docs } from "./TodayV2Face";
+import { TodayClean } from "./TodayClean";
 import { TODAY_V2_EXPLAIN, TODAY_V2_STATE_TAG } from "@/lib/plain";
 import { missingEnrichment } from "./todayV2Data";
 import { loadJson } from "@/lib/fileMeta";
@@ -211,50 +212,35 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
       </div>
   );
 
-  return (
-    <div className="sm-root td-root td2-root" style={rootStyle}>
-      <Masthead current="today" onNav={onNav} />
-      <HonestyLine screen="today" what="which themes moved today" doText="see whether the move was broad or narrow" />
-
-      {/* v2 face (overhaul v2 grammar pass, brief design/ux_overhaul/briefs/V2_TODAY_2026-11.md). The v1 river, emerging cards,
-          top rows, small groups and full list moved into the "Read more" drawers below, code unchanged. */}
-      <TodayV2Face docs={{ ds: v2.ds, cal: v2.cal, phase: (at(msDoc, "phase", "value") as string | null | undefined) ?? v2.ds?.state?.phase ?? null, bigBuyers: v2.big }}
-        session={slice.session} list={ordered} groups={groups} grainWord={groupWord} rankWord={noTw && sort === "strength" ? "median return (money-weighted not written yet)" : RANK_WORD[sort]}
-        incomplete={incomplete} emergingCount={emerging.length} above50={RGM?.breadthPct ?? null} above50Hover={above50.hover} leader={leader?.name ?? null} period={period} rowsBy={rowsBy}
-        emerging={emerging} themeFlow={themeFlow} totalThemes={slice.groups.theme.length} advances={S.advances} declines={S.declines} n500={MON?.table[0]?.n500r ?? null} openTrades={S.openRisk}
-        stateHover={`${stateSay} ${netWords(S.netBreadth)}. ${rosePrint.hover} ${above50.hover} ${stateHover}`} firstRotation={firstRot}
-        onOpen={(n, r) => openGroup(n, r)} onOpenTheme={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }}
-        controls={controls} />
-      <p className="td2-legend" data-chart-label="1">Cells: one per stock or session · green rose, rust fell (darker = more rose) · white dot = big buyers</p>
-      <p className="coherence-explainer td2-explain" data-explains="today">{TODAY_V2_EXPLAIN}</p>
-
-      <div className="td2-more" data-el="TD2-MORE">
-        <span>Read more:</span>
-        <details open={expanded} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; if (o !== showAll && !q) setShowAll(o); }}>
-          <summary>All {ordered.length} {groupWord}</summary>
-          {expanded && AllList()}
-        </details>
-        <details onToggle={(e) => setEmOpen((e.currentTarget as HTMLDetailsElement).open)}>
-          <summary>Climbing themes in detail</summary>
-          {emOpen && <EmergingNew list={emerging} flow={themeFlow} incomplete={incomplete.includes("surgeShare") || incomplete.includes("lead")} onOpen={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }} />}
-        </details>
-        <details onToggle={(e) => setSmallOpen((e.currentTarget as HTMLDetailsElement).open)}>
-          <summary title={`Groups under ${MICRO_MIN} stocks are not ranked`}>Small groups ({micro.length})</summary>
-          {smallOpen && <div className="td-micro">{micro.map((g) => <button type="button" key={g.name} className="td-mchip" title={`${g.name}: ${g.count} stock${g.count === 1 ? "" : "s"}, not ranked`} onClick={() => openGroup(g.name)}>{g.name} <i>{g.count}</i></button>)}{!micro.length && "None today."}</div>}
-        </details>
-        <details onToggle={(e) => setDrawer((e.currentTarget as HTMLDetailsElement).open ? "words" : null)}>
-          <summary>What the words mean</summary>
-          {drawer === "words" && <Glossary />}
-        </details>
-        <details onToggle={(e) => setOlderOpen((e.currentTarget as HTMLDetailsElement).open)}>
-          <summary>Older views (retired)</summary>
-          {olderOpen && <OlderViews session={slice.session} FZSession={FZ?.session ?? null} verdictFace={MON ? legacyVerdictFace(MON.verdict.verdict) : null} verdictSince={MON?.verdict.since ?? null} onNav={onNav} />}
-        </details>
-      </div>
-
-      <div className="sm-footer td2-footer" title="Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels and percentages shown are computed observations from end-of-day public data, not recommendations.">Analytics, not advice</div>
-
-      {panel && (
+  const v2Docs: TodayV2Docs = { ds: v2.ds, cal: v2.cal, phase: (at(msDoc, "phase", "value") as string | null | undefined) ?? v2.ds?.state?.phase ?? null, bigBuyers: v2.big };
+  const rankWord = noTw && sort === "strength" ? "median return (money-weighted not written yet)" : RANK_WORD[sort];
+  const stateHoverAll = `${stateSay} ${netWords(S.netBreadth)}. ${rosePrint.hover} ${above50.hover} ${stateHover}`;
+  const drawersEl = (
+    <div className="td2-more" data-el="TD2-MORE">
+      <span>Read more:</span>
+      <details open={expanded} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; if (o !== showAll && !q) setShowAll(o); }}>
+        <summary>All {ordered.length} {groupWord}</summary>
+        {expanded && AllList()}
+      </details>
+      <details onToggle={(e) => setEmOpen((e.currentTarget as HTMLDetailsElement).open)}>
+        <summary>Climbing themes in detail</summary>
+        {emOpen && <EmergingNew list={emerging} flow={themeFlow} incomplete={incomplete.includes("surgeShare") || incomplete.includes("lead")} onOpen={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }} />}
+      </details>
+      <details onToggle={(e) => setSmallOpen((e.currentTarget as HTMLDetailsElement).open)}>
+        <summary title={`Groups under ${MICRO_MIN} stocks are not ranked`}>Small groups ({micro.length})</summary>
+        {smallOpen && <div className="td-micro">{micro.map((g) => <button type="button" key={g.name} className="td-mchip" title={`${g.name}: ${g.count} stock${g.count === 1 ? "" : "s"}, not ranked`} onClick={() => openGroup(g.name)}>{g.name} <i>{g.count}</i></button>)}{!micro.length && "None today."}</div>}
+      </details>
+      <details onToggle={(e) => setDrawer((e.currentTarget as HTMLDetailsElement).open ? "words" : null)}>
+        <summary>What the words mean</summary>
+        {drawer === "words" && <Glossary />}
+      </details>
+      <details onToggle={(e) => setOlderOpen((e.currentTarget as HTMLDetailsElement).open)}>
+        <summary>Older views (retired)</summary>
+        {olderOpen && <OlderViews session={slice.session} FZSession={FZ?.session ?? null} verdictFace={MON ? legacyVerdictFace(MON.verdict.verdict) : null} verdictSince={MON?.verdict.since ?? null} onNav={onNav} />}
+      </details>
+    </div>
+  );
+  const panelEl = panel && (
         <div className="np-scrim" onClick={() => setPanel(null)}>
           <div className="sm-drawer ed-drawer" style={{ width: edge ? "94%" : panel.kind === "group" ? 600 : 560 }} role="dialog" aria-modal="true" aria-label={panel.kind === "group" ? panel.name : panel.sym} onClick={(e) => e.stopPropagation()}>
             {panel.kind === "group" ? (() => {
@@ -273,7 +259,45 @@ function TodayScreenInner({ onNav }: { onNav: (tab: string) => void }) {
             })()}
           </div>
         </div>
-      )}
+      );
+  /* clean look (12 Nov 2026): the same lists and documents drawn natively in the DESK's language (TodayClean); this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app dc-root" data-screen="today-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="today" onNav={onNav} /></div>
+      <HonestyLine screen="today" what="which themes moved today" doText="see whether the move was broad or narrow" />
+      <TodayClean docs={v2Docs} session={slice.session} list={ordered} groups={groups} grainWord={groupWord} rankWord={rankWord}
+        incomplete={incomplete} emergingCount={emerging.length} above50={RGM?.breadthPct ?? null} above50Hover={above50.hover} leader={leader?.name ?? null} period={period} rowsBy={rowsBy}
+        emerging={emerging} themeFlow={themeFlow} totalThemes={slice.groups.theme.length} advances={S.advances} declines={S.declines} n500={MON?.table[0]?.n500r ?? null} openTrades={S.openRisk}
+        stateHover={stateHoverAll} firstRotation={firstRot} onOpen={(n, r) => openGroup(n, r)} onOpenTheme={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }} onStock={(s) => setPanel({ kind: "stock", sym: s })}
+        explain={TODAY_V2_EXPLAIN} drawers={drawersEl}
+        ctl={{ period, setPeriod, grain, setGrain: (g) => { setGrain(g); setShowAll(false); }, q, setQ, sort, setSort: (k) => { setSort(k as SortKey); setShowAll(false); }, sorts: SORTS, risingCount,
+          surgeOnly, setSurgeOnly: (v) => { setSurgeOnly(v); setShowAll(false); }, edgeOnly, setEdgeOnly: (v) => { setEdgeOnly(v); setShowAll(false); }, edgeReady: !!edge,
+          scope: `window: ${PERIOD_WORDS[period]} · lists: ${TODAY_V2_STATE_TAG}`, scopeHover: `${formatSessionDate(slice.session).hover} · The three blocks below pool every market mood: no per-mood theme data in the payload yet.` }} />
+      {panelEl}
+    </div>);
+
+  return (
+    <div className="sm-root td-root td2-root" style={rootStyle}>
+      <Masthead current="today" onNav={onNav} />
+      <HonestyLine screen="today" what="which themes moved today" doText="see whether the move was broad or narrow" />
+
+      {/* v2 face (overhaul v2 grammar pass, brief design/ux_overhaul/briefs/V2_TODAY_2026-11.md). The v1 river, emerging cards,
+          top rows, small groups and full list moved into the "Read more" drawers below, code unchanged. */}
+      <TodayV2Face docs={v2Docs}
+        session={slice.session} list={ordered} groups={groups} grainWord={groupWord} rankWord={rankWord}
+        incomplete={incomplete} emergingCount={emerging.length} above50={RGM?.breadthPct ?? null} above50Hover={above50.hover} leader={leader?.name ?? null} period={period} rowsBy={rowsBy}
+        emerging={emerging} themeFlow={themeFlow} totalThemes={slice.groups.theme.length} advances={S.advances} declines={S.declines} n500={MON?.table[0]?.n500r ?? null} openTrades={S.openRisk}
+        stateHover={stateHoverAll} firstRotation={firstRot}
+        onOpen={(n, r) => openGroup(n, r)} onOpenTheme={(n) => { setGrain("theme"); setPanel({ kind: "group", name: n }); }}
+        controls={controls} />
+      <p className="td2-legend" data-chart-label="1">Cells: one per stock or session · green rose, rust fell (darker = more rose) · white dot = big buyers</p>
+      <p className="coherence-explainer td2-explain" data-explains="today">{TODAY_V2_EXPLAIN}</p>
+
+      {drawersEl}
+
+      <div className="sm-footer td2-footer" title="Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels and percentages shown are computed observations from end-of-day public data, not recommendations.">Analytics, not advice</div>
+
+      {panelEl}
     </div>
   );
 

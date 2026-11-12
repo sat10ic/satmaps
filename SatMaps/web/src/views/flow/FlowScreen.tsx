@@ -21,6 +21,7 @@ import { Band, Block, StackBar, GroupMultiples, EdgeRulers, ValuesList, specialF
 import { FLOW_V2_EXPLAIN, FLOW_V2_WATCH, groupRows, stackCounts } from "./flowV2";
 import "../tonight/tonight-v2.css";
 import "./flow-v2.css";
+import { FlowClean } from "./FlowClean";
 
 interface SliceRow { s: string; ind: string | null; sub: string | null; rs63Pctile: number | null; rmv: number | null; adtvCr: number | null; ret?: { "1D"?: number | null } }
 interface SliceGroup { name: string; rankTrajectory?: number[]; win?: { "1D"?: { upPct?: number | null } }; up20?: [string, number | null, number | null][] }
@@ -111,6 +112,8 @@ function FlowScreenInner({ onNav, onOpenSymbol: onSelect }: { onNav: (t: string)
   const upByGroup = useMemo(() => { const m = new Map<string, number>(); for (const g of slice.data?.groups.industry ?? []) { const u = g.win?.["1D"]?.upPct; if (u != null) m.set(g.name, u); } return m; }, [slice.data]);
   const ladder = useMemo(() => buildLadder(ladderIn, readySet, ladderOpts, groupRank, upByGroup), [ladderIn, readySet, ladderOpts, groupRank, upByGroup]);
   const sliceChecked = slice.data?.rows.length ?? 0;
+  /* last price per name (today_slice.json rows[].px): the clean look's candle cards rebuild close-only series from it, as lib/bars does elsewhere */
+  const pxBy = useMemo(() => new Map((slice.data?.rows ?? []).flatMap((r) => (typeof (r as { px?: number }).px === "number" ? [[r.s, (r as { px?: number }).px!] as const] : []))), [slice.data]);
   const up20ByGroup = useMemo(() => { const m = new Map<string, [string, number | null, number | null][]>(); for (const g of slice.data?.groups.industry ?? []) { if (g.up20 && g.up20.length) m.set(g.name, g.up20); } return m; }, [slice.data]);
   const stack = useMemo(() => (coil ? stackCounts(coil) : null), [coil]);
   const groups = useMemo(() => (coil ? groupRows(coil, up20ByGroup) : null), [coil, up20ByGroup]);
@@ -241,6 +244,27 @@ function FlowScreenInner({ onNav, onOpenSymbol: onSelect }: { onNav: (t: string)
     </>
   );
 
+  const drawerItems = (
+    <>
+      <FlDrawer title="Coil map by industry" el="F2-D-MAP" open={mapOpen} onOpen={(o) => { setMapOpen(o); if (!o) setMapZoom(null); }}><CoilMapPanel key={mapZoom ?? "all"} initialZoom={mapZoom} /></FlDrawer>
+      <FlDrawer title="Coil ladder by group" el="F2-D-LADDER">{ladderDrawer}</FlDrawer>
+      <FlDrawer title="Tight base vs strength" el="F2-D-SCATTER">{scatterDrawer}</FlDrawer>
+      <FlDrawer title="Read all values" el="F2-D-VALUES">{groups && coil ? <ValuesList ranked={groups.ranked} smallNames={groups.smallNames} smallRows={groups.smallRows} breadth={breadth} missing={coil.missing} /> : null}</FlDrawer>
+      <FlDrawer title="How to read" el="F2-D-HOW"><p className="fl-howto">{HOW_TO_READ}</p><p className="fl-howto">{explainer("flow")}</p></FlDrawer>
+    </>
+  );
+
+  /* clean look (12 Nov 2026): the same documents and the same computed rows drawn natively in the DESK's language; this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app t2-root dc-root" data-screen="flow-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="flow" onNav={onNav} /></div>
+      <HonestyLine screen="flow" what="which strong stocks are coiling tight" doText="wait for the tight ones" />
+      <FlowClean ds={ds.doc} cal={cal.doc} ms={msDoc} marketReady={ds.ready && cal.ready && marketState.ready} breadth={breadth} coil={coil} stack={stack} groups={groups}
+        verdict={verdict} session={D.session} px={pxBy} onOpen={onOpenSymbol} onOpenInd={openInd}
+        drawers={<div className="t2-drawers f2-drawers"><div className="t2-drow" id="f2-drawers">{drawerItems}</div></div>} />
+      {openSym && <StockOverlay sym={openSym} onClose={() => setOpenSym(null)} />}
+    </div>);
+
   return (
     <div className="satmaps-app t2-root f2-root" data-screen="flow-v2">
       <div className="sm-root"><Masthead current="flow" onNav={onNav} /></div>
@@ -263,11 +287,7 @@ function FlowScreenInner({ onNav, onOpenSymbol: onSelect }: { onNav: (t: string)
         <div className="t2-drawers f2-drawers">
           <p className="t2-explain coherence-explainer" data-explains="flow">{FLOW_V2_EXPLAIN}</p>
           <div className="t2-drow" id="f2-drawers">
-            <FlDrawer title="Coil map by industry" el="F2-D-MAP" open={mapOpen} onOpen={(o) => { setMapOpen(o); if (!o) setMapZoom(null); }}><CoilMapPanel key={mapZoom ?? "all"} initialZoom={mapZoom} /></FlDrawer>
-            <FlDrawer title="Coil ladder by group" el="F2-D-LADDER">{ladderDrawer}</FlDrawer>
-            <FlDrawer title="Tight base vs strength" el="F2-D-SCATTER">{scatterDrawer}</FlDrawer>
-            <FlDrawer title="Read all values" el="F2-D-VALUES">{groups && coil ? <ValuesList ranked={groups.ranked} smallNames={groups.smallNames} smallRows={groups.smallRows} breadth={breadth} missing={coil.missing} /> : null}</FlDrawer>
-            <FlDrawer title="How to read" el="F2-D-HOW"><p className="fl-howto">{HOW_TO_READ}</p><p className="fl-howto">{explainer("flow")}</p></FlDrawer>
+            {drawerItems}
           </div>
         </div>
         <div className="f2-footer"><div className="sm-footer">Analytics tool &mdash; not investment advice and not research. Levels are computed from end-of-day public data.</div></div>
