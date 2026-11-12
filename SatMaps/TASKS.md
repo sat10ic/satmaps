@@ -10,6 +10,22 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — winner-first study: who makes +15% in 5 sessions, and could it be seen the evening before (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-winners-20261112-021
+
+Owner, 12 Nov: "1% over 10 sessions is hardly any edge... stocks doing 10-15%+ in a few days and 30-40% in 10-14 days, even in choppy markets... study why those are doing so well, and if we can spot the moves before they happen"; also why my calls do not fire and why the winners were not on, or not top of, my list.
+
+- [x] `web/tools/winners_study.py` -> `design/data/winners_study.json`. Every liquid stock, every session, 17 Jun 2025 to 29 Oct 2026 (339 sessions, 332,589 stock-days). FAST = highest close in the next 5 sessions 15%+ above the close; BIG = highest close in the next 10 sessions 30%+ above.
+- **They are common**: FAST 2.06% of stock-days, about 20 a day; BIG 0.77%, about 7.6 a day. By state: rising 2.03% / 0.78%, choppy 1.66% / 0.55%, falling 2.62% / 1.06%.
+- **Why they were not on my list: the gates shut them out.** Of 6,843 FAST winners, 28.2% passed the stalk gates and 2.0% were on the top 12. Shut out by: 3-month strength under 70 (57.3% of winners), more than 3 normal days under the 20-session high (33.7%), stretched above the 10-day average (8.8%), already above the 20-session high (8.2%). Inside the gates the median winner ranked 83rd of about 202 candidates.
+- **What they looked like the evening before (FAST rate, multiple of the 2.06% base)**: normal daily range 6.5-9%: 7.5% (3.6x); 5-6.5%: 2.6x; under 3%: 0.3x. Up 20%+ in the last 5 sessions: 9.8% (4.8x). Up 40%+ in 20 sessions: 4.5x. Strength in the top 5%: 2.9x. Or the opposite end: 40%+ under the 120-session high: 2.7x. Volume 4x normal today: 2.0x. Today up 2+ normal days: 2.0x. 0.5 to 2 normal days above the 20-session high: 2.1x. Straightness top fifth: 1.9x. **Tight (3-day span under 0.6 of a normal day): 0.3x; loose (1.8+): 1.2x.** Quiet-buying signs 4+: 1.3x. Theme points: no pattern.
+- **How the move starts**: 33.1% of winners rise 5%+ on the first day, 13.1% open 3%+ higher; median first day +3.07%; about half the 5-session move comes from one day; **82.8% still have 10%+ to go after the first day**.
+- **Out of sample** (traits binned and weighted on the first 203 sessions, scored on 15 Apr to 29 Oct 2026, 136 sessions, top 12 a day): FAST in the picks 8.70% (range 6.74 to 10.42) vs the stalk list 4.78% vs chance 2.26%. BIG 3.12% vs 1.29% vs 0.82%. **Crash (a close 10% lower within 5 sessions) 13.73% vs 8.27% vs 3.37%.** 10-session move over the median stock from the next open: +1.14% (-0.14 to +2.42); rising +1.85% (+0.39 to +2.73), choppy +2.49% (+1.72 to +3.77), falling -3.03%. Median pick -0.17%; 48% of picks beat the median stock.
+- **Trade simulation on those picks** (next open, out at the close of session 10, no costs): rising or choppy markets, no stop: +1.67% a trade (+0.83 to +2.36), 51% winners, average win +10.5%, average loss -7.6%, the top tenth of trades = 45% of all gains. Stop 1.5 normal days under the entry: +0.36% (-0.41 to +0.99). Stop 1 normal day: about zero. Falling markets: -4.33% without a stop.
+- Reading: the big movers are mostly high-range stocks already in motion, or crashed names bouncing; not tight bases near highs. They can be found about 4x better than chance from price and volume alone, but 9 picks in 10 still are not one, the same traits flag crashes 4x as well, and tight stops remove the gain. No catalyst data (results, orders) is in the cloud copy; a third of these moves start with a 5%+ day.
+- [ ] OWNER DECISIONS: (1) add an "in motion" list (these traits) to the DESK beside the stalk list, shown with its hit rate and crash rate; (2) drop or reverse the tightness points in the stalk score; (3) test "act on day one" (after a 5%+ first day, 83% of winners still had 10%+ left) as the next study; (4) ASK LOCAL: join the announcements archive to label which winners had a catalyst.
+
 ## 12 Nov 2026 — what happens after a listed name fires; daily "fired" list (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-fired-20261112-020
