@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { sizeParts } from "@/lib/deskData";
 import { PART_ORDER, tipProps, TipProvider, useTip } from "./dash";
 import { Candles } from "@/components/charts/Candles";
+import { BreadthLine, EdgeSlopes, Timing, timingCounts, type MonitorFile } from "./DeskForms";
 import { EngineChips, Router, useJson, type ExitFile, type TeachersFile } from "./Router";
 import { loadBars, type BarSet } from "@/lib/bars";
 import { REGIME_WORD, type EdgeBookFile, type EdgeFamily } from "./EdgeBook";
@@ -171,7 +172,7 @@ function WatchCard({ r, set, sel, dim, onSelect, teachers }: { r: ConvRow; set: 
         <text x={W - R + 6} y={yS + (gap ? 11 : 4)} className="dc-lab is-stop">stop {num(r.stop)}</text>
       </svg>
       <EngineChips t={teachers} sym={r.s} />
-      <p className="dc-watch-f" data-chart-label="1"><span><i>buy in</i><b>{num(r.trigger)}–{num(r.max_buy)}</b></span><span><i>out below</i><b className="is-stop">{num(r.stop)}</b></span>{r.state !== "closed strong" && <em>not through the trigger yet</em>}</p>
+      <p className="dc-watch-f" data-chart-label="1"><span><i>buy in</i><b>{num(r.trigger)}–{num(r.max_buy)}</b></span><span><i>out below</i><b className="is-stop">{num(r.stop)}</b></span>{r.state !== "closed strong" && <em>not through the trigger yet</em>}{r.last > r.max_buy && <em className="is-late" data-el="DC-LATE" title="Closed past the buy-up-to price: wait for a pullback into the buy zone">past zone</em>}</p>
     </div>
   );
 }
@@ -190,7 +191,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   const best = [...here].sort((a, b) => (b.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0) - (a.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0))[0];
   const bestCell = best && tonightReg ? best.by_regime[tonightReg] : undefined;
   const focus = cv?.focus ?? [], bench = cv?.bench ?? [];
-  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json");
+  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"); const tc = timingCounts(focus);
   const cur = focus.find((r) => r.s === sel) ?? focus[0] ?? null;
   const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
   const p = sizeParts(Number(d.st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
@@ -227,11 +228,23 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
           <Card el="DC-EDGE" span="is-7" title="What works in this market" sub={<>Average result a trade for each setup type, after costs, every trade since 2020 · line = likely range · R = the risk you took</>}
             side={<Seg label="Market" value={reg} set={setReg} options={REG.map((r) => [r, `${cap1(REGIME_WORD[r]!)}${r === tonightReg ? " · now" : ""}`] as [string, string])} />}>
             {eb ? <EdgeBars fams={fams} regime={reg} fam={fam} setFam={setFam} /> : <p className="dc-empty" data-missing="1">Edge book not built tonight.</p>}
+            {eb && <><h3 className="dc-h3 dc-mt2">How each type changes as the market changes</h3><EdgeSlopes fams={fams} tonight={tonightReg} fam={fam} setFam={setFam} /></>}
             {eb && (fams.find((f) => f.family === fam) ?? best ?? fams[0]) && <EdgeDetail f={(fams.find((f) => f.family === fam) ?? best ?? fams[0])!} regime={reg} onOpen={onOpen} />}
             <p className="dc-legend"><span><i className="is-teal" />has an edge</span><span><i className="is-grey" />no clear edge</span><span><i className="is-amber" />loses</span><span className="dc-link"><button type="button" onClick={() => onNav("lab")}>every cell and era in LAB →</button></span></p>
           </Card>
           <Card el="DC-MARKET" span="is-5" title="Where the market sits" sub="Share of stocks above their 20-, 50- and 200-day averages, on one scale">
             <Market d={d} regime={tonightReg} />
+            <h3 className="dc-h3 dc-mt2">Above the 50-day average, last 120 sessions</h3><BreadthLine mon={mon} moods={d.cal?.sessions as Record<string, { mood?: string | null }> | undefined} tonightMood={(d.ds?.tonight_mood?.effective_mood as string | undefined) ?? null} />
+            <p className="dc-sub">Line counts a wider list{mon?.universe?.n ? ` of ${mon.universe.n.toLocaleString("en-IN")} stocks` : ""}; the scale above counts liquid names only, so the two readings differ.</p>
+          </Card>
+
+          <Card el="DC-TIMING" span="is-7" title={focus.length ? `${tc.buy} of ${focus.length} watch names closed inside their buy zone${tc.late ? `; ${tc.late} closed past it` : ""}` : "Early or late?"}
+            sub={<>Across = where the last close sits against each name’s own buy zone · up = confidence · filled = watch list, ring = next in line · click a dot</>}>
+            <Timing focus={focus} bench={bench} sel={cur?.s ?? null} onSelect={setSel} onOpen={onOpen} />
+          </Card>
+
+          <Card el="DC-WHY" span="is-5" title={cur ? `Why ${cur.s} scores ${cur.score}` : "Why a name scores what it does"} sub="Points earned of the points on offer, by reason · hover a row for the detail">
+            {cur ? <div className="dc-why" data-el="DC-WHY-ROWS">{PART_ORDER.map((k) => { const part = cur.parts.find((q) => q.k === k); const max = k === "setup edge" ? 35 : k === "strong close" ? 20 : k === "group" ? 15 : k === "strong, not chased" ? 15 : k === "clean risk" ? 10 : 5; const pts = part?.points ?? 0; return <WhyRow key={k} k={k} pts={pts} max={max} why={part?.why ?? "not scored"} />; })}</div> : <p className="dc-empty">Nothing selected.</p>}
           </Card>
 
           <Card el="DC-WATCHLIST" span="is-12" title={focus.length ? `${focus.length === 1 ? "One name" : `${focus.length} names`} to watch` : "Nothing to watch tonight"}
@@ -255,11 +268,8 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
               </div>
             ) : <p className="dc-empty" data-missing="1">{cur ? "Size not read tonight: the setups file is missing." : "No name selected."}</p>}
           </Card>
-          <Card el="DC-WHY" span="is-5" title={cur ? `Why ${cur.s} scores ${cur.score}` : "Why a name scores what it does"} sub="Points earned of the points on offer, by reason · hover a row for the detail">
-            {cur ? <div className="dc-why" data-el="DC-WHY-ROWS">{PART_ORDER.map((k) => { const part = cur.parts.find((q) => q.k === k); const max = k === "setup edge" ? 35 : k === "strong close" ? 20 : k === "group" ? 15 : k === "strong, not chased" ? 15 : k === "clean risk" ? 10 : 5; const pts = part?.points ?? 0; return <WhyRow key={k} k={k} pts={pts} max={max} why={part?.why ?? "not scored"} />; })}</div> : <p className="dc-empty">Nothing selected.</p>}
-          </Card>
 
-          {eb?.dip_buy_by_washout_age && <Card el="DC-DIP" span="is-12" title="When buying dips in leaders has paid" sub="Average result a trade on the paper ledger, by how many sessions had passed since the last washout day · line = likely range across whole washout episodes"><DipBars eb={eb} /></Card>}
+          {eb?.dip_buy_by_washout_age && <Card el="DC-DIP" span="is-5" title="When buying dips in leaders has paid" sub="Average result a trade on the paper ledger, by how many sessions had passed since the last washout day · line = likely range across whole washout episodes"><DipBars eb={eb} /></Card>}
           <Card el="DC-ROOM" span="is-12" title="Your room" sub="Entries left under your own caps, and what you hold">
             <div className="dc-room"><div><b>{caps?.today ? `${(caps.today.cap ?? 0) - (caps.today.count ?? 0)} of ${caps.today.cap ?? 0}` : "–"}</b><span>entries left today</span></div><div><b>{caps?.week ? `${(caps.week.cap ?? 0) - (caps.week.count ?? 0)} of ${caps.week.cap ?? 0}` : "–"}</b><span>entries left this week</span></div><div><b>{held == null ? "–" : held}</b><span>{held === 1 ? "position held" : "positions held"}</span></div>
               <div className="dc-room-l"><button type="button" className="dc-ghost" onClick={() => onNav("holdings")}>holdings →</button><button type="button" className="dc-ghost" onClick={() => onNav("market")}>market →</button><button type="button" className="dc-ghost" onClick={() => onNav("tonight")}>tonight’s routine →</button></div></div>

@@ -10,6 +10,14 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — DESK chart forms by question (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-desk-forms-20261112-010
+
+- [x] Three new forms on the clean DESK (`web/src/views/desk/DeskForms.tsx`): **timing map** (`DC-TIMING`: across = last close inside each name's own buy zone, 0 = trigger, 1 = buy-up-to price; up = confidence; 12 names), **slope lines** (`DC-SLOPES`: each setup type across falling, choppy, rising; tonight's column banded), **breadth line** (`DC-BREADTH-LINE`: 120 sessions above the 50-day from `monitor.json hist.a50`, mood behind, 40/60 lines, low and today labelled). Evidence: `verify_desk_clean.cjs` 74 of 74; checker r188 all PASS except `fitsOneViewport` (scrolls by design); classic 97/97; vitest 775/776 (known baseline).
+- [x] **Finding the map exposed (8 Nov payload)**: only 2 of the 5 watch names (PPLPHARMA, MANKIND) closed inside their buy zone; IGIL, ITCHOTELS and SUDEEPPHRM closed past the buy-up-to price. Watch cards now carry a "past zone" mark. `conviction.json` still ranks them at confidence 91: ASK LOCAL / next cloud step: `build_conviction.py` should dock or bench a name that closed past `max_buy` (the "strong, not chased" part does not see it).
+- [~] Two breadth readings on one card: scale = 47.9 (771 liquid names, `market_state.json`), line = 41.4 today (1,772 names, `monitor.json`). Said in one line on the card; one universe for both is a producer decision.
+
 ## 12 Nov 2026 — reader's audit as the trader (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-reader-audit-20261112-009

@@ -197,3 +197,27 @@
 @media (max-width: 900px) { .dc-router-grid { grid-template-columns: minmax(0, 1fr); } .dc-lane { grid-template-columns: 96px minmax(0, 1fr) 40px; } .dc-lane-bar { display: none; } .dc-key-r { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .dc-sq, .dc-lane-bar i, .dc-rtrack b { transition: none; } }
 .dc-rtrack em.is-l { transform: none; } .dc-rtrack em.is-r { transform: translateX(-100%); }
+
+/* ---- chart forms: timing map, slope lines, breadth line ---- */
+.dc-mt2 { margin-top: 18px; margin-bottom: 8px; }
+.dc-timing, .dc-slopes, .dc-bline { display: block; height: auto; overflow: visible; font-family: "Space Grotesk", system-ui, sans-serif; }
+.dc-tz.is-early { fill: var(--dc-grey-soft); opacity: .55; } .dc-tz.is-buy { fill: var(--dc-teal-soft); } .dc-tz.is-late { fill: var(--dc-amber-soft); opacity: .7; }
+.dc-tzl { font-size: 12px; fill: var(--dc-ink3); } .dc-tzl.is-buy { fill: var(--dc-teal); font-weight: 600; } .dc-tzl.is-late { fill: var(--dc-amber); }
+.dc-tick { font-size: 12px; fill: var(--dc-ink3); } .dc-tick.is-now { fill: var(--dc-ink); font-weight: 600; }
+.dc-tax { stroke: var(--dc-ink3); stroke-width: 1; stroke-dasharray: 3 3; } .dc-tax.is-trig { stroke: var(--dc-ink); stroke-dasharray: none; stroke-width: 1.5; } .dc-tgrid { stroke: var(--dc-line); stroke-width: 1; }
+.dc-tdot { cursor: pointer; outline: none; } .dc-tdot circle { fill: var(--dc-page); stroke: var(--dc-grey); stroke-width: 2; transition: r .15s; } .dc-tdot text { font-size: 12px; fill: var(--dc-ink2); }
+.dc-tdot.is-watch.is-buy circle { fill: var(--dc-teal); stroke: var(--dc-teal); } .dc-tdot.is-watch.is-late circle { fill: var(--dc-amber); stroke: var(--dc-amber); } .dc-tdot.is-watch.is-early circle { fill: var(--dc-grey); }
+.dc-tdot.is-buy:not(.is-watch) circle { stroke: var(--dc-teal); } .dc-tdot.is-late:not(.is-watch) circle { stroke: var(--dc-amber); }
+.dc-tdot.is-watch text { fill: var(--dc-ink); font-weight: 600; } .dc-tdot.is-sel circle { stroke: var(--dc-ink); stroke-width: 3; } .dc-tdot:hover circle, .dc-tdot:focus-visible circle { stroke: var(--dc-ink); }
+.dc-sl-now { fill: var(--dc-grey-soft); opacity: .7; } .dc-sl-zero { stroke: var(--dc-ink); stroke-width: 1; }
+.dc-sl { cursor: pointer; outline: none; } .dc-sl polyline { fill: none; stroke-width: 2; stroke-linejoin: round; } .dc-sl circle { stroke: var(--dc-panel); stroke-width: 1.5; } .dc-sl text { font-size: 12px; } .dc-sl-lead { stroke-width: 1; opacity: .5; }
+.dc-sl.is-teal polyline, .dc-sl.is-teal .dc-sl-lead { stroke: var(--dc-teal); } .dc-sl.is-teal circle { fill: var(--dc-teal); } .dc-sl.is-teal text { fill: var(--dc-ink); font-weight: 600; }
+.dc-sl.is-grey polyline, .dc-sl.is-grey .dc-sl-lead { stroke: var(--dc-grey); } .dc-sl.is-grey circle { fill: var(--dc-grey); } .dc-sl.is-grey text { fill: var(--dc-ink3); }
+.dc-sl.is-amber polyline, .dc-sl.is-amber .dc-sl-lead { stroke: var(--dc-amber); } .dc-sl.is-amber circle { fill: var(--dc-amber); } .dc-sl.is-amber text { fill: var(--dc-amber); }
+.dc-sl.is-dim { opacity: .25; } .dc-sl.is-sel polyline { stroke-width: 3.5; } .dc-sl:hover polyline, .dc-sl:focus-visible polyline { stroke-width: 3.5; }
+.dc-bm.is-sunny { fill: var(--dc-sunny); opacity: .45; } .dc-bm.is-bumpy { fill: var(--dc-bumpy); opacity: .6; } .dc-bm.is-stormy { fill: var(--dc-stormy); opacity: .6; }
+.dc-bref { stroke: var(--dc-ink3); stroke-width: 1; stroke-dasharray: 2 3; } .dc-bl { fill: none; stroke: var(--dc-ink); stroke-width: 1.8; stroke-linejoin: round; }
+.dc-bl-low { fill: var(--dc-amber); } .dc-bl-now { fill: var(--dc-teal); stroke: var(--dc-panel); stroke-width: 2; } .dc-bl-note { font-size: 12px; fill: var(--dc-amber); } .dc-bl-note.is-now { fill: var(--dc-ink); font-weight: 700; }
+.dc-cross { stroke: var(--dc-ink3); stroke-width: 1; }
+@media (prefers-reduced-motion: reduce) { .dc-tdot circle { transition: none; } }
+.dc-watch-f em.is-late { color: var(--dc-amber); font-style: normal; font-weight: 600; flex-basis: 100%; }

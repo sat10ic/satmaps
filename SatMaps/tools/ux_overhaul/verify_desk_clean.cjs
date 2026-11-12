@@ -64,6 +64,24 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
       const engs = await page.$$eval('[data-el=DC-WATCH]', (els) => els.map((e) => [e.dataset.sym, Number(e.querySelector('[data-el=DC-ENGS]')?.dataset.n ?? 0), [...e.querySelectorAll('.dc-eng')].map((x) => x.dataset.coach).sort().join(',')]));
       check(engs.every(([sym, n, coaches]) => { const f = T.stocks[sym]?.fired ?? []; return n === f.length && coaches === [...new Set(f.map((r) => r.teacher))].sort().join(','); }), `${t} watch cards name the coach engines that fired on each stock`, JSON.stringify(engs));
     }
+    /* chart forms: timing map, slope lines, breadth line, all against the payload */
+    {
+      const fs = require('fs'), path = require('path'); const dd = path.join(__dirname, '..', '..', 'web', 'public', 'data');
+      const zp = (r) => (r.last - r.trigger) / (r.max_buy - r.trigger), zone = (x) => (x < 0 ? 'early' : x <= 1 ? 'buy' : 'late');
+      const dots = await page.$$eval('[data-el=DC-TIMING-MAP] .dc-tdot', (els) => Object.fromEntries(els.map((e) => [e.dataset.sym, { x: Number(e.dataset.x), zone: e.dataset.zone, watch: e.dataset.watch }])));
+      const allRows = [...cv.focus.map((r) => [r, '1']), ...(cv.bench || []).map((r) => [r, '0'])];
+      check(Object.keys(dots).length === allRows.length && allRows.every(([r, w]) => dots[r.s] && Math.abs(dots[r.s].x - zp(r)) < 0.006 && dots[r.s].zone === zone(zp(r)) && dots[r.s].watch === w), `${t} timing map: every name placed by its own buy zone`, JSON.stringify(Object.fromEntries(Object.entries(dots).map(([k, v]) => [k, `${v.x} ${v.zone}`]))));
+      const nb = cv.focus.filter((r) => zone(zp(r)) === 'buy').length, nl = cv.focus.filter((r) => zone(zp(r)) === 'late').length, ttl = await page.locator('[data-el=DC-TIMING] h2').innerText();
+      check(ttl.startsWith(`${nb} of ${cv.focus.length} watch names`) && (nl === 0 || ttl.includes(`${nl} closed past it`)) && (await page.locator('[data-el=DC-LATE]').count()) === nl, `${t} timing headline and late marks = counts from the file`, ttl);
+      const fams = await page.$$eval('[data-el=DC-SLOPES] .dc-sl', (els) => els.map((e) => [e.dataset.family, e.querySelectorAll('circle').length]));
+      const wantF = eb.families.map((f) => [f.family, ['BEAR', 'CHOP', 'BULL'].filter((r) => f.by_regime[r] && f.by_regime[r].mean_net_r != null && f.by_regime[r].verdict !== 'INSUFFICIENT').length]).filter(([, n]) => n >= 2);
+      check(fams.length === wantF.length && wantF.every(([k, n]) => fams.some(([a, b]) => a === k && b === n)), `${t} slope lines: one per setup type with two or more tested markets, one point per tested market`, JSON.stringify(fams));
+      const M = JSON.parse(fs.readFileSync(path.join(dd, 'monitor.json'), 'utf8')), a50 = M.hist.a50.slice(-120), dts = M.hist.d.slice(-120), nums = a50.filter((v) => typeof v === 'number');
+      await page.waitForSelector('svg[data-el=DC-BREADTH-LINE]', { timeout: 15000 }).catch(() => {});
+      const bl = await page.locator('svg[data-el=DC-BREADTH-LINE]').evaluate((e) => ({ n: Number(e.dataset.n), last: Number(e.dataset.last), low: Number(e.dataset.low), lowD: e.dataset.lowD }));
+      const lowV = Math.min(...nums);
+      check(bl.n === nums.length && bl.last === nums[nums.length - 1] && bl.low === lowV && bl.lowD === dts[a50.indexOf(lowV)], `${t} breadth line: sessions, today and the low = monitor.json`, JSON.stringify(bl));
+    }
     /* candle chart of the selected name: real open/high/low/close where a series file exists, close-to-close bars (and a note saying so) where it does not */
     {
       const fs = require('fs'), path = require('path'); const dataDir = path.join(__dirname, '..', '..', 'web', 'public', 'data');
