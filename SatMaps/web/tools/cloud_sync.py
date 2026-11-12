@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Evening update for the cloud copy (12 Nov 2026): NSE's public daily file only.
+  1. download any missing sec_bhavdata_full_DDMMYYYY.csv into BHAV (paced; a holiday returns the prior session's file, the store
+     keys files by the date inside them, so duplicates are harmless)
+  2. build_stalk_live.py    fresh stalk list on the latest session, saved under design/data/stalk_lists/
+  3. sync_bhav_followup.py  candles for desk names, and where the payload session's lists closed since
+  (--replay also re-runs stalk_hindcast.py; about 40 s)
+The nightly's own lists (watch list, plans, market state) are NOT rebuilt here: they need the local machine.
+Usage: BHAV=<folder> python web/tools/cloud_sync.py [--days 30] [--replay]
+"""
+import datetime as dt, os, subprocess, sys, time
+H = os.path.dirname(os.path.abspath(__file__)); BHAV = os.environ.get("BHAV")
+URL = "https://nsearchives.nseindia.com/products/content/{}"
+
+def fetch(days):
+    os.makedirs(BHAV, exist_ok=True); today = dt.date.today(); got = 0
+    for k in range(days, -1, -1):
+        d = today - dt.timedelta(days=k); n = f"sec_bhavdata_full_{d:%d%m%Y}.csv"; p = os.path.join(BHAV, n)
+        if os.path.exists(p) and os.path.getsize(p) > 50000: continue
+        r = subprocess.run(["curl", "-sS", "-m", "40", "-o", p, "-w", "%{http_code}", "-A", "Mozilla/5.0 (X11; Linux x86_64)", "-H", "Referer: https://www.nseindia.com/", URL.format(n)], capture_output=True, text=True)
+        if r.stdout.strip() == "200" and os.path.getsize(p) > 50000: got += 1
+        elif os.path.exists(p): os.remove(p)
+        time.sleep(0.6)
+    print("new files:", got)
+
+def main():
+    if not BHAV: raise SystemExit("set BHAV to the folder that holds the bhavcopy files")
+    days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 10
+    fetch(days)
+    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py"]
+    for s in steps:
+        r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(H, s)], capture_output=True, text=True)
+        print(f"== {s}: rc {r.returncode}"); print("\n".join((r.stdout or r.stderr).strip().splitlines()[:3 if r.returncode == 0 else 12]))
+        if r.returncode: raise SystemExit(1)
+
+if __name__ == "__main__":
+    main()

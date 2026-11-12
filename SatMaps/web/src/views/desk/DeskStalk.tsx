@@ -11,7 +11,7 @@ import { tipProps, useTip } from "./dash";
 export interface StalkPart { k: string; points: number; max: number; why: string }
 export interface StalkRow { s: string; theme: string | null; score: number; parts: StalkPart[]; last: number; trigger: number; below_adr: number; adr_pct: number; coil3_adr: number; linear_pct: number | null; rs63: number; quiet_signs: number; early_stop_pct: number; plan_stop_pct: number | null; quiet_run: number; theme_state: string | null; early_entry_tested: boolean; days_on_list: number }
 export interface StalkTheme { theme: string; n: number; quiet_n: number; quiet_pct: number; move10_pct: number | null; strong_pct: number; state: string; stalk_names: string[] }
-export interface StalkFile { _meta?: { session?: string; note?: string; ledger_sessions?: number }; evidence?: Record<string, string>; gates?: string; counts?: { liquid: number; passed_gates: number; listed: number; themes: number; themes_quiet_unmoved: number };
+export interface StalkFile { _meta?: { session?: string; note?: string; ledger_sessions?: number; mode?: string }; stand_aside?: boolean; evidence?: Record<string, string>; gates?: string; counts?: { liquid: number; passed_gates: number; listed: number; themes: number; themes_quiet_unmoved: number };
   early_entry?: { name: string; regime: string; verdict: string; mean_net_r: number; n: number } | null; theme_cuts?: { quiet_pct_top_quarter: number; market_move10_pct: number; rule: string }; sign_rule?: string; stocks?: StalkRow[]; themes?: StalkTheme[]; hindcast?: Hindcast | null; regime?: { label?: string } | null }
 
 const n2 = (v: number) => v.toLocaleString("en-IN", { maximumFractionDigits: v >= 1000 ? 0 : 2 });

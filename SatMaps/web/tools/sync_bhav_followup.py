@@ -32,8 +32,10 @@ def sma(xs, n):
     return out
 
 def main():
-    cv, sk = json.loads((PUB / "conviction.json").read_text(encoding="utf-8")), json.loads((PUB / "stalk.json").read_text(encoding="utf-8"))
-    base = cv["_meta"]["session"]
+    cv = json.loads((PUB / "conviction.json").read_text(encoding="utf-8")); base = cv["_meta"]["session"]
+    # the stalk list graded is the one made on the base session (kept in design/data/stalk_lists/), not tonight's fresh list
+    snap = ROOT / "design" / "data" / "stalk_lists" / f"{base}.json"; live = json.loads((PUB / "stalk.json").read_text(encoding="utf-8"))
+    sk = json.loads(snap.read_text(encoding="utf-8")) if snap.exists() else live if live.get("_meta", {}).get("session") == base else {"stocks": []}
     names = {}
     for lst, key in (("watch list", "focus"), ("next in line", "bench"), ("past its buy zone", "past_zone")):
         for r in cv.get(key) or []: names.setdefault(r["s"], {"list": lst, "trigger": r["trigger"], "max_buy": r["max_buy"], "stop": r["stop"], "base_close": r["last"]})
@@ -41,7 +43,8 @@ def main():
         names.setdefault(r["s"], {"list": "stalk list", "trigger": r["trigger"], "max_buy": None, "stop": None, "base_close": r["last"], "early_stop_pct": r["early_stop_pct"]})
     ss = B.sessions()
     if not ss: raise SystemExit("no bhavcopy files under BHAV=" + B.BHAV)
-    hist = {s: [] for s in names}
+    extra = [r["s"] for r in live.get("stocks") or [] if r["s"] not in names]      # tonight's fresh stalk names: candles only, no follow-up row
+    hist = {s: [] for s in list(names) + extra}
     for d, path in ss:
         for row in B.rows(path):
             if row.get("sym") in hist and row.get("ser") in ("EQ", "BE") and None not in (row.get("o"), row.get("h"), row.get("l"), row.get("c")):
@@ -49,14 +52,15 @@ def main():
     (PUB / "bars").mkdir(exist_ok=True)
     after = [d for d, _ in ss if d > base]
     out_rows, n_bars = [], 0
-    for s, meta in names.items():
-        h = sorted(set(hist[s]))
+    for s in list(names) + extra:
+        meta = names.get(s); h = sorted(set(hist[s]))
         if len(h) < 30: continue
         closes = [x[4] for x in h]; m20, m50 = sma(closes, 20), sma(closes, 50)
         cut = h[-BARS_N:]; k = len(h) - len(cut)
         (PUB / "bars" / f"{s}.json").write_text(json.dumps({"d": [x[0] for x in cut], "o": [x[1] for x in cut], "h": [x[2] for x in cut], "l": [x[3] for x in cut], "c": [x[4] for x in cut], "v": [x[5] for x in cut],
                                                              "ma20": m20[k:], "ma50": m50[k:], "source": "NSE sec_bhavdata_full (raw, not adjusted for corporate actions)", "asof": h[-1][0]}), encoding="utf-8")
         n_bars += 1
+        if meta is None: continue
         days = []
         for d, o, hi, lo, c, v, dp in h:
             if d <= base: continue

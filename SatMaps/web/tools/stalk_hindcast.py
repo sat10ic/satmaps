@@ -19,10 +19,11 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bhav_store as B
+from stalk_core import load_panel, score_day, TOP_N
 
 ROOT = Path(__file__).resolve().parents[2]
 PUB, DATA = ROOT / "web" / "public" / "data", ROOT / "design" / "data"
-H, TOP_N = 10, 12
+H = 10
 
 def rank_pct(x, mask):
     out = np.full(x.shape, np.nan); ok = mask & np.isfinite(x); v = x[ok]
@@ -50,94 +51,12 @@ def boot(vals_by_day, days, n=2000, block=H, seed=7):
     return {"mean": round(float(xs.mean()), 4), "lo": round(float(lo), 4), "hi": round(float(hi), 4), "days": int(xs.size)}
 
 def main():
-    ss = B.sessions(); dates = [d for d, _ in ss]; T = len(ss)
-    th_map = {s: v.get("th") for s, v in json.loads((PUB / "setups.json").read_text(encoding="utf-8"))["stocks"].items()}
-    syms, idx = [], {}
-    raw = []
-    for d, path in ss:
-        day = {}
-        for r in B.rows(path):
-            if r.get("ser") not in ("EQ", "BE") or None in (r.get("o"), r.get("h"), r.get("l"), r.get("c"), r.get("prev")) or r["c"] <= 0 or r["prev"] <= 0: continue
-            day[r["sym"]] = r
-            if r["sym"] not in idx: idx[r["sym"]] = len(syms); syms.append(r["sym"])
-        raw.append(day)
-    N = len(syms)
-    O, Hh, L, C, V, TO, RET = (np.full((T, N), np.nan) for _ in range(7))
-    for t, day in enumerate(raw):
-        for s, r in day.items():
-            j = idx[s]; O[t, j], Hh[t, j], L[t, j], C[t, j] = r["o"], r["h"], r["l"], r["c"]; V[t, j] = r.get("v") or np.nan; TO[t, j] = r.get("turn") or np.nan; RET[t, j] = r["c"] / r["prev"] - 1
-    del raw
-    RET[np.abs(RET) > 0.25] = np.nan                              # corporate actions and bad prints
-    # chained close: last raw close, walked backwards by each day's own return
-    AC = np.full((T, N), np.nan); AC[-1] = C[-1]
-    for t in range(T - 2, -1, -1):
-        nxt = AC[t + 1] / (1 + RET[t + 1]); AC[t] = np.where(np.isfinite(nxt), nxt, C[t])
-    F = AC / C; AO, AH, AL = O * F, Hh * F, L * F
-    rng = (AH / AL - 1) * 100
-    cir = np.where(AH > AL, (AC - AL) / (AH - AL), np.nan)        # close in range, 0-1
-    lnc = np.log(AC)
-    theme_ids = {}; th = np.array([theme_ids.setdefault(th_map.get(s) or "?", len(theme_ids)) for s in syms]); q_id = theme_ids.get("?", -1)
-    rows_by_day, day_stats, state_of = {}, {}, {}
-    mkt = np.nanmedian(RET, axis=1)
+    P = load_panel(); dates, T, N = P.dates, P.T, P.N; AC, AL, AH, cir = P.AC, P.AL, P.AH, P.cir
+    day_stats, state_of = {}, {}
     for t in range(63, T - H):
-        w20, w63 = slice(t - 19, t + 1), slice(t - 62, t + 1)
-        liq = (np.nanmedian(TO[w20], axis=0) >= 500) & (np.isfinite(C[w20]).sum(axis=0) >= 15) & np.isfinite(AC[t]) & np.isfinite(AC[t - 62])
-        if liq.sum() < 100: continue
-        adr = np.nanmean(rng[w20], axis=0)
-        ret63 = AC[t] / AC[t - 62] - 1; rs = rank_pct(ret63, liq) * 100
-        ma50 = np.nanmean(AC[t - 49:t + 1], axis=0); breadth = 100 * np.nanmean((AC[t] > ma50)[liq])
-        state_of[dates[t]] = "rising" if breadth >= 60 else "falling" if breadth <= 40 else "choppy"
-        pivot = np.nanmax(AH[t - 20:t], axis=0)                   # prior 20-session high
-        below = (pivot / AC[t] - 1) * 100 / adr
-        k = 2 / 11; ema = AC[t - 30].copy()
-        for u in range(t - 29, t + 1): ema = np.where(np.isfinite(AC[u]), k * AC[u] + (1 - k) * np.where(np.isfinite(ema), ema, AC[u]), ema)
-        stretch = (AC[t] - ema) / (adr / 100 * AC[t])
-        gate = liq & (rs >= 70) & (adr >= 2) & (adr <= 9) & (below > 0) & (below <= 3) & (stretch <= 1.5)
-        if gate.sum() < TOP_N + 8: continue
-        # tight
-        coil = (np.nanmax(AH[t - 2:t + 1], axis=0) / np.nanmin(AL[t - 2:t + 1], axis=0) - 1) * 100 / adr
-        r7 = rng[t - 6:t + 1]; nr7 = rng[t] <= np.nanmin(r7, axis=0); inside = (AH[t] <= AH[t - 1]) & (AL[t] >= AL[t - 1])
-        p_tight = np.select([coil <= 0.8, coil <= 1.2, coil <= 1.6], [12, 8, 4], 0) + 4 * (nr7 | inside)
-        # linear: four straightness measures, universe percentile
-        x = np.arange(63) - 31.0; y = lnc[w63]; ym = np.nanmean(y, axis=0); sxx = (x ** 2).sum()
-        slope = np.nansum((y - ym) * x[:, None], axis=0) / sxx; resid = y - ym - slope * x[:, None]
-        r2 = 1 - np.nansum(resid ** 2, axis=0) / np.maximum(np.nansum((y - ym) ** 2, axis=0), 1e-12)
-        clenow = (np.exp(slope * 250) - 1) * r2
-        er = np.abs(AC[t] - AC[t - 15]) / np.nansum(np.abs(np.diff(AC[t - 15:t + 1], axis=0)), axis=0)
-        upshare = np.nanmean((RET[w63] > 0).astype(float), axis=0)
-        wick = np.nanmedian(np.where(AH[w20] > AL[w20], 1 - np.abs(AC[w20] - AO[w20]) / (AH[w20] - AL[w20]), np.nan), axis=0)
-        lin = np.nanmean(np.vstack([rank_pct(clenow, liq), rank_pct(er, liq), rank_pct(upshare, liq), rank_pct(-wick, liq)]), axis=0)
-        p_lin = np.round(20 * np.nan_to_num(lin))
-        # quiet buying: five signs, top third of liquid stocks that day
-        strong_c = ((cir[w20] >= 0.7) & (RET[w20] > 0)).sum(axis=0); weak_c = ((cir[w20] <= 0.3) & (RET[w20] < 0)).sum(axis=0); cpnet = (strong_c - weak_c).astype(float)
-        upm = np.nanmean(np.where(RET[w20] > 0, RET[w20], np.nan), axis=0); dnm = -np.nanmean(np.where(RET[w20] < 0, RET[w20], np.nan), axis=0); asym = upm / dnm
-        red_days = [u for u in range(max(1, t - 249), t + 1) if mkt[u] < -0.005][-20:]
-        red = (np.nanmean(RET[red_days], axis=0) - np.mean(mkt[red_days])) * 100 if len(red_days) >= 5 else np.full(N, np.nan)
-        pp = np.zeros(N)
-        for u in range(t - 19, t + 1):
-            dv = np.where(RET[u - 10:u] < 0, V[u - 10:u], np.nan); mx = np.nanmax(np.where(np.isfinite(dv), dv, -1), axis=0)
-            pp += ((RET[u] > 0) & (V[u] > mx) & (mx > 0)).astype(float)
-        dry = np.nanmedian(np.where(RET[t - 9:t + 1] < 0, V[t - 9:t + 1], np.nan), axis=0) / np.nanmedian(V[t - 49:t + 1], axis=0)
-        def top3(v, top=True):
-            xs = np.sort(v[liq & np.isfinite(v)]); cut = xs[int(xs.size * 2 / 3)] if top else xs[int(xs.size / 3)]
-            return (v >= cut) if top else (v <= cut)
-        with np.errstate(invalid="ignore"):
-            signs = (top3(cpnet) & np.isfinite(cpnet)).astype(int) + (top3(asym) & np.isfinite(asym)) + (top3(red) & np.isfinite(red)) + ((pp >= max(1, np.sort(pp[liq])[int(liq.sum() * 2 / 3)]))) + (top3(dry, False) & np.isfinite(dry))
-        p_quiet = 4 * signs
-        # theme: quiet share in the top quarter of themes, group not moved more than the median stock in 10 sessions, strong share
-        mv10 = AC[t] / AC[t - 10] - 1; mkt_mv = np.nanmedian(mv10[liq]); tq, tm, tsg = {}, {}, {}
-        for g in np.unique(th[liq]):
-            if g == q_id: continue
-            m = liq & (th == g)
-            if m.sum() < 5: continue
-            tq[g] = (signs[m] >= 3).mean() * 100; tm[g] = np.nanmedian(mv10[m]); tsg[g] = (rs[m] >= 70).mean() * 100
-        qhi = np.sort(list(tq.values()))[int(len(tq) * 0.75)] if tq else 0
-        p_theme = np.zeros(N)
-        for g in tq:
-            hi = tq[g] >= qhi and (signs[liq & (th == g)] >= 3).sum() >= 2
-            p_theme[th == g] = (9 if hi and tm[g] <= mkt_mv else 6 if hi else 0) + (6 if tsg[g] >= 50 else 3 if tsg[g] >= 30 else 0)
-        p_strong = np.select([rs >= 90, rs >= 80], [25, 20], 12)
-        score = p_strong + p_tight + p_lin + p_quiet + p_theme
+        S = score_day(P, t)
+        if S is None: continue
+        state_of[dates[t]] = S["state"]; gate, score, rs, adr, coil, lin, signs, pivot, below, p_theme = (S[k] for k in ("gate", "score", "rs", "adr", "coil", "lin", "signs", "pivot", "below", "p_theme"))
         # outcomes over the next H sessions
         fwd = AC[t + H] / AC[t] - 1
         fut = slice(t + 1, t + H + 1)

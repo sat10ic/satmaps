@@ -10,6 +10,17 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — live stalk list from NSE daily files; replay on 400 sessions (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-stalk-live-20261112-018
+
+- [x] **One scorer for replay and live** (`web/tools/stalk_core.py`): `stalk_hindcast.py` and the new `build_stalk_live.py` both call `score_day`. Regression after the split: result file deleted and rewritten on the original window, 218 sessions, 120 statistics identical. (My first "identical" check compared a stale file with itself after a crash; redone properly.)
+- [x] **Replay extended to 400 sessions** (13 Mar 2025 to 28 Oct 2026; 148 rising, 145 choppy, 107 falling; 473 sessions downloaded, 11 Dec 2024 on). Listed 12 vs other candidates: fired within 10 sessions 41.7 vs 34.5 in 100, difference +7.1 (range +5.0 to +9.5), in every state (rising +7.4, choppy +7.1, falling +6.9). Extra 10-session move: all +0.6% (+0.1 to +1.1); rising +1.2% (+0.7 to +1.9); choppy +0.6% (-0.2 to +1.6); falling -0.4% (-0.9 to +0.3). **Weaker in choppy markets than the 218-session run said (+1.8%).** Parts vs firing: theme +0.27, quiet buying +0.11, linear +0.08, strong +0.06; tight -0.01 (-0.021 to -0.001). Tight inside a base near the trigger: fired 48.1 vs 50.4 for loose, difference -2.3 (-5.2 to +1.9). Early stops: 3-day low touched 71 in 100, +0.14 R (-0.03 to +0.31); in rising markets the 10-day-low stop gave +0.11 R (+0.004 to +0.25), the only early-entry cell clear of zero, gross of costs.
+- [x] **`build_stalk_live.py`**: fresh list on the latest session in BHAV, written to `stalk.json` (same schema; `_meta.mode` says which builder wrote it), each list kept in `design/data/stalk_lists/<session>.json`, days on the list from scoring the previous 15 sessions, `stand_aside` true in a falling market. 11 Nov close (choppy, 50.9 in 100 above the 50-day; 1,040 liquid, 201 pass the gates): RATNAVEER 77 (day 3), FDC 74, ACUTAAS 74, ORIENTHOT 73, SMSPHARMA 73, KOPRAN 71 (day 3), LAURUSLABS 71, WINDLAS 71, SHYAMMETL 70, WELSPUNLIV 70, LENSKART 70, PARAGMILK 69. Themes with quiet buying before price: 2/3 Wheelers, Telecom, Cement, Computers - Software & Consulting.
+- [x] `sync_bhav_followup.py` grades the saved base-session list (`design/data/stalk_lists/2026-11-08.json`), not tonight's, and writes candles for tonight's names too (38 files). `web/tools/cloud_sync.py` = the evening command (download, live list, follow-up; `--replay` re-runs the hindcast). DESK stalk card prints the list's date and a falling-market warning. Evidence: `verify_desk_clean.cjs` 85 of 85; vitest 775/776 (known baseline).
+- [ ] The live list's trigger is the prior 20-session high, not the nightly's plan pivot; when the local nightly runs, `build_stalk.py` overwrites `stalk.json` with the plan-pivot version. Decide which one the DESK should show (the replica is the one with replay evidence).
+- [ ] Watch list, plans and market state are still the 8 Nov payload.
+
 ## 12 Nov 2026 — Chartink "Quantum Fresh Stage 2 BO" scan replayed (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-chartink-replay-20261112-017

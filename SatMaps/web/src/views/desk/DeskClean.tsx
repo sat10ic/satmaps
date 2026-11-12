@@ -224,7 +224,8 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
         <div className="dc-grid">
           {stalk?.stocks?.length ? <>
           <Card el="DC-STALK" span="is-7" title={`${stalk.stocks.length} strong stocks still under their trigger, worth stalking`}
-            sub={<>Of {stalk.counts?.liquid.toLocaleString("en-IN")} liquid stocks, {stalk.counts?.passed_gates} are strong, within three normal days under a trigger and not stretched; these score highest · filled = its theme has quiet buying and has not moved yet{stalk.hindcast ? <> · replayed on {stalk.hindcast._meta.scored_days} sessions, {day(stalk.hindcast._meta.scored_from)} to {day(stalk.hindcast._meta.scored_to)}</> : <> · score not yet replayed on history</>}</>}>
+            sub={<><b data-el="DC-STALK-ASOF">As of the {day(stalk._meta?.session)} close.</b> Of {stalk.counts?.liquid.toLocaleString("en-IN")} liquid stocks, {stalk.counts?.passed_gates} are strong, within three normal days under a trigger and not stretched; these score highest · filled = its theme has quiet buying and has not moved yet{stalk.hindcast ? <> · replayed on {stalk.hindcast._meta.scored_days} sessions, {day(stalk.hindcast._meta.scored_from)} to {day(stalk.hindcast._meta.scored_to)}</> : <> · score not yet replayed on history</>}</>}>
+            {stalk.stand_aside && <p className="dc-flag" data-el="DC-STALK-ASIDE">Falling market: in the replay, listed names gained nothing extra in falling markets. Watch, do not act.</p>}
             <StalkMap rows={stalk.stocks} sel={stk} onPick={setStk} />
             <StalkRows rows={stalk.stocks} sel={stk} onPick={setStk} onOpen={onOpen} />
             {stalk.hindcast && <StalkEvidence hc={stalk.hindcast} now={stalk.regime?.label ? REGIME_WORD[stalk.regime.label] ?? null : null} />}

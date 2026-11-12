@@ -1,0 +1,2092 @@
+{
+ "_meta": {
+  "built_by": "web/tools/build_stalk.py",
+  "session": "2026-11-08",
+  "ledger_sessions": 1,
+  "note": "Stalk score orders attention among strong stocks still under their trigger. Parts other than 'strong' and theme breadth are untested in this repo. Not a probability; nothing is sized by it.",
+  "sources": [
+   "features.json",
+   "setups.json",
+   "leaders.json",
+   "member_history.json",
+   "edge_book.json"
+  ]
+ },
+ "regime": {
+  "label": "CHOP",
+  "breadth_pct": 47.9,
+  "rule": "share of liquid names above their 50-day average: 60 or more = BULL, 40 or less = BEAR, else CHOP"
+ },
+ "evidence": {
+  "strong": "firing within 10 sessions: measured: helps (rank link +0.08); 10-session move: measured: no clear effect (rank link +0.02); replay of 218 sessions",
+  "tight": "firing within 10 sessions: measured: no clear effect (rank link -0.00); 10-session move: measured: no clear effect (rank link +0.01); replay of 218 sessions",
+  "linear": "firing within 10 sessions: measured: helps (rank link +0.08); 10-session move: measured: no clear effect (rank link -0.01); replay of 218 sessions",
+  "quiet buying": "firing within 10 sessions: measured: helps (rank link +0.11); 10-session move: measured: no clear effect (rank link +0.01); replay of 218 sessions",
+  "theme": "firing within 10 sessions: measured: helps (rank link +0.27); 10-session move: measured: no clear effect (rank link +0.02); replay of 218 sessions"
+ },
+ "hindcast": {
+  "_meta": {
+   "built_by": "web/tools/stalk_hindcast.py",
+   "sessions_in_store": 291,
+   "first": "2025-09-08",
+   "last": "2026-11-11",
+   "scored_days": 218,
+   "scored_from": "2025-12-09",
+   "scored_to": "2026-10-28",
+   "horizon_sessions": 10,
+   "list_size": 12,
+   "replica_note": "Parts recomputed from NSE daily files; trigger = prior 20-session high (the nightly uses plan pivots); base-contracting points not replicated; theme map = tonight's, applied to the past; early R is gross of costs.",
+   "interval": "90% from a 10-session block bootstrap over days"
+  },
+  "states": {
+   "rising": 74,
+   "choppy": 71,
+   "falling": 73
+  },
+  "all": {
+   "days": 218,
+   "risk3_pct": {
+    "mean": 2.9136,
+    "lo": 2.743,
+    "hi": 3.0782,
+    "days": 218
+   },
+   "stop_low10": {
+    "mean": 0.3318,
+    "lo": 0.2706,
+    "hi": 0.3956,
+    "days": 218
+   },
+   "r_low10": {
+    "mean": 0.0599,
+    "lo": -0.0925,
+    "hi": 0.1997,
+    "days": 218
+   },
+   "risk_low10_pct": {
+    "mean": 9.5291,
+    "lo": 8.9739,
+    "hi": 10.2916,
+    "days": 218
+   },
+   "stop_adr15": {
+    "mean": 0.4144,
+    "lo": 0.349,
+    "hi": 0.4866,
+    "days": 218
+   },
+   "r_adr15": {
+    "mean": 0.0661,
+    "lo": -0.1008,
+    "hi": 0.2116,
+    "days": 218
+   },
+   "risk_adr15_pct": {
+    "mean": 7.162,
+    "lo": 6.7653,
+    "hi": 7.5686,
+    "days": 218
+   },
+   "fired_top": {
+    "mean": 0.4205,
+    "lo": 0.3735,
+    "hi": 0.4652,
+    "days": 218
+   },
+   "fired_rest": {
+    "mean": 0.3506,
+    "lo": 0.3145,
+    "hi": 0.3871,
+    "days": 218
+   },
+   "fired_diff": {
+    "mean": 0.0699,
+    "lo": 0.0423,
+    "hi": 0.0961,
+    "days": 218
+   },
+   "exc_top": {
+    "mean": 0.0099,
+    "lo": 0.003,
+    "hi": 0.0177,
+    "days": 218
+   },
+   "fwd_top": {
+    "mean": 0.0085,
+    "lo": -0.0052,
+    "hi": 0.0206,
+    "days": 218
+   },
+   "fwd_rest": {
+    "mean": 0.006,
+    "lo": -0.0061,
+    "hi": 0.0175,
+    "days": 218
+   },
+   "r_top": {
+    "mean": 0.1576,
+    "lo": -0.1042,
+    "hi": 0.4,
+    "days": 218
+   },
+   "r_rest": {
+    "mean": 0.2008,
+    "lo": -0.0061,
+    "hi": 0.4081,
+    "days": 218
+   },
+   "stop_top": {
+    "mean": 0.7148,
+    "lo": 0.6709,
+    "hi": 0.7668,
+    "days": 218
+   },
+   "stop_rest": {
+    "mean": 0.6593,
+    "lo": 0.6128,
+    "hi": 0.7162,
+    "days": 218
+   },
+   "ic_score": {
+    "mean": 0.02,
+    "lo": -0.005,
+    "hi": 0.0414,
+    "days": 218
+   },
+   "ic_strong": {
+    "mean": 0.0212,
+    "lo": -0.0059,
+    "hi": 0.0444,
+    "days": 218
+   },
+   "ic_tight": {
+    "mean": 0.0059,
+    "lo": -0.0105,
+    "hi": 0.0224,
+    "days": 218
+   },
+   "ic_linear": {
+    "mean": -0.0104,
+    "lo": -0.0441,
+    "hi": 0.0179,
+    "days": 218
+   },
+   "ic_quiet": {
+    "mean": 0.0068,
+    "lo": -0.0119,
+    "hi": 0.0346,
+    "days": 218
+   },
+   "ic_theme": {
+    "mean": 0.0158,
+    "lo": -0.0105,
+    "hi": 0.0375,
+    "days": 218
+   },
+   "icf_score": {
+    "mean": 0.0857,
+    "lo": 0.0677,
+    "hi": 0.1038,
+    "days": 218
+   },
+   "icf_strong": {
+    "mean": 0.0776,
+    "lo": 0.0536,
+    "hi": 0.1027,
+    "days": 218
+   },
+   "icf_tight": {
+    "mean": -0.0001,
+    "lo": -0.0142,
+    "hi": 0.0119,
+    "days": 218
+   },
+   "icf_linear": {
+    "mean": 0.0757,
+    "lo": 0.0523,
+    "hi": 0.0955,
+    "days": 218
+   },
+   "icf_quiet": {
+    "mean": 0.1099,
+    "lo": 0.0951,
+    "hi": 0.1297,
+    "days": 218
+   },
+   "icf_theme": {
+    "mean": 0.2703,
+    "lo": 0.2427,
+    "hi": 0.2987,
+    "days": 218
+   },
+   "r_diff": {
+    "mean": -0.0432,
+    "lo": -0.2108,
+    "hi": 0.105,
+    "days": 218
+   },
+   "tight_in_base": {
+    "ic_fired": {
+     "mean": -0.0036,
+     "lo": -0.0315,
+     "hi": 0.0153,
+     "days": 205
+    },
+    "ic_fwd": {
+     "mean": -0.0001,
+     "lo": -0.0325,
+     "hi": 0.0273,
+     "days": 205
+    },
+    "fired_tight": {
+     "mean": 0.4943,
+     "lo": 0.4349,
+     "hi": 0.546,
+     "days": 88
+    },
+    "fired_loose": {
+     "mean": 0.5248,
+     "lo": 0.4975,
+     "hi": 0.5386,
+     "days": 88
+    },
+    "fired_diff": {
+     "mean": -0.0305,
+     "lo": -0.0798,
+     "hi": 0.0239,
+     "days": 88
+    },
+    "fwd_diff": {
+     "mean": -0.0018,
+     "lo": -0.0077,
+     "hi": 0.0059,
+     "days": 88
+    },
+    "median_names_a_day": 33.0,
+    "rule": "candidates within one normal day under the trigger whose 20-session range is no deeper than the day's median candidate; tight = last 3 days span one normal day or less"
+   }
+  },
+  "by_state": {
+   "rising": {
+    "days": 74,
+    "risk3_pct": {
+     "mean": 2.979,
+     "lo": 2.8167,
+     "hi": 3.1416,
+     "days": 74
+    },
+    "stop_low10": {
+     "mean": 0.277,
+     "lo": 0.2128,
+     "hi": 0.3672,
+     "days": 74
+    },
+    "r_low10": {
+     "mean": 0.1143,
+     "lo": -0.0754,
+     "hi": 0.3013,
+     "days": 74
+    },
+    "risk_low10_pct": {
+     "mean": 10.652,
+     "lo": 9.4426,
+     "hi": 11.5372,
+     "days": 74
+    },
+    "stop_adr15": {
+     "mean": 0.366,
+     "lo": 0.2849,
+     "hi": 0.473,
+     "days": 74
+    },
+    "r_adr15": {
+     "mean": 0.1063,
+     "lo": -0.1096,
+     "hi": 0.2887,
+     "days": 74
+    },
+    "risk_adr15_pct": {
+     "mean": 7.6255,
+     "lo": 7.3543,
+     "hi": 7.8986,
+     "days": 74
+    },
+    "fired_top": {
+     "mean": 0.4234,
+     "lo": 0.3378,
+     "hi": 0.4944,
+     "days": 74
+    },
+    "fired_rest": {
+     "mean": 0.3659,
+     "lo": 0.3258,
+     "hi": 0.402,
+     "days": 74
+    },
+    "fired_diff": {
+     "mean": 0.0575,
+     "lo": 0.0061,
+     "hi": 0.0984,
+     "days": 74
+    },
+    "exc_top": {
+     "mean": 0.0125,
+     "lo": 0.0024,
+     "hi": 0.0228,
+     "days": 74
+    },
+    "fwd_top": {
+     "mean": 0.0141,
+     "lo": -0.0016,
+     "hi": 0.0288,
+     "days": 74
+    },
+    "fwd_rest": {
+     "mean": 0.0109,
+     "lo": 0.0029,
+     "hi": 0.0181,
+     "days": 74
+    },
+    "r_top": {
+     "mean": 0.1474,
+     "lo": -0.1273,
+     "hi": 0.4333,
+     "days": 74
+    },
+    "r_rest": {
+     "mean": 0.1469,
+     "lo": -0.0359,
+     "hi": 0.2902,
+     "days": 74
+    },
+    "stop_top": {
+     "mean": 0.7173,
+     "lo": 0.6813,
+     "hi": 0.7793,
+     "days": 74
+    },
+    "stop_rest": {
+     "mean": 0.657,
+     "lo": 0.6255,
+     "hi": 0.7063,
+     "days": 74
+    },
+    "ic_score": {
+     "mean": 0.0369,
+     "lo": -0.0024,
+     "hi": 0.0602,
+     "days": 74
+    },
+    "ic_strong": {
+     "mean": 0.0469,
+     "lo": 0.0062,
+     "hi": 0.0786,
+     "days": 74
+    },
+    "ic_tight": {
+     "mean": 0.0208,
+     "lo": 0.0026,
+     "hi": 0.0471,
+     "days": 74
+    },
+    "ic_linear": {
+     "mean": -0.0207,
+     "lo": -0.0557,
+     "hi": 0.0044,
+     "days": 74
+    },
+    "ic_quiet": {
+     "mean": 0.0327,
+     "lo": 0.0086,
+     "hi": 0.0481,
+     "days": 74
+    },
+    "ic_theme": {
+     "mean": 0.0195,
+     "lo": -0.0099,
+     "hi": 0.0496,
+     "days": 74
+    },
+    "icf_score": {
+     "mean": 0.0898,
+     "lo": 0.059,
+     "hi": 0.1176,
+     "days": 74
+    },
+    "icf_strong": {
+     "mean": 0.0867,
+     "lo": 0.0461,
+     "hi": 0.1335,
+     "days": 74
+    },
+    "icf_tight": {
+     "mean": 0.0057,
+     "lo": -0.0053,
+     "hi": 0.0241,
+     "days": 74
+    },
+    "icf_linear": {
+     "mean": 0.0758,
+     "lo": 0.0468,
+     "hi": 0.1018,
+     "days": 74
+    },
+    "icf_quiet": {
+     "mean": 0.102,
+     "lo": 0.0757,
+     "hi": 0.1209,
+     "days": 74
+    },
+    "icf_theme": {
+     "mean": 0.2484,
+     "lo": 0.1978,
+     "hi": 0.2799,
+     "days": 74
+    },
+    "r_diff": {
+     "mean": 0.0005,
+     "lo": -0.149,
+     "hi": 0.1895,
+     "days": 74
+    },
+    "tight_in_base": {
+     "ic_fired": {
+      "mean": -0.0066,
+      "lo": -0.0478,
+      "hi": 0.0205,
+      "days": 74
+     },
+     "ic_fwd": {
+      "mean": 0.0196,
+      "lo": -0.0224,
+      "hi": 0.0531,
+      "days": 74
+     },
+     "fired_tight": {
+      "mean": 0.4737,
+      "lo": 0.4244,
+      "hi": 0.5207,
+      "days": 48
+     },
+     "fired_loose": {
+      "mean": 0.4957,
+      "lo": 0.4753,
+      "hi": 0.5145,
+      "days": 48
+     },
+     "fired_diff": {
+      "mean": -0.0221,
+      "lo": -0.0751,
+      "hi": 0.0334,
+      "days": 48
+     },
+     "fwd_diff": {
+      "mean": 0.0075,
+      "lo": -0.0011,
+      "hi": 0.0161,
+      "days": 48
+     },
+     "median_names_a_day": 45.0,
+     "rule": "candidates within one normal day under the trigger whose 20-session range is no deeper than the day's median candidate; tight = last 3 days span one normal day or less"
+    }
+   },
+   "choppy": {
+    "days": 71,
+    "risk3_pct": {
+     "mean": 2.6839,
+     "lo": 2.406,
+     "hi": 2.8917,
+     "days": 71
+    },
+    "stop_low10": {
+     "mean": 0.2969,
+     "lo": 0.2147,
+     "hi": 0.3839,
+     "days": 71
+    },
+    "r_low10": {
+     "mean": 0.078,
+     "lo": -0.099,
+     "hi": 0.3138,
+     "days": 71
+    },
+    "risk_low10_pct": {
+     "mean": 9.9902,
+     "lo": 9.133,
+     "hi": 10.6046,
+     "days": 71
+    },
+    "stop_adr15": {
+     "mean": 0.4002,
+     "lo": 0.2946,
+     "hi": 0.4965,
+     "days": 71
+    },
+    "r_adr15": {
+     "mean": 0.0796,
+     "lo": -0.1026,
+     "hi": 0.3163,
+     "days": 71
+    },
+    "risk_adr15_pct": {
+     "mean": 7.0757,
+     "lo": 6.4691,
+     "hi": 7.724,
+     "days": 71
+    },
+    "fired_top": {
+     "mean": 0.4378,
+     "lo": 0.3967,
+     "hi": 0.4871,
+     "days": 71
+    },
+    "fired_rest": {
+     "mean": 0.3537,
+     "lo": 0.3219,
+     "hi": 0.3961,
+     "days": 71
+    },
+    "fired_diff": {
+     "mean": 0.0841,
+     "lo": 0.0297,
+     "hi": 0.1378,
+     "days": 71
+    },
+    "exc_top": {
+     "mean": 0.018,
+     "lo": 0.0057,
+     "hi": 0.0327,
+     "days": 71
+    },
+    "fwd_top": {
+     "mean": 0.0105,
+     "lo": -0.0027,
+     "hi": 0.0277,
+     "days": 71
+    },
+    "fwd_rest": {
+     "mean": 0.0004,
+     "lo": -0.0135,
+     "hi": 0.0171,
+     "days": 71
+    },
+    "r_top": {
+     "mean": 0.2197,
+     "lo": -0.1003,
+     "hi": 0.6757,
+     "days": 71
+    },
+    "r_rest": {
+     "mean": 0.2182,
+     "lo": -0.0748,
+     "hi": 0.6619,
+     "days": 71
+    },
+    "stop_top": {
+     "mean": 0.7312,
+     "lo": 0.6714,
+     "hi": 0.7911,
+     "days": 71
+    },
+    "stop_rest": {
+     "mean": 0.6689,
+     "lo": 0.5894,
+     "hi": 0.728,
+     "days": 71
+    },
+    "ic_score": {
+     "mean": 0.0386,
+     "lo": 0.0091,
+     "hi": 0.068,
+     "days": 71
+    },
+    "ic_strong": {
+     "mean": 0.0434,
+     "lo": 0.0237,
+     "hi": 0.0602,
+     "days": 71
+    },
+    "ic_tight": {
+     "mean": -0.0044,
+     "lo": -0.0266,
+     "hi": 0.0247,
+     "days": 71
+    },
+    "ic_linear": {
+     "mean": 0.0149,
+     "lo": -0.0289,
+     "hi": 0.05,
+     "days": 71
+    },
+    "ic_quiet": {
+     "mean": 0.0326,
+     "lo": 0.0013,
+     "hi": 0.0677,
+     "days": 71
+    },
+    "ic_theme": {
+     "mean": 0.0005,
+     "lo": -0.033,
+     "hi": 0.0267,
+     "days": 71
+    },
+    "icf_score": {
+     "mean": 0.0882,
+     "lo": 0.0644,
+     "hi": 0.1078,
+     "days": 71
+    },
+    "icf_strong": {
+     "mean": 0.0879,
+     "lo": 0.0594,
+     "hi": 0.1017,
+     "days": 71
+    },
+    "icf_tight": {
+     "mean": -0.0108,
+     "lo": -0.0222,
+     "hi": 0.0121,
+     "days": 71
+    },
+    "icf_linear": {
+     "mean": 0.0784,
+     "lo": 0.0576,
+     "hi": 0.0906,
+     "days": 71
+    },
+    "icf_quiet": {
+     "mean": 0.1199,
+     "lo": 0.0916,
+     "hi": 0.1557,
+     "days": 71
+    },
+    "icf_theme": {
+     "mean": 0.2656,
+     "lo": 0.2253,
+     "hi": 0.3088,
+     "days": 71
+    },
+    "r_diff": {
+     "mean": 0.0014,
+     "lo": -0.3194,
+     "hi": 0.3717,
+     "days": 71
+    },
+    "tight_in_base": {
+     "ic_fired": {
+      "mean": -0.0356,
+      "lo": -0.0775,
+      "hi": 0.0096,
+      "days": 71
+     },
+     "ic_fwd": {
+      "mean": -0.0318,
+      "lo": -0.0646,
+      "hi": 0.0131,
+      "days": 71
+     },
+     "fired_tight": {
+      "mean": 0.5012,
+      "lo": 0.4196,
+      "hi": 0.6249,
+      "days": 34
+     },
+     "fired_loose": {
+      "mean": 0.536,
+      "lo": 0.5062,
+      "hi": 0.5854,
+      "days": 34
+     },
+     "fired_diff": {
+      "mean": -0.0348,
+      "lo": -0.1136,
+      "hi": 0.0792,
+      "days": 34
+     },
+     "fwd_diff": {
+      "mean": -0.016,
+      "lo": -0.04,
+      "hi": 0.0014,
+      "days": 34
+     },
+     "median_names_a_day": 36.0,
+     "rule": "candidates within one normal day under the trigger whose 20-session range is no deeper than the day's median candidate; tight = last 3 days span one normal day or less"
+    }
+   },
+   "falling": {
+    "days": 73,
+    "risk3_pct": {
+     "mean": 3.0708,
+     "lo": 2.7925,
+     "hi": 3.3352,
+     "days": 73
+    },
+    "stop_low10": {
+     "mean": 0.4212,
+     "lo": 0.3436,
+     "hi": 0.5251,
+     "days": 73
+    },
+    "r_low10": {
+     "mean": -0.013,
+     "lo": -0.2773,
+     "hi": 0.1851,
+     "days": 73
+    },
+    "risk_low10_pct": {
+     "mean": 7.9424,
+     "lo": 7.3131,
+     "hi": 9.1274,
+     "days": 73
+    },
+    "stop_adr15": {
+     "mean": 0.4772,
+     "lo": 0.403,
+     "hi": 0.5913,
+     "days": 73
+    },
+    "r_adr15": {
+     "mean": 0.0122,
+     "lo": -0.272,
+     "hi": 0.2088,
+     "days": 73
+    },
+    "risk_adr15_pct": {
+     "mean": 6.7762,
+     "lo": 5.9946,
+     "hi": 7.5524,
+     "days": 73
+    },
+    "fired_top": {
+     "mean": 0.4007,
+     "lo": 0.3208,
+     "hi": 0.4703,
+     "days": 73
+    },
+    "fired_rest": {
+     "mean": 0.3321,
+     "lo": 0.2603,
+     "hi": 0.4015,
+     "days": 73
+    },
+    "fired_diff": {
+     "mean": 0.0686,
+     "lo": 0.0443,
+     "hi": 0.0884,
+     "days": 73
+    },
+    "exc_top": {
+     "mean": -0.0007,
+     "lo": -0.0096,
+     "hi": 0.0059,
+     "days": 73
+    },
+    "fwd_top": {
+     "mean": 0.0009,
+     "lo": -0.0252,
+     "hi": 0.0212,
+     "days": 73
+    },
+    "fwd_rest": {
+     "mean": 0.0063,
+     "lo": -0.0187,
+     "hi": 0.0297,
+     "days": 73
+    },
+    "r_top": {
+     "mean": 0.1076,
+     "lo": -0.3085,
+     "hi": 0.4026,
+     "days": 73
+    },
+    "r_rest": {
+     "mean": 0.2385,
+     "lo": -0.159,
+     "hi": 0.6351,
+     "days": 73
+    },
+    "stop_top": {
+     "mean": 0.6963,
+     "lo": 0.6301,
+     "hi": 0.79,
+     "days": 73
+    },
+    "stop_rest": {
+     "mean": 0.6524,
+     "lo": 0.5835,
+     "hi": 0.7554,
+     "days": 73
+    },
+    "ic_score": {
+     "mean": -0.0153,
+     "lo": -0.0581,
+     "hi": 0.0088,
+     "days": 73
+    },
+    "ic_strong": {
+     "mean": -0.0264,
+     "lo": -0.0832,
+     "hi": 0.0106,
+     "days": 73
+    },
+    "ic_tight": {
+     "mean": 0.0009,
+     "lo": -0.036,
+     "hi": 0.0347,
+     "days": 73
+    },
+    "ic_linear": {
+     "mean": -0.0244,
+     "lo": -0.0999,
+     "hi": 0.0333,
+     "days": 73
+    },
+    "ic_quiet": {
+     "mean": -0.0444,
+     "lo": -0.0735,
+     "hi": -0.0018,
+     "days": 73
+    },
+    "ic_theme": {
+     "mean": 0.027,
+     "lo": -0.0266,
+     "hi": 0.0684,
+     "days": 73
+    },
+    "icf_score": {
+     "mean": 0.0791,
+     "lo": 0.0456,
+     "hi": 0.1104,
+     "days": 73
+    },
+    "icf_strong": {
+     "mean": 0.0585,
+     "lo": 0.0186,
+     "hi": 0.1008,
+     "days": 73
+    },
+    "icf_tight": {
+     "mean": 0.0045,
+     "lo": -0.033,
+     "hi": 0.032,
+     "days": 73
+    },
+    "icf_linear": {
+     "mean": 0.073,
+     "lo": 0.0162,
+     "hi": 0.1249,
+     "days": 73
+    },
+    "icf_quiet": {
+     "mean": 0.1081,
+     "lo": 0.091,
+     "hi": 0.1427,
+     "days": 73
+    },
+    "icf_theme": {
+     "mean": 0.2969,
+     "lo": 0.2618,
+     "hi": 0.3402,
+     "days": 73
+    },
+    "r_diff": {
+     "mean": -0.1309,
+     "lo": -0.3802,
+     "hi": -0.0163,
+     "days": 73
+    },
+    "tight_in_base": {
+     "ic_fired": {
+      "mean": 0.038,
+      "lo": -0.0137,
+      "hi": 0.0681,
+      "days": 60
+     },
+     "ic_fwd": {
+      "mean": 0.0131,
+      "lo": -0.0838,
+      "hi": 0.0937,
+      "days": 60
+     },
+     "fired_tight": null,
+     "fired_loose": null,
+     "fired_diff": null,
+     "fwd_diff": null,
+     "median_names_a_day": 20.0,
+     "rule": "candidates within one normal day under the trigger whose 20-session range is no deeper than the day's median candidate; tight = last 3 days span one normal day or less"
+    }
+   }
+  }
+ },
+ "gates": "liquid (Rs 5 Cr a day or more), 3-month strength 70 or more, last close under its trigger by at most 3 normal days, not stretched more than 1.5 normal days above its 10-day average, normal day between 2% and 9%",
+ "early_entry": {
+  "family": "FLAT_BASE_CHEAT",
+  "name": "Flat-base early entry",
+  "regime": "CHOP",
+  "verdict": "KEEP",
+  "mean_net_r": 0.172,
+  "n": 3952,
+  "ci_low": 0.026,
+  "ci_high": 0.317
+ },
+ "counts": {
+  "liquid": 596,
+  "passed_gates": 121,
+  "listed": 12,
+  "themes": 40,
+  "themes_quiet_unmoved": 3
+ },
+ "theme_cuts": {
+  "quiet_pct_top_quarter": 40,
+  "market_move10_pct": 7.93,
+  "rule": "quiet buying = the theme's share of members with 3 or more of 5 quiet-buying signs is in the top quarter of themes (and at least 2 such members); price not moved = the theme's median member rose no more than the median liquid stock over 10 sessions"
+ },
+ "sign_cuts": {
+  "closes": 15,
+  "asym": 1.401,
+  "red": 0.556,
+  "pocket": 2,
+  "dry": 0.803
+ },
+ "sign_rule": "each sign = in the top third of liquid stocks tonight (volume on dips: bottom third)",
+ "stocks": [
+  {
+   "s": "COFORGE",
+   "theme": "Computers - Software & Consulting",
+   "score": 78,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 20,
+     "max": 25,
+     "why": "stronger than 87 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 16,
+     "max": 20,
+     "why": "last 3 days span 1.07 of a normal day's range; narrowest day in 7 or an inside day; base contracting"
+    },
+    {
+     "k": "linear",
+     "points": 11,
+     "max": 20,
+     "why": "straighter than 57 in 100 liquid stocks (efficiency 0.2748, up days 49%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: up days 2.18x the size of down days; beat the market by 1.65 points on its red days; 5 up-days on volume above every recent down-day; volume on dips 0.09x normal"
+    },
+    {
+     "k": "theme",
+     "points": 15,
+     "max": 15,
+     "why": "Computers - Software & Consulting: 9 of 16 members show quiet buying; 50% are strong"
+    }
+   ],
+   "last": 2072.0,
+   "trigger": 2079.0,
+   "below_adr": 0.1,
+   "adr_pct": 3.26,
+   "coil3_adr": 1.07,
+   "linear_pct": 57,
+   "rs63": 86.7,
+   "quiet_signs": 4,
+   "sas10": 1,
+   "early_stop_pct": 3.47,
+   "plan_stop_pct": 2.9,
+   "quiet_run": 5,
+   "theme_state": "quiet buying, price not moved",
+   "adtv_cr": 526.84,
+   "early_entry_tested": true,
+   "plans": [
+    "MA_PULLBACK",
+    "FLAT_BASE_CHEAT",
+    "BASE_ON_BASE"
+   ],
+   "days_on_list": 1
+  },
+  {
+   "s": "PERSISTENT",
+   "theme": "Computers - Software & Consulting",
+   "score": 76,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 20,
+     "max": 25,
+     "why": "stronger than 80 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 16,
+     "max": 20,
+     "why": "last 3 days span 1.18 of a normal day's range; narrowest day in 7 or an inside day; base contracting"
+    },
+    {
+     "k": "linear",
+     "points": 13,
+     "max": 20,
+     "why": "straighter than 66 in 100 liquid stocks (efficiency 0.3058, up days 48%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 12,
+     "max": 20,
+     "why": "3 of 5 quiet-buying signs: up days 1.47x the size of down days; beat the market by 1.32 points on its red days; volume on dips 0.06x normal"
+    },
+    {
+     "k": "theme",
+     "points": 15,
+     "max": 15,
+     "why": "Computers - Software & Consulting: 9 of 16 members show quiet buying; 50% are strong"
+    }
+   ],
+   "last": 6022.0,
+   "trigger": 6101.0,
+   "below_adr": 0.42,
+   "adr_pct": 3.16,
+   "coil3_adr": 1.18,
+   "linear_pct": 66,
+   "rs63": 80.5,
+   "quiet_signs": 3,
+   "sas10": 0,
+   "early_stop_pct": 3.72,
+   "plan_stop_pct": 2.4,
+   "quiet_run": 6,
+   "theme_state": "quiet buying, price not moved",
+   "adtv_cr": 461.89,
+   "early_entry_tested": false,
+   "plans": [
+    "MA_PULLBACK",
+    "BASE_ON_BASE"
+   ],
+   "days_on_list": 1
+  },
+  {
+   "s": "LAURUSLABS",
+   "theme": "Pharmaceuticals",
+   "score": 74,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 93 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 4,
+     "max": 20,
+     "why": "last 3 days span 1.22 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 17,
+     "max": 20,
+     "why": "straighter than 85 in 100 liquid stocks (efficiency 0.4525, up days 59%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 16 in 20 sessions; up days 1.99x the size of down days; beat the market by 1.05 points on its red days; 4 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 12,
+     "max": 15,
+     "why": "Pharmaceuticals: 19 of 45 members show quiet buying; 60% are strong"
+    }
+   ],
+   "last": 2370.0,
+   "trigger": 2441.9,
+   "below_adr": 1.01,
+   "adr_pct": 2.99,
+   "coil3_adr": 1.22,
+   "linear_pct": 85,
+   "rs63": 92.8,
+   "quiet_signs": 4,
+   "sas10": 0,
+   "early_stop_pct": 3.66,
+   "plan_stop_pct": 7.8,
+   "quiet_run": 5,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 486.66,
+   "early_entry_tested": true,
+   "plans": [
+    "FLAT_BASE_CHEAT",
+    "BASE_ON_BASE"
+   ],
+   "days_on_list": 1
+  },
+  {
+   "s": "RATNAVEER",
+   "theme": "Iron & Steel Products",
+   "score": 71,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 99 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.71 of a normal day's range; narrowest day in 7 or an inside day; base contracting"
+    },
+    {
+     "k": "linear",
+     "points": 16,
+     "max": 20,
+     "why": "straighter than 81 in 100 liquid stocks (efficiency 0.269, up days 57%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 16 in 20 sessions; beat the market by 0.67 points on its red days; 3 up-days on volume above every recent down-day; volume on dips 0.56x normal"
+    },
+    {
+     "k": "theme",
+     "points": 6,
+     "max": 15,
+     "why": "Iron & Steel Products: 5 of 16 members show quiet buying; 50% are strong"
+    }
+   ],
+   "last": 373.0,
+   "trigger": 377.75,
+   "below_adr": 0.25,
+   "adr_pct": 5.04,
+   "coil3_adr": 1.71,
+   "linear_pct": 81,
+   "rs63": 99.2,
+   "quiet_signs": 4,
+   "sas10": 1,
+   "early_stop_pct": 8.61,
+   "plan_stop_pct": 6.0,
+   "quiet_run": 5,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 146.3,
+   "early_entry_tested": false,
+   "plans": [
+    "MA_PULLBACK",
+    "BASE_ON_BASE"
+   ],
+   "days_on_list": 1
+  },
+  {
+   "s": "CUPID",
+   "theme": "Personal Care",
+   "score": 69,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 94 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 20,
+     "max": 20,
+     "why": "last 3 days span 0.63 of a normal day's range; narrowest day in 7 or an inside day; base contracting"
+    },
+    {
+     "k": "linear",
+     "points": 12,
+     "max": 20,
+     "why": "straighter than 60 in 100 liquid stocks (efficiency 0.1007, up days 56%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 12,
+     "max": 20,
+     "why": "3 of 5 quiet-buying signs: strong closes beat weak closes by 15 in 20 sessions; beat the market by 1.17 points on its red days; volume on dips 0.67x normal"
+    },
+    {
+     "k": "theme",
+     "points": 0,
+     "max": 15,
+     "why": "theme too small to judge"
+    }
+   ],
+   "last": 342.7,
+   "trigger": 344.0,
+   "below_adr": 0.08,
+   "adr_pct": 4.62,
+   "coil3_adr": 0.63,
+   "linear_pct": 60,
+   "rs63": 93.8,
+   "quiet_signs": 3,
+   "sas10": 0,
+   "early_stop_pct": 2.92,
+   "plan_stop_pct": 4.2,
+   "quiet_run": 5,
+   "theme_state": null,
+   "adtv_cr": 442.46,
+   "early_entry_tested": false,
+   "plans": [
+    "MA_PULLBACK",
+    "SQUEEZE"
+   ],
+   "days_on_list": 1
+  },
+  {
+   "s": "LOTUSDEV",
+   "theme": "Residential, Commercial Projects",
+   "score": 69,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 91 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 16,
+     "max": 20,
+     "why": "last 3 days span 0.88 of a normal day's range; narrowest day in 7 or an inside day; base contracting"
+    },
+    {
+     "k": "linear",
+     "points": 14,
+     "max": 20,
+     "why": "straighter than 68 in 100 liquid stocks (efficiency 0.182, up days 52%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 8,
+     "max": 20,
+     "why": "2 of 5 quiet-buying signs: strong closes beat weak closes by 15 in 20 sessions; 2 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 6,
+     "max": 15,
+     "why": "Residential, Commercial Projects: 5 of 14 members show quiet buying; 50% are strong"
+    }
+   ],
+   "last": 233.16,
+   "trigger": 237.68,
+   "below_adr": 0.37,
+   "adr_pct": 5.18,
+   "coil3_adr": 0.88,
+   "linear_pct": 68,
+   "rs63": 91.4,
+   "quiet_signs": 2,
+   "sas10": 1,
+   "early_stop_pct": 4.56,
+   "plan_stop_pct": 4.5,
+   "quiet_run": 3,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 50.29,
+   "early_entry_tested": false,
+   "plans": [
+    "MA_PULLBACK",
+    "BASE_ON_BASE"
+   ],
+   "days_on_list": 1
+  },
+  {
+   "s": "WIPRO",
+   "theme": "Computers - Software & Consulting",
+   "score": 69,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 12,
+     "max": 25,
+     "why": "stronger than 74 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 16,
+     "max": 20,
+     "why": "last 3 days span 1.14 of a normal day's range; narrowest day in 7 or an inside day; base contracting"
+    },
+    {
+     "k": "linear",
+     "points": 10,
+     "max": 20,
+     "why": "straighter than 50 in 100 liquid stocks (efficiency 0.3138, up days 41%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: up days 3.52x the size of down days; beat the market by 1.60 points on its red days; 3 up-days on volume above every recent down-day; volume on dips 0.07x normal"
+    },
+    {
+     "k": "theme",
+     "points": 15,
+     "max": 15,
+     "why": "Computers - Software & Consulting: 9 of 16 members show quiet buying; 50% are strong"
+    }
+   ],
+   "last": 197.55,
+   "trigger": 200.11,
+   "below_adr": 0.49,
+   "adr_pct": 2.65,
+   "coil3_adr": 1.14,
+   "linear_pct": 50,
+   "rs63": 74.3,
+   "quiet_signs": 4,
+   "sas10": 1,
+   "early_stop_pct": 3.01,
+   "plan_stop_pct": 3.9,
+   "quiet_run": 2,
+   "theme_state": "quiet buying, price not moved",
+   "adtv_cr": 384.0,
+   "early_entry_tested": true,
+   "plans": [
+    "FLAT_BASE_CHEAT",
+    "BASE_ON_BASE"
+   ],
+   "days_on_list": 1
+  },
+  {
+   "s": "SMSPHARMA",
+   "theme": "Pharmaceuticals",
+   "score": 68,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 95 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 4,
+     "max": 20,
+     "why": "last 3 days span 1.57 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 15,
+     "max": 20,
+     "why": "straighter than 74 in 100 liquid stocks (efficiency 0.2801, up days 52%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 12,
+     "max": 20,
+     "why": "3 of 5 quiet-buying signs: strong closes beat weak closes by 19 in 20 sessions; up days 1.71x the size of down days; 4 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 12,
+     "max": 15,
+     "why": "Pharmaceuticals: 19 of 45 members show quiet buying; 60% are strong"
+    }
+   ],
+   "last": 505.0,
+   "trigger": 514.4,
+   "below_adr": 0.39,
+   "adr_pct": 4.8,
+   "coil3_adr": 1.57,
+   "linear_pct": 74,
+   "rs63": 94.8,
+   "quiet_signs": 3,
+   "sas10": 1,
+   "early_stop_pct": 7.52,
+   "plan_stop_pct": 5.0,
+   "quiet_run": 1,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 34.74,
+   "early_entry_tested": false,
+   "plans": [
+    "MA_PULLBACK",
+    "BASE_ON_BASE"
+   ],
+   "days_on_list": 1
+  },
+  {
+   "s": "KOPRAN",
+   "theme": "Pharmaceuticals",
+   "score": 68,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 97 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.16 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 11,
+     "max": 20,
+     "why": "straighter than 57 in 100 liquid stocks (efficiency 0.0895, up days 57%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 12,
+     "max": 20,
+     "why": "3 of 5 quiet-buying signs: strong closes beat weak closes by 15 in 20 sessions; 2 up-days on volume above every recent down-day; volume on dips 0.44x normal"
+    },
+    {
+     "k": "theme",
+     "points": 12,
+     "max": 15,
+     "why": "Pharmaceuticals: 19 of 45 members show quiet buying; 60% are strong"
+    }
+   ],
+   "last": 263.2,
+   "trigger": 291.7,
+   "below_adr": 1.76,
+   "adr_pct": 6.17,
+   "coil3_adr": 1.16,
+   "linear_pct": 57,
+   "rs63": 97.3,
+   "quiet_signs": 3,
+   "sas10": 1,
+   "early_stop_pct": 7.17,
+   "plan_stop_pct": null,
+   "quiet_run": 2,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 12.69,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 1
+  },
+  {
+   "s": "SUNTV",
+   "theme": "TV Broadcasting & Software Production",
+   "score": 65,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 91 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 16,
+     "max": 20,
+     "why": "last 3 days span 1.14 of a normal day's range; narrowest day in 7 or an inside day; base contracting"
+    },
+    {
+     "k": "linear",
+     "points": 12,
+     "max": 20,
+     "why": "straighter than 60 in 100 liquid stocks (efficiency 0.183, up days 48%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 12,
+     "max": 20,
+     "why": "3 of 5 quiet-buying signs: strong closes beat weak closes by 17 in 20 sessions; up days 1.50x the size of down days; volume on dips 0.62x normal"
+    },
+    {
+     "k": "theme",
+     "points": 0,
+     "max": 15,
+     "why": "theme too small to judge"
+    }
+   ],
+   "last": 600.85,
+   "trigger": 604.0,
+   "below_adr": 0.11,
+   "adr_pct": 4.58,
+   "coil3_adr": 1.14,
+   "linear_pct": 60,
+   "rs63": 90.7,
+   "quiet_signs": 3,
+   "sas10": 0,
+   "early_stop_pct": 5.23,
+   "plan_stop_pct": 3.5,
+   "quiet_run": 9,
+   "theme_state": null,
+   "adtv_cr": 43.37,
+   "early_entry_tested": false,
+   "plans": [
+    "MA_PULLBACK",
+    "BASE_ON_BASE"
+   ],
+   "days_on_list": 1
+  },
+  {
+   "s": "KPL",
+   "theme": "Pharmaceuticals",
+   "score": 65,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 96 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.55 of a normal day's range; narrowest day in 7 or an inside day"
+    },
+    {
+     "k": "linear",
+     "points": 12,
+     "max": 20,
+     "why": "straighter than 60 in 100 liquid stocks (efficiency 0.2169, up days 51%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 8,
+     "max": 20,
+     "why": "2 of 5 quiet-buying signs: strong closes beat weak closes by 18 in 20 sessions; volume on dips 0.76x normal"
+    },
+    {
+     "k": "theme",
+     "points": 12,
+     "max": 15,
+     "why": "Pharmaceuticals: 19 of 45 members show quiet buying; 60% are strong"
+    }
+   ],
+   "last": 3686.0,
+   "trigger": 3820.0,
+   "below_adr": 0.78,
+   "adr_pct": 4.68,
+   "coil3_adr": 1.55,
+   "linear_pct": 60,
+   "rs63": 96.4,
+   "quiet_signs": 2,
+   "sas10": 1,
+   "early_stop_pct": 7.24,
+   "plan_stop_pct": 15.5,
+   "quiet_run": 3,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 9.8,
+   "early_entry_tested": false,
+   "plans": [
+    "IPO_SETUP",
+    "BASE_ON_BASE"
+   ],
+   "days_on_list": 1
+  },
+  {
+   "s": "JAYKAY",
+   "theme": "Aerospace & Defense",
+   "score": 63,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 96 in 100 stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.57 of a normal day's range; narrowest day in 7 or an inside day"
+    },
+    {
+     "k": "linear",
+     "points": 16,
+     "max": 20,
+     "why": "straighter than 79 in 100 liquid stocks (efficiency 0.1335, up days 57%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 8,
+     "max": 20,
+     "why": "2 of 5 quiet-buying signs: strong closes beat weak closes by 17 in 20 sessions; volume on dips 0.39x normal"
+    },
+    {
+     "k": "theme",
+     "points": 6,
+     "max": 15,
+     "why": "Aerospace & Defense: 0 of 11 members show quiet buying; 55% are strong"
+    }
+   ],
+   "last": 205.69,
+   "trigger": 213.49,
+   "below_adr": 0.65,
+   "adr_pct": 5.87,
+   "coil3_adr": 1.57,
+   "linear_pct": 79,
+   "rs63": 96.1,
+   "quiet_signs": 2,
+   "sas10": 0,
+   "early_stop_pct": 9.19,
+   "plan_stop_pct": 8.2,
+   "quiet_run": 1,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 7.53,
+   "early_entry_tested": false,
+   "plans": [
+    "MA_PULLBACK"
+   ],
+   "days_on_list": 1
+  }
+ ],
+ "themes": [
+  {
+   "theme": "Computers - Software & Consulting",
+   "n": 16,
+   "quiet_n": 9,
+   "quiet_pct": 56,
+   "move10_pct": 2.45,
+   "strong_pct": 50,
+   "pocket_pct": 94,
+   "state": "quiet buying, price not moved",
+   "stalk_names": [
+    "COFORGE",
+    "PERSISTENT",
+    "WIPRO"
+   ]
+  },
+  {
+   "theme": "Public Sector Bank",
+   "n": 7,
+   "quiet_n": 3,
+   "quiet_pct": 43,
+   "move10_pct": 5.74,
+   "strong_pct": 29,
+   "pocket_pct": 86,
+   "state": "quiet buying, price not moved",
+   "stalk_names": []
+  },
+  {
+   "theme": "Telecom - Cellular & Fixed line services",
+   "n": 5,
+   "quiet_n": 2,
+   "quiet_pct": 40,
+   "move10_pct": 4.89,
+   "strong_pct": 60,
+   "pocket_pct": 60,
+   "state": "quiet buying, price not moved",
+   "stalk_names": []
+  },
+  {
+   "theme": "Hospital",
+   "n": 5,
+   "quiet_n": 4,
+   "quiet_pct": 80,
+   "move10_pct": 10.03,
+   "strong_pct": 0,
+   "pocket_pct": 100,
+   "state": "quiet buying, already moving",
+   "stalk_names": []
+  },
+  {
+   "theme": "Refineries & Marketing",
+   "n": 5,
+   "quiet_n": 3,
+   "quiet_pct": 60,
+   "move10_pct": 10.17,
+   "strong_pct": 20,
+   "pocket_pct": 100,
+   "state": "quiet buying, already moving",
+   "stalk_names": []
+  },
+  {
+   "theme": "2/3 Wheelers",
+   "n": 6,
+   "quiet_n": 3,
+   "quiet_pct": 50,
+   "move10_pct": 10.21,
+   "strong_pct": 17,
+   "pocket_pct": 83,
+   "state": "quiet buying, already moving",
+   "stalk_names": []
+  },
+  {
+   "theme": "Hotels & Resorts",
+   "n": 6,
+   "quiet_n": 3,
+   "quiet_pct": 50,
+   "move10_pct": 10.68,
+   "strong_pct": 83,
+   "pocket_pct": 100,
+   "state": "quiet buying, already moving",
+   "stalk_names": []
+  },
+  {
+   "theme": "Speciality Retail",
+   "n": 7,
+   "quiet_n": 3,
+   "quiet_pct": 43,
+   "move10_pct": 9.73,
+   "strong_pct": 43,
+   "pocket_pct": 71,
+   "state": "quiet buying, already moving",
+   "stalk_names": []
+  },
+  {
+   "theme": "Private Sector Bank",
+   "n": 7,
+   "quiet_n": 3,
+   "quiet_pct": 43,
+   "move10_pct": 9.02,
+   "strong_pct": 71,
+   "pocket_pct": 86,
+   "state": "quiet buying, already moving",
+   "stalk_names": []
+  },
+  {
+   "theme": "Pharmaceuticals",
+   "n": 45,
+   "quiet_n": 19,
+   "quiet_pct": 42,
+   "move10_pct": 10.44,
+   "strong_pct": 60,
+   "pocket_pct": 78,
+   "state": "quiet buying, already moving",
+   "stalk_names": [
+    "LAURUSLABS",
+    "SMSPHARMA",
+    "KOPRAN",
+    "KPL"
+   ]
+  },
+  {
+   "theme": "Passenger Cars & Utility Vehicles",
+   "n": 5,
+   "quiet_n": 2,
+   "quiet_pct": 40,
+   "move10_pct": 14.22,
+   "strong_pct": 0,
+   "pocket_pct": 80,
+   "state": "quiet buying, already moving",
+   "stalk_names": []
+  },
+  {
+   "theme": "Residential, Commercial Projects",
+   "n": 14,
+   "quiet_n": 5,
+   "quiet_pct": 36,
+   "move10_pct": 8.66,
+   "strong_pct": 50,
+   "pocket_pct": 57,
+   "state": "no unusual buying",
+   "stalk_names": [
+    "LOTUSDEV"
+   ]
+  },
+  {
+   "theme": "Household Appliances",
+   "n": 11,
+   "quiet_n": 4,
+   "quiet_pct": 36,
+   "move10_pct": 1.85,
+   "strong_pct": 36,
+   "pocket_pct": 82,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "IT Enabled Services",
+   "n": 9,
+   "quiet_n": 3,
+   "quiet_pct": 33,
+   "move10_pct": 5.62,
+   "strong_pct": 44,
+   "pocket_pct": 67,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "LPG/CNG/PNG/LNG Supplier",
+   "n": 6,
+   "quiet_n": 2,
+   "quiet_pct": 33,
+   "move10_pct": 5.92,
+   "strong_pct": 17,
+   "pocket_pct": 67,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Iron & Steel Products",
+   "n": 16,
+   "quiet_n": 5,
+   "quiet_pct": 31,
+   "move10_pct": 7.56,
+   "strong_pct": 50,
+   "pocket_pct": 88,
+   "state": "no unusual buying",
+   "stalk_names": [
+    "RATNAVEER"
+   ]
+  },
+  {
+   "theme": "Other Textile Products",
+   "n": 11,
+   "quiet_n": 3,
+   "quiet_pct": 27,
+   "move10_pct": 10.02,
+   "strong_pct": 64,
+   "pocket_pct": 82,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Gems, Jewellery And Watches",
+   "n": 11,
+   "quiet_n": 3,
+   "quiet_pct": 27,
+   "move10_pct": 9.78,
+   "strong_pct": 36,
+   "pocket_pct": 73,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Stockbroking & Allied",
+   "n": 8,
+   "quiet_n": 2,
+   "quiet_pct": 25,
+   "move10_pct": 14.87,
+   "strong_pct": 88,
+   "pocket_pct": 62,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Auto Components & Equipments",
+   "n": 31,
+   "quiet_n": 7,
+   "quiet_pct": 23,
+   "move10_pct": 8.75,
+   "strong_pct": 32,
+   "pocket_pct": 71,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Diversified Commercial Services",
+   "n": 9,
+   "quiet_n": 2,
+   "quiet_pct": 22,
+   "move10_pct": 4.22,
+   "strong_pct": 56,
+   "pocket_pct": 67,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Investment Company",
+   "n": 5,
+   "quiet_n": 1,
+   "quiet_pct": 20,
+   "move10_pct": 12.36,
+   "strong_pct": 0,
+   "pocket_pct": 80,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Sugar",
+   "n": 5,
+   "quiet_n": 1,
+   "quiet_pct": 20,
+   "move10_pct": 4.63,
+   "strong_pct": 100,
+   "pocket_pct": 100,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Civil Construction",
+   "n": 12,
+   "quiet_n": 2,
+   "quiet_pct": 17,
+   "move10_pct": 11.41,
+   "strong_pct": 25,
+   "pocket_pct": 92,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Cement & Cement Products",
+   "n": 6,
+   "quiet_n": 1,
+   "quiet_pct": 17,
+   "move10_pct": 2.88,
+   "strong_pct": 17,
+   "pocket_pct": 67,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Logistics Solution Provider",
+   "n": 6,
+   "quiet_n": 1,
+   "quiet_pct": 17,
+   "move10_pct": 9.86,
+   "strong_pct": 50,
+   "pocket_pct": 83,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Specialty Chemicals",
+   "n": 15,
+   "quiet_n": 2,
+   "quiet_pct": 13,
+   "move10_pct": -2.1,
+   "strong_pct": 20,
+   "pocket_pct": 67,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Industrial Products",
+   "n": 17,
+   "quiet_n": 2,
+   "quiet_pct": 12,
+   "move10_pct": 6.0,
+   "strong_pct": 76,
+   "pocket_pct": 65,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Power Generation",
+   "n": 11,
+   "quiet_n": 1,
+   "quiet_pct": 9,
+   "move10_pct": 12.79,
+   "strong_pct": 27,
+   "pocket_pct": 55,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Non Banking Financial Company (NBFC)",
+   "n": 16,
+   "quiet_n": 1,
+   "quiet_pct": 6,
+   "move10_pct": 13.29,
+   "strong_pct": 31,
+   "pocket_pct": 69,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Aerospace & Defense",
+   "n": 11,
+   "quiet_n": 0,
+   "quiet_pct": 0,
+   "move10_pct": 4.08,
+   "strong_pct": 55,
+   "pocket_pct": 55,
+   "state": "no unusual buying",
+   "stalk_names": [
+    "JAYKAY"
+   ]
+  },
+  {
+   "theme": "Heavy Electrical Equipment",
+   "n": 8,
+   "quiet_n": 0,
+   "quiet_pct": 0,
+   "move10_pct": 1.17,
+   "strong_pct": 25,
+   "pocket_pct": 62,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Pesticides & Agrochemicals",
+   "n": 7,
+   "quiet_n": 0,
+   "quiet_pct": 0,
+   "move10_pct": -0.62,
+   "strong_pct": 0,
+   "pocket_pct": 57,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Packaging",
+   "n": 7,
+   "quiet_n": 0,
+   "quiet_pct": 0,
+   "move10_pct": 2.18,
+   "strong_pct": 43,
+   "pocket_pct": 86,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Other Electrical Equipment",
+   "n": 7,
+   "quiet_n": 0,
+   "quiet_pct": 0,
+   "move10_pct": 14.24,
+   "strong_pct": 14,
+   "pocket_pct": 86,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Other Agricultural Products",
+   "n": 6,
+   "quiet_n": 0,
+   "quiet_pct": 0,
+   "move10_pct": 12.4,
+   "strong_pct": 50,
+   "pocket_pct": 50,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Compressors, Pumps & Diesel Engines",
+   "n": 6,
+   "quiet_n": 0,
+   "quiet_pct": 0,
+   "move10_pct": -2.01,
+   "strong_pct": 0,
+   "pocket_pct": 33,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Plastic Products - Industrial",
+   "n": 5,
+   "quiet_n": 0,
+   "quiet_pct": 0,
+   "move10_pct": -0.91,
+   "strong_pct": 40,
+   "pocket_pct": 40,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Industrial Minerals",
+   "n": 5,
+   "quiet_n": 0,
+   "quiet_pct": 0,
+   "move10_pct": 1.58,
+   "strong_pct": 0,
+   "pocket_pct": 40,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Fertilizers",
+   "n": 5,
+   "quiet_n": 0,
+   "quiet_pct": 0,
+   "move10_pct": 11.6,
+   "strong_pct": 40,
+   "pocket_pct": 80,
+   "state": "no unusual buying",
+   "stalk_names": []
+  }
+ ]
+}
