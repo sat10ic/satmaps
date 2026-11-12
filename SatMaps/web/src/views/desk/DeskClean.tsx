@@ -37,13 +37,13 @@ const GROUP: Record<string, DeskTab> = { "DC-WATCHLIST": "today", "DC-SIZE": "to
   "DC-STALK": "stalk", "DC-THEMES": "stalk", "DC-FIRED": "stalk", "DC-FOLLOW": "stalk", "DC-PAPER": "stalk", "DC-ROUTER": "rules", "DC-EDGE": "rules", "DC-WHY": "rules" };
 const TABS: [DeskTab, string][] = [["today", "Tonight’s trades"], ["stalk", "Stalk list & paper trades"], ["rules", "Rules & proof"], ["all", "Everything"]];
 function readTab(): DeskTab { try { const q = new URLSearchParams(window.location.search).get("deskTab") ?? window.localStorage.getItem("satmaps.deskTab"); if (q && TABS.some(([k]) => k === q)) return q as DeskTab; } catch { /* storage blocked */ } return "today"; }
-function Card({ title, sub, children, el, span, side }: { title: string; sub?: ReactNode; children: ReactNode; el: string; span?: string; side?: ReactNode }) {
+export function Card({ title, sub, children, el, span, side }: { title: string; sub?: ReactNode; children: ReactNode; el: string; span?: string; side?: ReactNode }) {
   return <section className={`dc-card${span ? ` ${span}` : ""}`} data-el={el} data-group={GROUP[el] ?? "all"}><header className="dc-card-h"><div><h2>{title}</h2>{sub && <p className="dc-sub">{sub}</p>}</div>{side}</header>{children}</section>;
 }
-function Tile({ label, value, sub, tone, el }: { label: string; value: ReactNode; sub: ReactNode; tone?: "teal" | "amber" | "ink"; el: string }) {
+export function Tile({ label, value, sub, tone, el }: { label: string; value: ReactNode; sub: ReactNode; tone?: "teal" | "amber" | "ink"; el: string }) {
   return <div className={`dc-tile is-${tone ?? "ink"}`} data-el={el}><span className="dc-tile-l">{label}</span><b className="dc-tile-v">{value}</b><span className="dc-tile-s">{sub}</span></div>;
 }
-function Seg<T extends string>({ value, set, options, label }: { value: T; set: (v: T) => void; options: [T, string][]; label: string }) {
+export function Seg<T extends string>({ value, set, options, label }: { value: T; set: (v: T) => void; options: [T, string][]; label: string }) {
   return <div className="dc-seg" role="group" aria-label={label}>{options.map(([k, w]) => <button key={k} type="button" aria-pressed={k === value} className={k === value ? "is-on" : ""} onClick={() => set(k)}>{w}</button>)}</div>;
 }
 
@@ -149,14 +149,14 @@ function Market({ d, regime }: { d: CleanData; regime: string | null }) {
 }
 
 /* ---- one watch card: big price line with the trigger and the stop labelled at the right edge ---- */
-function useBars(rows: ConvRow[]): Record<string, BarSet | null> {
+export function useBars(rows: ConvRow[]): Record<string, BarSet | null> {
   const [m, setM] = useState<Record<string, BarSet | null>>({}); const key = rows.map((r) => r.s).join(",");
   useEffect(() => { let live = true; rows.forEach((r) => { void loadBars(r.s, r.last).then((b) => { if (live) setM((p) => ({ ...p, [r.s]: b })); }); }); return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return m;
 }
-function WatchCard({ r, set, sel, dim, onSelect, teachers }: { r: ConvRow; set: BarSet | null | undefined; sel: boolean; dim: boolean; onSelect: () => void; teachers: TeachersFile | null | undefined }) {
+export function WatchCard({ r, set, sel, dim, onSelect, teachers }: { r: ConvRow; set: BarSet | null | undefined; sel: boolean; dim: boolean; onSelect: () => void; teachers: TeachersFile | null | undefined }) {
   const tip = useTip(); const [hi, setHi] = useState<number | null>(null);
   const W = 300, H = 132, L = 4, R = 86, T = 10, B = 10;
   const bars = (set?.bars ?? []).slice(-60), n = bars.length;

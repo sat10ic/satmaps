@@ -1,8 +1,6 @@
 /* SETUPS tab (chart-led rebuild, plan: web/audit_20261010/setups/SETUPS_PLAN.md). Data: web/tools/build_setups.py -> /data/setups.json.
    Answers "which setups can I act on tomorrow, and why these". Every setup type is visible in charts (type x theme matrix, type funnel);
    the full list lives only in the "All setups" drawer. Mini charts are OHLC bars (Deepvue style); the stock panel chart is unchanged. */
-import { TileRow } from "../../components/dash/ScreenTiles";
-import "../../components/dash/screen-cards.css";
 import { legacyVerdictFace } from "@/lib/finetune";
 import { EXPLAIN as READ_EXPLAIN } from "@/components/readings/Readings";
 import { useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
@@ -221,15 +219,6 @@ export function SetupsScreen({ onNav }: { onNav: (t: string) => void }) {
       <main className="su2" data-screen="setups-v2">
         <Band ds={ds.doc} cal={cal.doc} ms={ms.doc as V2MState | null} small={small} ready={ds.ready && cal.ready && ms.ready}
           legacy={`Legacy verdict: ${legacyVerdictFace(D.verdict)} (setups.json verdict; the older word is kept here). ${stateSentence(ms.doc)} ${moodWord(trend)} · ${moodLabel(trend)}.`} />
-        {(() => { const cr = coachRows(ds.doc?.lanes, moodOfStrip(ds.doc), D.deskBoard ?? [], teach, nm), cw = cr.filter((c) => c.works), per = (k: number) => (St.n ? Math.round((100 * k) / St.n) : 0), dc = eb?.desk_check, md = moodOfStrip(ds.doc) ?? "these";
-          return <TileRow el="S2-TILES" order={["names", "trigger", "ready", "edge", "coach", "stops"]} specs={{
-            names: { label: "Stocks checked tonight", short: "Stocks checked", value: names.toLocaleString("en-IN"), sub: `${D.gateBottleneck?.cohorts ?? "–"} liquid enough to trade` },
-            trigger: { label: "At their trigger", short: "At trigger", value: String(D.totals.ready), sub: "closed at the buy level" },
-            ready: { label: "Ready: passed all four hard checks", short: "Ready", value: String(readyN), sub: `${deskN} of them on the desk`, tone: readyN ? "teal" : "ink" },
-            edge: dc ? { label: `Desk names with an edge in ${md} markets`, short: "With edge", value: String(dc.with_edge_here), unit: String(dc.total), sub: dc.with_edge_here ? "setup type tested and working here" : "none: act from the watch list", tone: dc.with_edge_here ? "teal" : "amber" } : null,
-            coach: cr.length ? { label: `Coaches that work in ${md} markets`, short: "Coaches working", value: String(cw.length), unit: String(cr.length), sub: cw.length ? cw.map((c) => c.name).join(", ") : "none proven here yet", tone: cw.length ? "teal" : "amber" } : null,
-            stops: St.n ? { label: "Past triggers that hit their stop", short: "Hit stop", value: String(per(St.stopped)), unit: "100", sub: `${per(St.up1)} in 100 reached +1 risk-unit · last ${D.since.sessions} sessions`, tone: per(St.stopped) >= 50 ? "amber" : "ink" } : null,
-          }} />; })()}
         <div className="su2-hero" data-el="S2-HERO-ROW">
           <p className="su2-hero-h" data-el="S2-HERO" title={eb?.desk_check ? `${deskHeadline(readyN, deskN, allUntested)} Ready = the nightly's own list, scored by report card. The watch list (confidence) is drawn from setup types with a tested edge in this market: act from that.` : undefined}>{eb?.desk_check ? `${readyN} ready; ${eb.desk_check.with_edge_here} of ${eb.desk_check.total} have an edge. Use watch list.` : deskHeadline(readyN, deskN, allUntested)}</p>
           <p className="su2-act" data-el="S2-ACTION"><HoverTerm term="How to buy now" detail={`setups.json styleWords (style ${D.style}): ${D.styleWords}.`}>{actionFace(D.styleWords)}</HoverTerm></p>

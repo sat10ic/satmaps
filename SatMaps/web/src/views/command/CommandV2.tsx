@@ -3,8 +3,6 @@
    Band (two-tier mood + state ribbon) → hero sentence + the watch rule once → 1 ranked big buyers with footprint small multiples → 2 ready-list dot strip →
    3 industries as stacked bars → 4 strong stocks that dipped (3 rows) → closed drawers holding every v1 panel unchanged.
    No black bars, no chips, no tables, no pills. Blue only on ACT (theme/act.css, [data-act="1"]). */
-import { TileRow } from "../../components/dash/ScreenTiles";
-import "../../components/dash/screen-cards.css";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Masthead } from "@/components/nav/MastNav";
 import { HonestyLine } from "@/components/foundation/HonestyLine";
@@ -93,14 +91,6 @@ export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
       <HonestyLine screen="command" el="C-HON" what="who had big buyers today" doText="watch them; none is an entry on its own" files={["presence.json", "setups.json", "decision_strip.json", "snipe_ledger_summary.json"]} primary="presence.json" />
       <main className="t2 c2">
         <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} size={sizeWords(snipes?.sizeMultiplier ?? (brake?.active == null ? null : brake.active ? brake.strikeMultiplier ?? 0.5 : 1), brake)} />
-        {(() => { const topSign = [...tally].sort((a, b) => b.n - a.n)[0], top = rows[0];
-          return <TileRow el="C2-TILES" order={["stood", "top", "sign", "ready", "card"]} specs={P && rows.length ? {
-            stood: { label: "Stocks that stood out today", short: "Stood out", value: String(rows.length), sub: "ranked by big-buyer score" },
-            top: top ? { label: "Strongest tonight", short: "Strongest", value: top.s, sub: `score ${Math.round(top.score100)} of 100 · ${top.signs} of 10 signs on` } : null,
-            sign: topSign && topSign.n > 0 ? { label: "Most common sign", short: "Top sign", value: (SIGN_NAME[topSign.key] ?? String(topSign.key)).replace(/^./, (c) => c.toUpperCase()), sub: `${topSign.n} of ${rows.length} names` } : null,
-            ready: { label: "Also on the ready list", short: "Ready too", value: String(link.onReady), unit: String(link.total), sub: link.onReady ? "big buyers and a setup at its trigger" : "none is at a trigger yet", tone: link.onReady ? "teal" : "amber" },
-            card: { label: "Have a report card", short: "Report cards", value: String(link.scored), unit: String(link.total), sub: "scored 0–100 on SETUPS" },
-          } : {}} />; })()}
         <Hero P={P} failed={failed} rows={rows} link={link} ds={ds.doc} mood={mood} stale={stale} replay={replay} expected={F ? dayLabel(F.expected) : null} fp={fp} tally={tally} />
         <div className="c2-grid">
           <div className="c2-left">

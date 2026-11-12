@@ -29,12 +29,13 @@ import { BackdropStrip, CapMeterView, CoachStrip, PinRulerView, SignStrip, Tonig
 import { edgeAction, type EdgeBookFile } from "@/views/desk/EdgeBook";
 import { useJson } from "@/views/desk/Router";
 import "./tonight-v2.css";
+import { TonightClean } from "./TonightClean";
 
-type Strip = Omit<DecisionStripDoc, "lanes" | "state"> & { state: DecisionStripDoc["state"] & { effective_state?: string | null }; tonight_mood?: { mood?: string; effective_mood?: string; large_cap_mood?: string } | null; lanes: (DeskLane & { examples: string[] })[] | null };
-interface MoodCal { tonight_session?: string; sessions?: Record<string, CalSession> }
-interface MState { session?: string; router?: { state?: { value?: string } }; phase?: { value?: string }; days_since_flush?: { value?: number }; backdrop?: Record<string, { word?: string | null; not_covered?: string } | undefined> | null; backdrop_sentence?: string | null }
-interface Ledgers { lanes?: Record<string, LedgerLane> }
-interface PosFile { asof?: string; positions?: { symbol?: string; s?: string; trade?: { close?: number }; levels?: { catastrophic?: { level?: number } | null; trading_stop?: number | null }; decision?: { state?: string | null; headline?: string } }[]; guardrails?: { trade_caps?: { today?: { count?: number; cap?: number }; entries_left_next_session?: number | null; entries_blocked?: boolean | null } } }
+export type Strip = Omit<DecisionStripDoc, "lanes" | "state"> & { state: DecisionStripDoc["state"] & { effective_state?: string | null }; tonight_mood?: { mood?: string; effective_mood?: string; large_cap_mood?: string } | null; lanes: (DeskLane & { examples: string[] })[] | null };
+export interface MoodCal { tonight_session?: string; sessions?: Record<string, CalSession> }
+export interface MState { session?: string; router?: { state?: { value?: string } }; phase?: { value?: string }; days_since_flush?: { value?: number }; backdrop?: Record<string, { word?: string | null; not_covered?: string } | undefined> | null; backdrop_sentence?: string | null }
+export interface Ledgers { lanes?: Record<string, LedgerLane> }
+export interface PosFile { asof?: string; positions?: { symbol?: string; s?: string; trade?: { close?: number }; levels?: { catastrophic?: { level?: number } | null; trading_stop?: number | null }; decision?: { state?: string | null; headline?: string } }[]; guardrails?: { trade_caps?: { today?: { count?: number; cap?: number }; entries_left_next_session?: number | null; entries_blocked?: boolean | null } } }
 
 const SMALL = "(max-width: 760px)";
 function useSmall(): boolean {
@@ -45,10 +46,6 @@ function useSmall(): boolean {
 }
 const BLOCKS = [1, 2, 3, 4] as const;
 
-import { TileRow, TilesProvider, useTile } from "../../components/dash/ScreenTiles";
-import "../../components/dash/screen-cards.css";
-const cap1 = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
-const T_TILES = ["size", "breadth", "works", "buyers", "watch", "entries"];
 export function TonightV2({ onNav }: { onNav: (tab: string) => void }) {
   const ds = usePeDoc<Strip>("decision_strip.json"), cal = usePeDoc<MoodCal>("mood_calendar.json"), ms = usePeDoc<MState>("market_state.json");
   const led = usePeDoc<Ledgers>("lane_ledgers.json"), pos = usePeDoc<PosFile>("positions_copilot.json");
@@ -64,13 +61,21 @@ export function TonightV2({ onNav }: { onNav: (tab: string) => void }) {
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [go]);
   const session = F?.expected ?? P?.session ?? ds.doc?.session ?? "";
+  /* clean look (12 Nov 2026): the same documents drawn in the DESK's language; this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app t2-root dc-root" data-screen="tonight-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="tonight" onNav={onNav} /></div>
+      <HonestyLine screen="tonight" el="T-HON" what="tonight's routine" doText="four questions, about ten minutes" files={["decision_strip.json", "mood_calendar.json", "lane_ledgers.json", "presence.json"]} primary="decision_strip.json" />
+      <TonightClean ds={ds.doc} cal={cal.doc} ms={ms.doc} led={led.doc} pos={pos.doc} posReady={pos.ready} ready={ds.ready && cal.ready && ms.ready} mult={snipes?.sizeMultiplier ?? null} brake={brake} coach={coach} P={P} failed={failed} drm={drMap(dr)} pins={pins}
+        session={session} doneDays={doneDays} onDone={() => session && setDoneDays(markDone(session))} onOpen={setOpen} onNav={onNav} />
+      {open && <StockOverlay sym={open} onClose={() => setOpen(null)} />}
+    </div>);
   return (
     <div className="satmaps-app t2-root" data-screen="tonight-v2">
       <div className="sm-root"><Masthead current="tonight" onNav={onNav} /></div>
       <HonestyLine screen="tonight" el="T-HON" what="tonight's routine" doText="four questions, about ten minutes" files={["decision_strip.json", "mood_calendar.json", "lane_ledgers.json", "presence.json"]} primary="decision_strip.json" />
-      <TilesProvider><main className="t2">
+      <main className="t2">
         <Band ds={ds.doc} cal={cal.doc} ms={ms.doc} small={small} ready={ds.ready && cal.ready && ms.ready} />
-        <TileRow order={T_TILES} el="T2-TILES" />
         <div className="t2-grid">
           <Block n={1} cur={cur} setCur={setCur} q="What does the market say?" side="">
             <Weather ds={ds.doc} mult={snipes?.sizeMultiplier ?? null} brake={brake} coach={coach} />
@@ -86,7 +91,7 @@ export function TonightV2({ onNav }: { onNav: (tab: string) => void }) {
           </Block>
         </div>
         <Drawers ds={ds.doc} P={P} coach={coach} />
-      </main></TilesProvider>
+      </main>
       {open && <StockOverlay sym={open} onClose={() => setOpen(null)} />}
     </div>
   );
@@ -141,9 +146,6 @@ function Weather({ ds, mult, brake, coach }: { ds: Strip | null; mult: number | 
   const m = mult ?? (brake?.active == null ? null : brake.active ? brake.strikeMultiplier ?? 0.5 : 1);
   const sw = sizeWords(m, brake), stop = sizeStop(m);
   const pct = ds?.state.pct_above_50d ?? null, caps = capBars(ds?.state);
-  const stopW = stop == null ? null : SIZE_STOPS[Math.round(stop)]?.word ?? null;
-  useTile("size", stopW ? { label: "Size for a new buy", short: "Buy size", value: cap1(stopW), sub: stopW === "full" ? "your usual amount a trade" : stopW === "none" ? "no new buys tonight" : `a ${stopW} of your usual amount a trade`, tone: stopW === "full" ? "teal" : stopW === "none" ? "amber" : "ink" } : null);
-  useTile("breadth", pct == null ? null : { label: "Stocks above their 50-day average", short: "Above 50-day", value: String(Math.round(pct)), unit: "100", sub: `${breadthWord(pct)} · weak under 40, strong over 60` });
   if (!ds && m == null) return <p className="t2-grey">Weather not read tonight · no new buys until it is.</p>;
   const maxAbs = Math.max(5, ...caps.map((c) => Math.abs(c.pct)));
   return (
@@ -192,8 +194,6 @@ function Lanes({ ds, led, onOpen, small }: { ds: Strip | null; led: Ledgers | nu
   const [all, setAll] = useState(false);
   const eff = ds?.state.effective_state ?? ds?.state.small_mid_state ?? null;
   const mood = eff ? MOOD_OF_STATE[eff] ?? null : null;
-  const lv = ds?.lanes?.length && mood ? lanesV2(ds.lanes, mood, led?.lanes) : null, nW = lv ? lv.proof.filter((x) => x.works).length : 0, nL = lv ? lv.proof.length + lv.thin.length : 0;
-  useTile("works", lv ? { label: `Setup types that work in ${mood} markets`, short: "Setups working", value: String(nW), unit: String(nL), sub: `${lv.proof.length - nW} being tested · ${lv.thin.length} without enough proof`, tone: nW ? "teal" : "amber" } : null);
   if (!ds || !ds.lanes?.length || !mood) return <p className="t2-grey" data-el="T2-LANES">No study by mood yet · built when the nightly conditions setups by state.</p>;
   const { proof, thin } = lanesV2(ds.lanes, mood, led?.lanes);
   const asof = proof[0]?.asof ?? thin.find((x) => x.asof)?.asof ?? null;
@@ -267,8 +267,6 @@ function Paper({ p }: { p: PaperView | null }) {
 /* ---------- block 3: who had big buyers (rank = score; the row's picture = its ten signs) ---------- */
 const SIGN_NAME: Record<string, string> = { dvz: "delivery", tz: "ticket size" };
 function Unusual({ P, failed, drm, onOpen }: { P: Presence | null; failed: boolean; drm: ReturnType<typeof drMap>; onOpen: (s: string) => void }) {
-  const nActT = P ? unusualRows(P, (s) => drm.get(`PRESENCE:${s}`), false, 99).filter((x) => x.act).length : 0;
-  useTile("buyers", P ? { label: "Stocks with unusual buying today", short: "Unusual buying", value: String(unusualCount(P)), sub: nActT === 0 ? "none is a buy yet" : `${nActT} ready to buy`, tone: nActT ? "teal" : "ink" } : null);
   if (!P) return <p className="t2-grey">{failed ? "Big-buyer scan did not run tonight." : "Big-buyer scan loading."}</p>;
   const rows = unusualRows(P, (s) => drm.get(`PRESENCE:${s}`), false, 6);
   if (!rows.length) return <p className="t2-grey">Quiet day: no stock had unusual buying today.</p>;
@@ -309,7 +307,6 @@ function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOp
   const nOrders = models.filter((m) => m.act).length;
   const meter = capMeter(pos?.guardrails?.trade_caps, nOrders);
   const v = openVerdict(models.length, nOrders, meter);
-  useTile("entries", meter ? { label: "New trades allowed tomorrow", short: "Trades free", value: String(meter.left), unit: String(meter.cap), sub: nOrders > 0 ? `${nOrders} pinned and ready` : "no order lined up", tone: meter.blocked ? "amber" : "ink" } : null);
   const held = pos?.positions ?? [];
   /* the strip includes weekend special sessions (lib/specialSessions.ts) and tonight's own session, so a Muhurat Sunday can be marked done */
   const days = session ? lastWeekdays(session, 20, [session, ...Object.keys(SPECIAL_SESSIONS)]) : [];
@@ -365,7 +362,7 @@ function Open({ ds, P, pins, drm, pos, posReady, session, doneDays, onDone, onOp
 }
 
 /* ---------- drawers: the depth, closed; plain words, one mood word set ---------- */
-function Drawers({ ds, P, coach }: { ds: Strip | null; P: Presence | null; coach: { teacher: string; fired: number }[] | null }) {
+export function Drawers({ ds, P, coach }: { ds: Strip | null; P: Presence | null; coach: { teacher: string; fired: number }[] | null }) {
   const s = ds?.sentence, lanes = ds?.lanes ?? [];
   const eff = ds?.state.effective_state ?? ds?.state.small_mid_state ?? null, router = ds?.state.router ?? null;
   const mood = (eff ? MOOD_OF_STATE[eff] : undefined) ?? null, large = router ? MOOD_OF_STATE[router] ?? null : null;

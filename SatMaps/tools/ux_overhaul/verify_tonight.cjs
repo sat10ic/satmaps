@@ -41,7 +41,7 @@ function visuals() {
   const page = await ctx.newPage();
   const errors=[]; page.on('pageerror', e=>errors.push(e.message));
   try {
-    await page.goto(`${BASE}/#tonight`);
+    await page.goto(`${BASE}/?desk=classic#tonight`);
     await page.locator('[data-el=T2-LANES] [data-lane]').first().waitFor({timeout:20000});
     await page.waitForTimeout(1500);
     await verifyCoherence(page, 'tonight', (ok,m,d)=>check(ok,'coherence: '+m,d));
@@ -175,7 +175,7 @@ function visuals() {
     // pinned: block 4 populated (pins set through localStorage, the app's own key), done strip marks a special session
     const c3 = await browser.newContext({viewport:{width:1600,height:1000}}); const p3 = await c3.newPage();
     await p3.addInitScript(() => { try { localStorage.setItem('satmaps.mylist', JSON.stringify(['FINCABLES','GULPOLY','IRCTC'])); } catch {} });
-    await p3.goto(`${BASE}/#tonight`); await p3.locator('[data-el=T2-PIN]').first().waitFor({timeout:20000}); await p3.waitForTimeout(1200);
+    await p3.goto(`${BASE}/?desk=classic#tonight`); await p3.locator('[data-el=T2-PIN]').first().waitFor({timeout:20000}); await p3.waitForTimeout(1200);
     const pr = await p3.locator('[data-el=T2-PIN]').evaluateAll(els => els.map(e => ({sym:e.querySelector('.t2-sym').textContent, stopX:Number(e.querySelector('svg.t2-pr rect')?.getAttribute('x') ?? NaN), risk:e.querySelector('[data-risk]')?.textContent ?? null})));
     check(pr.length===3 && new Set(pr.map(r=>r.stopX)).size===3, 'Pinned rulers are data-scaled: each name places its stop by its own risk', pr);
     if (ROUND) { const f = shot(`v2_r${ROUND}_pinned_1600.png`); if (f) await p3.screenshot({path:f}); }
