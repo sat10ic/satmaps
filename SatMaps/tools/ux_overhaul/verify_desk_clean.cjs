@@ -64,6 +64,13 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
       const engs = await page.$$eval('[data-el=DC-WATCH]', (els) => els.map((e) => [e.dataset.sym, Number(e.querySelector('[data-el=DC-ENGS]')?.dataset.n ?? 0), [...e.querySelectorAll('.dc-eng')].map((x) => x.dataset.coach).sort().join(',')]));
       check(engs.every(([sym, n, coaches]) => { const f = T.stocks[sym]?.fired ?? []; return n === f.length && coaches === [...new Set(f.map((r) => r.teacher))].sort().join(','); }), `${t} watch cards name the coach engines that fired on each stock`, JSON.stringify(engs));
     }
+    /* follow-up since the list session: every row against followup.json; the headline counts are the file's */
+    {
+      const FU = data('followup.json'); await page.waitForSelector('[data-el=DC-FOLLOW-ROWS] [data-sym]', { timeout: 15000 }).catch(() => {});
+      const fr = await page.$$eval('[data-el=DC-FOLLOW-ROWS] .dc-fw[data-sym]', (els) => Object.fromEntries(els.map((e) => [`${e.closest('[data-list]').dataset.list}|${e.dataset.sym}`, [Number(e.dataset.last), e.dataset.status, Number(e.dataset.move)]])));
+      const ttl = await page.locator('[data-el=DC-FOLLOW] h2').innerText(), bl = FU.counts.by_list;
+      check(Object.keys(fr).length === FU.rows.length && FU.rows.every((r) => { const u = fr[`${r.list}|${r.s}`]; return u && u[0] === r.last && u[1] === r.status && u[2] === r.move_pct; }) && ttl.startsWith(`${FU._meta.sessions_after.length} `) && ttl.includes(`${bl['stalk list'].triggered} of ${bl['stalk list'].n} stalk names`) && ttl.includes(`${bl['watch list'].stopped} of ${bl['watch list'].n} watch names`), `${t} follow-up rows and headline = followup.json (latest close, status, move, counts by list)`, ttl);
+    }
     /* stalk board: rows, map dots and the theme list against stalk.json */
     {
       const SK = data('stalk.json'); await page.waitForSelector('[data-el=DC-STALK-ROWS] [data-sym]', { timeout: 15000 }).catch(() => {});
@@ -108,7 +115,7 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
     /* candle chart of the selected name: real open/high/low/close where a series file exists, close-to-close bars (and a note saying so) where it does not */
     {
       const fs = require('fs'), path = require('path'); const dataDir = path.join(__dirname, '..', '..', 'web', 'public', 'data');
-      const want = (sym) => { for (const d of ['ipo_series', 'ep_series']) { const f = path.join(dataDir, d, `${sym}.json`); if (fs.existsSync(f)) { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return { kind: 'ohlc', n: j.d.length, lastC: j.c[j.c.length - 1] }; } } return { kind: 'closes' }; };
+      const want = (sym) => { for (const d of ['bars', 'ipo_series', 'ep_series']) { const f = path.join(dataDir, d, `${sym}.json`); if (fs.existsSync(f)) { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return { kind: 'ohlc', n: j.d.length, lastC: j.c[j.c.length - 1] }; } } return { kind: 'closes' }; };
       const chart = page.locator('[data-el=DC-CHART]');
       await page.waitForFunction(() => { const k = document.querySelector('[data-el=DC-CHART]')?.getAttribute('data-kind'); return k === 'ohlc' || k === 'closes'; }, null, { timeout: 8000 }).catch(() => {});
       const s0 = cv.focus[0]?.s, w0 = s0 ? want(s0) : null;

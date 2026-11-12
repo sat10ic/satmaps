@@ -96,3 +96,37 @@ export function ThemeMap({ themes, cuts }: { themes: StalkTheme[]; cuts: StalkFi
     </svg>
   );
 }
+
+/* ---- follow-up: where each listed name closed since the list was made (followup.json, web/tools/sync_bhav_followup.py) ----
+   One row a name: a line from its close on the list's session (ring) to its latest close (dot), measured in percent from its own
+   trigger (the vertical line). Shaded = its buy zone, tick = its stop. Grouped by the list it was on. */
+export interface FollowRow { s: string; list: string; trigger: number; max_buy: number | null; stop: number | null; base_close: number; last: number; move_pct: number; status: string; fired_on: string | null; stopped: boolean; days: { d: string; c: number; h: number; l: number; events: string[] }[] }
+export interface FollowFile { _meta?: { base_session: string; asof: string; sessions_after: string[]; note?: string }; counts?: { names: number; triggered: number; stopped: number; by_list?: Record<string, { n: number; triggered: number; stopped: number; up: number }> }; rows?: FollowRow[] }
+const dm = (t: string) => { const [, m, d] = t.split("-"); return `${Number(d)} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(m) - 1]}`; };
+export function FollowUp({ f, onOpen }: { f: FollowFile; onOpen: (s: string) => void }) {
+  const tip = useTip(); const rows = f.rows ?? []; const LO = -8, HI = 10;
+  const P = (v: number) => `${((Math.max(LO, Math.min(HI, v)) - LO) / (HI - LO)) * 100}%`, pc = (px: number, r: FollowRow) => (px / r.trigger - 1) * 100;
+  const lists = ["watch list", "next in line", "stalk list", "past its buy zone"].filter((k) => rows.some((r) => r.list === k));
+  return (
+    <div className="dc-follow" data-el="DC-FOLLOW-ROWS" data-n={rows.length}>
+      {lists.map((k) => (
+        <div key={k} className="dc-fw-g" data-list={k}>
+          <h3 className="dc-fw-h" data-share="label">{k[0]!.toUpperCase() + k.slice(1)}</h3>
+          {rows.filter((r) => r.list === k).map((r) => { const a = pc(r.base_close, r), b = pc(r.last, r), up = r.last >= r.base_close, tone = r.stopped ? "is-stop" : r.status.startsWith("triggered on") && !r.status.includes("back under") ? "is-fired" : up ? "is-up" : "is-down"; return (
+            <div key={r.s} className={`dc-fw ${tone}`} data-sym={r.s} data-last={r.last} data-status={r.status} data-move={r.move_pct}>
+              <button type="button" className="dc-fw-s" onClick={() => onOpen(r.s)}>{r.s}</button>
+              <span className="dc-fw-t" tabIndex={0} {...tipProps(tip, `${r.s} since ${dm(f._meta!.base_session)}`, [[`${n2(r.base_close)} → ${n2(r.last)}`, "close then and now"], [`${r.move_pct >= 0 ? "+" : "−"}${Math.abs(r.move_pct).toFixed(2)}%`, "move"], [n2(r.trigger), "trigger"], ...(r.stop != null ? [[n2(r.stop), "stop"] as [string, string]] : []), ...r.days.map((d) => [`${n2(d.c)}${d.events.length ? ` · ${d.events.join("; ")}` : ""}`, dm(d.d)] as [string, string])])}>
+                {r.max_buy != null && <i className="dc-fw-zone" style={{ left: P(0), width: `calc(${P(pc(r.max_buy, r))} - ${P(0)})` }} />}
+                <i className="dc-fw-trig" style={{ left: P(0) }} />
+                {r.stop != null && pc(r.stop, r) > LO && <i className="dc-fw-stop" style={{ left: P(pc(r.stop, r)) }} />}
+                <i className="dc-fw-line" style={{ left: P(Math.min(a, b)), width: `calc(${P(Math.max(a, b))} - ${P(Math.min(a, b))})` }} />
+                <i className="dc-fw-a" style={{ left: P(a) }} /><i className="dc-fw-b" style={{ left: P(b) }} />
+              </span>
+              <span className="dc-fw-m">{r.move_pct >= 0 ? "+" : "−"}{Math.abs(r.move_pct).toFixed(1)}%</span>
+              <span className="dc-fw-w" data-share="label">{r.status.replace(/(\d{4})-(\d{2})-(\d{2})/, (_m, _y, mo: string, d: string) => `${Number(d)} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(mo) - 1]}`)}</span>
+            </div>); })}
+        </div>))}
+      <p className="dc-key" data-chart-label="1"><span><i className="dc-fw-ka" />close on {dm(f._meta!.base_session)}</span><span><i className="dc-fw-kb" />close on {dm(f._meta!.asof)}</span><span><i className="dc-fw-kt" />its trigger</span><span><i className="dc-fw-kz" />buy zone</span><span><i className="dc-fw-ks" />stop</span><span className="dc-key-r">scale: {LO}% to +{HI}% from the trigger</span></p>
+    </div>
+  );
+}

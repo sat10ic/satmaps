@@ -10,6 +10,19 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — bhavcopy download in the cloud, follow-up since 8 Nov, real candles (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-bhav-followup-20261112-014
+
+Owner, 12 Nov: "can't you download latest bhavcopy and sync". This overrides, for NSE's public daily file only, the snapshot note "do not run NSE scrapers from the cloud". A cloud environment named `satmaps` (personal) now allows `nsearchives.nseindia.com`; the owner approved it in the session.
+
+- [x] **Download works**: `sec_bhavdata_full_DDMMYYYY.csv`, 291 sessions (8 Sep 2025 to 11 Nov 2026), 109 MB, kept in the session scratchpad, NOT committed. Two sessions after the payload: 9 Nov and 11 Nov (10 Nov a holiday; NSE serves the prior file under that date). 12 Nov was not published at run time (404).
+- [x] **What runs here on that history**: `features.py` (1,615 stocks, 32 s), `member_history.py`, `rs_quality.py`. **What does not**: `build_today`, `build_edge`, `build_monitor`, `build_setups` (need the monorepo price-and-index parquet store; `pyarrow` and the store are absent), `build_leaders` (`tt_rules.py --warm` fails), `market_state.py` (state UNKNOWN without the index feed). So triggers, plans, scores and the market state cannot be rebuilt in the cloud; the three files that did rebuild were reverted so the payload set stays on 8 Nov.
+- [x] **`web/tools/sync_bhav_followup.py`** (BHAV=<folder>): writes `web/public/data/bars/<SYMBOL>.json` (250 real daily candles + 20/50-day averages, raw prices) for the 30 names on the desk lists, and `followup.json` (each session after the payload: close, range, closed strong above the trigger / inside or past the buy zone / under the stop). Charts read `bars/` first, so every desk name now has real candles.
+- [x] **DESK follow-up card** (`DC-FOLLOW`, before/after line per name measured from its own trigger). 8 Nov lists, prices to 11 Nov: stalk list 4 of 11 closed strong above their trigger (SUNTV +8.8%, KPL +8.1%, CUPID +3.3%; LAURUSLABS on 9 Nov, back under since); next in line 1 of 7 (NAZARA); watch list 0 of 5 stopped, 3 of 5 up; past-zone 3 of 7 up. Two sessions: no conclusion drawn, and the card says so. Evidence: `verify_desk_clean.cjs` 83 of 83 (follow-up rows and headline compared with the file); classic 97/97; vitest 775/776 (known baseline).
+- [ ] **Local machine remains the place for the real sync** (nightly on 9 and 11 Nov): the lists on the DESK are still the 8 Nov lists. After the local nightly, pull and re-run `build_stalk.py` (it runs inside `refresh_all.py`) and `sync_bhav_followup.py`.
+- [ ] Raw prices: a split or bonus inside the 250-session window would show as a gap in `bars/`; not checked name by name.
+
 ## 12 Nov 2026 — stalk board: what to watch before it triggers (cloud session)
 
 Attribution-ID: attr-satmaps-cloud-stalk-board-20261112-013

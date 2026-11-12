@@ -1,5 +1,5 @@
 /* Daily bars for one symbol, from whatever this copy holds (12 Nov 2026).
-   Order tried: ipo_series/<S>.json, ep_series/<S>.json (both carry open/high/low/close/volume and the producer's own averages),
+   Order tried: bars/<S>.json (NSE daily file, web/tools/sync_bhav_followup.py), ipo_series/<S>.json, ep_series/<S>.json (both carry open/high/low/close/volume and the producer's own averages),
    rts_ohlc.json (30 names), then footprint/<S>.json (daily close-to-close returns only).
    kind "ohlc"   = real open/high/low/close from the NSE daily file.
    kind "closes" = bodies drawn from the prior close to the close; the day's high and low are NOT in this copy, so no wicks are drawn
@@ -38,7 +38,7 @@ export function loadBars(sym: string, last: number): Promise<BarSet | null> {
   const key = `${sym}|${last}`; const hit = cache.get(key); if (hit) return hit;
   const p = (async (): Promise<BarSet | null> => {
     const s = encodeURIComponent(sym);
-    for (const dir of ["ipo_series", "ep_series"]) { const j = await getJson<SeriesFile>(`/data/${dir}/${s}.json`); const set = j ? fromSeries(j, `${dir}/${sym}.json`) : null; if (set) return set; }
+    for (const dir of ["bars", "ipo_series", "ep_series"]) { const j = await getJson<SeriesFile>(`/data/${dir}/${s}.json`); const set = j ? fromSeries(j, `${dir}/${sym}.json`) : null; if (set) return set; }
     rtsP ??= getJson<RtsFile>("/data/rts_ohlc.json");
     const rb = (await rtsP)?.bars?.[sym];
     if (rb && rb.length >= 2) { const bars = rb.map((b) => ({ ...b })); return { kind: "ohlc", bars, avgs: withAvgs(bars, []), rs: null, src: "rts_ohlc.json" }; }

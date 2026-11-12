@@ -46,7 +46,7 @@ export function Candles({ sym, last, levels = [], height = 320, el = "CANDLES" }
       s.setData(set.bars.map((b, k) => ({ time: b.t as Time, value: set.rs![k] })).filter((p): p is { time: Time; value: number } => typeof p.value === "number"));
     }
     if (on.lv) for (const l of levels) candles.createPriceLine({ price: l.price, color: l.tone === "stop" ? "#c77700" : l.tone === "zone" ? "#7fbfa0" : "#141413", lineWidth: l.tone === "trigger" ? 2 : 1, lineStyle: l.tone === "trigger" ? LineStyle.Solid : LineStyle.Dashed, axisLabelVisible: true, title: l.k });
-    chart.timeScale().fitContent();
+    if (set.bars.length > 130) chart.timeScale().setVisibleLogicalRange({ from: set.bars.length - 110, to: set.bars.length + 2 }); else chart.timeScale().fitContent();   // open on the last five months; drag or scroll for the rest
     const idx = new Map(set.bars.map((b, i) => [b.t, i]));
     chart.subscribeCrosshairMove((p) => { const i = p.time != null ? idx.get(String(p.time)) : undefined; setHi(i ?? null); });
     return () => chart.remove();

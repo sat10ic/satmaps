@@ -8,7 +8,7 @@ import { sizeParts } from "@/lib/deskData";
 import { PART_ORDER, tipProps, TipProvider, useTip } from "./dash";
 import { Candles } from "@/components/charts/Candles";
 import { BreadthLine, EdgeSlopes, Timing, type MonitorFile } from "./DeskForms";
-import { StalkMap, StalkRows, ThemeMap, type StalkFile } from "./DeskStalk";
+import { FollowUp, StalkMap, StalkRows, ThemeMap, type FollowFile, type StalkFile } from "./DeskStalk";
 import { EngineChips, Router, useJson, type ExitFile, type TeachersFile } from "./Router";
 import { loadBars, type BarSet } from "@/lib/bars";
 import { REGIME_WORD, type EdgeBookFile, type EdgeFamily } from "./EdgeBook";
@@ -192,7 +192,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   const best = [...here].sort((a, b) => (b.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0) - (a.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0))[0];
   const bestCell = best && tonightReg ? best.by_regime[tonightReg] : undefined;
   const focus = cv?.focus ?? [], bench = cv?.bench ?? [];
-  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"), stalk = useJson<StalkFile>("stalk.json"); const [stk, setStk] = useState<string | null>(null); const hotThemes = (stalk?.themes ?? []).filter((x) => x.state.startsWith("quiet buying, price")); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
+  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"), stalk = useJson<StalkFile>("stalk.json"), follow = useJson<FollowFile>("followup.json"); const [stk, setStk] = useState<string | null>(null); const hotThemes = (stalk?.themes ?? []).filter((x) => x.state.startsWith("quiet buying, price")); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
   const cur = focus.find((r) => r.s === sel) ?? focus[0] ?? null;
   const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
   const p = sizeParts(Number(d.st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
@@ -236,6 +236,12 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
             <p className="dc-sub" title={stalk.sign_rule}>{stalk.theme_cuts?.rule}</p>
           </Card>
           </> : null}
+
+          {follow?.rows?.length && follow._meta ? (() => { const bl = follow.counts?.by_list ?? {}, st = bl["stalk list"], w = bl["watch list"]; const n = follow._meta.sessions_after.length; return (
+          <Card el="DC-FOLLOW" span="is-12" title={`${n} ${n === 1 ? "session" : "sessions"} on: ${st ? `${st.triggered} of ${st.n} stalk names closed strong above their trigger` : ""}${st && w ? "; " : ""}${w ? `${w.stopped} of ${w.n} watch names stopped out` : ""}`}
+            sub={<>Lists made on the {day(follow._meta.base_session)} close, prices to {day(follow._meta.asof)} from NSE’s daily file · each line runs from the close then to the close now, measured from the name’s own trigger · the lists themselves are not rebuilt here · not enough sessions yet to judge the lists</>}>
+            <FollowUp f={follow} onOpen={onOpen} />
+          </Card>); })() : null}
 
           <Card el="DC-ROUTER" span="is-12" title="Tonight’s market state decides which rules run" sub={<>One square per rule, in four coach lanes · the state switches rules on and off and changes how a trade is managed · flip the state to see the other playbook · coach rules are untested here: they point attention, the edge card below is the evidence</>}>
             <Router t={teachers} x={exits} smallMid={(d.ds?.state?.effective_state as string | undefined) ?? null} />
