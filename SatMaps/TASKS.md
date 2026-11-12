@@ -10,6 +10,18 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 12 Nov 2026 — what happens after a listed name fires; daily "fired" list (cloud session)
+
+Attribution-ID: attr-satmaps-cloud-fired-20261112-020
+
+- [x] **Fire study** in `stalk_hindcast.py` (`fires` block; 401 sessions, 13 Mar 2025 to 29 Oct 2026). Fire = a close at or above the prior 20-session high in the top 30% of the day's range. 10-session move over the median liquid stock:
+  - names listed in any of the 5 sessions before (884 fires on 319 days): from the fire close +1.40% (range +0.43 to +2.54); **from the next open +1.04% (+0.10 to +2.15)**. Rising +1.76% (+0.78 to +3.01), 393 fires; choppy +0.54% (-0.93 to +2.05), 320 fires; falling +0.55% (-2.32 to +4.21), 171 fires.
+  - candidates never listed (5,111 fires): next open +0.42% (-0.01 to +0.92). Other liquid stocks (7,928): +0.28% (-0.12 to +0.76).
+  - next open vs the fire close: +0.54% (+0.44 to +0.64) for listed names. The fire day's low was touched within 10 sessions in 62 of 100 cases (risk to that low 4.65% on average). The R averages in the file are distorted by very small ranges in the "other" group and are not used on the face.
+- [x] **`build_stalk_live.py` writes `fired`**: names from the last five stalk lists that fired on any of the last 3 sessions, with fire close, trigger, buy-up-to (trigger + half a normal day), stop (fire day's low), risk, latest close, zone now, stopped or not. 12 Nov close: ATHERENERG fired today (close 1,923, trigger 1,904.5, low 1,869, risk 2.81%, inside the buy zone); from 9 Nov: SOUTHBANK +4.5% (past the buy zone), DRREDDY +0.1%, LAURUSLABS -2.2% (back under the trigger).
+- [x] **DESK card `DC-FIRED`** (track per name: stop tick, trigger, buy zone, fire close to latest close) with the replay sentence for tonight's market state. Chart labels can no longer leave their plot; marks at the edge of a track stay inside it. Evidence: `verify_desk_clean.cjs` 87 of 87; checker r204 all PASS except `fitsOneViewport`; vitest 775/776 (known baseline).
+- [ ] In choppy markets (tonight's state) acting on a fire is NOT supported by the replay (range includes zero); the card prints that range. The watch list (8 Nov payload) is still on the DESK below; whether the fired list should replace it as the action list is an owner decision.
+
 ## 12 Nov 2026, evening — lists graded on the 12 Nov close (cloud session, scheduled run)
 
 Attribution-ID: attr-satmaps-cloud-evening-20261112-019

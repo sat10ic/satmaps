@@ -77,6 +77,17 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
         check(okS && okP && early.includes(`${Math.round(SKh.all.stop_top.mean * 100)} of 100`) && (await page.locator('[data-el=DC-STALK-EVID] h3').first().innerText()).includes(`${Math.round(SKh.all.fired_diff.mean * 100)} more in 100`), `${t} stalk replay evidence = hindcast file (fire rates by market state, extra move, part links, early-stop rate)`, JSON.stringify(Object.fromEntries(Object.entries(ev).map(([k, v]) => [k, `${Math.round(v[1] * 100)}>${Math.round(v[0] * 100)}`]))));
       }
     }
+    /* fired list: rows against stalk.json fired; the evidence sentence carries the replay's own fire count */
+    {
+      const SKf = data('stalk.json');
+      if (SKf.fired) {
+        const fr = await page.$$eval('[data-el=DC-FIRED-ROWS] .dc-fw[data-sym]', (els) => Object.fromEntries(els.map((e) => [e.dataset.sym, [Number(e.dataset.last), Number(e.dataset.move)]])));
+        const ttl = await page.locator('[data-el=DC-FIRED] h2').innerText(), nToday = SKf.fired.filter((x) => x.sessions_ago === 0).length;
+        const W = { BULL: 'rising', CHOP: 'choppy', BEAR: 'falling' }[SKf.regime.label], fb = SKf.hindcast && SKf.hindcast.fires ? SKf.hindcast.fires[W] : null;
+        const ev = fb ? await page.locator('[data-el=DC-FIRED-EVID]').innerText() : '';
+        check(Object.keys(fr).length === SKf.fired.length && SKf.fired.every((x) => fr[x.s] && fr[x.s][0] === x.last && fr[x.s][1] === x.since_pct) && (nToday ? ttl.startsWith(`${nToday} stalk`) : ttl.startsWith('No stalk name fired')) && (!fb || (ev.includes(fb.listed.fires.toLocaleString('en-IN')) && ev.includes(`${Math.abs(fb.listed.o.mean * 100).toFixed(1)}%`))), `${t} fired list = stalk.json (names, latest close, move since the fire) and its replay sentence = the fire study`, ttl);
+      }
+    }
     /* follow-up since the list session: every row against followup.json; the headline counts are the file's */
     {
       const FU = data('followup.json'); await page.waitForSelector('[data-el=DC-FOLLOW-ROWS] [data-sym]', { timeout: 15000 }).catch(() => {});

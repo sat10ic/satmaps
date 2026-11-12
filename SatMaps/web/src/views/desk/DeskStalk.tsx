@@ -8,11 +8,12 @@
    The score orders attention; only "strong" and theme breadth have measured evidence in this repo and the card says so. Display only. */
 import { tipProps, useTip } from "./dash";
 
+export interface FiredRow { s: string; theme: string | null; fired_on: string; sessions_ago: number; fire_close: number; trigger: number; buy_up_to: number; stop: number; risk_pct: number; last: number; since_pct: number; stopped: boolean; zone_now: string; days_listed_before: number }
 export interface StalkPart { k: string; points: number; max: number; why: string }
 export interface StalkRow { s: string; theme: string | null; score: number; parts: StalkPart[]; last: number; trigger: number; below_adr: number; adr_pct: number; coil3_adr: number; linear_pct: number | null; rs63: number; quiet_signs: number; early_stop_pct: number; plan_stop_pct: number | null; quiet_run: number; theme_state: string | null; early_entry_tested: boolean; days_on_list: number }
 export interface StalkTheme { theme: string; n: number; quiet_n: number; quiet_pct: number; move10_pct: number | null; strong_pct: number; state: string; stalk_names: string[] }
 export interface StalkFile { _meta?: { session?: string; note?: string; ledger_sessions?: number; mode?: string }; stand_aside?: boolean; evidence?: Record<string, string>; gates?: string; counts?: { liquid: number; passed_gates: number; listed: number; themes: number; themes_quiet_unmoved: number };
-  early_entry?: { name: string; regime: string; verdict: string; mean_net_r: number; n: number } | null; theme_cuts?: { quiet_pct_top_quarter: number; market_move10_pct: number; rule: string }; sign_rule?: string; stocks?: StalkRow[]; themes?: StalkTheme[]; hindcast?: Hindcast | null; regime?: { label?: string } | null }
+  early_entry?: { name: string; regime: string; verdict: string; mean_net_r: number; n: number } | null; theme_cuts?: { quiet_pct_top_quarter: number; market_move10_pct: number; rule: string }; sign_rule?: string; stocks?: StalkRow[]; themes?: StalkTheme[]; fired?: FiredRow[]; fired_rule?: string; hindcast?: Hindcast | null; regime?: { label?: string } | null }
 
 const n2 = (v: number) => v.toLocaleString("en-IN", { maximumFractionDigits: v >= 1000 ? 0 : 2 });
 type Box = { x0: number; y0: number; x1: number; y1: number };
@@ -25,7 +26,9 @@ function placeLabels(pts: { id: string; cx: number; cy: number; r: number; text:
       { x: q.cx + g, y: q.cy + 4, a: "start", b: { x0: q.cx + g - 2, y0: q.cy - 8, x1: q.cx + g + w, y1: q.cy + 8 } }, { x: q.cx - g, y: q.cy + 4, a: "end", b: { x0: q.cx - g - w, y0: q.cy - 8, x1: q.cx - g + 2, y1: q.cy + 8 } },
       { x: q.cx, y: q.cy - g, a: "middle", b: { x0: q.cx - w / 2, y0: q.cy - g - 13, x1: q.cx + w / 2, y1: q.cy - g + 2 } }, { x: q.cx, y: q.cy + g + 11, a: "middle", b: { x0: q.cx - w / 2, y0: q.cy + g - 2, x1: q.cx + w / 2, y1: q.cy + g + 13 } },
       { x: q.cx + g, y: q.cy + 18, a: "start", b: { x0: q.cx + g - 2, y0: q.cy + 7, x1: q.cx + g + w, y1: q.cy + 22 } }, { x: q.cx - g, y: q.cy - 10, a: "end", b: { x0: q.cx - g - w, y0: q.cy - 22, x1: q.cx - g + 2, y1: q.cy - 7 } }];
-    const ok = c.find((k) => k.b.x0 > b.x0 && k.b.x1 < b.x1 && k.b.y0 > b.y0 && k.b.y1 < b.y1 && !boxes.some((bx) => hit(bx, k.b))) ?? c[0]!; out.set(q.id, ok); boxes.push(ok.b); }
+    const inside = (k: { b: Box }) => k.b.x0 > b.x0 && k.b.x1 < b.x1 && k.b.y0 > b.y0 && k.b.y1 < b.y1;
+    const ok = c.find((k) => inside(k) && !boxes.some((bx) => hit(bx, k.b))) ?? c.find(inside);   // never outside the plot; no free spot inside = no label (the hover names it)
+    if (ok) { out.set(q.id, ok); boxes.push(ok.b); } }
   return out;
 }
 
@@ -44,10 +47,10 @@ export function StalkMap({ rows, sel, onPick }: { rows: StalkRow[]; sel: string 
       {[1.5, 1, 0.5].filter((v) => v < x0 && v > x1).map((v) => <g key={v}><line x1={X(v)} x2={X(v)} y1={H - B} y2={H - B + 5} className="dc-tax is-trig" /><text x={X(v)} y={H - B + 18} textAnchor="middle" className="dc-tick" data-chart-label="1">{v}×</text></g>)}
       <text x={6} y={12} className="dc-tick" data-chart-label="1">straighter ↑ (of 100 liquid stocks)</text>
       <text x={W - R} y={H - 5} textAnchor="end" className="dc-tick" data-chart-label="1">tighter → last 3 days’ span, in normal days</text><text x={L} y={H - 5} className="dc-tick" data-chart-label="1">dot size = normal daily range</text>
-      {rows.map((r) => { const p = pts.find((q) => q.id === r.s)!, lb = lab.get(r.s)!, hot = !!r.theme_state?.startsWith("quiet buying, price"); return (
+      {rows.map((r) => { const p = pts.find((q) => q.id === r.s)!, lb = lab.get(r.s), hot = !!r.theme_state?.startsWith("quiet buying, price"); return (
         <g key={r.s} className={`dc-smdot${hot ? " is-hot" : ""}${sel === r.s ? " is-sel" : ""}`} data-sym={r.s} data-x={r.coil3_adr} data-y={r.linear_pct ?? ""} data-hot={hot ? 1 : 0} tabIndex={0} role="button" onClick={() => onPick(r.s)} onKeyDown={(e) => { if (e.key === "Enter") onPick(r.s); }}
           {...tipProps(tip, `${r.s} · stalk score ${r.score}`, [[`${r.coil3_adr}× a normal day`, "last 3 days’ span"], [r.linear_pct == null ? "not read" : `straighter than ${r.linear_pct} in 100`, "trend"], [`${r.adr_pct}%`, "normal daily range"], [`${r.below_adr} normal days`, "under its trigger"], [r.theme ?? "not read", "theme"], [r.theme_state ?? "theme too small to judge", "theme money"]])}>
-          <circle cx={p.cx} cy={p.cy} r={p.r} /><text x={lb.x} y={lb.y} textAnchor={lb.a} data-chart-label="1">{r.s}</text>
+          <circle cx={p.cx} cy={p.cy} r={p.r} />{lb && <text x={lb.x} y={lb.y} textAnchor={lb.a} data-chart-label="1">{r.s}</text>}
         </g>); })}
     </svg>
   );
@@ -103,12 +106,12 @@ export function ThemeMap({ themes, cuts }: { themes: StalkTheme[]; cuts: StalkFi
 export interface FollowRow { s: string; list: string; trigger: number; max_buy: number | null; stop: number | null; base_close: number; last: number; move_pct: number; status: string; fired_on: string | null; stopped: boolean; days: { d: string; c: number; h: number; l: number; events: string[] }[] }
 export interface FollowFile { _meta?: { base_session: string; asof: string; sessions_after: string[]; note?: string }; counts?: { names: number; triggered: number; stopped: number; by_list?: Record<string, { n: number; triggered: number; stopped: number; up: number }> }; rows?: FollowRow[] }
 const dm = (t: string) => { const [, m, d] = t.split("-"); return `${Number(d)} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(m) - 1]}`; };
-export function FollowUp({ f, onOpen }: { f: FollowFile; onOpen: (s: string) => void }) {
+export function FollowUp({ f, onOpen, el = "DC-FOLLOW-ROWS", legendA, legendB }: { f: FollowFile; onOpen: (s: string) => void; el?: string; legendA?: string; legendB?: string }) {
   const tip = useTip(); const rows = f.rows ?? []; const LO = -8, HI = 10;
-  const P = (v: number) => `${((Math.max(LO, Math.min(HI, v)) - LO) / (HI - LO)) * 100}%`, pc = (px: number, r: FollowRow) => (px / r.trigger - 1) * 100;
-  const lists = ["watch list", "next in line", "stalk list", "past its buy zone"].filter((k) => rows.some((r) => r.list === k));
+  const P = (v: number) => `calc(6px + ${((Math.max(LO, Math.min(HI, v)) - LO) / (HI - LO)).toFixed(4)} * (100% - 12px))`, pc = (px: number, r: FollowRow)   /* 6 px inset each side so a mark at the edge stays inside the track */ => (px / r.trigger - 1) * 100;
+  const lists = [...new Set(rows.map((r) => r.list))];   // in the file's own order
   return (
-    <div className="dc-follow" data-el="DC-FOLLOW-ROWS" data-n={rows.length}>
+    <div className="dc-follow" data-el={el} data-n={rows.length}>
       {lists.map((k) => (
         <div key={k} className="dc-fw-g" data-list={k}>
           <h3 className="dc-fw-h" data-share="label">{k[0]!.toUpperCase() + k.slice(1)}</h3>
@@ -126,7 +129,7 @@ export function FollowUp({ f, onOpen }: { f: FollowFile; onOpen: (s: string) => 
               <span className="dc-fw-w" data-share="label">{r.status.replace(/(\d{4})-(\d{2})-(\d{2})/, (_m, _y, mo: string, d: string) => `${Number(d)} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(mo) - 1]}`)}</span>
             </div>); })}
         </div>))}
-      <p className="dc-key" data-chart-label="1"><span><i className="dc-fw-ka" />close on {dm(f._meta!.base_session)}</span><span><i className="dc-fw-kb" />close on {dm(f._meta!.asof)}</span><span><i className="dc-fw-kt" />its trigger</span><span><i className="dc-fw-kz" />buy zone</span><span><i className="dc-fw-ks" />stop</span><span className="dc-key-r">scale: {LO}% to +{HI}% from the trigger</span></p>
+      <p className="dc-key" data-chart-label="1" data-share="legend"><span><i className="dc-fw-ka" />{legendA ?? `close on ${dm(f._meta!.base_session)}`}</span><span><i className="dc-fw-kb" />{legendB ?? `close on ${dm(f._meta!.asof)}`}</span><span><i className="dc-fw-kt" />its trigger</span><span><i className="dc-fw-kz" />buy zone</span><span><i className="dc-fw-ks" />stop</span><span className="dc-key-r">scale: {LO}% to +{HI}% from the trigger</span></p>
     </div>
   );
 }
@@ -137,7 +140,8 @@ export function FollowUp({ f, onOpen }: { f: FollowFile; onOpen: (s: string) => 
    90% range). Numbers are the file's; nothing is recomputed here. */
 interface HcStat { mean: number; lo: number; hi: number; days: number }
 type HcBlock = { days: number; note?: string } & Partial<Record<string, HcStat>>;
-export interface Hindcast { _meta: { scored_days: number; scored_from: string; scored_to: string; horizon_sessions: number; list_size: number; replica_note: string; interval: string }; states: Record<string, number>; all: HcBlock; by_state: Record<string, HcBlock> }
+interface FireGroup { fires: number; days_with_a_fire: number; c: HcStat | null; o: HcStat | null; hit: HcStat | null; gap: HcStat | null; risk: HcStat | null }
+export interface Hindcast { fires?: Record<string, { days: number; listed: FireGroup; candidate: FireGroup; other: FireGroup } | string>; _meta: { scored_days: number; scored_from: string; scored_to: string; horizon_sessions: number; list_size: number; replica_note: string; interval: string }; states: Record<string, number>; all: HcBlock; by_state: Record<string, HcBlock> }
 export function StalkEvidence({ hc, now }: { hc: Hindcast; now: string | null }) {
   const tip = useTip(); const a = hc.all; if (!a.fired_top || !a.fired_rest) return null;
   const rowsS: [string, HcBlock][] = [["all sessions", a], ...(["rising", "choppy", "falling"] as const).map((k) => [k, hc.by_state[k]!] as [string, HcBlock])];
@@ -173,4 +177,12 @@ export function StalkEvidence({ hc, now }: { hc: Hindcast; now: string | null })
       </div>
     </div>
   );
+}
+
+
+/* fired rows drawn with the follow-up track: ring = the fire-day close, dot = the latest close, measured from the trigger */
+export function firedAsFollow(fired: FiredRow[], session: string): FollowFile {
+  return { _meta: { base_session: session, asof: session, sessions_after: [] },
+    rows: fired.map((x) => ({ s: x.s, list: x.sessions_ago === 0 ? "fired today" : `fired ${dm(x.fired_on)}`, trigger: x.trigger, max_buy: x.buy_up_to, stop: x.stop, base_close: x.fire_close, last: x.last, move_pct: x.since_pct,
+      status: x.stopped ? "stopped: touched the fire day’s low" : x.sessions_ago === 0 ? `${x.zone_now} · risk ${x.risk_pct}%` : x.zone_now, fired_on: x.fired_on, stopped: x.stopped, days: [] })) };
 }

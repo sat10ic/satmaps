@@ -8,7 +8,7 @@ import { sizeParts } from "@/lib/deskData";
 import { PART_ORDER, tipProps, TipProvider, useTip } from "./dash";
 import { Candles } from "@/components/charts/Candles";
 import { BreadthLine, EdgeSlopes, Timing, type MonitorFile } from "./DeskForms";
-import { FollowUp, StalkEvidence, StalkMap, StalkRows, ThemeMap, type FollowFile, type StalkFile } from "./DeskStalk";
+import { firedAsFollow, FollowUp, StalkEvidence, StalkMap, StalkRows, ThemeMap, type FollowFile, type StalkFile } from "./DeskStalk";
 import { EngineChips, Router, useJson, type ExitFile, type TeachersFile } from "./Router";
 import { loadBars, type BarSet } from "@/lib/bars";
 import { REGIME_WORD, type EdgeBookFile, type EdgeFamily } from "./EdgeBook";
@@ -238,6 +238,16 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
             <p className="dc-sub" title={stalk.sign_rule}>{stalk.theme_cuts?.rule}</p>
           </Card>
           </> : null}
+
+          {stalk?.fired && stalk._meta?.session ? (() => { const fr = stalk.fired, today = fr.filter((x) => x.sessions_ago === 0), stW = stalk.regime?.label ? REGIME_WORD[stalk.regime.label] ?? null : null;
+            const fb = stW && stalk.hindcast?.fires ? stalk.hindcast.fires[stW] : null, g = fb && typeof fb !== "string" ? fb.listed : null, fa = stalk.hindcast?.fires?.all, ga = fa && typeof fa !== "string" ? fa.listed : null;
+            const pc = (x: { mean: number; lo: number; hi: number } | null | undefined) => (x ? `${x.mean >= 0 ? "+" : "−"}${Math.abs(x.mean * 100).toFixed(1)}% (${(x.lo * 100).toFixed(1)} to ${(x.hi * 100).toFixed(1)})` : "not measured");
+            return (
+          <Card el="DC-FIRED" span="is-12" title={today.length ? `${today.length} stalk ${today.length === 1 ? "name" : "names"} fired on the ${day(stalk._meta.session)} close` : `No stalk name fired on the ${day(stalk._meta.session)} close`}
+            sub={<>Fired = a name from the last five stalk lists closing at or above its trigger, near the day’s high · ring = that close, dot = the latest close · tick = the fire day’s low (the stop) · shaded = still buyable</>}>
+            {fr.length ? <FollowUp f={firedAsFollow(fr, stalk._meta.session)} onOpen={onOpen} el="DC-FIRED-ROWS" legendA="close on the fire day" legendB="latest close" /> : <p className="dc-none">Nothing fired in the last three sessions.</p>}
+            {g && ga && <p className="dc-sub" data-el="DC-FIRED-EVID">{`Replay, ${stW} markets (${g.fires.toLocaleString("en-IN")} fires): bought at the next open, listed names that fired gained ${pc(g.o)} more than the median stock over 10 sessions; all markets ${pc(ga.o)} over 10 sessions. The next open was ${pc(ga.gap)} above the fire close that session on average, and the fire day’s low was touched in ${Math.round((ga.hit?.mean ?? 0) * 100)} of 100 cases within 10 sessions.`}</p>}
+          </Card>); })() : null}
 
           {follow?.rows?.length && follow._meta ? (() => { const bl = follow.counts?.by_list ?? {}, st = bl["stalk list"], w = bl["watch list"]; const n = follow._meta.sessions_after.length; return (
           <Card el="DC-FOLLOW" span="is-12" title={`${n} ${n === 1 ? "session" : "sessions"} on: ${st ? `${st.triggered} of ${st.n} stalk names closed strong above their trigger` : ""}${st && w ? "; " : ""}${w ? `${w.stopped} of ${w.n} watch names stopped out` : ""}`}

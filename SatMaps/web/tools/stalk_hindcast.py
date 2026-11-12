@@ -53,10 +53,30 @@ def boot(vals_by_day, days, n=2000, block=H, seed=7):
 def main():
     P = load_panel(); dates, T, N = P.dates, P.T, P.N; AC, AL, AH, cir = P.AC, P.AL, P.AH, P.cir
     day_stats, state_of = {}, {}
+    recent_top, recent_gate, fire_stats = [], [], {}     # last 5 sessions' listed names and candidates, for the fire study
     for t in range(63, T - H):
         S = score_day(P, t)
         if S is None: continue
         state_of[dates[t]] = S["state"]; gate, score, rs, adr, coil, lin, signs, pivot, below, p_theme = (S[k] for k in ("gate", "score", "rs", "adr", "coil", "lin", "signs", "pivot", "below", "p_theme"))
+        # ---- fire study (12 Nov): what happens AFTER a strong close above the trigger, by where the name came from ----
+        # fire = close at or above the prior 20-session high, in the top 30% of the day's range, liquid. Groups: listed in any of the
+        # previous 5 sessions' top 12; a candidate (passed the gates) in those sessions but never listed; any other liquid stock.
+        fire = S["liq"] & (AC[t] >= pivot) & (cir[t] >= 0.7) & np.isfinite(AC[t + H]) & np.isfinite(P.AO[t + 1])
+        if recent_top:
+            fw_c, fw_o = AC[t + H] / AC[t] - 1, AC[t + H] / P.AO[t + 1] - 1
+            mc, mo = np.nanmedian(fw_c[S["liq"]]), np.nanmedian(fw_o[S["liq"]])
+            st_f = AL[t]; rk = AC[t] - st_f; hit_f = np.nanmin(AL[t + 1:t + H + 1], axis=0) <= st_f
+            r_f = np.where(rk > 0, np.where(hit_f, -1.0, (AC[t + H] - AC[t]) / rk), np.nan); gap = P.AO[t + 1] / AC[t] - 1
+            listed = np.zeros(N, bool); cand = np.zeros(N, bool)
+            for a_ in recent_top: listed[a_] = True
+            for a_ in recent_gate: cand[a_] = True
+            cand &= ~listed; fs = {}
+            for nm, m in (("listed", fire & listed), ("candidate", fire & cand), ("other", fire & ~listed & ~cand)):
+                fs[f"n_{nm}"] = int(m.sum())
+                if m.sum() >= 1: fs.update({f"c_{nm}": float(np.nanmean(fw_c[m]) - mc), f"o_{nm}": float(np.nanmean(fw_o[m]) - mo), f"r_{nm}": float(np.nanmean(r_f[m])), f"hit_{nm}": float(hit_f[m].mean()), f"gap_{nm}": float(np.nanmean(gap[m])), f"risk_{nm}": float(np.nanmean((rk / AC[t])[m]))})
+            fire_stats[dates[t]] = fs
+        g0 = np.where(gate)[0]; recent_top.append(g0[np.argsort(-score[g0], kind="stable")][:TOP_N]); recent_gate.append(g0)
+        recent_top, recent_gate = recent_top[-5:], recent_gate[-5:]
         # outcomes over the next H sessions
         fwd = AC[t + H] / AC[t] - 1
         fut = slice(t + 1, t + H + 1)
@@ -102,11 +122,19 @@ def main():
         out["tight_in_base"]["median_names_a_day"] = float(np.median([day_stats[d]["tb_n"] for d in ds]))
         out["tight_in_base"]["rule"] = "candidates within one normal day under the trigger whose 20-session range is no deeper than the day's median candidate; tight = last 3 days span one normal day or less"
         return out
+    def fire_block(sel):
+        ds = [d for d in sorted(fire_stats) if sel(d)]; out = {"days": len(ds)}
+        for nm in ("listed", "candidate", "other"):
+            out[nm] = {"fires": int(sum(fire_stats[d].get(f"n_{nm}", 0) for d in ds)), "days_with_a_fire": int(sum(1 for d in ds if fire_stats[d].get(f"n_{nm}", 0) > 0)),
+                       **{k: boot({d: fire_stats[d][f"{k}_{nm}"] for d in ds if f"{k}_{nm}" in fire_stats[d]}, [d for d in ds if f"{k}_{nm}" in fire_stats[d]]) for k in ("c", "o", "r", "hit", "gap", "risk")}}
+        return out
     doc = {"_meta": {"built_by": "web/tools/stalk_hindcast.py", "sessions_in_store": T, "first": dates[0], "last": dates[-1], "scored_days": len(days), "scored_from": days[0] if days else None, "scored_to": days[-1] if days else None,
                      "horizon_sessions": H, "list_size": TOP_N,
                      "replica_note": "Parts recomputed from NSE daily files; trigger = prior 20-session high (the nightly uses plan pivots); base-contracting points not replicated; theme map = tonight's, applied to the past; early R is gross of costs.",
                      "interval": "90% from a 10-session block bootstrap over days"},
            "states": {s: sum(1 for d in days if state_of[d] == s) for s in ("rising", "choppy", "falling")},
+           "fires": {"rule": "fire = a close at or above the prior 20-session high in the top 30% of the day's range. listed = on the top 12 in any of the previous 5 sessions; candidate = passed the gates in those sessions, never listed; other = any other liquid stock. c / o = 10-session move over the median liquid stock from the fire close / from the next open; r = result in units of risk with the stop at the fire day's low (gross); hit = share that touched that stop; gap = next open vs the fire close; risk = fire close to the day's low.",
+                     "all": fire_block(lambda d: True), **{s_: fire_block(lambda d, s_=s_: state_of.get(d) == s_) for s_ in ("rising", "choppy", "falling")}},
            "all": block(lambda d: True), "by_state": {s: block(lambda d, s=s: state_of[d] == s) for s in ("rising", "choppy", "falling")}}
     (DATA / "stalk_hindcast.json").write_text(json.dumps(doc, indent=1), encoding="utf-8")
     def show(name, b):
@@ -118,6 +146,11 @@ def main():
         tb = b["tight_in_base"]; g2 = lambda k, pct=False: (lambda x: "n/a" if x is None else (f"{100*x['mean']:+.1f}% [{100*x['lo']:+.1f},{100*x['hi']:+.1f}]" if pct else f"{x['mean']:+.3f} [{x['lo']:+.3f},{x['hi']:+.3f}]"))(tb.get(k))
         print(f"         tight in a base near the trigger ({tb['median_names_a_day']:.0f} names a day): link with firing {g2('ic_fired')} with move {g2('ic_fwd')} | fired tight {g2('fired_tight', True)} loose {g2('fired_loose', True)} diff {g2('fired_diff', True)} | move diff {g2('fwd_diff', True)}")
         print(f"         IC vs fired: score {f('icf_score', False)} strong {f('icf_strong', False)} tight {f('icf_tight', False)} linear {f('icf_linear', False)} quiet {f('icf_quiet', False)} theme {f('icf_theme', False)}")
+    pf = lambda x, pct=True: "n/a" if not x else (f"{100*x['mean']:+.2f}% [{100*x['lo']:+.2f},{100*x['hi']:+.2f}]" if pct else f"{x['mean']:+.3f} [{x['lo']:+.3f},{x['hi']:+.3f}]")
+    for st_ in ("all", "rising", "choppy", "falling"):
+        fb = doc["fires"][st_]
+        for nm in ("listed", "candidate", "other"):
+            x = fb[nm]; print(f"FIRE {st_:8} {nm:9} fires {x['fires']:5} on {x['days_with_a_fire']:3} days | from close {pf(x['c'])} | next open {pf(x['o'])} | gap {pf(x['gap'])} | stop touched {pf(x['hit'])} risk {pf(x['risk'])} | R {pf(x['r'], False)}")
     print(doc["_meta"]["scored_from"], "->", doc["_meta"]["scored_to"], doc["_meta"]["scored_days"], "days", doc["states"])
     show("all", doc["all"])
     for s, b in doc["by_state"].items(): show(s, b)

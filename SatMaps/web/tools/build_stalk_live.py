@@ -26,9 +26,28 @@ def main():
     if S is None: raise SystemExit("latest session cannot be scored (too few liquid or gated names)")
     session = P.dates[t]; top = top_of(P, S); syms = P.syms
     # days on the list: consecutive earlier sessions whose own top 12 held the name
-    prev = []
+    prev, prevS = [], {}
     for u in range(t - 1, max(63, t - LOOKBACK) - 1, -1):
-        Su = score_day(P, u); prev.append(set(syms[j] for j in top_of(P, Su)) if Su is not None else set())
+        Su = score_day(P, u); prev.append(set(syms[j] for j in top_of(P, Su)) if Su is not None else set()); prevS[u] = Su
+    # fired: a listed name (top 12 in any of the 5 sessions before) that closed at or above its trigger in the top 30% of the day's
+    # range, on any of the last 3 sessions. This is the event the replay's fire study measures.
+    idx_of = {s_: j for j, s_ in enumerate(syms)}; fired = []
+    for k in range(0, 3):
+        u = t - k; Su = S if k == 0 else prevS.get(u)
+        if Su is None: continue
+        listed = set().union(*prev[k:k + 5]) if prev[k:k + 5] else set()
+        for s_ in sorted(listed):
+            j = idx_of[s_]
+            if not (Su["liq"][j] and np.isfinite(P.AC[u, j]) and P.AC[u, j] >= Su["pivot"][j] and P.cir[u, j] >= 0.7): continue
+            if any(x["s"] == s_ for x in fired): continue                      # keep the latest fire only
+            fu = P.C[u, j] / P.AC[u, j]; trig = float(Su["pivot"][j] * fu); adr = float(Su["adr"][j]); low = float(P.L[u, j]); fc = float(P.C[u, j]); last = float(P.C[t, j])
+            later_low = float(np.nanmin(P.L[u + 1:t + 1, j])) if u < t else None
+            buy_to = round(trig * (1 + 0.5 * adr / 100), 2)
+            fired.append({"s": s_, "theme": P.th_map.get(s_), "fired_on": P.dates[u], "sessions_ago": k, "fire_close": round(fc, 2), "trigger": round(trig, 2), "buy_up_to": buy_to, "stop": round(low, 2),
+                          "risk_pct": round((fc - low) / fc * 100, 2), "last": round(last, 2), "since_pct": round((last / fc - 1) * 100, 2), "adr_pct": round(adr, 2),
+                          "stopped": bool(later_low is not None and later_low <= low), "zone_now": "back under the trigger" if last < trig else "inside the buy zone" if last <= buy_to else "past the buy zone",
+                          "days_listed_before": sum(1 for ps in prev[k:k + 5] if s_ in ps)})
+    fired.sort(key=lambda x: (x["sessions_ago"], -x["since_pct"]))
     names_th = {v: k for k, v in P.theme_ids.items()}
     themes = []
     for g, q in S["tq"].items():
@@ -87,10 +106,12 @@ def main():
            "counts": {"liquid": int(S["liq"].sum()), "passed_gates": int(S["gate"].sum()), "listed": len(rows), "themes": len(themes), "themes_quiet_unmoved": sum(1 for x in themes if x["state"].startswith("quiet buying, price"))},
            "theme_cuts": {"quiet_pct_top_quarter": round(S["qhi"]), "market_move10_pct": round(S["mkt_mv"] * 100, 2), "rule": "quiet buying = the theme's share of members with 3 or more of 5 quiet-buying signs is in the top quarter of themes (and at least 2 such members); price not moved = the theme's median member rose no more than the median liquid stock over 10 sessions"},
            "sign_rule": "each sign = in the top third of liquid stocks tonight (volume on dips: bottom third)",
+           "fired": fired, "fired_rule": "a name on the stalk list in any of the 5 sessions before, closing at or above its trigger in the top 30% of the day's range, in the last 3 sessions; stop = that day's low; buy-up-to = trigger plus half a normal day",
            "stocks": rows, "themes": themes}
     (PUB / "stalk.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     (DATA / "stalk_lists").mkdir(exist_ok=True); (DATA / "stalk_lists" / f"{session}.json").write_text(json.dumps({"_meta": out["_meta"], "regime": out["regime"], "stocks": rows}, indent=1), encoding="utf-8")
     print(session, S["state"], f"breadth {S['breadth']:.1f}", out["counts"])
+    for x in fired: print(f"  FIRED {x['fired_on']} {x['s']:12} close {x['fire_close']:>9} trig {x['trigger']:>9} stop {x['stop']:>9} risk {x['risk_pct']}% now {x['last']} {x['since_pct']:+.2f}% {x['zone_now']}{' STOPPED' if x['stopped'] else ''}")
     for r in rows: print(f"  {r['score']:3} {r['s']:12} {str(r['theme'])[:28]:28} last {r['last']:>9} trig {r['trigger']:>9} below {r['below_adr']:.2f} adr {r['adr_pct']:.1f} coil {r['coil3_adr']:.2f} signs {r['quiet_signs']} day {r['days_on_list']}")
     for x in themes[:6]: print(f"  T {x['theme'][:34]:34} n {x['n']:3} quiet {x['quiet_n']} ({x['quiet_pct']}%) move10 {x['move10_pct']} {x['state']} {x['stalk_names']}")
 
