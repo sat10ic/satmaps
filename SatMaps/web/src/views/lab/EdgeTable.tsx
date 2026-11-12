@@ -18,6 +18,10 @@ const shade = (c: EdgeCell | undefined): string => {
   return "transparent";
 };
 
+/* Edge-cell counts (cells with an edge / all cells), shared by EdgeTable, EdgePointer and the clean look. */
+export function edgeCounts(b: EdgeBookFile): { keep: number; cells: number } {
+  return { keep: (b.families ?? []).reduce((n, f) => n + REG.filter((r) => f.by_regime[r]?.verdict === "KEEP").length, 0), cells: (b.families ?? []).reduce((n, f) => n + REG.filter((r) => f.by_regime[r]).length, 0) };
+}
 export function EdgeTable() {
   const [b, setB] = useState<EdgeBookFile | null | undefined>(undefined);
   const [sc, setSc] = useState<ScoreFile | null>(null);
@@ -28,8 +32,7 @@ export function EdgeTable() {
   if (b === undefined) return <p className="lb2-grey">Loading the edge table…</p>;
   if (!b || !b.families) return <p className="lb2-grey" data-missing="1">Edge table not built tonight: run web/tools/build_edge_book.py.</p>;
   const tonight = b.regime?.label ?? null;
-  const keep = b.families.reduce((n, f) => n + REG.filter((r) => f.by_regime[r]?.verdict === "KEEP").length, 0);
-  const cells = b.families.reduce((n, f) => n + REG.filter((r) => f.by_regime[r]).length, 0);
+  const { keep, cells } = edgeCounts(b);
   const eraRows = b.families.flatMap((f) => REG.flatMap((r) => { const c = f.by_regime[r] as (EdgeCell & { eras?: Eras | null }) | undefined; return c?.eras?.val_2023_26 ? [{ name: f.name, r, c, e: c.eras }] : []; }));
   return (
     <div className="lbe" data-el="LBE">
@@ -93,12 +96,12 @@ export function EdgeTable() {
   );
 }
 
+export const EDGE_PTR_HOVER = "16-year after-cost trade table, validation from 2020; open the Edge table drawer below for every cell, its eras and its cautions";
 /* One line under the LAB headline: the live test is not the only evidence on file. Counts from edge_book.json. */
 export function EdgePointer() {
   const [b, setB] = useState<EdgeBookFile | null>(null);
   useEffect(() => { fetch("/data/edge_book.json").then((r) => (r.ok ? r.json() : null)).then(setB).catch(() => setB(null)); }, []);
   if (!b?.families) return null;
-  const keep = b.families.reduce((n, f) => n + REG.filter((r) => f.by_regime[r]?.verdict === "KEEP").length, 0);
-  const cells = b.families.reduce((n, f) => n + REG.filter((r) => f.by_regime[r]).length, 0);
-  return <p className="lb2-edgeptr" data-el="LB2-EDGEPTR" title="16-year after-cost trade table, validation from 2020; open the Edge table drawer below for every cell, its eras and its cautions">Backtest since 2020: {keep} of {cells} setup-and-market cells have an edge.</p>;
+  const { keep, cells } = edgeCounts(b);
+  return <p className="lb2-edgeptr" data-el="LB2-EDGEPTR" title={EDGE_PTR_HOVER}>Backtest since 2020: {keep} of {cells} setup-and-market cells have an edge.</p>;
 }

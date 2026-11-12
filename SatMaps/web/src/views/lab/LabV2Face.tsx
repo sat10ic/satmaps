@@ -35,15 +35,21 @@ export function Block({ n, q, children, wide }: { n: number; q: string; children
 }
 
 /* ---------- band ---------- */
+/* Shared with the clean look (LabClean): the band's hover detail and its ribbon cells, one source for both. */
+export const bandDetail = (ds: LabStrip, eff: string | null, phase: string | null): string =>
+  `decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds.state?.small_mid_state}. "In this state" on this page means this mood.${phase ? ` Phase: ${PHASE_WORDS[phase] ?? phase.toLowerCase()} (market_state.json).` : ""}`;
+export function labRibbon(ds: LabStrip | null, cal: LabCal | null, phase: string | null, count: number) {
+  const router = ds?.state?.router ?? null, tonight = String(cal?.tonight_session ?? ds?.session ?? "");
+  return cal?.sessions ? buildRibbon(cal.sessions, tonight, count, { mood: (ds?.tonight_mood?.mood as Mood | undefined) ?? (router ? MOOD_OF_STATE[router] ?? null : null), router, phase }) : [];
+}
 export function LabBand({ ds, cal, phase, small }: { ds: LabStrip | null; cal: LabCal | null; phase: string | null; small: boolean }) {
   const router = ds?.state?.router ?? null, eff = ds?.state?.effective_state ?? ds?.state?.small_mid_state ?? null;
-  const tonight = String(cal?.tonight_session ?? ds?.session ?? "");
-  const cells = useMemo(() => (cal?.sessions ? buildRibbon(cal.sessions, tonight, small ? 40 : 120, { mood: (ds?.tonight_mood?.mood as Mood | undefined) ?? (router ? MOOD_OF_STATE[router] ?? null : null), router, phase }) : []), [cal, tonight, small, ds, router, phase]);
+  const cells = useMemo(() => labRibbon(ds, cal, phase, small ? 40 : 120), [cal, small, ds, phase]);
   if (!ds) return <section className="lb2-band" data-el="LB2-BAND"><p className="lb2-grey">Market read not loaded.</p></section>;
   return (
     <section className="lb2-band" data-el="LB2-BAND">
       <div className="lb2-head">
-        <p className="lb2-h1" data-el="LB2-HEAD-SMALL"><HoverTerm term={`Effective state ${eff ?? "not read"}`} detail={`decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds.state?.small_mid_state}. "In this state" on this page means this mood.${phase ? ` Phase: ${PHASE_WORDS[phase] ?? phase.toLowerCase()} (market_state.json).` : ""}`}>{tierHeadline(eff, "small")}</HoverTerm></p>
+        <p className="lb2-h1" data-el="LB2-HEAD-SMALL"><HoverTerm term={`Effective state ${eff ?? "not read"}`} detail={bandDetail(ds, eff, phase)}>{tierHeadline(eff, "small")}</HoverTerm></p>
         <p className="lb2-h2" data-el="LB2-HEAD-LARGE">{tierHeadline(router, "large")}</p>
       </div>
       <div className="lb2-rib">
@@ -65,6 +71,8 @@ const RUNG_TIP: Record<Rung, string> = {
   UNTESTED: "Untested: no live verdict yet. A pooled study near zero is unproven, not rejected.",
   CONTRADICTED: "Contradicted: live forward paper says it does not work. Only live paper can put an idea here.",
 };
+export const raceHover = (R: ReturnType<typeof paperRace>): string =>
+  `lane_ledgers.json: ${fmtN(R.frozen)} paper entries frozen before the open in ${R.lanesWithEntries} of ${R.lanes} ledgers since ${R.since ?? "?"}; ${fmtN(R.scored)} scored, ${fmtN(R.open)} still open, ${fmtN(R.unscorable)} could not be scored. An idea needs ${20} scored fills before its live verdict can speak.`;
 export function Ladder({ lanes, ledgers }: { lanes: LaneLike[]; ledgers: Record<string, LedgerLaneLike> | null }) {
   if (!lanes.length) return <p className="lb2-grey" data-el="LB2-LADDER">Lane list not loaded · nothing on this block is read yet.</p>;
   const L = ladder(lanes), R = paperRace(ledgers);
@@ -83,7 +91,7 @@ export function Ladder({ lanes, ledgers }: { lanes: LaneLike[]; ledgers: Record<
       ))}
       <p className="lb2-legend" data-chart-label><i className="lb2-sq is-wait" /> paper entries waiting <i className="lb2-sq" /> no paper entries <i className="lb2-sq m-history-no" /> a history study said no <i className="lb2-sq m-history-studied" /> studied in history</p>
       <div className="lb2-race" data-el="LB2-RACE" data-frozen={R.frozen} data-open={R.open} data-scored={R.scored} data-unscorable={R.unscorable}
-        title={`lane_ledgers.json: ${fmtN(R.frozen)} paper entries frozen before the open in ${R.lanesWithEntries} of ${R.lanes} ledgers since ${R.since ?? "?"}; ${fmtN(R.scored)} scored, ${fmtN(R.open)} still open, ${fmtN(R.unscorable)} could not be scored. An idea needs ${20} scored fills before its live verdict can speak.`}>
+        title={raceHover(R)}>
         <span className="lb2-k">Paper since {short(R.since)}</span>
         <span className="lb2-stack" aria-label={`${R.scored} scored, ${R.open} open, ${R.unscorable} could not be scored`}>
           <i className="s-scored" style={{ width: `${seg(R.scored)}%` }} /><i className="s-open" style={{ width: `${seg(R.open)}%` }} /><i className="s-void" style={{ width: `${seg(R.unscorable)}%` }} />
@@ -184,6 +192,10 @@ export function Forest({ studies }: { studies: StudyLike[] }) {
 
 /* ---------- block 4: live ledger ---------- */
 const L_D: [number, number] = [-1.1, 0.5];
+export const brakeRule = (L: LabLedger): string =>
+  `Rule: when the last ${L.brake?.window ?? 40} resolved strike-window buys average below zero, new size in the strike window is cut to ×${L.brake?.strikeMultiplier ?? 0.5}. It needs at least ${L.brake?.minTrades ?? 20} trades and ${L.brake?.minSessions ?? 15} sessions to speak. ${L.brake?.reason ?? ""}`;
+export const curveHover = (curve: [string, number, number][]): string =>
+  `Rolling average result of resolved strike-window buys, ${curve[0]?.[0]} to ${curve[curve.length - 1]?.[0]} (snipe_ledger_summary.json curve.STRIKE). Under zero the brake would cut new size once it has enough sessions.`;
 export function LedgerFace({ L, failed }: { L: LabLedger | null; failed: boolean }) {
   if (!L) return <p className="lb2-grey" data-el="LB2-LEDGER">{failed ? "Ledger not built tonight." : "Loading the ledger…"}</p>;
   const rows = ledgerRows(L.byState);
@@ -192,7 +204,7 @@ export function LedgerFace({ L, failed }: { L: LabLedger | null; failed: boolean
   const brake = brakeLine(L.brake);
   return (
     <div className="lb2-ledger" data-el="LB2-LEDGER" data-rows={rows.length}>
-      <p className="lb2-brake" data-el="LB2-BRAKE" title={`Rule: when the last ${L.brake?.window ?? 40} resolved strike-window buys average below zero, new size in the strike window is cut to ×${L.brake?.strikeMultiplier ?? 0.5}. It needs at least ${L.brake?.minTrades ?? 20} trades and ${L.brake?.minSessions ?? 15} sessions to speak. ${L.brake?.reason ?? ""}`}>{brake ?? "No brake read yet."}</p>
+      <p className="lb2-brake" data-el="LB2-BRAKE" title={brakeRule(L)}>{brake ?? "No brake read yet."}</p>
       <p className="lb2-list-h">all states · since {short(L.firstSession)} · last 40 trades against all history</p>
       {rows.map((r) => (
         <div key={r.key} className={`lb2-drow2${r.key === "STRIKE" ? " is-hero" : ""}`} data-day={r.key} title={r.hover}>
@@ -213,7 +225,7 @@ export function LedgerFace({ L, failed }: { L: LabLedger | null; failed: boolean
         <span>per ₹1 risked</span>
       </div>
       {v.length >= 2 ? (
-        <div className="lb2-spark" data-el="LB2-BRAKE-CURVE" title={`Rolling average result of resolved strike-window buys, ${curve[0]?.[0]} to ${curve[curve.length - 1]?.[0]} (snipe_ledger_summary.json curve.STRIKE). Under zero the brake would cut new size once it has enough sessions.`}>
+        <div className="lb2-spark" data-el="LB2-BRAKE-CURVE" title={curveHover(curve)}>
           <svg viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label="Strike-window rolling average against zero">
             <line x1="0" x2="100" y1={y(0)} y2={y(0)} stroke="var(--text)" strokeDasharray="2 2" strokeWidth="1" vectorEffect="non-scaling-stroke" />
             <polyline fill="none" stroke="var(--text)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" points={v.map((x, i) => `${(i / (v.length - 1)) * 100},${y(x)}`).join(" ")} />

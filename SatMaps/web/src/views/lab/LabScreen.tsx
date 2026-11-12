@@ -37,6 +37,7 @@ import { StockOverlay } from "@/components/foundation/StockOverlay";
 import type { IpoData } from "@/views/ipo/IpoScreen";
 import { Block, LabBand, LabHero, Ladder, MoodStrip, Forest, LedgerFace, LAB_V2_EXPLAIN, type LabStrip, type LabCal, type LabLedger } from "./LabV2Face";
 import type { LedgerLaneLike } from "./labV2";
+import { LabClean } from "./LabClean";
 
 const act = (f: () => void) => ({ role: "button", tabIndex: 0, onClick: f, onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } } });
 interface Cut extends LedgerCutLike { from?: string; to?: string }
@@ -214,21 +215,8 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
   const ORDER: Record<string, number> = { PROVEN: 0, PROMISING: 1, UNPROVEN: 2, UNTESTED: 3 };
   const go = (d: (typeof DOORS)[number]) => { setLabIntent(d.k); onNav(d.to); };
 
-  return (
-    <div className="satmaps-app lb2-root" data-screen="lab-v2">
-      <div className="sm-root"><Masthead current="lab" onNav={onNav} /></div>
-      <HonestyLine screen="lab" el="LB-HON" what="proof: what is tested and what is not" doText="read this before trusting a signal" />
-      <main className="lb2">
-        <LabBand ds={ds.doc} cal={cal.doc} phase={ms.doc?.phase?.value ?? ds.doc?.state?.phase ?? null} small={small} />
-        <LabHero lanes={lanes} />
-        <EdgePointer />
-        <div className="lb2-grid">
-          <Block n={1} q="Where does each idea stand?"><Ladder lanes={lanes} ledgers={led.doc?.lanes ?? null} /></Block>
-          <Block n={2} q="Does it work in this mood?"><MoodStrip ds={ds.doc} ledger={L as LabLedger | null} /></Block>
-          <Block n={3} q="What did the studies find?"><Forest studies={studies} /></Block>
-          <Block n={4} q="Is buying the dip in leaders making money?"><LedgerFace L={L as LabLedger | null} failed={ledgerFailed} /></Block>
-        </div>
-        <p className="coherence-explainer lb2-explain" data-explains="lab">{LAB_V2_EXPLAIN}</p>
+  /* Drawers and LAB › Retired are held here so both looks render the very same elements. */
+  const drawersEl = (
         <div className="lb2-drow" data-el="LB2-DRAWERS">
           <Drawer k="edge" title="Edge table (16 years)">{() => <EdgeTable />}</Drawer>
           <Drawer k="lanes" title="Every lane">{() => (
@@ -387,6 +375,8 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
         </section>
           )}</Drawer>
         </div>
+  );
+  const retiredEl = (<>
       {/* LAB › Retired: every screen's retired v1 views mount here, one line each, unchanged API (each is its own <details className="cm-card lb-retired">). */}
       <details className="lb2-drawer lb2-retired" data-el="LB2-RETIRED" onToggle={(e) => { if (e.currentTarget.open) setRetiredOpen(true); }}>
       <summary>LAB › Retired views</summary>
@@ -400,8 +390,38 @@ export function LabScreen({ onNav }: { onNav: (tab: string) => void }) {
         <RetiredCardViews />
         <RetiredIpoViews L={ipo?.items ?? []} onOpen={setOverlay} session={ipo?.session} />
       </details>
+  </>);
+  const overlayEl = overlay && <StockOverlay sym={overlay} onClose={() => setOverlay(null)} />;
+
+  /* clean look (12 Nov 2026): the same documents and lib functions drawn natively in the DESK's language (LabClean); this component stays the classic look */
+  if (typeof document !== "undefined" && document.documentElement.dataset.look === "clean") return (
+    <div className="satmaps-app dc-root" data-screen="lab-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="lab" onNav={onNav} /></div>
+      <HonestyLine screen="lab" el="LB-HON" what="proof: what is tested and what is not" doText="read this before trusting a signal" />
+      <LabClean lanes={lanes} studies={studies} L={L as LabLedger | null} ledgerFailed={ledgerFailed} ds={ds.doc} cal={cal.doc} phase={ms.doc?.phase?.value ?? ds.doc?.state?.phase ?? null}
+        ledgers={led.doc?.lanes ?? null} explain={LAB_V2_EXPLAIN} drawers={drawersEl} retired={retiredEl} onNav={onNav} />
+      {overlayEl}
+    </div>);
+
+  return (
+    <div className="satmaps-app lb2-root" data-screen="lab-v2">
+      <div className="sm-root"><Masthead current="lab" onNav={onNav} /></div>
+      <HonestyLine screen="lab" el="LB-HON" what="proof: what is tested and what is not" doText="read this before trusting a signal" />
+      <main className="lb2">
+        <LabBand ds={ds.doc} cal={cal.doc} phase={ms.doc?.phase?.value ?? ds.doc?.state?.phase ?? null} small={small} />
+        <LabHero lanes={lanes} />
+        <EdgePointer />
+        <div className="lb2-grid">
+          <Block n={1} q="Where does each idea stand?"><Ladder lanes={lanes} ledgers={led.doc?.lanes ?? null} /></Block>
+          <Block n={2} q="Does it work in this mood?"><MoodStrip ds={ds.doc} ledger={L as LabLedger | null} /></Block>
+          <Block n={3} q="What did the studies find?"><Forest studies={studies} /></Block>
+          <Block n={4} q="Is buying the dip in leaders making money?"><LedgerFace L={L as LabLedger | null} failed={ledgerFailed} /></Block>
+        </div>
+        <p className="coherence-explainer lb2-explain" data-explains="lab">{LAB_V2_EXPLAIN}</p>
+        {drawersEl}
+      {retiredEl}
       </main>
-      {overlay && <StockOverlay sym={overlay} onClose={() => setOverlay(null)} />}
+      {overlayEl}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 // LAB v2 verifier (overhaul v2, 9 Nov 2026). Element manifest from design/ux_overhaul/briefs/V2_LAB_2026-11.md section 7.
-// Usage: UX_BASE=http://127.0.0.1:5206 [UX_CDP=http://127.0.0.1:9233] node tools/ux_overhaul/verify_lab.cjs
+// Usage: UX_BASE=http://127.0.0.1:5206 [UX_OUT=<dir>] [UX_CDP=http://127.0.0.1:9233] node tools/ux_overhaul/verify_lab.cjs
+// Pins the classic look (?desk=classic); the clean look has its own verifier (verify_lab_clean.cjs).
 // Read-only against the app and the payloads; writes design/screens/overhaul/lab/v2_interaction_checks.json and v2_drawers_1600.png / v2_retired_1600.png.
 const { coherenceChecks } = require('./coherence_checks.cjs');
 const fs = require('node:fs');
@@ -12,7 +13,7 @@ function loadPlaywright() {
 }
 const { chromium } = loadPlaywright();
 const root = path.resolve(__dirname, '../..');
-const out = path.join(root, 'design/screens/overhaul/lab');
+const out = process.env.UX_OUT ? path.resolve(process.env.UX_OUT) : path.join(root, 'design/screens/overhaul/lab');
 const data = (f) => JSON.parse(fs.readFileSync(path.join(root, 'web/public/data', f), 'utf8'));
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:5206';
 const checks = [];
@@ -55,7 +56,7 @@ function visuals() {
   const errors = []; page.on('pageerror', (e) => errors.push(e.message));
   const consoleErrors = []; page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)); });
   try {
-    await page.goto(`${BASE}/#lab`);
+    await page.goto(`${BASE}/?desk=classic#lab`);
     await page.waitForSelector('[data-el=LB2-LADDER][data-total]', { timeout: 60000 });
     await page.waitForSelector('[data-el=LB2-MOOD]', { timeout: 30000 });
     await page.waitForSelector('[data-el=LB2-LEDGER][data-rows]', { timeout: 30000 });
