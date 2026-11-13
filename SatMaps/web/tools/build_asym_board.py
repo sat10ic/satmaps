@@ -5,9 +5,9 @@ For every liquid stock (fund-like instruments excluded, as in the map): its type
 from tonight's bars; risk % for an entry at tonight's close (the tested entry is TOMORROW's open, so the real risk moves with the gap);
 the +3R and +5R prices; "room" = distance from tonight's close up to the highest high of the 120 sessions BEFORE tonight, in R of the
 LOW3 stop (how many R of clear air before prior supply; null = already above all of it).
-The board lists a name only when it falls in a passing row tonight AND its stop for that row is inside the tested bounds (risk between
-0.5 and 2.5 normal days; a structure stop tighter than 0.5 normal days is widened to it, as in the test). If no row passes, the board
-is empty and says so, with the three nearest misses. The "geometry" list (small LOW3 risk, near the 20-session high, room above) is
+Round 2 (rule v2): two lists, `edge` (names in EDGE rows) and `lead` (names only in LEAD rows: "beats a random stock; has not been
+shown to make money"), never merged; a name appears once, under its strongest row, and only when its stop for that row is inside the
+tested bounds (risk between 0.5 and 2.5 normal days; tighter is widened to 0.5). If no row is EDGE or LEAD both lists are empty. The "geometry" list (small LOW3 risk, near the 20-session high, room above) is
 shown regardless and is NOT a tested edge.
 Usage: BHAV=<folder> python web/tools/build_asym_board.py
 """
@@ -66,15 +66,16 @@ def tonight_members(P, t, S, Sprev, rows_pass, uni, ty, tv, ctx):
 def main():
     P = load_panel(); t = P.T - 1; date = str(P.dates[t]); S = score_day(P, t); amap = json.loads(MAP.read_text(encoding="utf-8"))
     mm = amap["_meta"]; rows = {r["id"]: r for r in amap["rows"]}
-    meta = {"built_by": "web/tools/build_asym_board.py", "session": date, "map_built_on": mm["generated_on_session"], "map_window": mm["window"], "pass_rule": mm["pass_rule"],
+    meta = {"built_by": "web/tools/build_asym_board.py", "session": date, "map_built_on": mm["generated_on_session"], "map_window": mm["window"], "pass_rule_v2": mm["pass_rule_v2"],
+            "lists": "edge = names in rows that are EDGE under rule v2, each under its strongest row with the row's record. lead = a SUMMARY only (counts, no names): LEAD rows beat a random stock but have not been shown to make money, and together they are too broad to be a list. geometry = small-risk names near their high, not a tested edge.",
             "entry_note": "Risk %, stops and R prices use tonight's close as the entry. The tested trade enters at TOMORROW's open: a gap moves the real risk (a gap up widens it, a gap down narrows it; an open at or under a structure stop was widened to 0.5 normal days in the test).",
             "room_note": "room = (highest high of the 120 sessions before tonight - tonight's close) / LOW3 risk; null = tonight's close is above all of it (no prior supply in 120 sessions).",
             "geometry_note": f"GEOMETRY ONLY, not a tested edge: the {GEOMETRY_N} liquid names with the smallest LOW3 risk % (after the 0.5-normal-day floor; too-wide stops excluded) that sit within {GEO_BELOW:g} normal day of their prior 20-session high (above or below) with at least {GEO_ROOM:g}R of room or no prior supply.",
             "paper_only": True, "not_advice": "A research list for paper trading; no orders."}
     if S is None:
-        OUT.write_text(json.dumps({"_meta": meta | {"status": "tonight's session could not be scored"}, "board": [], "geometry": []}, indent=1), encoding="utf-8"); print("board: session not scored"); return
+        OUT.write_text(json.dumps({"_meta": meta | {"status": "tonight's session could not be scored"}, "edge": [], "lead": [], "geometry": []}, indent=1), encoding="utf-8"); print("board: session not scored"); return
     ctx = ER.prep(P); first = ctx["first"]; AC, AH, AL = P.AC, P.AH, P.AL; f = P.C[t] / AC[t]
-    uni = S["liq"] & ~A.fund_like(P, t); ty = A.stock_types(P, t, S, first); tv = A.traits(P, t, S, ctx["lDQ"]); adr = S["adr"]; js = np.arange(P.N)
+    uni = A.universe(P, t, S); ty = A.stock_types(P, t, S, first); tv = A.traits(P, t, S, ctx["lDQ"]); adr = S["adr"]; js = np.arange(P.N)
     px = AC[t]
     stops = {}
     for sk in ("LOW3", "ADR1", "MID", "CL15", "LOW5P"):
@@ -87,34 +88,41 @@ def main():
         rec = None
         if cell:
             rec = {"row": cell["id"], "n": cell.get("n"), "days": cell.get("days"), "episodes": cell.get("episodes"), "p_3r_pct": (cell.get("p_hit_pct") or {}).get("3R"),
-                   "net_mean_r_half3": cell.get("day_net_mean_r_primary_exit"), "excess_vs_base": (cell.get("excess") or {}).get("HALF3_TRAIL"), "q": cell.get("q"), "passes": cell.get("passes")}
+                   "net_mean_r_half3": cell.get("day_net_mean_r_primary_exit"), "excess_vs_base": (cell.get("excess") or {}).get("HALF3_TRAIL"), "q": cell.get("q"), "tier": cell.get("tier")}
         return {"sym": P.syms[j], "type": A.TYPES[ty[j]], "market": S["state"], "close": r2(P.C[t, j]), "normal_day_pct": r2(adr[j], 2),
                 "low3": {"stop": r2(st3 * c), "risk_pct": r2((px[j] - st3) / px[j] * 100), "widened_to_floor": bool(w3), "too_wide": bool(tw3), "plus3r": r2((px[j] + 3 * (px[j] - st3)) * c), "plus5r": r2((px[j] + 5 * (px[j] - st3)) * c)},
                 "adr1": {"stop": r2(sa * c), "risk_pct": r2((px[j] - sa) / px[j] * 100), "plus3r": r2((px[j] + 3 * (px[j] - sa)) * c), "plus5r": r2((px[j] + 5 * (px[j] - sa)) * c)},
-                "room_r": r2(room[j], 1), "no_prior_supply_120": bool(px[j] >= hi_prior[j]), "below_20d_high_adr": r2(S["below"][j], 2), "cell_record": rec, "passing_rows": row_ids}
-    rows_pass = [rows[i] for i in mm["passing_rows"]]
-    board = []; by = {}
-    if rows_pass:
-        mem = tonight_members(P, t, S, score_day(P, t - 1), rows_pass, uni, ty, tv, ctx)
+                "room_r": r2(room[j], 1), "no_prior_supply_120": bool(px[j] >= hi_prior[j]), "below_20d_high_adr": r2(S["below"][j], 2), "cell_record": rec, "rows_tonight": row_ids}
+    LEAD_WORDS = "beats a random stock; has not been shown to make money"
+    def rec_of(r):
+        return {"row": r["id"], "label": r["label"], "tier": r["tier"], "n": r["n"], "days": r["days"], "episodes": r["episodes"], "own_net_r_half3": r["day_net_mean_r_primary_exit"],
+                "excess_vs_base": r["excess"]["HALF3_TRAIL"], "q": r["q"], **({"plain": LEAD_WORDS} if r["tier"] == "LEAD" else {})}
+    tiered = [rows[i] for i in mm["edge_rows"] + mm["lead_rows"]]; lists = {"edge": [], "lead": []}; by = {}
+    if tiered:
+        mem = tonight_members(P, t, S, score_day(P, t - 1), tiered, uni, ty, tv, ctx)
         for rid, ms in mem.items():
             sk = rows[rid]["stop"]
             for j in ms:
                 if stops[sk][2][j] or not np.isfinite(stops[sk][0][j]): continue          # outside the tested trade (too wide tonight)
-                by.setdefault(j, []).append(rid)
-        board = sorted((card(j, sorted(v)) for j, v in by.items()), key=lambda c: (-len(c["passing_rows"]), c["low3"]["risk_pct"] if c["low3"]["risk_pct"] is not None else 99))
-        meta["status"] = f"{len(rows_pass)} rows pass the written rule; {len(board)} names fall in them tonight with a stop inside the tested bounds"
-        meta["passing_rows"] = [{"id": r["id"], "label": r["label"], "n": r["n"], "days": r["days"], "episodes": r["episodes"], "p_3r_pct": r["p_hit_pct"]["3R"], "net_mean_r_half3": r["day_net_mean_r_primary_exit"],
-                                 "excess_vs_base": r["excess"]["HALF3_TRAIL"], "excess_before_cost": r.get("excess_gross_primary_exit"), "late": r["excess_late"], "q": r["q"], "names_tonight": sum(1 for c in board if r["id"] in c["passing_rows"])} for r in rows_pass]
-    else:
-        meta["status"] = "Nothing passes the written rule. The board is empty on purpose: no names are shown from rows that did not pass."
-    meta["nearest_misses"] = mm["nearest_misses"]
+                by.setdefault(j, []).append(rows[rid])
+        for j, rs_ in by.items():
+            best = sorted(rs_, key=lambda r: (r["tier"] != "EDGE", -r["excess"]["HALF3_TRAIL"]["mean"]))[0]
+            cd = card(j, sorted(r["id"] for r in rs_)); cd["strongest_row"] = rec_of(best)
+            lists["edge" if best["tier"] == "EDGE" else "lead"].append(cd)
+        for k in lists: lists[k].sort(key=lambda c: (-c["strongest_row"]["excess_vs_base"]["mean"], c["low3"]["risk_pct"] if c["low3"]["risk_pct"] is not None else 99))
+    meta["tiers"] = mm["tiers"]; meta["status"] = (f"EDGE rows {len(mm['edge_rows'])}, LEAD rows {len(mm['lead_rows'])}; tonight {len(lists['edge'])} names under EDGE rows and {len(lists['lead'])} under LEAD rows only (counted, not listed)"
+                                                   if tiered else "No row is EDGE or LEAD. Both lists are empty on purpose.")
+    meta["edge_rows"] = [dict(rec_of(rows[i]), names_tonight=sum(1 for c in lists["edge"] if c["strongest_row"]["row"] == i)) for i in mm["edge_rows"]]
+    meta["nearest_misses_v2"] = mm["nearest_misses_v2"]
     geo = []
     with np.errstate(invalid="ignore"):
         rp = (px - stops["LOW3"][0]) / px * 100
         ok = uni & ~stops["LOW3"][2] & np.isfinite(rp) & (np.abs(S["below"]) <= GEO_BELOW) & ((px >= hi_prior) | (room >= GEO_ROOM))
-    on_board = {c["sym"]: c["passing_rows"] for c in board}
+    on_board = {c["sym"]: c["rows_tonight"] for c in lists["edge"]}
     for j in np.where(ok)[0][np.argsort(rp[ok], kind="stable")][:GEOMETRY_N]: geo.append(card(j, on_board.get(P.syms[j], [])))
-    out = {"_meta": meta, "board": board, "geometry": geo}
+    lead_summary = {"lead_rows": len(mm["lead_rows"]), "names_in_lead_rows_tonight": len(lists["lead"]), "plain": "beats a random stock; has not been shown to make money; too broad to be a list",
+                    "note": "no names: a LEAD row is not an edge, and the LEAD rows together cover most of the universe (second audit, 13 Nov 2026)"}
+    out = {"_meta": meta, "edge": lists["edge"], "lead": lead_summary, "geometry": geo}
     txt = json.dumps(out, indent=1); OUT.write_text(txt, encoding="utf-8")
     print(f"asym board {date}: {meta['status']}; geometry {len(geo)} names")
 

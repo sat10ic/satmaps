@@ -140,6 +140,37 @@ for fill, e, H in (("open", 10, 40), ("close", 10, 40), ("open", 40, 40), ("open
         for ex in A.EXITS: assert close(A.realized(RP, j, e, entry[j], stop[j], ex, horizon=H, fill=fill), v["gross"][ex][j], 1e-9), (fill, e, j, ex)
 check(True, "14 vectorised == reference on 1,600 random trades x 6 exits")
 
+# 16. HalfTrail stepped one bar at a time == realized(HALF3_TRAIL), same random trades (open and close entries, short horizon)
+for fill, e, H in (("open", 10, 40), ("close", 10, 40), ("open", 40, 40), ("open", 10, 7)):
+    entry = (O if fill == "open" else C)[e]; stop = entry * (1 - np.random.default_rng(9).uniform(0.01, 0.08, N))
+    for j in range(N):
+        ht = A.HalfTrail(RP, j, e, entry[j], stop[j], fill=fill, horizon=H)
+        for u in range(e, min(e + H - 1, T - 1) + 1): ht.step(u)
+        got = ht.exit_r if ht.done else ht.mark_r()
+        assert close(got, A.realized(RP, j, e, entry[j], stop[j], "HALF3_TRAIL", horizon=H, fill=fill), 1e-9), (fill, e, j)
+check(True, "16 HalfTrail == realized HALF3_TRAIL on 1,600 random trades")
+# 17. fund-symbol heuristic
+check(A.fund_symbol("NIFTYBEES") == "b seed" and A.fund_symbol("MONQ50") == "b seed" and A.fund_symbol("JETFREIGHT") == "" and A.fund_symbol("RELIANCE") == "", "17 seed list, exact tickers")
+# 18. clause (c) on a fake store: a clone of a seed fund (corr ~0.99, small turnover, small range) is a fund; the same clone with Rs 200 crore
+#     turnover is not; a clone one session late is caught by the lagged test; an independent series is not
+FS = FakePanel([(0, 0, 0, 0)] * 300); rng5 = np.random.default_rng(3); base = rng5.normal(0, 0.01, 300)
+ser = {"NIFTYBEES": base, "CLONE": base + rng5.normal(0, 0.001, 300), "BIGCLONE": base + rng5.normal(0, 0.001, 300), "LATE": np.r_[0.0, base[:-1]] + rng5.normal(0, 0.002, 300), "OTHER": rng5.normal(0, 0.01, 300)}
+FS.syms = list(ser); FS.RET = np.column_stack(list(ser.values())); FS.AC = 100 * np.exp(np.cumsum(FS.RET, axis=0)); FS.AH = FS.AC * 1.01; FS.AL = FS.AC * 0.99
+FS.TO = np.full(FS.AC.shape, 50.0); FS.TO[:, 2] = 20000.0; FS.N = len(ser)
+sc = A.fund_screen(FS, liquid=np.ones(FS.N, bool))
+check(sc["CLONE"]["clause"] == "c corr" and sc["BIGCLONE"]["clause"] == "" and sc["LATE"]["clause"] == "c lagged corr" and sc["OTHER"]["clause"] == "", "18 clause (c): correlation, turnover guard, lag")
+A._SCREEN.clear()
+# 19. clause (d), the basket test: 20 stocks = one common factor + large own noise (pairwise correlation about 0.3); BASKETFUND = the average
+#     of 15 of them + tiny noise -> its correlation with the average of its 15 best-correlated stocks is near 1 -> 'd basket'; a single
+#     stock's correlation with its 15-stock basket is far under 0.90 -> not a fund. (No seed fund is related to either.)
+rng6 = np.random.default_rng(8); fac = rng6.normal(0, 0.01, 300); stk = {f"S{i}": fac + rng6.normal(0, 0.015, 300) for i in range(20)}
+ser = {"NIFTYBEES": rng6.normal(0, 0.01, 300), **stk, "BASKETFUND": np.mean([stk[f"S{i}"] for i in range(15)], axis=0) + rng6.normal(0, 0.0005, 300)}
+FD = FakePanel([(0, 0, 0, 0)] * 300); FD.syms = list(ser); FD.RET = np.column_stack(list(ser.values())); FD.AC = 100 * np.exp(np.cumsum(FD.RET, axis=0)); FD.AH = FD.AC * 1.01; FD.AL = FD.AC * 0.99
+FD.TO = np.full(FD.AC.shape, 50.0); FD.N = len(ser)
+sd = A.fund_screen(FD, liquid=np.ones(FD.N, bool))
+check(sd["BASKETFUND"]["clause"] == "d basket" and sd["BASKETFUND"]["basket_corr"] > 0.95 and sd["S0"]["clause"] == "" and sd["S0"]["basket_corr"] < 0.9, "19 clause (d) basket test")
+A._SCREEN.clear()
+
 # 15. BH q-values on a textbook example: p = .01,.02,.03,.04,.20 -> q = .05,.05,.05,.05,.20
 q = A.bh([0.01, 0.02, 0.03, 0.04, 0.20])
 check(np.allclose(q, [0.05, 0.05, 0.05, 0.05, 0.20]), "15 BH")

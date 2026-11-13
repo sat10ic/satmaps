@@ -10,6 +10,46 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 2026-11-13 (cloud) Asymmetry map rounds 2 to 4: stricter rule, robustness, portfolio stress tests, data-driven fund screen (independent audit, three passes)
+- [x] **Rule v2** (`design/data/asym_map.json` `_meta.pass_rule_v2`): EDGE = own day-weighted net R range above zero AND excess over BASE range above zero AND BH q <= 0.10 AND 20+ late days with late own net not negative AND 8+ market-state episodes; LEAD = excess range above zero and q <= 0.10 only. Result on the final universe: **1 EDGE, 98 LEAD, 388 NONE** of 487 rows (229 in the q family).
+- [~] **The one EDGE row** (IN_MOTION and a 5-session move of 20%+, LOW3 stop, HALF3_TRAIL): 716 trades, 311 stocks, 232 days, 38 episodes; own net +0.189R per day (+0.040 to +0.437), +0.161R per trade; excess +0.463R (+0.299 to +0.719); q 0.0052; late 40% own net +0.194R on 108 days. **Concentration: five stocks (STALLION, INDOTHAI, STLTECH, CUPID, TBZ) carry 84.1% of its total gross R; without them the net is -0.015R per trade.** It passes a rule set before the result, but it rests on five stocks in one 15-month window.
+- [x] **LEAD is too broad to be a list:** the 98 LEAD rows cover 911 names tonight. The board (`web/public/data/asym_board.json`) now shows LEAD as a summary with no names; `edge` is empty tonight (JYOTISTRUC and MSTCLTD qualify, but both stops are too wide); `geometry` lists 25 names and is labelled not a tested edge.
+- [x] **Horizon 80 vs 40** (same 580 EDGE trades, signals to T-82): P(+10R before -1R) 5.86% vs 2.41%; net HALF3_TRAIL +0.191R vs +0.188R per trade. A longer horizon finds more big winners but barely changes the mean.
+- [x] **Fund screen history:**
+  - Round 2's substring rule (ETF / BEES / IETF plus lists) caught JETFREIGHT (an operating company) and **missed ten funds**: NEXT50, PSUBANK, SMALLCAP, SILVER360, GROWWSLVR, MOSILVER, AONEGOLD, NIFTYADD, BANKBETA, MOMMIDCAP. The LEADER_95 portfolio had traded silver funds 10 times (-Rs 9,087), and SMALLCAP was on the board.
+  - The first data clause (correlation 0.90 with a seed fund, no turnover guard) caught INFY. It was changed to 0.93 plus a turnover guard (under Rs 100 Cr) before any result was seen.
+  - Round 3 still missed MODEFENCE (a defence fund on the LEAD list, 309 liquid stock-days).
+  - **Final:** an exact list of 243 tickers (180 seed incl. MODEFENCE, GROWWDEFNC, GROWWPOWER; 54 by correlation; 9 by a basket clause: correlation 0.90+ with the equal-weight average of the 15 most-correlated liquid stocks, turnover under Rs 100 Cr, range under 3%), md5 1f020abbce464e350d1b49d89ab2442a.
+  - The audit's basket figures match the builder's once both use the same liquid pool (INFY 0.774 both; RCF 0.869 vs 0.863). Operating companies top out near 0.87; sector funds sit at 0.90-0.95.
+  - Fund-symbol stock-days removed: 13,721. BASE LOW3 moved from 286,424 trades / 22.08% / -0.2625R to 274,062 / 21.86% / -0.2719R.
+- [ ] Unsure and left in (never liquid, no stock-day in the window, on no list, in no trade): GROWWMETAL (audit basket 0.931), MID150CASE 0.917, GROWWRLTY 0.915, AONENIFTY 0.897, EQUAL50, HDFCMID150, SILVERBND (0.973 with AONESILVER), ELMDIV (68 sessions). Add them by name if they ever become liquid. **ASK LOCAL: replace the screen with the real NSE ETF list.**
+- [~] **Portfolio on Rs 1.5 lakh at 1% risk** (`design/data/asym_portfolio.json`; ONE path through ONE 15-month window each; signals 17 Jun 2025 to 15 Sep 2026, marked to 13 Nov 2026):
+
+| Lane | Return | Max drawdown | Ten starts (min / median / max) | Without top 3 / 5 / 10 |
+|---|---|---|---|---|
+| MOTION_20 (the EDGE row) | +26.1% | -9.27% | +15.4% / +20.7% / +30.9% | +5.5% / -7.4% / -15.3% |
+| LEADER_95 (LEAD row: strength 95+, all stocks) | +70.0% (the best of its ten starts) | -23.76% | +20.0% / +41.7% / +70.0% | +18.6% / +7.0% / -3.2% |
+| NEARHIGH_95 (LEAD row) | -12.7% | -39.38% | -12.7% / +5.1% / +19.8% | -32.4% / -38.7% / -48.6% |
+
+  - Random-pick control (same slots, stop, exit, sizing): median end Rs 1,18,003, 5.0% of 200 runs grew (audit's own 200: median Rs 1,18,871, 7.5% grew).
+  - Equal-weight buy-and-hold of 925 names: +6.86%, drawdown -20.15%.
+  - Without its top three, LEADER_95 still beats same-day buy-and-hold on all 10 start dates.
+  - Trades closed by the 40-session limit: MOTION_20 16.4% (mean +1.01R), LEADER_95 6.8% (mean +2.66R).
+- [x] **What may be said:** no edge is established. One row passes a pre-set rule and rests on five stocks. The leader lane is a lead, not an edge: its lead over holding the market disappears without its five best stocks (+7.0% against +6.9%) and turns negative without its ten best. Its 63-session strength selection has a placebo excess of +1.72R per day, so selection on the past cannot be ruled out. Every rupee figure is one path through one window.
+- [x] **Forward ledger** `web/tools/paper_ledger_asym.py` -> `web/public/data/paper_ledger_asym.json` (+ `design/data` copy): three frozen lanes (LEADER_95, MOTION_20, NEARHIGH_95), signals from 13 Nov 2026 only, universe fingerprint 4dbc9b1467406bf2, 84 rows waiting. **Read rule:** judge a lane at 60 closed picked trades or 200 closed trades in all; keep it only if the mean net R AND the mean net R minus the same-day BASE both have 90% ranges (10-session block bootstrap over signal days) above zero. `cloud_sync.py` runs the board and this ledger nightly; the old `paper_ledger.json` is unchanged (`paper_ledger.py` docstring fix only); `engine_rules.py` is unchanged.
+- [x] **Independent audit, three passes** (`tools/research/asym_audit.py`, own loops and own portfolio engine; imports neither asym_core, asym_map nor asym_portfolio):
+  - **Pass 2: blocked.** Ten missed funds; SMALLCAP on the board.
+  - **Pass 3: blocked.** MODEFENCE on the LEAD list; otherwise every number matched.
+  - **Pass 4: 95 of 95 PASS.**
+    - BASE ADR1 283,580 = 283,580; LOW3 274,062 = 274,062, P(+3R) 21.86 vs 21.8648, net -0.2719 = -0.2719.
+    - EDGE row: n 716, 232 days, 38 episodes, own net 0.1889, excess 0.4627, per-trade 0.1614, late 0.1938 / 108 days, top-five share 0.841, -0.0151 without them, all equal. Own block bootstrap +0.025 to +0.440 (claimed +0.040 to +0.437), clears zero.
+    - Horizon 80 equal. BH q equal on 229 rows. Tiers 1 / 98 / 388 with the same sets.
+    - All three lanes' trades and ending equity equal to the rupee; all 30 ten-start runs equal; all nine top-3 / 5 / 10 removals equal to the rupee with the same names.
+    - Buy-and-hold equal. The forward ledger's lane membership and rank order recomputed with no mismatch. No fund on any board list or in any portfolio trade.
+    - Tests 29 + 10 pass; `verify_desk_clean.cjs` 93 of 93; vitest 775/776 (known lab_provenance).
+- [ ] "Top 2 by strength" does the selecting in the portfolio and was never a map row: test top-k by strength (k = 2, 5, 10) as rows with episodes, concentration and a rank-by-turnover placebo before any pick list reaches a screen.
+- [ ] ASK LOCAL: asym_map.py and asym_portfolio.py on the 2010-onward store; real NSE ETF list.
+
 ## 2026-11-13 (cloud) Asymmetry map: every setup measured in units of its own risk (R), with an independent audit
 - [x] Built: `web/tools/asym_core.py` (first-passage walk and six exits, plain-loop reference + vectorised copy, `web/tools/test_asym_core.py` 25 hand-made checks pass), `tools/research/asym_null.py` (measured null), `tools/research/asym_map.py` -> `design/data/asym_map.json` (487 rows, 229 in the primary family), `web/tools/build_asym_board.py` -> `web/public/data/asym_board.json`, `web/tools/asym_report.py` -> `design/ASYMMETRY_MAP_2026-11-13.md`; `paper_ledger.py` gains risk_pct / r_now / r_net and summary avg_r / avg_r_net (52 rows before and after, no finished row or old field changed); `cloud_sync.py` runs the board as step 5. Window: signals 2025-06-17 to 2026-09-15 (309 days), entry next open, 40-session horizon, cost 0.40% round trip in R.
 - [x] Measured null (20,000 driftless synthetic trades through the same code): ADR1 P(+3R) 25.52% (theory 25%), FIX3 gross +0.021R; LOW3 P(+3R) 24.14%, HALF3_TRAIL gross +0.030R, net -0.106R.

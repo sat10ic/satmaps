@@ -15,7 +15,7 @@ Rules, bins, stops, exits and the pass rule were fixed in the orchestrator's bri
 Entry = next session's open unless stated; horizon 40 sessions; cost 0.40% round trip in R. Writes design/data/asym_map.json.
 Usage: BHAV=<folder> python3 tools/research/asym_map.py
 """
-import json, sys, time, warnings
+import hashlib, json, sys, time, warnings
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
@@ -44,6 +44,11 @@ PASS_RULE = ("A row passes only if ALL hold on the primary measure (net mean R u
              "(2) excess over BASE on the same days with its 90% bootstrap range clear of zero (low end > 0); (3) BH q <= 0.10 across every tested primary row of B, C and D; "
              "(4) the late 40% of signal days' excess mean not negative.")
 
+PASS_RULE_V2 = ("Tiers on the primary measure (net R under HALF3_TRAIL; stop LOW3, or the rule set's own stop). EDGE = all of: the row's own day-weighted net mean R has a 90% "
+                "bootstrap range entirely above zero; its excess over BASE has a 90% range above zero; BH q <= 0.10; at least 20 signal days in the late 40% and the late 40%'s own net "
+                "mean R not negative; signal days in at least 8 separate market-state episodes. LEAD = excess range above zero and q <= 0.10, but not EDGE. NONE = everything else "
+                "(including every row outside the tested primary family).")
+
 
 def main():
     t_start = time.time()
@@ -54,13 +59,19 @@ def main():
     for t in range(T0P - 1, T_LAST + 1): Sc[t] = score_day(P, t)
     t_load = time.time() - t_start
     # ------------------------------------------------------------------ outcome tables: every liquid stock-day, every combination
-    cols = {k: [] for k in ("t", "j", "nodata", "locked", "adr")}; C = {c: {k: [] for k in ("valid", "risk", "wid", "tw", "under", "h", "mfe", "st3", "stopped", "amb", "stale", "cost", *[f"g_{x}" for x in A.EXITS])} for c in COMBOS}
-    idx2 = np.full((T, N), -1, np.int64); nrow = 0; skipped_days = []; fund_excl = {}
+    cols = {k: [] for k in ("t", "j", "nodata", "locked", "adr")}; C = {c: {k: [] for k in ("valid", "risk", "wid", "tw", "under", "h", "mfe", "st3", "stopped", "amb", "stale", "cost", "stop", "entry", *[f"g_{x}" for x in A.EXITS])} for c in COMBOS}
+    idx2 = np.full((T, N), -1, np.int64); nrow = 0; skipped_days = []; fund_excl = {}; fsym_excl = {}; fsym_seen = {}; fl_seen = {}; ever_liq = np.zeros(N, bool); liq_days = np.zeros(N, int); FS = A.fund_screen(P)
     for t in range(T0P, T_LAST + 1):
         S = Sc[t]
         if S is None: skipped_days.append(str(P.dates[t])); continue
         fl = A.fund_like(P, t) & S["liq"]; fund_excl[t] = int(fl.sum())
-        js = np.where(S["liq"] & ~fl)[0]; e = t + 1; adr = S["adr"][js]; n = js.size
+        if t >= T_FIRST:
+            for j in np.where(fl & ~A.fund_symbol_mask(P))[0]: fl_seen[P.syms[j]] = fl_seen.get(P.syms[j], 0) + 1
+            ever_liq |= S["liq"]; liq_days += S["liq"]
+        fs = A.fund_symbol_mask(P) & S["liq"] & ~fl; fsym_excl[t] = int(fs.sum())
+        if t >= T_FIRST:
+            for j in np.where(fs)[0]: fsym_seen[P.syms[j]] = fsym_seen.get(P.syms[j], 0) + 1
+        js = np.where(A.universe(P, t, S))[0]; e = t + 1; adr = S["adr"][js]; n = js.size
         idx2[t, js] = np.arange(nrow, nrow + n); nrow += n
         cols["t"].append(np.full(n, t)); cols["j"].append(js); cols["adr"].append(adr)
         locked = AH[e, js] == AL[e, js]
@@ -76,7 +87,7 @@ def main():
             d["valid"].append(valid); d["risk"].append(np.where(valid, (px - st) / px * 100, np.nan)); d["wid"].append(wid & ~nod); d["tw"].append(tw & ~nod & ~locked); d["under"].append(under & ~nod)
             hh = np.zeros((len(A.KS), n), bool); hh[:, vj] = v["hit"]; d["h"].append(hh)
             d["mfe"].append(full(v["mfe"])); d["stopped"].append(full(v["stopped"], False, bool)); d["st3"].append(full(v["stopped"] & (v["t_exit"] <= 2), False, bool))
-            d["amb"].append(full(v["ambiguous"], False, bool)); d["stale"].append(full(v["stale"], False, bool)); d["cost"].append(full(A.cost_r(px[vj], px[vj] - st[vj])))
+            d["amb"].append(full(v["ambiguous"], False, bool)); d["stale"].append(full(v["stale"], False, bool)); d["cost"].append(full(A.cost_r(px[vj], px[vj] - st[vj]))); d["stop"].append(full(st[vj])); d["entry"].append(full(px[vj]))
             for x in A.EXITS: d[f"g_{x}"].append(full(v["gross"][x]))
     for k in cols: cols[k] = np.concatenate(cols[k])
     for c in COMBOS:
@@ -129,7 +140,7 @@ def main():
     for s, (a, b) in own_check.items(): assert a == b, f"own stop mismatch in {s}: {b} of {a}"
     in_win = (R_t >= T_FIRST)
     # ------------------------------------------------------------------ per-day base means for every combination
-    MEAS = [f"n_{x}" for x in A.EXITS] + [f"g_{x}" for x in A.EXITS]
+    MEAS = [f"n_{x}" for x in A.EXITS] + [f"g_{x}" for x in A.EXITS] + ["cost"]
     def day_means(sel, c, key):
         d = C[c]; v = sel[d["valid"][sel]]
         vals = d[key][v]; ok = np.isfinite(vals); tt = R_t[v][ok]
@@ -173,6 +184,8 @@ def main():
         ex = {t: dm[f"n_{PRIMARY_EXIT}"][t] - BASE_DAY[c][f"n_{PRIMARY_EXIT}"][t] for t in dlist}
         out["excess_early"] = A.boot([ex[t] for t in dlist if t < cut_t]) or {"mean": round(float(np.mean([ex[t] for t in dlist if t < cut_t])), 4) if any(t < cut_t for t in dlist) else None, "days": sum(t < cut_t for t in dlist), "note": "fewer than 20 days"}
         out["excess_late"] = A.boot([ex[t] for t in dlist if t >= cut_t]) or {"mean": round(float(np.mean([ex[t] for t in dlist if t >= cut_t])), 4) if any(t >= cut_t for t in dlist) else None, "days": sum(t >= cut_t for t in dlist), "note": "fewer than 20 days"}
+        late_raw = [dm[f"n_{PRIMARY_EXIT}"][t] for t in dlist if t >= cut_t]
+        out["net_late"] = A.boot(late_raw) or {"mean": round(float(np.mean(late_raw)), 4) if late_raw else None, "days": len(late_raw), "note": "fewer than 20 days"}
         out["tested"] = bool(out["excess"][PRIMARY_EXIT] is not None and v.size >= MIN_TRADES)
         out["null_gross_mean_r_primary_exit"] = null_for(c[1])["gross_mean_r"][PRIMARY_EXIT]
         # placebo: the same stocks, outcomes of the trade that started 60 sessions BEFORE the signal, against that day's BASE
@@ -182,8 +195,9 @@ def main():
             pm, _ = day_means(ps, c, f"n_{PRIMARY_EXIT}"); pdays = np.unique(R_t[pv])
             out["placebo_excess"] = A.boot([pm[t] - BASE_DAY[c][f"n_{PRIMARY_EXIT}"][t] for t in pdays]) or {"mean": round(float(np.nanmean([pm[t] - BASE_DAY[c][f"n_{PRIMARY_EXIT}"][t] for t in pdays])), 4), "note": "fewer than 20 days"}
         return out
-    rows = []
+    rows = []; SEL = {}
     def add(group, rid_, label, sel, c, primary, select):
+        SEL[rid_] = (np.asarray(sel, np.int64), c)
         r = {"id": rid_, "group": group, "label": label, "primary_family": primary, "select": select, **stats(sel, c, primary)}
         rows.append(r); return r
     # A. BASE
@@ -215,18 +229,113 @@ def main():
                 for sk in ("LOW3", "ADR1"):
                     add("D", f"D|{uni}|{k}|{lo_:g}..{hi_:g}|{sk}", f"{TRAIT_WORDS[k]} in [{lo_:g}, {hi_:g}){'' if i not in (0, len(edges) - 2) else ' (open-ended)'}, {uni}", sel, ("NEXT_OPEN", sk), sk == "LOW3",
                         {"kind": "trait", "universe": uni, "trait": k, "lo": lo_, "hi": hi_, "bin": i, "first": i == 0, "last": i == len(edges) - 2})
-    # E. BH on the primary family + pass rule
+    # E. BH on the primary family; pass rule v1 (kept for the record) and v2 tiers (round 2, fixed before the re-run)
     fam = [r for r in rows if r["primary_family"] and r.get("tested")]
     q = A.bh([r["excess"][PRIMARY_EXIT]["p"] for r in fam])
     for r, qq in zip(fam, q): r["q"] = round(float(qq), 4)
     for r in rows:
-        if not (r["primary_family"] and r.get("tested")): r["passes"] = False; r["lacks"] = ["not in the primary family" if not r["primary_family"] else f"not tested (needs {MIN_TRADES}+ trades on 20+ days)"]; continue
-        ex = r["excess"][PRIMARY_EXIT]; late = r["excess_late"].get("mean")
-        conds = {"net mean R above the null": r["day_net_mean_r_primary_exit"]["mean"] > r["null_gross_mean_r_primary_exit"],
-                 "excess range clear of zero": ex["lo"] > 0, "q <= 0.10": r["q"] <= 0.10, "late 40% not negative": late is not None and late >= 0}
-        r["conditions"] = conds; r["passes"] = all(conds.values()); r["lacks"] = [k for k, v in conds.items() if not v]
-    passing = [r["id"] for r in rows if r["passes"]]
-    near = sorted([r for r in fam if not r["passes"]], key=lambda r: (len(r["lacks"]), r["q"]))[:3]
+        if not (r["primary_family"] and r.get("tested")):
+            why = ["not in the primary family" if not r["primary_family"] else f"not tested (needs {MIN_TRADES}+ trades on 20+ days)"]
+            r["pass_v1"] = {"passes": False, "lacks": why}; r["tier"] = "NONE"; r["lacks_v2"] = why; continue
+        ex = r["excess"][PRIMARY_EXIT]; late = r["excess_late"].get("mean"); own = r["day_net_mean_r_primary_exit"]; nl_ = r["net_late"]
+        c1 = {"net mean R above the null": own["mean"] > r["null_gross_mean_r_primary_exit"], "excess range clear of zero": ex["lo"] > 0, "q <= 0.10": r["q"] <= 0.10, "late 40% not negative": late is not None and late >= 0}
+        r["pass_v1"] = {"passes": all(c1.values()), "lacks": [k for k, v in c1.items() if not v], "conditions": c1}
+        c2 = {"own net R range above zero": own["lo"] > 0, "excess range above zero": ex["lo"] > 0, "q <= 0.10": r["q"] <= 0.10,
+              "20+ late days and late own net R not negative": nl_.get("days", 0) >= 20 and nl_.get("mean") is not None and nl_["mean"] >= 0, "8+ market-state episodes": r["episodes"] >= 8}
+        r["conditions_v2"] = c2; r["lacks_v2"] = [k for k, v in c2.items() if not v]
+        r["tier"] = "EDGE" if all(c2.values()) else "LEAD" if (c2["excess range above zero"] and c2["q <= 0.10"]) else "NONE"
+    passing_v1 = [r["id"] for r in rows if r["pass_v1"]["passes"]]
+    edge = [r for r in rows if r["tier"] == "EDGE"]; lead = [r for r in rows if r["tier"] == "LEAD"]
+    near = sorted([r for r in fam if r["tier"] != "EDGE"], key=lambda r: (len(r["lacks_v2"]), r["q"]))[:3]
+    # ------------------------------------------------------------------ C. robustness, EDGE and LEAD rows only (at most 15, largest excess)
+    rob_ids = [r["id"] for r in sorted(edge + lead, key=lambda r: -r["excess"][PRIMARY_EXIT]["mean"])][:15]
+    def mean_or_boot(xs):
+        xs = [x for x in xs if np.isfinite(x)]
+        return A.boot(xs) or ({"mean": round(float(np.mean(xs)), 4), "days": len(xs), "note": "fewer than 20 days"} if xs else None)
+    def robust(rid_):
+        sel, c = SEL[rid_]; d = C[c]; sel = sel[R_t[sel] >= T_FIRST]; v = sel[d["valid"][sel]]; out = {}
+        # C1 horizon 80 vs 40 on the same trades (signals t <= T-82)
+        v80 = v[R_t[v] <= T - 82]; H80 = {}
+        for hz in (40, 80):
+            g = {x: [] for x in ("TRAIL_LOW5", "TRAIL_EMA10", "HALF3_TRAIL")}; hits = []; mfe = []; alive = []; cst = []; tt_ = []
+            for t in np.unique(R_t[v80]):
+                ix = v80[R_t[v80] == t]
+                sim = A.simulate(P, R_j[ix], t + 1, d["entry"][ix], d["stop"][ix], fill="open" if c[0] == "NEXT_OPEN" else "close", horizon=hz, ks=(2, 3, 5, 8, 10), exits=tuple(g))
+                for x in g: g[x].append(sim["gross"][x])
+                hits.append(sim["hit"]); mfe.append(sim["mfe"]); alive.append(~sim["stopped"]); cst.append(d["cost"][ix]); tt_.append(np.full(ix.size, t))
+            if not hits: H80[str(hz)] = None; continue
+            hits = np.concatenate(hits, axis=1); mfe = np.concatenate(mfe); cst = np.concatenate(cst); tt_ = np.concatenate(tt_)
+            net = {x: np.concatenate(g[x]) - cst for x in g}
+            day = lambda arr: [float(arr[tt_ == t].mean()) for t in np.unique(tt_)]
+            H80[str(hz)] = {"trades": int(mfe.size), "signal_days": int(np.unique(tt_).size), "net_mean_r_per_trade": {x: round(float(net[x].mean()), 4) for x in net},
+                            "net_mean_r_per_day": {x: mean_or_boot(day(net[x])) for x in net},
+                            "p_hit_pct": {f"{k}R": round(100 * float(hits[i].mean()), 2) for i, k in enumerate((2, 3, 5, 8, 10))},
+                            "mfe_r_quantiles": {q_: round(float(np.percentile(mfe, q_)), 2) for q_ in (50, 90, 99)}, "not_stopped_by_horizon_pct": round(100 * float(np.concatenate(alive).mean()), 2)}
+        out["horizon"] = {"signals_t_max": "T-82", "last_signal": str(P.dates[T - 82]), "signal_days_available": sum(1 for t in win_days if t <= T - 82), **H80}
+        # C2 cost 0.20% / 0.60% (own net and excess, day-weighted)
+        dg = day_means(sel, c, f"g_{PRIMARY_EXIT}")[0]; dc = day_means(sel, c, "cost")[0]; days = [int(t) for t in np.unique(R_t[v])]
+        out["cost"] = {}
+        for cp in (0.20, 0.40, 0.60):
+            k = cp / 0.40
+            out["cost"][f"{cp:.2f}%"] = {"own_net_r": mean_or_boot([dg[t] - k * dc[t] for t in days]),
+                                         "excess": mean_or_boot([(dg[t] - k * dc[t]) - (BASE_DAY[c][f"g_{PRIMARY_EXIT}"][t] - k * BASE_DAY[c]["cost"][t]) for t in days])}
+        # C3 by market state and by episode
+        dn = day_means(sel, c, f"n_{PRIMARY_EXIT}")[0]; ex = {t: dn[t] - BASE_DAY[c][f"n_{PRIMARY_EXIT}"][t] for t in days}
+        out["by_state"] = {s_: {"days": sum(1 for t in days if state_of[t] == s_), "excess": mean_or_boot([ex[t] for t in days if state_of[t] == s_]), "own_net_r": mean_or_boot([dn[t] for t in days if state_of[t] == s_])} for s_ in A.STATES}
+        eps = {}
+        for t in days: eps.setdefault(run_id[t], []).append(ex[t])
+        best = max(eps, key=lambda k_: sum(eps[k_]))
+        rest = [ex[t] for t in days if run_id[t] != best]
+        out["by_episode"] = {"episodes": len(eps), "share_with_positive_excess_pct": round(100 * sum(1 for v_ in eps.values() if np.mean(v_) > 0) / len(eps), 1),
+                             "best_episode": {"state": state_of[next(t for t in days if run_id[t] == best)], "days": len(eps[best]), "mean_excess": round(float(np.mean(eps[best])), 4)},
+                             "excess_without_best_episode": mean_or_boot(rest), "rule": "best episode = the one whose days add the most excess (sum over its days); excess is day-weighted"}
+        # C4 all six exits on the same trades
+        dmx = {x: day_means(sel, c, f"n_{x}")[0] for x in A.EXITS}
+        dw = {x: round(float(np.nanmean([dmx[x][t] for t in days])), 4) for x in A.EXITS}
+        out["exits"] = {"net_mean_r_per_trade": {x: round(float(np.mean(d[f"n_{x}"][v])), 4) for x in A.EXITS}, "net_mean_r_per_day": dw, "best_exit_per_day_weighting": max(dw, key=dw.get),
+                        "note": "descriptive only; the primary measure stays HALF3_TRAIL"}
+        # C5 concentration of gross R (HALF3_TRAIL)
+        g = d[f"g_{PRIMARY_EXIT}"][v]; n5 = max(1, int(np.ceil(0.05 * g.size))); top = np.sort(g)[::-1][:n5]
+        sj = {}
+        for j_, x_ in zip(R_j[v], g): sj[j_] = sj.get(j_, 0.0) + x_
+        top5 = sorted(sj, key=sj.get, reverse=True)[:5]; keep = ~np.isin(R_j[v], top5); nt = d[f"n_{PRIMARY_EXIT}"][v]
+        out["concentration"] = {"total_gross_r": round(float(g.sum()), 2), "top_5pct_trades": n5, "top_5pct_trades_gross_r": round(float(top.sum()), 2),
+                                "top_5pct_share_of_total": round(float(top.sum() / g.sum()), 3) if g.sum() > 0 else None,
+                                "top_5_stocks": [P.syms[j_] for j_ in top5], "top_5_stocks_gross_r": round(float(sum(sj[j_] for j_ in top5)), 2),
+                                "top_5_stocks_share_of_total": round(float(sum(sj[j_] for j_ in top5) / g.sum()), 3) if g.sum() > 0 else None,
+                                "net_mean_r_per_trade_without_top_5_stocks": round(float(nt[keep].mean()), 4) if keep.any() else None,
+                                "net_mean_r_per_day_without_top_5_stocks": mean_or_boot([float(nt[keep & (R_t[v] == t)].mean()) for t in days if (keep & (R_t[v] == t)).any()]),
+                                "note": "shares are of the row's total gross R; when that total is not positive the share is undefined (null)"}
+        # C6 the same selection with ADR1 and ADR15 stops
+        out["stops"] = {}
+        if c[0] == "NEXT_OPEN":
+            for sk in ("ADR1", "ADR15"):
+                st_ = stats(sel, ("NEXT_OPEN", sk))
+                out["stops"][sk] = {k_: st_.get(k_) for k_ in ("n", "days", "median_risk_pct", "p_hit_pct", "day_net_mean_r_primary_exit", "excess")}
+                if st_.get("excess"): out["stops"][sk]["excess"] = st_["excess"][PRIMARY_EXIT]
+        else: out["stops"]["note"] = "strong-start entry: no ADR combination was built for close entries"
+        return out
+    robustness = {rid_: robust(rid_) for rid_ in rob_ids}
+    fl_names = [{"sym": k, "days": v} for k, v in sorted(fl_seen.items())]
+    rem = [(P.syms[j], FS[P.syms[j]]) for j in np.where(ever_liq)[0] if not FS[P.syms[j]]["clause"]]
+    rem.sort(key=lambda x: -max(x[1]["corr"] if x[1]["corr"] is not None else -1, x[1]["lag_corr"] if x[1]["lag_corr"] is not None else -1))
+    margin = [{"sym": s_, **v_} for s_, v_ in rem[:40]]
+    near_line = sorted([{"sym": s_, **FS[s_], "liquid_stock_days_in_window": int(liq_days[j_])} for j_, s_ in enumerate(P.syms) if not FS[s_]["clause"] and FS[s_]["corr"] is not None and 0.85 <= FS[s_]["corr"] < A.CORR_MIN], key=lambda x: -x["corr"])
+    clause_c = sorted([{"sym": s_, **FS[s_], "liquid_stock_days_in_window": int(liq_days[j_])} for j_, s_ in enumerate(P.syms) if FS[s_]["clause"].startswith("c")], key=lambda x: -x["corr"])
+    print("margin (remaining liquid symbols closest to a seed fund):"); [print("  ", x["sym"], x["corr"], x["partner"], x["lag_corr"], x["median_range_pct"]) for x in margin]
+    # ------------------------------------------------------------------ before / after the fund-symbol fix
+    prev = json.loads((DATA / "asym_map.json").read_text(encoding="utf-8")) if (DATA / "asym_map.json").exists() else None
+    if prev and "before_fund_symbol_fix" in prev["_meta"]: before = prev["_meta"]["before_fund_symbol_fix"]
+    elif prev: before = {"base": {k: {"n": b["n"], "p_hit_pct": b["p_hit_pct"], "net_mean_r": b["net_mean_r"], "gross_mean_r": b["gross_mean_r"], "median_risk_pct": b["median_risk_pct"]} for k, b in prev["base"].items()},
+                         "passing_rows_v1": prev["_meta"]["passing_rows"], "rows_tested": prev["_meta"]["rows_tested_in_bh_family"]}
+    else: before = None
+    if prev and "before_round3_fund_screen" in prev["_meta"]: before3 = prev["_meta"]["before_round3_fund_screen"]
+    elif prev:
+        pr = {r["id"]: r for r in prev["rows"]}; e_ = pr.get("D|IN_MOTION|ret5_pct|20..999|LOW3", {})
+        before3 = {"base": {k: {"n": b["n"], "p_hit_pct": b["p_hit_pct"], "net_mean_r": b["net_mean_r"], "day_weighted_net_mean_r": b.get("day_weighted_net_mean_r")} for k, b in prev["base"].items()},
+                   "tiers": prev["_meta"].get("tiers"), "edge_rows": prev["_meta"].get("edge_rows"),
+                   "edge_row": {k: e_.get(k) for k in ("n", "stocks", "days", "episodes", "net_mean_r", "day_net_mean_r_primary_exit", "excess", "q", "tier")}}
+    else: before3 = None
     amb = {f"{en}|{sk}": base[f"{en}|{sk}"]["ambiguous_pct"] for en, sk in COMBOS}
     excl = {f"{en}|{sk}": base[f"{en}|{sk}"]["excluded"] | {"widened_to_floor": base[f"{en}|{sk}"]["widened_to_floor"], "open_at_or_under_stop": base[f"{en}|{sk}"]["open_at_or_under_stop"], "stale_marks": base[f"{en}|{sk}"].get("stale_marks")} for en, sk in COMBOS}
     meta = {
@@ -238,7 +347,31 @@ def main():
         "market_state_episodes": {"count": len(episodes_list), "by_state": {s: sum(1 for e_ in episodes_list if e_[0] == s) for s in A.STATES}, "runs_in_order": [f"{n_} {s}" for s, n_ in episodes_list],
                                   "signal_days_by_state": {s: sum(1 for t in win_days if state_of[t] == s) for s in A.STATES}},
         "universe": {"rule": "score_day's liquid mask (20-session median turnover >= Rs 5 Cr, 15+ prints in 20 sessions, prints at t and t-62) minus fund-like instruments (median daily range under 0.4% over the trailing 250 sessions, as-of t: web/tools/regime.py's rule). Added after the first run showed cash ETFs (LIQUIDBEES etc., normal day 0.001-0.3%) where 0.40% cost = up to 400R. Index ETFs stay in (no ETF list in the cloud copy).",
-                     "fund_like_excluded_per_day_median": float(np.median([fund_excl[t] for t in win_days])), "fund_like_excluded_stock_days_in_window": int(sum(fund_excl[t] for t in win_days))},
+                     "fund_like_excluded_per_day_median": float(np.median([fund_excl[t] for t in win_days])), "fund_like_excluded_stock_days_in_window": int(sum(fund_excl[t] for t in win_days)),
+                     "fund_symbol_rule": ("round 3 (data-driven): a symbol is a fund if (a) its 250-session median daily range is under 0.4% as-of the evening (the per-day rule above), OR (b) it is on asym_core.FUND_SEED "
+                                          "(exact tickers, no substring matching), OR (c) it is not on the seed, its median 20-session turnover over the store is under Rs 100 crore, its median daily range under 3.0%, and its daily return correlates 0.93+ with any seed fund (120+ shared sessions) "
+                                          "or 0.80+ at a one-session lag either way, OR (d) with the same turnover and range guards, its daily return correlates 0.90+ with the equal-weight average of the 15 non-excluded ever-liquid stocks most correlated with it. (c) is computed ONCE over the whole store: an instrument-type label, not a trading signal; it uses data after the signal dates (listed under limits). "
+                                          "ASK LOCAL: replace all of this with the real NSE ETF list (NSE_ETF_list.csv)."),
+                     "fund_symbol_excluded_stock_days_in_window": int(sum(fsym_excl[t] for t in win_days)),
+                     "fund_symbol_excluded": sorted([{"sym": k, "part": A.fund_symbol(k), "liquid_stock_days_in_window": v} for k, v in fsym_seen.items()], key=lambda x: (x["part"], x["sym"])),
+                     "fund_symbol_lists": {"pattern": [], "rule_list": sorted(s_ for s_, v_ in FS.items() if v_["clause"]), "hand_list": [],
+                                           "note": "rule_list = the FINAL exact list of clause (b) and (c) funds in the store (exact tickers); clause (a) is the per-day range rule"},
+                     "fund_screen": {s_: v_ for s_, v_ in sorted(FS.items()) if v_["clause"]},
+                     "fund_counts_by_clause": {"b seed (in the store)": sum(1 for v_ in FS.values() if v_["clause"] == "b seed"), "c corr": sum(1 for v_ in FS.values() if v_["clause"] == "c corr"), "d basket": sum(1 for v_ in FS.values() if v_["clause"] == "d basket"),
+                                               "c lagged corr": sum(1 for v_ in FS.values() if v_["clause"] == "c lagged corr"), "a range (names ever caught in the window, not on (b)/(c))": len(fl_names)},
+                     "fund_like_names_in_window": fl_names,
+                     "margin_top40_remaining": margin,
+                     "jetfreight": FS.get("JETFREIGHT"), "infy": FS.get("INFY"), "elmdiv": dict(FS.get("ELMDIV") or {}, note="unsure; under 120 shared sessions; left in the universe"),
+                     "clause_c_history": "Clause (c) was first set at correlation 0.90 with no turnover guard. That wrongly caught INFY (an operating company: 0.9076 with AXISTECETF, median range 1.96%). On that evidence, and before any result on the new screen was seen, the orchestrator changed it to 0.93 plus the turnover guard (median 20-session turnover over the store under Rs 100 crore a day).",
+                     "seed_added_round3": A.SEED_ADDED_R3,
+                     "clause_d_history": "Clause (d), the basket test, was added after the second audit found MODEFENCE (a Nifty India Defence fund, 309 liquid stock-days) still in the universe: no defence fund was in the seed, so clause (c) could not see it. MODEFENCE, GROWWDEFNC and GROWWPOWER were added to the seed by name at the same time.",
+                     "clause_d_caught": sorted([{"sym": s_, **FS[s_], "liquid_stock_days_in_window": int(liq_days[j_])} for j_, s_ in enumerate(P.syms) if FS[s_]["clause"] == "d basket"], key=lambda x: -x["basket_corr"]),
+                     "basket_margin_top30_remaining_liquid": sorted([{"sym": s_, **FS[s_]} for s_ in P.syms if not FS[s_]["clause"] and FS[s_]["ever_liquid"] and FS[s_]["basket_corr"] is not None], key=lambda x: -x["basket_corr"])[:30],
+                     "clause_c_caught": clause_c,
+                     "near_line_085_to_093": near_line,
+                     "excluded_symbols_total": sum(1 for v_ in FS.values() if v_["clause"]),
+                     "excluded_symbols_md5": hashlib.md5("\n".join(sorted(s_ for s_, v_ in FS.items() if v_["clause"])).encode()).hexdigest(),
+                     "final_list_key": "_meta.universe.fund_symbol_lists.rule_list (exact tickers, clauses b and c; clause a is per-day)"},
         "horizon_sessions": A.HORIZON, "exits": list(A.EXITS), "ks": list(A.KS), "cost": "0.40% of the entry price round trip, in R = 0.004 * entry / risk",
         "stops": {"ADR1": "entry x (1 - normal day)", "ADR15": "entry x (1 - 1.5 normal days)", "LOW3": "lowest low of t-2..t", "DAYLOW": "low of t", "MID": "midpoint of t (ignition sets' own stop)",
                   "CL15": "signal close x (1 - 1.5 normal days) (ENGINE_B's own stop)", "LOW5P": "lowest low of t-5..t-1 (AVWAP sets' own stop)",
@@ -246,8 +379,12 @@ def main():
         "primary_measure": f"net mean R under {PRIMARY_EXIT}, stop LOW3 (rule sets: their own stop; strong start: MID)", "rows_tested_in_bh_family": len(fam),
         "rows_total": len(rows), "min_to_test": f"{MIN_TRADES}+ trades and 20+ signal days (two bootstrap blocks)",
         "statistics": "excess = per-day mean over the row's signal days of (row's mean R that day - BASE mean R that day, same entry, same stop, same exit, net of cost); 90% range from a 10-session block bootstrap over those days (2,000 draws, numpy default_rng seed 11); p one-sided for excess > 0 from the re-centred bootstrap; BH across the primary family. Trade-weighted means (gross_mean_r, net_mean_r) are also given; P(+kR) is trade-weighted.",
-        "pass_rule": PASS_RULE, "passing_rows": passing,
-        "nearest_misses": [{"id": r["id"], "lacks": r["lacks"], "q": r["q"], "excess": r["excess"][PRIMARY_EXIT], "day_net_mean_r": r["day_net_mean_r_primary_exit"]} for r in near],
+        "pass_rule_v1": PASS_RULE, "passing_rows_v1": passing_v1,
+        "pass_rule_v2": PASS_RULE_V2, "tiers": {"EDGE": len(edge), "LEAD": len(lead), "NONE": len(rows) - len(edge) - len(lead), "NONE_among_tested": len(fam) - len(edge) - len(lead)},
+        "edge_rows": [r["id"] for r in edge], "lead_rows": [r["id"] for r in lead],
+        "nearest_misses_v2": [{"id": r["id"], "tier": r["tier"], "lacks": r["lacks_v2"], "q": r["q"], "excess": r["excess"][PRIMARY_EXIT], "own_net": r["day_net_mean_r_primary_exit"], "net_late": r["net_late"], "episodes": r["episodes"]} for r in near],
+        "robustness_rows": rob_ids, "robustness_rule": "EDGE and LEAD rows under v2; if more than 15, the 15 with the largest primary excess",
+        "before_fund_symbol_fix": before, "before_round3_fund_screen": before3,
         "null": {"model": null_meta, "ADR1": NULL["ADR1"], "LOW3": NULL["LOW3"], "note": "measured on synthetic driftless bars through the same code (tools/research/asym_null.py); used as the zero line for net expectancy"},
         "ambiguity_pct_by_combo": amb, "exclusions_by_combo_in_base": excl, "own_stop_check": {s: f"{b} of {a} signals' own stops equal the core stop formula" for s, (a, b) in own_check.items()},
         "signals_after_lockout": {s: len(v) for s, v in sig_rows.items()} | {"A_CORE_strong_start_entered": len(ss_rows), "STALK_TOP12": len(top_rows), "STALK_FIRE": len(fire_rows)},
@@ -256,12 +393,12 @@ def main():
                        "outcomes_from_the_entry": "every bar from the entry session on (the entry bar from the fill for open entries; not at all for close entries)",
                        "soft_leak": "'not fillable' uses the entry session's full bar (high == low all day), which a trader at the open cannot know; counts are in exclusions",
                        "placebo": f"outcomes of the same stocks' trades that started {PLACEBO_SHIFT} sessions BEFORE the signal (signal-day selection, past outcomes); a label built only from the last few days should show about zero; labels built from 63-session strength or the 120-session high select on that past window by construction"},
-        "limits": ["one 40-session horizon", "daily bars cannot order events inside a bar: stop assumed first when a bar holds both (rate above)", "theme map is tonight's (applied to the past)", "no catalyst data",
+        "limits": ["one 40-session horizon", "daily bars cannot order events inside a bar: stop assumed first when a bar holds both (rate above)", "theme map is tonight's (applied to the past)", "the fund screen's correlation clause (c) is computed over the whole store (an instrument-type label that uses data after the signal dates)", "the fund screen is a heuristic: it excludes INFY (a company, 0.908 with an IT fund) and may miss funds with short histories (ELMDIV); ASK LOCAL: the NSE ETF list", "no catalyst data",
                    "survivorship: a name that stops printing is marked at its last print (stale_marks), names delisted before the store are absent", "one store of 476 sessions; market-state episodes are few (above)",
                    "stops credited exactly at the stop price (no slippage beyond the 0.40% cost); the null shows the residual effect of this is about +0.01R",
                    "BASE is every liquid stock that morning (the matched control), not a stock matched on type or volatility; R units remove most of the volatility difference"],
         "runtime_seconds": None}
-    out = {"_meta": meta, "base": base, "rows": rows}
+    out = {"_meta": meta, "base": base, "rows": rows, "robustness": robustness}
     meta["runtime_seconds"] = round(time.time() - t_start, 1)
     (DATA / "asym_map.json").write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)), encoding="utf-8")
     # ------------------------------------------------------------------ console summary
@@ -271,9 +408,10 @@ def main():
     pf = lambda x: "n/a" if not x else f"{x['mean']:+.3f} [{x['lo']:+.3f},{x['hi']:+.3f}]"
     for r in rows:
         if r["group"] in ("B", "C") and r.get("n"):
-            print(f"{r['id']:34} n {r['n']:6} d {r.get('days', 0):3} ep {r.get('episodes', 0):2} P3 {r['p_hit_pct']['3R']:5.1f} P5 {r['p_hit_pct']['5R']:5.1f} net {r['day_net_mean_r_primary_exit']['mean'] if r.get('day_net_mean_r_primary_exit') else float('nan'):+.3f} ex {pf(r['excess'][PRIMARY_EXIT])} q {r.get('q', '-')} pass {r['passes']} pl {pf(r.get('placebo_excess')) if r.get('placebo_excess') and 'lo' in r['placebo_excess'] else r.get('placebo_excess')}")
-    print("PASSING:", passing or "none"); print("tested primary rows:", len(fam))
-    for r in near: print("NEAR", r["id"], r["lacks"], r["q"])
+            print(f"{r['id']:34} n {r['n']:6} d {r.get('days', 0):3} ep {r.get('episodes', 0):2} P3 {r['p_hit_pct']['3R']:5.1f} P5 {r['p_hit_pct']['5R']:5.1f} net {r['day_net_mean_r_primary_exit']['mean'] if r.get('day_net_mean_r_primary_exit') else float('nan'):+.3f} ex {pf(r['excess'][PRIMARY_EXIT])} q {r.get('q', '-')} tier {r['tier']} pl {pf(r.get('placebo_excess')) if r.get('placebo_excess') and 'lo' in r['placebo_excess'] else r.get('placebo_excess')}")
+    print("PASSING v1:", passing_v1 or "none"); print("tested primary rows:", len(fam))
+    print("EDGE:", [r["id"] for r in edge]); print("LEAD:", [r["id"] for r in lead])
+    for r in near: print("NEAR v2", r["id"], r["tier"], r["lacks_v2"], r["q"])
 
 
 if __name__ == "__main__":

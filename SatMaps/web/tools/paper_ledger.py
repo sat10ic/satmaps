@@ -8,7 +8,7 @@ NSE's daily file. No real orders. Each row: signal at a close -> entry -> initia
 Windows: "forward" = signal on or after 12 Nov 2026 (the only rows that count). "gap" = 28 Oct-11 Nov 2026: after every study
 table ended but before the rules were frozen; shown, never counted.
 Rows that are closed (or never entered) are kept as first written; open rows are re-marked each evening.
-R FIELDS (13 Nov 2026): every entered row also carries risk_pct = (entry - stop) / entry, r_now = ret_pct / risk_pct (the move in units
+R FIELDS (13 Nov 2026): every entered row also carries risk_pct = 100 x (entry - stop) / entry (a percentage), r_now = ret_pct / risk_pct (the move in units
 of the initial risk; current for open rows, final for closed ones) and r_net = (ret_pct - 0.40) / risk_pct. A finished row written before
 these fields existed gains them once; no existing field of any row is changed. The summary adds avg_r / avg_r_net over closed rows.
 READ RULE (set before any forward trade closed): judge a candidate at 30 closed forward trades. Keep it if its average gain over

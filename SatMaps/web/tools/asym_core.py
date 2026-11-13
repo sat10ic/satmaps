@@ -252,6 +252,207 @@ def fund_like(P, t, lookback=250, min_med_range=0.004):
     return np.isfinite(med) & (med < min_med_range)
 
 
+# Fund screen (round 3, 13 Nov 2026), replacing the round-2 substring heuristic (whose "ETF" pattern also matched JETFREIGHT, a company).
+# DATA-DRIVEN and auditable. A symbol is a fund if
+#   (a) its 250-session median daily (high - low) / close is under 0.4%, as-of each evening (fund_like above; a per-day rule), OR
+#   (b) it is on FUND_SEED below: exact tickers only, no substring matching anywhere, OR
+#   (c) it is NOT on the seed list, AND its median 20-session turnover over the store is under Rs 100 crore a day, AND its median daily
+#       range over the store is under 3.0%, AND EITHER its same-day close-to-close return correlation with any seed fund is 0.93 or more
+#       (at least 120 shared sessions) OR its one-session-lagged correlation (either direction) with any seed fund is 0.80 or more.
+#       History: (c) was first set at 0.90 with no turnover guard; that wrongly caught INFY (0.9076 with AXISTECETF, range 1.96%), so the
+#       orchestrator changed it to 0.93 plus the turnover guard on that evidence, before any result on the new screen was seen.
+# (c) is computed ONCE over the whole store: it is a property of the instrument (does it track an index or a metal?), not a trading
+# signal. It uses data after any given signal date; that is accepted for an instrument-type label and listed under the map's limits.
+# Seed additions in round 3 by name (accepted by the orchestrator): see SEED_ADDED_R3.
+#   (d) basket test (added after the second audit found MODEFENCE, a defence fund with no partner in the seed): a symbol not caught by
+#       (b) or (c), with 120+ sessions of returns, whose daily return correlates 0.90 or more with the equal-weight average return of the
+#       15 non-excluded liquid stocks most correlated with it (liquid = ever in score_day's liquid mask in the store; the 15 chosen by
+#       pairwise return correlation over 120+ shared sessions), with median 20-session turnover under Rs 100 crore and median range
+#       under 3.0%. A fund tracks a basket almost exactly; the second audit measured operating companies topping out near 0.86.
+# ASK LOCAL: replace all of this with the real NSE ETF list (NSE_ETF_list.csv, read by web/tools/regime.py on the local machine).
+FUND_SEED = (
+    # 72 confirmed in round 2
+    "ALPHA", "AUTOBEES", "AXISGOLD", "AXISILVER", "BANKBEES", "BANKIETF", "BANKNIFTY1", "BSLGOLDETF", "CPSEETF", "EGOLD", "ESILVER", "FMCGIETF", "GOLD1", "GOLDADD",
+    "GOLDBEES", "GOLDBETA", "GOLDCASE", "GOLDETF", "GOLDETFADD", "GOLDIETF", "GOLDSHARE", "GROWWGOLD", "HDFCGOLD", "HDFCNIFBAN", "HDFCNIFTY", "HDFCSILVER", "HDFCSML250",
+    "HNGSNGBEES", "ITBEES", "ITIETF", "JUNIORBEES", "LICMFGOLD", "LIQUIDCASE", "LOWVOLIETF", "MAFANG", "METAL", "METALIETF", "MID150BEES", "MIDCAPETF", "MIDCAPIETF",
+    "MOGOLD", "MOM30IETF", "MOMENTUM50", "MON100", "NEXT50IETF", "NIFTY1", "NIFTYBEES", "NIFTYBETA", "NIFTYETF", "NIFTYIETF", "OILIETF", "PHARMABEES", "PSUBNKBEES",
+    "PVTBANIETF", "SBISILVER", "SETFGOLD", "SETFNIF50", "SETFNIFBK", "SETFNN50", "SILVER", "SILVER1", "SILVERADD", "SILVERAG", "SILVERBEES", "SILVERBETA", "SILVERCASE",
+    "SILVERETF", "SILVERIETF", "TATAGOLD", "TATSILV", "TOP10ADD", "UTINIFTETF",
+    # other exchange-traded funds in the store, written out one by one (round 2's pattern hits minus JETFREIGHT, a logistics company)
+    "ABSLBANETF", "ALPHAETF", "ALPL30IETF", "AUTOIETF", "AXISBNKETF", "AXISBPSETF", "AXISCETF", "AXISHCETF", "AXISTECETF", "BANK10BETF", "BANKBETF", "BANKETF",
+    "BANKETFADD", "BBETF0432", "BBNPNBETF", "BNKETFAXIS", "BSE500IETF", "BSLSENETFG", "CASHIETF", "COMMOIETF", "CONSUMBEES", "CONSUMIETF", "DIVOPPBEES", "EBBETF0425",
+    "EBBETF0430", "EBBETF0431", "EBBETF0433", "EVIETF", "FARBEES", "FINIETF", "GILT5YBEES", "GSEC10IETF", "GSEC5IETF", "HEALTHIETF", "HYBRIDETF", "INFRABEES",
+    "INFRAIETF", "INSUREIETF", "ITETF", "ITETFADD", "LICNETFGSC", "LICNETFN50", "LICNETFSEN", "LIQGRWBEES", "LIQUIDBEES", "LIQUIDBETF", "LIQUIDETF", "LIQUIDIETF",
+    "LTGILTBEES", "MANUFGBEES", "MIDSELIETF", "NETF", "NEXT50ETF", "NIF100BEES", "NIF100IETF", "NIF10GETF", "NIF5GETF", "NIFITETF", "NIFTYBETF", "NV20BEES", "NV20IETF",
+    "PHARMAIETF", "POWERIETF", "PSUBNKIETF", "QUAL30IETF", "SBIDEFETF", "SBIETFCON", "SBIETFIT", "SBIETFPB", "SBIETFQLTY", "SBILIQETF", "SBINEQWETF", "SBISMLETF",
+    "SBIVALETF", "SDL26BEES", "SENSEXETF", "SENSEXIETF", "SETF10GILT", "SHARIABEES", "SILVRETF", "SMALLIETF", "SNXT30BEES", "TNIDETF", "TOP15IETF", "TWCGOLDETF",
+    "UTIBANKETF", "UTISENSETF", "VAL30IETF",
+    # liquid / gold / index funds from round 2's rule list
+    "AONELIQUID", "GOLDAXIS", "LIQUID", "LIQUID1", "LIQUIDADD", "LIQUIDPLUS", "MASPTOP50", "HDFCLIQUID", "GROWWLIQID", "SBIGOLD",
+    # added in round 3 by name: SILVERAXIS (round-2 hand list, never liquid in the window), MOMMIDCAP (auditor-identified; under 120
+    # shared sessions so (c) cannot see it), ICICIB22 (Bharat 22 fund, correlation 0.869), MOREALTY, MOCAPITAL, ENERGY (sector funds,
+    # correlation 0.80-0.83 with sector funds); review these six against the NSE list
+    "SILVERAXIS", "MOMMIDCAP", "ICICIB22", "MOREALTY", "MOCAPITAL", "ENERGY",
+    # restored: on round 2's hand list but not among the 72 liquid in the window; a Nasdaq fund that clause (c) cannot see (0.66 / lagged 0.29)
+    "MONQ50",
+    # added after the second audit (sector funds with no partner in the seed): see SEED_ADDED_R3
+    "MODEFENCE", "GROWWDEFNC", "GROWWPOWER")
+CORR_MIN, CORR_LAG_MIN, CORR_RANGE_MAX, CORR_MIN_OVERLAP, TURNOVER_MAX_LAKH = 0.93, 0.80, 3.0, 120, 10000.0   # 10,000 lakh = Rs 100 crore
+BASKET_N, BASKET_MIN = 15, 0.90
+SEED_ADDED_R3 = {"ICICIB22": "Bharat 22 fund; correlation 0.869, under the line", "SILVERAXIS": "silver fund on the round-2 hand list; never liquid in the window",
+                 "MOMMIDCAP": "auditor-identified fund; under 120 shared sessions, so (c) cannot see it", "MOREALTY": "realty sector fund; correlation 0.80-0.83 with sector funds",
+                 "MOCAPITAL": "capital-market sector fund; correlation 0.80-0.83", "ENERGY": "energy sector fund; correlation 0.80-0.83",
+                 "MONQ50": "Nasdaq Q50 fund on round 2's hand list, omitted from the first round-3 seed; clause (c) cannot see it (0.66, lagged 0.29)",
+                 "MODEFENCE": "Nifty India Defence fund (unit price about Rs 98, 309 liquid stock-days); no defence fund in the seed, so (c) could not see it (second audit)",
+                 "GROWWDEFNC": "defence index fund (second audit; basket correlation 0.954)",
+                 "GROWWPOWER": "power-sector fund by its ticker, unit price near issue price, 0.863 with ENERGY; basket correlation 0.833 is under the (d) line (second audit)"}
+FUND_PATTERN = ()                    # kept for importers; round 3 uses no substring matching
+FUND_RULE_LIST = FUND_SEED           # alias kept for importers
+FUND_HAND_LIST = ()                  # alias kept for importers
+_SCREEN = {}                         # sym -> {"clause", "corr", "partner", "lag", "median_range_pct"} once fund_screen(P) has run
+
+
+def _corr_cols(x, Y):
+    """Pearson correlation of vector x with each column of Y over rows where both are finite; (corr, overlap count)"""
+    m = np.isfinite(x)[:, None] & np.isfinite(Y); n = m.sum(axis=0)
+    xx = np.where(m, x[:, None], 0.0); yy = np.where(m, Y, 0.0)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        mx = xx.sum(0) / n; my = yy.sum(0) / n
+        cov = (np.where(m, (xx - mx) * (yy - my), 0.0)).sum(0)
+        vx = (np.where(m, (xx - mx) ** 2, 0.0)).sum(0); vy = (np.where(m, (yy - my) ** 2, 0.0)).sum(0)
+        return cov / np.sqrt(vx * vy), n
+
+
+def ever_liquid(P):
+    """True for symbols in score_day's liquid mask on at least one scorable session of the store (cached)"""
+    if getattr(P, "_EVERLIQ", None) is None:
+        from stalk_core import score_day
+        ev = np.zeros(P.AC.shape[1], bool)
+        for t in range(62, P.AC.shape[0]):
+            S = score_day(P, t)
+            if S is not None: ev |= S["liq"]
+        P._EVERLIQ = ev
+    return P._EVERLIQ
+
+
+def fund_screen(P, liquid=None):
+    """clauses (b) and (c) over the whole store; cached on the panel and in _SCREEN. Returns {sym: info} for every symbol (fund or not)
+    with its best same-session correlation to a seed fund and partner, the best lagged one, and the clause that caught it ('' = not a fund)."""
+    if getattr(P, "_FUNDSCREEN", None) is not None: return P._FUNDSCREEN
+    R = P.RET; T, N = R.shape
+    with np.errstate(invalid="ignore", divide="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        mrange = np.nanmedian((P.AH - P.AL) / P.AC, axis=0) * 100
+        to20 = np.full((T, N), np.nan)
+        for t in range(19, T): to20[t] = np.nanmedian(P.TO[t - 19:t + 1], axis=0)
+        mto = np.nanmedian(to20, axis=0)            # median over the store of the 20-session median turnover, Rs lakh
+    seed_idx = [i for i, s in enumerate(P.syms) if s in set(FUND_SEED)]
+    best = np.full(N, -np.inf); bestp = np.full(N, -1); bestl = np.full(N, -np.inf); bestlp = np.full(N, -1); bestll = np.zeros(N, int)
+    for k in seed_idx:
+        x = R[:, k]
+        for lag in (0, 1, -1):
+            if lag == 0: c, n = _corr_cols(x, R)
+            elif lag == 1: c, n = _corr_cols(x[:-1], R[1:])      # the symbol moves one session after the seed fund
+            else: c, n = _corr_cols(x[1:], R[:-1])               # the symbol moves one session before
+            c = np.where((n >= CORR_MIN_OVERLAP) & np.isfinite(c), c, -np.inf); c[k] = -np.inf
+            if lag == 0: upd = c > best; best = np.where(upd, c, best); bestp = np.where(upd, k, bestp)
+            else: upd = c > bestl; bestl = np.where(upd, c, bestl); bestlp = np.where(upd, k, bestlp); bestll = np.where(upd, lag, bestll)
+    out = {}
+    seed = set(FUND_SEED)
+    cl_bc = np.array([(s in seed) or (np.isfinite(mrange[j]) and mrange[j] < CORR_RANGE_MAX and np.isfinite(mto[j]) and mto[j] < TURNOVER_MAX_LAKH and (best[j] >= CORR_MIN or bestl[j] >= CORR_LAG_MIN))
+                      for j, s in enumerate(P.syms)])
+    # (d) basket test
+    liq = ever_liquid(P) if liquid is None else liquid
+    pool = np.where(liq & ~cl_bc)[0]; Rp = R[:, pool]; nret = np.isfinite(R).sum(axis=0); bcorr = np.full(N, np.nan)
+    for j in np.where(~cl_bc & (nret >= CORR_MIN_OVERLAP))[0]:
+        c, n = _corr_cols(R[:, j], Rp); c = np.where((n >= CORR_MIN_OVERLAP) & np.isfinite(c) & (pool != j), c, -np.inf)
+        top = np.argsort(-c)[:BASKET_N]; top = top[np.isfinite(c[top])]
+        if top.size < BASKET_N: continue
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            bk = np.nanmean(Rp[:, top], axis=1)
+        cc, nn = _corr_cols(R[:, j], bk[:, None])
+        if nn[0] >= CORR_MIN_OVERLAP and np.isfinite(cc[0]): bcorr[j] = cc[0]
+    for j, s in enumerate(P.syms):
+        rg = mrange[j]; okr = np.isfinite(rg) and rg < CORR_RANGE_MAX and np.isfinite(mto[j]) and mto[j] < TURNOVER_MAX_LAKH
+        if s in seed: cl = "b seed"
+        elif okr and best[j] >= CORR_MIN: cl = "c corr"
+        elif okr and bestl[j] >= CORR_LAG_MIN: cl = "c lagged corr"
+        elif okr and np.isfinite(bcorr[j]) and bcorr[j] >= BASKET_MIN: cl = "d basket"
+        else: cl = ""
+        out[s] = {"clause": cl, "corr": round(float(best[j]), 4) if np.isfinite(best[j]) else None, "partner": P.syms[bestp[j]] if bestp[j] >= 0 else None,
+                  "lag_corr": round(float(bestl[j]), 4) if np.isfinite(bestl[j]) else None, "lag_partner": P.syms[bestlp[j]] if bestlp[j] >= 0 else None, "lag": int(bestll[j]),
+                  "median_range_pct": round(float(rg), 3) if np.isfinite(rg) else None, "median_turnover_cr": round(float(mto[j]) / 100, 1) if np.isfinite(mto[j]) else None,
+                  "basket_corr": round(float(bcorr[j]), 4) if np.isfinite(bcorr[j]) else None, "ever_liquid": bool(liq[j]),
+                  "unit_price": round(float(P.C[np.where(np.isfinite(P.C[:, j]))[0][-1], j]), 2) if hasattr(P, "C") and np.isfinite(P.C[:, j]).any() else None}
+    P._FUNDSCREEN = out; _SCREEN.clear(); _SCREEN.update(out)
+    return out
+
+
+def fund_symbol(sym, P=None):
+    """the clause that makes `sym` a fund ('b seed', 'c corr', 'c lagged corr'), else ''. Clause (c) needs the store: pass P, or call
+    fund_screen(P) once first; without it only the seed list is known. (Clause (a), the per-day range rule, is fund_like(P, t).)"""
+    if P is not None: fund_screen(P)
+    if sym in _SCREEN: return _SCREEN[sym]["clause"]
+    return "b seed" if sym in FUND_SEED else ""
+
+
+def fund_symbol_mask(P):
+    if getattr(P, "_FUNDSYM", None) is None:
+        sc = fund_screen(P); P._FUNDSYM = np.array([bool(sc[s]["clause"]) for s in P.syms])
+    return P._FUNDSYM
+
+
+def universe(P, t, S):
+    """the map's universe on evening t: score_day's liquid mask minus clause (a) (fund_like, as-of t) minus clauses (b) and (c) (fund_screen)"""
+    return S["liq"] & ~fund_like(P, t) & ~fund_symbol_mask(P)
+
+
+def rank_order(P, t, S, js):
+    """the portfolio / paper ranking: 63-session strength high to low, ties by 20-session median turnover high to low"""
+    js = np.asarray(js, int)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        to = np.nanmedian(P.TO[t - 19:t + 1, js], axis=0)
+    return js[np.lexsort((-np.nan_to_num(to, nan=-1), -np.nan_to_num(S["rs"][js], nan=-1)))]
+
+
+class HalfTrail:
+    """HALF3_TRAIL stepped one session at a time (portfolio and paper ledger). Same bar rules as realized(..., 'HALF3_TRAIL');
+    test_asym_core.py asserts equal R. Fractions: 1.0 held at entry, 0.5 after the +3R sale, 0 when out."""
+    def __init__(self, P, j, e, entry, stop, fill="open", horizon=HORIZON):
+        self.P, self.j, self.e, self.entry, self.stop0, self.cur, self.r = P, j, e, entry, stop, stop, entry - stop
+        self.start = e if fill == "open" else e + 1; self.last = e + horizon - 1; self.trail = False; self.half = False; self.got = 0.0
+        self.lastc = entry; self.done = False; self.exit_r = None; self.reason = None; self.events = []    # (session, fraction sold, price)
+    def step(self, u):
+        """process bar u (call in order for u = start .. last). Returns list of (fraction, price) sold on this bar."""
+        P, j = self.P, self.j; sold = []
+        if self.done or u < self.start: return sold
+        o, h, l, c = P.AO[u, j], P.AH[u, j], P.AL[u, j], P.AC[u, j]
+        if np.isfinite(c):
+            if self.trail:
+                lo5 = P.AL[max(0, u - 5):u, j]
+                if np.isfinite(lo5).any(): self.cur = max(self.cur, float(np.nanmin(lo5)))
+            tgt = self.entry + 3 * self.r; out = None
+            if np.isfinite(o):
+                if o <= self.cur: out = (o, "gap under stop")
+                elif not self.half and o >= tgt: self.half, self.got = True, (o - self.entry) / self.r; sold.append((0.5, o))
+            if out is None and l <= self.cur: out = (self.cur, "stop" if self.cur <= self.stop0 else "trail stop")
+            if out is None:
+                if not self.half and h >= tgt: self.half, self.got = True, 3.0; sold.append((0.5, tgt))
+                if c >= self.entry + 2 * self.r: self.trail = True
+                self.lastc = c
+            else:
+                sold.append((0.5 if self.half else 1.0, out[0])); self._finish(out[0], out[1]); return sold
+        if u >= self.last: sold.append((0.5 if self.half else 1.0, self.lastc)); self._finish(self.lastc, "horizon")
+        return sold
+    def _finish(self, px, why):
+        x = (px - self.entry) / self.r; self.exit_r = 0.5 * self.got + 0.5 * x if self.half else x; self.done = True; self.reason = why
+    def mark_r(self):
+        x = (self.lastc - self.entry) / self.r
+        return 0.5 * self.got + 0.5 * x if self.half else x
+
+
 # ---------------------------------------------------------------- stock types and traits (signal evening t)
 def stock_types(P, t, S, first):
     """The six types of web/tools/winners_polymorphic.py, judged on the evening of t (the evening before the entry). Returns int
