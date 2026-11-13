@@ -10,6 +10,43 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 2026-11-14 (cloud) Upper-circuit precursor study: what explosive days showed the evening before (independent audit, two passes)
+- [x] **The owner's ask:** "good stocks hit UC... need to spot their signs." Explosion = inferred upper circuit at the 20% or 10% band, or a +10% close-to-close day. Files: `design/EXPLOSION_SIGNS_2026-11-14.md`, `design/data/explosion_signs.json`, `web/public/data/explosion_watch.json`; code in `web/tools/explosion_core.py`, `tools/research/explosion_signs.py`, `web/tools/explosion_report.py`, `web/tools/build_explosion_watch.py`, `web/tools/test_explosion_core.py` (49 checks).
+- [x] **Base rates** (350 evenings 2025-06-16..2026-11-12; 319,484 universe stock-days; fund screen 243 symbols, md5 1f020abbce464e350d1b49d89ab2442a): 1,483 next-day explosions = 0.464% a stock-day, about 4.2 a day in the liquid universe (the whole market prints about 14.2). Kinds: UC20 112, UC10 153, 10%+ not at a band 1,218. Shapes: RUN 74.8%, MIXED 9.8%, GAP 15.4%, locked all session 7. 648 distinct stocks.
+- [x] **Strongest signs** (lift / share of stock-days / recall):
+  - Results filed after the close on t and by midnight (strict version, the headline): 9.26x / 0.90% / 8.4%. 66 of its 124 explosions (53%) opened 5%+ up; RUN-or-MIXED lift 5.12x. Broadest version (every filing public before t+1's open): 9.47x. Without earningspulse rows: 8.85x.
+  - Today up 10%+: 11.1x / 0.43% / 4.8%.
+  - Last 10%+ day 2-5 sessions ago: 3.63x / 1.73% / 6.3%.
+  - 20-session move 40%+: 4.7x / 1.17% / 5.5%.
+  - 21% of all explosions (312 of 1,483) had a results filing in sessions d-2..d+1.
+- [x] **Compression and dry-up LOWER the rate:** 3-day span under 1 normal day 0.69x (26,126 stock-days); volume under half its median 0.45x; inside day 0.86x; narrowest range of 7 0.89x. S7 (dry-up at the high) had 0 explosions in 438 names, which is not evidence by itself (P = 0.13 at the base rate).
+- [x] **Tiers: no list makes money.**
+  - MAKES MONEY means own net R per day with a range above zero on both windows, plus beating the control. No list qualifies.
+  - BEATS RANDOM ONLY: S4, S5, S6, LEARNED_TOP20. Own late net R per day: S4 -0.137, S6 -0.137, learned -0.137 (range up to +0.057), S5 +0.246.
+  - NOTHING: S1, S2, S3, S7, S8.
+  - The buy-stop on every universe stock (the control) loses -0.288R a trade late.
+  - The watch file lists no names.
+- [~] **S5 (day two: up 7%+ on 3x volume, closing near the high) is fragile.**
+  - Late +0.148R a trade, but the top 5 stocks (TBZ, CEMPRO, KRISHANA, MOREPENLAB, SUDEEPPHRM) carry 44.1 of 68.1 gross R; without them +0.028.
+  - Whole window +0.068 a trade; own net R per day +0.048, range -0.127 to +0.281.
+  - By quarter only 2026Q2 is strong (+0.400); the others run from -0.293 to +0.069.
+  - Median risk 9.3% (2 of 357 late trades under 5%).
+  - The fill day itself returns about zero: mean -0.005R, median -0.061R. The buy-stop buys at about that day's close.
+  - The placebo (same names, 60 sessions earlier) reproduces 38% of its excess over the control.
+- [x] **Learned top 20:** 3.25% late precision vs 0.51% base; recall 13.0%. Its excess over the control vanishes against a risk-matched control (-0.080R per day, a diagnostic added after first results): its advantage is its stop width.
+- [x] **Independent audit, two passes** (`tools/research/explosion_audit.py`, own loops): pass 1 62/62 checks; final pass 113/113 on the corrected fund screen. Covered: base rate, signs, three results versions classified from filing timestamps, S5 and control capture in both entry-day bounds, own bootstrap, learned top 20 from the stored weights, and the watch file. The HALF3_TRAIL walk matches `asym_core.realized` to 9e-16.
+  - Pass 1 flagged 431 of 3,320 results flags as filed after evening t. That led to the three versions and the strict headline.
+  - Pass 1 also flagged PASS on money-losing lists (replaced by the tiers) and wording points; all are fixed.
+- [ ] **Not established:**
+  - Whether earningspulse chose its rows by their later reaction.
+  - Whether the learned sign subset was fixed before the late window (no file history).
+  - The entry-day order of events (both bounds are shown).
+  - Band changes and surveillance measures (the circuit is inferred).
+  - Stability beyond one 476-session window and one 60/40 split.
+- [ ] OWNER DECISION: download the results PDFs from the NSE archive (paced) and extract growth numbers, to test whether results quality and buying before results separate the filings that explode from those that do not.
+- [ ] ASK LOCAL: announced results dates (board-meeting intimations) and intraday bars for the fill day; re-run on the 2010-onward store.
+- [ ] The study JSON is not rebuilt nightly; "build_explosion_watch.py" is not yet a step in cloud_sync.py.
+
 ## 2026-11-13 (cloud) Asymmetry map rounds 2 to 4: stricter rule, robustness, portfolio stress tests, data-driven fund screen (independent audit, three passes)
 - [x] **Rule v2** (`design/data/asym_map.json` `_meta.pass_rule_v2`): EDGE = own day-weighted net R range above zero AND excess over BASE range above zero AND BH q <= 0.10 AND 20+ late days with late own net not negative AND 8+ market-state episodes; LEAD = excess range above zero and q <= 0.10 only. Result on the final universe: **1 EDGE, 98 LEAD, 388 NONE** of 487 rows (229 in the q family).
 - [~] **The one EDGE row** (IN_MOTION and a 5-session move of 20%+, LOW3 stop, HALF3_TRAIL): 716 trades, 311 stocks, 232 days, 38 episodes; own net +0.189R per day (+0.040 to +0.437), +0.161R per trade; excess +0.463R (+0.299 to +0.719); q 0.0052; late 40% own net +0.194R on 108 days. **Concentration: five stocks (STALLION, INDOTHAI, STLTECH, CUPID, TBZ) carry 84.1% of its total gross R; without them the net is -0.015R per trade.** It passes a rule set before the result, but it rests on five stocks in one 15-month window.

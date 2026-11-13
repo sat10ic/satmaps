@@ -1,0 +1,660 @@
+{
+ "headline": "No list makes money on this evidence: no names are listed. S4, S5, S6, LEARNED_TOP20 beat the same order on a random stock but have not been shown to make money.",
+ "_meta": {
+  "built_by": "web/tools/build_explosion_watch.py",
+  "built_at": "2026-11-13T21:55Z",
+  "session": "2026-11-13",
+  "orders_for": "the next session",
+  "study": "design/data/explosion_signs.json (2026-11-13T21:45Z)",
+  "rule": "Tiers (14 Nov, replacing PASS / LEAD / NONE): MAKES MONEY = the list's own net R per day (HALF3_TRAIL, PESSIMISTIC entry-day bound, cost included) has a 90% range above zero on the last 40% of evenings AND on the whole window, AND its excess over the control (the same order on every universe stock that evening) has a 90% range above zero, AND BH q <= 0.10 (across S1-S8 and the learned list, late window, take-the-gap variant), AND 60+ late fills with a full horizon. BEATS RANDOM ONLY = excess over control range above zero and q <= 0.10, but not MAKES MONEY: beats the same order on a random stock; has not been shown to make money. NOTHING = the rest. The learned list has no whole-window test (its weights come from the first 60%), so it cannot reach MAKES MONEY. Names are listed only for MAKES MONEY lists; BEATS RANDOM ONLY lists show a count and a one-line record; NOTHING lists show a count.",
+  "order": "BUY-STOP at tonight's high + 0.1% (fills only if the stock trades through it; at the open if it opens above). Stop = tonight's low, widened to 0.5 normal days if tighter; no order when the risk would exceed 2.5 normal days. A session locked at one price cannot be bought.",
+  "tiers": {
+   "MAKES MONEY": "names listed",
+   "BEATS RANDOM ONLY": "beats the same order on a random stock; has not been shown to make money (count and record only, no names)",
+   "NOTHING": "count only"
+  },
+  "not_a_recommendation": true,
+  "summary": "No list makes money on this evidence: no names are listed. S4, S5, S6, LEARNED_TOP20 beat the same order on a random stock but have not been shown to make money."
+ },
+ "lists": {
+  "S1": {
+   "label": "NOTHING",
+   "tier_why": "own net R per day late (pess) -0.2153 (-0.4616 to 0.2067); own net R per day whole (pess) -0.3661 (-0.544 to -0.1141); excess over control late 0.1303 (-0.1444 to 0.5256); q 0.4613; late fills 193",
+   "words": "coiled spring: 0-1 normal day under the 20-session high, 3-day span at most 1 normal day, last 3 sessions' volume under 0.8 of the 50-session median, strength 70+",
+   "late_precision": {
+    "p_explosion_next_day_pct": 0.5,
+    "base_pct": 0.508,
+    "lift": {
+     "lift": 0.9843,
+     "lo": 0.0,
+     "hi": 2.4514
+    }
+   },
+   "late_capture": {
+    "fills": 193,
+    "net_R_per_trade_pessimistic": -0.2551,
+    "net_R_per_trade_optimistic": -0.1796,
+    "net_R_per_day_pessimistic": {
+     "mean": -0.2153,
+     "lo": -0.4616,
+     "hi": 0.2067,
+     "p": 0.931,
+     "days": 76
+    },
+    "excess_over_control_per_day_pessimistic": {
+     "mean": 0.1303,
+     "lo": -0.1444,
+     "hi": 0.5256,
+     "p": 0.3588,
+     "days": 76
+    },
+    "excess_over_control_per_day_optimistic": {
+     "mean": 0.1668,
+     "lo": -0.0711,
+     "hi": 0.5572,
+     "p": 0.3123,
+     "days": 76
+    },
+    "q": 0.4613,
+    "excess_vs_risk_matched_control_per_day": {
+     "mean": 0.1987,
+     "lo": -0.095,
+     "hi": 0.6134,
+     "p": 0.2589,
+     "days": 76
+    },
+    "top5_stocks_gross_R": 46.0242,
+    "total_gross_R": -17.5003,
+    "net_R_per_trade_without_top5_pessimistic": -0.5162,
+    "median_risk_pct": 2.5308,
+    "share_of_trades_risk_under_5pct": 98.9637,
+    "fill_day_R_close_vs_entry": {
+     "mean": -0.0243,
+     "median": -0.1765
+    },
+    "by_quarter_net_R_per_trade_pessimistic": {
+     "2026Q2": {
+      "trades": 84,
+      "net": -0.3595
+     },
+     "2026Q3": {
+      "trades": 109,
+      "net": -0.1746
+     }
+    },
+    "exit": "HALF3_TRAIL, horizon 40 sessions, cost 0.40% round trip"
+   },
+   "names_tonight": 10,
+   "names": null,
+   "record": "no measured advantage"
+  },
+  "S2": {
+   "label": "NOTHING",
+   "tier_why": "own net R per day late (pess) -0.2702 (-0.3917 to -0.088); own net R per day whole (pess) -0.3119 (-0.4427 to -0.1646); excess over control late 0.0696 (-0.0951 to 0.2722); q 0.4613; late fills 795",
+   "words": "repeat exploder resting: 2+ days of 10%+ in the prior 60 sessions, 3-day span at most 1.3 normal days, close above the 20-day average",
+   "late_precision": {
+    "p_explosion_next_day_pct": 1.1282,
+    "base_pct": 0.508,
+    "lift": {
+     "lift": 2.2209,
+     "lo": 1.8021,
+     "hi": 3.1092
+    }
+   },
+   "late_capture": {
+    "fills": 795,
+    "net_R_per_trade_pessimistic": -0.2257,
+    "net_R_per_trade_optimistic": -0.1233,
+    "net_R_per_day_pessimistic": {
+     "mean": -0.2702,
+     "lo": -0.3917,
+     "hi": -0.088,
+     "p": 0.9985,
+     "days": 100
+    },
+    "excess_over_control_per_day_pessimistic": {
+     "mean": 0.0696,
+     "lo": -0.0951,
+     "hi": 0.2722,
+     "p": 0.3158,
+     "days": 100
+    },
+    "excess_over_control_per_day_optimistic": {
+     "mean": 0.1252,
+     "lo": -0.0369,
+     "hi": 0.3133,
+     "p": 0.1584,
+     "days": 100
+    },
+    "q": 0.4613,
+    "excess_vs_risk_matched_control_per_day": {
+     "mean": -0.0245,
+     "lo": -0.1779,
+     "hi": 0.1549,
+     "p": 0.6347,
+     "days": 100
+    },
+    "top5_stocks_gross_R": 116.8715,
+    "total_gross_R": -93.0999,
+    "net_R_per_trade_without_top5_pessimistic": -0.3887,
+    "median_risk_pct": 3.9046,
+    "share_of_trades_risk_under_5pct": 79.2453,
+    "fill_day_R_close_vs_entry": {
+     "mean": -0.0021,
+     "median": -0.0839
+    },
+    "by_quarter_net_R_per_trade_pessimistic": {
+     "2026Q2": {
+      "trades": 448,
+      "net": -0.2668
+     },
+     "2026Q3": {
+      "trades": 347,
+      "net": -0.1726
+     }
+    },
+    "exit": "HALF3_TRAIL, horizon 40 sessions, cost 0.40% round trip"
+   },
+   "names_tonight": 12,
+   "names": null,
+   "record": "no measured advantage"
+  },
+  "S3": {
+   "label": "NOTHING",
+   "tier_why": "own net R per day late (pess) -0.3649 (-0.4889 to -0.0935); own net R per day whole (pess) -0.3256 (-0.4763 to -0.1641); excess over control late -0.0203 (-0.1531 to 0.2094); q 0.7202; late fills 532",
+   "words": "sympathy: a theme peer was an EXPLOSION today, the stock itself rose less than 3% today (or fell), strength 50+",
+   "late_precision": {
+    "p_explosion_next_day_pct": 0.4624,
+    "base_pct": 0.508,
+    "lift": {
+     "lift": 0.9103,
+     "lo": 0.3618,
+     "hi": 1.5447
+    }
+   },
+   "late_capture": {
+    "fills": 532,
+    "net_R_per_trade_pessimistic": -0.1635,
+    "net_R_per_trade_optimistic": -0.146,
+    "net_R_per_day_pessimistic": {
+     "mean": -0.3649,
+     "lo": -0.4889,
+     "hi": -0.0935,
+     "p": 1.0,
+     "days": 73
+    },
+    "excess_over_control_per_day_pessimistic": {
+     "mean": -0.0203,
+     "lo": -0.1531,
+     "hi": 0.2094,
+     "p": 0.6402,
+     "days": 73
+    },
+    "excess_over_control_per_day_optimistic": {
+     "mean": -0.0723,
+     "lo": -0.1994,
+     "hi": 0.1333,
+     "p": 0.8191,
+     "days": 73
+    },
+    "q": 0.7202,
+    "excess_vs_risk_matched_control_per_day": {
+     "mean": -0.0301,
+     "lo": -0.165,
+     "hi": 0.1894,
+     "p": 0.6602,
+     "days": 73
+    },
+    "top5_stocks_gross_R": 98.2036,
+    "total_gross_R": -15.0659,
+    "net_R_per_trade_without_top5_pessimistic": -0.3671,
+    "median_risk_pct": 3.2545,
+    "share_of_trades_risk_under_5pct": 86.2782,
+    "fill_day_R_close_vs_entry": {
+     "mean": -0.0675,
+     "median": -0.121
+    },
+    "by_quarter_net_R_per_trade_pessimistic": {
+     "2026Q2": {
+      "trades": 292,
+      "net": -0.0733
+     },
+     "2026Q3": {
+      "trades": 240,
+      "net": -0.2732
+     }
+    },
+    "exit": "HALF3_TRAIL, horizon 40 sessions, cost 0.40% round trip"
+   },
+   "names_tonight": 10,
+   "names": null,
+   "record": "no measured advantage"
+  },
+  "S4": {
+   "label": "BEATS RANDOM ONLY",
+   "tier_why": "own net R per day late (pess) -0.1365 (-0.2539 to -0.0147); own net R per day whole (pess) -0.2852 (-0.3877 to -0.1718); excess over control late 0.2051 (0.1166 to 0.2588); q 0.0015; late fills 1913",
+   "words": "footprint near the high: 3+ up-closes on heavy delivery in 10 sessions, rupees per trade 1.25x+, 0-2 normal days under the 20-session high",
+   "late_precision": {
+    "p_explosion_next_day_pct": 0.9862,
+    "base_pct": 0.508,
+    "lift": {
+     "lift": 1.9413,
+     "lo": 1.5512,
+     "hi": 2.5615
+    }
+   },
+   "late_capture": {
+    "fills": 1913,
+    "net_R_per_trade_pessimistic": -0.1379,
+    "net_R_per_trade_optimistic": -0.0675,
+    "net_R_per_day_pessimistic": {
+     "mean": -0.1365,
+     "lo": -0.2539,
+     "hi": -0.0147,
+     "p": 0.9685,
+     "days": 101
+    },
+    "excess_over_control_per_day_pessimistic": {
+     "mean": 0.2051,
+     "lo": 0.1166,
+     "hi": 0.2588,
+     "p": 0.0005,
+     "days": 101
+    },
+    "excess_over_control_per_day_optimistic": {
+     "mean": 0.1867,
+     "lo": 0.0886,
+     "hi": 0.2464,
+     "p": 0.0005,
+     "days": 101
+    },
+    "q": 0.0015,
+    "excess_vs_risk_matched_control_per_day": {
+     "mean": 0.1268,
+     "lo": 0.0501,
+     "hi": 0.1793,
+     "p": 0.0005,
+     "days": 101
+    },
+    "top5_stocks_gross_R": 125.6126,
+    "total_gross_R": -43.507,
+    "net_R_per_trade_without_top5_pessimistic": -0.2058,
+    "median_risk_pct": 3.7783,
+    "share_of_trades_risk_under_5pct": 73.4449,
+    "fill_day_R_close_vs_entry": {
+     "mean": -0.021,
+     "median": -0.0883
+    },
+    "by_quarter_net_R_per_trade_pessimistic": {
+     "2026Q2": {
+      "trades": 1022,
+      "net": -0.1097
+     },
+     "2026Q3": {
+      "trades": 891,
+      "net": -0.1702
+     }
+    },
+    "exit": "HALF3_TRAIL, horizon 40 sessions, cost 0.40% round trip"
+   },
+   "names_tonight": 46,
+   "names": null,
+   "record": "beats the same order on a random stock; has not been shown to make money"
+  },
+  "S5": {
+   "label": "BEATS RANDOM ONLY",
+   "tier_why": "own net R per day late (pess) 0.2465 (0.1016 to 0.5337); own net R per day whole (pess) 0.0477 (-0.1153 to 0.2666); excess over control late 0.5798 (0.4615 to 0.8123); q 0.0015; late fills 357",
+   "words": "day two: today up 7%+ on 3x+ volume, closing in the top 15% of its range, not locked all session",
+   "late_precision": {
+    "p_explosion_next_day_pct": 4.6332,
+    "base_pct": 0.508,
+    "lift": {
+     "lift": 9.1205,
+     "lo": 6.645,
+     "hi": 11.424
+    }
+   },
+   "late_capture": {
+    "fills": 357,
+    "net_R_per_trade_pessimistic": 0.148,
+    "net_R_per_trade_optimistic": 0.148,
+    "net_R_per_day_pessimistic": {
+     "mean": 0.2465,
+     "lo": 0.1016,
+     "hi": 0.5337,
+     "p": 0.0965,
+     "days": 96
+    },
+    "excess_over_control_per_day_pessimistic": {
+     "mean": 0.5798,
+     "lo": 0.4615,
+     "hi": 0.8123,
+     "p": 0.0005,
+     "days": 96
+    },
+    "excess_over_control_per_day_optimistic": {
+     "mean": 0.4907,
+     "lo": 0.3787,
+     "hi": 0.7198,
+     "p": 0.0005,
+     "days": 96
+    },
+    "q": 0.0015,
+    "excess_vs_risk_matched_control_per_day": {
+     "mean": 0.2123,
+     "lo": 0.1103,
+     "hi": 0.3937,
+     "p": 0.0235,
+     "days": 90
+    },
+    "top5_stocks_gross_R": 44.054,
+    "total_gross_R": 68.1479,
+    "net_R_per_trade_without_top5_pessimistic": 0.0276,
+    "median_risk_pct": 9.2901,
+    "share_of_trades_risk_under_5pct": 0.5602,
+    "fill_day_R_close_vs_entry": {
+     "mean": -0.0021,
+     "median": -0.0389
+    },
+    "by_quarter_net_R_per_trade_pessimistic": {
+     "2026Q2": {
+      "trades": 182,
+      "net": 0.2568
+     },
+     "2026Q3": {
+      "trades": 175,
+      "net": 0.0349
+     }
+    },
+    "exit": "HALF3_TRAIL, horizon 40 sessions, cost 0.40% round trip"
+   },
+   "names_tonight": 5,
+   "names": null,
+   "record": "beats the same order on a random stock; has not been shown to make money"
+  },
+  "S6": {
+   "label": "BEATS RANDOM ONLY",
+   "tier_why": "own net R per day late (pess) -0.1372 (-0.2644 to -0.02); own net R per day whole (pess) -0.2554 (-0.3591 to -0.1359); excess over control late 0.1993 (0.1069 to 0.2498); q 0.0015; late fills 3099",
+   "words": "pocket pivot in a base: pocket pivot today, 0-3 normal days under the 20-session high, 20-session move under 15%",
+   "late_precision": {
+    "p_explosion_next_day_pct": 0.7225,
+    "base_pct": 0.508,
+    "lift": {
+     "lift": 1.4223,
+     "lo": 1.1401,
+     "hi": 1.7641
+    }
+   },
+   "late_capture": {
+    "fills": 3099,
+    "net_R_per_trade_pessimistic": -0.1483,
+    "net_R_per_trade_optimistic": -0.1205,
+    "net_R_per_day_pessimistic": {
+     "mean": -0.1372,
+     "lo": -0.2644,
+     "hi": -0.02,
+     "p": 0.963,
+     "days": 100
+    },
+    "excess_over_control_per_day_pessimistic": {
+     "mean": 0.1993,
+     "lo": 0.1069,
+     "hi": 0.2498,
+     "p": 0.0005,
+     "days": 100
+    },
+    "excess_over_control_per_day_optimistic": {
+     "mean": 0.1502,
+     "lo": 0.0506,
+     "hi": 0.2045,
+     "p": 0.0005,
+     "days": 100
+    },
+    "q": 0.0015,
+    "excess_vs_risk_matched_control_per_day": {
+     "mean": 0.0872,
+     "lo": -0.0003,
+     "hi": 0.1331,
+     "p": 0.006,
+     "days": 100
+    },
+    "top5_stocks_gross_R": 105.2698,
+    "total_gross_R": -120.6913,
+    "net_R_per_trade_without_top5_pessimistic": -0.1829,
+    "median_risk_pct": 4.0619,
+    "share_of_trades_risk_under_5pct": 66.9894,
+    "fill_day_R_close_vs_entry": {
+     "mean": -0.0289,
+     "median": -0.0853
+    },
+    "by_quarter_net_R_per_trade_pessimistic": {
+     "2026Q2": {
+      "trades": 1453,
+      "net": -0.0817
+     },
+     "2026Q3": {
+      "trades": 1646,
+      "net": -0.2071
+     }
+    },
+    "exit": "HALF3_TRAIL, horizon 40 sessions, cost 0.40% round trip"
+   },
+   "names_tonight": 42,
+   "names": null,
+   "record": "beats the same order on a random stock; has not been shown to make money"
+  },
+  "S7": {
+   "label": "NOTHING",
+   "tier_why": "own net R per day late (pess) -0.5929 (-0.8562 to -0.4279); own net R per day whole (pess) -0.242 (-0.5522 to 0.1353); excess over control late -0.2358 (-0.5877 to -0.0772); q 0.8261; late fills 68",
+   "words": "dry-up at the high: narrowest range of 7 sessions, volume under 0.5 of the median, within 0.5 normal days of the 20-session high (either side)",
+   "late_precision": {
+    "p_explosion_next_day_pct": 0.0,
+    "base_pct": 0.508,
+    "lift": {
+     "lift": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "late_capture": {
+    "fills": 68,
+    "net_R_per_trade_pessimistic": -0.5794,
+    "net_R_per_trade_optimistic": -0.5401,
+    "net_R_per_day_pessimistic": {
+     "mean": -0.5929,
+     "lo": -0.8562,
+     "hi": -0.4279,
+     "p": 1.0,
+     "days": 38
+    },
+    "excess_over_control_per_day_pessimistic": {
+     "mean": -0.2358,
+     "lo": -0.5877,
+     "hi": -0.0772,
+     "p": 0.8261,
+     "days": 38
+    },
+    "excess_over_control_per_day_optimistic": {
+     "mean": -0.2425,
+     "lo": -0.5544,
+     "hi": -0.0837,
+     "p": 0.8751,
+     "days": 38
+    },
+    "q": 0.8261,
+    "excess_vs_risk_matched_control_per_day": {
+     "mean": -0.1791,
+     "lo": -0.4737,
+     "hi": -0.0189,
+     "p": 0.7791,
+     "days": 38
+    },
+    "top5_stocks_gross_R": 17.6348,
+    "total_gross_R": -26.0634,
+    "net_R_per_trade_without_top5_pessimistic": -0.8882,
+    "median_risk_pct": 2.1856,
+    "share_of_trades_risk_under_5pct": 88.2353,
+    "fill_day_R_close_vs_entry": {
+     "mean": -0.1619,
+     "median": -0.1507
+    },
+    "by_quarter_net_R_per_trade_pessimistic": {
+     "2026Q2": {
+      "trades": 41,
+      "net": -0.7373
+     },
+     "2026Q3": {
+      "trades": 27,
+      "net": -0.3395
+     }
+    },
+    "exit": "HALF3_TRAIL, horizon 40 sessions, cost 0.40% round trip"
+   },
+   "names_tonight": 4,
+   "names": null,
+   "record": "no measured advantage"
+  },
+  "S8": {
+   "label": "NOTHING",
+   "tier_why": "own net R per day late (pess) -0.168 (-0.5341 to 0.0903); own net R per day whole (pess) -0.1842 (-0.4613 to 0.0205); excess over control late 0.186 (-0.1795 to 0.3987); q 0.1233; late fills 178",
+   "words": "character plus trigger distance: 3+ days of 10%+ in the prior 250, 0-0.5 normal days under the 20-session high, today's volume under the median",
+   "late_precision": {
+    "p_explosion_next_day_pct": 0.5263,
+    "base_pct": 0.508,
+    "lift": {
+     "lift": 1.0361,
+     "lo": 0.0,
+     "hi": 3.0434
+    }
+   },
+   "late_capture": {
+    "fills": 178,
+    "net_R_per_trade_pessimistic": -0.1343,
+    "net_R_per_trade_optimistic": -0.0692,
+    "net_R_per_day_pessimistic": {
+     "mean": -0.168,
+     "lo": -0.5341,
+     "hi": 0.0903,
+     "p": 0.7191,
+     "days": 70
+    },
+    "excess_over_control_per_day_pessimistic": {
+     "mean": 0.186,
+     "lo": -0.1795,
+     "hi": 0.3987,
+     "p": 0.0685,
+     "days": 70
+    },
+    "excess_over_control_per_day_optimistic": {
+     "mean": 0.1906,
+     "lo": -0.1729,
+     "hi": 0.3816,
+     "p": 0.051,
+     "days": 70
+    },
+    "q": 0.1233,
+    "excess_vs_risk_matched_control_per_day": {
+     "mean": 0.1285,
+     "lo": -0.2435,
+     "hi": 0.3469,
+     "p": 0.1199,
+     "days": 70
+    },
+    "top5_stocks_gross_R": 41.1491,
+    "total_gross_R": -3.5747,
+    "net_R_per_trade_without_top5_pessimistic": -0.4012,
+    "median_risk_pct": 3.555,
+    "share_of_trades_risk_under_5pct": 80.3371,
+    "fill_day_R_close_vs_entry": {
+     "mean": -0.0372,
+     "median": -0.1355
+    },
+    "by_quarter_net_R_per_trade_pessimistic": {
+     "2026Q2": {
+      "trades": 81,
+      "net": -0.2317
+     },
+     "2026Q3": {
+      "trades": 97,
+      "net": -0.0529
+     }
+    },
+    "exit": "HALF3_TRAIL, horizon 40 sessions, cost 0.40% round trip"
+   },
+   "names_tonight": 5,
+   "names": null,
+   "record": "no measured advantage"
+  },
+  "LEARNED_TOP20": {
+   "label": "BEATS RANDOM ONLY",
+   "tier_why": "own net R per day late (pess) -0.1373 (-0.2505 to 0.0571); own net R per day whole (pess) n/a (the learned list has no whole-window test: its weights come from the early 60%); excess over control late 0.2044 (0.0793 to 0.3799); q 0.0495; late fills 869",
+   "words": "learned score: sum of shrunk log-lifts of n10_250, adr, price, turnover, young, below20, rs63, ret20, coil3, vol3_x, deliv_z, ticket_x, ret_today, theme_expl_other; top 20 by score each evening",
+   "late_precision": {
+    "p_explosion_next_day_pct": 3.2523,
+    "base_pct": 0.508,
+    "lift": {
+     "lift": 6.4022,
+     "lo": 5.4042,
+     "hi": 7.671
+    }
+   },
+   "late_capture": {
+    "fills": 869,
+    "net_R_per_trade_pessimistic": -0.1487,
+    "net_R_per_trade_optimistic": -0.1182,
+    "net_R_per_day_pessimistic": {
+     "mean": -0.1373,
+     "lo": -0.2505,
+     "hi": 0.0571,
+     "p": 0.971,
+     "days": 101
+    },
+    "excess_over_control_per_day_pessimistic": {
+     "mean": 0.2044,
+     "lo": 0.0793,
+     "hi": 0.3799,
+     "p": 0.022,
+     "days": 101
+    },
+    "excess_over_control_per_day_optimistic": {
+     "mean": 0.151,
+     "lo": 0.0157,
+     "hi": 0.3387,
+     "p": 0.1074,
+     "days": 101
+    },
+    "q": 0.0495,
+    "excess_vs_risk_matched_control_per_day": {
+     "mean": -0.0803,
+     "lo": -0.1798,
+     "hi": 0.0554,
+     "p": 0.9225,
+     "days": 99
+    },
+    "top5_stocks_gross_R": 96.5828,
+    "total_gross_R": -82.7297,
+    "net_R_per_trade_without_top5_pessimistic": -0.2742,
+    "median_risk_pct": 8.0278,
+    "share_of_trades_risk_under_5pct": 11.5075,
+    "fill_day_R_close_vs_entry": {
+     "mean": -0.0354,
+     "median": -0.0717
+    },
+    "by_quarter_net_R_per_trade_pessimistic": {
+     "2026Q2": {
+      "trades": 416,
+      "net": -0.0998
+     },
+     "2026Q3": {
+      "trades": 453,
+      "net": -0.1936
+     }
+    },
+    "exit": "HALF3_TRAIL, horizon 40 sessions, cost 0.40% round trip"
+   },
+   "names_tonight": 20,
+   "names": null,
+   "record": "beats the same order on a random stock; has not been shown to make money"
+  }
+ }
+}
