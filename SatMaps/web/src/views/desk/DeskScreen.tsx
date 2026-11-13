@@ -96,7 +96,7 @@ export function DeskScreen({ onNav }: { onNav: (t: string) => void }) {
       <div className="sm-root"><Masthead current="desk" onNav={onNav} /></div>
       <HonestyLine screen="desk" what="where the market is, what works in it, who qualifies" doText="size it and hold it" files={["decision_strip.json", "market_state.json", "mood_calendar.json", "setups.json"]} primary="decision_strip.json" />
       {!d && <div className="desk-wait" role="status">Loading the desk…</div>}
-      {d && look === "clean" && <DeskClean d={d} onNav={onNav} onOpen={setOpen} switchTheme={switcher} steps={cleanSteps(d)}
+      {d && look === "clean" && <DeskClean d={d} onNav={onNav} onOpen={setOpen} switchTheme={null /* the Clean / Classic switch lives in the clean masthead on every screen (nav/MastNav.tsx) */} steps={cleanSteps(d)}
         extra={<><Lanes d={d} effMood={effOf(d)} onNav={onNav} /><Qualify d={d} onNav={onNav} onOpen={setOpen} /><Hold d={d} onNav={onNav} /></>} />}
       {d && look === "classic" && <><div className="desk-lookbar">{switcher}</div><DeskBody d={d} small={small} onNav={onNav} onOpen={setOpen} missing={missing} /></>}
       {open && <StockOverlay sym={open} onClose={() => setOpen(null)} />}

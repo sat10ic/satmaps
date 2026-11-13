@@ -8,6 +8,8 @@ import { honestyModel, SCREEN_FILES, type FileState, type HonestyOut } from "@/l
 import { HoverTerm } from "@/components/HoverTerm";
 import { dayLabel } from "@/lib/honesty";
 import { hooks } from "@/lib/testhooks";
+import { useLook } from "@/components/nav/useLook";
+import "@/components/nav/nav-clean.css";
 
 export function useHonestyModel(screen: string, o: { unproven?: boolean; files?: string[]; primary?: string } = {}): HonestyOut {
   const F = useFreshness();
@@ -34,7 +36,9 @@ export function HonestyLineView({ m, what, doText, el = "G-HON" }: { m: HonestyO
   const warn = m.kind === "stale" || m.kind === "failed";
   const evidence = `${m.kind === "not yet proven" ? "No rule here is proven yet" : `Producing: ${m.text}`}. ${m.count ? `${m.count.n.toLocaleString("en-IN")} ${m.count.unit} (${m.count.file}).` : ""} ${m.built ? `built ${m.built}.` : ""} Older inputs: ${m.older.join(", ") || "none"}. Missing: ${m.missing.join(", ") || "none"}. ${m.drNote ?? ""}`;
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/[.]+$/, "");
-  return <div className="hon" {...hooks(el)} data-hon="1" data-producing={m.kind} role="status">
+  /* clean look: the same words, warning and disclosure as one quiet line on the content column (nav-clean.css) */
+  const clean = useLook() === "clean";
+  return <div className={clean ? "sn-hon" : "hon"} {...hooks(el)} data-hon="1" data-producing={m.kind} role="status">
     <HoverTerm term="Data behind this screen" detail={evidence}>{cap(what)}. {cap(doText)}. Data as of {dayLabel(m.asOf)} close.</HoverTerm>
     {warn && <span className="is-warn">{m.failed ? "Last build failed." : `Data is from ${dayLabel(m.asOf)}; the latest close is not available.`}</span>}
     {m.loading && <span>Data is loading.</span>}
