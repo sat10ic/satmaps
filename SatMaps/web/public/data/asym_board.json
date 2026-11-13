@@ -1,0 +1,4632 @@
+{
+ "_meta": {
+  "built_by": "web/tools/build_asym_board.py",
+  "session": "2026-11-13",
+  "map_built_on": "2026-11-13",
+  "map_window": {
+   "first_signal": "2025-06-17",
+   "last_signal": "2026-09-15",
+   "signal_days": 309,
+   "first_entry": "2025-06-18",
+   "last_outcome_session": "2026-11-13",
+   "sessions_in_store": 476,
+   "store_first": "2024-12-11",
+   "store_last": "2026-11-13",
+   "days_not_scored": [],
+   "rule": "signal sessions t = 126 .. T-42 so every trade has 40 sessions after its entry and every exit rule sees the same trades",
+   "early_late_split": "early = signal days before 2026-03-16 (first 60% of 309 signal days), late = from it (last 40%)"
+  },
+  "pass_rule": "A row passes only if ALL hold on the primary measure (net mean R under HALF3_TRAIL; stop LOW3, or the rule set's own stop): (1) day-weighted net mean R above the measured null's gross mean R for HALF3_TRAIL with the same stop kind (ADR1 null for ADR1, LOW3 null for every structure stop); (2) excess over BASE on the same days with its 90% bootstrap range clear of zero (low end > 0); (3) BH q <= 0.10 across every tested primary row of B, C and D; (4) the late 40% of signal days' excess mean not negative.",
+  "entry_note": "Risk %, stops and R prices use tonight's close as the entry. The tested trade enters at TOMORROW's open: a gap moves the real risk (a gap up widens it, a gap down narrows it; an open at or under a structure stop was widened to 0.5 normal days in the test).",
+  "room_note": "room = (highest high of the 120 sessions before tonight - tonight's close) / LOW3 risk; null = tonight's close is above all of it (no prior supply in 120 sessions).",
+  "geometry_note": "GEOMETRY ONLY, not a tested edge: the 25 liquid names with the smallest LOW3 risk % (after the 0.5-normal-day floor; too-wide stops excluded) that sit within 1 normal day of their prior 20-session high (above or below) with at least 5R of room or no prior supply.",
+  "paper_only": true,
+  "not_advice": "A research list for paper trading; no orders.",
+  "status": "9 rows pass the written rule; 59 names fall in them tonight with a stop inside the tested bounds",
+  "passing_rows": [
+   {
+    "id": "B|YOUNG|falling|LOW3",
+    "label": "YOUNG in a falling market",
+    "n": 1906,
+    "days": 75,
+    "episodes": 9,
+    "p_3r_pct": 27.44,
+    "net_mean_r_half3": {
+     "mean": 0.2298,
+     "lo": -0.2137,
+     "hi": 0.4865,
+     "p": 0.0585,
+     "days": 75
+    },
+    "excess_vs_base": {
+     "mean": 0.3043,
+     "lo": 0.0257,
+     "hi": 0.5007,
+     "p": 0.014,
+     "days": 75
+    },
+    "excess_before_cost": {
+     "mean": 0.264,
+     "lo": -0.0184,
+     "hi": 0.4621,
+     "p": 0.0215,
+     "days": 75
+    },
+    "late": {
+     "mean": 0.4845,
+     "days": 15,
+     "note": "fewer than 20 days"
+    },
+    "q": 0.0411,
+    "names_tonight": 0
+   },
+   {
+    "id": "B|NEAR_HIGH|falling|LOW3",
+    "label": "NEAR_HIGH in a falling market",
+    "n": 11455,
+    "days": 75,
+    "episodes": 9,
+    "p_3r_pct": 28.06,
+    "net_mean_r_half3": {
+     "mean": 0.0729,
+     "lo": -0.1834,
+     "hi": 0.262,
+     "p": 0.1684,
+     "days": 75
+    },
+    "excess_vs_base": {
+     "mean": 0.1474,
+     "lo": 0.0606,
+     "hi": 0.265,
+     "p": 0.015,
+     "days": 75
+    },
+    "excess_before_cost": {
+     "mean": 0.1256,
+     "lo": 0.0354,
+     "hi": 0.2468,
+     "p": 0.0425,
+     "days": 75
+    },
+    "late": {
+     "mean": 0.2287,
+     "days": 15,
+     "note": "fewer than 20 days"
+    },
+    "q": 0.0424,
+    "names_tonight": 0
+   },
+   {
+    "id": "D|ALL|ret5_pct|20..999|LOW3",
+    "label": "5-session move % in [20, 999) (open-ended), ALL",
+    "n": 1109,
+    "days": 261,
+    "episodes": 39,
+    "p_3r_pct": 20.74,
+    "net_mean_r_half3": {
+     "mean": 0.1063,
+     "lo": -0.0718,
+     "hi": 0.3413,
+     "p": 0.2524,
+     "days": 261
+    },
+    "excess_vs_base": {
+     "mean": 0.3814,
+     "lo": 0.2203,
+     "hi": 0.6038,
+     "p": 0.0025,
+     "days": 261
+    },
+    "excess_before_cost": {
+     "mean": 0.2535,
+     "lo": 0.0926,
+     "hi": 0.4743,
+     "p": 0.027,
+     "days": 261
+    },
+    "late": {
+     "mean": 0.2413,
+     "lo": 0.0768,
+     "hi": 0.4812,
+     "p": 0.049,
+     "days": 115
+    },
+    "q": 0.0097,
+    "names_tonight": 0
+   },
+   {
+    "id": "D|ALL|rs63|95..101|LOW3",
+    "label": "strength rank (63-session move, percentile) in [95, 101) (open-ended), ALL",
+    "n": 13888,
+    "days": 309,
+    "episodes": 41,
+    "p_3r_pct": 25.95,
+    "net_mean_r_half3": {
+     "mean": 0.0602,
+     "lo": -0.0809,
+     "hi": 0.2445,
+     "p": 0.2924,
+     "days": 309
+    },
+    "excess_vs_base": {
+     "mean": 0.3299,
+     "lo": 0.2293,
+     "hi": 0.4661,
+     "p": 0.0005,
+     "days": 309
+    },
+    "excess_before_cost": {
+     "mean": 0.2494,
+     "lo": 0.149,
+     "hi": 0.3859,
+     "p": 0.002,
+     "days": 309
+    },
+    "late": {
+     "mean": 0.3968,
+     "lo": 0.2804,
+     "hi": 0.5459,
+     "p": 0.0005,
+     "days": 124
+    },
+    "q": 0.0031,
+    "names_tonight": 53
+   },
+   {
+    "id": "D|NEAR_HIGH|rs63|95..101|LOW3",
+    "label": "strength rank (63-session move, percentile) in [95, 101) (open-ended), NEAR_HIGH",
+    "n": 5842,
+    "days": 309,
+    "episodes": 41,
+    "p_3r_pct": 25.61,
+    "net_mean_r_half3": {
+     "mean": 0.0312,
+     "lo": -0.1197,
+     "hi": 0.225,
+     "p": 0.4198,
+     "days": 309
+    },
+    "excess_vs_base": {
+     "mean": 0.3009,
+     "lo": 0.1916,
+     "hi": 0.4461,
+     "p": 0.0015,
+     "days": 309
+    },
+    "excess_before_cost": {
+     "mean": 0.2353,
+     "lo": 0.1275,
+     "hi": 0.3807,
+     "p": 0.0045,
+     "days": 309
+    },
+    "late": {
+     "mean": 0.4729,
+     "lo": 0.2782,
+     "hi": 0.6917,
+     "p": 0.0005,
+     "days": 124
+    },
+    "q": 0.0064,
+    "names_tonight": 31
+   },
+   {
+    "id": "D|NEAR_HIGH|close_in_range|0.9..1.01|LOW3",
+    "label": "close position in the day's range (0 low, 1 high) in [0.9, 1.01) (open-ended), NEAR_HIGH",
+    "n": 1944,
+    "days": 291,
+    "episodes": 41,
+    "p_3r_pct": 22.84,
+    "net_mean_r_half3": {
+     "mean": 0.0324,
+     "lo": -0.1257,
+     "hi": 0.2274,
+     "p": 0.3658,
+     "days": 291
+    },
+    "excess_vs_base": {
+     "mean": 0.3123,
+     "lo": 0.2042,
+     "hi": 0.4339,
+     "p": 0.0005,
+     "days": 291
+    },
+    "excess_before_cost": {
+     "mean": 0.2305,
+     "lo": 0.1245,
+     "hi": 0.3531,
+     "p": 0.0015,
+     "days": 291
+    },
+    "late": {
+     "mean": 0.2498,
+     "lo": 0.1132,
+     "hi": 0.3612,
+     "p": 0.001,
+     "days": 118
+    },
+    "q": 0.0031,
+    "names_tonight": 4
+   },
+   {
+    "id": "D|IN_MOTION|ret5_pct|20..999|LOW3",
+    "label": "5-session move % in [20, 999) (open-ended), IN_MOTION",
+    "n": 749,
+    "days": 234,
+    "episodes": 38,
+    "p_3r_pct": 20.83,
+    "net_mean_r_half3": {
+     "mean": 0.179,
+     "lo": 0.0246,
+     "hi": 0.4263,
+     "p": 0.1284,
+     "days": 234
+    },
+    "excess_vs_base": {
+     "mean": 0.4469,
+     "lo": 0.2845,
+     "hi": 0.6931,
+     "p": 0.0015,
+     "days": 234
+    },
+    "excess_before_cost": {
+     "mean": 0.3176,
+     "lo": 0.162,
+     "hi": 0.5604,
+     "p": 0.0105,
+     "days": 234
+    },
+    "late": {
+     "mean": 0.2878,
+     "lo": 0.1182,
+     "hi": 0.6079,
+     "p": 0.0765,
+     "days": 108
+    },
+    "q": 0.0064,
+    "names_tonight": 0
+   },
+   {
+    "id": "D|IN_MOTION|rs63|95..101|LOW3",
+    "label": "strength rank (63-session move, percentile) in [95, 101) (open-ended), IN_MOTION",
+    "n": 5601,
+    "days": 309,
+    "episodes": 41,
+    "p_3r_pct": 24.67,
+    "net_mean_r_half3": {
+     "mean": 0.0502,
+     "lo": -0.1236,
+     "hi": 0.2555,
+     "p": 0.3698,
+     "days": 309
+    },
+    "excess_vs_base": {
+     "mean": 0.3199,
+     "lo": 0.1571,
+     "hi": 0.5129,
+     "p": 0.0045,
+     "days": 309
+    },
+    "excess_before_cost": {
+     "mean": 0.2178,
+     "lo": 0.0567,
+     "hi": 0.4092,
+     "p": 0.0345,
+     "days": 309
+    },
+    "late": {
+     "mean": 0.2067,
+     "lo": 0.0705,
+     "hi": 0.3936,
+     "p": 0.037,
+     "days": 124
+    },
+    "q": 0.0156,
+    "names_tonight": 13
+   },
+   {
+    "id": "D|IN_MOTION|below_adr|-99..-0.5|LOW3",
+    "label": "normal days under the prior 20-session high in [-99, -0.5) (open-ended), IN_MOTION",
+    "n": 1082,
+    "days": 264,
+    "episodes": 40,
+    "p_3r_pct": 20.06,
+    "net_mean_r_half3": {
+     "mean": 0.0911,
+     "lo": -0.0686,
+     "hi": 0.3132,
+     "p": 0.3073,
+     "days": 264
+    },
+    "excess_vs_base": {
+     "mean": 0.3581,
+     "lo": 0.2192,
+     "hi": 0.5485,
+     "p": 0.0015,
+     "days": 264
+    },
+    "excess_before_cost": {
+     "mean": 0.2279,
+     "lo": 0.0898,
+     "hi": 0.4179,
+     "p": 0.0245,
+     "days": 264
+    },
+    "late": {
+     "mean": 0.3858,
+     "lo": 0.2525,
+     "hi": 0.5678,
+     "p": 0.0005,
+     "days": 113
+    },
+    "q": 0.0064,
+    "names_tonight": 4
+   }
+  ],
+  "nearest_misses": [
+   {
+    "id": "B|NEAR_HIGH|rising|LOW3",
+    "lacks": [
+     "net mean R above the null"
+    ],
+    "q": 0.0031,
+    "excess": {
+     "mean": 0.1598,
+     "lo": 0.1001,
+     "hi": 0.2305,
+     "p": 0.0005,
+     "days": 113
+    },
+    "day_net_mean_r": {
+     "mean": -0.1105,
+     "lo": -0.2592,
+     "hi": 0.002,
+     "p": 0.8791,
+     "days": 113
+    }
+   },
+   {
+    "id": "B|NEAR_HIGH|choppy|LOW3",
+    "lacks": [
+     "net mean R above the null"
+    ],
+    "q": 0.0031,
+    "excess": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "day_net_mean_r": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    }
+   },
+   {
+    "id": "C|GATED|own:MID",
+    "lacks": [
+     "net mean R above the null"
+    ],
+    "q": 0.0031,
+    "excess": {
+     "mean": 0.2448,
+     "lo": 0.1324,
+     "hi": 0.3522,
+     "p": 0.0005,
+     "days": 225
+    },
+    "day_net_mean_r": {
+     "mean": -0.1636,
+     "lo": -0.3091,
+     "hi": -0.0195,
+     "p": 0.9655,
+     "days": 225
+    }
+   }
+  ]
+ },
+ "board": [
+  {
+   "sym": "GCSL",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 822.95,
+   "normal_day_pct": 2.5,
+   "low3": {
+    "stop": 776.15,
+    "risk_pct": 5.69,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 963.35,
+    "plus5r": 1056.95
+   },
+   "adr1": {
+    "stop": 802.37,
+    "risk_pct": 2.5,
+    "plus3r": 884.7,
+    "plus5r": 925.87
+   },
+   "room_r": null,
+   "no_prior_supply_120": true,
+   "below_20d_high_adr": -1.02,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|below_adr|-99..-0.5|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "CCAVENUE",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 125.33,
+   "normal_day_pct": 5.23,
+   "low3": {
+    "stop": 117.57,
+    "risk_pct": 6.19,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 148.61,
+    "plus5r": 164.13
+   },
+   "adr1": {
+    "stop": 118.77,
+    "risk_pct": 5.23,
+    "plus3r": 145.01,
+    "plus5r": 158.12
+   },
+   "room_r": 1.3,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.57,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|close_in_range|0.9..1.01|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "LAURUSLABS",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 2424.0,
+   "normal_day_pct": 3.54,
+   "low3": {
+    "stop": 2380.0,
+    "risk_pct": 1.82,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 2556.0,
+    "plus5r": 2644.0
+   },
+   "adr1": {
+    "stop": 2338.2,
+    "risk_pct": 3.54,
+    "plus3r": 2681.4,
+    "plus5r": 2853.01
+   },
+   "room_r": 1.5,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.75,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "DIVISLAB",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 11442.0,
+   "normal_day_pct": 3.06,
+   "low3": {
+    "stop": 11190.0,
+    "risk_pct": 2.2,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 12198.0,
+    "plus5r": 12702.0
+   },
+   "adr1": {
+    "stop": 11091.78,
+    "risk_pct": 3.06,
+    "plus3r": 12492.67,
+    "plus5r": 13193.12
+   },
+   "room_r": 1.5,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.09,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "RATNAVEER",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 364.35,
+   "normal_day_pct": 4.9,
+   "low3": {
+    "stop": 355.42,
+    "risk_pct": 2.45,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 391.15,
+    "plus5r": 409.02
+   },
+   "adr1": {
+    "stop": 346.48,
+    "risk_pct": 4.9,
+    "plus3r": 417.96,
+    "plus5r": 453.7
+   },
+   "room_r": 2.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.43,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "BODALCHEM",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 158.59,
+   "normal_day_pct": 5.11,
+   "low3": {
+    "stop": 154.54,
+    "risk_pct": 2.55,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 170.75,
+    "plus5r": 178.85
+   },
+   "adr1": {
+    "stop": 150.49,
+    "risk_pct": 5.11,
+    "plus3r": 182.9,
+    "plus5r": 199.11
+   },
+   "room_r": 12.1,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 2.81,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "SYNCOMF",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 20.29,
+   "normal_day_pct": 5.32,
+   "low3": {
+    "stop": 19.75,
+    "risk_pct": 2.66,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 21.91,
+    "plus5r": 22.99
+   },
+   "adr1": {
+    "stop": 19.21,
+    "risk_pct": 5.32,
+    "plus3r": 23.53,
+    "plus5r": 25.68
+   },
+   "room_r": 13.4,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 2.7,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "SAMBHV",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 164.47,
+   "normal_day_pct": 5.5,
+   "low3": {
+    "stop": 159.95,
+    "risk_pct": 2.75,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 178.04,
+    "plus5r": 187.09
+   },
+   "adr1": {
+    "stop": 155.42,
+    "risk_pct": 5.5,
+    "plus3r": 191.61,
+    "plus5r": 209.71
+   },
+   "room_r": 3.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.59,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "SMSPHARMA",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 508.05,
+   "normal_day_pct": 5.54,
+   "low3": {
+    "stop": 493.99,
+    "risk_pct": 2.77,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 550.24,
+    "plus5r": 578.37
+   },
+   "adr1": {
+    "stop": 479.92,
+    "risk_pct": 5.54,
+    "plus3r": 592.44,
+    "plus5r": 648.69
+   },
+   "room_r": 1.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.96,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "WELSPUNLIV",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 250.14,
+   "normal_day_pct": 5.55,
+   "low3": {
+    "stop": 243.2,
+    "risk_pct": 2.78,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 270.97,
+    "plus5r": 284.85
+   },
+   "adr1": {
+    "stop": 236.26,
+    "risk_pct": 5.55,
+    "plus3r": 291.79,
+    "plus5r": 319.56
+   },
+   "room_r": 2.5,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.24,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "ENTERO",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 1968.7,
+   "normal_day_pct": 5.67,
+   "low3": {
+    "stop": 1912.88,
+    "risk_pct": 2.84,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 2136.17,
+    "plus5r": 2247.81
+   },
+   "adr1": {
+    "stop": 1857.05,
+    "risk_pct": 5.67,
+    "plus3r": 2303.64,
+    "plus5r": 2526.93
+   },
+   "room_r": 3.0,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.51,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "TIMEX",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 725.8,
+   "normal_day_pct": 5.72,
+   "low3": {
+    "stop": 705.05,
+    "risk_pct": 2.86,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 788.06,
+    "plus5r": 829.56
+   },
+   "adr1": {
+    "stop": 684.29,
+    "risk_pct": 5.72,
+    "plus3r": 850.32,
+    "plus5r": 933.33
+   },
+   "room_r": 2.0,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.99,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "AHCL",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 26.94,
+   "normal_day_pct": 5.73,
+   "low3": {
+    "stop": 26.17,
+    "risk_pct": 2.87,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 29.26,
+    "plus5r": 30.8
+   },
+   "adr1": {
+    "stop": 25.4,
+    "risk_pct": 5.73,
+    "plus3r": 31.57,
+    "plus5r": 34.66
+   },
+   "room_r": 13.3,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.05,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "ORIENTHOT",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 175.44,
+   "normal_day_pct": 3.45,
+   "low3": {
+    "stop": 170.1,
+    "risk_pct": 3.04,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 191.46,
+    "plus5r": 202.14
+   },
+   "adr1": {
+    "stop": 169.39,
+    "risk_pct": 3.45,
+    "plus3r": 193.58,
+    "plus5r": 205.67
+   },
+   "room_r": 0.6,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.56,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "INDIAGLYCO",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 311.3,
+   "normal_day_pct": 6.16,
+   "low3": {
+    "stop": 301.72,
+    "risk_pct": 3.08,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 340.04,
+    "plus5r": 359.2
+   },
+   "adr1": {
+    "stop": 292.14,
+    "risk_pct": 6.16,
+    "plus3r": 368.78,
+    "plus5r": 407.11
+   },
+   "room_r": 9.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 2.22,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "TFCILTD",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 163.95,
+   "normal_day_pct": 4.09,
+   "low3": {
+    "stop": 158.88,
+    "risk_pct": 3.09,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 179.16,
+    "plus5r": 189.3
+   },
+   "adr1": {
+    "stop": 157.24,
+    "risk_pct": 4.09,
+    "plus3r": 184.08,
+    "plus5r": 197.49
+   },
+   "room_r": 1.6,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.2,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "SHRINGARMS",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 307.85,
+   "normal_day_pct": 6.31,
+   "low3": {
+    "stop": 298.14,
+    "risk_pct": 3.15,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 336.97,
+    "plus5r": 356.38
+   },
+   "adr1": {
+    "stop": 288.44,
+    "risk_pct": 6.31,
+    "plus3r": 366.08,
+    "plus5r": 404.91
+   },
+   "room_r": 2.8,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.42,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "MARSONS",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 147.49,
+   "normal_day_pct": 6.54,
+   "low3": {
+    "stop": 142.67,
+    "risk_pct": 3.27,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 161.95,
+    "plus5r": 171.59
+   },
+   "adr1": {
+    "stop": 137.85,
+    "risk_pct": 6.54,
+    "plus3r": 176.42,
+    "plus5r": 195.7
+   },
+   "room_r": 3.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.94,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "MANINDS",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 821.45,
+   "normal_day_pct": 6.76,
+   "low3": {
+    "stop": 793.67,
+    "risk_pct": 3.38,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 904.78,
+    "plus5r": 960.33
+   },
+   "adr1": {
+    "stop": 765.9,
+    "risk_pct": 6.76,
+    "plus3r": 988.1,
+    "plus5r": 1099.2
+   },
+   "room_r": 7.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.7,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "SBC",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 70.3,
+   "normal_day_pct": 3.02,
+   "low3": {
+    "stop": 67.91,
+    "risk_pct": 3.4,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 77.47,
+    "plus5r": 82.25
+   },
+   "adr1": {
+    "stop": 68.18,
+    "risk_pct": 3.02,
+    "plus3r": 76.67,
+    "plus5r": 80.91
+   },
+   "room_r": 0.0,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.03,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "WHEELS",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 2425.0,
+   "normal_day_pct": 6.97,
+   "low3": {
+    "stop": 2340.0,
+    "risk_pct": 3.51,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 2680.0,
+    "plus5r": 2850.0
+   },
+   "adr1": {
+    "stop": 2256.06,
+    "risk_pct": 6.97,
+    "plus3r": 2931.82,
+    "plus5r": 3269.69
+   },
+   "room_r": 1.5,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.73,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "BLUSPRING",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 162.73,
+   "normal_day_pct": 6.78,
+   "low3": {
+    "stop": 157.0,
+    "risk_pct": 3.52,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 179.92,
+    "plus5r": 191.38
+   },
+   "adr1": {
+    "stop": 151.7,
+    "risk_pct": 6.78,
+    "plus3r": 195.83,
+    "plus5r": 217.9
+   },
+   "room_r": 3.3,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.74,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "KROSS",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 305.9,
+   "normal_day_pct": 6.42,
+   "low3": {
+    "stop": 295.05,
+    "risk_pct": 3.55,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 338.45,
+    "plus5r": 360.15
+   },
+   "adr1": {
+    "stop": 286.27,
+    "risk_pct": 6.42,
+    "plus3r": 364.79,
+    "plus5r": 404.05
+   },
+   "room_r": 1.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.04,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "MONQ50",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 229.27,
+   "normal_day_pct": 7.38,
+   "low3": {
+    "stop": 220.81,
+    "risk_pct": 3.69,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 254.64,
+    "plus5r": 271.56
+   },
+   "adr1": {
+    "stop": 212.36,
+    "risk_pct": 7.38,
+    "plus3r": 280.01,
+    "plus5r": 313.84
+   },
+   "room_r": 28.7,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.72,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "PARAGMILK",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 331.22,
+   "normal_day_pct": 6.44,
+   "low3": {
+    "stop": 319.01,
+    "risk_pct": 3.69,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 367.85,
+    "plus5r": 392.27
+   },
+   "adr1": {
+    "stop": 309.89,
+    "risk_pct": 6.44,
+    "plus3r": 395.22,
+    "plus5r": 437.89
+   },
+   "room_r": 0.5,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.27,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "BHAGERIA",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 380.3,
+   "normal_day_pct": 7.52,
+   "low3": {
+    "stop": 366.01,
+    "risk_pct": 3.76,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 423.18,
+    "plus5r": 451.76
+   },
+   "adr1": {
+    "stop": 351.72,
+    "risk_pct": 7.52,
+    "plus3r": 466.05,
+    "plus5r": 523.22
+   },
+   "room_r": 2.5,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.96,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "DELTACORP",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 84.36,
+   "normal_day_pct": 5.89,
+   "low3": {
+    "stop": 81.13,
+    "risk_pct": 3.83,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 94.05,
+    "plus5r": 100.51
+   },
+   "adr1": {
+    "stop": 79.39,
+    "risk_pct": 5.89,
+    "plus3r": 99.26,
+    "plus5r": 109.2
+   },
+   "room_r": 1.3,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.83,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "SHREEJISPG",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 910.8,
+   "normal_day_pct": 3.62,
+   "low3": {
+    "stop": 875.25,
+    "risk_pct": 3.9,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 1017.45,
+    "plus5r": 1088.55
+   },
+   "adr1": {
+    "stop": 877.84,
+    "risk_pct": 3.62,
+    "plus3r": 1009.69,
+    "plus5r": 1075.62
+   },
+   "room_r": null,
+   "no_prior_supply_120": true,
+   "below_20d_high_adr": -0.19,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "PVRINOX",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 1641.2,
+   "normal_day_pct": 3.76,
+   "low3": {
+    "stop": 1573.6,
+    "risk_pct": 4.12,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 1844.0,
+    "plus5r": 1979.2
+   },
+   "adr1": {
+    "stop": 1579.51,
+    "risk_pct": 3.76,
+    "plus3r": 1826.26,
+    "plus5r": 1949.63
+   },
+   "room_r": 0.3,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.3,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "UTTAMSUGAR",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 374.7,
+   "normal_day_pct": 8.07,
+   "low3": {
+    "stop": 358.9,
+    "risk_pct": 4.22,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 422.1,
+    "plus5r": 453.7
+   },
+   "adr1": {
+    "stop": 344.47,
+    "risk_pct": 8.07,
+    "plus3r": 465.4,
+    "plus5r": 525.87
+   },
+   "room_r": 1.7,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.69,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "SOUTHBANK",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 61.86,
+   "normal_day_pct": 3.75,
+   "low3": {
+    "stop": 59.16,
+    "risk_pct": 4.36,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 69.96,
+    "plus5r": 75.36
+   },
+   "adr1": {
+    "stop": 59.54,
+    "risk_pct": 3.75,
+    "plus3r": 68.81,
+    "plus5r": 73.45
+   },
+   "room_r": 0.0,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.01,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "RPEL",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 1946.2,
+   "normal_day_pct": 5.65,
+   "low3": {
+    "stop": 1860.9,
+    "risk_pct": 4.38,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 2202.1,
+    "plus5r": 2372.7
+   },
+   "adr1": {
+    "stop": 1836.28,
+    "risk_pct": 5.65,
+    "plus3r": 2275.96,
+    "plus5r": 2495.8
+   },
+   "room_r": null,
+   "no_prior_supply_120": true,
+   "below_20d_high_adr": -0.03,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "STLNETWORK",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 45.61,
+   "normal_day_pct": 5.67,
+   "low3": {
+    "stop": 43.61,
+    "risk_pct": 4.39,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 51.61,
+    "plus5r": 55.61
+   },
+   "adr1": {
+    "stop": 43.03,
+    "risk_pct": 5.67,
+    "plus3r": 53.36,
+    "plus5r": 58.53
+   },
+   "room_r": 5.4,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.28,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "MANAKCOAT",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 171.76,
+   "normal_day_pct": 6.51,
+   "low3": {
+    "stop": 163.31,
+    "risk_pct": 4.92,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 197.11,
+    "plus5r": 214.01
+   },
+   "adr1": {
+    "stop": 160.59,
+    "risk_pct": 6.51,
+    "plus3r": 205.28,
+    "plus5r": 227.63
+   },
+   "room_r": 1.5,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.17,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "RAYMOND",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 1149.0,
+   "normal_day_pct": 5.76,
+   "low3": {
+    "stop": 1087.0,
+    "risk_pct": 5.4,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 1335.0,
+    "plus5r": 1459.0
+   },
+   "adr1": {
+    "stop": 1082.78,
+    "risk_pct": 5.76,
+    "plus3r": 1347.67,
+    "plus5r": 1480.11
+   },
+   "room_r": 3.1,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.76,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "SPECTRUM",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 4508.7,
+   "normal_day_pct": 6.17,
+   "low3": {
+    "stop": 4260.8,
+    "risk_pct": 5.5,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 5252.4,
+    "plus5r": 5748.2
+   },
+   "adr1": {
+    "stop": 4230.35,
+    "risk_pct": 6.17,
+    "plus3r": 5343.74,
+    "plus5r": 5900.43
+   },
+   "room_r": 0.8,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.67,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "SSWL",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 567.4,
+   "normal_day_pct": 7.13,
+   "low3": {
+    "stop": 534.1,
+    "risk_pct": 5.87,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 667.3,
+    "plus5r": 733.9
+   },
+   "adr1": {
+    "stop": 526.93,
+    "risk_pct": 7.13,
+    "plus3r": 688.81,
+    "plus5r": 769.75
+   },
+   "room_r": 0.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.19,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "MOTILALOFS",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 1220.0,
+   "normal_day_pct": 4.77,
+   "low3": {
+    "stop": 1145.0,
+    "risk_pct": 6.15,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 1445.0,
+    "plus5r": 1595.0
+   },
+   "adr1": {
+    "stop": 1161.86,
+    "risk_pct": 4.77,
+    "plus3r": 1394.41,
+    "plus5r": 1510.68
+   },
+   "room_r": 0.1,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.13,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "ICIL",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 547.4,
+   "normal_day_pct": 5.8,
+   "low3": {
+    "stop": 505.95,
+    "risk_pct": 7.57,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 671.75,
+    "plus5r": 754.65
+   },
+   "adr1": {
+    "stop": 515.66,
+    "risk_pct": 5.8,
+    "plus3r": 642.61,
+    "plus5r": 706.09
+   },
+   "room_r": 0.3,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.4,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "OPTIEMUS",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 813.6,
+   "normal_day_pct": 6.61,
+   "low3": {
+    "stop": 748.05,
+    "risk_pct": 8.06,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 1010.25,
+    "plus5r": 1141.35
+   },
+   "adr1": {
+    "stop": 759.85,
+    "risk_pct": 6.61,
+    "plus3r": 974.85,
+    "plus5r": 1082.34
+   },
+   "room_r": 1.7,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.5,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "DCMSRIND",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 61.16,
+   "normal_day_pct": 11.32,
+   "low3": {
+    "stop": 56.16,
+    "risk_pct": 8.18,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 76.16,
+    "plus5r": 86.16
+   },
+   "adr1": {
+    "stop": 54.24,
+    "risk_pct": 11.32,
+    "plus3r": 81.93,
+    "plus5r": 95.77
+   },
+   "room_r": 0.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.65,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "KOPRAN",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 289.07,
+   "normal_day_pct": 6.18,
+   "low3": {
+    "stop": 258.56,
+    "risk_pct": 10.55,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 380.6,
+    "plus5r": 441.62
+   },
+   "adr1": {
+    "stop": 271.19,
+    "risk_pct": 6.18,
+    "plus3r": 342.7,
+    "plus5r": 378.46
+   },
+   "room_r": 0.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.15,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "ROSSTECH",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 1543.4,
+   "normal_day_pct": 5.87,
+   "low3": {
+    "stop": 1375.0,
+    "risk_pct": 10.91,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 2048.6,
+    "plus5r": 2385.4
+   },
+   "adr1": {
+    "stop": 1452.86,
+    "risk_pct": 5.87,
+    "plus3r": 1815.03,
+    "plus5r": 1996.11
+   },
+   "room_r": 0.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.35,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|NEAR_HIGH|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "MENONBE",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 366.3,
+   "normal_day_pct": 9.03,
+   "low3": {
+    "stop": 316.0,
+    "risk_pct": 13.73,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 517.2,
+    "plus5r": 617.8
+   },
+   "adr1": {
+    "stop": 333.22,
+    "risk_pct": 9.03,
+    "plus3r": 465.53,
+    "plus5r": 531.69
+   },
+   "room_r": 0.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.29,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3",
+    "D|IN_MOTION|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "TVSMOTOR",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 4495.0,
+   "normal_day_pct": 2.71,
+   "low3": {
+    "stop": 4431.0,
+    "risk_pct": 1.42,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 4687.0,
+    "plus5r": 4815.0
+   },
+   "adr1": {
+    "stop": 4372.97,
+    "risk_pct": 2.71,
+    "plus3r": 4861.09,
+    "plus5r": 5105.14
+   },
+   "room_r": 2.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 1.16,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|NEAR_HIGH|close_in_range|0.9..1.01|LOW3"
+   ]
+  },
+  {
+   "sym": "INDOMIM",
+   "type": "YOUNG",
+   "market": "choppy",
+   "close": 1276.4,
+   "normal_day_pct": 4.25,
+   "low3": {
+    "stop": 1249.29,
+    "risk_pct": 2.12,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 1357.73,
+    "plus5r": 1411.96
+   },
+   "adr1": {
+    "stop": 1222.18,
+    "risk_pct": 4.25,
+    "plus3r": 1439.07,
+    "plus5r": 1547.51
+   },
+   "room_r": 3.6,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.84,
+   "cell_record": {
+    "row": "B|YOUNG|choppy|LOW3",
+    "n": 2642,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.42,
+    "net_mean_r_half3": {
+     "mean": -0.3222,
+     "lo": -0.5164,
+     "hi": -0.0709,
+     "p": 0.9975,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.0679,
+     "lo": -0.0501,
+     "hi": 0.1865,
+     "p": 0.1619,
+     "days": 121
+    },
+    "q": 0.272,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "FSL",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 291.25,
+   "normal_day_pct": 4.21,
+   "low3": {
+    "stop": 284.4,
+    "risk_pct": 2.35,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 311.8,
+    "plus5r": 325.5
+   },
+   "adr1": {
+    "stop": 279.0,
+    "risk_pct": 4.21,
+    "plus3r": 327.99,
+    "plus5r": 352.49
+   },
+   "room_r": 7.4,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 2.27,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|NEAR_HIGH|close_in_range|0.9..1.01|LOW3"
+   ]
+  },
+  {
+   "sym": "RAMBHAJO",
+   "type": "YOUNG",
+   "market": "choppy",
+   "close": 305.6,
+   "normal_day_pct": 5.56,
+   "low3": {
+    "stop": 297.11,
+    "risk_pct": 2.78,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 331.08,
+    "plus5r": 348.06
+   },
+   "adr1": {
+    "stop": 288.61,
+    "risk_pct": 5.56,
+    "plus3r": 356.56,
+    "plus5r": 390.53
+   },
+   "room_r": 11.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 5.96,
+   "cell_record": {
+    "row": "B|YOUNG|choppy|LOW3",
+    "n": 2642,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.42,
+    "net_mean_r_half3": {
+     "mean": -0.3222,
+     "lo": -0.5164,
+     "hi": -0.0709,
+     "p": 0.9975,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.0679,
+     "lo": -0.0501,
+     "hi": 0.1865,
+     "p": 0.1619,
+     "days": 121
+    },
+    "q": 0.272,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "TECHNOCRAF",
+   "type": "YOUNG",
+   "market": "choppy",
+   "close": 494.6,
+   "normal_day_pct": 5.71,
+   "low3": {
+    "stop": 480.47,
+    "risk_pct": 2.86,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 536.98,
+    "plus5r": 565.23
+   },
+   "adr1": {
+    "stop": 466.35,
+    "risk_pct": 5.71,
+    "plus3r": 579.36,
+    "plus5r": 635.86
+   },
+   "room_r": 5.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 2.61,
+   "cell_record": {
+    "row": "B|YOUNG|choppy|LOW3",
+    "n": 2642,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.42,
+    "net_mean_r_half3": {
+     "mean": -0.3222,
+     "lo": -0.5164,
+     "hi": -0.0709,
+     "p": 0.9975,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.0679,
+     "lo": -0.0501,
+     "hi": 0.1865,
+     "p": 0.1619,
+     "days": 121
+    },
+    "q": 0.272,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "XTRANET",
+   "type": "YOUNG",
+   "market": "choppy",
+   "close": 270.15,
+   "normal_day_pct": 5.75,
+   "low3": {
+    "stop": 262.39,
+    "risk_pct": 2.87,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 293.44,
+    "plus5r": 308.97
+   },
+   "adr1": {
+    "stop": 254.62,
+    "risk_pct": 5.75,
+    "plus3r": 316.73,
+    "plus5r": 347.79
+   },
+   "room_r": 11.4,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 2.93,
+   "cell_record": {
+    "row": "B|YOUNG|choppy|LOW3",
+    "n": 2642,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.42,
+    "net_mean_r_half3": {
+     "mean": -0.3222,
+     "lo": -0.5164,
+     "hi": -0.0709,
+     "p": 0.9975,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.0679,
+     "lo": -0.0501,
+     "hi": 0.1865,
+     "p": 0.1619,
+     "days": 121
+    },
+    "q": 0.272,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "TBZ",
+   "type": "PULLBACK",
+   "market": "choppy",
+   "close": 627.45,
+   "normal_day_pct": 5.88,
+   "low3": {
+    "stop": 609.0,
+    "risk_pct": 2.94,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 682.8,
+    "plus5r": 719.7
+   },
+   "adr1": {
+    "stop": 590.55,
+    "risk_pct": 5.88,
+    "plus3r": 738.15,
+    "plus5r": 811.95
+   },
+   "room_r": 8.8,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 4.38,
+   "cell_record": {
+    "row": "B|PULLBACK|choppy|LOW3",
+    "n": 4874,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 25.28,
+    "net_mean_r_half3": {
+     "mean": -0.2046,
+     "lo": -0.3258,
+     "hi": -0.0031,
+     "p": 0.998,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.1856,
+     "lo": 0.053,
+     "hi": 0.3357,
+     "p": 0.02,
+     "days": 121
+    },
+    "q": 0.0492,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "PCJEWELLER",
+   "type": "PULLBACK",
+   "market": "choppy",
+   "close": 15.5,
+   "normal_day_pct": 7.1,
+   "low3": {
+    "stop": 14.95,
+    "risk_pct": 3.55,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 17.15,
+    "plus5r": 18.25
+   },
+   "adr1": {
+    "stop": 14.4,
+    "risk_pct": 7.1,
+    "plus3r": 18.8,
+    "plus5r": 21.0
+   },
+   "room_r": 8.4,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 4.18,
+   "cell_record": {
+    "row": "B|PULLBACK|choppy|LOW3",
+    "n": 4874,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 25.28,
+    "net_mean_r_half3": {
+     "mean": -0.2046,
+     "lo": -0.3258,
+     "hi": -0.0031,
+     "p": 0.998,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.1856,
+     "lo": 0.053,
+     "hi": 0.3357,
+     "p": 0.02,
+     "days": 121
+    },
+    "q": 0.0492,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "SHUKRAPHAR",
+   "type": "YOUNG",
+   "market": "choppy",
+   "close": 82.23,
+   "normal_day_pct": 7.17,
+   "low3": {
+    "stop": 79.28,
+    "risk_pct": 3.58,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 91.07,
+    "plus5r": 96.96
+   },
+   "adr1": {
+    "stop": 76.34,
+    "risk_pct": 7.17,
+    "plus3r": 99.91,
+    "plus5r": 111.69
+   },
+   "room_r": 0.8,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.39,
+   "cell_record": {
+    "row": "B|YOUNG|choppy|LOW3",
+    "n": 2642,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.42,
+    "net_mean_r_half3": {
+     "mean": -0.3222,
+     "lo": -0.5164,
+     "hi": -0.0709,
+     "p": 0.9975,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.0679,
+     "lo": -0.0501,
+     "hi": 0.1865,
+     "p": 0.1619,
+     "days": 121
+    },
+    "q": 0.272,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "GYFTR",
+   "type": "YOUNG",
+   "market": "choppy",
+   "close": 220.47,
+   "normal_day_pct": 5.76,
+   "low3": {
+    "stop": 210.18,
+    "risk_pct": 4.67,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 251.34,
+    "plus5r": 271.92
+   },
+   "adr1": {
+    "stop": 207.77,
+    "risk_pct": 5.76,
+    "plus3r": 258.56,
+    "plus5r": 283.95
+   },
+   "room_r": 0.4,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.36,
+   "cell_record": {
+    "row": "B|YOUNG|choppy|LOW3",
+    "n": 2642,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.42,
+    "net_mean_r_half3": {
+     "mean": -0.3222,
+     "lo": -0.5164,
+     "hi": -0.0709,
+     "p": 0.9975,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.0679,
+     "lo": -0.0501,
+     "hi": 0.1865,
+     "p": 0.1619,
+     "days": 121
+    },
+    "q": 0.272,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "MCX",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 3720.0,
+   "normal_day_pct": 3.75,
+   "low3": {
+    "stop": 3536.6,
+    "risk_pct": 4.93,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 4270.2,
+    "plus5r": 4637.0
+   },
+   "adr1": {
+    "stop": 3580.46,
+    "risk_pct": 3.75,
+    "plus3r": 4138.61,
+    "plus5r": 4417.68
+   },
+   "room_r": null,
+   "no_prior_supply_120": true,
+   "below_20d_high_adr": -0.54,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|IN_MOTION|below_adr|-99..-0.5|LOW3"
+   ]
+  },
+  {
+   "sym": "DPABHUSHAN",
+   "type": "PULLBACK",
+   "market": "choppy",
+   "close": 1965.1,
+   "normal_day_pct": 6.39,
+   "low3": {
+    "stop": 1818.8,
+    "risk_pct": 7.44,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 2404.0,
+    "plus5r": 2696.6
+   },
+   "adr1": {
+    "stop": 1839.51,
+    "risk_pct": 6.39,
+    "plus3r": 2341.88,
+    "plus5r": 2593.07
+   },
+   "room_r": 3.6,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 3.86,
+   "cell_record": {
+    "row": "B|PULLBACK|choppy|LOW3",
+    "n": 4874,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 25.28,
+    "net_mean_r_half3": {
+     "mean": -0.2046,
+     "lo": -0.3258,
+     "hi": -0.0031,
+     "p": 0.998,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.1856,
+     "lo": 0.053,
+     "hi": 0.3357,
+     "p": 0.02,
+     "days": 121
+    },
+    "q": 0.0492,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|ALL|rs63|95..101|LOW3"
+   ]
+  },
+  {
+   "sym": "BLISSGVS",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 673.1,
+   "normal_day_pct": 5.34,
+   "low3": {
+    "stop": 621.55,
+    "risk_pct": 7.66,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 827.75,
+    "plus5r": 930.85
+   },
+   "adr1": {
+    "stop": 637.13,
+    "risk_pct": 5.34,
+    "plus3r": 781.01,
+    "plus5r": 852.95
+   },
+   "room_r": 1.3,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.22,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|NEAR_HIGH|close_in_range|0.9..1.01|LOW3"
+   ]
+  },
+  {
+   "sym": "XPROINDIA",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 1190.1,
+   "normal_day_pct": 5.32,
+   "low3": {
+    "stop": 1093.1,
+    "risk_pct": 8.15,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 1481.1,
+    "plus5r": 1675.1
+   },
+   "adr1": {
+    "stop": 1126.8,
+    "risk_pct": 5.32,
+    "plus3r": 1380.0,
+    "plus5r": 1506.6
+   },
+   "room_r": 4.0,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": -0.59,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|IN_MOTION|below_adr|-99..-0.5|LOW3"
+   ]
+  },
+  {
+   "sym": "STYLEBAAZA",
+   "type": "IN_MOTION",
+   "market": "choppy",
+   "close": 468.75,
+   "normal_day_pct": 5.3,
+   "low3": {
+    "stop": 424.35,
+    "risk_pct": 9.47,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 601.95,
+    "plus5r": 690.75
+   },
+   "adr1": {
+    "stop": 443.89,
+    "risk_pct": 5.3,
+    "plus3r": 543.32,
+    "plus5r": 593.03
+   },
+   "room_r": null,
+   "no_prior_supply_120": true,
+   "below_20d_high_adr": -0.66,
+   "cell_record": {
+    "row": "B|IN_MOTION|choppy|LOW3",
+    "n": 6117,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.26,
+    "net_mean_r_half3": {
+     "mean": -0.2732,
+     "lo": -0.4201,
+     "hi": -0.0871,
+     "p": 0.9995,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.117,
+     "lo": -0.0457,
+     "hi": 0.2368,
+     "p": 0.0545,
+     "days": 121
+    },
+    "q": 0.1085,
+    "passes": false
+   },
+   "passing_rows": [
+    "D|IN_MOTION|below_adr|-99..-0.5|LOW3"
+   ]
+  }
+ ],
+ "geometry": [
+  {
+   "sym": "DMART",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 3439.3,
+   "normal_day_pct": 1.98,
+   "low3": {
+    "stop": 3405.32,
+    "risk_pct": 0.99,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 3541.24,
+    "plus5r": 3609.2
+   },
+   "adr1": {
+    "stop": 3371.34,
+    "risk_pct": 1.98,
+    "plus3r": 3643.18,
+    "plus5r": 3779.1
+   },
+   "room_r": 29.1,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.66,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "MIDCAPETF",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 23.16,
+   "normal_day_pct": 2.36,
+   "low3": {
+    "stop": 22.89,
+    "risk_pct": 1.18,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 23.98,
+    "plus5r": 24.53
+   },
+   "adr1": {
+    "stop": 22.61,
+    "risk_pct": 2.36,
+    "plus3r": 24.8,
+    "plus5r": 25.89
+   },
+   "room_r": 5.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.38,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "TATACONSUM",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 1079.0,
+   "normal_day_pct": 2.36,
+   "low3": {
+    "stop": 1066.26,
+    "risk_pct": 1.18,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 1117.23,
+    "plus5r": 1142.72
+   },
+   "adr1": {
+    "stop": 1053.51,
+    "risk_pct": 2.36,
+    "plus3r": 1155.46,
+    "plus5r": 1206.43
+   },
+   "room_r": 10.4,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.82,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "APOLLOHOSP",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 8526.0,
+   "normal_day_pct": 2.4,
+   "low3": {
+    "stop": 8423.74,
+    "risk_pct": 1.2,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 8832.78,
+    "plus5r": 9037.3
+   },
+   "adr1": {
+    "stop": 8321.48,
+    "risk_pct": 2.4,
+    "plus3r": 9139.56,
+    "plus5r": 9548.6
+   },
+   "room_r": 5.3,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.83,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "FMCGIETF",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 50.29,
+   "normal_day_pct": 2.46,
+   "low3": {
+    "stop": 49.67,
+    "risk_pct": 1.23,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 52.15,
+    "plus5r": 53.38
+   },
+   "adr1": {
+    "stop": 49.05,
+    "risk_pct": 2.46,
+    "plus3r": 54.0,
+    "plus5r": 56.48
+   },
+   "room_r": 7.3,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.57,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "JINDALSTEL",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 1157.8,
+   "normal_day_pct": 2.55,
+   "low3": {
+    "stop": 1143.05,
+    "risk_pct": 1.27,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 1202.05,
+    "plus5r": 1231.56
+   },
+   "adr1": {
+    "stop": 1128.3,
+    "risk_pct": 2.55,
+    "plus3r": 1246.31,
+    "plus5r": 1305.31
+   },
+   "room_r": 6.6,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.6,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "TRENT",
+   "type": "NEAR_HIGH",
+   "market": "choppy",
+   "close": 3165.2,
+   "normal_day_pct": 2.64,
+   "low3": {
+    "stop": 3123.49,
+    "risk_pct": 1.32,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 3290.32,
+    "plus5r": 3373.73
+   },
+   "adr1": {
+    "stop": 3081.79,
+    "risk_pct": 2.64,
+    "plus3r": 3415.44,
+    "plus5r": 3582.26
+   },
+   "room_r": 5.6,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.87,
+   "cell_record": {
+    "row": "B|NEAR_HIGH|choppy|LOW3",
+    "n": 20480,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 23.16,
+    "net_mean_r_half3": {
+     "mean": -0.2161,
+     "lo": -0.3574,
+     "hi": 0.0091,
+     "p": 0.9965,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": 0.174,
+     "lo": 0.1354,
+     "hi": 0.2102,
+     "p": 0.0005,
+     "days": 121
+    },
+    "q": 0.0031,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "SRF",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 2475.0,
+   "normal_day_pct": 2.82,
+   "low3": {
+    "stop": 2440.16,
+    "risk_pct": 1.41,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 2579.52,
+    "plus5r": 2649.2
+   },
+   "adr1": {
+    "stop": 2405.32,
+    "risk_pct": 2.82,
+    "plus3r": 2684.04,
+    "plus5r": 2823.4
+   },
+   "room_r": 14.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.86,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "VEDL",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 259.68,
+   "normal_day_pct": 2.83,
+   "low3": {
+    "stop": 256.01,
+    "risk_pct": 1.41,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 270.69,
+    "plus5r": 278.03
+   },
+   "adr1": {
+    "stop": 252.34,
+    "risk_pct": 2.83,
+    "plus3r": 281.7,
+    "plus5r": 296.39
+   },
+   "room_r": 27.3,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.78,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "ADANIPOWER",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 205.67,
+   "normal_day_pct": 2.86,
+   "low3": {
+    "stop": 202.73,
+    "risk_pct": 1.43,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 214.5,
+    "plus5r": 220.39
+   },
+   "adr1": {
+    "stop": 199.78,
+    "risk_pct": 2.86,
+    "plus3r": 223.33,
+    "plus5r": 235.11
+   },
+   "room_r": 16.5,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.65,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "UNITDSPR",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 1416.8,
+   "normal_day_pct": 2.87,
+   "low3": {
+    "stop": 1396.45,
+    "risk_pct": 1.44,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 1477.86,
+    "plus5r": 1518.57
+   },
+   "adr1": {
+    "stop": 1376.09,
+    "risk_pct": 2.87,
+    "plus3r": 1538.92,
+    "plus5r": 1620.33
+   },
+   "room_r": 7.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.94,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "GICRE",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 338.25,
+   "normal_day_pct": 2.92,
+   "low3": {
+    "stop": 333.32,
+    "risk_pct": 1.46,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 353.04,
+    "plus5r": 362.9
+   },
+   "adr1": {
+    "stop": 328.39,
+    "risk_pct": 2.92,
+    "plus3r": 367.83,
+    "plus5r": 387.56
+   },
+   "room_r": 12.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.58,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "GMRAIRPORT",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 99.0,
+   "normal_day_pct": 2.93,
+   "low3": {
+    "stop": 97.55,
+    "risk_pct": 1.47,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 103.36,
+    "plus5r": 106.26
+   },
+   "adr1": {
+    "stop": 96.1,
+    "risk_pct": 2.93,
+    "plus3r": 107.71,
+    "plus5r": 113.52
+   },
+   "room_r": 11.5,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.83,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "BEL",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 400.85,
+   "normal_day_pct": 2.3,
+   "low3": {
+    "stop": 394.95,
+    "risk_pct": 1.47,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 418.55,
+    "plus5r": 430.35
+   },
+   "adr1": {
+    "stop": 391.61,
+    "risk_pct": 2.3,
+    "plus3r": 428.56,
+    "plus5r": 447.03
+   },
+   "room_r": 5.8,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.63,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "TATACAP",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 355.25,
+   "normal_day_pct": 2.95,
+   "low3": {
+    "stop": 350.02,
+    "risk_pct": 1.47,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 370.95,
+    "plus5r": 381.42
+   },
+   "adr1": {
+    "stop": 344.78,
+    "risk_pct": 2.95,
+    "plus3r": 386.65,
+    "plus5r": 407.58
+   },
+   "room_r": 6.7,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.64,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "RBLBANK",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 385.75,
+   "normal_day_pct": 3.01,
+   "low3": {
+    "stop": 379.94,
+    "risk_pct": 1.51,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 403.17,
+    "plus5r": 414.79
+   },
+   "adr1": {
+    "stop": 374.13,
+    "risk_pct": 3.01,
+    "plus3r": 420.6,
+    "plus5r": 443.83
+   },
+   "room_r": 7.6,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.76,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "HAVELLS",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 1161.0,
+   "normal_day_pct": 3.04,
+   "low3": {
+    "stop": 1143.36,
+    "risk_pct": 1.52,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 1213.91,
+    "plus5r": 1249.19
+   },
+   "adr1": {
+    "stop": 1125.72,
+    "risk_pct": 3.04,
+    "plus3r": 1266.83,
+    "plus5r": 1337.38
+   },
+   "room_r": 8.7,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.58,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "VBL",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 432.8,
+   "normal_day_pct": 3.05,
+   "low3": {
+    "stop": 426.2,
+    "risk_pct": 1.53,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 452.6,
+    "plus5r": 465.81
+   },
+   "adr1": {
+    "stop": 419.6,
+    "risk_pct": 3.05,
+    "plus3r": 472.41,
+    "plus5r": 498.82
+   },
+   "room_r": 18.6,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.87,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "ITC",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 285.0,
+   "normal_day_pct": 2.19,
+   "low3": {
+    "stop": 280.65,
+    "risk_pct": 1.53,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 298.05,
+    "plus5r": 306.75
+   },
+   "adr1": {
+    "stop": 278.75,
+    "risk_pct": 2.19,
+    "plus3r": 303.74,
+    "plus5r": 316.24
+   },
+   "room_r": 5.1,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.84,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "CEATLTD",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 3540.3,
+   "normal_day_pct": 2.96,
+   "low3": {
+    "stop": 3486.1,
+    "risk_pct": 1.53,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 3702.9,
+    "plus5r": 3811.3
+   },
+   "adr1": {
+    "stop": 3435.58,
+    "risk_pct": 2.96,
+    "plus3r": 3854.45,
+    "plus5r": 4063.88
+   },
+   "room_r": 8.2,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.52,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "BAJAJFINSV",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 1865.0,
+   "normal_day_pct": 2.45,
+   "low3": {
+    "stop": 1836.3,
+    "risk_pct": 1.54,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 1951.1,
+    "plus5r": 2008.5
+   },
+   "adr1": {
+    "stop": 1819.23,
+    "risk_pct": 2.45,
+    "plus3r": 2002.31,
+    "plus5r": 2093.85
+   },
+   "room_r": 8.8,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.9,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "RHIM",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 365.1,
+   "normal_day_pct": 2.84,
+   "low3": {
+    "stop": 359.45,
+    "risk_pct": 1.55,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 382.05,
+    "plus5r": 393.35
+   },
+   "adr1": {
+    "stop": 354.73,
+    "risk_pct": 2.84,
+    "plus3r": 396.21,
+    "plus5r": 416.95
+   },
+   "room_r": 13.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.94,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "DELHIVERY",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 436.3,
+   "normal_day_pct": 3.17,
+   "low3": {
+    "stop": 429.39,
+    "risk_pct": 1.58,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 457.03,
+    "plus5r": 470.85
+   },
+   "adr1": {
+    "stop": 422.48,
+    "risk_pct": 3.17,
+    "plus3r": 477.76,
+    "plus5r": 505.41
+   },
+   "room_r": 12.7,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.68,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "USHAMART",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 481.75,
+   "normal_day_pct": 3.2,
+   "low3": {
+    "stop": 474.04,
+    "risk_pct": 1.6,
+    "widened_to_floor": true,
+    "too_wide": false,
+    "plus3r": 504.88,
+    "plus5r": 520.31
+   },
+   "adr1": {
+    "stop": 466.33,
+    "risk_pct": 3.2,
+    "plus3r": 528.02,
+    "plus5r": 558.86
+   },
+   "room_r": 7.9,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.9,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  },
+  {
+   "sym": "HINDUNILVR",
+   "type": "QUIET",
+   "market": "choppy",
+   "close": 1992.9,
+   "normal_day_pct": 2.3,
+   "low3": {
+    "stop": 1961.0,
+    "risk_pct": 1.6,
+    "widened_to_floor": false,
+    "too_wide": false,
+    "plus3r": 2088.6,
+    "plus5r": 2152.4
+   },
+   "adr1": {
+    "stop": 1947.04,
+    "risk_pct": 2.3,
+    "plus3r": 2130.48,
+    "plus5r": 2222.19
+   },
+   "room_r": 7.7,
+   "no_prior_supply_120": false,
+   "below_20d_high_adr": 0.74,
+   "cell_record": {
+    "row": "B|QUIET|choppy|LOW3",
+    "n": 67535,
+    "days": 121,
+    "episodes": 20,
+    "p_3r_pct": 19.69,
+    "net_mean_r_half3": {
+     "mean": -0.4596,
+     "lo": -0.6231,
+     "hi": -0.2052,
+     "p": 1.0,
+     "days": 121
+    },
+    "excess_vs_base": {
+     "mean": -0.0695,
+     "lo": -0.0917,
+     "hi": -0.0458,
+     "p": 1.0,
+     "days": 121
+    },
+    "q": 1.0,
+    "passes": false
+   },
+   "passing_rows": []
+  }
+ ]
+}
