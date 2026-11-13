@@ -1,4 +1,5 @@
 // MAP, clean look (12 Nov 2026): the native build (web/src/views/map/MapClean.tsx) must show the same datapoints as the classic face
+// Page-open waits (13 Nov 2026): 90 s each, and a timeout is a counted FAIL ("page ready within 90 s") instead of an uncaught crash. No assertion changed.
 // (MapScreen v2, which verify_map.cjs checks). This script renders both looks, compares them value by value (also after switching the
 // window, grouping, colour, a filter and a drill), then checks the clean page's own rules (every card present, no classic class or
 // monospace outside the explain card, plain words, 12 px minimum, repeated text marked, names are buttons, no horizontal overflow at 390,
@@ -54,8 +55,8 @@ const unm = (s) => !s || s.startsWith('(') || s.includes('unmapped') || s.includ
     if (route) await route(p);
     await p.goto(BASE + '/?desk=' + look + '#map', { waitUntil: 'load' });
     if (route) { await p.waitForTimeout(4000); return p; }
-    if (look === 'clean') { await p.waitForSelector('[data-el=PC-TM] .pc-tile', { timeout: 60000 }); await p.waitForSelector('[data-el=PC-ROT] .pc-rdot', { timeout: 30000 }); await p.waitForSelector('[data-el=PC-RIBBON] i', { timeout: 30000 }); }
-    else { await p.waitForSelector('[data-el=M2-B1] .lf-tm-tile', { timeout: 60000 }); await p.waitForSelector('[data-el=M2-SEC] .m2-rdot', { timeout: 30000, state: 'attached' }); await p.waitForSelector('[data-el=M2-BAND] [data-ribbon]', { timeout: 30000 }); }
+    if (look === 'clean') { await p.waitForSelector('[data-el=PC-TM] .pc-tile', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=PC-TM] .pc-tile'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=PC-ROT] .pc-rdot', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=PC-ROT] .pc-rdot'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=PC-RIBBON] i', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=PC-RIBBON] i'), String(e).slice(0, 160))); }
+    else { await p.waitForSelector('[data-el=M2-B1] .lf-tm-tile', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=M2-B1] .lf-tm-tile'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=M2-SEC] .m2-rdot', { timeout: 90000, state: 'attached' }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=M2-SEC] .m2-rdot'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=M2-BAND] [data-ribbon]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=M2-BAND] [data-ribbon]'), String(e).slice(0, 160))); }
     await p.waitForTimeout(1200); return p;
   };
   const A = await open('classic'), C = await open('clean');

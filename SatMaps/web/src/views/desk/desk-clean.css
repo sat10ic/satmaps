@@ -1,10 +1,19 @@
 /* DESK clean theme (12 Nov 2026): light page, soft panels, big-number tiles, one chart per card. Scoped to .dc-root. */
-.dc-root { --dc-page: #ffffff; --dc-panel: #f6f6f4; --dc-line: #e4e3df; --dc-ink: #141413; --dc-ink2: #4f4e4a; --dc-ink3: #8a8983;
-  --dc-teal: #0b9a9c; --dc-teal-soft: #cfe9e9; --dc-amber: #c77700; --dc-amber-soft: #f6dfb8; --dc-grey: #a9a8a2; --dc-grey-soft: #e6e5e0;
+/* Tokens (13 Nov 2026 consistency pass): teal, amber and ink3 darkened in light and teal / amber lifted in dark so text in those
+   colours reads at 4.5:1 on the page and the panel (was 3.0 to 3.3:1). --dc-on-solid = text on a solid teal or amber fill;
+   --dc-down = a falling candle (amber: the falling role); --dc-*-tint = the two tint strengths for heat cells, in both themes. */
+.dc-root { --dc-page: #ffffff; --dc-panel: #f6f6f4; --dc-line: #e4e3df; --dc-ink: #141413; --dc-ink2: #4f4e4a; --dc-ink3: #6b6a65;
+  --dc-teal: #077b7d; --dc-teal-soft: #cfe9e9; --dc-amber: #a05d00; --dc-amber-soft: #f6dfb8; --dc-grey: #a9a8a2; --dc-grey-soft: #e6e5e0;
   --dc-sunny: #9fd1c4; --dc-bumpy: #e2e0d8; --dc-stormy: #e9b98a;
+  --dc-on-solid: #ffffff; --dc-teal-ink: #05696b; --dc-down: #c77700; --dc-mark-teal: #0b9a9c; --dc-mark-amber: #c77700;
+  --dc-teal-tint: rgba(11, 154, 156, .14); --dc-amber-tint: rgba(199, 119, 0, .14); --dc-shadow: rgba(20, 20, 19, .12);
   background: var(--dc-page); color: var(--dc-ink); min-height: 100vh; font-family: "Space Grotesk", "Public Sans", system-ui, sans-serif; }
-:root[data-theme="dark"] .dc-root { --dc-page: #121211; --dc-panel: #1c1c1a; --dc-line: #2e2e2b; --dc-ink: #f2f1ec; --dc-ink2: #c6c5bd; --dc-ink3: #8e8d86;
-  --dc-teal: #0fa3a5; --dc-teal-soft: #15393a; --dc-amber: #cf7c00; --dc-amber-soft: #3d2c10; --dc-grey: #77766f; --dc-grey-soft: #2a2a27; --dc-sunny: #2f6f66; --dc-bumpy: #3a3a36; --dc-stormy: #7a5326; }
+:root[data-theme="dark"] .dc-root { --dc-page: #121211; --dc-panel: #1c1c1a; --dc-line: #2e2e2b; --dc-ink: #f2f1ec; --dc-ink2: #c6c5bd; --dc-ink3: #9a9991;
+  --dc-teal: #2fc4c6; --dc-teal-soft: #15393a; --dc-amber: #e59a2a; --dc-amber-soft: #3d2c10; --dc-grey: #77766f; --dc-grey-soft: #2a2a27; --dc-sunny: #2f6f66; --dc-bumpy: #3a3a36; --dc-stormy: #7a5326;
+  --dc-on-solid: #121211; --dc-teal-ink: #2fc4c6; --dc-down: #e59a2a; --dc-mark-teal: #2fc4c6; --dc-mark-amber: #e59a2a;
+  --dc-teal-tint: rgba(47, 196, 198, .16); --dc-amber-tint: rgba(229, 154, 42, .16); --dc-shadow: rgba(0, 0, 0, .5); }
+/* classic components drawn on a clean face (Candles, desk blocks) read the app tokens: give them the clean roles here, clean pages only */
+.dc-root { --down: var(--dc-amber); --down-tint: var(--dc-amber-soft); }
 .dc { max-width: 1320px; margin: 0 auto; padding: 22px 28px 40px; }
 .dc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
 .dc h1 { font: 700 40px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: -0.03em; margin: 0; }
@@ -79,7 +88,7 @@
 /* watch cards */
 .dc-watches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .dc-watch { background: var(--dc-page); border: 1.5px solid var(--dc-line); border-radius: 6px; padding: 12px 12px 10px; cursor: pointer; min-width: 0; transition: border-color .15s, box-shadow .15s, transform .15s, opacity .15s; outline: none; }
-.dc-watch:hover, .dc-watch:focus-visible { border-color: var(--dc-ink3); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20, 20, 19, .08); }
+.dc-watch:hover, .dc-watch:focus-visible { border-color: var(--dc-ink3); transform: translateY(-2px); box-shadow: 0 6px 18px var(--dc-shadow); }
 .dc-watch.is-sel { border-color: var(--dc-ink); box-shadow: 0 0 0 1.5px var(--dc-ink); } .dc-watch.is-dim { opacity: .4; }
 .dc-watch-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .dc-watch-s { display: block; font: 700 19px/1.1 "Space Grotesk", system-ui, sans-serif; letter-spacing: -0.02em; }
@@ -144,11 +153,11 @@
 .dc-era i { display: block; width: 72%; background: var(--dc-teal); border-radius: 4px 4px 0 0; transition: height .5s; } .dc-era.is-neg i { background: var(--dc-amber); } .dc-era em { font-style: normal; font-size: 12px; color: var(--dc-ink3); padding-top: 3px; border-top: 1px solid var(--dc-ink3); width: 100%; text-align: center; }
 .dc-names { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .dc-names button { all: unset; cursor: pointer; font: 500 13px/1 "Space Grotesk", system-ui, sans-serif; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--dc-line); background: var(--dc-page); transition: border-color .12s; }
-.dc-names button.is-on { background: var(--dc-teal); border-color: var(--dc-teal); color: #fff; } .dc-names button:hover, .dc-names button:focus-visible { border-color: var(--dc-ink); }
+.dc-names button.is-on { background: var(--dc-teal); border-color: var(--dc-teal); color: var(--dc-on-solid); } .dc-names button:hover, .dc-names button:focus-visible { border-color: var(--dc-ink); }
 .dc-steps { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; color: var(--dc-ink3); } .dc-steps b { color: var(--dc-ink2); font-weight: 600; } .dc-steps i { font-style: normal; margin-right: 10px; } .dc-steps .is-now b { color: var(--dc-ink); }
 .dc-more { margin-top: 26px; } .dc-more-h { font: 600 17px/1.2 "Space Grotesk", system-ui, sans-serif; margin: 0 0 10px; }
 .dc-more-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.dc-more-g > .desk-block { background: var(--dc-panel); border-top: 0; padding: 16px 18px; --page: var(--dc-panel); --sunken: var(--dc-grey-soft); --hair: var(--dc-line); --text: var(--dc-ink); --text-2: var(--dc-ink2); --text-muted: var(--dc-ink3); }
+.dc-more-g > .desk-block { background: var(--dc-panel); border-top: 0; padding: 16px 18px; --dk-green: var(--dc-teal); --dk-rust: var(--dc-amber); --page: var(--dc-panel); --sunken: var(--dc-grey-soft); --hair: var(--dc-line); --text: var(--dc-ink); --text-2: var(--dc-ink2); --text-muted: var(--dc-ink3); }
 .dc-more-g > .desk-block:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .dc-more-g .desk-num { display: none; } .dc-more-g .desk-bt h2 { font: 600 17px/1.2 "Space Grotesk", system-ui, sans-serif; }
 .dc-more-g .desk-grey, .dc-more-g .desk-scope, .dc-more-g .desk-legend, .dc-more-g .desk-axis { font-family: "Space Grotesk", system-ui, sans-serif; }
@@ -166,7 +175,7 @@
 .dc-watch-f { flex-direction: row; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; } .dc-watch-f span { display: flex; flex-direction: column; } .dc-watch-f i { font-style: normal; font-size: 12px; color: var(--dc-ink3); }
 .dc-whyr small { font-size: 12px; } .dc-bar.is-few .dc-bar-v { font-size: 12px; white-space: nowrap; }
 .dc-bar-axis .dc-bar-t { overflow: hidden; }
-.dc-cdl.is-up rect { fill: var(--dc-teal); } .dc-cdl.is-down rect { fill: #c2452d; } .dc-cdl line { stroke-width: 1; } .dc-cdl.is-up line { stroke: var(--dc-teal); } .dc-cdl.is-down line { stroke: #c2452d; } .dc-cdl.is-hi rect { stroke: var(--dc-ink); stroke-width: 1; }
+.dc-cdl.is-up rect { fill: var(--dc-teal); } .dc-cdl.is-down rect { fill: var(--dc-down); } .dc-cdl line { stroke-width: 1; } .dc-cdl.is-up line { stroke: var(--dc-teal); } .dc-cdl.is-down line { stroke: var(--dc-down); } .dc-cdl.is-hi rect { stroke: var(--dc-ink); stroke-width: 1; }
 .dc-chart { margin-top: 14px; background: var(--dc-page); border: 1px solid var(--dc-line); border-radius: 6px; padding: 14px 14px 10px; }
 .dc-chart-h { margin: 0 0 8px; font: 700 17px/1.2 "Space Grotesk", system-ui, sans-serif; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .dc-bar.is-few .dc-bar-v { white-space: normal; line-height: 1.15; text-align: right; }
@@ -202,7 +211,7 @@
 .dc-mt2 { margin-top: 18px; margin-bottom: 8px; }
 .dc-timing, .dc-slopes, .dc-bline { display: block; height: auto; overflow: visible; font-family: "Space Grotesk", system-ui, sans-serif; }
 .dc-tz.is-early { fill: var(--dc-grey-soft); opacity: .55; } .dc-tz.is-buy { fill: var(--dc-teal-soft); } .dc-tz.is-late { fill: var(--dc-amber-soft); opacity: .7; }
-.dc-tzl { font-size: 12px; fill: var(--dc-ink3); } .dc-tzl.is-buy { fill: var(--dc-teal); font-weight: 600; } .dc-tzl.is-late { fill: var(--dc-amber); }
+.dc-tzl { font-size: 12px; fill: var(--dc-ink3); } .dc-tzl.is-buy { fill: var(--dc-teal-ink); font-weight: 600; } .dc-tzl.is-late { fill: var(--dc-amber); }
 .dc-tick { font-size: 12px; fill: var(--dc-ink3); } .dc-tick.is-now { fill: var(--dc-ink); font-weight: 600; }
 .dc-tax { stroke: var(--dc-ink3); stroke-width: 1; stroke-dasharray: 3 3; } .dc-tax.is-trig { stroke: var(--dc-ink); stroke-dasharray: none; stroke-width: 1.5; } .dc-tgrid { stroke: var(--dc-line); stroke-width: 1; }
 .dc-tdot { cursor: pointer; outline: none; } .dc-tdot circle { fill: var(--dc-page); stroke: var(--dc-grey); stroke-width: 2; transition: r .15s; } .dc-tdot text { font-size: 12px; fill: var(--dc-ink2); }
@@ -217,7 +226,7 @@
 .dc-sl.is-dim { opacity: .25; } .dc-sl.is-sel polyline { stroke-width: 3.5; } .dc-sl:hover polyline, .dc-sl:focus-visible polyline { stroke-width: 3.5; }
 .dc-bm.is-sunny { fill: var(--dc-sunny); opacity: .45; } .dc-bm.is-bumpy { fill: var(--dc-bumpy); opacity: .6; } .dc-bm.is-stormy { fill: var(--dc-stormy); opacity: .6; }
 .dc-bref { stroke: var(--dc-ink3); stroke-width: 1; stroke-dasharray: 2 3; } .dc-bl { fill: none; stroke: var(--dc-ink); stroke-width: 1.8; stroke-linejoin: round; }
-.dc-bl-low { fill: var(--dc-amber); } .dc-bl-now { fill: var(--dc-teal); stroke: var(--dc-panel); stroke-width: 2; } .dc-bl-note { font-size: 12px; fill: var(--dc-amber); } .dc-bl-note.is-now { fill: var(--dc-ink); font-weight: 700; }
+.dc-bl-low { fill: var(--dc-amber); } .dc-bl-now { fill: var(--dc-teal); stroke: var(--dc-panel); stroke-width: 2; } .dc-bl-note { font-size: 12px; fill: var(--dc-ink); } .dc-bl-note.is-now { fill: var(--dc-ink); font-weight: 700; }
 .dc-cross { stroke: var(--dc-ink3); stroke-width: 1; }
 @media (prefers-reduced-motion: reduce) { .dc-tdot circle { transition: none; } }
 .dc-watch-f em.is-late { color: var(--dc-amber); font-style: normal; font-weight: 600; flex-basis: 100%; }
@@ -234,7 +243,8 @@
 .dc-sr.is-head { font-size: 12px; color: var(--dc-ink3); padding-bottom: 2px; } .dc-sr.is-head span { text-align: right; } .dc-sr-key { display: flex; flex-wrap: wrap; gap: 2px 10px; text-align: left !important; } .dc-sr-key i { font-style: normal; display: inline-flex; gap: 4px; align-items: center; } .dc-sr-key b { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
 .dc-sr-s { all: unset; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; } .dc-sr-s i { font-style: normal; font-weight: 400; color: var(--dc-ink3); font-variant-numeric: tabular-nums; } .dc-sr-s:hover, .dc-sr-s:focus-visible { text-decoration: underline; }
 .dc-sr-bar { display: flex; height: 12px; background: var(--dc-grey-soft); border-radius: 6px; overflow: hidden; } .dc-sr-bar i { display: block; height: 100%; border-right: 2px solid var(--dc-panel); box-sizing: border-box; }
-.q0 { background: #0b9a9c; } .q1 { background: #2f6fd0; } .q2 { background: #6d4fc4; } .q3 { background: #c77700; } .q4 { background: #5f6b73; }
+/* stalk score parts (strong, tight, linear, quiet buying, theme): five shades inside the roles (ink, teal, grey) instead of blue / purple / amber, which said "warning" for quiet buying */
+.dc-sr-bar .q0, .dc-sr-key .q0 { background: var(--dc-ink); } .dc-sr-bar .q1, .dc-sr-key .q1 { background: color-mix(in srgb, var(--dc-mark-teal) 55%, var(--dc-ink)); } .dc-sr-bar .q2, .dc-sr-key .q2 { background: var(--dc-mark-teal); } .dc-sr-bar .q3, .dc-sr-key .q3 { background: var(--dc-sunny); } .dc-sr-bar .q4, .dc-sr-key .q4 { background: var(--dc-grey); }
 .dc-sr-n { text-align: right; font-variant-numeric: tabular-nums; color: var(--dc-ink2); white-space: nowrap; } .dc-sr-n.is-tight { color: var(--dc-teal); font-weight: 600; }
 .dc-sr-t { display: inline-block; width: 8px; height: 8px; margin-left: 5px; border-radius: 50%; background: var(--dc-ink); vertical-align: middle; }
 .dc-hot { list-style: none; margin: 8px 0 6px; padding: 0; display: flex; flex-direction: column; gap: 6px; } .dc-hot li { display: flex; flex-direction: column; font-size: 13px; padding: 6px 10px; background: var(--dc-page); border-left: 3px solid var(--dc-teal); } .dc-hot span { color: var(--dc-ink2); }
@@ -277,10 +287,13 @@
 .dc-pp-zero { top: -2px; bottom: -2px; width: 1.5px; background: var(--dc-ink); } .dc-pp-stop { top: 1px; bottom: 1px; width: 0; border-left: 2px dashed var(--dc-amber); }
 .dc-pp-bar { top: 5px; height: 4px; } .dc-pp-bar.is-up, .dc-pp-dot.is-up { background: var(--dc-teal); } .dc-pp-bar.is-dn, .dc-pp-dot.is-dn { background: var(--dc-amber); }
 .dc-pp-dot { top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; } .dc-pp-dot.is-closed { border-radius: 2px; }
-.dc-pp-w { color: var(--dc-ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dc-pp-r.is-gap { opacity: 0.55; } .dc-pp-r.is-no-entry .dc-fw-s { font-weight: 400; color: var(--dc-ink3); }
+.dc-pp-w { color: var(--dc-ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dc-pp-r.is-gap .dc-pp-t { opacity: 0.45; } .dc-pp-r.is-gap :is(.dc-fw-s, .dc-pp-w) { color: var(--dc-ink3); }   /* faded = drawing only; the words stay readable (opacity .55 put them at 2.6:1) */ .dc-pp-r.is-no-entry .dc-fw-s { font-weight: 400; color: var(--dc-ink3); }
 @media (max-width: 1100px) { .dc-pp { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .dc-pp-r { grid-template-columns: 96px minmax(0, 1fr); } .dc-pp-w { grid-column: 1 / -1; white-space: normal; overflow: visible; margin-top: -2px; } }
 /* DESK tabs: one group of cards at a time; "all" is the long page */
 .dc-tabs { margin: 14px 0 10px; } .dc-grid[data-tab="today"] .dc-card:not([data-group="today"]):not([data-group="all"]), .dc-grid[data-tab="stalk"] .dc-card:not([data-group="stalk"]):not([data-group="all"]), .dc-grid[data-tab="rules"] .dc-card:not([data-group="rules"]):not([data-group="all"]) { display: none; }
 .dc-grid[data-tab="today"] .dc-card[data-el="DC-WATCHLIST"] { order: -1; }
 @media (max-width: 640px) { .dc-tabs .dc-seg { display: flex; flex-wrap: wrap; } .dc-tabs .dc-seg button { flex: 1 1 45%; text-align: center; border-top: 1.5px solid var(--dc-ink); margin-top: -1.5px; } }
+/* chart boxes (13 Nov 2026): charts lay out at their real width (useFitW); on a phone a chart keeps its minimum width and its box scrolls sideways */
+.dc-svgx { min-width: 0; }
+@media (max-width: 760px) { .dc-svgx { overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; } }

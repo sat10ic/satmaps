@@ -19,6 +19,7 @@ import { TipProvider } from "@/views/desk/dash";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "./market-clean.css";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 
 type Obj = Record<string, unknown>;
 const get = (o: unknown, ...p: string[]): unknown => p.reduce<unknown>((a, k) => (a && typeof a === "object" ? (a as Obj)[k] : undefined), o);
@@ -86,22 +87,13 @@ export function MarketClean({ docs, explain, drawers, footer, onNav }: { docs: V
   return (
     <TipProvider>
       <main className="dc mc" data-el="MC" data-screen="market-clean">
-        <header className="dc-head mc-head">
-          <div className="mc-headl">
-            <h1>Where the market is</h1>
-            <p className="mc-hero" data-el="MC-HEAD" title={`decision_strip.state: small and mid ${ds?.state?.small_mid_state ?? "not read"}, effective ${eff ?? "not read"}, large caps ${router || "not read"}.`}>{tierHeadline(eff, "small")}</p>
-            <p className="dc-meta" data-el="MC-META">{day(tonight)} close{spT ? ` · ${spT.minutes === 60 ? "one-hour " : ""}${spT.kind.toLowerCase() === "muhurat" ? "Muhurat" : "special"} session` : ""} · <span data-el="MC-LARGE">{largeLine}</span></p>
-          </div>
-          <div className="mc-mood" data-el="MC-MOOD">
-            <p className="mc-mood-h">Mood of each session, last {ribbon.length} · today = small and mid caps, earlier = large caps</p>
-            <div className="mc-ribbon" data-el="MC-RIBBON" data-n={ribbon.length} role="img" aria-label={`Market mood for the last ${ribbon.length} sessions, today outlined at the right`}>
-              {ribbon.map((c) => <i key={c.date} className={`is-${c.mood ?? "none"}${c.today ? " is-today" : ""}`} data-date={c.date} data-mood={c.mood ?? ""} data-phase={c.phase ?? ""} data-tick={c.tick ? "1" : ""} data-gap={!c.today && c.mood == null ? "1" : ""}
-                title={`${day(c.date)}: ${c.mood ?? "no record"}${c.router ? ` (${(STATE_WORD[c.router] ?? c.router.toLowerCase())})` : ""}${c.phase ? ` · ${PHASE_WORD[c.phase] ?? c.phase.toLowerCase()}` : ""}${c.tick ? " · large-cap state changed" : ""}${c.today ? " · today, small and mid caps" : ""}`} />)}
-            </div>
-            <div className="mc-ticks" aria-hidden="true">{ribbon.map((c) => <i key={c.date} className={c.tick ? "is-on" : ""} />)}</div>
-            <p className="dc-legend mc-mood-k"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span><i className="mc-k-none" />no record</span><span><i className="mc-k-tick" />state changed</span></p>
-          </div>
-        </header>
+        <PageHead side={<MoodStrip el="MC-RIBBON" wrapEl="MC-MOOD" size="large" rule="small" cells={ribbon} gaps ticks
+          detail={(c) => `${c.router ? ` · ${(STATE_WORD[c.router] ?? c.router.toLowerCase())}` : ""}${c.phase ? ` · ${PHASE_WORD[c.phase] ?? c.phase.toLowerCase()}` : ""}${c.tick ? " · large-cap state changed" : ""}`}
+          extra={<><span><i className="mc-k-none" />no record</span><span><i className="mc-k-tick" />state changed</span></>} />}>
+          <h1>Where the market is</h1>
+          <p className="cl-hero" data-el="MC-HEAD" title={`decision_strip.state: small and mid ${ds?.state?.small_mid_state ?? "not read"}, effective ${eff ?? "not read"}, large caps ${router || "not read"}.`}>{tierHeadline(eff, "small")}</p>
+          <p className="dc-meta" data-el="MC-META">{day(tonight)} close{spT ? ` · ${spT.minutes === 60 ? "one-hour " : ""}${spT.kind.toLowerCase() === "muhurat" ? "Muhurat" : "special"} session` : ""} · <span data-el="MC-LARGE">{largeLine}</span></p>
+        </PageHead>
 
         <div className="dc-tiles" data-el="MC-TILES">
           <Tile el="MC-T-SMALL" tone={toneOfMood(effMood)} label="Small and mid caps" value={effMood ? cap1(effMood) : "–"} sub={eff ? `${STATE_WORD[eff] ?? eff.toLowerCase()} tonight` : "not read tonight"} />

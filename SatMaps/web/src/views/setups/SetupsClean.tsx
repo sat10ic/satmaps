@@ -20,6 +20,7 @@ import { ledgerView, ledX, ruler, SUB_FACE, subFaceWord, swarm, trigX, triggerDo
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "./setups-clean.css";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 
 const MOODS: Mood[] = ["sunny", "bumpy", "stormy"];
 const day = (iso?: string) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
@@ -120,7 +121,7 @@ function DeskName({ x, bars, src, edge, onOpen, onNav }: { x: V2Row; bars: Bar[]
       <p className="sc-dn-v"><span data-share="label">{x.verdict}</span>{edge && <span className={`sc-edge ${EDGE_TONE[edge] ?? ""}`} data-el="SC-EDGE" data-share="label" data-word={edge} title={`This setup type in tonight's market: ${edge} (16-year after-cost table, edge_book.json)`}><i />{edge}</span>}</p>
       <DeskChart x={x} bars={bars} src={src} />
       <div className="sc-dn-m"><Subs x={x} />{weak ? <p className="sc-weak" data-share="label">weakest: {weak}</p> : g ? <p className="sc-weak is-ok" data-share="label">no weak part</p> : null}</div>
-      <p className="sc-px"><span><i>buy at</i><b data-el="SC-BUY">₹{fmt(x.pivot)}</b></span><span><i>wrong below</i><b className="is-stop" data-el="SC-STOP">₹{fmt(x.stop)}</b>{x.stopPct != null && <em>−{fmt(x.stopPct, 1)}% under buy</em>}</span></p>
+      <p className="sc-px"><span><i>buy at</i><b data-el="SC-BUY">₹{fmt(x.pivot)}</b></span><span><i>out below</i><b className="is-stop" data-el="SC-STOP">₹{fmt(x.stop)}</b>{x.stopPct != null && <em>−{fmt(x.stopPct, 1)}% under buy</em>}</span></p>
       <button type="button" className="sc-more" aria-expanded={open} data-el="SC-OPEN" data-share="label" onClick={() => setOpen(!open)}>{open ? "Hide details" : "Details: checks, plan, backdrop"}</button>
       {open && <div className="sc-card" data-el="SC-CARD">
         <p><b>{x.typeName}</b> · {x.state} · coach {coach}</p>
@@ -255,12 +256,12 @@ export function SetupsClean(p: SetupsCleanProps) {
   return (
     <TipProvider>
       <main className="dc sc" data-el="SC" data-screen="setups-clean">
-        <header className="dc-head sc-head">
-          <div><h1>Setups for tomorrow</h1>
-            <p className="dc-meta" data-el="SC-META">{day(p.session)} close · small and mid caps {smallMood ?? "not read"} · large caps {largeMood ?? "not read"}</p>
-            <p className="sc-hero" data-el="SC-HERO" title={p.heroTitle}>{p.hero}</p>
-            <p className="sc-act" data-el="SC-ACTION" title={p.actionDetail}><span>How to buy</span>{p.action}</p></div>
-        </header>
+        <PageHead side={<MoodStrip el="SC-RIBBON" wrapEl="SC-MOODSTRIP" cells={cells} smallToday={smallMood} />}>
+          <h1>Setups for tomorrow</h1>
+          <p className="cl-hero" data-el="SC-HERO" title={p.heroTitle}>{p.hero}</p>
+          <p className="dc-meta" data-el="SC-META">{day(p.session)} close · small and mid caps {smallMood ?? "not read"} · large caps {largeMood ?? "not read"}</p>
+          <p className="sc-act" data-el="SC-ACTION" title={p.actionDetail}><span>How to buy</span>{p.action}</p>
+        </PageHead>
 
         <div className="dc-tiles" data-el="SC-TILES">
           <Tile el="SC-T-READY" tone="ink" label="Ready tonight" value={p.readyN} sub={`pass the four hard checks · ${rows.length} on the desk`} />
@@ -275,12 +276,6 @@ export function SetupsClean(p: SetupsCleanProps) {
           <Card el="SC-MARKET" span="is-12" title={tierHeadline(eff, "small")} sub={<span data-el="SC-HEAD-LARGE">{large}</span>}>
             <span hidden data-el="SC-HEAD-SMALL" title={p.legacy}>{tierHeadline(eff, "small")}</span>
             {!p.marketReady ? <p className="dc-empty">Market read loading.</p> : !ds && !ms ? <p className="dc-empty" data-missing="1">Market read not built tonight · no new buys until it is.</p> : <div className="sc-mk">
-              <div>
-                <h3 className="dc-h3 tn-h3">Large-cap mood, each of the last {cells.length} sessions</h3>
-                {cells.length > 1 ? <div className="dc-ribbon sc-ribbon" data-el="SC-RIBBON" data-n={cells.length} role="img" aria-label={`Large-cap mood by session, last ${cells.length} sessions, today outlined at the right`}>
-                  {cells.map((c) => <i key={c.date} data-date={c.date} data-mood={c.mood ?? "none"} className={`is-${c.mood ?? "none"}${c.today ? " is-today" : ""}`} title={`${short(c.date)}: ${c.mood ?? "not recorded"}${c.today ? " · tonight" : ""}`} />)}</div> : <p className="dc-empty">Mood history not built yet.</p>}
-                <p className="dc-legend"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span>today outlined at the right</span></p>
-              </div>
               {ms?.backdrop_sentence && <div><h3 className="dc-h3 tn-h3">Backdrop tonight</h3><div className="dc-chips sc-chips" data-el="SC-BACKDROP" data-sentence={ms.backdrop_sentence} title="Backdrop L0–L4 from market_state.json backdrop_sentence; each desk name adds its own holdings and pattern in its details.">{ms.backdrop_sentence.split(" · ").map((c) => { const [k, ...v] = c.split(": "); return <span key={c} className="dc-chip">{v.length ? <><i>{k}</i>{v.join(": ")}</> : c}</span>; })}</div></div>}
             </div>}
           </Card>
@@ -305,7 +300,7 @@ export function SetupsClean(p: SetupsCleanProps) {
           <Card el="SC-DESK" span="is-12" title={`${rows.length} ${rows.length === 1 ? "name" : "names"} on the desk tonight; ${dc ? (dc.with_edge_here === 0 ? "none is in a setup type with a tested edge here" : `${dc.with_edge_here} of ${dc.total} in a setup type with a tested edge here`) : "edge not read"}`}
             sub={<span data-el="SC-DESK-H"><span title={p.basisHover}>{p.basis}</span> · all states (no per-mood data yet) · {Object.entries(byVerdict).map(([v, n]) => `${v}: ${n}`).join(" · ")} · candles = last 40 sessions, one a day · shaded = between buy and out</span>}>
             {rows.length ? <div className="sc-desk" data-el="SC-DESK-CARDS">{rows.map((x) => { const b = pick(x.s); return <DeskName key={x.s} x={x} bars={b.bars} src={b.src} edge={edgeWord[x.s]} onOpen={onOpen} onNav={onNav} />; })}</div> : <p className="dc-empty">No name is on the desk tonight.</p>}
-            <p className="dc-legend sc-lvkey"><span><i className="sc-ln is-buy" />buy</span><span><i className="sc-ln is-stop" />out (wrong below)</span><span><i className="sc-ln is-mother" />base top</span><span><i className="sc-ln is-sell" />first sell</span><span><i className="is-teal" />edge here</span><span><i className="is-grey" />no tested edge here</span><span><b className="sc-rk sc-rk-key is-near">#</b>outlined rank = one check is near</span></p>
+            <p className="dc-legend sc-lvkey"><span><i className="sc-ln is-buy" />buy</span><span><i className="sc-ln is-stop" />out below</span><span><i className="sc-ln is-mother" />base top</span><span><i className="sc-ln is-sell" />first sell</span><span><i className="is-teal" />edge here</span><span><i className="is-grey" />no tested edge here</span><span><b className="sc-rk sc-rk-key is-near">#</b>outlined rank = one check is near</span></p>
           </Card>
 
           <Card el="SC-SWARM" span="is-7" title={hi == null ? `${sw.n} report cards tonight` : `Desk names score ${lo} to ${hi} of 100; ${above} other report ${above === 1 ? "card scores" : "cards score"} higher`}

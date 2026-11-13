@@ -19,6 +19,7 @@ import { fitBand, PHASE_ORDER, TAIL_N, type HeroBlock, type PhaseMove, type Sect
 import { QUAD_WORD, shortSector } from "./RotationMap";
 import type { MoodCal, MState, Strip } from "./MapV2Blocks";
 import type { ColourBy, GroupBy, Item, Level, Rect } from "./MapScreen";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -79,24 +80,13 @@ export function MapClean(p: MapCleanProps) {
 
   return (
     <main className="dc pc" data-el="PC" data-screen="map-clean">
-      <header className="dc-head pc-head">
-        <div className="pc-headl">
+      <PageHead side={<MoodStrip el="PC-RIBBON" wrapEl="PC-MOODSTRIP" cells={ribbon} emptyEl="PC-RIBBON-NONE" smallToday={effMood} smallEl="PC-RIB-SMALL" smallTitle="The ribbon is the large-cap mood (mood_calendar history is router-based; the small and mid-cap state is computed live and not kept in the history). Today's small and mid-cap mood is shown here so it is not read off the large-cap cell." />}>
           <h1>Where the money went</h1>
-          <p className="pc-hero" data-el="PC-HERO" title={p.hero.title}>{p.hero.text}</p>
+          <p className="cl-hero" data-el="PC-HERO" title={p.hero.title}>{p.hero.text}</p>
           <p className="dc-meta" data-el="PC-META">{day(p.session)} close · {!p.docs.ready ? <span data-el="PC-HEAD-SMALL">Market read loading.</span> : !ds && !ms ? <span data-el="PC-HEAD-SMALL">Market read not built tonight.</span> : <>
             <span data-el="PC-HEAD-SMALL" title={`Effective state ${eff ?? "not read"}: decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${p.stateHover}`}>{tierHeadline(eff, "small")}</span> · <span data-el="PC-HEAD-LARGE">{large}</span></>}</p>
           <p className="dc-meta pc-edge" data-el="PC-EDGE" data-edge={p.edge.likes ?? ""} data-watch={p.edge.watch ?? ""} title={p.edge.title}>{p.edge.status} · <b>{p.edge.verdict}</b></p>
-        </div>
-        <div className="cc-mood pc-mood" data-el="PC-MOODSTRIP">
-          <p className="cc-mood-h">Large-cap mood, last {ribbon.length} sessions</p>
-          {ribbon.length > 1 ? <div className="dc-ribbon cc-ribbon" data-el="PC-RIBBON" data-n={ribbon.length} role="img" aria-label={`Large-cap mood by session, last ${ribbon.length} sessions, today outlined at the right`}>
-            {ribbon.map((c) => <i key={c.date} className={`is-${c.mood ?? "none"}${c.today ? " is-today" : ""}`} data-date={c.date} data-mood={c.mood ?? ""} data-phase={c.phase ?? ""}
-              title={`${day(c.date)}: ${c.mood ?? "not recorded"} (large caps)${c.phase ? ` · ${c.phase.toLowerCase()}` : ""}${c.tick ? " · large-cap state changed" : ""}${c.today ? " · today" : ""}`} />)}
-          </div> : <p className="dc-empty" data-el="PC-RIBBON-NONE">Mood history not built yet.</p>}
-          <p className="dc-legend cc-mood-k"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span>today outlined</span>
-            {effMood && ribbon.length > 1 && <span data-el="PC-RIB-SMALL" title="The ribbon is the large-cap mood (mood_calendar history is router-based; the small and mid-cap state is computed live and not kept in the history). Today's small and mid-cap mood is shown here so it is not read off the large-cap cell."><i className={`is-${effMood}`} />today, small and mid: {effMood}</span>}</p>
-        </div>
-      </header>
+      </PageHead>
 
       <div className="dc-tiles" data-el="PC-TILES">
         <Tile el="PC-T-MONEY" label="Money traded on the map" value={<span title={p.money.title}>{p.money.text}</span>} sub={`a day (20-day average) · ${p.money.mapped} stocks`} />
@@ -198,12 +188,19 @@ function toneOf(p: MapCleanProps, t: Item): { bg: string; dark: boolean; tone: s
   if (c === "flow") return t.kind === "stock" && p.flowOn(t.key) === true ? { bg: mixT("--dc-ink", 3), dark: true, tone: "flow" } : { bg: "var(--dc-grey-soft)", dark: false, tone: "none" };
   return ramp(t.val, p.span);
 }
+/* text colour on a tile follows the tile's mix level and base colour in CSS (map-clean.css), per theme: a fixed "dark tile = white text"
+   rule put white on mid teal in light (3.2:1) and light text on bright teal in dark */
+const lvlOf = (bg: string) => { const m = /\) (\d+)%/.exec(bg); return m ? String([0, 24, 46, 72, 100].indexOf(Number(m[1]))) : "0"; };
+const baseOf = (bg: string) => (/--dc-(teal|amber|ink)\b/.exec(bg) ?? [])[1] ?? "grey";
 const CH = 8;
 function fitName(t: Item & Rect): string {
   if (t.kind === "more") return t.label.length * CH + 16 <= t.w ? t.label : `+${t.n}`.length * CH + 12 <= t.w ? `+${t.n}` : "";
-  if (t.w < 50 || t.h < 26) return "";
+  /* every box that fits three letters gets a name (mid-size boxes were blank until hovered); the full name is in the hover */
+  if (t.w < 30 || t.h < 20) return "";
   const s = `${t.val == null ? "" : t.val > 0 ? "▲ " : t.val < 0 ? "▼ " : ""}${t.label}`, fit = Math.floor((t.w - 14) / CH);
-  return fit >= s.length ? s : fit - 1 >= 10 ? `${s.slice(0, fit - 1)}…` : "";
+  if (fit >= s.length) return s;
+  const base = fit - 1 >= 10 ? s : t.label;   // a short box drops the arrow (its colour already says up or down)
+  return fit >= 3 ? `${base.slice(0, fit - 1)}…` : "";
 }
 
 function Treemap({ p }: { p: MapCleanProps }) {
@@ -231,7 +228,7 @@ function Treemap({ p }: { p: MapCleanProps }) {
           const tn = toneOf(p, t), nm = fitName(t), fig0 = t.kind !== "more" && nm && t.h >= 44 ? p.figure(t) : "", fig = fig0 && fig0.length * 7.6 + 16 <= t.w ? fig0 : "", br = t.kind !== "stock" && t.kind !== "more" ? p.breadthOf(t) : null;
           const one = !!(t.pi as { one?: unknown } | undefined)?.one;
           return (
-            <button type="button" key={t.key} data-share="label" className={`pc-tile is-${t.kind}${tn.dark ? " is-dark" : ""}${p.dimOf(t) ? " is-dim" : ""}${one ? " is-one" : ""}`} data-key={t.key} data-kind={t.kind} data-label={t.label} data-v={t.v.toFixed(3)} data-val={t.val ?? ""} data-tone={tn.tone} data-up={br?.up ?? ""} data-members={br?.n ?? ""} data-more={t.kind === "more" ? (t.members ?? []).map((m) => m.key).join("|") : undefined}
+            <button type="button" key={t.key} data-share="label" data-lvl={lvlOf(tn.bg)} data-base={baseOf(tn.bg)} className={`pc-tile is-${t.kind}${tn.dark ? " is-dark" : ""}${p.dimOf(t) ? " is-dim" : ""}${one ? " is-one" : ""}`} data-key={t.key} data-kind={t.kind} data-label={t.label} data-v={t.v.toFixed(3)} data-val={t.val ?? ""} data-tone={tn.tone} data-up={br?.up ?? ""} data-members={br?.n ?? ""} data-more={t.kind === "more" ? (t.members ?? []).map((m) => m.key).join("|") : undefined}
               style={{ left: t.x + 1, top: t.y + 1, width: Math.max(0, t.w - 2), height: Math.max(0, t.h - 2), background: tn.bg }}
               aria-label={`${t.label} ${t.kind === "more" ? "" : fmtPct(t.ret[p.ctl.period] ?? null, 1)}`} onClick={() => { setHov(null); p.openItem(t); }}
               onMouseMove={(e) => { const r = (e.currentTarget.parentElement as HTMLElement).getBoundingClientRect(); setHov({ t, x: e.clientX - r.left, y: e.clientY - r.top }); }}>

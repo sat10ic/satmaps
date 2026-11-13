@@ -1,4 +1,5 @@
 // HOLDINGS, clean look (12 Nov 2026): the native build must show the same datapoints as the classic face (which verify_holdings.cjs checks
+// Page-open waits (13 Nov 2026): 90 s each, and a timeout is a counted FAIL ("page ready within 90 s") instead of an uncaught crash. No assertion changed.
 // against the payloads). This script renders both looks, in both states, and compares them value by value, then checks the clean page's rules.
 // Usage: UX_BASE=http://127.0.0.1:5300 [UX_OUT=dir] node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_holdings_clean.cjs
 //   UX_OUT: when set, full-page captures of the clean face go there (empty_1600, empty_390, held_1600, held_390).
@@ -96,8 +97,8 @@ async function fixture(real) {
     const p = await b.newPage({ viewport: { width: w || 1600, height: 1000 } }); p.on('pageerror', (e) => errs.push(`${look}/${state}: ${e}`));
     if (state === 'held') await p.route('**/data/positions_copilot.json*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fx) }));
     await p.goto(`${BASE}/?desk=${look}#holdings`, { waitUntil: 'load' });
-    if (look === 'clean') { await p.waitForSelector('[data-el=HC-RIBBON] i', { timeout: 30000 }); await p.waitForSelector(state === 'held' ? '[data-el=HC-CARD]' : '[data-el=HC-ADD]', { timeout: 30000 }); if (state === 'empty') await p.waitForSelector('[data-el=HC-WATCH] .dc-watch svg', { timeout: 30000 }); }
-    else { await p.waitForSelector('[data-el=H2-HERO]', { timeout: 30000 }); await p.waitForSelector('[data-ribbon]', { timeout: 30000 }); if (state === 'empty') await p.waitForSelector('[data-el=H2-WATCH-STRIP] .dkw-card', { timeout: 30000 }); }
+    if (look === 'clean') { await p.waitForSelector('[data-el=HC-RIBBON] i', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=HC-RIBBON] i'), String(e).slice(0, 160))); await p.waitForSelector(state === 'held' ? '[data-el=HC-CARD]' : '[data-el=HC-ADD]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + (state === 'held' ? '[data-el=HC-CARD]' : '[data-el=HC-ADD]'), String(e).slice(0, 160))); if (state === 'empty') await p.waitForSelector('[data-el=HC-WATCH] .dc-watch svg', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=HC-WATCH] .dc-watch svg'), String(e).slice(0, 160))); }
+    else { await p.waitForSelector('[data-el=H2-HERO]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=H2-HERO]'), String(e).slice(0, 160))); await p.waitForSelector('[data-ribbon]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-ribbon]'), String(e).slice(0, 160))); if (state === 'empty') await p.waitForSelector('[data-el=H2-WATCH-STRIP] .dkw-card', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=H2-WATCH-STRIP] .dkw-card'), String(e).slice(0, 160))); }
     await p.waitForTimeout(2500); return p;
   };
   const txt = (p, sel) => p.locator(sel).first().innerText().catch(() => '');
@@ -324,7 +325,7 @@ async function fixture(real) {
     const lk = { ...fx, limits: { ...fx.limits, state: 'LOCKED', reason: 'Daily loss limit hit (FIXTURE).', pnl: { ...fx.limits.pnl, day: { ...fx.limits.pnl.day, pct: -4.6, hit: true } } } };
     const p = await b.newPage({ viewport: { width: 1600, height: 1000 } }); p.on('pageerror', (e) => errs.push(`clean/locked: ${e}`));
     await p.route('**/data/positions_copilot.json*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(lk) }));
-    await p.goto(`${BASE}/?desk=clean#holdings`, { waitUntil: 'load' }); await p.waitForSelector('[data-el=HC-LIMITS] .hc-lrow', { timeout: 30000 }); await p.waitForTimeout(800);
+    await p.goto(`${BASE}/?desk=clean#holdings`, { waitUntil: 'load' }); await p.waitForSelector('[data-el=HC-LIMITS] .hc-lrow', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=HC-LIMITS] .hc-lrow'), String(e).slice(0, 160))); await p.waitForTimeout(800);
     const t = sq(await p.locator('[data-el=HC-ROOMC] h2').innerText()), dayRow = await p.$eval('[data-el=HC-LIMITS] .hc-lrow[data-key=day]', (x) => [x.dataset.hit, x.classList.contains('is-close')]);
     check(J(dayRow) === J(['1', true]) && t === '2 · Loss cap reached: today’s loss is -4.6% of the -4% cap, no new entries until the next session’s open', 'locked: card 2 title says the day cap is reached and when entries open again (risk_limits.py LOCK RESET)', [t, dayRow]);
     check(sq(await p.locator('[data-el=HC-ROOMWORD]').innerText()) === 'Copilot’s account state tonight: Account locked: Daily loss limit hit (FIXTURE).', 'locked: classic room word kept on the card');

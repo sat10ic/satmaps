@@ -1,0 +1,37 @@
+/* Clean look kit (13 Nov 2026): the pieces every clean screen draws the same way. Colours only from the --dc-* tokens
+   (desk-clean.css defines them for light and dark), so a piece never keeps a light-theme colour in dark. Prefix cl-. */
+
+/* page header: title column left, mood strip (and any screen tool) right; stacks under 1100 px */
+.dc .cl-head { align-items: flex-start; gap: 28px; }
+.cl-headl { min-width: 0; flex: 1 1 auto; }
+.cl-hero { margin: 10px 0 0; font: 600 21px/1.3 "Space Grotesk", system-ui, sans-serif; letter-spacing: -0.01em; max-width: 820px; }
+.cl-hero.is-dn { color: var(--dc-amber); }
+.cl-signal { margin: 6px 0 0; font-size: 14px; color: var(--dc-ink2); }
+.cl-signal b { font-weight: 600; color: var(--dc-ink); } .cl-signal b.is-up { color: var(--dc-teal); } .cl-signal b.is-dn { color: var(--dc-amber); }
+.cl-side { flex: 0 0 440px; min-width: 0; padding-top: 6px; display: flex; flex-direction: column; gap: 12px; }
+.cl-side:has(> .cl-mood[data-size="large"]) { flex-basis: 560px; }
+
+/* mood strip: 120 sessions, one cell each, today outlined at the right */
+.cl-mood { min-width: 0; }
+.cl-mood-h { margin: 0 0 6px; font-size: 13px; color: var(--dc-ink2); }
+.dc-ribbon.cl-ribbon { height: 30px; margin-top: 0; }
+.cl-mood[data-size="large"] .dc-ribbon.cl-ribbon { height: 40px; }
+.cl-ribbon i.is-none { background: var(--dc-grey-soft); }
+.cl-ribbon i.is-none[data-gap="1"] { background: var(--dc-page); box-shadow: inset 0 0 0 1px var(--dc-grey); }
+.cl-ticks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; height: 7px; margin-top: 3px; }
+.cl-ticks i.is-on { justify-self: center; width: 2px; height: 7px; background: var(--dc-ink); border-radius: 1px; }
+.cl-mood-k { margin-top: 8px; } .cl-mood-x { margin-top: 2px; }
+.dc-legend i.cl-k-today { background: transparent; border-radius: 2px; box-shadow: inset 0 0 0 2px var(--dc-ink); }
+
+/* a stock or group name that opens its card: one look everywhere */
+.tn-sym { all: unset; cursor: pointer; font-weight: 600; font-size: 13px; } .tn-sym:hover, .tn-sym:focus-visible { text-decoration: underline; }
+
+/* the candle chart's readout and overlay chips (components/charts/candles.css is fixed light colours): token colours on clean pages */
+.dc-root .cd-read { color: var(--dc-ink2); } .dc-root .cd-read b { color: var(--dc-ink); } .dc-root .cd-read i { color: var(--dc-ink3); }
+.dc-root .cd-read .is-up { color: var(--dc-teal); } .dc-root .cd-read .is-down { color: var(--dc-amber); }
+.dc-root .cd-chip { color: var(--dc-ink3); border-color: var(--dc-line); font-family: "Space Grotesk", system-ui, sans-serif; }
+.dc-root .cd-chip.is-on { color: var(--dc-ink); background: var(--dc-page); border-color: var(--dc-grey); } .dc-root .cd-chip:hover { border-color: var(--dc-ink3); }
+.dc-root .cd-chip:focus-visible { outline-color: var(--dc-teal); } .dc-root .cd-note { color: var(--dc-ink3); }
+
+@media (max-width: 1100px) { .dc .cl-head { flex-direction: column; } .cl-side { flex: 1 1 auto; width: 100%; } }
+@media (max-width: 760px) { .cl-hero { font-size: 18px; } .dc .cl-head { align-items: stretch; } }

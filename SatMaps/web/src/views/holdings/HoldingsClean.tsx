@@ -23,6 +23,7 @@ import {
   type Kind, type Leg, type PosFile, type Position, type Track,
 } from "./holdingsV2";
 import type { Alerts, MoodCal, MState, Strip } from "./HoldingsV2";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -88,22 +89,13 @@ export function HoldingsClean(p: HoldingsCleanProps) {
   return (
     <TipProvider>
       <main className="dc hc" data-el="HC" data-screen="holdings-clean">
-        <header className="dc-head hc-head">
-          <div className="hc-headl">
+        <PageHead side={<MoodStrip el="HC-RIBBON" wrapEl="HC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
             <h1>What I hold</h1>
-            <p className={`hc-hero${nExit ? " is-dn" : ""}`} data-el="HC-HERO">{!p.ready ? "Holdings loading." : !f ? "Holdings file not read tonight · positions_copilot.json is missing." : heroSentence(held)}</p>
+            <p className={`cl-hero${nExit ? " is-dn" : ""}`} data-el="HC-HERO">{!p.ready ? "Holdings loading." : !f ? "Holdings file not read tonight · positions_copilot.json is missing." : heroSentence(held)}</p>
             {!p.marketReady ? <p className="dc-meta">Market read loading.</p> : !ds && !ms ? <p className="dc-meta" data-missing="1">Market read not built tonight.</p> :
               <p className="dc-meta" data-el="HC-META">{`${day(f?.asof ?? tonight)} close · `}<span data-el="HC-HEAD-SMALL" title={`Effective state ${eff ?? "not read"}: decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}.`}>{tierHeadline(eff, "small")}</span>{" · "}<span data-el="HC-HEAD-LARGE">{largeLine}</span></p>}
             {p.stale && f && <p className="hc-stale" data-el="HC-STALE">Holdings as of {day(f.asof)}; the latest close is {day(p.expected)}.</p>}
-          </div>
-          <div className="cc-mood hc-mood" data-el="HC-MOOD">
-            <p className="cc-mood-h">{`Large-cap mood, last ${cells.length} sessions`}</p>
-            {cells.length > 1 ? <div className="dc-ribbon cc-ribbon" data-el="HC-RIBBON" data-n={cells.length} role="img" aria-label={`Large-cap mood by session, last ${cells.length} sessions, today outlined at the right`}>
-              {cells.map((x) => <i key={x.date} className={`is-${x.mood ?? "none"}${x.today ? " is-today" : ""}`} data-date={x.date} data-mood={x.mood ?? ""} title={`${day(x.date)}: ${x.mood ?? "not recorded"}${x.today ? " (today)" : ""}`} />)}
-            </div> : <p className="dc-empty">Mood history not built yet.</p>}
-            <p className="dc-legend cc-mood-k"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span>today outlined</span></p>
-          </div>
-        </header>
+        </PageHead>
 
         <div className="dc-tiles" data-el="HC-TILES">
           <Tile el="HC-T-HELD" tone={nExit ? "amber" : "ink"} label="Held now" value={cap?.max_positions != null ? <>{held.length}<small>{` of ${cap.max_positions} slots`}</small></> : held.length}

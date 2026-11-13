@@ -16,6 +16,7 @@ import { Card, Tile } from "@/views/desk/DeskClean";
 import { useWidth } from "@/views/command/commandFace";
 import { FLOW_V2_EXPLAIN, FLOW_V2_STATE_TAG, FLOW_V2_WATCH, HEAT_N, dotKind, fx1, swarm, tx, type GroupRow, type Stack } from "./flowV2";
 import { edgeHover, hoverOf, placeAll, specialFlag, type MoodCal, type MState, type Strip } from "./FlowV2Blocks";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -53,22 +54,13 @@ export function FlowClean(p: FlowCleanProps) {
 
   return (
     <main className="dc fc" data-el="FC" data-screen="flow-clean">
-      <header className="dc-head fc-head">
-        <div className="fc-headl">
+      <PageHead side={<MoodStrip el="FC-RIBBON" wrapEl="FC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
           <h1>Coiling stocks</h1>
-          <p className="fc-hero" data-el="FC-HERO">{coilSentence(coil)}</p>
+          <p className="cl-hero" data-el="FC-HERO">{coilSentence(coil)}</p>
           {!p.marketReady ? <p className="dc-meta">Market read loading.</p> : !ds && !ms ? <p className="dc-meta" data-missing="1">Market read not built tonight.</p> :
             <p className="dc-meta" data-el="FC-META">{`${day(coil?.asOf ?? p.session)} close · `}<span data-el="FC-HEAD-SMALL" title={`decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${breadthSentence(p.breadth)} (setups.json regime.breadthPct).`}>{tierHeadline(eff, "small")}</span>{" · "}<span data-el="FC-HEAD-LARGE">{large}</span></p>}
-          <p className="fc-signal" data-el="FC-VERDICT" title="No coil or tightness lane in decision_strip.json lanes, and no study of coils by market mood yet, so the proof word cannot be higher. Evidence words live in LAB.">Coil signal: <b className={/^Works/.test(p.verdict) ? "is-up" : /^Not working/.test(p.verdict) ? "is-dn" : ""}>{p.verdict}</b>{` · ${FLOW_V2_WATCH}.`}</p>
-        </div>
-        <div className="cc-mood fc-mood" data-el="FC-MOOD">
-          <p className="cc-mood-h">{`Large-cap mood, last ${cells.length} sessions`}</p>
-          {cells.length > 1 ? <div className="dc-ribbon cc-ribbon" data-el="FC-RIBBON" data-n={cells.length} role="img" aria-label={`Large-cap mood by session, last ${cells.length} sessions, today outlined at the right`}>
-            {cells.map((x) => <i key={x.date} className={`is-${x.mood ?? "none"}${x.today ? " is-today" : ""}`} data-date={x.date} data-mood={x.mood ?? ""} title={`${day(x.date)}: ${x.mood ?? "not recorded"}${x.today ? " (today)" : ""}`} />)}
-          </div> : <p className="dc-empty">Mood history not built yet.</p>}
-          <p className="dc-legend cc-mood-k"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span>today outlined</span></p>
-        </div>
-      </header>
+          <p className="cl-signal" data-el="FC-VERDICT" title="No coil or tightness lane in decision_strip.json lanes, and no study of coils by market mood yet, so the proof word cannot be higher. Evidence words live in LAB.">Coil signal: <b className={/^Works/.test(p.verdict) ? "is-up" : /^Not working/.test(p.verdict) ? "is-dn" : ""}>{p.verdict}</b>{` · ${FLOW_V2_WATCH}.`}</p>
+      </PageHead>
 
       <div className="dc-tiles" data-el="FC-TILES">
         <Tile el="FC-T-COIL" label="Coiling today" value={c ? <>{c.coiling}<small>{` of ${c.total}`}</small></> : "–"} sub={`names on the list, tightness score ${DEFINITIONS.coiled} or less`} />
@@ -291,7 +283,8 @@ function ShareBar({ g }: { g: GroupRow }) {
     </span>
   );
 }
-const heatTone = (v: number | null) => (v == null ? "var(--dc-grey-soft)" : v >= 50 ? `rgba(11,154,156,${(0.12 + 0.88 * Math.min(1, (v - 50) / 50)).toFixed(2)})` : `rgba(199,119,0,${(0.12 + 0.88 * Math.min(1, (50 - v) / 50)).toFixed(2)})`);
+/* tint strength from the --dc-mark-* tokens, so the heat cells follow the theme (were fixed light-theme rgba values) */
+const heatTone = (v: number | null) => (v == null ? "var(--dc-grey-soft)" : v >= 50 ? `color-mix(in srgb, var(--dc-mark-teal) ${Math.round(100 * (0.12 + 0.88 * Math.min(1, (v - 50) / 50)))}%, transparent)` : `color-mix(in srgb, var(--dc-mark-amber) ${Math.round(100 * (0.12 + 0.88 * Math.min(1, (50 - v) / 50)))}%, transparent)`);
 function Heat({ g }: { g: GroupRow }) {
   if (!g.up) return <span className="fc-heat is-none" title="No 20-session up-share series for this industry (today_slice groups.industry.up20)">no series</span>;
   const cells = [...Array.from({ length: Math.max(0, HEAT_N - g.up.length) }, () => null as number | null), ...g.up];

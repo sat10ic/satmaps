@@ -15,6 +15,7 @@ import { useWidth } from "@/views/command/commandFace";
 import { brokeShare, buyRows, day2, day2History, epVerdict, HORIZON_TICK, HORIZON_WORD, monYear, MOOD_ROUTER, multiples, N_MIN, SERIES_ORDER, sgn, STATE_PLAIN, waffleGroups, yMax, type EpLane, type HoldState, type Ladder, type Panel, type StudyRow } from "./epV2Data";
 import { dm, ST_HOVER, TYPE_PLAIN, type MoodCal, type MState, type ShowF, type SortF, type StF, type Strip, type TypF } from "./EpV2";
 import type { EpData, EpEvent } from "./EpScreen";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -68,23 +69,14 @@ export function EpClean(p: EpCleanProps) {
 
   return (
     <main className="dc ec" data-el="EC" data-screen="ep-clean">
-      <header className="dc-head ec-head">
-        <div className="ec-headl">
+      <PageHead side={<MoodStrip el="EC-RIBBON" wrapEl="EC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
           <h1>Stocks that jumped on news</h1>
-          <p className="ec-hero" data-el="EC-HERO">{`${nHold} of ${R.length} jumps from the last 60 sessions still hold; ${nAct} can still be bought.`}</p>
+          <p className="cl-hero" data-el="EC-HERO">{`${nHold} of ${R.length} jumps from the last 60 sessions still hold; ${nAct} can still be bought.`}</p>
           {!p.marketReady ? <p className="dc-meta">Market read loading.</p> : !ds && !ms ? <p className="dc-meta" data-missing="1">Market read not built tonight.</p> :
             <p className="dc-meta" data-el="EC-META">{`${day(D.session)} close · `}<span data-el="EC-HEAD-SMALL" title={`Effective state ${effS ?? "not read"}: decision_strip.json state.effective_state = ${effS}; small_mid_state = ${ds?.state.small_mid_state}. Most EP names are small and mid caps, so this is the mood the study block reads.`}>{tierHeadline(effS, "small")}</span>{" · "}<span data-el="EC-HEAD-LARGE">{largeLine}</span></p>}
-          <p className="ec-signal" data-el="EC-VERDICT" data-word={v.word} title={`Evidence ${v.evidence} · ${v.mood ?? "mood not read"}: EP gap 8–12% lane, decision_strip.json by_mood.${v.mood}: ${v.number}`}><b className={/^Works/.test(v.word) ? "is-up" : /^Not working/.test(v.word) ? "is-dn" : ""}>{v.word}</b>{` ${v.sentence}`}</p>
-          <p className="ec-signal" data-el="EC-VERDICT-LARGE" title={`Evidence ${vl.evidence} · ${vl.mood ?? "mood not read"}: EP gap 8–12% lane, decision_strip.json by_mood.${vl.mood} (n ${vl.n ?? "–"}): ${vl.number}. Below 20 cases this reads "Not enough proof yet".`}>{vlText}</p>
-        </div>
-        <div className="cc-mood ec-mood" data-el="EC-MOOD">
-          <p className="cc-mood-h">{`Large-cap mood, last ${cells.length} sessions`}</p>
-          {cells.length > 1 ? <div className="dc-ribbon cc-ribbon" data-el="EC-RIBBON" data-n={cells.length} role="img" aria-label={`Large-cap mood by session, last ${cells.length} sessions, today outlined at the right`}>
-            {cells.map((x) => <i key={x.date} className={`is-${x.mood ?? "none"}${x.today ? " is-today" : ""}`} data-date={x.date} data-mood={x.mood ?? ""} title={`${day(x.date)}: ${x.mood ?? "not recorded"}${x.today ? " (today)" : ""}`} />)}
-          </div> : <p className="dc-empty">Mood history not built yet.</p>}
-          <p className="dc-legend cc-mood-k"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span>today outlined</span></p>
-        </div>
-      </header>
+          <p className="cl-signal" data-el="EC-VERDICT" data-word={v.word} title={`Evidence ${v.evidence} · ${v.mood ?? "mood not read"}: EP gap 8–12% lane, decision_strip.json by_mood.${v.mood}: ${v.number}`}><b className={/^Works/.test(v.word) ? "is-up" : /^Not working/.test(v.word) ? "is-dn" : ""}>{v.word}</b>{` ${v.sentence}`}</p>
+          <p className="cl-signal" data-el="EC-VERDICT-LARGE" title={`Evidence ${vl.evidence} · ${vl.mood ?? "mood not read"}: EP gap 8–12% lane, decision_strip.json by_mood.${vl.mood} (n ${vl.n ?? "–"}): ${vl.number}. Below 20 cases this reads "Not enough proof yet".`}>{vlText}</p>
+      </PageHead>
 
       <div className="dc-tiles" data-el="EC-TILES">
         <Tile el="EC-T-HOLD" tone="teal" label="Still holding" value={<>{nHold}<small>{` of ${R.length}`}</small></>} sub="jumps from the last 60 sessions above 70% of the jump-day range and the 20-day average" />

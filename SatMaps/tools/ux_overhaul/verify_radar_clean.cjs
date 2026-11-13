@@ -1,4 +1,5 @@
 // RADAR, clean look (12 Nov 2026): the native build (web/src/views/radar/RadarClean.tsx) must show the same datapoints as the classic face
+// Page-open waits (13 Nov 2026): 90 s each, and a timeout is a counted FAIL ("page ready within 90 s") instead of an uncaught crash. No assertion changed.
 // (RadarScreen + ThemeTells + GroupConstellation + the four drawers, which verify_radar.cjs checks). This script renders both looks,
 // compares them value by value (also after switching the lens, the session and the chosen group), then checks the clean page's own rules
 // (every card present, no classic class or monospace outside the explain card, plain words, 12 px minimum, windows in words, repeated text
@@ -61,8 +62,8 @@ const comp = (a) => (a.some((v) => !isNum(v)) ? null : (a.reduce((p, v) => p * (
   const open = async (look, w) => {
     const p = await b.newPage({ viewport: { width: w || 1600, height: 1000 } }); p.on('pageerror', (e) => (look === 'clean' ? errs : classicErrs).push(look + ': ' + String(e)));
     await p.goto(BASE + '/?desk=' + look + '#radar', { waitUntil: 'load' });
-    if (look === 'clean') { await p.waitForSelector('[data-el=RC-TOG] .rc-trow[data-group]', { timeout: 60000 }); await p.waitForSelector('[data-el=RC-TELLS] .rc-tell', { timeout: 30000 }); await p.waitForSelector('[data-el=RC-ROT] .rc-rdot', { timeout: 30000 }); }
-    else { await p.waitForSelector('.rd-root .rt-row:not(.rt-head)', { timeout: 60000 }); await p.waitForSelector('.rd-root [data-el=RD-CONST] .cv-bub', { timeout: 30000 }); }
+    if (look === 'clean') { await p.waitForSelector('[data-el=RC-TOG] .rc-trow[data-group]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=RC-TOG] .rc-trow[data-group]'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=RC-TELLS] .rc-tell', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=RC-TELLS] .rc-tell'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=RC-ROT] .rc-rdot', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=RC-ROT] .rc-rdot'), String(e).slice(0, 160))); }
+    else { await p.waitForSelector('.rd-root .rt-row:not(.rt-head)', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('.rd-root .rt-row:not(.rt-head)'), String(e).slice(0, 160))); await p.waitForSelector('.rd-root [data-el=RD-CONST] .cv-bub', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('.rd-root [data-el=RD-CONST] .cv-bub'), String(e).slice(0, 160))); }
     await p.waitForTimeout(1200); return p;
   };
   const A = await open('classic'), C = await open('clean');

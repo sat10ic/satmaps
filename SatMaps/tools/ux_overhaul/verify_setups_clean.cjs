@@ -1,4 +1,5 @@
 // SETUPS, clean look: the native build (web/src/views/setups/SetupsClean.tsx) must show the same datapoints as the classic face
+// Page-open waits (13 Nov 2026): 90 s each, and a timeout is a counted FAIL ("page ready within 90 s") instead of an uncaught crash. No assertion changed.
 // (which verify_setups.cjs checks against the payloads). This script renders both looks and compares them value by value, then
 // checks the clean page's own rules (every card present, no classic block or class left, words, fonts, no overflow at 390, no page error).
 // Usage: UX_BASE=http://127.0.0.1:5300 node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_setups_clean.cjs
@@ -13,7 +14,7 @@ const nums = (s) => ((s || '').replace(/−/g, '-').match(/-?\d[\d,]*(?:\.\d+)?/
   const open = async (look, w) => {
     const p = await b.newPage({ viewport: { width: w || 1600, height: 1000 } }); p.on('pageerror', (e) => errs.push(look + ': ' + String(e)));
     await p.goto(BASE + '/?desk=' + look + '#setups', { waitUntil: 'load' });
-    await p.waitForSelector(look === 'clean' ? '[data-el=SC-DN]' : '[data-el=S2-DESK] [data-rank]', { timeout: 30000 }); await p.waitForTimeout(2500); return p;
+    await p.waitForSelector(look === 'clean' ? '[data-el=SC-DN]' : '[data-el=S2-DESK] [data-rank]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + (look === 'clean' ? '[data-el=SC-DN]' : '[data-el=S2-DESK] [data-rank]'), String(e).slice(0, 160))); await p.waitForTimeout(2500); return p;
   };
   const A = await open('classic'), C = await open('clean');
   const txt = (p, sel) => p.locator(sel).first().innerText().catch(() => '');

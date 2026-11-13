@@ -6,7 +6,8 @@
 import { useMemo, useState } from "react";
 import { breadthSentence, breadthWord, PHASE_WORDS } from "@/lib/plain";
 import { sizeWords } from "@/lib/regimeSay";
-import { MOOD_OF_STATE, type Mood } from "@/lib/deskData";
+import { buildRibbon, MOOD_OF_STATE, type Mood } from "@/lib/deskData";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import { actionLine, backdropMarks, capBars, capMeter, laneV2, lanesV2, liftX, openVerdict, signsWithoutData, sizeStop, SIZE_STOPS, type LaneV2, type PaperView } from "@/lib/tonightV2";
 import { excCells, unusualCount, type Presence } from "@/lib/presence";
 import { unusualRows, pinModel, lastWeekdays } from "@/lib/tonight";
@@ -32,7 +33,7 @@ const rs = (v: number | null) => (v == null ? "–" : `₹${v >= 1000 ? Math.rou
 const sg = (v: number, d = 1) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(d)}`;
 
 function Lift({ r }: { r: LaneV2 }) {
-  if (!(r.proof && r.mean != null)) return <span className="tn-lift is-none" title={r.hover}>too few cases</span>;
+  if (!(r.proof && r.mean != null)) return <span className="tn-lift is-none" title={r.hover}>not enough cases yet</span>;
   const z = liftX(0), m = liftX(r.mean);
   return (
     <span className="tn-lift" data-mean={r.mean} title={`${r.verdict}: ${sg(r.mean, 2)} normal days over a random stock, ${r.n} cases${r.lo != null && r.hi != null ? `, likely range ${sg(r.lo, 2)} to ${sg(r.hi, 2)}` : ""}`}>
@@ -65,6 +66,9 @@ export function TonightClean({ ds, cal, ms, led, pos, posReady, ready, mult, bra
   const m = mult ?? (brake?.active == null ? null : brake.active ? brake.strikeMultiplier ?? 0.5 : 1), sw = sizeWords(m, brake), stop = sizeStop(m), stopI = stop == null ? null : Math.round(stop);
   const pct = ds?.state.pct_above_50d ?? null, caps = capBars(ds?.state), maxAbs = Math.max(5, ...caps.map((c) => Math.abs(c.pct)));
   const marks = useMemo(() => backdropMarks(ms), [ms]);
+  /* header strip (shared kit): same rule and inputs as the classic band strips, today = the large-cap mood */
+  const calTonight = String(cal?.tonight_session ?? ms?.session ?? session ?? "");
+  const cells = useMemo(() => (cal?.sessions ? buildRibbon(cal.sessions, calTonight, 120, { mood: (ds?.tonight_mood?.mood as Mood | undefined) ?? (router ? MOOD_OF_STATE[router] ?? null : null), router, phase }) : []), [cal, calTonight, ds, router, phase]);
   /* setup types */
   const lv = ds?.lanes?.length && mood ? lanesV2(ds.lanes, mood, led?.lanes) : null, byId = new Map((ds?.lanes ?? []).map((l) => [l.id, l]));
   const nW = lv ? lv.proof.filter((x) => x.works).length : 0, nL = lv ? lv.proof.length + lv.thin.length : 0;
@@ -90,14 +94,14 @@ export function TonightClean({ ds, cal, ms, led, pos, posReady, ready, mult, bra
   return (
     <TipProvider>
       <main className="dc tn" data-el="TN" data-screen="tonight-clean">
-        <header className="dc-head">
-          <div><h1>Tonight’s routine</h1>
-            <p className="dc-meta" data-el="TN-META">{day(session)} close · small and mid caps {mood ?? "not read"} · large caps {large ?? "not read"}{phase ? ` · ${PHASE_WORDS[phase] ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` day ${days}` : ""}</p></div>
+        <PageHead side={<><MoodStrip el="TN-RIBBON" wrapEl="TN-MOODSTRIP" cells={cells} smallToday={mood} />
           <div className="tn-done" data-el="TN-DONE">
             <span className="tn-dstrip" aria-label="Finished evenings, last 20 sessions">{dd.map((x) => <i key={x} className={doneDays.includes(x) ? "is-on" : ""} title={`${x}${SPECIAL_SESSIONS[x] ? ` · ${SPECIAL_SESSIONS[x]}` : ""}`} data-date={x} />)}</span>
             <button type="button" className="tn-donebtn" onClick={onDone} disabled={!session || doneToday}>{doneToday ? "Done ✓" : "Mark tonight done"}</button>
-          </div>
-        </header>
+          </div></>}>
+          <h1>Tonight’s routine</h1>
+          <p className="dc-meta" data-el="TN-META">{day(session)} close · small and mid caps {mood ?? "not read"} · large caps {large ?? "not read"}{phase ? ` · ${PHASE_WORDS[phase] ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` day ${days}` : ""}</p>
+        </PageHead>
 
         <div className="dc-tiles" data-el="TN-TILES">
           <Tile el="TN-T-SIZE" tone={stopI === 3 ? "teal" : stopI === 0 ? "amber" : "ink"} label="Size for a new buy" value={stopI == null ? "–" : cap1(SIZE_STOPS[stopI]!.word)} sub={stopI == null ? "size not read tonight" : stopI === 3 ? "your usual amount a trade" : stopI === 0 ? "no new buys tonight" : "of your usual amount a trade"} />
@@ -138,10 +142,10 @@ export function TonightClean({ ds, cal, ms, led, pos, posReady, ready, mult, bra
               <div className="tn-coach">{coach.map((c) => <div className="tn-bar" key={c.teacher} data-fired={c.fired}><span>{cap1(c.teacher.toLowerCase())}</span><span className="tn-bar-t"><i className="is-ink" style={{ width: `${(c.fired / maxFired) * 100}%` }} /></span><b>{c.fired}</b></div>)}</div></div>}
           </Card>
 
-          <Card el="TN-BUYERS" span="is-5" title={!P ? "3 · Who had big buyers today?" : `3 · ${unusualCount(P)} stocks had unusual buying; ${nAct === 0 ? "none is a buy yet" : `${nAct} ready to buy`}`}
+          <Card el="TN-BUYERS" span="is-5" title={!P ? "3 · Who had big buyers today?" : `3 · ${unusualCount(P)} stocks had big buyers; ${nAct === 0 ? "none is a buy yet" : `${nAct} ready to buy`}`}
             sub={P && urows.length ? <>Top six by big-buyer score · each cell is one of ten signs, measured against the stock’s own normal · every market state together (no per-state data yet)</> : undefined}
             side={<span className="dc-link"><button type="button" onClick={() => onNav("command")}>all of them in COMMAND →</button></span>}>
-            {!P ? <p className="dc-empty" data-missing="1">{failed ? "Big-buyer scan did not run tonight." : "Big-buyer scan loading."}</p> : !urows.length ? <p className="dc-empty">Quiet day: no stock had unusual buying today.</p> : <div className="tn-buy" data-el="TN-BUY-ROWS">
+            {!P ? <p className="dc-empty" data-missing="1">{failed ? "Big-buyer scan did not run tonight." : "Big-buyer scan loading."}</p> : !urows.length ? <p className="dc-empty">Quiet day: no stock had big buyers today.</p> : <div className="tn-buy" data-el="TN-BUY-ROWS">
               <div className="tn-brow tn-brow-h" aria-hidden="true"><span /><span className="tn-cells">{head.map((c) => <em key={c.key} title={c.name}>{c.name}</em>)}</span><span>score</span></div>
               {urows.map((r) => { const pr = prow(r.sym), sc = Math.round((pr?.score ?? 0) * 100), cells = pr ? excCells(pr) : [];
                 return <div className="tn-brow" key={r.sym} data-sym={r.sym} data-signs={r.n} data-score={sc} title={`${r.sym}: ${r.reason}${r.risk ? ` · ${r.risk}` : ""} · ${r.call.toLowerCase()}\n${r.hover}`}>

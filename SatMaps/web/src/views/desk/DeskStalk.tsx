@@ -7,6 +7,7 @@
                quiet buying. Top-left = money arriving before the price.
    The score orders attention; only "strong" and theme breadth have measured evidence in this repo and the card says so. Display only. */
 import { tipProps, useTip } from "./dash";
+import { useFitW } from "./DeskForms";
 
 export interface FiredRow { s: string; theme: string | null; fired_on: string; sessions_ago: number; fire_close: number; trigger: number; buy_up_to: number; stop: number; risk_pct: number; last: number; since_pct: number; stopped: boolean; zone_now: string; days_listed_before: number }
 export interface StalkPart { k: string; points: number; max: number; why: string }
@@ -33,14 +34,14 @@ function placeLabels(pts: { id: string; cx: number; cy: number; r: number; text:
 }
 
 export function StalkMap({ rows, sel, onPick }: { rows: StalkRow[]; sel: string | null; onPick: (s: string) => void }) {
-  const tip = useTip(); const W = 640, H = 290, L = 46, R = 14, T = 22, B = 40;
+  const tip = useTip(); const [fitRef, W] = useFitW(640, 560); const H = 290, L = 46, R = 14, T = 22, B = 40;
   const xs = rows.map((r) => r.coil3_adr), x0 = Math.max(2, Math.max(...xs) + 0.15), x1 = Math.min(0.4, Math.min(...xs) - 0.1);   // reversed: tighter to the right
   const ys = rows.map((r) => r.linear_pct ?? 50), y0 = Math.max(0, Math.min(...ys) - 8), y1 = Math.min(100, Math.max(...ys) + 8);
   const X = (v: number) => L + ((x0 - v) / (x0 - x1)) * (W - L - R), Y = (v: number) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B), Rr = (adr: number) => 4 + Math.min(8, adr);
   const pts = rows.map((r) => ({ id: r.s, cx: X(r.coil3_adr), cy: Y(r.linear_pct ?? 50), r: Rr(r.adr_pct), text: r.s }));
   const lab = placeLabels([...pts].sort((a, b) => b.r - a.r), { x0: L, y0: T - 14, x1: W - R, y1: H - B });
   return (
-    <svg className="dc-stalkmap" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" data-el="DC-STALK-MAP" data-n={rows.length} aria-label={`${rows.length} stalk names by tightness and straightness`}>
+    <div className="dc-svgx"><svg ref={fitRef} style={{ minWidth: 560 }} className="dc-stalkmap" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" data-el="DC-STALK-MAP" data-n={rows.length} aria-label={`${rows.length} stalk names by tightness and straightness`}>
       <rect x={X(1)} y={T} width={W - R - X(1)} height={H - T - B} className="dc-sm-zone" />
       <text x={W - R - 4} y={T + 14} textAnchor="end" className="dc-tzl is-buy" data-chart-label="1">3 days inside one normal day’s range</text>
       {[y0 + 8, (y0 + y1) / 2, y1 - 8].map((v) => <g key={v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} className="dc-tgrid" /><text x={L - 6} y={Y(v) + 4} textAnchor="end" className="dc-tick" data-chart-label="1">{Math.round(v)}</text></g>)}
@@ -52,7 +53,7 @@ export function StalkMap({ rows, sel, onPick }: { rows: StalkRow[]; sel: string 
           {...tipProps(tip, `${r.s} · stalk score ${r.score}`, [[`${r.coil3_adr}× a normal day`, "last 3 days’ span"], [r.linear_pct == null ? "not read" : `straighter than ${r.linear_pct} in 100`, "trend"], [`${r.adr_pct}%`, "normal daily range"], [`${r.below_adr} normal days`, "under its trigger"], [r.theme ?? "not read", "theme"], [r.theme_state ?? "theme too small to judge", "theme money"]])}>
           <circle cx={p.cx} cy={p.cy} r={p.r} />{lb && <text x={lb.x} y={lb.y} textAnchor={lb.a} data-chart-label="1">{r.s}</text>}
         </g>); })}
-    </svg>
+    </svg></div>
   );
 }
 
@@ -75,7 +76,7 @@ export function StalkRows({ rows, sel, onPick, onOpen }: { rows: StalkRow[]; sel
 }
 
 export function ThemeMap({ themes, cuts }: { themes: StalkTheme[]; cuts: StalkFile["theme_cuts"] }) {
-  const tip = useTip(); const W = 520, H = 300, L = 40, R = 14, T = 22, B = 38;
+  const tip = useTip(); const [fitRef, W] = useFitW(520, 440); const H = 300, L = 40, R = 14, T = 22, B = 38;
   const t = themes.filter((x) => x.move10_pct != null); if (!t.length || !cuts) return <p className="dc-none" data-missing="1">Theme money not read tonight.</p>;
   const mx = t.map((x) => x.move10_pct!), x0 = Math.min(...mx, cuts.market_move10_pct) - 1.5, x1 = Math.max(...mx, cuts.market_move10_pct) + 1.5, y1 = Math.max(60, ...t.map((x) => x.quiet_pct)) + 8;
   const X = (v: number) => L + ((v - x0) / (x1 - x0)) * (W - L - R), Y = (v: number) => T + (1 - v / y1) * (H - T - B), Rr = (n: number) => 3.5 + Math.sqrt(n) * 1.3;
@@ -84,7 +85,7 @@ export function ThemeMap({ themes, cuts }: { themes: StalkTheme[]; cuts: StalkFi
   const pts = named.map((x) => ({ id: x.theme, cx: X(x.move10_pct!), cy: Y(x.quiet_pct), r: Rr(x.n), text: x.theme.length > 24 ? `${x.theme.slice(0, 22)}…` : x.theme }));
   const lab = placeLabels([...pts].sort((a, b) => Number(named.find((x) => x.theme === b.id)!.state.startsWith("quiet buying, price")) - Number(named.find((x) => x.theme === a.id)!.state.startsWith("quiet buying, price"))), { x0: L, y0: T - 12, x1: W - R, y1: H - B });
   return (
-    <svg className="dc-thememap" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" data-el="DC-THEME-MAP" data-share="labels" data-n={t.length} aria-label={`${t.length} themes by 10-session move and share of members with quiet buying`}>
+    <div className="dc-svgx"><svg ref={fitRef} style={{ minWidth: 440 }} className="dc-thememap" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" data-el="DC-THEME-MAP" data-share="labels" data-n={t.length} aria-label={`${t.length} themes by 10-session move and share of members with quiet buying`}>
       <rect x={L} y={T} width={X(cuts.market_move10_pct) - L} height={Y(cuts.quiet_pct_top_quarter) - T} className="dc-sm-zone" />
       <text x={L + 6} y={T + 14} className="dc-tzl is-buy" data-chart-label="1">quiet buying, price not moved yet</text>
       <line x1={X(cuts.market_move10_pct)} x2={X(cuts.market_move10_pct)} y1={T} y2={H - B + 5} className="dc-tax" /><text x={X(cuts.market_move10_pct)} y={H - B + 18} textAnchor="middle" className="dc-tick" data-chart-label="1">median stock {cuts.market_move10_pct >= 0 ? "+" : "−"}{Math.abs(cuts.market_move10_pct).toFixed(1)}%</text>
@@ -96,7 +97,7 @@ export function ThemeMap({ themes, cuts }: { themes: StalkTheme[]; cuts: StalkFi
           {...tipProps(tip, x.theme, [[`${x.quiet_n} of ${x.n} members`, "show quiet buying"], [`${x.move10_pct! >= 0 ? "+" : "−"}${Math.abs(x.move10_pct!).toFixed(1)}%`, "median member, 10 sessions"], [`${x.strong_pct}%`, "members that are strong"], [x.state, "read"], ...(x.stalk_names.length ? [[x.stalk_names.join(", "), "on the stalk list"] as [string, string]] : [])])}>
           <circle cx={X(x.move10_pct!)} cy={Y(x.quiet_pct)} r={Rr(x.n)} />{lb && p && <text x={lb.x} y={lb.y} textAnchor={lb.a} data-chart-label="1">{p.text}</text>}
         </g>); })}
-    </svg>
+    </svg></div>
   );
 }
 
@@ -126,7 +127,7 @@ export function FollowUp({ f, onOpen, el = "DC-FOLLOW-ROWS", legendA, legendB }:
                 <i className="dc-fw-a" style={{ left: P(a) }} /><i className="dc-fw-b" style={{ left: P(b) }} />
               </span>
               <span className="dc-fw-m">{r.move_pct >= 0 ? "+" : "−"}{Math.abs(r.move_pct).toFixed(1)}%</span>
-              <span className="dc-fw-w" data-share="label">{r.status.replace(/(\d{4})-(\d{2})-(\d{2})/, (_m, _y, mo: string, d: string) => `${Number(d)} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(mo) - 1]}`)}</span>
+              {(() => { const w = r.status.replace(/(\d{4})-(\d{2})-(\d{2})/, (_m, _y, mo: string, d: string) => `${Number(d)} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(mo) - 1]}`); return <span className="dc-fw-w" data-share="label" title={w}>{w}</span>; })()}
             </div>); })}
         </div>))}
       <p className="dc-key" data-chart-label="1" data-share="legend"><span><i className="dc-fw-ka" />{legendA ?? `close on ${dm(f._meta!.base_session)}`}</span><span><i className="dc-fw-kb" />{legendB ?? `close on ${dm(f._meta!.asof)}`}</span><span><i className="dc-fw-kt" />its trigger</span><span><i className="dc-fw-kz" />buy zone</span><span><i className="dc-fw-ks" />stop</span><span className="dc-key-r">scale: {LO}% to +{HI}% from the trigger</span></p>

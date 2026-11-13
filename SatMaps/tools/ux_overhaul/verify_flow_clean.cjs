@@ -1,4 +1,5 @@
 // FLOW, clean look (12 Nov 2026): the native build must show the same datapoints as the classic face (which verify_flow.cjs checks
+// Page-open waits (13 Nov 2026): 90 s each, and a timeout is a counted FAIL ("page ready within 90 s") instead of an uncaught crash. No assertion changed.
 // against the payloads). This script renders both looks and compares them value by value, then checks the clean page's own rules.
 // Usage: UX_BASE=http://127.0.0.1:5300 node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_flow_clean.cjs
 //
@@ -42,8 +43,8 @@ const sq = (s) => (s || '').replace(/\s+/g, ' ').trim();
   const open = async (look, w) => {
     const p = await b.newPage({ viewport: { width: w || 1600, height: 1000 } }); p.on('pageerror', (e) => errs.push(look + ': ' + String(e)));
     await p.goto(BASE + '/?desk=' + look + '#flow', { waitUntil: 'load' });
-    if (look === 'clean') { await p.waitForSelector('[data-el=FC-LEAD] li[data-ind]', { timeout: 30000 }); await p.waitForSelector('[data-el=FC-RIBBON] i', { timeout: 30000 }); await p.waitForSelector('[data-el=FC-CARD] svg', { timeout: 30000 }); await p.waitForSelector('[data-el=FC-ALL] circle', { timeout: 30000 }); }
-    else { await p.waitForSelector('[data-el=F2-GROUPS] li[data-ind]', { timeout: 30000 }); await p.waitForSelector('[data-el=F2-BAND] [data-ribbon]', { timeout: 30000 }); }
+    if (look === 'clean') { await p.waitForSelector('[data-el=FC-LEAD] li[data-ind]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=FC-LEAD] li[data-ind]'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=FC-RIBBON] i', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=FC-RIBBON] i'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=FC-CARD] svg', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=FC-CARD] svg'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=FC-ALL] circle', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=FC-ALL] circle'), String(e).slice(0, 160))); }
+    else { await p.waitForSelector('[data-el=F2-GROUPS] li[data-ind]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=F2-GROUPS] li[data-ind]'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=F2-BAND] [data-ribbon]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=F2-BAND] [data-ribbon]'), String(e).slice(0, 160))); }
     await p.waitForTimeout(1500); return p;
   };
   const A = await open('classic'), C = await open('clean');

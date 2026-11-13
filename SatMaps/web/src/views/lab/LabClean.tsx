@@ -14,6 +14,7 @@ import type { EdgeBookFile } from "@/views/desk/EdgeBook";
 import { edgeCounts, EDGE_PTR_HOVER } from "./EdgeTable";
 import { bandDetail, brakeRule, curveHover, labRibbon, raceHover, type LabCal, type LabLedger, type LabStrip } from "./LabV2Face";
 import { heroSentence, ladder, ledgerRows, moodRows, MOODS, paperRace, studyRows, type LaneLike, type LedgerLaneLike, type MoodCell, type MoodRow, type Rung, type Square, type StudyLike, type StudyRow } from "./labV2";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import "@/views/desk/desk-clean.css";
 import "@/views/command/command-clean.css";
 import "./lab-clean.css";
@@ -256,21 +257,11 @@ export function LabClean(p: LabCleanProps) {
   const failKinds = Lad.rungs.CONTRADICTED.map((q) => failEvidence(p.lanes.find((x) => x.id === q.id), p.L as LedgerWithLanes | null).kind);
   return (
     <main className="dc lc" data-el="LC" data-screen="lab-clean">
-      <header className="dc-head lc-head">
-        <div className="lc-headl">
+      <PageHead side={<MoodStrip el="LC-RIBBON" wrapEl="LC-MOODSTRIP" cells={ribbon} smallToday={(((p.ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
           <h1>What has been proven</h1>
-          <p className="lc-hero" data-el="LC-HERO">{heroSentence(p.lanes)}</p>
+          <p className="cl-hero" data-el="LC-HERO">{heroSentence(p.lanes)}</p>
           <p className="dc-meta" data-el="LC-META">{day(p.ds?.session ?? p.cal?.tonight_session)} close · {p.ds ? <><span data-el="LC-MOOD-SMALL" title={bandDetail(p.ds, eff, p.phase)}>{tierHeadline(eff, "small")}</span> · <span data-el="LC-MOOD-LARGE">{tierHeadline(router, "large")}</span></> : "market read not loaded"}</p>
-        </div>
-        <div className="cc-mood lc-mood" data-el="LC-MOODSTRIP">
-          <p className="cc-mood-h">Large-cap mood, last {ribbon.length} sessions</p>
-          {ribbon.length > 1 ? <div className="dc-ribbon cc-ribbon" data-el="LC-RIBBON" data-n={ribbon.length} role="img" aria-label={`Large-cap mood by session, last ${ribbon.length} sessions, today outlined at the right`}>
-            {ribbon.map((c) => <i key={c.date} className={`is-${c.mood ?? "none"}${c.today ? " is-today" : ""}`} data-date={c.date} data-mood={c.mood ?? ""} data-phase={c.phase ?? ""} data-tick={c.tick ? "1" : ""}
-              title={`${day(c.date)}: ${c.mood ?? "not recorded"} (large caps)${c.phase ? ` · ${c.phase.toLowerCase()}` : ""}${c.tick ? " · large-cap state changed" : ""}`} />)}
-          </div> : <p className="dc-empty">Mood history not built yet.</p>}
-          <p className="dc-legend cc-mood-k"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span>today outlined</span></p>
-        </div>
-      </header>
+      </PageHead>
 
       <div className="dc-tiles" data-el="LC-TILES">
         <Tile el="LC-T-PROVEN" tone={Lad.provenLive ? "teal" : "ink"} label="Proven: works" value={p.lanes.length ? <>{Lad.provenLive}<small> of {Lad.total}</small></> : "–"} sub="ideas that passed the live paper test, as of tonight" />

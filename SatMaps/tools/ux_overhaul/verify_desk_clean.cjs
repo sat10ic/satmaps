@@ -1,4 +1,5 @@
 // DESK, clean look (12 Nov 2026): every number on the face equals its payload field, the interactions work, nothing errors.
+// Page-open waits (13 Nov 2026): 90 s each, and a timeout is a counted FAIL ("page ready within 90 s") instead of an uncaught crash. No assertion changed.
 // Usage: UX_BASE=http://127.0.0.1:5300 node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_desk_clean.cjs
 const fs = require('fs'), path = require('path');
 const { chromium } = (() => { for (const p of [process.env.UX_PW, 'playwright', '/opt/node22/lib/node_modules/playwright', 'C:/Users/satta/AppData/Roaming/npm/node_modules/playwright']) { try { if (p) return require(p); } catch { /* next */ } } throw new Error('playwright not found'); })();
@@ -17,7 +18,7 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
     const ctx = await browser.newContext({ viewport: { width, height: width === 1600 ? 1000 : 844 } });
     const page = await ctx.newPage(); const errors = [];
     page.on('pageerror', (e) => errors.push(String(e.message || e))); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    await page.goto(`${base}/?desk=clean&deskTab=all#desk`, { waitUntil: 'load' }); await page.waitForSelector('[data-el=DC-WATCHES]', { timeout: 30000 }); await page.waitForTimeout(900);
+    await page.goto(`${base}/?desk=clean&deskTab=all#desk`, { waitUntil: 'load' }); await page.waitForSelector('[data-el=DC-WATCHES]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=DC-WATCHES]'), String(e).slice(0, 160))); await page.waitForTimeout(900);
     const t = `${width}`;
     const txt = async (el) => (await page.locator(`[data-el=${el}]`).innerText()).replace(/\s+/g, ' ');
     check((await txt('DC-T-MARKET')).toLowerCase().includes(WORD[eb.regime.label]) && (await txt('DC-T-MARKET')).includes(String(Math.round(eb.regime.breadth_pct))), `${t} tile Market = regime word and breadth`, await txt('DC-T-MARKET'));

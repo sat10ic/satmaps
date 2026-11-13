@@ -20,6 +20,7 @@ import { Card, Seg, Tile } from "@/views/desk/DeskClean";
 import { coachEvidence } from "./CoachLanes";
 import { RowSpark } from "./RowSpark";
 import { coachLanes, heroNoFootprint, laneLabels, SIGN_KEYS, SIGN_NAME, stackLabels, useWidth, type CoachLane, type FpState, type TeachersDoc } from "./commandFace";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "./command-clean.css";
@@ -69,23 +70,14 @@ export function CommandClean(p: CommandCleanProps) {
   if (!p.ready && !P) return <main className="dc cc" data-el="CC"><p className="dc-empty">Big-buyer scan loading.</p></main>;
   return (
     <main className="dc cc" data-el="CC" data-screen="command-clean">
-      <header className="dc-head cc-head">
-        <div className="cc-headl">
+      <PageHead side={<MoodStrip el="CC-RIBBON" wrapEl="CC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
           <h1>Big buyers today</h1>
-          <p className="cc-hero" data-el="CC-HERO" data-fp={fp}>{!P ? (p.failed ? "The big-buyer scan did not run tonight." : "Reading tonight's big buyers…") : heroText(p)}</p>
+          <p className="cl-hero" data-el="CC-HERO" data-fp={fp}>{!P ? (p.failed ? "The big-buyer scan did not run tonight." : "Reading tonight's big buyers…") : heroText(p)}</p>
           <p className="dc-meta" data-el="CC-META">{day(tonight || P?.session)} close · <span data-el="CC-HEAD-SMALL">{tierHeadline(eff, "small")}</span> · <span data-el="CC-HEAD-LARGE">{tierHeadline(router, "large")}{phase ? ` · ${PHASE_WORDS[phase] ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` · ${days} sessions since the washout` : ""}</span></p>
-          <p className="cc-signal" data-el="CC-VERDICT" title={bm?.number ?? "decision_strip.json has no PRESENCE lane row for tonight's mood."}>Big-buyer signal: <b className={/^Works/.test(verdict) ? "is-up" : /^Not working/.test(verdict) ? "is-dn" : ""}>{verdict}</b></p>
+          <p className="cl-signal" data-el="CC-VERDICT" title={bm?.number ?? "decision_strip.json has no PRESENCE lane row for tonight's mood."}>Big-buyer signal: <b className={/^Works/.test(verdict) ? "is-up" : /^Not working/.test(verdict) ? "is-dn" : ""}>{verdict}</b></p>
           {p.replay && P && <p className="dc-sub" data-el="CC-STALE">Replay of {p.replay}, not tonight's file.</p>}
           {p.stale && !p.replay && P && <span hidden data-el="CC-STALE" data-stale={`Big-buyer file is from ${P.session}; tonight expects ${p.expected ?? "a newer close"}.`} />}
-        </div>
-        <div className="cc-mood" data-el="CC-MOOD">
-          <p className="cc-mood-h">Large-cap mood, last {cells.length} sessions</p>
-          {cells.length > 1 ? <div className="dc-ribbon cc-ribbon" data-el="CC-RIBBON" data-n={cells.length} role="img" aria-label={`Large-cap mood by session, last ${cells.length} sessions, today outlined at the right`}>
-            {cells.map((c) => <i key={c.date} className={`is-${c.mood ?? "none"}${c.today ? " is-today" : ""}`} data-date={c.date} data-mood={c.mood ?? ""} title={`${day(c.date)}: ${c.mood ?? "not recorded"}${c.today ? " (today)" : ""}`} />)}
-          </div> : <p className="dc-empty">Mood history not built yet.</p>}
-          <p className="dc-legend cc-mood-k"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span>today outlined</span></p>
-        </div>
-      </header>
+      </PageHead>
 
       <div className="dc-tiles" data-el="CC-TILES">
         <Tile el="CC-T-STOOD" label={fp === "none" ? "Stood out today" : "Big buyers today"} value={P ? rows.length : "–"} sub={P ? `stocks, ranked by big-buyer score` : p.failed ? "scan did not run tonight" : "scan loading"} />
@@ -112,7 +104,7 @@ export function CommandClean(p: CommandCleanProps) {
           <Industries {...p} />
         </Card>
 
-        <Card el="CC-DIPC" span="is-5" title={nDip == null ? "4 · Strong stocks that dipped" : `4 · ${plural(nDip, "strong stock", "strong stocks")} dipped; buying dips: ${dv.word.charAt(0).toLowerCase()}${dv.word.slice(1)}`} sub="Daily prices with the buy line and the stop line">
+        <Card el="CC-DIPC" span="is-5" title={nDip == null ? "4 · Strong stocks that dipped" : `4 · ${plural(nDip, "strong stock", "strong stocks")} dipped; buying dips: ${dv.word.charAt(0).toLowerCase()}${dv.word.slice(1)}`} sub="Daily prices with the trigger and the stop">
           <Dipped {...p} />
         </Card>
 
@@ -274,7 +266,7 @@ function Dipped({ sn, byMood, mood, onOpen }: CommandCleanProps) {
   return (
     <div className="cc-dip" data-el="CC-DIP" data-n={sn.candidates.length}>
       <p className={`cc-verdict ${tone}`} data-el="CC-DIP-VERDICT" title={v.hover.replace(/ Evidence word [A-Z_-]+\./, "")}>Buying these dips: <b>{v.word}</b></p>
-      <p className="cc-rh" data-rank-header>ranked by pullback rank · {v.window} · room = distance from the buy line to the first supply (where sellers last stood)</p>
+      <p className="cc-rh" data-rank-header>ranked by pullback rank · {v.window} · room = distance from the trigger to the first supply (where sellers last stood)</p>
       {c.length === 0 ? <p className="dc-empty">No strong stock dipped today.</p> : <div className="cc-dips">
         {c.map((x) => <DipCard key={x.s} x={x} set={sets[x.s]} onOpen={onOpen} />)}
       </div>}

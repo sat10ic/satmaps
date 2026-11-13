@@ -21,6 +21,7 @@ import { Card, Seg, Tile } from "@/views/desk/DeskClean";
 import { useWidth } from "@/views/command/commandFace";
 import { squarify } from "../map/MapScreen";
 import { BADGE, badgesOf, EXIT, FIRST, leadSentence, ROLE, SCORE, SIGNS, STAGE, useThemeTells, type BadgeKey, type TTTheme } from "./ThemeTells";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -51,6 +52,8 @@ export interface RadarCleanProps {
   eng: { eng: string | null; pill: string | null; clear: () => void };
 }
 
+/* clean face words: the shared label says "RRG weakening"; the face says "rotation weakening" (data-why and hovers keep the classic words) */
+const onFace = (s: string) => s.replace(/\bRRG\b/g, "rotation");
 export function RadarClean(p: RadarCleanProps) {
   const { R } = p;
   const D = useThemeTells();
@@ -87,12 +90,13 @@ export function RadarClean(p: RadarCleanProps) {
   const up = (p.byState.EMERGING?.length ?? 0) + (p.byState.ACTIVE?.length ?? 0), down = p.byState.EXIT_WATCH?.length ?? 0;
   const lensWord = p.lenses.find(([k]) => k === p.lens)?.[1] ?? p.lens;
 
-  /* header ribbon: TODAY's expression (today = small and mid caps, earlier days large caps) */
+  /* header strip: the shared kit rule (today = the large-cap mood, as the classic strips draw it); today's small and mid-cap mood is named beside it */
   const { ds, cal } = docs;
   const router = ds?.state?.router ?? null, eff = ds?.state?.effective_state ?? null;
   const tonight = String(cal?.tonight_session ?? R?.meta.session ?? "");
   const effMood: Mood | null = eff ? MOOD_OF_STATE[eff] ?? null : null;
-  const tm: Mood | null = (ds?.tonight_mood?.effective_mood as Mood | undefined) ?? effMood ?? (ds?.tonight_mood?.mood as Mood | undefined) ?? (router ? MOOD_OF_STATE[router] ?? null : null);
+  const tm: Mood | null = (ds?.tonight_mood?.mood as Mood | undefined) ?? (router ? MOOD_OF_STATE[router] ?? null : null);
+  const smallMood: Mood | null = (ds?.tonight_mood?.effective_mood as Mood | undefined) ?? effMood;
   const ribbon = useMemo(() => buildRibbon(cal?.sessions ?? {}, tonight, 120, { mood: tm, router, phase: ds?.state?.phase ?? null }), [cal, tonight, tm, router, ds]);
 
   const best = readout.best;
@@ -105,21 +109,11 @@ export function RadarClean(p: RadarCleanProps) {
 
   return (
     <main className="dc rc" data-el="RC" data-screen="radar-clean">
-      <header className="dc-head rc-head">
-        <div className="rc-headl">
+      <PageHead side={<MoodStrip el="RC-RIBBON" wrapEl="RC-MOODSTRIP" cells={ribbon} smallToday={smallMood} />}>
           <h1>Groups on the move</h1>
-          <p className="rc-hero" data-el="RC-HERO">{hero ? `${cap1(hero)}.` : "Loading the groups."}</p>
+          <p className="cl-hero" data-el="RC-HERO">{hero ? `${cap1(hero)}.` : "Loading the groups."}</p>
           <p className="dc-meta" data-el="RC-META">{day(R?.meta.session)} close · themes built on {D ? dmon(D.session) : "–"} data · <span data-el="RC-STATUS" title={R ? `Source status: ${formatMaturityWord(R.meta.status).face}. ${radarStatusWord().hover}` : radarStatusWord().hover}>{radarStatusWord().body}</span></p>
-        </div>
-        <div className="cc-mood rc-mood" data-el="RC-MOODSTRIP">
-          <p className="cc-mood-h">Market mood, last {ribbon.length} sessions</p>
-          {ribbon.length > 1 ? <div className="dc-ribbon cc-ribbon" data-el="RC-RIBBON" data-n={ribbon.length} role="img" aria-label={`Mood by session, last ${ribbon.length} sessions, today outlined at the right`}>
-            {ribbon.map((c) => <i key={c.date} className={`is-${c.mood ?? "none"}${c.today ? " is-today" : ""}`} data-date={c.date} data-mood={c.mood ?? ""}
-              title={`${day(c.date)}: ${c.mood ?? "not recorded"}${c.today ? " (today: small and mid caps)" : " (large caps)"}${c.phase ? ` · ${c.phase.toLowerCase()}` : ""}${c.tick ? " · large-cap state changed" : ""}`} />)}
-          </div> : <p className="dc-empty">Mood history not built yet.</p>}
-          <p className="dc-legend cc-mood-k"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span>today outlined (small and mid caps)</span></p>
-        </div>
-      </header>
+      </PageHead>
 
       <div className="dc-tiles" data-el="RC-TILES">
         <Tile el="RC-T-LEAD" tone="teal" label="Themes leading the market" value={rotN ? <>{qn.LEADING}<small> of {rotN}</small></> : "–"} sub="stronger than the market and still gaining, latest session" />
@@ -267,7 +261,7 @@ function Tells({ rows, up20Map, onSym, loaded }: { rows: { id: string; t: TT; b:
             <div className="rc-tell-b">
               <span className="rc-signs" role="img" aria-label={`${ep.on} of ${ep.of} exit signs on`}>{SIGNS.map(([k], j) => <i key={k} className={ep[k].on ? "is-on" : ""} data-sign={k} title={`${SIGN_PLAIN[j]}: ${ep[k].on ? `on${ep[k].label ? ` (${themeLabelPlain(ep[k].label!)})` : ""}` : "off"}`} />)}</span>
               <b className={ep.on >= 3 ? "is-dn" : ""}>{ep.on} of {ep.of}</b>
-              <span className="rc-why">{why}</span>
+              <span className="rc-why">{onFace(why)}</span>
             </div>
             <div className="rc-tell-s" data-el="RC-TELL-STRIP" data-cells={cells.map((c) => c[1] ?? "").join(",")}>
               <span className="rc-cells" role="img" aria-label={`${plainName(t.name)}: share of its stocks up each session, last ${cells.length}`}>
@@ -289,7 +283,7 @@ function Members({ t, onSym }: { t: TT; onSym: (s: string) => void }) {
   const M = all ? t.members : t.members.slice(0, 12);
   return (
     <div className="rc-mem" data-el="RC-MEM" data-theme={t.name}>
-      <p className="rc-memh" title={t.exitWhy}>Exit style for {plainName(t.name)}: <b>{t.exitRule ?? t.exitWhy ?? "standard exit ladder"}</b>{t.exitPressure.labels.length ? ` · why: ${t.exitPressure.labels.map(themeLabelPlain).join("; ")}` : ""}</p>
+      <p className="rc-memh" title={t.exitWhy}>Exit style for {plainName(t.name)}: <b>{t.exitRule ?? t.exitWhy ?? "standard exit ladder"}</b>{t.exitPressure.labels.length ? ` · why: ${onFace(t.exitPressure.labels.map(themeLabelPlain).join("; "))}` : ""}</p>
       <div className="rc-mrows">
         {M.map((m) => (
           <div key={m.sym} className="rc-m" data-sym={m.sym} data-role={m.role ?? ""} data-stage={m.stage ?? ""} data-exit={m.exitMode ?? "NORMAL"} data-veto={m.laggardSpikeVeto ? "1" : ""}>

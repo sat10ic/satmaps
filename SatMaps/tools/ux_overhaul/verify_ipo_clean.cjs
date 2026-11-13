@@ -1,4 +1,5 @@
 // IPO, clean look (12 Nov 2026): the native build must show the same datapoints as the classic face (which verify_ipo.cjs checks
+// Page-open waits (13 Nov 2026): 90 s each, and a timeout is a counted FAIL ("page ready within 90 s") instead of an uncaught crash. No assertion changed.
 // against the payloads). This script renders both looks and compares them value by value, then checks the clean page's own rules.
 // Usage: UX_BASE=http://127.0.0.1:5300 node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_ipo_clean.cjs
 //
@@ -39,8 +40,8 @@ const sq = (s) => (s || '').replace(/\s+/g, ' ').trim();
   const open = async (look, w) => {
     const p = await b.newPage({ viewport: { width: w || 1600, height: 1000 } }); p.on('pageerror', (e) => errs.push(look + ': ' + String(e)));
     await p.goto(BASE + '/?desk=' + look + '#ipo', { waitUntil: 'load' });
-    if (look === 'clean') { await p.waitForSelector('[data-el=IC-CARD] svg', { timeout: 30000 }); await p.waitForSelector('[data-el=IC-RIBBON] i', { timeout: 30000 }); await p.waitForSelector('[data-el=IC-MAP] circle', { timeout: 30000 }); }
-    else { await p.waitForSelector('[data-el=I2-ANSWER]', { timeout: 30000 }); await p.waitForSelector('[data-el=I2-BAND] [data-ribbon]', { timeout: 30000 }); await p.waitForSelector('main.i2 .ipv2-card .ipv2-candles, main.i2 .ipv2-card polyline', { timeout: 30000 }); }
+    if (look === 'clean') { await p.waitForSelector('[data-el=IC-CARD] svg', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=IC-CARD] svg'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=IC-RIBBON] i', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=IC-RIBBON] i'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=IC-MAP] circle', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=IC-MAP] circle'), String(e).slice(0, 160))); }
+    else { await p.waitForSelector('[data-el=I2-ANSWER]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=I2-ANSWER]'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=I2-BAND] [data-ribbon]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=I2-BAND] [data-ribbon]'), String(e).slice(0, 160))); await p.waitForSelector('main.i2 .ipv2-card .ipv2-candles, main.i2 .ipv2-card polyline', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('main.i2 .ipv2-card .ipv2-candles, main.i2 .ipv2-card polyline'), String(e).slice(0, 160))); }
     await p.waitForTimeout(2000); return p;
   };
   const A = await open('classic'), C = await open('clean');

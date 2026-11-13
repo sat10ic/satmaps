@@ -4,7 +4,6 @@
    Colour: teal = has an edge / good, amber = loses / where you are wrong, grey = not enough to judge. Pair validated with the
    dataviz validator on the light and dark surfaces. Blue stays on the one action (Copy order). */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { sizeParts } from "@/lib/deskData";
 import { PART_ORDER, tipProps, TipProvider, useTip } from "./dash";
 import { Candles } from "@/components/charts/Candles";
 import { BreadthLine, EdgeSlopes, Timing, type MonitorFile } from "./DeskForms";
@@ -15,11 +14,13 @@ import { loadBars, type BarSet } from "@/lib/bars";
 import { REGIME_WORD, type EdgeBookFile, type EdgeFamily } from "./EdgeBook";
 import { num, type ConvictionFile, type ConvRow } from "./Conviction";
 import "./desk-clean.css";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
+import { buildRibbon, MOOD_OF_STATE, sizeParts, type Mood } from "@/lib/deskData";
 
 interface CleanData {
   ms: { session?: string; breadth?: Record<string, { value?: number }>; backdrop_sentence?: string; absorption?: { pc1_share_20d?: number; tercile_label?: string; tercile_cuts_pct?: number[] }; transitions?: { p_holds?: Record<string, number | null> | null; median_run_sessions?: number | null; not_covered?: string } } | null;
-  ds: { state?: { effective_state?: string }; tonight_mood?: { effective_mood?: string; mood?: string } } | null;
-  cal: { tonight_session?: string; sessions?: Record<string, { mood?: string | null }> } | null;
+  ds: { state?: { effective_state?: string; router?: string; phase?: string }; tonight_mood?: { effective_mood?: string; mood?: string } } | null;
+  cal: { tonight_session?: string; sessions?: Record<string, { mood?: string | null; router?: string | null; phase?: string | null }> } | null;
   st: { session?: string; snipes?: { sizeMultiplier?: number } } | null;
   sb: { brake?: { active?: boolean; strikeMultiplier?: number; reason?: string } } | null;
   lp: { lanes?: { id: string; maturity?: string }[] } | null;
@@ -121,8 +122,6 @@ function DipBars({ eb }: { eb: EdgeBookFile }) {
 function Market({ d, regime }: { d: CleanData; regime: string | null }) {
   const tip = useTip();
   const b = d.ms?.breadth, marks: [string, number | null, boolean][] = [["20-day", b?.pct_above_20d?.value ?? null, false], ["50-day", d.eb?.regime?.breadth_pct ?? b?.pct_above_50d?.value ?? null, true], ["200-day", b?.pct_above_200d?.value ?? null, false]];
-  const keys = Object.keys(d.cal?.sessions ?? {}).sort().slice(-120), tonight = d.cal?.tonight_session ?? keys[keys.length - 1];
-  const eff = d.ds?.tonight_mood?.effective_mood ?? null;
   const zones: [number, number, string][] = [[0, 40, "falling"], [40, 60, "choppy"], [60, 100, "rising"]];
   /* market_state.json absorption.pc1_share_20d is a share: 0.26 = 26% (the cut-offs are already in percent) */
   const rawShare = d.ms?.absorption?.pc1_share_20d, sharePct = typeof rawShare === "number" ? (rawShare <= 1 ? rawShare * 100 : rawShare) : 0;
@@ -132,11 +131,6 @@ function Market({ d, regime }: { d: CleanData; regime: string | null }) {
       <div className="dc-scale-z">{zones.map(([a, z, name]) => <span key={name} className={`dc-zone is-${name}${regime && REGIME_WORD[regime] === name ? " is-now" : ""}`} style={{ width: `${z - a}%` }} title={`${name} market`} />)}</div>
       <div className="dc-scale-a"><span style={{ left: "0%" }}>0</span><span style={{ left: "40%" }}>40</span><span style={{ left: "60%" }}>60</span><span style={{ left: "100%" }}>100</span></div>
     </div>
-    <p className="dc-sub dc-mt">Mood of each session, last {keys.length} · today is small and mid caps, earlier days large caps</p>
-    <div className="dc-ribbon" data-el="DC-RIBBON" data-n={keys.length} role="img" aria-label={`Market mood for the last ${keys.length} sessions`}>
-      {keys.map((k) => { const m = k === tonight && eff ? eff : d.cal!.sessions![k]?.mood ?? null; return <i key={k} className={`is-${m ?? "none"}${k === tonight ? " is-today" : ""}`} {...tipProps(tip, day(k), [[m ?? "not recorded", k === tonight ? "tonight, small and mid caps" : "large-cap mood"]])} />; })}
-    </div>
-    <p className="dc-legend"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span></p>
     {d.ms?.backdrop_sentence && <div className="dc-chips" data-el="DC-BACKDROP">{d.ms.backdrop_sentence.split(" · ").map((c) => { const [k, ...v] = c.split(": "); return <span key={c} className="dc-chip">{v.length ? <><i>{k}</i>{v.join(": ")}</> : c}</span>; })}</div>}
     <div className="dc-mini" data-el="DC-TOGETHER">
       <span className="dc-mini-l">Stocks moving together</span>
@@ -158,7 +152,10 @@ export function useBars(rows: ConvRow[]): Record<string, BarSet | null> {
 }
 export function WatchCard({ r, set, sel, dim, onSelect, teachers }: { r: ConvRow; set: BarSet | null | undefined; sel: boolean; dim: boolean; onSelect: () => void; teachers: TeachersFile | null | undefined }) {
   const tip = useTip(); const [hi, setHi] = useState<number | null>(null);
-  const W = 300, H = 132, L = 4, R = 86, T = 10, B = 10;
+  /* laid out at the card's real width so the 12 px trigger / stop labels render at 12 px in narrow cards */
+  const [box, setBox] = useState<SVGSVGElement | null>(null), [bw0, setBw0] = useState(300);
+  useEffect(() => { if (!box) return; const f = () => { const x = Math.round(box.getBoundingClientRect().width); if (x > 0) setBw0(x); }; f(); if (typeof ResizeObserver === "undefined") return; const ro = new ResizeObserver(f); ro.observe(box); return () => ro.disconnect(); }, [box]);
+  const W = Math.max(160, bw0), H = 132, L = 4, R = 86, T = 10, B = 10;
   const bars = (set?.bars ?? []).slice(-60), n = bars.length;
   const lo = Math.min(r.stop, ...bars.map((x) => x.l)) * 0.99, top = Math.max(r.max_buy, ...bars.map((x) => x.h)) * 1.01;
   const step = n ? (W - L - R) / n : 1, bw = Math.max(1.5, step * 0.62);
@@ -168,7 +165,7 @@ export function WatchCard({ r, set, sel, dim, onSelect, teachers }: { r: ConvRow
     <div role="button" tabIndex={0} className={`dc-watch${sel ? " is-sel" : ""}${dim ? " is-dim" : ""}`} data-el="DC-WATCH" data-sym={r.s} data-score={r.score} data-confidence={r.confidence} aria-pressed={sel}
       onClick={onSelect} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(); } }}>
       <div className="dc-watch-h"><div><b className="dc-watch-s">{r.s}</b><span className="dc-sub" data-share="label">{r.theme ?? "group not read"}</span></div><div className="dc-conf"><b>{r.score}</b><span>confidence</span></div></div>
-      <svg className="dc-line" viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" data-n={n} data-kind={set?.kind ?? "none"} aria-label={`${r.s}: ${n} daily ${set?.kind === "ohlc" ? "candles" : "close-to-close bars"}; trigger ${num(r.trigger)}, stop ${num(r.stop)}, last ${num(r.last)}`}
+      <svg ref={setBox} className="dc-line" viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" data-n={n} data-kind={set?.kind ?? "none"} aria-label={`${r.s}: ${n} daily ${set?.kind === "ohlc" ? "candles" : "close-to-close bars"}; trigger ${num(r.trigger)}, stop ${num(r.stop)}, last ${num(r.last)}`}
         onPointerMove={(e) => { const box = e.currentTarget.getBoundingClientRect(); if (!n) return; const i = Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - box.left) / box.width * W - L) / step))); setHi(i); const b = bars[i]!; tip.show(e, `${r.s} · ${day(b.t)}`, [...(set?.kind === "ohlc" ? [[num(b.h), "high"], [num(b.l), "low"]] as [string, string][] : []), [num(Number(b.c.toFixed(2))), "close"], [`${((b.c / b.o - 1) * 100).toFixed(1)}%`, set?.kind === "ohlc" ? "open to close" : "day’s move"], [`${((b.c / r.trigger - 1) * 100).toFixed(1)}%`, "vs trigger"]]); }}
         onPointerLeave={() => { setHi(null); tip.hide(); }}>
         <rect x={L} width={W - L - R} y={Y(r.max_buy)} height={Math.max(2, yT - Y(r.max_buy))} className="dc-zone-buy" />
@@ -211,13 +208,15 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   const copy = async () => { try { await navigator.clipboard?.writeText(orderText); setCopied(true); } catch { setCopied(false); } };
   const regWord = tonightReg ? REGIME_WORD[tonightReg] ?? tonightReg.toLowerCase() : null;
   const session = d.st?.session ?? d.ms?.session;
+  /* header strip: the shared kit rule (today = large-cap mood); the small and mid-cap mood is named beside it */
+  const router = d.ds?.state?.router ?? null, calTonight = d.cal?.tonight_session ?? session ?? "";
+  const ribbon = useMemo(() => (d.cal?.sessions ? buildRibbon(d.cal.sessions, calTonight, 120, { mood: (d.ds?.tonight_mood?.mood as Mood | undefined) ?? (router ? MOOD_OF_STATE[router] ?? null : null), router, phase: d.ds?.state?.phase ?? null }) : []), [d, calTonight, router]);
   return (
     <TipProvider>
       <main className="dc" data-desk-clean="1" data-el="DC">
-        <header className="dc-head">
-          <div><h1>Tonight’s desk</h1><p className="dc-meta" data-el="DC-META">{day(session)} close · {regWord ? `${regWord} market` : "market not read"}{eb?.special_session ? " · one-hour special session" : ""}</p></div>
-          {switchTheme}
-        </header>
+        <PageHead side={<>{switchTheme}<MoodStrip el="DC-RIBBON" wrapEl="DC-MOODSTRIP" cells={ribbon} smallToday={(d.ds?.tonight_mood?.effective_mood as string | undefined) ?? null} /></>}>
+          <h1>Tonight’s desk</h1><p className="dc-meta" data-el="DC-META">{day(session)} close · {regWord ? `${regWord} market` : "market not read"}{eb?.special_session ? " · one-hour special session" : ""}</p>
+        </PageHead>
 
         <div className="dc-tiles" data-el="DC-TILES">
           <Tile el="DC-T-MARKET" label="Market" value={regWord ? cap1(regWord) : "Not read"} sub={eb?.regime?.breadth_pct != null ? <>{Math.round(eb.regime.breadth_pct)} in 100 stocks above their 50-day average</> : "breadth not read tonight"} />

@@ -16,6 +16,7 @@ import type { IpoItem } from "./IpoScreen";
 import { CHECK_WORDS, CLASS_LABEL, fmtP, isWorth, nearHover, phraseOf, pivotWord, rulerWords, sg, verdictWord, type BarRow } from "./IpoNearCards";
 import { IPO_LANE_ID, LANE_CLASS, actionWords, moodRows, type IpoCal, type IpoMState, type IpoStrip, type MoodRow } from "./IpoV2Face";
 import { changedGroups } from "./IpoTilesV2";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -68,25 +69,16 @@ export function IpoClean(p: IpoCleanProps) {
 
   return (
     <main className="dc ic" data-el="IC" data-screen="ipo-clean">
-      <header className="dc-head ic-head">
-        <div className="ic-headl">
+      <PageHead side={<MoodStrip el="IC-RIBBON" wrapEl="IC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
           <h1>New listings</h1>
-          <p className="ic-hero" data-el="IC-ANSWER">{p.answer}</p>
+          <p className="cl-hero" data-el="IC-ANSWER">{p.answer}</p>
           {!p.marketReady ? <p className="dc-meta">Market read loading.</p> : !ds && !ms ? <p className="dc-meta" data-missing="1">Market read not built tonight.</p> :
             <p className="dc-meta" data-el="IC-META">{`${day(p.session)} close · `}<span data-el="IC-HEAD-SMALL" title={`decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${p.bandHover}`}>{tierHeadline(eff, "small")}</span>{" · "}<span data-el="IC-HEAD-LARGE">{large}</span></p>}
           <p className="ic-terms coherence-explainer" data-explains="buy point" data-el="IC-TERMS">
             <span title="Within 5% below the highest price of the prior 20 sessions, or breaking out today, above the IPO price, at least ₹1 Cr traded a day (ipoPlain.tsx nearBuy, unchanged). No base is needed, so this alone is not a buy. That high is called the buy point only once a base has formed.">near = within 5% below the 20-session high</span>{" · "}
             <span title="The IPO rules (decisions.json IPO_WINDOW lane) say Watch; or, when a listing has no IPO-rules row, the IPO specialist rates its base setup ready (ipo.json v = EDGE); or the shared check says Ready. Rule: IpoNearCards.tsx isWorth, unchanged.">worth watching = IPO rules: Watch, or setup ready</span>
           </p>
-        </div>
-        <div className="cc-mood ic-mood" data-el="IC-MOOD">
-          <p className="cc-mood-h">{`Large-cap mood, last ${cells.length} sessions`}</p>
-          {cells.length > 1 ? <div className="dc-ribbon cc-ribbon" data-el="IC-RIBBON" data-n={cells.length} role="img" aria-label={`Large-cap mood by session, last ${cells.length} sessions, today outlined at the right`}>
-            {cells.map((x) => <i key={x.date} className={`is-${x.mood ?? "none"}${x.today ? " is-today" : ""}`} data-date={x.date} data-mood={x.mood ?? ""} title={`${day(x.date)}: ${x.mood ?? "not recorded"}${x.today ? " (today)" : ""}`} />)}
-          </div> : <p className="dc-empty">Mood history not built yet.</p>}
-          <p className="dc-legend cc-mood-k"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span>today outlined</span></p>
-        </div>
-      </header>
+      </PageHead>
 
       <div className="dc-tiles" data-el="IC-TILES">
         <Tile el="IC-T-WORTH" tone="teal" label="Worth watching tonight" value={p.nNear ? <>{p.worthN}<small>{` of ${p.nNear}`}</small></> : "0"} sub={p.nNear ? "near their 20-session high and rated Watch or setup ready" : "no listing is near its 20-session high tonight"} />

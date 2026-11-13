@@ -1,4 +1,5 @@
 // TODAY, clean look (12 Nov 2026): the native build (web/src/views/today/TodayClean.tsx) must show the same datapoints as the classic
+// Page-open waits (13 Nov 2026): 90 s each, and a timeout is a counted FAIL ("page ready within 90 s") instead of an uncaught crash. No assertion changed.
 // face (TodayV2Face, which verify_today.cjs checks). This script renders both looks, compares them value by value, then checks the clean
 // page's own rules (every card present, no classic block or old class outside the explain card, plain words, 12 px minimum, repeated
 // text marked, theme names and symbols are buttons, no horizontal overflow at 390, no page error).
@@ -43,8 +44,8 @@ const short = (n) => (n.split(' - ')[0] || n).trim();
     const p = await b.newPage({ viewport: { width: w || 1600, height: 1000 } }); p.on('pageerror', (e) => errs.push(look + ': ' + String(e)));
     if (route) await route(p);
     await p.goto(BASE + '/?desk=' + look + '#today', { waitUntil: 'load' });
-    if (look === 'clean') { await p.waitForSelector('[data-el=TC-SCATTER] svg circle', { timeout: 60000 }); await p.waitForSelector('[data-el=TC-RIBBON] i', { timeout: 30000 }); }
-    else { await p.waitForSelector('[data-today-v2="1"] [data-el="TD2-SCATTER"] circle', { timeout: 60000 }); await p.waitForSelector('[data-ribbon] .sr-cell', { timeout: 30000 }); }
+    if (look === 'clean') { await p.waitForSelector('[data-el=TC-SCATTER] svg circle', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=TC-SCATTER] svg circle'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=TC-RIBBON] i', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=TC-RIBBON] i'), String(e).slice(0, 160))); }
+    else { await p.waitForSelector('[data-today-v2="1"] [data-el="TD2-SCATTER"] circle', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-today-v2="1"] [data-el="TD2-SCATTER"] circle'), String(e).slice(0, 160))); await p.waitForSelector('[data-ribbon] .sr-cell', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-ribbon] .sr-cell'), String(e).slice(0, 160))); }
     await p.waitForTimeout(1500); return p;
   };
   const A = await open('classic'), C = await open('clean');

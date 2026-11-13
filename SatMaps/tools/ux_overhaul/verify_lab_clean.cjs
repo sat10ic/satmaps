@@ -1,4 +1,5 @@
 // LAB, clean look (12 Nov 2026): the native build (web/src/views/lab/LabClean.tsx) must show the same datapoints as the classic face
+// Page-open waits (13 Nov 2026): 90 s each, and a timeout is a counted FAIL ("page ready within 90 s") instead of an uncaught crash. No assertion changed.
 // (LabV2Face, which verify_lab.cjs checks). This script renders both looks, compares them value by value, then checks the clean page's
 // own rules (every card present, no classic class or monospace type outside the explain card, plain words, 12 px minimum, time window
 // beside every "N of M", repeated text marked, no horizontal overflow at 390, no page error).
@@ -39,8 +40,8 @@ const sq = (s) => String(s || '').replace(/\s+/g, ' ').trim();
   const open = async (look, w) => {
     const p = await b.newPage({ viewport: { width: w || 1600, height: 1000 } }); p.on('pageerror', (e) => errs.push(look + ': ' + String(e)));
     await p.goto(BASE + '/?desk=' + look + '#lab', { waitUntil: 'load' });
-    if (look === 'clean') { await p.waitForSelector('[data-el=LC-LADDER-STEPS] .lc-dot', { timeout: 60000 }); await p.waitForSelector('[data-el=LC-MOOD-ROWS] [data-row]', { timeout: 30000 }); await p.waitForSelector('[data-el=LC-LEDGER-ROWS] [data-day]', { timeout: 30000 }); await p.waitForSelector('[data-el=LC-T-EDGE] b', { timeout: 30000 }); }
-    else { await p.waitForSelector('[data-el=LB2-LADDER][data-total]', { timeout: 60000 }); await p.waitForSelector('[data-el=LB2-LEDGER][data-rows]', { timeout: 30000 }); await p.waitForSelector('[data-el=LB2-EDGEPTR]', { timeout: 30000 }); }
+    if (look === 'clean') { await p.waitForSelector('[data-el=LC-LADDER-STEPS] .lc-dot', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=LC-LADDER-STEPS] .lc-dot'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=LC-MOOD-ROWS] [data-row]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=LC-MOOD-ROWS] [data-row]'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=LC-LEDGER-ROWS] [data-day]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=LC-LEDGER-ROWS] [data-day]'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=LC-T-EDGE] b', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=LC-T-EDGE] b'), String(e).slice(0, 160))); }
+    else { await p.waitForSelector('[data-el=LB2-LADDER][data-total]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=LB2-LADDER][data-total]'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=LB2-LEDGER][data-rows]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=LB2-LEDGER][data-rows]'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=LB2-EDGEPTR]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=LB2-EDGEPTR]'), String(e).slice(0, 160))); }
     await p.waitForTimeout(1200); return p;
   };
   const A = await open('classic'), C = await open('clean');

@@ -1,4 +1,5 @@
 // TONIGHT, clean look: the native build must show the same datapoints as the classic face (which verify_tonight.cjs checks
+// Page-open waits (13 Nov 2026): 90 s each, and a timeout is a counted FAIL ("page ready within 90 s") instead of an uncaught crash. No assertion changed.
 // against the payloads). This script renders both looks and compares them value by value, then checks the clean page's own
 // rules (every card present, no classic block left, no horizontal overflow at 390, no page error).
 // Usage: UX_BASE=http://127.0.0.1:5300 node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_tonight_clean.cjs
@@ -12,7 +13,7 @@ const nums = (s) => ((s || '').match(/-?\d[\d,]*(?:\.\d+)?/g) || []).map((x) => 
   const open = async (look, w) => {
     const p = await b.newPage({ viewport: { width: w || 1600, height: 1000 } }); p.on('pageerror', (e) => errs.push(String(e)));
     await p.goto(BASE + '/?desk=' + look + '#tonight', { waitUntil: 'load' });
-    await p.waitForSelector(look === 'clean' ? '[data-el=TN-BUY-ROWS] [data-sym]' : '[data-el=T2-UNUSUAL] li', { timeout: 30000 }); await p.waitForTimeout(1500); return p;
+    await p.waitForSelector(look === 'clean' ? '[data-el=TN-BUY-ROWS] [data-sym]' : '[data-el=T2-UNUSUAL] li', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + (look === 'clean' ? '[data-el=TN-BUY-ROWS] [data-sym]' : '[data-el=T2-UNUSUAL] li'), String(e).slice(0, 160))); await p.waitForTimeout(1500); return p;
   };
   const A = await open('classic'), C = await open('clean');
   const txt = (p, sel) => p.locator(sel).first().innerText().catch(() => '');

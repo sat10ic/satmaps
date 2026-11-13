@@ -13,6 +13,7 @@ import { useWidth } from "@/views/command/commandFace";
 import { shareWords, shortName, windowPhrase, reasonLabel } from "./todayWords";
 import { climbRows, climbScale, dayType, groupsRose, moveRows, quadrant, quadrantCounts, rankYIn, scatterDots, type ClimbRow, type Dot, type MoveRow } from "./todayV2Data";
 import { moodWords, type TodayV2Props } from "./TodayV2Face";
+import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -60,21 +61,11 @@ export function TodayClean(p: TodayCleanProps) {
 
   return (
     <main className="dc tc" data-el="TC" data-screen="today-clean">
-      <header className="dc-head tc-head">
-        <div className="tc-headl">
+      <PageHead side={<MoodStrip el="TC-RIBBON" wrapEl="TC-MOODSTRIP" cells={ribbon} rule="small" />}>
           <h1>Where money went today</h1>
-          <p className="tc-hero" data-el="TC-HEAD" title={`Groups of 5 or more stocks, return ${median ? "(median; money-weighted not written yet)" : "weighted by money traded"} ${win}. Rising day = 60% or more of them rose; falling day = 40% or fewer; else mixed.`}>{headline}</p>
+          <p className="cl-hero" data-el="TC-HEAD" title={`Groups of 5 or more stocks, return ${median ? "(median; money-weighted not written yet)" : "weighted by money traded"} ${win}. Rising day = 60% or more of them rose; falling day = 40% or fewer; else mixed.`}>{headline}</p>
           <p className="dc-meta" data-el="TC-META">{day(p.session)} close · <span data-el="TC-MOOD" title={p.stateHover}>{moodMain} · {moodRest}</span></p>
-        </div>
-        <div className="cc-mood tc-mood" data-el="TC-MOODSTRIP">
-          <p className="cc-mood-h">Market mood, last {ribbon.length} sessions</p>
-          {ribbon.length > 1 ? <div className="dc-ribbon cc-ribbon" data-el="TC-RIBBON" data-n={ribbon.length} role="img" aria-label={`Mood by session, last ${ribbon.length} sessions, today outlined at the right`}>
-            {ribbon.map((c) => <i key={c.date} className={`is-${c.mood ?? "none"}${c.today ? " is-today" : ""}`} data-date={c.date} data-mood={c.mood ?? ""} data-phase={c.phase ?? ""} data-tick={c.tick ? "1" : ""}
-              title={`${day(c.date)}: ${c.mood ?? "not recorded"}${c.today ? " (today: small and mid caps)" : " (large caps)"}${c.phase ? ` · ${c.phase.toLowerCase()}` : ""}${c.tick ? " · large-cap state changed" : ""}`} />)}
-          </div> : <p className="dc-empty">Mood history not built yet.</p>}
-          <p className="dc-legend cc-mood-k"><span><i className="is-sunny" />sunny</span><span><i className="is-bumpy" />bumpy</span><span><i className="is-stormy" />stormy</span><span>today outlined (small and mid caps)</span></p>
-        </div>
-      </header>
+      </PageHead>
 
       {p.incomplete.length > 0 && <p className="tc-warn" data-el="TC-INCOMPLETE" title={`today_slice.json has no ${p.incomplete.join(", ")} on any group: the nightly writes this file in two steps and the second has not landed.`}>Tonight's file is still being written: money-weighted returns and climbing themes are not in yet. Reload after the nightly finishes.</p>}
 
