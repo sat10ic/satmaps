@@ -10,6 +10,57 @@ SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=L
 
 # SatMaps task record
 
+## 2026-11-14 (cloud) Combined-factor study: stage, history of big moves, presence, ADR, base, right side, contraction (independent audit)
+- [x] **The owner's ask:** "What about combining factors like the stage (1&2), history of big moves, already some presence being spotted by DIIs and FIIs etc?" and "Also factors like high ADR, base formation, VCP like signs, valid RHS". Files: `design/COMBINED_FACTORS_2026-11-14.md`, `design/data/combo_factors.json`, `web/public/data/combo_pool.json`; code `web/tools/combo_core.py`, `tools/research/combo_factors.py`, `web/tools/combo_report.py`, `web/tools/build_combo_pool.py`, tests `web/tools/test_combo_core.py` (82 checks pass); audit `tools/research/combo_audit.py`.
+- [x] **Factors (one line each):**
+  - Stage: M = 150-session average of adjusted closes (135 of 150 needed), slope = M / M 40 sessions earlier - 1. S1 = slope within 2% and the close within 8% of M on 30 of the last 40 sessions (wins over S2). S2E = close above M, slope above 0, at most 60 sessions since the last close at or below M. S2L = longer. S4 = below M with slope under -2%. S3 = the rest.
+  - Character: C3 = three or more +10% days in the prior 250 sessions; RESTING = none in the last 5.
+  - PP (tape footprint, not a record of who bought): 2 of 3 of: 3+ up-closes on heavy delivery in 10 sessions; delivered share over 20 sessions 5+ points above the 60 before; rupees per trade over 5 sessions 1.25x the prior 55.
+  - PD = an institutional bulk / block net buyer in 60 sessions. PI = an insider or promoter market purchase FILED in 60 sessions.
+  - ADR4 = normal daily range 4%+. BASE = 15-120 sessions past the 120-session high, 8-40% deep, the low of the 60 sessions before the high at least 25% under it. RHS = turned up off the base low, upper 40% of the base, above the 20 and 50 averages, 20 rising, up-volume above down-volume. VCP2 = base of 30+ sessions, last 10-session range at most 0.75 of the middle block's, volume under 0.8x the base's, upper half of the base.
+  - Unit: the first-entry event (first evening in the pool after 20 sessions out). X20 = an explosion within 20 sessions; FALL20 = a close 15% down within 20. Same-volatility control = universe stocks in the same normal-daily-range band (0-2, 2-3, 3-4, 4-5, 5-6.5, 6.5-9, 9%+) on the same evening.
+- [x] **Stages** (244,990 universe stock-days, evenings 2025-09-16..2026-10-15): S1 11.27% (27,600), S2E 15.02%, S2L 18.89%, S3 22.42%, S4 24.90%, undefined 7.51% (includes 8,265 censored early-stage-2 stock-days).
+- [x] **OWNER_COMBO** (S1 or S2E, C3, resting, PP): 207 events. X20 42 hits vs 16.4 expected = 2.56x every stock; 1.37x (1.12 to 1.65) same volatility. FALL20 2.15x / 1.31x: it raises falls too.
+  - It does not beat its strongest part: C3 and resting alone 440 events, 2.60x plain, 1.22x same volatility. Most of the lift is volatility.
+  - Same-volatility control is fair: pool median normal day 5.25% vs its band-mates' 5.45%; against the 20 stocks with the nearest normal day that evening the lift is 1.44x, not lower.
+  - Placebo: the same stocks 60 sessions earlier 3.30x plain, 2.18x same volatility, so the timing adds nothing shown.
+  - 66 of 207 events are stocks that were out of the universe on some of the 20 evenings before (the first-entry rule counts universe re-entry).
+- [x] **Buy-stop** (20-session high x 1.001, ten sessions, stop = low of 5 sessions before the fill, HALF3_TRAIL, 0.40% cost): 195 orders, 94 fills (48.2%), +0.034R a trade (pessimistic = optimistic), -0.175R without its five best stocks (DEEDEV, EMIL, STLTECH, APARINDS, QPOWER: 19.0 R gross of the pool's 7.1). Own -0.018 (-0.347 to +0.577) R a day. Median stop 10.1% under the entry. Tier NOTHING.
+- [x] **Dose-response** (first entry at exactly k of seven factors): X20 lift against every stock rises 0.80, 1.14, 1.31, 1.61, 2.22, 2.25, 2.35 for k = 0..6. Against same-volatility stocks it is flat: 1.22, 1.18, 1.05, 1.06, 1.36, 1.34, 1.33. FALL20 rises alongside: 0.82, 1.02, 1.18, 1.56, 1.59, 1.69, 1.39. More factors = more volatile stocks, not better ones.
+- [x] **Contraction vs tightness:** VCP2 288 events, X20 1.66x plain, 1.50x (1.22 to 1.89) same volatility, FALL20 0.82x. Plain 3-day tightness 0.97x / 0.85x. Buy-stop on VCP2 -0.193R a trade (152 fills): no money. Definition matches the brief. The first 10-session block is used only by VCP3.
+- [x] **Account test** (Rs 1.5 lakh, audited asym_portfolio engine, one path): OWNER_COMBO -0.1% (drawdown -31.4%, 122 trades); -16.9% / -22.3% / -26.0% without its top 3 / 5 / 10 stocks. FULL_A +3.8% (-15.4% without top 3). The random-pick control grew in 8.5% of 200 runs. The audit rebuilt the OWNER_COMBO lane from its own events: identical on 20 of 20 sampled evenings and on every evening, and the rerun gives -0.07%, 122 trades, -31.41%.
+- [~] **PI (promoter / insider market purchases): a short-window lead, not a finding.** 123 events 2026-05-04..2026-10-15. X20 2.79x plain, 1.80x (1.56 to 2.10) same volatility, FALL20 0.85x. Buy-stop 47 fills, +0.374R a trade, own +0.673 (audit bootstrap +0.343 to +0.869) R a day over only 31 signal evenings and 8 market-state episodes. Top five stocks (STLTECH, PAISALO, EBGNG, MAHSEAMLES, KABRAEXTRU) 15.9 of 19.7 gross R; +0.047R a trade without them. Audit checks:
+  - Timing: 2,182 of 3,632 purchase filings (60%) are stamped 15:30 or later. All are public before the next open and orders start at t+1, so no look-ahead. Moving them to the next evening anyway: 123 events, 1.82x same volatility, 46 fills, +0.373R a trade, +0.602 R a day.
+  - Rows used: mode "Market Purchase", acq_disp ACQ, security type Equity / Equity Shares (1,950 + 1,682 rows; 7 DISP and 13 debenture / preference rows excluded). is_promoter is not required. 82 events have a promoter filing (1.87x same volatility, 29 fills, +0.150R a trade) and 41 are other insiders only (1.65x, 18 fills, +0.735R).
+  - Stocks already moving: filings come a median of 2 days after trade_to (p90 6, max 756). From trade_to to the signal evening the stock had risen a median of +1.5%: 41% of events rose 5%+ and 32% rose 10%+. Events under 5%: 73, X20 2.10x plain, 1.60x (1.13 to 2.06) same volatility, only 18 fills (+0.545R). Events at 5%+: 3.68x / 1.98x. The pool is partly "stocks already moving", and most fills come from them.
+  - By month the X20 lift is 1.7x to 3.6x in every month May-Oct. Fills only May-Aug (the R window ends with signals on 2026-09-02), 0 in falling markets. 65 of 123 events' stocks were outside the universe on some of the 20 evenings before.
+- [~] **PS_FII (supplementary, not pre-registered, outside the tiers):** `shareholding.jsonl` IS in this copy (an earlier brief said it was not): 5,714 rows, 1,492 symbols, quarters 2025-12-31 / 2026-03-31 / 2026-06-30 / 2026-09-30 (1,389 / 1,412 / 1,425 / 1,488), published 2026-01-02..2026-10-30, every row timestamped. The measure uses a filing from its publication evening, or the next evening if published after 15:30 (3,294 rows). Audit reproduces 119 fills, +0.218R a trade, excess over same-volatility +0.286 (+0.094 to +0.599) R a day; +0.039 without its top five. Fills by the quarter of the filing: March 33, June 86. It rests on two quarters of change, one of them carrying 72% of the fills.
+- [x] **Tiers:** no pool is MAKES MONEY. PI is the only BEATS RANDOM ONLY. All other tiered pools are NOTHING. Pools under 60 events are "cannot be judged" (OC_PD, OC_PI, FULL_VCP, FULL_B_PN, FULL_VCP_PN). The plain-control test used a second Benjamini-Hochberg family. Putting all 86 tests in one family moves PI's q from 0.0108 to 0.0143, so PI keeps its tier. The public file lists no names.
+- [x] **Data inventory:** deals 26,841 rows 2026-01-01..2026-11-08 (no publication time); insider 10,636 rows filed 2026-01-01..2026-11-07; `fpi_investment.jsonl` market level only; `fiidii_cash.jsonl` five sessions; `shareholding.jsonl` four quarters (above). No deal, insider or shareholding history before December 2025 / January 2026 here.
+- [x] **Audit** (`BHAV=<folder> python3 tools/research/combo_audit.py`, own loops for stages, character, PP, base / RHS / VCP2, PI, PS_FII, first entry, outcomes, both controls, buy-stop; 84 PASS, 0 FAIL, 147 s):
+
+  | Check | Claimed | Audit |
+  |---|---|---|
+  | S1 stock-days / share | 27,600 / 11.27% | 27,600 / 11.27% |
+  | S2E / S2L / S3 / S4 / undefined | 15.02 / 18.89 / 22.42 / 24.90 / 7.51% | 15.02 / 18.89 / 22.42 / 24.90 / 7.51% |
+  | OWNER_COMBO events, X20 hits, expected | 207, 42, 16.404 | 207, 42, 16.404 |
+  | OWNER_COMBO X20 plain / same vol | 2.56x / 1.37x | 2.56x / 1.37x |
+  | OWNER_COMBO FALL20 plain / same vol | 2.15x / 1.31x | 2.15x / 1.31x |
+  | C3R events, X20 plain / same vol | 440, 2.60x / 1.22x | 440, 2.60x / 1.22x |
+  | OWNER_COMBO orders, fills, R / trade, w/o top 5, R / day, stop | 195, 94, +0.034, -0.175, -0.018, 10.1% | 195, 94, +0.034, -0.175, -0.018, 10.1% |
+  | Dose k = 0..6 events, X20 plain / same vol, FALL20 | as above | all 28 values agree |
+  | VCP2 events, X20 plain / same vol, FALL20; TIGHT3 | 288, 1.66 / 1.50, 0.82; 0.97 / 0.85 | 288, 1.66 / 1.50, 0.82; 0.97 / 0.85 |
+  | PI events, X20 plain / same vol, FALL20 | 123, 2.79 / 1.80, 0.85 | 123, 2.79 / 1.80, 0.85 |
+  | PI fills, R / trade, R / day, w/o top 5, top 5 / gross | 47, +0.374, +0.673, +0.048, 15.9 / 19.7 | 47, +0.374, +0.673, +0.047, 15.86 / 19.71 |
+  | PS_FII fills, R / trade, excess / day | 119, +0.218, +0.286 | 119, +0.218, +0.286 |
+  | Account OWNER_COMBO lane, return, trades, drawdown | -0.07%, 122, -31.41% | same lane; -0.07%, 122, -31.41% |
+  | Tiers, public file names | 0 MAKES MONEY, PI only BEATS RANDOM, no names | same |
+- [ ] **MD wording for the builder:** the answer never says in plain words that most of OWNER_COMBO's lift is volatility (2.56x to 1.37x). PI is reported without the "already moving" share or the zero falling-market fills. "After an advance of at least 25%" means the pre-high low is 25% under the high, an advance of 33%+.
+- [ ] Pre-register promoter / insider market purchases and the change in foreign holding as factors, and judge them on forward paper and on more quarters: two quarters cannot settle either.
+- [ ] ASK LOCAL: the same study on the 2010-onward store; deals and insider history before 2026; more quarters of shareholding.
+- [ ] build_combo_pool.py is not yet a step in cloud_sync.py.
+- Attribution-ID: attr-satmaps-cloud-combined-factors-20261114-063 (builder), attr-satmaps-cloud-combined-factors-20261114-064 (auditor+release)
+
 ## 2026-11-14 (cloud) Consolidated report of the two asymmetric-edge studies (owner request: "Record the latest studies in a MD like you did last time")
 - [x] **Written:** `design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md` (420 lines, 17 sections in the shape of the 12 Nov high-movers report: verdict, audit history with a before/after table, measures, findings tables each with a one-line reading, limits, five owner decisions, files). Covers the asymmetry map (13 Nov) and the upper-circuit precursor study (14 Nov). No new statistics.
 - [x] **Every number is generated** by `web/tools/asym_edge_report.py` from the audited result files (`asym_map.json`, `asym_portfolio.json`, `asym_board.json`, `paper_ledger_asym.json`, `explosion_signs.json`, `explosion_watch.json`); audit-history figures that exist only in prose are regex-read from this file or the two study MDs and named as such in the sentence.
