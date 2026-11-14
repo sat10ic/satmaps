@@ -6,8 +6,8 @@ every percentage and every 'x' lift from the report, and confirms each one appea
 the printed precision, somewhere in the sources:
   - the result JSON files of the two studies (every numeric leaf, and numbers written
     inside their strings), a fraction may appear printed as a percentage (x100);
-  - the two study reports (ASYMMETRY_MAP_2026-11-13.md, EXPLOSION_SIGNS_2026-11-14.md);
-  - the two dated TASKS.md entries per study (13 Nov asymmetry map, 14 Nov explosions).
+  - the three study reports (ASYMMETRY_MAP_2026-11-13.md, EXPLOSION_SIGNS_2026-11-14.md, COMBINED_FACTORS_2026-11-14.md);
+  - the studies' dated TASKS.md entries (13 Nov asymmetry map, 14 Nov explosions, 14 Nov combined factors).
 Signs are ignored (a printed -0.272 matches a source -0.2719 or 0.2719).
 Prints every number it cannot trace; exit 1 if any.
 
@@ -22,9 +22,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = ROOT / "design" / "ASYMMETRIC_EDGE_STUDIES_2026-11-14.md"
 JSONS = ["design/data/asym_map.json", "design/data/asym_portfolio.json", "web/public/data/asym_board.json",
-         "design/data/paper_ledger_asym.json", "design/data/explosion_signs.json", "web/public/data/explosion_watch.json"]
-MDS = ["design/ASYMMETRY_MAP_2026-11-13.md", "design/EXPLOSION_SIGNS_2026-11-14.md"]
-TASK_HEADS = ("## 2026-11-14 (cloud) Upper-circuit precursor study",
+         "design/data/paper_ledger_asym.json", "design/data/explosion_signs.json", "web/public/data/explosion_watch.json",
+         "design/data/combo_factors.json", "web/public/data/combo_pool.json"]
+MDS = ["design/ASYMMETRY_MAP_2026-11-13.md", "design/EXPLOSION_SIGNS_2026-11-14.md", "design/COMBINED_FACTORS_2026-11-14.md"]
+TASK_HEADS = ("## 2026-11-14 (cloud) Combined-factor study",
+              "## 2026-11-14 (cloud) Upper-circuit precursor study",
               "## 2026-11-13 (cloud) Asymmetry map rounds 2 to 4",
               "## 2026-11-13 (cloud) Asymmetry map: every setup measured")
 
@@ -32,7 +34,7 @@ TASK_HEADS = ("## 2026-11-14 (cloud) Upper-circuit precursor study",
 STRIP = [
     (r"^#+ \d+\.", "section number in a heading"),
     (r"^\d+\. ", "numbered-list marker"),
-    (r"attr-satmaps-cloud-asymmetric-edge-report-\d{8}-\d{3}", "Attribution-ID"),
+    (r"attr-satmaps-cloud-asymmetric-edge-report-\d{8}-\d{3}", "Attribution-ID lines (first and update)"),
     (r"\b\d{4}-\d{2}-\d{2}\b", "ISO date"),
     (r"\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?: \d{4})?\b", "written date"),
     (r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b", "month and year"),

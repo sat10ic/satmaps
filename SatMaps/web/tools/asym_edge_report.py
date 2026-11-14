@@ -30,6 +30,11 @@ W = load("web/public/data/explosion_watch.json")
 MDA = (ROOT / "design" / "ASYMMETRY_MAP_2026-11-13.md").read_text()
 MDE = (ROOT / "design" / "EXPLOSION_SIGNS_2026-11-14.md").read_text()
 T = (ROOT / "TASKS.md").read_text()
+C = load("design/data/combo_factors.json")
+CP = load("web/public/data/combo_pool.json")
+MDC = (ROOT / "design" / "COMBINED_FACTORS_2026-11-14.md").read_text()
+TC = T[T.index("## 2026-11-14 (cloud) Combined-factor study"):]
+TC = TC[:TC.index("\n## ", 5)]  # the combined-factor study's own TASKS.md entry
 
 AM = A["_meta"]
 U = AM["universe"]
@@ -139,16 +144,78 @@ ctl_late = CAP["CONTROL_ALL"]["take"]["late"]
 reach = E["reachable"]
 tiers_e = {lab: [k for k, v in EV.items() if v["label"] == lab] for lab in ("MAKES MONEY", "BEATS RANDOM ONLY", "NOTHING")}
 
+# ======================= study 3: combined factors =======================
+CPO = C["pools"]
+CTI = C["tiers"]
+CD = C["dose"]
+CA = C["account"]
+
+
+def cl(nm, out="x20", k="lift", win="whole"):
+    """lift dict {'lift','lo','hi',...} of pool nm, outcome out, against every stock ('lift') or same volatility ('lift_matched')."""
+    return CPO[nm]["rates"][win][out][k]
+
+
+def lx(b, k=2):
+    return f"{b['lift']:.{k}f}x"
+
+
+def lxr(b, k=2):
+    return f"{b['lift']:.{k}f}x ({b['lo']:.{k}f} to {b['hi']:.{k}f})"
+
+
+def cbs(nm, b="pess", entry="bs20", win="whole"):
+    return CPO[nm]["R"][entry][win][b]
+
+
+def dose(k, out="x20", kk="lift"):
+    return CD[f"COUNT_{k}"]["first_entry"]["rates"]["whole"][out][kk]
+
+
+oc = CPO["OWNER_COMBO"]
+oc_b = cbs("OWNER_COMBO")
+c3r = CPO["C3R"]
+pi_b = cbs("PI")
+psf_b = cbs("PS_FII")
+oc_acc = CA["lanes"]["OWNER_COMBO"]
+c_ctrl = CA["control"]
+c_bench = CA["benchmark"]
+n_pools = len(CTI)
+c_tiers = {lab: [k for k, v in CTI.items() if v["tier"] == lab] for lab in ("MAKES MONEY", "BEATS RANDOM ONLY")}
+DOSE_K = [k for k in range(8) if CD[f"COUNT_{k}"]["first_entry"]["n"] >= 60]
+# audit-only figures for study 3 (printed by tools/research/combo_audit.py, recorded in its TASKS.md entry; not in the JSON)
+MONTHS = {"Jan": "January", "Feb": "February", "Mar": "March", "Apr": "April", "Jun": "June", "Jul": "July", "Aug": "August", "Sep": "September", "Oct": "October", "Nov": "November", "Dec": "December"}
+pi_months = txg(r"Fills only ([A-Z][a-z]+)-([A-Z][a-z]+) \(the R window", TC)
+pi_fall = tx(r"\(the R window ends with signals on [\d-]+\), (\d+) in falling markets", TC)
+pi_up5, pi_up10 = txg(r"(\d+)% of events rose 5%\+ and (\d+)% rose 10%\+", TC)
+pi_med_up = tx(r"had risen a median of (\+[\d.]+%)", TC)
+pi_late = txg(r"([\d,]+) of ([\d,]+) purchase filings \((\d+)%\) are stamped 15:30 or later", TC)
+pi_moved = txg(r"Moving them to the next evening anyway: (\d+) events, ([\d.]+)x same volatility, (\d+) fills, \+([\d.]+)R a trade", TC)
+pi_lt5 = txg(r"Events under 5%: (\d+), X20 ([\d.]+)x plain, ([\d.]+)x \(([\d.]+) to ([\d.]+)\) same volatility, only (\d+) fills", TC)
+pi_wo5_aud = tx(r"\+([\d.]+)R a trade without them\. Audit checks", TC)
+pi_month_lift = txg(r"the X20 lift is ([\d.]+)x to ([\d.]+)x in every month", TC)
+psf_q = txg(r"Fills by the quarter of the filing: March (\d+), June (\d+)\. It rests on two quarters of change, one of them carrying (\d+)% of the fills", TC)
+c_audit = txg(r"(\d+) PASS, (\d+) FAIL", TC)
+vol_fair = txg(r"pool median normal day ([\d.]+)% vs its band-mates' ([\d.]+)%; against the 20 stocks with the nearest normal day that evening the lift is ([\d.]+)x", TC)
+q_one = txg(r"moves PI's q from ([\d.]+) to ([\d.]+)", TC)
+sh_rows = tx(r"`shareholding.jsonl` IS in this copy \(an earlier brief said it was not\): ([\d,]+) rows", TC)
+reentry = txg(r"(\d+) of (\d+) events are stocks that were out of the universe", TC)
+
 # ======================= header =======================
-w("# Asymmetric-edge studies: measured in units of risk, and the signs before an upper-circuit day (14 Nov 2026)")
+w("# Asymmetric-edge studies: measured in units of risk, the signs before an upper-circuit day, and combining factors (14 Nov 2026)")
 w("")
 w("Attribution-ID: attr-satmaps-cloud-asymmetric-edge-report-20261114-062")
 w("")
-w("Written on the owner's request (\"Record the latest studies in a MD like you did last time\"). The two studies answer two things he asked: "
-  "\"can you think extra hard on making this tool a medium of finding asymmetric edge\" (study 1, the asymmetry map, 13 Nov), and "
+w("Updated: attr-satmaps-cloud-asymmetric-edge-report-20261114-065")
+w("")
+w("Written on the owner's request (\"Record the latest studies in a MD like you did last time\"), and updated on his request \"If all the studies are done, can you update them in the MD as well?\". "
+  "The three studies answer what he asked: "
+  "\"can you think extra hard on making this tool a medium of finding asymmetric edge\" (study 1, the asymmetry map, 13 Nov); "
   "\"you're not finding asymmetric return potential, just generic leaders based... On a daily basis, good stocks hit UC... need to spot their signs\" "
-  "(study 2, the upper-circuit precursor study, 14 Nov). Every number below is read from the result files listed in section 17 (a few audit-history "
-  "figures come from `TASKS.md` or the two study reports, and the sentence says so). Ranges in brackets are 90% ranges from a 10-session block bootstrap "
+  "(study 2, the upper-circuit precursor study, 14 Nov); and \"What about combining factors like the stage (1&2), history of big moves, already some presence being spotted by DIIs and FIIs etc?\" "
+  "and \"Also factors like high ADR, base formation, VCP like signs, valid RHS\" (study 3, the combined-factor study, 14 Nov). "
+  "Every number below is read from the result files listed in section 23 (a few audit-history "
+  "figures come from `TASKS.md` or the three study reports, and the sentence says so). Ranges in brackets are 90% ranges from a 10-session block bootstrap "
   "over days: if the study were re-run on reshuffled stretches of the same days, the figure would land inside that range nine times in ten. "
   f"Results are after a {COST} round-trip cost unless stated. \"Per trade\" means the average over trades; \"per day\" means the average over signal "
   "days of each day's average (every day counts once). \"Own net R\" is a list's own average result in R after cost; \"excess\" is that minus the average liquid stock's "
@@ -159,7 +226,8 @@ w("")
 w("## 1. Verdict")
 w("")
 w(f"1. **No edge is established.** Of {n(AM['rows_total'])} rows (setups, stock types and traits, each with a stop) measured in study 1, one passes the rule set before the results, "
-  f"and it rests on five stocks. In study 2, no list of names fixed in advance makes money.")
+  f"and it rests on five stocks. In study 2, no list of names fixed in advance makes money. In study 3, none of {n_pools} factor pools fixed in advance makes money; "
+  f"one, promoter and insider market purchases ({', '.join(c_tiers['BEATS RANDOM ONLY'])}), beats a random stock, on a short window.")
 w(f"2. **R and the zero line.** R is a trade's own risk: the distance from the entry to its first stop. +3R means the trade made three times what it risked; "
   f"-1R is the stop. The zero line was measured, not assumed: {n(AM['null']['model']['trades'])} synthetic trades in a price that drifts neither up nor down, "
   f"through the same code, reached +3R before the stop {f(null_low3['p_hit_pct']['3R'])}% of the time (theory {f(null_low3['theory_pct']['3R'],1)}%) "
@@ -196,6 +264,29 @@ w(f"10. **No list makes money; the one positive list is a wide-stop trade restin
   f"{s(s5c_late['concentration']['net_pess_HALF3_per_trade_without_top5'],3)}R without its top five stocks; by quarter only 2026Q2 is strong "
   f"({s(s5c_whole['by_quarter_net_pess_HALF3_per_trade']['2026Q2']['net'],3)}R per trade). Needed next: the content of results (growth numbers), "
   f"announced results dates, intraday bars for the fill day, and a re-run on the store from 2010.")
+ocx, ocxm = cl("OWNER_COMBO"), cl("OWNER_COMBO", k="lift_matched")
+w(f"11. **The owner's combination finds explosive stocks, mostly because they are volatile** (study 3: stage 1 or early stage 2, three or more 10% days in the past year but none in the last five sessions, "
+  f"and a delivery footprint; {oc['n']} first entries). It was followed by an explosion within 20 sessions {lx(ocx)} as often as any stock, but only {lxr(ocxm)} "
+  f"as often as stocks with the same daily range.")
+w(f"12. **It does not beat its strongest part, and it raises 15% falls too.** The history of big moves alone (three or more 10% days, now resting; {c3r['n']} first entries) gives "
+  f"{lx(cl('C3R'))} against any stock and {lx(cl('C3R', k='lift_matched'))} against same-volatility stocks. The combination's stocks also fell 15% or more within 20 sessions {lx(cl('OWNER_COMBO','fall20'))} as often as any stock.")
+w(f"13. **Lining up more of the seven factors raises big moves AND falls against all stocks, but flattens at about 1.3x against same-volatility stocks.** Against all stocks the explosion lift rises from "
+  f"{lx(dose(DOSE_K[0]))} (no factor) to {lx(dose(DOSE_K[-1]))} ({DOSE_K[-1]} factors), and the fall lift from {lx(dose(DOSE_K[0],'fall20'))} to {lx(dose(DOSE_K[-2],'fall20'))} ({DOSE_K[-2]} factors); "
+  f"against same-volatility stocks the explosion lift is {lx(dose(DOSE_K[0],kk='lift_matched'))} with none, {lx(dose(4,kk='lift_matched'))} with 4, {lx(dose(DOSE_K[-1],kk='lift_matched'))} with {DOSE_K[-1]}.")
+w(f"14. **Stage by itself adds almost nothing, and high ADR is volatility.** Stage 1 or 2: {lx(cl('STAGE12'))} against all stocks, {lx(cl('STAGE12', k='lift_matched'))} against same-volatility stocks. "
+  f"A normal day of 4%+: {lx(cl('ADR4'))} against all stocks, {lx(cl('ADR4', k='lift_matched'))} against same-volatility stocks.")
+w(f"15. **A contraction sequence inside a base behaves differently from plain tightness on rates, but does not convert into R.** Two shrinking ranges in a base (VCP2, {CPO['VCP2']['n']} first entries): "
+  f"{lx(cl('VCP2', k='lift_matched'))} against same-volatility stocks, falls {lx(cl('VCP2','fall20'))}; plain 3-day tightness: {lx(cl('TIGHT3', k='lift_matched'))}, falls {lx(cl('TIGHT3','fall20'))}. "
+  f"Traded with a buy-stop, VCP2 made {s(cbs('VCP2')['net_per_trade'],3)}R per trade over {cbs('VCP2')['trades']} fills.")
+w(f"16. **Traded, the combination makes nothing.** A standing buy-stop at its 20-session high: {oc_b['trades']} fills, {s(oc_b['net_per_trade'],3)}R per trade, "
+  f"{s(oc_b['concentration']['net_per_trade_without_top5'],3)}R without its five best stocks; the median stop sits {f(oc_b['median_risk_pct'],1)}% under the entry. Tier NOTHING.")
+w(f"17. **On {LAKH}, the combination returned {s(oc_acc['one_percent_risk']['total_return_pct'],1)}%** (drawdown {f(oc_acc['one_percent_risk']['max_drawdown_pct'],1)}%; one path through one window), "
+  f"{s(oc_acc['without_top3']['return_pct'],1)}% / {s(oc_acc['without_top5']['return_pct'],1)}% / {s(oc_acc['without_top10']['return_pct'],1)}% without its top 3 / 5 / 10 stocks, "
+  f"against {s(c_bench['return_pct'],1)}% for holding every stock; random picks grew in {f(c_ctrl['share_of_runs_that_grew_pct'],1)}% of {c_ctrl['runs']} runs.")
+w(f"18. **Two short-window leads, about who is buying, cannot be judged yet.** Promoter and insider market purchases ({CPO['PI']['window']}): {lx(cl('PI', k='lift_matched'))} against same-volatility stocks, "
+  f"{pi_b['trades']} fills, {s(pi_b['net_per_trade'],3)}R per trade but {s(pi_b['concentration']['net_per_trade_without_top5'],3)}R without its five best stocks; fills only {MONTHS.get(pi_months[0], pi_months[0])} to {MONTHS.get(pi_months[1], pi_months[1])} 2026, "
+  f"none in falling markets, and in {pi_up5}% of its events the stock had already risen 5%+ after the insider's trade (the audit's figures). Rising foreign holding ({CPO['PS_FII']['window']}, not pre-registered): "
+  f"{psf_b['trades']} fills, {s(psf_b['net_per_trade'],3)}R per trade, {s(psf_b['concentration']['net_per_trade_without_top5'],3)}R without its five best stocks, resting on two quarters of change, one carrying {psf_q[2]}% of the fills.")
 w("")
 
 # ======================= 2. Audit =======================
@@ -222,7 +313,7 @@ bf1 = AM["before_fund_symbol_fix"]["base"]
 w("## 2. Audit: what was wrong along the way, and what it changed")
 w("")
 w("Each study was recomputed by an independent agent with its own code, which imports none of the builder's study scripts "
-  "(`tools/research/asym_audit.py`, `tools/research/explosion_audit.py`). Where the audit found an error, the code was fixed, the study re-run and the audit repeated. "
+  "(`tools/research/asym_audit.py`, `tools/research/explosion_audit.py`, `tools/research/combo_audit.py`). Where the audit found an error, the code was fixed, the study re-run and the audit repeated. "
   "The history below is from the dated entries in `TASKS.md` and from the result files.")
 w("")
 w("**Study 1, the asymmetry map** (audit result by pass, from `TASKS.md`: first round "
@@ -263,6 +354,24 @@ w(f"- *The combined score's advantage was shown to be its stop width.* Against a
   f"{mr(EV['LEARNED_TOP20']['risk_matched_excess_late_diagnostic_added_after_first_results'],3)}R.")
 w(f"- *One slip was the auditor's own.* The auditor's count of results rows taken from the earningspulse source was one short of the builder's "
   f"{n(rv3['rows_from_earningspulse'])}, and the builder's figure stood. This was reported by the session that ran the audit; it is not written in the result files or in `TASKS.md`, so it could not be re-checked for this report.")
+w("")
+w(f"**Study 3, the combined-factor study** (`TASKS.md`: {c_audit[0]} checks passed, {c_audit[1]} failed; re-run for this update with the same result).")
+w("")
+w("- *Recomputed with its own code.* `tools/research/combo_audit.py` rebuilt the stages, the history of big moves, the delivery footprint, the base, right side and contraction, the insider and "
+  "shareholding flags, the first-entry rule, the outcomes, both controls and the buy-stop with its own loops, and matched the study's figures.")
+w(f"- *It probed the insider result hardest* (all from its `TASKS.md` entry). Filing times: {pi_late[0]} of {pi_late[1]} purchase filings ({pi_late[2]}%) are stamped at or after the 15:30 close; all are public "
+  f"before the next open and orders start the next session, so there is no look-ahead, and moving them a full evening later still gives {pi_moved[0]} events, {pi_moved[1]}x against same-volatility stocks, "
+  f"{pi_moved[2]} fills and +{pi_moved[3]}R per trade. Which rows count: market purchases of equity only. Stocks already moving: from the insider's trade to the evening the filing put the stock in the pool "
+  f"it had risen a median of {pi_med_up}; {pi_up5}% of events had risen 5%+ and {pi_up10}% 10%+. The {pi_lt5[0]} events that had not yet risen 5% still show {pi_lt5[2]}x against same-volatility stocks, "
+  f"but only {pi_lt5[5]} fills. Months and markets: the explosion lift is {pi_month_lift[0]}x to {pi_month_lift[1]}x in every month, but fills come only from "
+  f"{MONTHS.get(pi_months[0], pi_months[0])} to {MONTHS.get(pi_months[1], pi_months[1])} and {'none' if pi_fall == '0' else pi_fall} came in falling markets. Without the five best stocks: +{pi_wo5_aud}R per trade.")
+w(f"- *It checked the same-volatility control is fair.* The combination's median normal day was {vol_fair[0]}% against {vol_fair[1]}% for its band-mates; against the 20 stocks with the nearest normal day "
+  f"the lift is {vol_fair[2]}x, not lower. Putting all the tests into one many-tests family moves the insider pool's q from {q_one[0]} to {q_one[1]}: it keeps its tier.")
+w("- *It found three things under-stated in the study's own report,* now fixed there (no number changed): the answer did not say in plain words that most of the combination's lift is volatility; "
+  "the insider result was given without its already-moving share, its months and its absence of falling-market fills; and the base rule was worded as \"an advance of at least 25%\", where the code requires the "
+  "low of the 60 sessions before the high to be at least 25% under it (an advance of about 33% or more).")
+w(f"- *An earlier brief was wrong about the data.* It said the per-company shareholding file was not in this copy; it is (`shareholding.jsonl`, {sh_rows} rows), and the study used it as a labelled "
+  "supplementary measure outside the tiers.")
 w("")
 w("What the corrections changed (before = the figure in the source named; after = the final file):")
 w("")
@@ -321,6 +430,54 @@ w("**Pass rules, fixed before the results.** Study 1 (rule v2): **EDGE** = the r
   "**LEAD** = beats the average stock only. **NONE** = the rest. Study 2: **MAKES MONEY** = the list's own net R per day has a range above zero on the late 40% AND the "
   "whole window, AND it beats the control, AND it survives the many-tests correction, AND it has 60+ late fills. **BEATS RANDOM ONLY** = beats the same order on a random "
   "stock; has not been shown to make money. **NOTHING** = the rest. Both studies take the pessimistic reading where daily bars cannot say which came first.")
+w("")
+inv = C["inventory"]
+CM = C["_meta"]
+w("**Study 3, the combined-factor study.**")
+w("")
+w("| | Study 3: combined factors |")
+w("|---|---|")
+w(f"| Window | first entries {oc['window']} ({oc['evenings']} evenings); {n(C['factors']['universe_stock_days'])} universe stock-days on {C['factors']['evenings']} evenings with a full outcome |")
+w(f"| Why it is shorter | the 150-session line and its 40-session slope need 190 sessions of history, so the stage exists only from {CM['stage_line'].split('stage exists from ')[1].split(' ')[0]}; a first entry also needs 20 evenings before it |")
+w("| Universe | the same liquid stocks and fund screen as study 2 |")
+w("| Unit | the first entry: the first evening a stock is in the pool after at least 20 sessions out of it (one move is counted once) |")
+w("| Outcomes, over 20 sessions | an explosion (as in study 2); a close 15%+ below the evening's close (a 15% fall); and a few volatility-neutral versions |")
+w("| Controls | every universe stock on the same evening (\"any stock\"), and stocks in the same normal-daily-range band on the same evening (\"same volatility\") |")
+w("| Entries | a standing buy-stop at the 20-session high + 0.1% for 10 sessions, stop at the lowest low of the 5 sessions before the fill; for base pools also a pivot buy-stop at the base high; also the next open |")
+w(f"| Exit, horizon, cost | HALF3_TRAIL, 40 sessions, {COST} round trip; both entry-day bounds |")
+w("")
+w("Why the same-volatility control matters: a stock that moves 7% on a normal day reaches a 10% day far more easily than one that moves 2%. A pool that beats any stock but not stocks of the same daily range has "
+  "found volatile stocks, not a useful combination.")
+w("")
+w("The seven yes-or-no factors, as the code defines them:")
+w("")
+w("- **Stage 1 or 2:** stage 1 = the close hugs a flat 150-session average; early stage 2 = the close is above a rising 150-session average for at most 60 sessions (later stage 2 = longer).")
+w("- **High ADR:** the normal daily range is 4% or more.")
+w("- **History of big moves (C3):** three or more days of +10% or more in the prior 250 sessions; *resting* adds: none in the last five sessions.")
+w("- **Delivery footprint (PP):** two of three: 3+ up-closes on heavy delivery in 10 sessions; delivered share 5+ points above its earlier level; rupees per trade 1.25x its earlier level. A footprint in the tape, not a record of who bought.")
+w("- **Base:** 15 to 120 sessions past the 120-session high, 8% to 40% under it, and the lowest low of the 60 sessions before that high at least 25% under the high (an advance of about 33% or more into it).")
+w("- **Right-hand side (RHS):** inside a base, turned up off its low, back in the upper 40% of the base, above rising 20- and 50-session averages, with more volume on up days.")
+w("- **Contraction (VCP2):** inside a base of 30+ sessions, the last 10-session range at most 0.75 of the one before, on volume under 0.8x the base's average, in the upper half of the base.")
+w("")
+w("Three measures of who is buying sit outside the seven: **PD**, an institution was a net bulk or block buyer in 60 sessions; **PI**, a promoter or insider market purchase was filed in 60 sessions; "
+  "**PS_FII**, foreign holding rose in the latest quarterly shareholding filing (supplementary, not fixed in advance).")
+w("")
+w("| Institutional data in this copy | Rows | Covers | Use |")
+w("|---|---|---|---|")
+dl_ = inv["deals.jsonl"]
+w(f"| bulk and block deals | {n(dl_['rows'])} ({dl_['client_class_rows']['FPI']} foreign, {dl_['client_class_rows']['MF']} mutual fund, {dl_['client_class_rows']['INSURANCE']} insurer, {dl_['client_class_rows']['BANK']} bank, {n(dl_['client_class_rows']['BROKER_PROP'])} broker desks) | {dl_['first']} to {dl_['last']} | PD, from {n(dl_['institutional_rows_used'])} institutional rows; no publication time |")
+il_ = inv["insider.jsonl"]
+w(f"| insider filings | {n(il_['rows'])}; {n(il_['market_purchases_used'])} market purchases | filed {il_['first_filed']} to {il_['last_filed']} | PI, by filing date |")
+sh_ = inv["shareholding.jsonl"]
+w(f"| per-company shareholding | {n(sh_['rows'])} in {len(sh_['quarters'])} quarters | published {sh_['first_published']} to {sh_['last_published']} | PS_FII, changes from the March 2026 quarter only |")
+fp_ = inv["fpi_investment.jsonl"]
+w(f"| market-level foreign flow | {n(fp_['rows'])} days | {fp_['first']} to {fp_['last']} | backdrop only |")
+w(f"| market-level foreign and domestic cash | {inv['fiidii_cash.jsonl']['rows']} rows | {len(inv['fiidii_cash.jsonl']['dates'])} sessions | too short to use |")
+w("")
+w("Missing: deals and insider filings before 2026, shareholding before December 2025, a daily domestic-institution flow series, and a client list for the mixed deal classes.")
+w("")
+w("**Pass rules (study 3):** MAKES MONEY as in study 2, but on the buy-stop at the 20-session high, with the excess measured against same-volatility stocks and 8+ market episodes required. "
+  "BEATS RANDOM ONLY = beats the same order on any stock. A pool with fewer than 60 first entries is \"cannot be judged\".")
 w("")
 
 # ======================= 4. Zero line & base rates =======================
@@ -627,51 +784,198 @@ w(f"Reading: the fill day itself returns about zero even for the best list: a bu
   f"more than 5% of the entry; it is a wide-stop trade, not a cheap entry into an upper circuit.")
 w("")
 
-# ======================= 14. Agreement =======================
-w("## 14. What both studies agree on")
+# ======================= 14. Study 3: factors alone and in pairs =======================
+w("## 14. Combining factors: each factor alone, and in pairs")
 w("")
-w(f"1. **Buying everything loses money in R in this window,** whether at the next open ({s(bl3['net_mean_r']['HALF3_TRAIL'],3)}R per trade) or on a buy-stop above the high "
-  f"({s(ctl_late['net_pess_HALF3_TRAIL_per_trade'],3)}R per trade, late). Beating that is not the same as making money.")
-w(f"2. **Compression is not the signal.** Tight stocks lose more in R (study 1) and explode less often the next day (study 2, {f(comp['3-day span under 1 normal day']['lift'],2)}x).")
-w(f"3. **What does show up is a stock already moving hard:** a 20%+ move in 5 sessions is the one EDGE row in study 1 and a {f(binrow('ret5','20+')['lift'],2)}x sign in study 2; "
-  f"a 10%+ day today is the strongest price sign ({f(b_today['lift'],1)}x).")
-w(f"4. **Wide stops flatter every list.** Wide-risk bins beat the average stock mostly through lower cost in R (study 1); the learned list's lead vanishes against a risk-matched control (study 2).")
-w(f"5. **The few positive results rest on the same handful of names in one strong stretch.** TBZ is among the five best stocks of both the EDGE row and S5; STALLION is the first of the EDGE row's five and "
-  f"among the most frequent exploders ({E['base']['top_exploders'][0]['explosions']} explosions, the most of any stock); S5's result is mostly 2026Q2.")
+w("First entries over the whole study-3 window. \"Explosion\" = an explosion within 20 sessions; \"15% fall\" = a close 15%+ down within 20 sessions. Lift against any stock / against same-volatility stocks; ranges in brackets. The last column is the share of all the window's explosions whose stock was in the pool on one of the 10 evenings before.")
+w("")
+w("| Factor or pair | First entries | Explosion: any stock | Explosion: same volatility | 15% fall: any stock | 15% fall: same volatility | Share of the day's explosions it held beforehand |")
+w("|---|---|---|---|---|---|---|")
+SINGLE = (("STAGE12", "stage 1 or early stage 2"), ("S1", "stage 1"), ("S2E", "early stage 2"), ("S2L", "later stage 2"), ("C3", "history of big moves (3+ 10% days)"),
+          ("C3R", "history of big moves, now resting"), ("PP", "delivery footprint"), ("ADR4", "normal day 4%+"), ("ADR5", "normal day 5%+"), ("BASE", "in a base"),
+          ("RHS", "right-hand side of a base"), ("VCP2", "contraction in a base"), ("TIGHT3", "plain 3-day tightness"),
+          ("PAIR_STAGE_CHAR", "stage + history of big moves"), ("PAIR_STAGE_PP", "stage + delivery footprint"), ("PAIR_CHAR_PP", "history of big moves + delivery footprint"))
+for nm, lab in SINGLE:
+    rc = C["recall"].get(nm)
+    w(f"| {lab} | {n(CPO[nm]['n'])} | {lxr(cl(nm))} | {lxr(cl(nm, k='lift_matched'))} | {lx(cl(nm, 'fall20'))} | {lx(cl(nm, 'fall20', 'lift_matched'))} | {f(rc['share_pct'], 1) + '%' if rc else 'n/a'} |")
+w("")
+w(f"Reading: the history of big moves is the strongest single factor and still keeps an edge over same-volatility stocks ({lx(cl('C3', k='lift_matched'))}); stage adds nothing once volatility is matched, "
+  f"high ADR is volatility by construction ({lx(cl('ADR4', k='lift_matched'))}), and nearly every factor that raises explosions also raises 15% falls against any stock.")
+w("")
+
+# ======================= 15. Study 3: the owner's combination and fuller pools =======================
+w("## 15. The owner's combination and the fuller pools")
+w("")
+w("| Pool | First entries | Names on a median evening | Explosion: any stock | Explosion: same volatility | 15% fall: any stock | 15% fall: same volatility | Share of the day's explosions it held beforehand | Tier |")
+w("|---|---|---|---|---|---|---|---|---|")
+FULLP = (("OWNER_COMBO", "the owner's combination: stage 1 / early 2 + history of big moves, resting + delivery footprint"), ("OC_S2L", "the same with any stage 2"),
+         ("OC_PDorPP", "the same with institutional deals or the footprint (short window)"), ("FULL_A", "stage 1/2 + ADR 4%+ + history of big moves + base + right side"),
+         ("FULL_B", "FULL_A + delivery footprint (the owner's whole list)"), ("FULL_A_PN", "FULL_A within 5% of the base high"), ("FULL_VCP", "stage 1/2 + ADR 4%+ + history + base + contraction"))
+for nm, lab in FULLP:
+    rc = C["recall"].get(nm)
+    w(f"| {lab} | {n(CPO[nm]['n'])} | {CPO[nm]['size']['names_per_evening']['median']:.0f} | {lxr(cl(nm))} | {lxr(cl(nm, k='lift_matched'))} | {lx(cl(nm, 'fall20'))} | {lx(cl(nm, 'fall20', 'lift_matched'))} | {f(rc['share_pct'], 1) + '%' if rc else 'n/a'} | {CTI[nm]['tier']} |")
+plc_c = C["placebo"]["OWNER_COMBO"]["rates"]["x20"]
+w("")
+w(f"Reading: the owner's pool is small (about {oc['size']['names_per_evening']['median']:.0f} names an evening) and held only {f(C['recall']['OWNER_COMBO']['share_pct'], 1)}% of the window's explosions beforehand. "
+  f"The same stocks measured 60 sessions earlier show {lx(plc_c['lift'])} against any stock and {lx(plc_c['lift_matched'])} against same-volatility stocks, so the timing adds nothing shown "
+  f"(this placebo leans upward by construction: some of the 10% days that qualify a stock fall inside its window). {reentry[0]} of the {reentry[1]} first entries were stocks re-entering the universe.")
+w("")
+
+# ======================= 16. Study 3: does combining add anything =======================
+w("## 16. Does combining add anything?")
+w("")
+w("A combination earns its place only if its whole range clears its strongest single part (for falls: its calmest part).")
+w("")
+w("| Pool | Outcome | Against | Pool lift (range) | Strongest part's lift | Verdict |")
+w("|---|---|---|---|---|---|")
+for nm in ("OWNER_COMBO", "PAIR_CHAR_PP", "FULL_A", "FULL_B"):
+    it = C["interaction"][nm]
+    for key, outc, ag in (("x20_lift", "explosion", "any stock"), ("x20_lift_matched", "explosion", "same volatility"), ("fall20_lift", "15% fall", "any stock")):
+        if key in it:
+            v = it[key]
+            w(f"| {nm} | {outc} | {ag} | {lxr(v['pool'])} | {f(v['best_component'], 2)}x | {v['verdict']} |")
+w("")
+w("Lining up more of the seven factors (first entries at exactly k factors):")
+w("")
+w("| Factors on | First entries | Explosion: any stock | Explosion: same volatility | 15% fall: any stock |")
+w("|---|---|---|---|---|")
+for k in DOSE_K:
+    w(f"| {k} | {n(CD[f'COUNT_{k}']['first_entry']['n'])} | {lxr(dose(k))} | {lxr(dose(k, kk='lift_matched'))} | {lxr(dose(k, 'fall20'))} |")
+w("")
+w("Reading: no combination beats its strongest part. More factors pick more volatile stocks: big moves and falls both rise against all stocks, while against same-volatility stocks the lift stays near 1.3x from four factors on.")
+w("")
+
+# ======================= 17. Study 3: contraction vs tightness =======================
+w("## 17. Contraction and the right-hand side, beside plain tightness")
+w("")
+w("| Pool | First entries | Explosion: any stock | Explosion: same volatility | 15% fall: any stock | 15% fall: same volatility | Buy-stop: trades | Net R per trade | Median risk |")
+w("|---|---|---|---|---|---|---|---|---|")
+for nm, lab in (("TIGHT3", "plain 3-day tightness"), ("VCP2", "two contractions in a base"), ("VCP3", "three contractions in a base"), ("RHS", "right-hand side of a base"),
+                ("BASE", "any base"), ("SETUP_BOTH", "base + right side + contraction")):
+    b = cbs(nm)
+    w(f"| {lab} | {n(CPO[nm]['n'])} | {lxr(cl(nm))} | {lxr(cl(nm, k='lift_matched'))} | {lx(cl(nm, 'fall20'))} | {lx(cl(nm, 'fall20', 'lift_matched'))} | {n(b['trades'])} | {s(b['net_per_trade'], 3)} | {f(b['median_risk_pct'], 2)}% |")
+w("")
+w(f"Reading: plain tightness does nothing over 20 sessions (and lowered next-day explosions to {f(comp['3-day span under 1 normal day']['lift'], 2)}x in study 2), while a contraction sequence inside a base "
+  f"raises explosions against same-volatility stocks and lowers falls. The rare three-contraction version ({CPO['VCP3']['n']} first entries) is too thin to read. None of them makes money with a buy-stop.")
+w("")
+
+# ======================= 18. Study 3: traded =======================
+w("## 18. Combining factors, traded: in R and on " + LAKH)
+w("")
+w("Standing buy-stop at the 20-session high (pessimistic and optimistic entry-day bounds); the next-open entry with the LOW3 stop for comparison. Whole window; per trade unless stated.")
+w("")
+w("| Pool | Orders | Filled | Trades | Net R per trade: pessimistic / optimistic | Net R per day (range) | Excess over same volatility, per day | Median risk | Risking under 5% | Without its top 5 stocks | Next open, net R per trade |")
+w("|---|---|---|---|---|---|---|---|---|---|---|")
+for nm in ("OWNER_COMBO", "C3R", "PP", "STAGE12", "FULL_A", "FULL_B", "RHS", "VCP2"):
+    R0 = CPO[nm]["R"]["bs20"]["whole"]
+    bp, bo = R0["pess"], R0["opt"]
+    op = CPO[nm]["R"]["open"]["whole"]["pess"]
+    w(f"| {nm} | {n(R0['orders']['orders'])} | {f(R0['orders']['fill_share_pct'], 1)}% | {n(bp['trades'])} | {s(bp['net_per_trade'], 3)} / {s(bo['net_per_trade'], 3)} | {mr(bp['net_per_day'], 3)} | "
+      f"{mr(bp['excess_matched_per_day'], 3)} | {f(bp['median_risk_pct'], 2)}% | {f(bp['share_risk_under_5pct'], 1)}% | {s(bp['concentration']['net_per_trade_without_top5'], 3)} | {s(op['net_per_trade'], 3)} |")
+fa_pv = CPO["FULL_A"]["R"]["pivot"]["whole"]["pess"]
+fb_b = cbs("FULL_B")
+oc_q = oc_b["by_quarter_net_per_trade"]
+w("")
+w(f"FULL_A with the pivot entry at its base high: {fa_pv['trades']} trades, {s(fa_pv['net_per_trade'], 3)}R per trade. The owner's combination by quarter of the signal (net R per trade, trades): "
+  + "; ".join(f"{q} {s(v['net'], 3)} ({v['trades']})" for q, v in oc_q.items()) + ".")
+w("")
+w(f"Reading: the combination's small positive average rests on its five best stocks ({', '.join(oc_b['concentration']['top5_stocks'])}) and swings by quarter from "
+  f"{s(min(v['net'] for v in oc_q.values()), 3)} to {s(max(v['net'] for v in oc_q.values()), 3)}R per trade; its stops are wide (none of its trades risked under 5%). The one pool with a range above zero, "
+  f"FULL_B ({s(fb_b['net_per_day']['mean'], 3)}R per day), has only {fb_b['trades']} fills, under the 60 its tier needs, and turns to {s(fb_b['concentration']['net_per_trade_without_top5'], 3)}R per trade without its five best stocks.")
+w("")
+w(f"On {LAKH} (study 1's account engine; one path through one window, {CA['window']}):")
+w("")
+w("| Lane | Return at 1% risk | Max drawdown | Trades | Without top 3 / 5 / 10 stocks | Ten start dates: min / median / max | Random runs it beat |")
+w("|---|---|---|---|---|---|---|")
+for nm, Lr in CA["lanes"].items():
+    o1 = Lr["one_percent_risk"]
+    w(f"| {nm} | {s(o1['total_return_pct'], 1)}% | {f(o1['max_drawdown_pct'], 1)}% | {o1['trades']} | {s(Lr['without_top3']['return_pct'], 1)}% / {s(Lr['without_top5']['return_pct'], 1)}% / {s(Lr['without_top10']['return_pct'], 1)}% | "
+      f"{s(Lr['start_dates']['min'], 1)}% / {s(Lr['start_dates']['median'], 1)}% / {s(Lr['start_dates']['max'], 1)}% | {f(Lr['vs_control_end_equity_percentile'], 1)}% |")
+w(f"| Random-pick control ({c_ctrl['runs']} runs) | median end Rs {inr(c_ctrl['end_equity_pct']['50'])} | median {f(c_ctrl['max_drawdown_pct']['50'], 1)}% | | grew in {f(c_ctrl['share_of_runs_that_grew_pct'], 1)}% of runs | | |")
+w(f"| Hold all {c_bench['names']} names, equal weight | {s(c_bench['return_pct'], 1)}% | {f(c_bench['max_drawdown_pct'], 1)}% | | | | |")
+w("")
+w("Reading: every lane ends below holding the market once its three best stocks are removed, and several start dates gave very different results: one path through one window settles nothing.")
+w("")
+
+# ======================= 19. Study 3: institutional presence =======================
+w("## 19. Who is buying: institutional deals, insiders and foreign holding")
+w("")
+w("These measures exist only from 2026 in this copy, so every result here is a short-window result.")
+w("")
+w("| Measure | Window | First entries | Explosion: same volatility | 15% fall: any stock | Buy-stop trades | Net R per trade | Without its top 5 stocks | Market episodes | Tier |")
+w("|---|---|---|---|---|---|---|---|---|---|")
+for nm, lab in (("PD", "an institution was a net bulk or block buyer"), ("PD_DII", "a domestic institution was"), ("PD_FII", "a foreign institution was"),
+                ("PI", "a promoter or insider market purchase was filed"), ("PS_FII", "foreign holding rose last quarter (supplementary)")):
+    b = cbs(nm)
+    w(f"| {lab} | {CPO[nm]['window']} | {CPO[nm]['n']} | {lxr(cl(nm, k='lift_matched'))} | {lx(cl(nm, 'fall20'))} | {b['trades']} | {s(b['net_per_trade'], 3)} | {s(b['concentration']['net_per_trade_without_top5'], 3)} | {b['episodes']} | {CTI.get(nm, {}).get('tier', 'not tiered')} |")
+w("")
+w(f"Why the insider result is a lead, not a finding: its {pi_b['trades']} fills come from {pi_b['days']} signal evenings in {pi_b['episodes']} market episodes, only from "
+  f"{MONTHS.get(pi_months[0], pi_months[0])} to {MONTHS.get(pi_months[1], pi_months[1])} 2026 and none in falling markets; its five best stocks ({', '.join(pi_b['concentration']['top5_stocks'])}) "
+  f"made {f(pi_b['concentration']['top5_gross_R'], 1)} of its {f(pi_b['concentration']['total_gross_R'], 1)}R before cost; and {pi_up5}% of its events were stocks that had already risen 5%+ after the insider's trade, "
+  f"which is where most fills came from (the last three points are from the audit, recorded in `TASKS.md`).")
+w(f"Why rising foreign holding is a lead, not a finding: it was not fixed in advance; the change exists only for two quarters, and by the audit's count the March quarter's filings gave {psf_q[0]} fills and June's {psf_q[1]} "
+  f"({psf_q[2]}% of them); without its five best stocks it makes {s(psf_b['concentration']['net_per_trade_without_top5'], 3)}R per trade.")
+w("")
+w("Reading: the institutional deal data says nothing yet; insider purchases and rising foreign holding are the only measures in all three studies that point somewhere new, and both need more quarters and forward paper before they can be judged.")
+w("")
+
+# ======================= 14. Agreement =======================
+w("## 20. What the three studies agree on")
+w("")
+w(f"1. **Volatility explains most of what looks like a sign.** Large daily ranges make 10% days easy by arithmetic: wide stops flatter every list in R (study 1); the learned list's lead vanishes against a "
+  f"risk-matched control (study 2); the owner's combination falls from {lx(cl('OWNER_COMBO'))} to {lx(cl('OWNER_COMBO', k='lift_matched'))} against same-volatility stocks, and high ADR alone to "
+  f"{lx(cl('ADR4', k='lift_matched'))} (study 3).")
+w(f"2. **Nothing built from end-of-day price, volume and delivery makes money in this window.** Buying everything loses in R ({s(bl3['net_mean_r']['HALF3_TRAIL'],3)}R per trade at the next open; "
+  f"{s(ctl_late['net_pess_HALF3_TRAIL_per_trade'],3)}R on a buy-stop), and no row, list or pool built on these data clears the pre-set bar except one row that rests on five stocks.")
+w(f"3. **Tightness alone lowers the odds; a contraction sequence does not.** Tight stocks lose more in R (study 1), explode less often the next day ({f(comp['3-day span under 1 normal day']['lift'],2)}x, study 2) "
+  f"and do nothing over 20 sessions ({lx(cl('TIGHT3', k='lift_matched'))}, study 3); two shrinking ranges inside a base give {lx(cl('VCP2', k='lift_matched'))} with fewer falls, but still no money with a buy-stop.")
+w(f"4. **Recent explosive behaviour and news raise the odds.** A 20%+ move in 5 sessions is the one EDGE row (study 1) and a {f(binrow('ret5','20+')['lift'],2)}x sign (study 2); a 10%+ day today is {f(b_today['lift'],1)}x and "
+  f"results filed after the close {f(rv1['lift'])}x (study 2); the history of big moves is the strongest of the owner's factors ({lx(cl('C3', k='lift_matched'))} against same-volatility stocks, study 3).")
+w(f"5. **The few winners are shared across studies.** TBZ is among the five best stocks of both the EDGE row and the day-two list; STALLION is the first of the EDGE row's five and among the most frequent exploders "
+  f"({E['base']['top_exploders'][0]['explosions']} explosions); STLTECH is among the five best of the EDGE row, the owner's combination and the insider pool; and the positive stretches cluster in 2026Q2 in studies 2 and 3.")
+w(f"6. **The new information worth pursuing is who is buying.** Promoter and insider market purchases ({lx(cl('PI', k='lift_matched'))} against same-volatility stocks) and rising foreign holding are the only "
+  f"measures that point somewhere the price data does not; both rest on short windows and a few stocks.")
 w("")
 
 # ======================= 15. Limits =======================
-w("## 15. Limits")
+w("## 21. Limits")
 w("")
 w(f"- **One window.** One store of {AM['window']['sessions_in_store']} sessions (December 2024 to November 2026) and one 60/40 split. Study 1's signal days fall in "
   f"{AM['market_state_episodes']['count']} short market episodes; study 2's late 40% holds one long falling stretch. Many statistics were read at once; the many-tests correction covers each study's own family only.")
-w(f"- **Daily bars only.** The order of events inside a day is unknown: study 1 assumes the stop came first; study 2 gives both bounds. Fills are credited exactly at the stop or trigger, with no slippage beyond the {COST} cost.")
+w(f"- **Daily bars only.** The order of events inside a day is unknown: study 1 assumes the stop came first; studies 2 and 3 give both bounds. Fills are credited exactly at the stop or trigger, with no slippage beyond the {COST} cost.")
 w("- **The circuit is inferred,** not printed; band changes by the exchange and surveillance measures are invisible.")
 w("- **The fund screen is a heuristic** built from return correlations over the whole store (an instrument label that uses later data). A few unsure tickers were left in because they were never liquid in the window. The real NSE fund list should replace it.")
 w("- **Catalysts:** only the results calendar covers the window. It has not been established whether the earningspulse source chose its rows by their later reaction (each version's lift is also given without those rows). The 'results due' bin uses the actual filing date as a stand-in for the announced board-meeting date. Announcements, orders and deals start in 2026 and are too thin to test.")
 w("- **Choices made after first results:** the risk-matched control (study 2) and the split of the '1-5 sessions' bin were added after results were seen; both are diagnostics, not part of a tier rule. That the learned score's set of signs was fixed before the late evenings were scored is the builder's statement and cannot be checked from file history.")
-w("- **Theme membership** is tonight's map applied to the past. IPOs in their first 62 sessions are outside both universes. A stock that stops printing is marked at its last print.")
+w("- **Theme membership** is tonight's map applied to the past. IPOs in their first 62 sessions are outside all three universes. A stock that stops printing is marked at its last print.")
+w(f"- **Study 3 is shorter:** first entries run {oc['window']} ({oc['evenings']} evenings) because the stage needs 190 sessions of history; its R windows end in September 2026.")
+w(f"- **Study 3's institutional data is thin:** deals and insider filings start in 2026, and the shareholding change covers two quarters; the insider and foreign-holding results are short-window leads.")
+w("- **Study 3's placebo leans upward by construction:** pools built on past 10% days count some of those days inside the placebo's own window, so the placebo can only show the timing is not proven, not that it is worthless.")
+w(f"- **Pools with fewer than 60 first entries are not judged** ({', '.join(k for k, v in CTI.items() if v['tier'].startswith('cannot'))}).")
+w(f"- **Stocks re-entering the universe count as first entries** ({reentry[0]} of the owner's {reentry[1]}).")
 w("- **Not verified for this report:** the auditor's earningspulse counting slip (section 2) was reported by the audit session and is not in any result file.")
 w("")
 
 # ======================= 16. Decisions =======================
-w("## 16. Decisions for the owner")
+w("## 22. Decisions for the owner")
 w("")
 w(f"1. **Results PDFs.** Should the results PDFs be downloaded from the NSE archive, slowly and paced, and the growth numbers (sales, profit) extracted? That is the test of what separates "
-  f"the filings that explode from those that do not: today only the date of a filing is known: the evening after a filing a stock explodes {f(rv1['lift'])}x as often as on an average evening, and the date alone cannot say which filings will.")
+  f"the filings that explode from those that do not: today only the date of a filing is known; the evening after a filing a stock explodes {f(rv1['lift'])}x as often as on an average evening, and the date alone cannot say which filings will. (The shareholding question needs no download: the per-company file is already in this copy; the results PDFs still do.)")
 w("2. **Navigation.** Should the navigation collapse to the five pages in your specification, with the thirteen existing screens kept inside them (nothing removed)?")
-w("3. **On the local machine:** re-run both studies on the store from 2010 (many more rising, choppy and falling episodes); supply the real NSE fund list, the announced results dates "
-  "(board-meeting intimations) and intraday bars for the fill day (to see whether a buy-stop fill comes before or after the day's low).")
+w("3. **On the local machine:** re-run all three studies on the store from 2010 (many more rising, choppy and falling episodes); supply the real NSE fund list, the announced results dates "
+  "(board-meeting intimations), deal and insider history before 2026, more quarters of shareholding, and intraday bars for the fill day (to see whether a buy-stop fill comes before or after the day's low).")
 w("4. **The older lists on the screens** (watch list, stalk list, tight-coil pages) are not supported by these studies: the stalk list does not beat the average stock in R, and tightness lowers "
   "both the R result and the explosion rate. Until they are replaced, those screens should say so plainly, for example: \"a list of names likelier to move, not a list with a measured edge; "
   "tight setups did worse than average in these studies.\"")
 w(f"5. **Forward paper is recording.** Three leader lanes ({', '.join(LG['_meta']['lanes'])}) record every qualifying name from the {LG['_meta']['first_signal']} close, frozen; "
   f"{len(LG['rows'])} rows were waiting on 13 Nov. The read rule was set before any trade closed: judge a lane at 60 closed picked trades or 200 closed trades in all, and keep it only if "
   "its average net R AND its average net R over the same-day average stock both have ranges above zero.")
+w(f"6. **Two new forward-paper lanes?** Should promoter and insider market purchases, and the quarterly change in foreign holding, be fixed now as forward-paper lanes with a read rule set in advance? "
+  f"Their present results ({pi_b['trades']} and {psf_b['trades']} fills, two quarters of data) cannot settle either one; only new quarters can.")
 w("")
 
 # ======================= 17. Files =======================
-w("## 17. Files")
+w("## 23. Files")
 w("")
 w("Study 1, the asymmetry map:")
 w("")
@@ -680,7 +984,7 @@ w("- `tools/research/asym_null.py`: the measured zero line (written into the map
 w("- `tools/research/asym_map.py` -> `design/data/asym_map.json` (sections 4 to 8)")
 w("- `tools/research/asym_portfolio.py` -> `design/data/asym_portfolio.json` (section 9)")
 w("- `web/tools/build_asym_board.py` -> `web/public/data/asym_board.json` (the board: no names under LEAD rows)")
-w("- `web/tools/paper_ledger_asym.py` -> `web/public/data/paper_ledger_asym.json` and `design/data/paper_ledger_asym.json` (forward paper, section 16)")
+w("- `web/tools/paper_ledger_asym.py` -> `web/public/data/paper_ledger_asym.json` and `design/data/paper_ledger_asym.json` (forward paper, section 22)")
 w("- `web/tools/asym_report.py` -> `design/ASYMMETRY_MAP_2026-11-13.md` (the full study report)")
 w("- Audit: `tools/research/asym_audit.py` (own code; imports none of the study scripts)")
 w("")
@@ -692,12 +996,20 @@ w("- `web/tools/build_explosion_watch.py` -> `web/public/data/explosion_watch.js
 w("- `web/tools/explosion_report.py` -> `design/EXPLOSION_SIGNS_2026-11-14.md` (the full study report)")
 w("- Audit: `tools/research/explosion_audit.py` (own code)")
 w("")
+w("Study 3, the combined factors:")
+w("")
+w("- `web/tools/combo_core.py`: definitions (stages, history of big moves, footprint, base, right side, contraction, insider and shareholding flags, first entry); tests in `web/tools/test_combo_core.py`")
+w("- `tools/research/combo_factors.py` -> `design/data/combo_factors.json` (sections 14 to 19)")
+w("- `web/tools/build_combo_pool.py` -> `web/public/data/combo_pool.json` (counts only; no names, since no pool makes money)")
+w("- `web/tools/combo_report.py` -> `design/COMBINED_FACTORS_2026-11-14.md` (the full study report; its three wording fixes were made for this update)")
+w("- Audit: `tools/research/combo_audit.py` (own code; run with `BHAV=<folder of NSE daily files>`)")
+w("")
 w("This report:")
 w("")
 w("- `web/tools/asym_edge_report.py` -> `design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md` (reads the files above; computes nothing new)")
-w("- `tools/research/check_asym_edge_report.py`: checks every number in this report against the result files, the two study reports and the two dated `TASKS.md` entries")
+w("- `tools/research/check_asym_edge_report.py`: checks every number in this report against the result files, the three study reports and the studies' dated `TASKS.md` entries")
 w("- Run, from `SatMaps/`: `python web/tools/asym_edge_report.py` then `python tools/research/check_asym_edge_report.py`. The studies themselves need the NSE daily files: "
-  "`BHAV=<folder of NSE daily files> python tools/research/<script>.py` (the map before the portfolio; the study before the watch file and the reports).")
+  "`BHAV=<folder of NSE daily files> python tools/research/<script>.py` (the map before the portfolio; each study before its board, watch or pool file and its report).")
 
 OUT.write_text("\n".join(out) + "\n")
 print(f"wrote {OUT.relative_to(ROOT)} ({len(out)} lines)")

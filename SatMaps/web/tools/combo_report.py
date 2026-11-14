@@ -2,12 +2,24 @@
 """Writes design/COMBINED_FACTORS_2026-11-14.md from design/data/combo_factors.json (every number read from the JSON; no hand-typed
 numbers). Usage: python3 web/tools/combo_report.py"""
 import json
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 J = json.loads((ROOT / "design" / "data" / "combo_factors.json").read_text(encoding="utf-8"))
 M = J["_meta"]; PO = J["pools"]; TI = J["tiers"]
 OUT = ROOT / "design" / "COMBINED_FACTORS_2026-11-14.md"
+sys.path.insert(0, str(ROOT / "web" / "tools"))
+from combo_core import ADV_DROP, ADV_WIN  # noqa: E402  (the BASE definition's own constants)
+TASKS = (ROOT / "TASKS.md").read_text(encoding="utf-8")
+
+
+def audit_fig(pattern):
+    """A figure the audit (tools/research/combo_audit.py) printed and TASKS.md recorded; not in the JSON."""
+    m = re.search(pattern, TASKS)
+    if not m: raise SystemExit(f"audit figure not found in TASKS.md: {pattern}")
+    return m.groups()
 L = []
 def w(s=""): L.append(s)
 
@@ -76,16 +88,26 @@ money = [k for k, v in TI.items() if v["tier"] == "MAKES MONEY"]; beats = [k for
 pl = J["placebo"]["OWNER_COMBO"]; plx = g(pl, "rates", "x20", "lift") or {}; plm = g(pl, "rates", "x20", "lift_matched") or {}
 c3r = g(PO["C3R"], "rates", "whole", "x20", "lift") or {}
 pi_t = TI["PI"]; pib = bsp("PI")
+PI_M = audit_fig(r"Fills only ([A-Z][a-z]+)-([A-Z][a-z]+) \(the R window")
+PI_F = audit_fig(r"\(the R window ends with signals on [\d-]+\), (\d+) in falling markets")
+MON = {"Jan": "January", "Feb": "February", "Mar": "March", "Apr": "April", "Jun": "June", "Jul": "July", "Aug": "August", "Sep": "September", "Oct": "October", "Nov": "November", "Dec": "December"}
+PI_UP = audit_fig(r"(\d+)% of events rose 5%\+")
 s1 = (f"Stocks in the owner's pool (stage 1 or early stage 2, three or more 10% days in the past year but none in the last five sessions, and a delivery / ticket-size footprint) did go on to make big moves more often: "
       f"an EXPLOSION within 20 sessions {lift(x20('OWNER_COMBO'))} as often as every universe stock on the same evenings and {lift(x20('OWNER_COMBO', 'lift_matched'))} as often as stocks of the same volatility; "
       f"but the same stocks measured 60 sessions EARLIER did so {lift(plx)} (same volatility {lift(plm)}), so nothing shows that the pool's timing adds to the kind of stock it picks "
-      f"(this placebo partly selects on the past by construction: the 10% days that make a stock C3 can fall inside the placebo's own window).")
+      f"(this placebo partly selects on the past by construction: the 10% days that make a stock C3 can fall inside the placebo's own window). "
+      f"Most of that lift is volatility: the pool finds explosive stocks {x20('OWNER_COMBO')['lift']:.2f} times as often as any stock, but only "
+      f"{x20('OWNER_COMBO', 'lift_matched')['lift']:.2f} times as often as stocks with the same daily range.")
 s2 = (f"The combination is {v_x20} on X20 (its character part alone, C3 and resting, gives {lift(c3r)}), and {fall_txt} falls of 15% or more: FALL20 {lift(g(PO['OWNER_COMBO'], 'rates', 'whole', 'fall20', 'lift'))} against all stocks.")
 s3 = (f"Traded with a standing buy-stop at the 20-session high it is tier {oc_t}: {oc_b.get('trades', 0)} fills, {n(oc_b.get('net_per_trade'), sign=True)} R a trade (pessimistic; {n(g(oc_b, 'concentration', 'net_per_trade_without_top5'), sign=True)} without its five best stocks), "
       f"{bt(oc_b.get('net_per_day'))} R a day, and the risk is not small: the median stop is {pct(oc_b.get('median_risk_pct'), 1)} under the entry; adding ADR, a base and a right-hand side (FULL_A {tier('FULL_A')}, FULL_B {tier('FULL_B')}) {'does not change the tier' if full_same else 'changes the tier'}.")
 s4 = (f"Of {len(TI)} pre-registered pools {('these reach MAKES MONEY: ' + ', '.join(money)) if money else 'none reaches MAKES MONEY'}; "
       + (f"beating random only: {', '.join(beats)}" if beats else "none beats random") +
-      (f" (insider market purchases, PI: a short-window result, {PO['PI']['window']}, {pib.get('trades', 0)} fills, too few for the top tier; its five best stocks made {n(g(pib, 'concentration', 'top5_gross_R'), 1)} of its {n(g(pib, 'concentration', 'total_gross_R'), 1)} R gross)" if "PI" in beats else "") + ".")
+      (f" (promoter and insider market purchases, PI: a short-window LEAD, not a finding: {PO['PI']['window']}, {pib.get('trades', 0)} fills, too few for the top tier; "
+       f"{n(pib.get('net_per_trade'), sign=True)} R a trade, but {n(g(pib, 'concentration', 'net_per_trade_without_top5'), sign=True)} R a trade without its five best stocks "
+       f"(they made {n(g(pib, 'concentration', 'top5_gross_R'), 1)} of its {n(g(pib, 'concentration', 'total_gross_R'), 1)} R gross); "
+       f"its fills come only from {MON.get(PI_M[0], PI_M[0])} to {MON.get(PI_M[1], PI_M[1])} 2026 and it had {'no' if PI_F[0] == '0' else PI_F[0]} fills in falling markets; and in {PI_UP[0]}% of its events the stock had already risen 5% or more between the insider's trade and the evening the filing put it in the pool "
+       f"(the last three figures are the audit's, from `tools/research/combo_audit.py` as recorded in the 14 Nov TASKS.md entry; they are not in the JSON))" if "PI" in beats else "") + ".")
 w(f"**{s1} {s2} {s3} {s4}**")
 w()
 w(f"- **The owner's combination in numbers:** {OC['n']} first-entry events over {OC['evenings']} evenings ({OC['window']}), {OC['size']['names_per_evening']['median']:.0f} names on a median evening, {OC['size']['distinct_stocks_events']} distinct stocks. "
@@ -123,7 +145,7 @@ for k, s in (("Stage (S1, S2E, S2L, S3, S4)", "where the price sits against its 
              ("PD, real deals", "an institution (mutual fund, foreign portfolio investor, insurer, bank) made a bulk or block BUY in the last 60 sessions and is a net buyer of the stock over them (broker desks and round trips excluded); split into DII-type and FII-type."),
              ("PI, insiders", "an insider or promoter bought shares in the market (filed in the last 60 sessions)."),
              ("ADR4 / ADR5", "the normal daily range (20-session average of high over low) is 4% / 5% or more."),
-             ("BASE", "the stock is 15 to 120 sessions past its 120-session high, 8% to 40% deep from it, after an advance of at least 25% into that high."),
+             ("BASE", f"the stock is 15 to 120 sessions past its 120-session high, 8% to 40% deep from it, and the lowest low of the {ADV_WIN} sessions before that high is at least {ADV_DROP*100:.0f}% under the high (an advance of about {(1/(1-ADV_DROP)-1)*100:.0f}% or more into it)."),
              ("RHS", "inside a base, turned up off the base low at least five sessions ago, back in the upper 40% of the base, above its 20- and 50-session averages with the 20 rising, and more volume on up days than down days since the low; PIVOT_NEAR = within 5% of the base high."),
              ("VCP2 / VCP3", "inside a base of 30+ sessions, the last 10-session block's range is at most 0.75 of the one before (VCP3: and that one at most 0.75 of the one before it), on volume under 0.8x the base's average, in the upper half of the base."),
              ("TIGHT3 (reference)", "3-day span under one normal day: the plain tightness the upper-circuit study found at 0.69x for a next-day explosion.")):
