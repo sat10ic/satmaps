@@ -1,0 +1,102 @@
+{
+ "_meta": {
+  "built_by": "web/tools/paper_ledger_who.py",
+  "session": "2026-11-13",
+  "frozen_on": "2026-11-14",
+  "signals_after": "2026-11-13",
+  "lanes": {
+   "PI": "an insider or promoter market purchase of equity FILED in the last 60 sessions (combo_core.pi_flags), first entry",
+   "PS_FII": "the latest quarterly shareholding filing published by the evening shows the foreign holding up quarter on quarter (combo_factors.shareholding_flags, PS_FII), first entry"
+  },
+  "entry": "standing buy-stop at the highest high of the last 20 sessions x 1.001, placed on the signal evening, working the next 10 sessions (combo_core.standing_order, study 3's BS20)",
+  "stop": "lowest low of the 5 sessions before the fill session; floor 0.5 / ceiling 2.5 normal days measured from the trigger with the signal evening's normal day; a session whose stop would be too wide is not a working session",
+  "exit": "HALF3_TRAIL from the fill session (the fill bar counts: the pessimistic fill-day bound of study 3), 40 sessions",
+  "cost_pct": 0.4,
+  "universe": "explosion_core.universe_mask: score_day's liquid mask minus asym_core.universe's fund screens, raw close Rs 20+",
+  "risen_rule": "PI rows: risen_since_trade = adjusted close of the triggering filing's session / adjusted close of the first session on or after its trade_to date (capped at the filing session) - 1; triggering filing = the latest filing session in the 60 sessions to the signal evening (ties: latest trade date, then file order); tag under5 (< 5%) or 5plus (>= 5%), unknown without a trade date",
+  "read_rule": "Read a lane at 60 closed trades in the lane; read the PI under5 cohort separately at 60 closed trades of its own. Keep a lane (or the cohort) only if its own mean net R (after the 0.40% cost) AND its mean excess over the same-day average stock (the same order on every universe stock that evening) both have 90% ranges (10-session block bootstrap over signal days, asym_core.boot) above zero. Set 14 Nov 2026, before any signal of these lanes existed.",
+  "fingerprint": "90507c82955a2f3e",
+  "paper_only": true,
+  "comparable_replay": "study 3 (design/data/combo_factors.json): PI 47 fills, +0.374R per trade (+0.048R without its top five stocks); PS_FII 119 fills, +0.217R (+0.040R); same order, stop, exit and cost (pessimistic fill-day bound)",
+  "no_leak": "study 3's window ends with first entries on 2026-10-15; this ledger counts only signals whose evening and triggering filing are after the 13 Nov 2026 close",
+  "feeds": {
+   "insider.jsonl": {
+    "latest_filed_date": "2026-11-07",
+    "calendar_days_before_ledger_session": 6,
+    "calendar_days_before_build_date": 7
+   },
+   "shareholding.jsonl": {
+    "latest_published": "2026-10-30",
+    "latest_quarter_end": "2026-09-30",
+    "calendar_days_before_ledger_session": 14,
+    "calendar_days_before_build_date": 15
+   },
+   "ledger_session": "2026-11-13",
+   "build_date_utc": "2026-11-14",
+   "note": "the lanes get new events only when these feeds are refreshed, which happens on the local machine (the nightly), not in the cloud copy"
+  },
+  "starts_empty_when": "no insider filing or shareholding publication after 13 Nov 2026 is in the feeds: that is correct, not a fault",
+  "statuses": "waiting (no session after the signal yet), order working (inside its 10 sessions, not filled), expired (10 sessions, never filled), not working (the stop was too wide on every session), open, half sold (+3R reached, half sold, rest trailing), closed",
+  "r_fields": "r_now / r_final = gross R; r_now_net / r_final_net = after the 0.40% cost in R; control_same_day = mean net R of the same order on every universe stock that evening (known 49 sessions after it)"
+ },
+ "summary": [
+  {
+   "lane": "PI",
+   "rule": "an insider or promoter market purchase of equity FILED in the last 60 sessions (combo_core.pi_flags), first entry",
+   "signals": 0,
+   "waiting": 0,
+   "order_working": 0,
+   "expired": 0,
+   "not_working": 0,
+   "open": 0,
+   "half_sold": 0,
+   "closed": 0,
+   "read": {
+    "closed": 0,
+    "read_at": 60,
+    "ready": false,
+    "mean_r_final_net": null,
+    "mean_r_net_vs_control": null
+   }
+  },
+  {
+   "lane": "PS_FII",
+   "rule": "the latest quarterly shareholding filing published by the evening shows the foreign holding up quarter on quarter (combo_factors.shareholding_flags, PS_FII), first entry",
+   "signals": 0,
+   "waiting": 0,
+   "order_working": 0,
+   "expired": 0,
+   "not_working": 0,
+   "open": 0,
+   "half_sold": 0,
+   "closed": 0,
+   "read": {
+    "closed": 0,
+    "read_at": 60,
+    "ready": false,
+    "mean_r_final_net": null,
+    "mean_r_net_vs_control": null
+   }
+  },
+  {
+   "lane": "PI_under5",
+   "rule": "PI rows tagged under5 (the stock rose under 5% from the insider's trade to the filing evening): read separately",
+   "signals": 0,
+   "waiting": 0,
+   "order_working": 0,
+   "expired": 0,
+   "not_working": 0,
+   "open": 0,
+   "half_sold": 0,
+   "closed": 0,
+   "read": {
+    "closed": 0,
+    "read_at": 60,
+    "ready": false,
+    "mean_r_final_net": null,
+    "mean_r_net_vs_control": null
+   }
+  }
+ ],
+ "rows": []
+}
