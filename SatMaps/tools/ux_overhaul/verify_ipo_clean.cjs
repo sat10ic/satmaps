@@ -234,6 +234,11 @@ const sq = (s) => (s || '').replace(/\s+/g, ' ').trim();
   check(tones.sn === hex(tones.teal) && tones.up === hex(tones.teal) && tones.buy === hex(tones.teal) && tones.down === hex(tones.amber) && tones.low === hex(tones.amber), 'colour roles: good / rising = teal, falling / wrong-below = amber', tones);
   const M = await open('clean', 390); const ov = await M.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   check(ov[0] <= ov[1], 'no horizontal overflow at 390', ov);
+  // ---- study findings (14 Nov 2026): every evidence line = findings.json (numbers, verdict, colour role, window); see finding_checks.cjs
+  { const { checkFindings } = require('./finding_checks.cjs'); const Fp = await open('clean'); await Fp.waitForSelector('main.dc p.cl-fnd[data-finding], main.dc .cl-ftrio-cell[data-finding]', { timeout: 30000 }).catch(() => {});
+    const L = await checkFindings(Fp, check, 'study findings: ', ['trio:YOUNG', 'combo_vcp']);
+    check((await Fp.locator('[data-el=IC-T-WORKS] [data-older-study]').count()) === 1, 'study findings: tile IC-T-WORKS says its claim comes from an older study file, not the replay');
+  }
   check(errs.length === 0, 'no page error', errs);
   console.log(pass + ' of ' + (pass + fail) + ' PASS'); await b.close(); process.exit(fail ? 1 : 0);
 })();

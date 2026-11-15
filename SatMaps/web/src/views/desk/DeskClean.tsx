@@ -16,6 +16,14 @@ import { num, type ConvictionFile, type ConvRow } from "./Conviction";
 import "./desk-clean.css";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import { buildRibbon, MOOD_OF_STATE, sizeParts, type Mood } from "@/lib/deskData";
+import { Finding, useFindings, OlderStudy } from "@/views/clean/Finding";
+
+/* forward paper for the three leader lanes (web/tools/paper_ledger_asym.py) and tonight's board / explosion watch (14 Nov 2026) */
+interface AsymLane { lane: string; rule: string; signals: number; waiting: number; open: number; closed: number; closed_picked: number; mean_r_final_net: number | null; read_at: string }
+interface AsymLedger { _meta: { session: string; first_signal: string; read_rule: string; lanes: Record<string, string> }; summary: AsymLane[] }
+interface AsymBoard { _meta: { session: string }; edge: unknown[]; lead: { names_in_lead_rows_tonight: number; lead_rows: number; plain: string } }
+interface ComboPoolFile { _meta: { session: string }; pools: Record<string, { tier: string; words: string; tonight_count: number }> }
+interface WatchFile { _meta: { session: string }; lists: Record<string, { label: string; names_tonight: number; record: string }> }
 
 interface CleanData {
   ms: { session?: string; breadth?: Record<string, { value?: number }>; backdrop_sentence?: string; absorption?: { pc1_share_20d?: number; tercile_label?: string; tercile_cuts_pct?: number[] }; transitions?: { p_holds?: Record<string, number | null> | null; median_run_sessions?: number | null; not_covered?: string } } | null;
@@ -35,7 +43,7 @@ const cap1 = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** DESK tabs (12 Nov 2026): the page had grown to seven screens tall. Every card sits in exactly one tab; "Everything" is the old long page. */
 type DeskTab = "today" | "stalk" | "rules" | "all";
 const GROUP: Record<string, DeskTab> = { "DC-WATCHLIST": "today", "DC-SIZE": "today", "DC-DIP": "today", "DC-MARKET": "today", "DC-TIMING": "today", "DC-ROOM": "today",
-  "DC-STALK": "stalk", "DC-THEMES": "stalk", "DC-FIRED": "stalk", "DC-FOLLOW": "stalk", "DC-PAPER": "stalk", "DC-ROUTER": "rules", "DC-EDGE": "rules", "DC-WHY": "rules" };
+  "DC-STALK": "stalk", "DC-THEMES": "stalk", "DC-FIRED": "stalk", "DC-FOLLOW": "stalk", "DC-PAPER": "stalk", "DC-PAPER-ASYM": "stalk", "DC-TONIGHT-LISTS": "stalk", "DC-ROUTER": "rules", "DC-EDGE": "rules", "DC-WHY": "rules" };
 const TABS: [DeskTab, string][] = [["today", "Tonight’s trades"], ["stalk", "Stalk list & paper trades"], ["rules", "Rules & proof"], ["all", "Everything"]];
 function readTab(): DeskTab { try { const q = new URLSearchParams(window.location.search).get("deskTab") ?? window.localStorage.getItem("satmaps.deskTab"); if (q && TABS.some(([k]) => k === q)) return q as DeskTab; } catch { /* storage blocked */ } return "today"; }
 export function Card({ title, sub, children, el, span, side }: { title: string; sub?: ReactNode; children: ReactNode; el: string; span?: string; side?: ReactNode }) {
@@ -196,7 +204,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   const best = [...here].sort((a, b) => (b.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0) - (a.by_regime[tonightReg ?? ""]?.mean_net_r ?? 0))[0];
   const bestCell = best && tonightReg ? best.by_regime[tonightReg] : undefined;
   const focus = cv?.focus ?? [], bench = cv?.bench ?? [];
-  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"), stalk = useJson<StalkFile>("stalk.json"), follow = useJson<FollowFile>("followup.json"); const paper = useJson<PaperFile>("paper_ledger.json"); const [stk, setStk] = useState<string | null>(null); const [tab, setTab] = useState<DeskTab>(readTab); const hotThemes = (stalk?.themes ?? []).filter((x) => x.state.startsWith("quiet buying, price")); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
+  const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"), stalk = useJson<StalkFile>("stalk.json"), follow = useJson<FollowFile>("followup.json"); const paper = useJson<PaperFile>("paper_ledger.json"); const pasym = useJson<AsymLedger>("paper_ledger_asym.json"), board = useJson<AsymBoard>("asym_board.json"), watchF = useJson<WatchFile>("explosion_watch.json"), cpool = useJson<ComboPoolFile>("combo_pool.json"), FND = useFindings(); const [stk, setStk] = useState<string | null>(null); const [tab, setTab] = useState<DeskTab>(readTab); const hotThemes = (stalk?.themes ?? []).filter((x) => x.state.startsWith("quiet buying, price")); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
   const cur = focus.find((r) => r.s === sel) ?? focus[0] ?? null;
   const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
   const p = sizeParts(Number(d.st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
@@ -220,8 +228,8 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
 
         <div className="dc-tiles" data-el="DC-TILES">
           <Tile el="DC-T-MARKET" label="Market" value={regWord ? cap1(regWord) : "Not read"} sub={eb?.regime?.breadth_pct != null ? <>{Math.round(eb.regime.breadth_pct)} in 100 stocks above their 50-day average</> : "breadth not read tonight"} />
-          <Tile el="DC-T-TYPES" tone="teal" label="Setup types that work now" value={eb ? <>{here.length}<small> of {fams.length}</small></> : "–"} sub={regWord ? `have an edge in a ${regWord} market` : "edge book not built"} />
-          <Tile el="DC-T-BEST" tone="teal" label="Best type tonight" value={bestCell?.mean_net_r != null ? <>{sg(bestCell.mean_net_r)}<small> R a trade</small></> : "–"} sub={best ? `${best.name}, ${(bestCell?.n ?? 0).toLocaleString("en-IN")} trades since 2020` : "no type has an edge here"} />
+          <Tile el="DC-T-TYPES" tone="teal" label="Setup types that work now" value={eb ? <>{here.length}<small> of {fams.length}</small></> : "–"} sub={<>{regWord ? `have an edge in a ${regWord} market` : "edge book not built"}<OlderStudy /></>} />
+          <Tile el="DC-T-BEST" tone="teal" label="Best type tonight" value={bestCell?.mean_net_r != null ? <>{sg(bestCell.mean_net_r)}<small> R a trade</small></> : "–"} sub={<>{best ? `${best.name}, ${(bestCell?.n ?? 0).toLocaleString("en-IN")} trades since 2020` : "no type has an edge here"}<OlderStudy /></>} />
           <Tile el="DC-T-HIGH" tone="teal" label="Names worth watching" value={cv?.counts ? cv.counts.high : "–"} sub={cv?.counts ? `high confidence, of ${cv.counts.considered} considered` : "watch list not built"} />
           <Tile el="DC-T-TOP" label="Top name" value={focus[0]?.s ?? "None"} sub={focus[0] ? `confidence ${focus[0].score} of 100 tonight` : "nothing at a trigger tonight"} />
           <Tile el="DC-T-RISK" tone="amber" label="Each trade" value={sizeOk ? `${p.size.toFixed(2)}% risk` : "–"} sub={sizeOk ? `₹${num(Math.round(riskRs))} on a ₹${num(capital)} account` : "size not read tonight"} />
@@ -232,11 +240,13 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
           {stalk?.stocks?.length ? <>
           <Card el="DC-STALK" span="is-7" title={`${stalk.stocks.length} strong stocks still under their trigger, worth stalking`}
             sub={<><b data-el="DC-STALK-ASOF">As of the {day(stalk._meta?.session)} close.</b> Of {stalk.counts?.liquid.toLocaleString("en-IN")} liquid stocks, {stalk.counts?.passed_gates} are strong, within three normal days under a trigger and not stretched; these score highest · filled = its theme has quiet buying and has not moved yet{stalk.hindcast ? <> · replayed on {stalk.hindcast._meta.scored_days} sessions, {day(stalk.hindcast._meta.scored_from)} to {day(stalk.hindcast._meta.scored_to)}</> : <> · score not yet replayed on history</>}</>}>
+            <Finding id="descriptive_list" share />
+            <Finding id="stalk_list" />
             {stalk.stand_aside && <p className="dc-flag" data-el="DC-STALK-ASIDE">Falling market: in the replay, listed names gained nothing extra in falling markets. Watch, do not act.</p>}
             <StalkMap rows={stalk.stocks} sel={stk} onPick={setStk} />
             <StalkRows rows={stalk.stocks} sel={stk} onPick={setStk} onOpen={onOpen} />
             {stalk.hindcast && <StalkEvidence hc={stalk.hindcast} now={stalk.regime?.label ? REGIME_WORD[stalk.regime.label] ?? null : null} />}
-            {stalk.early_entry && stalk.early_entry.verdict === "KEEP" && <p className="dc-sub" data-el="DC-STALK-EARLY"><b className="dc-sr-t" /> has a {stalk.early_entry.name.toLowerCase()} plan: that type made {sg(stalk.early_entry.mean_net_r)} R a trade in a {REGIME_WORD[stalk.early_entry.regime]} market over {stalk.early_entry.n.toLocaleString("en-IN")} trades since 2020 · 3-day stop = distance to the last 3 days’ low</p>}
+            {stalk.early_entry && stalk.early_entry.verdict === "KEEP" && <p className="dc-sub" data-el="DC-STALK-EARLY"><b className="dc-sr-t" /> has a {stalk.early_entry.name.toLowerCase()} plan: that type made {sg(stalk.early_entry.mean_net_r)} R a trade in a {REGIME_WORD[stalk.early_entry.regime]} market over {stalk.early_entry.n.toLocaleString("en-IN")} trades since 2020 · 3-day stop = distance to the last 3 days’ low · <OlderStudy /></p>}
           </Card>
           <Card el="DC-THEMES" span="is-5" title={hotThemes.length ? `${hotThemes.length} ${hotThemes.length === 1 ? "theme has" : "themes have"} quiet buying before the price moved` : "No theme shows quiet buying ahead of price tonight"}
             sub={<>Each dot is a theme of five or more liquid stocks · up = share of members with three or more of five quiet-buying signs · across = the median member’s move over 10 sessions</>}>
@@ -252,6 +262,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
             return (
           <Card el="DC-FIRED" span="is-12" title={today.length ? `${today.length} stalk ${today.length === 1 ? "name" : "names"} fired on the ${day(stalk._meta.session)} close` : `No stalk name fired on the ${day(stalk._meta.session)} close`}
             sub={<>Fired = a name from the last five stalk lists closing at or above its trigger, near the day’s high · ring = that close, dot = the latest close · tick = the fire day’s low (the stop) · shaded = still buyable</>}>
+            <Finding id="stalk_fires" />
             {fr.length ? <FollowUp f={firedAsFollow(fr, stalk._meta.session)} onOpen={onOpen} el="DC-FIRED-ROWS" legendA="close on the fire day" legendB="latest close" /> : <p className="dc-none">Nothing fired in the last three sessions.</p>}
             {g && ga && <p className="dc-sub" data-el="DC-FIRED-EVID">{`Replay, ${stW} markets (${g.fires.toLocaleString("en-IN")} fires): bought at the next open, listed names that fired gained ${pc(g.o)} more than the average stock over 10 sessions; all markets ${pc(ga.o)} over 10 sessions. The next open was ${pc(ga.gap)} above the fire close that session on average, and the fire day’s low was touched in ${Math.round((ga.hit?.mean ?? 0) * 100)} of 100 cases within 10 sessions.`}</p>}
           </Card>); })() : null}
@@ -265,8 +276,33 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
           {paper?.rows?.length ? (() => { const f = paper.summary.filter((x) => x.window === "forward"), tot = (k: "waiting" | "open" | "closed") => f.reduce((a, x) => a + x[k], 0); return (
           <Card el="DC-PAPER" span="is-12" title={`Paper trades, no real money: ${tot("waiting")} waiting, ${tot("open")} running, ${tot("closed")} closed`}
             sub={<>Three rules fixed on the {day(paper._meta.frozen_on)} close and graded each evening from NSE’s daily file · bar = move since the paper entry, dashed = stop, square = finished · stop first, else sold at the 10th session close · faded = signalled before the rules were fixed, never counted</>}>
+            <Finding id="paper_forward" />
             <PaperLedger p={paper} onOpen={onOpen} />
           </Card>); })() : null}
+
+          {pasym?.summary?.length ? (() => { const S = pasym.summary, tot = (k: "waiting" | "open" | "closed") => S.reduce((a, x) => a + x[k], 0), need = (r: string) => Number((/\d+/.exec(r) ?? ["0"])[0]); return (
+          <Card el="DC-PAPER-ASYM" span="is-6" title={`Leader lanes on paper, no real money: ${tot("waiting")} waiting, ${tot("open")} running, ${tot("closed")} closed`}
+            sub={<>Every qualifying name since the {day(pasym._meta.first_signal)} close, frozen and graded each evening · bar = closed picked trades of the count a lane needs before it is read · result per ₹1 risked after cost</>}>
+            <div className="dc-pa" data-el="DC-PAPER-ASYM-ROWS">
+              {S.map((x) => <div key={x.lane} className="dc-pa-r" data-lane={x.lane} data-waiting={x.waiting} data-open={x.open} data-closed={x.closed} data-closed-picked={x.closed_picked} data-need={need(x.read_at)} data-mean={x.mean_r_final_net ?? ""} title={`${x.rule}. ${pasym._meta.read_rule}`}>
+                <span className="dc-pa-n">{FND?.findings?.paper_forward?.lanes?.[x.lane] ?? x.rule}</span>
+                <span className="dc-pa-t"><i style={{ width: `${Math.min(100, (100 * x.closed_picked) / Math.max(1, need(x.read_at)))}%` }} /></span>
+                <b className="dc-pa-v">{x.closed_picked} of {need(x.read_at)}<em data-share="label">{x.mean_r_final_net != null ? `${sg(x.mean_r_final_net)} per ₹1 risked so far` : `${x.waiting} waiting, ${x.open} running, no result yet`}</em></b>
+              </div>)}
+            </div>
+          </Card>); })() : null}
+
+          {board && watchF ? (
+          <Card el="DC-TONIGHT-LISTS" span="is-6" title={`Tonight's study lists: ${board.edge.length} names under the one setup that made money (its gain rests on five stocks); the explosion watch lists ${Object.values(watchF.lists).filter((l) => l.label === "MAKES MONEY").length ? "names" : "no names"}`}
+            sub={<>The {day(board._meta.session)} close · the asymmetry board and the explosion watch list names only from a setup or list that made money in the replay</>}>
+            <Finding id="tonight_lists" />
+            <p className="dc-sub" data-el="DC-BOARD-LINE" data-edge={board.edge.length} data-lead={board.lead.names_in_lead_rows_tonight}>Board: {board.edge.length} names under that setup; {board.lead.names_in_lead_rows_tonight.toLocaleString("en-IN")} names under {board.lead.lead_rows} setups the board marks: {board.lead.plain.replace(/; /g, ", ")}.</p>
+            {cpool?.pools && (() => { const ps = Object.values(cpool.pools), money = ps.filter((x) => x.tier === "MAKES MONEY"), beat = ps.filter((x) => x.tier === "BEATS RANDOM ONLY"), cant = ps.filter((x) => x.tier.startsWith("cannot")); return (
+              <p className="dc-sub" data-el="DC-COMBO-POOLS" data-pools={ps.length} data-money={money.length} data-beat={beat.length} data-cannot={cant.length} data-names={ps.reduce((a, x) => a + x.tonight_count, 0)}>
+                Factor pools on the {day(cpool._meta.session)} close: {ps.length} pools, {money.length} made money in the replay, so no names are listed; {beat.map((x) => `${x.words} beats a random stock (${x.tonight_count} names tonight, counted)`).join("; ") || "none beats a random stock"}; {cant.length} too small to judge; the rest no advantage shown.</p>); })()}
+            <Finding id="combo_tonight" />
+            <div className="dc-wl" data-el="DC-WATCH-LISTS">{Object.entries(watchF.lists).map(([k, l]) => <span key={k} className="dc-wl-r" data-list={k} data-names={l.names_tonight} data-label={l.label}><b>{FND?.findings?.list_tiers?.names?.[k] ?? "a list"}</b><em data-share="label">{l.names_tonight} names tonight, none listed · {l.record}</em></span>)}</div>
+          </Card>) : null}
 
           <Card el="DC-ROUTER" span="is-12" title="Tonight’s market state decides which rules run" sub={<>One square per rule, in four coach lanes · the state switches rules on and off and changes how a trade is managed · flip the state to see the other playbook · coach rules are untested here: they point attention, the edge card below is the evidence</>}>
             <Router t={teachers} x={exits} smallMid={(d.ds?.state?.effective_state as string | undefined) ?? null} />
@@ -274,6 +310,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
 
           <Card el="DC-EDGE" span="is-7" title="What works in this market" sub={<>Average result a trade for each setup type, after costs, every trade since 2020 · line = likely range · R = the risk you took</>}
             side={<Seg label="Market" value={reg} set={setReg} options={REG.map((r) => [r, `${cap1(REGIME_WORD[r]!)}${r === tonightReg ? " · now" : ""}`] as [string, string])} />}>
+            <p className="dc-sub" data-el="DC-EDGE-OLDER"><OlderStudy /></p>
             {eb ? <EdgeBars fams={fams} regime={reg} fam={fam} setFam={setFam} /> : <p className="dc-empty" data-missing="1">Edge book not built tonight.</p>}
             {eb && <><h3 className="dc-h3 dc-mt2">How each type changes as the market changes</h3><EdgeSlopes fams={fams} tonight={tonightReg} fam={fam} setFam={setFam} /></>}
             {eb && (fams.find((f) => f.family === fam) ?? best ?? fams[0]) && <EdgeDetail f={(fams.find((f) => f.family === fam) ?? best ?? fams[0])!} regime={reg} onOpen={onOpen} />}
@@ -297,6 +334,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
           <Card el="DC-WATCHLIST" span="is-12" title={focus.length ? `${focus.length === 1 ? "One name" : `${focus.length} names`} to watch` : "Nothing to watch tonight"}
             sub={focus.length ? <>Ranked by confidence, 0–100 · each bar is one day · dark line = trigger, green band = still buyable, dashed = stop · click a card to chart and size it</> : "No name is at a trigger in a setup type that works in this market."}
             side={<button type="button" className="dc-ghost" onClick={() => onNav("setups")}>all setups →</button>}>
+            <Finding id="descriptive_list" share />
             <div className="dc-watches" data-el="DC-WATCHES">{focus.map((r) => <WatchCard key={r.s} r={r} set={barsets[r.s]} teachers={teachers} sel={r.s === cur?.s} dim={!!fam && !!r.family && r.family !== fam} onSelect={() => setSel(r.s)} />)}</div>
             {cur && <div className="dc-chart" data-el="DC-CHART-BOX"><h3 className="dc-chart-h">{cur.s}<span className="dc-sub">{cur.setup} · one bar a day</span></h3>
               <Candles key={cur.s} sym={cur.s} last={cur.last} el="DC-CHART" height={300} levels={[{ k: "trigger", price: cur.trigger, tone: "trigger" }, { k: "buy up to", price: cur.max_buy, tone: "zone" }, { k: "stop", price: cur.stop, tone: "stop" }]} /></div>}

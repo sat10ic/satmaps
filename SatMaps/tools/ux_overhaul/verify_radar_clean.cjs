@@ -275,6 +275,10 @@ const comp = (a) => (a.some((v) => !isNum(v)) ? null : (a.reduce((p, v) => p * (
   if (ov.doc > ov.vw) console.log(`NOTE  390: the document is ${ov.doc} px wide because of the navigation shell (outside this screen, being redesigned by another agent)`);
   check(await P.locator('[data-el=RC-ROT] .rc-rdot').count() === want.length && await P.locator('[data-el=RC-TELLS] .rc-tell').count() === rowsSub.length, '390: every theme dot and every tell row kept');
 
+  // ---- study findings (14 Nov 2026): every evidence line = findings.json (numbers, verdict, colour role, window); see finding_checks.cjs
+  { const { checkFindings } = require('./finding_checks.cjs'); const Fp = await open('clean'); await Fp.waitForSelector('main.dc p.cl-fnd[data-finding], main.dc .cl-ftrio-cell[data-finding]', { timeout: 30000 }).catch(() => {});
+    const L = await checkFindings(Fp, check, 'study findings: ', ['sign_group_sympathy']);
+  }
   check(errs.length === 0, 'no page error on the clean look', errs);
   console.log(pass + ' of ' + (pass + fail) + ' PASS'); await b.close(); process.exit(fail ? 1 : 0);
 })();

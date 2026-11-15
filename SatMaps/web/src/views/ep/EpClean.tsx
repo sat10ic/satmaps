@@ -16,6 +16,7 @@ import { brokeShare, buyRows, day2, day2History, epVerdict, HORIZON_TICK, HORIZO
 import { dm, ST_HOVER, TYPE_PLAIN, type MoodCal, type MState, type ShowF, type SortF, type StF, type Strip, type TypF } from "./EpV2";
 import type { EpData, EpEvent } from "./EpScreen";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
+import { Finding } from "@/views/clean/Finding";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -90,6 +91,7 @@ export function EpClean(p: EpCleanProps) {
       <div className="dc-grid">
         <Card el="EC-HOLDC" span="is-5" title={`1 · ${nHold} of ${R.length} recent jumps still hold; ${G[2]!.items.length} gave it all back`}
           sub="Every stock that jumped in the last 60 sessions, by where today's close sits against its jump day · click a part of the bar to show only those in card 4">
+          <Finding id="sign_results_filed" />
           <Holders R={R} share={share} stF={p.stF} setStF={p.setStF} onOpen={onOpen} />
         </Card>
 
@@ -101,6 +103,8 @@ export function EpClean(p: EpCleanProps) {
 
         <Card el="EC-BUYC" span="is-12" title={buys.length ? `3 · ${buys.length} jumps can still be bought; ${buys[0]!.s} is closest to its stop, ${buys[0]!.risk.toFixed(0)}% below today's close` : "3 · None can be bought today"}
           sub="Daily candles · shaded column = the jump day · teal band = buy zone, within 1 usual day's move of the jump-day close · dashed amber line = the jump-day low, the stop">
+          <Finding id="list_day_two" />
+          <Finding id="buy_stop_capture" />
           <BuyCards rows={buys} onOpen={onOpen} />
           <BuyList rows={buys} onOpen={onOpen} />
         </Card>

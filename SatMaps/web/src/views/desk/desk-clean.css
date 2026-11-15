@@ -297,3 +297,14 @@
 /* chart boxes (13 Nov 2026): charts lay out at their real width (useFitW); on a phone a chart keeps its minimum width and its box scrolls sideways */
 .dc-svgx { min-width: 0; }
 @media (max-width: 760px) { .dc-svgx { overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; } }
+/* leader lanes on paper and tonight's study lists (14 Nov 2026) */
+.dc-card.is-6 { grid-column: span 6; }
+.dc-pa { display: flex; flex-direction: column; }
+.dc-pa-r { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 150px; gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--dc-line); font-size: 13px; }
+.dc-pa-n { font-weight: 600; overflow-wrap: anywhere; } .dc-pa-n em, .dc-pa-v em { display: block; font-style: normal; font-weight: 400; font-size: 12px; color: var(--dc-ink3); }
+.dc-pa-t { display: block; height: 10px; border-radius: 5px; background: var(--dc-grey-soft); overflow: hidden; } .dc-pa-t i { display: block; height: 100%; background: var(--dc-teal); }
+.dc-pa-v { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dc-wl { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; } .dc-wl-r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; padding: 4px 0; border-top: 1px solid var(--dc-line); font-size: 13px; }
+.dc-wl-r b { font-weight: 600; } .dc-wl-r em { font-style: normal; color: var(--dc-ink2); font-size: 12.5px; }
+@media (max-width: 1100px) { .dc-card.is-6 { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .dc-pa-r { grid-template-columns: minmax(0, 1fr) 120px; } .dc-pa-n { grid-column: 1 / -1; } .dc-wl-r { grid-template-columns: minmax(0, 1fr); gap: 0; } }

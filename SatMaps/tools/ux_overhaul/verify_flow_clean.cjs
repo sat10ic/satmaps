@@ -207,6 +207,12 @@ const sq = (s) => (s || '').replace(/\s+/g, ' ').trim();
   check(tones.edge === hex(tones.teal) && tones.down === hex(tones.amber), 'colour roles: tight-and-strong = teal, groups falling = amber', tones);
   const P = await open('clean', 390); const ov = await P.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   check(ov[0] <= ov[1], 'no horizontal overflow at 390', ov);
+  // ---- study findings (14 Nov 2026): every evidence line = findings.json (numbers, verdict, colour role, window); see finding_checks.cjs
+  { const { checkFindings } = require('./finding_checks.cjs'); const Fp = await open('clean'); await Fp.waitForSelector('main.dc p.cl-fnd[data-finding], main.dc .cl-ftrio-cell[data-finding]', { timeout: 30000 }).catch(() => {});
+    const L = await checkFindings(Fp, check, 'study findings: ', ['tightness', 'sign_compression', 'combo_vcp', 'descriptive_list']);
+    for (const el of ['FC-STACKC', 'FC-EDGEC']) check((await Fp.locator(`[data-el=${el}] p.cl-fnd[data-finding=descriptive_list]`).count()) === 1, `study findings: owner's line (descriptive list, no measured net edge) on ${el}`);
+    check(L.some((x) => x.id === 'tightness' && x.mode === 'note') && (await Fp.locator('.dc-head p.cl-fnd[data-mode=note][data-finding=tightness]').count()) === 1, 'study findings: the page head says coiling is a description, not a sign a move is near (tightness note)');
+  }
   check(errs.length === 0, 'no page error', errs);
   console.log(pass + ' of ' + (pass + fail) + ' PASS'); await b.close(); process.exit(fail ? 1 : 0);
 })();

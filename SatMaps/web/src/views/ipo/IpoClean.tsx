@@ -17,6 +17,7 @@ import { CHECK_WORDS, CLASS_LABEL, fmtP, isWorth, nearHover, phraseOf, pivotWord
 import { IPO_LANE_ID, LANE_CLASS, actionWords, moodRows, type IpoCal, type IpoMState, type IpoStrip, type MoodRow } from "./IpoV2Face";
 import { changedGroups } from "./IpoTilesV2";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
+import { Finding, FindingTrio, OlderStudy } from "@/views/clean/Finding";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -84,7 +85,7 @@ export function IpoClean(p: IpoCleanProps) {
         <Tile el="IC-T-WORTH" tone="teal" label="Worth watching tonight" value={p.nNear ? <>{p.worthN}<small>{` of ${p.nNear}`}</small></> : "0"} sub={p.nNear ? "near their 20-session high and rated Watch or setup ready" : "no listing is near its 20-session high tonight"} />
         <Tile el="IC-T-ONLY" label="Only near their high" value={only} sub="within 5% below the 20-session high tonight, not rated Watch" />
         <Tile el="IC-T-WORKS" tone={now?.works ? "teal" : "ink"} label="Shallow-narrow base, this market" value={now ? now.verdict.replace(/ in \w+ markets$/, "") : "–"}
-          sub={now ? `${now.mood} markets · ${now.n ?? 0} past cases, 20 sessions later` : "no study by market mood yet"} />
+          sub={<>{now ? `${now.mood} markets · ${now.n ?? 0} past cases, 20 sessions later` : "no study by market mood yet"}<OlderStudy /></>} />
         <Tile el="IC-T-TONIGHT" label="Shallow-narrow setups tonight" value={lane ? lane.tonight_count ?? 0 : "–"} sub={lane ? `by the study's rule · ${sn.length} listings have this base today` : "no study lane tonight"} />
         <Tile el="IC-T-REST" label="Resting in a base" value={<>{p.nBase}<small>{` of ${p.real.length}`}</small></>} sub={`IPOs ${win}, today`} />
         <Tile el="IC-T-ABOVE" tone={p.nAbovePrice * 2 >= p.nPriced ? "teal" : "amber"} label="Above their IPO price" value={<>{p.nAbovePrice}<small>{` of ${p.nPriced}`}</small></>} sub={`IPOs ${win}, today's close`} />
@@ -100,11 +101,13 @@ export function IpoClean(p: IpoCleanProps) {
 
         <Card el="IC-MAPC" span="is-7" title={sn.length ? `2 · ${sn.length} ${sn.length === 1 ? "listing has" : "listings have"} a shallow and narrow base: ${listWords(sn.map((x) => x.s))}` : "2 · No listing has a shallow and narrow base today"}
           sub={`One dot per IPO ${win} · across = base width in sessions since its high · down = how far it fell from that high · shaded = shallow and narrow (up to ${p.classRules?.shallowMaxDepth ?? 20}% deep, ${p.classRules?.shallowNarrowMaxD ?? 15} sessions or fewer)`}>
+          <Finding id="combo_vcp" />
           <BaseMap L={p.real as IX[]} rules={p.classRules} cards={new Set(cards.map((x) => x.s))} onOpen={onOpen} />
         </Card>
 
         <Card el="IC-RECORDC" span="is-5" title={now ? `3 · The shallow-narrow base: ${now.verdict.charAt(0).toLowerCase()}${now.verdict.slice(1)} (${now.n ?? 0} past cases)` : "3 · Does the shallow-narrow base work in this market?"}
           sub={`Past shallow-narrow bases, gain over random picks 20 sessions later, by market mood${rows.find((r) => r.asof) ? ` · studies to ${short(rows.find((r) => r.asof)?.asof)}` : ""}`}>
+          <FindingTrio type="YOUNG" el="IC-YOUNG-TRIO" />
           <Record rows={rows} mood={mood} lane={lane} cards={cards} />
         </Card>
 

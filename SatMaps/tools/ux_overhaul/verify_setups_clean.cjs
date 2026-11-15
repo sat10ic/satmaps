@@ -178,6 +178,15 @@ const nums = (s) => ((s || '').replace(/−/g, '-').match(/-?\d[\d,]*(?:\.\d+)?/
   check(cut.length === 0, 'nothing on the clean face runs past the 390 edge', cut);
   const inner = await P.$$eval('main.sc *', (e) => e.filter((x) => !x.closest('[data-el=SC-MORE]') && getComputedStyle(x).display !== 'none' && x.scrollWidth > x.clientWidth + 1).map((x) => x.className).slice(0, 5));
   check(inner.length === 0, 'no clipped inner overflow on the clean face at 390', inner);
+  // ---- study findings (14 Nov 2026): every evidence line = findings.json (numbers, verdict, colour role, window); see finding_checks.cjs
+  { const { checkFindings } = require('./finding_checks.cjs'); const Fp = await open('clean'); await Fp.waitForSelector('main.dc p.cl-fnd[data-finding], main.dc .cl-ftrio-cell[data-finding]', { timeout: 30000 }).catch(() => {});
+    const L = await checkFindings(Fp, check, 'study findings: ', ['stalk_fires', 'combo_vcp', 'descriptive_list']);
+    { const dk = await Fp.$$eval('[data-el=SC-DESK] p.cl-fnd[data-finding]', (e) => e.map((x) => x.dataset.finding));
+      check(JSON.stringify(dk) === JSON.stringify(['descriptive_list', 'combo_vcp']), 'study findings: SC-DESK (conviction-desk names) carries the owner\'s line and the contraction line, not the stalk-list line', dk); }
+    check((await Fp.locator('[data-el=SC-DESK] [data-older-study]').count()) === 1, 'study findings: SC-DESK title (tested edge here) says its claim comes from an older study file, not the replay');
+    check((await Fp.locator('[data-el=SC-DESK] p.cl-fnd[data-finding=descriptive_list]').count()) === 1, "study findings: owner's line (descriptive list, no measured net edge) on SC-DESK");
+    check((await Fp.locator('[data-el=SC-T-EDGE] [data-older-study]').count()) === 1, 'study findings: tile SC-T-EDGE says its claim comes from an older study file, not the replay');
+  }
   check(errs.length === 0, 'no page error', errs);
   console.log(pass + ' of ' + (pass + fail) + ' PASS'); await b.close(); process.exit(fail ? 1 : 0);
 })();

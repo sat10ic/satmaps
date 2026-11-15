@@ -17,6 +17,7 @@ import { useWidth } from "@/views/command/commandFace";
 import { FLOW_V2_EXPLAIN, FLOW_V2_STATE_TAG, FLOW_V2_WATCH, HEAT_N, dotKind, fx1, swarm, tx, type GroupRow, type Stack } from "./flowV2";
 import { edgeHover, hoverOf, placeAll, specialFlag, type MoodCal, type MState, type Strip } from "./FlowV2Blocks";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
+import { Finding } from "@/views/clean/Finding";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -60,6 +61,7 @@ export function FlowClean(p: FlowCleanProps) {
           {!p.marketReady ? <p className="dc-meta">Market read loading.</p> : !ds && !ms ? <p className="dc-meta" data-missing="1">Market read not built tonight.</p> :
             <p className="dc-meta" data-el="FC-META">{`${day(coil?.asOf ?? p.session)} close · `}<span data-el="FC-HEAD-SMALL" title={`decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${breadthSentence(p.breadth)} (setups.json regime.breadthPct).`}>{tierHeadline(eff, "small")}</span>{" · "}<span data-el="FC-HEAD-LARGE">{large}</span></p>}
           <p className="cl-signal" data-el="FC-VERDICT" title="No coil or tightness lane in decision_strip.json lanes, and no study of coils by market mood yet, so the proof word cannot be higher. Evidence words live in LAB.">Coil signal: <b className={/^Works/.test(p.verdict) ? "is-up" : /^Not working/.test(p.verdict) ? "is-dn" : ""}>{p.verdict}</b>{` · ${FLOW_V2_WATCH}.`}</p>
+          <Finding id="tightness" mode="note" />
       </PageHead>
 
       <div className="dc-tiles" data-el="FC-TILES">
@@ -76,6 +78,7 @@ export function FlowClean(p: FlowCleanProps) {
       <div className="dc-grid">
         <Card el="FC-STACKC" span="is-12" title={stack ? `1 · ${stack.coiling} of ${stack.total} names are coiling today; ${stack.tightAll} are tight, ${stack.edges} of them also strong` : "1 · How much of the list is coiling?"}
           sub={<span data-explains="flow">{`Every name on the list by its tightness score today, wider at the left, tighter at the right · coiling = ${DEFINITIONS.coiled} or less, tight = ${DEFINITIONS.tight} or less, ultra tight = ${DEFINITIONS.ultra} or less`}</span>}>
+          <Finding id="descriptive_list" share />
           {stack && coil ? <StackBars s={stack} missing={coil.missing} /> : <p className="dc-empty">Flow list loading.</p>}
         </Card>
 
@@ -86,11 +89,14 @@ export function FlowClean(p: FlowCleanProps) {
 
         <Card el="FC-EDGEC" span="is-7" title={edges.length ? `3 · ${plural(edges.length, "name is", "names are")} tight and strong; ${edges[0]!.s} is the tightest at ${fx1(edges[0]!.rmvTrue)}` : "3 · No name is both tight and strong today"}
           sub={<span data-explains="flow">{`The shaded corner, zoomed: every tight-and-strong name labelled · ring = tightest zone (tight and strength ${DEFINITIONS.tightestStrength}+ over 3 months)`}</span>}>
+          <Finding id="descriptive_list" share />
+          <Finding id="sign_compression" />
           {coil ? <Edges m={coil} flag={flag} onOpen={onOpen} /> : <p className="dc-empty">Flow list loading.</p>}
         </Card>
 
         <Card el="FC-SHORTC" span="is-12" title={edges.length >= 3 ? `4 · ${edges[0]!.s}, ${edges[1]!.s} and ${edges[2]!.s} have the narrowest daily ranges of the strong names today` : edges.length ? `4 · ${edges.map((e) => e.s).join(" and ")} on the daily chart` : "4 · No tight and strong name to chart today"}
           sub="Daily candles, last 40 sessions, tightest first · shaded band = high to low of the last 10 sessions: the range the name is coiling in">
+          <Finding id="combo_vcp" />
           {coil ? <Shortlist m={coil} px={p.px} flag={flag} onOpen={onOpen} /> : <p className="dc-empty">Flow list loading.</p>}
         </Card>
 

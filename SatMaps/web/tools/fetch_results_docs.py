@@ -6,7 +6,7 @@ Targets: results filings in design/data/feeds/ep_earnings_merged.jsonl (the file
 the three timing versions (i)-(iii) of study 2. The study's own counts (2,885 / 3,313 / 3,320) are those filings restricted to its liquid
 universe, which needs the price store and is not rebuilt here, so this list is a superset.
 
-Fetch rules: one request at a time, >= 3 s apart plus 0-2 s jitter, honest User-Agent naming a research fetcher, documents saved under
+Fetch rules: one request at a time, >= 3 s apart plus 0-2 s jitter, the browser-style User-Agent + Referer that cloud_sync.py sends (owner 14 Nov), no cookies, documents saved under
 OUT (never in git), resumable (state.jsonl: one line per URL attempted). Hard stop: 3 consecutive refusals (HTTP 403/429/5xx, empty reply,
 connection reset). Refusals are never retried in the same run.
 
@@ -24,7 +24,8 @@ FEED = ROOT / "design" / "data" / "feeds" / "ep_earnings_merged.jsonl"
 WINDOW = ("2025-06-16", "2026-11-12")          # study 2 signal window (explosion_signs.json _meta.signal_window)
 TIMINGS = ("After", "Holiday")                 # versions (i)-(iii): public after the close / on a non-trading day before t+1
 HOST = "https://nsearchives.nseindia.com/"
-UA = "research-fetcher/1.0 (personal study; paced 1 request per 3+ s)"
+UA = "Mozilla/5.0 (X11; Linux x86_64)"           # owner 14 Nov: "Allow the browser-style header here." Same header as cloud_sync.py
+REFERER = "https://www.nseindia.com/"
 GAP_S, JITTER_S, MAX_REFUSALS = 3.0, 2.0, 3
 
 
@@ -73,7 +74,7 @@ def fetch(T, out):
         if wait > 0: time.sleep(wait)
         last = time.time(); rec = dict(t, doc=doc_name(t["url"]), at=time.strftime("%Y-%m-%dT%H:%M:%S"))
         try:
-            req = urllib.request.Request(t["url"], headers={"User-Agent": UA, "Accept": "application/pdf,*/*"})
+            req = urllib.request.Request(t["url"], headers={"User-Agent": UA, "Referer": REFERER, "Accept": "application/pdf,*/*"})
             with urllib.request.urlopen(req, timeout=60) as r:
                 b = r.read(); rec.update(status=r.status, bytes=len(b), ctype=r.headers.get("Content-Type"))
             (out / "docs" / rec["doc"]).write_bytes(b); refusals = 0

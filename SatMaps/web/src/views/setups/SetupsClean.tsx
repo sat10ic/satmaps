@@ -17,6 +17,7 @@ import type { ConvictionFile } from "@/views/desk/Conviction";
 import { SK } from "./sketches";
 import { GATE_WORD, type GateCount, type V2Cal, type V2MState, type V2Row, type V2Strip } from "./SetupsV2";
 import { ledgerView, ledX, ruler, SUB_FACE, subFaceWord, swarm, trigX, triggerDots, TRIG_MAX, TRIG_MIN, weakFace, type CoachRow, type FunnelStep, type MoodBar } from "./setupsV2Data";
+import { Finding, OlderStudy } from "@/views/clean/Finding";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "./setups-clean.css";
@@ -265,7 +266,7 @@ export function SetupsClean(p: SetupsCleanProps) {
 
         <div className="dc-tiles" data-el="SC-TILES">
           <Tile el="SC-T-READY" tone="ink" label="Ready tonight" value={p.readyN} sub={`pass the four hard checks · ${rows.length} on the desk`} />
-          <Tile el="SC-T-EDGE" tone={dc ? (dc.with_edge_here ? "teal" : "amber") : "ink"} label="Desk names with an edge here" value={dc ? <>{dc.with_edge_here}<small> of {dc.total}</small></> : "–"} sub={dc ? `setup type tested in a ${smallMood ?? "this"} market` : "edge book not built tonight"} />
+          <Tile el="SC-T-EDGE" tone={dc ? (dc.with_edge_here ? "teal" : "amber") : "ink"} label="Desk names with an edge here" value={dc ? <>{dc.with_edge_here}<small> of {dc.total}</small></> : "–"} sub={<>{dc ? `setup type tested in a ${smallMood ?? "this"} market` : "edge book not built tonight"}<OlderStudy /></>} />
           <Tile el="SC-T-WATCH" tone="teal" label="Top watch name" value={focus[0]?.s ?? "–"} sub={focus[0] ? `confidence ${focus[0].score} of 100 tonight` : "watch list not built tonight"} />
           <Tile el="SC-T-CHECK" tone="amber" label="Stops the most names" value={worst ? worst.name : "–"} sub={worst ? `${worst.g.fail} of ${worst.g.total} liquid names fail it tonight` : "checks not in tonight’s file"} />
           <Tile el="SC-T-STOP" tone="amber" label="Past triggers stopped out" value={St.n ? <>{pc(St.stopped)}<small> in 100</small></> : "–"} sub={`of ${St.n} triggers, last ${p.trig.sessions} sessions`} />
@@ -298,7 +299,9 @@ export function SetupsClean(p: SetupsCleanProps) {
           </Card>
 
           <Card el="SC-DESK" span="is-12" title={`${rows.length} ${rows.length === 1 ? "name" : "names"} on the desk tonight; ${dc ? (dc.with_edge_here === 0 ? "none is in a setup type with a tested edge here" : `${dc.with_edge_here} of ${dc.total} in a setup type with a tested edge here`) : "edge not read"}`}
-            sub={<span data-el="SC-DESK-H"><span title={p.basisHover}>{p.basis}</span> · all states (no per-mood data yet) · {Object.entries(byVerdict).map(([v, n]) => `${v}: ${n}`).join(" · ")} · candles = last 40 sessions, one a day · shaded = between buy and out</span>}>
+            sub={<><span data-el="SC-DESK-H"><span title={p.basisHover}>{p.basis}</span> · all states (no per-mood data yet) · {Object.entries(byVerdict).map(([v, n]) => `${v}: ${n}`).join(" · ")} · candles = last 40 sessions, one a day · shaded = between buy and out</span>{" · "}<OlderStudy /></>}>
+            <Finding id="descriptive_list" share />
+            <Finding id="combo_vcp" />
             {rows.length ? <div className="sc-desk" data-el="SC-DESK-CARDS">{rows.map((x) => { const b = pick(x.s); return <DeskName key={x.s} x={x} bars={b.bars} src={b.src} edge={edgeWord[x.s]} onOpen={onOpen} onNav={onNav} />; })}</div> : <p className="dc-empty">No name is on the desk tonight.</p>}
             <p className="dc-legend sc-lvkey"><span><i className="sc-ln is-buy" />buy</span><span><i className="sc-ln is-stop" />out below</span><span><i className="sc-ln is-mother" />base top</span><span><i className="sc-ln is-sell" />first sell</span><span><i className="is-teal" />edge here</span><span><i className="is-grey" />no tested edge here</span><span><b className="sc-rk sc-rk-key is-near">#</b>outlined rank = one check is near</span></p>
           </Card>
@@ -328,6 +331,7 @@ export function SetupsClean(p: SetupsCleanProps) {
 
           <Card el="SC-TRIGGERS" span="is-5" title={St.n ? `${pc(St.stopped)} in 100 past triggers hit their stop; ${pc(St.up1)} in 100 reached +1 risk-unit` : "No past triggers yet"}
             sub={`Every trigger of the last ${p.trig.sessions} sessions, by its result at the last close in risk-units (1 = the distance from buy to stop) · all states (no per-mood data yet)`}>
+            <Finding id="stalk_fires" />
             <TrigHist {...p.trig} />
           </Card>
 

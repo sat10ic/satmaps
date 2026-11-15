@@ -204,6 +204,19 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
     check(ov <= 0, `${t} no horizontal overflow`, ov);
     const small = await page.evaluate(() => [...document.querySelectorAll('main.dc *')].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 11.5 && e.getClientRects().length).length);
     check(small === 0, `${t} no text below 11.5 px`, small);
+    /* study findings (14 Nov 2026): every evidence line = findings.json; the leader-lane paper card and tonight's study lists = their files */
+    { const { checkFindings } = require('./finding_checks.cjs'); await page.waitForSelector('main.dc p.cl-fnd[data-finding]', { timeout: 30000 }).catch(() => {});
+      await checkFindings(page, check, `${t} study findings: `, ['stalk_list', 'stalk_fires', 'paper_forward', 'tonight_lists', 'combo_tonight', 'descriptive_list']);
+      for (const el of ['DC-WATCHLIST', 'DC-STALK']) check((await page.locator(`[data-el=${el}] p.cl-fnd[data-finding=descriptive_list]`).count()) === 1, `${t} owner's line (descriptive list, no measured net edge, tightness numbers) on ${el}`);
+      if (await page.locator('[data-el=DC-STALK-EARLY]').count()) check((await page.locator('[data-el=DC-STALK-EARLY] [data-older-study]').count()) === 1, `${t} DC-STALK-EARLY (that type made ... since 2020) says its claim comes from an older study file, not the replay`);
+      for (const el of ['DC-T-TYPES', 'DC-T-BEST']) check((await page.locator(`[data-el=${el}] [data-older-study]`).count()) === 1, `${t} tile ${el} says its claim comes from an older study file, not the replay`);
+      { const CPj = data('combo_pool.json'), ps = Object.values(CPj.pools), e = page.locator('[data-el=DC-COMBO-POOLS]');
+        check(Number(await e.getAttribute('data-pools')) === ps.length && Number(await e.getAttribute('data-beat')) === ps.filter((x) => x.tier === 'BEATS RANDOM ONLY').length && Number(await e.getAttribute('data-money')) === ps.filter((x) => x.tier === 'MAKES MONEY').length && Number(await e.getAttribute('data-names')) === ps.reduce((a, x) => a + x.tonight_count, 0), `${t} factor pool counts on tonight's study lists card = combo_pool.json`); }
+      const LA = data('paper_ledger_asym.json'), got = await page.$$eval('[data-el=DC-PAPER-ASYM-ROWS] [data-lane]', (els) => els.map((e) => [e.dataset.lane, +e.dataset.waiting, +e.dataset.open, +e.dataset.closed, +e.dataset.closedPicked, e.dataset.mean]));
+      check(got.length === LA.summary.length && LA.summary.every((x, i) => JSON.stringify(got[i]) === JSON.stringify([x.lane, x.waiting, x.open, x.closed, x.closed_picked, x.mean_r_final_net == null ? '' : String(x.mean_r_final_net)])), `${t} leader-lane paper card = paper_ledger_asym.json summary`, got);
+      const BD = data('asym_board.json'), WT = data('explosion_watch.json'), bl = await page.locator('[data-el=DC-BOARD-LINE]').first(), wl = await page.$$eval('[data-el=DC-WATCH-LISTS] [data-list]', (els) => els.map((e) => [e.dataset.list, +e.dataset.names, e.dataset.label]));
+      check(Number(await bl.getAttribute('data-edge')) === BD.edge.length && Number(await bl.getAttribute('data-lead')) === BD.lead.names_in_lead_rows_tonight && JSON.stringify(wl) === JSON.stringify(Object.entries(WT.lists).map(([k, l]) => [k, l.names_tonight, l.label])), `${t} tonight's study lists card = asym_board.json and explosion_watch.json`, wl);
+    }
     check(errors.length === 0, `${t} no page or console errors`, errors.slice(0, 2));
     await ctx.close();
   }

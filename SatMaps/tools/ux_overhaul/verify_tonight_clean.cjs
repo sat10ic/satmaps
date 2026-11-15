@@ -64,6 +64,12 @@ const nums = (s) => ((s || '').match(/-?\d[\d,]*(?:\.\d+)?/g) || []).map((x) => 
   check(await C.$$eval('.t2-block, .t2-band, .t2-grid', (e) => e.length) === 0, 'no classic block left on the clean page');
   const P = await open('clean', 390); const ov = await P.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   check(ov[0] <= ov[1], 'no horizontal overflow at 390', ov);
+  // ---- study findings (14 Nov 2026): every evidence line = findings.json (numbers, verdict, colour role, window); see finding_checks.cjs
+  { const { checkFindings } = require('./finding_checks.cjs'); const Fp = await open('clean'); await Fp.waitForSelector('main.dc p.cl-fnd[data-finding], main.dc .cl-ftrio-cell[data-finding]', { timeout: 30000 }).catch(() => {});
+    const L = await checkFindings(Fp, check, 'study findings: ', ['average_stock', 'sign_delivery', 'descriptive_list']);
+    check((await Fp.locator('[data-el=TN-OPEN] p.cl-fnd[data-finding=descriptive_list]').count()) === 1, "study findings: owner's line (descriptive list, no measured net edge) on the watch list card");
+    check((await Fp.locator('[data-el=TN-T-WORKS] [data-older-study]').count()) === 1, 'study findings: tile TN-T-WORKS says its claim comes from an older study file, not the replay');
+  }
   check(errs.length === 0, 'no page error', errs);
   console.log(pass + ' of ' + (pass + fail) + ' PASS'); await b.close(); process.exit(fail ? 1 : 0);
 })();

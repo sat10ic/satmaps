@@ -23,6 +23,7 @@ import { edgeAction, type EdgeBookFile } from "@/views/desk/EdgeBook";
 import { useJson, type TeachersFile } from "@/views/desk/Router";
 import type { ConvictionFile } from "@/views/desk/Conviction";
 import { Drawers, type Ledgers, type MoodCal, type MState, type PosFile, type Strip } from "./TonightV2";
+import { Finding, OlderStudy } from "@/views/clean/Finding";
 import "@/views/desk/desk-clean.css";
 import "./tonight-clean.css";
 
@@ -106,7 +107,7 @@ export function TonightClean({ ds, cal, ms, led, pos, posReady, ready, mult, bra
         <div className="dc-tiles" data-el="TN-TILES">
           <Tile el="TN-T-SIZE" tone={stopI === 3 ? "teal" : stopI === 0 ? "amber" : "ink"} label="Size for a new buy" value={stopI == null ? "–" : cap1(SIZE_STOPS[stopI]!.word)} sub={stopI == null ? "size not read tonight" : stopI === 3 ? "your usual amount a trade" : stopI === 0 ? "no new buys tonight" : "of your usual amount a trade"} />
           <Tile el="TN-T-BREADTH" label="Above their 50-day average" value={pct == null ? "–" : <>{Math.round(pct)}<small> of 100</small></>} sub={pct == null ? "breadth not read today" : `${breadthWord(pct)} · weak under 40, strong over 60`} />
-          <Tile el="TN-T-WORKS" tone={nW ? "teal" : "amber"} label="Setup types that work now" value={lv ? <>{nW}<small> of {nL}</small></> : "–"} sub={lv ? `in ${mood} markets · ${lv.thin.length} lack proof` : "no study by market state yet"} />
+          <Tile el="TN-T-WORKS" tone={nW ? "teal" : "amber"} label="Setup types that work now" value={lv ? <>{nW}<small> of {nL}</small></> : "–"} sub={<>{lv ? `in ${mood} markets · ${lv.thin.length} lack proof` : "no study by market state yet"}<OlderStudy /></>} />
           <Tile el="TN-T-BUYERS" label="Unusual buying today" value={P ? unusualCount(P) : "–"} sub={!P ? (failed ? "scan did not run tonight" : "scan loading") : nAct === 0 ? "stocks · none is a buy yet" : `stocks · ${nAct} ready to buy`} />
           <Tile el="TN-T-WATCH" label="Top watch name" value={focus[0]?.s ?? "–"} sub={focus[0] ? `confidence ${focus[0].score} of 100 tonight` : "watch list not built tonight"} />
           <Tile el="TN-T-FREE" tone={meter?.blocked ? "amber" : "ink"} label="New trades free tomorrow" value={meter ? <>{meter.left}<small> of {meter.cap}</small></> : "–"} sub={meter ? (nOrders > 0 ? `${nOrders} pinned and ready` : "no order lined up") : "daily cap not read"} />
@@ -131,6 +132,7 @@ export function TonightClean({ ds, cal, ms, led, pos, posReady, ready, mult, bra
           <Card el="TN-WORKS" span="is-7" title={lv ? `2 · ${nW} of ${nL} setup types ${nW === 1 ? "works" : "work"} in ${mood} markets` : "2 · What works in this market?"}
             sub={lv ? <>Bar = extra move over a random stock in the 20 sessions after the signal, thin line = likely range · studies to {day(asof ?? undefined)} · paper trades since {day(since ?? undefined)}</> : undefined}
             side={lv ? <Seg label="Scope" value={all} set={setAll} options={[["state", "This market"], ["all", "All three"]]} /> : undefined}>
+            <Finding id="average_stock" lead="These verdicts: older study file. In the replay:" />
             {!lv ? <p className="dc-empty" data-missing="1">No study by market state yet · built when the nightly conditions setups by state.</p> : <div className="tn-lanes" data-el="TN-LANES" data-scope={all}>
               <div className="tn-lane tn-lane-h" aria-hidden="true"><span />{all === "all" ? <span className="tn-mood3">{MOODS.map((mm) => <span key={mm} className={mm === mood ? "is-now" : ""}>{mm}</span>)}</span> : <span className="tn-axis"><span>worse than random</span><span>better</span></span>}<span>paper trades</span><span>names tonight</span></div>
               {lv.proof.map((r) => lane(r, false))}
@@ -145,6 +147,7 @@ export function TonightClean({ ds, cal, ms, led, pos, posReady, ready, mult, bra
           <Card el="TN-BUYERS" span="is-5" title={!P ? "3 · Who had big buyers today?" : `3 · ${unusualCount(P)} stocks had big buyers; ${nAct === 0 ? "none is a buy yet" : `${nAct} ready to buy`}`}
             sub={P && urows.length ? <>Top six by big-buyer score · each cell is one of ten signs, measured against the stock’s own normal · every market state together (no per-state data yet)</> : undefined}
             side={<span className="dc-link"><button type="button" onClick={() => onNav("command")}>all of them in COMMAND →</button></span>}>
+            <Finding id="sign_delivery" />
             {!P ? <p className="dc-empty" data-missing="1">{failed ? "Big-buyer scan did not run tonight." : "Big-buyer scan loading."}</p> : !urows.length ? <p className="dc-empty">Quiet day: no stock had big buyers today.</p> : <div className="tn-buy" data-el="TN-BUY-ROWS">
               <div className="tn-brow tn-brow-h" aria-hidden="true"><span /><span className="tn-cells">{head.map((c) => <em key={c.key} title={c.name}>{c.name}</em>)}</span><span>score</span></div>
               {urows.map((r) => { const pr = prow(r.sym), sc = Math.round((pr?.score ?? 0) * 100), cells = pr ? excCells(pr) : [];
@@ -160,6 +163,7 @@ export function TonightClean({ ds, cal, ms, led, pos, posReady, ready, mult, bra
           <Card el="TN-OPEN" span="is-7" title={`4 · ${v.word}`} sub={<span data-el="TN-ACTION" data-src={ebAct ? "edge_book" : "decision_strip"}>{models.length > 0 ? `${v.why} ` : ""}{ebAct ?? actionLine(ds?.sentence.implication)}</span>}>
             {meter ? <div className="tn-cap" data-el="TN-CAP" data-left={meter.left} data-cap={meter.cap} title={`Trades today ${pos?.guardrails?.trade_caps?.today?.count ?? 0} of ${meter.cap} (daily cap) · ${meter.left} left for the next session`}>{meter.squares.map((q, i) => <i key={i} className={`is-${q}`} />)}<span>{meter.left} of {meter.cap} new trades free for the next session</span></div> : <p className="dc-empty">Daily cap not read.</p>}
             <h3 className="dc-h3 tn-h3">{models.length ? "My pinned list" : "Watch list"}</h3>
+            <Finding id="descriptive_list" share />
             {models.length > 0 ? <div className="tn-pins" data-el="TN-PINS" data-pinned={models.length}>{models.map((x) => <div className="tn-pin" key={x.sym} data-sym={x.sym} title={`${x.hover}\n${x.risk} · ${x.reason}`}>
               <button type="button" className="tn-sym" onClick={() => onOpen(x.sym)}>{x.sym}</button><span>{x.call}</span><span>buy above {rs(x.entry)}</span><span className="is-stop">out below {rs(x.stop)}</span>
               <button type="button" className="tn-unpin" onClick={() => toast(toggleSymbol(x.sym).toast)} aria-label={`Unpin ${x.sym}`}>unpin</button></div>)}</div>

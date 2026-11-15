@@ -21,6 +21,7 @@ import { coachEvidence } from "./CoachLanes";
 import { RowSpark } from "./RowSpark";
 import { coachLanes, heroNoFootprint, laneLabels, SIGN_KEYS, SIGN_NAME, stackLabels, useWidth, type CoachLane, type FpState, type TeachersDoc } from "./commandFace";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
+import { Finding, FindingTrio } from "@/views/clean/Finding";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "./command-clean.css";
@@ -92,6 +93,8 @@ export function CommandClean(p: CommandCleanProps) {
         <Card el="CC-RANKED" span="is-12" title={!P ? "1 · Who stood out today?" : !rows.length ? "1 · Quiet day: no stock stood out" : `1 · ${rows.length} stocks ${stood} today${top ? `; most common sign: ${SIGN_NAME[top.key]} (${top.n})` : ""}`}
           sub={P && rows.length ? "Each square is one of ten signs, measured against the stock’s own normal; teal = on today" : undefined}
           side={P && rows.length > p.cut ? <Seg label="How many names" value={scope} set={setScope} options={[["top", `Top ${p.cut}`], ["all", `All ${rows.length}`]]} /> : undefined}>
+          <Finding id="sign_delivery" />
+          <Finding id="sign_volume" />
           <Ranked {...p} scope={scope} setScope={setScope} />
         </Card>
 
@@ -101,10 +104,12 @@ export function CommandClean(p: CommandCleanProps) {
         </Card>
 
         <Card el="CC-INDC" span="is-7" title={!wm ? "3 · Industries with two or more names" : ind.stacks.length ? `3 · ${plural(ind.stacks.length, "industry has", "industries have")} two or more names; ${ind.stacks[0]!.ind} leads with ${ind.stacks[0]!.names.length}` : "3 · No industry has two or more names today"} sub="Bar length = signs on today, one segment per name">
+          <Finding id="sign_group_sympathy" />
           <Industries {...p} />
         </Card>
 
         <Card el="CC-DIPC" span="is-5" title={nDip == null ? "4 · Strong stocks that dipped" : `4 · ${plural(nDip, "strong stock", "strong stocks")} dipped; buying dips: ${dv.word.charAt(0).toLowerCase()}${dv.word.slice(1)}`} sub="Daily prices with the trigger and the stop">
+          <FindingTrio type="PULLBACK" el="CC-DIP-TRIO" />
           <Dipped {...p} />
         </Card>
 

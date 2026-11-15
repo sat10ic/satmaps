@@ -15,6 +15,7 @@ import { edgeCounts, EDGE_PTR_HOVER } from "./EdgeTable";
 import { bandDetail, brakeRule, curveHover, labRibbon, raceHover, type LabCal, type LabLedger, type LabStrip } from "./LabV2Face";
 import { heroSentence, ladder, ledgerRows, moodRows, MOODS, paperRace, studyRows, type LaneLike, type LedgerLaneLike, type MoodCell, type MoodRow, type Rung, type Square, type StudyLike, type StudyRow } from "./labV2";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
+import { toneOf, whereOf, useFindings, type FindingDoc, type FindingsFile, type Verdict, OlderStudy } from "@/views/clean/Finding";
 import "@/views/desk/desk-clean.css";
 import "@/views/command/command-clean.css";
 import "./lab-clean.css";
@@ -33,8 +34,8 @@ const plain = (n: string) => n.replace(/dip-buy/gi, "dip buying").replace(/\s*\/
 const LIFT_D: [number, number] = [-1, 3], R_D: [number, number] = [-1.1, 0.5], F_D: [number, number] = [-0.5, 0.7];
 
 /* ---- the evidence form: a bar from zero to the average, a thin likely-range line, zero marked ---- */
-function Ev({ mean, lo, hi, D, ring, fams }: { mean: number | null; lo: number | null; hi: number | null; D: [number, number]; ring?: number | null; fams?: { label: string; mean: number; hover: string }[] }) {
-  const z = pos(0, D), t = rangeTone(lo, hi);
+function Ev({ mean, lo, hi, D, ring, fams, tone }: { mean: number | null; lo: number | null; hi: number | null; D: [number, number]; ring?: number | null; fams?: { label: string; mean: number; hover: string }[]; tone?: string }) {
+  const z = pos(0, D), t = tone ?? rangeTone(lo, hi);
   return (
     <span className={`lc-ev is-${t}`} data-tone={t}>
       <i className="lc-ev-0" style={{ left: `${z}%` }} />
@@ -244,12 +245,234 @@ function LedgerCard({ L, failed }: { L: LabLedger | null; failed: boolean }) {
     </Card>);
 }
 
+/* ---- 0 · the two audited studies (13 and 14 Nov 2026): every value from findings.json (web/tools/build_findings.py) ---- */
+const TIER_WORD: Record<string, Verdict> = { "MAKES MONEY": "shown to make money", "BEATS RANDOM ONLY": "beats a random stock; not shown to make money", NOTHING: "no advantage shown", EDGE: "shown to make money", LEAD: "beats a random stock; not shown to make money", NONE: "no advantage shown" };
+const STATES = ["rising", "choppy", "falling"] as const;
+const RULE_IDS = ["rule_ignition", "rule_ignition_gated", "rule_first_push", "rule_group_push", "rule_quiet_buying", "rule_tight_above_cost", "stalk_list", "stalk_fires"];
+const TYPES: [string, string][] = [["YOUNG", "Recent listings"], ["BOUNCE", "Beaten-down stocks"], ["IN_MOTION", "Stocks already moving"], ["NEAR_HIGH", "Strong, near their high"], ["PULLBACK", "Strong, pulling back"], ["QUIET", "Quiet stocks (the rest)"]];
+const nv = (f: FindingDoc | undefined, k: string): number | null => { const v = f?.numbers?.[k]; return typeof v === "number" ? v : null; };
+const pc = (v: number | null, d = 1) => (v == null ? "–" : `${v.toFixed(d)}%`);
+function Vword({ v }: { v: Verdict }) { const t = toneOf(v); return <em className={`lc-vw is-${t}`} data-share="label" data-tone={t}>{v === "not_measured" ? "a description" : v}</em>; }
+function Not({ f, more }: { f: FindingDoc | undefined; more?: string }) {
+  const c = [f?.caveat, more].filter(Boolean).join(" ");
+  return c ? <p className="lc-fnot" data-el="LC-F-NOT" title={c}><b data-share="label">What this does not show:</b> {c}</p> : null;
+}
+function FSub({ f, q }: { f: FindingDoc | undefined; q: string }) { return <>{q} · <span data-share="label">replay, {f?.window ?? "window not read"}</span></>; }
+/** one labelled evidence bar, its value carried in data-* for verify_findings.cjs */
+function EvRow({ f, k, label, D, lo, hi, tone, ring, unit = "per ₹1 risked", cls }: { f: FindingDoc | undefined; k: string; label: ReactNode; D: [number, number]; lo?: string; hi?: string; tone?: string; ring?: string; unit?: string; cls?: string }) {
+  const v = nv(f, k), l = lo ? nv(f, lo) : null, h = hi ? nv(f, hi) : null, r = ring ? nv(f, ring) : null;
+  return (
+    <div className={`lc-frow ${cls ?? ""}`} data-finding={f?.id} data-key={k} data-v={v ?? ""} data-lo={l ?? ""} data-hi={h ?? ""} data-ring={r ?? ""} title={f?.headline}>
+      <span className="lc-fname">{label}</span>
+      <Ev mean={v} lo={l} hi={h} D={D} ring={r} tone={tone} />
+      <b className="lc-fval">{v != null ? sg(v) : "–"}<em data-share="label">{unit}</em></b>
+    </div>);
+}
+function PctRow({ f, k, label, max, tone }: { f: FindingDoc | undefined; k: string; label: string; max: number; tone: string }) {
+  const v = nv(f, k);
+  return <div className="lc-frow" data-finding={f?.id} data-key={k} data-v={v ?? ""}><span className="lc-fname" data-share="label">{label}</span><span className="lc-fpct"><i className={`is-${tone}`} style={{ width: `${v == null ? 0 : (v / max) * 100}%` }} /></span><b className="lc-fval">{pc(v)}</b></div>;
+}
+
+function FindingsSection({ F }: { F: FindingsFile }) {
+  const G = (id: string) => F.findings[id];
+  const zl = G("zero_line"), av = G("average_stock"), rp = G("random_picks"), tt = G("tightness"), mo = G("in_motion_20"), ld = G("leaders"), bh = G("buy_and_hold"),
+    ex = G("explosions_per_day"), lt = G("list_tiers"), d2 = G("list_day_two"), pf = G("paper_forward"), now = F._meta.tonight_state?.value ?? null;
+  const RD: [number, number] = [-0.6, 0.6];
+  /* card f scale: every return on the card, with zero */
+  const lk = ["lane_return_pct", "starts_median_pct", "without_top3_pct", "without_top5_pct", "without_top10_pct", "buy_and_hold_pct"];
+  const lv = lk.map((k) => nv(ld, k) ?? 0), LD: [number, number] = [Math.min(0, ...lv) - 5, Math.max(...lv) + 5];
+  /* card g: log scale around 1x */
+  const lifts = F._meta.sign_chart ?? [];
+  const sd = nv(ex, "stock_days") ?? 1, lmax = Math.max(2, ...lifts.map((r) => nv(G(r.finding), r.lift) ?? 1)), lmin = Math.min(0.5, ...lifts.map((r) => nv(G(r.finding), r.lift) ?? 1));
+  const LX = (v: number) => ((Math.log(v) - Math.log(lmin * 0.9)) / (Math.log(lmax * 1.05) - Math.log(lmin * 0.9))) * 100;
+  const lists = Object.keys((lt?.names ?? {}) as Record<string, string>);
+  const pmax = Math.max(1, ...lists.map((k) => nv(lt, `${k}.right_pct`) ?? 0));
+  const lanes = Object.keys(pf?.lanes ?? {}), rules = Object.keys(pf?.numbers ?? {}).filter((k) => k.endsWith(".label")).map((k) => k.slice(0, -6));
+  const lad = G("combo_ladder")?.ladder ?? [];
+  const comboRows: { id: string; label: string; all: string; same: string; fall: string; net?: string; sub?: boolean }[] = [
+    { id: "combo_owner", label: "Your combination", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
+    { id: "combo_big_moves", label: "History of big moves alone", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
+    { id: "combo_stage", label: "Stage 1 or early stage 2 alone", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
+    { id: "combo_adr", label: "High normal daily range alone", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
+    { id: "combo_vcp", label: "Two shrinking ranges in a base", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
+    { id: "combo_vcp", label: "Plain three-day tightness", all: "tight_lift_all", same: "tight_lift_same_vol", fall: "tight_fall_lift_all", net: "tight_net_per_trade" },
+    { id: "combo_insider", label: "Promoter and insider buying (short window)", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
+    ...lad.map((k) => ({ id: "combo_ladder", label: `${k} of the seven factors at once`, all: `${k}.lift_all`, same: `${k}.lift_same_vol`, fall: `${k}.fall_lift_all`, sub: true })),
+  ];
+  const cv = comboRows.flatMap((r) => [r.all, r.same, r.fall].map((k) => nv(G(r.id), k) ?? 1)), cmin = Math.min(0.5, ...cv) * 0.9, cmax = Math.max(3, ...cv) * 1.05;
+  const CX = (v: number) => ((Math.log(Math.max(v, cmin)) - Math.log(cmin)) / (Math.log(cmax) - Math.log(cmin))) * 100;
+  const need = (k: string) => { const r = pf?.numbers?.[`${k}.read_at`]; return typeof r === "number" ? r : typeof r === "string" ? Number((/\d+/.exec(r) ?? ["0"])[0]) : 0; };
+  return (<>
+    <Card el="LC-F-HEAD" span="is-12" title={F._meta.lab_title} sub={<><span data-share="label">{F._meta.sentence}</span> · replays of {[F._meta.windows.map, F._meta.windows.exp, F._meta.windows.combo].filter(Boolean).join("; ")} · two audited studies of NSE's daily files · results are after a {F._meta.cost_pct}% round-trip cost, per ₹1 risked (₹1 = the distance from the entry to the first stop)</>}>
+      <p className="dc-sub lc-fwins" data-el="LC-F-WINDOWS">Windows behind every line on the other screens: {[...new Set(Object.values(F.findings).map((f) => `${whereOf(f)}, ${f.window}`))].map((w) => <span key={w} data-window-item={w}>{w}</span>)}</p>
+      <p className="lc-fkey" data-el="LC-F-KEY">{F._meta.verdicts.map((v) => <span key={v}><Vword v={v as Verdict} /></span>)}<span className="lc-fkey-n">Each card below answers one question; every line on the other screens that says what the replay found points here.</span></p>
+    </Card>
+
+    <Card el="LC-F-ZERO" span="is-6" title={`A trade with no edge averages ${sg(nv(zl, "net_per_trade") ?? 0)} per ₹1 risked after cost; a random stock did worse, ${sg(nv(av, "net_per_trade") ?? 0)}`}
+      sub={<FSub f={av} q="What a trade with no edge does, against a random stock and random picks · bar = average a trade" />}>
+      <div className="lc-fbars" data-el="LC-F-ZERO-BARS">
+        <EvRow f={zl} k="net_per_trade" label="No edge: made-up prices that drift neither way" D={RD} />
+        <EvRow f={av} k="net_per_trade" label="A random liquid stock, every evening" D={RD} />
+        <EvRow f={rp} k="net_per_trade" label="The account rules on random names" D={RD} />
+        <Axis D={RD} ticks={[-0.6, -0.3, 0, 0.3, 0.6]} unit="per ₹1 risked" />
+      </div>
+      <Not f={av} more={zl?.headline} />
+    </Card>
+
+    <Card el="LC-F-TIGHT" span="is-6" title={`Being tight did not help: the tightest stocks were stopped out within three sessions ${pc(nv(tt, "tight_stopped3_pct"))} of the time, the loosest ${pc(nv(tt, "loose_stopped3_pct"))}`}
+      sub={<FSub f={tt} q={`Does being tight help? Tightest = ${tt?.defs?.tight ?? "the tightest group"}; loosest = ${tt?.defs?.loose ?? "the loosest group"}`} />}>
+      <div className="lc-fbars lc-fpair" data-el="LC-F-TIGHT-BARS">
+        <h3 className="lc-h3">Stopped out within three sessions</h3>
+        <PctRow f={tt} k="tight_stopped3_pct" label="tightest" max={100} tone="amber" /><PctRow f={tt} k="loose_stopped3_pct" label="loosest" max={100} tone="grey" />
+        <h3 className="lc-h3">Reached three times the risk before the stop</h3>
+        <PctRow f={tt} k="tight_reach_3x_pct" label="tightest" max={100} tone="amber" /><PctRow f={tt} k="loose_reach_3x_pct" label="loosest" max={100} tone="grey" />
+        <h3 className="lc-h3">Average a trade after cost</h3>
+        <EvRow f={tt} k="tight_net_per_trade" label={<span data-share="label">tightest</span>} D={RD} tone="amber" />
+        <EvRow f={tt} k="loose_net_per_trade" label={<span data-share="label">loosest</span>} D={RD} tone="grey" />
+        <Axis D={RD} ticks={[-0.6, -0.3, 0, 0.3, 0.6]} unit="per ₹1 risked" />
+      </div>
+      <Not f={tt} />
+    </Card>
+
+    <Card el="LC-F-TYPES" span="is-12" title={`By kind of stock and market: ${TYPES.flatMap(([t]) => STATES.map((s) => G(`type_${t}_${s}`))).filter((f) => f?.verdict === "shown to make money").length} of ${TYPES.length * STATES.length} cells made money on their own`}
+      sub={<FSub f={G("type_QUIET_rising")} q="Which kinds of stock, in which market · bar = own result a day with its likely range, ring = against a random stock · market = the study's own measure, tonight's column outlined" />}>
+      <div className="lc-ftypes" data-el="LC-F-TYPES-GRID" data-now={now ?? ""}>
+        <div className="lc-ftr lc-ftr-h" aria-hidden="true"><span />{STATES.map((s) => <span key={s} className={s === now ? "is-now" : ""} data-asof={s === now ? F._meta.tonight_state.session : undefined}>{s} market{s === now ? ` · ${day(F._meta.tonight_state.session)} close` : ""}</span>)}</div>
+        {TYPES.map(([t, w]) => <div key={t} className="lc-ftr" data-type={t}><span className="lc-mname">{w}</span>
+          {STATES.map((s) => { const f = G(`type_${t}_${s}`), tone = toneOf(f?.verdict); return (
+            <span key={s} className={`lc-ftc${s === now ? " is-now" : ""}`} data-finding={f?.id} data-key="own_per_day" data-v={nv(f, "own_per_day") ?? ""} data-lo={nv(f, "own_per_day_lo") ?? ""} data-hi={nv(f, "own_per_day_hi") ?? ""} data-ring={nv(f, "excess_per_day") ?? ""} data-verdict={f?.verdict} data-tone={tone} title={f ? `${f.headline} ${f.caveat ?? ""}` : "not in findings.json"}>
+              <Ev mean={nv(f, "own_per_day")} lo={nv(f, "own_per_day_lo")} hi={nv(f, "own_per_day_hi")} ring={nv(f, "excess_per_day")} D={[-0.7, 0.6]} tone={tone} />
+              <span className="lc-cv" data-share="label"><b>{nv(f, "own_per_day") != null ? sg(nv(f, "own_per_day")!) : "–"}</b> a day · ring {nv(f, "excess_per_day") != null ? sg(nv(f, "excess_per_day")!) : "–"}</span>
+            </span>); })}
+        </div>)}
+        <div className="lc-ftr lc-maxrow" aria-hidden="true"><span data-share="label">per ₹1 risked a day</span>{STATES.map((s) => <span key={s} className="lc-axis-t">{[-0.6, 0, 0.6].map((x) => <em key={x} style={{ left: `${pos(x, [-0.7, 0.6])}%` }}>{x === 0 ? "0" : sg(x, 1)}</em>)}</span>)}</div>
+      </div>
+      <p className="dc-legend"><span><i className="is-teal" />shown to make money</span><span><i className="is-grey" />beats a random stock only</span><span><i className="is-amber" />no advantage shown</span><span data-share="label"><i className="lc-k is-hollow" />against a random stock</span></p>
+      <Not f={G("type_YOUNG_falling")} />
+    </Card>
+
+    <Card el="LC-F-RULES" span="is-7" title={`The tool's own rules and lists: ${RULE_IDS.filter((k) => G(k)?.verdict === "shown to make money").length} of ${RULE_IDS.length} made money on its own; ${RULE_IDS.filter((k) => G(k)?.verdict === "beats a random stock; not shown to make money").length} of ${RULE_IDS.length} beat a random stock`}
+      sub={<FSub f={G("stalk_list")} q="The existing rules and lists · left = own result a day, right = against a random stock, each with its likely range" />}>
+      <div className="lc-frules" data-el="LC-F-RULES-ROWS">
+        <div className="lc-frr lc-frr-h" aria-hidden="true"><span /><span data-share="label">own result a day</span><span data-share="label">against a random stock</span><span /></div>
+        {RULE_IDS.map((k) => { const f = G(k); return (
+          <div key={k} className="lc-frr" data-finding={k} data-own={nv(f, "own_per_day") ?? ""} data-excess={nv(f, "excess_per_day") ?? ""} data-verdict={f?.verdict} title={f ? `${f.headline} ${f.caveat ?? ""}` : ""}>
+            <span className="lc-fname" data-share="label">{f?.name ?? k}<em data-share="label">{nv(f, "trades")?.toLocaleString("en-IN")} trades</em></span>
+            <span><Ev mean={nv(f, "own_per_day")} lo={nv(f, "own_per_day_lo")} hi={nv(f, "own_per_day_hi")} D={[-0.9, 0.5]} /><em className="lc-fsv">{nv(f, "own_per_day") != null ? sg(nv(f, "own_per_day")!) : "–"}</em></span>
+            <span><Ev mean={nv(f, "excess_per_day")} lo={nv(f, "excess_per_day_lo")} hi={nv(f, "excess_per_day_hi")} D={[-0.9, 0.5]} /><em className="lc-fsv">{nv(f, "excess_per_day") != null ? sg(nv(f, "excess_per_day")!) : "–"}</em></span>
+            {f && <Vword v={f.verdict} />}
+          </div>); })}
+      </div>
+      <Not f={G("stalk_list")} />
+    </Card>
+
+    <Card el="LC-F-ONE" span="is-5" title={`${nv(mo, "rows_edge")} of ${nv(mo, "rows_total")?.toLocaleString("en-IN")} setups made money in the replay, resting on ${(mo?.numbers?.top5_stocks as string[] | undefined)?.length ?? 0} stocks: ${sg(nv(mo, "own_per_day") ?? 0)} a day, ${sg(nv(mo, "without_top5_per_day") ?? 0)} without them`}
+      sub={<FSub f={mo} q="A stock already moving that rose a fifth or more in five sessions · bar = own result a day, thin line = likely range" />}>
+      <div className="lc-fbars" data-el="LC-F-ONE-BARS">
+        <EvRow f={mo} k="own_per_day" lo="own_per_day_lo" hi="own_per_day_hi" label={<>All {nv(mo, "trades")?.toLocaleString("en-IN")} trades</>} D={[-0.4, 0.6]} />
+        <EvRow f={mo} k="without_top5_per_day" lo="without_top5_per_day_lo" hi="without_top5_per_day_hi" label={<>Without {(mo?.numbers?.top5_stocks as string[] | undefined)?.join(", ")}</>} D={[-0.4, 0.6]} />
+        <EvRow f={mo} k="normal_day_stop_per_day" lo="normal_day_stop_per_day_lo" hi="normal_day_stop_per_day_hi" label="Same signals, stop one normal day wide" D={[-0.4, 0.6]} />
+        <Axis D={[-0.4, 0.6]} ticks={[-0.4, 0, 0.4]} unit="per ₹1 risked a day" />
+      </div>
+      <p className="lc-fline" data-el="LC-F-ONE-LINE">{mo?.headline}</p>
+      <Not f={mo} />
+    </Card>
+
+    <Card el="LC-F-LEAD" span="is-6" title={`Leaders against holding the market: ${sg(nv(ld, "lane_return_pct") ?? 0, 1)}% at the best start, ${sg(nv(ld, "without_top10_pct") ?? 0, 1)}% without the top ten stocks, against ${sg(nv(ld, "buy_and_hold_pct") ?? 0, 1)}% for holding every stock`}
+      sub={<FSub f={ld} q="The strongest stocks by their three-month move, as one simulated account · upright line = holding every stock" />}>
+      <div className="lc-flead" data-el="LC-F-LEAD-BARS">
+        {([["lane_return_pct", "Best of ten start dates"], ["starts_median_pct", "Median of ten start dates"], ["without_top3_pct", "Without its top three stocks"], ["without_top5_pct", "Without its top five stocks"], ["without_top10_pct", "Without its top ten stocks"], ["buy_and_hold_pct", "Holding every stock"]] as [string, string][]).map(([k, w]) => { const v = nv(ld, k) ?? 0, z = pos(0, LD), x = pos(v, LD), b = pos(nv(ld, "buy_and_hold_pct") ?? 0, LD); return (
+          <div key={k} className={`lc-flr${k === "buy_and_hold_pct" ? " is-bench" : ""}`} data-finding="leaders" data-key={k} data-v={v}>
+            <span className="lc-fname">{w}</span>
+            <span className="lc-flt"><i className="lc-flt-0" style={{ left: `${z}%` }} /><i className={`lc-flt-b ${k === "buy_and_hold_pct" ? "is-ink" : v > (nv(ld, "buy_and_hold_pct") ?? 0) ? "is-grey" : "is-amber"}`} style={{ left: `${Math.min(z, x)}%`, width: `${Math.abs(x - z)}%` }} /><i className="lc-flt-m" style={{ left: `${b}%` }} /></span>
+            <b className="lc-fval">{sg(v, 1)}%</b>
+          </div>); })}
+      </div>
+      <p className="dc-sub" data-el="LC-F-LEAD-BH" data-finding="buy_and_hold" data-v={nv(bh, "return_pct") ?? ""}>{bh?.headline} {G("random_picks")?.headline}</p>
+      <Not f={ld} />
+    </Card>
+
+    <Card el="LC-F-EXPL" span="is-6" title={`About ${nv(ex, "a_day")?.toFixed(1)} liquid stocks a day explode; the evening before, the strongest signs raise the odds ${(nv(G("sign_just_exploded"), "today_lift") ?? 0).toFixed(1)} times and compression lowers them`}
+      sub={<FSub f={ex} q="Explosive days and what showed the evening before · bar = how many times the normal rate, from 1x; bar thickness = share of stock-days it covers" />}>
+      <div className="lc-fexp" data-el="LC-F-EXPL-BARS">
+        {lifts.map((r) => { const f = G(r.finding), v = nv(f, r.lift) ?? 1, sh = r.share ? nv(f, r.share) ?? 0 : ((nv(f, r.days ?? "") ?? 0) / sd) * 100, a = LX(1), x = LX(v); return (
+          <div key={r.label} className={`lc-fer${r.compression ? " is-comp" : ""}`} data-finding={r.finding} data-key={r.lift} data-v={v} data-share-pct={sh.toFixed(3)} title={`${f?.headline ?? ""}`}>
+            <span className="lc-fname">{r.label}</span>
+            <span className="lc-fet"><i className="lc-fet-1" style={{ left: `${a}%` }} /><i className={`lc-fet-b ${v > 1 ? "is-grey" : "is-amber"}`} style={{ left: `${Math.min(a, x)}%`, width: `${Math.abs(x - a)}%`, height: `${Math.max(3, Math.min(16, 3 + Math.sqrt(sh) * 2.2))}px` }} /></span>
+            <b className="lc-fval">{v.toFixed(2)}x<em data-share="label">{sh.toFixed(sh < 1 ? 2 : 1)}% of days</em></b>
+          </div>); })}
+        <div className="lc-fer lc-maxrow" aria-hidden="true"><span data-share="label">times the normal rate</span><span className="lc-axis-t">{[0.5, 1, 2, 5, 10].filter((t) => t >= lmin * 0.9 && t <= lmax * 1.05).map((t) => <em key={t} style={{ left: `${LX(t)}%` }}>{t}x</em>)}</span><span /></div>
+      </div>
+      <p className="dc-sub" data-el="LC-F-EXPL-LINE">{ex?.headline} {G("explosion_reachable")?.headline}</p>
+      <Not f={G("sign_compression")} more="A lift in explosions is not a measured profit; no list built on these signs made money." />
+    </Card>
+
+    <Card el="LC-F-LISTS" span="is-6" title={`Lists fixed in advance: ${lists.filter((k) => lt?.numbers?.[`${k}.tier`] === "MAKES MONEY").length} of ${lists.length} made money; ${lists.filter((k) => lt?.numbers?.[`${k}.tier`] === "BEATS RANDOM ONLY").length} beat a random stock`} sub={<FSub f={lt} q="Lists written down before the results · right = share of names that exploded the next day, tick = any stock · own result a day after cost" />}>
+      <div className="lc-flists" data-el="LC-F-LISTS-ROWS">
+        {lists.map((k) => { const tier = lt?.numbers?.[`${k}.tier`] as string | undefined, v = (tier ? TIER_WORD[tier] : undefined) ?? "no advantage shown", r = nv(lt, `${k}.right_pct`) ?? 0, b = nv(lt, `${k}.any_stock_pct`) ?? 0; return (
+          <div key={k} className="lc-flir" data-finding="list_tiers" data-list={k} data-right={r} data-any={b} data-own={nv(lt, `${k}.own_per_day`) ?? ""} data-verdict={v}>
+            <span className="lc-fname">{(lt?.names as Record<string, string>)[k]}</span>
+            <span className="lc-fpct"><i className="is-grey" style={{ width: `${(r / pmax) * 100}%` }} /><em style={{ left: `${(b / pmax) * 100}%` }} /></span>
+            <b className="lc-fval">{r.toFixed(2)}%</b>
+            <Ev mean={nv(lt, `${k}.own_per_day`)} lo={nv(lt, `${k}.own_per_day_lo`)} hi={nv(lt, `${k}.own_per_day_hi`)} D={[-0.9, 0.6]} />
+            <Vword v={v} />
+          </div>); })}
+      </div>
+      <p className="dc-sub" data-el="LC-F-LT">{lt?.headline}</p>
+      <p className="dc-sub" data-el="LC-F-D2" data-finding="list_day_two">{d2?.headline}</p>
+      <Not f={d2} more={G("buy_stop_capture")?.headline} />
+    </Card>
+
+
+    <Card el="LC-F-COMBO" span="is-12" title={`Combining factors: ${nv(G("combo_pools"), "pools_making_money")} of ${nv(G("combo_pools"), "pools")} factor pools made money; your combination found big moves ${(nv(G("combo_owner"), "lift_all") ?? 0).toFixed(2)} times as often as any stock but ${(nv(G("combo_owner"), "lift_same_vol") ?? 0).toFixed(2)} times as often as stocks just as volatile`}
+      sub={<FSub f={G("combo_owner")} q="Does combining factors help? Big move within 20 sessions: grey bar = against any stock, teal or ink bar = against stocks just as volatile, amber = sharp fall against any stock, all from 1x · right = traded with a buy-stop, per ₹1 risked" />}>
+      <div className="lc-fcombo" data-el="LC-F-COMBO-ROWS">
+        <div className="lc-fcr lc-fcr-h" aria-hidden="true"><span /><span data-share="label">times as often as the comparison</span><span data-share="label">traded, per ₹1 risked</span></div>
+        {comboRows.map((r) => { const f = G(r.id), a = nv(f, r.all), m = nv(f, r.same), fl = nv(f, r.fall), t = r.net ? nv(f, r.net) : null; return (
+          <div key={r.label} className={`lc-fcr${r.sub ? " is-sub" : ""}`} data-finding={r.id} data-all={a ?? ""} data-same={m ?? ""} data-fall={fl ?? ""} data-net={t ?? ""} data-verdict={f?.verdict} title={f?.headline}>
+            <span className="lc-fname">{r.label}</span>
+            <span className="lc-fcl">{([["is-all", a, "any stock"], ["is-same", m, "just as volatile"], ["is-fall", fl, "sharp fall"]] as [string, number | null, string][]).map(([c, v, w]) => v == null ? null : (
+              <span key={c} className={`lc-fcb ${c}`}><span className="lc-fet"><i className="lc-fet-1" style={{ left: `${CX(1)}%` }} /><i className={`lc-fet-b ${c}`} style={{ left: `${Math.min(CX(1), CX(v))}%`, width: `${Math.abs(CX(v) - CX(1))}%`, height: "7px" }} /></span><em data-share="label">{v.toFixed(2)}x {w}</em></span>))}</span>
+            <span className="lc-fct">{t != null ? <><Ev mean={t} lo={null} hi={null} D={[-0.5, 0.5]} tone={t > 0 ? "grey" : "amber"} /><em className="lc-fsv">{sg(t)}</em></> : <em className="lc-fsv" data-share="label">not traded on its own</em>}</span>
+          </div>); })}
+        <p className="dc-legend"><span><i className="lc-k is-bar" />against any stock</span><span><i className="lc-k is-ink" />against stocks just as volatile</span><span><i className="lc-k is-amberbar" />sharp fall, against any stock</span><span>upright line = 1x, the normal rate · log scale</span></p>
+      </div>
+      <h3 className="lc-h3">Follow-up tests, exploratory (formed after looking at this same window)</h3>
+      <div className="lc-fbars" data-el="LC-F-FOLLOWUP-ROWS">
+        <EvRow f={G("fu_contraction_10high")} k="high10_net_per_trade" label="Contraction bought at its 10-session high" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" />
+        <EvRow f={G("fu_contraction_10high")} k="high10_block_stop_net_per_trade" label="Same, stop under the whole contraction" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" />
+        <EvRow f={G("fu_stop_floor")} k="narrow_floor_net_R" label="Tightest stocks, stop floor as published" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" />
+        <EvRow f={G("fu_stop_floor")} k="wide_floor_net_R" label="Tightest stocks, wider stop floor" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" />
+        <EvRow f={G("fu_who_history")} k="who_history_net_per_trade" label="Insider or foreign buying plus a big-move history" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" />
+        <Axis D={[-0.6, 0.6]} ticks={[-0.6, -0.3, 0, 0.3, 0.6]} unit="per ₹1 risked" />
+      </div>
+      <p className="dc-sub" data-el="LC-F-FOLLOWUP-LINES">{["fu_contraction_10high", "fu_stop_floor", "fu_who_history"].map((k) => G(k)?.headline).filter(Boolean).join(" ")} <span data-share="label">Replay, {[...new Set(["fu_contraction_10high", "fu_stop_floor", "fu_who_history"].map((k) => G(k)?.window).filter(Boolean))].join("; ")}.</span></p>
+      <p className="dc-sub" data-el="LC-F-COMBO-LINES">{G("combo_owner")?.headline} {G("combo_account")?.headline} {G("combo_pools")?.headline}</p>
+      <Not f={G("combo_owner")} more={[G("combo_insider")?.caveat, G("combo_foreign")?.headline, G("combo_foreign")?.caveat].filter(Boolean).join(" ")} />
+    </Card>
+
+    <Card el="LC-F-PAPER" span="is-6" title={`Forward paper is the only judge: ${lanes.length + rules.length} lanes are recording; ${[...lanes.map((k) => [k, "closed_picked"]), ...rules.map((k) => [k, "closed"])].filter(([k, c]) => (nv(pf, `${k}.${c}`) ?? 0) >= need(k!) && need(k!) > 0).length} of them have the closed trades to be read`}
+      sub={<>Forward paper: the only judge · <span data-share="label">{pf?.window}</span> · bar = closed trades of the count each lane needs before it is read</>}>
+      <div className="lc-fpaper" data-el="LC-F-PAPER-ROWS">
+        {[...lanes.map((k) => [k, pf?.lanes?.[k] ?? k, "closed_picked"] as const), ...rules.map((k) => [k, String(pf?.numbers?.[`${k}.label`] ?? k), "closed"] as const)].map(([k, w, ck]) => { const c = nv(pf, `${k}.${ck}`) ?? 0, nd = need(k), m = nv(pf, `${k}.mean_r_net`); return (
+          <div key={k} className="lc-fpr" data-finding="paper_forward" data-lane={k} data-closed={c} data-need={nd} data-waiting={nv(pf, `${k}.waiting`) ?? ""} data-open={nv(pf, `${k}.open`) ?? ""}>
+            <span className="lc-fname" data-share="label">{w}</span>
+            <span className="lc-need"><i style={{ width: `${nd ? Math.min(100, (c / nd) * 100) : 0}%` }} /></span>
+            <b className="lc-fval">{c} of {nd}<em data-share="label">{m != null ? `${sg(m)} per ₹1 risked so far` : `${nv(pf, `${k}.waiting`) ?? 0} waiting, ${nv(pf, `${k}.open`) ?? 0} running`}</em></b>
+          </div>); })}
+      </div>
+      <p className="dc-sub" data-el="LC-F-PAPER-LINE">{pf?.headline}</p>
+      <Not f={pf} />
+    </Card>
+  </>);
+}
+
 export interface LabCleanProps {
   lanes: LaneLike[]; studies: StudyLike[]; L: LabLedger | null; ledgerFailed: boolean; ds: LabStrip | null; cal: LabCal | null; phase: string | null;
   ledgers: Record<string, LedgerLaneLike> | null; explain: string; drawers: ReactNode; retired: ReactNode; onNav: (t: string) => void;
 }
 export function LabClean(p: LabCleanProps) {
-  const eb = useJson<EdgeBookFile>("edge_book.json"), ec = eb?.families ? edgeCounts(eb) : null;
+  const eb = useJson<EdgeBookFile>("edge_book.json"), ec = eb?.families ? edgeCounts(eb) : null, FND = useFindings();
   const router = p.ds?.state?.router ?? null, eff = p.ds?.state?.effective_state ?? p.ds?.state?.small_mid_state ?? null;
   const ribbon = useMemo(() => labRibbon(p.ds, p.cal, p.phase, 120), [p.ds, p.cal, p.phase]);
   const Lad = ladder(p.lanes), R = paperRace(p.ledgers), strike = p.L ? ledgerRows(p.L.byState).find((r) => r.key === "STRIKE") : undefined;
@@ -268,9 +491,11 @@ export function LabClean(p: LabCleanProps) {
         <Tile el="LC-T-FAILED" tone={Lad.contradictedLive ? "amber" : "ink"} label="Failed the live test" value={p.lanes.length ? Lad.contradictedLive : "–"} sub={!Lad.contradictedLive ? "no idea has failed its live record" : failKinds.every((k) => k === "ledger") ? "its live ledger of buying the dip loses after costs (card 1)" : failKinds.every((k) => k === "paper") ? "live paper trades said it does not work" : "see card 1 for what each verdict rests on"} />
         <Tile el="LC-T-TESTING" label="Still being tested" value={p.lanes.length ? <>{open}<small> of {Lad.total}</small></> : "–"} sub={`no live verdict yet tonight · ${Lad.rungs.PROMISING.length} promising in a study`} />
         <Tile el="LC-T-PAPER" label="Paper trades scored" value={p.ledgers ? <>{fmtN(R.scored)}<small> of {fmtN(R.frozen)}</small></> : "–"} sub={p.ledgers ? `by tonight, logged since ${day(R.since)} · best idea ${R.bestScored} of 20 needed` : "paper ledgers not read tonight"} />
-        <span title={EDGE_PTR_HOVER} className="lc-tilewrap"><Tile el="LC-T-EDGE" tone="teal" label="Backtest cells with an edge" value={ec ? <>{ec.keep}<small> of {ec.cells}</small></> : "–"} sub={ec ? "setup type by market, trades from 2020 to this year, after costs" : "edge table not built tonight"} /></span>
+        <span title={EDGE_PTR_HOVER} className="lc-tilewrap"><Tile el="LC-T-EDGE" tone="teal" label="Backtest cells with an edge" value={ec ? <>{ec.keep}<small> of {ec.cells}</small></> : "–"} sub={<>{ec ? "setup type by market, trades from 2020 to this year, after costs" : "edge table not built tonight"}<OlderStudy onLab /></>} /></span>
         <Tile el="LC-T-DIP" tone={strike?.last == null ? "ink" : strike.last < 0 ? "amber" : "teal"} label="Buying the dip in leaders" value={strike?.last != null ? <>{sg(strike.last)}<small> per ₹1</small></> : "–"} sub={strike?.last != null ? "strike window, average of the last 40 trades" : "no recent strike-window trades"} />
       </div>
+
+      {FND && <section className="lc-fsec" data-el="LC-FINDINGS" aria-label="The two audited studies"><div className="dc-grid lc-fgrid"><FindingsSection F={FND} /></div></section>}
 
       <div className="dc-grid">
         <LadderCard lanes={p.lanes} L={p.L} />

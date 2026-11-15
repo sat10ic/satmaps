@@ -198,7 +198,7 @@ const sq = (s) => String(s || '').replace(/\s+/g, ' ').trim();
   const counts = new Map(); for (const x of face) if (x.s.length >= 12 && !x.share) counts.set(x.s, (counts.get(x.s) || 0) + 1);
   const dup = [...counts].filter(([, n]) => n > 1);
   check(dup.length === 0, 'repeated text of 12+ characters carries data-share="label"', dup.slice(0, 12));
-  const titles = await Cf.$$eval('main[data-el=LC] .dc-card > header h2', (e) => e.map((x) => x.textContent));
+  const titles = await Cf.$$eval('main[data-el=LC] .dc-grid:not(.lc-fgrid) > .dc-card > header h2', (e) => e.map((x) => x.textContent));
   check(titles.length === 6 && titles.slice(0, 5).every((t) => /\d/.test(t)), 'every evidence card title states its answer with a number', titles);
   const P = await open('clean', 390); const ov = await P.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   const clip = await P.$$eval("main[data-el=LC] *", (e) => e.filter((x) => !x.closest("[data-el=LC-MORE]") && x.getClientRects().length && x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).overflowX !== "visible").map((x) => x.className));
@@ -208,6 +208,10 @@ const sq = (s) => String(s || '').replace(/\s+/g, ' ').trim();
   const f390 = await P.evaluate(() => Math.min(...[...document.querySelectorAll('main[data-el=LC] *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length && !e.closest('details:not([open])')).map((e) => parseFloat(getComputedStyle(e).fontSize))));
   check(f390 >= 12, `390: min font ${f390} >= 12`);
 
+  // ---- study findings (14 Nov 2026): the study section sits above the older cards, titled by its answer; its values are checked in verify_findings.cjs
+  { const { FJ } = require('./finding_checks.cjs'); const sec = await Cf.$$eval('main[data-el=LC] [data-el=LC-FINDINGS] .dc-card', (e) => e.map((c) => c.dataset.el));
+    check(sec.length === 11 && (await txt(Cf, '[data-el=LC-F-HEAD] h2')) === sq(FJ._meta.lab_title), 'study section: eleven cards, titled by the answer in findings.json', sec);
+    check(await Cf.evaluate(() => { const s = document.querySelector('[data-el=LC-FINDINGS]'), l = document.querySelector('[data-el=LC-LADDER]'); return !!s && !!l && !!(s.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'study section sits above the older study cards'); }
   check(errs.length === 0, 'no page error', errs);
   console.log(pass + ' of ' + (pass + fail) + ' PASS'); await b.close(); process.exit(fail ? 1 : 0);
 })();

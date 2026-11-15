@@ -22,6 +22,7 @@ import { useWidth } from "@/views/command/commandFace";
 import { squarify } from "../map/MapScreen";
 import { BADGE, badgesOf, EXIT, FIRST, leadSentence, ROLE, SCORE, SIGNS, STAGE, useThemeTells, type BadgeKey, type TTTheme } from "./ThemeTells";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
+import { Finding } from "@/views/clean/Finding";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
@@ -149,6 +150,7 @@ export function RadarClean(p: RadarCleanProps) {
 
         <Card el="RC-TOGC" title={model && frames.length ? `3 · ${readout.rt} of ${frames.length} industry groups rose together over the 5 sessions to ${dlabel(model.dates[cur])}${best ? `; ${best.g.name} led (${sgn(best.x[cur])}%, ${fx(best.y[cur], 0)}% of its stocks up on an average day)` : "; no group rose together"}` : "3 · Which industry groups move together?"}
           sub={<span data-el="RC-TOG-SUB">One row per industry group · each dot is one of its stocks, placed by its move over 5 sessions · dark tick = the group's middle move · bar = share of its stocks up on an average day of the 5 · click a name for every stock</span>}>
+          <Finding id="sign_group_sympathy" />
           {err ? <p className="dc-empty">Industry groups did not load ({err}).</p> : !model ? <p className="dc-empty">Loading groups.</p> : <Together model={model} frames={frames} cur={cur} setFrame={setFrame} readout={readout} onSym={p.onSym} open={togOpen} setOpen={setTogOpen} />}
         </Card>
 

@@ -257,6 +257,10 @@ const ev = (p, fn, arg) => p.evaluate(`(() => { ${TIP} return (${fn})(${J(arg ??
   check(ov[0] <= ov[1], 'no horizontal overflow at 390', ov);
   const f390 = await P.$$eval('main[data-el=EC] text, main[data-el=EC] span, main[data-el=EC] b, main[data-el=EC] button', (e) => e.filter((x) => !x.closest('[data-el=EC-MORE]') && x.textContent.trim() && x.getClientRects().length && parseFloat(getComputedStyle(x).fontSize) * (x.ownerSVGElement ? (x.ownerSVGElement.getBoundingClientRect().width / (x.ownerSVGElement.viewBox.baseVal.width || x.ownerSVGElement.getBoundingClientRect().width)) : 1) < 11.9).map((x) => x.textContent).slice(0, 5));
   check(f390.length === 0, 'no text drawn under 12 px at 390 (svg scaling included)', f390);
+  // ---- study findings (14 Nov 2026): every evidence line = findings.json (numbers, verdict, colour role, window); see finding_checks.cjs
+  { const { checkFindings } = require('./finding_checks.cjs'); const Fp = await open('clean'); await Fp.waitForSelector('main.dc p.cl-fnd[data-finding], main.dc .cl-ftrio-cell[data-finding]', { timeout: 30000 }).catch(() => {});
+    const L = await checkFindings(Fp, check, 'study findings: ', ['sign_results_filed', 'list_day_two', 'buy_stop_capture']);
+  }
   check(errs.length === 0, 'no page error', errs);
   console.log(pass + ' of ' + (pass + fail) + ' PASS'); await b.close(); process.exit(fail ? 1 : 0);
 })();
