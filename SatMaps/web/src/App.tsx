@@ -27,14 +27,22 @@ import { Masthead } from "@/components/nav/MastNav";
 import { TonightScreen } from "@/views/tonight/TonightScreen";
 import { DeskScreen } from "@/views/desk/DeskScreen";
 import { HoldingsV2 } from "@/views/holdings/HoldingsV2";
-import { REDIRECT, resolveRoute, type TabKey } from "@/lib/routes";
+import { CLEAN_ONLY, REDIRECT, resolveRoute, type TabKey } from "@/lib/routes";
+import { ReadScreen } from "@/views/read/ReadScreen";
+import { StockScreen } from "@/views/read/StockScreen";
+import { PaperScreen } from "@/views/read/PaperScreen";
 import { useThemeVersion } from "@/theme/theme";
 
 const hashName = (): string => (typeof window === "undefined" ? "" : window.location.hash.replace(/^#\/?/, "").split(/[/?]/)[0] ?? "");
+const isClean = () => typeof document !== "undefined" && document.documentElement.dataset.look === "clean";
+/* five-page shell (15 Nov 2026): in the clean look an empty or unknown hash lands on Tonight's read; the classic look keeps DESK,
+   and the clean-only screens (#read, #stock, #paper) open DESK there */
+const lookTab = (t: TabKey, name: string): TabKey => (isClean() ? (!ROUTE_KNOWN(name) ? "read" : t) : CLEAN_ONLY.has(t) ? "desk" : t);
+const ROUTE_KNOWN = (name: string) => resolveRoute(name).to === name || name === "matrix";
 const routeFromHash = (): TabKey => {
   const n = hashName(), r = resolveRoute(n);
   if (r.to !== n && REDIRECT[n] && typeof window !== "undefined") { try { window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${r.to}`); } catch { /* ignore */ } }
-  return r.tab;
+  return lookTab(r.tab, n);
 };
 
 export default function App() {
@@ -47,7 +55,7 @@ export default function App() {
   useEffect(() => { const f = () => setTab(routeFromHash()); window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f); }, []);
   /* one door for every screen change: updates the hash (back button, deep links) and the state */
   const nav = useCallback((t: string) => {
-    const { to: name, tab: k } = resolveRoute(t); setTab(k);
+    const { to: name, tab: k0 } = resolveRoute(t), k = lookTab(k0, t); setTab(k);
     try { window.history.pushState(null, "", `#${name}`); } catch { /* ignore */ }
     window.scrollTo?.(0, 0);
   }, []);
@@ -67,7 +75,10 @@ export default function App() {
   if (typeof window !== "undefined" && window.location.hash === "#lieflat") return <LieflatGallery />; // port-vs-template harness, not in the nav
   const onNav = nav;
   let screen: ReactNode = null;
-  if (tab === "desk") screen = <DeskScreen key={tv} onNav={onNav} />;
+  if (tab === "read") screen = <ReadScreen key={tv} onNav={onNav} />;
+  else if (tab === "stock") screen = <StockScreen key={tv} onNav={onNav} />;
+  else if (tab === "paper") screen = <PaperScreen key={tv} onNav={onNav} />;
+  else if (tab === "desk") screen = <DeskScreen key={tv} onNav={onNav} />;
   else if (tab === "holdings") screen = <HoldingsV2 key={tv} onNav={onNav} />; // HOLDINGS v2 (9 Nov 2026); v1 holdings step lives in LAB › Retired (TONIGHT v1 routine)
   else if (tab === "tonight") screen =<TonightScreen key={tv} onNav={onNav} initialStep="weather" />;
   else if (tab === "command") screen = <CommandScreen key={tv} onNav={onNav} />;

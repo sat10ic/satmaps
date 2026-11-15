@@ -44,10 +44,11 @@ export function MastNav({ current, onNav }: { current: string; onNav: (tab: stri
 }
 
 /* The whole masthead: brand block, grouped nav, G-DATE, theme switch. Every screen renders this and nothing else at the top. */
-export function Masthead({ current, onNav }: { current: string; onNav: (tab: string) => void }) {
+export function Masthead({ current, onNav, date }: { current: string; onNav: (tab: string) => void; date?: { text: string; title: string } }) {
   useThemeVersion(); const dark = currentTheme() === "dark"; const F = useFreshness(); const dr = useDecisions(); const md = mastDate(F, dr);
   const look = useLook();
-  if (look === "clean") return <CleanMasthead current={current} onNav={onNav} dark={dark} day={md.date ? fmtDay(md.date) : null} dateTitle={`The one date on this screen: the session of the newest consistent run. Panels repeat no dates. ${md.note}`.trim()} />;
+  /* `date` (clean look only): a screen whose data date is its own engine's (Tonight's read: "prices 13 Nov") passes it; every other screen keeps the shared date */
+  if (look === "clean") return <CleanMasthead current={current} onNav={onNav} dark={dark} day={date ? date.text : md.date ? fmtDay(md.date) : null} own={!!date} dateTitle={date ? date.title : `The one date on this screen: the session of the newest consistent run. Panels repeat no dates. ${md.note}`.trim()} />;
   return (
     <div className="sm-masthead">
       <div className="sm-brand"><div className="sm-mark">{Array.from({ length: 9 }, (_, i) => <span key={i} />)}</div><div className="sm-wordmark">SatMaps</div></div>
@@ -60,48 +61,53 @@ export function Masthead({ current, onNav }: { current: string; onNav: (tab: str
   );
 }
 
-/* Clean look (12 Nov 2026): the same groups, tabs, date, look switch and theme switch, drawn as one quiet bar on the page's
-   content column. Styles: nav-clean.css (sn- prefix). The classic markup above is untouched. */
-const ACRONYM = new Set(["EP", "IPO"]);
-const sentence = (s: string) => s.split(" ").map((w) => (ACRONYM.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())).join(" ");
+/* Clean look: five pages (owner decision 2, 14 Nov 2026: "Collapse the top-level UI navigation into the 5 Master Pages from our
+   specification (Macro Context, Funnel/Screener, Single-Stock Workbench, Execution Sentinel, and Research Lab/Audit) while preserving
+   all 13 existing sub-screens inside them so nothing is lost"). Spec section 14 screens 1-5, in plain words. Every one of the 13
+   screens is one click away as a sub-tab of its page and keeps its own hash route; the classic look keeps NAV_GROUPS above.
+   Styles: nav-clean.css (sn- prefix). */
+export interface NavPage { key: string; label: string; means: string; subs: [label: string, key: string][] }
+export const PAGES: readonly NavPage[] = [
+  { key: "market", label: "Market", means: "Macro and flow context: where the market is and where money is moving (spec screen 1)", subs: [["Market", "market"], ["Today", "today"], ["Map", "map"], ["Radar", "radar"], ["Flow", "flow"]] },
+  { key: "funnel", label: "Funnel", means: "Tonight's read, the graded funnel and the screeners (spec screen 2)", subs: [["Tonight’s read", "read"], ["Desk", "desk"], ["Tonight", "tonight"], ["Command", "command"], ["Setups", "setups"], ["EP", "ep"], ["IPO", "ipo"]] },
+  { key: "stock", label: "Stock", means: "The single-stock workbench and the pre-open check (spec screen 3)", subs: [["Workbench", "stock"]] },
+  { key: "trade", label: "Trade", means: "Live execution and what you hold (spec screen 4)", subs: [["Holdings", "holdings"]] },
+  { key: "proof", label: "Proof", means: "The research lab and the forward-paper judge (spec screen 5)", subs: [["Lab", "lab"], ["Forward paper", "paper"]] },
+];
+/** the page a route belongs to (Record and Compare are doors inside LAB) */
+const cleanAlias = (route: string) => NAV_ALIAS[route] ?? (route === "matrix" ? "lab" : route);   // #compare renders tab "matrix": a LAB door, like #record
+export const pageOf = (route: string): NavPage => { const r = cleanAlias(route); return PAGES.find((p) => p.subs.some(([, k]) => k === r)) ?? PAGES[1]!; };
 
-function CleanMasthead({ current, onNav, dark, day, dateTitle }: { current: string; onNav: (tab: string) => void; dark: boolean; day: string | null; dateTitle: string }) {
-  const cur = NAV_ALIAS[current] ?? current;
+function CleanMasthead({ current, onNav, dark, day, own, dateTitle }: { current: string; onNav: (tab: string) => void; dark: boolean; day: string | null; own: boolean; dateTitle: string }) {
+  const cur = cleanAlias(current), page = pageOf(cur);
   const ref = useRef<HTMLElement>(null);
-  /* the current tab scrolled into view inside whichever strip scrolls (the phone strip, or the tab row on a narrow desktop); the page never scrolls */
+  /* the current sub-tab scrolled into view inside its strip when the strip scrolls; the page never scrolls sideways */
   useEffect(() => {
-    const el = ref.current?.querySelector<HTMLElement>(".sn-tab[aria-current]"); if (!el) return;
-    for (const sc of ref.current!.querySelectorAll<HTMLElement>(".sn-scroll, .sn-nav")) {
-      if (sc.scrollWidth <= sc.clientWidth) continue;
-      const a = el.getBoundingClientRect(), b = sc.getBoundingClientRect();
-      sc.scrollLeft += a.left - b.left - (sc.clientWidth - a.width) / 2;
-    }
+    const el = ref.current?.querySelector<HTMLElement>(".sn-tab[aria-current]"), sc = ref.current?.querySelector<HTMLElement>(".sn-subnav"); if (!el || !sc || sc.scrollWidth <= sc.clientWidth) return;
+    const a = el.getBoundingClientRect(), b = sc.getBoundingClientRect();
+    sc.scrollLeft += a.left - b.left - (sc.clientWidth - a.width) / 2;
   }, [cur]);
   const go = (k: string) => (e: MouseEvent) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); onNav(k); };
   const look = useLook();
   return (
-    <header className="sn-mast" ref={ref} data-look-shell="clean">
+    <header className="sn-mast" ref={ref} data-look-shell="clean" data-page={page.key}>
       <div className="sn-in">
         <div className="sn-brand"><i className="sn-mark brand" aria-hidden="true" /><span>SatMaps</span></div>
-        <span className="sn-date" {...hooks("G-DATE")} title={dateTitle}>{day ? <>{day}<span className="sn-eod"> · end of day</span></> : "date unknown"}</span>
-        <div className="sn-scroll">
-          <nav className="sn-nav" aria-label="Screens" {...hooks("G-NAV")}>
-            {NAV_GROUPS.map((g) => (
-              <div className="sn-grp" key={g.stage} role="group" aria-label={sentence(g.stage)} data-stage={g.stage}>
-                <span className="sn-stage" aria-hidden="true">{sentence(g.stage)}</span>
-                <div className="sn-tabs">
-                  {g.items.map(([l, k]) => <a key={k} href={`#${k}`} className={`sn-tab${k === cur ? " is-on" : ""}`} aria-current={k === cur ? "page" : undefined} data-nav={k} onClick={go(k)}>{sentence(l)}</a>)}
-                </div>
-              </div>
-            ))}
-          </nav>
-          <div className="sn-tools">
-            <div className="sn-look" role="group" aria-label="Look" {...hooks("G-LOOK")}>
-              {(["clean", "classic"] as const).map((v) => <button key={v} type="button" aria-pressed={look === v} className={look === v ? "is-on" : ""} onClick={() => switchLook(v)}>{v === "clean" ? "Clean" : "Classic"}</button>)}
-            </div>
-            <button type="button" className="sn-theme" aria-pressed={dark} aria-label={dark ? "Switch to the light theme" : "Switch to the dark theme"} title={dark ? "Switch to the light theme" : "Switch to the dark theme"} onClick={toggleTheme}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d={dark ? "M8 1.75a6.25 6.25 0 0 0 0 12.5z" : "M8 1.75a6.25 6.25 0 0 1 0 12.5z"} fill="currentColor" /></svg></button>
+        <nav className="sn-nav sn-pages" aria-label="Pages" {...hooks("G-NAV")}>
+          {PAGES.map((p, i) => <a key={p.key} href={`#${p.subs[0]![1]}`} className={`sn-page${p.key === page.key ? " is-on" : ""}`} aria-current={p.key === page.key ? "true" : undefined} data-page={p.key} title={p.means} onClick={go(p.subs[0]![1])}><span className="sn-pn" aria-hidden="true">{i + 1}</span>{p.label}</a>)}
+        </nav>
+        <span className="sn-date" {...hooks("G-DATE")} data-own={own ? "1" : undefined} title={dateTitle}>{day ? <>{day}{own ? null : <span className="sn-eod"> · end of day</span>}</> : "date unknown"}</span>
+        <div className="sn-tools">
+          <div className="sn-look" role="group" aria-label="Look" {...hooks("G-LOOK")}>
+            {(["clean", "classic"] as const).map((v) => <button key={v} type="button" aria-pressed={look === v} className={look === v ? "is-on" : ""} onClick={() => switchLook(v)}>{v === "clean" ? "Clean" : "Classic"}</button>)}
           </div>
+          <button type="button" className="sn-theme" aria-pressed={dark} aria-label={dark ? "Switch to the light theme" : "Switch to the dark theme"} title={dark ? "Switch to the light theme" : "Switch to the dark theme"} onClick={toggleTheme}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d={dark ? "M8 1.75a6.25 6.25 0 0 0 0 12.5z" : "M8 1.75a6.25 6.25 0 0 1 0 12.5z"} fill="currentColor" /></svg></button>
         </div>
+      </div>
+      <div className="sn-sub">
+        <nav className="sn-subnav" aria-label={`${page.label} screens`} data-page={page.key}>
+          {page.subs.map(([l, k]) => <a key={k} href={`#${k}`} className={`sn-tab${k === cur ? " is-on" : ""}`} aria-current={k === cur ? "page" : undefined} data-nav={k} onClick={go(k)}>{l}</a>)}
+        </nav>
       </div>
     </header>
   );

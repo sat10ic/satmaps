@@ -26,6 +26,8 @@ export function useFindings(): FindingsFile | null | undefined {
   return v;
 }
 
+/** the short verdict word on the face (owner: "tool screens = verdict word + plain sentence"); descriptive findings carry none */
+export const VERDICT_WORD: Record<Verdict, string | null> = { "shown to make money": "Made money", "beats a random stock; not shown to make money": "Beats random only", "no advantage shown": "No advantage", not_measured: null };
 export const toneOf = (v: Verdict | undefined) => (v === "shown to make money" ? "teal" : v === "no advantage shown" ? "amber" : "grey");
 /** where the line's evidence comes from: a replay of history, or the forward paper ledger, or tonight's lists */
 export const whereOf = (f: FindingDoc) => (f.kind === "paper" ? "forward paper" : f.kind === "tonight" ? "tonight's lists" : "replay");
@@ -37,7 +39,7 @@ function LabLink() {
   return <a className="cl-fnd-a" href="#lab" data-share="label" title="LAB holds the studies behind this line">see LAB</a>;
 }
 
-/** one evidence line: verdict dot, the finding's short sentence (at most 110 characters) and "see LAB". The full sentence, the
+/** one evidence line: verdict dot, the verdict word, the finding's short sentence (at most 110 characters) and "see LAB". The full sentence, the
     verdict phrase, the window and the caveat sit in the hover (title) and in data-*; LAB carries them on its face.
     `mode="note"` prints the finding's note (a page-head line) instead of its short sentence. */
 export function Finding({ id, mode = "line", lead, share }: { id: string; mode?: "line" | "note"; lead?: string; share?: boolean }) {
@@ -51,6 +53,7 @@ export function Finding({ id, mode = "line", lead, share }: { id: string; mode?:
     <p className={`cl-fnd is-${tone}${mode === "note" ? " is-note" : ""}`} data-finding={id} data-mode={mode} data-verdict={f.verdict} data-tone={tone} data-window={f.window} data-as-of={f.as_of}
       data-numbers={JSON.stringify(f.numbers)} title={hover}>
       <i className="cl-fnd-dot" aria-hidden="true" />
+      {VERDICT_WORD[f.verdict] && <b className="cl-fnd-v" data-verdict-word="1" data-share="label">{VERDICT_WORD[f.verdict]}: </b>}
       {lead && <b className="cl-fnd-l">{lead} </b>}
       <span className="cl-fnd-h" data-share={share ? "label" : undefined}>{text}</span>
       <span className="cl-fnd-w" data-share="label"> · </span>

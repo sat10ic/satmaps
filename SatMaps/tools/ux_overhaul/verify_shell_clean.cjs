@@ -1,9 +1,11 @@
 // SHELL, clean look (12 Nov 2026): the masthead and honesty line drawn for the clean pages (nav/MastNav.tsx CleanMasthead,
 // foundation/HonestyLine.tsx sn-hon, nav/nav-clean.css) must carry everything the classic shell carries, on every route.
-// Clean, all 13 routes at 1600 and 390: clean masthead present and the classic one absent; 13 tabs in the 6 method groups in order;
-// the route's tab is the current one (aria-current); the date pill = the classic G-DATE; the honesty line text, producing state,
+// Clean, all 13 routes at 1600 and 390: clean masthead present and the classic one absent; the five pages in order (owner decision 2,
+// 14 Nov 2026), each of the 13 screens a sub-tab of exactly one page as placed in PAGES below; the route's page and its sub-tab are
+// the current ones (aria-current); the date pill = the classic G-DATE; the honesty line text, producing state,
 // warning and disclosure list = the classic line for that route; no horizontal page overflow at 390; every shell word >= 12 px;
-// no page error. Then: clicking each tab lands on its route and marks it current (both widths); the look switch flips to classic,
+// no page error; at 390 the five pages sit in one row without a sideways scroll and the current sub-tab is scrolled into view.
+// Then: clicking each screen's page and then its sub-tab lands on its route and marks both current (both widths); the look switch flips to classic,
 // the choice survives a reload, the desk switch flips back and that survives a reload too.
 // Classic: masthead + honesty-line outerHTML on desk, tonight, flow (1600 and 390) = a snapshot taken before the clean shell existed.
 // Usage: UX_BASE=http://127.0.0.1:5300 UX_SHELL_SNAP=<classic_snapshot.json> node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_shell_clean.cjs
@@ -13,8 +15,12 @@ const fs = require('fs'), os = require('os'), path = require('path');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:5300';
 const SNAP = process.env.UX_SHELL_SNAP || path.join(process.env.UX_OUT || os.tmpdir(), 'classic_shell_snapshot.json');
 const ROUTES = ['desk', 'tonight', 'market', 'today', 'map', 'radar', 'command', 'flow', 'ep', 'ipo', 'setups', 'holdings', 'lab'];
-const GROUPS = [['routine', ['desk', 'tonight']], ['1 WEATHER', ['market', 'today', 'map', 'radar']], ['2 UNUSUAL', ['command', 'flow']], ['3 ENTRY', ['ep', 'ipo', 'setups']], ['4 MANAGE', ['holdings']], ['PROOF', ['lab']]];
-const LABELS = ['Desk', 'Tonight', 'Market', 'Today', 'Map', 'Radar', 'Command', 'Flow', 'EP', 'IPO', 'Setups', 'Holdings', 'Lab'];
+/* five-page shell (15 Nov 2026; replaces the 13 tabs in 6 method groups): page -> its screens (sub-tabs), in order. The three
+   clean-only screens (read, stock, paper) are placed too; the 13 legacy screens keep their labels below */
+const PAGES = [['market', 'Market', ['market', 'today', 'map', 'radar', 'flow']], ['funnel', 'Funnel', ['read', 'desk', 'tonight', 'command', 'setups', 'ep', 'ipo']], ['stock', 'Stock', ['stock']], ['trade', 'Trade', ['holdings']], ['proof', 'Proof', ['lab', 'paper']]];
+const LABEL = { desk: 'Desk', tonight: 'Tonight', market: 'Market', today: 'Today', map: 'Map', radar: 'Radar', command: 'Command', flow: 'Flow', ep: 'EP', ipo: 'IPO', setups: 'Setups', holdings: 'Holdings', lab: 'Lab' };
+const pageOf = (r) => PAGES.find((x) => x[2].includes(r));
+if (!ROUTES.every((r) => PAGES.filter((x) => x[2].includes(r)).length === 1)) throw new Error('PAGES must place each of the 13 screens exactly once');
 let pass = 0, fail = 0;
 const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok ? 'PASS' : 'FAIL') + '  ' + name + (ok ? '' : '  ' + JSON.stringify(info === undefined ? '' : info).slice(0, 400))); };
 
@@ -64,23 +70,26 @@ const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok
       const C = await open('clean', r, w); const p = C.p, T = `${r}@${w}`;
       const m = await p.evaluate(() => ({
         clean: document.querySelectorAll('.sn-mast').length, old: document.querySelectorAll('.sm-masthead, .sm-nav, .sm-brand').length,
-        groups: [...document.querySelectorAll('.sn-mast .sn-grp')].map((g) => [g.dataset.stage, [...g.querySelectorAll('.sn-tab')].map((a) => a.dataset.nav)]),
-        labels: [...document.querySelectorAll('.sn-mast .sn-tab')].map((a) => a.textContent.trim()),
+        pages: [...document.querySelectorAll('.sn-mast .sn-page')].map((a) => [a.dataset.page, a.textContent.replace(/^\d/, '').trim(), a.tagName === 'A' ? a.getAttribute('href') : null]),
+        subs: [...document.querySelectorAll('.sn-mast .sn-subnav .sn-tab')].map((a) => [a.dataset.nav, a.textContent.trim()]),
+        subPage: document.querySelector('.sn-mast .sn-subnav')?.dataset.page,
         links: [...document.querySelectorAll('.sn-mast .sn-tab')].every((a) => a.tagName === 'A' && a.getAttribute('href') === '#' + a.dataset.nav),
         cur: [...document.querySelectorAll('.sn-mast [aria-current=page]')].map((a) => a.dataset.nav),
+        curPage: [...document.querySelectorAll('.sn-mast .sn-page[aria-current]')].map((a) => a.dataset.page),
         look: !!document.querySelector('.sn-mast [data-el=G-LOOK] button[aria-pressed=true]') && document.querySelector('.sn-mast [data-el=G-LOOK] button[aria-pressed=true]').textContent.trim(),
         theme: !!document.querySelector('.sn-mast .sn-theme[aria-pressed]'),
         blue: [...document.querySelectorAll('.sn-mast *, [data-hon] *')].filter((e) => /rgb\(31, 59, 255\)|rgb\(90, 120, 255\)/.test(getComputedStyle(e).backgroundColor + getComputedStyle(e).color + getComputedStyle(e).borderTopColor)).map((e) => e.className),
         honClean: !!document.querySelector('[data-hon].sn-hon') && !document.querySelector('[data-hon].hon'),
         ov: document.documentElement.scrollWidth - window.innerWidth,
-        ovWho: [...document.querySelectorAll('body *')].filter((e) => !e.closest('.sn-scroll, .sn-nav') && e.getBoundingClientRect().right > window.innerWidth + 1).slice(0, 4).map((e) => e.tagName + '.' + String(e.getAttribute('class')) + (e.closest('.sn-mast, [data-hon]') ? ' (shell)' : ' (page)')),
-        shellOv: [...document.querySelectorAll('.sn-mast, .sn-in, .sn-brand, .sn-date, .sn-scroll, [data-hon]')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1).map((e) => e.className),
+        ovWho: [...document.querySelectorAll('body *')].filter((e) => !e.closest('.sn-subnav') && e.getBoundingClientRect().right > window.innerWidth + 1).slice(0, 4).map((e) => e.tagName + '.' + String(e.getAttribute('class')) + (e.closest('.sn-mast, [data-hon]') ? ' (shell)' : ' (page)')),
+        shellOv: [...document.querySelectorAll('.sn-mast, .sn-in, .sn-brand, .sn-date, .sn-nav, .sn-page, .sn-tools, .sn-sub, [data-hon]')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1).map((e) => e.className),
         small: (() => { const out = []; for (const root of document.querySelectorAll('.sn-mast, [data-hon]')) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let t = w.nextNode(); t; t = w.nextNode()) { const el = t.parentElement; if (!t.textContent.trim() || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue; const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < 12) out.push([t.textContent.trim().slice(0, 30), fs]); } } return out; })(),
       }));
       check(m.clean === 1 && m.old === 0, `${T} clean masthead present, classic one absent`, m);
-      check(JSON.stringify(m.groups) === JSON.stringify(GROUPS), `${T} 13 tabs in the 6 method groups, in order`, m.groups);
-      check(JSON.stringify(m.labels) === JSON.stringify(LABELS) && m.links, `${T} tab names in sentence case, each a real link to its route`, m.labels);
-      check(m.cur.length === 1 && m.cur[0] === r, `${T} the route's tab is current (aria-current)`, m.cur);
+      const pg = pageOf(r);
+      check(JSON.stringify(m.pages) === JSON.stringify(PAGES.map((x) => [x[0], x[1], '#' + x[2][0]])), `${T} the five pages in order (Market, Funnel, Stock, Trade, Proof), each a real link to its first screen`, m.pages);
+      check(m.subPage === pg[0] && JSON.stringify(m.subs.map((x) => x[0])) === JSON.stringify(pg[2]) && m.subs.find((x) => x[0] === r)?.[1] === LABEL[r] && m.links, `${T} the ${pg[1]} page's screens as sub-tabs (this screen named "${LABEL[r]}"), each a real link to its route`, m.subs);
+      check(m.cur.length === 1 && m.cur[0] === r && m.curPage.length === 1 && m.curPage[0] === pg[0], `${T} the route's page and sub-tab are current (aria-current)`, [m.curPage, m.cur]);
       check(m.blue.length === 1 && /sn-mark/.test(m.blue[0]), `${T} blue only on the brand mark`, m.blue);
       check(m.look === 'Clean' && m.theme, `${T} look switch (Clean pressed) and theme switch in the masthead`, [m.look, m.theme]);
       const cd = await dateOf(p);
@@ -95,8 +104,10 @@ const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok
       if (w === 390) check(m.ov <= 0, `${T} no horizontal page overflow`, [m.ov, m.ovWho]);
       check(m.small.length === 0, `${T} every shell word 12 px or larger`, m.small.slice(0, 5));
       if (w === 390) {
-        const row = await p.evaluate(() => { const r = [...document.querySelectorAll('.sn-brand, .sn-date, .sn-scroll')].map((e) => e.getBoundingClientRect()); const ce = document.querySelector('.sn-tab[aria-current]'), se = document.querySelector('.sn-scroll'), me = document.querySelector('.sn-mast'); if (!ce || !se || !me || r.length !== 3) return { tops: [0, 99], h: 0, inView: false, missing: true }; const a = ce.getBoundingClientRect(), s = se.getBoundingClientRect(); return { tops: r.map((x) => Math.round(x.top + x.height / 2)), h: Math.round(me.getBoundingClientRect().height), inView: a.left >= s.left - 1 && a.right <= s.right + 1 }; });
-        check(Math.max(...row.tops) - Math.min(...row.tops) <= 4 && row.h <= 64, `${T} phone masthead is one row`, row);
+        const row = await p.evaluate(() => { const pg = [...document.querySelectorAll('.sn-page')].map((e) => e.getBoundingClientRect()), nav = document.querySelector('.sn-nav'), ce = document.querySelector('.sn-tab[aria-current]'), se = document.querySelector('.sn-subnav'), me = document.querySelector('.sn-mast');
+          if (pg.length !== 5 || !ce || !se || !me || !nav) return { tops: [0, 99], h: 0, inView: false, missing: true }; const a = ce.getBoundingClientRect(), s = se.getBoundingClientRect();
+          return { tops: pg.map((x) => Math.round(x.top + x.height / 2)), right: Math.round(Math.max(...pg.map((x) => x.right))), navScroll: nav.scrollWidth - nav.clientWidth, h: Math.round(me.getBoundingClientRect().height), inView: a.left >= s.left - 1 && a.right <= s.right + 1 }; });
+        check(Math.max(...row.tops) - Math.min(...row.tops) <= 2 && row.right <= 390 && row.navScroll <= 0 && row.h <= 150, `${T} phone: the five pages in one row, no sideways scroll; masthead at most three short rows`, row);
         check(row.inView, `${T} the current tab is scrolled into view`, row);
       }
       check(C.errs.length === 0, `${T} no page error`, C.errs.slice(0, 2));
@@ -109,12 +120,15 @@ const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok
   for (const w of [1600, 390]) {
     const C = await open('clean', 'desk', w); const bad = [];
     for (const r of ROUTES) {
+      const pg = pageOf(r);
+      await C.p.locator(`.sn-mast .sn-page[data-page=${pg[0]}]`).click();
+      await C.p.waitForFunction((k) => document.querySelector('.sn-mast .sn-page[aria-current]')?.dataset.page === k, pg[0], { timeout: 15000 }).catch(() => {});
       await C.p.locator(`.sn-mast .sn-tab[data-nav=${r}]`).click();
       await C.p.waitForFunction((r) => location.hash === '#' + r && document.querySelector('.sn-mast [aria-current=page]')?.dataset.nav === r, r, { timeout: 15000 }).catch(() => {});
-      const s = await C.p.evaluate(() => [location.hash, document.querySelector('.sn-mast [aria-current=page]')?.dataset.nav, document.querySelectorAll('.sn-mast').length]);
-      if (s[0] !== '#' + r || s[1] !== r || s[2] !== 1) bad.push([r, s]);
+      const s = await C.p.evaluate(() => [location.hash, document.querySelector('.sn-mast [aria-current=page]')?.dataset.nav, document.querySelectorAll('.sn-mast').length, document.querySelector('.sn-mast .sn-page[aria-current]')?.dataset.page]);
+      if (s[0] !== '#' + r || s[1] !== r || s[2] !== 1 || s[3] !== pg[0]) bad.push([r, s]);
     }
-    check(bad.length === 0, `${w}: clicking each of the 13 tabs lands on its route and marks it current`, bad);
+    check(bad.length === 0, `${w}: clicking each of the 13 screens' page and then its sub-tab lands on the route and marks page and sub-tab current`, bad);
     check(C.errs.length === 0, `${w}: no page error while clicking through`, C.errs.slice(0, 2));
     await C.c.close();
   }

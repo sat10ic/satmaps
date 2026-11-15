@@ -1,0 +1,19 @@
+/* PROOF › Forward paper (15 Nov 2026): the paper-ledger strip of Tonight's read as its own sub-tab of the Proof page, beside LAB
+   (spec section 14, screen 5: the forward-paper judge). Same component, same files; nothing else on this page. */
+import { Masthead } from "@/components/nav/MastNav";
+import { HonestyLine } from "@/components/foundation/HonestyLine";
+import "@/views/desk/desk-clean.css";
+import { PaperStrip } from "./PaperStrip";
+import "./read.css";
+
+export function PaperScreen({ onNav }: { onNav: (t: string) => void }) {
+  return (
+    <div className="satmaps-app dc-root" data-screen="paper-clean" data-look="clean">
+      <div className="sm-root"><Masthead current="paper" onNav={onNav} /></div>
+      <HonestyLine screen="paper" el="PP-HON" what="every forward paper lane" doText="wait for a lane's bar to fill before trusting it" files={["paper_ledger.json", "paper_ledger_asym.json", "paper_ledger_who.json", "paper_ledger_wave.json"]} primary="paper_ledger_asym.json" />
+      <main className="dc pp" data-el="PP">
+        <header className="rd-top"><div className="rd-headl"><h1>Forward paper</h1><p className="dc-meta">The judge for every study: trades recorded after each rule was frozen. A lane is read only when its bar fills.</p></div></header>
+        <section className="dc-card rd-card" data-el="PP-CARD"><PaperStrip el="PP-PAPER" /></section>
+      </main>
+    </div>);
+}

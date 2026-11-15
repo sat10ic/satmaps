@@ -8,21 +8,21 @@
 :root[data-look="clean"] .sn-brand { display: flex; align-items: center; gap: 8px; flex: none; font: 700 18px/1 var(--sn-font); letter-spacing: -0.02em; color: var(--text); }
 :root[data-look="clean"] .sn-mark { display: block; width: 12px; height: 12px; border-radius: 3px; }   /* blue from theme/chrome.css (.satmaps-app .brand): the one sanctioned chrome-blue rule */
 
-/* desktop: brand | groups | date | look | theme (the scroll wrapper only matters on a phone) */
-:root[data-look="clean"] .sn-scroll { display: contents; }
-:root[data-look="clean"] .sn-nav { order: 1; flex: 1 1 auto; min-width: 0; display: flex; align-items: flex-end; overflow-x: auto; scrollbar-width: none; padding: 8px 0 9px; }
-:root[data-look="clean"] .sn-nav::-webkit-scrollbar, :root[data-look="clean"] .sn-scroll::-webkit-scrollbar { display: none; }
+/* desktop, row 1: brand | the five pages | date | look | theme; row 2: the current page's screens (sub-tabs) */
+:root[data-look="clean"] .sn-nav { order: 1; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 2px; padding: 8px 0; }
 :root[data-look="clean"] .sn-date { order: 2; }
 :root[data-look="clean"] .sn-tools { order: 3; display: flex; align-items: center; gap: 8px; flex: none; }
-
-:root[data-look="clean"] .sn-grp { display: flex; flex-direction: column; gap: 3px; flex: none; }
-:root[data-look="clean"] .sn-grp + .sn-grp { margin-left: 9px; padding-left: 9px; border-left: 1px solid var(--hair); }
-:root[data-look="clean"] .sn-stage { font: 500 12px/14px var(--sn-font); color: var(--text-muted); padding: 0 7px; white-space: nowrap; }
-:root[data-look="clean"] .sn-tabs { display: flex; gap: 1px; }
-:root[data-look="clean"] .sn-tab { display: block; padding: 6px 7px; border-radius: 999px; font: 500 14px/1.1 var(--sn-font); color: var(--text-2); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .12s, color .12s; }
+:root[data-look="clean"] .sn-page { display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 12px; border-radius: 999px; font: 600 15px/1.1 var(--sn-font); color: var(--text-2); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .12s, color .12s; }
+:root[data-look="clean"] .sn-pn { font: 500 12px/1 var(--sn-font); color: var(--text-muted); }
+:root[data-look="clean"] .sn-page:hover { background: var(--card); color: var(--text); }
+:root[data-look="clean"] .sn-page.is-on { background: var(--text); color: var(--page); } :root[data-look="clean"] .sn-page.is-on .sn-pn { color: inherit; opacity: .7; }
+:root[data-look="clean"] .sn-sub { border-top: 1px solid var(--hair); }
+:root[data-look="clean"] .sn-subnav { max-width: 1320px; margin: 0 auto; padding: 5px 28px; box-sizing: content-box; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+:root[data-look="clean"] .sn-subnav::-webkit-scrollbar { display: none; }
+:root[data-look="clean"] .sn-tab { display: block; flex: none; padding: 5px 10px; border-radius: 999px; font: 500 14px/1.1 var(--sn-font); color: var(--text-2); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .12s, color .12s; }
 :root[data-look="clean"] .sn-tab:hover { background: var(--card); color: var(--text); }
-:root[data-look="clean"] .sn-tab.is-on { background: var(--text); color: var(--page); }
-:root[data-look="clean"] :is(.sn-tab, .sn-look button, .sn-theme):focus-visible { outline: 2px solid var(--up-mark, #0b9a9c); outline-offset: 2px; }
+:root[data-look="clean"] .sn-tab.is-on { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); }
+:root[data-look="clean"] :is(.sn-page, .sn-tab, .sn-look button, .sn-theme):focus-visible { outline: 2px solid var(--up-mark, #0b9a9c); outline-offset: 2px; }
 
 :root[data-look="clean"] .sn-date { flex: none; padding: 5px 11px; border: 1px solid var(--hair); border-radius: 999px; font: 500 13px/1.1 var(--sn-font); color: var(--text-2); white-space: nowrap; }
 :root[data-look="clean"] .sn-look { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--card); }
@@ -43,23 +43,19 @@
 :root[data-look="clean"] .sn-hon details[open] { flex: 1 0 100%; }
 :root[data-look="clean"] .sn-hon details > div { margin-top: 6px; padding: 8px 12px; border-radius: var(--radius-card, 8px); background: var(--card); color: var(--text-2); max-width: 100%; overflow-wrap: anywhere; }
 
-/* narrower desktops: the tab row scrolls sideways inside the bar; soft edges say there is more */
-@media (min-width: 761px) and (max-width: 1400px) {
-  :root[data-look="clean"] .sn-nav { padding-left: 14px; padding-right: 14px;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
-}
-/* phone: one row: brand, date, then a sideways strip of tabs (groups split by a hairline) with the look and theme switches at its end */
+/* phone: row 1 brand, date, look and theme; row 2 the five pages, one row, no sideways scroll; row 3 the page's screens, a strip that scrolls on its own */
 @media (max-width: 760px) {
-  :root[data-look="clean"] .sn-in { padding: 0 16px; gap: 10px; min-height: 52px; }
+  :root[data-look="clean"] .sn-in { padding: 0 16px; gap: 8px 10px; min-height: 0; flex-wrap: wrap; padding-top: 8px; }
   :root[data-look="clean"] .sn-brand { font-size: 16px; gap: 6px; }
   :root[data-look="clean"] .sn-mark { width: 10px; height: 10px; }
   :root[data-look="clean"] .sn-date { order: 0; padding: 4px 8px; font-size: 12px; }
   :root[data-look="clean"] .sn-eod { display: none; }   /* the honesty line right under it says "Data as of <day> close" */
-  :root[data-look="clean"] .sn-scroll { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 8px 18px 8px 0;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent); }
-  :root[data-look="clean"] .sn-nav { flex: none; overflow: visible; padding: 0; align-items: center; }
-  :root[data-look="clean"] .sn-stage { display: none; }
-  :root[data-look="clean"] .sn-grp + .sn-grp { margin-left: 4px; padding-left: 4px; }
-  :root[data-look="clean"] .sn-tab { padding: 6px 8px; }
+  :root[data-look="clean"] .sn-tools { order: 0; margin-left: auto; gap: 6px; }
+  :root[data-look="clean"] .sn-look button { padding: 5px 8px; font-size: 12px; }
+  :root[data-look="clean"] .sn-nav { order: 5; flex: 1 0 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 0 0 6px; }
+  :root[data-look="clean"] .sn-page { justify-content: center; padding: 7px 2px; font-size: 14px; gap: 3px; }
+  :root[data-look="clean"] .sn-pn { display: none; }
+  :root[data-look="clean"] .sn-subnav { padding: 5px 16px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent); }
+  :root[data-look="clean"] .sn-tab { padding: 5px 9px; font-size: 13px; }
   :root[data-look="clean"] .sn-hon { padding: 8px 16px 0; }
 }
