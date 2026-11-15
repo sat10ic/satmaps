@@ -69,6 +69,12 @@
    },
    "design/data/followup_tests.json": {
     "md5": "b83ff636f16af746b74bc19685a705b2"
+   },
+   "design/data/rs_group_audit_extra.json": {
+    "md5": "610b18154b16e8f119abfb471eebabd5"
+   },
+   "design/data/rs_group_strength.json": {
+    "md5": "02e06817c013e06599abe8906451f33d"
    }
   },
   "tonight_state": {
@@ -7721,7 +7727,11 @@
     "net_per_trade": 0.0337,
     "without_top5_per_trade": -0.1754,
     "median_risk_pct": 10.1275,
-    "tier": "NOTHING"
+    "tier": "NOTHING",
+    "newly_liquid_entries": 24,
+    "audit_net_per_trade": 0.0337,
+    "without_newly_liquid_net_per_trade": 0.0362,
+    "without_newly_liquid_lift_same_vol": 1.2554
    },
    "source": {
     "first_entries": {
@@ -7860,6 +7870,47 @@
       "OWNER_COMBO",
       "tier"
      ]
+    },
+    "newly_liquid_entries": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|OWNER_COMBO",
+      "in_first_20_liquid_evenings"
+     ]
+    },
+    "audit_net_per_trade": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|OWNER_COMBO",
+      "all",
+      "bs20",
+      "net_R_per_trade"
+     ]
+    },
+    "without_newly_liquid_net_per_trade": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|OWNER_COMBO",
+      "without_newly_liquid",
+      "bs20",
+      "net_R_per_trade"
+     ]
+    },
+    "without_newly_liquid_lift_same_vol": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|OWNER_COMBO",
+      "without_newly_liquid",
+      "x20_lift_vs_same_volatility"
+     ]
     }
    },
    "terms": {
@@ -7892,7 +7943,8 @@
     }
    },
    "kind": "study3",
-   "caveat": "It mostly picks volatile stocks; a sharp fall is 15% or more within 20 sessions (the study's definition). One window of history.",
+   "caveat": "It mostly picks volatile stocks; a sharp fall is 15% or more within 20 sessions (the study's definition). One window of history. Correction, 16 Nov 2026: without its 24 entries in their first 20 evenings on the liquid list it barely moves (+0.034 to +0.036 per ₹1 risked a trade).",
+   "correction": "Correction, 16 Nov 2026: without its 24 entries in their first 20 evenings on the liquid list it barely moves (+0.034 to +0.036 per ₹1 risked a trade).",
    "short": "Your combination: big moves 1.37x as often as equally volatile; +0.03 a trade, −0.18 without five stocks."
   },
   "combo_big_moves": {
@@ -7935,7 +7987,10 @@
     "fall_lift_all": 1.8296,
     "fills": 166,
     "net_per_trade": -0.0179,
-    "tier": "NOTHING"
+    "tier": "NOTHING",
+    "newly_liquid_entries": 113,
+    "audit_net_per_trade": -0.0179,
+    "without_newly_liquid_net_per_trade": 0.0445
    },
    "source": {
     "first_entries": {
@@ -8013,6 +8068,37 @@
       "C3R",
       "tier"
      ]
+    },
+    "newly_liquid_entries": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|C3R",
+      "in_first_20_liquid_evenings"
+     ]
+    },
+    "audit_net_per_trade": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|C3R",
+      "all",
+      "bs20",
+      "net_R_per_trade"
+     ]
+    },
+    "without_newly_liquid_net_per_trade": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|C3R",
+      "without_newly_liquid",
+      "bs20",
+      "net_R_per_trade"
+     ]
     }
    },
    "terms": {
@@ -8023,10 +8109,19 @@
       "C3",
       "words"
      ]
+    },
+    "20": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "definitions",
+      "first_20_liquid_evenings"
+     ]
     }
    },
    "kind": "study3",
-   "caveat": "The combination does not beat its strongest part.",
+   "caveat": "The combination does not beat its strongest part. Correction, 16 Nov 2026: without its 113 entries in their first 20 evenings on the liquid list, its buy-stop result improves slightly (−0.018 to +0.045 per ₹1 risked a trade).",
+   "correction": "Correction, 16 Nov 2026: without its 113 entries in their first 20 evenings on the liquid list, its buy-stop result improves slightly (−0.018 to +0.045 per ₹1 risked a trade).",
    "short": "A history of big moves alone: big moves 1.22x as often as equally volatile stocks, like the combination."
   },
   "combo_ladder": {
@@ -8984,7 +9079,7 @@
     ]
    },
    "as_of": "2026-11-14",
-   "headline": "Promoter and insider market purchases, on a short window: big moves 1.80 times as often as stocks just as volatile; traded, +0.37 per ₹1 risked over 47 fills, but +0.05 without its five best stocks.",
+   "headline": "Promoter and insider market purchases, on a short window: big moves 1.80 times as often as stocks just as volatile; traded, +0.37 per ₹1 risked over 47 fills, but +0.05 without its five best stocks; without its 25 entries in their first 20 evenings on the liquid list, +0.28 over 32 fills and a loss without its five best stocks (−0.22).",
    "verdict": "beats a random stock; not shown to make money",
    "numbers": {
     "first_entries": 123,
@@ -8997,7 +9092,14 @@
     "tier": "BEATS RANDOM ONLY",
     "risen_5pct_by_filing_pct": 13.0081,
     "risen_5pct_by_filing_n": 16,
-    "risen_events": 123
+    "risen_events": 123,
+    "newly_liquid_entries": 25,
+    "audit_first_entries": 123,
+    "without_newly_liquid_fills": 32,
+    "without_newly_liquid_net_per_trade": 0.2803,
+    "without_newly_liquid_without_top5": -0.2221,
+    "without_newly_liquid_lift_same_vol": 1.6018,
+    "audit_without_top5": 0.0487
    },
    "source": {
     "first_entries": {
@@ -9115,12 +9217,111 @@
       "pi_risen",
       "events"
      ]
+    },
+    "newly_liquid_entries": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|PI",
+      "in_first_20_liquid_evenings"
+     ]
+    },
+    "audit_first_entries": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|PI",
+      "first_entries"
+     ]
+    },
+    "without_newly_liquid_fills": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|PI",
+      "without_newly_liquid",
+      "bs20",
+      "trades"
+     ]
+    },
+    "without_newly_liquid_net_per_trade": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|PI",
+      "without_newly_liquid",
+      "bs20",
+      "net_R_per_trade"
+     ]
+    },
+    "without_newly_liquid_without_top5": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|PI",
+      "without_newly_liquid",
+      "bs20",
+      "net_R_without_top5"
+     ]
+    },
+    "without_newly_liquid_lift_same_vol": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|PI",
+      "without_newly_liquid",
+      "x20_lift_vs_same_volatility"
+     ]
+    },
+    "audit_without_top5": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "contamination",
+      "studies",
+      "study3|PI",
+      "all",
+      "bs20",
+      "net_R_without_top5"
+     ]
     }
    },
-   "terms": {},
+   "terms": {
+    "20": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "definitions",
+      "first_20_liquid_evenings"
+     ]
+    },
+    "5": {
+     "file": "design/data/followup_tests.json",
+     "path": [
+      "buystops",
+      "A3",
+      "pi_risen",
+      "share_5plus_pct"
+     ]
+    },
+    "2026": {
+     "file": "design/data/combo_factors.json",
+     "path": [
+      "pools",
+      "PI",
+      "window"
+     ]
+    }
+   },
    "kind": "study3",
-   "caveat": "Insider data begins in 2026, so this is a short window; by the evening the filing was public, the first moment one could act, 13% of events (16 of 123) had already risen 5% or more since the insider's trade (the follow-up tests); the audit adds that its fills fall in a few summer months and none in a falling market (TASKS.md, not in the result file).",
-   "short": "Insider buying, short window: +0.37 per ₹1 risked a trade, +0.05 without its five best stocks."
+   "caveat": "Insider data begins in 2026, so this is a short window; by the evening the filing was public, the first moment one could act, 13% of events (16 of 123) had already risen 5% or more since the insider's trade (the follow-up tests); the audit adds that its fills fall in a few summer months and none in a falling market (TASKS.md, not in the result file). Correction, 16 Nov 2026: 25 of its 123 first entries were stocks in their first 20 evenings on the liquid list, which had usually already run; without them the lead is weaker (+0.28 per ₹1 risked a trade, big moves 1.60 times as often as stocks just as volatile) and a loss without its five best stocks (−0.22).",
+   "correction": "Correction, 16 Nov 2026: 25 of its 123 first entries were stocks in their first 20 evenings on the liquid list, which had usually already run; without them the lead is weaker (+0.28 per ₹1 risked a trade, big moves 1.60 times as often as stocks just as volatile) and a loss without its five best stocks (−0.22).",
+   "short": "Insider buying, short window: +0.37 per ₹1 risked; +0.28 minus newly liquid stocks, a loss if top five go too."
   },
   "combo_foreign": {
    "id": "combo_foreign",
@@ -11128,6 +11329,147 @@
    "kind": "followup",
    "caveat": "EXPLORATORY: the hypothesis was formed after looking at this same window; this result cannot be tiered MAKES MONEY",
    "short": "Exploratory: insider or foreign buying plus a big-move history: −0.26 per ₹1 risked a trade; no support."
+  },
+  "first_entry_trap": {
+   "id": "first_entry_trap",
+   "study": "group-strength audit (descriptive, measured after the study)",
+   "window": "signal evenings 17 Jun 2025 to 2 Sep 2026, measured on the group-strength study's rows",
+   "window_source": {
+    "first": [
+     "design/data/rs_group_strength.json",
+     [
+      "_meta",
+      "signal_evenings"
+     ]
+    ],
+    "last": [
+     "design/data/rs_group_strength.json",
+     [
+      "_meta",
+      "signal_evenings"
+     ]
+    ]
+   },
+   "as_of": "2026-11-15",
+   "headline": "Rules that take a stock's first evening in a pool over-count stocks that have just joined the liquid list: 10.4% of liquid stock-evenings, but 44.8% of one group cell's first entries. First-time joiners had already risen a median +21.3% in the 20 sessions before and moved −0.7% in the 20 after; 49% had a big up day in those 20 sessions, against 9.5% of all stocks. In their first 20 evenings on the list they had big moves 1.55 times as often as stocks of the same strength but 0.95 times as often as stocks just as volatile, and traded they averaged −0.12 per ₹1 risked a trade.",
+   "verdict": "not_measured",
+   "numbers": {
+    "newly_liquid_share_of_stock_evenings_pct": 10.3746,
+    "newly_liquid_share_of_first_entries_pct": 44.7954,
+    "crossers_prior20_median_pct": 21.3004,
+    "crossers_next20_median_pct": -0.6586,
+    "crossers_explosion_prior20_pct": 49.4024,
+    "all_explosion_prior20_pct": 9.4826,
+    "first20_lift_same_vol": 0.9465,
+    "first20_lift_same_strength": 1.5458,
+    "first20_ref_net_per_trade": -0.1239,
+    "crossers_stocks": 251
+   },
+   "source": {
+    "newly_liquid_share_of_stock_evenings_pct": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "rows_newly_liquid_share_pct"
+     ]
+    },
+    "newly_liquid_share_of_first_entries_pct": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "first_entry_2x2_seasoned_only",
+      "SN_GN",
+      "newly_liquid_share_pct"
+     ]
+    },
+    "crossers_prior20_median_pct": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "groups",
+      "turnover_crossers",
+      "prior20_return_median_pct"
+     ]
+    },
+    "crossers_next20_median_pct": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "groups",
+      "turnover_crossers",
+      "next20_return_median_pct"
+     ]
+    },
+    "crossers_explosion_prior20_pct": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "groups",
+      "turnover_crossers",
+      "explosion_in_prior_20_pct"
+     ]
+    },
+    "all_explosion_prior20_pct": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "all_rows",
+      "explosion_in_prior_20_pct"
+     ]
+    },
+    "first20_lift_same_vol": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "groups",
+      "first_20_liquid_evenings",
+      "lift_vs_same_volatility",
+      "lift"
+     ]
+    },
+    "first20_lift_same_strength": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "groups",
+      "first_20_liquid_evenings",
+      "lift_vs_same_strength",
+      "lift"
+     ]
+    },
+    "first20_ref_net_per_trade": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "groups",
+      "first_20_liquid_evenings",
+      "REF",
+      "net_R_per_trade"
+     ]
+    },
+    "crossers_stocks": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "groups",
+      "turnover_crossers",
+      "stocks"
+     ]
+    }
+   },
+   "terms": {
+    "20": {
+     "file": "design/data/rs_group_audit_extra.json",
+     "path": [
+      "newly_liquid",
+      "definitions",
+      "first_20_liquid_evenings"
+     ]
+    }
+   },
+   "kind": "method",
+   "caveat": "Measured by the audit after the study, descriptive, not pre-registered. Not a sign: the run-up happened before the stock reached the list. The insider lead and the group cells leaned on these stocks; every future first-entry study reports their share and a seasoned-versus-seasoned control.",
+   "short": "New to the liquid list: already up a median +21.3% before, then a loss; first-entry rules over-count them."
   },
   "tonight_lists": {
    "id": "tonight_lists",

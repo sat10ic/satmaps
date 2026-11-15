@@ -912,3 +912,24 @@ Random-pick control (same engine, every universe name in random order, 200 seeds
 - limit: daily bars cannot order intraday events: both buy-stop bounds are given
 - limit: PP is a footprint in the tape, not a record of who bought
 
+## 19. Correction, 16 Nov 2026: newly-liquid entries
+
+Added 16 Nov 2026 from `design/data/rs_group_audit_extra.json` (`tools/research/rs_group_audit.py`, the independent audit of the stock-strength / group-strength study; DESCRIPTIVE, NOT PRE-REGISTERED: measured by the audit after the study; no test, no verdict on an edge). A first entry here is the first evening a stock is in the pool after 20 sessions out of it. A stock that has just joined the liquid list is out of every pool before it joins, so its first evening on the list is very often a first entry. 'Newly liquid' = fewer than 20 evenings in the liquid list before evening t (the contamination test's definition). Such stocks have usually already run: those whose turnover first crossed the line rose a median +21.3% in the 20 sessions before and moved -0.7% in the 20 after; 49% had an explosion in the 20 sessions before, against 9.5% of all liquid stock-evenings. The audit re-derived each pool's first entries through the frozen cores (loader: panel_fixed.load_panel (study 3 contamination on stalk_core.load_panel, its own loader)) and recomputed the headline numbers without them.
+
+| Pool | First entries | Newly liquid | X20 rate (with / without) | X20 lift plain (with / without) | X20 lift same volatility (with / without) | Next open: trades, net R / trade (with / without) | Buy-stop: fills, net R / trade (with / without) | Buy-stop without top 5 stocks by gross % (audit basis; with / without) | Material change (the audit's rule) |
+|---|---|---|---|---|---|---|---|---|---|
+| OWNER_COMBO | 207 | 24 (11.6%) | 20.3% / 17.5% | 2.56x / 2.19x | 1.37x / 1.26x | 183, -0.132 / 160, -0.168 | 94, +0.034 / 80, +0.036 | -0.162 / -0.195 | x20_lift_vs_all, x20_rate_pct |
+| C3R | 440 | 113 (25.7%) | 21.1% / 19.3% | 2.60x / 2.35x | 1.22x / 1.17x | 390, -0.180 / 293, -0.195 | 166, -0.018 / 116, +0.045 | -0.114 / -0.096 | bs20 |
+| PI | 123 | 25 (20.3%) | 21.1% / 16.3% | 2.79x / 2.17x | 1.80x / 1.60x | 92, +0.351 / 73, +0.302 | 47, +0.374 / 32, +0.280 | +0.049 / -0.222 | x20_lift_vs_all, x20_lift_vs_same_volatility, x20_rate_pct, bs20 |
+
+The audit's rule for a material change: a headline lift or rate moving by 10% or more of its value, or a net R per trade moving by 0.05R or more or changing sign. The buy-stop rows are the pessimistic bound of section 9 ('bs20'); the next-open rows are section 9's 'open'.
+The 'with' columns are the audit's own recomputation: counts, rates, lifts and net R per trade equal sections 5 and 9. Its without-top-5 figures rank the five stocks by summed gross % of the entry, as ride the wave does (on the same trades they equal `ride_the_wave.json`: owner's combination -0.162, C3R -0.114); section 9 ranks them by gross R, so its own figures differ: -0.175, -0.127 and, for PI, +0.048.
+
+What it means, in plain words:
+
+- **The insider lead (PI) is weaker than reported.** Without its 25 newly-liquid entries the buy-stop makes +0.280R a trade instead of +0.374R, over 32 fills instead of 47, and without its five best stocks it becomes a loss, -0.222R a trade (with the newly-liquid entries in: +0.049R). Its big-move odds fall from 2.79x to 2.17x against every stock and from 1.80x to 1.60x against same-volatility stocks. It stays a short-window lead and does not survive the loss of its five best stocks.
+- **The history of big moves (C3R) improves slightly.** Its newly-liquid entries were losers: the buy-stop goes from -0.018R to +0.045R a trade (-0.096R without its five best stocks); its big-move odds against every stock fall from 2.60x to 2.35x.
+- **The owner's combination barely moves.** 24 of 207 entries were newly liquid; the buy-stop goes from +0.034R to +0.036R a trade; its big-move odds fall from 2.56x to 2.19x against every stock and from 1.37x to 1.26x against same-volatility stocks. The audit did not re-tier any pool; the tiers in section 14 are the audited ones.
+
+The original numbers in sections 1 to 18 remain as audited; none was changed by this correction. Future first-entry studies report the newly-liquid share and a seasoned-versus-seasoned control (`design/STUDY_METHOD_ADDENDUM_2026-11-16.md`).
+

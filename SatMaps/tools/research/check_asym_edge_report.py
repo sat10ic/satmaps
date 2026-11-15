@@ -4,7 +4,7 @@
 Extracts integers of 3+ digits (commas allowed, Indian grouping too), every decimal,
 every percentage and every 'x' lift from the report, and confirms each one appears, to
 the printed precision, somewhere in the sources:
-  - the result JSON files of the two studies (every numeric leaf, and numbers written
+  - the result JSON files of the studies, including the later ones of sections 20 to 24 (every numeric leaf, and numbers written
     inside their strings), a fraction may appear printed as a percentage (x100);
   - the three study reports (ASYMMETRY_MAP_2026-11-13.md, EXPLOSION_SIGNS_2026-11-14.md, COMBINED_FACTORS_2026-11-14.md);
   - the studies' dated TASKS.md entries (13 Nov asymmetry map, 14 Nov explosions, 14 Nov combined factors).
@@ -23,7 +23,11 @@ ROOT = Path(__file__).resolve().parents[2]
 REPORT = ROOT / "design" / "ASYMMETRIC_EDGE_STUDIES_2026-11-14.md"
 JSONS = ["design/data/asym_map.json", "design/data/asym_portfolio.json", "web/public/data/asym_board.json",
          "design/data/paper_ledger_asym.json", "design/data/explosion_signs.json", "web/public/data/explosion_watch.json",
-         "design/data/combo_factors.json", "web/public/data/combo_pool.json"]
+         "design/data/combo_factors.json", "web/public/data/combo_pool.json",
+         # the later studies (sections 20 to 24, added 16 Nov 2026)
+         "design/data/followup_tests.json", "design/data/ride_the_wave.json", "design/data/chain_fix_comparison.json",
+         "design/data/rs_group_strength.json", "design/data/rs_group_audit_extra.json",
+         "design/data/paper_ledger_who.json", "design/data/paper_ledger_wave.json"]
 MDS = ["design/ASYMMETRY_MAP_2026-11-13.md", "design/EXPLOSION_SIGNS_2026-11-14.md", "design/COMBINED_FACTORS_2026-11-14.md"]
 TASK_HEADS = ("## 2026-11-14 (cloud) Combined-factor study",
               "## 2026-11-14 (cloud) Upper-circuit precursor study",
@@ -34,7 +38,7 @@ TASK_HEADS = ("## 2026-11-14 (cloud) Combined-factor study",
 STRIP = [
     (r"^#+ \d+\.", "section number in a heading"),
     (r"^\d+\. ", "numbered-list marker"),
-    (r"attr-satmaps-cloud-asymmetric-edge-report-\d{8}-\d{3}", "Attribution-ID lines (first and update)"),
+    (r"attr-satmaps-cloud-[a-z-]+-\d{8}-\d{3}", "Attribution-ID lines (first and updates)"),
     (r"\b\d{4}-\d{2}-\d{2}\b", "ISO date"),
     (r"\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?: \d{4})?\b", "written date"),
     (r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b", "month and year"),

@@ -166,6 +166,37 @@ def main():
     a(f"- Loader: {m['loader']}. Reproduction of study 3 before reading: " + "; ".join(f"{k} {v['here_trades']} fills {f(v['here_net_R_per_trade'], 4, True)}R (study 3: {v['study3_trades']}, {v['study3_net_R_per_trade']:+.3f})" for k, v in d["reproduction_of_study3"].items()) + ".")
     a("- No intraday bars, results content or 2010 store here. The random control is always fully invested; the pool lanes often are not.")
     a()
+    # ------------------------------------------------------------------ correction, 16 Nov 2026 (read from the audit's extra file)
+    xa = json.loads((ROOT / "design" / "data" / "rs_group_audit_extra.json").read_text(encoding="utf-8"))
+    xc = xa["contamination"]["studies"]; xn = xa["newly_liquid"]["groups"]["turnover_crossers"]; WIDE = "E1S3X4A0"
+    a("## Correction, 16 Nov 2026: newly-liquid entries"); a()
+    a(f"Added 16 Nov 2026 from `design/data/rs_group_audit_extra.json` (`{xa['_meta']['built_by']}`, the independent audit of the stock-strength / group-strength study; {xa['_meta']['status']}). "
+      f"Every entry here is a first entry, and a stock that has just joined the liquid list is very often one: newly liquid = {xa['newly_liquid']['definitions']['first_20_liquid_evenings']}. "
+      f"Such stocks have usually already run (first-time turnover crossers: median {f(xn['prior20_return_median_pct'], 1, True)}% in the 20 sessions before, {f(xn['next20_return_median_pct'], 1, True)}% in the 20 after; "
+      f"{f(xn['explosion_in_prior_20_pct'], 0)}% with an explosion in the 20 before, against {f(xa['newly_liquid']['all_rows']['explosion_in_prior_20_pct'], 1)}% of all liquid stock-evenings). "
+      f"The audit re-derived this study's first entries through the frozen cores and recomputed the headline numbers without them (pessimistic bound, as in Part 2).")
+    a()
+    a("| Pool | First entries | Newly liquid | Winners, close +20% (with / without) | Fallers, close -15% (with / without) | Reference E1S1X1A0: fills, net R / trade (with / without) | Without top 5 (with / without) | Wide trail E1S3X4A0: fills, net R / trade (with / without) | Without top 5 (with / without) | Material change (the audit's rule) |")
+    a("|---" * 10 + "|")
+    for p in ("C3R", "OWNER_COMBO"):
+        c_ = xc[f"ride_the_wave|{p}"]; wa, wb = c_["all"], c_["without_newly_liquid"]
+        a(f"| {p} | {c_['first_entries']} | {c_['in_first_20_liquid_evenings']} ({f(c_['share_pct'])}%) | {f(wa['winners_close20_pct'])}% / {f(wb['winners_close20_pct'])}% | {f(wa['fallers_close15_pct'])}% / {f(wb['fallers_close15_pct'])}% | "
+          f"{wa[REF]['fills']}, {f(wa[REF]['net_R_per_trade'], 3, True)} / {wb[REF]['fills']}, {f(wb[REF]['net_R_per_trade'], 3, True)} | {f(wa[REF]['net_R_without_top5'], 3, True)} / {f(wb[REF]['net_R_without_top5'], 3, True)} | "
+          f"{wa[WIDE]['fills']}, {f(wa[WIDE]['net_R_per_trade'], 3, True)} / {wb[WIDE]['fills']}, {f(wb[WIDE]['net_R_per_trade'], 3, True)} | {f(wa[WIDE]['net_R_without_top5'], 3, True)} / {f(wb[WIDE]['net_R_without_top5'], 3, True)} | "
+          f"{', '.join(c_['material_changes']) or 'none'} |")
+    a()
+    a(f"The audit's rule for a material change: {xa['contamination']['threshold'].split(' = ', 1)[1]}.")
+    a()
+    ca, cb = xc["ride_the_wave|C3R"]["all"], xc["ride_the_wave|C3R"]["without_newly_liquid"]
+    oa, ob = xc["ride_the_wave|OWNER_COMBO"]["all"], xc["ride_the_wave|OWNER_COMBO"]["without_newly_liquid"]
+    assert cb[REF]["net_R_per_trade"] > ca[REF]["net_R_per_trade"] and cb[WIDE]["net_R_per_trade"] > ca[WIDE]["net_R_per_trade"] and not xc["ride_the_wave|OWNER_COMBO"]["material_changes"]  # the words below
+    a(f"In plain words: for the history of big moves (C3R) the results improve slightly without its {xc['ride_the_wave|C3R']['in_first_20_liquid_evenings']} newly-liquid entries, which were losers: the reference recipe goes from "
+      f"{f(ca[REF]['net_R_per_trade'], 3, True)}R to {f(cb[REF]['net_R_per_trade'], 3, True)}R a trade and the wide trail from {f(ca[WIDE]['net_R_per_trade'], 3, True)}R to {f(cb[WIDE]['net_R_per_trade'], 3, True)}R, "
+      f"still resting on its five best stocks ({f(cb[WIDE]['net_R_without_top5'], 3, True)}R without them). The owner's combination barely moves ({xc['ride_the_wave|OWNER_COMBO']['in_first_20_liquid_evenings']} newly-liquid entries; wide trail "
+      f"{f(oa[WIDE]['net_R_per_trade'], 3, True)}R to {f(ob[WIDE]['net_R_per_trade'], 3, True)}R). Nothing here becomes an edge; the forward paper lanes read on new sessions, and `design/PAPER_READ_COHORTS_PREREG_2026-11-16.md` adds a seasoned-cohort read beside each lane's registered read.")
+    a()
+    a("The original numbers above remain as audited; none was changed by this correction.")
+    a()
     DST.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {DST}: {len(L)} lines, {len(' '.join(L).split())} words")
 

@@ -1,14 +1,16 @@
-# Asymmetric-edge studies: measured in units of risk, the signs before an upper-circuit day, and combining factors (14 Nov 2026)
+# Asymmetric-edge studies, all of them: units of risk, the signs before an upper-circuit day, combining factors, the follow-ups, riding the wave, the loader fix and group strength (14 Nov 2026, updated 16 Nov 2026)
 
 Attribution-ID: attr-satmaps-cloud-asymmetric-edge-report-20261114-062
 
 Updated: attr-satmaps-cloud-asymmetric-edge-report-20261114-065
 
-Written on the owner's request ("Record the latest studies in a MD like you did last time"), and updated on his request "If all the studies are done, can you update them in the MD as well?". The three studies answer what he asked: "can you think extra hard on making this tool a medium of finding asymmetric edge" (study 1, the asymmetry map, 13 Nov); "you're not finding asymmetric return potential, just generic leaders based... On a daily basis, good stocks hit UC... need to spot their signs" (study 2, the upper-circuit precursor study, 14 Nov); and "What about combining factors like the stage (1&2), history of big moves, already some presence being spotted by DIIs and FIIs etc?" and "Also factors like high ADR, base formation, VCP like signs, valid RHS" (study 3, the combined-factor study, 14 Nov). Every number below is read from the result files listed in section 23 (a few audit-history figures come from `TASKS.md` or the three study reports, and the sentence says so). Ranges in brackets are 90% ranges from a 10-session block bootstrap over days: if the study were re-run on reshuffled stretches of the same days, the figure would land inside that range nine times in ten. Results are after a 0.40% round-trip cost unless stated. "Per trade" means the average over trades; "per day" means the average over signal days of each day's average (every day counts once). "Own net R" is a list's own average result in R after cost; "excess" is that minus the average liquid stock's on the same days. Research for paper trading only; nothing here is a recommendation to trade.
+Updated: attr-satmaps-cloud-newly-liquid-corrections-20261116-097 (sections 20 to 24 added; the insider statements in sections 1, 2 and 19 corrected; the verdict brought up to date)
+
+Written on the owner's request ("Record the latest studies in a MD like you did last time"), and updated on his request "If all the studies are done, can you update them in the MD as well?". The three studies answer what he asked: "can you think extra hard on making this tool a medium of finding asymmetric edge" (study 1, the asymmetry map, 13 Nov); "you're not finding asymmetric return potential, just generic leaders based... On a daily basis, good stocks hit UC... need to spot their signs" (study 2, the upper-circuit precursor study, 14 Nov); and "What about combining factors like the stage (1&2), history of big moves, already some presence being spotted by DIIs and FIIs etc?" and "Also factors like high ADR, base formation, VCP like signs, valid RHS" (study 3, the combined-factor study, 14 Nov). The later studies (follow-up tests, ride the wave, the loader fix comparison, stock strength by group strength, and the audit finding about newly-liquid stocks) are summarised in sections 20 to 24, each with a pointer to its own report. Every number below is read from the result files listed in section 28 (a few audit-history figures come from `TASKS.md` or the three study reports, and the sentence says so). Ranges in brackets are 90% ranges from a 10-session block bootstrap over days: if the study were re-run on reshuffled stretches of the same days, the figure would land inside that range nine times in ten. Results are after a 0.40% round-trip cost unless stated. "Per trade" means the average over trades; "per day" means the average over signal days of each day's average (every day counts once). "Own net R" is a list's own average result in R after cost; "excess" is that minus the average liquid stock's on the same days. Research for paper trading only; nothing here is a recommendation to trade.
 
 ## 1. Verdict
 
-1. **No edge is established.** Of 487 rows (setups, stock types and traits, each with a stop) measured in study 1, one passes the rule set before the results, and it rests on five stocks. In study 2, no list of names fixed in advance makes money. In study 3, none of 43 factor pools fixed in advance makes money; one, promoter and insider market purchases (PI), beats a random stock, on a short window.
+1. **No edge is established.** Of 487 rows (setups, stock types and traits, each with a stop) measured in study 1, one passes the rule set before the results, and it rests on five stocks. In study 2, no list of names fixed in advance makes money. In study 3, none of 43 factor pools fixed in advance makes money; one, promoter and insider market purchases (PI), beats a random stock, on a short window. The work since (sections 20 to 24) establishes none either, and the two "who is buying" leads are weaker than first reported (point 18).
 2. **R and the zero line.** R is a trade's own risk: the distance from the entry to its first stop. +3R means the trade made three times what it risked; -1R is the stop. The zero line was measured, not assumed: 20,000 synthetic trades in a price that drifts neither up nor down, through the same code, reached +3R before the stop 24.14% of the time (theory 25.0%) and made +0.030R per trade before cost, -0.106R after it.
 3. **The average liquid stock lost money in R.** Bought at the next open on every evening with a stop under the last three days' low: -0.272R per trade (-0.280R per day) over 274,062 trades, worse than the zero line. "Beats a random stock" is therefore a low bar.
 4. **Tightness does not create asymmetry.** The tightest stocks (last 3 days' span under 0.8 normal days; a normal day is the stock's average daily range) were stopped out within 3 sessions 57.92% of the time against 37.9% for the loosest, reached +3R slightly less often (19.73% against 21.31%), and averaged -0.464R per trade against -0.201R.
@@ -25,7 +27,9 @@ Written on the owner's request ("Record the latest studies in a MD like you did 
 15. **A contraction sequence inside a base behaves differently from plain tightness on rates, but does not convert into R.** Two shrinking ranges in a base (VCP2, 288 first entries): 1.50x against same-volatility stocks, falls 0.82x; plain 3-day tightness: 0.85x, falls 0.99x. Traded with a buy-stop, VCP2 made -0.193R per trade over 152 fills.
 16. **Traded, the combination makes nothing.** A standing buy-stop at its 20-session high: 94 fills, +0.034R per trade, -0.175R without its five best stocks; the median stop sits 10.1% under the entry. Tier NOTHING.
 17. **On Rs 1.5 lakh, the combination returned -0.1%** (drawdown -31.4%; one path through one window), -16.9% / -22.3% / -26.0% without its top 3 / 5 / 10 stocks, against +3.2% for holding every stock; random picks grew in 8.5% of 200 runs.
-18. **Two short-window leads, about who is buying, cannot be judged yet.** Promoter and insider market purchases (2026-05-04..2026-10-15): 1.80x against same-volatility stocks, 47 fills, +0.374R per trade but +0.048R without its five best stocks; fills only May to August 2026, none in falling markets, and in 41% of its events the stock had already risen 5%+ after the insider's trade (the audit's figures). Rising foreign holding (2026-06-15..2026-10-15, not pre-registered): 119 fills, +0.217R per trade, +0.040R without its five best stocks, resting on two quarters of change, one carrying 72% of the fills.
+18. **Two short-window leads about who is buying; both are weaker than first reported and neither can be judged yet.** Promoter and insider market purchases (2026-05-04..2026-10-15): 1.80x against same-volatility stocks, 47 fills, +0.374R per trade but +0.048R without its five best stocks; fills only May to August 2026, none in falling markets (the audit's figures). By the filing evening, the first moment one could act, 13% of its events (16 of 123) had already risen 5%+ since the insider's trade (the follow-up tests; this replaces an earlier, superseded figure, section 2). 25 of its 123 first entries were stocks in their first 20 evenings on the liquid list; without them it makes +0.280R per trade over 32 fills, a loss without its five best stocks (-0.222R; +0.049R with them in, the five ranked by gross % as the audit does, against +0.048R ranked by gross R above), and 1.60x against same-volatility stocks (section 24). Rising foreign holding (2026-06-15..2026-10-15, not pre-registered): 119 fills, +0.217R per trade, +0.040R without its five best stocks, resting on two quarters of change, one carrying 72% of the fills; crossed with a history of big moves it lost -0.126R per trade over 34 fills (section 20); its newly-liquid share was not measured.
+19. **The later studies add no edge.** The follow-up tests found no support for any of their three ideas; one insider cell had too few fills to read (section 20). Riding the wave: 0 of 576 entry, stop and exit cells survive the many-tests correction, 0 meet the support rule (section 21). The corrected price loader changes 0 tiers or verdicts across the four result files (section 22). A stock in a strong group has 1.07x the big-move odds of same-strength stocks, and no group cell earns R beyond same-strength stocks with a range clear of zero (section 23).
+20. **A recurring trap: rules that count first entries over-sample stocks that have just joined the liquid list,** and those have usually already run: first-time turnover crossers rose a median +21.3% in the 20 sessions before joining and moved -0.7% in the 20 after; 49% had an explosion in the 20 sessions before, against 9.5% of all liquid stock-evenings. Traded, they lose. They carried part of the insider lead and the registered group-strength candidates (section 24). Every future first-entry study reports their share and a seasoned-versus-seasoned control.
 
 ## 2. Audit: what was wrong along the way, and what it changed
 
@@ -49,7 +53,7 @@ Each study was recomputed by an independent agent with its own code, which impor
 **Study 3, the combined-factor study** (`TASKS.md`: 84 checks passed, 0 failed; re-run for this update with the same result).
 
 - *Recomputed with its own code.* `tools/research/combo_audit.py` rebuilt the stages, the history of big moves, the delivery footprint, the base, right side and contraction, the insider and shareholding flags, the first-entry rule, the outcomes, both controls and the buy-stop with its own loops, and matched the study's figures.
-- *It probed the insider result hardest* (all from its `TASKS.md` entry). Filing times: 2,182 of 3,632 purchase filings (60%) are stamped at or after the 15:30 close; all are public before the next open and orders start the next session, so there is no look-ahead, and moving them a full evening later still gives 123 events, 1.82x against same-volatility stocks, 46 fills and +0.373R per trade. Which rows count: market purchases of equity only. Stocks already moving: from the insider's trade to the evening the filing put the stock in the pool it had risen a median of +1.5%; 41% of events had risen 5%+ and 32% 10%+. The 73 events that had not yet risen 5% still show 1.60x against same-volatility stocks, but only 18 fills. Months and markets: the explosion lift is 1.7x to 3.6x in every month, but fills come only from May to August and none came in falling markets. Without the five best stocks: +0.047R per trade.
+- *It probed the insider result hardest* (all from its `TASKS.md` entry). Filing times: 2,182 of 3,632 purchase filings (60%) are stamped at or after the 15:30 close; all are public before the next open and orders start the next session, so there is no look-ahead, and moving them a full evening later still gives 123 events, 1.82x against same-volatility stocks, 46 fills and +0.373R per trade. Which rows count: market purchases of equity only. Stocks already moving: from the insider's trade to the evening the filing put the stock in the pool it had risen a median of +1.5%; 41% of events had risen 5%+ and 32% 10%+ (measured to the evening the stock entered the pool, which is often later than the filing; superseded by the follow-up tests' registered measure to the filing evening, the first moment one could act: 13% of its events (16 of 123), section 20). The 73 events that had not yet risen 5% still show 1.60x against same-volatility stocks, but only 18 fills. Months and markets: the explosion lift is 1.7x to 3.6x in every month, but fills come only from May to August and none came in falling markets. Without the five best stocks: +0.047R per trade.
 - *It checked the same-volatility control is fair.* The combination's median normal day was 5.25% against 5.45% for its band-mates; against the 20 stocks with the nearest normal day the lift is 1.44x, not lower. Putting all the tests into one many-tests family moves the insider pool's q from 0.0108 to 0.0143: it keeps its tier.
 - *It found three things under-stated in the study's own report,* now fixed there (no number changed): the answer did not say in plain words that most of the combination's lift is volatility; the insider result was given without its already-moving share, its months and its absence of falling-market fills; and the base rule was worded as "an advance of at least 25%", where the code requires the low of the 60 sessions before the high to be at least 25% under it (an advance of about 33% or more).
 - *An earlier brief was wrong about the data.* It said the per-company shareholding file was not in this copy; it is (`shareholding.jsonl`, 5,714 rows), and the study used it as a labelled supplementary measure outside the tiers.
@@ -551,21 +555,73 @@ These measures exist only from 2026 in this copy, so every result here is a shor
 | a promoter or insider market purchase was filed | 2026-05-04..2026-10-15 | 123 | 1.80x (1.56 to 2.10) | 0.85x | 47 | +0.374 | +0.048 | 8 | BEATS RANDOM ONLY |
 | foreign holding rose last quarter (supplementary) | 2026-06-15..2026-10-15 | 475 | 1.14x (0.92 to 1.43) | 0.87x | 119 | +0.217 | +0.040 | 9 | not tiered |
 
-Why the insider result is a lead, not a finding: its 47 fills come from 31 signal evenings in 8 market episodes, only from May to August 2026 and none in falling markets; its five best stocks (STLTECH, PAISALO, EBGNG, MAHSEAMLES, KABRAEXTRU) made 15.9 of its 19.7R before cost; and 41% of its events were stocks that had already risen 5%+ after the insider's trade, which is where most fills came from (the last three points are from the audit, recorded in `TASKS.md`).
+Why the insider result is a lead, not a finding: its 47 fills come from 31 signal evenings in 8 market episodes, only from May to August 2026 and none in falling markets; its five best stocks (STLTECH, PAISALO, EBGNG, MAHSEAMLES, KABRAEXTRU) made 15.9 of its 19.7R before cost (the months and the falling-market count are the audit's, recorded in `TASKS.md`). By the filing evening, the first moment one could act, 13% of its events (16 of 123) had already risen 5%+ since the insider's trade (the follow-up tests' registered measure; it supersedes the audit's earlier figure, which was measured to the later evening the stock entered the pool).
+Correction, 16 Nov 2026 (newly-liquid entries, section 24): 25 of the insider pool's 123 first entries (20.3%) were stocks in their first 20 evenings on the liquid list. Without them: explosion 2.79x -> 2.17x against any stock and 1.80x -> 1.60x against same-volatility stocks; buy-stop 47 -> 32 fills, +0.374R -> +0.280R per trade, and without its five best stocks +0.049R -> -0.222R (the audit ranks the five by summed gross % of the entry; the table's +0.048 ranks them by gross R). The insider lead is weaker than reported and does not survive the loss of its five best stocks once newly-liquid entries are removed. The table above keeps the audited figures.
 Why rising foreign holding is a lead, not a finding: it was not fixed in advance; the change exists only for two quarters, and by the audit's count the March quarter's filings gave 33 fills and June's 86 (72% of them); without its five best stocks it makes +0.040R per trade.
 
-Reading: the institutional deal data says nothing yet; insider purchases and rising foreign holding are the only measures in all three studies that point somewhere new, and both need more quarters and forward paper before they can be judged.
+Reading: the institutional deal data says nothing yet; insider purchases and rising foreign holding are the only measures in all three studies that point somewhere new, both are weaker than first reported, and both need more quarters and forward paper before they can be judged.
 
-## 20. What the three studies agree on
+## 20. Follow-up tests A1 to A3 (14 Nov 2026, exploratory)
+
+Full report: `design/FOLLOWUP_TESTS_2026-11-14.md` (`design/data/followup_tests.json`). Exploratory: the ideas were formed on this same window, so nothing here can be tiered.
+
+- **A1, two contractions in a base, bought at the 10-session high:** -0.203R per trade over 177 fills (at the 20-session high -0.193R); with the stop under the whole contraction -0.079R: no support.
+- **A2, a wider stop floor:** for the average liquid stock, a floor of one normal day lifts net R per trade from -0.272 to -0.212, but the loss per trade grows from 0.51% to 0.61% of the entry: it relabels R.
+- **A3, who is buying plus a history of big moves** (bought at the 20-session high, as study 3 traded it): either kind of buying with that history -0.258R per trade over 39 fills; insiders with it +0.414R over only 26 fills (needs 30 to read); foreign holding with it -0.126R over 34; at the 10-session high (the follow-ups' main order) -0.238R over 45, +0.342R over 28 and -0.074R over 40. Of the insider pool's events, 13% (16 of 123) had already risen 5%+ by the filing evening.
+- **Forward paper:** lanes PI, PS_FII are frozen and hold 0 rows (the feeds end before their start rule).
+
+## 21. Riding the wave: entries, stops and exits (14 Nov 2026, exploratory)
+
+Full report: `design/RIDE_THE_WAVE_2026-11-14.md` (`design/data/ride_the_wave.json`). 96 recipes on 6 pools = 576 cells; 0 survive the many-tests correction and 0 meet the support rule. History of big moves (C3R), reference recipe: -0.018R per trade over 166 fills; best-ranked cell E1S3X4A1 +0.187R over 179, -0.79% of the entry per trade without its five best stocks. Owner's combination: reference +0.034R, best-ranked E3S1X3A1 +0.754R. Most big falls never worked: only 15.0% of C3R's 15% fallers first traded 10% above the entry. Without newly-liquid entries (section 24) C3R improves slightly; the owner's combination barely moves. 6 forward lanes are frozen and hold 0 rows.
+
+## 22. The price loader fix: every study re-run on the corrected loader (15 Nov 2026)
+
+Full report: `design/LOADER_FIX_2026-11-15.md` (`design/data/chain_fix_comparison.json`). The shared loader restarted its split adjustment at a missed session; `web/tools/panel_fixed.py` carries it through. Each study was re-run on the corrected loader into scratch and compared value by value:
+
+| Result file | Values compared | Moved beyond the 3rd decimal | Tier or verdict changes | Screen numbers moved (of shown) |
+|---|---|---|---|---|
+| study 1, asymmetry map | 50,333 | 4,416 | 0 | 41 of 315 |
+| study 1, account simulation of the leader lanes | 1,735 | 44 | 0 | 3 of 16 |
+| study 2, explosion signs | 11,588 | 333 | 0 | 0 of 155 |
+| study 3, combined factors | 79,000 | 9,772 | 0 | 27 of 138 |
+
+The study files and the screens keep the audited old-loader numbers; each frozen ledger keeps the loader it was frozen on.
+
+## 23. Stock strength and group strength (16 Nov 2026, exploratory)
+
+Full report: `design/RS_GROUP_STRENGTH_2026-11-16.md` (`design/data/rs_group_strength.json`). Each stock's industry group (the stock itself left out) against stocks of the same own strength. Over every member evening: any stock in a top-fifth group 1.07x (1.00 to 1.11) big-move odds, a weaker stock in a strong group 1.10x (1.02 to 1.17), a strong stock in a strong group 1.02x (0.94 to 1.07); no cell earns R beyond same-strength stocks with a range clear of zero. The registered rule marked 4 cells as forward-paper candidates; they lean on newly-liquid stocks (1.48x against same-strength stocks; seasoned 0.94x). With those removed from cell and control, a weaker stock in a strong group is 1.27x (1.09 to 1.42). Nothing here is an edge.
+
+## 24. A recurring trap: first entries and newly-liquid stocks
+
+Source: the audit of section 23 (`tools/research/rs_group_audit.py` -> `design/data/rs_group_audit_extra.json`; descriptive, measured after the study). A stock joins the liquid list when its 20-session median turnover reaches Rs 5 crore with 63 sessions of prices, so it usually joins because it is already traded hard. A first-entry rule (the first evening in a pool after 20 out of it, used by studies 3, ride the wave and group strength) catches it on joining: 10.4% of liquid stock-evenings are newly on the list, but 44.8% of the first entries of the group study's plain cell (a stock under rank 80 in a group outside the top fifth).
+
+- **They have already run:** first-time turnover crossers rose a median +21.3% in the 20 sessions before joining and moved -0.7% in the 20 after; 49% had an explosion in the 20 sessions before, against 9.5% of all liquid stock-evenings.
+- **Their extra big moves are mostly volatility:** in their first 20 evenings on the list, 0.95x against stocks of the same normal daily range but 1.55x against same-strength stocks (normal day 5.2% against 3.3% for seasoned stocks).
+- **Traded, they lose:** reference recipe -0.124R per trade (-0.170R without the five best stocks).
+
+How much each earlier headline rested on them (with / without the entries in their first 20 evenings on the list; buy-stop, pessimistic bound; all figures are the audit's recomputation, whose top five are ranked by summed gross % of the entry as in ride the wave, so study 3's own without-top-5 figures, ranked by gross R (verdict points 16 and 18, sections 18 and 19), differ slightly):
+
+| Study, pool | First entries | Newly liquid | Explosion vs any stock | vs same volatility | Reference buy-stop, net R per trade | Without its top 5 (by gross %) | Wide trail, net R per trade |
+|---|---|---|---|---|---|---|---|
+| Study 3, owner's combination | 207 | 24 | 2.56x / 2.19x | 1.37x / 1.26x | +0.034 / +0.036 | -0.162 / -0.195 | not measured |
+| Study 3, history of big moves | 440 | 113 | 2.60x / 2.35x | 1.22x / 1.17x | -0.018 / +0.045 | -0.114 / -0.096 | not measured |
+| Study 3, insider purchases | 123 | 25 | 2.79x / 2.17x | 1.80x / 1.60x | +0.374 / +0.280 | +0.049 / -0.222 | not measured |
+| Ride the wave, history of big moves | 390 | 96 | not measured | not measured | -0.018 / +0.045 | -0.114 / -0.096 | +0.180 / +0.240 |
+| Ride the wave, owner's combination | 195 | 22 | not measured | not measured | +0.034 / +0.036 | -0.162 / -0.195 | +0.346 / +0.343 |
+
+Reading: the insider lead is weaker than reported and does not survive the loss of its five best stocks once newly-liquid entries are removed; the history-of-big-moves results improve slightly; the owner's combination barely moves. Each study report carries this as a dated correction; its original numbers remain as audited. The guard for future work: `web/tools/liquid_age.py` gives every stock-evening's liquid age; `design/STUDY_METHOD_ADDENDUM_2026-11-16.md` requires the newly-liquid share and a seasoned-versus-seasoned control in every first-entry study, and same-strength controls that also match volatility; `web/tools/paper_read_cohorts.py` adds a seasoned-cohort read beside each forward-paper lane's registered read (`design/PAPER_READ_COHORTS_PREREG_2026-11-16.md`): a lane counts as supported only if both pass.
+
+## 25. What the studies agree on
 
 1. **Volatility explains most of what looks like a sign.** Large daily ranges make 10% days easy by arithmetic: wide stops flatter every list in R (study 1); the learned list's lead vanishes against a risk-matched control (study 2); the owner's combination falls from 2.56x to 1.37x against same-volatility stocks, and high ADR alone to 1.03x (study 3).
 2. **Nothing built from end-of-day price, volume and delivery makes money in this window.** Buying everything loses in R (-0.272R per trade at the next open; -0.287R on a buy-stop), and no row, list or pool built on these data clears the pre-set bar except one row that rests on five stocks.
 3. **Tightness alone lowers the odds; a contraction sequence does not.** Tight stocks lose more in R (study 1), explode less often the next day (0.69x, study 2) and do nothing over 20 sessions (0.85x, study 3); two shrinking ranges inside a base give 1.50x with fewer falls, but still no money with a buy-stop.
 4. **Recent explosive behaviour and news raise the odds.** A 20%+ move in 5 sessions is the one EDGE row (study 1) and a 7.49x sign (study 2); a 10%+ day today is 11.1x and results filed after the close 9.26x (study 2); the history of big moves is the strongest of the owner's factors (1.41x against same-volatility stocks, study 3).
 5. **The few winners are shared across studies.** TBZ is among the five best stocks of both the EDGE row and the day-two list; STALLION is the first of the EDGE row's five and among the most frequent exploders (11 explosions); STLTECH is among the five best of the EDGE row, the owner's combination and the insider pool; and the positive stretches cluster in 2026Q2 in studies 2 and 3.
-6. **The new information worth pursuing is who is buying.** Promoter and insider market purchases (1.80x against same-volatility stocks) and rising foreign holding are the only measures that point somewhere the price data does not; both rest on short windows and a few stocks.
+6. **The new information worth pursuing is who is buying.** Promoter and insider market purchases (1.80x against same-volatility stocks) and rising foreign holding are the only measures that point somewhere the price data does not; both rest on short windows and a few stocks, and both are weaker than first reported (point 18).
+7. **Counting first entries flatters a rule.** A pool's first entries over-sample stocks that have just joined the liquid list, which have usually already run and then lose (section 24); a same-strength control does not catch it because those stocks are more volatile. The owner's combination, the history of big moves, the insider pool and the group cells all carried some.
 
-## 21. Limits
+## 26. Limits
 
 - **One window.** One store of 476 sessions (December 2024 to November 2026) and one 60/40 split. Study 1's signal days fall in 41 short market episodes; study 2's late 40% holds one long falling stretch. Many statistics were read at once; the many-tests correction covers each study's own family only.
 - **Daily bars only.** The order of events inside a day is unknown: study 1 assumes the stop came first; studies 2 and 3 give both bounds. Fills are credited exactly at the stop or trigger, with no slippage beyond the 0.40% cost.
@@ -579,18 +635,19 @@ Reading: the institutional deal data says nothing yet; insider purchases and ris
 - **Study 3's placebo leans upward by construction:** pools built on past 10% days count some of those days inside the placebo's own window, so the placebo can only show the timing is not proven, not that it is worthless.
 - **Pools with fewer than 60 first entries are not judged** (OC_PD, OC_PI, FULL_VCP, FULL_B_PN, FULL_VCP_PN).
 - **Stocks re-entering the universe count as first entries** (66 of the owner's 207).
+- **Newly-liquid entries** were measured after the studies, by the group-strength audit (section 24); the studies' own files are not re-run, so their numbers stay as audited and the corrections sit beside them.
 - **Not verified for this report:** the auditor's earningspulse counting slip (section 2) was reported by the audit session and is not in any result file.
 
-## 22. Decisions for the owner
+## 27. Decisions for the owner
 
 1. **Results PDFs.** Should the results PDFs be downloaded from the NSE archive, slowly and paced, and the growth numbers (sales, profit) extracted? That is the test of what separates the filings that explode from those that do not: today only the date of a filing is known; the evening after a filing a stock explodes 9.26x as often as on an average evening, and the date alone cannot say which filings will. (The shareholding question needs no download: the per-company file is already in this copy; the results PDFs still do.)
 2. **Navigation.** Should the navigation collapse to the five pages in your specification, with the thirteen existing screens kept inside them (nothing removed)?
 3. **On the local machine:** re-run all three studies on the store from 2010 (many more rising, choppy and falling episodes); supply the real NSE fund list, the announced results dates (board-meeting intimations), deal and insider history before 2026, more quarters of shareholding, and intraday bars for the fill day (to see whether a buy-stop fill comes before or after the day's low).
 4. **The older lists on the screens** (watch list, stalk list, tight-coil pages) are not supported by these studies: the stalk list does not beat the average stock in R, and tightness lowers both the R result and the explosion rate. Until they are replaced, those screens should say so plainly, for example: "a list of names likelier to move, not a list with a measured edge; tight setups did worse than average in these studies."
 5. **Forward paper is recording.** Three leader lanes (LEADER_95, MOTION_20, NEARHIGH_95) record every qualifying name from the 2026-11-13 close, frozen; 84 rows were waiting on 13 Nov. The read rule was set before any trade closed: judge a lane at 60 closed picked trades or 200 closed trades in all, and keep it only if its average net R AND its average net R over the same-day average stock both have ranges above zero.
-6. **Two new forward-paper lanes?** Should promoter and insider market purchases, and the quarterly change in foreign holding, be fixed now as forward-paper lanes with a read rule set in advance? Their present results (47 and 119 fills, two quarters of data) cannot settle either one; only new quarters can.
+6. **The two "who is buying" lanes are frozen** (14 Nov, owner's yes): PI, PS_FII, read rule set before any signal. Their replay results (47 and 119 fills, two quarters of data) cannot settle either one; only new quarters can. Each forward lane now also has a seasoned-cohort read registered beside its own (section 24).
 
-## 23. Files
+## 28. Files
 
 Study 1, the asymmetry map:
 
@@ -599,7 +656,7 @@ Study 1, the asymmetry map:
 - `tools/research/asym_map.py` -> `design/data/asym_map.json` (sections 4 to 8)
 - `tools/research/asym_portfolio.py` -> `design/data/asym_portfolio.json` (section 9)
 - `web/tools/build_asym_board.py` -> `web/public/data/asym_board.json` (the board: no names under LEAD rows)
-- `web/tools/paper_ledger_asym.py` -> `web/public/data/paper_ledger_asym.json` and `design/data/paper_ledger_asym.json` (forward paper, section 22)
+- `web/tools/paper_ledger_asym.py` -> `web/public/data/paper_ledger_asym.json` and `design/data/paper_ledger_asym.json` (forward paper, section 27)
 - `web/tools/asym_report.py` -> `design/ASYMMETRY_MAP_2026-11-13.md` (the full study report)
 - Audit: `tools/research/asym_audit.py` (own code; imports none of the study scripts)
 
@@ -618,6 +675,14 @@ Study 3, the combined factors:
 - `web/tools/build_combo_pool.py` -> `web/public/data/combo_pool.json` (counts only; no names, since no pool makes money)
 - `web/tools/combo_report.py` -> `design/COMBINED_FACTORS_2026-11-14.md` (the full study report; its three wording fixes were made for this update)
 - Audit: `tools/research/combo_audit.py` (own code; run with `BHAV=<folder of NSE daily files>`)
+
+Later studies (sections 20 to 24), each with its own report:
+
+- Follow-up tests: `tools/research/followup_tests.py` -> `design/data/followup_tests.json`, report `design/FOLLOWUP_TESTS_2026-11-14.md`
+- Ride the wave: `tools/research/ride_the_wave.py` -> `design/data/ride_the_wave.json`, report `design/RIDE_THE_WAVE_2026-11-14.md` (`tools/research/wave_report.py`)
+- Loader fix: `web/tools/panel_fixed.py`; comparison `design/data/chain_fix_comparison.json`, report `design/LOADER_FIX_2026-11-15.md`
+- Stock strength x group strength: `web/tools/group_core.py`, `design/data/rs_group_strength.json`, report `design/RS_GROUP_STRENGTH_2026-11-16.md`; audit `tools/research/rs_group_audit.py` -> `design/data/rs_group_audit_extra.json`
+- Newly-liquid guard: `web/tools/liquid_age.py`, `design/STUDY_METHOD_ADDENDUM_2026-11-16.md`; forward cohort read `web/tools/paper_read_cohorts.py` -> `web/public/data/paper_read_cohorts.json`
 
 This report:
 

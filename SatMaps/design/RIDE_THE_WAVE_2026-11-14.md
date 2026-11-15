@@ -107,3 +107,18 @@ Holding every universe stock equal-weight from the same ten starts: +1.9% to +20
 - Loader: chain_fix_rerun.load_panel_chainfix (reproduction: stalk_core.load_panel). Reproduction of study 3 before reading: C3R 166 fills -0.0179R (study 3: 166, -0.018); OWNER_COMBO 94 fills +0.0337R (study 3: 94, +0.034).
 - No intraday bars, results content or 2010 store here. The random control is always fully invested; the pool lanes often are not.
 
+## Correction, 16 Nov 2026: newly-liquid entries
+
+Added 16 Nov 2026 from `design/data/rs_group_audit_extra.json` (`tools/research/rs_group_audit.py`, the independent audit of the stock-strength / group-strength study; DESCRIPTIVE, NOT PRE-REGISTERED: measured by the audit after the study; no test, no verdict on an edge). Every entry here is a first entry, and a stock that has just joined the liquid list is very often one: newly liquid = fewer than 20 evenings in the liquid list before evening t (the contamination test's definition). Such stocks have usually already run (first-time turnover crossers: median +21.3% in the 20 sessions before, -0.7% in the 20 after; 49% with an explosion in the 20 before, against 9.5% of all liquid stock-evenings). The audit re-derived this study's first entries through the frozen cores and recomputed the headline numbers without them (pessimistic bound, as in Part 2).
+
+| Pool | First entries | Newly liquid | Winners, close +20% (with / without) | Fallers, close -15% (with / without) | Reference E1S1X1A0: fills, net R / trade (with / without) | Without top 5 (with / without) | Wide trail E1S3X4A0: fills, net R / trade (with / without) | Without top 5 (with / without) | Material change (the audit's rule) |
+|---|---|---|---|---|---|---|---|---|---|
+| C3R | 390 | 96 (24.6%) | 32.3% / 30.6% | 32.6% / 30.6% | 166, -0.018 / 116, +0.045 | -0.114 / -0.096 | 179, +0.180 / 127, +0.240 | -0.003 / +0.003 | E1S1X1A0, E1S3X4A0 |
+| OWNER_COMBO | 195 | 22 (11.3%) | 26.8% / 26.2% | 33.0% / 31.4% | 94, +0.034 / 80, +0.036 | -0.162 / -0.195 | 103, +0.346 / 89, +0.343 | +0.054 / +0.018 | none |
+
+The audit's rule for a material change: a headline lift or rate moving by 10% or more of its value, or a net R per trade moving by 0.05R or more or changing sign.
+
+In plain words: for the history of big moves (C3R) the results improve slightly without its 96 newly-liquid entries, which were losers: the reference recipe goes from -0.018R to +0.045R a trade and the wide trail from +0.180R to +0.240R, still resting on its five best stocks (+0.003R without them). The owner's combination barely moves (22 newly-liquid entries; wide trail +0.346R to +0.343R). Nothing here becomes an edge; the forward paper lanes read on new sessions, and `design/PAPER_READ_COHORTS_PREREG_2026-11-16.md` adds a seasoned-cohort read beside each lane's registered read.
+
+The original numbers above remain as audited; none was changed by this correction.
+

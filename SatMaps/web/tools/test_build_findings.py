@@ -5,6 +5,8 @@ For every finding: each value in `numbers` re-reads from its `source` (file and 
 in `headline` (and `note`) is one of `numbers` at the printed rounding, or a definitional term in `terms` whose key path exists and
 holds the term in its name or text; the verdict is one of the three phrases or not_measured; the window and as_of are present;
 the window's day count and dates re-read from their sources; the _meta md5s are the files' own.
+Added 16 Nov 2026: every number in a finding's `correction` (the newly-liquid correction, also appended to its caveat), and in the whole caveat of
+the findings listed in CAVEAT_FULL, is one of `numbers` or a term, like the headline's.
 
 Run from SatMaps/:  python web/tools/test_build_findings.py   (exit 1 on any failure)
 """
@@ -12,6 +14,7 @@ import hashlib
 import json
 import re
 import sys
+from decimal import Decimal, ROUND_HALF_UP
 from datetime import date
 from pathlib import Path
 
@@ -63,7 +66,8 @@ def matches(tok, val, dec):
         return False
     for v in (val, val * 100):
         r = round(v, dec)
-        if abs(r - tok) < 1e-9 or abs(abs(r) - abs(tok)) < 1e-9:
+        rh = float(Decimal(repr(float(v))).quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP))  # half-up print of an exact tie (16 Nov corrections)
+        if any(abs(x - tok) < 1e-9 or abs(abs(x) - abs(tok)) < 1e-9 for x in (r, rh)):
             return True
     return False
 
@@ -77,7 +81,11 @@ for f, m in FJ["_meta"]["files"].items():
 NEED = ["zero_line", "average_stock", "tightness", "stalk_list", "stalk_fires", "rule_first_push", "rule_quiet_buying", "rule_tight_above_cost", "leaders", "in_motion_20",
         "random_picks", "buy_and_hold", "explosions_per_day", "explosion_reachable", "sign_results_filed", "sign_just_exploded", "sign_character", "sign_delivery",
         "sign_volume", "sign_group_sympathy", "sign_compression", "list_day_two", "list_tiers", "buy_stop_capture", "paper_forward",
-        "combo_owner", "combo_big_moves", "combo_ladder", "combo_stage", "combo_adr", "combo_vcp", "combo_insider", "combo_foreign", "combo_account", "combo_pools", "combo_tonight", "descriptive_list", "fu_contraction_10high", "fu_stop_floor", "fu_who_history"]
+        "combo_owner", "combo_big_moves", "combo_ladder", "combo_stage", "combo_adr", "combo_vcp", "combo_insider", "combo_foreign", "combo_account", "combo_pools", "combo_tonight", "descriptive_list", "fu_contraction_10high", "fu_stop_floor", "fu_who_history", "first_entry_trap"]
+CAVEAT_FULL = ("combo_insider", "combo_big_moves", "first_entry_trap")
+for k in ("combo_insider", "combo_big_moves", "combo_owner"):
+    F_ = FJ["findings"].get(k, {})
+    check(bool(F_.get("correction")) and F_.get("caveat", "").endswith(F_["correction"]), f"{k}: carries the 16 Nov newly-liquid correction, appended to its caveat")
 NEED += [f"type_{t}_{s}" for t in ("YOUNG", "BOUNCE", "IN_MOTION", "NEAR_HIGH", "PULLBACK", "QUIET") for s in ("rising", "choppy", "falling")]
 for k in NEED:
     check(k in FJ["findings"], f"finding {k} present")
@@ -99,10 +107,11 @@ for fid, F in FJ["findings"].items():
         holder = "/".join(str(p) for p in src["path"]) + ("|" + v if isinstance(v, str) else "")
         check(tok in holder, f"{fid}: term {tok} held by its key path", holder)
     check(bool(F.get("short")) and len(F["short"]) <= 110, f"{fid}: short form present, one sentence of at most 110 characters", len(F.get("short") or ""))
-    for field in ("headline", "note", "short"):
+    for field in ("headline", "note", "short", "correction") + (("caveat",) if fid in CAVEAT_FULL else ()):
         if not F.get(field):
             continue
-        for raw, val, dec in tokens(F[field]):
+        txt = F[field] if field not in ("correction", "caveat") else re.sub(r"\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\b", "(date)", F[field])  # a written date is not a result
+        for raw, val, dec in tokens(txt):
             ok = any(matches(val, x, dec) for x in F["numbers"].values()) or raw.lstrip("+−-") in F.get("terms", {})
             check(ok, f"{fid}: {field} number {raw} is in numbers or terms", F[field][:140])
     # the window's own numbers and dates re-read from their sources

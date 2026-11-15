@@ -34,7 +34,9 @@ F_LG = "web/public/data/paper_ledger.json"
 F_CF = "design/data/combo_factors.json"
 F_CP = "web/public/data/combo_pool.json"
 F_FU = "design/data/followup_tests.json"
-FILES = [F_MAP, F_PORT, F_EXP, F_BOARD, F_WATCH, F_LGA, F_LG, F_CF, F_CP, F_FU]
+F_X = "design/data/rs_group_audit_extra.json"      # the group-strength audit's newly-liquid measures (16 Nov 2026; descriptive)
+F_RG = "design/data/rs_group_strength.json"
+FILES = [F_MAP, F_PORT, F_EXP, F_BOARD, F_WATCH, F_LGA, F_LG, F_CF, F_CP, F_FU, F_X, F_RG]
 DOCS = {f: json.loads((ROOT / f).read_text()) for f in FILES}
 
 SHOWN, BEATS, NONE_, NM = "shown to make money", "beats a random stock; not shown to make money", "no advantage shown", "not_measured"
@@ -72,6 +74,12 @@ MINUS = "−"
 def sg(x, d=2):
     s = f"{abs(x):.{d}f}"
     return (MINUS if x < 0 and float(s) != 0 else "+") + s
+
+
+def sgh(x, d=3):
+    """sg with half-up rounding of the JSON's decimal value: the 16 Nov corrections print as the study reports do (a stored 0.0445 is +0.045)"""
+    from decimal import Decimal, ROUND_HALF_UP
+    return sg(float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP)), d)
 
 
 def p1(x, d=1):
@@ -624,6 +632,16 @@ add(f.set(headline=f"Your combination (stage 1 or early stage 2, a history of bi
                    f"{sg(nt)} per ₹1 risked over {n(tr)} fills, {sg(w5)} without its five best stocks, with the stop a median {p1(mr)} below the entry.",
           verdict=TIER_VERDICT[tier], kind="study3",
           caveat="It mostly picks volatile stocks; a sharp fall is 15% or more within 20 sessions (the study's definition). One window of history."))
+XS = ["contamination", "studies"]
+f.term("20", F_CF, rate("OWNER_COMBO"))
+XO = XS + ["study3|OWNER_COMBO"]
+xn = f.num("newly_liquid_entries", F_X, XO + ["in_first_20_liquid_evenings"])
+xa_ = f.num("audit_net_per_trade", F_X, XO + ["all", "bs20", "net_R_per_trade"])
+xb_ = f.num("without_newly_liquid_net_per_trade", F_X, XO + ["without_newly_liquid", "bs20", "net_R_per_trade"])
+f.num("without_newly_liquid_lift_same_vol", F_X, XO + ["without_newly_liquid", "x20_lift_vs_same_volatility"])
+assert abs(xb_ - xa_) < 0.05 and xa_ == nt                                  # "barely moves"; the audit's 'with' figure is the study's
+f.d["correction"] = (f"Correction, 16 Nov 2026: without its {n(xn)} entries in their first 20 evenings on the liquid list it barely moves ({sgh(xa_, 3)} to {sgh(xb_, 3)} per ₹1 risked a trade).")
+f.d["caveat"] += " " + f.d["correction"]
 
 f = Finding("combo_big_moves", "combined-factor study", pool_win("C3R"), ASOF["combo"])
 ne = f.num("first_entries", F_CF, poolp("C3R", "n"))
@@ -637,6 +655,15 @@ add(f.set(headline=f"A history of big moves alone (three or more 10% days in a y
                    f"about what the full combination gives.", verdict=TIER_VERDICT[tier], kind="study3",
           caveat="The combination does not beat its strongest part."))
 out["combo_big_moves"]["terms"]["10"] = {"file": F_CF, "path": poolp("C3", "words")}
+XC3 = XS + ["study3|C3R"]
+xn = f.num("newly_liquid_entries", F_X, XC3 + ["in_first_20_liquid_evenings"])
+xa_ = f.num("audit_net_per_trade", F_X, XC3 + ["all", "bs20", "net_R_per_trade"])
+xb_ = f.num("without_newly_liquid_net_per_trade", F_X, XC3 + ["without_newly_liquid", "bs20", "net_R_per_trade"])
+f.term("20", F_X, ["newly_liquid", "definitions", "first_20_liquid_evenings"])
+assert xb_ > xa_ and xa_ == out["combo_big_moves"]["numbers"]["net_per_trade"]   # "improves slightly"
+f.d["correction"] = (f"Correction, 16 Nov 2026: without its {n(xn)} entries in their first 20 evenings on the liquid list, its buy-stop result improves slightly "
+                     f"({sgh(xa_, 3)} to {sgh(xb_, 3)} per ₹1 risked a trade).")
+f.d["caveat"] += " " + f.d["correction"]
 
 f = Finding("combo_ladder", "combined-factor study", WIN["combo"], ASOF["combo"])
 ks = [k for k in range(8) if CF["dose"][f"COUNT_{k}"]["first_entry"]["n"] >= 60]
@@ -703,11 +730,27 @@ PR = ["buystops", "A3", "pi_risen"]
 pr5 = f.num("risen_5pct_by_filing_pct", F_FU, PR + ["share_5plus_pct"])
 pr5n = f.num("risen_5pct_by_filing_n", F_FU, PR + ["5plus"])
 pre = f.num("risen_events", F_FU, PR + ["events"])
+XP = XS + ["study3|PI"]
+xn = f.num("newly_liquid_entries", F_X, XP + ["in_first_20_liquid_evenings"])
+xe = f.num("audit_first_entries", F_X, XP + ["first_entries"])
+xf = f.num("without_newly_liquid_fills", F_X, XP + ["without_newly_liquid", "bs20", "trades"])
+xb_ = f.num("without_newly_liquid_net_per_trade", F_X, XP + ["without_newly_liquid", "bs20", "net_R_per_trade"])
+xw5 = f.num("without_newly_liquid_without_top5", F_X, XP + ["without_newly_liquid", "bs20", "net_R_without_top5"])
+xlm = f.num("without_newly_liquid_lift_same_vol", F_X, XP + ["without_newly_liquid", "x20_lift_vs_same_volatility"])
+f.num("audit_without_top5", F_X, XP + ["all", "bs20", "net_R_without_top5"])
+f.term("20", F_X, ["newly_liquid", "definitions", "first_20_liquid_evenings"])
+f.term("5", F_FU, PR + ["share_5plus_pct"])
+f.term("2026", F_CF, poolp("PI", "window"))
+assert xb_ < nt and xw5 < 0 < w5 and xe == ne                                   # "weaker", "a loss without its five best stocks"
 add(f.set(headline=f"Promoter and insider market purchases, on a short window: big moves {tx(lm)} as often as stocks just as volatile; traded, {sg(nt)} per ₹1 risked over {n(tr)} fills, "
-                   f"but {sg(w5)} without its five best stocks.", verdict=TIER_VERDICT[tier], kind="study3",
+                   f"but {sg(w5)} without its five best stocks; without its {n(xn)} entries in their first 20 evenings on the liquid list, {sg(xb_)} over {n(xf)} fills "
+                   f"and a loss without its five best stocks ({sg(xw5)}).", verdict=TIER_VERDICT[tier], kind="study3",
           caveat=(f"Insider data begins in 2026, so this is a short window; by the evening the filing was public, the first moment one could act, {pr5:.0f}% of events "
                   f"({pr5n} of {pre}) had already risen 5% or more since the insider's trade (the follow-up tests); the audit adds that its "
                   f"fills fall in a few summer months and none in a falling market (TASKS.md, not in the result file).")))
+f.d["correction"] = (f"Correction, 16 Nov 2026: {n(xn)} of its {n(xe)} first entries were stocks in their first 20 evenings on the liquid list, which had usually already run; without them the lead is weaker "
+                     f"({sg(xb_)} per ₹1 risked a trade, big moves {tx(xlm)} as often as stocks just as volatile) and a loss without its five best stocks ({sg(xw5)}).")
+f.d["caveat"] += " " + f.d["correction"]
 
 f = Finding("combo_foreign", "combined-factor study", pool_win("PS_FII"), ASOF["combo"])
 wd = f.num("words", F_CF, poolp("PS_FII", "words"))
@@ -808,6 +851,30 @@ mf = f.num("min_fills_to_read", F_FU, ["_meta", "min_fills_to_read"])
 add(f.set(headline=f"Exploratory: insider or foreign buying on a stock with a history of big moves averaged {sg(w_)} per ₹1 risked a trade: no support; insider buying alone with "
                    f"that history, {sg(pc_)} over only {pf_} fills, not enough to read (needs {mf}).", verdict=NONE_, kind="followup", caveat=EXPL))
 
+# ======================= first entries and newly-liquid stocks (16 Nov 2026; descriptive, LAB) =======================
+XD = DOCS[F_X]; RGM = DOCS[F_RG]["_meta"]
+WX = {"text": f"signal evenings {dword(RGM['signal_evenings'][:10])} to {dword(RGM['signal_evenings'][12:22])}, measured on the group-strength study's rows",
+      "source": {"first": [F_RG, ["_meta", "signal_evenings"]], "last": [F_RG, ["_meta", "signal_evenings"]]}}
+f = Finding("first_entry_trap", "group-strength audit (descriptive, measured after the study)", WX, XD["_meta"]["built_at_utc"][:10])
+NLp = ["newly_liquid"]; TC_ = NLp + ["groups", "turnover_crossers"]; F20 = NLp + ["groups", "first_20_liquid_evenings"]
+sh_all = f.num("newly_liquid_share_of_stock_evenings_pct", F_X, NLp + ["rows_newly_liquid_share_pct"])
+sh_fe = f.num("newly_liquid_share_of_first_entries_pct", F_X, NLp + ["first_entry_2x2_seasoned_only", "SN_GN", "newly_liquid_share_pct"])
+pre20 = f.num("crossers_prior20_median_pct", F_X, TC_ + ["prior20_return_median_pct"])
+nxt20 = f.num("crossers_next20_median_pct", F_X, TC_ + ["next20_return_median_pct"])
+ex20 = f.num("crossers_explosion_prior20_pct", F_X, TC_ + ["explosion_in_prior_20_pct"])
+exall = f.num("all_explosion_prior20_pct", F_X, NLp + ["all_rows", "explosion_in_prior_20_pct"])
+lvol = f.num("first20_lift_same_vol", F_X, F20 + ["lift_vs_same_volatility", "lift"])
+lstr = f.num("first20_lift_same_strength", F_X, F20 + ["lift_vs_same_strength", "lift"])
+ref20 = f.num("first20_ref_net_per_trade", F_X, F20 + ["REF", "net_R_per_trade"])
+f.num("crossers_stocks", F_X, TC_ + ["stocks"])
+f.term("20", F_X, NLp + ["definitions", "first_20_liquid_evenings"])
+add(f.set(headline=f"Rules that take a stock's first evening in a pool over-count stocks that have just joined the liquid list: {p1(sh_all)} of liquid stock-evenings, but {p1(sh_fe)} of one group cell's first entries. "
+                   f"First-time joiners had already risen a median {sg(pre20, 1)}% in the 20 sessions before and moved {sg(nxt20, 1)}% in the 20 after; {ex20:.0f}% had a big up day in those 20 sessions, against {p1(exall)} of all stocks. "
+                   f"In their first 20 evenings on the list they had big moves {tx(lstr)} as often as stocks of the same strength but {tx(lvol)} as often as stocks just as volatile, and traded they averaged {sg(ref20)} per ₹1 risked a trade.",
+          verdict=NM, kind="method",
+          caveat=("Measured by the audit after the study, descriptive, not pre-registered. Not a sign: the run-up happened before the stock reached the list. "
+                  "The insider lead and the group cells leaned on these stocks; every future first-entry study reports their share and a seasoned-versus-seasoned control.")))
+
 # ======================= the board and the watch file (tonight) =======================
 BD, W = DOCS[F_BOARD], DOCS[F_WATCH]
 f = Finding("tonight_lists", "asymmetry board and explosion watch", {"text": f"the {dword(BD['_meta']['session'])} close", "source": {"session": [F_BOARD, ["_meta", "session"]]}}, BD["_meta"]["session"])
@@ -872,7 +939,8 @@ SHORT = {
     "combo_stage": f"Stage 1 or early stage 2 alone: big moves {xx(NN('combo_stage')['lift_same_vol'])} as often as equally volatile stocks; almost nothing.",
     "combo_adr": f"A wide daily range alone: big moves {xx(NN('combo_adr')['lift_same_vol'])} as often as equally volatile stocks; that is volatility.",
     "combo_vcp": f"Shrinking ranges in a base: big moves {xx(NN('combo_vcp')['lift_same_vol'])} as often as equally volatile stocks; {sg(NN('combo_vcp')['net_per_trade'])} per ₹1 risked a trade.",
-    "combo_insider": f"Insider buying, short window: {sg(NN('combo_insider')['net_per_trade'])} per ₹1 risked a trade, {sg(NN('combo_insider')['without_top5_per_trade'])} without its five best stocks.",
+    "combo_insider": f"Insider buying, short window: {sg(NN('combo_insider')['net_per_trade'])} per ₹1 risked; {sg(NN('combo_insider')['without_newly_liquid_net_per_trade'])} minus newly liquid stocks, a loss if top five go too.",
+    "first_entry_trap": f"New to the liquid list: already up a median {sg(NN('first_entry_trap')['crossers_prior20_median_pct'], 1)}% before, then a loss; first-entry rules over-count them.",
     "combo_foreign": f"Rising foreign holding, not fixed in advance: {sg(NN('combo_foreign')['net_per_trade'])} per ₹1 risked, {sg(NN('combo_foreign')['without_top5_per_trade'])} without five stocks.",
     "combo_account": f"As one account your combination returned {sg(NN('combo_account')['return_pct'], 1)}%, against {sg(NN('combo_account')['buy_and_hold_pct'], 1)}% for holding every stock.",
     "combo_pools": f"Of {NN('combo_pools')['pools']} factor pools fixed in advance, {NN('combo_pools')['pools_making_money']} made money; {NN('combo_pools')['pools_beating_random']} beat a random stock on a short window.",

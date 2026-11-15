@@ -463,5 +463,69 @@ w(f"- BH family ({len(M['bh_family'])} pools): {', '.join(M['bh_family'])}")
 for j in M["judgments"]: w(f"- judgment: {j}")
 for j in M["limits"]: w(f"- limit: {j}")
 w()
+
+# ------------------------------------------------------------------ 19 correction (16 Nov 2026), read from the audit's extra file
+from decimal import Decimal, ROUND_HALF_UP
+
+
+def nh(x, d=3, sign=False):
+    """half-up rounding of the JSON's decimal value, as wave_report.f (a stored 0.0445 prints +0.045 in both reports)"""
+    if x is None: return "n/a"
+    x = float(Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
+    return (f"{x:+.{d}f}" if sign else f"{x:.{d}f}")
+
+
+def pcth(x, d=1): return "n/a" if x is None else f"{nh(x, d)}%"
+
+
+XA = json.loads((ROOT / "design" / "data" / "rs_group_audit_extra.json").read_text(encoding="utf-8"))
+XC = XA["contamination"]["studies"]; XD = XA["newly_liquid"]["definitions"]; XN = XA["newly_liquid"]["groups"]["turnover_crossers"]
+w("## 19. Correction, 16 Nov 2026: newly-liquid entries")
+w()
+w(f"Added 16 Nov 2026 from `design/data/rs_group_audit_extra.json` (`{XA['_meta']['built_by']}`, the independent audit of the stock-strength / group-strength study; {XA['_meta']['status']}). "
+  f"A first entry here is the first evening a stock is in the pool after 20 sessions out of it. A stock that has just joined the liquid list is out of every pool before it joins, so its first evening on the list is very often a first entry. "
+  f"'Newly liquid' = {XD['first_20_liquid_evenings']}. Such stocks have usually already run: those whose turnover first crossed the line rose a median {nh(XN['prior20_return_median_pct'], 1, True)}% in the 20 sessions before and moved {nh(XN['next20_return_median_pct'], 1, True)}% in the 20 after; "
+  f"{nh(XN['explosion_in_prior_20_pct'], 0)}% had an explosion in the 20 sessions before, against {nh(XA['newly_liquid']['all_rows']['explosion_in_prior_20_pct'], 1)}% of all liquid stock-evenings. "
+  f"The audit re-derived each pool's first entries through the frozen cores (loader: {XA['_meta']['loader']}) and recomputed the headline numbers without them.")
+w()
+w("| Pool | First entries | Newly liquid | X20 rate (with / without) | X20 lift plain (with / without) | X20 lift same volatility (with / without) | Next open: trades, net R / trade (with / without) | Buy-stop: fills, net R / trade (with / without) | Buy-stop without top 5 stocks by gross % (audit basis; with / without) | Material change (the audit's rule) |")
+w("|---" * 10 + "|")
+for nm in ("OWNER_COMBO", "C3R", "PI"):
+    c_ = XC[f"study3|{nm}"]; a_, b_ = c_["all"], c_["without_newly_liquid"]
+    w(f"| {nm} | {c_['first_entries']} | {c_['in_first_20_liquid_evenings']} ({pcth(c_['share_pct'])}) | {pcth(a_['x20_rate_pct'])} / {pcth(b_['x20_rate_pct'])} | {nh(a_['x20_lift_vs_all'], 2)}x / {nh(b_['x20_lift_vs_all'], 2)}x | "
+      f"{nh(a_['x20_lift_vs_same_volatility'], 2)}x / {nh(b_['x20_lift_vs_same_volatility'], 2)}x | {a_['open']['trades']}, {nh(a_['open']['net_R_per_trade'], 3, True)} / {b_['open']['trades']}, {nh(b_['open']['net_R_per_trade'], 3, True)} | "
+      f"{a_['bs20']['trades']}, {nh(a_['bs20']['net_R_per_trade'], 3, True)} / {b_['bs20']['trades']}, {nh(b_['bs20']['net_R_per_trade'], 3, True)} | {nh(a_['bs20']['net_R_without_top5'], 3, True)} / {nh(b_['bs20']['net_R_without_top5'], 3, True)} | "
+      f"{', '.join(c_['material_changes']) or 'none'} |")
+w()
+RWX = json.loads((ROOT / "design" / "data" / "ride_the_wave.json").read_text(encoding="utf-8"))["part2_grid"]["cells"]
+for nm in ("OWNER_COMBO", "C3R"):   # the audit's without-top-5 = ride the wave's on the same trades (checked, not assumed)
+    assert XC[f"study3|{nm}"]["all"]["bs20"]["net_R_without_top5"] == RWX[nm]["E1S1X1A0"]["concentration"]["net_R_per_trade_without_top5"]
+w(f"The audit's rule for a material change: {XA['contamination']['threshold'].split(' = ', 1)[1]}. The buy-stop rows are the pessimistic bound of section 9 ('bs20'); the next-open rows are section 9's 'open'.")
+for nm in ("OWNER_COMBO", "C3R", "PI"):   # the sentence below: the audit's 'with' figures equal this study's (checked, not assumed)
+    a_ = XC[f"study3|{nm}"]["all"]; rw_ = g(PO[nm], "rates", "whole", "x20")
+    assert a_["first_entries"] == PO[nm]["n"] and abs(a_["x20_rate_pct"] - 100 * rw_["rate"]) <= 0.005 and a_["x20_lift_vs_all"] == rw_["lift"]["lift"] and a_["x20_lift_vs_same_volatility"] == rw_["lift_matched"]["lift"]
+    assert a_["bs20"]["trades"] == bsp(nm)["trades"] and a_["bs20"]["net_R_per_trade"] == bsp(nm)["net_per_trade"]
+    assert a_["open"]["trades"] == g(PO[nm], "R", "open", "whole", "pess", "trades") and a_["open"]["net_R_per_trade"] == g(PO[nm], "R", "open", "whole", "pess", "net_per_trade")
+w(f"The 'with' columns are the audit's own recomputation: counts, rates, lifts and net R per trade equal sections 5 and 9. Its without-top-5 figures rank the five stocks by summed gross % of the entry, as ride the wave does "
+  f"(on the same trades they equal `ride_the_wave.json`: owner's combination {nh(RWX['OWNER_COMBO']['E1S1X1A0']['concentration']['net_R_per_trade_without_top5'], 3, True)}, C3R {nh(RWX['C3R']['E1S1X1A0']['concentration']['net_R_per_trade_without_top5'], 3, True)}); "
+  f"section 9 ranks them by gross R, so its own figures differ: {nh(bsp('OWNER_COMBO')['concentration']['net_per_trade_without_top5'], 3, True)}, {nh(bsp('C3R')['concentration']['net_per_trade_without_top5'], 3, True)} and, for PI, {nh(bsp('PI')['concentration']['net_per_trade_without_top5'], 3, True)}.")
+w()
+pa, pb = XC["study3|PI"]["all"], XC["study3|PI"]["without_newly_liquid"]
+ca, cb = XC["study3|C3R"]["all"], XC["study3|C3R"]["without_newly_liquid"]
+oa, ob = XC["study3|OWNER_COMBO"]["all"], XC["study3|OWNER_COMBO"]["without_newly_liquid"]
+assert pb["bs20"]["net_R_per_trade"] < pa["bs20"]["net_R_per_trade"] and pb["bs20"]["net_R_without_top5"] < 0 < pa["bs20"]["net_R_without_top5"]  # the words below
+assert cb["bs20"]["net_R_per_trade"] > ca["bs20"]["net_R_per_trade"] and abs(ob["bs20"]["net_R_per_trade"] - oa["bs20"]["net_R_per_trade"]) < 0.05
+w("What it means, in plain words:")
+w()
+w(f"- **The insider lead (PI) is weaker than reported.** Without its {XC['study3|PI']['in_first_20_liquid_evenings']} newly-liquid entries the buy-stop makes {nh(pb['bs20']['net_R_per_trade'], 3, True)}R a trade instead of {nh(pa['bs20']['net_R_per_trade'], 3, True)}R, over {pb['bs20']['trades']} fills instead of {pa['bs20']['trades']}, "
+  f"and without its five best stocks it becomes a loss, {nh(pb['bs20']['net_R_without_top5'], 3, True)}R a trade (with the newly-liquid entries in: {nh(pa['bs20']['net_R_without_top5'], 3, True)}R). "
+  f"Its big-move odds fall from {nh(pa['x20_lift_vs_all'], 2)}x to {nh(pb['x20_lift_vs_all'], 2)}x against every stock and from {nh(pa['x20_lift_vs_same_volatility'], 2)}x to {nh(pb['x20_lift_vs_same_volatility'], 2)}x against same-volatility stocks. It stays a short-window lead and does not survive the loss of its five best stocks.")
+w(f"- **The history of big moves (C3R) improves slightly.** Its newly-liquid entries were losers: the buy-stop goes from {nh(ca['bs20']['net_R_per_trade'], 3, True)}R to {nh(cb['bs20']['net_R_per_trade'], 3, True)}R a trade "
+  f"({nh(cb['bs20']['net_R_without_top5'], 3, True)}R without its five best stocks); its big-move odds against every stock fall from {nh(ca['x20_lift_vs_all'], 2)}x to {nh(cb['x20_lift_vs_all'], 2)}x.")
+w(f"- **The owner's combination barely moves.** {XC['study3|OWNER_COMBO']['in_first_20_liquid_evenings']} of {XC['study3|OWNER_COMBO']['first_entries']} entries were newly liquid; the buy-stop goes from {nh(oa['bs20']['net_R_per_trade'], 3, True)}R to {nh(ob['bs20']['net_R_per_trade'], 3, True)}R a trade; "
+  f"its big-move odds fall from {nh(oa['x20_lift_vs_all'], 2)}x to {nh(ob['x20_lift_vs_all'], 2)}x against every stock and from {nh(oa['x20_lift_vs_same_volatility'], 2)}x to {nh(ob['x20_lift_vs_same_volatility'], 2)}x against same-volatility stocks. The audit did not re-tier any pool; the tiers in section 14 are the audited ones.")
+w()
+w("The original numbers in sections 1 to 18 remain as audited; none was changed by this correction. Future first-entry studies report the newly-liquid share and a seasoned-versus-seasoned control (`design/STUDY_METHOD_ADDENDUM_2026-11-16.md`).")
+w()
 OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
 print(f"wrote {OUT.relative_to(ROOT)} ({len(L)} lines)")
