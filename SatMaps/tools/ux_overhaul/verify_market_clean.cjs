@@ -155,7 +155,10 @@ const N = (s) => Number(String(s).replace(/−/g, '-').replace(/,/g, ''));
   const dA = await A.locator('[data-el=MK2-MORE] > details > summary').allInnerTexts(), dC = await C.locator('[data-el=MC-MORE] [data-el=MK2-MORE] > details > summary').allInnerTexts();
   check(dA.length === 7 && J(dA) === J(dC), 'all seven drawers carried over in the last card', [dA, dC]);
   check((await txt(C, '[data-el=MC-MORE] .mk2-footer')) === (await txt(A, '.mk2-footer')), 'footer = classic');
-  check((await txt(C, '[data-hon]')) === (await txt(A, '[data-hon]')), 'honesty line = classic');
+  // 15 Nov 2026 (attr ...-087): the clean line names prices and nightly dates (data_dates.json); the rest equals classic, and the classic date = nightly
+  { const DDh = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../web/public/data/data_dates.json'), 'utf8')), Mh = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], dsh = (iso) => `${Number(iso.slice(8, 10))} ${Mh[Number(iso.slice(5, 7)) - 1]}`;
+    const hc = await txt(C, '[data-hon]'), ha = await txt(A, '[data-hon]'), cl = `Data as of prices ${dsh(DDh.prices)} · nightly ${dsh(DDh.nightly)}.`, ca = `Data as of ${dsh(DDh.nightly)} close.`;
+    check(hc.includes(cl) && ha.includes(ca) && hc.replace(cl, '#') === ha.replace(ca, '#'), 'honesty line = classic, with the dated clause "prices <d> · nightly <d>" from data_dates.json', [hc.slice(0, 120), ha.slice(0, 120)]); }
   // tiles that restate classic values
   check((await txt(C, '[data-el=MC-T-NERVES] .dc-tile-v')).toLowerCase() === gC.find((r) => r[0] === 'vix')[2], 'tile: nerves word = the reading');
   check((await txt(C, '[data-el=MC-T-LEAD] .dc-tile-v')) === sA[0][1] && (await txt(C, '[data-el=MC-T-LEAD] .dc-tile-s')).startsWith(sA[0][4] + ' of 100'), 'tile: leading sector = first sector row');

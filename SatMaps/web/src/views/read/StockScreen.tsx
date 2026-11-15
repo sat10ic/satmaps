@@ -13,6 +13,7 @@ import "@/views/clean/kit.css";
 import { ReadBand } from "./ReadBand";
 import { dayLong, tierClassOf, usePolyRead } from "./polyRead";
 import "./read.css";
+import { AxesPanel } from "@/views/clean/FreshCards";
 
 const symFromHash = () => { const m = /^#\/?stock\/([^/?#]+)/.exec(typeof window === "undefined" ? "" : window.location.hash); return m ? decodeURIComponent(m[1]!).toUpperCase() : null; };
 const RANK: Record<string, number> = { money: 3, beats: 2, none: 1, not_tested: 0 };
@@ -46,6 +47,7 @@ export function StockScreen({ onNav }: { onNav: (t: string) => void }) {
         </header>
         {top.length > 0 && <p className="st-chips" data-el="ST-CHIPS"><span className="dc-sub">Tonight’s better-tier names:</span>{top.slice(0, 10).map((s) => <button key={s} type="button" className={`tn-sym${s === cur ? " is-on" : ""}`} onClick={() => pick(s)}>{s}</button>)}</p>}
         {cur && <ReadBand sym={cur} poly={P === undefined ? undefined : P} />}
+        {cur && <div className="dc-grid st-axes"><AxesPanel sym={cur} /></div>}
         {cur && P && (edge || slice) && (() => {
           /* audit 084: the read band (poly_read.json) and the card body (edge.json, today_slice.json) are built on different days;
              both dates sit on the face so an older card cannot pass for tonight's */

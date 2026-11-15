@@ -184,7 +184,7 @@ const short = (n) => (n.split(' - ')[0] || n).trim();
     const main = document.querySelector('main[data-el=TC]'), out = [];
     const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
     for (let t = w.nextNode(); t; t = w.nextNode()) { const el = t.parentElement, s = t.textContent.replace(/\s+/g, ' ').trim(); if (!s || !el || el.closest('title,option')) continue; const d = el.closest('details:not([open])'); if (d && !d.querySelector(':scope > summary').contains(el)) continue; const cs = getComputedStyle(el); if (cs.display === 'none' || !el.getClientRects().length) continue;
-      const box = el.closest('.dc-tile, .tc-mrow, .tc-cpanel, .tc-stack, .tc-a50, .tc-facts > span, .dc-card-h, svg, .dc-legend, .tc-ctrl, .tc-share, .dc-head, [data-el=TC-MORE]');
+      const box = el.closest('.dc-tile, .tc-mrow, .tc-cpanel, .tc-stack, .tc-a50, .tc-facts > span, .dc-card-h, svg, .dc-legend, .tc-ctrl, .tc-share, .dc-head, .fz-top, [data-el=TC-MORE]');
       out.push({ s, fs: parseFloat(cs.fontSize), share: !!el.closest('[data-share]'), ctx: box ? box.textContent.replace(/\s+/g, ' ') : '' }); }
     return out;
   });

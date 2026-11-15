@@ -253,7 +253,7 @@ const unm = (s) => !s || s.startsWith('(') || s.includes('unmapped') || s.includ
     const main = document.querySelector('main[data-el=PC]'), out = [];
     const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
     for (let t = w.nextNode(); t; t = w.nextNode()) { const el = t.parentElement, s = t.textContent.replace(/\s+/g, ' ').trim(); if (!s || !el || el.closest('title,option')) continue; const d = el.closest('details:not([open])'); if (d && !d.querySelector(':scope > summary').contains(el)) continue; const cs = getComputedStyle(el); if (cs.display === 'none' || !el.getClientRects().length) continue;
-      const box = el.closest('.dc-tile, .dc-card, .dc-head, .pc-ctrl');
+      const box = el.closest('.dc-tile, .dc-card, .dc-head, .fz-top, .pc-ctrl');
       out.push({ s, fs: parseFloat(cs.fontSize), ff: cs.fontFamily, more: !!el.closest('[data-el=PC-MORE]'), share: !!el.closest('[data-share]'), ctx: box ? box.textContent.replace(/\s+/g, ' ') : '' }); }
     return out;
   });

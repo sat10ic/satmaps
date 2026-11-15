@@ -19,6 +19,7 @@ import { toneOf, whereOf, useFindings, type FindingDoc, type FindingsFile, type 
 import "@/views/desk/desk-clean.css";
 import "@/views/command/command-clean.css";
 import "./lab-clean.css";
+import { SecHead } from "@/views/clean/dates";
 
 const day = (iso?: string | null) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 const sg = (v: number, d = 2) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(d)}`;
@@ -480,8 +481,12 @@ export function LabClean(p: LabCleanProps) {
   const failKinds = Lad.rungs.CONTRADICTED.map((q) => failEvidence(p.lanes.find((x) => x.id === q.id), p.L as LedgerWithLanes | null).kind);
   return (
     <main className="dc lc" data-el="LC" data-screen="lab-clean">
-      <PageHead side={<MoodStrip el="LC-RIBBON" wrapEl="LC-MOODSTRIP" cells={ribbon} smallToday={(((p.ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
-          <h1>What has been proven</h1>
+      <header className="fz-top" data-el="LC-TOP"><h1>What has been proven</h1></header>
+<section className="fz-sec" data-el="LC-SEC-FRESH"><SecHead kind="studies" />
+{FND && <section className="lc-fsec" data-el="LC-FINDINGS" aria-label="The two audited studies"><div className="dc-grid lc-fgrid"><FindingsSection F={FND} /></div></section>}
+</section>
+<section className="fz-sec" data-el="LC-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<MoodStrip el="LC-RIBBON" wrapEl="LC-MOODSTRIP" cells={ribbon} smallToday={(((p.ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
           <p className="cl-hero" data-el="LC-HERO">{heroSentence(p.lanes)}</p>
           <p className="dc-meta" data-el="LC-META">{day(p.ds?.session ?? p.cal?.tonight_session)} close · {p.ds ? <><span data-el="LC-MOOD-SMALL" title={bandDetail(p.ds, eff, p.phase)}>{tierHeadline(eff, "small")}</span> · <span data-el="LC-MOOD-LARGE">{tierHeadline(router, "large")}</span></> : "market read not loaded"}</p>
       </PageHead>
@@ -495,8 +500,7 @@ export function LabClean(p: LabCleanProps) {
         <Tile el="LC-T-DIP" tone={strike?.last == null ? "ink" : strike.last < 0 ? "amber" : "teal"} label="Buying the dip in leaders" value={strike?.last != null ? <>{sg(strike.last)}<small> per ₹1</small></> : "–"} sub={strike?.last != null ? "strike window, average of the last 40 trades" : "no recent strike-window trades"} />
       </div>
 
-      {FND && <section className="lc-fsec" data-el="LC-FINDINGS" aria-label="The two audited studies"><div className="dc-grid lc-fgrid"><FindingsSection F={FND} /></div></section>}
-
+      
       <div className="dc-grid">
         <LadderCard lanes={p.lanes} L={p.L} />
         <PaperCard ledgers={p.ledgers} lanes={p.lanes} />
@@ -510,5 +514,6 @@ export function LabClean(p: LabCleanProps) {
         </Card>
       </div>
       <p className="dc-foot" title="Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst.">Analytics, not advice</p>
-    </main>);
+    </section>
+</main>);
 }

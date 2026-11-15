@@ -26,6 +26,8 @@ import { Drawers, type Ledgers, type MoodCal, type MState, type PosFile, type St
 import { Finding, OlderStudy } from "@/views/clean/Finding";
 import "@/views/desk/desk-clean.css";
 import "./tonight-clean.css";
+import { FreshBuyersCard, FreshLead } from "@/views/clean/FreshCards";
+import { SecHead } from "@/views/clean/dates";
 
 const MOODS: Mood[] = ["sunny", "bumpy", "stormy"];
 const cap1 = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -95,12 +97,14 @@ export function TonightClean({ ds, cal, ms, led, pos, posReady, ready, mult, bra
   return (
     <TipProvider>
       <main className="dc tn" data-el="TN" data-screen="tonight-clean">
-        <PageHead side={<><MoodStrip el="TN-RIBBON" wrapEl="TN-MOODSTRIP" cells={cells} smallToday={mood} />
+        <header className="fz-top" data-el="TN-TOP"><h1>Tonight’s routine</h1><FreshLead kind="buyers" el="TN-LEAD" /></header>
+<section className="fz-sec" data-el="TN-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid"><FreshBuyersCard el="TN-FRESH" n={8} onOpen={onOpen} /></div></section>
+<section className="fz-sec" data-el="TN-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<><MoodStrip el="TN-RIBBON" wrapEl="TN-MOODSTRIP" cells={cells} smallToday={mood} />
           <div className="tn-done" data-el="TN-DONE">
             <span className="tn-dstrip" aria-label="Finished evenings, last 20 sessions">{dd.map((x) => <i key={x} className={doneDays.includes(x) ? "is-on" : ""} title={`${x}${SPECIAL_SESSIONS[x] ? ` · ${SPECIAL_SESSIONS[x]}` : ""}`} data-date={x} />)}</span>
             <button type="button" className="tn-donebtn" onClick={onDone} disabled={!session || doneToday}>{doneToday ? "Done ✓" : "Mark tonight done"}</button>
           </div></>}>
-          <h1>Tonight’s routine</h1>
           <p className="dc-meta" data-el="TN-META">{day(session)} close · small and mid caps {mood ?? "not read"} · large caps {large ?? "not read"}{phase ? ` · ${PHASE_WORDS[phase] ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` day ${days}` : ""}</p>
         </PageHead>
 
@@ -177,6 +181,7 @@ export function TonightClean({ ds, cal, ms, led, pos, posReady, ready, mult, bra
 
           <Card el="TN-MORE" span="is-12" title="Explain this screen" sub="What each word means, why tonight’s market state was chosen, and every value behind the page"><Drawers ds={ds} P={P} coach={coach} /></Card>
         </div>
-      </main>
+      </section>
+</main>
     </TipProvider>);
 }

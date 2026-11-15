@@ -73,7 +73,11 @@ const comp = (a) => (a.some((v) => !isNum(v)) ? null : (a.reduce((p, v) => p * (
   check(await C.locator('[data-screen=radar-clean] main[data-el=RC]').count() === 1 && await A.locator('.rd-root').count() === 1 && await C.locator('.rd-root').count() === 0, 'each look renders its own component');
 
   // ---- top
-  check(sq(await A.locator('[data-el=G-HON]').first().innerText().catch(() => 'A')) === sq(await C.locator('[data-el=G-HON]').first().innerText().catch(() => 'C')), 'honesty line = classic (same component)');
+  // 15 Nov 2026 (attr ...-087): the clean line names prices and nightly dates (data_dates.json); the rest equals classic, and the classic date = nightly
+  { const DDh = Jf('data_dates.json'), Mh = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], dsh = (iso) => `${Number(iso.slice(8, 10))} ${Mh[Number(iso.slice(5, 7)) - 1]}`;
+    const ha = sq(await A.locator('[data-el=G-HON]').first().innerText().catch(() => 'A')), hc = sq(await C.locator('[data-el=G-HON]').first().innerText().catch(() => 'C'));
+    const cl = `Data as of prices ${dsh(DDh.prices)} · nightly ${dsh(DDh.nightly)}.`, ca = `Data as of ${dsh(DDh.nightly)} close.`;
+    check(hc.includes(cl) && ha.includes(ca) && ha.replace(ca, '#') === hc.replace(cl, '#'), 'honesty line = classic (same component), with the dated clause "prices <d> · nightly <d>" from data_dates.json'); }
   check((await txt(A, '.rd-note')) === (await txt(C, '[data-el=RC-STATUS]')) && (await attr(A, '.rd-note', 'title')) === (await attr(C, '[data-el=RC-STATUS]', 'title')), 'status word and its hover = classic', [await txt(C, '[data-el=RC-STATUS]')]);
   const lensA = await A.$$eval('.rd-bar .sm-seg span', (e) => e.map((x) => [x.textContent, x.title])), lensC = await C.$$eval('[data-el=RC-LENS] button', (e) => e.map((x) => [x.textContent, x.title]));
   check(lensA.length === 6 && J(lensA) === J(lensC), 'six lenses, same labels and hover tips', [lensA, lensC]);
@@ -250,7 +254,7 @@ const comp = (a) => (a.some((v) => !isNum(v)) ? null : (a.reduce((p, v) => p * (
     const main = document.querySelector('main[data-el=RC]'), out = [];
     const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
     for (let t = w.nextNode(); t; t = w.nextNode()) { const el = t.parentElement, s = t.textContent.replace(/\s+/g, ' ').trim(); if (!s || !el || el.closest('title,option')) continue; const cs = getComputedStyle(el); if (cs.display === 'none' || !el.getClientRects().length) continue;
-      const box = el.closest('.dc-tile, .dc-card, .dc-head, .rc-ctrl');
+      const box = el.closest('.dc-tile, .dc-card, .dc-head, .fz-top, .rc-ctrl');
       out.push({ s, fs: parseFloat(cs.fontSize), ff: cs.fontFamily, tt: cs.textTransform, more: !!el.closest('[data-el=RC-MORE]'), share: !!el.closest('[data-share]'), ctx: box ? box.textContent.replace(/\s+/g, ' ') : '' }); }
     return out;
   });

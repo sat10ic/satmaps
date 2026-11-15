@@ -21,6 +21,7 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
 import "./ep-clean.css";
+import { SecHead } from "@/views/clean/dates";
 
 const day = (iso?: string | null) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 const PHASE_PLAIN: Record<string, string> = { BOUNCE: "rebounding" }; /* same rule as the classic band */
@@ -70,8 +71,9 @@ export function EpClean(p: EpCleanProps) {
 
   return (
     <main className="dc ec" data-el="EC" data-screen="ep-clean">
-      <PageHead side={<MoodStrip el="EC-RIBBON" wrapEl="EC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
-          <h1>Stocks that jumped on news</h1>
+      <header className="fz-top" data-el="EC-TOP"><h1>Stocks that jumped on news</h1></header>
+<section className="fz-sec" data-el="EC-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<MoodStrip el="EC-RIBBON" wrapEl="EC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
           <p className="cl-hero" data-el="EC-HERO">{`${nHold} of ${R.length} jumps from the last 60 sessions still hold; ${nAct} can still be bought.`}</p>
           {!p.marketReady ? <p className="dc-meta">Market read loading.</p> : !ds && !ms ? <p className="dc-meta" data-missing="1">Market read not built tonight.</p> :
             <p className="dc-meta" data-el="EC-META">{`${day(D.session)} close · `}<span data-el="EC-HEAD-SMALL" title={`Effective state ${effS ?? "not read"}: decision_strip.json state.effective_state = ${effS}; small_mid_state = ${ds?.state.small_mid_state}. Most EP names are small and mid caps, so this is the mood the study block reads.`}>{tierHeadline(effS, "small")}</span>{" · "}<span data-el="EC-HEAD-LARGE">{largeLine}</span></p>}
@@ -124,7 +126,8 @@ export function EpClean(p: EpCleanProps) {
         </Card>
       </div>
       <p className="dc-foot">Analytics tool — not investment advice and not research. Levels are computed from end-of-day public data.</p>
-    </main>
+    </section>
+</main>
   );
 }
 

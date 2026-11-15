@@ -181,7 +181,7 @@ const sq = (s) => String(s || '').replace(/\s+/g, ' ').trim();
     const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
     for (let t = w.nextNode(); t; t = w.nextNode()) { const el = t.parentElement, s = t.textContent.replace(/\s+/g, ' ').trim(); if (!s || !el || el.closest('title,option')) continue; let hidden = false; for (let d = el.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) { if (!d.querySelector(':scope > summary').contains(el)) { hidden = true; break; } } if (hidden) continue;
       const cs = getComputedStyle(el); if (cs.display === 'none' || !el.getClientRects().length) continue;
-      const box = el.closest('.dc-tile, .dc-card, .dc-head');
+      const box = el.closest('.dc-tile, .dc-card, .dc-head, .fz-top');
       out.push({ s, fs: parseFloat(cs.fontSize), share: !!el.closest('[data-share]'), ctx: box ? box.textContent.replace(/\s+/g, ' ') : '' }); }
     return out;
   });

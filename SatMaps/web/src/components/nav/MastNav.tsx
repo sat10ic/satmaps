@@ -9,6 +9,7 @@ import { mastDate } from "@/lib/honesty";
 import { useDecisions } from "@/lib/useDecisions";
 import { hooks } from "@/lib/testhooks";
 import { switchLook, useLook } from "./useLook";
+import { mastPill, useDataDates } from "@/views/clean/dates";
 import "./nav.css";
 import "./nav-clean.css";
 
@@ -89,6 +90,8 @@ function CleanMasthead({ current, onNav, dark, day, own, dateTitle }: { current:
   }, [cur]);
   const go = (k: string) => (e: MouseEvent) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); onNav(k); };
   const look = useLook();
+  /* 15 Nov 2026: the pill names both dates, prices and the nightly run, from data_dates.json; the old single date only while it loads or is missing */
+  const dd = useDataDates(), pill = dd ? mastPill(dd) : null;
   return (
     <header className="sn-mast" ref={ref} data-look-shell="clean" data-page={page.key}>
       <div className="sn-in">
@@ -96,7 +99,8 @@ function CleanMasthead({ current, onNav, dark, day, own, dateTitle }: { current:
         <nav className="sn-nav sn-pages" aria-label="Pages" {...hooks("G-NAV")}>
           {PAGES.map((p, i) => <a key={p.key} href={`#${p.subs[0]![1]}`} className={`sn-page${p.key === page.key ? " is-on" : ""}`} aria-current={p.key === page.key ? "true" : undefined} data-page={p.key} title={p.means} onClick={go(p.subs[0]![1])}><span className="sn-pn" aria-hidden="true">{i + 1}</span>{p.label}</a>)}
         </nav>
-        <span className="sn-date" {...hooks("G-DATE")} data-own={own ? "1" : undefined} title={dateTitle}>{day ? <>{day}{own ? null : <span className="sn-eod"> · end of day</span>}</> : "date unknown"}</span>
+        {pill ? <span className="sn-date" {...hooks("G-DATE")} data-prices={dd!.prices} data-nightly={dd!.nightly ?? ""} title={pill.title}>{pill.text.split(" · ").map((t, i) => <span key={t}>{i > 0 && <span className="sn-dsep"> · </span>}<span className="sn-dp">{t}</span></span>)}</span>
+          : <span className="sn-date" {...hooks("G-DATE")} data-own={own ? "1" : undefined} title={dateTitle}>{day ? <>{day}{own ? null : <span className="sn-eod"> · end of day</span>}</> : "date unknown"}</span>}
         <div className="sn-tools">
           <div className="sn-look" role="group" aria-label="Look" {...hooks("G-LOOK")}>
             {(["clean", "classic"] as const).map((v) => <button key={v} type="button" aria-pressed={look === v} className={look === v ? "is-on" : ""} onClick={() => switchLook(v)}>{v === "clean" ? "Clean" : "Classic"}</button>)}

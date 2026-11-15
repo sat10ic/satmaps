@@ -17,6 +17,9 @@ import "./desk-clean.css";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
 import { buildRibbon, MOOD_OF_STATE, sizeParts, type Mood } from "@/lib/deskData";
 import { Finding, useFindings, OlderStudy } from "@/views/clean/Finding";
+import { CARD_SRC, DataDate, dShort, SecHead, useDataDates } from "@/views/clean/dates";
+import "@/views/clean/kit.css";
+import { AxisChips } from "@/views/clean/FreshCards";
 
 /* forward paper for the three leader lanes (web/tools/paper_ledger_asym.py) and tonight's board / explosion watch (14 Nov 2026) */
 interface AsymLane { lane: string; rule: string; signals: number; waiting: number; open: number; closed: number; closed_picked: number; mean_r_final_net: number | null; read_at: string }
@@ -46,13 +49,14 @@ const GROUP: Record<string, DeskTab> = { "DC-WATCHLIST": "today", "DC-SIZE": "to
   "DC-STALK": "stalk", "DC-THEMES": "stalk", "DC-FIRED": "stalk", "DC-FOLLOW": "stalk", "DC-PAPER": "stalk", "DC-PAPER-ASYM": "stalk", "DC-TONIGHT-LISTS": "stalk", "DC-ROUTER": "rules", "DC-EDGE": "rules", "DC-WHY": "rules" };
 const TABS: [DeskTab, string][] = [["today", "Tonight’s trades"], ["stalk", "Stalk list & paper trades"], ["rules", "Rules & proof"], ["all", "Everything"]];
 function readTab(): DeskTab { try { const q = new URLSearchParams(window.location.search).get("deskTab") ?? window.localStorage.getItem("satmaps.deskTab"); if (q && TABS.some(([k]) => k === q)) return q as DeskTab; } catch { /* storage blocked */ } return "today"; }
-export function Card({ title, sub, children, el, span, side }: { title: string; sub?: ReactNode; children: ReactNode; el: string; span?: string; side?: ReactNode }) {
-  return <section className={`dc-card${span ? ` ${span}` : ""}`} data-el={el} data-group={GROUP[el] ?? "all"}><header className="dc-card-h"><div><h2>{title}</h2>{sub && <p className="dc-sub">{sub}</p>}</div>{side}</header>{children}</section>;
+/** a clean card; its date chip shows the data date of the payload it reads (src, else views/clean/dates CARD_SRC by element id) */
+export function Card({ title, sub, children, el, span, side, src }: { title: ReactNode; sub?: ReactNode; children: ReactNode; el: string; span?: string; side?: ReactNode; src?: string[] }) {
+  return <section className={`dc-card${span ? ` ${span}` : ""}`} data-el={el} data-group={GROUP[el] ?? "all"}><header className="dc-card-h"><div><h2>{title}</h2>{sub && <p className="dc-sub">{sub}</p>}</div><DataDate src={src ?? CARD_SRC[el]} />{side}</header>{children}</section>;
 }
 export function Tile({ label, value, sub, tone, el }: { label: string; value: ReactNode; sub: ReactNode; tone?: "teal" | "amber" | "ink"; el: string }) {
   return <div className={`dc-tile is-${tone ?? "ink"}`} data-el={el}><span className="dc-tile-l">{label}</span><b className="dc-tile-v">{value}</b><span className="dc-tile-s">{sub}</span></div>;
 }
-export function Seg<T extends string>({ value, set, options, label }: { value: T; set: (v: T) => void; options: [T, string][]; label: string }) {
+export function Seg<T extends string>({ value, set, options, label }: { value: T; set: (v: T) => void; options: [T, ReactNode][]; label: string }) {
   return <div className="dc-seg" role="group" aria-label={label}>{options.map(([k, w]) => <button key={k} type="button" aria-pressed={k === value} className={k === value ? "is-on" : ""} onClick={() => set(k)}>{w}</button>)}</div>;
 }
 
@@ -185,6 +189,7 @@ export function WatchCard({ r, set, sel, dim, onSelect, teachers }: { r: ConvRow
         <text x={W - R + 6} y={yS + (gap ? 11 : 4)} className="dc-lab is-stop">stop {num(r.stop)}</text>
       </svg>
       <EngineChips t={teachers} sym={r.s} />
+      <AxisChips sym={r.s} el="DC-WATCH-AXES" />
       <p className="dc-watch-f" data-chart-label="1"><span><i>buy in</i><b>{num(r.trigger)}–{num(r.max_buy)}</b></span><span><i>out below</i><b className="is-stop">{num(r.stop)}</b></span>{r.state !== "closed strong" && <em title="Has not closed above its trigger yet: watch for a strong close near 3:15 pm">not yet</em>}{r.last > r.max_buy && <em className="is-late" data-el="DC-LATE" title="Closed past the buy-up-to price: wait for a pullback into the buy zone">past zone</em>}</p>
     </div>
   );
@@ -206,6 +211,10 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   const focus = cv?.focus ?? [], bench = cv?.bench ?? [];
   const barsets = useBars(focus); const teachers = useJson<TeachersFile>("teachers.json"), exits = useJson<ExitFile>("exit_versions.json"), mon = useJson<MonitorFile>("monitor.json"), stalk = useJson<StalkFile>("stalk.json"), follow = useJson<FollowFile>("followup.json"); const paper = useJson<PaperFile>("paper_ledger.json"); const pasym = useJson<AsymLedger>("paper_ledger_asym.json"), board = useJson<AsymBoard>("asym_board.json"), watchF = useJson<WatchFile>("explosion_watch.json"), cpool = useJson<ComboPoolFile>("combo_pool.json"), FND = useFindings(); const [stk, setStk] = useState<string | null>(null); const [tab, setTab] = useState<DeskTab>(readTab); const hotThemes = (stalk?.themes ?? []).filter((x) => x.state.startsWith("quiet buying, price")); const past = d.cv?.past_zone ?? [], zc = d.cv?.zone_counts ?? null;
   const cur = focus.find((r) => r.s === sel) ?? focus[0] ?? null;
+  /* audit 16 Nov 2026: the tab bar marks the tabs holding a card whose own data is from the newest price session (data_dates.json) */
+  const dds = useDataDates();
+  const tabOpts: [DeskTab, ReactNode][] = TABS.map(([k, w]) => { const fresh = !!dds?.prices && Object.entries(GROUP).some(([el, g]) => (k === "all" || g === k) && dds.files?.[CARD_SRC[el]?.[0] ?? ""] === dds.prices);
+    return [k, fresh ? <>{w}<i className="dc-tab-new" data-el="DC-TAB-FRESH" data-tab={k} title={`Holds cards with data from ${dShort(dds!.prices)}, the newest price session`}> · {dShort(dds!.prices)}</i></> : w]; });
   const maturity = d.lp?.lanes?.find((l) => l.id === "MANAS:MANAS_MA_PULLBACK")?.maturity ?? null;
   const p = sizeParts(Number(d.st?.snipes?.sizeMultiplier ?? NaN), maturity, d.sb?.brake ?? null);
   const sizeOk = !!d.st && typeof d.st.snipes?.sizeMultiplier === "number";
@@ -222,8 +231,12 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
   return (
     <TipProvider>
       <main className="dc" data-desk-clean="1" data-el="DC">
+        <header className="fz-top" data-el="DC-TOP"><h1>Tonight’s desk</h1>
+          <p className="cl-hero fz-lead" data-el="DC-LEAD" data-session={stalk?._meta?.session ?? ""}>{stalk?._meta?.session ? <>{dShort(stalk._meta.session)}: {stalk.stocks?.length ?? 0} strong stocks still under their trigger; {(stalk.fired ?? []).filter((x) => x.sessions_ago === 0).length} fired on the close <button type="button" className="dc-ghost" onClick={() => { setTab("stalk"); try { window.localStorage.setItem("satmaps.deskTab", "stalk"); } catch { /* storage blocked */ } }}>stalk list and paper trades →</button></> : "Latest prices loading…"}</p>
+        </header>
+        <section className="fz-sec" data-el="DC-SEC-NIGHTLY"><SecHead kind="nightly" />
         <PageHead side={<>{switchTheme}<MoodStrip el="DC-RIBBON" wrapEl="DC-MOODSTRIP" cells={ribbon} smallToday={(d.ds?.tonight_mood?.effective_mood as string | undefined) ?? null} /></>}>
-          <h1>Tonight’s desk</h1><p className="dc-meta" data-el="DC-META">{day(session)} close · {regWord ? `${regWord} market` : "market not read"}{eb?.special_session ? " · one-hour special session" : ""}</p>
+          <p className="dc-meta" data-el="DC-META">{day(session)} close · {regWord ? `${regWord} market` : "market not read"}{eb?.special_session ? " · one-hour special session" : ""}</p>
         </PageHead>
 
         <div className="dc-tiles" data-el="DC-TILES">
@@ -235,8 +248,9 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
           <Tile el="DC-T-RISK" tone="amber" label="Each trade" value={sizeOk ? `${p.size.toFixed(2)}% risk` : "–"} sub={sizeOk ? `₹${num(Math.round(riskRs))} on a ₹${num(capital)} account` : "size not read tonight"} />
         </div>
 
-        <div className="dc-tabs" data-el="DC-TABS"><Seg label="Desk section" value={tab} set={(v) => { setTab(v); try { window.localStorage.setItem("satmaps.deskTab", v); } catch { /* storage blocked */ } }} options={TABS} /></div>
+        <div className="dc-tabs" data-el="DC-TABS"><Seg label="Desk section" value={tab} set={(v) => { setTab(v); try { window.localStorage.setItem("satmaps.deskTab", v); } catch { /* storage blocked */ } }} options={tabOpts} /></div>
         <div className="dc-grid" data-tab={tab}>
+          {tab === "stalk" || tab === "all" ? <SecHead kind="fresh" el="DC-SEC-FRESH" /> : null}
           {stalk?.stocks?.length ? <>
           <Card el="DC-STALK" span="is-7" title={`${stalk.stocks.length} strong stocks still under their trigger, worth stalking`}
             sub={<><b data-el="DC-STALK-ASOF">As of the {day(stalk._meta?.session)} close.</b> Of {stalk.counts?.liquid.toLocaleString("en-IN")} liquid stocks, {stalk.counts?.passed_gates} are strong, within three normal days under a trigger and not stretched; these score highest · filled = its theme has quiet buying and has not moved yet{stalk.hindcast ? <> · replayed on {stalk.hindcast._meta.scored_days} sessions, {day(stalk.hindcast._meta.scored_from)} to {day(stalk.hindcast._meta.scored_to)}</> : <> · score not yet replayed on history</>}</>}>
@@ -304,6 +318,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
             <div className="dc-wl" data-el="DC-WATCH-LISTS">{Object.entries(watchF.lists).map(([k, l]) => <span key={k} className="dc-wl-r" data-list={k} data-names={l.names_tonight} data-label={l.label}><b>{FND?.findings?.list_tiers?.names?.[k] ?? "a list"}</b><em data-share="label">{l.names_tonight} names tonight, none listed · {l.record}</em></span>)}</div>
           </Card>) : null}
 
+          {tab === "all" ? <SecHead kind="nightly" el="DC-SEC-NIGHTLY-2" /> : null}
           <Card el="DC-ROUTER" span="is-12" title="Tonight’s market state decides which rules run" sub={<>One square per rule, in four coach lanes · the state switches rules on and off and changes how a trade is managed · flip the state to see the other playbook · coach rules are untested here: they point attention, the edge card below is the evidence</>}>
             <Router t={teachers} x={exits} smallMid={(d.ds?.state?.effective_state as string | undefined) ?? null} />
           </Card>
@@ -363,6 +378,7 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
         </div>
         {extra && <section className="dc-more" data-el="DC-MORE"><h2 className="dc-more-h">More on the desk</h2><div className="dc-more-g">{extra}</div></section>}
         <p className="dc-foot">Backtest evidence since 2020, after costs; not a forecast. Analytics, not advice.</p>
+      </section>
       </main>
     </TipProvider>
   );

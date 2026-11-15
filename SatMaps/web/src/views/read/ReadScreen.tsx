@@ -16,6 +16,8 @@ import {
 } from "./polyRead";
 import { PaperStrip } from "./PaperStrip";
 import "./read.css";
+import { CARD_SRC, DataDate } from "@/views/clean/dates";
+import { RunLine } from "@/views/clean/FreshCards";
 
 export function ReadScreen({ onNav }: { onNav: (t: string) => void }) {
   const P = usePolyRead();
@@ -23,7 +25,7 @@ export function ReadScreen({ onNav }: { onNav: (t: string) => void }) {
   const session = P?.market?.session ?? P?._meta?.session;
   return (
     <div className="satmaps-app dc-root" data-screen="read-clean" data-look="clean">
-      <div className="sm-root"><Masthead current="read" onNav={onNav} date={P ? { text: `prices ${dayShort(session)}`, title: `Tonight's read uses prices up to the ${dayLong(session)} close (poly_read.json, built ${P._meta.built_at}).` } : undefined} /></div>
+      <div className="sm-root"><Masthead current="read" onNav={onNav} /></div>
       <HonestyLine screen="read" el="RD-HON" what="which playbook each stock is in tonight and what its record says" doText="act only where the record made money" files={["poly_read.json"]} primary="poly_read.json" />
       {P === undefined ? <main className="dc rd" data-el="RD" data-kind="loading"><p className="dc-empty">Loading tonight’s read…</p></main>
         : !P ? <main className="dc rd" data-el="RD" data-missing="1"><h1>Tonight’s read</h1><p className="dc-empty" data-missing="1">Tonight’s read is not built (poly_read.json). It is written by the evening run (web/tools/build_poly_read.py).</p><Card title="Forward paper" el="RD-PAPER-CARD"><PaperStrip /></Card></main>
@@ -33,7 +35,7 @@ export function ReadScreen({ onNav }: { onNav: (t: string) => void }) {
 }
 
 function Card({ title, sub, el, children, side }: { title: string; sub?: string; el: string; children: ReactNode; side?: ReactNode }) {
-  return <section className="dc-card rd-card" data-el={el}><header className="dc-card-h"><div><h2>{title}</h2>{sub && <p className="dc-sub">{sub}</p>}</div>{side}</header>{children}</section>;
+  return <section className="dc-card rd-card" data-el={el}><header className="dc-card-h"><div><h2>{title}</h2>{sub && <p className="dc-sub">{sub}</p>}</div><DataDate src={CARD_SRC[el]} />{side}</header>{children}</section>;
 }
 
 function ReadBody({ P, onOpen }: { P: PolyRead; onOpen: (s: string) => void }) {
@@ -83,6 +85,7 @@ function Market({ P }: { P: PolyRead }) {
         <span className="rd-expl-t"><i className="rd-expl-r" /><i className="rd-expl-md" style={{ left: X(e.median) }} /><b style={{ left: X(e.tonight) }} /></span>
         <span className="rd-expl-say"><b>{e.tonight} big up days today</b> · {e.sessions_with_fewer} of the last {e.sessions} sessions had fewer, {e.sessions_with_more} more (typical {e.median})</span>
       </div>
+      <RunLine />
     </section>);
 }
 
@@ -117,7 +120,7 @@ function Board({ P }: { P: PolyRead }) {
   const D = useMemo(() => domOf(P), [P]), now = P.board.market_state as StateKey, ids = Object.keys(P.board.matrix), ni = STATES.indexOf(now);
   return (
     <section className="dc-card rd-card rd-boardc" data-el="RD-BOARD" data-now={now} data-dom={D} data-rows={ids.length}>
-      <header className="dc-card-h"><div><h2 title="A stock goes to the first sign it shows (top four rows), else to its type">Every playbook in every market</h2><p className="dc-sub">Top four rows are signs, checked first</p></div></header>
+      <header className="dc-card-h"><div><h2 title="A stock goes to the first sign it shows (top four rows), else to its type">Every playbook in every market</h2><p className="dc-sub">Top four rows are signs, checked first</p></div><DataDate src={CARD_SRC["RD-BOARD"]} /></header>
       <div className="rd-board" style={{ ["--nrows" as string]: ids.length + 1 }}>
         <span className="rd-bh rd-bh-l" style={{ ["--r" as string]: 1 }}>Playbook</span>
         {STATES.map((s, j) => <span key={s} className={`rd-bh${s === now ? " is-now" : ""}`} data-state={s} style={{ ["--r" as string]: 1, ["--c" as string]: j + 2 }}>{stateWord(s)}{s === now ? <span className="rd-bh-n" data-el="RD-COUNT-H"> · stocks tonight</span> : ""}</span>)}
@@ -171,7 +174,7 @@ function Todo({ P, onOpen }: { P: PolyRead; onOpen: (s: string) => void }) {
   const mx = Math.max(1, ...wide.map((r) => Math.max(r.plan.risk_pct, ceilingOf(r.plan) ?? 0))) * 1.08;
   return (
     <section className="dc-card rd-card rd-todo" data-el="RD-TODO" data-nothing={B.nothing_to_do ? 1 : 0}>
-      <header className="dc-card-h"><div><h2>What to do tonight</h2></div></header>
+      <header className="dc-card-h"><div><h2>What to do tonight</h2></div><DataDate src={CARD_SRC["RD-TODO"]} /></header>
       {B.nothing_to_do ? <>
         {face ? <>
           <p className="rd-todo-say" data-el="RD-TODO-SAY" data-sentence={sentence} data-face="1" title={sentence}><b>{head}.</b> {face}</p>

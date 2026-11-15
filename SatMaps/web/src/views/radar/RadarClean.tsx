@@ -27,6 +27,8 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
 import "./radar-clean.css";
+import { FreshGroupsCard, FreshLead } from "@/views/clean/FreshCards";
+import { SecHead } from "@/views/clean/dates";
 
 type Lens = "sub" | "super" | "emergent" | "industry" | "micro" | "illiquid";
 type TT = TTTheme & { rrg?: { quadrant?: string; heading?: number; x?: number; y?: number } | null };
@@ -110,8 +112,10 @@ export function RadarClean(p: RadarCleanProps) {
 
   return (
     <main className="dc rc" data-el="RC" data-screen="radar-clean">
-      <PageHead side={<MoodStrip el="RC-RIBBON" wrapEl="RC-MOODSTRIP" cells={ribbon} smallToday={smallMood} />}>
-          <h1>Groups on the move</h1>
+      <header className="fz-top" data-el="RC-TOP"><h1>Groups on the move</h1><FreshLead kind="groups" el="RC-LEAD" level="theme" /></header>
+<section className="fz-sec" data-el="RC-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid"><FreshGroupsCard el="RC-FRESH" level="theme" /></div></section>
+<section className="fz-sec" data-el="RC-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<MoodStrip el="RC-RIBBON" wrapEl="RC-MOODSTRIP" cells={ribbon} smallToday={smallMood} />}>
           <p className="cl-hero" data-el="RC-HERO">{hero ? `${cap1(hero)}.` : "Loading the groups."}</p>
           <p className="dc-meta" data-el="RC-META">{day(R?.meta.session)} close · themes built on {D ? dmon(D.session) : "–"} data · <span data-el="RC-STATUS" title={R ? `Source status: ${formatMaturityWord(R.meta.status).face}. ${radarStatusWord().hover}` : radarStatusWord().hover}>{radarStatusWord().body}</span></p>
       </PageHead>
@@ -162,7 +166,8 @@ export function RadarClean(p: RadarCleanProps) {
         </Card>
       </div>
       <p className="dc-foot" title="Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels and percentages shown are computed observations from end-of-day public data, not recommendations.">Analytics, not advice</p>
-    </main>
+    </section>
+</main>
   );
 }
 

@@ -50,7 +50,9 @@ const dayShort = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB
   check(head[0] === first(P.headline), 'headline = the first sentence of poly_read.headline', head[0]);
   const longDay = new Date(`${M.session}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   check(head[1].includes(longDay) && head[1].includes(P._meta.not_a_recommendation) && (await p.getAttribute('[data-el=RD-DATE]', 'data-liquid')) === String(M.liquid_stocks), 'date line: the data session and the not-a-recommendation sentence (liquid count in its hover)', head[1]);
-  check(head[2] === `prices ${dayShort(M.session)}`, 'masthead date pill = the engine\'s data date ("prices <day>")', head[2]);
+  // 15 Nov 2026 (attr ...-087): the clean pill now names both dates from data_dates.json on every page; still bound to the engine's session
+  { const DDt = J('data_dates.json');
+    check(!!DDt && DDt.prices === M.session && head[2] === `prices ${dayShort(DDt.prices)} · nightly ${dayShort(DDt.nightly)}`, 'masthead date pill = "prices <day> · nightly <day>" from data_dates.json, and its prices day = the engine\'s data date', [head[2], DDt && DDt.prices, M.session]); }
 
   // ---- (ii) market block
   const mk = await p.evaluate(() => { const e = document.querySelector('[data-el=RD-MARKET]'), s = document.querySelector('.rd-scale'), mk = document.querySelector('[data-el=RD-BREADTH]'), sr = s.getBoundingClientRect(), mr = mk.getBoundingClientRect();

@@ -22,6 +22,7 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
 import "./flow-clean.css";
+import { SecHead } from "@/views/clean/dates";
 
 const day = (iso?: string | null) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 const short = (iso?: string | null) => { if (!iso) return ""; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); };
@@ -55,8 +56,9 @@ export function FlowClean(p: FlowCleanProps) {
 
   return (
     <main className="dc fc" data-el="FC" data-screen="flow-clean">
-      <PageHead side={<MoodStrip el="FC-RIBBON" wrapEl="FC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
-          <h1>Coiling stocks</h1>
+      <header className="fz-top" data-el="FC-TOP"><h1>Coiling stocks</h1></header>
+<section className="fz-sec" data-el="FC-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<MoodStrip el="FC-RIBBON" wrapEl="FC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
           <p className="cl-hero" data-el="FC-HERO">{coilSentence(coil)}</p>
           {!p.marketReady ? <p className="dc-meta">Market read loading.</p> : !ds && !ms ? <p className="dc-meta" data-missing="1">Market read not built tonight.</p> :
             <p className="dc-meta" data-el="FC-META">{`${day(coil?.asOf ?? p.session)} close · `}<span data-el="FC-HEAD-SMALL" title={`decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${breadthSentence(p.breadth)} (setups.json regime.breadthPct).`}>{tierHeadline(eff, "small")}</span>{" · "}<span data-el="FC-HEAD-LARGE">{large}</span></p>}
@@ -110,7 +112,8 @@ export function FlowClean(p: FlowCleanProps) {
         </Card>
       </div>
       <p className="dc-foot">Analytics tool — not investment advice and not research. Levels are computed from end-of-day public data.</p>
-    </main>
+    </section>
+</main>
   );
 }
 

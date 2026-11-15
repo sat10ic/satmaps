@@ -28,6 +28,7 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
 import "./holdings-clean.css";
+import { SecHead } from "@/views/clean/dates";
 
 const day = (iso?: string | null) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 const rs = (v: number | null | undefined) => (v == null ? "–" : `₹${v.toLocaleString("en-IN", { maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 2 })}`);
@@ -89,8 +90,9 @@ export function HoldingsClean(p: HoldingsCleanProps) {
   return (
     <TipProvider>
       <main className="dc hc" data-el="HC" data-screen="holdings-clean">
-        <PageHead side={<MoodStrip el="HC-RIBBON" wrapEl="HC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
-            <h1>What I hold</h1>
+        <header className="fz-top" data-el="HC-TOP"><h1>What I hold</h1></header>
+<section className="fz-sec" data-el="HC-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<MoodStrip el="HC-RIBBON" wrapEl="HC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
             <p className={`cl-hero${nExit ? " is-dn" : ""}`} data-el="HC-HERO">{!p.ready ? "Holdings loading." : !f ? "Holdings file not read tonight · positions_copilot.json is missing." : heroSentence(held)}</p>
             {!p.marketReady ? <p className="dc-meta">Market read loading.</p> : !ds && !ms ? <p className="dc-meta" data-missing="1">Market read not built tonight.</p> :
               <p className="dc-meta" data-el="HC-META">{`${day(f?.asof ?? tonight)} close · `}<span data-el="HC-HEAD-SMALL" title={`Effective state ${eff ?? "not read"}: decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}.`}>{tierHeadline(eff, "small")}</span>{" · "}<span data-el="HC-HEAD-LARGE">{largeLine}</span></p>}
@@ -148,7 +150,8 @@ export function HoldingsClean(p: HoldingsCleanProps) {
           </Card>
         </div>
         <p className="dc-foot" title="Analytics tool — not investment advice and not research. SatMaps never places orders: Copy order copies the text for you to place it yourself.">Analytics, not advice · SatMaps never places orders</p>
-      </main>
+      </section>
+</main>
     </TipProvider>
   );
 }

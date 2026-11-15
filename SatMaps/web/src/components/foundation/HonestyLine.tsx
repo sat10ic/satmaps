@@ -10,6 +10,7 @@ import { dayLabel } from "@/lib/honesty";
 import { hooks } from "@/lib/testhooks";
 import { useLook } from "@/components/nav/useLook";
 import "@/components/nav/nav-clean.css";
+import { useDataDates } from "@/views/clean/dates";
 
 export function useHonestyModel(screen: string, o: { unproven?: boolean; files?: string[]; primary?: string } = {}): HonestyOut {
   const F = useFreshness();
@@ -32,21 +33,24 @@ export function useHonestyModel(screen: string, o: { unproven?: boolean; files?:
   return honestyModel({ screen, F, files: fs, primary, unproven: o.unproven, dr });
 }
 
-export function HonestyLineView({ m, what, doText, el = "G-HON" }: { m: HonestyOut; what: string; doText: string; el?: string }) {
+export function HonestyLineView({ m, what, doText, el = "G-HON", both }: { m: HonestyOut; what: string; doText: string; el?: string; both?: { prices: string; nightly: string } | null }) {
   const warn = m.kind === "stale" || m.kind === "failed";
   const evidence = `${m.kind === "not yet proven" ? "No rule here is proven yet" : `Producing: ${m.text}`}. ${m.count ? `${m.count.n.toLocaleString("en-IN")} ${m.count.unit} (${m.count.file}).` : ""} ${m.built ? `built ${m.built}.` : ""} Older inputs: ${m.older.join(", ") || "none"}. Missing: ${m.missing.join(", ") || "none"}. ${m.drNote ?? ""}`;
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/[.]+$/, "");
   /* clean look: the same words, warning and disclosure as one quiet line on the content column (nav-clean.css) */
   const clean = useLook() === "clean";
   return <div className={clean ? "sn-hon" : "hon"} {...hooks(el)} data-hon="1" data-producing={m.kind} role="status">
-    <HoverTerm term="Data behind this screen" detail={evidence}>{cap(what)}. {cap(doText)}. Data as of {dayLabel(m.asOf)} close.</HoverTerm>
+    <HoverTerm term="Data behind this screen" detail={evidence}>{cap(what)}. {cap(doText)}. {clean && both ? <span data-el="HON-BOTH">Data as of prices {dayLabel(both.prices)} · nightly {dayLabel(both.nightly)}.</span> : <>Data as of {dayLabel(m.asOf)} close.</>}</HoverTerm>
     {warn && <span className="is-warn">{m.failed ? "Last build failed." : `Data is from ${dayLabel(m.asOf)}; the latest close is not available.`}</span>}
     {m.loading && <span>Data is loading.</span>}
     <details><summary>Data behind this screen</summary><div>{evidence}</div></details>
   </div>;
 }
 
+const FRESH_SCREENS = new Set(["market", "today", "map", "radar", "command", "tonight", "ipo", "desk"]);
 export function HonestyLine({ screen, what, doText, unproven, files, primary, el }: { screen: string; what: string; doText: string; unproven?: boolean; files?: string[]; primary?: string; el?: string }) {
   const m = useHonestyModel(screen, { unproven, files, primary });
-  return <HonestyLineView m={m} what={what} doText={doText} el={el} />;
+  /* 15 Nov 2026: a screen with a "Latest prices" section names both dates (data_dates.json), clean look only */
+  const dd = useDataDates(), both = FRESH_SCREENS.has(screen) && dd?.prices && dd.nightly ? { prices: dd.prices, nightly: dd.nightly } : null;
+  return <HonestyLineView m={m} what={what} doText={doText} el={el} both={both} />;
 }

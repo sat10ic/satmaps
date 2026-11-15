@@ -22,6 +22,8 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "./setups-clean.css";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
+import { AxisBackdrop, AxisChips } from "@/views/clean/FreshCards";
+import { SecHead } from "@/views/clean/dates";
 
 const MOODS: Mood[] = ["sunny", "bumpy", "stormy"];
 const day = (iso?: string) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
@@ -120,12 +122,14 @@ function DeskName({ x, bars, src, edge, onOpen, onNav }: { x: V2Row; bars: Bar[]
       </header>
       <div className="sc-strack" aria-hidden="true"><i style={{ width: `${score == null ? 0 : Math.max(0, Math.min(100, score))}%` }} /></div>
       <p className="sc-dn-v"><span data-share="label">{x.verdict}</span>{edge && <span className={`sc-edge ${EDGE_TONE[edge] ?? ""}`} data-el="SC-EDGE" data-share="label" data-word={edge} title={`This setup type in tonight's market: ${edge} (16-year after-cost table, edge_book.json)`}><i />{edge}</span>}</p>
+      <AxisChips sym={x.s} el="SC-AXES" />
       <DeskChart x={x} bars={bars} src={src} />
       <div className="sc-dn-m"><Subs x={x} />{weak ? <p className="sc-weak" data-share="label">weakest: {weak}</p> : g ? <p className="sc-weak is-ok" data-share="label">no weak part</p> : null}</div>
       <p className="sc-px"><span><i>buy at</i><b data-el="SC-BUY">₹{fmt(x.pivot)}</b></span><span><i>out below</i><b className="is-stop" data-el="SC-STOP">₹{fmt(x.stop)}</b>{x.stopPct != null && <em>−{fmt(x.stopPct, 1)}% under buy</em>}</span></p>
       <button type="button" className="sc-more" aria-expanded={open} data-el="SC-OPEN" data-share="label" onClick={() => setOpen(!open)}>{open ? "Hide details" : "Details: checks, plan, backdrop"}</button>
       {open && <div className="sc-card" data-el="SC-CARD">
         <p><b>{x.typeName}</b> · {x.state} · coach {coach}</p>
+        <AxisBackdrop sym={x.s} el="SC-AXES-BACKDROP" />
         <p className="sc-card-l">{x.typeVerdict} · {x.rr == null ? "no target on the plan" : `${fmt(x.rr)} risk-units to the first sell point at ₹${fmt(x.target)}`}</p>
         {x.gates && x.gates.length > 0 && <ul className="sc-gates" data-el="SC-GATES">{x.gates.map((q) => <li key={q.id} data-gate={q.id} data-status={q.status} className={`is-${q.status.toLowerCase()}`}><i /><span>{GATE_WORD[q.id]?.[0] ?? q.label}{q.soft ? " (soft)" : ""}</span><b>{gateValue(q.value)}</b><em>{q.status === "PASS" ? "pass" : q.status === "NEAR" ? "nearly" : "fail"}</em></li>)}</ul>}
         {g && <p className="sc-card-l">{(["base", "nature", "readiness", "presence"] as const).map((k) => `${SUB_FACE[k]} ${subFaceWord(k, g[k], g.presence_state)}`).join(" · ")}{g.not_covered?.length ? ` · not measured yet: ${g.not_covered.map((k) => k.replace(/_/g, " ")).join(", ")}` : ""}</p>}
@@ -257,8 +261,9 @@ export function SetupsClean(p: SetupsCleanProps) {
   return (
     <TipProvider>
       <main className="dc sc" data-el="SC" data-screen="setups-clean">
-        <PageHead side={<MoodStrip el="SC-RIBBON" wrapEl="SC-MOODSTRIP" cells={cells} smallToday={smallMood} />}>
-          <h1>Setups for tomorrow</h1>
+        <header className="fz-top" data-el="SC-TOP"><h1>Setups for tomorrow</h1></header>
+<section className="fz-sec" data-el="SC-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<MoodStrip el="SC-RIBBON" wrapEl="SC-MOODSTRIP" cells={cells} smallToday={smallMood} />}>
           <p className="cl-hero" data-el="SC-HERO" title={p.heroTitle}>{p.hero}</p>
           <p className="dc-meta" data-el="SC-META">{day(p.session)} close · small and mid caps {smallMood ?? "not read"} · large caps {largeMood ?? "not read"}</p>
           <p className="sc-act" data-el="SC-ACTION" title={p.actionDetail}><span>How to buy</span>{p.action}</p>
@@ -345,7 +350,8 @@ export function SetupsClean(p: SetupsCleanProps) {
           </Card>
         </div>
         <p className="dc-foot">Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels are computed from end-of-day NSE data; they are observations, not recommendations.</p>
-      </main>
+      </section>
+</main>
     </TipProvider>
   );
 }

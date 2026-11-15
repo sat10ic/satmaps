@@ -25,6 +25,9 @@ import { Finding, FindingTrio } from "@/views/clean/Finding";
 import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "./command-clean.css";
+import { FreshBuyersCard, FreshLead } from "@/views/clean/FreshCards";
+import { AxisChips } from "@/views/clean/FreshCards";
+import { SecHead } from "@/views/clean/dates";
 
 type Strip = { state: { router?: string; phase?: string; small_mid_state?: string; effective_state?: string | null }; tonight_mood?: { mood?: string } | null; lanes?: DeskLane[] | null };
 interface MoodCal { tonight_session?: string; sessions?: Record<string, CalSession> }
@@ -71,8 +74,10 @@ export function CommandClean(p: CommandCleanProps) {
   if (!p.ready && !P) return <main className="dc cc" data-el="CC"><p className="dc-empty">Big-buyer scan loading.</p></main>;
   return (
     <main className="dc cc" data-el="CC" data-screen="command-clean">
-      <PageHead side={<MoodStrip el="CC-RIBBON" wrapEl="CC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
-          <h1>Big buyers today</h1>
+      <header className="fz-top" data-el="CC-TOP"><h1>Big buyers today</h1><FreshLead kind="buyers" el="CC-LEAD" /></header>
+<section className="fz-sec" data-el="CC-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid"><FreshBuyersCard el="CC-FRESH" onOpen={p.onOpen} /></div></section>
+<section className="fz-sec" data-el="CC-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<MoodStrip el="CC-RIBBON" wrapEl="CC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
           <p className="cl-hero" data-el="CC-HERO" data-fp={fp}>{!P ? (p.failed ? "The big-buyer scan did not run tonight." : "Reading tonight's big buyers…") : heroText(p)}</p>
           <p className="dc-meta" data-el="CC-META">{day(tonight || P?.session)} close · <span data-el="CC-HEAD-SMALL">{tierHeadline(eff, "small")}</span> · <span data-el="CC-HEAD-LARGE">{tierHeadline(router, "large")}{phase ? ` · ${PHASE_WORDS[phase] ?? phase.toLowerCase()}` : ""}{typeof days === "number" ? ` · ${days} sessions since the washout` : ""}</span></p>
           <p className="cl-signal" data-el="CC-VERDICT" title={bm?.number ?? "decision_strip.json has no PRESENCE lane row for tonight's mood."}>Big-buyer signal: <b className={/^Works/.test(verdict) ? "is-up" : /^Not working/.test(verdict) ? "is-dn" : ""}>{verdict}</b></p>
@@ -119,7 +124,8 @@ export function CommandClean(p: CommandCleanProps) {
 
         <Card el="CC-MORE" span="is-12" title="Explain this screen" sub="What each word means and every list behind the page, in full">{p.drawers}</Card>
       </div>
-    </main>
+    </section>
+</main>
   );
 }
 
@@ -174,6 +180,7 @@ function Ranked({ P, rows, fp, tally, cut, scope, setScope, drFor, drm, replay, 
                 <span className="cc-ctrack">{r.graded != null && <i className={r.ready ? "is-ready" : ""} style={{ left: `${Math.max(0, Math.min(100, r.graded)).toFixed(0)}%` }} />}</span>
                 <b className={r.graded == null ? "is-none" : ""}>{r.graded == null ? "none" : r.graded.toFixed(0)}</b>{r.ready && <em className="cc-rl" data-share="label">ready list</em>}
               </span>
+              <AxisChips sym={r.s} el="CC-AXES" />
             </li>);
         })}
       </ol>

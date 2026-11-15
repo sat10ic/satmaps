@@ -24,6 +24,8 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
 import "./map-clean.css";
+import { FreshGroupsCard, FreshLead } from "@/views/clean/FreshCards";
+import { SecHead } from "@/views/clean/dates";
 
 const day = (iso?: string) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 const sg = (v: number | null | undefined, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`);
@@ -80,8 +82,10 @@ export function MapClean(p: MapCleanProps) {
 
   return (
     <main className="dc pc" data-el="PC" data-screen="map-clean">
-      <PageHead side={<MoodStrip el="PC-RIBBON" wrapEl="PC-MOODSTRIP" cells={ribbon} emptyEl="PC-RIBBON-NONE" smallToday={effMood} smallEl="PC-RIB-SMALL" smallTitle="The ribbon is the large-cap mood (mood_calendar history is router-based; the small and mid-cap state is computed live and not kept in the history). Today's small and mid-cap mood is shown here so it is not read off the large-cap cell." />}>
-          <h1>Where the money went</h1>
+      <header className="fz-top" data-el="PC-TOP"><h1>Where the money went</h1><FreshLead kind="groups" el="PC-LEAD" level="sector" /></header>
+<section className="fz-sec" data-el="PC-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid"><FreshGroupsCard el="PC-FRESH" level="sector" /></div></section>
+<section className="fz-sec" data-el="PC-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<MoodStrip el="PC-RIBBON" wrapEl="PC-MOODSTRIP" cells={ribbon} emptyEl="PC-RIBBON-NONE" smallToday={effMood} smallEl="PC-RIB-SMALL" smallTitle="The ribbon is the large-cap mood (mood_calendar history is router-based; the small and mid-cap state is computed live and not kept in the history). Today's small and mid-cap mood is shown here so it is not read off the large-cap cell." />}>
           <p className="cl-hero" data-el="PC-HERO" title={p.hero.title}>{p.hero.text}</p>
           <p className="dc-meta" data-el="PC-META">{day(p.session)} close · {!p.docs.ready ? <span data-el="PC-HEAD-SMALL">Market read loading.</span> : !ds && !ms ? <span data-el="PC-HEAD-SMALL">Market read not built tonight.</span> : <>
             <span data-el="PC-HEAD-SMALL" title={`Effective state ${eff ?? "not read"}: decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${p.stateHover}`}>{tierHeadline(eff, "small")}</span> · <span data-el="PC-HEAD-LARGE">{large}</span></>}</p>
@@ -137,7 +141,8 @@ export function MapClean(p: MapCleanProps) {
         </Card>
       </div>
       <p className="dc-foot" title="Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels and percentages shown are computed observations from end-of-day public data, not recommendations.">Analytics, not advice</p>
-    </main>
+    </section>
+</main>
   );
 }
 /* the group behind a tile name in the hero, so the tile button opens exactly what the classic tile opens */

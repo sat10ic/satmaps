@@ -22,6 +22,8 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
 import "./ipo-clean.css";
+import { FreshListingsCard, FreshLead } from "@/views/clean/FreshCards";
+import { SecHead } from "@/views/clean/dates";
 
 type Lock = { days: number; expires: string; daysToExpiry: number; standAside: boolean };
 type IX = IpoItem & { depthPct?: number | null; durationD?: number | null; classNote?: string | null; lockIns?: { rows: Lock[]; standAside: boolean; basis: string } | null };
@@ -70,8 +72,10 @@ export function IpoClean(p: IpoCleanProps) {
 
   return (
     <main className="dc ic" data-el="IC" data-screen="ipo-clean">
-      <PageHead side={<MoodStrip el="IC-RIBBON" wrapEl="IC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
-          <h1>New listings</h1>
+      <header className="fz-top" data-el="IC-TOP"><h1>New listings</h1><FreshLead kind="listings" el="IC-LEAD" /></header>
+<section className="fz-sec" data-el="IC-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid"><FreshListingsCard onOpen={onOpen} /></div></section>
+<section className="fz-sec" data-el="IC-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<MoodStrip el="IC-RIBBON" wrapEl="IC-MOOD" cells={cells} smallToday={(((ds?.tonight_mood as { effective_mood?: string } | null | undefined)?.effective_mood) ?? null)} />}>
           <p className="cl-hero" data-el="IC-ANSWER">{p.answer}</p>
           {!p.marketReady ? <p className="dc-meta">Market read loading.</p> : !ds && !ms ? <p className="dc-meta" data-missing="1">Market read not built tonight.</p> :
             <p className="dc-meta" data-el="IC-META">{`${day(p.session)} close · `}<span data-el="IC-HEAD-SMALL" title={`decision_strip.json state.effective_state = ${eff}; small_mid_state = ${ds?.state.small_mid_state}. ${p.bandHover}`}>{tierHeadline(eff, "small")}</span>{" · "}<span data-el="IC-HEAD-LARGE">{large}</span></p>}
@@ -126,7 +130,8 @@ export function IpoClean(p: IpoCleanProps) {
         </Card>
       </div>
       <p className="dc-foot" title="Analytics tool — not investment advice and not research. Not a SEBI-registered investment adviser or research analyst. Levels and percentages shown are computed observations from end-of-day public data, not recommendations.">Analytics, not advice</p>
-    </main>
+    </section>
+</main>
   );
 }
 

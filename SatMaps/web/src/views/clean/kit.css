@@ -35,3 +35,25 @@
 
 @media (max-width: 1100px) { .dc .cl-head { flex-direction: column; } .cl-side { flex: 1 1 auto; width: 100%; } }
 @media (max-width: 760px) { .cl-hero { font-size: 18px; } .dc .cl-head { align-items: stretch; } }
+
+/* data date chip (15 Nov 2026, views/clean/dates.tsx): every card's own data date; amber when older than the newest prices */
+.dd-chip { flex: none; margin-left: auto; align-self: flex-start; white-space: nowrap; font: 500 12px/1.2 "Space Grotesk", system-ui, sans-serif; color: var(--dc-ink2);
+  padding: 3px 7px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--dc-line); background: var(--dc-page); font-variant-numeric: tabular-nums; }
+.dd-chip.is-older { color: var(--dc-amber); box-shadow: inset 0 0 0 1px var(--dc-amber); }
+.dd-chip em { font-style: normal; }
+.dd-chip.is-none { color: var(--dc-ink3); }
+.dc-card-h > .dd-chip + * { margin-left: 0; }
+@media (max-width: 760px) { .dc-card-h:has(> .dd-chip) { flex-wrap: wrap; row-gap: 6px; } }
+.dd-wrap { flex: none; margin-left: auto; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; align-self: flex-start; }
+.dd-wrap > .dd-chip { margin-left: 0; }
+.dd-chip.is-part { color: var(--dc-ink3); }
+
+/* section headers (15 Nov 2026): one thin line per section; fresh = ink rule, nightly = amber rule */
+.dd-sec { grid-column: 1 / -1; margin: 18px 0 10px; padding: 6px 0 0; border-top: 2px solid var(--dc-ink); font-size: 13px; color: var(--dc-ink2); }
+.dd-sec b { font-weight: 600; color: var(--dc-ink); }
+.dd-sec.is-nightly { border-top-color: var(--dc-amber); } .dd-sec.is-nightly b { color: var(--dc-amber); }
+.dd-sec.is-studies { border-top-color: var(--dc-ink3); }
+.fz-top { margin: 0 0 4px; } .fz-top .fz-lead { margin-top: 10px; }
+.fz-sec > .dd-sec:first-child { margin-top: 10px; }
+.dc-grid[data-tab="today"] > .dd-sec.is-nightly { order: -2; }
+.dc-tab-new { font-style: normal; font-weight: 600; } /* DESK tab bar: tabs holding newest-session data (audit 16 Nov 2026) */

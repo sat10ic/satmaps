@@ -93,9 +93,20 @@ const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok
       check(m.blue.length === 1 && /sn-mark/.test(m.blue[0]), `${T} blue only on the brand mark`, m.blue);
       check(m.look === 'Clean' && m.theme, `${T} look switch (Clean pressed) and theme switch in the masthead`, [m.look, m.theme]);
       const cd = await dateOf(p);
-      check(cd.replace(' · end of day', ' · EOD') === classicOf[r].date && /\d/.test(cd), `${T} date pill = classic date`, [cd, classicOf[r].date]);
+      // 15 Nov 2026 (attr ...-087): the clean pill = "prices <d> · nightly <d>" from data_dates.json; its nightly day = the classic date (still "<d> · EOD")
+      { const DDt = JSON.parse(fs.readFileSync(path.join(__dirname, '../../web/public/data/data_dates.json'), 'utf8')); const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ds = (iso) => `${Number(iso.slice(8, 10))} ${M[Number(iso.slice(5, 7)) - 1]}`;
+        check(cd === `prices ${ds(DDt.prices)} · nightly ${ds(DDt.nightly)}` && classicOf[r].date === `${ds(DDt.nightly)} · EOD`, `${T} date pill = prices and nightly dates from data_dates.json; nightly = classic date`, [cd, classicOf[r].date]); }
       const h = await honOf(p), ch = classicOf[r].hon;
-      check(m.honClean && h && ch && h.n === ch.n && h.el === ch.el && h.text === ch.text && h.producing === ch.producing && JSON.stringify(h.warn) === JSON.stringify(ch.warn), `${T} honesty line text, state and warning = classic`, h && ch ? { clean: [h.el, h.producing, h.warn, h.text.slice(0, 120)], classic: [ch.el, ch.producing, ch.warn, ch.text.slice(0, 120)] } : [h, ch]);
+      // 15 Nov 2026 (attr ...-087, coordinator gate): on the eight screens with a "Latest prices" section the clean line names both dates.
+      // Stronger than before: the rest of the text must still equal classic, the clause must be "prices <data_dates.prices> · nightly
+      // <data_dates.nightly>", and the classic line's date must be that nightly date. Every other screen: text = classic exactly, as before.
+      const FRESH_HON = ['market', 'today', 'map', 'radar', 'command', 'tonight', 'ipo', 'desk'];
+      let hText = h ? h.text : null, chText = ch ? ch.text : null;
+      if (h && ch && FRESH_HON.includes(r)) { const DDh = JSON.parse(fs.readFileSync(path.join(__dirname, '../../web/public/data/data_dates.json'), 'utf8')); const Mh = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], dsh = (iso) => `${Number(iso.slice(8, 10))} ${Mh[Number(iso.slice(5, 7)) - 1]}`;
+        const clause = `Data as of prices ${dsh(DDh.prices)} · nightly ${dsh(DDh.nightly)}.`, classicClause = `Data as of ${dsh(DDh.nightly)} close.`;
+        check(h.text.includes(clause) && ch.text.includes(classicClause), `${T} honesty line names prices and nightly dates from data_dates.json; classic line's date = nightly`, [h.text.slice(0, 140), ch.text.slice(0, 140)]);
+        hText = h.text.replace(clause, '<DATE>'); chText = ch.text.replace(classicClause, '<DATE>'); }
+      check(m.honClean && h && ch && h.n === ch.n && h.el === ch.el && hText === chText && h.producing === ch.producing && JSON.stringify(h.warn) === JSON.stringify(ch.warn), `${T} honesty line text, state and warning = classic`, h && ch ? { clean: [h.el, h.producing, h.warn, h.text.slice(0, 120)], classic: [ch.el, ch.producing, ch.warn, ch.text.slice(0, 120)] } : [h, ch]);
       // the disclosure opens the same list
       await p.locator('[data-hon] summary').first().click(); await p.waitForTimeout(150);
       const shown = await p.evaluate(() => { const d = document.querySelector('[data-hon] details > div'); return d && d.getClientRects().length ? d.textContent.replace(/\s+/g, ' ').trim() : null; });

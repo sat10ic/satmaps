@@ -20,6 +20,9 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "./market-clean.css";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
+import { FreshMarketCard, MarketAxesCard, FreshLead } from "@/views/clean/FreshCards";
+import { dShort, useDataDates } from "@/views/clean/dates";
+import { SecHead } from "@/views/clean/dates";
 
 type Obj = Record<string, unknown>;
 const get = (o: unknown, ...p: string[]): unknown => p.reduce<unknown>((a, k) => (a && typeof a === "object" ? (a as Obj)[k] : undefined), o);
@@ -44,7 +47,7 @@ function useSmall(): boolean {
 }
 
 export function MarketClean({ docs, explain, drawers, footer, onNav }: { docs: V2Docs; explain: string; drawers: ReactNode; footer: ReactNode; onNav: (t: string) => void }) {
-  const small = useSmall();
+  const small = useSmall(), dd = useDataDates();
   const { ms, ds, cal, mon, flow, fresh } = docs;
   /* the same reads as MarketV2Face */
   const router = String(get(ms, "router", "state", "value") ?? ds?.state?.router ?? "");
@@ -87,10 +90,12 @@ export function MarketClean({ docs, explain, drawers, footer, onNav }: { docs: V
   return (
     <TipProvider>
       <main className="dc mc" data-el="MC" data-screen="market-clean">
-        <PageHead side={<MoodStrip el="MC-RIBBON" wrapEl="MC-MOOD" size="large" rule="small" cells={ribbon} gaps ticks
+        <header className="fz-top" data-el="MC-TOP"><h1>Where the market is</h1><FreshLead kind="market" el="MC-LEAD" /></header>
+<section className="fz-sec" data-el="MC-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid"><FreshMarketCard /><MarketAxesCard /></div></section>
+<section className="fz-sec" data-el="MC-SEC-NIGHTLY"><SecHead kind="nightly" />
+<PageHead side={<MoodStrip el="MC-RIBBON" wrapEl="MC-MOOD" size="large" rule="small" cells={ribbon} gaps ticks
           detail={(c) => `${c.router ? ` · ${(STATE_WORD[c.router] ?? c.router.toLowerCase())}` : ""}${c.phase ? ` · ${PHASE_WORD[c.phase] ?? c.phase.toLowerCase()}` : ""}${c.tick ? " · large-cap state changed" : ""}`}
           extra={<><span><i className="mc-k-none" />no record</span><span><i className="mc-k-tick" />state changed</span></>} />}>
-          <h1>Where the market is</h1>
           <p className="cl-hero" data-el="MC-HEAD" title={`decision_strip.state: small and mid ${ds?.state?.small_mid_state ?? "not read"}, effective ${eff ?? "not read"}, large caps ${router || "not read"}.`}>{tierHeadline(eff, "small")}</p>
           <p className="dc-meta" data-el="MC-META">{day(tonight)} close{spT ? ` · ${spT.minutes === 60 ? "one-hour " : ""}${spT.kind.toLowerCase() === "muhurat" ? "Muhurat" : "special"} session` : ""} · <span data-el="MC-LARGE">{largeLine}</span></p>
         </PageHead>
@@ -116,7 +121,7 @@ export function MarketClean({ docs, explain, drawers, footer, onNav }: { docs: V
           </Card>
 
           <Card el="MC-HOLDC" span="is-5" title={hs.kind === "dots" ? `2 · Will this mood hold? After 10 sessions: ${dots[1]?.word ?? "not computed"}` : hs.kind === "few" ? "2 · Will this mood hold? Not enough proof yet" : "2 · Will this mood hold? Not computed this session"}
-            sub="Chance the large-cap mood is still the same after 5, 10 and 20 sessions, from its own past runs">
+            sub={<>Chance the large-cap mood is still the same after 5, 10 and 20 sessions, from its own past runs · <span data-el="MC-INDEX-FEED" data-date={dd?.index_feed ?? ""}>index feed last updated {dShort(dd?.index_feed)}</span></>}>
             <div data-el="MC-HOLD" data-hold={hs.kind} title={`market_state.transitions: state ${tr?.state ?? "null"}, past runs ${tr?.n_runs ?? "null"}, median ${med ?? "null"} sessions${tr?.not_covered ? `, reason "${tr.not_covered}"` : ""}. Measured on the large-cap state; small and mid (${eff ?? "not read"}) has no history of runs yet.`}>
               {hs.kind === "none" ? <p className="dc-empty mc-reason" data-el="MC-HOLD-REASON">Not computed: {hs.reason}.</p>
                 : hs.kind === "few" ? <p className="dc-empty mc-reason" data-el="MC-HOLD-REASON">Not enough proof yet: {hs.runs} past runs of this state.</p>
@@ -184,7 +189,8 @@ export function MarketClean({ docs, explain, drawers, footer, onNav }: { docs: V
             <p className="dc-legend"><span className="dc-link"><button type="button" onClick={() => onNav("lab")}>every study in LAB →</button></span></p>
           </Card>
         </div>
-      </main>
+      </section>
+</main>
     </TipProvider>
   );
 }
