@@ -28,7 +28,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | UX_P0_DATA_TRUTH | UX | UX-P0 data truth: lane rows without entry/stop (EP 74/141, WASHOUT 9/19 unresolvable), lanes freeze despite later nightly failures, 'need EXPANDING while EXPANDING' bug, IPO 'Expired' (H4), LAB failure source | — | DONE |
 | V00B | P-1 | Freeze professional working-surface routes, disclosure tiers and state model | V00A | DONE |
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
-| CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | TODO |
+| CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
 | FWD_PAPER_LANES | TR | Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules | STUDY_ASYM_MAP, STUDY_FOLLOWUP_A1_A3, STUDY_RIDE_THE_WAVE | IN_PROGRESS |
 | FWD_PAPER_PROOF_PAGE | UX | PROOF > Forward paper page: every lane's counts (waiting / open / closed), read rule and read status | FWD_PAPER_LANES, NAV_FIVE_PAGES | IN_PROGRESS |
@@ -43,14 +43,14 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | RESULTS_GROWTH_DOCS | FEED | Results PDFs: YoY / QoQ sales, operating profit (EBITDA) and PAT growth from NSE filings (owner decision 1, 14 Nov) | — | BLOCKED |
 | RISK_DAY_LOCK_GUARD | PE-A | Day-lock guard: minus 2R day lock and 12:00 off-list lock as payload fields with a HOLDINGS sentence | PE_SURVIVAL | TODO |
 | SETUP_FPP_CPP | PE-B | First pocket pivot vs continuation pivot classifier with the 5-session upward-wedge veto, tested on fixtures | PE_TEACHERS | TODO |
-| SETUP_RS_VELOCITY | PE-B | RS velocity: rs_change_20d word (rising / fading) on each setup row, with the field present in the payload | PE_TEACHERS, PRESENCE_ENGINE | TODO |
+| SETUP_RS_VELOCITY | PE-B | RS velocity: rs_change_20d word (rising / fading) on each setup row, with the field present in the payload | PE_TEACHERS, PRESENCE_ENGINE | IN_PROGRESS |
 | SETUP_TLR | PE-C | Tandem low range (TLR) detector: two bars below ATR10 and 5-day tightness below 5% emitted as a lane with a verdict word | PE_TEACHER_COVERAGE, PE_TEACHERS | TODO |
-| SIZING_PROFILE_NAMES | P2 | Sizing profile names: BAL/HIGH/ULTRA aliased to ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, 25% notional cap in the sizing math, three-column sizing drawer | EGE_W0, EGE_W7 | TODO |
+| SIZING_PROFILE_NAMES | P2 | Sizing profile names: BAL/HIGH/ULTRA aliased to ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, 25% notional cap in the sizing math, three-column sizing drawer | EGE_W0, EGE_W7 | IN_PROGRESS |
 | STAT_BH_FDR_Q | AR | Benjamini-Hochberg q-values on each study cell with the 0.10 threshold, payload field and LAB pill | AR_R2_ALPHA_ENGINE | TODO |
 | STAT_NEFF_INSUFFICIENT_N | AR | Effective sample size N_eff = N(1-rho)/(1+rho) with INSUFFICIENT-N below 30 stamped on every lane and study cell; N of at least 380 gate | AR_R2_ALPHA_ENGINE, RB_LANES | TODO |
 | STAT_STREAK_REVERSAL | AR | Streak-reversal study: prior sell/buy streak cohorts, forward 5/10/20 day outcomes, HAC or month-clustered N_eff, matched on router state | AR_FLOW_BACKFILL, EGE_W2 | TODO |
-| STOCK_STATE_VECTOR_L0_L7 | AR | Per-stock L0-L7 state vector stamped on every SETUPS and COMMAND row, with a rendered backdrop sentence | PE_STATE | TODO |
-| STOP_TRUST_BAND | PE-A | Stop-trust band: stop-reliability word computed from data each night, with its rule ID in hover, replacing the not-computed placeholder | PE_EXITS, PE_KALMAN | TODO |
+| STOCK_STATE_VECTOR_L0_L7 | AR | Per-stock L0-L7 state vector stamped on every SETUPS and COMMAND row, with a rendered backdrop sentence | PE_STATE | IN_PROGRESS |
+| STOP_TRUST_BAND | PE-A | Stop-trust band: stop-reliability word computed from data each night, with its rule ID in hover, replacing the not-computed placeholder | PE_EXITS, PE_KALMAN | IN_PROGRESS |
 | UX_P0_DECISION_STRIP | UX | TONIGHT decision strip: holistic state sentence (router + breadth + large-vs-small spread + FII futures long trend) and one row per lane with tonight count, evidence word and action word (PILOT/WATCH/STAND ASIDE; blue only for PROVEN ACT) | UX_P0_DATA_TRUTH | DONE |
 | V00C | P-1 | Freeze professional desk component and interaction grammar | V00A | DONE |
 | AR_FLOW_BACKFILL | AR | Flow/macro history backfill: NSE participant OI to ~2012, FII/DII daily to 2010, FRED US10Y/USDINR/Brent, IPO cohort from the NSE IPO list (not first appearance in bhav) | AR_R0_REGIME_2010 | PARKED |
@@ -86,7 +86,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | UI_GROUP_KEYBOARD | UI-QC | P1: make group member sorting and stock opening keyboard accessible | IMPECCABLE_AUDIT_20261103 | IN_PROGRESS |
 | UI_IPO_CONTRAST | UI-QC | P1: fix IPO highlighted-row dry-volume text contrast | IMPECCABLE_AUDIT_20261103 | IN_PROGRESS |
 | UI_MOBILE_MARKET_HERO | UI-QC | P1: reflow fixed-width MARKET hero without clipping market context | IMPECCABLE_AUDIT_20261103 | PARKED |
-| GARCH_VOL_AXIS | AR | GARCH(1,1) conditional sigma per stock as a volatility-compression axis for VCP/Chhirag bases and a stop-buffer scaler (doc v2 sec 11.2); tested only as an axis | AR_R2_ALPHA_ENGINE | TODO |
+| GARCH_VOL_AXIS | AR | GARCH(1,1) conditional sigma per stock as a volatility-compression axis for VCP/Chhirag bases and a stop-buffer scaler (doc v2 sec 11.2); tested only as an axis | AR_R2_ALPHA_ENGINE | IN_PROGRESS |
 | IMPECCABLE_AUDIT_20261103 | UI-QC | Terra Impeccable technical audit with parent screenshot and contrast verification | — | DONE |
 | PE_VLM | PE-C | EOD neuro-symbolic chart audit: 3-pane cards, schema, 3-gate arbitration, counterparty gate | PE_TEACHERS | TODO |
 | RB_UX_SPEC_V2 | RB1 | [Fable+Opus] UX spec v2: brutalist newsprint + Electric Blue kept, more interactive and attractive (motion, hover depth, hero visual per analytic), TONIGHT routine, kill list + wireframes + element manifest per screen | — | DONE |

@@ -2916,7 +2916,15 @@
    "evidence": " | Author chip module (8 Nov) ADAPTED into brief P3: avg_price added to the store, chip states, absorption score UNTESTED; study already carries dvwap120 axis. | 8 Nov 16:20 shadow build landed (DATA_POLY_LAYER); on-screen delivery via SETUPS v2 / COMMAND.",
    "runs_on": "cloud",
    "lane": 1,
-   "size": "M"
+   "size": "M",
+   "data_side": {
+    "date": "2026-11-15",
+    "evidence": "web/public/data/stock_axes.json (session 2026-11-13, web/tools/build_stock_axes.py); audit tools/research/stock_axes_audit.py (attr-satmaps-cloud-stock-axes-audit-20261115-085): 15 stocks by hand from raw CSV rows with own adjustment (6 with a corporate action in the window: ANANDRATHI, ARDEE, BUILDPRO, CONCORDBIO, CORDELIA, E2E), value, distance, ATR10/ATR50, delivery %, ticket and flag equal; Muhurat 8 Nov volume excluded; 0 flags on 13 Nov. Registered UNTESTED; footprint.py feature and R3 lift not done. UI (COMMAND chip) pending.",
+    "payload_fields": [
+     "rows.<sym>.dvwap120",
+     "poly_read rows.ext.presence"
+    ]
+   }
   },
   {
    "id": "REGIME_TRANSITION_TABLE",
@@ -2934,7 +2942,19 @@
    "evidence": " | 2026-11-07 Fable review: DeepSeek built regime_dynamics.py + data (stalled before the report); Codex gpt-6.1-sol (full access) verified, fixed 68 rounding rows, wrote design/research/REGIME_DYNAMICS_2026-11-07.md. Tests 11/11 re-run by the orchestrator (98 s). Full-history T matrix from 3,594 transitions: E-TREND persists 92.97%, C-ROTATION 92.0%, E-BOUNCE 84.9%, C-FLUSH -> C-FAILED_RALLY 38.6%. PC1 share: 2020-03-23 62.1%, 2022-06-16 39.3%, 2018-01-31 27.2%, 2026-10-30 29.0%; Pearson 0.987 vs mean pairwise corr, max gap 16 pts (2014-05-19). Five hypotheses pre-registered as axes for R3. Caveats: 21 null PCA sessions, 298 history rows without valid state, PROVISIONAL, never a gate. | Author batch 2 (8 Nov): matrices + run-length survival ALREADY present; strip context line -> brief P3; operator Markov -> OPERATOR_STATE_MARKOV (parked). | 8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 11.02 and 14.24); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet) | 8 Nov 16:45 payload keys now exist in market_state.json (transitions / absorption); screen delivery via the coherence round and SETUPS v2.",
    "runs_on": "cloud",
    "lane": 2,
-   "size": "S"
+   "size": "S",
+   "data_side": {
+    "date": "2026-11-15",
+    "evidence": "web/public/data/stock_axes.json (session 2026-11-13, web/tools/build_stock_axes.py); 414 scored sessions from 2025-03-11 (cloud store; the 2010 history needs the local store). audit tools/research/stock_axes_audit.py (attr-satmaps-cloud-stock-axes-audit-20261115-085): next-session rising 152->138/14/0, choppy 146->14/120/12, falling 115->0/13/102; 5 ahead 152->120/30/2, 142->27/74/41, 115->5/43/67; choppy runs median 4 over 26; 8 of 11 went longer; thin (<20) marks agree. UI (LAB table, READ/DESK strip) pending.",
+    "payload_fields": [
+     "market.next_session",
+     "market.ahead_5_sessions",
+     "market.run_lengths",
+     "market.current_run",
+     "market.sentence",
+     "market.previous_runs"
+    ]
+   }
   },
   {
    "id": "PCA_ABSORPTION",
@@ -2954,7 +2974,7 @@
    "title": "GARCH(1,1) conditional sigma per stock as a volatility-compression axis for VCP/Chhirag bases and a stop-buffer scaler (doc v2 sec 11.2); tested only as an axis",
    "phase": "AR",
    "priority": 10,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "AR_R2_ALPHA_ENGINE"
    ],
@@ -2965,7 +2985,15 @@
    "evidence": " | Author grid-QML GARCH (8 Nov) has look-ahead (full-sample variance targeting and parameter pick); ADAPTED as as-of expanding refit in brief R3D plus STOP_BUFFER_GARCH variant. Study IGARCH proxy already stamped. | 8 Nov spec-vs-graph: spec §11 calls GARCH 'A-tier (Built)' and §6 Sprint 3 treats it as a live axis; graph follows TODO (ledger row 11.06; recon 4.1 look-ahead). Graph is right; spec overstates.",
    "runs_on": "cloud",
    "lane": 2,
-   "size": "M"
+   "size": "M",
+   "data_side": {
+    "date": "2026-11-15",
+    "evidence": "web/public/data/stock_axes.json (session 2026-11-13, web/tools/build_stock_axes.py); audit tools/research/stock_axes_audit.py (attr-satmaps-cloud-stock-axes-audit-20261115-085): 15 refits with arch 9.0.0 within 0.04% sigma, same percentile and word; hand-written likelihood within 0.02%; too_short iff <250 returns (84); without arch: not_computed, no crash; cut store at 3 sessions equal. Descriptive; R3 lift by tercile not run (local 2010 store). UI pending.",
+    "payload_fields": [
+     "rows.<sym>.garch",
+     "poly_read rows.ext.vcp"
+    ]
+   }
   },
   {
    "id": "FUNNEL_GRADED",
@@ -3163,7 +3191,7 @@
    "title": "Per-stock L0-L7 state vector stamped on every SETUPS and COMMAND row, with a rendered backdrop sentence",
    "phase": "AR",
    "priority": 2,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "PE_STATE"
    ],
@@ -3178,7 +3206,16 @@
    ],
    "runs_on": "cloud",
    "lane": 1,
-   "size": "S"
+   "size": "S",
+   "data_side": {
+    "date": "2026-11-15",
+    "evidence": "web/public/data/stock_axes.json (session 2026-11-13, web/tools/build_stock_axes.py); audit tools/research/stock_axes_audit.py (attr-satmaps-cloud-stock-axes-audit-20261115-085): L4 group tables (97 themes / 48 industries with 3+ liquid members) equal; 10 stocks' group, rank and word equal (2 industry fall-backs); today_slice.json 8 Nov membership date in _meta.layer_dates.L4_membership; sentences carry no verdict word. UI (SETUPS/COMMAND rows) pending.",
+    "payload_fields": [
+     "rows.<sym>.backdrop",
+     "market.groups",
+     "_meta.layer_dates"
+    ]
+   }
   },
   {
    "id": "SETUP_TLR",
@@ -3241,7 +3278,7 @@
    "title": "RS velocity: rs_change_20d word (rising / fading) on each setup row, with the field present in the payload",
    "phase": "PE-B",
    "priority": 2,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "PE_TEACHERS",
     "PRESENCE_ENGINE"
@@ -3254,7 +3291,14 @@
    "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
    "runs_on": "cloud",
    "lane": 1,
-   "size": "S"
+   "size": "S",
+   "data_side": {
+    "date": "2026-11-15",
+    "evidence": "web/public/data/stock_axes.json (session 2026-11-13, web/tools/build_stock_axes.py); audit tools/research/stock_axes_audit.py (attr-satmaps-cloud-stock-axes-audit-20261115-085): all 1,030 rows rs_change_20d within 0.15 pts and same word; rising 338 / flat 348 / fading 259 / null 85. UI (SETUPS/COMMAND word) pending.",
+    "payload_fields": [
+     "rows.<sym>.rs_velocity"
+    ]
+   }
   },
   {
    "id": "STAT_NEFF_INSUFFICIENT_N",
@@ -3342,7 +3386,7 @@
    "title": "Sizing profile names: BAL/HIGH/ULTRA aliased to ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, 25% notional cap in the sizing math, three-column sizing drawer",
    "phase": "P2",
    "priority": 2,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "EGE_W0",
     "EGE_W7"
@@ -3355,7 +3399,15 @@
    "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
    "runs_on": "cloud",
    "lane": 1,
-   "size": "S"
+   "size": "S",
+   "data_side": {
+    "date": "2026-11-15",
+    "evidence": "web/public/data/stock_axes.json (session 2026-11-13, web/tools/build_stock_axes.py); audit tools/research/stock_axes_audit.py (attr-satmaps-cloud-stock-axes-audit-20261115-085): 15 plans recomputed (shares, rupees, risk, binding cap) under ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT on Rs 1,50,000; STANDARD_1PCT = engine plan shares on all 975 plans; SHADOW uses the spec's 5% heat / 10 positions (spec_vs_config on the payload; risk.json BALANCED 4% / 6). risk_profile.size() unchanged. UI (three-column drawer) pending.",
+    "payload_fields": [
+     "sizing_profiles",
+     "rows.<sym>.sizing"
+    ]
+   }
   },
   {
    "id": "PRETRADE_EXANTE_CHECKLIST",
@@ -3403,7 +3455,7 @@
    "title": "Stop-trust band: stop-reliability word computed from data each night, with its rule ID in hover, replacing the not-computed placeholder",
    "phase": "PE-A",
    "priority": 2,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "PE_EXITS",
     "PE_KALMAN"
@@ -3416,14 +3468,22 @@
    "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
    "runs_on": "cloud",
    "lane": 2,
-   "size": "M"
+   "size": "M",
+   "data_side": {
+    "date": "2026-11-15",
+    "evidence": "web/public/data/stock_axes.json (session 2026-11-13, web/tools/build_stock_axes.py); audit tools/research/stock_axes_audit.py (attr-satmaps-cloud-stock-axes-audit-20261115-085): 1,030 rows entries/hits equal by own loops; market 8,532/19,685 = 43.34% (13 Oct-9 Nov), past median 43.52% over 391 readings, 'about usual'. Tie fix: equal rates now share one word (336/349/345). Per-stock word is relative to other liquid stocks tonight, stated on the payload and in the field guide. Written to the cloud market block, not market_state.json (acceptance wording). UI (MARKET row) pending.",
+    "payload_fields": [
+     "market.stop_trust",
+     "rows.<sym>.stop_trust"
+    ]
+   }
   },
   {
    "id": "CARD_UP_DOWN_BASE_LABEL",
    "title": "UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI",
    "phase": "AR",
    "priority": 2,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "AR_R3D_GAP_AXES"
    ],
@@ -3435,7 +3495,15 @@
    "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
    "runs_on": "cloud",
    "lane": 2,
-   "size": "S"
+   "size": "S",
+   "data_side": {
+    "date": "2026-11-15",
+    "evidence": "web/public/data/stock_axes.json (session 2026-11-13, web/tools/build_stock_axes.py); audit tools/research/stock_axes_audit.py (attr-satmaps-cloud-stock-axes-audit-20261115-085): r3d_axes / jlaw_edges unmodified; weekly bars from raw rows equal the builder's for 10 stocks (3 with a corporate action); own weekly bars give the same label on all 1,030 rows: UP_BASE 193 / DOWN_BASE 222 / none 615. UI (stock card weekly pane) pending.",
+    "payload_fields": [
+     "rows.<sym>.base",
+     "poly_read rows.ext.base"
+    ]
+   }
   },
   {
    "id": "LOCAL_LLM_RUNTIME",

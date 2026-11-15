@@ -23,6 +23,24 @@ OUT_PUB, OUT_KEEP = PUB / "poly_read.json", DATA / "poly_read.json"
 F_MAP, F_EXP, F_PORT = DATA / "asym_map.json", DATA / "explosion_signs.json", DATA / "asym_portfolio.json"
 F_RES, F_FNO, F_SETUPS = DATA / "feeds" / "ep_earnings_merged.jsonl", DATA / "feeds" / "fno_symbols.jsonl", PUB / "setups.json"
 F_CORES = [H / "stalk_core.py", H / "asym_core.py", H / "explosion_core.py", H / "poly_core.py"]
+F_AXES = PUB / "stock_axes.json"      # optional, built by build_stock_axes.py: DESCRIPTIVE values for three ext slots (15 Nov 2026)
+AXES_NOTE = "descriptive reading from stock_axes.json (same session); not an audited study, no tier"
+
+
+def ext_slots(sym, axes):
+    """the six extension slots; base / vcp / presence carry stock_axes.json's descriptive values when that file holds tonight's session"""
+    ext = {k: None for k in PC.EXT_SLOTS} | {"reason": PC.EXT_REASON}
+    r = (axes or {}).get(sym)
+    if not r: return ext
+    b, g, d = r.get("base") or {}, r.get("garch") or {}, r.get("dvwap120") or {}
+    if b.get("label"): ext["base"] = {"label": b["label"], "detail": b.get("detail"), "rule": "BASE_LABEL_v1", "descriptive": True, "tier": None}
+    if g.get("word"): ext["vcp"] = {"volatility_word": g["word"], "garch_sigma_pct": g.get("sigma_pct"), "pctile_own_250": g.get("pctile_own_250"), "rule": "GARCH_VOL_v1",
+                                    "descriptive": True, "tier": None, "note": "GARCH volatility squeeze reading, not a VCP pattern test"}
+    if d.get("value") is not None: ext["presence"] = {"dvwap120": d["value"], "close_vs_dvwap120_pct": d.get("close_vs_pct"), "zone_flag": d.get("flag"),
+                                                      "rule": "DVWAP120_v1 / DVWAP120_ZONE_v1", "descriptive": True, "tier": None}
+    filled = [k for k in ("base", "vcp", "presence") if ext[k] is not None]
+    if filled: ext["filled_descriptive"] = filled; ext["filled_note"] = AXES_NOTE; ext["reason"] = PC.EXT_REASON + " (slots left null)"
+    return ext
 SIZE_LIMIT = 3 * 1024 * 1024
 LIMITS = [
     "Evidence window: one store of NSE daily files (December 2024 to November 2026); study 1's signals fall in 41 short market phases and study 2's late 40% holds one long falling stretch. Short phases make every per-state number fragile.",
@@ -54,7 +72,9 @@ def load_inputs():
     feed = [json.loads(l) for l in open(F_RES, encoding="utf-8")] if F_RES.exists() else []
     feed_last = max((r.get("filing_day") or "" for r in feed), default=None) or None
     fno = [json.loads(l) for l in open(F_FNO, encoding="utf-8")] if F_FNO.exists() else []
+    ax = json.loads(F_AXES.read_text(encoding="utf-8")) if F_AXES.exists() else None
     return {"amap": amap, "esig": esig, "aport": aport, "feed": feed, "feed_last": feed_last,
+            "axes_session": ((ax or {}).get("_meta") or {}).get("session"), "axes_rows": (ax or {}).get("rows"),
             "fno": {r["symbol"] for r in fno if r.get("symbol")}, "fno_date": max((r.get("as_of") or "" for r in fno), default=None) or None}
 
 
@@ -111,6 +131,7 @@ def compute(P, t, I, inline_evidence=True):
     cells = {(pb, s): matrix[pb][s] for pb in PC.PLAYBOOK_IDS for s in A.STATES}
     rows = []
     fno = I["fno"]
+    axes = I.get("axes_rows") if I.get("axes_session") == date else None
     for j in sorted(js, key=lambda j: P.syms[j]):
         sym = P.syms[j]; tname = A.TYPES[ty[j]]; pb = str(pbs[j]); on = [o for o in PC.OVERLAY_ORDER if ov[o][j]]
         l10 = Xc.last10[t, j]; since_last = int(t - l10) if (l10 >= 0 and l10 >= a250) else None
@@ -141,7 +162,7 @@ def compute(P, t, I, inline_evidence=True):
                  "fund_screen_passed": True, "locked_tonight": bool(locked[j])}
         rows.append({"sym": sym, "theme": P.th_map.get(sym), "close": PC._f(C[t, j], 2), "turnover_20d_median_cr": PC._f(f["turnover"][j], 2),
                      "state": state, "playbook": {"id": pb, "name": PC.PLAYBOOKS[pb]["name"], "why": PC.why_line(pb, v)}, "evidence": evd, "plan": pl, "flags": flags,
-                     "ext": {k: None for k in PC.EXT_SLOTS} | {"reason": PC.EXT_REASON}})
+                     "ext": ext_slots(sym, axes)})
     bd = PC.board(rows, S["state"], matrix)
     prev = runs[:-1][-6:]
     market = {"source": "computed tonight from NSE's daily file (stalk_core.score_day on the store); NOT the screens' older mood words, which come from a different, older file",
@@ -180,7 +201,9 @@ def meta_static(P, I, t):
                        "sizing": "shares = floor(min(capital x risk% / (entry - stop), capital x cap% / entry)), raw rupees"},
             "fund_screen": {"excluded_symbols": len(excl), "md5_sorted_tickers_newline": hashlib.md5("\n".join(excl).encode()).hexdigest(),
                             "study_2_recorded_md5": ((I["esig"].get("_meta") or {}).get("fund_screen") or {}).get("md5_sorted_tickers_newline")},
-            "evidence_files": [file_info(p) for p in (F_MAP, F_EXP, F_PORT)], "other_files": [file_info(p) for p in (F_RES, F_FNO, F_SETUPS)],
+            "evidence_files": [file_info(p) for p in (F_MAP, F_EXP, F_PORT)], "other_files": [file_info(p) for p in (F_RES, F_FNO, F_SETUPS, F_AXES)],
+            "ext_axes": {"file": "web/public/data/stock_axes.json", "session": I.get("axes_session"), "used": I.get("axes_session") == str(P.dates[t]),
+                         "note": "ext.base / ext.vcp / ext.presence carry DESCRIPTIVE values from stock_axes.json when it holds this session; no tier; stage, rhs and catalyst_dates stay null"},
             "code_files": [file_info(p) for p in F_CORES],
             "evidence_built": {"asym_map": (I["amap"].get("_meta") or {}).get("generated_on_session"), "explosion_signs": (I["esig"].get("_meta") or {}).get("built_at")},
             "fno_file_date": I["fno_date"],
