@@ -36,7 +36,15 @@ F_CP = "web/public/data/combo_pool.json"
 F_FU = "design/data/followup_tests.json"
 F_X = "design/data/rs_group_audit_extra.json"      # the group-strength audit's newly-liquid measures (16 Nov 2026; descriptive)
 F_RG = "design/data/rs_group_strength.json"
-FILES = [F_MAP, F_PORT, F_EXP, F_BOARD, F_WATCH, F_LGA, F_LG, F_CF, F_CP, F_FU, F_X, F_RG]
+# the 16 Nov LAB wave (exploratory studies since the last LAB update; LAB only)
+F_RW = "design/data/ride_the_wave.json"
+F_TS = "design/data/tool_signals.json"
+F_TSX = "design/data/tool_signals_audit_extra.json"
+F_CFX = "design/data/chain_fix_comparison.json"
+F_SA = "web/public/data/stock_axes.json"           # market block: the market-state transition table (REGIME_TRANSITION_TABLE)
+F_PW = "web/public/data/paper_ledger_who.json"     # the lane count on LAB's head line
+F_PV = "web/public/data/paper_ledger_wave.json"
+FILES = [F_MAP, F_PORT, F_EXP, F_BOARD, F_WATCH, F_LGA, F_LG, F_CF, F_CP, F_FU, F_X, F_RG, F_RW, F_TS, F_TSX, F_CFX, F_SA, F_PW, F_PV]
 DOCS = {f: json.loads((ROOT / f).read_text()) for f in FILES}
 
 SHOWN, BEATS, NONE_, NM = "shown to make money", "beats a random stock; not shown to make money", "no advantage shown", "not_measured"
@@ -874,6 +882,357 @@ add(f.set(headline=f"Rules that take a stock's first evening in a pool over-coun
           verdict=NM, kind="method",
           caveat=("Measured by the audit after the study, descriptive, not pre-registered. Not a sign: the run-up happened before the stock reached the list. "
                   "The insider lead and the group cells leaned on these stocks; every future first-entry study reports their share and a seasoned-versus-seasoned control.")))
+# the odds table on LAB (new to the list against seasoned, both controls, with ranges): extra numbers, the sentences above unchanged
+G20, GSE = F20, NLp + ["groups", "seasoned_20plus"]
+for k_, p_ in (("first20", G20), ("seasoned", GSE)):
+    for c_, ck in (("same_strength", "lift_vs_same_strength"), ("same_vol", "lift_vs_same_volatility")):
+        if f"{k_}_lift_{c_}" not in f.d["numbers"]:
+            f.num(f"{k_}_lift_{c_}", F_X, p_ + [ck, "lift"])
+        f.num(f"{k_}_lift_{c_}_lo", F_X, p_ + [ck, "lo"])
+        f.num(f"{k_}_lift_{c_}_hi", F_X, p_ + [ck, "hi"])
+    f.num(f"{k_}_rows", F_X, p_ + ["rows"])
+f.num("seasoned_share_pct", F_X, GSE + ["share_of_rows_pct"])
+
+# ======================= the 16 Nov LAB wave: studies since the last LAB update (exploratory; LAB only) =======================
+# Every one is exploratory (the window has been read many times): verdict not_measured, and no sentence says more than
+# "exploratory" / "unproven in this window, not rejected". Sources: ride_the_wave.json, rs_group_strength.json (+ the audit's
+# rs_group_audit_extra.json), tool_signals.json (+ tool_signals_audit_extra.json), chain_fix_comparison.json, stock_axes.json.
+
+
+def win_paren(f_, path, lead):
+    """a window from a 'YYYY-MM-DD..YYYY-MM-DD (N)' string: its N and both dates are re-read by the test"""
+    s_ = resolve(DOCS[f_], path)
+    return {"text": f"{s_.split('(')[1].rstrip(')')} {lead}, {dword(s_[:10])} to {dword(s_[12:22])}", "source": {"days": [f_, path], "first": [f_, path], "last": [f_, path]}}
+
+
+def sumrule(f_, fid, key, path, rule):
+    """a number that is a sum / count over a list or dict at `path`, re-computed by the test from the same rule"""
+    x = resolve(DOCS[f_], path)
+    if rule.startswith("sum:"):
+        v = sum(e[rule[4:]] for e in x.values())
+    elif rule.startswith("sum_len:"):
+        v = sum(len(e[rule[8:]]) for e in x.values())
+    elif rule == "top3_wide_trail":
+        v = sum(1 for e in x.values() if any(("X3" in c or "X4" in c) for c in e[:3]))
+    else:
+        raise KeyError(rule)
+    out_[fid].d["numbers"][key] = v
+    out_[fid].d["source"][key] = {"file": f_, "path": path, "rule": rule}
+    return v
+
+
+out_ = {}
+RWD = DOCS[F_RW]
+WRW = win_paren(F_RW, ["_meta", "signal_evenings"], "trading days of signals")
+ARW = RWD["_meta"]["run_started_utc"][:10]
+EXPW = "Exploratory: this window has been read by several studies and the pools were chosen after seeing it; nothing here can be tiered, only forward paper judges."
+
+
+def PO(p):
+    return ["part1_map", p, "whole", "a_path_order"]
+
+
+f = Finding("wave_path_order", "ride the wave (exploratory)", WRW, ARW)
+fa = f.num("c3r_fallers", F_RW, PO("C3R") + ["fallers_close15"])
+fu = f.num("c3r_fallers_first_up10_pct", F_RW, PO("C3R") + ["fallers_first_up10_pct"])
+f.num("c3r_fallers_first_up20_pct", F_RW, PO("C3R") + ["fallers_first_up20_pct"])
+oa = f.num("owner_fallers", F_RW, PO("OWNER_COMBO") + ["fallers_close15"])
+ou = f.num("owner_fallers_first_up10_pct", F_RW, PO("OWNER_COMBO") + ["fallers_first_up10_pct"])
+wn = f.num("c3r_winners", F_RW, PO("C3R") + ["winners_close20"])
+wd = f.num("c3r_winners_first_down10_pct", F_RW, PO("C3R") + ["winners_first_down10_pct"])
+f.num("c3r_all_ever_down10_pct", F_RW, PO("C3R") + ["all_entries_ever_down10_pct"])
+f.num("c3r_entries", F_RW, PO("C3R") + ["entries"])
+f.term("15", F_RW, PO("C3R") + ["fallers_close15"]); f.term("10", F_RW, PO("C3R") + ["fallers_first_up10_pct"]); f.term("20", F_RW, PO("C3R") + ["winners_close20"])
+add(f.set(headline=f"Exploratory: of the {n(fa)} history-of-big-moves entries that later closed 15% or more below the entry, only {p1(fu)} had first traded 10% above it "
+                   f"({p1(ou)} of {n(oa)} for your combination); of the {n(wn)} that closed 20% up, {p1(wd)} had first traded 10% under it. Most big falls were trades that "
+                   f"never worked: the entry and the first stop decide them, not the trailing exit.",
+          verdict=NM, kind="wave", caveat="Next-open entries followed for forty sessions, intraday highs and lows before the deciding close; descriptive. " + EXPW))
+
+CP_ = ["part1_map", "C3R", "whole", "c_rider_pullback"]
+f = Finding("wave_pullback", "ride the wave (exploratory)", WRW, ARW)
+bw = f.num("big_winners", F_RW, CP_ + ["big_winners_mfe30"])
+for k_ in ("p10", "p20", "p30", "p40", "p50", "p60", "p70", "p80", "p90"):
+    f.num(f"close_{k_}", F_RW, CP_ + ["pullback_close_pct", k_])
+a50 = f.num("close_normal_days_p50", F_RW, CP_ + ["pullback_close_adr", "p50"])
+a10 = f.num("close_normal_days_p10", F_RW, CP_ + ["pullback_close_adr", "p10"])
+l50 = f.num("low_p50", F_RW, CP_ + ["pullback_low_pct", "p50"])
+f.term("30", F_RW, CP_ + ["big_winners_mfe30"])
+N_ = f.d["numbers"]
+add(f.set(headline=f"Exploratory: the {n(bw)} history-of-big-moves entries whose high reached 30% above the entry pulled back before their peak by a median {sg(N_['close_p50'], 1)}% on closes "
+                   f"({sg(a50)} normal days) and one in ten by {sg(N_['close_p10'], 1)}% ({sg(a10)} normal days); measured from the day's low the median is {sg(l50, 1)}%. "
+                   f"That is the dip a rider must sit through.",
+          verdict=NM, kind="wave", caveat="A trail tighter than this dip stops most riders before the peak; descriptive. " + EXPW))
+
+DT_ = ["part1_map", "C3R", "whole", "d_time"]
+f = Finding("wave_patience", "ride the wave (exploratory)", WRW, ARW)
+rc_ = f.num("winners", F_RW, DT_ + ["reached_close20"])
+w5_ = f.num("winners_under3_after5_pct", F_RW, DT_ + ["winners_under3_after5_pct"])
+w10_ = f.num("winners_under3_after10_pct", F_RW, DT_ + ["winners_under3_after10_pct"])
+m20 = f.num("median_sessions_to_close20", F_RW, DT_ + ["sessions_to_close20", "p50"])
+f.num("all_under3_after10_pct", F_RW, DT_ + ["all_under3_after10_pct"])
+f.term("3", F_RW, DT_ + ["winners_under3_after10_pct"]); f.term("5", F_RW, DT_ + ["winners_under3_after5_pct"])
+f.term("10", F_RW, DT_ + ["winners_under3_after10_pct"]); f.term("20", F_RW, DT_ + ["reached_close20"])
+add(f.set(headline=f"Exploratory: of the {n(rc_)} history-of-big-moves entries that closed 20% up, {p1(w5_)} were still under +3% at the close of the 5th session and {p1(w10_)} at the 10th; "
+                   f"the median first close at +20% came {m20:.0f} sessions after the entry day. A time stop cuts winners too.",
+          verdict=NM, kind="wave", caveat="Descriptive; the entry day counts as the first session. " + EXPW))
+
+G2_ = RWD["part2_grid"]
+f = Finding("wave_wide_trail", "ride the wave (exploratory)", WRW, ARW)
+out_["wave_wide_trail"] = f
+wt = sumrule(F_RW, "wave_wide_trail", "pools_wide_trail_top3", ["part2_grid", "ranking"], "top3_wide_trail")
+f.d["numbers"]["pools"] = len(G2_["ranking"]); f.d["source"]["pools"] = {"file": F_RW, "path": ["part2_grid", "ranking"], "len": True}
+for p_ in G2_["ranking"]:
+    for i_ in range(3):
+        f.num(f"{p_}.rank{i_ + 1}", F_RW, ["part2_grid", "ranking", p_, i_])
+add(f.set(headline=f"Exploratory: a wider trail (out on a close well under the highest close, recipes X3 and X4) is among the three best-ranked recipes in {wt} of {len(G2_['ranking'])} pools: "
+                   f"a candidate for forward paper, not a finding.",
+          verdict=NM, kind="wave", caveat="A ranking inside this sample, not a test; best-ranked means best of many, which luck alone produces. " + EXPW))
+
+f = Finding("wave_recipes", "ride the wave (exploratory)", WRW, ARW)
+rcp = f.num("recipes", F_RW, ["part2_grid", "recipes"])
+pls = f.num("pools", F_RW, ["part2_grid", "pools"])
+ctd = f.num("cells_tested", F_RW, ["part2_grid", "fdr", "cells_tested"])
+qsv = f.num("cells_q_le_010", F_RW, ["part2_grid", "fdr", "cells_q_le_0.10"])
+qth = f.num("q_threshold", F_RW, ["part2_grid", "fdr", "q"])
+f.d["numbers"]["support_candidates"] = len(G2_["fdr"]["candidates_for_forward_paper"]); f.d["source"]["support_candidates"] = {"file": F_RW, "path": ["part2_grid", "fdr", "candidates_for_forward_paper"], "len": True}
+REFC = f.num("reference", F_RW, ["part2_grid", "reference"])
+for p_ in G2_["ranking"]:
+    f.num(f"{p_}.top", F_RW, ["part2_grid", "ranking", p_, 0])
+    for tag, cell in (("top", G2_["ranking"][p_][0]), ("ref", REFC)):
+        C_ = ["part2_grid", "cells", p_, cell]
+        f.num(f"{p_}.{tag}_net_pct", F_RW, C_ + ["net_pct_per_trade"])
+        f.num(f"{p_}.{tag}_without_top5_pct", F_RW, C_ + ["concentration", "net_pct_per_trade_without_top5"])
+        f.num(f"{p_}.{tag}_fills", F_RW, C_ + ["fills"])
+        f.num(f"{p_}.{tag}_q", F_RW, C_ + ["q_bh"])
+        f.num(f"{p_}.{tag}_evenings", F_RW, C_ + ["days"])
+        f.num(f"{p_}.{tag}_net_R", F_RW, C_ + ["net_R_per_trade"])
+N_ = f.d["numbers"]
+assert qsv == 0 and N_["support_candidates"] == 0 and ctd == rcp * pls
+add(f.set(headline=f"Exploratory: {rcp} recipes on {pls} pools make {n(ctd)} cells; after the correction for testing many cells (q {qth:.2f} or less) {qsv} survive and {N_['support_candidates']} meet the "
+                   f"registered support rule. Best-ranked for the history of big moves, {N_['C3R.top']}: {sg(N_['C3R.top_net_pct'])}% of the entry a trade over {N_['C3R.top_fills']} fills, "
+                   f"{sg(N_['C3R.top_without_top5_pct'])}% without its five best stocks; the reference recipe {sg(N_['C3R.ref_net_pct'])}%.",
+          verdict=NM, kind="wave",
+          caveat=("Recipes with the add-on (one more lot at a new high) count the result per first lot, while up to about twice that capital is at work, so in share-of-entry terms "
+                  "they look better than plain recipes. Best-ranked means best of many in this sample, not an edge. " + EXPW)))
+
+XWC, XWO = XS + ["ride_the_wave|C3R"], XS + ["ride_the_wave|OWNER_COMBO"]
+f = Finding("wave_newly_liquid", "ride the wave, newly-liquid correction (audit, descriptive)", WRW, XD["_meta"]["built_at_utc"][:10])
+nl_ = f.num("c3r_newly_liquid", F_X, XWC + ["in_first_20_liquid_evenings"])
+fe_ = f.num("c3r_first_entries", F_X, XWC + ["first_entries"])
+for tag, rcell in (("ref", "E1S1X1A0"), ("wide", "E1S3X4A0")):
+    for side, sk in (("with", "all"), ("without", "without_newly_liquid")):
+        f.num(f"c3r_{tag}_{side}", F_X, XWC + [sk, rcell, "net_R_per_trade"])
+        f.num(f"c3r_{tag}_{side}_fills", F_X, XWC + [sk, rcell, "fills"])
+        f.num(f"c3r_{tag}_{side}_without_top5", F_X, XWC + [sk, rcell, "net_R_without_top5"])
+        f.num(f"owner_{tag}_{side}", F_X, XWO + [sk, rcell, "net_R_per_trade"])
+        f.num(f"owner_{tag}_{side}_fills", F_X, XWO + [sk, rcell, "fills"])
+onl = f.num("owner_newly_liquid", F_X, XWO + ["in_first_20_liquid_evenings"])
+f.term("20", F_X, ["newly_liquid", "definitions", "first_20_liquid_evenings"])
+N_ = f.d["numbers"]
+assert N_["c3r_ref_without"] > N_["c3r_ref_with"] and abs(N_["owner_wide_without"] - N_["owner_wide_with"]) < 0.05   # "improves", "barely moves"
+add(f.set(headline=f"Newly-liquid correction: {nl_} of the {fe_} history-of-big-moves first entries were stocks in their first 20 evenings on the liquid list; without them the reference recipe "
+                   f"goes from {sgh(N_['c3r_ref_with'], 3)} to {sgh(N_['c3r_ref_without'], 3)} per ₹1 risked a trade and the wide trail from {sgh(N_['c3r_wide_with'], 3)} to "
+                   f"{sgh(N_['c3r_wide_without'], 3)} ({sgh(N_['c3r_wide_without_without_top5'], 3)} without its five best stocks); your combination barely moves "
+                   f"({sgh(N_['owner_wide_with'], 3)} to {sgh(N_['owner_wide_without'], 3)} on the wide trail, {onl} such entries).",
+          verdict=NM, kind="wave"))
+f.d["correction"] = "Correction, 16 Nov 2026: measured by the group-strength audit after the study; the study's own numbers stay as audited."
+f.d["caveat"] = "Descriptive, measured after the study, not pre-registered; nothing here becomes an edge. " + f.d["correction"]
+
+# ---- stock strength and group strength
+RGD = DOCS[F_RG]
+WRG = win_paren(F_RG, ["_meta", "signal_evenings"], "trading days of signals")
+ARG = RGD["_meta"]["run_started_utc"][:10]
+AM = ["diagnostic_after_registration", "all_member_rows"]
+f = Finding("rs_like_for_like", "stock strength and group strength (exploratory)", WRG, ARG)
+for c_ in ("SS_GS", "SS_GN", "SN_GS", "SN_GN", "GROUP_STRONG"):
+    f.num(f"{c_}.lift", F_RG, AM + [c_, "x20_lift_vs_STR", "lift"])
+    f.num(f"{c_}.lo", F_RG, AM + [c_, "x20_lift_vs_STR", "lo"])
+    f.num(f"{c_}.hi", F_RG, AM + [c_, "x20_lift_vs_STR", "hi"])
+    f.num(f"{c_}.rows", F_RG, AM + [c_, "rows"])
+    f.num(f"{c_}.evenings", F_RG, AM + [c_, "x20_lift_vs_STR", "evenings"])
+    f.num(f"{c_}.ref_excess_per_day", F_RG, AM + [c_, "REF", "excess_vs_STR_per_day", "mean"])
+    f.num(f"{c_}.ref_excess_per_day_lo", F_RG, AM + [c_, "REF", "excess_vs_STR_per_day", "lo"])
+    f.num(f"{c_}.ref_excess_per_day_hi", F_RG, AM + [c_, "REF", "excess_vs_STR_per_day", "hi"])
+    f.num(f"{c_}.first_entry_q", F_RG, ["cells", f"industry|{c_}", "q_bh"])
+N_ = f.d["numbers"]
+assert all(N_[f"{c_}.ref_excess_per_day_lo"] < 0 < N_[f"{c_}.ref_excess_per_day_hi"] for c_ in ("SS_GS", "SS_GN", "SN_GS", "SN_GN"))   # "no cell ... clear of zero"
+add(f.set(headline=f"Exploratory, like for like (every evening a stock sits in a cell, against stocks of the same own strength): a weaker stock in a strong group had big moves "
+                   f"{tx(N_['SN_GS.lift'])} as often ({N_['SN_GS.lo']:.2f} to {N_['SN_GS.hi']:.2f}), a strong stock in a strong group {tx(N_['SS_GS.lift'])} ({N_['SS_GS.lo']:.2f} to {N_['SS_GS.hi']:.2f}), "
+                   f"a strong stock elsewhere {tx(N_['SS_GN.lift'])} and a weaker stock elsewhere {tx(N_['SN_GN.lift'])}; no cell earned money beyond same-strength stocks with a range clear of zero.",
+          verdict=NM, kind="group",
+          caveat=("Added after registration, so no many-tests correction; the registered first-entry cells leaned on stocks just added to the liquid list. "
+                  "Strong stock = strength rank in the top fifth; strong group = its industry in the top fifth by the move of its other members. " + EXPW)))
+
+PB_ = ["placebo"]
+f = Finding("rs_placebo", "stock strength and group strength (exploratory)", WRG, ARG)
+for k_, s_ in (("group", "GROUP_STRONG_x20_lift_vs_STR"), ("strong_in_strong", "SS_GS_x20_lift_vs_STR")):
+    f.num(f"{k_}.real", F_RG, PB_ + [s_, "real_all_member_rows"])
+    for q_ in ("placebo_p5", "placebo_p50", "placebo_p95", "share_of_shuffles_at_or_above_real_pct", "inside_middle_90"):
+        f.num(f"{k_}.{q_}", F_RG, PB_ + [s_, q_])
+shf = f.num("shuffles", F_RG, PB_ + ["shuffles"])
+f.num("member_rows", F_RG, PB_ + ["_member_rows_real_GROUP_STRONG"])
+N_ = f.d["numbers"]
+assert not N_["group.inside_middle_90"] and N_["strong_in_strong.inside_middle_90"]
+add(f.set(headline=f"Exploratory: with group labels shuffled {shf} times among stocks of the same strength, the strong-group lift (real {N_['group.real']:.2f}) sits outside the shuffled "
+                   f"{N_['group.placebo_p5']:.2f} to {N_['group.placebo_p95']:.2f}: small, but beyond what the shuffles produce; a strong stock in a strong group (real {N_['strong_in_strong.real']:.2f}) sits inside the shuffled "
+                   f"{N_['strong_in_strong.placebo_p5']:.2f} to {N_['strong_in_strong.placebo_p95']:.2f}: nothing beyond stock strength.",
+          verdict=NM, kind="group", caveat="The shuffled band is the middle nine in ten of the shuffles. " + EXPW))
+
+PS_ = ["description", "persistence"]
+f = Finding("rs_persistence", "stock strength and group strength (exploratory)", WRG, ARG)
+s20 = f.num("after_20_still_pct", F_RG, PS_ + ["after_20", "still_top_fifth_pct"])
+s60 = f.num("after_60_still_pct", F_RG, PS_ + ["after_60", "still_top_fifth_pct"])
+ch_ = f.num("chance_pct", F_RG, PS_ + ["after_20", "chance_pct"])
+f.num("chance_60_pct", F_RG, PS_ + ["after_60", "chance_pct"])
+f.num("after_20_evenings", F_RG, PS_ + ["after_20", "top_fifth_industry_evenings"])
+f.num("after_60_evenings", F_RG, PS_ + ["after_60", "top_fifth_industry_evenings"])
+f.term("20", F_RG, PS_ + ["after_20"]); f.term("60", F_RG, PS_ + ["after_60"])
+add(f.set(headline=f"Group strength lasts weeks, not months: of industries in the top fifth, {p1(s20)} were still there 20 sessions later and {p1(s60)} after 60, against {p1(ch_)} by chance.",
+          verdict=NM, kind="group", caveat="Descriptive; the industry map is tonight's, applied to the past. " + EXPW))
+
+# ---- the tool's own signals
+TSD, TSX = DOCS[F_TS], DOCS[F_TSX]
+EVR = ["_meta", "evenings", "rates"]
+WTS = {"text": f"{TSD['_meta']['evenings']['rates'][2]} trading days of signals, {dword(TSD['_meta']['evenings']['rates'][0])} to {dword(TSD['_meta']['evenings']['rates'][1])}",
+       "source": {"days": [F_TS, EVR + [2]], "first": [F_TS, EVR + [0]], "last": [F_TS, EVR + [1]]}}
+ATS = TSD["_meta"]["run_started_utc"][:10]
+UNP = "Unproven in this window, not rejected."
+FT_ = ["first_entry_test", "M_TOP10"]
+f = Finding("ts_mswing", "the tool's own signals (exploratory)", WTS, ATS)
+for k_, s_ in (("same_strength", "member"), ("same_vol", "member_vol")):
+    f.num(f"{k_}.lift", F_TSX, FT_ + [s_, "lift"]); f.num(f"{k_}.lo", F_TSX, FT_ + [s_, "lo"]); f.num(f"{k_}.hi", F_TSX, FT_ + [s_, "hi"]); f.num(f"{k_}.n", F_TSX, FT_ + [s_, "n"])
+f.num("first_entry_lift_same_strength", F_TS, ["B_mswing", "M_TOP10", "x20", "str", "lift", "lift"])
+f.num("first_entry_q", F_TS, ["fdr", "B|M_TOP10|x20_vs_same_strength", "q"])
+f.num("rank_corr_with_strength", F_TS, ["B_mswing", "_meta", "spearman_mswing_vs_strength", "median"])
+f.term("10", F_TSX, FT_)
+N_ = f.d["numbers"]
+add(f.set(headline=f"Mswing, exploratory: counting every evening a stock sits in its top 10%, it had big moves {tx(N_['same_strength.lift'])} as often as same-strength stocks "
+                   f"({N_['same_strength.lo']:.2f} to {N_['same_strength.hi']:.2f}) but {tx(N_['same_vol.lift'])} as often as stocks just as volatile ({N_['same_vol.lo']:.2f} to {N_['same_vol.hi']:.2f}): "
+                   f"it leans to livelier stocks. {UNP}",
+          verdict=NM, kind="tool",
+          caveat="Every-evening read by the independent audit, not in the study's many-tests family; first entries read higher because many were stocks new to the liquid list. " + EXPW))
+
+SP_ = ["A_mbi", "separation"]
+f = Finding("ts_mbi", "the tool's own signals (exploratory)", WTS, ATS)
+for s_ in ("GREEN", "NEUTRAL", "RED"):
+    f.num(f"{s_.lower()}_evenings_all", F_TS, ["A_mbi", "describe", "counts", s_])
+f.num("evenings", F_TS, ["A_mbi", "describe", "evenings"])
+f.num("states_last", F_TS, ["A_mbi", "describe", "last"])
+f.d["numbers"]["targets"] = len(TSD["A_mbi"]["separation"]); f.d["source"]["targets"] = {"file": F_TS, "path": SP_, "len": True}
+MT_ = SP_ + ["MOTION_20_ref_net_R", "mbi_whole"]
+for s_ in ("GREEN", "NEUTRAL"):
+    k_ = s_.lower()
+    f.num(f"{k_}.per_day", F_TS, MT_ + [s_, "mean"]); f.num(f"{k_}.lo", F_TS, MT_ + [s_, "range", 0]); f.num(f"{k_}.hi", F_TS, MT_ + [s_, "range", 1]); f.num(f"{k_}.evenings", F_TS, MT_ + [s_, "evenings"])
+for t_ in TSD["A_mbi"]["separation"]:
+    f.num(f"{t_}.non_overlapping", F_TS, SP_ + [t_, "mbi_ranges_non_overlapping"])
+N_ = f.d["numbers"]
+assert not any(N_[f"{t_}.non_overlapping"] for t_ in TSD["A_mbi"]["separation"])                                            # "overlap on all"
+assert max(TSD["A_mbi"]["separation"], key=lambda t_: TSD["A_mbi"]["separation"][t_]["mbi_whole"]["_separation"] or 0) == "MOTION_20_ref_net_R"   # "largest gap"
+add(f.set(headline=f"MBI-EM, exploratory: GREEN on {N_['green_evenings_all']}, NEUTRAL on {N_['neutral_evenings_all']} and RED on only {N_['red_evenings_all']} of {N_['evenings']} evenings; "
+                   f"GREEN against NEUTRAL, the ranges overlap on all {N_['targets']} targets (largest gap: stocks already running hard, {sg(N_['green.per_day'])} per ₹1 risked a day on GREEN "
+                   f"evenings against {sg(N_['neutral.per_day'])} on NEUTRAL). {UNP}",
+          verdict=NM, kind="tool", caveat=("That MBI-EM picks better evenings. It is a market gate, so it has no same-strength or same-volatility stock control, and GREEN against NEUTRAL is outside the many-tests family. "
+                                    f"Its states are counted on every evening to {dword(N_['states_last'])}; its results use the signal evenings of the window. " + EXPW)))
+
+f = Finding("ts_mbi_red", "the tool's own signals (exploratory)", WTS, ATS)
+f.num("red_evenings", F_TS, ["A_mbi", "describe", "counts", "RED"])
+f.num("evenings", F_TS, ["A_mbi", "describe", "evenings"])
+f.num("states_last", F_TS, ["A_mbi", "describe", "last"])
+f.d["numbers"]["contrasts"] = sum(1 for k_ in TSD["fdr"] if k_.endswith("GREEN-RED")); f.d["source"]["contrasts"] = {"file": F_TS, "path": ["fdr"], "rule": "count_suffix:GREEN-RED"}
+f.num("q", F_TS, ["fdr", "A2|MOTION_20_ref_net_R|GREEN-RED", "q"])
+f.num("p", F_TS, ["fdr", "A2|MOTION_20_ref_net_R|GREEN-RED", "p"])
+N_ = f.d["numbers"]
+assert all(TSD["fdr"][k_]["p"] == 1.0 for k_ in TSD["fdr"] if k_.endswith("GREEN-RED"))
+add(f.set(headline=f"MBI-EM GREEN against RED is too few to test: RED on only {N_['red_evenings']} of {N_['evenings']} evenings, so its {N_['contrasts']} contrasts count with p = {N_['p']:.0f} "
+                   f"(q {N_['q']:.2f}), as registered; that is not a finding of no difference.",
+          verdict=NM, kind="tool", caveat=(f"Forward sessions have to collect RED evenings before this can be read. Its states are counted on every evening to {dword(N_['states_last'])}. " + EXPW)))
+
+AS_ = ["C_reactor", "A_SURGE"]
+f = Finding("ts_reactor", "the tool's own signals (exploratory)", WTS, ATS)
+for h_, hk in (("next", "x1"), ("x20", "x20")):
+    for c_, ck in (("same_vol", "vol"), ("same_strength", "str")):
+        f.num(f"{h_}.{c_}.lift", F_TS, AS_ + [hk, ck, "lift", "lift"]); f.num(f"{h_}.{c_}.lo", F_TS, AS_ + [hk, ck, "lift", "lo"])
+        f.num(f"{h_}.{c_}.hi", F_TS, AS_ + [hk, ck, "lift", "hi"]); f.num(f"{h_}.{c_}.n", F_TS, AS_ + [hk, ck, "n"])
+f.num("next.same_vol.q", F_TS, ["fdr", "C|A_SURGE|x1_vs_same_volatility", "q"])
+f.num("x20.same_strength.q", F_TS, ["fdr", "C|A_SURGE|x20_vs_same_strength", "q"])
+shs = f.num("with_other_sign_pct", F_TS, AS_ + ["signs_share_pct", "any"])
+f.num("no_sign_x20_lift_same_strength", F_TS, ["C_reactor", "A_NOSIGN", "x20", "str", "lift", "lift"])
+f.term("20", F_TS, AS_ + ["x20"])
+N_ = f.d["numbers"]
+add(f.set(headline=f"Reactor surge, exploratory: an accumulation surge was followed the next day by big moves {tx(N_['next.same_vol.lift'])} as often as stocks just as volatile "
+                   f"({N_['next.same_vol.lo']:.2f} to {N_['next.same_vol.hi']:.2f}, q {N_['next.same_vol.q']:.3f}) but over 20 sessions by {tx(N_['x20.same_strength.lift'])} as often as same-strength stocks "
+                   f"({N_['x20.same_strength.lo']:.2f} to {N_['x20.same_strength.hi']:.2f}) and {tx(N_['x20.same_vol.lift'])} as often as stocks just as volatile; {shs:.0f}% of its days already carry another sign. {UNP}",
+          verdict=NM, kind="tool", caveat="Big move = an explosion; the next-day read and the twenty-session read answer different questions. " + EXPW))
+
+# ---- the price loader fix (a re-run comparison, not a study)
+CFD = DOCS[F_CFX]
+WCF = {"text": f"the four audited study windows, re-run on the corrected prices on {dword(CFD['_meta']['built_at'][:10])}", "source": {"session": [F_CFX, ["_meta", "built_at"]]}}
+f = Finding("loader_fix", "price loader fix (re-run comparison)", WCF, CFD["_meta"]["built_at"][:10])
+out_["loader_fix"] = f
+f.d["numbers"]["studies"] = len(CFD["studies"]); f.d["source"]["studies"] = {"file": F_CFX, "path": ["studies"], "len": True}
+tch = sumrule(F_CFX, "loader_fix", "tier_changes", ["studies"], "sum_len:tier_or_verdict_changes")
+tvc = sumrule(F_CFX, "loader_fix", "values_compared", ["studies"], "sum:values_compared")
+sms = sumrule(F_CFX, "loader_fix", "screen_numbers_moved", ["studies"], "sum:screen_numbers_moved_beyond_3rd_decimal")
+sns = sumrule(F_CFX, "loader_fix", "screen_numbers_shown", ["studies"], "sum_len:screen_numbers")
+# the largest move among printed rates (per ₹1 risked a trade or a day; range ends and counts left out), the rule the test re-applies
+LARGEST_RULE = lambda e_: "diff" in e_ and isinstance(e_.get("old"), float) and ("per_day" in e_["number"] or "per_trade" in e_["number"]) and not e_["number"].endswith(("_lo", "_hi"))  # noqa: E731
+best_ = max(((s_, i_, e_) for s_, v_ in CFD["studies"].items() for i_, e_ in enumerate(v_["screen_numbers"])
+             if LARGEST_RULE(e_)), key=lambda t_: abs(t_[2]["diff"]))
+LM_ = ["studies", best_[0], "screen_numbers", best_[1]]
+lo_ = f.num("largest_old", F_CFX, LM_ + ["old"]); ln_ = f.num("largest_new", F_CFX, LM_ + ["new"])
+f.num("largest_finding", F_CFX, LM_ + ["finding"]); f.num("largest_number", F_CFX, LM_ + ["number"])
+f.d["largest_rule"] = "the largest |diff| among screen numbers whose name holds per_day or per_trade, range ends (_lo, _hi) left out"
+assert (best_[2]["finding"], best_[2]["number"]) == ("rule_first_push", "strong_start_own_per_day")   # the words below name it
+add(f.set(headline=f"The price loader fix: every study re-run on the corrected prices gives {tch} tier or verdict changes across {len(CFD['studies'])} studies ({n(tvc)} values compared); "
+                   f"the largest move among the results per ₹1 risked that the screens print is the first-push rule's strong-start result, {sg(lo_, 3)} to {sg(ln_, 3)} per ₹1 risked a day. "
+                   f"The screens keep the audited figures.",
+          verdict=NM, kind="method", caveat="The frozen forward ledgers keep the loader they were frozen on; the follow-up tests were not re-run."))
+
+# ---- the market-state transition table (REGIME_TRANSITION_TABLE: the table in LAB)
+SAM = DOCS[F_SA]["market"]
+WSA = {"text": f"{SAM['sessions_scored']} scored trading days, {dword(SAM['scored_from'])} to {dword(SAM['session'])}",
+       "source": {"days": [F_SA, ["market", "sessions_scored"]], "first": [F_SA, ["market", "scored_from"]], "last": [F_SA, ["market", "session"]]}}
+f = Finding("regime_transitions", "market state history (descriptive)", WSA, SAM["session"])
+ST3 = ("rising", "choppy", "falling")
+for g_, gk in (("next", "next_session"), ("ahead5", "ahead_5_sessions")):
+    for a_ in ST3:
+        f.num(f"{g_}.{a_}.from", F_SA, ["market", gk, a_, "from_count"])
+        for b_ in ST3:
+            for x_ in ("count", "p", "thin"):
+                f.num(f"{g_}.{a_}.{b_}.{x_}", F_SA, ["market", gk, a_, "to", b_, x_])
+for s_ in ST3:
+    for x_ in ("runs", "median", "lengths", "thin"):
+        f.num(f"runs.{s_}.{x_}", F_SA, ["market", "run_lengths", s_, x_])
+for x_ in ("state", "sessions", "past_runs_that_reached_this_length", "of_those_went_longer"):
+    f.num(f"current.{x_}", F_SA, ["market", "current_run", x_])
+f.num("sessions_scored", F_SA, ["market", "sessions_scored"])
+f.num("thin_rule", F_SA, ["market", "thin_rule"])
+f.term("5", F_SA, ["market", "ahead_5_sessions"])
+N_ = f.d["numbers"]
+add(f.set(headline=f"Market state, descriptive: after a rising session the next was rising {p1(N_['next.rising.rising.p'] * 100)} of the time ({N_['next.rising.rising.count']} of {N_['next.rising.from']}), "
+                   f"after a choppy one choppy {p1(N_['next.choppy.choppy.p'] * 100)} ({N_['next.choppy.choppy.count']} of {N_['next.choppy.from']}), after a falling one falling "
+                   f"{p1(N_['next.falling.falling.p'] * 100)} ({N_['next.falling.falling.count']} of {N_['next.falling.from']}); 5 sessions on, the same state held "
+                   f"{p1(N_['ahead5.rising.rising.p'] * 100)}, {p1(N_['ahead5.choppy.choppy.p'] * 100)} and {p1(N_['ahead5.falling.falling.p'] * 100)} of the time. Choppy runs lasted a median "
+                   f"{N_['runs.choppy.median']:.0f} sessions over {N_['runs.choppy.runs']} runs.",
+          verdict=NM, kind="describe",
+          caveat="A count of the market's own state, never a gate. The state is the share of liquid stocks above their fifty-day average; a cell under twenty sessions is thin: read it as a rough count, not a rate."))
+
+# ---- earlier results with and without newly-liquid entries (the first-entry trap card's table)
+f = Finding("first_entry_contamination", "group-strength audit (descriptive, measured after the studies)", WX, XD["_meta"]["built_at_utc"][:10])
+CROWS = (("study3|PI", "bs20", "trades"), ("study3|C3R", "bs20", "trades"), ("study3|OWNER_COMBO", "bs20", "trades"), ("ride_the_wave|C3R", "E1S1X1A0", "fills"), ("ride_the_wave|OWNER_COMBO", "E1S1X1A0", "fills"))
+for s_, r_, fk in CROWS:
+    k_ = s_.replace("|", ".")
+    f.num(f"{k_}.first_entries", F_X, XS + [s_, "first_entries"]); f.num(f"{k_}.newly_liquid", F_X, XS + [s_, "in_first_20_liquid_evenings"])
+    for side, sk in (("with", "all"), ("without", "without_newly_liquid")):
+        f.num(f"{k_}.{side}", F_X, XS + [s_, sk, r_, "net_R_per_trade"]); f.num(f"{k_}.{side}_without_top5", F_X, XS + [s_, sk, r_, "net_R_without_top5"])
+        f.num(f"{k_}.{side}_fills", F_X, XS + [s_, sk, r_, fk])
+N_ = f.d["numbers"]
+add(f.set(headline=f"How much earlier results rested on newly-liquid entries (bought on a buy-stop, per ₹1 risked a trade, with and without them): insider purchases "
+                   f"{sgh(N_['study3.PI.with'], 3)} and {sgh(N_['study3.PI.without'], 3)}, and {sgh(N_['study3.PI.with_without_top5'], 3)} and {sgh(N_['study3.PI.without_without_top5'], 3)} without the "
+                   f"five best stocks; the history of big moves {sgh(N_['study3.C3R.with'], 3)} and {sgh(N_['study3.C3R.without'], 3)}; your combination {sgh(N_['study3.OWNER_COMBO.with'], 3)} and "
+                   f"{sgh(N_['study3.OWNER_COMBO.without'], 3)}.",
+          verdict=NM, kind="method",
+          caveat="The audit's recomputation; its five best stocks are ranked by summed gain as a share of the entry, so they differ slightly from the studies' own. Descriptive, measured after the studies."))
 
 # ======================= the board and the watch file (tonight) =======================
 BD, W = DOCS[F_BOARD], DOCS[F_WATCH]
@@ -950,6 +1309,23 @@ SHORT = {
     "fu_contraction_10high": f"Exploratory: the contraction bought at its 10-session high averaged {sg(NN('fu_contraction_10high')['high10_net_per_trade'])} per ₹1 risked a trade; no support.",
     "fu_stop_floor": f"Exploratory, wider stop, average stock: {sg(NN('fu_stop_floor')['avg_narrow_floor_net_R'], 3)} to {sg(NN('fu_stop_floor')['avg_wide_floor_net_R'], 3)} per ₹1 risked; per trade {sg(NN('fu_stop_floor')['avg_narrow_floor_net_pct_entry'])}% to {sg(NN('fu_stop_floor')['avg_wide_floor_net_pct_entry'])}% of entry.",
     "fu_who_history": f"Exploratory: insider or foreign buying plus a big-move history: {sg(NN('fu_who_history')['who_history_net_per_trade'])} per ₹1 risked a trade; no support.",
+    # the 16 Nov LAB wave
+    "wave_path_order": f"Exploratory: of {NN('wave_path_order')['c3r_fallers']} big falls only {p1(NN('wave_path_order')['c3r_fallers_first_up10_pct'])} first rose 10%; most were trades that never worked.",
+    "wave_pullback": f"Exploratory: big winners first dipped a median {sg(NN('wave_pullback')['close_p50'], 1)}% on closes, one in ten {sg(NN('wave_pullback')['close_p10'], 1)}%, before the peak.",
+    "wave_patience": f"Exploratory: {p1(NN('wave_patience')['winners_under3_after10_pct'])} of the +20% winners were still under +3% after 10 sessions; a time stop cuts them.",
+    "wave_wide_trail": f"Exploratory: a wide trail ranks in the top three in {NN('wave_wide_trail')['pools_wide_trail_top3']} of {NN('wave_wide_trail')['pools']} pools; a paper candidate, not a finding.",
+    "wave_recipes": f"Exploratory: {NN('wave_recipes')['cells_q_le_010']} of {n(NN('wave_recipes')['cells_tested'])} exit recipes survive the many-tests check; none is an edge.",
+    "wave_newly_liquid": f"Correction: without newly-liquid entries the big-move history improves slightly ({sgh(NN('wave_newly_liquid')['c3r_ref_with'], 3)} to {sgh(NN('wave_newly_liquid')['c3r_ref_without'], 3)} a trade).",
+    "rs_like_for_like": f"Exploratory: like for like, a weaker stock in a strong group had {xx(NN('rs_like_for_like')['SN_GS.lift'])} the big moves; strong in strong {xx(NN('rs_like_for_like')['SS_GS.lift'])}.",
+    "rs_placebo": f"Exploratory: the strong-group lift {NN('rs_placebo')['group.real']:.2f} sits outside {NN('rs_placebo')['shuffles']} shuffles; strong-in-strong does not.",
+    "rs_persistence": f"Group strength lasts weeks: {p1(NN('rs_persistence')['after_20_still_pct'])} of top-fifth industries stay after 20 sessions, {p1(NN('rs_persistence')['after_60_still_pct'])} after 60.",
+    "ts_mswing": f"Mswing: {xx(NN('ts_mswing')['same_strength.lift'])} same-strength big moves, {xx(NN('ts_mswing')['same_vol.lift'])} same-volatility; unproven in this window, not rejected.",
+    "ts_mbi": f"MBI-EM: GREEN and NEUTRAL evenings overlap on all {NN('ts_mbi')['targets']} targets; unproven in this window, not rejected.",
+    "ts_mbi_red": f"MBI-EM GREEN against RED: too few to test (RED on {NN('ts_mbi_red')['red_evenings']} of {NN('ts_mbi_red')['evenings']} evenings).",
+    "ts_reactor": f"Reactor surge: next day {xx(NN('ts_reactor')['next.same_vol.lift'])}, over 20 sessions {xx(NN('ts_reactor')['x20.same_strength.lift'])}; unproven in this window, not rejected.",
+    "loader_fix": f"Studies re-run on corrected prices: {NN('loader_fix')['tier_changes']} tier changes; largest move per ₹1 risked {sg(NN('loader_fix')['largest_old'], 3)} to {sg(NN('loader_fix')['largest_new'], 3)} a day.",
+    "regime_transitions": f"After a choppy session the next was choppy {p1(NN('regime_transitions')['next.choppy.choppy.p'] * 100)} of the time ({NN('regime_transitions')['next.choppy.choppy.count']} of {NN('regime_transitions')['next.choppy.from']}).",
+    "first_entry_contamination": f"Without newly-liquid entries the insider lead falls ({sgh(NN('first_entry_contamination')['study3.PI.with'], 3)} to {sgh(NN('first_entry_contamination')['study3.PI.without'], 3)} a trade).",
 }
 pfn = out["paper_forward"]["numbers"]
 cl_all = [v for k, v in pfn.items() if k.endswith(".closed") or k.endswith(".closed_picked")]
@@ -968,6 +1344,123 @@ for k, v in SHORT.items():
     out[k]["short"] = v
 out["tightness"]["note"] = f"Coiling describes the chart, not a sign a move is near: tight stocks lost {sg(NN('tightness')['tight_net_per_trade'], 3)} per ₹1 risked a trade."
 assert len(out["tightness"]["note"]) <= 110
+NEW_WAVE = ["wave_path_order", "wave_pullback", "wave_patience", "wave_wide_trail", "wave_recipes", "wave_newly_liquid", "rs_like_for_like", "rs_placebo", "rs_persistence",
+            "ts_mswing", "ts_mbi", "ts_mbi_red", "ts_reactor", "loader_fix", "regime_transitions", "first_entry_contamination"]
+for k in NEW_WAVE + ["first_entry_trap"]:
+    assert "made money" not in (out[k]["short"] + out[k]["headline"]).replace("not shown to make money", ""), k   # nothing stronger than exploratory
+    assert out[k]["verdict"] == NM, k
+
+
+# ======================= statistics stamps (STAT_BH_FDR_Q, STAT_NEFF_INSUFFICIENT_N) =======================
+# On every LAB row that shows a result: the study's own many-tests q where its file carries one (threshold 0.10), else "not corrected"
+# (never invented); and the effective sample N_eff = N(1-rho)/(1+rho), rho the lag-1 autocorrelation of the per-evening series. No study
+# file here stores a per-evening series (checked 16 Nov 2026: ride_the_wave, rs_group_strength, tool_signals and their audits, asym_map,
+# combo_factors, explosion_signs, followup_tests, stock_axes keep means, ranges and counts only), so every stamp carries the raw count with
+# its unit and n_eff null; n_eff() below is the formula, used the day a study stores its series. "Too few to judge": N_eff, or the raw count
+# where N_eff cannot be computed, under 30.
+Q_LINE, NEFF_MIN = 0.10, 30
+NEFF_NOTE = "not computable from the stored result: the study file keeps no per-evening series"
+
+
+def n_eff(series):
+    """N(1-rho)/(1+rho) with rho the lag-1 autocorrelation of the series (rho floored at 0: a negative rho never inflates the count)"""
+    x = [float(v) for v in series]
+    m_ = sum(x) / len(x)
+    d_ = sum((v - m_) ** 2 for v in x)
+    rho = 0.0 if d_ == 0 else max(0.0, sum((x[i] - m_) * (x[i + 1] - m_) for i in range(len(x) - 1)) / d_)
+    return len(x) * (1 - rho) / (1 + rho)
+
+
+def xnum(fid, key, f_, path):
+    F_ = out[fid]
+    F_["numbers"][key] = resolve(DOCS[f_], path)
+    F_["source"][key] = {"file": f_, "path": path}
+    return key
+
+
+def stamp(fid, sk, n=None, unit="trades", q=None, q_note=None):
+    """q / n: a key already in the finding's numbers, or (file, path) read into numbers as stat.<sk>.q / .n"""
+    if isinstance(q, tuple):
+        q = xnum(fid, f"stat.{sk}.q", *q)
+    if isinstance(n, tuple):
+        n = xnum(fid, f"stat.{sk}.n", *n)
+    nv = out[fid]["numbers"][n] if n else None
+    assert q is None or isinstance(out[fid]["numbers"][q], (int, float)), (fid, sk, q)
+    out[fid].setdefault("stats", {})[sk] = {"q": q, "q_line": Q_LINE, "q_note": q_note or ("" if q else "not corrected: the study has no many-tests correction for this row"),
+                                            "n": n, "unit": unit, "n_eff": None, "n_eff_note": NEFF_NOTE,
+                                            "too_few": bool(nv is not None and nv < NEFF_MIN), "too_few_basis": "raw count (N_eff not computable)"}
+
+
+ROWQ = lambda rid: (F_MAP, row(rid) + ["q"])                                                        # noqa: E731
+stamp("zero_line", "main", n="trades", unit="made-up trades")
+stamp("average_stock", "main", n="trades")
+stamp("random_picks", "main", n="runs", unit="random runs")
+stamp("tightness", "tight", n="tight_trades", q=ROWQ(TIGHT))
+stamp("tightness", "loose", n="loose_trades", q=ROWQ(LOOSE))
+for fid, rid, _nm, _tm in RULES:
+    stamp(fid, "main", n="trades", q=ROWQ(rid))
+for typ in TYPE_WORD:
+    for st in ("rising", "choppy", "falling"):
+        stamp(f"type_{typ}_{st}", "main", n="trades", q=ROWQ(f"B|{typ}|{st}|LOW3"))
+stamp("in_motion_20", "main", n="trades", q=ROWQ(ER))
+stamp("in_motion_20", "robust", n="trades", q_note="not corrected: a robustness check of the row, outside the many-tests family")
+stamp("leaders", "main", n=(F_MAP, row(RS95) + ["n"]), q=ROWQ(RS95))
+SIGN_N = {("sign_just_exploded", "today_lift"): binp("ret_today", "10+"), ("sign_just_exploded", "two_to_five_lift"): binp("since10_split", "2-5 sessions ago"),
+          ("sign_character", "three_plus_lift"): binp("n10_60", "3+"), ("sign_character", "none_in_a_year_lift"): binp("since10_split", "none"),
+          ("sign_delivery", "lift"): binp("deliv_z", "2+"), ("sign_delivery", "pocket_lift"): binp("pocket", "yes"), ("sign_volume", "lift"): binp("vol_x", "4+"),
+          ("sign_group_sympathy", "one_peer_lift"): binp("theme_expl_other", "1"), ("sign_group_sympathy", "two_peers_lift"): binp("theme_expl_other", "2+"),
+          ("sign_results_filed", "lift"): ["results_sign", "results_v1"], ("sign_results_filed", "lift_buyable"): ["results_sign", "results_v1"]}
+for (fid, lk), p_ in SIGN_N.items():
+    stamp(fid, lk, n=(F_EXP, p_ + ["n"]), unit="stock-days")
+for lk in ("narrowest7", "inside_day", "span_under_1", "volume3_under_half", "volume_under_half"):
+    stamp("sign_compression", f"{lk}_lift", n=f"{lk}_days", unit="stock-days")
+for k in LIST_WORD:
+    stamp("list_tiers", k, n=(F_EXP, ["verdict", k, "late_fills_full_horizon"]), q=(F_EXP, ["verdict", k, "q_late"]))
+for fid, key in (("combo_owner", "OWNER_COMBO"), ("combo_big_moves", "C3R"), ("combo_stage", "STAGE12"), ("combo_adr", "ADR4"), ("combo_vcp", "VCP2"), ("combo_insider", "PI")):
+    stamp(fid, "main", n="fills" if "fills" in out[fid]["numbers"] else None, q=(F_CF, ["tiers", key, "q_matched"]))
+stamp("combo_vcp", "tight", n=(F_CF, bs("TIGHT3") + ["trades"]), q=(F_CF, ["tiers", "TIGHT3", "q_matched"]))
+for k in out["combo_ladder"]["ladder"]:
+    stamp("combo_ladder", str(k), n=f"{k}.n", unit="first entries")
+stamp("fu_contraction_10high", "high10", n="high10_fills")
+stamp("fu_contraction_10high", "block", n="high10_block_stop_fills")
+stamp("fu_stop_floor", "narrow", n=(F_FU, ["A2", "rows", "SPAN_0_0.8", "variants", "F05", "net_R_per_day", "days"]), unit="evenings")
+stamp("fu_stop_floor", "wide", n=(F_FU, ["A2", "rows", "SPAN_0_0.8", "variants", "P35", "net_R_per_day", "days"]), unit="evenings")
+stamp("fu_who_history", "main", n="who_history_fills")
+# the new cards
+stamp("wave_path_order", "fallers", n="c3r_fallers", unit="falls", q_note="not corrected: a description, not a test")
+stamp("wave_path_order", "winners", n="c3r_winners", unit="winners", q_note="not corrected: a description, not a test")
+stamp("wave_wide_trail", "main", q_note="not corrected: a ranking inside the sample, not a test")
+stamp("wave_pullback", "main", n="big_winners", unit="big winners", q_note="not corrected: a description, not a test")
+stamp("wave_patience", "main", n="winners", unit="winners", q_note="not corrected: a description, not a test")
+for p_ in G2_["ranking"]:
+    for tag in ("top", "ref"):
+        stamp("wave_recipes", f"{p_}.{tag}", n=f"{p_}.{tag}_fills", q=f"{p_}.{tag}_q")
+stamp("wave_newly_liquid", "ref_with", n="c3r_ref_with_fills"); stamp("wave_newly_liquid", "ref_without", n="c3r_ref_without_fills")
+stamp("wave_newly_liquid", "wide_with", n="c3r_wide_with_fills"); stamp("wave_newly_liquid", "wide_without", n="c3r_wide_without_fills")
+for c_ in ("SS_GS", "SS_GN", "SN_GS", "SN_GN"):
+    stamp("rs_like_for_like", c_, n=f"{c_}.rows", unit="stock-evenings", q_note="not corrected: this read was added after registration (the registered first-entry cell carries its own q)")
+stamp("rs_placebo", "main", n="member_rows", unit="stock-evenings", q_note="not corrected: the shuffle band is the test")
+stamp("rs_persistence", "after_20", n="after_20_evenings", unit="industry-evenings", q_note="not corrected: a description, not a test")
+stamp("rs_persistence", "after_60", n="after_60_evenings", unit="industry-evenings", q_note="not corrected: a description, not a test")
+stamp("ts_mswing", "same_strength", n="same_strength.n", unit="stock-evenings", q_note="not corrected: the audit's every-evening read is outside the many-tests family")
+stamp("ts_mswing", "same_vol", n="same_vol.n", unit="stock-evenings", q_note="not corrected: the audit's every-evening read is outside the many-tests family")
+stamp("ts_mbi", "green", n="green.evenings", unit="evenings", q_note="not corrected: GREEN against NEUTRAL is outside the many-tests family")
+stamp("ts_mbi", "neutral", n="neutral.evenings", unit="evenings", q_note="not corrected: GREEN against NEUTRAL is outside the many-tests family")
+stamp("ts_mbi_red", "main", n="red_evenings", unit="evenings", q="q")
+stamp("ts_reactor", "next.same_vol", n="next.same_vol.n", unit="surges", q="next.same_vol.q")
+stamp("ts_reactor", "next.same_strength", n="next.same_strength.n", unit="surges", q_note="not corrected: not in the study's many-tests family")
+stamp("ts_reactor", "x20.same_strength", n="x20.same_strength.n", unit="surges", q="x20.same_strength.q")
+stamp("ts_reactor", "x20.same_vol", n="x20.same_vol.n", unit="surges", q_note="not corrected: not in the study's many-tests family")
+for a_ in ST3:
+    stamp("regime_transitions", f"next.{a_}", n=f"next.{a_}.from", unit="sessions", q_note="not corrected: a count, not a test")
+    stamp("regime_transitions", f"ahead5.{a_}", n=f"ahead5.{a_}.from", unit="sessions", q_note="not corrected: a count, not a test")
+stamp("first_entry_trap", "crossers", n="crossers_stocks", unit="stocks", q_note="not corrected: descriptive, measured after the study")
+stamp("first_entry_trap", "first20", n="first20_rows", unit="stock-evenings", q_note="not corrected: descriptive, measured after the study")
+stamp("first_entry_trap", "seasoned", n="seasoned_rows", unit="stock-evenings", q_note="not corrected: descriptive, measured after the study")
+for s_, _r, _fk in CROWS:
+    k_ = s_.replace("|", ".")
+    stamp("first_entry_contamination", f"{k_}.with", n=f"{k_}.with_fills", q_note="not corrected: descriptive, measured after the study")
+    stamp("first_entry_contamination", f"{k_}.without", n=f"{k_}.without_fills", q_note="not corrected: descriptive, measured after the study")
 
 # ======================= meta =======================
 EV = E["verdict"]
@@ -1016,9 +1509,28 @@ out["explosions_per_day"]["numbers"]  # stock_days for the share of a compressio
 ts_ = meta["tonight_state"]["value"]
 meta["tonight_state"]["value"] = ts_[0] if len(ts_) == 1 else None
 ttl_edge = A["_meta"]["tiers"]["EDGE"]
-meta["lab_title"] = (f"Three replays: {ttl_edge} of {A['_meta']['rows_total']:,} measured setups made money, resting on five stocks; {len(money)} of {len(tiers)} lists and "
-                     f"{out['combo_pools']['numbers']['pools_making_money']} of {out['combo_pools']['numbers']['pools']} factor pools fixed in advance made money; "
-                     f"{out['combo_pools']['numbers']['pools_beating_random']} pool beats a random stock, on a short window")
+# the studies behind LAB (16 Nov 2026): one entry per study result file; the loader re-run and the newly-liquid audit are checks, not studies
+STUDIES = [("asymmetry map", F_MAP), ("upper-circuit signs", F_EXP), ("combined factors", F_CF), ("follow-up tests", F_FU), ("ride the wave", F_RW),
+           ("stock and group strength", F_RG), ("the tool's own signals", F_TS)]
+meta["studies"] = [{"name": a_, "file": b_} for a_, b_ in STUDIES]
+nst = len(STUDIES)
+# "no ... held up": no factor pool made money, no exit recipe survived the many-tests check, no tool-signal money cell has q 0.10 or under
+tool_money_pass = sum(1 for k_, v_ in TSD["fdr"].items() if v_["q_le_0.10"] and ("net_R" in k_ or "net_pct" in k_))
+assert out["combo_pools"]["numbers"]["pools_making_money"] == 0 and out["wave_recipes"]["numbers"]["cells_q_le_010"] == 0 and tool_money_pass == 0
+meta["lab_title"] = (f"{WORDS[nst].capitalize()} studies, no edge established: {ttl_edge} of {A['_meta']['rows_total']:,} measured setups made money, resting on five stocks; "
+                     f"no factor pool, exit recipe or tool signal held up")
+PLANES = [(LG, "closed"), (LGA, "closed"), (DOCS[F_PW], "closed"), (DOCS[F_PV], "closed")]
+n_lanes = sum(len(d_["summary"]) for d_, _ in PLANES)
+n_closed = sum(int(r_.get(k_) or 0) for d_, k_ in PLANES for r_ in d_["summary"])
+meta["lab_numbers"] = {"studies": nst, "paper_lanes": n_lanes, "paper_closed": n_closed}
+meta["lab_sub"] = (f"On forward paper: {n_lanes} lanes are recording, {'none has closed a trade yet' if not n_closed else f'{n_closed} trades closed, none read yet'}; "
+                   f"history ranks ideas, forward paper judges them, and the newer studies are exploratory")
+meta["stat_rule"] = {"q_line": Q_LINE, "n_eff_min": NEFF_MIN, "n_eff_formula": "N(1-rho)/(1+rho), rho = lag-1 autocorrelation of the per-evening series",
+                     "n_eff_note": NEFF_NOTE,
+                     "explainer": ("q: the chance a result is luck once the many cells a study tested are allowed for; 0.10 or under passes, 'not corrected' means the study made no such "
+                                   "allowance for that row. Every count is a raw count, not an effective sample: the effective sample (the count once evenings that move together "
+                                   "are allowed for) is not yet computed for any row, because no stored study result keeps the per-evening series it needs. A raw count under 30: "
+                                   "not enough to judge.")}
 
 OUT.write_text(json.dumps({"_meta": meta, "findings": out}, indent=1, ensure_ascii=False) + "\n")
 print(f"wrote {OUT.relative_to(ROOT)}: {len(out)} findings")

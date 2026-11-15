@@ -5,6 +5,10 @@ For every finding: each value in `numbers` re-reads from its `source` (file and 
 in `headline` (and `note`) is one of `numbers` at the printed rounding, or a definitional term in `terms` whose key path exists and
 holds the term in its name or text; the verdict is one of the three phrases or not_measured; the window and as_of are present;
 the window's day count and dates re-read from their sources; the _meta md5s are the files' own.
+Added 16 Nov 2026 (LAB wave): numbers computed over a list or dict (`rule` in the source: sum, sum_len, top3_wide_trail, count_suffix) are re-computed
+from the same key path; a window whose day count sits in a "(N)" string re-reads N; every LAB statistics stamp (`stats`) names a q that is one of
+`numbers` (or none, with its note), a count that is one of `numbers`, n_eff null with its note (no per-evening series stored) and a too-few flag
+that follows the count; n_eff() is checked against a hand-worked series; the loader fix's largest move is the largest under its stated rule.
 Added 16 Nov 2026: every number in a finding's `correction` (the newly-liquid correction, also appended to its caveat), and in the whole caveat of
 the findings listed in CAVEAT_FULL, is one of `numbers` or a term, like the headline's.
 
@@ -82,7 +86,10 @@ NEED = ["zero_line", "average_stock", "tightness", "stalk_list", "stalk_fires", 
         "random_picks", "buy_and_hold", "explosions_per_day", "explosion_reachable", "sign_results_filed", "sign_just_exploded", "sign_character", "sign_delivery",
         "sign_volume", "sign_group_sympathy", "sign_compression", "list_day_two", "list_tiers", "buy_stop_capture", "paper_forward",
         "combo_owner", "combo_big_moves", "combo_ladder", "combo_stage", "combo_adr", "combo_vcp", "combo_insider", "combo_foreign", "combo_account", "combo_pools", "combo_tonight", "descriptive_list", "fu_contraction_10high", "fu_stop_floor", "fu_who_history", "first_entry_trap"]
-CAVEAT_FULL = ("combo_insider", "combo_big_moves", "first_entry_trap")
+WAVE = ["wave_path_order", "wave_pullback", "wave_patience", "wave_wide_trail", "wave_recipes", "wave_newly_liquid", "rs_like_for_like", "rs_placebo", "rs_persistence",
+        "ts_mswing", "ts_mbi", "ts_mbi_red", "ts_reactor", "loader_fix", "regime_transitions", "first_entry_contamination"]
+NEED += WAVE
+CAVEAT_FULL = ("combo_insider", "combo_big_moves", "first_entry_trap") + tuple(WAVE)
 for k in ("combo_insider", "combo_big_moves", "combo_owner"):
     F_ = FJ["findings"].get(k, {})
     check(bool(F_.get("correction")) and F_.get("caveat", "").endswith(F_["correction"]), f"{k}: carries the 16 Nov newly-liquid correction, appended to its caveat")
@@ -101,6 +108,15 @@ for fid, F in FJ["findings"].items():
             v = len(v)
         if src.get("count"):
             v = sum(1 for x in v.values() if x.get("tier") == src["count"])
+        rule = src.get("rule")
+        if rule and rule.startswith("sum:"):
+            v = sum(e[rule[4:]] for e in v.values())
+        elif rule and rule.startswith("sum_len:"):
+            v = sum(len(e[rule[8:]]) for e in v.values())
+        elif rule == "top3_wide_trail":
+            v = sum(1 for e in v.values() if any(("X3" in c or "X4" in c) for c in e[:3]))
+        elif rule and rule.startswith("count_suffix:"):
+            v = sum(1 for k in v if k.endswith(rule[13:]))
         check(v == F["numbers"][key], f"{fid}.{key} re-reads from {src['file']} {src['path']}", [v, F["numbers"][key]])
     for tok, src in F.get("terms", {}).items():
         v = resolve(doc(src["file"]), src["path"])
@@ -118,12 +134,59 @@ for fid, F in FJ["findings"].items():
     for wk, (wf, wp) in F["window_source"].items():
         v = resolve(doc(wf), wp)
         if wk == "days":
-            check(str(v) in F["window"], f"{fid}: window day count {v} from {wp}")
+            m = re.search(r"\((\d+)\)$", v) if isinstance(v, str) else None
+            check((m.group(1) if m else str(v)) in F["window"], f"{fid}: window day count {v} from {wp}")
+            if m:
+                for iso in re.findall(r"\d{4}-\d{2}-\d{2}", v):
+                    d = date.fromisoformat(iso)
+                    check(f"{d.day} {d.strftime('%b')}" in F["window"], f"{fid}: window date {iso} from {wp}", F["window"])
         elif isinstance(v, str):
             isos = re.findall(r"\d{4}-\d{2}-\d{2}", v)
             for iso in isos[:1] if wk in ("first", "session") else isos[-1:] if wk == "last" else isos:
                 d = date.fromisoformat(iso)
                 check(f"{d.day} {d.strftime('%b')}" in F["window"], f"{fid}: window date {iso} from {wp}", F["window"])
+
+# ---- LAB statistics stamps (STAT_BH_FDR_Q, STAT_NEFF_INSUFFICIENT_N)
+SR = FJ["_meta"]["stat_rule"]
+check(SR["q_line"] == 0.10 and SR["n_eff_min"] == 30, "stat rule: q line 0.10, too few under 30")
+stamped = 0
+for fid, F in FJ["findings"].items():
+    for sk, st in (F.get("stats") or {}).items():
+        stamped += 1
+        tag = f"{fid}.stats.{sk}"
+        check(st["q"] is None or (st["q"] in F["numbers"] and isinstance(F["numbers"][st["q"]], (int, float)) and not isinstance(F["numbers"][st["q"]], bool)), f"{tag}: q is one of the numbers", st["q"])
+        check(st["q"] is not None or st["q_note"].startswith("not corrected"), f"{tag}: no q means 'not corrected'", st["q_note"])
+        check(st["q"] is None or str(F["source"][st["q"]]["path"][-1]).startswith("q"), f"{tag}: q read from the study's own q field", F["source"].get(st["q"] or "", {}))
+        nv = F["numbers"].get(st["n"]) if st["n"] else None
+        check(st["n"] is None or isinstance(nv, int), f"{tag}: count is one of the numbers", st["n"])
+        check(st["n_eff"] is None and st["n_eff_note"] == SR["n_eff_note"], f"{tag}: n_eff null, not computable from the stored result")
+        check(st["too_few"] == bool(nv is not None and nv < SR["n_eff_min"]), f"{tag}: too few follows the raw count", [nv, st["too_few"]])
+check(stamped >= 130, f"statistics stamps: {stamped}")
+for fid in WAVE + ["first_entry_trap"]:
+    F = FJ["findings"][fid]
+    check(F["verdict"] == "not_measured" and "made money" not in F["short"] + F["headline"], f"{fid}: exploratory, never 'made money'")
+    check(fid == "loader_fix" or bool(F.get("stats")), f"{fid}: carries statistics stamps")
+for fid in ("ts_mswing", "ts_mbi", "ts_reactor"):
+    check("unproven in this window, not rejected" in FJ["findings"][fid]["short"], f"{fid}: worded 'unproven in this window, not rejected'")
+check("too few to test" in FJ["findings"]["ts_mbi_red"]["short"], "ts_mbi_red: 'too few to test'")
+# n_eff: the formula on a hand-worked series (rho = 0.25 by hand: mean 2.5; lag-1 products 0.75 - 0.25 - 0.25 ... )
+sys.path.insert(0, str(ROOT / "web" / "tools"))
+import importlib.util  # noqa: E402
+_x = [1.0, 2.0, 3.0, 4.0]                                     # mean 2.5, sum sq 5, lag-1 sum (-1.5)(-0.5)+(-0.5)(0.5)+(0.5)(1.5) = 1.25 -> rho 0.25
+_rho = 1.25 / 5.0
+_ne = 4 * (1 - _rho) / (1 + _rho)
+_src = (ROOT / "web" / "tools" / "build_findings.py").read_text()
+_fn = _src[_src.index("def n_eff(series):"):_src.index("def xnum(")]
+_ns = {}
+exec(_fn, _ns)  # the function alone, not the builder
+check(abs(_ns["n_eff"](_x) - _ne) < 1e-12 and abs(_ns["n_eff"]([1, -1, 1, -1]) - 4) < 1e-12, "n_eff: N(1-rho)/(1+rho) on a hand-worked series; a negative rho never inflates N", [_ns["n_eff"](_x), _ne])
+# the loader fix: its largest move is the largest under its stated rule
+LF = FJ["findings"]["loader_fix"]
+_cf = doc(LF["source"]["largest_old"]["file"])
+_cand = [(s_, i_, e_) for s_, v_ in _cf["studies"].items() for i_, e_ in enumerate(v_["screen_numbers"])
+         if "diff" in e_ and isinstance(e_.get("old"), float) and ("per_day" in e_["number"] or "per_trade" in e_["number"]) and not e_["number"].endswith(("_lo", "_hi"))]
+_b = max(_cand, key=lambda t: abs(t[2]["diff"]))
+check(LF["source"]["largest_old"]["path"] == ["studies", _b[0], "screen_numbers", _b[1], "old"], "loader_fix: the largest printed-rate move is the one named", [_b[0], _b[1]])
 
 # the market-state cells cover the 18 type x state cells, each from its own row
 for t in ("YOUNG", "BOUNCE", "IN_MOTION", "NEAR_HIGH", "PULLBACK", "QUIET"):

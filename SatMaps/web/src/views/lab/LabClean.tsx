@@ -20,6 +20,7 @@ import "@/views/desk/desk-clean.css";
 import "@/views/command/command-clean.css";
 import "./lab-clean.css";
 import { SecHead } from "@/views/clean/dates";
+import { GroupCard, LoaderRow, RegimeCard, Stamp, StampRaw, ToolsCard, TrapCard, WaveCard } from "./LabWave";
 
 const day = (iso?: string | null) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 const sg = (v: number, d = 2) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(d)}`;
@@ -191,7 +192,7 @@ function StudyRowV({ r }: { r: StudyRow }) {
   const w = STUDY_WORD[r.word] ?? r.word, t = rangeTone(r.lo, r.hi);
   return (
     <div className="lc-srow" data-study={r.id} data-word={r.word} data-mean={r.mean ?? ""} data-lo={r.lo ?? ""} data-hi={r.hi ?? ""} data-n={r.n ?? ""} data-fams={r.fams.length} title={r.hover}>
-      <span className="lc-sname">{r.name}{r.fams.length > 0 && <em data-share="label">{r.fams.length} separate cells, hollow dots</em>}</span>
+      <span className="lc-sname">{r.name}{r.fams.length > 0 && <em data-share="label">{r.fams.length} separate cells, hollow dots</em>}<StampRaw n={r.n ?? null} /></span>
       {r.countText ? <span className="lc-count" data-el="LC-COUNT">{r.countText}</span> : <Ev mean={r.mean} lo={r.lo} hi={r.hi} D={F_D} fams={r.fams} />}
       <span className="lc-send"><b className={`is-${t}`}>{r.mean != null ? sg(r.mean) : "–"}</b><em data-share="label">{w}</em><em data-share="label">{r.n != null ? `${fmtN(r.n)} cases` : r.countText ? "count only" : "no case count"}</em></span>
     </div>);
@@ -260,18 +261,18 @@ function Not({ f, more }: { f: FindingDoc | undefined; more?: string }) {
 }
 function FSub({ f, q }: { f: FindingDoc | undefined; q: string }) { return <>{q} · <span data-share="label">replay, {f?.window ?? "window not read"}</span></>; }
 /** one labelled evidence bar, its value carried in data-* for verify_findings.cjs */
-function EvRow({ f, k, label, D, lo, hi, tone, ring, unit = "per ₹1 risked", cls }: { f: FindingDoc | undefined; k: string; label: ReactNode; D: [number, number]; lo?: string; hi?: string; tone?: string; ring?: string; unit?: string; cls?: string }) {
+function EvRow({ f, k, label, D, lo, hi, tone, ring, unit = "per ₹1 risked", cls, st }: { f: FindingDoc | undefined; k: string; label: ReactNode; D: [number, number]; lo?: string; hi?: string; tone?: string; ring?: string; unit?: string; cls?: string; st?: string }) {
   const v = nv(f, k), l = lo ? nv(f, lo) : null, h = hi ? nv(f, hi) : null, r = ring ? nv(f, ring) : null;
   return (
     <div className={`lc-frow ${cls ?? ""}`} data-finding={f?.id} data-key={k} data-v={v ?? ""} data-lo={l ?? ""} data-hi={h ?? ""} data-ring={r ?? ""} title={f?.headline}>
-      <span className="lc-fname">{label}</span>
+      <span className="lc-fname">{label}{st && <Stamp f={f} k={st} />}</span>
       <Ev mean={v} lo={l} hi={h} D={D} ring={r} tone={tone} />
       <b className="lc-fval">{v != null ? sg(v) : "–"}<em data-share="label">{unit}</em></b>
     </div>);
 }
-function PctRow({ f, k, label, max, tone }: { f: FindingDoc | undefined; k: string; label: string; max: number; tone: string }) {
+function PctRow({ f, k, label, max, tone, st }: { f: FindingDoc | undefined; k: string; label: string; max: number; tone: string; st?: string }) {
   const v = nv(f, k);
-  return <div className="lc-frow" data-finding={f?.id} data-key={k} data-v={v ?? ""}><span className="lc-fname" data-share="label">{label}</span><span className="lc-fpct"><i className={`is-${tone}`} style={{ width: `${v == null ? 0 : (v / max) * 100}%` }} /></span><b className="lc-fval">{pc(v)}</b></div>;
+  return <div className="lc-frow" data-finding={f?.id} data-key={k} data-v={v ?? ""}><span className="lc-fname"><span data-share="label">{label}</span>{st && <Stamp f={f} k={st} />}</span><span className="lc-fpct"><i className={`is-${tone}`} style={{ width: `${v == null ? 0 : (v / max) * 100}%` }} /></span><b className="lc-fval">{pc(v)}</b></div>;
 }
 
 function FindingsSection({ F }: { F: FindingsFile }) {
@@ -290,31 +291,39 @@ function FindingsSection({ F }: { F: FindingsFile }) {
   const pmax = Math.max(1, ...lists.map((k) => nv(lt, `${k}.right_pct`) ?? 0));
   const lanes = Object.keys(pf?.lanes ?? {}), rules = Object.keys(pf?.numbers ?? {}).filter((k) => k.endsWith(".label")).map((k) => k.slice(0, -6));
   const lad = G("combo_ladder")?.ladder ?? [];
-  const comboRows: { id: string; label: string; all: string; same: string; fall: string; net?: string; sub?: boolean }[] = [
+  const comboRows: { id: string; label: string; all: string; same: string; fall: string; net?: string; sub?: boolean; st?: string }[] = [
     { id: "combo_owner", label: "Your combination", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
     { id: "combo_big_moves", label: "History of big moves alone", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
     { id: "combo_stage", label: "Stage 1 or early stage 2 alone", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
     { id: "combo_adr", label: "High normal daily range alone", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
     { id: "combo_vcp", label: "Two shrinking ranges in a base", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
-    { id: "combo_vcp", label: "Plain three-day tightness", all: "tight_lift_all", same: "tight_lift_same_vol", fall: "tight_fall_lift_all", net: "tight_net_per_trade" },
+    { id: "combo_vcp", label: "Plain three-day tightness", all: "tight_lift_all", same: "tight_lift_same_vol", fall: "tight_fall_lift_all", net: "tight_net_per_trade", st: "tight" },
     { id: "combo_insider", label: "Promoter and insider buying (short window)", all: "lift_all", same: "lift_same_vol", fall: "fall_lift_all", net: "net_per_trade" },
-    ...lad.map((k) => ({ id: "combo_ladder", label: `${k} of the seven factors at once`, all: `${k}.lift_all`, same: `${k}.lift_same_vol`, fall: `${k}.fall_lift_all`, sub: true })),
+    ...lad.map((k) => ({ id: "combo_ladder", label: `${k} of the seven factors at once`, all: `${k}.lift_all`, same: `${k}.lift_same_vol`, fall: `${k}.fall_lift_all`, sub: true, st: String(k) })),
   ];
   const cv = comboRows.flatMap((r) => [r.all, r.same, r.fall].map((k) => nv(G(r.id), k) ?? 1)), cmin = Math.min(0.5, ...cv) * 0.9, cmax = Math.max(3, ...cv) * 1.05;
   const CX = (v: number) => ((Math.log(Math.max(v, cmin)) - Math.log(cmin)) / (Math.log(cmax) - Math.log(cmin))) * 100;
   const need = (k: string) => { const r = pf?.numbers?.[`${k}.read_at`]; return typeof r === "number" ? r : typeof r === "string" ? Number((/\d+/.exec(r) ?? ["0"])[0]) : 0; };
   return (<>
-    <Card el="LC-F-HEAD" span="is-12" title={F._meta.lab_title} sub={<><span data-share="label">{F._meta.sentence}</span> · replays of {[F._meta.windows.map, F._meta.windows.exp, F._meta.windows.combo].filter(Boolean).join("; ")} · two audited studies of NSE's daily files · results are after a {F._meta.cost_pct}% round-trip cost, per ₹1 risked (₹1 = the distance from the entry to the first stop)</>}>
+    <Card el="LC-F-HEAD" span="is-12" title={F._meta.lab_title} sub={<span data-el="LC-F-SUB">{F._meta.lab_sub ?? F._meta.sentence}</span>}>
+      <p className="lw-stats" data-el="LC-F-STATS" data-q-line={F._meta.stat_rule?.q_line ?? ""} data-neff-min={F._meta.stat_rule?.n_eff_min ?? ""}><b>Reading the pills:</b> {F._meta.stat_rule?.explainer} Results are after a {F._meta.cost_pct}% round-trip cost, per ₹1 risked (₹1 = the distance from the entry to the first stop); replays of NSE's daily files.</p>
+      <LoaderRow G={G} />
       <p className="dc-sub lc-fwins" data-el="LC-F-WINDOWS">Windows behind every line on the other screens: {[...new Set(Object.values(F.findings).map((f) => `${whereOf(f)}, ${f.window}`))].map((w) => <span key={w} data-window-item={w}>{w}</span>)}</p>
       <p className="lc-fkey" data-el="LC-F-KEY">{F._meta.verdicts.map((v) => <span key={v}><Vword v={v as Verdict} /></span>)}<span className="lc-fkey-n">Each card below answers one question; every line on the other screens that says what the replay found points here.</span></p>
     </Card>
 
+    <WaveCard G={G} />
+    <GroupCard G={G} />
+    <ToolsCard G={G} />
+    <TrapCard G={G} />
+    <RegimeCard G={G} />
+
     <Card el="LC-F-ZERO" span="is-6" title={`A trade with no edge averages ${sg(nv(zl, "net_per_trade") ?? 0)} per ₹1 risked after cost; a random stock did worse, ${sg(nv(av, "net_per_trade") ?? 0)}`}
       sub={<FSub f={av} q="What a trade with no edge does, against a random stock and random picks · bar = average a trade" />}>
       <div className="lc-fbars" data-el="LC-F-ZERO-BARS">
-        <EvRow f={zl} k="net_per_trade" label="No edge: made-up prices that drift neither way" D={RD} />
-        <EvRow f={av} k="net_per_trade" label="A random liquid stock, every evening" D={RD} />
-        <EvRow f={rp} k="net_per_trade" label="The account rules on random names" D={RD} />
+        <EvRow f={zl} k="net_per_trade" label="No edge: made-up prices that drift neither way" D={RD} st="main" />
+        <EvRow f={av} k="net_per_trade" label="A random liquid stock, every evening" D={RD} st="main" />
+        <EvRow f={rp} k="net_per_trade" label="The account rules on random names" D={RD} st="main" />
         <Axis D={RD} ticks={[-0.6, -0.3, 0, 0.3, 0.6]} unit="per ₹1 risked" />
       </div>
       <Not f={av} more={zl?.headline} />
@@ -324,12 +333,12 @@ function FindingsSection({ F }: { F: FindingsFile }) {
       sub={<FSub f={tt} q={`Does being tight help? Tightest = ${tt?.defs?.tight ?? "the tightest group"}; loosest = ${tt?.defs?.loose ?? "the loosest group"}`} />}>
       <div className="lc-fbars lc-fpair" data-el="LC-F-TIGHT-BARS">
         <h3 className="lc-h3">Stopped out within three sessions</h3>
-        <PctRow f={tt} k="tight_stopped3_pct" label="tightest" max={100} tone="amber" /><PctRow f={tt} k="loose_stopped3_pct" label="loosest" max={100} tone="grey" />
+        <PctRow f={tt} k="tight_stopped3_pct" label="tightest" max={100} tone="amber" st="tight" /><PctRow f={tt} k="loose_stopped3_pct" label="loosest" max={100} tone="grey" st="loose" />
         <h3 className="lc-h3">Reached three times the risk before the stop</h3>
-        <PctRow f={tt} k="tight_reach_3x_pct" label="tightest" max={100} tone="amber" /><PctRow f={tt} k="loose_reach_3x_pct" label="loosest" max={100} tone="grey" />
+        <PctRow f={tt} k="tight_reach_3x_pct" label="tightest" max={100} tone="amber" st="tight" /><PctRow f={tt} k="loose_reach_3x_pct" label="loosest" max={100} tone="grey" st="loose" />
         <h3 className="lc-h3">Average a trade after cost</h3>
-        <EvRow f={tt} k="tight_net_per_trade" label={<span data-share="label">tightest</span>} D={RD} tone="amber" />
-        <EvRow f={tt} k="loose_net_per_trade" label={<span data-share="label">loosest</span>} D={RD} tone="grey" />
+        <EvRow f={tt} k="tight_net_per_trade" label={<span data-share="label">tightest</span>} D={RD} tone="amber" st="tight" />
+        <EvRow f={tt} k="loose_net_per_trade" label={<span data-share="label">loosest</span>} D={RD} tone="grey" st="loose" />
         <Axis D={RD} ticks={[-0.6, -0.3, 0, 0.3, 0.6]} unit="per ₹1 risked" />
       </div>
       <Not f={tt} />
@@ -344,6 +353,7 @@ function FindingsSection({ F }: { F: FindingsFile }) {
             <span key={s} className={`lc-ftc${s === now ? " is-now" : ""}`} data-finding={f?.id} data-key="own_per_day" data-v={nv(f, "own_per_day") ?? ""} data-lo={nv(f, "own_per_day_lo") ?? ""} data-hi={nv(f, "own_per_day_hi") ?? ""} data-ring={nv(f, "excess_per_day") ?? ""} data-verdict={f?.verdict} data-tone={tone} title={f ? `${f.headline} ${f.caveat ?? ""}` : "not in findings.json"}>
               <Ev mean={nv(f, "own_per_day")} lo={nv(f, "own_per_day_lo")} hi={nv(f, "own_per_day_hi")} ring={nv(f, "excess_per_day")} D={[-0.7, 0.6]} tone={tone} />
               <span className="lc-cv" data-share="label"><b>{nv(f, "own_per_day") != null ? sg(nv(f, "own_per_day")!) : "–"}</b> a day · ring {nv(f, "excess_per_day") != null ? sg(nv(f, "excess_per_day")!) : "–"}</span>
+              <Stamp f={f} k="main" />
             </span>); })}
         </div>)}
         <div className="lc-ftr lc-maxrow" aria-hidden="true"><span data-share="label">per ₹1 risked a day</span>{STATES.map((s) => <span key={s} className="lc-axis-t">{[-0.6, 0, 0.6].map((x) => <em key={x} style={{ left: `${pos(x, [-0.7, 0.6])}%` }}>{x === 0 ? "0" : sg(x, 1)}</em>)}</span>)}</div>
@@ -358,7 +368,7 @@ function FindingsSection({ F }: { F: FindingsFile }) {
         <div className="lc-frr lc-frr-h" aria-hidden="true"><span /><span data-share="label">own result a day</span><span data-share="label">against a random stock</span><span /></div>
         {RULE_IDS.map((k) => { const f = G(k); return (
           <div key={k} className="lc-frr" data-finding={k} data-own={nv(f, "own_per_day") ?? ""} data-excess={nv(f, "excess_per_day") ?? ""} data-verdict={f?.verdict} title={f ? `${f.headline} ${f.caveat ?? ""}` : ""}>
-            <span className="lc-fname" data-share="label">{f?.name ?? k}<em data-share="label">{nv(f, "trades")?.toLocaleString("en-IN")} trades</em></span>
+            <span className="lc-fname" data-share="label">{f?.name ?? k}<Stamp f={f} k="main" /></span>
             <span><Ev mean={nv(f, "own_per_day")} lo={nv(f, "own_per_day_lo")} hi={nv(f, "own_per_day_hi")} D={[-0.9, 0.5]} /><em className="lc-fsv">{nv(f, "own_per_day") != null ? sg(nv(f, "own_per_day")!) : "–"}</em></span>
             <span><Ev mean={nv(f, "excess_per_day")} lo={nv(f, "excess_per_day_lo")} hi={nv(f, "excess_per_day_hi")} D={[-0.9, 0.5]} /><em className="lc-fsv">{nv(f, "excess_per_day") != null ? sg(nv(f, "excess_per_day")!) : "–"}</em></span>
             {f && <Vword v={f.verdict} />}
@@ -370,9 +380,9 @@ function FindingsSection({ F }: { F: FindingsFile }) {
     <Card el="LC-F-ONE" span="is-5" title={`${nv(mo, "rows_edge")} of ${nv(mo, "rows_total")?.toLocaleString("en-IN")} setups made money in the replay, resting on ${(mo?.numbers?.top5_stocks as string[] | undefined)?.length ?? 0} stocks: ${sg(nv(mo, "own_per_day") ?? 0)} a day, ${sg(nv(mo, "without_top5_per_day") ?? 0)} without them`}
       sub={<FSub f={mo} q="A stock already moving that rose a fifth or more in five sessions · bar = own result a day, thin line = likely range" />}>
       <div className="lc-fbars" data-el="LC-F-ONE-BARS">
-        <EvRow f={mo} k="own_per_day" lo="own_per_day_lo" hi="own_per_day_hi" label={<>All {nv(mo, "trades")?.toLocaleString("en-IN")} trades</>} D={[-0.4, 0.6]} />
-        <EvRow f={mo} k="without_top5_per_day" lo="without_top5_per_day_lo" hi="without_top5_per_day_hi" label={<>Without {(mo?.numbers?.top5_stocks as string[] | undefined)?.join(", ")}</>} D={[-0.4, 0.6]} />
-        <EvRow f={mo} k="normal_day_stop_per_day" lo="normal_day_stop_per_day_lo" hi="normal_day_stop_per_day_hi" label="Same signals, stop one normal day wide" D={[-0.4, 0.6]} />
+        <EvRow f={mo} k="own_per_day" lo="own_per_day_lo" hi="own_per_day_hi" label={<>All {nv(mo, "trades")?.toLocaleString("en-IN")} trades</>} D={[-0.4, 0.6]} st="main" />
+        <EvRow f={mo} k="without_top5_per_day" lo="without_top5_per_day_lo" hi="without_top5_per_day_hi" label={<>Without {(mo?.numbers?.top5_stocks as string[] | undefined)?.join(", ")}</>} D={[-0.4, 0.6]} st="robust" />
+        <EvRow f={mo} k="normal_day_stop_per_day" lo="normal_day_stop_per_day_lo" hi="normal_day_stop_per_day_hi" label="Same signals, stop one normal day wide" D={[-0.4, 0.6]} st="robust" />
         <Axis D={[-0.4, 0.6]} ticks={[-0.4, 0, 0.4]} unit="per ₹1 risked a day" />
       </div>
       <p className="lc-fline" data-el="LC-F-ONE-LINE">{mo?.headline}</p>
@@ -389,6 +399,7 @@ function FindingsSection({ F }: { F: FindingsFile }) {
             <b className="lc-fval">{sg(v, 1)}%</b>
           </div>); })}
       </div>
+      <p className="dc-sub lw-stats" data-el="LC-F-LEAD-STAMP">The leader row behind these accounts: <Stamp f={ld} k="main" /></p>
       <p className="dc-sub" data-el="LC-F-LEAD-BH" data-finding="buy_and_hold" data-v={nv(bh, "return_pct") ?? ""}>{bh?.headline} {G("random_picks")?.headline}</p>
       <Not f={ld} />
     </Card>
@@ -398,7 +409,7 @@ function FindingsSection({ F }: { F: FindingsFile }) {
       <div className="lc-fexp" data-el="LC-F-EXPL-BARS">
         {lifts.map((r) => { const f = G(r.finding), v = nv(f, r.lift) ?? 1, sh = r.share ? nv(f, r.share) ?? 0 : ((nv(f, r.days ?? "") ?? 0) / sd) * 100, a = LX(1), x = LX(v); return (
           <div key={r.label} className={`lc-fer${r.compression ? " is-comp" : ""}`} data-finding={r.finding} data-key={r.lift} data-v={v} data-share-pct={sh.toFixed(3)} title={`${f?.headline ?? ""}`}>
-            <span className="lc-fname">{r.label}</span>
+            <span className="lc-fname">{r.label}<Stamp f={f} k={r.lift} /></span>
             <span className="lc-fet"><i className="lc-fet-1" style={{ left: `${a}%` }} /><i className={`lc-fet-b ${v > 1 ? "is-grey" : "is-amber"}`} style={{ left: `${Math.min(a, x)}%`, width: `${Math.abs(x - a)}%`, height: `${Math.max(3, Math.min(16, 3 + Math.sqrt(sh) * 2.2))}px` }} /></span>
             <b className="lc-fval">{v.toFixed(2)}x<em data-share="label">{sh.toFixed(sh < 1 ? 2 : 1)}% of days</em></b>
           </div>); })}
@@ -412,7 +423,7 @@ function FindingsSection({ F }: { F: FindingsFile }) {
       <div className="lc-flists" data-el="LC-F-LISTS-ROWS">
         {lists.map((k) => { const tier = lt?.numbers?.[`${k}.tier`] as string | undefined, v = (tier ? TIER_WORD[tier] : undefined) ?? "no advantage shown", r = nv(lt, `${k}.right_pct`) ?? 0, b = nv(lt, `${k}.any_stock_pct`) ?? 0; return (
           <div key={k} className="lc-flir" data-finding="list_tiers" data-list={k} data-right={r} data-any={b} data-own={nv(lt, `${k}.own_per_day`) ?? ""} data-verdict={v}>
-            <span className="lc-fname">{(lt?.names as Record<string, string>)[k]}</span>
+            <span className="lc-fname">{(lt?.names as Record<string, string>)[k]}<Stamp f={lt} k={k} /></span>
             <span className="lc-fpct"><i className="is-grey" style={{ width: `${(r / pmax) * 100}%` }} /><em style={{ left: `${(b / pmax) * 100}%` }} /></span>
             <b className="lc-fval">{r.toFixed(2)}%</b>
             <Ev mean={nv(lt, `${k}.own_per_day`)} lo={nv(lt, `${k}.own_per_day_lo`)} hi={nv(lt, `${k}.own_per_day_hi`)} D={[-0.9, 0.6]} />
@@ -434,17 +445,17 @@ function FindingsSection({ F }: { F: FindingsFile }) {
             <span className="lc-fname">{r.label}</span>
             <span className="lc-fcl">{([["is-all", a, "any stock"], ["is-same", m, "just as volatile"], ["is-fall", fl, "sharp fall"]] as [string, number | null, string][]).map(([c, v, w]) => v == null ? null : (
               <span key={c} className={`lc-fcb ${c}`}><span className="lc-fet"><i className="lc-fet-1" style={{ left: `${CX(1)}%` }} /><i className={`lc-fet-b ${c}`} style={{ left: `${Math.min(CX(1), CX(v))}%`, width: `${Math.abs(CX(v) - CX(1))}%`, height: "7px" }} /></span><em data-share="label">{v.toFixed(2)}x {w}</em></span>))}</span>
-            <span className="lc-fct">{t != null ? <><Ev mean={t} lo={null} hi={null} D={[-0.5, 0.5]} tone={t > 0 ? "grey" : "amber"} /><em className="lc-fsv">{sg(t)}</em></> : <em className="lc-fsv" data-share="label">not traded on its own</em>}</span>
+            <span className="lc-fct">{t != null ? <><Ev mean={t} lo={null} hi={null} D={[-0.5, 0.5]} tone={t > 0 ? "grey" : "amber"} /><em className="lc-fsv">{sg(t)}</em></> : <em className="lc-fsv" data-share="label">not traded on its own</em>}<Stamp f={f} k={r.st ?? "main"} /></span>
           </div>); })}
         <p className="dc-legend"><span><i className="lc-k is-bar" />against any stock</span><span><i className="lc-k is-ink" />against stocks just as volatile</span><span><i className="lc-k is-amberbar" />sharp fall, against any stock</span><span>upright line = 1x, the normal rate · log scale</span></p>
       </div>
       <h3 className="lc-h3">Follow-up tests, exploratory (formed after looking at this same window)</h3>
       <div className="lc-fbars" data-el="LC-F-FOLLOWUP-ROWS">
-        <EvRow f={G("fu_contraction_10high")} k="high10_net_per_trade" label="Contraction bought at its 10-session high" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" />
-        <EvRow f={G("fu_contraction_10high")} k="high10_block_stop_net_per_trade" label="Same, stop under the whole contraction" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" />
-        <EvRow f={G("fu_stop_floor")} k="narrow_floor_net_R" label="Tightest stocks, stop floor as published" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" />
-        <EvRow f={G("fu_stop_floor")} k="wide_floor_net_R" label="Tightest stocks, wider stop floor" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" />
-        <EvRow f={G("fu_who_history")} k="who_history_net_per_trade" label="Insider or foreign buying plus a big-move history" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" />
+        <EvRow f={G("fu_contraction_10high")} k="high10_net_per_trade" label="Contraction bought at its 10-session high" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" st="high10" />
+        <EvRow f={G("fu_contraction_10high")} k="high10_block_stop_net_per_trade" label="Same, stop under the whole contraction" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" st="block" />
+        <EvRow f={G("fu_stop_floor")} k="narrow_floor_net_R" label="Tightest stocks, stop floor as published" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" st="narrow" />
+        <EvRow f={G("fu_stop_floor")} k="wide_floor_net_R" label="Tightest stocks, wider stop floor" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" st="wide" />
+        <EvRow f={G("fu_who_history")} k="who_history_net_per_trade" label="Insider or foreign buying plus a big-move history" D={[-0.6, 0.6]} unit="per ₹1 risked a trade" st="main" />
         <Axis D={[-0.6, 0.6]} ticks={[-0.6, -0.3, 0, 0.3, 0.6]} unit="per ₹1 risked" />
       </div>
       <p className="dc-sub" data-el="LC-F-FOLLOWUP-LINES">{["fu_contraction_10high", "fu_stop_floor", "fu_who_history"].map((k) => G(k)?.headline).filter(Boolean).join(" ")} <span data-share="label">Replay, {[...new Set(["fu_contraction_10high", "fu_stop_floor", "fu_who_history"].map((k) => G(k)?.window).filter(Boolean))].join("; ")}.</span></p>

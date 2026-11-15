@@ -210,8 +210,22 @@ const sq = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
   // ---- study findings (14 Nov 2026): the study section sits above the older cards, titled by its answer; its values are checked in verify_findings.cjs
   { const { FJ } = require('./finding_checks.cjs'); const sec = await Cf.$$eval('main[data-el=LC] [data-el=LC-FINDINGS] .dc-card', (e) => e.map((c) => c.dataset.el));
-    check(sec.length === 11 && (await txt(Cf, '[data-el=LC-F-HEAD] h2')) === sq(FJ._meta.lab_title), 'study section: eleven cards, titled by the answer in findings.json', sec);
-    check(await Cf.evaluate(() => { const s = document.querySelector('[data-el=LC-FINDINGS]'), l = document.querySelector('[data-el=LC-LADDER]'); return !!s && !!l && !!(s.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'study section sits above the older study cards'); }
+    // 16 Nov 2026: eleven -> sixteen cards, every card asserted by id and in order (was: a count of eleven); the five new study cards sit under the head
+    const SEC = ['LC-F-HEAD', 'LC-F-WAVE', 'LC-F-GROUP', 'LC-F-TOOLS', 'LC-F-TRAP', 'LC-F-REGIME', 'LC-F-ZERO', 'LC-F-TIGHT', 'LC-F-TYPES', 'LC-F-RULES', 'LC-F-ONE', 'LC-F-LEAD', 'LC-F-EXPL', 'LC-F-LISTS', 'LC-F-COMBO', 'LC-F-PAPER'];
+    check(JSON.stringify(sec) === JSON.stringify(SEC) && (await txt(Cf, '[data-el=LC-F-HEAD] h2')) === sq(FJ._meta.lab_title), 'study section: the sixteen cards by id, in order, titled by the answer in findings.json', sec);
+    check(sq(await txt(Cf, '[data-el=LC-F-SUB]')) === sq(FJ._meta.lab_sub) && (await Cf.evaluate(() => { const h = document.querySelector('[data-el=LC-F-HEAD] header'); const t = h.querySelector('h2'), s = h.querySelector('.dc-sub'); const lines = (e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)); return lines(t) + lines(s); })) <= 2, 'study section head: title and sub-line from findings.json (_meta.lab_title, lab_sub), two rendered lines at 1600');
+    check(await Cf.evaluate(() => { const s = document.querySelector('[data-el=LC-FINDINGS]'), l = document.querySelector('[data-el=LC-LADDER]'); return !!s && !!l && !!(s.compareDocumentPosition(l) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'study section sits above the older study cards');
+    // 16 Nov 2026 audit, text budget: each of the five new cards keeps its headline drawing and one-line answer on the face and its secondary blocks
+    // behind one "More" (rendered only when opened; verify_findings.cjs opens them and checks their values); the face, More closed, holds 180 visible
+    // words or fewer (a word = a whitespace-separated token with a letter or digit, pills and axis labels included; hovers not counted)
+    const NEWC = ['LC-F-WAVE', 'LC-F-GROUP', 'LC-F-TOOLS', 'LC-F-TRAP', 'LC-F-REGIME'];
+    const W = await Cf.$$eval(NEWC.map((e) => `[data-el=${e}]`).join(','), (e) => e.map((c) => [c.dataset.el, c.querySelectorAll('.lw-more[data-more=closed]').length, c.querySelectorAll('.lw-more-c').length, c.innerText.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length]));
+    for (const el of NEWC) { const w = W.find((x) => x[0] === el) || [el, 0, -1, 999];
+      check(w[1] === 1 && w[2] === 0 && w[3] <= 180, `text budget: ${el} face (More closed) has 180 visible words or fewer (${w[3]})`, w); }
+    const opened = await Cf.evaluate(async () => { for (const b of document.querySelectorAll('[data-el=LC-FINDINGS] .lw-more[data-more=closed] > button')) { b.click(); await new Promise((r) => setTimeout(r, 60)); }
+      await new Promise((r) => setTimeout(r, 300));
+      return [...document.querySelectorAll('[data-el=LC-FINDINGS] .lw-more')].map((m) => [m.dataset.el, m.dataset.more, m.querySelectorAll('.lw-more-c [data-finding]').length]); });
+    check(opened.length === 5 && opened.every(([, st, n]) => st === 'open' && n > 0), 'text budget: every "More" opens and draws its values into the DOM', opened); }
   check(errs.length === 0, 'no page error', errs);
   console.log(pass + ' of ' + (pass + fail) + ' PASS'); await b.close(); process.exit(fail ? 1 : 0);
 })();

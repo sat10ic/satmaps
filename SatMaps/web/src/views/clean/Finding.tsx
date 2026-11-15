@@ -9,10 +9,10 @@ import "./finding.css";
 export type Verdict = "shown to make money" | "beats a random stock; not shown to make money" | "no advantage shown" | "not_measured";
 export interface FindingDoc {
   id: string; study: string; window: string; as_of: string; headline: string; short?: string; note?: string; verdict: Verdict; caveat?: string; kind?: string;
-  numbers: Record<string, number | string | null | string[]>; name?: string; state?: string; type?: string; names?: Record<string, string>; lanes?: Record<string, string>; defs?: Record<string, string>; ladder?: number[];
+  numbers: Record<string, number | string | null | string[] | number[] | boolean>; stats?: Record<string, { q: string | null; q_line: number; q_note: string; n: string | null; unit: string; n_eff: number | null; n_eff_note: string; too_few: boolean }>; name?: string; state?: string; type?: string; names?: Record<string, string>; lanes?: Record<string, string>; defs?: Record<string, string>; ladder?: number[];
 }
 export interface FindingsFile {
-  _meta: { sentence: string; cost_pct?: number; sign_chart?: { label: string; finding: string; lift: string; share?: string; days?: string; compression?: boolean }[]; verdicts: string[]; windows: Record<string, string>; sessions: Record<string, string>; lab_title: string; lab_title_numbers: Record<string, number>;
+  _meta: { sentence: string; cost_pct?: number; sign_chart?: { label: string; finding: string; lift: string; share?: string; days?: string; compression?: boolean }[]; verdicts: string[]; windows: Record<string, string>; sessions: Record<string, string>; lab_title: string; lab_title_numbers: Record<string, number>; lab_sub?: string; stat_rule?: { q_line: number; n_eff_min: number; explainer: string; n_eff_note: string };
     tonight_state: { value: string | null; session: string; measure: string } };
   findings: Record<string, FindingDoc>;
 }
