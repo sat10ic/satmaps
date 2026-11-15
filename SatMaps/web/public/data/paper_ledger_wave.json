@@ -1,0 +1,282 @@
+{
+ "_meta": {
+  "built_by": "web/tools/paper_ledger_wave.py",
+  "session": "2026-11-13",
+  "built_utc": "2026-11-14T10:53:55Z",
+  "frozen_on": "2026-11-14",
+  "signals_after": "2026-11-13",
+  "fingerprint": "017e9decdd329df0",
+  "paper_only": true,
+  "status": "EXPLORATORY candidates: the study (576 cells) found no edge; these lanes let sessions after 13 Nov 2026 judge them",
+  "lanes": {
+   "C3R_REF": {
+    "pool": "C3R",
+    "recipe": "E1S1X1A0",
+    "role": "reference",
+    "words": "C3R pool, the study's reference recipe: buy-stop at the 20-session high + 0.1% (10 sessions), stop at the lowest low of the 5 sessions before the fill, half at +3R, rest trailed"
+   },
+   "C3R_TRAIL": {
+    "pool": "C3R",
+    "recipe": "E1S3X4A0",
+    "role": "candidate",
+    "vs": "C3R_REF",
+    "words": "C3R pool: same buy-stop; no price stop for the first 3 sessions, then 2 normal days under the entry; out next open on a close 3 normal days under the highest close, or if not up 3% after 7 sessions"
+   },
+   "C3R_TRAIL_NOTIME": {
+    "pool": "C3R",
+    "recipe": "E1S3X3A0",
+    "role": "candidate",
+    "vs": "C3R_REF",
+    "words": "C3R_TRAIL without the time stop (the study: a third of the 20% winners were still under +3% after 10 sessions)"
+   },
+   "COMBO_REF": {
+    "pool": "OWNER_COMBO",
+    "recipe": "E1S1X1A0",
+    "role": "reference",
+    "words": "owner's combination (stage 1 or early stage 2 + C3R + delivery footprint), the reference recipe"
+   },
+   "COMBO_CONFIRM_TRAIL": {
+    "pool": "OWNER_COMBO",
+    "recipe": "E3S1X3A0",
+    "role": "candidate",
+    "vs": "COMBO_REF",
+    "words": "owner's combination: enter at the next open after a 5%+ up close on 1.5x median volume within 10 sessions; stop at the 5-session low; out next open on a close 3 normal days under the highest close"
+   },
+   "VOL_TRAIL": {
+    "pool": "ALL_VOLATILE",
+    "recipe": "E1S3X4A0",
+    "role": "control",
+    "beside": "C3R_TRAIL",
+    "words": "control pool (normal day in the top fifth of the universe that evening) on C3R_TRAIL's recipe: tells whether the recipe or the pool does the work"
+   }
+  },
+  "pools": {
+   "C3R": "combo_core.evening_flags C3R: 3+ days of +10% in the prior 250 sessions, none in the last five (study 3)",
+   "OWNER_COMBO": "combo_core.pool_member OWNER_COMBO: (S1 or S2E) and C3R and PP (tape footprint from delivered quantity, number of trades and turnover)",
+   "ALL_VOLATILE": "score_day normal day at or above the 80th percentile (np.percentile, linear) of the universe's normal days that evening"
+  },
+  "recipe_words": {
+   "E1": "buy-stop at the 20-session high + 0.1% (10 sessions)",
+   "E2": "next open",
+   "E3": "after a 5%+ up close on 1.5x median volume within 10 sessions, next open",
+   "E4": "first close within 1 normal day of the 10-session average while the 20-session average rises (10 sessions), next open",
+   "S1": "lowest low of the 5 sessions before the fill (0.5-2.5 normal days)",
+   "S2": "2 normal days under the entry",
+   "S3": "no stop for 3 sessions, then 2 normal days under the entry",
+   "X1": "HALF3_TRAIL: half at +3R, rest trailed under the 5-session low once a close is +2R",
+   "X2": "close under the 10-session low, out next open",
+   "X3": "close 3 normal days under the highest close, out next open",
+   "X4": "X3 plus out next open if not up 3% after 7 sessions",
+   "A0": "no add",
+   "A1": "one add at +1.5R on a new 10-session high, stop to the first entry"
+  },
+  "unit": "every first entry of the pool (combo_core.first_entry: in the pool on the evening and in none of the 20 evenings before), ANDed with explosion_core.universe_mask, on an evening stalk_core.score_day scores; paper is free, so there is no pick limit",
+  "no_add": "no add-on (A0) in any lane: the audit showed add-on cells are not comparable per rupee deployed",
+  "cost_pct": 0.4,
+  "horizon": "40 sessions from the fill session (the fill bar counts); a trade still open is sold at the close of the 40th",
+  "bound": "buy-stop fill day (E1 lanes): the pessimistic bound (the fill bar's low counts against the stop; a fill bar opening at or under the stop sells at that open) is the headline; the optimistic bound (wave_core.walk opt=True) is recorded beside it. E3 enters at an open: one bound",
+  "forward_difference_from_study": "E3 only: the study refused E3 entries later than session T-40 of its store (so every trade had 40 sessions); forward, an entry on any printed session is taken (wave_core.entry_e3 last_entry = T) and walked as sessions print. Everything else as the study",
+  "control": "same recipe, same signal evening, on every universe stock of that evening in the row's normal-day band (combo_core.adr_band of wave_core.adr_all on the signal evening): mean net % of entry and mean net R of that band's filled trades (pessimistic bound), used only with 3+ trades (the study's same-volatility control); known once 50 sessions have printed after the evening",
+  "read_rule": "Each lane is read once, on its first 60 filled trades in signal-date order (then fill date, then symbol), when all 60 have closed. Unit: net % of entry per trade after the 0.40% cost, pessimistic bound. A candidate lane (C3R_TRAIL, C3R_TRAIL_NOTIME, COMBO_CONFIRM_TRAIL) is KEPT only if all three hold: (a) its mean net % of entry per trade has a 90% range above zero (asym_core.boot over the series of signal-evening means: 10-session blocks, 2,000 draws, seed 11); (b) it beats its pool's reference lane (C3R_REF, COMBO_REF): the per-evening difference of mean net % (candidate minus reference, evenings up to the 60th trade's signal evening where both have trades) has a 90% range above zero, read only when every reference trade of those evenings has closed; (c) its mean net % per trade without every trade of its five best stocks (largest summed gross % of entry, the study's top-five rule) is above zero. A range that cannot be formed (fewer than 20 evenings) is not above zero. Otherwise DROPPED. Reference lanes and VOL_TRAIL are reported at the same read but are not kept or dropped; VOL_TRAIL beside C3R_TRAIL (same recipe) says whether the recipe or the pool does the work. Set 14 Nov 2026, before any signal of these lanes existed.",
+  "loader": "tools/research/chain_fix_rerun.load_panel_chainfix (stalk_core.load_panel with the adjusted chain carried across missing sessions), as the study",
+  "rules_from": "web/tools/wave_core.py (entry_e1, entry_e3, stop_levels, windows, walk), combo_core (evening_flags, pool_member, first_entry, standing_order, adr_band), explosion_core.universe_mask, stalk_core.score_day: imported, not re-implemented",
+  "wave_core_md5": "ecf2907856e5badabecdaec2dad95927",
+  "asym_core_md5": "a2d047777fffb92da615d2a8d8595ea2",
+  "inputs": "only the NSE daily files (sec_bhavdata_full: open, high, low, close, previous close, volume, turnover, delivered quantity, number of trades); unlike the who-is-buying lanes (paper_ledger_who.py) these lanes fill from the cloud evening run",
+  "feeds": {
+   "daily_files": {
+    "first": "2024-12-11",
+    "last": "2026-11-13",
+    "sessions": 476
+   },
+   "delivery_on_last_session": {
+    "universe_stocks": 967,
+    "with_delivered_qty": 954,
+    "with_trade_count": 967,
+    "note": "DELIV_QTY and NO_OF_TRADES come in the same NSE daily file (sec_bhavdata_full) as the prices: not a separate feed, not stale"
+   },
+   "setups.json": {
+    "session": "2026-11-08",
+    "note": "read by stalk_core.load_panel for theme ids, which only enter score_day's score; no pool, universe, normal day or market state reads it"
+   },
+   "not_read": "deals.jsonl, insider.jsonl, shareholding.jsonl, announcements: no lane reads them (combo_core.context gets no feed rows; C3R, STAGE12 and PP read none)"
+  },
+  "comparable_replay": "design/data/ride_the_wave.json (2025-10-15..2026-09-02 signals, pessimistic): C3R E1S1X1A0 166 fills +0.23% / -0.018R per trade; C3R E1S3X4A0 179, +2.19% / +0.180R (-0.09% without top five); C3R E1S3X3A0 in the JSON; OWNER_COMBO E1S1X1A0 94, +1.55% / +0.034R; OWNER_COMBO E3S1X3A0 in the JSON; ALL_VOLATILE E1S3X4A0 in the JSON",
+  "prices": "rupees at the fill session's share count (adjusted price x close / adjusted close on the fill session); R and % are ratio-free",
+  "statuses": "waiting (no session after the signal yet); order working (E1, inside its 10 sessions, not filled); waiting for confirmation (E3, inside its 10 sessions, no confirming close yet); entry next open (E3 confirmed on the last session); expired (E1, 10 sessions, never filled); not working (E1 S1: the stop was too wide on every session); no confirmation (E3, 10 sessions without one); not taken (entry session missing or locked, or stop too wide); open; exit pending (an exit signal on the last close, sold at the next open); closed",
+  "r_fields": "net_R / net_pct = after the 0.40% cost, pessimistic bound; *_optimistic = the optimistic fill-day bound (E1 lanes); *_now = marked at the last close (open rows); control_same_day = the same recipe on same-volatility universe stocks that evening; excess = row minus control",
+  "starts_empty_when": "no daily file after 13 Nov 2026 is in the store: correct, not a fault"
+ },
+ "summary": [
+  {
+   "lane": "C3R_REF",
+   "pool": "C3R",
+   "recipe": "E1S1X1A0",
+   "role": "reference",
+   "rule": "C3R pool, the study's reference recipe: buy-stop at the 20-session high + 0.1% (10 sessions), stop at the lowest low of the 5 sessions before the fill, half at +3R, rest trailed",
+   "signals": 0,
+   "waiting": 0,
+   "order_working": 0,
+   "waiting_for_confirmation": 0,
+   "entry_next_open": 0,
+   "expired": 0,
+   "not_working": 0,
+   "no_confirmation": 0,
+   "not_taken": 0,
+   "open": 0,
+   "exit_pending": 0,
+   "closed": 0,
+   "read": {
+    "read_at": 60,
+    "cohort_filled": 0,
+    "cohort_closed": 0,
+    "closed_all": 0,
+    "mean_net_pct_closed": null,
+    "mean_net_R_closed": null,
+    "ready": false
+   }
+  },
+  {
+   "lane": "C3R_TRAIL",
+   "pool": "C3R",
+   "recipe": "E1S3X4A0",
+   "role": "candidate",
+   "rule": "C3R pool: same buy-stop; no price stop for the first 3 sessions, then 2 normal days under the entry; out next open on a close 3 normal days under the highest close, or if not up 3% after 7 sessions",
+   "signals": 0,
+   "waiting": 0,
+   "order_working": 0,
+   "waiting_for_confirmation": 0,
+   "entry_next_open": 0,
+   "expired": 0,
+   "not_working": 0,
+   "no_confirmation": 0,
+   "not_taken": 0,
+   "open": 0,
+   "exit_pending": 0,
+   "closed": 0,
+   "read": {
+    "read_at": 60,
+    "cohort_filled": 0,
+    "cohort_closed": 0,
+    "closed_all": 0,
+    "mean_net_pct_closed": null,
+    "mean_net_R_closed": null,
+    "ready": false
+   }
+  },
+  {
+   "lane": "C3R_TRAIL_NOTIME",
+   "pool": "C3R",
+   "recipe": "E1S3X3A0",
+   "role": "candidate",
+   "rule": "C3R_TRAIL without the time stop (the study: a third of the 20% winners were still under +3% after 10 sessions)",
+   "signals": 0,
+   "waiting": 0,
+   "order_working": 0,
+   "waiting_for_confirmation": 0,
+   "entry_next_open": 0,
+   "expired": 0,
+   "not_working": 0,
+   "no_confirmation": 0,
+   "not_taken": 0,
+   "open": 0,
+   "exit_pending": 0,
+   "closed": 0,
+   "read": {
+    "read_at": 60,
+    "cohort_filled": 0,
+    "cohort_closed": 0,
+    "closed_all": 0,
+    "mean_net_pct_closed": null,
+    "mean_net_R_closed": null,
+    "ready": false
+   }
+  },
+  {
+   "lane": "COMBO_REF",
+   "pool": "OWNER_COMBO",
+   "recipe": "E1S1X1A0",
+   "role": "reference",
+   "rule": "owner's combination (stage 1 or early stage 2 + C3R + delivery footprint), the reference recipe",
+   "signals": 0,
+   "waiting": 0,
+   "order_working": 0,
+   "waiting_for_confirmation": 0,
+   "entry_next_open": 0,
+   "expired": 0,
+   "not_working": 0,
+   "no_confirmation": 0,
+   "not_taken": 0,
+   "open": 0,
+   "exit_pending": 0,
+   "closed": 0,
+   "read": {
+    "read_at": 60,
+    "cohort_filled": 0,
+    "cohort_closed": 0,
+    "closed_all": 0,
+    "mean_net_pct_closed": null,
+    "mean_net_R_closed": null,
+    "ready": false
+   }
+  },
+  {
+   "lane": "COMBO_CONFIRM_TRAIL",
+   "pool": "OWNER_COMBO",
+   "recipe": "E3S1X3A0",
+   "role": "candidate",
+   "rule": "owner's combination: enter at the next open after a 5%+ up close on 1.5x median volume within 10 sessions; stop at the 5-session low; out next open on a close 3 normal days under the highest close",
+   "signals": 0,
+   "waiting": 0,
+   "order_working": 0,
+   "waiting_for_confirmation": 0,
+   "entry_next_open": 0,
+   "expired": 0,
+   "not_working": 0,
+   "no_confirmation": 0,
+   "not_taken": 0,
+   "open": 0,
+   "exit_pending": 0,
+   "closed": 0,
+   "read": {
+    "read_at": 60,
+    "cohort_filled": 0,
+    "cohort_closed": 0,
+    "closed_all": 0,
+    "mean_net_pct_closed": null,
+    "mean_net_R_closed": null,
+    "ready": false
+   }
+  },
+  {
+   "lane": "VOL_TRAIL",
+   "pool": "ALL_VOLATILE",
+   "recipe": "E1S3X4A0",
+   "role": "control",
+   "rule": "control pool (normal day in the top fifth of the universe that evening) on C3R_TRAIL's recipe: tells whether the recipe or the pool does the work",
+   "signals": 0,
+   "waiting": 0,
+   "order_working": 0,
+   "waiting_for_confirmation": 0,
+   "entry_next_open": 0,
+   "expired": 0,
+   "not_working": 0,
+   "no_confirmation": 0,
+   "not_taken": 0,
+   "open": 0,
+   "exit_pending": 0,
+   "closed": 0,
+   "read": {
+    "read_at": 60,
+    "cohort_filled": 0,
+    "cohort_closed": 0,
+    "closed_all": 0,
+    "mean_net_pct_closed": null,
+    "mean_net_R_closed": null,
+    "ready": false,
+    "beside": "C3R_TRAIL"
+   }
+  }
+ ],
+ "rows": []
+}
