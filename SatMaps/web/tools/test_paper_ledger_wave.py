@@ -31,6 +31,9 @@ check(all(v["recipe"].endswith("A0") for v in L.LANES.values()), "no add-on in a
 check({k: v["pool"] for k, v in L.LANES.items()} == {"C3R_REF": "C3R", "C3R_TRAIL": "C3R", "C3R_TRAIL_NOTIME": "C3R", "COMBO_REF": "OWNER_COMBO",
                                                        "COMBO_CONFIRM_TRAIL": "OWNER_COMBO", "VOL_TRAIL": "ALL_VOLATILE"}, "lane pools")
 check(all(L.LANES[v["vs"]]["pool"] == v["pool"] and L.LANES[v["vs"]]["role"] == "reference" for v in L.LANES.values() if "vs" in v), "candidate vs its pool's reference")
+check(L.FINGERPRINT_HISTORY[0]["fingerprint"] == "017e9decdd329df0" and L.FINGERPRINT_HISTORY[-1]["fingerprint"] is None and "0 rows" in L.FINGERPRINT_HISTORY[-1]["reason"], "fingerprint history")
+check("finality guard" in L.READ_RULE and set(L.PENDING) == {"waiting", "order working", "waiting for confirmation", "entry next open"}, "guard in the rule text")
+check(L.FINISHED + L.PENDING + ("open", "exit pending") == L.STATUSES or set(L.FINISHED) | set(L.PENDING) | {"open", "exit pending"} == set(L.STATUSES), "every status is finished, pending or filled")
 check(L.SIGNALS_AFTER == "2026-11-13" and L.COST_PCT == 0.40 and L.READ_AT == 60 and abs(L.W.COST - 0.004) < 1e-15, "dates and constants")
 
 
@@ -55,6 +58,21 @@ r = L.read_lane(conc, ref_low); check(r["ready"] and r["net_pct_per_trade_withou
 few_days = [mk("C", i, 3.0 + rng.normal(0, 1), day=f"2027-01-{1 + i % 10:02d}") for i in range(60)]
 r = L.read_lane(few_days, [mk("R", i, -5.0, day=f"2027-01-{1 + i % 10:02d}") for i in range(60)]); check(r["ready"] and r["own_net_pct_per_evening"] is None and not r["keep"], "no range under 20 evenings: not kept")
 r = L.read_lane(good); check(r["ready"] and "keep" not in r, "reference / control lanes are not kept or dropped")
+# finality guard: an earlier-signal row still pending could fill later and displace one of the first 60
+cut = good[-1]["signal_date"]; early = good[10]["signal_date"]
+for st in L.PENDING:
+    pend = {"lane": "C", "sym": "LATEFILL", "signal_date": early, "status": st}
+    r = L.read_lane(good + [pend], ref); check(not r["ready"] and r["pending_on_or_before_cutoff"] == 1, f"pending '{st}' before the cut-off blocks the read")
+    r = L.read_lane(good + [dict(pend, signal_date=cut)], ref); check(not r["ready"], f"pending '{st}' on the cut-off evening blocks the read")
+r = L.read_lane(good + [{"lane": "C", "sym": "LATER", "signal_date": "2099-01-01", "status": "order working"}], ref); check(r["ready"], "pending after the cut-off does not block")
+for st in ("expired", "not working", "no confirmation", "not taken"):
+    r = L.read_lane(good + [{"lane": "C", "sym": "DEAD", "signal_date": early, "status": st}], ref); check(r["ready"], f"finished unfilled row '{st}' does not block")
+# the displacement itself: once that row fills (here a big loss), it enters the 60 and the 60th trade drops out
+filled_late = mk("C", 10, -40.0, day=early, sym="LATEFILL"); filled_late["fill_date"] = early
+r_without = L.read_lane(good, ref); r_with = L.read_lane(good + [filled_late], ref)
+check(r_with["ready"] and r_with["mean_net_pct_per_trade"] < r_without["mean_net_pct_per_trade"] - 0.5, "the late fill displaces the 60th trade and changes the read")
+r = L.read_lane(good, ref + [{"lane": "R", "sym": "REFPEND", "signal_date": early, "status": "waiting for confirmation"}])
+check(not r["ready"] and r["reference_pending_on_or_before_cutoff"] == 1, "a pending reference row before the cut-off blocks (b)")
 check(L.exit_words(0, True, None, "X3", 3).startswith("opened under") and L.exit_words(1, False, "time stop", "X4", 7).startswith("not up 3%")
       and L.exit_words(2, False, None, "X3", 39).startswith("40 sessions: sold at the close"), "exit words")
 print(f"fast checks: {n_ok} passed")

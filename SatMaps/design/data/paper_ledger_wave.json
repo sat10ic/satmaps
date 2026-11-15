@@ -2,11 +2,24 @@
  "_meta": {
   "built_by": "web/tools/paper_ledger_wave.py",
   "session": "2026-11-13",
-  "built_utc": "2026-11-14T10:53:55Z",
+  "built_utc": "2026-11-15T00:49:47Z",
   "frozen_on": "2026-11-14",
   "signals_after": "2026-11-13",
-  "fingerprint": "017e9decdd329df0",
+  "fingerprint": "fecb515537d23480",
   "paper_only": true,
+  "fingerprint_history": [
+   {
+    "fingerprint": "017e9decdd329df0",
+    "from": "2026-11-14",
+    "to": "2026-11-15"
+   },
+   {
+    "fingerprint": "fecb515537d23480",
+    "from": "2026-11-15",
+    "reason": "finality guard added to the read rule (audit finding): a pending row with an earlier signal could fill later and displace one of the first 60; changed with 0 rows in every lane, before any signal existed (first possible signal: the evening of 16 Nov 2026)"
+   }
+  ],
+  "vol_trail_note": "VOL_TRAIL is a reported control, never kept or dropped: its first 60 trades may fall on fewer than 20 signal evenings (the pool is large), so no 90% range may form; only its per-trade means are shown beside C3R_TRAIL's",
   "status": "EXPLORATORY candidates: the study (576 cells) found no edge; these lanes let sessions after 13 Nov 2026 judge them",
   "lanes": {
    "C3R_REF": {
@@ -77,7 +90,7 @@
   "bound": "buy-stop fill day (E1 lanes): the pessimistic bound (the fill bar's low counts against the stop; a fill bar opening at or under the stop sells at that open) is the headline; the optimistic bound (wave_core.walk opt=True) is recorded beside it. E3 enters at an open: one bound",
   "forward_difference_from_study": "E3 only: the study refused E3 entries later than session T-40 of its store (so every trade had 40 sessions); forward, an entry on any printed session is taken (wave_core.entry_e3 last_entry = T) and walked as sessions print. Everything else as the study",
   "control": "same recipe, same signal evening, on every universe stock of that evening in the row's normal-day band (combo_core.adr_band of wave_core.adr_all on the signal evening): mean net % of entry and mean net R of that band's filled trades (pessimistic bound), used only with 3+ trades (the study's same-volatility control); known once 50 sessions have printed after the evening",
-  "read_rule": "Each lane is read once, on its first 60 filled trades in signal-date order (then fill date, then symbol), when all 60 have closed. Unit: net % of entry per trade after the 0.40% cost, pessimistic bound. A candidate lane (C3R_TRAIL, C3R_TRAIL_NOTIME, COMBO_CONFIRM_TRAIL) is KEPT only if all three hold: (a) its mean net % of entry per trade has a 90% range above zero (asym_core.boot over the series of signal-evening means: 10-session blocks, 2,000 draws, seed 11); (b) it beats its pool's reference lane (C3R_REF, COMBO_REF): the per-evening difference of mean net % (candidate minus reference, evenings up to the 60th trade's signal evening where both have trades) has a 90% range above zero, read only when every reference trade of those evenings has closed; (c) its mean net % per trade without every trade of its five best stocks (largest summed gross % of entry, the study's top-five rule) is above zero. A range that cannot be formed (fewer than 20 evenings) is not above zero. Otherwise DROPPED. Reference lanes and VOL_TRAIL are reported at the same read but are not kept or dropped; VOL_TRAIL beside C3R_TRAIL (same recipe) says whether the recipe or the pool does the work. Set 14 Nov 2026, before any signal of these lanes existed.",
+  "read_rule": "Each lane is read once, on its first 60 filled trades in signal-date order (then fill date, then symbol), when all 60 have closed AND no row of the lane with a signal date on or before the 60th trade's signal date is still pending (waiting, order working, waiting for confirmation, entry next open), since such a row could still fill and displace one of the 60 (finality guard, added 15 Nov 2026). Unit: net % of entry per trade after the 0.40% cost, pessimistic bound. A candidate lane (C3R_TRAIL, C3R_TRAIL_NOTIME, COMBO_CONFIRM_TRAIL) is KEPT only if all three hold: (a) its mean net % of entry per trade has a 90% range above zero (asym_core.boot over the series of signal-evening means: 10-session blocks, 2,000 draws, seed 11); (b) it beats its pool's reference lane (C3R_REF, COMBO_REF): the per-evening difference of mean net % (candidate minus reference, evenings up to the 60th trade's signal evening where both have trades) has a 90% range above zero, read only when every reference trade of those evenings has closed and no reference row of those evenings is still pending; (c) its mean net % per trade without every trade of its five best stocks (largest summed gross % of entry, the study's top-five rule) is above zero. A range that cannot be formed (fewer than 20 evenings) is not above zero. Otherwise DROPPED. Reference lanes and VOL_TRAIL are reported at the same read but are not kept or dropped; VOL_TRAIL beside C3R_TRAIL (same recipe) says whether the recipe or the pool does the work. Set 14 Nov 2026, before any signal of these lanes existed.",
   "loader": "tools/research/chain_fix_rerun.load_panel_chainfix (stalk_core.load_panel with the adjusted chain carried across missing sessions), as the study",
   "rules_from": "web/tools/wave_core.py (entry_e1, entry_e3, stop_levels, windows, walk), combo_core (evening_flags, pool_member, first_entry, standing_order, adr_band), explosion_core.universe_mask, stalk_core.score_day: imported, not re-implemented",
   "wave_core_md5": "ecf2907856e5badabecdaec2dad95927",

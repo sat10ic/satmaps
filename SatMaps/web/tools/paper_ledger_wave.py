@@ -53,18 +53,22 @@ CONTROL_RULE = ("same recipe, same signal evening, on every universe stock of th
                 "wave_core.adr_all on the signal evening): mean net % of entry and mean net R of that band's filled trades (pessimistic bound), used "
                 "only with 3+ trades (the study's same-volatility control); known once 50 sessions have printed after the evening")
 READ_AT = 60
-READ_RULE = ("Each lane is read once, on its first 60 filled trades in signal-date order (then fill date, then symbol), when all 60 have closed. "
-             "Unit: net % of entry per trade after the 0.40% cost, pessimistic bound. A candidate lane (C3R_TRAIL, C3R_TRAIL_NOTIME, COMBO_CONFIRM_TRAIL) "
+READ_RULE = ("Each lane is read once, on its first 60 filled trades in signal-date order (then fill date, then symbol), when all 60 have closed AND no row of the lane with a "
+             "signal date on or before the 60th trade's signal date is still pending (waiting, order working, waiting for confirmation, entry next "
+             "open), since such a row could still fill and displace one of the 60 (finality guard, added 15 Nov 2026). Unit: net % of entry per trade after the 0.40% cost, pessimistic bound. A candidate lane (C3R_TRAIL, C3R_TRAIL_NOTIME, COMBO_CONFIRM_TRAIL) "
              "is KEPT only if all three hold: (a) its mean net % of entry per trade has a 90% range above zero (asym_core.boot over the series of "
              "signal-evening means: 10-session blocks, 2,000 draws, seed 11); (b) it beats its pool's reference lane (C3R_REF, COMBO_REF): the "
              "per-evening difference of mean net % (candidate minus reference, evenings up to the 60th trade's signal evening where both have trades) "
-             "has a 90% range above zero, read only when every reference trade of those evenings has closed; (c) its mean net % per trade without "
+             "has a 90% range above zero, read only when every reference trade of those evenings has closed and no reference row of those evenings is still pending; (c) its mean net % per trade without "
              "every trade of its five best stocks (largest summed gross % of entry, the study's top-five rule) is above zero. A range that cannot be "
              "formed (fewer than 20 evenings) is not above zero. Otherwise DROPPED. Reference lanes and VOL_TRAIL are reported at the same read but "
              "are not kept or dropped; VOL_TRAIL beside C3R_TRAIL (same recipe) says whether the recipe or the pool does the work. Set 14 Nov 2026, "
              "before any signal of these lanes existed.")
 CTRL_AFTER = 50
-FINGERPRINT = "017e9decdd329df0"
+PENDING = ("waiting", "order working", "waiting for confirmation", "entry next open")     # a row that may still fill
+FINGERPRINT = "fecb515537d23480"
+FINGERPRINT_HISTORY = [{"fingerprint": "017e9decdd329df0", "from": "2026-11-14", "to": "2026-11-15"},
+                       {"fingerprint": None, "from": "2026-11-15", "reason": "finality guard added to the read rule (audit finding): a pending row with an earlier signal could fill later and displace one of the first 60; changed with 0 rows in every lane, before any signal existed (first possible signal: the evening of 16 Nov 2026)"}]
 # ==================================================================================================================================
 import hashlib, inspect, json, sys, warnings
 from datetime import datetime, timezone
@@ -159,10 +163,15 @@ def read_lane(rows, ref_rows=None):
            "mean_net_R_closed": round(float(np.mean([r["net_R"] for r in allc])), 4) if allc else None}
     ready = len(cl) == READ_AT
     ref = None
+    if ready:
+        last = co[-1]["signal_date"]
+        res["pending_on_or_before_cutoff"] = sum(r["status"] in PENDING and r["signal_date"] <= last for r in rows)
+        ready = res["pending_on_or_before_cutoff"] == 0
     if ready and ref_rows is not None:
-        last = co[-1]["signal_date"]; ref = [r for r in ref_rows if r.get("fill_date") and r["signal_date"] <= last]
+        ref = [r for r in ref_rows if r.get("fill_date") and r["signal_date"] <= last]
         res["reference_trades_to_close"] = sum(r["status"] != "closed" for r in ref)
-        ready = res["reference_trades_to_close"] == 0
+        res["reference_pending_on_or_before_cutoff"] = sum(r["status"] in PENDING and r["signal_date"] <= last for r in ref_rows)
+        ready = res["reference_trades_to_close"] == 0 and res["reference_pending_on_or_before_cutoff"] == 0
     res["ready"] = ready
     if not ready: return res
     own = day_means(cl); a = A.boot(list(own.values()))
@@ -185,7 +194,7 @@ RULE_FUNCS = (build_ctx, pool_flags, recipe_trades, walk_trades, control_bands, 
 
 
 def fingerprint():
-    parts = (LANES, POOLS, SIGNALS_AFTER, UNIT, NO_ADD, COST_PCT, HORIZON_WORDS, BOUND, FORWARD_DIFF, CONTROL_RULE, READ_RULE, READ_AT, CTRL_AFTER,
+    parts = (LANES, POOLS, PENDING, SIGNALS_AFTER, UNIT, NO_ADD, COST_PCT, HORIZON_WORDS, BOUND, FORWARD_DIFF, CONTROL_RULE, READ_RULE, READ_AT, CTRL_AFTER,
              dict(W.WORDS), W.HORIZON, W.LB, W.COST, W.VALID, W.TRIG_X, W.CONF_UP, W.CONF_VOL, W.CONF_WIN, W.S2_ADR, W.S3_FREE, W.X3_ADR, W.X4_K, W.X4_MIN,
              K.GAP, K.T_STAGE0, K.ADR_BANDS, K.PP_ACC, K.PP_DS_PP, K.PP_TK, K.MA_N, K.MA_MIN, K.SLOPE_LAG, A.FLOOR_ADR, A.CEIL_ADR, A.COST, X.MIN_PRICE,
              md5(H / "wave_core.py"), md5(H / "asym_core.py"),
@@ -357,6 +366,8 @@ def run(cut, side, out_paths, old_path):
         summary.append(s)
     out = {"_meta": {"built_by": "web/tools/paper_ledger_wave.py", "session": dates[-1], "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                      "frozen_on": "2026-11-14", "signals_after": after, "fingerprint": FINGERPRINT, "paper_only": True,
+                     "fingerprint_history": [dict(h, fingerprint=h["fingerprint"] or FINGERPRINT) for h in FINGERPRINT_HISTORY],
+                     "vol_trail_note": "VOL_TRAIL is a reported control, never kept or dropped: its first 60 trades may fall on fewer than 20 signal evenings (the pool is large), so no 90% range may form; only its per-trade means are shown beside C3R_TRAIL's",
                      "status": "EXPLORATORY candidates: the study (576 cells) found no edge; these lanes let sessions after 13 Nov 2026 judge them",
                      "lanes": LANES, "pools": POOLS, "recipe_words": dict(W.WORDS), "unit": UNIT, "no_add": NO_ADD, "cost_pct": COST_PCT, "horizon": HORIZON_WORDS,
                      "bound": BOUND, "forward_difference_from_study": FORWARD_DIFF, "control": CONTROL_RULE, "read_rule": READ_RULE,
