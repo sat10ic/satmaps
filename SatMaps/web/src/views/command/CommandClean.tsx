@@ -26,7 +26,7 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "./command-clean.css";
 import { FreshBuyersCard, FreshLead } from "@/views/clean/FreshCards";
-import { AxisChips } from "@/views/clean/FreshCards";
+import { AxisBackdrop, AxisChips, MarketBackdrop } from "@/views/clean/FreshCards";
 import { SecHead } from "@/views/clean/dates";
 
 type Strip = { state: { router?: string; phase?: string; small_mid_state?: string; effective_state?: string | null }; tonight_mood?: { mood?: string } | null; lanes?: DeskLane[] | null };
@@ -96,7 +96,7 @@ export function CommandClean(p: CommandCleanProps) {
 
       <div className="dc-grid">
         <Card el="CC-RANKED" span="is-12" title={!P ? "1 · Who stood out today?" : !rows.length ? "1 · Quiet day: no stock stood out" : `1 · ${rows.length} stocks ${stood} today${top ? `; most common sign: ${SIGN_NAME[top.key]} (${top.n})` : ""}`}
-          sub={P && rows.length ? "Each square is one of ten signs, measured against the stock’s own normal; teal = on today" : undefined}
+          sub={P && rows.length ? <>Each square is one of ten signs, measured against the stock’s own normal; teal = on today · <MarketBackdrop el="CC-AXES-MARKET" /></> : undefined}
           side={P && rows.length > p.cut ? <Seg label="How many names" value={scope} set={setScope} options={[["top", `Top ${p.cut}`], ["all", `All ${rows.length}`]]} /> : undefined}>
           <Finding id="sign_delivery" />
           <Finding id="sign_volume" />
@@ -181,6 +181,7 @@ function Ranked({ P, rows, fp, tally, cut, scope, setScope, drFor, drm, replay, 
                 <b className={r.graded == null ? "is-none" : ""}>{r.graded == null ? "none" : r.graded.toFixed(0)}</b>{r.ready && <em className="cc-rl" data-share="label">ready list</em>}
               </span>
               <AxisChips sym={r.s} el="CC-AXES" />
+              <AxisBackdrop sym={r.s} el="CC-AXES-BACKDROP" line />
             </li>);
         })}
       </ol>

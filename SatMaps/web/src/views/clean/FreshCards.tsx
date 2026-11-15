@@ -153,6 +153,14 @@ interface StockAxes {
 export function useAxes() { return useFile<StockAxes>("stock_axes.json", (j) => !!j && typeof j === "object" && (!!j.rows || !!j.market)); }
 const ST3 = ["rising", "choppy", "falling"] as const;
 
+/** REGIME_TRANSITION_TABLE on the strip: "Choppy has held 5 sessions; stayed the same next session 82 of 100 times (120 of 146)."
+ *  The diagonal cell of the next-session table for the current state (stock_axes.json market block). */
+export function holdSentence(m: StockAxes["market"]): string | null {
+  const c = m?.current_run, st = c?.state ?? m?.state; if (!st) return null;
+  const T = m?.next_session?.[st], d = T?.to?.[st];
+  if (!isNum(d?.p) || !isNum(d?.count) || !isNum(T?.from_count)) return null;
+  return `${cap1(st)} has held ${c?.sessions ?? "?"} sessions; stayed the same next session ${Math.round(d!.p! * 100)} of 100 times.`;
+}
 /** "Choppy spells usually last about 4 sessions; 8 of the 11 that got this far went longer." */
 export function runSentence(m: StockAxes["market"]): string | null {
   const c = m?.current_run; if (!c?.state || !isNum(c.median_past_run)) return null;
@@ -200,11 +208,12 @@ export function MarketAxesCard({ el = "MC-AXES", span = "is-5" }: { el?: string;
       {A === undefined ? <NotBuilt what="stock_axes.json" loading /> : !m ? <NotBuilt what="stock_axes.json market block" /> : <>
         {rl ? <RunStrip rl={rl} now={m.current_run?.sessions} state={state} /> : <p className="dc-empty" data-missing="1">No completed {state} spells in the file.</p>}
         <p className="fz-say" data-el="MC-AXES-SAY">{runSentence(m) ?? "Run lengths not in the file."}</p>
+        {holdSentence(m) && <p className="fz-say is-hold" data-el="MC-AXES-HOLD" title={`${m.next_session?.[m.current_run?.state ?? m.state ?? ""]?.to?.[m.current_run?.state ?? m.state ?? ""]?.count ?? "?"} of ${m.next_session?.[m.current_run?.state ?? m.state ?? ""]?.from_count ?? "?"} sessions: the diagonal of the next-session table below for the current state (how often a session in this state was followed by one in the same state, since the scoring began).`}>{holdSentence(m)}</p>}
         <div className="fz-grids"><Grid T={m.next_session} label="Next session" el="MC-AXES-NEXT1" /><Grid T={m.ahead_5_sessions} label="5 sessions later" el="MC-AXES-NEXT5" /></div>
-        <p className="fz-sub2" title={m.thin_rule}>Counts of past sessions · stronger shade = more often · grey, dotted = under 20 cases, rough</p>
-        {s && <div className="fz-stop" data-el="MC-AXES-STOP" data-hit={s.hit_within_3_pct ?? ""} data-q1={nm?.q1_pct ?? ""} data-q3={nm?.q3_pct ?? ""} data-word={s.word ?? ""} title={`How ordinary day-to-day noise treated a tight stop lately; nothing on this card is tested (the study of tight stops is in LAB). Rule ${s.rule ?? ""}; ${s.hits ?? "?"} of ${s.entries ?? "?"} tight stops.`}>
+        <p className="fz-sub2" title={m.thin_rule}>Counts of past sessions · darker = more often · dotted = under 20 cases, rough</p>
+        {s && <div className="fz-stop" data-el="MC-AXES-STOP" data-hit={s.hit_within_3_pct ?? ""} data-q1={nm?.q1_pct ?? ""} data-q3={nm?.q3_pct ?? ""} data-word={s.word ?? ""} title={`How ordinary day-to-day noise treated a tight stop lately; nothing on this card is tested (the study of tight stops is in LAB). Rule ${s.rule ?? "not named"}; ${s.hits ?? "?"} of ${s.entries ?? "?"} tight stops. Read from stock_axes.json (market block); writing it nightly into market_state.json is a local-machine item.`}>
           <span className="fz-stop-t"><i style={{ left: sx(nm?.q1_pct), width: `${isNum(nm?.q1_pct) && isNum(nm?.q3_pct) ? clamp(nm!.q3_pct!, 0, 100) - clamp(nm!.q1_pct!, 0, 100) : 0}%` }} /><b style={{ left: sx(s.hit_within_3_pct) }} /></span>
-          <span className="fz-stop-s">Tight stops were hit {isNum(s.hit_within_3_pct) ? Math.round(s.hit_within_3_pct) : "?"} of 100 times within 3 sessions this month (usually {isNum(nm?.q1_pct) ? Math.round(nm!.q1_pct!) : "?"}–{isNum(nm?.q3_pct) ? Math.round(nm!.q3_pct!) : "?"}): {s.word ?? "not read"}. Day-to-day noise only, nothing tested.</span>
+          <span className="fz-stop-s">Tight stops were hit {isNum(s.hit_within_3_pct) ? Math.round(s.hit_within_3_pct) : "?"} of 100 times within 3 sessions this month (usually {isNum(nm?.q1_pct) ? Math.round(nm!.q1_pct!) : "?"}–{isNum(nm?.q3_pct) ? Math.round(nm!.q3_pct!) : "?"}): <b className="fz-stop-w" data-el="MC-AXES-STOP-WORD" data-rule={s.rule ?? ""} title={`Rule ${s.rule ?? "not named"} (stock_axes.json market.stop_trust). The nightly market_state.json field is a local-machine item.`}>{s.word ?? "not read"}</b>. Day-to-day noise only, nothing tested.</span>
         </div>}
       </>}
     </Card>);
@@ -355,10 +364,11 @@ export function FreshListingsCard({ el = "IC-FRESH", span = "is-12", onOpen }: {
 const L4WORD = (s: string | null | undefined) => { const m = /\b(leading|middle|lagging)$/.exec(s ?? ""); return m ? m[1]! : null; };
 const BASEW: Record<string, string> = { UP_BASE: "up-base", DOWN_BASE: "down-base" };
 const GW: Record<string, string> = { compressed: "moves compressed", normal: "moves normal", expanded: "moves expanded" };
-export interface AxisChip { axis: string; word: string; text: string; title: string }
-/** the chips for one stock, in a fixed order; a missing part gives no chip */
-export function axisChips(r: AxRow | undefined): AxisChip[] {
-  if (!r) return [];
+export interface AxisChip { axis: string; word: string; text: string; title: string; viz?: ReactNode }
+/** the chips for one stock, in a fixed order; a missing part gives no chip. t = the stock's tool readings (tool_signals_daily.json) */
+export function axisChips(r: AxRow | undefined, t?: ToolRow, mkt?: ToolMarket): AxisChip[] {
+  const tc = toolChips(t, mkt);
+  if (!r) return tc;
   const out: AxisChip[] = [], rv = r.rs_velocity, st = r.stop_trust, g = r.garch, b = r.base, dv = r.dvwap120, L4 = L4WORD(r.backdrop?.layers?.L4), grp = r.backdrop?.group;
   if (rv?.word) out.push({ axis: "rs", word: rv.word, text: `strength ${rv.word}`, title: `Strength rank ${f1(rv.now, 0)} of 100 now, ${f1(rv.then, 0)} 20 sessions ago (${sg(rv.rs_change_20d)} points)` });
   if (b?.label && BASEW[b.label]) out.push({ axis: "base", word: b.label, text: BASEW[b.label]!, title: b.label === "UP_BASE" ? "This weekly base is higher than the last one." : `This weekly base is lower than the last one${b.detail ? ` (${b.detail.toLowerCase().replace(/_/g, " ")})` : ""}.` });
@@ -366,33 +376,114 @@ export function axisChips(r: AxRow | undefined): AxisChip[] {
   if (st?.word && isNum(st.hit_within_3_pct)) out.push({ axis: "stop", word: st.word, text: `tight stop ${st.word === "coin-flip" ? "a coin-flip" : st.word}: ${Math.round(st.hit_within_3_pct)} of 100 hit within 3 sessions`, title: `A tight stop was hit ${st.hits ?? "?"} of ${st.entries ?? "?"} times within 3 sessions; a typical liquid stock ${f1(st.liquid_median_pct, 0)} of 100. Day-to-day noise against a tight stop, nothing tested.` });
   if (isNum(dv?.close_vs_pct)) out.push({ axis: "cost", word: String(dv!.close_vs_pct), text: `${f1(Math.abs(dv!.close_vs_pct!))}% ${dv!.close_vs_pct! >= 0 ? "above" : "below"} delivery cost`, title: `Delivered shares of the last 120 sessions cost about ₹${px2(dv!.value)} on average; tonight's close is ${sg(dv!.close_vs_normal_days)} normal days from it` });
   if (L4) out.push({ axis: "group", word: L4, text: `group ${L4}`, title: grp?.name ? `${grp.name}: ${grp.rank ?? "?"} of ${grp.of ?? "?"} groups tonight` : "own group" });
+  return [...out, ...tc];
+}
+/* a row holds at most six chips (16 Nov 2026 decision): visible = strength direction, weekly base, stop word, group state, pace against the
+   market, activity surge (only when on); the volatility word and the delivery-cost distance move to the row's hover / expand */
+export const ROW_AXES = ["rs", "base", "stop", "group", "mswing", "reactor"] as const;
+export function rowChips(cs: AxisChip[]): { shown: AxisChip[]; hidden: AxisChip[] } {
+  const shown = ROW_AXES.flatMap((a) => cs.filter((c) => c.axis === a)).slice(0, 6);
+  return { shown, hidden: cs.filter((c) => !shown.includes(c)) };
+}
+
+/* ================= tool readings (tool_signals_daily.json: Mswing, MBI-EM, Reactor; described, not tested as an edge) ================= */
+export interface ToolRow { mswing?: number | null; mswing_line?: number | null; vs_market?: number | null; vs_market_chg20?: number | null; reactor?: number | null; reactor_surge?: boolean | null; reactor_dir?: string | null; reactor_surges_40?: unknown }
+export interface ToolMarket {
+  session?: string; market_mswing?: number | null; market_mswing_chg20?: number | null; market_mswing_line?: number | null;
+  mbi?: { state?: string | null; score?: number | null; warning_day?: boolean | null; universe_n?: number; components?: Record<string, { colour?: string; value?: number | null } | undefined>; not_scored?: Record<string, string> };
+  mbi_history?: unknown[];
+}
+export interface ToolSignals { _meta?: { session?: string; definitions?: Record<string, string>; what_this_is_not?: string; study?: string }; market?: ToolMarket; stocks?: Record<string, ToolRow | undefined> }
+export function useToolSignals() { return useFile<ToolSignals>("tool_signals_daily.json", (j) => !!j && typeof j === "object" && (!!j.market || !!j.stocks)); }
+export const REACTOR_SURGE = 5;
+const DIRW: Record<string, string> = { A: "accumulation", D: "distribution" };
+/** pace against the market (Mswing minus market Mswing) and, on a surge day, the activity surge */
+export function toolChips(t: ToolRow | undefined, mkt?: ToolMarket): AxisChip[] {
+  if (!t) return [];
+  const out: AxisChip[] = [], vm = t.vs_market, ch = t.vs_market_chg20;
+  if (isNum(vm)) {
+    const w = vm > 0 ? "faster" : vm < 0 ? "slower" : "same";
+    const arrow = isNum(ch) ? (ch > 0 ? "▲" : ch < 0 ? "▼" : "") : "";
+    out.push({ axis: "mswing", word: w, text: `${w === "same" ? "same pace as" : `moves ${w} than`} the market${arrow ? ` ${arrow}` : ""}`,
+      title: `Mswing (the 20-session move per session plus the 50-session move per session): this stock ${sg(t.mswing, 2)}, the market ${sg(mkt?.market_mswing, 2)}; gap ${sg(vm, 2)}${isNum(ch) ? `, ${ch > 0 ? "up" : ch < 0 ? "down" : "unchanged"} ${f1(Math.abs(ch), 2)} over 20 sessions (${arrow || "="})` : ""}. A description; nothing tested.`,
+      viz: <PaceMini s={t.mswing} m={mkt?.market_mswing} /> });
+  }
+  if (t.reactor_surge && isNum(t.reactor)) {
+    const d = DIRW[t.reactor_dir ?? ""] ?? null;
+    out.push({ axis: "reactor", word: t.reactor_dir ?? "surge", text: `activity surge ${f1(t.reactor)}${d ? ` · ${d}` : ""}`,
+      title: `Reactor Scale ${f1(t.reactor)} today (a usual day is about 3.2; ${REACTOR_SURGE} or more is a surge): trade size and delivery share against its last 20 regular sessions. ${d ? `${cap1(d)} = closed ${t.reactor_dir === "A" ? "above" : "at or below"} the day's average price; it says how the day closed, not who traded.` : ""} A description; nothing tested.`,
+      viz: <ReactorMini v={t.reactor} /> });
+  }
   return out;
 }
-export function AxisChips({ sym, el = "AX-CHIPS", max }: { sym: string; el?: string; max?: number }) {
-  const A = useAxes(), r = A?.rows?.[sym];
-  if (!A || !r) return null;
-  const cs = axisChips(r), shown = max ? cs.slice(0, max) : cs;
+/** two small bars on one signed scale: the stock's Mswing (ink) and the market's (grey) */
+function PaceMini({ s, m }: { s: N; m: N }) {
+  const max = Math.max(0.5, Math.abs(isNum(s) ? s : 0), Math.abs(isNum(m) ? m : 0));
+  return <span className="fz-pace" aria-hidden="true"><i className="is-s" style={isNum(s) ? dvStyle(s, max) : undefined} /><i className="is-m" style={isNum(m) ? dvStyle(m, max) : undefined} /></span>;
+}
+const RMAX = 15;
+function ReactorMini({ v }: { v: N }) {
+  return <span className="fz-rmini" aria-hidden="true"><i style={{ width: `${isNum(v) ? (clamp(v, 0, RMAX) / RMAX) * 100 : 0}%` }} /><em style={{ left: `${(REACTOR_SURGE / RMAX) * 100}%` }} /></span>;
+}
+/** a stock's chips. mode "row" (COMMAND rows, SETUPS cards, watch cards): six fixed slots in ROW_AXES order (an empty slot keeps the
+ *  place, so on COMMAND's table each meaning sits in the same column on every row), the rest in the hover and as hidden chips; a stock
+ *  outside stock_axes.json says so once, muted. mode "more": only the chips a row hides (for the row's expanded view) */
+export function AxisChips({ sym, el = "AX-CHIPS", mode = "row" }: { sym: string; el?: string; mode?: "row" | "more" }) {
+  const A = useAxes(), T = useToolSignals(), r = A?.rows?.[sym], t = T?.stocks?.[sym];
+  const outside = !!A && !!A.rows && !r;
+  if (!r && !t && !outside) return null;
+  const { shown, hidden } = rowChips(axisChips(r, t, T?.market));
+  if (mode === "more") return hidden.length ? <p className="fz-ax is-more" data-el={el} data-ax-sym={sym}>{hidden.map((c) => <Chip key={c.axis} c={c} />)}</p> : null;
+  const sent = r?.backdrop?.sentence ?? "";
   return (
-    <p className="fz-ax" data-el={el} data-ax-sym={sym} data-session={A._meta?.session ?? ""} title={r.backdrop?.sentence ?? ""}>
-      {shown.map((c) => <span key={c.axis} className="fz-axc" data-share="label" data-axis={c.axis} data-word={c.word} title={c.title}>{c.text}</span>)}
+    <p className="fz-ax is-slots" data-el={el} data-ax-sym={sym} data-session={A?._meta?.session ?? ""} data-tool-session={T?._meta?.session ?? ""} data-visible={shown.length} data-outside={outside ? 1 : undefined}
+      title={`${sent}${hidden.length ? `${sent ? "\n" : ""}Also: ${hidden.map((c) => c.text).join(" · ")}` : ""}`}>
+      {outside && <span className="fz-axc is-out" data-el="AX-OUTSIDE" data-share="label" title={`${sym} is not in stock_axes.json tonight (liquid stocks only: 20-session median turnover ₹5 crore or more, funds removed), so it has no strength, base, stop or group reading.`}>not in tonight’s liquid list</span>}
+      {ROW_AXES.map((a) => { if (outside && a !== "mswing" && a !== "reactor") return null; const c = shown.find((x) => x.axis === a); return c ? <Chip key={a} c={c} /> : <span key={a} className="fz-axs" data-axis={a} data-empty="1" aria-hidden="true" />; })}
+      {hidden.map((c) => <Chip key={c.axis} c={c} hidden />)}
     </p>);
 }
+function Chip({ c, hidden }: { c: AxisChip; hidden?: boolean }) {
+  return <span className={`fz-axc${c.viz ? " has-viz" : ""}`} data-share="label" data-axis={c.axis} data-word={c.word} title={c.title} hidden={hidden} data-hidden={hidden ? 1 : undefined}>{c.viz}<span className="fz-axt">{c.text}</span></span>;
+}
 const BIND: Record<string, string> = { risk: "the risk a trade", notional_25pct: "25% of the account", volume_5pct: "5% of a day’s volume" };
-/** the stock workbench panel: one strip per axis with the stock's position marked, and the three sizing profiles side by side */
-export function AxesPanel({ sym }: { sym: string }) {
+/** the three sizing profiles side by side (stock_axes.json rows[].sizing; spec names ULTRA_HIGH, STANDARD_1PCT, SHADOW_0_5PCT): the Stock
+ *  workbench panel and COMMAND's stock drawer use this one component */
+export function SizingTable({ sym, el }: { sym: string; el: string }) {
   const A = useAxes(), r = A?.rows?.[sym], P = A?.sizing_profiles ?? {};
   const capital = Number((/on Rs ([\d,]+)/.exec(A?._meta?.rules?.SIZING_v1 ?? "")?.[1] ?? "").replace(/,/g, "")) || null;
+  const names = Object.keys(r?.sizing?.profiles ?? P);
+  if (A === undefined) return <div className="fz-size" data-el={el}><NotBuilt what="stock_axes.json" loading /></div>;
+  if (!A || !r) return <div className="fz-size" data-el={el}><p className="dc-empty" data-missing="row">{!A ? "Not built yet (stock_axes.json)." : `${sym} is not in stock_axes.json (liquid stocks only, funds removed), so no size.`}</p></div>;
+  return (
+        <div className="fz-size" data-el={el} data-sym={sym}>
+          <p className="fz-grid-h">Size by profile{capital ? ` on ₹${inr(capital)}` : ""}{isNum(r.sizing?.entry) && isNum(r.sizing?.stop) ? <> · plan entry ₹{px2(r.sizing.entry)}, stop ₹{px2(r.sizing.stop)}</> : " · no plan tonight"}</p>
+          {r.sizing?.profiles ? <table className="fz-sz"><thead><tr><th />{names.map((n) => <th key={n} className={P[n]?.role?.startsWith("owner") ? "is-own" : ""} title={`${P[n]?.role ?? ""}${P[n]?.alias_of ? ` · config/risk.json ${P[n]!.alias_of}` : ""}${P[n]?.spec_vs_config ? ` · ${P[n]!.spec_vs_config}` : ""}`}>{n}<i>{isNum(P[n]?.risk_per_trade_pct) ? `${P[n]!.risk_per_trade_pct}% a trade` : ""}</i></th>)}</tr></thead>
+            <tbody>
+              <tr><th>shares</th>{names.map((n) => <td key={n} data-profile={n} data-k="shares">{inr(r.sizing!.profiles![n]?.[0])}</td>)}</tr>
+              <tr><th>rupees</th>{names.map((n) => <td key={n} data-profile={n} data-k="rupees">₹{inr(r.sizing!.profiles![n]?.[1])}</td>)}</tr>
+              <tr><th>cap that binds</th>{names.map((n) => <td key={n} data-profile={n} data-k="binding" data-v={r.sizing!.profiles![n]?.[3] ?? ""}>{BIND[r.sizing!.profiles![n]?.[3] ?? ""] ?? r.sizing!.profiles![n]?.[3] ?? "–"}</td>)}</tr>
+            </tbody></table> : <p className="dc-empty" data-missing="1">No plan tonight, so no size.</p>}
+        </div>
+  );
+}
+/** the stock workbench panel: one strip per axis with the stock's position marked, and the three sizing profiles side by side */
+export function AxesPanel({ sym }: { sym: string }) {
+  const A = useAxes(), r = A?.rows?.[sym], T = useToolSignals(), t = T?.stocks?.[sym], mk = T?.market;
+  const pm = Math.max(0.5, ...[t?.mswing, mk?.market_mswing].filter(isNum).map(Math.abs));
   const strips: { k: string; label: string; v: N; ref?: N; lo: number; hi: number; say: string; refSay?: string }[] = r ? [
     { k: "rs", label: "Strength rank", v: r.rs_velocity?.now, ref: r.rs_velocity?.then, lo: 0, hi: 100, say: r.rs_velocity?.word ? `${r.rs_velocity.word}, ${sg(r.rs_velocity.rs_change_20d, 0)} in 20 sessions` : isNum(r.rs_velocity?.now) ? `${f1(r.rs_velocity!.now, 0)} of 100; no reading 20 sessions ago` : "not read", refSay: "20 sessions ago" },
     { k: "stop", label: "Tight stop hit within 3 sessions", v: r.stop_trust?.hit_within_3_pct, ref: r.stop_trust?.liquid_median_pct, lo: 0, hi: 100, say: r.stop_trust?.word ? `${r.stop_trust.word}: ${r.stop_trust.hits ?? "?"} of ${r.stop_trust.entries ?? "?"} times` : "not read", refSay: "typical liquid stock" },
     { k: "vol", label: "Daily moves against its own year", v: r.garch?.status === "ok" ? r.garch.pctile_own_250 : null, lo: 0, hi: 100, say: r.garch?.status === "ok" ? `${r.garch.word}, expected move ${f1(r.garch.sigma_pct, 2)}%` : "not enough history yet" },
     { k: "cost", label: "Close against delivery cost (120 sessions)", v: r.dvwap120?.close_vs_pct, ref: 0, lo: -20, hi: 20, say: isNum(r.dvwap120?.close_vs_pct) ? `${sg(r.dvwap120!.close_vs_pct)}% from ₹${px2(r.dvwap120!.value)}` : "not read", refSay: "the cost" },
     { k: "group", label: `Own group${r.backdrop?.group?.name ? `: ${r.backdrop.group.name}` : ""}`, v: isNum(r.backdrop?.group?.rank) && isNum(r.backdrop?.group?.of) && r.backdrop!.group!.of! > 1 ? 100 - ((r.backdrop!.group!.rank! - 1) / (r.backdrop!.group!.of! - 1)) * 100 : null, lo: 0, hi: 100, say: r.backdrop?.group?.rank ? `${L4WORD(r.backdrop.layers?.L4) ?? "rank"}, ${r.backdrop.group.rank} of ${r.backdrop.group.of}` : "not ranked" },
+    /* tool readings (tool_signals_daily.json, 16 Nov): pace against the market, activity (surge line at 5) */
+    { k: "mswing", label: "Pace (Mswing) against the market", v: t?.mswing, ref: mk?.market_mswing, lo: -pm, hi: pm, say: isNum(t?.vs_market) ? `${t!.vs_market! > 0 ? "faster" : t!.vs_market! < 0 ? "slower" : "same pace"}: ${sg(t?.mswing, 2)} vs the market ${sg(mk?.market_mswing, 2)}${isNum(t?.vs_market_chg20) ? `; gap ${t!.vs_market_chg20! > 0 ? "▲" : t!.vs_market_chg20! < 0 ? "▼" : "="} ${f1(Math.abs(t!.vs_market_chg20!), 2)} in 20 sessions` : ""}` : "not in tool_signals_daily.json", refSay: "the market" },
+    { k: "reactor", label: "Activity today (Reactor Scale)", v: t?.reactor, ref: REACTOR_SURGE, lo: 0, hi: RMAX, say: isNum(t?.reactor) ? `${f1(t!.reactor)}${t?.reactor_surge ? ` · surge${DIRW[t.reactor_dir ?? ""] ? `, ${DIRW[t.reactor_dir ?? ""]}` : ""}` : ", no surge"} (surge at ${REACTOR_SURGE})` : "no score today", refSay: `surge line at ${REACTOR_SURGE}` },
   ] : [];
   const pos = (s: { v: N; lo: number; hi: number }, v: N) => (isNum(v) ? `${((clamp(v, s.lo, s.hi) - s.lo) / (s.hi - s.lo)) * 100}%` : null);
-  const names = Object.keys(r?.sizing?.profiles ?? P);
   return (
-    <Card el="ST-AXES" title={r ? `${sym} tonight, described on six axes` : `${sym}: axes`} sub={r ? <span title={r.backdrop?.sentence}>{r.backdrop?.sentence ?? "Descriptive readings; nothing here is tested"}</span> : undefined}>
+    <Card el="ST-AXES" title={r ? `${sym} tonight, described on eight axes` : `${sym}: axes`} sub={r ? <span title={r.backdrop?.sentence}>{r.backdrop?.sentence ?? "Descriptive readings; nothing here is tested"}</span> : undefined}>
       {A === undefined ? <NotBuilt what="stock_axes.json" loading /> : !A ? <NotBuilt what="stock_axes.json" /> : !r ? <p className="dc-empty" data-missing="row">{sym} is not in stock_axes.json (liquid stocks only, funds removed).</p> : <div className="fz-axp" data-sym={sym}>
         <div className="fz-strips">
           {strips.map((s) => { const p = pos(s, s.v), q = pos(s, s.ref); return (
@@ -403,15 +494,7 @@ export function AxesPanel({ sym }: { sym: string }) {
             </div>); })}
           <div className="fz-strip" data-axis="base" data-v={r.base?.label ?? ""}><span className="fz-strip-l">Weekly base</span><span className="fz-strip-w">{r.base?.label ? BASEW[r.base.label] ?? r.base.label : "no current and previous weekly base"}</span><span className="fz-strip-s">{r.base?.label ? (r.base.label === "UP_BASE" ? "higher than the last one" : "lower than the last one") : ""}</span></div>
         </div>
-        <div className="fz-size" data-el="ST-SIZING">
-          <p className="fz-grid-h">Size by profile{capital ? ` on ₹${inr(capital)}` : ""}{isNum(r.sizing?.entry) && isNum(r.sizing?.stop) ? <> · plan entry ₹{px2(r.sizing.entry)}, stop ₹{px2(r.sizing.stop)}</> : " · no plan tonight"}</p>
-          {r.sizing?.profiles ? <table className="fz-sz"><thead><tr><th />{names.map((n) => <th key={n} className={P[n]?.role?.startsWith("owner") ? "is-own" : ""} title={`${P[n]?.role ?? ""}${P[n]?.alias_of ? ` · config/risk.json ${P[n]!.alias_of}` : ""}${P[n]?.spec_vs_config ? ` · ${P[n]!.spec_vs_config}` : ""}`}>{n}<i>{isNum(P[n]?.risk_per_trade_pct) ? `${P[n]!.risk_per_trade_pct}% a trade` : ""}</i></th>)}</tr></thead>
-            <tbody>
-              <tr><th>shares</th>{names.map((n) => <td key={n} data-profile={n} data-k="shares">{inr(r.sizing!.profiles![n]?.[0])}</td>)}</tr>
-              <tr><th>rupees</th>{names.map((n) => <td key={n} data-profile={n} data-k="rupees">₹{inr(r.sizing!.profiles![n]?.[1])}</td>)}</tr>
-              <tr><th>cap that binds</th>{names.map((n) => <td key={n} data-profile={n} data-k="binding" data-v={r.sizing!.profiles![n]?.[3] ?? ""}>{BIND[r.sizing!.profiles![n]?.[3] ?? ""] ?? r.sizing!.profiles![n]?.[3] ?? "–"}</td>)}</tr>
-            </tbody></table> : <p className="dc-empty" data-missing="1">No plan tonight, so no size.</p>}
-        </div>
+        <SizingTable sym={sym} el="ST-SIZING" />
       </div>}
     </Card>);
 }
@@ -423,10 +506,45 @@ export function RunLine(): ReactNode {
   return <p className="fz-runline" data-el="RD-RUNLINE" data-session={A?.market?.session ?? ""} data-median={c!.median_past_run} title={`${s} ${A?.market?.sentence ?? ""}`.trim()}>Usually lasts {c!.median_past_run} sessions.</p>;
 }
 
-/** the one-sentence backdrop of a stock (stock_axes.json), for an expanded row */
-export function AxisBackdrop({ sym, el = "AX-BACKDROP" }: { sym: string; el?: string }) {
+/* the backdrop sentence (stock_axes.json rows[].backdrop.sentence) has three parts: "Market <state> (<n> sessions)" (the same on every row:
+   page-level, said once in the card's sub-line by MarketBackdrop), "its group <name> <word> (<rank> of <of>, <x>% in 20 sessions)" (this
+   stock's own 13 Nov reading: the row face) and "Older readings (<date>): ..." (the row's expand). */
+export function splitBackdrop(s: string | null | undefined): { market: string | null; group: string | null; older: string | null } {
+  if (!s) return { market: null, group: null, older: null };
+  const m = /^(.*?)(?:\.?\s*(Older readings \(.*))?$/.exec(s.trim());
+  const head = (m?.[1] ?? s).replace(/\.$/, ""), older = m?.[2] ?? null, parts = head.split("; ");
+  const g = parts.find((x) => x.startsWith("its group ")) ?? null, mk = parts.find((x) => x.startsWith("Market ")) ?? null;
+  return { market: mk, group: g, older };
+}
+const ORD = (n: number) => { const t = n % 100, u = n % 10; return `${n}${t >= 11 && t <= 13 ? "th" : u === 1 ? "st" : u === 2 ? "nd" : u === 3 ? "rd" : "th"}`; };
+/** the row face: "Group Cables - Electricals lagging: 91st of 97, −9.3% in 20 sessions", at most FACE_MAX characters (the name is cut) */
+export const FACE_MAX = 90;
+export function groupFace(g: string | null): string | null {
+  if (!g) return null;
+  const m = /^its group (.+) (leading|lagging|middle) \((\d+) of (\d+), ([-+]?[\d.]+)% in 20 sessions\)$/.exec(g);
+  if (!m) return g.length > FACE_MAX ? `${g.slice(0, FACE_MAX - 1)}…` : g;
+  const v = Number(m[5]), tail = ` ${m[2]}: ${ORD(Number(m[3]))} of ${m[4]}, ${v < 0 ? MINUS : v > 0 ? "+" : ""}${Math.abs(v).toFixed(1)}% in 20 sessions`;
+  let name = m[1]!; const room = FACE_MAX - "Group ".length - tail.length;
+  if (name.length > room) name = `${name.slice(0, Math.max(8, room - 1)).trimEnd()}…`;
+  return `Group ${name}${tail}`;
+}
+/** the stock's backdrop. line: the row face = its group part only (13 Nov); a click (or the row's expand: full) adds the market and the
+ *  older readings. Without line: the whole sentence (stock workbench). */
+export function AxisBackdrop({ sym, el = "AX-BACKDROP", line, full }: { sym: string; el?: string; line?: boolean; full?: boolean }) {
   const A = useAxes(), s = A?.rows?.[sym]?.backdrop?.sentence;
-  return s ? <p className="fz-axb" data-el={el} data-ax-sym={sym}>{s} <span className="fz-axd">{dShort(A?._meta?.session)}</span></p> : null;
+  const [open, setOpen] = useState(false);
+  if (!s) return null;
+  if (!line) return <p className="fz-axb" data-el={el} data-ax-sym={sym}>{s} <span className="fz-axd">{dShort(A?._meta?.session)}</span></p>;
+  const o = !!full || !!open, P = splitBackdrop(s), face = groupFace(P.group);
+  return <p className={`fz-axb is-line${o ? " is-full" : ""}`} data-el={el} data-ax-sym={sym} data-full={o ? 1 : 0} data-face={face ?? ""} title={s} role="button" tabIndex={0} aria-expanded={o}
+    onClick={(e) => { e.stopPropagation(); setOpen(!open); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(!open); } }}>
+    {o ? <span className="fz-axb-t">{s}</span> : <><span className="fz-axb-t" data-share="label">{face ?? "No group reading tonight"}</span>{P.older && <span className="fz-axb-more" data-share="label" aria-hidden="true"> · older readings ▸</span>}</>}</p>;
+}
+/** the market part of every backdrop sentence, said once in a card's sub-line (stock_axes.json market.current_run) */
+export function MarketBackdrop({ el = "AX-MARKET" }: { el?: string }) {
+  const A = useAxes(), c = A?.market?.current_run, st = c?.state ?? A?.market?.state;
+  if (!st) return null;
+  return <span data-el={el} data-state={st} data-sessions={c?.sessions ?? ""} title="The market part of each stock's backdrop line (stock_axes.json market.current_run); the same for every row, so it is said once here">backdrop {dShort(A?.market?.session ?? A?._meta?.session)}: market {st}{isNum(c?.sessions) ? ` (${c!.sessions} sessions)` : ""}</span>;
 }
 
 /** the page head's sub-line on a page with a fresh section: the newest fact, dated (15 Nov 2026, coordinator gate) */
@@ -444,4 +562,108 @@ export function FreshLead({ kind, el, level }: { kind: "market" | "today" | "gro
   if (kind === "buyers" && B) { sess = B._meta?.session; text = `${dShort(sess)}: ${arr(B.rows).length} stocks show a buying footprint in the daily file; ${B.counts?.tape_presence_2of3 ?? 0} show 2 of 3 tape parts`; }
   if (kind === "listings" && L) { sess = L._meta?.session; text = `${dShort(sess)}: ${L.count ?? arr(L.rows).length} stocks first seen in the daily files over the last ${L._meta?.window_sessions ?? 250} sessions; ${arr<LRow>(L.rows).filter((r) => (r.sessions_since ?? 99) < 10).length} in the last 10`; }
   return <p className="cl-hero fz-lead" data-el={el} data-session={sess ?? ""}>{text ?? "Latest prices loading…"}</p>;
+}
+
+/* ================= MARKET: breadth model (MBI-EM) on <date> (tool_signals_daily.json market.mbi) ================= */
+type ZC = "green" | "white" | "red" | "orange";
+/** a colour zone; gt = the lower edge itself belongs to the zone below (market.py tests "> edge" there) */
+interface Zone { lo: number; hi: number; c: ZC; gt?: boolean }
+/* fable: the colour zones are the manual's (web/tools/teachers/market.py, UM-069/071/072/073/075), copied here because the daily file
+   carries each reading's colour but not the zone edges; tools/ux_overhaul/verify_fresh_clean.cjs checks that every marker sits in a
+   zone of the colour the file gives. Builder follow-up: write the zones into tool_signals_daily.json _meta.
+   Labels in plain reading order (16 Nov audit): ratio readings say "for every 100 ... below / down, N are above / up". */
+export const MBI_PARTS: { k: string; pre: string; post: string; label: string; unit: "ratio" | "pct"; max: number; zones: Zone[] }[] = [
+  { k: "R20", pre: "For every 100 stocks below their 20-day average,", post: "are above it", label: "above their 20-day average, per 100 below it", unit: "ratio", max: 400, zones: [{ lo: 0, hi: 50, c: "red" }, { lo: 50, hi: 75, c: "white" }, { lo: 75, hi: 400, c: "green", gt: true }] },
+  { k: "R50", pre: "For every 100 stocks below their 50-day average,", post: "are above it", label: "above their 50-day average, per 100 below it", unit: "ratio", max: 400, zones: [{ lo: 0, hi: 60, c: "red" }, { lo: 60, hi: 85, c: "white" }, { lo: 85, hi: 400, c: "green", gt: true }] },
+  { k: "4.5R", pre: "For every 100 stocks down 4.5% or more today,", post: "are up 4.5% or more", label: "up 4.5% or more today, per 100 down 4.5% or more", unit: "ratio", max: 600, zones: [{ lo: 0, hi: 50, c: "red" }, { lo: 50, hi: 200, c: "white" }, { lo: 200, hi: 400, c: "green" }, { lo: 400, hi: 600, c: "orange", gt: true }] },
+  { k: "pct_above_10ema", pre: "", post: "of stocks are above their 10-day average", label: "above their 10-day average", unit: "pct", max: 100, zones: [{ lo: 0, hi: 10, c: "orange" }, { lo: 10, hi: 15, c: "green" }, { lo: 15, hi: 100, c: "white" }] },
+  { k: "pct_above_20ema", pre: "", post: "of stocks are above their 20-day average", label: "above their 20-day average", unit: "pct", max: 100, zones: [{ lo: 0, hi: 15, c: "orange" }, { lo: 15, hi: 20, c: "green" }, { lo: 20, hi: 100, c: "white" }] },
+  { k: "pct_above_50ema", pre: "", post: "of stocks are above their 50-day average", label: "above their 50-day average", unit: "pct", max: 100, zones: [{ lo: 0, hi: 20, c: "orange" }, { lo: 20, hi: 25, c: "green" }, { lo: 25, hi: 100, c: "white" }] },
+  { k: "pct_above_200ema", pre: "", post: "of stocks are above their 200-day average", label: "above their 200-day average", unit: "pct", max: 100, zones: [{ lo: 0, hi: 20, c: "orange" }, { lo: 20, hi: 25, c: "green" }, { lo: 25, hi: 100, c: "white" }] },
+];
+const ZW: Record<ZC, string> = { green: "green zone, counts +1", orange: "orange zone (oversold), counts +1", red: "red zone, counts −1", white: "white zone, counts 0" };
+const ZPT: Record<string, string> = { green: "+1", orange: "+1", red: "−1", white: "0" };
+/** what each zone means, in plain words (the manual's colour name stays in the hover) */
+const ZMEAN: [ZC, string, string][] = [["green", "adds a point", "the manual's green zone: +1"], ["orange", "oversold: also adds a point", "the manual's orange zone (oversold): +1"], ["red", "takes a point away", "the manual's red zone: −1"], ["white", "neutral, no point", "the manual's white zone: 0"]];
+const STW: Record<string, string> = { GREEN: "green", NEUTRAL: "neutral", RED: "red" };
+/** the zone colour at a value (edges as in market.py: the upper zone owns its lower edge, except a gt zone, which starts just above it) */
+export const zoneAt = (zones: Zone[], v: number): ZC | null => { for (let i = zones.length - 1; i >= 0; i--) { const z = zones[i]!; if ((z.gt ? v > z.lo : v >= z.lo) || i === 0) return z.c; } return null; };
+type HRow = [string, string | null, number | null, boolean | null];
+const hist = (h: unknown): HRow[] => arr<unknown>(h).filter((x): x is unknown[] => Array.isArray(x) && typeof x[0] === "string").map((x) => [x[0] as string, typeof x[1] === "string" ? x[1] : null, isNum(x[2]) ? x[2] : null, typeof x[3] === "boolean" ? x[3] : null]);
+export function MbiCard({ el = "MC-MBI", span = "is-7" }: { el?: string; span?: string }) {
+  const T = useToolSignals(), CM = useCloudMarket();
+  const [h, setH] = useState<number | null>(null);
+  const mb = T?.market?.mbi, sess = T?.market?.session ?? T?._meta?.session, st = mb?.state ?? null, w = st ? STW[st] ?? st.toLowerCase() : null;
+  const H = hist(T?.market?.mbi_history);
+  /* the strip shares the breadth chart's time axis (cloud_market.json history.date): a session sits at the same x on both cards */
+  const bd = arr<string>(CM?.history?.date), axis = bd.length > 1 ? bd : H.map((x) => x[0]);
+  const ix = new Map(axis.map((d, i) => [d, i])), n = axis.length, W = 1000, X = (i: number) => (n > 1 ? (i / (n - 1)) * W : W / 2), cw = n > 1 ? W / (n - 1) : W;
+  const changes = H.reduce((a, x, i) => a + (i > 0 && x[1] !== H[i - 1]![1] ? 1 : 0), 0);
+  const hr = h != null ? H[h] : H[H.length - 1];
+  const sc = mb?.score;
+  /* the study's state-change counts, only when the daily file carries them (_meta.state_changes.study, written by
+     build_tool_signals_daily.py from design/data/tool_signals.json), never a UI constant; without them the sentence is left out */
+  const md = (T?._meta as { state_changes?: { study?: { evenings?: unknown; mbi_changes?: unknown; breadth_changes?: unknown } } } | undefined)?.state_changes?.study;
+  const mc = md && isNum(md.evenings) && isNum(md.mbi_changes) && isNum(md.breadth_changes) ? { evenings: md.evenings, mbi_changes: md.mbi_changes, breadth_changes: md.breadth_changes } : null;
+  return (
+    <Card el={el} span={span} title={T ? `Breadth model (MBI-EM) on ${dShort(sess)}: ${w ?? "not scored"}${isNum(sc) ? `, score ${sg(sc, 0)}` : ""}` : "Breadth model (MBI-EM)"}
+      sub={T ? <span title={`${T._meta?.definitions?.mbi_state ?? ""} ${T._meta?.what_this_is_not ?? ""}`.trim()}>Seven breadth readings of {mb?.universe_n ?? "?"} liquid stocks, each in the manual’s colour zones · a description; nothing here is tested</span> : undefined}>
+      {T === undefined ? <NotBuilt what="tool_signals_daily.json" loading /> : !T || !mb ? <NotBuilt what="tool_signals_daily.json market.mbi" /> : <>
+        <div className="fz-mbi-h" data-el="MC-MBI-HEAD" data-state={st ?? ""} data-score={sc ?? ""} data-warning={mb.warning_day ? 1 : 0}>
+          <b className={`fz-mbi-w is-${(st ?? "none").toLowerCase()}`} data-el="MC-MBI-STATE">{w ? cap1(w) : "Not scored"}</b>
+          <span className="fz-mbi-sc" title="Score = green or orange +1, red −1, white 0, over the seven readings; +3 or more = green, −3 or less = red, otherwise neutral (manual UM-079)">
+            <span className="fz-mbi-st">{[-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7].map((k) => <i key={k} className={`${k <= -3 ? "is-red" : k >= 3 ? "is-green" : ""}${isNum(sc) && k === sc ? " is-on" : ""}`} />)}</span>
+            <em>score {isNum(sc) ? sg(sc, 0) : "–"} of ±7 · green at +3, red at −3</em></span>
+          <span className={`fz-mbi-warn${mb.warning_day ? " is-on" : ""}`} data-el="MC-MBI-WARN" title="Warning day: three or more red readings while the state is not red (manual UM-080)">{mb.warning_day ? "Warning day: 3 or more red readings" : "No warning day"}</span>
+        </div>
+        <div className="fz-mg-list" data-el="MC-MBI-PARTS">
+          {MBI_PARTS.map((p) => { const c = mb.components?.[p.k], v = c?.value, colour = c?.colour ?? null, zat = isNum(v) ? zoneAt(p.zones, v) : null; return (
+            <div key={p.k} className="fz-mg" data-k={p.k} data-v={v ?? ""} data-colour={colour ?? ""} data-zone={zat ?? ""} title={`${p.k}: ${isNum(v) ? f1(v, 2) : "not computed"}${colour ? ` · ${ZW[colour as ZC] ?? colour}` : ""} · zones: ${p.zones.map((z) => `${z.c} ${z.lo}–${z.hi}`).join(", ")}`}>
+              <span className="fz-mg-l">{p.unit === "pct" ? <><b>{isNum(v) ? `${f1(v, 0)}%` : "–"}</b> <span data-share="label">{p.post}</span></> : <><span data-share="label">{p.pre}</span> <b>{isNum(v) ? f1(v, 0) : "–"}</b> <span data-share="label">{p.post}</span></>}</span>
+              <span className="fz-mg-t">{p.zones.map((z) => <i key={z.lo} className={`is-${z.c}`} data-zone-c={z.c} style={{ left: `${(z.lo / p.max) * 100}%`, width: `${((z.hi - z.lo) / p.max) * 100}%` }} />)}
+                {isNum(v) && <b className={`is-${colour ?? "white"}`} style={{ left: `${(clamp(v, 0, p.max) / p.max) * 100}%` }} />}</span>
+              <span className={`fz-mg-p is-${colour ?? "white"}`}>{colour ? ZPT[colour] ?? "0" : "–"}</span>
+            </div>); })}
+          <p className="fz-sub2 fz-mg-key" data-el="MC-MBI-KEY">{ZMEAN.map(([c, w, t]) => <span key={c} data-zone-c={c} title={t}><i className={`fz-mg-sw is-${c}`} />{w}</span>)}<span title="Black bar: today's reading">bar = today</span></p>
+        </div>
+        <div className="fz-bl-box fz-mbi-strip" data-el="MC-MBI-STRIP" data-n={H.length} data-first-date={H[0]?.[0] ?? ""} data-last-date={H[H.length - 1]?.[0] ?? ""} data-changes={changes}
+          onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); const i = clamp(Math.round(((e.clientX - r.left) / r.width) * (n - 1)), 0, n - 1); const k = H.findIndex((x) => ix.get(x[0]) === i); setH(k >= 0 ? k : null); }} onPointerLeave={() => setH(null)}>
+          <svg viewBox={`0 0 ${W} 22`} preserveAspectRatio="none" width="100%" height="22" role="img" aria-label={`Breadth model state, ${H.length} sessions; ${changes} changes of state`}>
+            {H.map(([d, s2, , wd]) => { const i = ix.get(d); if (i == null) return null; return <g key={d}><rect x={X(i) - cw / 2} width={cw + 0.4} y="6" height="16" className={`fz-mbi-c is-${(s2 ?? "none").toLowerCase()}`} data-d={d} data-s={s2 ?? ""} />{wd && <rect x={X(i) - cw / 2} width={cw + 0.4} y="0" height="4" className="fz-mbi-wd" />}</g>; })}
+          </svg>
+        </div>
+        <p className="fz-read" data-el="MC-MBI-READ">{hr ? <><b>{dShort(hr[0])}</b> {hr[1] ? STW[hr[1]] ?? hr[1] : "not scored"}, score {isNum(hr[2]) ? sg(hr[2], 0) : "–"}{hr[3] ? " · warning day" : ""}</> : "no history"}<span className="fz-k"><i className="is-rising" />green <i className="is-neutral" />neutral <i className="is-falling" />red <i className="is-wd" />warning day</span></p>
+        <p className="fz-say" data-el="MC-MBI-SAY" title={`Study: ${T._meta?.study ?? "design/TOOL_SIGNALS_2026-11-16.md"}. ${T._meta?.what_this_is_not ?? ""}`}>Same sessions as the breadth line above it.{mc && <> In the study it changed state {mc.mbi_changes} times over {mc.evenings} evenings, against {mc.breadth_changes} for the simple breadth measure.</>}</p>
+      </>}
+    </Card>);
+}
+
+/* ================= TODAY: activity surges on <date> (tool_signals_daily.json Reactor fields) ================= */
+interface PolyRow { sym?: string; playbook?: { name?: string | null } | null }
+export function SurgesCard({ el = "TC-SURGE", span = "is-12", onOpen }: { el?: string; span?: string; onOpen?: (s: string) => void }) {
+  const T = useToolSignals(), P = useFile<{ rows?: PolyRow[] }>("poly_read.json", (j) => Array.isArray(j.rows));
+  const [all, setAll] = useState(false);
+  const pb = useMemo(() => new Map(arr<PolyRow>(P?.rows).filter((r) => r.sym).map((r) => [r.sym!, r.playbook?.name ?? null])), [P]);
+  const rows = useMemo(() => Object.entries(T?.stocks ?? {}).filter(([, t]) => t?.reactor_surge && isNum(t.reactor)).map(([s, t]) => ({ s, v: t!.reactor as number, d: t!.reactor_dir ?? null })).sort((a, b) => b.v - a.v || (a.s < b.s ? -1 : 1)), [T]);
+  const A = rows.filter((r) => r.d === "A"), D = rows.filter((r) => r.d === "D"), O = rows.filter((r) => r.d !== "A" && r.d !== "D");
+  const max = Math.max(RMAX, ...rows.map((r) => r.v)), n = all ? 999 : 8;
+  const col = (k: string, word: string, list: typeof rows) => (
+    <div className="fz-sg" data-el={`${el}-${k}`} data-n={list.length}>
+      <p className="fz-grid-h"><b>{list.length}</b> {word}</p>
+      {list.slice(0, n).map((r) => (
+        <div key={r.s} className={`fz-li fz-sgr is-${k === "A" ? "up" : k === "D" ? "dn" : "flat"}`} data-sym={r.s} data-v={r.v} data-dir={r.d ?? ""}>
+          <span className="fz-li-n"><Sym s={r.s} onOpen={onOpen} />{pb.get(r.s) ? <em className="fz-tag" data-share="label" data-el="FR-PLAYBOOK" title="Tonight's playbook for this stock (poly_read.json)">{pb.get(r.s)}</em> : null}</span>
+          <span className="fz-li-t"><span className="fz-bar"><i style={{ width: `${(r.v / max) * 100}%` }} /><em style={{ left: `${(REACTOR_SURGE / max) * 100}%` }} /></span></span>
+          <span className="fz-li-v"><b>{f1(r.v)}</b></span>
+        </div>))}
+      {list.length === 0 && <p className="dc-empty">None today.</p>}
+    </div>);
+  return (
+    <Card el={el} span={span} title={T ? `Activity surges on ${dShort(T.market?.session ?? T._meta?.session)}: ${rows.length} stocks, ${A.length} closed above the day’s average price, ${D.length} at or below` : "Activity surges today"}
+      sub={T ? <span title={`${T._meta?.definitions?.reactor ?? ""} ${T._meta?.definitions?.reactor_dir ?? ""} ${T._meta?.what_this_is_not ?? ""}`.trim()}>Reactor Scale: trade size and delivery against the stock’s last 20 sessions · bar = score, line = surge at {REACTOR_SURGE} · tag = tonight’s playbook · how the day closed, not who traded</span> : undefined}>
+      {T === undefined ? <NotBuilt what="tool_signals_daily.json" loading /> : !T || !T.stocks ? <NotBuilt what="tool_signals_daily.json" /> : <>
+        <div className="fz-sgs" data-el={`${el}-ROWS`} data-n={rows.length}>{col("A", "accumulation (closed above the day’s average price)", A)}{col("D", "distribution (closed at or below it)", D)}{O.length > 0 && col("O", "direction not read", O)}</div>
+        {Math.max(A.length, D.length, O.length) > 8 && <p className="dc-legend"><span className="dc-link"><button type="button" onClick={() => setAll(!all)}>{all ? "show the top 8 of each" : `show all ${rows.length}`}</button></span></p>}
+      </>}
+    </Card>);
 }

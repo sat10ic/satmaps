@@ -292,7 +292,7 @@ function EdgeStockDrawerCard({ sym, r, e: e0, edge, rowsBy, onGroup, onClose, le
           <div className="kit-drawer" style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", padding: "2px 0" }}><KitRow rows={KDR} sym={sym} /><FlowChip st={KST} sym={sym} /></div>
           <StockDates eDate={e.eDate} />
           <CandidateContext sym={sym} hideScore />
-          {S && S !== "none" && <StructureLayers series={S} reference={e.pivot} stop={e.risk}/>}
+          {S && (S !== "none" || isCleanLook()) && <StructureLayers series={S === "none" ? NO_SERIES : S} reference={e.pivot} stop={e.risk} sym={sym}/>}
           <SelectionSummary selection={planCard?.selection ?? setupData?.stocks[sym]?.selection} />
           <SharedAnalysisStock session={setupData?.session ?? ""} symbol={sym} hideWhenPending />
           <Verdict v={e.verdict} gatesPass={gatesPass} />
@@ -328,7 +328,7 @@ function EdgeStockDrawerCard({ sym, r, e: e0, edge, rowsBy, onGroup, onClose, le
       {card && <ReportCardHero card={card} />}
       <StockDates eDate={e.eDate} />
       <CandidateContext sym={sym} hideScore={!!card} />
-      {S && S !== "none" && <StructureLayers series={S} reference={e.pivot} stop={e.risk}/>}
+      {S && (S !== "none" || isCleanLook()) && <StructureLayers series={S === "none" ? NO_SERIES : S} reference={e.pivot} stop={e.risk} sym={sym}/>}
       {!ctx && !card && <SelectionSummary selection={planCard?.selection ?? setupData?.stocks[sym]?.selection} />}
       <SharedAnalysisStock session={setupData?.session ?? ""} symbol={sym} hideWhenPending />
       {arch ? <ArchPanel a={arch} data={archData} regime={regimeNow} /> : lp ? <LpPanel lp={lp} /> : card ? <OldScoreLine passes={e.passes} checks={e.checks} /> : <Verdict v={e.verdict} gatesPass={gatesPass} />}
@@ -609,3 +609,6 @@ function ThemeDetails({ kind, name, parents, members, rowsBy, edge, onStock }: {
 }
 import { CandidateContext } from "@/components/CandidateContext";
 import { StructureLayers } from "@/components/StructureLayers";
+import { isCleanLook } from "@/views/clean/WeeklyBase";
+/* clean look: the weekly pane still opens without an edge_series file (StructureLayers then reads the NSE daily bars) */
+const NO_SERIES = { d: [] as string[], c: [] as number[] };

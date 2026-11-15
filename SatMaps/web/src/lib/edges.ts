@@ -5,6 +5,7 @@
    Every loader answers null when the file is missing (the dev server answers a missing file with index.html and status 200, so each response is parsed as JSON before it is believed). */
 import { useEffect, useState } from "react";
 import type { SnipeEdgeFields } from "@/lib/snipes";
+import { loadData } from "@/lib/freshData";
 
 export interface RsQ { state: string | null; rs63?: number | null; rsFp?: number | null; rsFpEarned?: number | null; rsCons?: number | null; stretchPct?: number | null; why?: string | null }
 export interface Confl { available?: boolean; count?: number | null; present?: string[]; text?: string | null; reason?: string | null }
@@ -12,7 +13,7 @@ export interface JRow { s: string; source?: string; confluence?: Confl | null; w
 
 async function json<T>(url: string): Promise<T | null> { try { const r = await fetch(url); if (!r.ok) return null; return (await r.json()) as T; } catch { return null; } }
 let rsCache: Promise<Map<string, RsQ> | null> | null = null, jlCache: Promise<Map<string, JRow> | null> | null = null;
-export function loadRsQuality() { rsCache ??= json<{ stocks?: Record<string, RsQ> }>("/data/rs_quality.json").then((j) => (j?.stocks ? new Map(Object.entries(j.stocks)) : null)); return rsCache; }
+export function loadRsQuality() { rsCache ??= loadData<{ stocks?: Record<string, RsQ> }>("rs_quality.json").then((j) => (j?.stocks ? new Map(Object.entries(j.stocks)) : null)); return rsCache; }
 export function loadJlaw() { jlCache ??= json<{ rows?: JRow[] }>("/data/jlaw_edges.json").then((j) => { if (!Array.isArray(j?.rows)) return null; const m = new Map<string, JRow>(); for (const r of j!.rows!) { const had = m.get(r.s); if (!had || (r.source === "snipes" && had.source !== "snipes")) m.set(r.s, r); } return m; }); return jlCache; }
 function useLoaded<T>(load: () => Promise<T | null>): T | null { const [d, setD] = useState<T | null>(null); useEffect(() => { let live = true; void load().then((x) => live && setD(x)); return () => { live = false; }; }, [load]); return d; }
 export const useRsQuality = () => useLoaded(loadRsQuality);

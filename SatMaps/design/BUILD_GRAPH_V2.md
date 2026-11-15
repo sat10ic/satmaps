@@ -12,8 +12,8 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | CLOUD_NATIVE_DAILY_PAYLOADS | DATA | Cloud-native daily payloads from the NSE daily file alone (market, movers, groups, buyers, listings, data_dates) beside the nightly files, never replacing them | — | DONE |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
 | NAV_FIVE_PAGES | UX | Five-page navigation (spec section 14) holding the thirteen screens, nothing removed | FINDINGS_ON_SCREENS | IN_PROGRESS |
-| PAYLOAD_FRESHNESS_CLOUD | DATA | Rebuild in the cloud the 8 Nov local payloads that need only the daily price files (class B: member_history, rs_quality, kalman, footprint/, features, cluster_radar, alerts), with parity checks | PER_CARD_DATA_DATES | IN_PROGRESS |
-| PER_CARD_DATA_DATES | UX | Per-card data dates: every card prints the date of the file it reads; stale inputs named, amber when behind the masthead date | — | IN_PROGRESS |
+| PAYLOAD_FRESHNESS_CLOUD | DATA | Rebuild in the cloud the 8 Nov local payloads that need only the daily price files (class B: member_history, rs_quality, kalman, footprint/, features, cluster_radar, alerts), with parity checks | PER_CARD_DATA_DATES | DONE |
+| PER_CARD_DATA_DATES | UX | Per-card data dates: every card prints the date of the file it reads; stale inputs named, amber when behind the masthead date | — | DONE |
 | PE_STATE | PE-A | Market-state vector + 2-state router (EXPANDING/CHOPPY), phases, breadth thrust, rotation, VIX, FII/DII streaks, expiry/results flags, correlation, Hurst+ADF secondary | — | DONE |
 | POLY_READ_ENGINE | AR | Polymorphic read: market state, one playbook per stock, audited evidence and plan levels, built every cloud evening | STUDY_ASYM_MAP, STUDY_COMBINED_FACTORS | DONE |
 | POLY_READ_SCREEN | UX | Tonight's read screen: headline, market block, the board (playbooks x states), what to do tonight | POLY_READ_ENGINE, NAV_FIVE_PAGES | IN_PROGRESS |
@@ -30,27 +30,32 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
+| FIRST_ENTRY_CHECK_STUDIES_1_2 | AR | Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries | NEWLY_LIQUID_CORRECTIONS | TODO |
 | FWD_PAPER_LANES | TR | Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules | STUDY_ASYM_MAP, STUDY_FOLLOWUP_A1_A3, STUDY_RIDE_THE_WAVE | IN_PROGRESS |
 | FWD_PAPER_PROOF_PAGE | UX | PROOF > Forward paper page: every lane's counts (waiting / open / closed), read rule and read status | FWD_PAPER_LANES, NAV_FIVE_PAGES | IN_PROGRESS |
 | LAB_FRIDAY_RULE_TRIAL | RB4 | Friday rule trial: weekly shadow log of skipped signals (blocked wins, blocked losses, saved disasters, re-cleared %) and the 15-20 day probe | RB_UI_LAB_EVIDENCE, RB_LANES | TODO |
 | LAB_OPERATOR_2X2 | RB4 | Operator 2x2: process followed or broken by win or loss, from the trade journal, feeding the next-trade size rule | RB_UI_LAB_EVIDENCE, EGE_A | TODO |
 | LOAD_PANEL_CHAIN_FIX | DATA | Correct the adjustment-chain defect of the shared loader for every screen-feeding builder (chain restarts at the raw close after a missing session), without moving the frozen ledgers | POLY_READ_ENGINE | DONE |
 | LOCAL_LLM_RUNTIME | POST-CORE | Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item) | PE_LOCAL_HARNESS, REG30_ARCHIVE_EXTRACTOR | TODO |
+| MEMORY_RULE_FILES_MISSING | OPS | Owner memory rule files (.claude/memory/) missing from the cloud snapshot | — | TODO |
+| NEWLY_LIQUID_CORRECTIONS | AR | Newly-liquid corrections across the asymmetric-edge studies and the forward-paper cohort read | — | DONE |
 | PE_FOOTPRINT | PE-A | HV1/HVE/HVIPO, volume step-up, acc/dist delta, red-green VDU, Deliv_Z+Ticket_Z+close>VWAP (auction-aware), day-2 confirm, stage/freshness/base count, touch decay, beach ball | — | DONE |
 | PRETRADE_EXANTE_CHECKLIST | P2 | Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan | EGE_A | TODO |
 | RB_AUCTION_FIX | RB1 | [Sonnet] F&O closing-auction break (from 2026-08-03): LS / late-lift / LAST-vs-CLOSE / kyle features -> None for F&O rows after the switch, auction_close flag, separate post-switch definition; footprint.py, presence.py, features.py | — | DONE |
 | REG30_EXTRACT_PAYLOAD | AR | Reg 30 extraction JSON (order_value_cr, execution_months, is_binding_and_new, conditional_terms_found) published to web/public/data with a row count | REG30_ARCHIVE_EXTRACTOR, REG30_DRIFT_STUDY | TODO |
 | RESULTS_GROWTH_DOCS | FEED | Results PDFs: YoY / QoQ sales, operating profit (EBITDA) and PAT growth from NSE filings (owner decision 1, 14 Nov) | — | BLOCKED |
 | RISK_DAY_LOCK_GUARD | PE-A | Day-lock guard: minus 2R day lock and 12:00 off-list lock as payload fields with a HOLDINGS sentence | PE_SURVIVAL | TODO |
+| RS_GROUP_STRENGTH | AR | Stock strength x group strength study | — | DONE |
 | SETUP_FPP_CPP | PE-B | First pocket pivot vs continuation pivot classifier with the 5-session upward-wedge veto, tested on fixtures | PE_TEACHERS | TODO |
 | SETUP_RS_VELOCITY | PE-B | RS velocity: rs_change_20d word (rising / fading) on each setup row, with the field present in the payload | PE_TEACHERS, PRESENCE_ENGINE | IN_PROGRESS |
 | SETUP_TLR | PE-C | Tandem low range (TLR) detector: two bars below ATR10 and 5-day tightness below 5% emitted as a lane with a verdict word | PE_TEACHER_COVERAGE, PE_TEACHERS | TODO |
-| SIZING_PROFILE_NAMES | P2 | Sizing profile names: BAL/HIGH/ULTRA aliased to ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, 25% notional cap in the sizing math, three-column sizing drawer | EGE_W0, EGE_W7 | IN_PROGRESS |
-| STAT_BH_FDR_Q | AR | Benjamini-Hochberg q-values on each study cell with the 0.10 threshold, payload field and LAB pill | AR_R2_ALPHA_ENGINE | TODO |
-| STAT_NEFF_INSUFFICIENT_N | AR | Effective sample size N_eff = N(1-rho)/(1+rho) with INSUFFICIENT-N below 30 stamped on every lane and study cell; N of at least 380 gate | AR_R2_ALPHA_ENGINE, RB_LANES | TODO |
+| SIZING_PROFILE_NAMES | P2 | Sizing profile names: BAL/HIGH/ULTRA aliased to ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, 25% notional cap in the sizing math, three-column sizing drawer | EGE_W0, EGE_W7 | DONE |
+| STAT_BH_FDR_Q | AR | Benjamini-Hochberg q-values on each study cell with the 0.10 threshold, payload field and LAB pill | AR_R2_ALPHA_ENGINE | IN_PROGRESS |
+| STAT_NEFF_INSUFFICIENT_N | AR | Effective sample size N_eff = N(1-rho)/(1+rho) with INSUFFICIENT-N below 30 stamped on every lane and study cell; N of at least 380 gate | AR_R2_ALPHA_ENGINE, RB_LANES | IN_PROGRESS |
 | STAT_STREAK_REVERSAL | AR | Streak-reversal study: prior sell/buy streak cohorts, forward 5/10/20 day outcomes, HAC or month-clustered N_eff, matched on router state | AR_FLOW_BACKFILL, EGE_W2 | TODO |
 | STOCK_STATE_VECTOR_L0_L7 | AR | Per-stock L0-L7 state vector stamped on every SETUPS and COMMAND row, with a rendered backdrop sentence | PE_STATE | IN_PROGRESS |
 | STOP_TRUST_BAND | PE-A | Stop-trust band: stop-reliability word computed from data each night, with its rule ID in hover, replacing the not-computed placeholder | PE_EXITS, PE_KALMAN | IN_PROGRESS |
+| TOOL_SIGNALS | AR | Tool signals (Mswing, MBI-EM, Reactor): study, daily payload and screens | — | DONE |
 | UX_P0_DECISION_STRIP | UX | TONIGHT decision strip: holistic state sentence (router + breadth + large-vs-small spread + FII futures long trend) and one row per lane with tonight count, evidence word and action word (PILOT/WATCH/STAND ASIDE; blue only for PROVEN ACT) | UX_P0_DATA_TRUTH | DONE |
 | V00C | P-1 | Freeze professional desk component and interaction grammar | V00A | DONE |
 | AR_FLOW_BACKFILL | AR | Flow/macro history backfill: NSE participant OI to ~2012, FII/DII daily to 2010, FRED US10Y/USDINR/Brent, IPO cohort from the NSE IPO list (not first appearance in bhav) | AR_R0_REGIME_2010 | PARKED |
@@ -328,6 +333,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - A held position meeting the rule shows a cut-50% alert on its HOLDINGS card, with fixture tests for fire and no-fire cases.
 
+### FIRST_ENTRY_CHECK_STUDIES_1_2 — Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries
+
+- Share of newly-liquid entries and each headline with and without them, for study 1 and study 2, traced by key and independently audited
+
 ### FWD_PAPER_LANES — Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules
 
 - Each lane frozen before its first signal, with a fingerprint and a read rule written in the file and its JSON
@@ -362,6 +371,14 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - An Ollama or LM Studio runtime answers a health check, the owner approval is recorded first, and a regex-vs-LLM extraction JSON for the 2025-12+ slice is written with a row count.
 
+### MEMORY_RULE_FILES_MISSING — Owner memory rule files (.claude/memory/) missing from the cloud snapshot
+
+- .claude/memory/ with every file CLAUDE.md links is present in this repository
+
+### NEWLY_LIQUID_CORRECTIONS — Newly-liquid corrections across the asymmetric-edge studies and the forward-paper cohort read
+
+- Corrections appended to the study reports with every number traced; cohort reader and liquid_age audited
+
 ### PE_FOOTPRINT — HV1/HVE/HVIPO, volume step-up, acc/dist delta, red-green VDU, Deliv_Z+Ticket_Z+close>VWAP (auction-aware), day-2 confirm, stage/freshness/base count, touch decay, beach ball
 
 - fields in structure/footprint outputs with tests; fire rates reported
@@ -387,6 +404,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### RISK_DAY_LOCK_GUARD — Day-lock guard: minus 2R day lock and 12:00 off-list lock as payload fields with a HOLDINGS sentence
 
 - positions_copilot.json carries the day-lock and off-list-lock fields, and the HOLDINGS screen shows a sentence built from them.
+
+### RS_GROUP_STRENGTH — Stock strength x group strength study
+
+- Study with an independent audit, numbers traced by key
 
 ### SETUP_FPP_CPP — First pocket pivot vs continuation pivot classifier with the 5-session upward-wedge veto, tested on fixtures
 
@@ -423,6 +444,12 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### STOP_TRUST_BAND — Stop-trust band: stop-reliability word computed from data each night, with its rule ID in hover, replacing the not-computed placeholder
 
 - One stop-reliability reading per night is written to market_state.json with its rule ID, and the MARKET behaviour row shows the word with the rule ID on hover.
+
+### TOOL_SIGNALS — Tool signals (Mswing, MBI-EM, Reactor): study, daily payload and screens
+
+- Study with an independent audit (EXPLORATORY verdict, no edge claimed)
+- Daily payload tool_signals_daily.json from the NSE daily files
+- Screens: MBI-EM card on MARKET, pace and surge chips per stock, activity surges on TODAY, descriptive words only, values = payload (verifier)
 
 ### UX_P0_DECISION_STRIP — TONIGHT decision strip: holistic state sentence (router + breadth + large-vs-small spread + FII futures long trend) and one row per lane with tonight count, evidence word and action word (PILOT/WATCH/STAND ASIDE; blue only for PROVEN ACT)
 

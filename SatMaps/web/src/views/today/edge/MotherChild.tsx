@@ -2,7 +2,7 @@
    daily child (daily candles, 21/50-day lines, the entry ladder as lines with words at the right edge), then a thin volume strip with the
    20-session normal, footprint colours and special sessions hatched. One time axis: both panes share the same session x scale.
    This replaces v1's "Where is the edge?" chart on the card (EdgeDrawer heroTop); it is not a second chart. Plain SVG, no blue. */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Series } from "./EdgeDrawer";
 import type { StockFootprint, Rail } from "./footprint";
 
@@ -45,7 +45,7 @@ function spread<T extends { py: number }>(L: T[], gap: number, lo: number, hi: n
   return s;
 }
 
-export function MotherChild({ S, fp, levels, eDate, basePivot, surges }: { S: Series; fp: StockFootprint | null; levels: Level[]; eDate: string | null; basePivot: number | null; surges: [string, number, string][] }) {
+export function MotherChild({ S, fp, levels, eDate, basePivot, surges, head }: { S: Series; fp: StockFootprint | null; levels: Level[]; eDate: string | null; basePivot: number | null; surges: [string, number, string][]; head?: ReactNode }) {
   const [ref, W] = useWidth();
   const small = W > 0 && W < 700;
   const N = small ? 60 : 120, n = S.d.length, from = Math.max(0, n - N), cnt = n - from;
@@ -102,6 +102,7 @@ export function MotherChild({ S, fp, levels, eDate, basePivot, surges }: { S: Se
 
   return (
     <div ref={ref} className="scv-chart-box" data-el="SC-CHART">
+      {head && <p className="scv-wpane" data-el="SC-WPANE">Weekly pane: {head}</p>}
       {W > 0 && <svg width={width} height={H} viewBox={`0 0 ${width} ${H}`} role="img" aria-label="Weekly mother above, daily child below, volume strip" className="scv-svg">
         <defs>
           <clipPath id="scv-clipc"><rect x={ml} y={yC0} width={width - ml - mr} height={hC} /></clipPath>

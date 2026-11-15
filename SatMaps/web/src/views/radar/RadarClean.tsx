@@ -29,6 +29,7 @@ import "@/views/command/command-clean.css";
 import "./radar-clean.css";
 import { FreshGroupsCard, FreshLead } from "@/views/clean/FreshCards";
 import { SecHead } from "@/views/clean/dates";
+import { useFreshPick } from "@/lib/freshData";
 
 type Lens = "sub" | "super" | "emergent" | "industry" | "micro" | "illiquid";
 type TT = TTTheme & { rrg?: { quadrant?: string; heading?: number; x?: number; y?: number } | null };
@@ -109,11 +110,24 @@ export function RadarClean(p: RadarCleanProps) {
     D ? (silent ? `${plural(silent, "theme is", "themes are")} being bought quietly` : "no theme shows quiet buying before its price moved") : null,
   ].filter(Boolean).join("; ");
   const openT = (id: string) => { setOpenTheme(id); };
+  /* PAYLOAD_FRESHNESS_CLOUD (16 Nov 2026): when the clean look reads the fresh cloud copy of cluster_radar.json (lib/freshData), the lens
+     switch, the lens groups (card 4) and the group up close (card 5) move into the "Latest prices" section with their own date.
+     The rotation (theme_tells.json), the tells and the constellation (today_slice.json group lines) stay nightly. */
+  const fr = useFreshPick("cluster_radar.json")?.src === "fresh";
+  const ctrl = (
+      <div className="rc-ctrl" data-el="RC-CTRL">
+        <div className="dc-seg" role="group" aria-label="Lens" data-el="RC-LENS">
+          {p.lenses.map(([k, l, tip]) => <button key={k} type="button" aria-pressed={k === p.lens} className={k === p.lens ? "is-on" : ""} data-lens={k} data-share="label" title={k === "sub" ? radarLensTip(R?.lenses.sub.groups.length) : tip} onClick={() => { p.setLens(k); setOpenTheme(null); }}>{l}</button>)}
+        </div>
+        <span className="rc-scope">{fr ? "The lens picks the groups in cards 4 and 5 here and in cards 1 and 2 below; card 3 always shows industries." : "The lens picks the groups in cards 1, 2, 4 and 5; card 3 always shows industries."}</span>
+        {p.eng.eng && <span className="rc-pill" role="status" data-el="RC-ENG">Showing: {p.eng.pill ?? p.eng.eng}<button type="button" aria-label="Clear the setup filter" onClick={p.eng.clear}>clear</button></span>}
+      </div>);
 
   return (
     <main className="dc rc" data-el="RC" data-screen="radar-clean">
       <header className="fz-top" data-el="RC-TOP"><h1>Groups on the move</h1><FreshLead kind="groups" el="RC-LEAD" level="theme" /></header>
-<section className="fz-sec" data-el="RC-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid"><FreshGroupsCard el="RC-FRESH" level="theme" /></div></section>
+<section className="fz-sec" data-el="RC-SEC-FRESH" data-radar={fr ? "fresh" : "nightly"}><SecHead kind="fresh" /><div className="dc-grid"><FreshGroupsCard el="RC-FRESH" level="theme" /></div>
+  {fr && <>{ctrl}<div className="dc-grid"><Activity {...p} /><Detail cur={p.cur} R={R} onSym={p.onSym} n={p.groups.length} lens={lensWord} /></div></>}</section>
 <section className="fz-sec" data-el="RC-SEC-NIGHTLY"><SecHead kind="nightly" />
 <PageHead side={<MoodStrip el="RC-RIBBON" wrapEl="RC-MOODSTRIP" cells={ribbon} smallToday={smallMood} />}>
           <p className="cl-hero" data-el="RC-HERO">{hero ? `${cap1(hero)}.` : "Loading the groups."}</p>
@@ -126,16 +140,10 @@ export function RadarClean(p: RadarCleanProps) {
         <Tile el="RC-T-TOGETHER" tone={readout.rt >= readout.ft ? "teal" : "amber"} label="Industry groups rising together" value={frames.length ? <>{readout.rt}<small> of {frames.length}</small></> : "–"} sub={best ? <>over the last 5 sessions; led by <button type="button" className="rc-tbtn" data-share="label" data-group-btn={best.g.name} onClick={() => { setTogOpen(best.g.name); document.querySelector("[data-el=RC-TOGC]")?.scrollIntoView?.({ behavior: "smooth", block: "start" }); }}>{best.g.name}</button></> : "over the last 5 sessions"} />
         <Tile el="RC-T-QUIET" tone={silent ? "teal" : "ink"} label="Bought quietly before the price moved" value={D ? <>{silent}<small> of {themes.length}</small></> : "–"} sub={`themes, as of the ${D ? dmon(D.session) : "latest"} session · ${early} warming up early`} />
         <Tile el="RC-T-ROLL" tone={rolling ? "amber" : "ink"} label="Themes rolling over" value={D ? <>{rolling}<small> of {themes.length}</small></> : "–"} sub={`exit signs piling up, ${D ? dmon(D.session) : "latest"} session: take profits fast`} />
-        <Tile el="RC-T-MOVING" tone={up ? "teal" : "ink"} label="Groups moving together in this lens" value={up} sub={`${lensWord} lens, on unusual money, today · ${down} losing steam`} />
+        <Tile el="RC-T-MOVING" tone={up ? "teal" : "ink"} label="Groups moving together in this lens" value={up} sub={`${lensWord} lens, on unusual money, ${fr && R ? dmon(R.meta.session) : "today"} · ${down} losing steam`} />
       </div>
 
-      <div className="rc-ctrl" data-el="RC-CTRL">
-        <div className="dc-seg" role="group" aria-label="Lens" data-el="RC-LENS">
-          {p.lenses.map(([k, l, tip]) => <button key={k} type="button" aria-pressed={k === p.lens} className={k === p.lens ? "is-on" : ""} data-lens={k} data-share="label" title={k === "sub" ? radarLensTip(R?.lenses.sub.groups.length) : tip} onClick={() => { p.setLens(k); setOpenTheme(null); }}>{l}</button>)}
-        </div>
-        <span className="rc-scope">The lens picks the groups in cards 1, 2, 4 and 5; card 3 always shows industries.</span>
-        {p.eng.eng && <span className="rc-pill" role="status" data-el="RC-ENG">Showing: {p.eng.pill ?? p.eng.eng}<button type="button" aria-label="Clear the setup filter" onClick={p.eng.clear}>clear</button></span>}
-      </div>
+      {!fr && ctrl}
 
       <div className="dc-grid">
         <Card el="RC-ROTC" span="is-7" title={rotN ? `1 · ${qn.LEADING} ${themeUnit} lead the market and ${qn.IMPROVING} are catching up; ${qn.WEAKENING} are slowing and ${qn.LAGGING} lag` : "1 · Which themes lead the market?"}
@@ -158,8 +166,8 @@ export function RadarClean(p: RadarCleanProps) {
           {err ? <p className="dc-empty">Industry groups did not load ({err}).</p> : !model ? <p className="dc-empty">Loading groups.</p> : <Together model={model} frames={frames} cur={cur} setFrame={setFrame} readout={readout} onSym={p.onSym} open={togOpen} setOpen={setTogOpen} />}
         </Card>
 
-        <Activity {...p} />
-        <Detail cur={p.cur} R={R} onSym={p.onSym} n={p.groups.length} lens={lensWord} />
+        {!fr && <Activity {...p} />}
+        {!fr && <Detail cur={p.cur} R={R} onSym={p.onSym} n={p.groups.length} lens={lensWord} />}
 
         <Card el="RC-MORE" title="Explain this screen" sub="What each word means">
           <Explain lenses={p.lenses} subCount={R?.lenses.sub.groups.length} />

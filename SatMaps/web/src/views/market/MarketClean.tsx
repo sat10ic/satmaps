@@ -20,7 +20,7 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "./market-clean.css";
 import { MoodStrip, PageHead } from "@/views/clean/MoodStrip";
-import { FreshMarketCard, MarketAxesCard, FreshLead } from "@/views/clean/FreshCards";
+import { FreshMarketCard, MarketAxesCard, FreshLead, MbiCard } from "@/views/clean/FreshCards";
 import { dShort, useDataDates } from "@/views/clean/dates";
 import { SecHead } from "@/views/clean/dates";
 
@@ -91,7 +91,7 @@ export function MarketClean({ docs, explain, drawers, footer, onNav }: { docs: V
     <TipProvider>
       <main className="dc mc" data-el="MC" data-screen="market-clean">
         <header className="fz-top" data-el="MC-TOP"><h1>Where the market is</h1><FreshLead kind="market" el="MC-LEAD" /></header>
-<section className="fz-sec" data-el="MC-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid"><FreshMarketCard /><MarketAxesCard /></div></section>
+<section className="fz-sec" data-el="MC-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid fz-mgrid"><FreshMarketCard /><MarketAxesCard /><MbiCard /></div></section>
 <section className="fz-sec" data-el="MC-SEC-NIGHTLY"><SecHead kind="nightly" />
 <PageHead side={<MoodStrip el="MC-RIBBON" wrapEl="MC-MOOD" size="large" rule="small" cells={ribbon} gaps ticks
           detail={(c) => `${c.router ? ` · ${(STATE_WORD[c.router] ?? c.router.toLowerCase())}` : ""}${c.phase ? ` · ${PHASE_WORD[c.phase] ?? c.phase.toLowerCase()}` : ""}${c.tick ? " · large-cap state changed" : ""}`}

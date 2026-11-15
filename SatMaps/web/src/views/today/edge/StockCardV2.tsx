@@ -14,6 +14,7 @@ import type { EdgeStock, Series } from "./EdgeDrawer";
 import type { FpState } from "./footprint";
 import type { CardHero } from "./StockCardHero";
 import { MotherChild, inr, type Level } from "./MotherChild";
+import { isCleanLook, WeeklyBaseLabel } from "@/views/clean/WeeklyBase";
 
 interface Fired { setup_id: string; teacher: string; trigger?: number | null; stop?: number | null; exit_policy?: string | null; horizon?: number | null; evidence?: string[]; mechanism?: string; provisional?: boolean; grade?: { score?: number | null; passed?: string[] } | null }
 interface PresRow { s: string; tier: string; chips?: string[]; catalystKey?: string | null; close_vs_dvwap120_pct?: number | null; dvwap120?: number | null; dvwap_chip_state?: string | null; deliv_z_20d?: number | null; ticket_z_20d?: number | null; backdrop_sentence?: string | null }
@@ -130,7 +131,7 @@ export function StockCardV2({ sym, r, e, card, S, FP, onGroup, onClose }: { sym:
       </section>
 
       {S === null ? <div className="scv-grey" aria-busy="true">Loading chart…</div> : S === "none" ? <div className="scv-grey">No price series for this name.</div>
-        : <MotherChild S={S} fp={fp} levels={levels} eDate={e.eDate} basePivot={st?.basePivot ?? null} surges={(r.reactorHist ?? []) as [string, number, string][]} />}
+        : <MotherChild S={S} fp={fp} levels={levels} eDate={e.eDate} basePivot={st?.basePivot ?? null} surges={(r.reactorHist ?? []) as [string, number, string][]} head={isCleanLook() ? <WeeklyBaseLabel sym={sym} /> : undefined} />}
 
       <section className="scv-low">
         <div className="scv-blk" data-el="SC-BIG">

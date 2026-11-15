@@ -10,6 +10,11 @@
 // Classic: masthead + honesty-line outerHTML on desk, tonight, flow (1600 and 390) = a snapshot taken before the clean shell existed.
 // Usage: UX_BASE=http://127.0.0.1:5300 UX_SHELL_SNAP=<classic_snapshot.json> node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_shell_clean.cjs
 //        add UX_SHELL_SNAP_WRITE=1 to (re)write the snapshot from the current classic render instead of comparing.
+// FRESH COPY (16 Nov 2026, attr-satmaps-cloud-screens-wave3-20261116-099): the clean look reads web/public/data_fresh/ copies of seven
+// payloads when they are newer (web/src/lib/freshData.ts); the classic never does. The clean-vs-classic route loop therefore opens each
+// clean page with data_fresh/ blocked by route interception (the loader then reads the nightly file, as the classic does). A separate
+// block checks the RADAR honesty line as the loader serves it: the count names the fresh copy and equals that file. Changed: the route
+// loop's clean page is opened with data_fresh blocked.
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:5300';
@@ -26,8 +31,9 @@ const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok
 
 (async () => {
   const b = await chromium.launch();
-  const open = async (look, route, w, ctx) => {
+  const open = async (look, route, w, ctx, noFresh = false) => {
     const c = ctx || await b.newContext({ viewport: { width: w, height: 1000 } }); const p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+    if (noFresh) await p.route('**/data_fresh/**', (rt) => rt.fulfill({ status: 404, contentType: 'text/plain', body: 'not here' }));
     await p.goto(BASE + '/?desk=' + look + '#' + route, { waitUntil: 'load' });
     await settle(p, look);
     return { p, c, errs };
@@ -67,7 +73,7 @@ const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok
     const A = await open('classic', r, 1600);
     classicOf[r] = { date: await dateOf(A.p), hon: await honOf(A.p) }; await A.c.close();
     for (const w of [1600, 390]) {
-      const C = await open('clean', r, w); const p = C.p, T = `${r}@${w}`;
+      const C = await open('clean', r, w, undefined, true); const p = C.p, T = `${r}@${w}`; /* data_fresh blocked: the clean page reads what the classic reads */
       const m = await p.evaluate(() => ({
         clean: document.querySelectorAll('.sn-mast').length, old: document.querySelectorAll('.sm-masthead, .sm-nav, .sm-brand').length,
         pages: [...document.querySelectorAll('.sn-mast .sn-page')].map((a) => [a.dataset.page, a.textContent.replace(/^\d/, '').trim(), a.tagName === 'A' ? a.getAttribute('href') : null]),
@@ -143,6 +149,16 @@ const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok
     check(C.errs.length === 0, `${w}: no page error while clicking through`, C.errs.slice(0, 2));
     await C.c.close();
   }
+
+  // ---- RADAR's honesty line as the loader serves it (fresh copy present and newer): the count names the copy and equals that file
+  { let FR = null; try { FR = JSON.parse(fs.readFileSync(path.join(__dirname, '../../web/public/data_fresh/cluster_radar.json'), 'utf8')); } catch (e) { FR = null; }
+    const NR = JSON.parse(fs.readFileSync(path.join(__dirname, '../../web/public/data/cluster_radar.json'), 'utf8')), useFresh = !!FR && FR.meta?.session > NR.meta.session;
+    const C = await open('clean', 'radar', 1600); await C.p.locator('[data-hon] summary').first().click(); await C.p.waitForTimeout(200);
+    const shown = await C.p.evaluate(() => document.querySelector('[data-hon] details > div')?.textContent.replace(/\s+/g, ' ').trim() ?? '');
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ds = (iso) => `${Number(iso.slice(8, 10))} ${M[Number(iso.slice(5, 7)) - 1]}`;
+    const want = useFresh ? `${FR.lenses.sub.groups.length} groups (cluster_radar.json, fresh cloud copy of ${ds(FR.meta.session)}).` : `${NR.lenses.sub.groups.length} groups (cluster_radar.json).`;
+    check(shown.includes(want) && (!useFresh || shown.includes(`built ${FR.meta.generated.slice(11, 16)} ${ds(FR.meta.generated.slice(0, 10))}`)), `radar@1600 honesty line as served: "${want}"${useFresh ? ' with the fresh copy\'s own build time' : ''}`, shown.slice(0, 200));
+    check(C.errs.length === 0, 'radar@1600 (served): no page error', C.errs.slice(0, 2)); await C.c.close(); }
 
   // ---- the look switch: clean -> classic (masthead), kept over a reload; classic -> clean (desk switch), kept over a reload
   {

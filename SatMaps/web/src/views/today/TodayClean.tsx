@@ -18,7 +18,7 @@ import "@/views/desk/desk-clean.css";
 import "@/views/tonight/tonight-clean.css";
 import "@/views/command/command-clean.css";
 import "./today-clean.css";
-import { FreshMoversCard, FreshLead } from "@/views/clean/FreshCards";
+import { FreshMoversCard, FreshLead, SurgesCard } from "@/views/clean/FreshCards";
 import { SecHead } from "@/views/clean/dates";
 
 const day = (iso?: string) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
@@ -64,7 +64,7 @@ export function TodayClean(p: TodayCleanProps) {
   return (
     <main className="dc tc" data-el="TC" data-screen="today-clean">
       <header className="fz-top" data-el="TC-TOP"><h1>Where money went today</h1><FreshLead kind="today" el="TC-LEAD" /></header>
-<section className="fz-sec" data-el="TC-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid"><FreshMoversCard onOpen={p.onStock} /></div></section>
+<section className="fz-sec" data-el="TC-SEC-FRESH"><SecHead kind="fresh" /><div className="dc-grid"><FreshMoversCard onOpen={p.onStock} /><SurgesCard onOpen={p.onStock} /></div></section>
 <section className="fz-sec" data-el="TC-SEC-NIGHTLY"><SecHead kind="nightly" />
 <PageHead side={<MoodStrip el="TC-RIBBON" wrapEl="TC-MOODSTRIP" cells={ribbon} rule="small" />}>
           <p className="cl-hero" data-el="TC-HEAD" title={`Groups of 5 or more stocks, return ${median ? "(median; money-weighted not written yet)" : "weighted by money traded"} ${win}. Rising day = 60% or more of them rose; falling day = 40% or fewer; else mixed.`}>{headline}</p>

@@ -42,6 +42,7 @@ export function loadBars(sym: string, last: number): Promise<BarSet | null> {
     rtsP ??= getJson<RtsFile>("/data/rts_ohlc.json");
     const rb = (await rtsP)?.bars?.[sym];
     if (rb && rb.length >= 2) { const bars = rb.map((b) => ({ ...b })); return { kind: "ohlc", bars, avgs: withAvgs(bars, []), rs: null, src: "rts_ohlc.json" }; }
+    /* fable: stays on the nightly footprint, not the fresh copy (lib/freshData): the closes are rebuilt backwards from the caller's nightly last price */
     const f = await getJson<{ strip?: { d: string; ret: number | null }[] }>(`/data/footprint/${s}.json`);
     if (!f?.strip?.length) return null;
     /* closes rebuilt backwards from the last price: p[t-1] = p[t] / (1 + ret[t] / 100) */

@@ -30,6 +30,7 @@ function useSparks(rows: ConvRow[]): Record<string, Spark[] | null> {
   useEffect(() => {
     let live = true;
     rows.forEach((r) => {
+      /* fable: nightly footprint on purpose, not the fresh copy (lib/freshData): the line is rebuilt from conviction.json's nightly last price */
       fetch(`/data/footprint/${encodeURIComponent(r.s)}.json`).then((x) => (x.ok ? x.json() : null))
         .then((j: { strip?: { d: string; ret: number | null }[] } | null) => { if (live) setM((p) => ({ ...p, [r.s]: j?.strip?.length ? closesFromReturns(r.last, j.strip) : null })); })
         .catch(() => { if (live) setM((p) => ({ ...p, [r.s]: null })); });

@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { useFreshness } from "@/components/freshness/Freshness";
 import { loadJson } from "@/lib/fileMeta";
 import { loadDecisions, type DecisionsLoad } from "@/lib/decisions";
-import { honestyModel, SCREEN_FILES, type FileState, type HonestyOut } from "@/lib/honesty";
+import { builtLabel, honestyModel, SCREEN_FILES, type FileState, type HonestyOut } from "@/lib/honesty";
+import { builtOf } from "@/lib/fileMeta";
+import { freshKey, pickData, type Pick } from "@/lib/freshData";
 import { HoverTerm } from "@/components/HoverTerm";
 import { dayLabel } from "@/lib/honesty";
 import { hooks } from "@/lib/testhooks";
@@ -29,8 +31,14 @@ export function useHonestyModel(screen: string, o: { unproven?: boolean; files?:
     if (!F) return; const stale = (F.screens.setups?.as_of ?? "") < F.expected;
     document.documentElement.dataset.planStale = stale ? "1" : "0"; document.documentElement.dataset.planDate = F.screens.setups?.as_of ?? "";
   }, [F]);
+  /* clean look (16 Nov 2026): when the primary file is read from its fresh cloud copy (lib/freshData), the count names that copy and its
+     own build time, not the nightly file's (the classic look never reads a fresh copy, so this changes nothing there) */
+  const [fp, setFp] = useState<Pick | null>(null);
+  useEffect(() => { let live = true; setFp(null); if (primary && freshKey(primary)) void pickData(primary).then((x) => { if (live) setFp(x.src === "fresh" ? x : null); }); return () => { live = false; }; }, [primary]);
   const fs: FileState[] = files.map((f) => ({ file: f, json: f in loaded ? loaded[f] : undefined }));
-  return honestyModel({ screen, F, files: fs, primary, unproven: o.unproven, dr });
+  const out = honestyModel({ screen, F, files: fs, primary, unproven: o.unproven, dr });
+  if (!fp) return out;
+  return { ...out, count: out.count ? { ...out.count, file: `${out.count.file}, fresh cloud copy of ${dayLabel(fp.date)}` } : null, built: builtLabel(builtOf(fp.doc) ?? (fp.doc as { _cloud?: { built_at?: string } } | null)?._cloud?.built_at) ?? out.built };
 }
 
 export function HonestyLineView({ m, what, doText, el = "G-HON", both }: { m: HonestyOut; what: string; doText: string; el?: string; both?: { prices: string; nightly: string } | null }) {

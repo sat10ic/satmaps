@@ -1,12 +1,17 @@
 /* Small shared loader for the daily data files plus the two facts every honesty line needs from them: the session the file is about, and how many rows it holds.
    One fetch per file per page load (cached). A missing or unparsable file resolves to null, which the screen shows as calm state E1, never as "no opportunities". */
+import { freshKey, loadData } from "./freshData";
 const cache = new Map<string, Promise<unknown | null>>();
 export function loadJson<T = unknown>(file: string): Promise<T | null> {
+  /* the seven payloads with a fresh cloud copy go through the one fresh-aware loader (lib/freshData; clean look only) */
+  if (freshKey(file)) return loadData<T>(file);
   let p = cache.get(file);
   if (!p) { p = fetch(`/data/${file}`).then((r) => (r.ok ? r.json() : null)).catch(() => null); cache.set(file, p); }
   return p as Promise<T | null>;
 }
 export function resetFileCache() { cache.clear(); }
+/** the file if this page already started loading it through loadJson, else null (no new fetch); one of the seven fresh-copy payloads goes through lib/freshData (cached per page) */
+export function peekJson<T = unknown>(file: string): Promise<T | null> { return (freshKey(file) ? loadData<T>(file) : (cache.get(file) as Promise<T | null> | undefined)) ?? Promise.resolve(null); }
 
 type J = Record<string, unknown>;
 const str = (v: unknown): string | null => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : null);

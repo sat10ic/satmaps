@@ -2946,7 +2946,7 @@
     "design/research/POLYDOC_V2_SECTIONS_9_11_READINESS_2026-11-07.md"
    ],
    "acceptance": "function + test on the 3,900-row history; table in LAB; strip shows 'state holds N days with p=..'",
-   "evidence": " | 2026-11-07 Fable review: DeepSeek built regime_dynamics.py + data (stalled before the report); Codex gpt-6.1-sol (full access) verified, fixed 68 rounding rows, wrote design/research/REGIME_DYNAMICS_2026-11-07.md. Tests 11/11 re-run by the orchestrator (98 s). Full-history T matrix from 3,594 transitions: E-TREND persists 92.97%, C-ROTATION 92.0%, E-BOUNCE 84.9%, C-FLUSH -> C-FAILED_RALLY 38.6%. PC1 share: 2020-03-23 62.1%, 2022-06-16 39.3%, 2018-01-31 27.2%, 2026-10-30 29.0%; Pearson 0.987 vs mean pairwise corr, max gap 16 pts (2014-05-19). Five hypotheses pre-registered as axes for R3. Caveats: 21 null PCA sessions, 298 history rows without valid state, PROVISIONAL, never a gate. | Author batch 2 (8 Nov): matrices + run-length survival ALREADY present; strip context line -> brief P3; operator Markov -> OPERATOR_STATE_MARKOV (parked). | 8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 11.02 and 14.24); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet) | 8 Nov 16:45 payload keys now exist in market_state.json (transitions / absorption); screen delivery via the coherence round and SETUPS v2.",
+   "evidence": "2026-11-07 Fable review: DeepSeek built regime_dynamics.py + data (stalled before the report); Codex gpt-6.1-sol (full access) verified, fixed 68 rounding rows, wrote design/research/REGIME_DYNAMICS_2026-11-07.md. Tests 11/11 re-run by the orchestrator (98 s). Full-history T matrix from 3,594 transitions: E-TREND persists 92.97%, C-ROTATION 92.0%, E-BOUNCE 84.9%, C-FLUSH -> C-FAILED_RALLY 38.6%. PC1 share: 2020-03-23 62.1%, 2022-06-16 39.3%, 2018-01-31 27.2%, 2026-10-30 29.0%; Pearson 0.987 vs mean pairwise corr, max gap 16 pts (2014-05-19). Five hypotheses pre-registered as axes for R3. Caveats: 21 null PCA sessions, 298 history rows without valid state, PROVISIONAL, never a gate. | Author batch 2 (8 Nov): matrices + run-length survival ALREADY present; strip context line -> brief P3; operator Markov -> OPERATOR_STATE_MARKOV (parked). | 8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 11.02 and 14.24); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet) | 8 Nov 16:45 payload keys now exist in market_state.json (transitions / absorption); screen delivery via the coherence round and SETUPS v2. | 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: MARKET strip: \"Choppy has held 5 sessions; stayed the same next session 82 of 100 times\" (= 120 of 146, the diagonal of stock_axes.json market.next_session); table in LAB by the LAB wave (5f71432, LC-F-REGIME). Missing for DONE: both read the 414-session stock_axes.json table (2025-03-11 on), not the 3,900-row router history named in statement 1.",
    "runs_on": "cloud",
    "lane": 2,
    "size": "S",
@@ -2964,10 +2964,10 @@
    },
    "ui_side": {
     "date": "2026-11-16",
-    "by": "attr-satmaps-cloud-fresh-on-screens-audit-20261116-096",
+    "by": "attr-satmaps-cloud-screens-wave3-audit-20261116-102",
     "status": "IN_PROGRESS",
-    "evidence": "Independent audit 2026-11-16 (attr-satmaps-cloud-fresh-on-screens-audit-20261116-096) of builder 087: auditor's own Playwright scripts (not verify_fresh_clean.cjs) 89/89 values and 506/506 dates/order/words; all per-screen verifiers at count. MARKET fresh card draws the run-length strip and both 3x3 grids (next session, 5 sessions later; 18 counts equal stock_axes); Tonight's read shows 'Usually lasts 4 sessions'.",
-    "missing_for_done": "table in LAB (it is on MARKET, not LAB); the strip shows the median run, not 'state holds N days with p=..'."
+    "evidence": "MARKET strip: \"Choppy has held 5 sessions; stayed the same next session 82 of 100 times\" (= 120 of 146, the diagonal of stock_axes.json market.next_session); table in LAB by the LAB wave (5f71432, LC-F-REGIME).",
+    "missing_for_done": "both read the 414-session stock_axes.json table (2025-03-11 on), not the 3,900-row router history named in statement 1."
    }
   },
   {
@@ -3221,7 +3221,7 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 1.07, 14.40"
    ],
    "acceptance": "Every SETUPS and COMMAND row carries L0-L7 values in its payload and shows a backdrop sentence built from them on the SETUPS and COMMAND screens.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: COMMAND and SETUPS rows show the backdrop from stock_axes.json: face = the stock's own 13 Nov group part (\"Group <name> <word>: <rank> of <n>, <x>% in 20 sessions\", <= 90 characters), the market part once in the card sub-line, the full sentence with older readings (8 Nov) on click / expand; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent); captures design/screens/overhaul/wave3/. Missing for DONE: the L0-L7 values live in stock_axes.json keyed by symbol, not in the setup / presence row payload; L7 is null on 1,021 of 1,030 rows and L0-L2, L5-L7 are 8 Nov readings; 12 of 30 COMMAND rows are outside stock_axes (shown as \"not in tonight's liquid list\").",
    "deps_note": [
     "2026-11-15 dropped FUNNEL_GRADED: nominal; setups.json already carries L0-L7 on every row (1,126 L4 keys, 8 Nov payload); the graded-vs-boolean A/B is not an input to the vector."
    ],
@@ -3239,10 +3239,10 @@
    },
    "ui_side": {
     "date": "2026-11-16",
-    "by": "attr-satmaps-cloud-fresh-on-screens-audit-20261116-096",
+    "by": "attr-satmaps-cloud-screens-wave3-audit-20261116-102",
     "status": "IN_PROGRESS",
-    "evidence": "Independent audit 2026-11-16 (attr-satmaps-cloud-fresh-on-screens-audit-20261116-096) of builder 087: auditor's own Playwright scripts (not verify_fresh_clean.cjs) 89/89 values and 506/506 dates/order/words; all per-screen verifiers at count. SETUPS cards show the backdrop sentence (SC-AXES-BACKDROP); COMMAND rows carry it only as the chip row's hover; Stock workbench shows it as the panel sub-line.",
-    "missing_for_done": "a visible backdrop sentence on COMMAND rows, and on every SETUPS/COMMAND row (stocks outside stock_axes, e.g. illiquid names, show none)."
+    "evidence": "COMMAND and SETUPS rows show the backdrop from stock_axes.json: face = the stock's own 13 Nov group part (\"Group <name> <word>: <rank> of <n>, <x>% in 20 sessions\", <= 90 characters), the market part once in the card sub-line, the full sentence with older readings (8 Nov) on click / expand; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent); captures design/screens/overhaul/wave3/.",
+    "missing_for_done": "the L0-L7 values live in stock_axes.json keyed by symbol, not in the setup / presence row payload; L7 is null on 1,021 of 1,030 rows and L0-L2, L5-L7 are 8 Nov readings; 12 of 30 COMMAND rows are outside stock_axes (shown as \"not in tonight's liquid list\")."
    }
   },
   {
@@ -3316,7 +3316,7 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 2.16"
    ],
    "acceptance": "Each setup row in the payload carries rs_change_20d, and the SETUPS and COMMAND rows show the rising or fading word.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: Word \"strength rising / flat / fading\" in the first fixed chip slot on COMMAND rows (15 of 30), SETUPS cards (8 of 8) and watch cards, = stock_axes.json rs_velocity; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent). Missing for DONE: setups.json / presence.json rows do not carry rs_change_20d (stock_axes.json does); stocks outside stock_axes show no word.",
    "runs_on": "cloud",
    "lane": 1,
    "size": "S",
@@ -3329,10 +3329,10 @@
    },
    "ui_side": {
     "date": "2026-11-16",
-    "by": "attr-satmaps-cloud-fresh-on-screens-audit-20261116-096",
+    "by": "attr-satmaps-cloud-screens-wave3-audit-20261116-102",
     "status": "IN_PROGRESS",
-    "evidence": "Independent audit 2026-11-16 (attr-satmaps-cloud-fresh-on-screens-audit-20261116-096) of builder 087: auditor's own Playwright scripts (not verify_fresh_clean.cjs) 89/89 values and 506/506 dates/order/words; all per-screen verifiers at count. Word 'strength rising/flat/fading' on COMMAND rows, SETUPS cards and watch cards for every stock in stock_axes.json.",
-    "missing_for_done": "the setup payload (setups.json) does not carry rs_change_20d (stock_axes.json does); rows of stocks outside stock_axes show no word."
+    "evidence": "Word \"strength rising / flat / fading\" in the first fixed chip slot on COMMAND rows (15 of 30), SETUPS cards (8 of 8) and watch cards, = stock_axes.json rs_velocity; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent).",
+    "missing_for_done": "setups.json / presence.json rows do not carry rs_change_20d (stock_axes.json does); stocks outside stock_axes show no word."
    }
   },
   {
@@ -3340,7 +3340,7 @@
    "title": "Effective sample size N_eff = N(1-rho)/(1+rho) with INSUFFICIENT-N below 30 stamped on every lane and study cell; N of at least 380 gate",
    "phase": "AR",
    "priority": 2,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "AR_R2_ALPHA_ENGINE",
     "RB_LANES"
@@ -3350,7 +3350,7 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 8.02, 13.04"
    ],
    "acceptance": "Every lane and study cell in the payloads carries n_eff and an INSUFFICIENT-N flag, and the LAB screen shows that flag on each cell.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 LAB wave 5f71432 (attr-satmaps-cloud-lab-wave-audit-20261116-101): every stamp shows the raw count marked \"raw\"; n_eff null everywhere (no study stores a per-evening series); MBI RED flagged too few (11 evenings). Missing for DONE: n_eff per cell (needs per-evening series from the study builders).",
    "runs_on": "cloud",
    "lane": 3,
    "size": "M"
@@ -3360,7 +3360,7 @@
    "title": "Benjamini-Hochberg q-values on each study cell with the 0.10 threshold, payload field and LAB pill",
    "phase": "AR",
    "priority": 2,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "AR_R2_ALPHA_ENGINE"
    ],
@@ -3369,7 +3369,7 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 13.03, 7.06"
    ],
    "acceptance": "Each study cell in the study payload carries a q-value field, and the LAB screen shows a q pill against the 0.10 threshold on each cell.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 LAB wave 5f71432 (attr-satmaps-cloud-lab-wave-audit-20261116-101): 134 statistics stamps on LAB result rows; 61 carry the study's own q against 0.10, 73 say \"not corrected\" (no q at the source path). Missing for DONE: a q field on every study cell.",
    "deps_note": [
     "2026-11-15 dropped PE_FORWARD_PAPER: nominal; the study files already carry BH q-values (design/data/asym_map.json, ride_the_wave.json, poly_read.json); PE_FORWARD_PAPER SUPERSEDED."
    ],
@@ -3421,7 +3421,7 @@
    "title": "Sizing profile names: BAL/HIGH/ULTRA aliased to ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, 25% notional cap in the sizing math, three-column sizing drawer",
    "phase": "P2",
    "priority": 2,
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "deps": [
     "EGE_W0",
     "EGE_W7"
@@ -3431,7 +3431,7 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 4.05-4.08, 7.04, 14.53"
    ],
    "acceptance": "The sizing payload exposes the spec profile names as aliases, applies the 25% single-position notional cap in the sizing math, and the COMMAND sizing drawer shows three profile columns.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: COMMAND stock drawer (clean look) shows the three-profile table (ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, shares, rupees, binding cap) = stock_axes.json rows.<sym>.sizing (FINCABLES 28 / 19 / 9 shares; ULTRA_HIGH bound by notional_25pct); aliases in sizing_profiles.alias_of; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent); capture wave3/command_drawer_sizing.png.",
    "runs_on": "cloud",
    "lane": 1,
    "size": "S",
@@ -3445,10 +3445,9 @@
    },
    "ui_side": {
     "date": "2026-11-16",
-    "by": "attr-satmaps-cloud-fresh-on-screens-audit-20261116-096",
-    "status": "IN_PROGRESS",
-    "evidence": "Independent audit 2026-11-16 (attr-satmaps-cloud-fresh-on-screens-audit-20261116-096) of builder 087: auditor's own Playwright scripts (not verify_fresh_clean.cjs) 89/89 values and 506/506 dates/order/words; all per-screen verifiers at count. Three profile columns (ULTRA_HIGH, STANDARD_1PCT, SHADOW_0_5PCT) with shares, rupees and binding cap on the Stock workbench, equal to stock_axes sizing for 12 stocks.",
-    "missing_for_done": "the acceptance names the COMMAND sizing drawer; the columns are on the Stock workbench only."
+    "by": "attr-satmaps-cloud-screens-wave3-audit-20261116-102",
+    "status": "DONE",
+    "evidence": "COMMAND stock drawer (clean look) shows the three-profile table (ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, shares, rupees, binding cap) = stock_axes.json rows.<sym>.sizing (FINCABLES 28 / 19 / 9 shares; ULTRA_HIGH bound by notional_25pct); aliases in sizing_profiles.alias_of; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent); capture wave3/command_drawer_sizing.png."
    }
   },
   {
@@ -3507,7 +3506,7 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 14.09"
    ],
    "acceptance": "One stop-reliability reading per night is written to market_state.json with its rule ID, and the MARKET behaviour row shows the word with the rule ID on hover.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: MARKET axes row shows the stop word with rule STOP_TRUST_MARKET_v1 on hover (stock_axes.json market.stop_trust). Missing for DONE: not written to market_state.json (nightly builder, local machine).",
    "runs_on": "cloud",
    "lane": 2,
    "size": "M",
@@ -3521,10 +3520,10 @@
    },
    "ui_side": {
     "date": "2026-11-16",
-    "by": "attr-satmaps-cloud-fresh-on-screens-audit-20261116-096",
+    "by": "attr-satmaps-cloud-screens-wave3-audit-20261116-102",
     "status": "IN_PROGRESS",
-    "evidence": "Independent audit 2026-11-16 (attr-satmaps-cloud-fresh-on-screens-audit-20261116-096) of builder 087: auditor's own Playwright scripts (not verify_fresh_clean.cjs) 89/89 values and 506/506 dates/order/words; all per-screen verifiers at count. MARKET fresh card shows 'about usual' with 43 of 100 and the usual 38-50 band; rule ID STOP_TRUST_MARKET_v1 on hover; per-stock 'tight stop <word>: N of 100' chips.",
-    "missing_for_done": "the reading is written to stock_axes.json market block, not market_state.json as the acceptance says (needs the wording changed or the nightly to write it)."
+    "evidence": "MARKET axes row shows the stop word with rule STOP_TRUST_MARKET_v1 on hover (stock_axes.json market.stop_trust).",
+    "missing_for_done": "not written to market_state.json (nightly builder, local machine)."
    }
   },
   {
@@ -3541,7 +3540,7 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 2.09, 14.45"
    ],
    "acceptance": "The stock card weekly pane shows the UP_BASE or DOWN_BASE label from the structure payload, verified on the stock card screen.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: Stock card weekly pane shows the UP_BASE / DOWN_BASE label with its date (TEXINFRA up-base, 13 Nov) from stock_axes.json rows.<sym>.base; weekly closes from the NSE daily bars when edge_series/ is missing (clean look only). Missing for DONE: the label comes from stock_axes.json; structure.json carries no label (local builder); the desk card MotherChild pane cannot render here (no edge_series).",
    "runs_on": "cloud",
    "lane": 2,
    "size": "S",
@@ -3555,10 +3554,10 @@
    },
    "ui_side": {
     "date": "2026-11-16",
-    "by": "attr-satmaps-cloud-fresh-on-screens-audit-20261116-096",
+    "by": "attr-satmaps-cloud-screens-wave3-audit-20261116-102",
     "status": "IN_PROGRESS",
-    "evidence": "Independent audit 2026-11-16 (attr-satmaps-cloud-fresh-on-screens-audit-20261116-096) of builder 087: auditor's own Playwright scripts (not verify_fresh_clean.cjs) 89/89 values and 506/506 dates/order/words; all per-screen verifiers at count. Stock workbench 'Weekly base' strip and the 'up-base/down-base' chip show the label from stock_axes.json.",
-    "missing_for_done": "the acceptance names the stock card's weekly pane and the structure payload; the label is on the workbench axes panel from stock_axes.json."
+    "evidence": "Stock card weekly pane shows the UP_BASE / DOWN_BASE label with its date (TEXINFRA up-base, 13 Nov) from stock_axes.json rows.<sym>.base; weekly closes from the NSE daily bars when edge_series/ is missing (clean look only).",
+    "missing_for_done": "the label comes from stock_axes.json; structure.json carries no label (local builder); the desk card MotherChild pane cannot render here (no edge_series)."
    }
   },
   {
@@ -3767,7 +3766,7 @@
     "One page lists all 14 lanes with counts, status and read rule; every number equals the ledgers (verifier script)",
     "Screenshot at 1600 in light and dark; absorbs PE_FORWARD_PAPER's 'LAB table'"
    ],
-   "evidence": "web/src/views/read/PaperScreen.tsx, PaperStrip.tsx (untracked, five-page navigation agent).",
+   "evidence": "web/src/views/read/PaperScreen.tsx, PaperStrip.tsx (untracked, five-page navigation agent). | 2026-11-16 LAB wave 5f71432: forward paper page shows 18 lanes under four ledgers with the seasoned-cohort read (verify_paper_clean 14/14, = ledgers and paper_read_cohorts.json). Status unchanged: the 1600 light/dark capture pair for this page is not recorded by that audit.",
    "runs_on": "cloud"
   },
   {
@@ -3855,7 +3854,7 @@
    "title": "Rebuild in the cloud the 8 Nov local payloads that need only the daily price files (class B: member_history, rs_quality, kalman, footprint/, features, cluster_radar, alerts), with parity checks",
    "phase": "DATA",
    "priority": 1,
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "deps": [
     "PER_CARD_DATA_DATES"
    ],
@@ -3869,11 +3868,17 @@
     "Promoted files appear on screens only with their own data date beside them (PER_CARD_DATA_DATES)",
     "One cloud_sync.py step (cloud_build_fresh.py) added by the owner of that file (step 13 per the 15 Nov audit entry)"
    ],
-   "evidence": "Parity measured (member_history/rs_quality/kalman/footprint 100%, features 99.98%, cluster_radar 99.85%, alerts 99.99%), fresh 13 Nov copies in scratch only (TASKS.md:19-33 @287046b). Independent audit and release recorded in the working-tree TASKS.md on 15 Nov (attr-satmaps-cloud-payload-freshness-audit-20261115-080: parity re-run, split/bonus guard, cloud_sync step 13 writes web/public/data_fresh); not committed when this node was written. Open: screens on the fresh files (not swapped in) and PER_CARD_DATA_DATES. | 2026-11-16 attr-satmaps-cloud-fresh-on-screens-audit-20261116-096: the per-card date mechanism its statement 3 needs now exists (PER_CARD_DATA_DATES, chips read data_dates.json); no class-B file is promoted to web/public/data and no screen reads data_fresh/. Still open: statements 2-3 (promotion after audit, screens on the promoted files).",
+   "evidence": "Parity measured (member_history/rs_quality/kalman/footprint 100%, features 99.98%, cluster_radar 99.85%, alerts 99.99%), fresh 13 Nov copies in scratch only (TASKS.md:19-33 @287046b). Independent audit and release recorded in the working-tree TASKS.md on 15 Nov (attr-satmaps-cloud-payload-freshness-audit-20261115-080: parity re-run, split/bonus guard, cloud_sync step 13 writes web/public/data_fresh); not committed when this node was written. Open: screens on the fresh files (not swapped in) and PER_CARD_DATA_DATES. | 2026-11-16 attr-satmaps-cloud-fresh-on-screens-audit-20261116-096: the per-card date mechanism its statement 3 needs now exists (PER_CARD_DATA_DATES, chips read data_dates.json); no class-B file is promoted to web/public/data and no screen reads data_fresh/. Still open: statements 2-3 (promotion after audit, screens on the promoted files). | 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: The clean look reads web/public/data_fresh/ copies of the seven (one loader, web/src/lib/freshData.ts) only when present, newer and of the expected shape; classic never (426 data requests over 16 classic routes, 0 to data_fresh/); missing / HTML / malformed / older / schema-changed copies fall back to the nightly file with no error or blank card (route interception, 15/15); cards carry the date of the copy read; RADAR honesty line names the fresh copy; full suite green with data_fresh absent. cloud_sync.py step 17 runs cloud_build_fresh.py. Deliberate nightly readers: bars.ts and the Conviction sparkline (closes rebuilt from a nightly last price), the RADAR constellation member dots (nightly group lines).",
    "deps_note": [
     "2026-11-15 added PER_CARD_DATA_DATES: TASKS.md:25 @287046b 'Swap after audit + per-card dates first' (SETUPS would otherwise show 13 Nov chips beside the 8 Nov list)."
    ],
-   "runs_on": "cloud"
+   "runs_on": "cloud",
+   "ui_side": {
+    "date": "2026-11-16",
+    "by": "attr-satmaps-cloud-screens-wave3-audit-20261116-102",
+    "status": "DONE",
+    "evidence": "The clean look reads web/public/data_fresh/ copies of the seven (one loader, web/src/lib/freshData.ts) only when present, newer and of the expected shape; classic never (426 data requests over 16 classic routes, 0 to data_fresh/); missing / HTML / malformed / older / schema-changed copies fall back to the nightly file with no error or blank card (route interception, 15/15); cards carry the date of the copy read; RADAR honesty line names the fresh copy; full suite green with data_fresh absent. cloud_sync.py step 17 runs cloud_build_fresh.py. Deliberate nightly readers: bars.ts and the Conviction sparkline (closes rebuilt from a nightly last price), the RADAR constellation member dots (nightly group lines)."
+   }
   },
   {
    "id": "CLOUD_NATIVE_DAILY_PAYLOADS",
@@ -3904,7 +3909,7 @@
    "title": "Per-card data dates: every card prints the date of the file it reads; stale inputs named, amber when behind the masthead date",
    "phase": "UX",
    "priority": 1,
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "deps": [],
    "sources": [
     "design/PAYLOAD_FRESHNESS_2026-11-15.md (date-field proposal)",
@@ -3915,8 +3920,14 @@
     "_meta.inputs_stale names stale parts; a card older than the masthead date shows it in amber words, not colour alone",
     "Verified on all 13 screens at 1600 (verifier + captures)"
    ],
-   "evidence": "Proposal in PAYLOAD_FRESHNESS_2026-11-15.md; data_dates.json producer in build_cloud_daily.py (untracked); nothing in web/src claimed yet. | 2026-11-16 attr-satmaps-cloud-fresh-on-screens-audit-20261116-096: web/src/views/clean/dates.tsx (useDataDates, DataDate chip, CARD_SRC 120 cards) read by the kit Card on every clean screen; 163 card instances on 16 routes x 4 DESK tabs checked against data_dates.json (110 amber 'older than prices', 53 current), card->payload map traced in code for 27 cards (two second payloads added: TC-MOVESC presence.json, RC-TOGC member_history.json); masthead pill 'prices 13 Nov · nightly 8 Nov' on every page; section headers dated; honesty line clause on the 8 fresh pages; captures design/screens/overhaul/fresh/. Statements 1 and 3 met. Missing for DONE: statement 2's first half: no card surfaces its payload's _meta.inputs_stale (the chip names the file date and amber words only).",
-   "runs_on": "cloud"
+   "evidence": "Proposal in PAYLOAD_FRESHNESS_2026-11-15.md; data_dates.json producer in build_cloud_daily.py (untracked); nothing in web/src claimed yet. | 2026-11-16 attr-satmaps-cloud-fresh-on-screens-audit-20261116-096: web/src/views/clean/dates.tsx (useDataDates, DataDate chip, CARD_SRC 120 cards) read by the kit Card on every clean screen; 163 card instances on 16 routes x 4 DESK tabs checked against data_dates.json (110 amber 'older than prices', 53 current), card->payload map traced in code for 27 cards (two second payloads added: TC-MOVESC presence.json, RC-TOGC member_history.json); masthead pill 'prices 13 Nov · nightly 8 Nov' on every page; section headers dated; honesty line clause on the 8 fresh pages; captures design/screens/overhaul/fresh/. Statements 1 and 3 met. Missing for DONE: statement 2's first half: no card surfaces its payload's _meta.inputs_stale (the chip names the file date and amber words only). | 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: Statement 2 first half now met: \"+ older inputs\" chip on every card whose payload names _meta / _cloud inputs_stale, hover lists each input with its date (RADAR: cluster_radar(seed) 8 Nov, today_slice(taxonomy) 8 Nov); chip date = the copy the loader actually read (fresh or nightly); tool_signals_daily.json chip from data_dates.json when listed, else its own _meta.session; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent).",
+   "runs_on": "cloud",
+   "ui_side": {
+    "date": "2026-11-16",
+    "by": "attr-satmaps-cloud-screens-wave3-audit-20261116-102",
+    "status": "DONE",
+    "evidence": "Statement 2 first half now met: \"+ older inputs\" chip on every card whose payload names _meta / _cloud inputs_stale, hover lists each input with its date (RADAR: cluster_radar(seed) 8 Nov, today_slice(taxonomy) 8 Nov); chip date = the copy the loader actually read (fresh or nightly); tool_signals_daily.json chip from data_dates.json when listed, else its own _meta.session; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent)."
+   }
   },
   {
    "id": "RESULTS_GROWTH_DOCS",
@@ -4024,6 +4035,93 @@
     "2026-11-15 added LOAD_PANEL_CHAIN_FIX: run_local_2010.py reads stalk_core.load_panel, whose chain defect grows with every gap in a 16-year store; running before the fix would spend the local run on known-wrong adjusted prices.",
     "2026-11-15 LOAD_PANEL_CHAIN_FIX closed with the corrected loader as its own module (web/tools/panel_fixed.py), stalk_core.load_panel unchanged: run_local_2010.py still reads stalk_core.load_panel (its --store line), so before the local run it must be pointed at panel_fixed.load_panel (or run after LOAD_PANEL_INPLACE_AFTER_READS), or it spends the run on the old chain."
    ]
+  },
+  {
+   "id": "TOOL_SIGNALS",
+   "title": "Tool signals (Mswing, MBI-EM, Reactor): study, daily payload and screens",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [],
+   "sources": [
+    "design/TOOL_SIGNALS_2026-11-16.md",
+    "web/public/data/tool_signals_daily.json"
+   ],
+   "acceptance": [
+    "Study with an independent audit (EXPLORATORY verdict, no edge claimed)",
+    "Daily payload tool_signals_daily.json from the NSE daily files",
+    "Screens: MBI-EM card on MARKET, pace and surge chips per stock, activity surges on TODAY, descriptive words only, values = payload (verifier)"
+   ],
+   "evidence": "Study DONE at 921d88a (independent audit PASS). Screens 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: MBI-EM card (state, score, seven zone gauges = file colours and _meta.mbi_zone_edges, 250-session strip on the breadth axis, study counts 80 / 36 over 267 from _meta.state_changes.study), pace / surge chips on 43 stocks, TODAY surges 40 (19 / 21) with playbook tags; no verdict word; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent).",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "RS_GROUP_STRENGTH",
+   "title": "Stock strength x group strength study",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [],
+   "sources": [
+    "git 03d32ce"
+   ],
+   "acceptance": [
+    "Study with an independent audit, numbers traced by key"
+   ],
+   "evidence": "DONE at 03d32ce (study, independent audit PASS and release); LAB card LC-F-GROUP at 5f71432.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "NEWLY_LIQUID_CORRECTIONS",
+   "title": "Newly-liquid corrections across the asymmetric-edge studies and the forward-paper cohort read",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [],
+   "sources": [
+    "git d60d824",
+    "design/STUDY_METHOD_ADDENDUM_2026-11-16.md"
+   ],
+   "acceptance": [
+    "Corrections appended to the study reports with every number traced; cohort reader and liquid_age audited"
+   ],
+   "evidence": "DONE at d60d824 (independent audit PASS and release, attr-satmaps-cloud-newly-liquid-corrections-audit-20261116-098).",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "FIRST_ENTRY_CHECK_STUDIES_1_2",
+   "title": "Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries",
+   "phase": "AR",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [
+    "NEWLY_LIQUID_CORRECTIONS"
+   ],
+   "sources": [
+    "design/STUDY_METHOD_ADDENDUM_2026-11-16.md",
+    "SatMaps/TASKS.md (newly-liquid audit entry, open item)"
+   ],
+   "acceptance": [
+    "Share of newly-liquid entries and each headline with and without them, for study 1 and study 2, traced by key and independently audited"
+   ],
+   "evidence": "2026-11-16: queued by the newly-liquid audit (d60d824). Working-tree files from another agent (first_entry_check_s12.py / .json / .md) exist uncommitted; not audited.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "MEMORY_RULE_FILES_MISSING",
+   "title": "Owner memory rule files (.claude/memory/) missing from the cloud snapshot",
+   "phase": "OPS",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [],
+   "sources": [
+    "CLAUDE.md (memory index)"
+   ],
+   "acceptance": [
+    ".claude/memory/ with every file CLAUDE.md links is present in this repository"
+   ],
+   "evidence": "2026-11-16: CLAUDE.md references .claude/memory/*.md but the folder is not in this repository; the owner copies it from the local machine.",
+   "runs_on": "local"
   }
  ],
  "requirement_map": [

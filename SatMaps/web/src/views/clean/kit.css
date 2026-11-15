@@ -47,6 +47,9 @@
 .dd-wrap { flex: none; margin-left: auto; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; align-self: flex-start; }
 .dd-wrap > .dd-chip { margin-left: 0; }
 .dd-chip.is-part { color: var(--dc-ink3); }
+.dd-chip.is-stale { color: var(--dc-ink3); box-shadow: inset 0 0 0 1px var(--dc-line); cursor: help; }
+/* a card with a date chip, part chips and a control: the title keeps at least ~300px and the chips and control wrap below it (16 Nov 2026) */
+@media (min-width: 761px) { .dc-card-h:has(> .dd-wrap):has(> .dc-seg) { flex-wrap: wrap; row-gap: 8px; } .dc-card-h:has(> .dd-wrap):has(> .dc-seg) > div:first-child { flex: 1 1 300px; min-width: 0; } }
 
 /* section headers (15 Nov 2026): one thin line per section; fresh = ink rule, nightly = amber rule */
 .dd-sec { grid-column: 1 / -1; margin: 18px 0 10px; padding: 6px 0 0; border-top: 2px solid var(--dc-ink); font-size: 13px; color: var(--dc-ink2); }

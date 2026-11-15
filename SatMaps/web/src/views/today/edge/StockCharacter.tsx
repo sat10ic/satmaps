@@ -3,6 +3,7 @@
    Source skills: ~/.claude/skills/lieflat-charts (F5 Tick Rows inline: one tick = one honest unit, named in the sentence) and ~/.claude/skills/visualization-builder
    (state the finding in the label, not the variable name; the normal band is shaded so a value reads without a legend). */
 import { useEffect, useState, type ReactNode } from "react";
+import { loadData } from "@/lib/freshData";
 import { TickInline } from "@/components/lieflat/F5TickRows";
 import { UntestedBadge } from "@/components/evidence/UntestedBadge";
 import { Bullet } from "./EdgeDrawer";
@@ -15,7 +16,7 @@ interface FeatData { session?: string; status?: string; stocks: Record<string, S
 let cache: Promise<FeatData | null> | null = null;
 export function useFeatures(): FeatData | null | undefined {
   const [d, setD] = useState<FeatData | null | undefined>(undefined);
-  useEffect(() => { cache ??= fetch("/data/features.json").then((r) => (r.ok ? (r.json() as Promise<FeatData>) : null)).catch(() => null); let live = true; void cache.then((x) => live && setD(x)); return () => { live = false; }; }, []);
+  useEffect(() => { cache ??= loadData<FeatData>("features.json"); /* fresh cloud copy in the clean look when newer (lib/freshData) */ let live = true; void cache.then((x) => live && setD(x)); return () => { live = false; }; }, []);
   return d;
 }
 

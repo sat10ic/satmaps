@@ -1,5 +1,6 @@
 /* cluster_radar.json (web/tools/cluster_radar.py): types, loader and the plain state words shared by COMMAND and RADAR. */
 import { useEffect, useState } from "react";
+import { loadData } from "./freshData";
 
 export interface RLeader { s: string; ret10?: number; chasing?: boolean; hint?: string; stretchAdr?: number }
 export interface RMetrics { meanRet?: number; pctUp?: number; turnoverShareZ?: number; deliveryValueZ?: number; lateStrength?: number; lateStrengthN?: number; auctionCloseK?: number; accBreadth?: { k: number; n: number; pct: number }; distBreadth?: { k: number; n: number; pct: number }; excess?: Record<string, number> }
@@ -16,7 +17,7 @@ export interface Radar {
 let cache: Promise<Radar | null> | null = null;
 export function useRadar(): Radar | null {
   const [R, setR] = useState<Radar | null>(null);
-  useEffect(() => { cache ??= fetch("/data/cluster_radar.json").then((r) => (r.ok ? (r.json() as Promise<Radar>) : null)).catch(() => null); cache.then(setR); }, []);
+  useEffect(() => { cache ??= loadData<Radar>("cluster_radar.json"); /* fresh cloud copy in the clean look when newer (lib/freshData) */ cache.then(setR); }, []);
   return R;
 }
 

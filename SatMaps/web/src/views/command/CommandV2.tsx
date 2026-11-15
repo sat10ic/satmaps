@@ -45,6 +45,9 @@ import "../today/today.css";
 import "./command.css";
 import "../tonight/tonight-v2.css";
 import "./command-v2.css";
+import { SizingTable } from "@/views/clean/FreshCards";
+import { DataDate } from "@/views/clean/dates";
+import { isCleanLook } from "@/views/clean/WeeklyBase";
 
 type Strip = { state: { router?: string; phase?: string; small_mid_state?: string; effective_state?: string | null }; tonight_mood?: { mood?: string } | null; lanes?: DeskLane[] | null };
 interface MoodCal { tonight_session?: string; sessions?: Record<string, CalSession> }
@@ -93,6 +96,8 @@ export function CommandV2({ onNav }: { onNav: (tab: string) => void }) {
   const stockDrawer = sym && edge && slice && (
     <div className="np-scrim" onClick={() => setSym(null)}>
       <div className="sm-drawer ed-drawer" style={{ width: "94%" }} role="dialog" aria-modal="true" aria-label={sym} onClick={(e) => e.stopPropagation()}>
+        {/* clean look (16 Nov 2026, SIZING_PROFILE_NAMES): the three-profile sizing table of the Stock workbench, same component, on top of the drawer */}
+        {isCleanLook() && <div className="cc-dsize" data-el="CC-DRAWER-SIZE"><p className="cc-dsize-h"><b>How many shares, by sizing profile</b><DataDate src={["stock_axes.json"]} /></p><SizingTable sym={sym} el="CC-DRAWER-SIZING" /></div>}
         <EdgeStockDrawer sym={sym} r={rowsBy.get(sym)} e={edge.stocks[sym]} edge={edge} rowsBy={rowsBy} onClose={() => setSym(null)} onGroup={() => undefined} lp={arch ? undefined : lpOf(sn, sym)} arch={arch ?? undefined} archData={ARCH ?? undefined} legacy={<div className="sm-empty">The previous panel is on Today.</div>} />
       </div>
     </div>

@@ -110,7 +110,9 @@ export function firstDotFrame(c: Constellation): number {
 
 export function useConstellation(): { model: Constellation | null; err: string | null } {
   const tod = useJsonOnce<TodayIn>("/data/today_slice.json");
-  const mh = useJsonOnce<MemberHistoryIn>("/data/member_history.json");
+  /* fable: nightly member history on purpose: the group lines come from today_slice.json (nightly, turnover-weighted seq20), so the member
+     dots stay on the same nightly day; the fresh copy (lib/freshData) cannot extend the lines without recomputing a different measure */
+  const mh = useJsonOnce<MemberHistoryIn>("/data/member_history.json", true);
   const ready = !!tod.data && (!!mh.data || !!mh.err);
   const model = useMemo(() => (ready && tod.data ? buildConstellation(tod.data, mh.data ?? null) : null), [ready, tod.data, mh.data]);
   return { model, err: tod.err ?? null };

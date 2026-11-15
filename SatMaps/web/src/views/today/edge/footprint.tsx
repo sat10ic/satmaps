@@ -6,6 +6,7 @@
        avwap?: { event?: Rail, listing?: Rail, baseLow?: Rail },        Rail = { date, px, series: [[date, value], ...] }  (AVG_PRICE x qty anchored VWAP)
        forensics?: { label: BETA_FLUSH | RETAIL_SHAKEOUT | DISTRIBUTION | MIXED, damageAdr, beta, meanDvz, meanTz, distShare, ls, reason } }  (footprint.decline_forensics) */
 import { useEffect, useRef, useState } from "react";
+import { loadData } from "@/lib/freshData";
 import { useRegimeEngine } from "@/components/regime/RegimeClock";
 import { fpDay, type Footprint } from "@/components/visual/FootprintStrip";
 import { L3BarcodeLollipop } from "@/components/lieflat/L3BarcodeLollipop";
@@ -23,7 +24,7 @@ export function useFootprint(sym: string): FpState {
   useEffect(() => {
     let live = true; setSt({ status: "loading" });
     let p = fileCache.get(sym);
-    if (!p) { p = fetch(`/data/footprint/${encodeURIComponent(sym)}.json`).then((r) => (r.ok && /json/.test(r.headers.get("content-type") ?? "") ? (r.json() as Promise<StockFootprint>) : null)).catch(() => null); fileCache.set(sym, p); }
+    if (!p) { p = loadData<StockFootprint>(`footprint/${encodeURIComponent(sym)}.json`); fileCache.set(sym, p); } /* fresh cloud copy in the clean look when newer (lib/freshData) */
     p.then((f) => {
       if (!live) return;
       if (f?.strip?.length) return setSt({ status: "ok", fp: f, from: "file" });

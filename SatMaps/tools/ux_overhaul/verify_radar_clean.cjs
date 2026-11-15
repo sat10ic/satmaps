@@ -4,6 +4,11 @@
 // compares them value by value (also after switching the lens, the session and the chosen group), then checks the clean page's own rules
 // (every card present, no classic class or monospace outside the explain card, plain words, 12 px minimum, windows in words, repeated text
 // marked, names are buttons, no horizontal overflow at 390 inside the page, no page error, a click on a name opens what the classic opens).
+// FRESH COPY (16 Nov 2026, attr-satmaps-cloud-screens-wave3-20261116-099): the clean look reads web/public/data_fresh/cluster_radar.json
+// when it exists and is newer (web/src/lib/freshData.ts); the classic look always reads the nightly file. So the clean-vs-classic
+// comparisons below run on a clean page opened with data_fresh/ blocked by route interception (the loader then reads the nightly file,
+// as the classic does); a final block opens the clean page as the loader serves it and checks the moved cards against the file it read,
+// and the nightly-section cards against the blocked page (which equals classic). Changed: page C is opened with data_fresh blocked.
 // Usage: UX_BASE=http://127.0.0.1:5300 node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_radar_clean.cjs   (writes nothing)
 //
 // INVENTORY of the classic face (#radar, 8 Nov 2026 payload: cluster_radar.json, theme_tells.json, today_slice.json, member_history.json)
@@ -59,14 +64,15 @@ const comp = (a) => (a.some((v) => !isNum(v)) ? null : (a.reduce((p, v) => p * (
 
 (async () => {
   const b = await chromium.launch(); const errs = [], classicErrs = [];
-  const open = async (look, w) => {
+  const open = async (look, w, noFresh = false) => {
     const p = await b.newPage({ viewport: { width: w || 1600, height: 1000 } }); p.on('pageerror', (e) => (look === 'clean' ? errs : classicErrs).push(look + ': ' + String(e)));
+    if (noFresh) await p.route('**/data_fresh/**', (r) => r.fulfill({ status: 404, contentType: 'text/plain', body: 'not here' }));
     await p.goto(BASE + '/?desk=' + look + '#radar', { waitUntil: 'load' });
     if (look === 'clean') { await p.waitForSelector('[data-el=RC-TOG] .rc-trow[data-group]', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=RC-TOG] .rc-trow[data-group]'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=RC-TELLS] .rc-tell', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=RC-TELLS] .rc-tell'), String(e).slice(0, 160))); await p.waitForSelector('[data-el=RC-ROT] .rc-rdot', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('[data-el=RC-ROT] .rc-rdot'), String(e).slice(0, 160))); }
     else { await p.waitForSelector('.rd-root .rt-row:not(.rt-head)', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('.rd-root .rt-row:not(.rt-head)'), String(e).slice(0, 160))); await p.waitForSelector('.rd-root [data-el=RD-CONST] .cv-bub', { timeout: 90000 }).catch((e) => check(false, 'page ready within 90 s: ' + ('.rd-root [data-el=RD-CONST] .cv-bub'), String(e).slice(0, 160))); }
     await p.waitForTimeout(1200); return p;
   };
-  const A = await open('classic'), C = await open('clean');
+  const A = await open('classic'), C = await open('clean', 1600, true); /* clean with data_fresh blocked: reads the nightly file, as the classic does */
   const txt = (p, sel) => p.locator(sel).first().innerText().then(sq).catch(() => '');
   const attr = (p, sel, a) => p.locator(sel).first().getAttribute(a).catch(() => null);
   const TT = Jf('theme_tells.json'), CR = Jf('cluster_radar.json'), SL = Jf('today_slice.json'), MH = Jf('member_history.json');
@@ -283,6 +289,17 @@ const comp = (a) => (a.some((v) => !isNum(v)) ? null : (a.reduce((p, v) => p * (
   { const { checkFindings } = require('./finding_checks.cjs'); const Fp = await open('clean'); await Fp.waitForSelector('main.dc p.cl-fnd[data-finding], main.dc .cl-ftrio-cell[data-finding]', { timeout: 30000 }).catch(() => {});
     const L = await checkFindings(Fp, check, 'study findings: ', ['sign_group_sympathy']);
   }
+  // ---- the clean page as the loader serves it (16 Nov 2026): moved cards = the file the loader read; nightly-section cards = classic (via page C)
+  { const FR = (() => { try { return JSON.parse(fs.readFileSync(path.resolve(DATA, '..', 'data_fresh', 'cluster_radar.json'), 'utf8')); } catch { return null; } })();
+    const useFresh = !!FR && FR.meta?.session > CR.meta.session, Rf = useFresh ? FR : CR;
+    const F = await open('clean');
+    const mode = await F.locator('[data-el=RC-SEC-FRESH]').getAttribute('data-radar');
+    check(mode === (useFresh ? 'fresh' : 'nightly'), `loader: the clean page reads ${useFresh ? `data_fresh/cluster_radar.json (${Rf.meta.session})` : 'the nightly cluster_radar.json'} (newer copy ${useFresh ? 'present' : 'absent'})`, mode);
+    const G = [...Rf.lenses.sub.groups].filter((g) => g.rank != null).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999)), up = G.filter((g) => g.state === 'EMERGING' || g.state === 'ACTIVE').length, dn = G.filter((g) => g.state === 'EXIT_WATCH').length;
+    const act = (await txt(F, '[data-el=RC-ACTC] h2')).replace(/^4 · /, ''), gid = await attr(F, '[data-el=RC-DET]', 'data-gid');
+    check(act === `${up} ${up === 1 ? 'group is' : 'groups are'} starting to move or moving together, ${dn} ${dn === 1 ? 'is' : 'are'} losing steam` && gid === (G[0]?.id ?? null), `lens groups and group up close = the file the loader read (${G.length} ranked sub-industries, ${up} moving, first ${G[0]?.id})`, [act, gid]);
+    for (const el of ['RC-ROTC', 'RC-TELLC', 'RC-TOGC']) { const a = await txt(F, `[data-el=${el}] h2`), c2 = await txt(C, `[data-el=${el}] h2`); check(a === c2 && !!a, `${el} (nightly section) is the same with or without the fresh copy (= classic, checked above)`, [a, c2]); }
+    await F.close(); }
   check(errs.length === 0, 'no page error on the clean look', errs);
   console.log(pass + ' of ' + (pass + fail) + ' PASS'); await b.close(); process.exit(fail ? 1 : 0);
 })();
