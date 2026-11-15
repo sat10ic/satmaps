@@ -30,7 +30,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
-| FIRST_ENTRY_CHECK_STUDIES_1_2 | AR | Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries | NEWLY_LIQUID_CORRECTIONS | TODO |
+| FIRST_ENTRY_CHECK_STUDIES_1_2 | AR | Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries | NEWLY_LIQUID_CORRECTIONS | DONE |
 | FWD_PAPER_LANES | TR | Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules | STUDY_ASYM_MAP, STUDY_FOLLOWUP_A1_A3, STUDY_RIDE_THE_WAVE | IN_PROGRESS |
 | FWD_PAPER_PROOF_PAGE | UX | PROOF > Forward paper page: every lane's counts (waiting / open / closed), read rule and read status | FWD_PAPER_LANES, NAV_FIVE_PAGES | IN_PROGRESS |
 | LAB_FRIDAY_RULE_TRIAL | RB4 | Friday rule trial: weekly shadow log of skipped signals (blocked wins, blocked losses, saved disasters, re-cleared %) and the 15-20 day probe | RB_UI_LAB_EVIDENCE, RB_LANES | TODO |

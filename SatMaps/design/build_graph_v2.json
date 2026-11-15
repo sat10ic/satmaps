@@ -3350,7 +3350,7 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 8.02, 13.04"
    ],
    "acceptance": "Every lane and study cell in the payloads carries n_eff and an INSUFFICIENT-N flag, and the LAB screen shows that flag on each cell.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 LAB wave 5f71432 (attr-satmaps-cloud-lab-wave-audit-20261116-101): every stamp shows the raw count marked \"raw\"; n_eff null everywhere (no study stores a per-evening series); MBI RED flagged too few (11 evenings). Missing for DONE: n_eff per cell (needs per-evening series from the study builders).",
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 LAB wave 5f71432 (attr-satmaps-cloud-lab-wave-audit-20261116-101): every stamp shows the raw count marked \"raw\"; n_eff null everywhere (no study stores a per-evening series); MBI RED flagged too few (11 evenings). Missing for DONE: n_eff per cell (needs per-evening series from the study builders). | 2026-11-16 9596453 (study hygiene audit): per-evening series sidecars (design/data/series/) give an effective sample on 57 stamps in findings.json; the LAB explainer still says N_eff is not computed for any row. Missing for DONE: n_eff and the INSUFFICIENT-N flag on every lane and study cell, shown on LAB.",
    "runs_on": "cloud",
    "lane": 3,
    "size": "M"
@@ -4052,7 +4052,7 @@
     "Daily payload tool_signals_daily.json from the NSE daily files",
     "Screens: MBI-EM card on MARKET, pace and surge chips per stock, activity surges on TODAY, descriptive words only, values = payload (verifier)"
    ],
-   "evidence": "Study DONE at 921d88a (independent audit PASS). Screens 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: MBI-EM card (state, score, seven zone gauges = file colours and _meta.mbi_zone_edges, 250-session strip on the breadth axis, study counts 80 / 36 over 267 from _meta.state_changes.study), pace / surge chips on 43 stocks, TODAY surges 40 (19 / 21) with playbook tags; no verdict word; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent).",
+   "evidence": "Study DONE at 921d88a (independent audit PASS). Screens 2026-11-16 attr-satmaps-cloud-screens-wave3-audit-20261116-102: MBI-EM card (state, score, seven zone gauges = file colours and _meta.mbi_zone_edges, 250-session strip on the breadth axis, study counts 80 / 36 over 267 from _meta.state_changes.study), pace / surge chips on 43 stocks, TODAY surges 40 (19 / 21) with playbook tags; no verdict word; verify_fresh_clean 309/309 (each verifier alone, port 5300; data_fresh present and absent). Python follow-ups landed at 9596453: tool_signals_daily.json _meta.mbi_zone_edges (with edge_belongs_below) and state_changes, and its data_dates.json entry; the card reads them.",
    "runs_on": "cloud"
   },
   {
@@ -4093,7 +4093,7 @@
    "title": "Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries",
    "phase": "AR",
    "priority": 2,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "NEWLY_LIQUID_CORRECTIONS"
    ],
@@ -4104,7 +4104,7 @@
    "acceptance": [
     "Share of newly-liquid entries and each headline with and without them, for study 1 and study 2, traced by key and independently audited"
    ],
-   "evidence": "2026-11-16: queued by the newly-liquid audit (d60d824). Working-tree files from another agent (first_entry_check_s12.py / .json / .md) exist uncommitted; not audited.",
+   "evidence": "2026-11-16: queued by the newly-liquid audit (d60d824). DONE at 9596453 (attr-satmaps-cloud-study-hygiene-audit-20261116-104): study 1 and study 2 re-run without newly-liquid entries, share and headlines with and without them reproduced by the auditor's own code (200 of 200 figures), design/FIRST_ENTRY_CHECK_STUDIES_1_2_2026-11-16.md + design/data/first_entry_check_s12.json.",
    "runs_on": "cloud"
   },
   {
