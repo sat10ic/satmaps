@@ -1,0 +1,1762 @@
+{
+ "_meta": {
+  "built_by": "tools/research/first_entry_check_s12.py",
+  "kind": "descriptive check, not a new study; no tier is changed by it",
+  "newly_liquid": "liquid age under 20: fewer than 20 evenings in the liquid list before the signal evening (web/tools/liquid_age.py)",
+  "loader": "each study's own (stalk_core.load_panel), so the with-figures are the audited ones",
+  "store": "2024-12-11..2026-11-13 (476 sessions)",
+  "how": "tools/research/study_rerun.py: the study's own code, unchanged except the named substitutions; 'without' removes newly-liquid stock-days from the rows AND the benchmark",
+  "materiality": "a lift or rate moving by 10%+ of its value, an R figure moving by 0.05R+, or a sign change (a lift crossing 1); tier / label changes listed beside",
+  "units": "R = units of the trade's own risk; per day = mean over signal evenings of that evening's mean; ranges are the studies' own 90% block-bootstrap ranges"
+ },
+ "reproduction": {
+  "asym_map": {
+   "study": "asym_map",
+   "keys_compared": [
+    "base",
+    "rows",
+    "robustness",
+    "_meta (except robustness_rows, runtime_seconds, before_fund_symbol_fix, before_round3_fund_screen)"
+   ],
+   "differences": 0,
+   "first_differences": [],
+   "exact": true
+  },
+  "explosion_signs": {
+   "study": "explosion_signs",
+   "keys_compared": [
+    "base",
+    "uc_check",
+    "signs",
+    "results_sign",
+    "compression_summary",
+    "strongest_bins",
+    "strongest_bins_holding_1pct_plus",
+    "learned",
+    "random_20",
+    "stacks",
+    "capture",
+    "verdict",
+    "placebo",
+    "reachable",
+    "catalyst_inventory",
+    "_meta (except runtime_s, built_at, fund_screen/asym_core_mtime_utc)"
+   ],
+   "differences": 0,
+   "first_differences": [],
+   "exact": true
+  }
+ },
+ "study1": {
+  "benchmark": {
+   "label": "the average liquid stock (BASE, next open, LOW3 stop)",
+   "with": {
+    "trades": 274062,
+    "stocks": 1430,
+    "net_r_per_trade": -0.2719,
+    "net_r_per_day": {
+     "mean": -0.2803,
+     "lo": -0.4032,
+     "hi": -0.1489
+    }
+   },
+   "without": {
+    "trades": 263638,
+    "stocks": 1302,
+    "net_r_per_trade": -0.2751,
+    "net_r_per_day": {
+     "mean": -0.2839,
+     "lo": -0.4051,
+     "hi": -0.1525
+    }
+   },
+   "newly_liquid_share_pct": 3.8,
+   "material": false
+  },
+  "rows": [
+   {
+    "key": "MOTION_20",
+    "label": "in motion, up 20%+ in 5 sessions (passed)",
+    "row": "D|IN_MOTION|ret5_pct|20..999|LOW3",
+    "with": {
+     "tier": "EDGE",
+     "trades": 716,
+     "stocks": 311,
+     "days": 232,
+     "net_r_per_trade": 0.1614,
+     "net_r_per_day": {
+      "mean": 0.1889,
+      "lo": 0.0401,
+      "hi": 0.4366
+     },
+     "excess_per_day": {
+      "mean": 0.4627,
+      "lo": 0.2992,
+      "hi": 0.7194
+     },
+     "q": 0.0052,
+     "lacks": [],
+     "without_top5_per_trade": -0.0151,
+     "without_top5_per_day": -0.0815,
+     "top5_stocks": [
+      "STALLION",
+      "INDOTHAI",
+      "STLTECH",
+      "CUPID",
+      "TBZ"
+     ]
+    },
+    "without": {
+     "tier": "LEAD",
+     "trades": 577,
+     "stocks": 259,
+     "days": 204,
+     "net_r_per_trade": 0.1228,
+     "net_r_per_day": {
+      "mean": 0.0756,
+      "lo": -0.0718,
+      "hi": 0.2926
+     },
+     "excess_per_day": {
+      "mean": 0.3396,
+      "lo": 0.2021,
+      "hi": 0.5524
+     },
+     "q": 0.012,
+     "lacks": [
+      "own net R range above zero"
+     ],
+     "without_top5_per_trade": -0.018,
+     "without_top5_per_day": -0.0903,
+     "top5_stocks": [
+      "STLTECH",
+      "CUPID",
+      "TBZ",
+      "STALLION",
+      "THANGAMAYL"
+     ]
+    },
+    "newly_liquid_share_pct": 19.41,
+    "tier_changes": true,
+    "material": true,
+    "material_on": [
+     "net R per day",
+     "excess over the average stock"
+    ]
+   },
+   {
+    "key": "LEAD_RS95",
+    "label": "strength rank 95+ (LEAD)",
+    "row": "D|ALL|rs63|95..101|LOW3",
+    "with": {
+     "tier": "LEAD",
+     "trades": 12659,
+     "stocks": 543,
+     "days": 309,
+     "net_r_per_trade": 0.0342,
+     "net_r_per_day": {
+      "mean": -0.0052,
+      "lo": -0.1405,
+      "hi": 0.1643
+     },
+     "excess_per_day": {
+      "mean": 0.2751,
+      "lo": 0.2049,
+      "hi": 0.3711
+     },
+     "q": 0.0035,
+     "lacks": [
+      "own net R range above zero"
+     ],
+     "without_top5_per_trade": -0.06,
+     "without_top5_per_day": -0.0895,
+     "top5_stocks": [
+      "CUPID",
+      "BLISSGVS",
+      "STALLION",
+      "STLTECH",
+      "TBZ"
+     ]
+    },
+    "without": {
+     "tier": "LEAD",
+     "trades": 11022,
+     "stocks": 464,
+     "days": 309,
+     "net_r_per_trade": 0.0311,
+     "net_r_per_day": {
+      "mean": -0.0113,
+      "lo": -0.1436,
+      "hi": 0.1589
+     },
+     "excess_per_day": {
+      "mean": 0.2726,
+      "lo": 0.1992,
+      "hi": 0.3756
+     },
+     "q": 0.0031,
+     "lacks": [
+      "own net R range above zero"
+     ],
+     "without_top5_per_trade": -0.0719,
+     "without_top5_per_day": -0.1035,
+     "top5_stocks": [
+      "CUPID",
+      "BLISSGVS",
+      "STLTECH",
+      "TBZ",
+      "STALLION"
+     ]
+    },
+    "newly_liquid_share_pct": 12.93,
+    "tier_changes": false,
+    "material": false,
+    "material_on": []
+   },
+   {
+    "key": "NEARHIGH_RS95",
+    "label": "near high, strength 95+",
+    "row": "D|NEAR_HIGH|rs63|95..101|LOW3",
+    "with": {
+     "tier": "LEAD",
+     "trades": 5507,
+     "stocks": 429,
+     "days": 309,
+     "net_r_per_trade": -0.0069,
+     "net_r_per_day": {
+      "mean": -0.0336,
+      "lo": -0.1811,
+      "hi": 0.1576
+     },
+     "excess_per_day": {
+      "mean": 0.2467,
+      "lo": 0.1544,
+      "hi": 0.3805
+     },
+     "q": 0.0082,
+     "lacks": [
+      "own net R range above zero"
+     ],
+     "without_top5_per_trade": -0.1028,
+     "without_top5_per_day": -0.1187,
+     "top5_stocks": [
+      "CUPID",
+      "YASHO",
+      "BLISSGVS",
+      "SBC",
+      "POWERINDIA"
+     ]
+    },
+    "without": {
+     "tier": "LEAD",
+     "trades": 5141,
+     "stocks": 393,
+     "days": 309,
+     "net_r_per_trade": 0.0107,
+     "net_r_per_day": {
+      "mean": -0.0329,
+      "lo": -0.1837,
+      "hi": 0.1599
+     },
+     "excess_per_day": {
+      "mean": 0.251,
+      "lo": 0.1541,
+      "hi": 0.386
+     },
+     "q": 0.0097,
+     "lacks": [
+      "own net R range above zero"
+     ],
+     "without_top5_per_trade": -0.0899,
+     "without_top5_per_day": -0.1173,
+     "top5_stocks": [
+      "CUPID",
+      "YASHO",
+      "BLISSGVS",
+      "POWERINDIA",
+      "SETL"
+     ]
+    },
+    "newly_liquid_share_pct": 6.65,
+    "tier_changes": false,
+    "material": true,
+    "material_on": [
+     "net R per trade"
+    ]
+   },
+   {
+    "key": "TIGHT_0_0.8",
+    "label": "tightest: 3-day span under 0.8 normal days",
+    "row": "D|ALL|coil3|0..0.8|LOW3",
+    "with": {
+     "tier": "NONE",
+     "trades": 6158,
+     "stocks": 1202,
+     "days": 295,
+     "net_r_per_trade": -0.4643,
+     "net_r_per_day": {
+      "mean": -0.3736,
+      "lo": -0.5266,
+      "hi": -0.2156
+     },
+     "excess_per_day": {
+      "mean": -0.0711,
+      "lo": -0.1624,
+      "hi": 0.0309
+     },
+     "q": 1.0,
+     "lacks": [
+      "own net R range above zero",
+      "excess range above zero",
+      "q <= 0.10",
+      "20+ late days and late own net R not negative"
+     ],
+     "without_top5_per_trade": -0.5126,
+     "without_top5_per_day": -0.4435,
+     "top5_stocks": [
+      "STALLION",
+      "STYLAMIND",
+      "CUPID",
+      "ANTELOPUS",
+      "OLAELEC"
+     ]
+    },
+    "without": {
+     "tier": "NONE",
+     "trades": 5722,
+     "stocks": 1113,
+     "days": 293,
+     "net_r_per_trade": -0.4689,
+     "net_r_per_day": {
+      "mean": -0.3874,
+      "lo": -0.54,
+      "hi": -0.2314
+     },
+     "excess_per_day": {
+      "mean": -0.083,
+      "lo": -0.1817,
+      "hi": 0.0188
+     },
+     "q": 1.0,
+     "lacks": [
+      "own net R range above zero",
+      "excess range above zero",
+      "q <= 0.10",
+      "20+ late days and late own net R not negative"
+     ],
+     "without_top5_per_trade": -0.5211,
+     "without_top5_per_day": -0.4668,
+     "top5_stocks": [
+      "STALLION",
+      "STYLAMIND",
+      "CUPID",
+      "ANTELOPUS",
+      "OLAELEC"
+     ]
+    },
+    "newly_liquid_share_pct": 7.08,
+    "tier_changes": false,
+    "material": false,
+    "material_on": []
+   },
+   {
+    "key": "TIGHT_0.8_1",
+    "label": "span 0.8-1",
+    "row": "D|ALL|coil3|0.8..1|LOW3",
+    "with": {
+     "tier": "NONE",
+     "trades": 18362,
+     "stocks": 1356,
+     "days": 308,
+     "net_r_per_trade": -0.3996,
+     "net_r_per_day": {
+      "mean": -0.3319,
+      "lo": -0.4636,
+      "hi": -0.1904
+     },
+     "excess_per_day": {
+      "mean": -0.0532,
+      "lo": -0.0943,
+      "hi": -0.0139
+     },
+     "q": 1.0,
+     "lacks": [
+      "own net R range above zero",
+      "excess range above zero",
+      "q <= 0.10",
+      "20+ late days and late own net R not negative"
+     ],
+     "without_top5_per_trade": -0.4201,
+     "without_top5_per_day": -0.3482,
+     "top5_stocks": [
+      "STYLAMIND",
+      "TBZ",
+      "SBC",
+      "CUPID",
+      "PTCIL"
+     ]
+    },
+    "without": {
+     "tier": "NONE",
+     "trades": 17472,
+     "stocks": 1244,
+     "days": 308,
+     "net_r_per_trade": -0.4102,
+     "net_r_per_day": {
+      "mean": -0.3393,
+      "lo": -0.4668,
+      "hi": -0.1997
+     },
+     "excess_per_day": {
+      "mean": -0.057,
+      "lo": -0.097,
+      "hi": -0.0161
+     },
+     "q": 1.0,
+     "lacks": [
+      "own net R range above zero",
+      "excess range above zero",
+      "q <= 0.10",
+      "20+ late days and late own net R not negative"
+     ],
+     "without_top5_per_trade": -0.4305,
+     "without_top5_per_day": -0.3549,
+     "top5_stocks": [
+      "STYLAMIND",
+      "TBZ",
+      "CUPID",
+      "PTCIL",
+      "JINDWORLD"
+     ]
+    },
+    "newly_liquid_share_pct": 4.85,
+    "tier_changes": false,
+    "material": false,
+    "material_on": []
+   },
+   {
+    "key": "TIGHT_1_1.3",
+    "label": "span 1-1.3",
+    "row": "D|ALL|coil3|1..1.3|LOW3",
+    "with": {
+     "tier": "NONE",
+     "trades": 50317,
+     "stocks": 1400,
+     "days": 309,
+     "net_r_per_trade": -0.3559,
+     "net_r_per_day": {
+      "mean": -0.3148,
+      "lo": -0.4397,
+      "hi": -0.1861
+     },
+     "excess_per_day": {
+      "mean": -0.0345,
+      "lo": -0.061,
+      "hi": -0.0095
+     },
+     "q": 1.0,
+     "lacks": [
+      "own net R range above zero",
+      "excess range above zero",
+      "q <= 0.10",
+      "20+ late days and late own net R not negative"
+     ],
+     "without_top5_per_trade": -0.3645,
+     "without_top5_per_day": -0.3222,
+     "top5_stocks": [
+      "ATHERENERG",
+      "TFCILTD",
+      "CUPID",
+      "GANDHAR",
+      "TBZ"
+     ]
+    },
+    "without": {
+     "tier": "NONE",
+     "trades": 48282,
+     "stocks": 1288,
+     "days": 309,
+     "net_r_per_trade": -0.3616,
+     "net_r_per_day": {
+      "mean": -0.3218,
+      "lo": -0.4426,
+      "hi": -0.1932
+     },
+     "excess_per_day": {
+      "mean": -0.0379,
+      "lo": -0.0632,
+      "hi": -0.011
+     },
+     "q": 1.0,
+     "lacks": [
+      "own net R range above zero",
+      "excess range above zero",
+      "q <= 0.10",
+      "20+ late days and late own net R not negative"
+     ],
+     "without_top5_per_trade": -0.3702,
+     "without_top5_per_day": -0.3331,
+     "top5_stocks": [
+      "TFCILTD",
+      "GANDHAR",
+      "CUPID",
+      "TBZ",
+      "PRECWIRE"
+     ]
+    },
+    "newly_liquid_share_pct": 4.04,
+    "tier_changes": false,
+    "material": false,
+    "material_on": []
+   },
+   {
+    "key": "TIGHT_1.3_1.8",
+    "label": "span 1.3-1.8",
+    "row": "D|ALL|coil3|1.3..1.8|LOW3",
+    "with": {
+     "tier": "NONE",
+     "trades": 90852,
+     "stocks": 1404,
+     "days": 309,
+     "net_r_per_trade": -0.2714,
+     "net_r_per_day": {
+      "mean": -0.2833,
+      "lo": -0.4123,
+      "hi": -0.1453
+     },
+     "excess_per_day": {
+      "mean": -0.0031,
+      "lo": -0.017,
+      "hi": 0.0116
+     },
+     "q": 0.8533,
+     "lacks": [
+      "own net R range above zero",
+      "excess range above zero",
+      "q <= 0.10",
+      "20+ late days and late own net R not negative"
+     ],
+     "without_top5_per_trade": -0.2799,
+     "without_top5_per_day": -0.2919,
+     "top5_stocks": [
+      "CUPID",
+      "SHILPAMED",
+      "BLISSGVS",
+      "SBIN",
+      "RATNAVEER"
+     ]
+    },
+    "without": {
+     "tier": "NONE",
+     "trades": 87629,
+     "stocks": 1289,
+     "days": 309,
+     "net_r_per_trade": -0.2727,
+     "net_r_per_day": {
+      "mean": -0.2857,
+      "lo": -0.4143,
+      "hi": -0.1474
+     },
+     "excess_per_day": {
+      "mean": -0.0018,
+      "lo": -0.0178,
+      "hi": 0.0125
+     },
+     "q": 0.7817,
+     "lacks": [
+      "own net R range above zero",
+      "excess range above zero",
+      "q <= 0.10",
+      "20+ late days and late own net R not negative"
+     ],
+     "without_top5_per_trade": -0.2816,
+     "without_top5_per_day": -0.2946,
+     "top5_stocks": [
+      "CUPID",
+      "SHILPAMED",
+      "BLISSGVS",
+      "SBIN",
+      "RATNAVEER"
+     ]
+    },
+    "newly_liquid_share_pct": 3.55,
+    "tier_changes": false,
+    "material": false,
+    "material_on": []
+   },
+   {
+    "key": "TIGHT_1.8_UP",
+    "label": "loosest: span 1.8+",
+    "row": "D|ALL|coil3|1.8..99|LOW3",
+    "with": {
+     "tier": "LEAD",
+     "trades": 108373,
+     "stocks": 1408,
+     "days": 309,
+     "net_r_per_trade": -0.2006,
+     "net_r_per_day": {
+      "mean": -0.2458,
+      "lo": -0.3635,
+      "hi": -0.1183
+     },
+     "excess_per_day": {
+      "mean": 0.0345,
+      "lo": 0.0177,
+      "hi": 0.0508
+     },
+     "q": 0.0052,
+     "lacks": [
+      "own net R range above zero",
+      "20+ late days and late own net R not negative"
+     ],
+     "without_top5_per_trade": -0.2092,
+     "without_top5_per_day": -0.2547,
+     "top5_stocks": [
+      "CUPID",
+      "SBIN",
+      "IOLCP",
+      "STLTECH",
+      "LAURUSLABS"
+     ]
+    },
+    "without": {
+     "tier": "LEAD",
+     "trades": 104533,
+     "stocks": 1280,
+     "days": 309,
+     "net_r_per_trade": -0.204,
+     "net_r_per_day": {
+      "mean": -0.2489,
+      "lo": -0.3658,
+      "hi": -0.1216
+     },
+     "excess_per_day": {
+      "mean": 0.035,
+      "lo": 0.0181,
+      "hi": 0.0514
+     },
+     "q": 0.0048,
+     "lacks": [
+      "own net R range above zero",
+      "20+ late days and late own net R not negative"
+     ],
+     "without_top5_per_trade": -0.2129,
+     "without_top5_per_day": -0.2581,
+     "top5_stocks": [
+      "CUPID",
+      "SBIN",
+      "IOLCP",
+      "STLTECH",
+      "LAURUSLABS"
+     ]
+    },
+    "newly_liquid_share_pct": 3.54,
+    "tier_changes": false,
+    "material": false,
+    "material_on": []
+   }
+  ],
+  "edge_rows_with": [
+   "D|IN_MOTION|ret5_pct|20..999|LOW3"
+  ],
+  "edge_rows_without": [],
+  "tiers_with": {
+   "EDGE": 1,
+   "LEAD": 98,
+   "NONE": 388,
+   "NONE_among_tested": 130
+  },
+  "tiers_without": {
+   "EDGE": 0,
+   "LEAD": 98,
+   "NONE": 389,
+   "NONE_among_tested": 131
+  }
+ },
+ "portfolios": {
+  "lanes": {
+   "LEADER_95": {
+    "with": {
+     "end_equity": 255078.0,
+     "return_pct": 70.05,
+     "max_drawdown_pct": -23.76,
+     "trades": 222,
+     "expectancy_r_net": 0.2938,
+     "newly_liquid_trades": 39,
+     "newly_liquid_share_pct": 17.57,
+     "starts": [
+      {
+       "start_signal": "2025-06-17",
+       "return_pct": 70.05,
+       "max_drawdown_pct": -23.76,
+       "trades": 222
+      },
+      {
+       "start_signal": "2025-07-08",
+       "return_pct": 49.99,
+       "max_drawdown_pct": -17.23,
+       "trades": 235
+      },
+      {
+       "start_signal": "2025-07-29",
+       "return_pct": 57.55,
+       "max_drawdown_pct": -21.91,
+       "trades": 210
+      },
+      {
+       "start_signal": "2025-08-20",
+       "return_pct": 45.94,
+       "max_drawdown_pct": -29.89,
+       "trades": 217
+      },
+      {
+       "start_signal": "2025-09-11",
+       "return_pct": 40.98,
+       "max_drawdown_pct": -22.47,
+       "trades": 196
+      },
+      {
+       "start_signal": "2025-10-03",
+       "return_pct": 27.91,
+       "max_drawdown_pct": -19.21,
+       "trades": 183
+      },
+      {
+       "start_signal": "2025-10-27",
+       "return_pct": 20.0,
+       "max_drawdown_pct": -19.09,
+       "trades": 173
+      },
+      {
+       "start_signal": "2025-11-18",
+       "return_pct": 24.9,
+       "max_drawdown_pct": -17.83,
+       "trades": 159
+      },
+      {
+       "start_signal": "2025-12-09",
+       "return_pct": 42.36,
+       "max_drawdown_pct": -16.0,
+       "trades": 138
+      },
+      {
+       "start_signal": "2025-12-31",
+       "return_pct": 29.75,
+       "max_drawdown_pct": -20.64,
+       "trades": 132
+      }
+     ],
+     "starts_min_pct": 20.0,
+     "starts_median_pct": 41.67,
+     "starts_max_pct": 70.05,
+     "starts_positive": 10,
+     "signals_newly_liquid_share_pct": 13.03
+    },
+    "without": {
+     "end_equity": 194430.0,
+     "return_pct": 29.62,
+     "max_drawdown_pct": -27.17,
+     "trades": 245,
+     "expectancy_r_net": 0.0522,
+     "newly_liquid_trades": 0,
+     "newly_liquid_share_pct": 0.0,
+     "starts": [
+      {
+       "start_signal": "2025-06-17",
+       "return_pct": 29.62,
+       "max_drawdown_pct": -27.17,
+       "trades": 245
+      },
+      {
+       "start_signal": "2025-07-08",
+       "return_pct": 53.14,
+       "max_drawdown_pct": -31.43,
+       "trades": 237
+      },
+      {
+       "start_signal": "2025-07-29",
+       "return_pct": 32.32,
+       "max_drawdown_pct": -30.75,
+       "trades": 220
+      },
+      {
+       "start_signal": "2025-08-20",
+       "return_pct": 40.75,
+       "max_drawdown_pct": -30.24,
+       "trades": 238
+      },
+      {
+       "start_signal": "2025-09-11",
+       "return_pct": 32.62,
+       "max_drawdown_pct": -28.08,
+       "trades": 219
+      },
+      {
+       "start_signal": "2025-10-03",
+       "return_pct": 49.26,
+       "max_drawdown_pct": -28.73,
+       "trades": 183
+      },
+      {
+       "start_signal": "2025-10-27",
+       "return_pct": 29.29,
+       "max_drawdown_pct": -26.8,
+       "trades": 170
+      },
+      {
+       "start_signal": "2025-11-18",
+       "return_pct": 23.9,
+       "max_drawdown_pct": -27.28,
+       "trades": 179
+      },
+      {
+       "start_signal": "2025-12-09",
+       "return_pct": 42.28,
+       "max_drawdown_pct": -26.06,
+       "trades": 149
+      },
+      {
+       "start_signal": "2025-12-31",
+       "return_pct": 35.09,
+       "max_drawdown_pct": -25.52,
+       "trades": 141
+      }
+     ],
+     "starts_min_pct": 23.9,
+     "starts_median_pct": 33.855000000000004,
+     "starts_max_pct": 53.14,
+     "starts_positive": 10,
+     "signals_newly_liquid_share_pct": null
+    },
+    "reproduces_audited": {
+     "end_equity": true,
+     "return_pct": true,
+     "trades": true,
+     "expectancy_r_net": true,
+     "ten_starts": true
+    },
+    "material": true,
+    "material_on": [
+     "net R per trade (expectancy)"
+    ]
+   },
+   "MOTION_20": {
+    "with": {
+     "end_equity": 189193.0,
+     "return_pct": 26.13,
+     "max_drawdown_pct": -9.27,
+     "trades": 116,
+     "expectancy_r_net": 0.2155,
+     "newly_liquid_trades": 27,
+     "newly_liquid_share_pct": 23.28,
+     "starts": [
+      {
+       "start_signal": "2025-06-17",
+       "return_pct": 26.13,
+       "max_drawdown_pct": -9.27,
+       "trades": 116
+      },
+      {
+       "start_signal": "2025-07-08",
+       "return_pct": 30.86,
+       "max_drawdown_pct": -9.7,
+       "trades": 117
+      },
+      {
+       "start_signal": "2025-07-29",
+       "return_pct": 27.83,
+       "max_drawdown_pct": -9.7,
+       "trades": 110
+      },
+      {
+       "start_signal": "2025-08-20",
+       "return_pct": 27.37,
+       "max_drawdown_pct": -9.69,
+       "trades": 104
+      },
+      {
+       "start_signal": "2025-09-11",
+       "return_pct": 22.13,
+       "max_drawdown_pct": -7.39,
+       "trades": 100
+      },
+      {
+       "start_signal": "2025-10-03",
+       "return_pct": 17.58,
+       "max_drawdown_pct": -9.81,
+       "trades": 90
+      },
+      {
+       "start_signal": "2025-10-27",
+       "return_pct": 17.54,
+       "max_drawdown_pct": -7.43,
+       "trades": 86
+      },
+      {
+       "start_signal": "2025-11-18",
+       "return_pct": 19.3,
+       "max_drawdown_pct": -7.44,
+       "trades": 74
+      },
+      {
+       "start_signal": "2025-12-09",
+       "return_pct": 15.41,
+       "max_drawdown_pct": -7.39,
+       "trades": 70
+      },
+      {
+       "start_signal": "2025-12-31",
+       "return_pct": 17.79,
+       "max_drawdown_pct": -7.42,
+       "trades": 68
+      }
+     ],
+     "starts_min_pct": 15.41,
+     "starts_median_pct": 20.715,
+     "starts_max_pct": 30.86,
+     "starts_positive": 10,
+     "signals_newly_liquid_share_pct": 15.8
+    },
+    "without": {
+     "end_equity": 153541.0,
+     "return_pct": 2.36,
+     "max_drawdown_pct": -11.05,
+     "trades": 108,
+     "expectancy_r_net": 0.0392,
+     "newly_liquid_trades": 0,
+     "newly_liquid_share_pct": 0.0,
+     "starts": [
+      {
+       "start_signal": "2025-06-17",
+       "return_pct": 2.36,
+       "max_drawdown_pct": -11.05,
+       "trades": 108
+      },
+      {
+       "start_signal": "2025-07-08",
+       "return_pct": 11.42,
+       "max_drawdown_pct": -8.99,
+       "trades": 100
+      },
+      {
+       "start_signal": "2025-07-29",
+       "return_pct": 3.05,
+       "max_drawdown_pct": -8.93,
+       "trades": 96
+      },
+      {
+       "start_signal": "2025-08-20",
+       "return_pct": 1.91,
+       "max_drawdown_pct": -8.98,
+       "trades": 90
+      },
+      {
+       "start_signal": "2025-09-11",
+       "return_pct": 0.77,
+       "max_drawdown_pct": -9.0,
+       "trades": 85
+      },
+      {
+       "start_signal": "2025-10-03",
+       "return_pct": 6.24,
+       "max_drawdown_pct": -8.96,
+       "trades": 78
+      },
+      {
+       "start_signal": "2025-10-27",
+       "return_pct": 7.38,
+       "max_drawdown_pct": -8.9,
+       "trades": 71
+      },
+      {
+       "start_signal": "2025-11-18",
+       "return_pct": 8.23,
+       "max_drawdown_pct": -8.88,
+       "trades": 62
+      },
+      {
+       "start_signal": "2025-12-09",
+       "return_pct": 4.12,
+       "max_drawdown_pct": -8.91,
+       "trades": 59
+      },
+      {
+       "start_signal": "2025-12-31",
+       "return_pct": 5.91,
+       "max_drawdown_pct": -8.99,
+       "trades": 57
+      }
+     ],
+     "starts_min_pct": 0.77,
+     "starts_median_pct": 5.015000000000001,
+     "starts_max_pct": 11.42,
+     "starts_positive": 10,
+     "signals_newly_liquid_share_pct": null
+    },
+    "reproduces_audited": {
+     "end_equity": true,
+     "return_pct": true,
+     "trades": true,
+     "expectancy_r_net": true,
+     "ten_starts": true
+    },
+    "material": true,
+    "material_on": [
+     "net R per trade (expectancy)"
+    ]
+   },
+   "NEARHIGH_95": {
+    "with": {
+     "end_equity": 130907.0,
+     "return_pct": -12.73,
+     "max_drawdown_pct": -39.38,
+     "trades": 263,
+     "expectancy_r_net": -0.1321,
+     "newly_liquid_trades": 25,
+     "newly_liquid_share_pct": 9.51,
+     "starts": [
+      {
+       "start_signal": "2025-06-17",
+       "return_pct": -12.73,
+       "max_drawdown_pct": -39.38,
+       "trades": 263
+      },
+      {
+       "start_signal": "2025-07-08",
+       "return_pct": -0.83,
+       "max_drawdown_pct": -27.86,
+       "trades": 266
+      },
+      {
+       "start_signal": "2025-07-29",
+       "return_pct": -2.11,
+       "max_drawdown_pct": -32.5,
+       "trades": 237
+      },
+      {
+       "start_signal": "2025-08-20",
+       "return_pct": 5.98,
+       "max_drawdown_pct": -25.94,
+       "trades": 235
+      },
+      {
+       "start_signal": "2025-09-11",
+       "return_pct": 4.52,
+       "max_drawdown_pct": -28.67,
+       "trades": 213
+      },
+      {
+       "start_signal": "2025-10-03",
+       "return_pct": 10.63,
+       "max_drawdown_pct": -25.66,
+       "trades": 197
+      },
+      {
+       "start_signal": "2025-10-27",
+       "return_pct": 5.6,
+       "max_drawdown_pct": -25.32,
+       "trades": 200
+      },
+      {
+       "start_signal": "2025-11-18",
+       "return_pct": 14.33,
+       "max_drawdown_pct": -24.75,
+       "trades": 175
+      },
+      {
+       "start_signal": "2025-12-09",
+       "return_pct": 19.81,
+       "max_drawdown_pct": -24.7,
+       "trades": 155
+      },
+      {
+       "start_signal": "2025-12-31",
+       "return_pct": -0.12,
+       "max_drawdown_pct": -25.24,
+       "trades": 156
+      }
+     ],
+     "starts_min_pct": -12.73,
+     "starts_median_pct": 5.06,
+     "starts_max_pct": 19.81,
+     "starts_positive": 6,
+     "signals_newly_liquid_share_pct": 6.54
+    },
+    "without": {
+     "end_equity": 147381.0,
+     "return_pct": -1.75,
+     "max_drawdown_pct": -38.9,
+     "trades": 265,
+     "expectancy_r_net": -0.0592,
+     "newly_liquid_trades": 0,
+     "newly_liquid_share_pct": 0.0,
+     "starts": [
+      {
+       "start_signal": "2025-06-17",
+       "return_pct": -1.75,
+       "max_drawdown_pct": -38.9,
+       "trades": 265
+      },
+      {
+       "start_signal": "2025-07-08",
+       "return_pct": -1.83,
+       "max_drawdown_pct": -35.08,
+       "trades": 246
+      },
+      {
+       "start_signal": "2025-07-29",
+       "return_pct": 1.88,
+       "max_drawdown_pct": -35.41,
+       "trades": 238
+      },
+      {
+       "start_signal": "2025-08-20",
+       "return_pct": 10.89,
+       "max_drawdown_pct": -28.62,
+       "trades": 237
+      },
+      {
+       "start_signal": "2025-09-11",
+       "return_pct": 3.17,
+       "max_drawdown_pct": -30.93,
+       "trades": 219
+      },
+      {
+       "start_signal": "2025-10-03",
+       "return_pct": 5.84,
+       "max_drawdown_pct": -30.88,
+       "trades": 205
+      },
+      {
+       "start_signal": "2025-10-27",
+       "return_pct": -1.23,
+       "max_drawdown_pct": -34.19,
+       "trades": 191
+      },
+      {
+       "start_signal": "2025-11-18",
+       "return_pct": 2.25,
+       "max_drawdown_pct": -35.42,
+       "trades": 170
+      },
+      {
+       "start_signal": "2025-12-09",
+       "return_pct": 24.81,
+       "max_drawdown_pct": -24.47,
+       "trades": 155
+      },
+      {
+       "start_signal": "2025-12-31",
+       "return_pct": 2.98,
+       "max_drawdown_pct": -30.72,
+       "trades": 151
+      }
+     ],
+     "starts_min_pct": -1.83,
+     "starts_median_pct": 2.615,
+     "starts_max_pct": 24.81,
+     "starts_positive": 7,
+     "signals_newly_liquid_share_pct": null
+    },
+    "reproduces_audited": {
+     "end_equity": true,
+     "return_pct": true,
+     "trades": true,
+     "expectancy_r_net": true,
+     "ten_starts": true
+    },
+    "material": true,
+    "material_on": [
+     "net R per trade (expectancy)",
+     "number of the ten starts that grew changes"
+    ]
+   }
+  }
+ },
+ "study2": {
+  "base": {
+   "with": {
+    "stock_days": 319484,
+    "rate_pct": 0.4642
+   },
+   "without": {
+    "stock_days": 310610,
+    "rate_pct": 0.4404
+   },
+   "newly_liquid_share_pct": 2.78
+  },
+  "signs": [
+   {
+    "label": "results filed after the close (strict)",
+    "path": [
+     "results_sign",
+     "results_v1"
+    ],
+    "with": {
+     "stock_days": 2885,
+     "lift": 9.2594
+    },
+    "without": {
+     "stock_days": 2803,
+     "lift": 9.6395
+    },
+    "newly_liquid_share_pct": 2.84,
+    "material": false
+   },
+   {
+    "label": "up 10%+ today",
+    "path": [
+     "signs",
+     "ret_today",
+     "10+"
+    ],
+    "with": {
+     "stock_days": 1379,
+     "lift": 11.0918
+    },
+    "without": {
+     "stock_days": 1277,
+     "lift": 11.5572
+    },
+    "newly_liquid_share_pct": 7.4,
+    "material": false
+   },
+   {
+    "label": "last 10%+ day 2-5 sessions ago",
+    "path": [
+     "signs",
+     "since10_split",
+     "2-5 sessions ago"
+    ],
+    "with": {
+     "stock_days": 5523,
+     "lift": 3.6276
+    },
+    "without": {
+     "stock_days": 5016,
+     "lift": 3.5307
+    },
+    "newly_liquid_share_pct": 9.18,
+    "material": false
+   },
+   {
+    "label": "three or more 10% days in 60 sessions",
+    "path": [
+     "signs",
+     "n10_60",
+     "3+"
+    ],
+    "with": {
+     "stock_days": 6259,
+     "lift": 4.4745
+    },
+    "without": {
+     "stock_days": 5435,
+     "lift": 4.4283
+    },
+    "newly_liquid_share_pct": 13.17,
+    "material": false
+   },
+   {
+    "label": "no 10% day in 250 sessions",
+    "path": [
+     "signs",
+     "since10_split",
+     "none"
+    ],
+    "with": {
+     "stock_days": 161668,
+     "lift": 0.4317
+    },
+    "without": {
+     "stock_days": 158609,
+     "lift": 0.4323
+    },
+    "newly_liquid_share_pct": 1.89,
+    "material": false
+   },
+   {
+    "label": "3-day span under one normal day",
+    "path": [
+     "compression_summary",
+     "3-day span under 1 normal day"
+    ],
+    "with": {
+     "stock_days": 26126,
+     "lift": 0.6927
+    },
+    "without": {
+     "stock_days": 25147,
+     "lift": 0.632
+    },
+    "newly_liquid_share_pct": 3.75,
+    "material": false
+   },
+   {
+    "label": "volume under half its median",
+    "path": [
+     "compression_summary",
+     "today's volume under half its 50-session median"
+    ],
+    "with": {
+     "stock_days": 37062,
+     "lift": 0.4476
+    },
+    "without": {
+     "stock_days": 36302,
+     "lift": 0.4503
+    },
+    "newly_liquid_share_pct": 2.05,
+    "material": false
+   },
+   {
+    "label": "heavy delivery (z 2+)",
+    "path": [
+     "signs",
+     "deliv_z",
+     "2+"
+    ],
+    "with": {
+     "stock_days": 17517,
+     "lift": 2.6565
+    },
+    "without": {
+     "stock_days": 17175,
+     "lift": 2.7894
+    },
+    "newly_liquid_share_pct": 1.95,
+    "material": false
+   },
+   {
+    "label": "volume 4x its median",
+    "path": [
+     "signs",
+     "vol_x",
+     "4+"
+    ],
+    "with": {
+     "stock_days": 20012,
+     "lift": 3.3479
+    },
+    "without": {
+     "stock_days": 18228,
+     "lift": 3.2885
+    },
+    "newly_liquid_share_pct": 8.91,
+    "material": false
+   }
+  ],
+  "lists": [
+   {
+    "list": "S1",
+    "with": {
+     "label": "NOTHING",
+     "late_names": 400,
+     "late_hit_rate_pct": 0.5,
+     "late_base_pct": 0.508,
+     "late_fills": 193,
+     "own_r_per_day": {
+      "mean": -0.2153,
+      "lo": -0.4616,
+      "hi": 0.2067
+     },
+     "excess_per_day": {
+      "mean": 0.1303,
+      "lo": -0.1444,
+      "hi": 0.5256
+     },
+     "q_late": 0.4613
+    },
+    "without": {
+     "label": "NOTHING",
+     "late_names": 391,
+     "late_hit_rate_pct": 0.2558,
+     "late_base_pct": 0.4786,
+     "late_fills": 190,
+     "own_r_per_day": {
+      "mean": -0.2216,
+      "lo": -0.4649,
+      "hi": 0.1981
+     },
+     "excess_per_day": {
+      "mean": 0.1264,
+      "lo": -0.144,
+      "hi": 0.5197
+     },
+     "q_late": 0.4729
+    },
+    "newly_liquid_share_of_late_names_pct": 2.25,
+    "newly_liquid_share_of_late_fills_pct": 1.55,
+    "label_changes": false,
+    "material": true,
+    "material_on": [
+     "late hit rate"
+    ]
+   },
+   {
+    "list": "S2",
+    "with": {
+     "label": "NOTHING",
+     "late_names": 1950,
+     "late_hit_rate_pct": 1.1282,
+     "late_base_pct": 0.508,
+     "late_fills": 795,
+     "own_r_per_day": {
+      "mean": -0.2702,
+      "lo": -0.3917,
+      "hi": -0.088
+     },
+     "excess_per_day": {
+      "mean": 0.0696,
+      "lo": -0.0951,
+      "hi": 0.2722
+     },
+     "q_late": 0.4613
+    },
+    "without": {
+     "label": "NOTHING",
+     "late_names": 1709,
+     "late_hit_rate_pct": 0.9947,
+     "late_base_pct": 0.4786,
+     "late_fills": 704,
+     "own_r_per_day": {
+      "mean": -0.2508,
+      "lo": -0.3737,
+      "hi": -0.0622
+     },
+     "excess_per_day": {
+      "mean": 0.0907,
+      "lo": -0.0844,
+      "hi": 0.3061
+     },
+     "q_late": 0.4071
+    },
+    "newly_liquid_share_of_late_names_pct": 12.36,
+    "newly_liquid_share_of_late_fills_pct": 11.45,
+    "label_changes": false,
+    "material": true,
+    "material_on": [
+     "late hit rate"
+    ]
+   },
+   {
+    "list": "S3",
+    "with": {
+     "label": "NOTHING",
+     "late_names": 1730,
+     "late_hit_rate_pct": 0.4624,
+     "late_base_pct": 0.508,
+     "late_fills": 532,
+     "own_r_per_day": {
+      "mean": -0.3649,
+      "lo": -0.4889,
+      "hi": -0.0935
+     },
+     "excess_per_day": {
+      "mean": -0.0203,
+      "lo": -0.1531,
+      "hi": 0.2094
+     },
+     "q_late": 0.7202
+    },
+    "without": {
+     "label": "NOTHING",
+     "late_names": 1666,
+     "late_hit_rate_pct": 0.3601,
+     "late_base_pct": 0.4786,
+     "late_fills": 507,
+     "own_r_per_day": {
+      "mean": -0.3723,
+      "lo": -0.5031,
+      "hi": -0.0992
+     },
+     "excess_per_day": {
+      "mean": -0.0198,
+      "lo": -0.1589,
+      "hi": 0.2146
+     },
+     "q_late": 0.7095
+    },
+    "newly_liquid_share_of_late_names_pct": 3.7,
+    "newly_liquid_share_of_late_fills_pct": 4.7,
+    "label_changes": false,
+    "material": true,
+    "material_on": [
+     "late hit rate"
+    ]
+   },
+   {
+    "list": "S4",
+    "with": {
+     "label": "BEATS RANDOM ONLY",
+     "late_names": 5273,
+     "late_hit_rate_pct": 0.9862,
+     "late_base_pct": 0.508,
+     "late_fills": 1913,
+     "own_r_per_day": {
+      "mean": -0.1365,
+      "lo": -0.2539,
+      "hi": -0.0147
+     },
+     "excess_per_day": {
+      "mean": 0.2051,
+      "lo": 0.1166,
+      "hi": 0.2588
+     },
+     "q_late": 0.0015
+    },
+    "without": {
+     "label": "BEATS RANDOM ONLY",
+     "late_names": 4953,
+     "late_hit_rate_pct": 0.848,
+     "late_base_pct": 0.4786,
+     "late_fills": 1796,
+     "own_r_per_day": {
+      "mean": -0.1429,
+      "lo": -0.2767,
+      "hi": -0.0185
+     },
+     "excess_per_day": {
+      "mean": 0.2002,
+      "lo": 0.1051,
+      "hi": 0.249
+     },
+     "q_late": 0.0015
+    },
+    "newly_liquid_share_of_late_names_pct": 6.07,
+    "newly_liquid_share_of_late_fills_pct": 6.12,
+    "label_changes": false,
+    "material": true,
+    "material_on": [
+     "late hit rate"
+    ]
+   },
+   {
+    "list": "S5",
+    "with": {
+     "label": "BEATS RANDOM ONLY",
+     "late_names": 777,
+     "late_hit_rate_pct": 4.6332,
+     "late_base_pct": 0.508,
+     "late_fills": 357,
+     "own_r_per_day": {
+      "mean": 0.2465,
+      "lo": 0.1016,
+      "hi": 0.5337
+     },
+     "excess_per_day": {
+      "mean": 0.5798,
+      "lo": 0.4615,
+      "hi": 0.8123
+     },
+     "q_late": 0.0015
+    },
+    "without": {
+     "label": "BEATS RANDOM ONLY",
+     "late_names": 714,
+     "late_hit_rate_pct": 4.2017,
+     "late_base_pct": 0.4786,
+     "late_fills": 317,
+     "own_r_per_day": {
+      "mean": 0.258,
+      "lo": 0.1235,
+      "hi": 0.5642
+     },
+     "excess_per_day": {
+      "mean": 0.6062,
+      "lo": 0.4793,
+      "hi": 0.8696
+     },
+     "q_late": 0.0015
+    },
+    "newly_liquid_share_of_late_names_pct": 8.11,
+    "newly_liquid_share_of_late_fills_pct": 11.2,
+    "label_changes": false,
+    "material": false,
+    "material_on": []
+   },
+   {
+    "list": "S6",
+    "with": {
+     "label": "BEATS RANDOM ONLY",
+     "late_names": 8581,
+     "late_hit_rate_pct": 0.7225,
+     "late_base_pct": 0.508,
+     "late_fills": 3099,
+     "own_r_per_day": {
+      "mean": -0.1372,
+      "lo": -0.2644,
+      "hi": -0.02
+     },
+     "excess_per_day": {
+      "mean": 0.1993,
+      "lo": 0.1069,
+      "hi": 0.2498
+     },
+     "q_late": 0.0015
+    },
+    "without": {
+     "label": "BEATS RANDOM ONLY",
+     "late_names": 8463,
+     "late_hit_rate_pct": 0.6853,
+     "late_base_pct": 0.4786,
+     "late_fills": 3056,
+     "own_r_per_day": {
+      "mean": -0.1474,
+      "lo": -0.2798,
+      "hi": -0.0281
+     },
+     "excess_per_day": {
+      "mean": 0.1906,
+      "lo": 0.096,
+      "hi": 0.241
+     },
+     "q_late": 0.0015
+    },
+    "newly_liquid_share_of_late_names_pct": 1.38,
+    "newly_liquid_share_of_late_fills_pct": 1.39,
+    "label_changes": false,
+    "material": false,
+    "material_on": []
+   },
+   {
+    "list": "S7",
+    "with": {
+     "label": "NOTHING",
+     "late_names": 218,
+     "late_hit_rate_pct": 0.0,
+     "late_base_pct": 0.508,
+     "late_fills": 68,
+     "own_r_per_day": {
+      "mean": -0.5929,
+      "lo": -0.8562,
+      "hi": -0.4279
+     },
+     "excess_per_day": {
+      "mean": -0.2358,
+      "lo": -0.5877,
+      "hi": -0.0772
+     },
+     "q_late": 0.8261
+    },
+    "without": {
+     "label": "NOTHING",
+     "late_names": 216,
+     "late_hit_rate_pct": 0.0,
+     "late_base_pct": 0.4786,
+     "late_fills": 66,
+     "own_r_per_day": {
+      "mean": -0.5619,
+      "lo": -0.836,
+      "hi": -0.405
+     },
+     "excess_per_day": {
+      "mean": -0.1922,
+      "lo": -0.5362,
+      "hi": -0.0389
+     },
+     "q_late": 0.7281
+    },
+    "newly_liquid_share_of_late_names_pct": 0.92,
+    "newly_liquid_share_of_late_fills_pct": 2.94,
+    "label_changes": false,
+    "material": false,
+    "material_on": []
+   },
+   {
+    "list": "S8",
+    "with": {
+     "label": "NOTHING",
+     "late_names": 380,
+     "late_hit_rate_pct": 0.5263,
+     "late_base_pct": 0.508,
+     "late_fills": 178,
+     "own_r_per_day": {
+      "mean": -0.168,
+      "lo": -0.5341,
+      "hi": 0.0903
+     },
+     "excess_per_day": {
+      "mean": 0.186,
+      "lo": -0.1795,
+      "hi": 0.3987
+     },
+     "q_late": 0.1233
+    },
+    "without": {
+     "label": "NOTHING",
+     "late_names": 365,
+     "late_hit_rate_pct": 0.5479,
+     "late_base_pct": 0.4786,
+     "late_fills": 168,
+     "own_r_per_day": {
+      "mean": -0.1848,
+      "lo": -0.5798,
+      "hi": 0.0884
+     },
+     "excess_per_day": {
+      "mean": 0.1708,
+      "lo": -0.2099,
+      "hi": 0.3924
+     },
+     "q_late": 0.162
+    },
+    "newly_liquid_share_of_late_names_pct": 3.95,
+    "newly_liquid_share_of_late_fills_pct": 5.62,
+    "label_changes": false,
+    "material": false,
+    "material_on": []
+   },
+   {
+    "list": "LEARNED_TOP20",
+    "with": {
+     "label": "BEATS RANDOM ONLY",
+     "late_names": 2798,
+     "late_hit_rate_pct": 3.2523,
+     "late_base_pct": 0.508,
+     "late_fills": 869,
+     "own_r_per_day": {
+      "mean": -0.1373,
+      "lo": -0.2505,
+      "hi": 0.0571
+     },
+     "excess_per_day": {
+      "mean": 0.2044,
+      "lo": 0.0793,
+      "hi": 0.3799
+     },
+     "q_late": 0.0495
+    },
+    "without": {
+     "label": "BEATS RANDOM ONLY",
+     "late_names": 2799,
+     "late_hit_rate_pct": 3.0368,
+     "late_base_pct": 0.4786,
+     "late_fills": 858,
+     "own_r_per_day": {
+      "mean": -0.111,
+      "lo": -0.237,
+      "hi": 0.088
+     },
+     "excess_per_day": {
+      "mean": 0.2321,
+      "lo": 0.0643,
+      "hi": 0.4239
+     },
+     "q_late": 0.0495
+    },
+    "newly_liquid_share_of_late_names_pct": -0.04,
+    "newly_liquid_share_of_late_fills_pct": 1.27,
+    "label_changes": false,
+    "material": false,
+    "material_on": []
+   }
+  ]
+ },
+ "summary": [
+  "Study 1 moves materially on: in motion, up 20%+ in 5 sessions (passed) (net R per day, excess over the average stock; its tier falls from EDGE to LEAD, because 'own net R range above zero' no longer holds); near high, strength 95+ (net R per trade). Within the materiality line: strength rank 95+ (LEAD), tightest: 3-day span under 0.8 normal days, span 0.8-1, span 1-1.3, span 1.3-1.8, loosest: span 1.8+, and the average stock. Rows passing the pre-set rule: 1 with, 0 without.",
+  "Account simulations move materially: LEADER_95 +70.0% to +29.6% (net R per trade (expectancy)); MOTION_20 +26.1% to +2.4% (net R per trade (expectancy)); NEARHIGH_95 -12.7% to -1.8% (net R per trade (expectancy), number of the ten starts that grew changes).",
+  "Study 2 signs: none of 9 move materially.",
+  "Study 2 lists: 4 of 9 move materially (S1: late hit rate; S2: late hit rate; S3: late hit rate; S4: late hit rate); no list's label changes."
+ ]
+}

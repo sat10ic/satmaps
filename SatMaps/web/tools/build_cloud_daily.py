@@ -17,7 +17,7 @@ explosion_core.precompute / day_features. Every value for session t uses daily f
 the fund screen is one label over the whole store, as in the studies; the theme map is the 8 Nov taxonomy). Descriptions only: no study
 verdict is restated here (they live in findings.json / poly_read.json).
 
-Usage: BHAV=<folder of NSE daily files> python3 web/tools/build_cloud_daily.py [--out-dir DIR]   (default web/public/data)
+Usage: BHAV=<folder of NSE daily files> python3 web/tools/build_cloud_daily.py [--out-dir DIR] [--dates-only]   (default web/public/data; --dates-only rewrites data_dates.json alone)
 Tests: web/tools/test_build_cloud_daily.py
 """
 import argparse, glob, hashlib, json, os, re, sys, warnings
@@ -676,10 +676,15 @@ def payload_date(p):
         if v:
             m = DATE_RE.search(str(v))
             if m: return m.group(1), f
+    led = _get(d, "_meta.ledgers")                      # a reader of several ledgers (paper_read_cohorts.json): its newest ledger session
+    if isinstance(led, dict):
+        ds = [DATE_RE.search(str(v.get("session"))) for v in led.values() if isinstance(v, dict) and v.get("session")]
+        ds = sorted(m.group(1) for m in ds if m)
+        if ds: return ds[-1], "_meta.ledgers.*.session (newest)"
     return None, "none"
 
 
-def build_data_dates(c, t, new_names):
+def build_data_dates(c, t, new_names, read_new=False):
     P = c.P; session = str(P.dates[t])
     fr = json.loads((PUB / "freshness.json").read_text(encoding="utf-8")) if (PUB / "freshness.json").exists() else {}
     fd = json.loads((PUB / "findings.json").read_text(encoding="utf-8")) if (PUB / "findings.json").exists() else {}
@@ -689,7 +694,8 @@ def build_data_dates(c, t, new_names):
         name = p.name + ("/" if p.is_dir() else "")
         if p.name in new_names or p.name == "data_dates.json": continue
         dt, fld = payload_date(p); files[name] = dt; fields[name] = fld
-    for n in new_names: files[n] = session; fields[n] = "_meta.session"
+    for n in new_names:                                  # written in this run (dated by it), or, with read_new, dated from inside the file on disk
+        files[n], fields[n] = payload_date(PUB / n) if read_new and (PUB / n).exists() else (session, "_meta.session")
     files["data_dates.json"] = session; fields["data_dates.json"] = "prices"
     feeds = {k: feed_last(k, v) for k, v in FEED_FIELDS.items()}
     filings = {k: feeds[k] for k in ("ep_earnings_merged", "announcements", "deals", "deals_short", "insider", "shareholding", "sast", "fo_oi", "fo_ban", "participant_oi", "results_backfill")}
@@ -725,9 +731,16 @@ def dumps(d, built_utc):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--out-dir", default=str(PUB)); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--out-dir", default=str(PUB))
+    ap.add_argument("--dates-only", action="store_true", help="rewrite data_dates.json only (after another builder adds or refreshes a payload)"); a = ap.parse_args()
     out_dir = Path(a.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
-    P = load_panel_chainfix(); c = context(P); t = P.T - 1
+    P = load_panel_chainfix(); t = P.T - 1
+    if a.dates_only:
+        import types
+        res = {"data_dates.json": build_data_dates(types.SimpleNamespace(P=P), t, NAMES, read_new=True)}   # the cloud_* files too are dated from inside them
+        txt = dumps(res["data_dates.json"], datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")); (out_dir / "data_dates.json").write_text(txt, encoding="utf-8")
+        print(f"data_dates.json: {len(res['data_dates.json']['files'])} files, prices {res['data_dates.json']['prices']}"); return
+    c = context(P)
     res = build_all(c, t)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     for n, d in res.items():

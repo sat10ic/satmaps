@@ -56,13 +56,55 @@ def reactor_status():
     return (q, d), f"recovered formula, usual trade size = {q} and usual delivery = {d} of the 20 previous prints; reproduced {v['variants'][v['chosen']]['share_within_0.1']:.1%} of the stored {v['session']} scores within 0.1"
 
 
+def zone_edges():
+    """MBI-EM colour zones per component, read from teachers/market.py by calling its own colour functions (not copied constants): a
+    scan finds each colour change and a bisection pins it to 4 decimals. Each zone: [from, to, colour] (None = open-ended)."""
+    from teachers import market as M
+    fns = {"R20": M._colour_r20, "R50": M._colour_r50, "4.5R": M._colour_45}
+    for span in (10, 20, 50, 200):
+        fns[f"pct_above_{span}ema"] = (lambda s: lambda v: M._colour_oversold(v, s))(span)
+    out = {}
+    for k, fn in fns.items():
+        lo_end, hi_end = (0.0, 100.0) if k.startswith("pct_") else (0.0, 2000.0)
+        grid = np.arange(lo_end, hi_end + 0.5, 0.5); zones = []; start = None; cur = fn(grid[0])
+        for a, b in zip(grid[:-1], grid[1:]):
+            if fn(b) == cur: continue
+            x0, x1 = float(a), float(b)
+            for _ in range(60):
+                m = (x0 + x1) / 2
+                if fn(m) == cur: x0 = m
+                else: x1 = m
+            e = round(x1, 4); zones.append([start, e, cur]); start = e; cur = fn(b)
+        zones.append([start, None, cur]); out[k] = zones
+    below = {k: [z[1] for z in zs[:-1] if fns[k](z[1]) == z[2]] for k, zs in out.items()}     # edge values market.py colours with the zone BELOW
+    return out, below
+
+
+def state_changes(dates, mbi_states, breadth_states):
+    """changes of state between consecutive sessions that both carry a state (the study's rule, tools/research/tool_signals.py)"""
+    days = [u for u in range(len(dates)) if mbi_states[u] and breadth_states[u]]
+    ch = lambda st: sum(1 for a, b in zip(days[:-1], days[1:]) if st[a] != st[b])
+    return {"mbi_changes": ch(mbi_states), "breadth_changes": ch(breadth_states), "sessions": len(days),
+            "first": dates[days[0]] if days else None, "last": dates[days[-1]] if days else None}
+
+
+def study_changes():
+    """the study's own counts, read by key from design/data/tool_signals.json (A_mbi.describe)"""
+    try:
+        d = json.loads(STUDY.read_text(encoding="utf-8"))["A_mbi"]["describe"]
+    except (OSError, ValueError, KeyError):
+        return None
+    return {"mbi_changes": d["mbi_changes"], "breadth_changes": d["breadth_changes"], "evenings": d["evenings"], "first": d["first"], "last": d["last"],
+            "source": "design/data/tool_signals.json A_mbi.describe.{mbi_changes, breadth_changes, evenings, first, last}"}
+
+
 def build(P):
-    T = P.T; t = T - 1
-    U_asym = np.zeros((T, P.N), bool); S_last = None
+    T = P.T; t = T - 1; ZE, ZB = zone_edges()
+    U_asym = np.zeros((T, P.N), bool); S_last = None; BST = [None] * T
     for u in range(62, T):
         S = score_day(P, u)
         if S is None: continue
-        U_asym[u] = A.universe(P, u, S)
+        U_asym[u] = A.universe(P, u, S); BST[u] = S["state"]
         if u == t: S_last = S
     if S_last is None: raise SystemExit("latest session cannot be scored")
     U = X.universe_mask(P, t, S_last)
@@ -100,7 +142,16 @@ def build(P):
                                          "left out of every stock's 20 previous prints, so the usual day here is the 20 previous regular sessions. "
                                          "The stored 8 Nov values (today_slice.json) scored the Muhurat print itself against the 20 before it; "
                                          "the study's reproduction check follows that stored behaviour."),
-            "study": "design/TOOL_SIGNALS_2026-11-16.md (EXPLORATORY)"}
+            "study": "design/TOOL_SIGNALS_2026-11-16.md (EXPLORATORY)",
+            "mbi_zone_edges": {"zones": ZE, "edge_belongs_below": ZB,
+                               "rule": ("per component, [from, to, colour] in the component's own units; green or orange +1, red -1, white 0; an edge value "
+                                        "itself takes the colour of the zone above it, except the edges listed in edge_belongs_below (market.py says 'over' "
+                                        "there: R20 75, R50 85, 4.5R 400 are still the lower zone's colour)"),
+                               "source": "web/tools/teachers/market.py colour functions, read by calling them (no copied constants)"},
+            "state_changes": {"daily_history": state_changes([P.dates[u] for u in ts], [MB[u].get("state") for u in ts], [BST[u] for u in ts]),
+                              "study": study_changes(), "shown": "daily_history",
+                              "note": ("daily_history counts the changes over this file's own 250-session MBI history (the strip on the screen); "
+                                       "study is the study's window (its evenings), read from design/data/tool_signals.json by key; breadth = score_day's market state")}}
     return {"_meta": meta, "market": market, "stocks": stocks}
 
 

@@ -78,6 +78,53 @@ def test_out_cannot_be_repo_results():
         argv[i + 1] = str(RL.ROOT / "web" / "public" / "data"); assert any(x.startswith("--out:") for x in problems(argv))
 
 
+def test_missing_repo_input_is_named():
+    with tempfile.TemporaryDirectory() as d:
+        keep = RL.REPO_INPUTS
+        try:
+            RL.REPO_INPUTS = keep + ("design/__no_such_prereg__.md",)
+            p = problems(make_inputs(d)); assert p == ["repository input design/__no_such_prereg__.md: missing (a newer study reads it)"], p
+        finally:
+            RL.REPO_INPUTS = keep
+
+
+def test_run_list():
+    assert RL.STEPS == ("asym_map", "asym_portfolio", "explosion_signs", "combo_factors", "followup_tests", "ride_the_wave", "rs_group_strength",
+                        "tool_signals", "first_entry_check_s12")
+    src = Path(RL.__file__).read_text(encoding="utf-8")
+    assert "assert list(steps) == list(STEPS)" in src and "first_entry_check_s12.main(fe_args)" in src
+
+
+def test_corrected_loader_everywhere():
+    """every loader name returns the chain-fixed panel; fix_chain runs once on the raw panel (a gap session: the chain carries across it)"""
+    import numpy as np
+    sys.path.insert(0, str(RL.ROOT / "web" / "tools"))
+    import stalk_core, panel_fixed, chain_fix_rerun
+    saved = (stalk_core.load_panel, panel_fixed.load_panel, chain_fix_rerun.load_panel_chainfix, chain_fix_rerun._load_panel_fixed, getattr(stalk_core, "_RAW_LOAD_PANEL", None))
+    calls = []
+    def raw():
+        calls.append(1); P = stalk_core.Panel()
+        P.C = np.array([[10.0], [np.nan], [5.0]]); P.RET = np.array([[np.nan], [np.nan], [0.0]]); P.CA = np.array([[False], [False], [True]])
+        P.O, P.Hh, P.L = P.C.copy(), P.C.copy(), P.C.copy(); P.AC = P.C.copy(); P.AO, P.AH, P.AL = P.C.copy(), P.C.copy(), P.C.copy()
+        return P
+    try:
+        stalk_core._RAW_LOAD_PANEL = raw
+        lp = RL.corrected_loader()
+        for f in (stalk_core.load_panel, panel_fixed.load_panel, chain_fix_rerun.load_panel_chainfix, chain_fix_rerun._load_panel_fixed):
+            P = f(); assert P.chain_fixed and P.AC[0, 0] == 5.0, P.AC          # the split on session 2 is carried back across the gap
+        assert len(calls) == 4 and lp is stalk_core.load_panel
+    finally:
+        stalk_core.load_panel, panel_fixed.load_panel, chain_fix_rerun.load_panel_chainfix, chain_fix_rerun._load_panel_fixed, raw0 = saved
+        if raw0 is None and hasattr(stalk_core, "_RAW_LOAD_PANEL"): del stalk_core._RAW_LOAD_PANEL
+
+
+def test_study3_repro_from_this_run():
+    with tempfile.TemporaryDirectory() as d:
+        pools = {p: {"R": {"bs20": {"whole": {"pess": {"trades": n, "net_per_trade": x}}}}} for p, n, x in (("C3R", 201, 0.0123), ("OWNER_COMBO", 77, -0.045))}
+        (Path(d) / "combo_factors.json").write_text(json.dumps({"pools": pools}))
+        assert RL.study3_repro(d) == {"C3R": (201, 0.0123), "OWNER_COMBO": (77, -0.045)}
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for f in tests: f()

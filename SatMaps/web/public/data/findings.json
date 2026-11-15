@@ -263,8 +263,20 @@
    "q_line": 0.1,
    "n_eff_min": 30,
    "n_eff_formula": "N(1-rho)/(1+rho), rho = lag-1 autocorrelation of the per-evening series",
+   "n_eff_pairs": "rho pairs only neighbouring evenings of the study's calendar (sidecar _meta.calendar), scaled by (N-1)/pairs, and is clamped to [0, 1], so N_eff never exceeds N and no value is paired across a gap (a type x state cell's next market-state episode)",
    "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
-   "explainer": "q: the chance a result is luck once the many cells a study tested are allowed for; 0.10 or under passes, 'not corrected' means the study made no such allowance for that row. Every count is a raw count, not an effective sample: the effective sample (the count once evenings that move together are allowed for) is not yet computed for any row, because no stored study result keeps the per-evening series it needs. A raw count under 30: not enough to judge."
+   "explainer": "q: the chance a result is luck once the many cells a study tested are allowed for; 0.10 or under passes, 'not corrected' means the study made no such allowance for that row. Every count is a raw count, not an effective sample: the effective sample (the count once evenings that move together are allowed for) is not yet computed for any row, because no stored study result keeps the per-evening series it needs. A raw count under 30: not enough to judge.",
+   "effective_explainer": "The effective sample (the count once evenings that move together are allowed for) is computed for 57 of 134 rows (studies 1 and 2) from per-evening series stored beside the study files; it is in each stamp's 'effective' field. Under 30 effective evenings: not enough to judge.",
+   "n_eff_rows": 57,
+   "rows": 134,
+   "series_files": {
+    "design/data/series/asym_map_series.json": {
+     "md5": "c67bb9766603d050777ab80d266c8405"
+    },
+    "design/data/series/explosion_signs_series.json": {
+     "md5": "8b5611c1ce3cef53b65fcf4736d5c28a"
+    }
+   }
   }
  },
  "findings": {
@@ -506,7 +518,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 38.6,
+      "rho": 0.777818,
+      "n_evenings": 309,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "average_stock.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 39 of 309 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -697,7 +724,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 115.0,
+      "rho": 0.439126,
+      "n_evenings": 295,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "tightness.tight",
+        "series"
+       ]
+      },
+      "note": "effective sample 115 of 295 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     },
     "loose": {
      "q": "stat.loose.q",
@@ -708,7 +750,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 37.7,
+      "rho": 0.782299,
+      "n_evenings": 309,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "tightness.loose",
+        "series"
+       ]
+      },
+      "note": "effective sample 38 of 309 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -882,7 +939,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 99.8,
+      "rho": 0.511654,
+      "n_evenings": 309,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "stalk_list.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 100 of 309 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -1047,7 +1119,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 132.5,
+      "rho": 0.256495,
+      "n_evenings": 224,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "stalk_fires.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 133 of 224 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -1270,7 +1357,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 121.9,
+      "rho": 0.208057,
+      "n_evenings": 186,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "rule_first_push.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 122 of 186 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -1435,7 +1537,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 71.0,
+      "rho": 0.271728,
+      "n_evenings": 124,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "rule_quiet_buying.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 71 of 124 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -1600,7 +1717,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 31.0,
+      "rho": 0.0,
+      "n_evenings": 31,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "rule_tight_above_cost.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 31 of 31 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -1765,7 +1897,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 153.5,
+      "rho": 0.326158,
+      "n_evenings": 302,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "rule_ignition.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 153 of 302 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -1930,7 +2077,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 178.0,
+      "rho": 0.116754,
+      "n_evenings": 225,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "rule_ignition_gated.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 178 of 225 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -2095,7 +2257,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 32.0,
+      "rho": 0.0,
+      "n_evenings": 32,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "rule_group_push.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 32 of 32 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -2272,7 +2449,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 28.1,
+      "rho": 0.601456,
+      "n_evenings": 113,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_YOUNG_rising.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 28 of 113 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -2449,7 +2641,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 23.2,
+      "rho": 0.67816,
+      "n_evenings": 121,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_YOUNG_choppy.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 23 of 121 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -2636,7 +2843,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 7.1,
+      "rho": 0.826538,
+      "n_evenings": 75,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_YOUNG_falling.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 7 of 75 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -2813,7 +3035,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 20.1,
+      "rho": 0.698113,
+      "n_evenings": 113,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_BOUNCE_rising.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 20 of 113 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -2990,7 +3227,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 19.5,
+      "rho": 0.722156,
+      "n_evenings": 121,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_BOUNCE_choppy.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 20 of 121 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -3167,7 +3419,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 11.1,
+      "rho": 0.741811,
+      "n_evenings": 75,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_BOUNCE_falling.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 11 of 75 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -3344,7 +3611,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 21.3,
+      "rho": 0.682228,
+      "n_evenings": 113,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_IN_MOTION_rising.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 21 of 113 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -3521,7 +3803,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 12.2,
+      "rho": 0.81672,
+      "n_evenings": 121,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_IN_MOTION_choppy.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 12 of 121 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -3698,7 +3995,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 15.0,
+      "rho": 0.666673,
+      "n_evenings": 75,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_IN_MOTION_falling.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 15 of 75 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -3875,7 +4187,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 23.5,
+      "rho": 0.65587,
+      "n_evenings": 113,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_NEAR_HIGH_rising.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 23 of 113 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -4052,7 +4379,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 22.5,
+      "rho": 0.686256,
+      "n_evenings": 121,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_NEAR_HIGH_choppy.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 23 of 121 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -4229,7 +4571,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 7.0,
+      "rho": 0.829456,
+      "n_evenings": 75,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_NEAR_HIGH_falling.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 7 of 75 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -4406,7 +4763,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 48.2,
+      "rho": 0.401987,
+      "n_evenings": 113,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_PULLBACK_rising.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 48 of 113 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -4583,7 +4955,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 39.3,
+      "rho": 0.50925,
+      "n_evenings": 121,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_PULLBACK_choppy.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 39 of 121 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -4760,7 +5147,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 11.6,
+      "rho": 0.731158,
+      "n_evenings": 75,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_PULLBACK_falling.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 12 of 75 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -4937,7 +5339,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 20.9,
+      "rho": 0.687972,
+      "n_evenings": 113,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_QUIET_rising.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 21 of 113 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -5114,7 +5531,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 15.3,
+      "rho": 0.775744,
+      "n_evenings": 121,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_QUIET_choppy.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 15 of 121 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -5291,7 +5723,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 6.1,
+      "rho": 0.849126,
+      "n_evenings": 75,
+      "too_few": true,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "type_QUIET_falling.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 6 of 75 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -5538,7 +5985,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 42.1,
+      "rho": 0.760196,
+      "n_evenings": 309,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "leaders.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 42 of 309 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -5800,7 +6262,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 124.3,
+      "rho": 0.302138,
+      "n_evenings": 232,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "in_motion_20.main",
+        "series"
+       ]
+      },
+      "note": "effective sample 124 of 232 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     },
     "robust": {
      "q": null,
@@ -5811,7 +6288,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 126.0,
+      "rho": 0.279896,
+      "n_evenings": 224,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/asym_map_series.json",
+       "path": [
+        "stamps",
+        "in_motion_20.robust",
+        "series"
+       ]
+      },
+      "note": "effective sample 126 of 224 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
+     }
     }
    }
   },
@@ -6218,7 +6710,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 164.0,
+      "rho": 0.0,
+      "n_evenings": 164,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_results_filed.lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 164 of 164 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "lift_buyable": {
      "q": null,
@@ -6229,7 +6736,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 164.0,
+      "rho": 0.0,
+      "n_evenings": 164,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_results_filed.lift_buyable",
+        "series"
+       ]
+      },
+      "note": "effective sample 164 of 164 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     }
    }
   },
@@ -6390,7 +6912,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 323.0,
+      "rho": 0.0,
+      "n_evenings": 323,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_just_exploded.today_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 323 of 323 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "two_to_five_lift": {
      "q": null,
@@ -6401,7 +6938,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 350.0,
+      "rho": 0.0,
+      "n_evenings": 350,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_just_exploded.two_to_five_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 350 of 350 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     }
    }
   },
@@ -6527,7 +7079,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 263.6,
+      "rho": 0.140817,
+      "n_evenings": 350,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_character.three_plus_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 264 of 350 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "none_in_a_year_lift": {
      "q": null,
@@ -6538,7 +7105,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 325.0,
+      "rho": 0.036974,
+      "n_evenings": 350,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_character.none_in_a_year_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 325 of 350 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     }
    }
   },
@@ -6679,7 +7261,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 271.5,
+      "rho": 0.126331,
+      "n_evenings": 350,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_delivery.lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 271 of 350 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "pocket_lift": {
      "q": null,
@@ -6690,7 +7287,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 287.7,
+      "rho": 0.097763,
+      "n_evenings": 350,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_delivery.pocket_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 288 of 350 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     }
    }
   },
@@ -6779,7 +7391,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 247.8,
+      "rho": 0.171016,
+      "n_evenings": 350,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_volume.lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 248 of 350 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     }
    }
   },
@@ -6922,7 +7549,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 223.6,
+      "rho": 0.057807,
+      "n_evenings": 251,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_group_sympathy.one_peer_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 224 of 251 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "two_peers_lift": {
      "q": null,
@@ -6933,7 +7575,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 30.0,
+      "rho": 0.0,
+      "n_evenings": 30,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_group_sympathy.two_peers_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 30 of 30 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     }
    }
   },
@@ -7142,7 +7799,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 280.1,
+      "rho": 0.110905,
+      "n_evenings": 350,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_compression.narrowest7_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 280 of 350 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "inside_day_lift": {
      "q": null,
@@ -7153,7 +7825,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 338.9,
+      "rho": 0.016156,
+      "n_evenings": 350,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_compression.inside_day_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 339 of 350 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "span_under_1_lift": {
      "q": null,
@@ -7164,7 +7851,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 349.0,
+      "rho": 0.0,
+      "n_evenings": 349,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_compression.span_under_1_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 349 of 349 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "volume3_under_half_lift": {
      "q": null,
@@ -7175,7 +7877,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 230.9,
+      "rho": 0.205025,
+      "n_evenings": 350,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_compression.volume3_under_half_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 231 of 350 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "volume_under_half_lift": {
      "q": null,
@@ -7186,7 +7903,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 312.8,
+      "rho": 0.056059,
+      "n_evenings": 350,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "sign_compression.volume_under_half_lift",
+        "series"
+       ]
+      },
+      "note": "effective sample 313 of 350 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     }
    }
   },
@@ -8382,7 +9114,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 53.9,
+      "rho": 0.169859,
+      "n_evenings": 76,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "list_tiers.S1",
+        "series"
+       ]
+      },
+      "note": "effective sample 54 of 76 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "S2": {
      "q": "stat.S2.q",
@@ -8393,7 +9140,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 73.2,
+      "rho": 0.154403,
+      "n_evenings": 100,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "list_tiers.S2",
+        "series"
+       ]
+      },
+      "note": "effective sample 73 of 100 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "S3": {
      "q": "stat.S3.q",
@@ -8404,7 +9166,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 73.0,
+      "rho": 0.0,
+      "n_evenings": 73,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "list_tiers.S3",
+        "series"
+       ]
+      },
+      "note": "effective sample 73 of 73 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "S4": {
      "q": "stat.S4.q",
@@ -8415,7 +9192,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 52.1,
+      "rho": 0.319526,
+      "n_evenings": 101,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "list_tiers.S4",
+        "series"
+       ]
+      },
+      "note": "effective sample 52 of 101 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "S5": {
      "q": "stat.S5.q",
@@ -8426,7 +9218,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 78.0,
+      "rho": 0.103611,
+      "n_evenings": 96,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "list_tiers.S5",
+        "series"
+       ]
+      },
+      "note": "effective sample 78 of 96 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "S6": {
      "q": "stat.S6.q",
@@ -8437,7 +9244,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 32.3,
+      "rho": 0.512163,
+      "n_evenings": 100,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "list_tiers.S6",
+        "series"
+       ]
+      },
+      "note": "effective sample 32 of 100 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "S7": {
      "q": "stat.S7.q",
@@ -8448,7 +9270,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 34.8,
+      "rho": 0.044418,
+      "n_evenings": 38,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "list_tiers.S7",
+        "series"
+       ]
+      },
+      "note": "effective sample 35 of 38 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "S8": {
      "q": "stat.S8.q",
@@ -8459,7 +9296,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 56.9,
+      "rho": 0.103135,
+      "n_evenings": 70,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "list_tiers.S8",
+        "series"
+       ]
+      },
+      "note": "effective sample 57 of 70 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     },
     "LEARNED_TOP20": {
      "q": "stat.LEARNED_TOP20.q",
@@ -8470,7 +9322,22 @@
      "n_eff": null,
      "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
      "too_few": false,
-     "too_few_basis": "raw count (N_eff not computable)"
+     "too_few_basis": "raw count (N_eff not computable)",
+     "effective": {
+      "n_eff": 47.7,
+      "rho": 0.358165,
+      "n_evenings": 101,
+      "too_few": false,
+      "series": {
+       "file": "design/data/series/explosion_signs_series.json",
+       "path": [
+        "stamps",
+        "list_tiers.LEARNED_TOP20",
+        "series"
+       ]
+      },
+      "note": "effective sample 48 of 101 evenings (evenings that move together counted once), from the per-evening series in design/data/series/explosion_signs_series.json"
+     }
     }
    }
   },

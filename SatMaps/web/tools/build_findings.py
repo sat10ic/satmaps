@@ -1356,18 +1356,35 @@ for k in NEW_WAVE + ["first_entry_trap"]:
 # (never invented); and the effective sample N_eff = N(1-rho)/(1+rho), rho the lag-1 autocorrelation of the per-evening series. No study
 # file here stores a per-evening series (checked 16 Nov 2026: ride_the_wave, rs_group_strength, tool_signals and their audits, asym_map,
 # combo_factors, explosion_signs, followup_tests, stock_axes keep means, ranges and counts only), so every stamp carries the raw count with
-# its unit and n_eff null; n_eff() below is the formula, used the day a study stores its series. "Too few to judge": N_eff, or the raw count
-# where N_eff cannot be computed, under 30.
+# its unit and n_eff null; n_eff() below is the formula. "Too few to judge": N_eff, or the raw count where N_eff cannot be computed, under 30.
+# 16 Nov 2026: tools/research/build_series_sidecars.py re-derives rows of studies 1 and 2 through their own code and stores each row's
+# per-evening series BESIDE the audited files (design/data/series/<study>_series.json, the audited files untouched), with a check that the
+# series reproduces the audited headline. A stamp whose row has a sidecar series gets n_eff = n_eff(series) over its evenings, provided the
+# sidecar names today's audited file (md5); the rest keep the raw count and NEFF_NOTE.
 Q_LINE, NEFF_MIN = 0.10, 30
 NEFF_NOTE = "not computable from the stored result: the study file keeps no per-evening series"
+SERIES_DIR = "design/data/series"
+SERIES = {}
+for p_ in sorted((ROOT / SERIES_DIR).glob("*_series.json")):
+    d_ = json.loads(p_.read_text(encoding="utf-8")); m_ = d_["_meta"]
+    if md5(m_["audited_file"]) != m_["audited_md5"]:
+        continue                                                     # stale: the audited result changed after the sidecar was built
+    cal_ = {d: i for i, d in enumerate(m_["calendar"])}                  # the study's evenings, in order (gaps between pairs are not bridged)
+    for k_, e_ in d_["stamps"].items():
+        SERIES[k_] = {"file": f"{SERIES_DIR}/{p_.name}", "path": ["stamps", k_, "series"], "values": [s_["value"] for s_ in e_["series"]],
+                      "pos": [cal_[s_["date"]] for s_ in e_["series"]], "stored_n_eff": e_["n_eff"], "rho": e_["rho_lag1"]}
 
 
-def n_eff(series):
-    """N(1-rho)/(1+rho) with rho the lag-1 autocorrelation of the series (rho floored at 0: a negative rho never inflates the count)"""
+def n_eff(series, pos=None):
+    """N(1-rho)/(1+rho), rho = lag-1 autocorrelation of the per-evening series, clamped to [0, 1] (a negative rho never inflates the count:
+    N_eff <= N). pos = each value's evening index in the study's own calendar of evenings: only NEIGHBOURING evenings (pos differs by 1) are
+    paired, and their sum is scaled by (N-1)/pairs, so a value is never paired across a gap (an evening with no trade in the row, or the
+    next market-state episode of a type x state cell). Without pos the series is taken as contiguous (every consecutive pair counts)."""
     x = [float(v) for v in series]
     m_ = sum(x) / len(x)
     d_ = sum((v - m_) ** 2 for v in x)
-    rho = 0.0 if d_ == 0 else max(0.0, sum((x[i] - m_) * (x[i + 1] - m_) for i in range(len(x) - 1)) / d_)
+    pairs = [i for i in range(len(x) - 1) if pos is None or pos[i + 1] - pos[i] == 1]
+    rho = 0.0 if d_ == 0 or not pairs else min(1.0, max(0.0, sum((x[i] - m_) * (x[i + 1] - m_) for i in pairs) / d_ * (len(x) - 1) / len(pairs)))
     return len(x) * (1 - rho) / (1 + rho)
 
 
@@ -1386,9 +1403,18 @@ def stamp(fid, sk, n=None, unit="trades", q=None, q_note=None):
         n = xnum(fid, f"stat.{sk}.n", *n)
     nv = out[fid]["numbers"][n] if n else None
     assert q is None or isinstance(out[fid]["numbers"][q], (int, float)), (fid, sk, q)
-    out[fid].setdefault("stats", {})[sk] = {"q": q, "q_line": Q_LINE, "q_note": q_note or ("" if q else "not corrected: the study has no many-tests correction for this row"),
-                                            "n": n, "unit": unit, "n_eff": None, "n_eff_note": NEFF_NOTE,
-                                            "too_few": bool(nv is not None and nv < NEFF_MIN), "too_few_basis": "raw count (N_eff not computable)"}
+    rec = {"q": q, "q_line": Q_LINE, "q_note": q_note or ("" if q else "not corrected: the study has no many-tests correction for this row"),
+           "n": n, "unit": unit, "n_eff": None, "n_eff_note": NEFF_NOTE,
+           "too_few": bool(nv is not None and nv < NEFF_MIN), "too_few_basis": "raw count (N_eff not computable)"}
+    se = SERIES.get(f"{fid}.{sk}")
+    if se:      # the real figure, ADDED beside the unchanged raw-count fields (the screens' pill contract reads n_eff / too_few as before)
+        ne = n_eff(se["values"], se["pos"])
+        assert abs(ne - se["stored_n_eff"]) < 1e-3, (fid, sk, ne, se["stored_n_eff"])    # the sidecar's own figure, recomputed here
+        rec["effective"] = {"n_eff": round(ne, 1), "rho": se["rho"], "n_evenings": len(se["values"]), "too_few": bool(ne < NEFF_MIN),
+                            "series": {"file": se["file"], "path": se["path"]},
+                            "note": (f"effective sample {ne:.0f} of {len(se['values'])} evenings (evenings that move together counted once), "
+                                     f"from the per-evening series in {se['file']}")}
+    out[fid].setdefault("stats", {})[sk] = rec
 
 
 ROWQ = lambda rid: (F_MAP, row(rid) + ["q"])                                                        # noqa: E731
@@ -1525,12 +1551,19 @@ n_closed = sum(int(r_.get(k_) or 0) for d_, k_ in PLANES for r_ in d_["summary"]
 meta["lab_numbers"] = {"studies": nst, "paper_lanes": n_lanes, "paper_closed": n_closed}
 meta["lab_sub"] = (f"On forward paper: {n_lanes} lanes are recording, {'none has closed a trade yet' if not n_closed else f'{n_closed} trades closed, none read yet'}; "
                    f"history ranks ideas, forward paper judges them, and the newer studies are exploratory")
+n_stamps = sum(len(f_.get("stats") or {}) for f_ in out.values()); n_neff = sum(1 for f_ in out.values() for s_ in (f_.get("stats") or {}).values() if s_.get("effective"))
 meta["stat_rule"] = {"q_line": Q_LINE, "n_eff_min": NEFF_MIN, "n_eff_formula": "N(1-rho)/(1+rho), rho = lag-1 autocorrelation of the per-evening series",
+                     "n_eff_pairs": ("rho pairs only neighbouring evenings of the study's calendar (sidecar _meta.calendar), scaled by (N-1)/pairs, and is clamped "
+                                     "to [0, 1], so N_eff never exceeds N and no value is paired across a gap (a type x state cell's next market-state episode)"),
                      "n_eff_note": NEFF_NOTE,
                      "explainer": ("q: the chance a result is luck once the many cells a study tested are allowed for; 0.10 or under passes, 'not corrected' means the study made no such "
                                    "allowance for that row. Every count is a raw count, not an effective sample: the effective sample (the count once evenings that move together "
                                    "are allowed for) is not yet computed for any row, because no stored study result keeps the per-evening series it needs. A raw count under 30: "
-                                   "not enough to judge.")}
+                                   "not enough to judge."),
+                     "effective_explainer": ("The effective sample (the count once evenings that move together are allowed for) is computed for "
+                                             f"{n_neff} of {n_stamps} rows (studies 1 and 2) from per-evening series stored beside the study files; it is in each stamp's "
+                                             "'effective' field. Under 30 effective evenings: not enough to judge."),
+                     "n_eff_rows": n_neff, "rows": n_stamps, "series_files": {f_: {"md5": md5(f_)} for f_ in sorted({v_["file"] for v_ in SERIES.values()})}}
 
 OUT.write_text(json.dumps({"_meta": meta, "findings": out}, indent=1, ensure_ascii=False) + "\n")
 print(f"wrote {OUT.relative_to(ROOT)}: {len(out)} findings")

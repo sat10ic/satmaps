@@ -149,7 +149,7 @@ for fid, F in FJ["findings"].items():
 # ---- LAB statistics stamps (STAT_BH_FDR_Q, STAT_NEFF_INSUFFICIENT_N)
 SR = FJ["_meta"]["stat_rule"]
 check(SR["q_line"] == 0.10 and SR["n_eff_min"] == 30, "stat rule: q line 0.10, too few under 30")
-stamped = 0
+stamped = 0; neff_rows = 0
 for fid, F in FJ["findings"].items():
     for sk, st in (F.get("stats") or {}).items():
         stamped += 1
@@ -159,9 +159,22 @@ for fid, F in FJ["findings"].items():
         check(st["q"] is None or str(F["source"][st["q"]]["path"][-1]).startswith("q"), f"{tag}: q read from the study's own q field", F["source"].get(st["q"] or "", {}))
         nv = F["numbers"].get(st["n"]) if st["n"] else None
         check(st["n"] is None or isinstance(nv, int), f"{tag}: count is one of the numbers", st["n"])
-        check(st["n_eff"] is None and st["n_eff_note"] == SR["n_eff_note"], f"{tag}: n_eff null, not computable from the stored result")
+        check(st["n_eff"] is None and st["n_eff_note"] == SR["n_eff_note"], f"{tag}: n_eff null, not computable from the stored result (raw-count contract)")
         check(st["too_few"] == bool(nv is not None and nv < SR["n_eff_min"]), f"{tag}: too few follows the raw count", [nv, st["too_few"]])
+        if st.get("effective"):
+            E_ = st["effective"]
+            # traced: the series read from the sidecar by its own key path, N_eff recomputed here by hand (lag-1 rho floored at 0)
+            _sd = doc(E_["series"]["file"]); _ser = resolve(_sd, E_["series"]["path"]); _v = [float(x_["value"]) for x_ in _ser]
+            _ci = {d_: i_ for i_, d_ in enumerate(_sd["_meta"]["calendar"])}; _p = [_ci[x_["date"]] for x_ in _ser]
+            _m = sum(_v) / len(_v); _d = sum((x_ - _m) ** 2 for x_ in _v); _pr = [i for i in range(len(_v) - 1) if _p[i + 1] - _p[i] == 1]   # neighbouring evenings only
+            _r = 0.0 if _d == 0 or not _pr else min(1.0, max(0.0, sum((_v[i] - _m) * (_v[i + 1] - _m) for i in _pr) / _d * (len(_v) - 1) / len(_pr)))
+            _ne_ = len(_v) * (1 - _r) / (1 + _r)
+            check(E_["n_eff"] == round(_ne_, 1) and E_["n_evenings"] == len(_v) and abs(E_["rho"] - _r) < 1e-5, f"{tag}: effective n_eff = N(1-rho)/(1+rho) over the {len(_v)} evenings of its series", [E_, _ne_])
+            check(_sd["_meta"]["audited_md5"] == hashlib.md5((ROOT / _sd["_meta"]["audited_file"]).read_bytes()).hexdigest(), f"{tag}: the series names today's audited file")
+            check(E_["too_few"] == bool(_ne_ < SR["n_eff_min"]), f"{tag}: effective too_few follows the effective sample", [_ne_, E_["too_few"]])
+            neff_rows += 1
 check(stamped >= 130, f"statistics stamps: {stamped}")
+check(SR["n_eff_rows"] == neff_rows and SR["rows"] == stamped and f"computed for {neff_rows} of {stamped} rows" in SR["effective_explainer"], f"stat rule: effective sample on {neff_rows} of {stamped} stamps, said in the explainer")
 for fid in WAVE + ["first_entry_trap"]:
     F = FJ["findings"][fid]
     check(F["verdict"] == "not_measured" and "made money" not in F["short"] + F["headline"], f"{fid}: exploratory, never 'made money'")
@@ -176,10 +189,13 @@ _x = [1.0, 2.0, 3.0, 4.0]                                     # mean 2.5, sum sq
 _rho = 1.25 / 5.0
 _ne = 4 * (1 - _rho) / (1 + _rho)
 _src = (ROOT / "web" / "tools" / "build_findings.py").read_text()
-_fn = _src[_src.index("def n_eff(series):"):_src.index("def xnum(")]
+_fn = _src[_src.index("def n_eff(series"):_src.index("def xnum(")]
 _ns = {}
 exec(_fn, _ns)  # the function alone, not the builder
 check(abs(_ns["n_eff"](_x) - _ne) < 1e-12 and abs(_ns["n_eff"]([1, -1, 1, -1]) - 4) < 1e-12, "n_eff: N(1-rho)/(1+rho) on a hand-worked series; a negative rho never inflates N", [_ns["n_eff"](_x), _ne])
+# with a gap: evenings 0, 1, 5, 6 -> pairs (1,2) and (3,4) only: (0.75 + 0.75) / 5 x (3 / 2) = 0.45 -> 4 x 0.55 / 1.45; no neighbours -> N
+check(abs(_ns["n_eff"](_x, [0, 1, 5, 6]) - 4 * 0.55 / 1.45) < 1e-12 and _ns["n_eff"](_x, [0, 2, 4, 6]) == 4 and _ns["n_eff"](_x, [0, 1, 2, 3]) == _ns["n_eff"](_x),
+      "n_eff: only neighbouring evenings are paired (a gap is never bridged); contiguous evenings = the plain formula", [_ns["n_eff"](_x, [0, 1, 5, 6])])
 # the loader fix: its largest move is the largest under its stated rule
 LF = FJ["findings"]["loader_fix"]
 _cf = doc(LF["source"]["largest_old"]["file"])
