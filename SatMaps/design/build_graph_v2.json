@@ -3879,24 +3879,59 @@
   },
   {
    "id": "LOAD_PANEL_CHAIN_FIX",
-   "title": "Fix the adjustment-chain defect in the shared loader stalk_core.load_panel (chain restarts at the raw close after a missing session)",
+   "title": "Correct the adjustment-chain defect of the shared loader for every screen-feeding builder (chain restarts at the raw close after a missing session), without moving the frozen ledgers",
    "phase": "DATA",
    "priority": 2,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "POLY_READ_ENGINE"
    ],
    "sources": [
     "SatMaps/TASKS.md:110 @287046b (DEFECT, measured)",
-    "tools/research/chain_fix_rerun.py (load_panel_chainfix)"
+    "tools/research/chain_fix_rerun.py (load_panel_chainfix)",
+    "web/tools/panel_fixed.py",
+    "design/LOADER_FIX_2026-11-15.md",
+    "design/data/chain_fix_comparison.json"
    ],
    "acceptance": [
-    "The corrected chain (chain_fix_rerun.load_panel_chainfix logic) becomes the default in web/tools/stalk_core.load_panel; a regression test reproduces the synthetic split-across-a-gap case (-49.01% wrong vs +1.98% right)",
-    "The three studies (asymmetry map, explosion signs, combined factors) re-run on the corrected loader; no tier changes (any change is reported as a finding, not absorbed)",
-    "Frozen forward lanes keep their rows and fingerprints, or the change is versioned per the graph rule (a formula change invalidates the prior approval)"
+    "The corrected chain is its own module, web/tools/panel_fixed.py (load_panel = stalk_core.load_panel + fix_chain, same signature and panel); a regression test reproduces the synthetic split-across-a-gap case (+1.98% right vs -49.01% on the old loader), no-gap stocks bit-identical to the old loader, no look-ahead at store cuts, CCAVENUE 50-session average 142.68 on 13 Nov",
+    "Every screen-feeding builder loads prices through panel_fixed (build_stalk_live, build_asym_board, build_explosion_watch, build_combo_pool, build_stock_axes, build_poly_read; build_findings loads none) and says so in _meta.price_loader; one breadth number everywhere it is stated",
+    "Frozen forward ledgers keep the loader they were frozen with until each lane is read (paper_ledger, _asym, _who on stalk_core.load_panel; _wave on fix_chain): frozen cores byte-identical, fingerprints unchanged, and the measured effect of keeping the old loader written down",
+    "The studies (asymmetry map and account simulation, explosion signs, combined factors) re-run on the corrected loader into scratch and the comparison published (design/data/chain_fix_comparison.json + design/LOADER_FIX_2026-11-15.md): no tier or verdict change, or any change reported as a finding; the screens keep the audited old-loader study numbers and the document says by how much each would differ",
+    "Deferred to LOAD_PANEL_INPLACE_AFTER_READS: the in-place fix of stalk_core.load_panel and the regeneration of the study files, after the forward-paper lanes are read and with the local 2010 re-run"
    ],
-   "evidence": "Measured in git 9f40358 (198 of 3,123 stocks have a gap; 7 with look-ahead inside a 250-session window); the conclusions stand; fix not yet applied to stalk_core. RIDE_THE_WAVE already used load_panel_chainfix and reproduced study 3 (TASKS.md:77 @287046b).",
-   "runs_on": "cloud"
+   "evidence": "Builder 2026-11-15 (attr-satmaps-cloud-loader-fix-20261115-089): panel_fixed.py, seven builders switched, 13 Nov payloads rebuilt, studies re-run into scratch, comparison published. Defect measured in git 9f40358 (198 of 3,123 stocks have a gap; 7 with look-ahead inside a 250-session window). RIDE_THE_WAVE already used load_panel_chainfix (TASKS.md:77 @287046b).",
+   "runs_on": "cloud",
+   "decision": "2026-11-15 (owner's standing rule, taken on his behalf by the builder and confirmed by the audit): do NOT edit stalk_core.load_panel now. Reason: four forward-paper ledgers were frozen on their loader (paper_ledger, paper_ledger_asym, paper_ledger_who on stalk_core.load_panel; paper_ledger_wave fingerprints fix_chain's source text); changing the shared loader under them would change frozen rules mid-test (queue rule: a code-version change invalidates the prior approval). The corrected loader is promoted to its own module for everything the owner sees, and the in-place fix waits for the lane reads.",
+   "accepted": {
+    "date": "2026-11-15",
+    "evidence": "Independent audit 2026-11-15 (attr-satmaps-cloud-loader-fix-audit-20261115-090). (1) Module + checks: auditor's own adjustment code from raw CSV rows equals panel_fixed.load_panel exactly (max relative difference 0) on all 198 gap stocks over the whole 476-session store, the known 7 and 20 random gap stocks included; the 2,925 no-gap stocks are bit-identical to stalk_core.load_panel (AC AO AH AL lnc) and every other panel field is identical; CCAVENUE 50-session average 13 Nov 142.68 (old 60.65); store cuts 2025-06-30 / 2026-03-31 / 2026-10-14: 0 stocks look ahead on panel_fixed (old loader 16 / 2 / 0); synthetic case +1.98% vs -49.01% (by hand: 103/101 and 51.5/101); test_panel_fixed.py 36/36. (2) Builders: each diff is the loader import plus _meta.price_loader (build_poly_read also code_files and a price_loader_note; build_findings meta only); one breadth everywhere: poly_read 53.26, stock_axes 53.26, cloud_market 53.26, stalk 53.3 (was 53.35). (3) Frozen: stalk_core, asym_core, combo_core, explosion_core, poly_core, wave_core, followup_core, engine_rules and paper_ledger*.py byte-identical to HEAD; ledger JSONs unchanged; fingerprints asym 4dbc9b1467406bf2, who 90507c82955a2f3e, wave fecb515537d23480 reproduce (fix_chain source text identical after the move). Measured effect of keeping the old loader in the ledgers (git 9f40358): wrong cross-gap ratios on 787 / 946 / 790 liquid stock-days of the look-back in studies 1 / 2 / 3, 342 with look-ahead, of about 300k-344k per window. (4) Studies: auditor's own re-run of study 1's map on panel_fixed equals the builder's scratch re-run apart from runtime; 487 rows, no tier change, the two condition flips (B|PULLBACK|choppy|LOW3 loses excess above zero, D|QUIET|ret5_pct|5..10|LOW3 gains it) both still held back by q; comparison JSON md5s match the scratch re-runs; headline pairs as published. (5) Screens: verify_read_clean 53/53, verify_findings 160/160, verify_desk_clean 141/141, verify_lab_clean 102/102 on port 5300."
+   }
+  },
+  {
+   "id": "LOAD_PANEL_INPLACE_AFTER_READS",
+   "title": "After the forward-paper lanes are read: fix the chain in stalk_core.load_panel itself and regenerate the study files on the corrected loader",
+   "phase": "DATA",
+   "priority": 3,
+   "status": "TODO",
+   "deps": [
+    "FWD_PAPER_LANES",
+    "LOAD_PANEL_CHAIN_FIX"
+   ],
+   "sources": [
+    "design/LOADER_FIX_2026-11-15.md",
+    "design/data/chain_fix_comparison.json",
+    "web/tools/panel_fixed.py"
+   ],
+   "acceptance": [
+    "Runs only after every forward-paper lane on stalk_core.load_panel has been read by its written rule (FWD_PAPER_LANES); a lane still open is started as a NEW ledger file on the corrected loader, never edited in place",
+    "stalk_core.load_panel carries the chain across missing sessions (the fix_chain rule); test_panel_fixed.py's checks pass against it; panel_fixed.py then becomes a thin alias or is retired with every importer updated; paper_ledger_wave's fingerprint handled by its own versioning rule",
+    "Study files (asym_map, asym_portfolio, explosion_signs, combo_factors, followup_tests) regenerated on the corrected loader, together with the local 2010 re-run (LOCAL_2010_RERUN, whose runner tools/research/run_local_2010.py must read the corrected loader); every screen number that moves is reported old -> new and no tier change is absorbed silently"
+   ],
+   "runs_on": "local",
+   "deps_note": [
+    "2026-11-15 created by the LOAD_PANEL_CHAIN_FIX audit: the deferred half of that node (owner's standing rule not to edit frozen cores under running forward-paper lanes)."
+   ]
   },
   {
    "id": "LOCAL_2010_RERUN",
@@ -3925,7 +3960,8 @@
    "runs_on": "local",
    "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 3",
    "deps_note": [
-    "2026-11-15 added LOAD_PANEL_CHAIN_FIX: run_local_2010.py reads stalk_core.load_panel, whose chain defect grows with every gap in a 16-year store; running before the fix would spend the local run on known-wrong adjusted prices."
+    "2026-11-15 added LOAD_PANEL_CHAIN_FIX: run_local_2010.py reads stalk_core.load_panel, whose chain defect grows with every gap in a 16-year store; running before the fix would spend the local run on known-wrong adjusted prices.",
+    "2026-11-15 LOAD_PANEL_CHAIN_FIX closed with the corrected loader as its own module (web/tools/panel_fixed.py), stalk_core.load_panel unchanged: run_local_2010.py still reads stalk_core.load_panel (its --store line), so before the local run it must be pointed at panel_fixed.load_panel (or run after LOAD_PANEL_INPLACE_AFTER_READS), or it spends the run on the old chain."
    ]
   }
  ],

@@ -15,7 +15,8 @@ import json, sys
 from pathlib import Path
 import numpy as np
 H = Path(__file__).resolve().parent; sys.path.insert(0, str(H))
-from stalk_core import load_panel, score_day, PUB, DATA, TOP_N
+from stalk_core import score_day, PUB, DATA, TOP_N
+from panel_fixed import load_panel, PRICE_LOADER   # adjusted chain carried across missing sessions (15 Nov 2026)
 import engine_rules as ER
 import asym_core as A
 MAP, OUT = DATA / "asym_map.json", PUB / "asym_board.json"
@@ -66,7 +67,7 @@ def tonight_members(P, t, S, Sprev, rows_pass, uni, ty, tv, ctx):
 def main():
     P = load_panel(); t = P.T - 1; date = str(P.dates[t]); S = score_day(P, t); amap = json.loads(MAP.read_text(encoding="utf-8"))
     mm = amap["_meta"]; rows = {r["id"]: r for r in amap["rows"]}
-    meta = {"built_by": "web/tools/build_asym_board.py", "session": date, "map_built_on": mm["generated_on_session"], "map_window": mm["window"], "pass_rule_v2": mm["pass_rule_v2"],
+    meta = {"built_by": "web/tools/build_asym_board.py", "session": date, "price_loader": PRICE_LOADER, "map_built_on": mm["generated_on_session"], "map_window": mm["window"], "pass_rule_v2": mm["pass_rule_v2"],
             "lists": "edge = names in rows that are EDGE under rule v2, each under its strongest row with the row's record. lead = a SUMMARY only (counts, no names): LEAD rows beat a random stock but have not been shown to make money, and together they are too broad to be a list. geometry = small-risk names near their high, not a tested edge.",
             "entry_note": "Risk %, stops and R prices use tonight's close as the entry. The tested trade enters at TOMORROW's open: a gap moves the real risk (a gap up widens it, a gap down narrows it; an open at or under a structure stop was widened to 0.5 normal days in the test).",
             "room_note": "room = (highest high of the 120 sessions before tonight - tonight's close) / LOW3 risk; null = tonight's close is above all of it (no prior supply in 120 sessions).",

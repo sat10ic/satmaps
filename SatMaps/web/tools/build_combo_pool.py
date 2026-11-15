@@ -8,7 +8,8 @@ import json, sys, warnings
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stalk_core import load_panel, score_day, DATA, PUB
+from stalk_core import score_day, DATA, PUB
+from panel_fixed import load_panel, PRICE_LOADER   # adjusted chain carried across missing sessions (15 Nov 2026)
 import explosion_core as X
 import combo_core as K
 warnings.simplefilter("ignore", RuntimeWarning)
@@ -31,7 +32,7 @@ def main():
             continue
         U = X.universe_mask(P, t, S); f, _ = K.evening_flags(P, t, S, U, C)
         for n in names: mem[n].append(K.pool_member(f, n))
-    out = {"_meta": {"session": P.dates[tL], "built_by": "web/tools/build_combo_pool.py", "study": "design/COMBINED_FACTORS_2026-11-14.md", "study_built_at": study["_meta"]["built_at"],
+    out = {"_meta": {"session": P.dates[tL], "built_by": "web/tools/build_combo_pool.py", "price_loader": PRICE_LOADER, "study": "design/COMBINED_FACTORS_2026-11-14.md", "study_built_at": study["_meta"]["built_at"],
                      "rule": "names are listed only for a pool whose tier is MAKES MONEY; every other pool shows counts only",
                      "caveat": f"PD / PI use deals up to {C.deals_last} and insider filings up to {C.ins_last}; later sessions carry no new deal or filing in this copy"}, "pools": {}}
     for n in names:

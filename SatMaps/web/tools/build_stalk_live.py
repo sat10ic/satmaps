@@ -12,7 +12,8 @@ Usage: BHAV=<folder> python web/tools/build_stalk_live.py
 import json
 from pathlib import Path
 import numpy as np
-from stalk_core import load_panel, score_day, TOP_N, PUB, DATA
+from stalk_core import score_day, TOP_N, PUB, DATA
+from panel_fixed import load_panel, PRICE_LOADER   # adjusted chain carried across missing sessions (15 Nov 2026)
 
 LOOKBACK = 15
 LABEL = {"rising": "BULL", "choppy": "CHOP", "falling": "BEAR"}
@@ -95,7 +96,7 @@ def main():
             evid[k] = f"firing within 10 sessions: {word(a.get('icf_' + key))} (rank link {a['icf_' + key]['mean']:+.2f}); 10-session move: {word(a.get('ic_' + key))} (rank link {a['ic_' + key]['mean']:+.2f}); replay of {a['days']} sessions"
     book = json.loads((PUB / "edge_book.json").read_text(encoding="utf-8")) if (PUB / "edge_book.json").exists() else {}
     label = LABEL[S["state"]]; cheat = next((x for x in book.get("families", []) if x["family"] == "FLAT_BASE_CHEAT"), None); cell = (cheat or {}).get("by_regime", {}).get(label)
-    out = {"_meta": {"built_by": "web/tools/build_stalk_live.py", "mode": "NSE daily file, replica scorer (the one replayed)", "session": session, "history_sessions": P.T,
+    out = {"_meta": {"built_by": "web/tools/build_stalk_live.py", "mode": "NSE daily file, replica scorer (the one replayed)", "price_loader": PRICE_LOADER, "session": session, "history_sessions": P.T,
                      "note": "Stalk score orders attention among strong stocks still under their trigger (the prior 20-session high). Not a probability; nothing is sized by it.",
                      "sources": ["NSE sec_bhavdata_full daily files", "setups.json (theme map only)", "design/data/stalk_hindcast.json"]},
            "regime": {"label": label, "breadth_pct": round(S["breadth"], 1), "rule": "share of liquid stocks above their 50-day average: 60 or more = rising, 40 or less = falling, else choppy (liquid = Rs 5 Cr a day median turnover)"},

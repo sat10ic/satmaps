@@ -8,14 +8,15 @@ last raw close, and the ratio of any price after the gap to any price before it 
 the previous-close chain (a split or dividend inside or right after the gap is not removed) and (b) the cumulative adjustment of every
 later file up to the end of the segment (so a ratio across the gap on evening t depends on files after t).
 
-THE FIX (this file only). Chain through the gap from the next session that HAS a print: AC[t] = AC[u] / (1 + RET[u]) with u the next
+THE FIX (now web/tools/panel_fixed.py, imported here). Chain through the gap from the next session that HAS a print: AC[t] = AC[u] / (1 + RET[u]) with u the next
 present session (RET[u] = C[u] / NSE's previous close - 1, and NSE's previous close on u is the last traded close), or AC[u] across a
 corporate-action day, exactly the original rule with "t+1" replaced by "the next present session". Ratios between two sessions then
 depend only on files between them, so a store cut at t gives the same ratios as the full store. Only AC, AO, AH, AL and lnc change;
 rng and cir are same-day ratios and do not.
 
 Usage (studies re-run into a scratch folder; the repo's study files are never written):
-  BHAV=<folder> python3 tools/research/chain_fix_rerun.py OUTDIR [asym_map] [explosion_signs] [combo_factors]
+  BHAV=<folder> python3 tools/research/chain_fix_rerun.py OUTDIR [asym_map] [explosion_signs] [combo_factors] [asym_portfolio]
+  (default: the first three; asym_portfolio reads OUTDIR/asym_map/data/asym_map.json, so run asym_map first)
 """
 import builtins, json, os, pathlib, shutil, sys, time
 from pathlib import Path
@@ -25,32 +26,17 @@ sys.path.insert(0, str(ROOT / "web" / "tools")); sys.path.insert(0, str(Path(__f
 import stalk_core
 
 
-def fix_chain(P):
-    """recompute the adjusted arrays of panel P with the chain carried across missing sessions (in place; originals kept as *_orig)"""
-    C, RET, CA = P.C, P.RET, P.CA; T, N = C.shape
-    AC = np.full((T, N), np.nan)
-    nAC, nRET, nCA = C[-1].copy(), RET[-1].copy(), CA[-1].copy()
-    AC[-1] = C[-1]
-    with np.errstate(invalid="ignore", divide="ignore"):
-        for t in range(T - 2, -1, -1):
-            fin = np.isfinite(C[t])
-            nxt = np.where(nCA, nAC, nAC / (1 + nRET))
-            AC[t] = np.where(fin, np.where(np.isfinite(nxt), nxt, C[t]), np.nan)
-            nAC = np.where(fin, AC[t], nAC); nRET = np.where(fin, RET[t], nRET); nCA = np.where(fin, CA[t], nCA)
-        F = AC / C
-        P.AC_orig, P.AH_orig, P.AL_orig, P.AO_orig = P.AC, P.AH, P.AL, P.AO
-        P.AC, P.AO, P.AH, P.AL = AC, P.O * F, P.Hh * F, P.L * F
-        P.lnc = np.log(AC)
-    P.chain_fixed = True
-    return P
+# fix_chain and the corrected loader live in web/tools/panel_fixed.py (15 Nov 2026); imported here so this script, ride_the_wave.py,
+# paper_ledger_wave.py (whose fingerprint reads fix_chain's source text) and the audits keep working unchanged.
+from panel_fixed import fix_chain, load_panel as _load_panel_fixed
 
 
 def load_panel_chainfix():
-    return fix_chain(stalk_core.load_panel())
+    return _load_panel_fixed()
 
 
 # ---------------------------------------------------------------- guarded re-run of a study into a scratch mirror of design/data
-OUTPUT = {"asym_map": ["asym_map.json"], "explosion_signs": ["explosion_signs.json"], "combo_factors": ["combo_factors.json"]}
+OUTPUT = {"asym_map": ["asym_map.json"], "explosion_signs": ["explosion_signs.json"], "combo_factors": ["combo_factors.json"], "asym_portfolio": ["asym_portfolio.json"]}
 PUB_OUTPUT = {"combo_factors": ["combo_pool.json"]}
 
 
@@ -84,6 +70,14 @@ def rerun(name, out):
     data = mirror(stalk_core.DATA, out / name / "data", OUTPUT[name]); pub = mirror(stalk_core.PUB, out / name / "pub", PUB_OUTPUT.get(name, []))
     for f in OUTPUT[name]: assert not (data / f).is_symlink()
     for f in PUB_OUTPUT.get(name, []): assert not (pub / f).is_symlink()
+    if name == "asym_portfolio":      # its main() imports load_panel and DATA from stalk_core at call time: patch the module for the run
+        os.unlink(data / "asym_map.json"); shutil.copy2(out / "asym_map" / "data" / "asym_map.json", data / "asym_map.json")
+        m = importlib.import_module(name); keep = stalk_core.load_panel, stalk_core.DATA
+        orig = keep[0]; stalk_core.load_panel, stalk_core.DATA = (lambda: fix_chain(orig())), data
+        try:
+            t0 = time.time(); m.main()
+        finally: stalk_core.load_panel, stalk_core.DATA = keep
+        print(f"== {name} re-run with the chain fix: {time.time() - t0:.0f}s -> {data / OUTPUT[name][0]}", flush=True); return
     m = importlib.import_module(name)
     m.load_panel = load_panel_chainfix; m.DATA = data
     if hasattr(m, "PUB"): m.PUB = pub

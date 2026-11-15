@@ -907,6 +907,10 @@ meta = {
     "combo_tiers_cannot_judge": {k: v["tier"] for k, v in DOCS[F_CP]["pools"].items() if v["tier"].startswith("cannot")},
     "cost_pct": LGA["_meta"]["cost_pct"],
     "built_by": "web/tools/build_findings.py",
+    "price_loader": "panel_fixed",
+    "price_loader_note": ("Tonight's lists now come from the corrected price loader (web/tools/panel_fixed.py, a split next to a day a stock did not trade is "
+                          "adjusted through that day); the study numbers here are still the audited old-loader ones, which the corrected loader moves by little and "
+                          "changes no verdict (design/LOADER_FIX_2026-11-15.md)."),
     "sentence": SENTENCE,
     "verdicts": [SHOWN, BEATS, NONE_],
     "verdict_rule": {"EDGE / MAKES MONEY": SHOWN, "LEAD / BEATS RANDOM ONLY / sign lift above 1": BEATS, "NONE / NOTHING / sign lift at or under 1": NONE_, "description only": NM},

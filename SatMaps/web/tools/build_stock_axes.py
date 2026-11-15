@@ -13,7 +13,7 @@ For the latest session in the NSE daily-file store, using nothing after its clos
 and a MARKET block: REGIME_TRANSITION_TABLE (next-session and 5-session-ahead transitions of the engine's market state, run lengths).
 
 Every value is DESCRIPTIVE. None is a tested edge; none carries a tier. Research output, not a recommendation to trade.
-Loader: tools/research/chain_fix_rerun.load_panel_chainfix (adjusted chain carried across missing sessions). Frozen cores are imported,
+Loader: web/tools/panel_fixed.load_panel (adjusted chain carried across missing sessions; was chain_fix_rerun.load_panel_chainfix, same code). Frozen cores are imported,
 never edited. Writes web/public/data/stock_axes.json.
 Usage: BHAV=<folder of NSE daily files> python3 web/tools/build_stock_axes.py
 """
@@ -27,7 +27,7 @@ from stalk_core import score_day, rank_pct, PUB, DATA, ROOT
 import asym_core as A
 import poly_core as PC
 import special_sessions as SS
-from chain_fix_rerun import load_panel_chainfix
+from panel_fixed import load_panel as load_panel_chainfix, PRICE_LOADER   # the corrected loader, promoted to web/tools/panel_fixed.py (15 Nov 2026); same function as chain_fix_rerun.load_panel_chainfix
 from alpha.r3d_axes import weekly_axis_at
 warnings.simplefilter("ignore", RuntimeWarning)
 
@@ -495,7 +495,7 @@ def build(P, t, I):
     meta = {
         "session": R["session"], "built_by": "web/tools/build_stock_axes.py", "tests": "web/tools/test_build_stock_axes.py",
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "uses_no_data_after": R["session"],
-        "loader": "tools/research/chain_fix_rerun.load_panel_chainfix", "store": {"first": str(P.dates[0]), "last": str(P.dates[t]), "sessions": t + 1},
+        "loader": "web/tools/panel_fixed.load_panel (was tools/research/chain_fix_rerun.load_panel_chainfix; same code)", "price_loader": PRICE_LOADER, "store": {"first": str(P.dates[0]), "last": str(P.dates[t]), "sessions": t + 1},
         "rows": "one per stock liquid tonight (stalk_core liquid rule: 20-session median turnover Rs 5 crore+, 15+ prints in 20, prices 62 sessions back) minus cash-like funds (asym_core.fund_like, as-of tonight). 'Liquid stocks' in every comparison means this set. poly_read also drops names on its whole-store fund-symbol screen, so a few index ETFs appear here and not there.",
         "row_count": len(R["rows"]), "checks": R["checks"], "counts": counts(R["rows"]),
         "descriptive_only": "Every value here is descriptive. None is a tested edge and none carries a tier. History ranks; forward paper is the judge.",

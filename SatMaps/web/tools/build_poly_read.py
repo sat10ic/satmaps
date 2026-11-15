@@ -13,7 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
 H = Path(__file__).resolve().parent; sys.path.insert(0, str(H))
-from stalk_core import load_panel, score_day, PUB, DATA, ROOT
+from stalk_core import score_day, PUB, DATA, ROOT
+from panel_fixed import load_panel, PRICE_LOADER, LOADER_NOTE   # adjusted chain carried across missing sessions (15 Nov 2026); poly_core takes the panel as an argument and is not edited
 import asym_core as A
 import explosion_core as X
 import poly_core as PC
@@ -22,7 +23,7 @@ warnings.simplefilter("ignore", RuntimeWarning)
 OUT_PUB, OUT_KEEP = PUB / "poly_read.json", DATA / "poly_read.json"
 F_MAP, F_EXP, F_PORT = DATA / "asym_map.json", DATA / "explosion_signs.json", DATA / "asym_portfolio.json"
 F_RES, F_FNO, F_SETUPS = DATA / "feeds" / "ep_earnings_merged.jsonl", DATA / "feeds" / "fno_symbols.jsonl", PUB / "setups.json"
-F_CORES = [H / "stalk_core.py", H / "asym_core.py", H / "explosion_core.py", H / "poly_core.py"]
+F_CORES = [H / "stalk_core.py", H / "panel_fixed.py", H / "asym_core.py", H / "explosion_core.py", H / "poly_core.py"]
 F_AXES = PUB / "stock_axes.json"      # optional, built by build_stock_axes.py: DESCRIPTIVE values for three ext slots (15 Nov 2026)
 AXES_NOTE = "descriptive reading from stock_axes.json (same session); not an audited study, no tier"
 
@@ -196,7 +197,7 @@ def meta_static(P, I, t):
     fm = A.fund_symbol_mask(P); excl = sorted(s for s, m in zip(P.syms, fm) if m)
     return {"built_by": "web/tools/build_poly_read.py", "core": "web/tools/poly_core.py (tests: web/tools/test_poly_core.py; replay: tools/research/poly_replay_check.py)",
             "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "store": {"first": str(P.dates[0]), "last": str(P.dates[-1]), "sessions": P.T},
-            "uses_no_data_after": str(P.dates[t]),
+            "uses_no_data_after": str(P.dates[t]), "price_loader": PRICE_LOADER, "price_loader_note": LOADER_NOTE + " The study evidence printed here is still the audited old-loader numbers (differences: design/data/chain_fix_comparison.json).",
             "inputs": {"capital_rs": PC.CAPITAL, "risk_pct_per_trade": PC.RISK_PCT, "position_cap_pct": PC.POS_CAP_PCT, "cost_round_trip_pct": A.COST * 100,
                        "sizing": "shares = floor(min(capital x risk% / (entry - stop), capital x cap% / entry)), raw rupees"},
             "fund_screen": {"excluded_symbols": len(excl), "md5_sorted_tickers_newline": hashlib.md5("\n".join(excl).encode()).hexdigest(),

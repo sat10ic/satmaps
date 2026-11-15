@@ -13,7 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from stalk_core import load_panel, score_day, PUB, DATA
+from stalk_core import score_day, PUB, DATA
+from panel_fixed import load_panel, PRICE_LOADER   # adjusted chain carried across missing sessions (15 Nov 2026)
 import asym_core as A
 import explosion_core as X
 warnings.simplefilter("ignore", RuntimeWarning)
@@ -29,7 +30,7 @@ def main():
         nexp.append(np.nan if S_ is None else float((ev["expl"][u] & X.universe_mask(P, u, S_)).sum()))
     hot = float(nexp[-1] >= np.nanquantile(nexp, 0.75)) if np.isfinite(nexp).all() else np.nan
     S = score_day(P, t)
-    out = {"headline": None, "_meta": {"built_by": "web/tools/build_explosion_watch.py", "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "session": P.dates[t],
+    out = {"headline": None, "_meta": {"built_by": "web/tools/build_explosion_watch.py", "price_loader": PRICE_LOADER, "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "session": P.dates[t],
                      "orders_for": "the next session", "study": "design/data/explosion_signs.json (" + study["_meta"]["built_at"] + ")",
                      "rule": study["_meta"]["pass_rule"] + " Names are listed only for MAKES MONEY lists; BEATS RANDOM ONLY lists show a count and a one-line record; NOTHING lists show a count.",
                      "order": "BUY-STOP at tonight's high + 0.1% (fills only if the stock trades through it; at the open if it opens above). Stop = tonight's low, widened to 0.5 normal days if tighter; no order when the risk would exceed 2.5 normal days. A session locked at one price cannot be bought.",

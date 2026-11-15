@@ -34,7 +34,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | FWD_PAPER_PROOF_PAGE | UX | PROOF > Forward paper page: every lane's counts (waiting / open / closed), read rule and read status | FWD_PAPER_LANES, NAV_FIVE_PAGES | IN_PROGRESS |
 | LAB_FRIDAY_RULE_TRIAL | RB4 | Friday rule trial: weekly shadow log of skipped signals (blocked wins, blocked losses, saved disasters, re-cleared %) and the 15-20 day probe | RB_UI_LAB_EVIDENCE, RB_LANES | TODO |
 | LAB_OPERATOR_2X2 | RB4 | Operator 2x2: process followed or broken by win or loss, from the trade journal, feeding the next-trade size rule | RB_UI_LAB_EVIDENCE, EGE_A | TODO |
-| LOAD_PANEL_CHAIN_FIX | DATA | Fix the adjustment-chain defect in the shared loader stalk_core.load_panel (chain restarts at the raw close after a missing session) | POLY_READ_ENGINE | TODO |
+| LOAD_PANEL_CHAIN_FIX | DATA | Correct the adjustment-chain defect of the shared loader for every screen-feeding builder (chain restarts at the raw close after a missing session), without moving the frozen ledgers | POLY_READ_ENGINE | DONE |
 | LOCAL_LLM_RUNTIME | POST-CORE | Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item) | PE_LOCAL_HARNESS, REG30_ARCHIVE_EXTRACTOR | TODO |
 | PE_FOOTPRINT | PE-A | HV1/HVE/HVIPO, volume step-up, acc/dist delta, red-green VDU, Deliv_Z+Ticket_Z+close>VWAP (auction-aware), day-2 confirm, stage/freshness/base count, touch decay, beach ball | — | DONE |
 | PRETRADE_EXANTE_CHECKLIST | P2 | Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan | EGE_A | TODO |
@@ -54,6 +54,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | UX_P0_DECISION_STRIP | UX | TONIGHT decision strip: holistic state sentence (router + breadth + large-vs-small spread + FII futures long trend) and one row per lane with tonight count, evidence word and action word (PILOT/WATCH/STAND ASIDE; blue only for PROVEN ACT) | UX_P0_DATA_TRUTH | DONE |
 | V00C | P-1 | Freeze professional desk component and interaction grammar | V00A | DONE |
 | AR_FLOW_BACKFILL | AR | Flow/macro history backfill: NSE participant OI to ~2012, FII/DII daily to 2010, FRED US10Y/USDINR/Brent, IPO cohort from the NSE IPO list (not first appearance in bhav) | AR_R0_REGIME_2010 | PARKED |
+| LOAD_PANEL_INPLACE_AFTER_READS | DATA | After the forward-paper lanes are read: fix the chain in stalk_core.load_panel itself and regenerate the study files on the corrected loader | FWD_PAPER_LANES, LOAD_PANEL_CHAIN_FIX | TODO |
 | LOCAL_2010_RERUN | AR | Re-run studies 1-3 and the follow-up tests on the store from 2010 on the local machine (owner decision 3) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS, STUDY_FOLLOWUP_A1_A3, LOAD_PANEL_CHAIN_FIX | TODO |
 | PE_SURVIVAL | PE-A | Survival layer inside ULTRA_HIGH: RC_t, 3-loss halving, 5% ADV cap, cap-tier turnover, gap buffer, round-number shading, no averaging down, EQ/circuit validator, pre-earnings trim, 10% theme cap, conviction lock until 100 live trades | — | DONE |
 | RB_DIALS_A | RB1 | [Sonnet] Price-action dials engine Phase A: rulebook + engine + sanity checks + behaviour tests + smoke (incl. BO100_CONFIRM named version) | — | DONE |
@@ -348,11 +349,14 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - A 2x2 table built from the trade journal is written as a payload, and the LAB screen shows it with a size-rule sentence derived from it.
 
-### LOAD_PANEL_CHAIN_FIX — Fix the adjustment-chain defect in the shared loader stalk_core.load_panel (chain restarts at the raw close after a missing session)
+### LOAD_PANEL_CHAIN_FIX — Correct the adjustment-chain defect of the shared loader for every screen-feeding builder (chain restarts at the raw close after a missing session), without moving the frozen ledgers
 
-- The corrected chain (chain_fix_rerun.load_panel_chainfix logic) becomes the default in web/tools/stalk_core.load_panel; a regression test reproduces the synthetic split-across-a-gap case (-49.01% wrong vs +1.98% right)
-- The three studies (asymmetry map, explosion signs, combined factors) re-run on the corrected loader; no tier changes (any change is reported as a finding, not absorbed)
-- Frozen forward lanes keep their rows and fingerprints, or the change is versioned per the graph rule (a formula change invalidates the prior approval)
+- The corrected chain is its own module, web/tools/panel_fixed.py (load_panel = stalk_core.load_panel + fix_chain, same signature and panel); a regression test reproduces the synthetic split-across-a-gap case (+1.98% right vs -49.01% on the old loader), no-gap stocks bit-identical to the old loader, no look-ahead at store cuts, CCAVENUE 50-session average 142.68 on 13 Nov
+- Every screen-feeding builder loads prices through panel_fixed (build_stalk_live, build_asym_board, build_explosion_watch, build_combo_pool, build_stock_axes, build_poly_read; build_findings loads none) and says so in _meta.price_loader; one breadth number everywhere it is stated
+- Frozen forward ledgers keep the loader they were frozen with until each lane is read (paper_ledger, _asym, _who on stalk_core.load_panel; _wave on fix_chain): frozen cores byte-identical, fingerprints unchanged, and the measured effect of keeping the old loader written down
+- The studies (asymmetry map and account simulation, explosion signs, combined factors) re-run on the corrected loader into scratch and the comparison published (design/data/chain_fix_comparison.json + design/LOADER_FIX_2026-11-15.md): no tier or verdict change, or any change reported as a finding; the screens keep the audited old-loader study numbers and the document says by how much each would differ
+- Deferred to LOAD_PANEL_INPLACE_AFTER_READS: the in-place fix of stalk_core.load_panel and the regeneration of the study files, after the forward-paper lanes are read and with the local 2010 re-run
+- Decision: 2026-11-15 (owner's standing rule, taken on his behalf by the builder and confirmed by the audit): do NOT edit stalk_core.load_panel now. Reason: four forward-paper ledgers were frozen on their loader (paper_ledger, paper_ledger_asym, paper_ledger_who on stalk_core.load_panel; paper_ledger_wave fingerprints fix_chain's source text); changing the shared loader under them would change frozen rules mid-test (queue rule: a code-version change invalidates the prior approval). The corrected loader is promoted to its own module for everything the owner sees, and the in-place fix waits for the lane reads.
 
 ### LOCAL_LLM_RUNTIME — Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item)
 
@@ -435,6 +439,12 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### AR_FLOW_BACKFILL — Flow/macro history backfill: NSE participant OI to ~2012, FII/DII daily to 2010, FRED US10Y/USDINR/Brent, IPO cohort from the NSE IPO list (not first appearance in bhav)
 
 - merge-safe feeds; coverage table per year; gaps recorded as NOT-COVERED, never imputed; all flow quantities Z-scored (60-day) or divided by NSE cash turnover, never nominal rupee thresholds; includes the streak-reversal test: positive-flow days (Z_FII60 > +1) partitioned by prior sell-streak length {0,1-3,4-6,>=7}, forward 5/10/20-day Nifty 50 and MidSmall 400 returns vs matched baselines (axis only)
+
+### LOAD_PANEL_INPLACE_AFTER_READS — After the forward-paper lanes are read: fix the chain in stalk_core.load_panel itself and regenerate the study files on the corrected loader
+
+- Runs only after every forward-paper lane on stalk_core.load_panel has been read by its written rule (FWD_PAPER_LANES); a lane still open is started as a NEW ledger file on the corrected loader, never edited in place
+- stalk_core.load_panel carries the chain across missing sessions (the fix_chain rule); test_panel_fixed.py's checks pass against it; panel_fixed.py then becomes a thin alias or is retired with every importer updated; paper_ledger_wave's fingerprint handled by its own versioning rule
+- Study files (asym_map, asym_portfolio, explosion_signs, combo_factors, followup_tests) regenerated on the corrected loader, together with the local 2010 re-run (LOCAL_2010_RERUN, whose runner tools/research/run_local_2010.py must read the corrected loader); every screen number that moves is reported old -> new and no tier change is absorbed silently
 
 ### LOCAL_2010_RERUN — Re-run studies 1-3 and the follow-up tests on the store from 2010 on the local machine (owner decision 3)
 
