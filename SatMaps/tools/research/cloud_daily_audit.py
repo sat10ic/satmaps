@@ -134,6 +134,7 @@ def load_raw(upto=None):
     F = R.AC / R.C; R.AH, R.AL, R.AO = R.H * F, R.L * F, R.O * F
     R.first = np.where(np.isfinite(R.C).any(axis=0), np.argmax(np.isfinite(R.C), axis=0), T)
     R.TK = R.TO * 1e5 / R.NT
+    R.SK = special_mask(R.dates)
     return R
 
 
@@ -197,7 +198,8 @@ def retk(R, t, k): return (R.AC[t] / R.AC[t - k] - 1) * 100
 
 
 def bucket_lab(R, t, U):
-    js = np.where(U)[0]; to = dict(zip(js, np.nanmedian(R.TO[t - 19:t + 1, js], axis=0)))
+    ks = [u for u in range(t, -1, -1) if not R.SK[u]][:20]          # 20 latest non-special sessions, today included (house rule)
+    js = np.where(U)[0]; to = dict(zip(js, np.nanmedian(R.TO[np.ix_(sorted(ks), js)], axis=0)))
     order = sorted(js, key=lambda j: (-(to[j] if np.isfinite(to[j]) else -1), R.syms[j]))
     lab = {}
     for i, j in enumerate(order): lab[j] = "large" if i < 100 else "mid" if i < 250 else "small"
@@ -255,8 +257,9 @@ def audit_market(R, FUND):
     # breadth both ways (CCAVENUE)
     b_new, liq_n, ab_n = breadth(R, t); ACo = old_chain(R); b_old, liq_o, ab_o = breadth(R, t, ACo)
     diff = [R.syms[j] for j in np.where(liq_n & (ab_n != ab_o))[0]]
-    pr = load("poly_read.json")["market"]["breadth_pct_above_50d_average"]
-    check("breadth on the old (restarting) chain = poly_read.json", close(round(b_old, 2), pr, 0.005), round(b_old, 2), pr, 0.005)
+    prd = load("poly_read.json"); pr = prd["market"]["breadth_pct_above_50d_average"]; pl = prd["_meta"].get("price_loader")
+    want = b_new if pl == "panel_fixed" else b_old
+    check(f"breadth = poly_read.json's (its loader: {pl or 'stalk_core, old chain'})", close(round(want, 2), pr, 0.005), f"{round(want, 2)} (fixed chain {round(b_new, 2)}, old chain {round(b_old, 2)})", pr, 0.005)
     check("stocks whose above-50 flag differs between the chains", diff == ["CCAVENUE"] and liq_n.sum() == liq_o.sum(), diff, "['CCAVENUE'] (field guide)")
     if "CCAVENUE" in R.idx:
         j = R.idx["CCAVENUE"]; miss = [R.dates[u] for u in range(t - 49, t + 1) if not np.isfinite(R.C[u, j])]
@@ -313,13 +316,15 @@ def special_mask(dates):
     return np.array([d in ex for d in dates])
 
 
-def norm_prior(R, A, t, n=20, skip=None):
-    if skip is None: return np.nanmedian(A[t - n:t], axis=0)
+def norm_prior(R, A, t, n=20, skip=True):
+    """median of the n sessions before t; skip=True (house rule): the n latest NON-special sessions; skip=False: plain t-n..t-1"""
+    if skip is True: skip = R.SK
+    if skip is False or skip is None: return np.nanmedian(A[t - n:t], axis=0)
     ks = [u for u in range(t - 1, -1, -1) if not skip[u]][:n]
     return np.nanmedian(A[sorted(ks)], axis=0)
 
 
-def movers_lists(R, t, U, FUND, skip=None):
+def movers_lists(R, t, U, FUND, skip=True):
     r = R.RET[t] * 100
     rng = (R.AH / R.AL - 1) * 100; adr = np.nanmean(rng[t - 19:t + 1], axis=0)
     prev = R.C[t] / (1 + R.RET[t])
@@ -368,11 +373,10 @@ def audit_movers(R, FUND):
     if sp:
         u = R.dates.index(sp[0])
         info(f"8 Nov universe median volume / median of the 20 before: {np.nanmedian(R.V[u, j0] / np.nanmedian(R.V[u - 20:u, j0], axis=0)):.2f}")
-    mine2, v2 = movers_lists(R, t, U, FUND, skip=skip)
+    mine2, v2 = movers_lists(R, t, U, FUND, skip=False)
     for name in ("volume", "delivery", "trades", "ticket"):
-        a, b = set(mine[name]), set(mine2[name])
-        check(f"list {name} unchanged when the Muhurat session is skipped from the norm (house rule)", mine[name] == mine2[name],
-              f"skipping it: {len(mine2[name])} (out {sorted(a - b)[:8]}, in {sorted(b - a)[:8]}, first 40 equal {mine[name][:40] == mine2[name][:40]})", f"{len(mine[name])} (8 Nov kept in the norm)")
+        info(f"list {name}: {len(mine[name])} with special sessions skipped (house rule, compared above) vs {len(mine2[name])} if 8 Nov were kept in the norm")
+    check("payload names its special-session rule in _meta", bool((M["_meta"].get("special_sessions") or {}).get("rule")), (M["_meta"].get("special_sessions") or {}).get("rule", "")[:80], "")
     nd_words = M["_meta"]["definitions"]
     info("vol_x definition: " + nd_words["vol_x"] + " | special sessions named anywhere in _meta: " + str("special" in json.dumps(M["_meta"]).lower() or "muhurat" in json.dumps(M["_meta"]).lower()))
     # playbook / tier from poly_read.json
@@ -381,10 +385,10 @@ def audit_movers(R, FUND):
     bad = []
     for s, row in M["stocks"].items():
         p = prow.get(s)
-        want = (p["playbook"]["id"], p["playbook"]["name"], (p.get("evidence") or {}).get("tier")) if p else (None, None, None)
-        if (row["playbook"], row["playbook_name"], row["poly_tier"]) != want: bad.append((s, want, row["playbook"]))
+        want = (p["playbook"]["id"], p["playbook"]["name"]) if p else (None, None)
+        if (row.get("playbook"), row.get("playbook_name")) != want or "poly_tier" in row: bad.append((s, want, row.get("playbook")))
     nin = [s for s in M["stocks"] if s not in prow]
-    check("playbook / tier equal poly_read.json's row; null for names not in it", not bad, f"{len(bad)} mismatches; {len(nin)} names not in poly_read, all null", "")
+    check("playbook / playbook_name equal poly_read.json's row, null for names not in it, no tier field", not bad, f"{len(bad)} mismatches; {len(nin)} names not in poly_read", "")
     return mine
 
 
@@ -551,7 +555,11 @@ def audit_buyers(R, FUND, rng, P_ref):
         if on_pl != on_pay or [k for k in on_pl if k != "pocket_pivot"] != on_core: bad.append((s, on_pl, on_pay, on_core))
     check("20 random liquid stocks: plain-loop signs = payload signs = combo_core / explosion_core flags", not bad, bad[:3] or f"{sum(1 for s in sample if s in rows)} of 20 carry a sign", sample[:5])
     info("note: deliv_z and the 20/55/60-session windows keep the 8 Nov Muhurat session (frozen explosion_core / combo_core definitions)")
-    check("poly_read session in _meta", "poly_read_session" in M["_meta"], M["_meta"].get("poly_read_session"), "absent" if "poly_read_session" not in M["_meta"] else "")
+    ps = load("poly_read.json")["_meta"]["session"]
+    check("poly_read session in _meta", M["_meta"].get("poly_read_session") == ps, ps, M["_meta"].get("poly_read_session"))
+    prow = {r["sym"]: r["playbook"]["id"] for r in load("poly_read.json")["rows"]}
+    bad = [r["sym"] for r in M["rows"] if r.get("playbook") != prow.get(r["sym"]) or "poly_tier" in r]
+    check("buyers playbook = poly_read.json row (null when absent), no tier field", not bad, bad[:5] or "all equal", "")
 
 
 # ---------------------------------------------------------------- 5. listings
@@ -601,6 +609,8 @@ def audit_listings(R, FUND, rng):
     info("every 'IPO' in cloud_listings.json: " + " || ".join(hits))
     ok = all(("Not a list of IPOs" in h or "ipo.json" in h or "IPO table" in h or "IPO identity" in h or "for an IPO" in h) for h in hits)
     check("the word IPO only in negations / file names / the field meaning", ok, len(hits), "")
+    ps = load("poly_read.json")["_meta"]["session"]
+    check("listings poly_read session in _meta", M["_meta"].get("poly_read_session") == ps, ps, M["_meta"].get("poly_read_session"))
     check("what_this_is_not says 'first seen in these files'", "first seen in these files" in M["_meta"]["what_this_is_not"], M["_meta"]["what_this_is_not"][:90], "")
 
 
@@ -662,7 +672,10 @@ def audit_words():
         def walk(x, path):
             if isinstance(x, dict):
                 for k, v in x.items():
-                    if k == "what_this_is_not" or (n == "data_dates.json" and path[:1] in (["files"], ["files_field"])): continue
+                    if (n == "data_dates.json" and path[:1] in (["files"], ["files_field"])): continue
+                    m = BANNED.search(k)
+                    if m and k != "what_this_is_not": hits.setdefault("key " + k, set()).add(m.group(0))
+                    if k == "what_this_is_not": continue
                     walk(v, path + [k])
             elif isinstance(x, list):
                 for v in x: walk(v, path)
