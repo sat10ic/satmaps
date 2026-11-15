@@ -8,10 +8,11 @@
   5. build_asym_board.py    tonight's names in R terms from rows of design/data/asym_map.json that passed its written rule
   6. paper_ledger_asym.py   forward paper ledger of the three asymmetry leader lanes (frozen 13 Nov 2026; no real orders)
   7. paper_ledger_who.py    forward paper ledger of the two who-is-buying lanes (PI, PS_FII; frozen 14 Nov 2026; no real orders; new events only after the local feed refresh)
-  8. build_explosion_watch.py  tonight's names per explosion stack (S1-S8, learned top 20) with the study's buy-stop and record
-  9. build_combo_pool.py    tonight's counts per combined-factor pool, with each pool's tier from design/data/combo_factors.json
- 10. build_poly_read.py     the polymorphic read: every universe stock's state, playbook, audited evidence and plan levels
- 11. build_findings.py      the study findings the clean screens print (web/public/data/findings.json), re-read from the study files and tonight's lists
+  8. paper_ledger_wave.py   forward paper ledger of the six ride-the-wave management lanes (frozen 14 Nov 2026; no real orders; daily files only)
+  9. build_explosion_watch.py  tonight's names per explosion stack (S1-S8, learned top 20) with the study's buy-stop and record
+ 10. build_combo_pool.py    tonight's counts per combined-factor pool, with each pool's tier from design/data/combo_factors.json
+ 11. build_poly_read.py     the polymorphic read: every universe stock's state, playbook, audited evidence and plan levels
+ 12. build_findings.py      the study findings the clean screens print (web/public/data/findings.json), re-read from the study files and tonight's lists
   (--replay also re-runs stalk_hindcast.py; about 40 s)
 The nightly's own lists (watch list, plans, market state) are NOT rebuilt here: they need the local machine.
 Usage: BHAV=<folder> python web/tools/cloud_sync.py [--days 30] [--replay]
@@ -35,7 +36,7 @@ def main():
     if not BHAV: raise SystemExit("set BHAV to the folder that holds the bhavcopy files")
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 10
     fetch(days)
-    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "build_explosion_watch.py", "build_combo_pool.py", "build_poly_read.py", "build_findings.py"]
+    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "build_explosion_watch.py", "build_combo_pool.py", "build_poly_read.py", "build_findings.py"]
     for s in steps:
         r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(H, s)], capture_output=True, text=True)
         print(f"== {s}: rc {r.returncode}"); print("\n".join((r.stdout or r.stderr).strip().splitlines()[:3 if r.returncode == 0 else 12]))
