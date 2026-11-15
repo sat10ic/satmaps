@@ -45,6 +45,41 @@ Attribution-ID: attr-satmaps-cloud-build-graph-reconcile-20261115-082
   - Actionable queue (local): EXIT_SQUAT_RULE, RISK_DAY_LOCK_GUARD, SETUP_FPP_CPP, PE_VLM, RB_OPS, YOUNG_IPO_BLINDSPOTS, PRESENCE_WEIGHT_FIT, EGE_W9.
 - [ ] Not changed: `tools/test_v23_release_closure.cjs` needs a Windows Playwright path, so it was not run here. Its "every V23 dependency is DONE" check was already red before this change, while V15 and V25 were IN_PROGRESS.
 
+## 2026-11-15 (cloud) Build graph: reconcile decisions applied (owner: "Please finish the complete build graph...analyse and take the best decisions on my behalf")
+Attribution-ID: attr-satmaps-cloud-build-graph-reconcile-20261115-082
+- [x] **Counts** (`design/build_graph_v2.json`, 173 -> 190 nodes): open 68 -> 57 (TODO 46 -> 37, IN_PROGRESS 20 -> 18, BLOCKED 2 -> 2); DONE 83 -> 93; SUPERSEDED 5 -> 23; PARKED 17. Header and table in `design/BUILD_GRAPH_RECONCILE_2026-11-15.md`; changes against the proposals in `design/data/build_graph_reconcile.json` `_meta.decisions_applied`.
+- [x] **18 SUPERSEDED, evidence re-checked by the applier; none refused.** Each node carries `superseded_by`, `reason` (file:line at commit 287046b) and `salvage`; carriers list what they took over in `absorbs`.
+  - V15, V25, THEME_HEAT_SEMANTICS, PRACTICE_PIT, PRACTICE_VIEW, HUMAN_USABILITY, MONITOR_VIEW, REVIEW_JOURNAL_LIBRARY: dropped by the owner's 21 Sep V2 decision (TASKS.md:778 and :772 @287046b). No later entry reactivates the line.
+  - V29 went to EGE_W9, which carries the same Strong Start / Busted rules on Dhan minute bars.
+  - V31 went to PE_TEACHERS and PE_TEACHER_COVERAGE (755 cited rules); the owner's "signal layer" directive and its four first-slice nuances moved to PE_TEACHER_COVERAGE.
+  - RB_UI_SCREENS, UX_P2_POLISH, PE_UI, UX_OVERHAUL_2026_11: replaced by the 12-13 Nov clean-look rebuild (TASKS.md:304 @287046b; `web/src/theme/init.ts:7`; 10 Nov freeze, TASKS.md:646 @287046b). The datapoint rule, the timed owner walk and three open owner calls moved to NAV_FIVE_PAGES.
+  - PE_SPRINTS: answered by the audited studies (0 of 576 cells pass BH q <= 0.10). The teacher x router sprints moved to LOCAL_2010_RERUN.
+  - PE_FORWARD_PAPER: replaced by FWD_PAPER_LANES and FWD_PAPER_PROOF_PAGE.
+  - AR_R4_EDGE_BOOK: replaced by the poly_read playbooks, `edge_book.json` and the lanes' read rules.
+  - CLOUD_BACKTEST_REPO: decision 3 moved the long-history run to the local machine (ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:588). The 2022 golden-table check moved to LOCAL_2010_RERUN.
+- [x] **Dependencies** (each edit has a line in `deps_note` on the node that owns the edge):
+  - Dropped: V25 from RISK_DAY_LOCK_GUARD; V15 from PRETRADE_EXANTE_CHECKLIST; PE_FORWARD_PAPER from STAT_BH_FDR_Q; FUNNEL_GRADED from STOCK_STATE_VECTOR_L0_L7; RB_UI_SCREENS from RB_FINAL_AUDIT; PE_UI from IMPECCABLE_RECHECK; PE_SPRINTS from PE_FORWARD_PAPER.
+  - Kept: IMPECCABLE_RECHECK's EP and IPO deps, because both nodes are now DONE.
+  - Re-pointed: the PARKED nodes PE_LOCAL_HARNESS and OPERATOR_STATE_MARKOV, from AR_R4_EDGE_BOOK to POLY_READ_ENGINE.
+  - Noted only: DONE and terminal dependents keep their historical edges.
+- [x] **Acceptance pass by the applier (not the executor), all three DONE with an `accepted` record:**
+  - EP_HORIZON_LADDER: the payload is complete and its partitions add up (0 violations). Three raw-bar checks were re-run on `ep_series` (LTTS, HBLENGINE, TARIL; match to 4 decimals). The clean EP page draws the ladder per gap bucket with the state / all-moods toggle (port 5300). verify_ep_clean 94/94.
+  - IPO_OUTCOME_STUDY: 192 cells, partitions add up. Three fill checks on `ipo_series` (MILKYMIST, STEAMHOUSE, RAMBHAJO: entry = max(open, trigger), high touches). The "After a breakout" drawer renders the class x horizon table. verify_ipo_clean 96/96.
+  - UX_P0_IPO_LANE: LAB shows the CHHIRAG_IPO_ARCH (10 frozen) and CHHIRAG_IPO_SETUP_TAG (19 frozen) lanes. IPO rows show the class. The verdict word replaces the evidence word under the 8 Nov rule (UX_DIRECTOR_AUDIT_2026-11-08.md:81).
+- [x] **17 new nodes:**
+  - DONE: STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS, STUDY_FOLLOWUP_A1_A3 (with the who-is-buying lanes), STUDY_RIDE_THE_WAVE (with its six lanes and guard), POLY_READ_ENGINE, FINDINGS_ON_SCREENS. All hashes are on the branch.
+  - IN_PROGRESS: FWD_PAPER_LANES (the 12 Nov ledger, git 76fc618, has no independent audit), FWD_PAPER_PROOF_PAGE, POLY_READ_SCREEN, NAV_FIVE_PAGES, PAYLOAD_FRESHNESS_CLOUD, CLOUD_NATIVE_DAILY_PAYLOADS, PER_CARD_DATA_DATES.
+  - BLOCKED: RESULTS_GROWTH_DOCS (the cloud fetch is refused; it runs on the local machine, checklist step 2a).
+  - TODO: LOAD_PANEL_CHAIN_FIX, and LOCAL_2010_RERUN (runs on the local machine). LOCAL_2010_RERUN waits for LOAD_PANEL_CHAIN_FIX because its runner reads the defective loader.
+- [x] **Routing:** the 21 LOCAL_ONLY nodes have `runs_on: "local"` and `local_step`. The 26 CLOUD_DOABLE nodes have `runs_on: "cloud"`, `lane` and `size`.
+- [x] **Checks:**
+  - `python3 design/build_graph.py`: validate OK, `--sync` regenerated `BUILD_GRAPH_V2.md`. The board test had been failing before this change because the board was out of sync; it passes now.
+  - `test_build_graph`: 18/19 pass. The remaining error is `py` (the Windows launcher) not being installed here; `apply_game_mechanics_graph.py` was run by hand and says "no change".
+  - The cutover test was amended: a V23 closure member may be terminal only as SUPERSEDED by the recorded 21 Sep owner drop.
+  - Actionable queue (cloud): CARD_UP_DOWN_BASE_LABEL, LOAD_PANEL_CHAIN_FIX, PRETRADE_EXANTE_CHECKLIST, SETUP_RS_VELOCITY, SIZING_PROFILE_NAMES, STAT_BH_FDR_Q, STAT_NEFF_INSUFFICIENT_N, STOCK_STATE_VECTOR_L0_L7, STOP_TRUST_BAND, GARCH_VOL_AXIS, UI_OHLC_KEYBOARD, UI_STARTUP_PROFILE, TR_CALL_AUDIT, RB_UI_LAB_EVIDENCE.
+  - Actionable queue (local): EXIT_SQUAT_RULE, RISK_DAY_LOCK_GUARD, SETUP_FPP_CPP, PE_VLM, RB_OPS, YOUNG_IPO_BLINDSPOTS, PRESENCE_WEIGHT_FIT, EGE_W9.
+- [ ] Not changed: `tools/test_v23_release_closure.cjs` needs a Windows Playwright path, so it was not run here. Its "every V23 dependency is DONE" check was already red before this change, while V15 and V25 were IN_PROGRESS.
+
 ## 2026-11-15 (cloud) Payload freshness: independent audit and release of the cloud rebuilders
 Attribution-ID: attr-satmaps-cloud-payload-freshness-audit-20261115-080
 - [x] **8 Nov parity re-run with the auditor's own leaf differ:** member_history, rs_quality, kalman, footprint/ (1,523 files) every data leaf equal; features 13 floatVelocity (<= 0.0002) + 1 marketCapCr (0.1 Cr); cluster_radar 99.84% (only emergentTrackHistory 23 Jul-14 Aug: the requested 22 Jul seed is older than the 8 Nov file, so fresh ids until those tracks die; etfsInList 351 vs 350); alerts only `updated`. No differing leaf is read by a screen. Builder's figures confirmed.

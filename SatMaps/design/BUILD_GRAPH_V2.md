@@ -8,38 +8,56 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | V00A | P-1 | Validate the professional desk visual system and measurable baseline | V00E, V00F | DONE |
 | V00F | P-1 | Freeze professional desk experience and risk-matched whitebox baseline | V00E | DONE |
 | AR_R0_REGIME_2010 | AR | Regime history 2010-2026: index backfill (merge-safe), as-of router extended back, equal-weight breadth regime lens | — | DONE |
-| CLOUD_BACKTEST_REPO | OPS | Cloud backtest repo: R3/R3c studies run off-laptop (private repo + chunked workers) | AR_R3_CHOP_STUDIES | IN_PROGRESS |
+| CLOUD_BACKTEST_REPO | OPS | Cloud backtest repo: R3/R3c studies run off-laptop (private repo + chunked workers) | AR_R3_CHOP_STUDIES | SUPERSEDED |
+| CLOUD_NATIVE_DAILY_PAYLOADS | DATA | Cloud-native daily payloads from the NSE daily file alone (market, movers, groups, buyers, listings, data_dates) beside the nightly files, never replacing them | — | IN_PROGRESS |
+| FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
+| NAV_FIVE_PAGES | UX | Five-page navigation (spec section 14) holding the thirteen screens, nothing removed | FINDINGS_ON_SCREENS | IN_PROGRESS |
+| PAYLOAD_FRESHNESS_CLOUD | DATA | Rebuild in the cloud the 8 Nov local payloads that need only the daily price files (class B: member_history, rs_quality, kalman, footprint/, features, cluster_radar, alerts), with parity checks | PER_CARD_DATA_DATES | IN_PROGRESS |
+| PER_CARD_DATA_DATES | UX | Per-card data dates: every card prints the date of the file it reads; stale inputs named, amber when behind the masthead date | — | IN_PROGRESS |
 | PE_STATE | PE-A | Market-state vector + 2-state router (EXPANDING/CHOPPY), phases, breadth thrust, rotation, VIX, FII/DII streaks, expiry/results flags, correlation, Hurst+ADF secondary | — | DONE |
+| POLY_READ_ENGINE | AR | Polymorphic read: market state, one playbook per stock, audited evidence and plan levels, built every cloud evening | STUDY_ASYM_MAP, STUDY_COMBINED_FACTORS | DONE |
+| POLY_READ_SCREEN | UX | Tonight's read screen: headline, market block, the board (playbooks x states), what to do tonight | POLY_READ_ENGINE, NAV_FIVE_PAGES | IN_PROGRESS |
 | RB_GEMINI_LEDGER | RB1 | [Haiku] Implementation-status ledger for every item in QUANT_EDGE_UPGRADE_SPEC, EDGE_ENGINE_RESEARCH_DESIGN, POLYMORPHIC_AI_STUDY and EGE §C Gemini additions: BUILT / PARTIAL / MISSING / TESTED-result, each mapped to a node | — | DONE |
-| UX_OVERHAUL_2026_11 | UX | UI/UX overhaul for a beginner trader: every datapoint kept, re-visualized; verdict words on screens, evidence on hover/LAB | — | IN_PROGRESS |
+| SPECIAL_SESSION_HANDLING | DATA | Special sessions (Muhurat, Saturday/DR sessions): prices count, volume normals skip them, screens say so | — | IN_PROGRESS |
+| STUDY_ASYM_MAP | AR | Asymmetry map: every setup in units of its own risk (R), measured zero line, base rates, data-driven fund screen, portfolio stress; three leader forward lanes (13 Nov) | — | DONE |
+| STUDY_COMBINED_FACTORS | AR | Combined-factor study: stage, history of big moves, presence, ADR, base, right side, contraction; 43 pools tiered; combo_pool nightly | — | DONE |
+| STUDY_EXPLOSION_SIGNS | AR | Upper-circuit precursor study: what explosive days showed the evening before; explosion_watch nightly | — | DONE |
+| STUDY_FOLLOWUP_A1_A3 | AR | Follow-up tests A1-A3 (pre-registered, exploratory) and the who-is-buying forward lanes (PI, PS_FII); local 2010 runner written | STUDY_COMBINED_FACTORS | DONE |
+| STUDY_RIDE_THE_WAVE | AR | Ride the wave: 96 management recipes x 6 volatile pools (pre-registered, exploratory) and its six forward lanes with the finality guard | STUDY_COMBINED_FACTORS | DONE |
+| UX_OVERHAUL_2026_11 | UX | UI/UX overhaul for a beginner trader: every datapoint kept, re-visualized; verdict words on screens, evidence on hover/LAB | — | SUPERSEDED |
 | UX_P0_DATA_TRUTH | UX | UX-P0 data truth: lane rows without entry/stop (EP 74/141, WASHOUT 9/19 unresolvable), lanes freeze despite later nightly failures, 'need EXPANDING while EXPANDING' bug, IPO 'Expired' (H4), LAB failure source | — | DONE |
 | V00B | P-1 | Freeze professional working-surface routes, disclosure tiers and state model | V00A | DONE |
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | TODO |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
+| FWD_PAPER_LANES | TR | Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules | STUDY_ASYM_MAP, STUDY_FOLLOWUP_A1_A3, STUDY_RIDE_THE_WAVE | IN_PROGRESS |
+| FWD_PAPER_PROOF_PAGE | UX | PROOF > Forward paper page: every lane's counts (waiting / open / closed), read rule and read status | FWD_PAPER_LANES, NAV_FIVE_PAGES | IN_PROGRESS |
 | LAB_FRIDAY_RULE_TRIAL | RB4 | Friday rule trial: weekly shadow log of skipped signals (blocked wins, blocked losses, saved disasters, re-cleared %) and the 15-20 day probe | RB_UI_LAB_EVIDENCE, RB_LANES | TODO |
 | LAB_OPERATOR_2X2 | RB4 | Operator 2x2: process followed or broken by win or loss, from the trade journal, feeding the next-trade size rule | RB_UI_LAB_EVIDENCE, EGE_A | TODO |
+| LOAD_PANEL_CHAIN_FIX | DATA | Fix the adjustment-chain defect in the shared loader stalk_core.load_panel (chain restarts at the raw close after a missing session) | POLY_READ_ENGINE | TODO |
 | LOCAL_LLM_RUNTIME | POST-CORE | Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item) | PE_LOCAL_HARNESS, REG30_ARCHIVE_EXTRACTOR | TODO |
 | PE_FOOTPRINT | PE-A | HV1/HVE/HVIPO, volume step-up, acc/dist delta, red-green VDU, Deliv_Z+Ticket_Z+close>VWAP (auction-aware), day-2 confirm, stage/freshness/base count, touch decay, beach ball | — | DONE |
-| PRETRADE_EXANTE_CHECKLIST | P2 | Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan | EGE_A, V15 | TODO |
+| PRETRADE_EXANTE_CHECKLIST | P2 | Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan | EGE_A | TODO |
 | RB_AUCTION_FIX | RB1 | [Sonnet] F&O closing-auction break (from 2026-08-03): LS / late-lift / LAST-vs-CLOSE / kyle features -> None for F&O rows after the switch, auction_close flag, separate post-switch definition; footprint.py, presence.py, features.py | — | DONE |
 | REG30_EXTRACT_PAYLOAD | AR | Reg 30 extraction JSON (order_value_cr, execution_months, is_binding_and_new, conditional_terms_found) published to web/public/data with a row count | REG30_ARCHIVE_EXTRACTOR, REG30_DRIFT_STUDY | TODO |
-| RISK_DAY_LOCK_GUARD | PE-A | Day-lock guard: minus 2R day lock and 12:00 off-list lock as payload fields with a HOLDINGS sentence | PE_SURVIVAL, V25 | TODO |
+| RESULTS_GROWTH_DOCS | FEED | Results PDFs: YoY / QoQ sales, operating profit (EBITDA) and PAT growth from NSE filings (owner decision 1, 14 Nov) | — | BLOCKED |
+| RISK_DAY_LOCK_GUARD | PE-A | Day-lock guard: minus 2R day lock and 12:00 off-list lock as payload fields with a HOLDINGS sentence | PE_SURVIVAL | TODO |
 | SETUP_FPP_CPP | PE-B | First pocket pivot vs continuation pivot classifier with the 5-session upward-wedge veto, tested on fixtures | PE_TEACHERS | TODO |
 | SETUP_RS_VELOCITY | PE-B | RS velocity: rs_change_20d word (rising / fading) on each setup row, with the field present in the payload | PE_TEACHERS, PRESENCE_ENGINE | TODO |
 | SETUP_TLR | PE-C | Tandem low range (TLR) detector: two bars below ATR10 and 5-day tightness below 5% emitted as a lane with a verdict word | PE_TEACHER_COVERAGE, PE_TEACHERS | TODO |
 | SIZING_PROFILE_NAMES | P2 | Sizing profile names: BAL/HIGH/ULTRA aliased to ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, 25% notional cap in the sizing math, three-column sizing drawer | EGE_W0, EGE_W7 | TODO |
-| STAT_BH_FDR_Q | AR | Benjamini-Hochberg q-values on each study cell with the 0.10 threshold, payload field and LAB pill | AR_R2_ALPHA_ENGINE, PE_FORWARD_PAPER | TODO |
+| STAT_BH_FDR_Q | AR | Benjamini-Hochberg q-values on each study cell with the 0.10 threshold, payload field and LAB pill | AR_R2_ALPHA_ENGINE | TODO |
 | STAT_NEFF_INSUFFICIENT_N | AR | Effective sample size N_eff = N(1-rho)/(1+rho) with INSUFFICIENT-N below 30 stamped on every lane and study cell; N of at least 380 gate | AR_R2_ALPHA_ENGINE, RB_LANES | TODO |
 | STAT_STREAK_REVERSAL | AR | Streak-reversal study: prior sell/buy streak cohorts, forward 5/10/20 day outcomes, HAC or month-clustered N_eff, matched on router state | AR_FLOW_BACKFILL, EGE_W2 | TODO |
-| STOCK_STATE_VECTOR_L0_L7 | AR | Per-stock L0-L7 state vector stamped on every SETUPS and COMMAND row, with a rendered backdrop sentence | FUNNEL_GRADED, PE_STATE | TODO |
+| STOCK_STATE_VECTOR_L0_L7 | AR | Per-stock L0-L7 state vector stamped on every SETUPS and COMMAND row, with a rendered backdrop sentence | PE_STATE | TODO |
 | STOP_TRUST_BAND | PE-A | Stop-trust band: stop-reliability word computed from data each night, with its rule ID in hover, replacing the not-computed placeholder | PE_EXITS, PE_KALMAN | TODO |
 | UX_P0_DECISION_STRIP | UX | TONIGHT decision strip: holistic state sentence (router + breadth + large-vs-small spread + FII futures long trend) and one row per lane with tonight count, evidence word and action word (PILOT/WATCH/STAND ASIDE; blue only for PROVEN ACT) | UX_P0_DATA_TRUTH | DONE |
 | V00C | P-1 | Freeze professional desk component and interaction grammar | V00A | DONE |
 | AR_FLOW_BACKFILL | AR | Flow/macro history backfill: NSE participant OI to ~2012, FII/DII daily to 2010, FRED US10Y/USDINR/Brent, IPO cohort from the NSE IPO list (not first appearance in bhav) | AR_R0_REGIME_2010 | PARKED |
+| LOCAL_2010_RERUN | AR | Re-run studies 1-3 and the follow-up tests on the store from 2010 on the local machine (owner decision 3) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS, STUDY_FOLLOWUP_A1_A3, LOAD_PANEL_CHAIN_FIX | TODO |
 | PE_SURVIVAL | PE-A | Survival layer inside ULTRA_HIGH: RC_t, 3-loss halving, 5% ADV cap, cap-tier turnover, gap buffer, round-number shading, no averaging down, EQ/circuit validator, pre-earnings trim, 10% theme cap, conviction lock until 100 live trades | — | DONE |
 | RB_DIALS_A | RB1 | [Sonnet] Price-action dials engine Phase A: rulebook + engine + sanity checks + behaviour tests + smoke (incl. BO100_CONFIRM named version) | — | DONE |
-| UX_P0_IPO_LANE | UX | IPO lane live: lane ledger for IPO windows / Chhirag classes; class + evidence word on each IPO row | UX_P0_DATA_TRUTH | TODO |
+| UX_P0_IPO_LANE | UX | IPO lane live: lane ledger for IPO windows / Chhirag classes; class + evidence word on each IPO row | UX_P0_DATA_TRUTH | DONE |
 | V00D | P0 | Version source, security and screen data contracts | V00B | DONE |
 | AR_R3_CHOP_STUDIES | AR | Chop-edge studies across every chop episode 2011-2026: families A1-A9 + teacher rows, full L0-L7 state vector, tight-stop / X-LUK / doc chop-harvest exits, residual alpha, RC_t sizing, walk-forward by episode, BH-FDR | AR_R0_REGIME_2010, AR_R2_ALPHA_ENGINE | PARKED |
 | PE_COMPANION | PE-A | companion_<session>.json bundle + journal import for the Grok tablet app | — | DONE |
@@ -50,13 +68,13 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | AR_R3C_TEACHER_EXITS_AXES | AR | R3c: teacher exit arms (Manas 20-MA close + emergency swing-low stop; Sakata x=1/(m+1) de-risk; Chhirag 25% at +4R) vs X-LUK/thirds/chop-harvest; graded axes (Umang stock-nature quartet, UP/DOWN base, MBI ratios, warning day; Chhirag FPP vs continuation PP + upward-wedge penalty; Sakata TLR, Landry pct; IPO time-compression and crowding context); two-tranche IPO shakeout entry; exit variants implemented inside sim.py ExitPlan per the exact table in the author-code review (CHOP_HARVEST_1R_BE, PRYZBY_LUK_R55/R81, MANAS_DUAL_TRAIL_20_10_5, SAKATA_CHHIRAG_DERISK_4R); no second simulator | AR_R3_CHOP_STUDIES | PARKED |
 | PE_KALMAN | PE-A | 2D local-linear-trend Kalman with noise matching; velocity gate, residual-Z gate, uncertainty, trail; gap/listing re-init | — | DONE |
 | RB_DIALS_B | RB2 | [Sonnet] Dials Phase B funnel (after fixing Phase A review blockers B1/B2 & majors M1-M5/m2): 40k spread + common + as-traded versions; matched twins; universe A/B; two eras; includes catalogue F03 flip zone, F05 CHoCH, F23 BO100_CONFIRM | RB_DIALS_A | DONE |
-| UX_P2_POLISH | UX | Layout/jargon/overload pass: MARKET hero clip, LAB ID overprint, TODAY INFLOW collision, TONIGHT/COMMAND dead space, plain words with hover jargon, grouped TODAY sorts, MARKET setup grid grouped, RADAR headline/badge agreement | UX_P0_DATA_TRUTH | TODO |
-| AR_R4_EDGE_BOOK | AR | Edge book to lane definitions for forward paper (state-routed setups with mechanics and sizing) | AR_R3_CHOP_STUDIES, AR_R3B_ABLATION | TODO |
+| UX_P2_POLISH | UX | Layout/jargon/overload pass: MARKET hero clip, LAB ID overprint, TODAY INFLOW collision, TONIGHT/COMMAND dead space, plain words with hover jargon, grouped TODAY sorts, MARKET setup grid grouped, RADAR headline/badge agreement | UX_P0_DATA_TRUTH | SUPERSEDED |
+| AR_R4_EDGE_BOOK | AR | Edge book to lane definitions for forward paper (state-routed setups with mechanics and sizing) | AR_R3_CHOP_STUDIES, AR_R3B_ABLATION | SUPERSEDED |
 | PE_TEACHERS | PE-B | Four teacher engines + polymorphic dispatcher; new setups (SVRO, San-po, flush-reclaim, Oops, Launch Pad, quiet-base, mother-child/WIB, deep-base cheat, inside-week, EP intraday-results rule); 18 setups mapped, none deleted | PE_STATE, PE_FOOTPRINT | DONE |
 | RB_BATCH1_STUDY | RB2 | [Sonnet] Catalogue Batch 1 study families: F17 theme laggard vs leader, F11 insider buys, F12 deal events (buyer class, t+1), F04 trend pullback (ADR-capped stop), F18 momentum rank as ranker; payoff model as in-family ranker | EGE_W1, RB_AUCTION_FIX | DONE |
 | PE_IPO | PE-B | Chhirag 5-class IPO taxonomy + initial-high breakout + fast trim | PE_FOOTPRINT | DONE |
 | PE_REVIEW_FIXES | PE-C | Fix the 7 verified findings of design/agent_briefs/CODEX_PE_ENGINE_REVIEW_report.md (RC exhausted, theme cap open book, dispatcher as-of artifacts, gates->grades, provisional labels, SK-089, missing liquidity) | PE_TEACHERS, PE_SURVIVAL | DONE |
-| PRESENCE_DVWAP120 | AR | Presence tell: 120-day delivery VWAP cost basis (sum DELIV_QTY*AVG_PRICE / sum DELIV_QTY); flag when price is -5%..+3% of it with ATR10/ATR50 <= 0.70, DELIV_PER >= 65% and ticket size expanding (doc v2 sec 9.3). Registered UNTESTED; axis in R3 | — | TODO |
+| PRESENCE_DVWAP120 | AR | Presence tell: 120-day delivery VWAP cost basis (sum DELIV_QTY*AVG_PRICE / sum DELIV_QTY); flag when price is -5%..+3% of it with ATR10/ATR50 <= 0.70, DELIV_PER >= 65% and ticket size expanding (doc v2 sec 9.3). Registered UNTESTED; axis in R3 | — | IN_PROGRESS |
 | RB_DIALS_C | RB3 | [Sonnet] Dials Phase C locked year Nov-25..Oct-26: hash check, rehearsal on shifted discovery month, one logged unlock | RB_DIALS_B | DONE |
 | PE_EXITS | PE-B | Polymorphic breakeven, per-stock MA respect, two-close variants, extension trims, Kalman trail, 2.5R vs 5R floor + pivot distance | PE_STATE, PE_KALMAN | DONE |
 | RB_LANES | RB3 | [Sonnet] lanes.py + copilot/ledger parity: surviving or best-evidence families become versioned lanes (EXPERIMENTAL / HISTORICALLY_STUDIED) with frozen pre-session decisions, trade-through E3 ledger fills, event-aware copilot rules, and closed registry bypasses | EGE_A, RB_BATCH1_STUDY, RB_DIALS_B, EGE_W5A | DONE |
@@ -74,13 +92,13 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | RB_UX_SPEC_V2 | RB1 | [Fable+Opus] UX spec v2: brutalist newsprint + Electric Blue kept, more interactive and attractive (motion, hover depth, hero visual per analytic), TONIGHT routine, kill list + wireframes + element manifest per screen | — | DONE |
 | V01 | P0 | Make sizing fail closed on liquidity, lots, cash and settlement | — | DONE |
 | AR_R3D_GAP_AXES | AR | Close NOT-COVERED teacher axes (weekly UP/DOWN base, base duration ratio, failed pivot cuts, warning_day_satmaps6), Sakata 1R/2R/3R ladder arms, IPO_EP tag, as-of GARCH(1,1) QML + stop-buffer variant | AR_R3C_TEACHER_EXITS_AXES | DONE |
-| FUNNEL_GRADED | AR | De-rigidify the setups funnel: every hard gate emits a graded distance (z/percentile vs own normal); ranking by weighted sum; boolean gates kept only for fillability (liquidity, circuit, series). Behind a flag; A/B vs boolean funnel in forward paper | AR_R3_CHOP_STUDIES | TODO |
-| PE_UI | PE-C | Surface router/phase, teacher:setup, intended state, mechanism, stage, IPO class, survival numbers in existing screens (no removals) | PE_STATE, PE_TEACHERS, PE_IPO | IN_PROGRESS |
+| FUNNEL_GRADED | AR | De-rigidify the setups funnel: every hard gate emits a graded distance (z/percentile vs own normal); ranking by weighted sum; boolean gates kept only for fillability (liquidity, circuit, series). Behind a flag; A/B vs boolean funnel in forward paper | AR_R3_CHOP_STUDIES | IN_PROGRESS |
+| PE_UI | PE-C | Surface router/phase, teacher:setup, intended state, mechanism, stage, IPO class, survival numbers in existing screens (no removals) | PE_STATE, PE_TEACHERS, PE_IPO | SUPERSEDED |
 | PIT_NIFTY500_MEMBERSHIP | FEED | Point-in-time Nifty 500 membership feed (NSE Indices reconstitution releases back to 2018) + turnover-rank coverage proxy; REG30 prerequisite | — | PARKED |
 | RB_UI_FOUNDATION | RB2 | [Sonnet UI + Haiku CSS] U1-U3: glossary + plain words (codes in hover, banned-code test), TONIGHT 4-step routine + EXPLORE grouping, 6-element row anatomy, interactive brutalist tokens | RB_UX_SPEC_V2, EGE_A | DONE |
 | V02 | P0 | Wire effective-dated surveillance eligibility | — | DONE |
 | P3_GRADED_FUNNEL_PRESENCE | UX | Product: graded funnel shadow A/B beside the boolean funnel (registry-driven UNTESTED kernels), avg_price in the daily store, DVWAP120 presence chip, strip context lines (P(holds), PC1 share), MBI/Landry/TLR context on MARKET | FUNNEL_GRADED, PRESENCE_DVWAP120, REGIME_TRANSITION_TABLE, PCA_ABSORPTION | PARKED |
-| PE_SPRINTS | PE-C | Run sprints S1-S5 with tools/testlab/polykit (r5_run.main then r5_report.load_and_write); write design/research/PE_SPRINTS_S1_S5_2026-11-01.md and design/data/pe_forward_candidates.json | PE_TESTKIT, PE_REVIEW_FIXES | BLOCKED |
+| PE_SPRINTS | PE-C | Run sprints S1-S5 with tools/testlab/polykit (r5_run.main then r5_report.load_and_write); write design/research/PE_SPRINTS_S1_S5_2026-11-01.md and design/data/pe_forward_candidates.json | PE_TESTKIT, PE_REVIEW_FIXES | SUPERSEDED |
 | RB_UI_WORKFLOW | RB3 | [Sonnet UI + Haiku CSS] Screen fine-tune waves F0-F2 (SCREEN_EDGE_FINETUNE_PLAN_2026-11-01.md): X1-X7 shared functions, K1-K7 plain-word chip kit, per-screen fine-tunes across TONIGHT, COMMAND, SETUPS, HOLDINGS, Stock Card (drawer), Focus mode + AA | RB_UI_FOUNDATION | DONE |
 | REG30_ARCHIVE_EXTRACTOR | AR | Announcements archive backfill 2019-04 -> 2025-11 (metadata + PDF URL), regex/LLM extractor harness with strict JSON schema, dry run on the 2025-12+ slice (41,686 rows, 1,025 order-like) | PIT_NIFTY500_MEMBERSHIP | DONE |
 | REG30_DRIFT_STUDY | AR | Regulation 30 order/contract disclosure-drift event study, ex-Nifty 500 (author spec AR_REG30_ORDER_DRIFT merged): PDF text for announcements (archive 2025-12+ now; FY2019+ needs an archive backfill), extractor JSON (event_class, is_binding_and_new, has_conditional_red_flags, order_value_cr, tax_inclusive_flag, execution_months, counterparty_tier, is_repeat_disclosure), dual shock = order/mcap and annualised order/T12M sales (execution_months floor 6), Day-0 by broadcast_ts (<15:30 -> t, entry t+1; else t+1, entry t+2), fillability booleans (high != low, close < upper circuit, tier turnover, size <= 5% of volume; t_fill in [t0+1, t0+5]), four arms: matched random / regex baseline / LLM pure drift / teacher-structure overlay (Chhirag 7 EP situations, Umang hidden EP), horizons +5/+10/+20/+30, BH-FDR, residual alpha vs Smallcap 250 + 6M momentum | AR_R3_CHOP_STUDIES | PARKED |
@@ -89,22 +107,22 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | UI_STARTUP_PROFILE | UI-QC | P2: measure startup and evaluate route splitting against the eager single bundle | IMPECCABLE_AUDIT_20261103 | TODO |
 | V03 | P0 | Centralize current authorized risk policy and adverse-gap disclosure | — | DONE |
 | PE_WRAPPERS_ASOF | PE-C | Make the 17 TagWrap + 6 ArchWrap teacher setups testable as-of (route a: re-run builder per session; b: daily archive forward-only; c: not testable now) | PE_TEACHERS | IN_PROGRESS |
-| RB_UI_SCREENS | RB4 | [Sonnet UI + Haiku] Screen fine-tune waves F3-F8 (SCREEN_EDGE_FINETUNE_PLAN_2026-11-01.md): wire K3-K7 engine outputs across TODAY, RADAR, MAP, MARKET, EP, IPO, FLOW, LAB, COMMAND, TONIGHT, HOLDINGS, and drawer overlays (all 12 tabs kept) | RB_UI_WORKFLOW | IN_PROGRESS |
+| RB_UI_SCREENS | RB4 | [Sonnet UI + Haiku] Screen fine-tune waves F3-F8 (SCREEN_EDGE_FINETUNE_PLAN_2026-11-01.md): wire K3-K7 engine outputs across TODAY, RADAR, MAP, MARKET, EP, IPO, FLOW, LAB, COMMAND, TONIGHT, HOLDINGS, and drawer overlays (all 12 tabs kept) | RB_UI_WORKFLOW | SUPERSEDED |
 | TR_CALL_AUDIT | TR | Track Record: reconcile saved-call provenance, fill rules and success-metric denominators | V06, V07 | TODO |
 | V04 | P0 | Implement the approved professional desk shell with deterministic offline templates | V00B, V00C | DONE |
-| OPERATOR_STATE_MARKOV | AR | Operator COLD/NEUTRAL/HOT state series from equity + last-5 trades (Wright W7.69) and its transition matrix; context only | AR_R4_EDGE_BOOK | PARKED |
+| OPERATOR_STATE_MARKOV | AR | Operator COLD/NEUTRAL/HOT state series from equity + last-5 trades (Wright W7.69) and its transition matrix; context only | POLY_READ_ENGINE | PARKED |
 | PE_TEACHER_COVERAGE | PE-C | Raise teacher rule coverage (design/research/teachers/RULE_IMPLEMENTATION_MAP.md, generated by web/tools/teachers/rule_map.py) by implementing NOT_YET rules as grade checks in web/tools/teachers/grade.py | PE_REVIEW_FIXES | IN_PROGRESS |
 | RB_UI_LAB_EVIDENCE | RB4 | [Sonnet] LAB evidence pages with provenance: studies, dials funnel, lane ledgers, FDR table; every number traced to a saved file by a second reader | RB_UI_FOUNDATION, RB_LANES | TODO |
 | TR_REVIEW | TR | Restore integrated desktop Track Record review of recent calls and outcomes | TR_CALL_AUDIT, RB_UI_FOUNDATION | TODO |
-| EP_HORIZON_LADDER | PE-C | EP/dEP outcome study by horizon D1/D3/D5/D10/D20 (+D60 as drift) from FILLABLE entries (day-2 open; buy-stop above day-1 high), MFE before a day-1-low break, share reaching +2 ADR before the stop, split by router state x gap bucket x shape; EP card shows the ladder instead of one 20-day dot | PE_STATE | IN_PROGRESS |
+| EP_HORIZON_LADDER | PE-C | EP/dEP outcome study by horizon D1/D3/D5/D10/D20 (+D60 as drift) from FILLABLE entries (day-2 open; buy-stop above day-1 high), MFE before a day-1-low break, share reaching +2 ADR before the stop, split by router state x gap bucket x shape; EP card shows the ladder instead of one 20-day dot | PE_STATE | DONE |
 | RB_OPS | RB4 | [Haiku + Sonnet] Nightly pipeline & ops safety: dependency order (fno_symbols, surveillance, auction flags, 2y footprint strips, structure, lanes, decisions, ledgers), 2027 nse_holidays.json fix, freshness/stale states | RB_LANES | TODO |
 | TR_WEAKNESS_DIAGNOSTICS | TR | Diagnose data, selection, entry, fill, follow-through and exit weaknesses from saved calls | TR_CALL_AUDIT, V07 | TODO |
-| IPO_OUTCOME_STUDY | PE-C | IPO-base outcome study, same design as EP_HORIZON_LADDER: per Chhirag class x listing-age bucket x router state; fillable entries at base breakout / initial-high breakout; horizons D3/D5/D10/D20/D40; MFE; share reaching +2 ADR before the base low; IPO screen card "what usually happens after this base" | PE_IPO, PE_STATE | IN_PROGRESS |
-| RB_FINAL_AUDIT | RB5 | [Opus + Fable] Final audits: engine (data truth, no look-ahead, fills), AI (calibration, leakage, honesty), tool (nightly run end-to-end), usability + UX (screenshots every tab, first-time-user walk, ADHD load) | RB_OPS, RB_UI_SCREENS, RB_UI_LAB_EVIDENCE, RB_PRESENCE_V2, RB_DIALS_C, RB_ROUTER_REPL, IMPECCABLE_RECHECK, TR_CALL_AUDIT, TR_REVIEW, TR_WEAKNESS_DIAGNOSTICS, TR_PATCH_VALIDATION | TODO |
+| IPO_OUTCOME_STUDY | PE-C | IPO-base outcome study, same design as EP_HORIZON_LADDER: per Chhirag class x listing-age bucket x router state; fillable entries at base breakout / initial-high breakout; horizons D3/D5/D10/D20/D40; MFE; share reaching +2 ADR before the base low; IPO screen card "what usually happens after this base" | PE_IPO, PE_STATE | DONE |
+| RB_FINAL_AUDIT | RB5 | [Opus + Fable] Final audits: engine (data truth, no look-ahead, fills), AI (calibration, leakage, honesty), tool (nightly run end-to-end), usability + UX (screenshots every tab, first-time-user walk, ADHD load) | RB_OPS, RB_UI_LAB_EVIDENCE, RB_PRESENCE_V2, RB_DIALS_C, RB_ROUTER_REPL, IMPECCABLE_RECHECK, TR_CALL_AUDIT, TR_REVIEW, TR_WEAKNESS_DIAGNOSTICS, TR_PATCH_VALIDATION | TODO |
 | TR_PATCH_VALIDATION | TR | Validate proposed weakness repairs against frozen baseline and later-session or forward-paper evidence | TR_WEAKNESS_DIAGNOSTICS, V07 | TODO |
 | YOUNG_IPO_BLINDSPOTS | PE-C | Make SatMaps see IPOs in their first 20 sessions: post-listing volume baseline, no-SMA20 near-pivot path, IPO_INITIAL lane for early-breakout classes, capacity from since-listing turnover, young-listings footprint strip + sector map | PE_IPO, PE_STATE | TODO |
-| IMPECCABLE_RECHECK | UI-QC | Delta audit and parent screenshot acceptance after UI repairs and study integration | TR_REVIEW, TR_WEAKNESS_DIAGNOSTICS, UI_IPO_CONTRAST, UI_GROUP_KEYBOARD, UI_OHLC_KEYBOARD, UI_PE_DISCLOSURES, UI_STARTUP_PROFILE, PE_UI, EP_HORIZON_LADDER, IPO_OUTCOME_STUDY | TODO |
-| PE_FORWARD_PAPER | PE-C | Freeze PROMISING-IN-STATE triples from design/data/pe_forward_candidates.json as forward-paper lanes, score nightly, show on LAB | PE_SPRINTS | TODO |
+| IMPECCABLE_RECHECK | UI-QC | Delta audit and parent screenshot acceptance after UI repairs and study integration | TR_REVIEW, TR_WEAKNESS_DIAGNOSTICS, UI_IPO_CONTRAST, UI_GROUP_KEYBOARD, UI_OHLC_KEYBOARD, UI_PE_DISCLOSURES, UI_STARTUP_PROFILE, EP_HORIZON_LADDER, IPO_OUTCOME_STUDY | TODO |
+| PE_FORWARD_PAPER | PE-C | Freeze PROMISING-IN-STATE triples from design/data/pe_forward_candidates.json as forward-paper lanes, score nightly, show on LAB | — | SUPERSEDED |
 | V05 | P1 | Prove historical replay and availability-time joins | V00D | DONE |
 | PRESENTATION_ADAPTER | POST-CORE | Desk v2: independent presentation store + audited adapters + deterministic v2 builder | — | DONE |
 | V06 | P1 | Build hypothetical execution and outcome simulator fixtures | V05 | DONE |
@@ -117,38 +135,38 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | SELECTION_FABRIC | POST-CORE | Desk v2: shared selection fabric (symbol/theme/compare) with hidden-selection disclosure | EOD_THEME_HERO | DONE |
 | ANALYTICS_REDUCERS | POST-CORE | Desk v2: descriptive analytics reducers (pure) per SPEC table + proposed detectors config | SELECTION_FABRIC | DONE |
 | QUADRANT_SEMANTICS | POST-CORE | Desk v2: raw tightness/activity quadrant (x reversed raw RMV, y continuous rvol20, unplaced list) | SELECTION_FABRIC | DONE |
-| THEME_HEAT_SEMANTICS | POST-CORE | Desk v2: theme heat semantics - descriptive reducers, fixed scale, proposed detectors (display-only) | SELECTION_FABRIC, ANALYTICS_REDUCERS | TODO |
+| THEME_HEAT_SEMANTICS | POST-CORE | Desk v2: theme heat semantics - descriptive reducers, fixed scale, proposed detectors (display-only) | SELECTION_FABRIC, ANALYTICS_REDUCERS | SUPERSEDED |
 | V08 | P2 | Specify and evaluate COIL evidence | V00D, V07 | DONE |
-| MONITOR_VIEW | POST-CORE | Desk v2: Live Monitor (observe predeclared plans only) | SELECTION_FABRIC | TODO |
+| MONITOR_VIEW | POST-CORE | Desk v2: Live Monitor (observe predeclared plans only) | SELECTION_FABRIC | SUPERSEDED |
 | V09 | P2 | Specify and evaluate activity and distribution evidence | V00D, V07 | DONE |
-| REVIEW_JOURNAL_LIBRARY | POST-CORE | Desk v2: Weekend Review + Journal + Library (search-first, cited) | SELECTION_FABRIC | TODO |
+| REVIEW_JOURNAL_LIBRARY | POST-CORE | Desk v2: Weekend Review + Journal + Library (search-first, cited) | SELECTION_FABRIC | SUPERSEDED |
 | V10 | P2 | Specify and evaluate thrust and base structure | V00D, V07 | DONE |
 | PRACTICE_PIT_BUNDLE | POST-CORE | Practice: declared PIT bundle from frozen stores + no-leak verifier | — | DONE |
 | V11 | P2 | Run frozen H1-H7 evaluation with conditional H6 | V08, V09, V10 | DONE |
-| PRACTICE_VIEW | POST-CORE | Desk v2: Practice session (blind PIT -> W/A/S -> labelled reveal + process rubric) | SELECTION_FABRIC, PRACTICE_PIT_BUNDLE | TODO |
-| PRACTICE_PIT | POST-CORE | Desk v2: Practice apprenticeship on a declared PIT bundle + Career process exercises (no lockouts) | PRACTICE_VIEW | TODO |
-| HUMAN_USABILITY | POST-CORE | Desk v2: human usability protocol (V00E matched-session) - artifact/human status recorded separately | PRACTICE_PIT | TODO |
+| PRACTICE_VIEW | POST-CORE | Desk v2: Practice session (blind PIT -> W/A/S -> labelled reveal + process rubric) | SELECTION_FABRIC, PRACTICE_PIT_BUNDLE | SUPERSEDED |
+| PRACTICE_PIT | POST-CORE | Desk v2: Practice apprenticeship on a declared PIT bundle + Career process exercises (no lockouts) | PRACTICE_VIEW | SUPERSEDED |
+| HUMAN_USABILITY | POST-CORE | Desk v2: human usability protocol (V00E matched-session) - artifact/human status recorded separately | PRACTICE_PIT | SUPERSEDED |
 | V12 | P3 | Build EOD Desk with honest cohort and no-trade states | V00B, V00C, V00D, V00E | DONE |
 | V13 | P3 | Build candidate rows: eligibility and evidence without personal-money claims | V12, V00E | DONE |
 | V14 | P3 | Build theme and regime context with an accessible Quadrant | V00A, V00B, V00C, V11, V12, V00E | DONE |
-| V15 | P3 | Build Plan Dossier, simulated lifecycle, journal and Replay / AAR | V04, V11, V00E | IN_PROGRESS |
+| V15 | P3 | Build Plan Dossier, simulated lifecycle, journal and Replay / AAR | V04, V11, V00E | SUPERSEDED |
 | V16 | P3 | Build Replay / AAR, blind runs and pre-outcome decision controls | V05, V12, V14, V15, V00E | DONE |
 | V17 | P4 | Render provenance-correct chart events and historical bases | V05, V15 | DONE |
 | V18 | P4 | Render accessible RMV and activity histories | V08, V09, V15 | DONE |
 | V19 | P4 | Pass accessibility, interaction performance and timed-correctness gates | V12, V13, V14, V15, V16, V17, V18, V20, V25, V26 | DONE |
 | V20 | P4 | Unify professional modes, disclosure and production approval rendering | V13, V14, V15, V25 | DONE |
 | V24 | POST-CORE | Optionally prototype the off-by-default career progression overlay | V23 | PARKED |
-| V25 | P4 | Build declared-plan Live Monitor with offline fixture and unavailable states | V00D, V15, V00E | IN_PROGRESS |
+| V25 | P4 | Build declared-plan Live Monitor with offline fixture and unavailable states | V00D, V15, V00E | SUPERSEDED |
 | V26 | P4 | Verify the release-blocking core honest-state matrix | V00E, V15, V20, V25 | DONE |
 | V21 | P5 | Run earnings dual-tag observation before any flip | V05, V07 | DONE |
 | V23 | P5 | Prove professional-core release closure, migration, offline parity and rollback | V00D, V04, V05, V06, V07, V12, V13, V14, V15, V16, V17, V18, V19, V20, V25, V00E, V26 | DONE |
 | V22 | P5 | Cut over only after the professional-core release gate | V23 | DONE |
 | V27 | POST-CORE | Expand post-core honest-state scenarios beyond the release matrix | V23, V26 | DONE |
 | V28 | POST-CORE | Add the GURU FILE cited-tips layer (vault concepts + ingested transcripts; display-only) | V22 | DONE |
-| V29 | POST-CORE | Build the intraday trigger lane: Strong Start / Busted / Spot Burst rule engine (offline fixtures first) | V22 | IN_PROGRESS |
+| V29 | POST-CORE | Build the intraday trigger lane: Strong Start / Busted / Spot Burst rule engine (offline fixtures first) | V22 | SUPERSEDED |
 | V30 | POST-CORE | Add the extension-risk lens (AVWAP/EMA21 stretch in ADRs; display + exit-side first, rank only after promotion) | V22 | DONE |
-| V31 | POST-CORE | NUANCE + SIGNAL LAYER: the vault tips compile into deterministic signals that refine selection and management | V28, V30 | TODO |
-| PE_LOCAL_HARNESS | POST-CORE | Local neuro-symbolic harness (doc v2 sec 10): read-only tools over regime/candidates/risk for a local OpenAI-compatible model; EOD exploratory 18:00-21:30 only; veto/downgrade only. DEFERRED until a lane is PROMISING live. First unpark use = Reg 30 PDF extraction (REG30_DRIFT_STUDY), not chart audit | AR_R4_EDGE_BOOK | PARKED |
+| V31 | POST-CORE | NUANCE + SIGNAL LAYER: the vault tips compile into deterministic signals that refine selection and management | V28, V30 | SUPERSEDED |
+| PE_LOCAL_HARNESS | POST-CORE | Local neuro-symbolic harness (doc v2 sec 10): read-only tools over regime/candidates/risk for a local OpenAI-compatible model; EOD exploratory 18:00-21:30 only; veto/downgrade only. DEFERRED until a lane is PROMISING live. First unpark use = Reg 30 PDF extraction (REG30_DRIFT_STUDY), not chart audit | POLY_READ_ENGINE | PARKED |
 | V90 | PARKED | Owner activation: nightly vision-chain fresh reads | — | PARKED |
 | V91 | PARKED | Owner policy: new cash/leverage, regime multiplier or risk defaults | — | PARKED |
 | V92 | TERMINAL | Legacy Band-1 multiplier proposal | — | SUPERSEDED |
@@ -207,13 +225,79 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - Cloud run of the 2022 golden year reproduces the laptop table (A1d -0.351R n 10,508; A5a -0.192R n 98; A5c -0.251R n 115) before any other year is trusted; chunked per symbol-year; invariants + LLM trade audit; no secrets in the repo; owner approved the data copy.
 
+### CLOUD_NATIVE_DAILY_PAYLOADS — Cloud-native daily payloads from the NSE daily file alone (market, movers, groups, buyers, listings, data_dates) beside the nightly files, never replacing them
+
+- cloud_market / cloud_movers / cloud_groups / cloud_buyers / cloud_listings / data_dates.json written for the latest session using daily files up to that session only; definitions imported from the audited cores, never re-typed
+- Tests (web/tools/test_build_cloud_daily.py) green; independent audit before any screen reads them
+- A cloud_sync.py step added by the owner of that file; the screens that read them say so with the file's own date
+
+### FINDINGS_ON_SCREENS — Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB)
+
+- web/tools/build_findings.py -> web/public/data/findings.json (cloud_sync step 12); evidence lines carry the finding's numbers, verdict and window exactly (e.g. verify_ep_clean / verify_ipo_clean study-finding checks, re-run 15 Nov: PASS); independent audit (TASKS.md:43-50 @287046b)
+
+### NAV_FIVE_PAGES — Five-page navigation (spec section 14) holding the thirteen screens, nothing removed
+
+- Five top-level pages; every one of the 13 screens reachable inside them; no datapoint lost (inventory diff; absorbs UX_OVERHAUL_2026_11's datapoint-inventory rule)
+- Deep links and the back button work; old hashes still resolve
+- One timed owner-task walk recorded (absorbs HUMAN_USABILITY)
+- Open owner calls carried from TASKS.md:302 @287046b: retire the classic look and its switch; whether the local RADAR v2 replaces this RADAR; the one-screen / 180-word rules for the clean look
+
+### PAYLOAD_FRESHNESS_CLOUD — Rebuild in the cloud the 8 Nov local payloads that need only the daily price files (class B: member_history, rs_quality, kalman, footprint/, features, cluster_radar, alerts), with parity checks
+
+- web/tools/cloud_build.py runs the unedited nightly builders into a scratch folder only (refuses web/public/data)
+- 8 Nov parity documented leaf by leaf before any file is promoted; promotion only after an independent audit
+- Promoted files appear on screens only with their own data date beside them (PER_CARD_DATA_DATES)
+- One cloud_sync.py step (cloud_build_fresh.py) added by the owner of that file (step 13 per the 15 Nov audit entry)
+
+### PER_CARD_DATA_DATES — Per-card data dates: every card prints the date of the file it reads; stale inputs named, amber when behind the masthead date
+
+- Each card's date comes from its payload (_meta.as_of / data_dates.json), never from the session clock
+- _meta.inputs_stale names stale parts; a card older than the masthead date shows it in amber words, not colour alone
+- Verified on all 13 screens at 1600 (verifier + captures)
+
 ### PE_STATE — Market-state vector + 2-state router (EXPANDING/CHOPPY), phases, breadth thrust, rotation, VIX, FII/DII streaks, expiry/results flags, correlation, Hurst+ADF secondary
 
 - market_state.json nightly, no look-ahead test, both 21-EMA variants, post-flush reclaim tested on fixtures
 
+### POLY_READ_ENGINE — Polymorphic read: market state, one playbook per stock, audited evidence and plan levels, built every cloud evening
+
+- web/tools/poly_core.py + build_poly_read.py -> web/public/data/poly_read.json (983 rows, session 2026-11-13; cloud_sync step 11); no-look-ahead replay check; independent audit (TASKS.md:103-112 @287046b)
+
+### POLY_READ_SCREEN — Tonight's read screen: headline, market block, the board (playbooks x states), what to do tonight
+
+- Every number is poly_read.json's own (tools/ux_overhaul/verify_read_clean.cjs green)
+- 3-second gate: tonight's state and playbook visible above the fold at 1600
+- Owner-visible on the default route; light and dark captures
+
 ### RB_GEMINI_LEDGER — [Haiku] Implementation-status ledger for every item in QUANT_EDGE_UPGRADE_SPEC, EDGE_ENGINE_RESEARCH_DESIGN, POLYMORPHIC_AI_STUDY and EGE §C Gemini additions: BUILT / PARTIAL / MISSING / TESTED-result, each mapped to a node
 
 - every item has a row with file:line evidence; counts in = out; MISSING items attached to a node
+
+### SPECIAL_SESSION_HANDLING — Special sessions (Muhurat, Saturday/DR sessions): prices count, volume normals skip them, screens say so
+
+- special_sessions.json calendar; every volume/turnover/range window in panel, footprint, features, build_* and teachers skips special-session bars (synthetic test per family); TRADED_CLOCK skips them; freshness carries the flag; HonestyLine and phase ticks show it on screen; the 8 Nov 2026 row ingested without changing any 20-session normal.
+
+### STUDY_ASYM_MAP — Asymmetry map: every setup in units of its own risk (R), measured zero line, base rates, data-driven fund screen, portfolio stress; three leader forward lanes (13 Nov)
+
+- design/data/asym_map.json (487 rows) and the report sections; asym_core tests pass; independent audit recorded (TASKS.md:234-285 @287046b)
+- paper_ledger_asym.py lanes LEADER_95 / MOTION_20 / NEARHIGH_95 frozen from the 13 Nov close with universe fingerprint and read rule
+
+### STUDY_COMBINED_FACTORS — Combined-factor study: stage, history of big moves, presence, ADR, base, right side, contraction; 43 pools tiered; combo_pool nightly
+
+- 43 pools fixed in advance and tiered by the pre-written rule; web/public/data/combo_pool.json built every cloud evening; independent audit (TASKS.md:140 @287046b)
+
+### STUDY_EXPLOSION_SIGNS — Upper-circuit precursor study: what explosive days showed the evening before; explosion_watch nightly
+
+- Study report + design/data/explosion_signs.json; web/public/data/explosion_watch.json built every cloud evening (cloud_sync step build_explosion_watch.py); independent audit, two passes (TASKS.md:197 @287046b)
+
+### STUDY_FOLLOWUP_A1_A3 — Follow-up tests A1-A3 (pre-registered, exploratory) and the who-is-buying forward lanes (PI, PS_FII); local 2010 runner written
+
+- Registration md5 checked before the run; every result EXPLORATORY; paper_ledger_who.py lanes frozen with fingerprint and read rule; tools/research/run_local_2010.py fails closed (test 5/5); independent audit (TASKS.md:90-102 @287046b)
+
+### STUDY_RIDE_THE_WAVE — Ride the wave: 96 management recipes x 6 volatile pools (pre-registered, exploratory) and its six forward lanes with the finality guard
+
+- 576 cells; BH q <= 0.10: 0; registered support rule: 0; no recipe called an edge (RIDE_THE_WAVE_2026-11-14.md:15); independent audit (TASKS.md:61-73 @287046b)
+- paper_ledger_wave.py: six lanes frozen before any signal, read rule in file and JSON, finality guard (fingerprint fecb515537d23480); in cloud_sync step 8; independent audits (TASKS.md:13-18, 34-42, 51-60 @287046b)
 
 ### UX_OVERHAUL_2026_11 — UI/UX overhaul for a beginner trader: every datapoint kept, re-visualized; verdict words on screens, evidence on hover/LAB
 
@@ -243,6 +327,19 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - A held position meeting the rule shows a cut-50% alert on its HOLDINGS card, with fixture tests for fire and no-fire cases.
 
+### FWD_PAPER_LANES — Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules
+
+- Each lane frozen before its first signal, with a fingerprint and a read rule written in the file and its JSON
+- Scored every evening by web/tools/cloud_sync.py steps 4, 6, 7, 8; finished rows never change (append-only decision + reveal record; absorbs V15's residual)
+- Every ledger independently audited
+- Each lane read when it reaches its stated count; the verdict is the read rule's output, recorded in findings / LAB, never set by hand
+- The who-is-buying lanes fill only after the local feed refresh (insider feed to 2026-11-07, shareholding to 2026-10-30)
+
+### FWD_PAPER_PROOF_PAGE — PROOF > Forward paper page: every lane's counts (waiting / open / closed), read rule and read status
+
+- One page lists all 14 lanes with counts, status and read rule; every number equals the ledgers (verifier script)
+- Screenshot at 1600 in light and dark; absorbs PE_FORWARD_PAPER's 'LAB table'
+
 ### LAB_FRIDAY_RULE_TRIAL — Friday rule trial: weekly shadow log of skipped signals (blocked wins, blocked losses, saved disasters, re-cleared %) and the 15-20 day probe
 
 - A weekly shadow-log file exists with the four counts, and the LAB screen shows the Friday rule trial card with those counts and the 15-20 day probe status.
@@ -250,6 +347,12 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### LAB_OPERATOR_2X2 — Operator 2x2: process followed or broken by win or loss, from the trade journal, feeding the next-trade size rule
 
 - A 2x2 table built from the trade journal is written as a payload, and the LAB screen shows it with a size-rule sentence derived from it.
+
+### LOAD_PANEL_CHAIN_FIX — Fix the adjustment-chain defect in the shared loader stalk_core.load_panel (chain restarts at the raw close after a missing session)
+
+- The corrected chain (chain_fix_rerun.load_panel_chainfix logic) becomes the default in web/tools/stalk_core.load_panel; a regression test reproduces the synthetic split-across-a-gap case (-49.01% wrong vs +1.98% right)
+- The three studies (asymmetry map, explosion signs, combined factors) re-run on the corrected loader; no tier changes (any change is reported as a finding, not absorbed)
+- Frozen forward lanes keep their rows and fingerprints, or the change is versioned per the graph rule (a formula change invalidates the prior approval)
 
 ### LOCAL_LLM_RUNTIME — Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item)
 
@@ -270,6 +373,12 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### REG30_EXTRACT_PAYLOAD — Reg 30 extraction JSON (order_value_cr, execution_months, is_binding_and_new, conditional_terms_found) published to web/public/data with a row count
 
 - web/public/data holds a Reg 30 extraction JSON with the four named fields and a row count, and the web app loads that file.
+
+### RESULTS_GROWTH_DOCS — Results PDFs: YoY / QoQ sales, operating profit (EBITDA) and PAT growth from NSE filings (owner decision 1, 14 Nov)
+
+- Paced fetch from nsearchives.nseindia.com (one request at a time, 3-5 s, stop after 3 refusals), raw files out of git
+- web/tools/results_extract.py + test, 20-record hand check, design/data/feeds/results_growth.jsonl with growth fields per filing
+- Joined to the explosion-signs results bin
 
 ### RISK_DAY_LOCK_GUARD — Day-lock guard: minus 2R day lock and 12:00 off-list lock as payload fields with a HOLDINGS sentence
 
@@ -326,6 +435,12 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### AR_FLOW_BACKFILL — Flow/macro history backfill: NSE participant OI to ~2012, FII/DII daily to 2010, FRED US10Y/USDINR/Brent, IPO cohort from the NSE IPO list (not first appearance in bhav)
 
 - merge-safe feeds; coverage table per year; gaps recorded as NOT-COVERED, never imputed; all flow quantities Z-scored (60-day) or divided by NSE cash turnover, never nominal rupee thresholds; includes the streak-reversal test: positive-flow days (Z_FII60 > +1) partitioned by prior sell-streak length {0,1-3,4-6,>=7}, forward 5/10/20-day Nifty 50 and MidSmall 400 returns vs matched baselines (axis only)
+
+### LOCAL_2010_RERUN — Re-run studies 1-3 and the follow-up tests on the store from 2010 on the local machine (owner decision 3)
+
+- tools/research/run_local_2010.py with every input (2010 store, NSE fund list, board meetings, deals, insider, shareholding, fill-day intraday bars); outputs under --out only; same rules and tiers; diff table vs the 476-session results
+- Adds the 2022 golden-table reproduction (A1d -0.351R n 10,508; A5a -0.192R n 98; A5c -0.251R n 115) before other years are trusted (absorbs CLOUD_BACKTEST_REPO)
+- Adds teacher-setup x router-state sprint tables: lift vs matched control, N_eff, BH q, verdict words, never REJECTED (absorbs PE_SPRINTS; code written in the cloud first)
 
 ### PE_SURVIVAL — Survival layer inside ULTRA_HIGH: RC_t, 3-loss halving, 5% ADV cap, cap-tier turnover, gap buffer, round-number shading, no averaging down, EQ/circuit validator, pre-earnings trim, 10% theme cap, conviction lock until 100 live trades
 
@@ -1137,3 +1252,4 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 - Changing a formula, source contract, cohort, split, horizon, cost model or code version invalidates the prior approval and creates a new experiment version.
 - The graph describes future work. No TODO acceptance statement is a claim that the behavior is implemented.
 - BLOCKED nodes cannot run or satisfy dependencies. Existing partial work stays IN_PROGRESS until independent acceptance; executor test results alone do not establish DONE.
+- 15 Nov 2026 fields: a SUPERSEDED node carries superseded_by (node ids, or 'decision:' for an owner drop), reason (evidence, file:line) and salvage (what moved where); a carrier lists what it took over in 'absorbs'; deps_note records every dependency edit on the edge's owner; runs_on cloud|local, lane/size (cloud) and local_step (local) route open work; accepted {date, evidence} records the independent acceptance pass behind DONE.

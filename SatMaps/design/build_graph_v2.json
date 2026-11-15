@@ -15,7 +15,8 @@
   "V00E_HONEST_STATE_CONTRACT_2026-09-19.md",
   "INSTITUTIONAL_DESK_DIRECTION_2026-09-19.md",
   "SPEC_DESK_APPRENTICESHIP_20260921.md",
-  "CODING_BRIEF_DESK_APPRENTICESHIP_20260921.md"
+  "CODING_BRIEF_DESK_APPRENTICESHIP_20260921.md",
+  "BUILD_GRAPH_RECONCILE_2026-11-15.md"
  ],
  "status_values": [
   "TODO",
@@ -33,7 +34,8 @@
   "Experimental fields cannot influence eligibility, ranking, confidence, sizing or labels until their exact formula and frozen validation run have APPROVED state.",
   "Changing a formula, source contract, cohort, split, horizon, cost model or code version invalidates the prior approval and creates a new experiment version.",
   "The graph describes future work. No TODO acceptance statement is a claim that the behavior is implemented.",
-  "BLOCKED nodes cannot run or satisfy dependencies. Existing partial work stays IN_PROGRESS until independent acceptance; executor test results alone do not establish DONE."
+  "BLOCKED nodes cannot run or satisfy dependencies. Existing partial work stays IN_PROGRESS until independent acceptance; executor test results alone do not establish DONE.",
+  "15 Nov 2026 fields: a SUPERSEDED node carries superseded_by (node ids, or 'decision:' for an owner drop), reason (evidence, file:line) and salvage (what moved where); a carrier lists what it took over in 'absorbs'; deps_note records every dependency edit on the edge's owner; runs_on cloud|local, lane/size (cloud) and local_step (local) route open work; accepted {date, evidence} records the independent acceptance pass behind DONE."
  ],
  "nodes": [
   {
@@ -449,7 +451,7 @@
    "title": "Build Plan Dossier, simulated lifecycle, journal and Replay / AAR",
    "phase": "P3",
    "priority": 43,
-   "status": "IN_PROGRESS",
+   "status": "SUPERSEDED",
    "deps": [
     "V04",
     "V11",
@@ -471,7 +473,14 @@
     "Live Monitor watches only predeclared EOD plans for trigger, gap-through / no-chase, invalidation, safety and data state. It never sends orders; an unapproved source remains UNAVAILABLE.",
     "Dossier, EOD Desk, Risk Review, Replay / AAR and Weekend Review retain the full candidate set and filter trail, including no-trade and skipped candidates."
    ],
-   "evidence": "8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 14.54); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet)"
+   "evidence": "8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 14.54); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet)",
+   "superseded_from": "IN_PROGRESS",
+   "superseded_by": [
+    "PRETRADE_EXANTE_CHECKLIST",
+    "FWD_PAPER_LANES"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Owner, 2026-09-21 (SatMaps/TASKS.md:778 @287046b, verbatim): \"V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement. Older completed specifications and unfinished status entries below are preserved as history. Reactivate only by explicit owner decision.\" Same day (TASKS.md:772 @287046b): \"Drop the V2/game direction. ... do not start a replacement app or game-mechanics implementation.\" No later owner decision reactivates it (no TASKS.md entry after 21 Sep names it); the product since is the React app in SatMaps/web (thirteen clean screens, TASKS.md:304 @287046b).",
+   "salvage": "The v2.6 residual of the Plan Dossier (POLYDOC_V26_UI_LEDGER row 14.54, five pre-trade questions) is its own node PRETRADE_EXANTE_CHECKLIST; append-only decision + reveal records with stop/risk/gap as separate fields live in the forward paper ledgers (FWD_PAPER_LANES: finished rows never change)."
   },
   {
    "id": "V16",
@@ -499,6 +508,9 @@
     "Pinned comparisons synchronize a past-date cursor and show structure, liquidity, missing evidence, theme overlap, invalidation and filter trail with keyboard and reduced-motion parity.",
     "Gap-through, no-chase, lock, no-fill and same-bar ambiguity use the one V06 execution model. A replay never turns daily OHLC into an ACTUAL fill or a simulated plan into an order.",
     "Historical chapters may later measure process accuracy, evidence handling, task time and traceability. They cannot reward P&L, pressure activity or lock an analytical tool."
+   ],
+   "deps_note": [
+    "2026-11-15 V15 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it."
    ]
   },
   {
@@ -519,6 +531,9 @@
     "Breakout and failed-poke markers use correct event date, availability time and base identity with no future leakage.",
     "Historical base overlays read the canonical store and state whether the then-current predicate matched; analog and overlay consumers share one implementation.",
     "Rendered coordinates and accessible event lists match source events across gaps, nulls and long histories."
+   ],
+   "deps_note": [
+    "2026-11-15 V15 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it."
    ]
   },
   {
@@ -538,6 +553,9 @@
    "acceptance": [
     "T2 sparkline/gauge views declare exact series, dates, domains, units, gaps and experimental/approval state.",
     "Accessible tables/text provide equivalent values and missingness; charts do not imply institutional intent or interpolate missing observations."
+   ],
+   "deps_note": [
+    "2026-11-15 V15 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it."
    ]
   },
   {
@@ -567,6 +585,10 @@
     "Reduced motion preserves every analytical task; no idle animation remains; target-hardware frame and input timings meet the frozen V00A budgets on declared density.",
     "Representative beginner and pro users complete normal, no-trade, missing-data and unsafe-name tasks within the vision targets and correctly explain eligibility and invalidation.",
     "Failures record task, viewport, timing and correctness; visual polish alone cannot pass this node."
+   ],
+   "deps_note": [
+    "2026-11-15 V15 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it.",
+    "2026-11-15 V25 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it."
    ]
   },
   {
@@ -590,6 +612,10 @@
     "One approved disclosure specification defines T0 / T1 / T2 across EOD Desk, Live Monitor, Weekend Research / Investment Committee, Risk Review and Replay / AAR; it composes V25 declared-plan monitoring, density changes layout only and settings stay outside primary decisions.",
     "Every scalar, label or composite shows APPROVED version provenance or explicit EXPERIMENTAL / INSUFFICIENT / UNAVAILABLE state; hidden duplicates are removed and raw evidence remains inspectable.",
     "Live Monitor renders only predeclared-plan observations. An unapproved source is UNAVAILABLE; no working surface sends orders, claims fills or invents a live signal."
+   ],
+   "deps_note": [
+    "2026-11-15 V15 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it.",
+    "2026-11-15 V25 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it."
    ]
   },
   {
@@ -648,6 +674,10 @@
     "Generated offline artifact matches served functionality, source/security state and supported history with no network requests; payload/performance budgets pass.",
     "A rehearsed rollback restores the prior artifact and saved-state schema; release manifest pins code, data contract, experiments, assets and checks.",
     "Cutover remains blocked until all dependencies are DONE; parked V90/V91/V93/V94/V95/V96 and conditional earnings V21 do not block preservation of current authorized behavior. The release closure covers source licensing, the baseline-screen three-second recognition check, and every shipped honest state."
+   ],
+   "deps_note": [
+    "2026-11-15 V15 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it.",
+    "2026-11-15 V25 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it."
    ]
   },
   {
@@ -829,6 +859,10 @@
     "Core fixtures separately cover gap-through, same-bar trigger/stop ambiguity, LOCKED_MARKET, NO_FILL, FILL_UNKNOWN, MISSING history, STALE source, WRONG_SESSION, DUPLICATE_SESSION, BUILD_DEGRADED and UNAVAILABLE supply/heat.",
     "No matrix cell collapses ambiguous evidence into pass/fail or labels daily-OHLC modeling as ACTUAL. Every cell includes a non-color indicator and accessible equivalent.",
     "The matrix verifies the same append-only decision record, reveal attachment and T0 / T1 / T2 evidence/provenance statement through every working surface, including Live Monitor UNAVAILABLE for an unapproved source."
+   ],
+   "deps_note": [
+    "2026-11-15 V15 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it.",
+    "2026-11-15 V25 SUPERSEDED (V2 drop); edge kept as history: this node is DONE, so the queue never reads it."
    ]
   },
   {
@@ -890,7 +924,7 @@
    "title": "Build declared-plan Live Monitor with offline fixture and unavailable states",
    "phase": "P4",
    "priority": 54,
-   "status": "IN_PROGRESS",
+   "status": "SUPERSEDED",
    "deps": [
     "V00D",
     "V15",
@@ -906,7 +940,16 @@
     "The same append-only decision, planType, evidence/provenance statement and non-color accessible state render in Live Monitor, EOD Desk, Risk Review and Replay / AAR.",
     "Named live-source activation remains PARKED in V95 and nonblocking for release; daily OHLC remains MODELED or ambiguous, never ACTUAL fill evidence."
    ],
-   "evidence": "8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 14.56); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet)"
+   "evidence": "8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 14.56); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet)",
+   "superseded_from": "IN_PROGRESS",
+   "superseded_by": [
+    "RISK_DAY_LOCK_GUARD"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Owner, 2026-09-21 (SatMaps/TASKS.md:778 @287046b, verbatim): \"V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement. Older completed specifications and unfinished status entries below are preserved as history. Reactivate only by explicit owner decision.\" Same day (TASKS.md:772 @287046b): \"Drop the V2/game direction. ... do not start a replacement app or game-mechanics implementation.\" No later owner decision reactivates it (no TASKS.md entry after 21 Sep names it); the product since is the React app in SatMaps/web (thirteen clean screens, TASKS.md:304 @287046b). Live source V95 is PARKED.",
+   "salvage": "The v2.6 residual (POLYDOC_V26_UI_LEDGER row 14.56, sentinel / day lock) is its own node RISK_DAY_LOCK_GUARD; held positions vs plan already show on HOLDINGS (web/src/views/holdings/HoldingsClean.tsx).",
+   "deps_note": [
+    "2026-11-15 V15 SUPERSEDED together with this node; edge kept as history (both terminal)."
+   ]
   },
   {
    "id": "V28",
@@ -934,7 +977,7 @@
    "title": "Build the intraday trigger lane: Strong Start / Busted / Spot Burst rule engine (offline fixtures first)",
    "phase": "POST-CORE",
    "priority": 65,
-   "status": "IN_PROGRESS",
+   "status": "SUPERSEDED",
    "deps": [
     "V22"
    ],
@@ -948,7 +991,13 @@
     "Live mode requires the V95 owner activation; until then fixtures only, 200-symbol basket honesty (off-basket = 'not tracked live'), no pull-forward of parked live-feed work. Threshold conflict to resolve before calibration: the spec's max_gap_pct 0.10 ceiling vs the source guidance to avoid gaps already 5-6%.",
     "Provenance separation held (Manas core != Umang context; context downgrades a valid trade, never upgrades an invalid trigger); no desk-face additions: the lane lives in its own screen/block and must not grow the ticket/dossier density or the payload budget (reconciliation slice first)."
    ],
-   "evidence": "8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 2.02); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet)"
+   "evidence": "8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 2.02); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet)",
+   "superseded_from": "IN_PROGRESS",
+   "superseded_by": [
+    "EGE_W9"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Merged into EGE_W9, whose title names the same rules on Dhan minute bars: \"intraday teacher rules: ... Manas Strong Start / Busted (first 15 min)\" (build_graph_v2.json EGE_W9.title); PE_TEACHER_COVERAGE.evidence 2026-11-07: \"Strong Start/Busted ... intraday ones to EGE_W9\"; POLYDOC_V26_UI_LEDGER row 2.02 names EGE_W9 as the carrier.",
+   "salvage": "Carried to EGE_W9 (absorbs): the owner directive 2026-09-20 (deterministic PASS/FAIL/WATCH state machines decide, the LLM/UI only explains), config-driven UNCALIBRATED thresholds, offline fixtures first, and Spot Burst."
   },
   {
    "id": "V30",
@@ -977,7 +1026,7 @@
    "title": "NUANCE + SIGNAL LAYER: the vault tips compile into deterministic signals that refine selection and management",
    "phase": "POST-CORE",
    "priority": 70,
-   "status": "TODO",
+   "status": "SUPERSEDED",
    "deps": [
     "V28",
     "V30"
@@ -992,7 +1041,13 @@
     "The GURU FILE surface shows per name which nuances are in play and which filter each refined (words + citation, no colour-only cues); the full catalog stays reachable.",
     "No fabrication: a nuance that cannot be grounded verbatim in the vault does not ship. No P&L gamification anywhere.",
     "First slice = the nuances that already have a desk vocabulary home: Busted ordering (daily setup first), Big Red Day reclaim + its age/crossed exceptions, consolidation-vs-20DMA quality, extension staging (second-extension warning), plus explicit traceability wiring of the existing no-chase / wide-stop / thin-liquidity reasons back to their tips."
-   ]
+   ],
+   "superseded_from": "TODO",
+   "superseded_by": [
+    "PE_TEACHER_COVERAGE"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Replaced by PE_TEACHERS (DONE: \"decisions rows carry teacher, intended_state, mechanism; dispatcher fires only in intended states\") and PE_TEACHER_COVERAGE (design/research/teachers/RULE_IMPLEMENTATION_MAP.md:7 \"EOD-codable rules: 755\", each check cites rule ids): the vault/manual tips compiled as cited deterministic checks, which is the owner's 2026-09-21 \"signal layer\" ask.",
+   "salvage": "Carried to PE_TEACHER_COVERAGE (absorbs): the owner directive 2026-09-21 (\"so signal layer as well\") and the four first-slice nuances as rule ids: Busted ordering, Big Red Day reclaim, consolidation vs 20DMA quality, second-extension warning; plus traceability of no-chase / wide-stop / thin-liquidity reasons to their tips."
   },
   {
    "id": "PRESENTATION_ADAPTER",
@@ -1084,7 +1139,7 @@
    "title": "Desk v2: theme heat semantics - descriptive reducers, fixed scale, proposed detectors (display-only)",
    "phase": "POST-CORE",
    "priority": 30,
-   "status": "TODO",
+   "status": "SUPERSEDED",
    "deps": [
     "SELECTION_FABRIC",
     "ANALYTICS_REDUCERS"
@@ -1098,14 +1153,20 @@
     "One colour = one selected metric; colourScale metadata {metricKey,metricVersion,domain,transform,paletteVersion,cohortBasis,validFrom,validTo} fixed across time/drill/flat/pixel/iso/list within its version; min===max renders neutral single-value; missing metadata renders neutral tiles + 'scale unavailable: metadata missing'; coverage null when denominator unknown, never 0.",
     "HOT v0 / EMERGING v0 shipped only as PROPOSED/UNCALIBRATED display detectors with components and near misses; no label when coverage floor absent (INSUFFICIENT_DATA / MIXED honest states); never rank/filter/size/action.",
     "Pixel/isometric/list lenses produce identical metric values (parity); new test test_theme_heat_semantics.cjs (one metric drives colour; no silent rescale; coverage present; flat==lens values; selection syncs)."
-   ]
+   ],
+   "superseded_from": "TODO",
+   "superseded_by": [
+    "decision:owner 2026-09-21 V2 drop"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Owner, 2026-09-21 (SatMaps/TASKS.md:778 @287046b, verbatim): \"V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement. Older completed specifications and unfinished status entries below are preserved as history. Reactivate only by explicit owner decision.\" Same day (TASKS.md:772 @287046b): \"Drop the V2/game direction. ... do not start a replacement app or game-mechanics implementation.\" No later owner decision reactivates it (no TASKS.md entry after 21 Sep names it); the product since is the React app in SatMaps/web (thirteen clean screens, TASKS.md:304 @287046b). This node is part of the clean-slate design/desk_v2 replacement (sources SPEC_/CODING_BRIEF_DESK_APPRENTICESHIP_20260921.md).",
+   "salvage": "Carried to IMPECCABLE_RECHECK (absorbs): the fixed colour-scale rule (one metric per colour, no silent rescale, neutral when min == max) checked on the MAP/RADAR heat strips."
   },
   {
    "id": "PRACTICE_PIT",
    "title": "Desk v2: Practice apprenticeship on a declared PIT bundle + Career process exercises (no lockouts)",
    "phase": "POST-CORE",
    "priority": 35,
-   "status": "TODO",
+   "status": "SUPERSEDED",
    "deps": [
     "PRACTICE_VIEW"
    ],
@@ -1117,6 +1178,15 @@
     "One blind PIT candidate per session: source/date visibility indicator, chart/evidence rail, W/A/S decision, then evidence-labelled reveal and process rubric; no future bars or post-session membership reachable before reveal; reveal never edits the decision (SPEC practice element).",
     "Practice availability declared by bundle state, never faked; no daily requirement; no P&L/speed/streak score; career stages (Analyst/Trader/Desk Lead/PM/Founder) are process exercises that never lock Desk/research tools.",
     "New test test_practice_pit.cjs (future data unreachable before reveal; reveal does not mutate decision; no stage lockout)."
+   ],
+   "superseded_from": "TODO",
+   "superseded_by": [
+    "decision:owner 2026-09-21 V2 drop"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Owner, 2026-09-21 (SatMaps/TASKS.md:778 @287046b, verbatim): \"V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement. Older completed specifications and unfinished status entries below are preserved as history. Reactivate only by explicit owner decision.\" Same day (TASKS.md:772 @287046b): \"Drop the V2/game direction. ... do not start a replacement app or game-mechanics implementation.\" No later owner decision reactivates it (no TASKS.md entry after 21 Sep names it); the product since is the React app in SatMaps/web (thirteen clean screens, TASKS.md:304 @287046b). This node is part of the clean-slate design/desk_v2 replacement (sources SPEC_/CODING_BRIEF_DESK_APPRENTICESHIP_20260921.md).",
+   "salvage": "Nothing carried: a blind practice mode was never re-asked for by the owner.",
+   "deps_note": [
+    "2026-11-15 PRACTICE_VIEW SUPERSEDED together with this node; edge kept as history (both terminal)."
    ]
   },
   {
@@ -1124,7 +1194,7 @@
    "title": "Desk v2: human usability protocol (V00E matched-session) - artifact/human status recorded separately",
    "phase": "POST-CORE",
    "priority": 36,
-   "status": "TODO",
+   "status": "SUPERSEDED",
    "deps": [
     "PRACTICE_PIT"
    ],
@@ -1135,6 +1205,15 @@
    "acceptance": [
     "Run the V00E matched-session protocol against the completed Desk v2 artifact; record task time and decision error separately; directional conclusions only.",
     "Results remain UNVERIFIED until conducted; artifact ships labelled human-usability unverified; artifact-complete and human-verified status recorded separately (R5/R11)."
+   ],
+   "superseded_from": "TODO",
+   "superseded_by": [
+    "NAV_FIVE_PAGES"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Owner, 2026-09-21 (SatMaps/TASKS.md:778 @287046b, verbatim): \"V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement. Older completed specifications and unfinished status entries below are preserved as history. Reactivate only by explicit owner decision.\" Same day (TASKS.md:772 @287046b): \"Drop the V2/game direction. ... do not start a replacement app or game-mechanics implementation.\" No later owner decision reactivates it (no TASKS.md entry after 21 Sep names it); the product since is the React app in SatMaps/web (thirteen clean screens, TASKS.md:304 @287046b). This node is part of the clean-slate design/desk_v2 replacement (sources SPEC_/CODING_BRIEF_DESK_APPRENTICESHIP_20260921.md).",
+   "salvage": "Carried to NAV_FIVE_PAGES (acceptance): one timed owner-task walk on the five-page navigation.",
+   "deps_note": [
+    "2026-11-15 PRACTICE_PIT SUPERSEDED together with this node; edge kept as history (both terminal)."
    ]
   },
   {
@@ -1237,7 +1316,7 @@
    "title": "Desk v2: Live Monitor (observe predeclared plans only)",
    "phase": "POST-CORE",
    "priority": 31,
-   "status": "TODO",
+   "status": "SUPERSEDED",
    "deps": [
     "SELECTION_FABRIC"
    ],
@@ -1248,14 +1327,20 @@
    "acceptance": [
     "Reads adapted domain state only: plan status, trigger/invalidation conditions, approved source condition, last observed state, evidence timeline; no create-plan action; links back to the EOD decision.",
     "Source absence = UNAVAILABLE; no order/fill/chase/live-data implication; e2e monitor-subset green."
-   ]
+   ],
+   "superseded_from": "TODO",
+   "superseded_by": [
+    "decision:owner 2026-09-21 V2 drop"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Owner, 2026-09-21 (SatMaps/TASKS.md:778 @287046b, verbatim): \"V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement. Older completed specifications and unfinished status entries below are preserved as history. Reactivate only by explicit owner decision.\" Same day (TASKS.md:772 @287046b): \"Drop the V2/game direction. ... do not start a replacement app or game-mechanics implementation.\" No later owner decision reactivates it (no TASKS.md entry after 21 Sep names it); the product since is the React app in SatMaps/web (thirteen clean screens, TASKS.md:304 @287046b). This node is part of the clean-slate design/desk_v2 replacement (sources SPEC_/CODING_BRIEF_DESK_APPRENTICESHIP_20260921.md).",
+   "salvage": "Nothing new to carry: held names vs plan already show on HOLDINGS (web/src/views/holdings/HoldingsClean.tsx)."
   },
   {
    "id": "REVIEW_JOURNAL_LIBRARY",
    "title": "Desk v2: Weekend Review + Journal + Library (search-first, cited)",
    "phase": "POST-CORE",
    "priority": 32,
-   "status": "TODO",
+   "status": "SUPERSEDED",
    "deps": [
     "SELECTION_FABRIC"
    ],
@@ -1266,7 +1351,14 @@
    "acceptance": [
     "Weekend: decision timeline, frozen evidence, calibration/source cards, journal entries; review never mutates pre-reveal decision; decision/reveal linkage one-to-one.",
     "Library: search-first, cited, collapsible secondary reading - never a wall before a decision; e2e review/journal subset green."
-   ]
+   ],
+   "superseded_from": "TODO",
+   "superseded_by": [
+    "TR_REVIEW",
+    "LAB_FRIDAY_RULE_TRIAL"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Owner, 2026-09-21 (SatMaps/TASKS.md:778 @287046b, verbatim): \"V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement. Older completed specifications and unfinished status entries below are preserved as history. Reactivate only by explicit owner decision.\" Same day (TASKS.md:772 @287046b): \"Drop the V2/game direction. ... do not start a replacement app or game-mechanics implementation.\" No later owner decision reactivates it (no TASKS.md entry after 21 Sep names it); the product since is the React app in SatMaps/web (thirteen clean screens, TASKS.md:304 @287046b). This node is part of the clean-slate design/desk_v2 replacement (sources SPEC_/CODING_BRIEF_DESK_APPRENTICESHIP_20260921.md).",
+   "salvage": "The weekly review lives in TR_REVIEW (recent-calls review under PROOF) and LAB_FRIDAY_RULE_TRIAL (weekly blocked-signal card)."
   },
   {
    "id": "PRACTICE_PIT_BUNDLE",
@@ -1289,7 +1381,7 @@
    "title": "Desk v2: Practice session (blind PIT -> W/A/S -> labelled reveal + process rubric)",
    "phase": "POST-CORE",
    "priority": 34,
-   "status": "TODO",
+   "status": "SUPERSEDED",
    "deps": [
     "SELECTION_FABRIC",
     "PRACTICE_PIT_BUNDLE"
@@ -1301,7 +1393,13 @@
    "acceptance": [
     "One blind PIT candidate per session; source/date visibility indicator; chart/evidence rail; W/A/S; reveal AFTER pre-reveal decision only, evidence-labelled, never edits the decision; no P&L/speed/streak; no daily requirement.",
     "Practice availability declared by bundle state (never faked); career stages never lock Desk/research; tests/test_practice_pit.cjs RED-first green."
-   ]
+   ],
+   "superseded_from": "TODO",
+   "superseded_by": [
+    "decision:owner 2026-09-21 V2 drop"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Owner, 2026-09-21 (SatMaps/TASKS.md:778 @287046b, verbatim): \"V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement. Older completed specifications and unfinished status entries below are preserved as history. Reactivate only by explicit owner decision.\" Same day (TASKS.md:772 @287046b): \"Drop the V2/game direction. ... do not start a replacement app or game-mechanics implementation.\" No later owner decision reactivates it (no TASKS.md entry after 21 Sep names it); the product since is the React app in SatMaps/web (thirteen clean screens, TASKS.md:304 @287046b). This node is part of the clean-slate design/desk_v2 replacement (sources SPEC_/CODING_BRIEF_DESK_APPRENTICESHIP_20260921.md).",
+   "salvage": "Nothing carried."
   },
   {
    "id": "PRESENCE_ENGINE",
@@ -1371,7 +1469,9 @@
    ],
    "acceptance": [
     "design/data/presence_weights.json with fit date and n sessions; panel shows the fit date; a cell with rolling-12m lift <= 0 stops lighting | calendar-gated: needs >= 20 live scored hindcast sessions (not replay)"
-   ]
+   ],
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 8"
   },
   {
    "id": "CHOP_BACKTEST_PHASE1",
@@ -1406,7 +1506,9 @@
    ],
    "acceptance": [
     "Deferred until Presence hindcast has >= 20 live sessions; then evaluated against the deterministic ranking on the same as-of pool (DECISION_ENGINE section 6) | absorbs EGE_D (same investigator; EGE plan name)"
-   ]
+   ],
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 8"
   },
   {
    "id": "EGE_W0",
@@ -1453,7 +1555,9 @@
    "acceptance": [
     "Coverage + lag per feed recorded in feed_registry.json",
     "Fable §2.1 / §6 #9 safety feeds: (a) daily NSE price-band feed (2%/5%/10%/20%/no-band) replacing H==L circuit-lock heuristic; (b) corporate-action ex-date feed (splits/bonuses/rights/special dividends) so unadjusted ex-dates do not trigger false washout/breakout/stop events; (c) nightly refresh of fno_symbols.json (was static since 2026-09-16, required by auction.py); (d) surveillance.json staleness age check (< 5 days, enforced in replays too) + ASM-1 0.5x size cap on non-F&O names"
-   ]
+   ],
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 4"
   },
   {
    "id": "EGE_W3",
@@ -1581,7 +1685,15 @@
    ],
    "acceptance": [
     "minute fixtures; prereg intraday study (needs owner Dhan re-auth); BLOCKED until tools/dhan_token.py status = OK (owner runs Dhan Login.cmd)"
-   ]
+   ],
+   "absorbs": [
+    {
+     "from": "V29",
+     "item": "owner directive 2026-09-20: deterministic PASS/FAIL/WATCH state machines decide facts; LLM/UI only explains and never overrides a failed rule; thresholds config-driven and UNCALIBRATED until the falsification pass; offline fixtures first; Strong Start / Busted / Spot Burst"
+    }
+   ],
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 14"
   },
   {
    "id": "EGE_A",
@@ -1652,7 +1764,9 @@
    "acceptance": [
     "Beats simpler version on forward evidence",
     "EGE §M ML ranker rules: train only within pre-filtered structural candidate pools (never universe-wide stock-days), fit per family separately (never pooling opposite mean-reversion and breakout archetypes into linear models), exclude raw adr_pct from positive ranker scoring, and restrict flow/catalyst features to non-NaN coverage windows"
-   ]
+   ],
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 16"
   },
   {
    "id": "MASTER_REBUILD_PLAN",
@@ -1897,7 +2011,7 @@
    "title": "[Sonnet UI + Haiku] Screen fine-tune waves F3-F8 (SCREEN_EDGE_FINETUNE_PLAN_2026-11-01.md): wire K3-K7 engine outputs across TODAY, RADAR, MAP, MARKET, EP, IPO, FLOW, LAB, COMMAND, TONIGHT, HOLDINGS, and drawer overlays (all 12 tabs kept)",
    "phase": "RB4",
    "priority": 13,
-   "status": "IN_PROGRESS",
+   "status": "SUPERSEDED",
    "deps": [
     "RB_UI_WORKFLOW"
    ],
@@ -1908,7 +2022,13 @@
    "acceptance": [
     "Executes F3-F8 of SCREEN_EDGE_FINETUNE_PLAN_2026-11-01.md as engine nodes land (EGE_W3 structure.json, EGE_W5 DPC 6, RB_BATCH1_STUDY/RB_DIALS_B verdicts, RB_LANES ledgers, RB_PRESENCE_V2 6-dim bar, RRG)",
     "Every screen screenshot vs fine-tune done-tests; no regressed visual; honesty layer on every tab; N1-N24 gated on explicit owner OK"
-   ]
+   ],
+   "superseded_from": "IN_PROGRESS",
+   "superseded_by": [
+    "IMPECCABLE_RECHECK"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Clean-look rebuild of 12-13 Nov: TASKS.md:304 @287046b \"RADAR rebuilt natively in the clean look ... thirteen of thirteen screens native\"; clean is the default look (SatMaps/web/src/theme/init.ts:7, readLook() returns \"clean\" unless the viewer chose classic); TASKS.md:646 @287046b \"2026-11-10 DECISION: no further full UI/UX overhaul. The 12 screens are frozen after the open fix list\". Re-verified 15 Nov: verify_ep_clean 94/94 and verify_ipo_clean 96/96 on port 5300. Engine outputs that landed since reach screens through their own nodes (each CLOUD_DOABLE node carries its own screen acceptance).",
+   "salvage": "Accessibility residue in the UI_* nodes; the whole-screen recheck is IMPECCABLE_RECHECK."
   },
   {
    "id": "RB_UI_LAB_EVIDENCE",
@@ -1926,7 +2046,10 @@
    ],
    "acceptance": [
     "provenance file complete; second-reader diff empty; vision check; includes WASHOUT W5a, Payoff model, Router/Breadth replication, PA Dials funnel, and Batch 1 rows per SCREEN_EDGE_FINETUNE_PLAN §12"
-   ]
+   ],
+   "runs_on": "cloud",
+   "lane": 3,
+   "size": "S"
   },
   {
    "id": "RB_OPS",
@@ -1944,7 +2067,9 @@
    "acceptance": [
     "refresh_all.py runs in strict dependency order so decisions.json is built from same-session inputs (never stale from prior run); failed runs emit explicit BUILD_DEGRADED / STALE state, never 'no opportunities'",
     "Fable §2.1 operational fixes: (a) update web/tools/nse_holidays.json with 2027 NSE calendar and make stamps.is_trading_day fail-safe with explicit warning instead of raising a pipeline-halting exception on 2027-01-01; (b) wire nightly fno_symbols.json refresh and surveillance.json age check (< 5 days); (c) include auction-aware footprint_build refresh so on-disk footprint JSON strips never serve stale pre-auction LS"
-   ]
+   ],
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 2"
   },
   {
    "id": "RB_FINAL_AUDIT",
@@ -1954,7 +2079,6 @@
    "status": "TODO",
    "deps": [
     "RB_OPS",
-    "RB_UI_SCREENS",
     "RB_UI_LAB_EVIDENCE",
     "RB_PRESENCE_V2",
     "RB_DIALS_C",
@@ -1970,7 +2094,13 @@
    ],
    "acceptance": [
     "all four audits PASS with evidence files; open defects zero or parked with reason"
-   ]
+   ],
+   "deps_note": [
+    "2026-11-15 dropped RB_UI_SCREENS: RB_UI_SCREENS SUPERSEDED by the clean-look rebuild; screen state reaches this audit through IMPECCABLE_RECHECK, already a dependency."
+   ],
+   "runs_on": "cloud",
+   "lane": "after lanes 1-5",
+   "size": "L"
   },
   {
    "id": "PE_STATE",
@@ -2111,7 +2241,9 @@
    ],
    "acceptance": "state-conditioned event-time tests; N_eff; delisted included; trials logged",
    "claimed_by": "gpt-6.1-terra Codex subagent",
-   "evidence": "Parent verified chronology/censoring/cache repairs and synthetic counterexamples; full S4 historical IPO provenance and full S5 survival simulation remain unaccepted. Retrospective IPO identities do not establish a complete PIT universe. No sprint or forward-paper promotion. design/agent_briefs/TERRA_PE_TESTKIT_RESUME_2026-11-01.md; design/agent_briefs/PARENT_PE_RESUME_REVIEW_2026-11-01.md"
+   "evidence": "Parent verified chronology/censoring/cache repairs and synthetic counterexamples; full S4 historical IPO provenance and full S5 survival simulation remain unaccepted. Retrospective IPO identities do not establish a complete PIT universe. No sprint or forward-paper promotion. design/agent_briefs/TERRA_PE_TESTKIT_RESUME_2026-11-01.md; design/agent_briefs/PARENT_PE_RESUME_REVIEW_2026-11-01.md",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 9"
   },
   {
    "id": "PE_VLM",
@@ -2128,14 +2260,16 @@
     "POLYMORPHIC_DOC_ITEM_LEDGER_2026-11-01.md"
    ],
    "acceptance": "runs only 18:00-21:30 via owner-logged-in path; schema-validated output",
-   "evidence": "Dependency-ready only; owner-logged-in path and billing/login remain operational prerequisites. No paid model calls or fabricated VLM results were authorized by graph reconciliation."
+   "evidence": "Dependency-ready only; owner-logged-in path and billing/login remain operational prerequisites. No paid model calls or fabricated VLM results were authorized by graph reconciliation.",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 15"
   },
   {
    "id": "PE_UI",
    "title": "Surface router/phase, teacher:setup, intended state, mechanism, stage, IPO class, survival numbers in existing screens (no removals)",
    "phase": "PE-C",
    "priority": 11,
-   "status": "IN_PROGRESS",
+   "status": "SUPERSEDED",
    "deps": [
     "PE_STATE",
     "PE_TEACHERS",
@@ -2148,7 +2282,14 @@
    ],
    "acceptance": "Preserve all twelve tabs and native brutalist newsprint. OwnerNov4 prioritizes desktop: parent screenshots of complete screens and framed panels at1280/1600, light/dark; verify hover/focus/filter/clear/card/evidence/LAB/holdings chains and text scaling. Resolve desktop audit defects and accessible explanations before full acceptance; mobile-only repairs are parked.",
    "evidence": "Bounded native harmonization accepted; parent426 tests/typecheck/build and brush40->clear0->refocus40 plus filtered COMMAND/card verified. EP/IPO exports and study cards now exist. Teacher-chip LAB links, title-only explanations and broader interlink acceptance remain open. Nov3 audit found whole-page mobile nav/hero failures outside accepted panels. design/agent_briefs/PARENT_NATIVE_HARMONIZATION_2026-11-02.md; design/agent_briefs/LUNA_PE_UI_CONTINUE_2026-11-02.md; design/agent_briefs/PARENT_IMPECCABLE_REVIEW_2026-11-03.md",
-   "claimed_by": "gpt-6-luna Codex subagent (2026-11-02 continuation)"
+   "claimed_by": "gpt-6-luna Codex subagent (2026-11-02 continuation)",
+   "superseded_from": "IN_PROGRESS",
+   "superseded_by": [
+    "UI_PE_DISCLOSURES",
+    "IMPECCABLE_RECHECK"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Clean-look rebuild of 12-13 Nov: TASKS.md:304 @287046b \"RADAR rebuilt natively in the clean look ... thirteen of thirteen screens native\"; clean is the default look (SatMaps/web/src/theme/init.ts:7, readLook() returns \"clean\" unless the viewer chose classic); TASKS.md:646 @287046b \"2026-11-10 DECISION: no further full UI/UX overhaul. The 12 screens are frozen after the open fix list\". Re-verified 15 Nov: verify_ep_clean 94/94 and verify_ipo_clean 96/96 on port 5300.",
+   "salvage": "Open items from PE_UI.evidence (teacher-chip LAB links, title-only explanations) are UI_PE_DISCLOSURES' acceptance (\"teacher-to-LAB definition/evidence link\"); the light/dark desktop recheck is IMPECCABLE_RECHECK."
   },
   {
    "id": "PE_REVIEW_FIXES",
@@ -2174,7 +2315,7 @@
    "title": "Run sprints S1-S5 with tools/testlab/polykit (r5_run.main then r5_report.load_and_write); write design/research/PE_SPRINTS_S1_S5_2026-11-01.md and design/data/pe_forward_candidates.json",
    "phase": "PE-C",
    "priority": 12,
-   "status": "BLOCKED",
+   "status": "SUPERSEDED",
    "deps": [
     "PE_TESTKIT",
     "PE_REVIEW_FIXES"
@@ -2185,7 +2326,13 @@
    ],
    "acceptance": "tables per sprint x router state: lift vs matched control, N_eff, FDR q, verdict words (never REJECTED); forward candidates file",
    "brief": "design/agent_briefs/CODEX_PE_TESTKIT_R5_2026-11-01.md",
-   "evidence": "PE_REVIEW_FIXES accepted; PE_TESTKIT still blocked on full S4/S5 inputs and resource limits. No sprint results claimed."
+   "evidence": "PE_REVIEW_FIXES accepted; PE_TESTKIT still blocked on full S4/S5 inputs and resource limits. No sprint results claimed.",
+   "superseded_from": "BLOCKED",
+   "superseded_by": [
+    "LOCAL_2010_RERUN"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Answered by the audited studies of 13-14 Nov: design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:11 \"No edge is established.\"; they report lift vs matched (same-volatility) controls, BH q and the support rule by market state; design/RIDE_THE_WAVE_2026-11-14.md:15 \"96 recipes on 6 pools = 576 cells; after the correction for testing many cells (BH, q 0.10 or less) 0 survive\". PE_TESTKIT (its gate) is BLOCKED on local inputs.",
+   "salvage": "Carried to LOCAL_2010_RERUN (acceptance): teacher-setup x router-state sprint tables (lift vs matched control, N_eff, BH q, verdict words, never REJECTED) on the 2010 store; the forward-candidate role is filled by FWD_PAPER_LANES."
   },
   {
    "id": "PE_WRAPPERS_ASOF",
@@ -2202,7 +2349,9 @@
    ],
    "acceptance": "route table design/research/PE_WRAPPER_ROUTES.md; adapters in tools/testlab/polykit/ with no-look-ahead tests",
    "claimed_by": "gpt-6.1-terra Codex subagent",
-   "evidence": "Implemented immutable content-addressed forward snapshots, capture/known-by separation, atomic publication, direct Windows CLI and degraded nightly wiring. Executor12 archive/wiring+57 nightly-order tests; parent independent archive acceptance and full nightly remain outstanding. Current21B+2C;11futureA candidates only. No all21 real-bar parity or frozen-paper certification. design/agent_briefs/TERRA_PE_CONTINUE_REVIEW_2026-11-02.md; design/research/PE_WRAPPER_ROUTES.md"
+   "evidence": "Implemented immutable content-addressed forward snapshots, capture/known-by separation, atomic publication, direct Windows CLI and degraded nightly wiring. Executor12 archive/wiring+57 nightly-order tests; parent independent archive acceptance and full nightly remain outstanding. Current21B+2C;11futureA candidates only. No all21 real-bar parity or frozen-paper certification. design/agent_briefs/TERRA_PE_CONTINUE_REVIEW_2026-11-02.md; design/research/PE_WRAPPER_ROUTES.md",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 9"
   },
   {
    "id": "PE_TEACHER_COVERAGE",
@@ -2218,14 +2367,23 @@
     "design/handoffs/PE_BUILD_HANDOFF_FOR_OTHER_LLMS_2026-11-01.md"
    ],
    "acceptance": "map regenerated; each new check cites rule ids and has fire/no-fire/missing fixtures; partial branches remain PARTIAL and excluded from full-coverage numerators; no padding",
-   "evidence": "UM-061 single-inside-bar grading branch implemented as PARTIAL; optional absence is missing, not failure. Executor80 tests; map755 rules,143 code-mapped(not full manual implementation),255 including routine,1PARTIAL,2NOT_SCORED,497NOT_YET. Remaining compression branches and independent parent acceptance are open. design/agent_briefs/LUNA_PE_TEACHER_COVERAGE_2026-11-02.md | 2026-11-07: author's 'newly recovered' 10 rules are all already in design/research/teachers ledgers (built from the plaintext manuals on 1 Nov); 8 of 10 have no code: 2-at-2, UP/DOWN base, stock-nature quartet, 1/(m+1) de-risk, TLR, Landry breadth, Strong Start/Busted, emergency-stop dual trail, crowding context. Testable ones go to R3c (DS_R3C_TEACHER_EXITS_AXES_2026-11-07.md); intraday ones to EGE_W9."
+   "evidence": "UM-061 single-inside-bar grading branch implemented as PARTIAL; optional absence is missing, not failure. Executor80 tests; map755 rules,143 code-mapped(not full manual implementation),255 including routine,1PARTIAL,2NOT_SCORED,497NOT_YET. Remaining compression branches and independent parent acceptance are open. design/agent_briefs/LUNA_PE_TEACHER_COVERAGE_2026-11-02.md | 2026-11-07: author's 'newly recovered' 10 rules are all already in design/research/teachers ledgers (built from the plaintext manuals on 1 Nov); 8 of 10 have no code: 2-at-2, UP/DOWN base, stock-nature quartet, 1/(m+1) de-risk, TLR, Landry breadth, Strong Start/Busted, emergency-stop dual trail, crowding context. Testable ones go to R3c (DS_R3C_TEACHER_EXITS_AXES_2026-11-07.md); intraday ones to EGE_W9.",
+   "absorbs": [
+    {
+     "from": "V31",
+     "item": "owner directive 2026-09-21 'so signal layer as well': cited tips compile to deterministic predicates; first-slice nuances as rule ids: Busted ordering (daily setup first), Big Red Day reclaim (+ age/crossed exceptions), consolidation vs 20DMA quality, second-extension warning; no-chase / wide-stop / thin-liquidity reasons traced to their tips"
+    }
+   ],
+   "runs_on": "cloud",
+   "lane": 7,
+   "size": "L"
   },
   {
    "id": "EP_HORIZON_LADDER",
    "title": "EP/dEP outcome study by horizon D1/D3/D5/D10/D20 (+D60 as drift) from FILLABLE entries (day-2 open; buy-stop above day-1 high), MFE before a day-1-low break, share reaching +2 ADR before the stop, split by router state x gap bucket x shape; EP card shows the ladder instead of one 20-day dot",
    "phase": "PE-C",
    "priority": 15,
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "deps": [
     "PE_STATE"
    ],
@@ -2235,14 +2393,18 @@
    ],
    "acceptance": "ep.json study.ladder; EP card = horizon ladder per gap bucket with a state toggle. Owner 2026-11-01: is 30 days the right checkpoint for EP/dEP?",
    "evidence": "Refreshed ep.json has120 ladder cells and705 price-pattern events;166 confirmedEP/144Thrust/395Unknown provenance, not705 confirmed catalysts. Fill partitions and three raw-bar examples independently checked; current/UNKNOWN study cards visually checked. Persisted router coverage is sparse; full cohort/eligibility and interlink acceptance remain open. design/agent_briefs/LUNA_PE_STUDIES_CONTINUE_2026-11-02.md; design/agent_briefs/PARENT_EP_THREE_EVENT_CHECK_2026-11-01.json; design/agent_briefs/PARENT_NATIVE_HARMONIZATION_2026-11-02.md",
-   "claimed_by": "gpt-6-luna Codex subagent (2026-11-02 continuation)"
+   "claimed_by": "gpt-6-luna Codex subagent (2026-11-02 continuation)",
+   "accepted": {
+    "date": "2026-11-15",
+    "evidence": "Independent acceptance 2026-11-15 (applier, not the executor). (1) web/public/data/ep.json study.ladder present: schema ep-horizon-ladder.v1, horizons D1/D3/D5/D10/D20/D60, gap buckets <6/6-8/8-12/12-20/20+%, shapes, router states, fills day2_open + day2_high_touch, MFE, +2 ADR before a close below the day-1 low; 120 cells; partitions re-summed (n_filled+unfilled+missing+execution_missing = n_candidates in every cell and fill, per-horizon n <= n_filled: 0 violations; EP 707 = event_provenance count). (2) Three raw-bar checks re-run on web/public/data/ep_series: LTTS 2026-10-21, HBLENGINE 2026-10-16, TARIL: day-2 open entry, D1 and D5 return and MFE reproduce design/agent_briefs/PARENT_EP_THREE_EVENT_CHECK_2026-11-01.json to 4 decimals. (3) Rendered on the clean EP page (port 5300): card EC-MULT draws four gap panels with a point per horizon; toggle 'This mood' -> data-view state ('in this state · bumpy (choppy days) · bought at the next open · Jun 2024-Nov 2026'), 'Every mood' -> data-view all (one line per mood); no page error; verify_ep_clean.cjs 94/94 PASS. (4) The owner's 30-day question is answered by the ladder itself (1d / 1w / 1m / 3m on the same panel). Caveats kept: catalyst provenance EP 169 / Thrust 149 / Unknown 389 of 707 price-pattern events; ladder MFE runs to the horizon close, not only up to a day-1-low break as the title words it; evidence_status UNPROVEN."
+   }
   },
   {
    "id": "IPO_OUTCOME_STUDY",
    "title": "IPO-base outcome study, same design as EP_HORIZON_LADDER: per Chhirag class x listing-age bucket x router state; fillable entries at base breakout / initial-high breakout; horizons D3/D5/D10/D20/D40; MFE; share reaching +2 ADR before the base low; IPO screen card \"what usually happens after this base\"",
    "phase": "PE-C",
    "priority": 16,
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "deps": [
     "PE_IPO",
     "PE_STATE"
@@ -2253,23 +2415,35 @@
    ],
    "acceptance": "ipo.json study block; card on the IPO screen. Owner 2026-11-01: why is there no such study for IPO bases?",
    "evidence": "Real export and shared IPO card implemented:239 retrospective identities,192 cells,20373 repeated signal attempts,177 state-known and20196UNKNOWN_HISTORY. Parent verified denominator partitions and three raw-bar arithmetic examples. Default producer dispatch test passes; full default producer/nightly not run. Listing provenance incomplete, not PIT-certified; class not benchmark-conditioned. Integration/cohort acceptance remains open. design/agent_briefs/LUNA_PE_STUDIES_CONTINUE_2026-11-02.md; design/agent_briefs/PARENT_IPO_THREE_EVENT_CHECK_2026-11-02.json; design/agent_briefs/PARENT_NATIVE_HARMONIZATION_2026-11-02.md | 2026-11-04: SEL_VS_RANDOM ipo:SHALLOW_NARROW PROMISING-IN-STATE CHOPPY +0.68 / EXPANDING +1.12 ADR (D20); 2016-26 base-breakout test +0.20R vs seasoned +0.11R vs random twin +0.06R (cohort rebuild needed). Next study folds into AR_R3_CHOP_STUDIES.",
-   "claimed_by": "gpt-6-luna Codex subagent (2026-11-02 continuation)"
+   "claimed_by": "gpt-6-luna Codex subagent (2026-11-02 continuation)",
+   "accepted": {
+    "date": "2026-11-15",
+    "evidence": "Independent acceptance 2026-11-15 (applier). (1) web/public/data/ipo.json study.ladder present: schema ipo-outcome-ladder-1, classes x age buckets x router states x signal types (base / initial-high breakout), horizons D3-D40, MFE, +2 ADR before base low; 192 cells; partitions re-summed: 0 violations, 463 candidates = 463 events. (2) Three raw-bar fill checks on web/public/data/ipo_series (random seed 15 among the 27 filled events with a series file): MILKYMIST 2026-09-22 -> fill 09-23 at max(open 307.0, trigger 304.7) = 307.0, high 317.25 touches; STEAMHOUSE 10-16 -> 10-19 at 133.33 (open 130.3, high 136.17); RAMBHAJO 09-07 -> 09-08 at 279.33 (open 273.01, high 283.95): all equal the payload entry_price. (3) Rendered: clean IPO page, last card IC-MORE, drawer 'After a breakout' opens section IPO-OUTCOME-HORIZONS ('What happens after this setup?', age / entry / router state / signal type / measure selectors, class x horizon table with n per cell, 'Past IPOs, not live-tested'); verify_ipo_clean.cjs 96/96 PASS; no page error. Caveat kept: listing cohort retrospective, not point-in-time certified."
+   }
   },
   {
    "id": "PE_FORWARD_PAPER",
    "title": "Freeze PROMISING-IN-STATE triples from design/data/pe_forward_candidates.json as forward-paper lanes, score nightly, show on LAB",
    "phase": "PE-C",
    "priority": 17,
-   "status": "TODO",
-   "deps": [
-    "PE_SPRINTS"
-   ],
+   "status": "SUPERSEDED",
+   "deps": [],
    "sources": [
     "design/POLYMORPHIC_ENGINE_INTEGRATION_PLAN_2026-11-01.md",
     "design/handoffs/PE_BUILD_HANDOFF_FOR_OTHER_LLMS_2026-11-01.md"
    ],
    "acceptance": "lanes frozen pre-session; nightly scoring; LAB table",
-   "evidence": "Still dependency-gated on blocked sprints. Retrospective archives and studies do not authorize frozen forward-paper lanes."
+   "evidence": "Still dependency-gated on blocked sprints. Retrospective archives and studies do not authorize frozen forward-paper lanes.",
+   "superseded_from": "TODO",
+   "superseded_by": [
+    "FWD_PAPER_LANES",
+    "FWD_PAPER_PROOF_PAGE"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Replaced by the 14 forward lanes frozen 12-14 Nov and scored every evening by web/tools/cloud_sync.py (steps 4, 6, 7, 8: paper_ledger, paper_ledger_asym, paper_ledger_who, paper_ledger_wave); each lane carries its read rule in its file (e.g. web/public/data/paper_ledger.json _meta.read_rule).",
+   "salvage": "Its LAB table is FWD_PAPER_PROOF_PAGE; the frozen lanes are FWD_PAPER_LANES.",
+   "deps_note": [
+    "2026-11-15 dropped PE_SPRINTS: both SUPERSEDED 15 Nov; the lanes now come from the audited studies (FWD_PAPER_LANES)."
+   ]
   },
   {
    "id": "TR_CALL_AUDIT",
@@ -2285,7 +2459,10 @@
     "design/TRACK_RECORD_FEEDBACK_PLAN_2026-11-04.md"
    ],
    "acceptance": "Reuse existing score_calls/build_track_record producers. Define positive-return rate, target-before-stop and net profitable filled-trade rate separately, including horizon/price basis/costs/maturity. Audit published timestamps versus retrospective replay/snapshots and preserve immutable records. Reconcile legacy E3 touch versus lane trade-through versions; independently reproduce sample outcomes and denominators. Missing provenance/fill/cost evidence remains unavailable.",
-   "evidence": "OwnerNov4 requested recent-call review as a weakness-and-patch feedback loop. Legacy Track Record tab exists; stored %up and daily fill-relative close scores are different metrics. No new implementation or hit-rate claim."
+   "evidence": "OwnerNov4 requested recent-call review as a weakness-and-patch feedback loop. Legacy Track Record tab exists; stored %up and daily fill-relative close scores are different metrics. No new implementation or hit-rate claim.",
+   "runs_on": "cloud",
+   "lane": 5,
+   "size": "M"
   },
   {
    "id": "TR_REVIEW",
@@ -2300,7 +2477,10 @@
    "sources": [
     "design/TRACK_RECORD_FEEDBACK_PLAN_2026-11-04.md"
    ],
-   "acceptance": "Native-newsprint LAB/list/card links to recent-session call review with provenance-tier,setup/teacher,state,version,maturity filters where supported. Show explicit metric/count denominators, return/MFE/MAE/expectancy/cost coverage and source calls; portfolio drawdown requires declared capital model. Parent screenshots1280/1600 light/dark, keyboard and back/filter/card chain; no second scoring implementation or fabricated missing inputs."
+   "acceptance": "Native-newsprint LAB/list/card links to recent-session call review with provenance-tier,setup/teacher,state,version,maturity filters where supported. Show explicit metric/count denominators, return/MFE/MAE/expectancy/cost coverage and source calls; portfolio drawdown requires declared capital model. Parent screenshots1280/1600 light/dark, keyboard and back/filter/card chain; no second scoring implementation or fabricated missing inputs.",
+   "runs_on": "cloud",
+   "lane": 5,
+   "size": "M"
   },
   {
    "id": "TR_WEAKNESS_DIAGNOSTICS",
@@ -2315,7 +2495,10 @@
    "sources": [
     "design/TRACK_RECORD_FEEDBACK_PLAN_2026-11-04.md"
    ],
-   "acceptance": "Source-backed breakdown by supported setup/teacher/state/entry-style/liquidity/evidence fields; distinguish observations from causal hypotheses. Include counts,correlated-event caveats,uncertainty and declared matched controls/costs. Rank review candidates by net impact and evidence, with call links/counterevidence and independent arithmetic check. Linked desktop diagnostic view; insufficient cohorts remain insufficient. No automatic rule,selection or sizing change."
+   "acceptance": "Source-backed breakdown by supported setup/teacher/state/entry-style/liquidity/evidence fields; distinguish observations from causal hypotheses. Include counts,correlated-event caveats,uncertainty and declared matched controls/costs. Rank review candidates by net impact and evidence, with call links/counterevidence and independent arithmetic check. Linked desktop diagnostic view; insufficient cohorts remain insufficient. No automatic rule,selection or sizing change.",
+   "runs_on": "cloud",
+   "lane": 5,
+   "size": "M"
   },
   {
    "id": "TR_PATCH_VALIDATION",
@@ -2330,7 +2513,10 @@
    "sources": [
     "design/TRACK_RECORD_FEEDBACK_PLAN_2026-11-04.md"
    ],
-   "acceptance": "Existing experiment ledger records versioned hypothesis,baseline,one intended change,controls,source/code/costs and predeclared adoption/rollback criteria. Regressions+appropriate chronological validation; no spent holdout reuse, ambiguous fill invention or PE testkit/sprint/forward-paper gate bypass. Demonstrate reproducible comparison and guarded pending/insufficient/decision/monitoring paths. Later-session or forward-paper evidence precedes any authorized adoption; workflow DONE is not candidate approval."
+   "acceptance": "Existing experiment ledger records versioned hypothesis,baseline,one intended change,controls,source/code/costs and predeclared adoption/rollback criteria. Regressions+appropriate chronological validation; no spent holdout reuse, ambiguous fill invention or PE testkit/sprint/forward-paper gate bypass. Demonstrate reproducible comparison and guarded pending/insufficient/decision/monitoring paths. Later-session or forward-paper evidence precedes any authorized adoption; workflow DONE is not candidate approval.",
+   "runs_on": "cloud",
+   "lane": 5,
+   "size": "S"
   },
   {
    "id": "IMPECCABLE_AUDIT_20261103",
@@ -2389,7 +2575,10 @@
     "design/agent_briefs/TERRA_IMPECCABLE_AUDIT_2026-11-03.md"
    ],
    "acceptance": "Measure rendered dry-volume text/background at>=4.5:1 in light and dark, including highlighted rows. Preserve status meaning using native tokens; retain before/after screenshot and independent contrast calculation.",
-   "evidence": "Unfixed; light12px rgb(0,122,80) on rgb(236,231,218) independently measures4.361757:1. Do not claim the dark pair has this failure."
+   "evidence": "Unfixed; light12px rgb(0,122,80) on rgb(236,231,218) independently measures4.361757:1. Do not claim the dark pair has this failure.",
+   "runs_on": "cloud",
+   "lane": 4,
+   "size": "S"
   },
   {
    "id": "UI_GROUP_KEYBOARD",
@@ -2404,7 +2593,10 @@
     "design/agent_briefs/TERRA_IMPECCABLE_AUDIT_2026-11-03.md"
    ],
    "acceptance": "First reproduce source-confirmed click-only headers/rows in a group drawer. Native keyboard controls sort and open members; preserve table semantics/aria-sort and verify focus return with a real browser. Record runtime evidence without claiming existing reproduction.",
-   "evidence": "Unfixed; EdgeDrawer.tsx group th/tr onClick without focus/keyboard controls. Parent drawer attempts were intercepted by overlapping constellation marks; runtime reproduction remains open."
+   "evidence": "Unfixed; EdgeDrawer.tsx group th/tr onClick without focus/keyboard controls. Parent drawer attempts were intercepted by overlapping constellation marks; runtime reproduction remains open.",
+   "runs_on": "cloud",
+   "lane": 4,
+   "size": "S"
   },
   {
    "id": "UI_OHLC_KEYBOARD",
@@ -2419,7 +2611,10 @@
     "design/agent_briefs/TERRA_IMPECCABLE_AUDIT_2026-11-03.md"
    ],
    "acceptance": "Audit existing equivalent data first. If absent, provide keyboard-indexed day readout or semantic OHLC table and verify exact values against mouse readout in stock/EP/IPO panes. Do not change settled chart opacity from an entrance-animation screenshot.",
-   "evidence": "Open access gap; F17Candlestick crosshair is mouse-driven. Full equivalent-data audit not completed; no categorical WCAG failure claimed. Settled price-chart contrast is legible."
+   "evidence": "Open access gap; F17Candlestick crosshair is mouse-driven. Full equivalent-data audit not completed; no categorical WCAG failure claimed. Settled price-chart contrast is legible.",
+   "runs_on": "cloud",
+   "lane": 4,
+   "size": "S"
   },
   {
    "id": "UI_PE_DISCLOSURES",
@@ -2435,7 +2630,10 @@
     "design/PE_UI_INTERLINK_SPEC_2026-11-01.md"
    ],
    "acceptance": "Hidden teacher names, exit alternatives and sizing breakdowns have explicit keyboard/touch-accessible disclosure; verify focus, content parity and teacher-to-LAB definition/evidence link. Preserve trading policy and compact native composition.",
-   "evidence": "Unfixed; PeLinks title attributes on nonfocusable spans are not a dependable disclosure path."
+   "evidence": "Unfixed; PeLinks title attributes on nonfocusable spans are not a dependable disclosure path.",
+   "runs_on": "cloud",
+   "lane": 4,
+   "size": "S"
   },
   {
    "id": "UI_STARTUP_PROFILE",
@@ -2450,7 +2648,10 @@
     "design/agent_briefs/TERRA_IMPECCABLE_AUDIT_2026-11-03.md"
    ],
    "acceptance": "Record cold/warm startup baseline, transfer/parse/render evidence and environment. Evaluate route splitting only against measured benefit; retain navigation/state regression checks and log an evidence-based keep/change decision. Bundle size alone is not a load-time failure.",
-   "evidence": "Open; audit measured one eager2675742-byte JS asset, not user-perceived latency. No optimization has been applied."
+   "evidence": "Open; audit measured one eager2675742-byte JS asset, not user-perceived latency. No optimization has been applied.",
+   "runs_on": "cloud",
+   "lane": 4,
+   "size": "S"
   },
   {
    "id": "IMPECCABLE_RECHECK",
@@ -2466,7 +2667,6 @@
     "UI_OHLC_KEYBOARD",
     "UI_PE_DISCLOSURES",
     "UI_STARTUP_PROFILE",
-    "PE_UI",
     "EP_HORIZON_LADDER",
     "IPO_OUTCOME_STUDY"
    ],
@@ -2474,7 +2674,20 @@
     "design/agent_briefs/TERRA_IMPECCABLE_AUDIT_2026-11-03.md",
     "design/agent_briefs/PARENT_IMPECCABLE_REVIEW_2026-11-03.md"
    ],
-   "acceptance": "OwnerNov4 desktop scope: delta recheck with complete1280/1600 light/dark screens, populated/empty studies, keyboard,200percent text scaling and full interlink chain. Mobile-only nav/hero nodes are parked and do not gate desktop acceptance. Preserve audit history and report scoped scores without implying mobile or whole-product WCAG certification. Preserve native newsprint and every route."
+   "acceptance": "OwnerNov4 desktop scope: delta recheck with complete1280/1600 light/dark screens, populated/empty studies, keyboard,200percent text scaling and full interlink chain. Mobile-only nav/hero nodes are parked and do not gate desktop acceptance. Preserve audit history and report scoped scores without implying mobile or whole-product WCAG certification. Preserve native newsprint and every route.",
+   "absorbs": [
+    {
+     "from": "THEME_HEAT_SEMANTICS",
+     "item": "MAP/RADAR heat strips: one metric per colour, no silent rescale, neutral colour when min == max"
+    }
+   ],
+   "deps_note": [
+    "2026-11-15 dropped PE_UI: PE_UI SUPERSEDED; its open items are UI_PE_DISCLOSURES, already a dependency.",
+    "2026-11-15 kept EP_HORIZON_LADDER and IPO_OUTCOME_STUDY (reconcile proposed dropping them): both are DONE after the independent acceptance pass, so they are satisfied and stay as real inputs (the recheck covers their study cards)."
+   ],
+   "runs_on": "cloud",
+   "lane": 4,
+   "size": "M"
   },
   {
    "id": "YOUNG_IPO_BLINDSPOTS",
@@ -2491,7 +2704,9 @@
     "design/handoffs/PE_BUILD_HANDOFF_FOR_OTHER_LLMS_2026-11-01.md"
    ],
    "acceptance": "5 verified causes fixed as versioned rule IPO_YOUNG_V1 (old behaviour kept); new fields EXPERIMENTAL/attention-only; ZETWERK/JPL/TONBO/RENTOMOJO before->after for session 2026-11-03; no-look-ahead tests. Owner 2026-11-04: would Zetwerk, JPL, Tonbo, Rentomojo be caught on top priority?",
-   "brief": "design/agent_briefs/YOUNG_IPO_BLINDSPOTS_2026-11-04.md"
+   "brief": "design/agent_briefs/YOUNG_IPO_BLINDSPOTS_2026-11-04.md",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 5"
   },
   {
    "id": "AR_R0_REGIME_2010",
@@ -2574,14 +2789,16 @@
     "design/research/ALPHA_RESEARCH_PLAN_2026-11-04.md",
     "design/research/MARKET_MODEL_HOLISTIC_2026-11-04.md"
    ],
-   "acceptance": "feature table: signal vs noise in chop, with CIs"
+   "acceptance": "feature table: signal vs noise in chop, with CIs",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 11"
   },
   {
    "id": "AR_R4_EDGE_BOOK",
    "title": "Edge book to lane definitions for forward paper (state-routed setups with mechanics and sizing)",
    "phase": "AR",
    "priority": 6,
-   "status": "TODO",
+   "status": "SUPERSEDED",
    "deps": [
     "AR_R3_CHOP_STUDIES",
     "AR_R3B_ABLATION"
@@ -2590,7 +2807,14 @@
     "design/research/ALPHA_RESEARCH_PLAN_2026-11-04.md",
     "design/research/MARKET_MODEL_HOLISTIC_2026-11-04.md"
    ],
-   "acceptance": "each lane: state, setup, entry/stop/exit, size rule, evidence cell, forward-paper promotion bar; wired via PE_FORWARD_PAPER"
+   "acceptance": "each lane: state, setup, entry/stop/exit, size rule, evidence cell, forward-paper promotion bar; wired via PE_FORWARD_PAPER",
+   "superseded_from": "TODO",
+   "superseded_by": [
+    "POLY_READ_ENGINE",
+    "FWD_PAPER_LANES"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Replaced by poly_read playbooks (web/public/data/poly_read.json playbooks + rows[].plan/evidence: state, setup, plan levels, audited evidence; audited 14 Nov, git 9f40358), web/public/data/edge_book.json (families, entry_words, exit_words) and the frozen lanes whose read rules are the promotion bar.",
+   "salvage": "The per-lane promotion bar is each forward ledger's read rule (FWD_PAPER_LANES)."
   },
   {
    "id": "UX_P0_DATA_TRUTH",
@@ -2626,14 +2850,18 @@
    "title": "IPO lane live: lane ledger for IPO windows / Chhirag classes; class + evidence word on each IPO row",
    "phase": "UX",
    "priority": 3,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "UX_P0_DATA_TRUTH"
    ],
    "sources": [
     "design/UX_DIRECTOR_AUDIT_2026-11-05.md"
    ],
-   "acceptance": "LAB shows IPO lane with frozen rows; IPO rows show class and PROMISING-IN-STATE where earned"
+   "acceptance": "LAB shows IPO lane with frozen rows; IPO rows show class and PROMISING-IN-STATE where earned",
+   "accepted": {
+    "date": "2026-11-15",
+    "evidence": "Independent acceptance 2026-11-15 (applier). (1) LAB shows the IPO lanes with frozen rows: on the clean LAB page (port 5300) the ladder dots carry 'Ipo arch (Chhirag) (CHHIRAG:CHHIRAG_IPO_ARCH) · UNTESTED · 10 paper entries frozen, 10 open, 0 filled' and 'Ipo setup tag (Chhirag) (CHHIRAG:CHHIRAG_IPO_SETUP_TAG) · 19 frozen ...', plus IPO_WINDOW and IPO_SHALLOW_NARROW; source web/public/data/lane_ledgers.json lanes n_frozen 10 / 19. (2) IPO rows show the class: near-high cards read 'Shallow wide', 'IPO flag', 'Deep narrow', 'Deep wide'; the All-listings drawer rows carry the class word. (3) 'PROMISING-IN-STATE where earned': per the later owner rule (8 Nov) the evidence word renders in LAB and on hover and tool screens show the verdict word (design/UX_DIRECTOR_AUDIT_2026-11-08.md:81 \"evidence words render in LAB and on hover; tool screens render the verdict word\"; CLAUDE.md memory index); IPO cards show verdict words (Setup ready / Watch / Wait) and the shallow-narrow lane by mood. Caveat: both IPO lanes n_filled 0 (frozen, not yet scored)."
+   }
   },
   {
    "id": "UX_P1_FLOW_PANEL",
@@ -2650,21 +2878,29 @@
     "design/research/POLYDOC_V2_AUTHOR_REPLY_RECONCILED_2026-11-07.md"
    ],
    "acceptance": "panel answers 'who is buying, who is selling, where' in 3 seconds; screenshot review",
-   "evidence": " | Author batch 3 (8 Nov) ux_p1_flow_panel.py ADAPTED (ledger §7): four strips + governance banner; no default MF cash numbers (NOT-COVERED until AMFI split feed); TSX + wireframe + screenshot required. Brief DS_FLOW_BACKFILL_P1_2026-11-08.md part C. Queued behind part A-B. | 8 Nov 11:00 PARTIAL (IN_PROGRESS). FlowPanel.tsx + flow-panel.css + FlowPanel.test.tsx (3 vitest pass) under web/src/views/market; payload web/tools/flow_panel_payload.py with NOT-COVERED paths (MF: AMFI feed not built), block tiers lt10cr/10-50cr/ge50cr; WIREFRAMES.md flow block created (file did not exist); screenshots 1600x1000 (rupees/turnover) + 390 in _shots_flowp1, browser_checks errors []; no blue. Gaps: FII/DII 20-day bars render NOT-COVERED while the heading says 20 sessions (payload gives one session per side); cap-tier strip is one sentence; read copy says foreign investors 'hold 24.6%' of index futures (should be 'of contracts are long'); existing MARKET tile 'FII CASH NET' shows today's value without a coverage label; mobile 390 top-nav overlap is pre-existing; tsc output never captured (OOM). All in the P1B finisher brief."
+   "evidence": " | Author batch 3 (8 Nov) ux_p1_flow_panel.py ADAPTED (ledger §7): four strips + governance banner; no default MF cash numbers (NOT-COVERED until AMFI split feed); TSX + wireframe + screenshot required. Brief DS_FLOW_BACKFILL_P1_2026-11-08.md part C. Queued behind part A-B. | 8 Nov 11:00 PARTIAL (IN_PROGRESS). FlowPanel.tsx + flow-panel.css + FlowPanel.test.tsx (3 vitest pass) under web/src/views/market; payload web/tools/flow_panel_payload.py with NOT-COVERED paths (MF: AMFI feed not built), block tiers lt10cr/10-50cr/ge50cr; WIREFRAMES.md flow block created (file did not exist); screenshots 1600x1000 (rupees/turnover) + 390 in _shots_flowp1, browser_checks errors []; no blue. Gaps: FII/DII 20-day bars render NOT-COVERED while the heading says 20 sessions (payload gives one session per side); cap-tier strip is one sentence; read copy says foreign investors 'hold 24.6%' of index futures (should be 'of contracts are long'); existing MARKET tile 'FII CASH NET' shows today's value without a coverage label; mobile 390 top-nav overlap is pre-existing; tsc output never captured (OOM). All in the P1B finisher brief.",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 10"
   },
   {
    "id": "UX_P2_POLISH",
    "title": "Layout/jargon/overload pass: MARKET hero clip, LAB ID overprint, TODAY INFLOW collision, TONIGHT/COMMAND dead space, plain words with hover jargon, grouped TODAY sorts, MARKET setup grid grouped, RADAR headline/badge agreement",
    "phase": "UX",
    "priority": 5,
-   "status": "TODO",
+   "status": "SUPERSEDED",
    "deps": [
     "UX_P0_DATA_TRUTH"
    ],
    "sources": [
     "design/UX_DIRECTOR_AUDIT_2026-11-05.md"
    ],
-   "acceptance": "before/after screenshots of every touched tab at 1600x1000; nothing removed"
+   "acceptance": "before/after screenshots of every touched tab at 1600x1000; nothing removed",
+   "superseded_from": "TODO",
+   "superseded_by": [
+    "IMPECCABLE_RECHECK"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Clean-look rebuild of 12-13 Nov: TASKS.md:304 @287046b \"RADAR rebuilt natively in the clean look ... thirteen of thirteen screens native\"; clean is the default look (SatMaps/web/src/theme/init.ts:7, readLook() returns \"clean\" unless the viewer chose classic); TASKS.md:646 @287046b \"2026-11-10 DECISION: no further full UI/UX overhaul. The 12 screens are frozen after the open fix list\". Re-verified 15 Nov: verify_ep_clean 94/94 and verify_ipo_clean 96/96 on port 5300. The 5 Nov layout items (MARKET hero clip, LAB ID overprint, TODAY INFLOW collision, ...) were on the classic faces that the clean rebuild replaced.",
+   "salvage": "Nothing carried beyond the IMPECCABLE_RECHECK pass over the clean screens."
   },
   {
    "id": "PRESENCE_DVWAP120",
@@ -2677,7 +2913,10 @@
     "design/research/POLYDOC_V2_SECTIONS_9_11_READINESS_2026-11-07.md"
    ],
    "acceptance": "as-of feature in footprint.py with no-look-ahead test; chip on presence rows; R3 reports lift by this axis",
-   "evidence": " | Author chip module (8 Nov) ADAPTED into brief P3: avg_price added to the store, chip states, absorption score UNTESTED; study already carries dvwap120 axis. | 8 Nov 16:20 shadow build landed (DATA_POLY_LAYER); on-screen delivery via SETUPS v2 / COMMAND."
+   "evidence": " | Author chip module (8 Nov) ADAPTED into brief P3: avg_price added to the store, chip states, absorption score UNTESTED; study already carries dvwap120 axis. | 8 Nov 16:20 shadow build landed (DATA_POLY_LAYER); on-screen delivery via SETUPS v2 / COMMAND.",
+   "runs_on": "cloud",
+   "lane": 1,
+   "size": "M"
   },
   {
    "id": "REGIME_TRANSITION_TABLE",
@@ -2692,7 +2931,10 @@
     "design/research/POLYDOC_V2_SECTIONS_9_11_READINESS_2026-11-07.md"
    ],
    "acceptance": "function + test on the 3,900-row history; table in LAB; strip shows 'state holds N days with p=..'",
-   "evidence": " | 2026-11-07 Fable review: DeepSeek built regime_dynamics.py + data (stalled before the report); Codex gpt-6.1-sol (full access) verified, fixed 68 rounding rows, wrote design/research/REGIME_DYNAMICS_2026-11-07.md. Tests 11/11 re-run by the orchestrator (98 s). Full-history T matrix from 3,594 transitions: E-TREND persists 92.97%, C-ROTATION 92.0%, E-BOUNCE 84.9%, C-FLUSH -> C-FAILED_RALLY 38.6%. PC1 share: 2020-03-23 62.1%, 2022-06-16 39.3%, 2018-01-31 27.2%, 2026-10-30 29.0%; Pearson 0.987 vs mean pairwise corr, max gap 16 pts (2014-05-19). Five hypotheses pre-registered as axes for R3. Caveats: 21 null PCA sessions, 298 history rows without valid state, PROVISIONAL, never a gate. | Author batch 2 (8 Nov): matrices + run-length survival ALREADY present; strip context line -> brief P3; operator Markov -> OPERATOR_STATE_MARKOV (parked). | 8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 11.02 and 14.24); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet) | 8 Nov 16:45 payload keys now exist in market_state.json (transitions / absorption); screen delivery via the coherence round and SETUPS v2."
+   "evidence": " | 2026-11-07 Fable review: DeepSeek built regime_dynamics.py + data (stalled before the report); Codex gpt-6.1-sol (full access) verified, fixed 68 rounding rows, wrote design/research/REGIME_DYNAMICS_2026-11-07.md. Tests 11/11 re-run by the orchestrator (98 s). Full-history T matrix from 3,594 transitions: E-TREND persists 92.97%, C-ROTATION 92.0%, E-BOUNCE 84.9%, C-FLUSH -> C-FAILED_RALLY 38.6%. PC1 share: 2020-03-23 62.1%, 2022-06-16 39.3%, 2018-01-31 27.2%, 2026-10-30 29.0%; Pearson 0.987 vs mean pairwise corr, max gap 16 pts (2014-05-19). Five hypotheses pre-registered as axes for R3. Caveats: 21 null PCA sessions, 298 history rows without valid state, PROVISIONAL, never a gate. | Author batch 2 (8 Nov): matrices + run-length survival ALREADY present; strip context line -> brief P3; operator Markov -> OPERATOR_STATE_MARKOV (parked). | 8 Nov ledger: research DONE, no payload key / not on screen (see POLYDOC_V26_UI_LEDGER row 11.02 and 14.24); UI delivery tracked by UX_OVERHAUL_2026_11 and DATA_POLY_LAYER_2 (brief only; no graph node exists yet) | 8 Nov 16:45 payload keys now exist in market_state.json (transitions / absorption); screen delivery via the coherence round and SETUPS v2.",
+   "runs_on": "cloud",
+   "lane": 2,
+   "size": "S"
   },
   {
    "id": "PCA_ABSORPTION",
@@ -2720,7 +2962,10 @@
     "design/research/POLYDOC_V2_SECTIONS_9_11_READINESS_2026-11-07.md"
    ],
    "acceptance": "panel column; no-look-ahead test; R3 reports lift by sigma tercile",
-   "evidence": " | Author grid-QML GARCH (8 Nov) has look-ahead (full-sample variance targeting and parameter pick); ADAPTED as as-of expanding refit in brief R3D plus STOP_BUFFER_GARCH variant. Study IGARCH proxy already stamped. | 8 Nov spec-vs-graph: spec §11 calls GARCH 'A-tier (Built)' and §6 Sprint 3 treats it as a live axis; graph follows TODO (ledger row 11.06; recon 4.1 look-ahead). Graph is right; spec overstates."
+   "evidence": " | Author grid-QML GARCH (8 Nov) has look-ahead (full-sample variance targeting and parameter pick); ADAPTED as as-of expanding refit in brief R3D plus STOP_BUFFER_GARCH variant. Study IGARCH proxy already stamped. | 8 Nov spec-vs-graph: spec §11 calls GARCH 'A-tier (Built)' and §6 Sprint 3 treats it as a live axis; graph follows TODO (ledger row 11.06; recon 4.1 look-ahead). Graph is right; spec overstates.",
+   "runs_on": "cloud",
+   "lane": 2,
+   "size": "M"
   },
   {
    "id": "FUNNEL_GRADED",
@@ -2735,7 +2980,9 @@
     "design/research/POLYDOC_V2_SECTIONS_9_11_READINESS_2026-11-07.md"
    ],
    "acceptance": "same screens, no removals; forward-paper lift of graded vs boolean reported in LAB",
-   "evidence": " | Author kernel engine (8 Nov) ADAPTED into brief P3: fillability booleans separated, constants -> feature_registry UNTESTED, A/B shadow cohort, turnover tiers instead of mcap tiers. | 8 Nov 16:20 shadow build landed (DATA_POLY_LAYER); on-screen delivery via SETUPS v2 / COMMAND."
+   "evidence": " | Author kernel engine (8 Nov) ADAPTED into brief P3: fillability booleans separated, constants -> feature_registry UNTESTED, A/B shadow cohort, turnover tiers instead of mcap tiers. | 8 Nov 16:20 shadow build landed (DATA_POLY_LAYER); on-screen delivery via SETUPS v2 / COMMAND.",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 7"
   },
   {
    "id": "PE_LOCAL_HARNESS",
@@ -2744,13 +2991,16 @@
    "priority": 90,
    "status": "PARKED",
    "deps": [
-    "AR_R4_EDGE_BOOK"
+    "POLY_READ_ENGINE"
    ],
    "sources": [
     "design/research/POLYDOC_V2_SECTIONS_9_11_READINESS_2026-11-07.md",
     "design/research/POLYDOC_V2_AUTHOR_REPLY_RECONCILED_2026-11-07.md"
    ],
-   "acceptance": "harness audits <= 15 finalists in < 3 min; cannot change size or stops; MODEL_WORK_LOG line per run"
+   "acceptance": "harness audits <= 15 finalists in < 3 min; cannot change size or stops; MODEL_WORK_LOG line per run",
+   "deps_note": [
+    "2026-11-15 re-pointed AR_R4_EDGE_BOOK -> POLY_READ_ENGINE: AR_R4_EDGE_BOOK SUPERSEDED by the poly_read playbooks (state, setup, plan levels, evidence) that this node would read; node stays PARKED."
+   ]
   },
   {
    "id": "REG30_DRIFT_STUDY",
@@ -2855,20 +3105,23 @@
    "priority": 14,
    "status": "PARKED",
    "deps": [
-    "AR_R4_EDGE_BOOK"
+    "POLY_READ_ENGINE"
    ],
    "sources": [
     "design/research/POLYDOC_V2_AUTHOR_CODE2_RECONCILED_2026-11-08.md"
    ],
    "acceptance": "parked until forward paper has at least 50 closed trades",
-   "evidence": "Author batch 2 §3.4; needs the live lanes ledger with realised R (forward paper n >= 50)."
+   "evidence": "Author batch 2 §3.4; needs the live lanes ledger with realised R (forward paper n >= 50).",
+   "deps_note": [
+    "2026-11-15 re-pointed AR_R4_EDGE_BOOK -> POLY_READ_ENGINE: AR_R4_EDGE_BOOK SUPERSEDED by the poly_read playbooks (state, setup, plan levels, evidence) that this node would read; node stays PARKED."
+   ]
   },
   {
    "id": "CLOUD_BACKTEST_REPO",
    "title": "Cloud backtest repo: R3/R3c studies run off-laptop (private repo + chunked workers)",
    "phase": "OPS",
    "priority": 1,
-   "status": "IN_PROGRESS",
+   "status": "SUPERSEDED",
    "deps": [
     "AR_R3_CHOP_STUDIES"
    ],
@@ -2877,21 +3130,33 @@
     "tools/research/cloud/CLOUD_REPO_MANIFEST_2026-11-08.md"
    ],
    "acceptance": "Cloud run of the 2022 golden year reproduces the laptop table (A1d -0.351R n 10,508; A5a -0.192R n 98; A5c -0.251R n 115) before any other year is trusted; chunked per symbol-year; invariants + LLM trade audit; no secrets in the repo; owner approved the data copy.",
-   "evidence": "8 Nov 11:05 BLOCKED on owner OK to copy data off the laptop. Haiku inventory (orchestrator spot-checked panel sizes): INPUT 75 files / 1,398.9 MB, of which 17 yearly feature panels 1,136.7 MB (largest panel-2025 96.7 MB, under the GitHub 100 MB file limit but close), chartforge daily bars 178.6 MB, index 6 MB, other 77.5 MB; code 49 files. Loaders assume the koreanguy/ root layout (chartforge/, EQUITY_L.csv, SME_EQUITY_L.csv, NSE_ETF_list.csv outside SatMaps). Hard-coded Windows paths only in r3fix_gated_rerun.py:14-15 (not on the study path). Packages: numpy 2.5.4, pandas 3.0.1, pyarrow 25.0.1, scipy 1.17.1, scikit-learn 1.9.0, pytest 9.0.2. Silent-fallback loaders (missing feed -> empty) mean cloud output must be diffed against the laptop 2022 table. Manifest + staging script: tools/research/cloud/. | 8 Nov 11:45 owner approved Kaggle/Colab for public data. Bundle built: 113 files, 193.6 MB zipped (panel excluded, rebuilt in-cloud via panel.build_panel; personal files deny-listed in code; shareholding.jsonl allowed as public NSE data). run_cloud.py --golden runs r3fix_2022_verify.py and gates on the 2022 table; owner uploads the zip as a private Kaggle dataset (website, no token). Next: owner runs --golden; orchestrator diffs outputs.zip. GitHub path separate: remote sat10ic/koreanguy is public with a 4.9 GB history; fresh private snapshot repo recommended for Claude Code web. | 8 Nov 12:25 owner-run path only (Kaggle instructions delivered); no orchestrator attention until the UI overhaul is done."
+   "evidence": "8 Nov 11:05 BLOCKED on owner OK to copy data off the laptop. Haiku inventory (orchestrator spot-checked panel sizes): INPUT 75 files / 1,398.9 MB, of which 17 yearly feature panels 1,136.7 MB (largest panel-2025 96.7 MB, under the GitHub 100 MB file limit but close), chartforge daily bars 178.6 MB, index 6 MB, other 77.5 MB; code 49 files. Loaders assume the koreanguy/ root layout (chartforge/, EQUITY_L.csv, SME_EQUITY_L.csv, NSE_ETF_list.csv outside SatMaps). Hard-coded Windows paths only in r3fix_gated_rerun.py:14-15 (not on the study path). Packages: numpy 2.5.4, pandas 3.0.1, pyarrow 25.0.1, scipy 1.17.1, scikit-learn 1.9.0, pytest 9.0.2. Silent-fallback loaders (missing feed -> empty) mean cloud output must be diffed against the laptop 2022 table. Manifest + staging script: tools/research/cloud/. | 8 Nov 11:45 owner approved Kaggle/Colab for public data. Bundle built: 113 files, 193.6 MB zipped (panel excluded, rebuilt in-cloud via panel.build_panel; personal files deny-listed in code; shareholding.jsonl allowed as public NSE data). run_cloud.py --golden runs r3fix_2022_verify.py and gates on the 2022 table; owner uploads the zip as a private Kaggle dataset (website, no token). Next: owner runs --golden; orchestrator diffs outputs.zip. GitHub path separate: remote sat10ic/koreanguy is public with a 4.9 GB history; fresh private snapshot repo recommended for Claude Code web. | 8 Nov 12:25 owner-run path only (Kaggle instructions delivered); no orchestrator attention until the UI overhaul is done.",
+   "superseded_from": "IN_PROGRESS",
+   "superseded_by": [
+    "LOCAL_2010_RERUN"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): This private snapshot repo already runs the studies in the cloud on the 476-session store; the long-history re-run was moved to the local machine by owner decision 3 (design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:588: \"On the local machine: re-run all three studies on the store from 2010 ...\"), runner tools/research/run_local_2010.py (git 69b3d4d). The node itself was BLOCKED on an owner OK to copy laptop data (its evidence, 8 Nov).",
+   "salvage": "Carried to LOCAL_2010_RERUN (acceptance): the 2022 golden-table reproduction check (A1d -0.351R n 10,508; A5a -0.192R n 98; A5c -0.251R n 115)."
   },
   {
    "id": "UX_OVERHAUL_2026_11",
    "title": "UI/UX overhaul for a beginner trader: every datapoint kept, re-visualized; verdict words on screens, evidence on hover/LAB",
    "phase": "UX",
    "priority": 1,
-   "status": "IN_PROGRESS",
+   "status": "SUPERSEDED",
    "deps": [],
    "sources": [
     "design/UX_DIRECTOR_AUDIT_2026-11-08.md",
     "design/screens/snapshot_2026-11-08/"
    ],
    "acceptance": "Per screen: one 1600x1000 viewport answers the question in a plain sentence + one hero visual; every pre-overhaul datapoint reachable on the same screen (drawer/hover) per DATAPOINT_INVENTORY ledger (zero 'missing'); zero ledger strings in body text outside LAB; zero NEW/CLASSIC toggles outside LAB; every analytic has a one-line plain meaning + a visual before its number; screenshot vs wireframe element-for-element; blue only on ACT; owner sign-off per screen.",
-   "evidence": "8 Nov 12:10 orchestrator reviewed all 16 routes from the snapshot after the owner said the app reads like data reports and is getting worse. Six global defects (debug bar, ledger strings in body, 14 NEW/CLASSIC toggles, 6 legacy blocks, repeated state banner, 9-10 px captions carrying the meaning) and a nine-item kill list written to design/UX_DIRECTOR_AUDIT_2026-11-08.md. BLOCKED on owner approval of the kill list (standing rule: no panel removal without OK). | 8 Nov 12:25 owner: 'Drop all other work... UI/UX overhaul only... datapoints should not be wiped off... visualized better for a beginner trader... frequent screenshots and visual analysis... save tokens without degrading quality.' Kill list K1-K9 becomes a relocation list (consolidate renderings, keep every number reachable on its screen). Executors DeepSeek/Grok/Sol/Haiku; Fable = spec + gates. | 8 Nov 12:30 TONIGHT round 13 (Sol via ladder, 35 min): fits one viewport, jargon 1 (the word 'bounce'), toggles 0, stamps 0, min font 12 px, blue outside ACT 0, overflow390 0, 117 + 48 tests, 27/27 interaction checks; every inventory row placed (report _UX_TONIGHT_report.md). Orchestrator viewed r13_1600 + step_unusual: accepted in structure; fix round R2 for (1) hero phase word vs phase row, (2) raw micro-tell id in body, (3) verdict pill placement on the Unusual step. | 8 Nov 12:35 TONIGHT R2 (Sol, 10 min): phase vocabulary unified (hero = marked phase, tested for 4 phases), micro-tell id map + underscore-id detector in the checker, entry-maturity line separated from the hindcast; round 14 checker all pass except the justified word 'bounce'; 149 + 10 tests, 34/34 interaction checks. Orchestrator viewed step_unusual: accepted. Owner sign-off pending. MARKET brief launched on the ladder. | 8 Nov 13:00 MARKET round 4 (Sol, 24 min): 2,882 px -> one viewport; state card + breadth river hero, Who is buying (flow panel re-voiced; cash 4 of 20 sessions stated plainly), behaviour row (PCA/GARCH/stop-trust honestly 'not computed nightly yet'), seven drawers holding all 76 datapoints (ledger per row); checker all pass; 185 tests, 14/14 runtime checks; constellation + dot heat moved to LAB > Retired. Orchestrator viewed r4_1600: accepted in structure; R2 for (1) 'Mood: expanding' vs 'bouncing' hero -> 'Trend:' label, (2) two breadth universes (43 vs 36.7%) labelled. | 8 Nov 13:08 MARKET R2 (Sol, 8 min): 'Trend: expanding' label via moodWord (shared), wider-list strip captioned, canonical hover corrected by the executor to the real 785-name universe (brief said 2,643; not used), VIX hover confirmed. MARKET accepted by the orchestrator, owner sign-off pending. COMMAND brief launched. | 8 Nov 13:50 COMMAND: Sol built rounds 1-3 (wheel with 8 collision-free labels, legend words, state band, hero + status line, table re-voiced, four drawers, step-0 inventory rows appended) then hit the Codex usage limit at 13:22 (reset 16:05); DeepSeek rung produced 44 bytes in 20 min and was killed (third dead run today); Grok exits in 30 s (no funds). Haiku finisher launched for rounds 4-5 + report. SETUPS ladder scheduled 16:06. Ladder stall watchdog cut from 20 to 8 min. | 8 Nov 14:12 COMMAND round 5 (Haiku finisher after Sol's rounds 1-3): checker all pass (jargon 0, toggles 0, stamps 0, min font 12, blue 0, overflow390 0, duplicates 0), tsc clean, 131 tests, verify_command 40/40; 'Other setups' drawer corrected to the 42 forming names; wheel labels outside the rim. Orchestrator viewed r5_1600: accepted; owner sign-off pending. FLOW dispatched to Haiku while the Sol quota is closed; SETUPS scheduled 16:06. | 8 Nov 14:35 FLOW round 5 (Haiku, 16 min): view toggle removed, coil map on screen, ladder + scatter as drawers with their controls, legend words, hero corrected by the executor against the payload (list strength runs 0.5-100; true RMV is a 0-100 tightness score, not % swing); checker all pass except 9 repeated block labels (justified); 26/26 verify, 132 tests, tsc clean. Orchestrator viewed r5_1600: accepted; owner sign-off pending. IPO dispatched to Haiku. | 8 Nov 14:40 OWNER SIGN-OFF: TONIGHT, MARKET, COMMAND, FLOW ('Sign off'). These four are the template for the remaining screens. | 8 Nov 15:00 owner challenge ('coding over a mess') accepted: FLOW min-n shade and TODAY window mismatch confirmed in code; COHERENCE_ADDENDUM binding (7 rules); coherence audit running (Haiku); decision (owner delegated): unify same-thing engines (strength, tightness, state, breadth, surge), rename different-thing engines (big buyers / group activity / volume surge). | 8 Nov 15:45 COHERENCE_AUDIT (Haiku): ~240 rules, 15 definition conflicts, 33 contradictions, missing explainers for 9 screens; orchestrator spot-checked C-04 (ladder tightMax 25) and C-06/C-07 (COMMAND size suffix + stray '?'): confirmed. Single definitions decided and written into UX_COHERENCE brief (breadth=regime.breadthPct 785 list; tight bands 10/15/25; strength RS63 pct, strong 75+, zone 85+; unusual buying=presence only, radar='group activity', reactor='volume surge'; mood=router state, phase=router phase; one size function with cause; four call words; verdict words with mood; one glyph meaning; min-n 5; rank basis + windows on the face). Scheduled on Sol 16:06 ahead of SETUPS. | 8 Nov 16:00 IPO round 10 (Haiku, 37 min): 1,734 px -> one viewport, jargon 16 -> 0, toggles 2 -> 0, stamps 2 -> 0, 659 sub-12px texts -> 0; coherence addendum applied (windows, n<5 'too small', rank basis on headers, top-5 reason labels, inline explainers); dead 'Are IPOs working' cohort chart revived inside Learn; 19/19 verify, 145 tests, tsc clean; residual: masthead overflow at 390 (shared nav), ladder drawer still prints NOT YET PROVEN/D3-D40 (shared component), VerdictFlow diagram says EDGE. Orchestrator viewed r10_1600: accepted; owner sign-off pending; shared-layer items go to the coherence round. v2.6 ledger landed: 198 rows, IN 29 / PARTIAL 70 / MISSING 91 / REJECTED 8; graph patch (new nodes for no-node items, DONE-but-absent notes) dispatched; DATA_POLY_LAYER_2 brief written (transitions, absorption, GARCH as-of, stop-trust into market_state.json). | 8 Nov ledger counts: 198 rows, IN 29, PARTIAL 70, MISSING 91, REJECTED 8; §2 polymorphic core 1 IN / 12 PARTIAL / 15 MISSING. | 8 Nov 15:30 plain-English guide (Sonnet via answer-me-with-html): 10 pages under design/guide/ (start here, report card, four coaches, footprints, sensors and sizing, night-shift AI, money flows, five screens, glossary A-L / M-Z), 0 renderer warnings, 143 concepts tagged BUILT 20 / PARTLY 42 / PLANNED 76 / DROPPED 5 from the ledger. Executor flagged: spec edition (2) lacks §8-§11 (read from edition 1); §14 pages 4-5 built from ledger rows; L7 undefined in the spec. IPO v2 visual redesign on Haiku after Sol's quota (reset 16:05) and a dead DeepSeek rung; coherence and SETUPS chained behind its done marker. | 8 Nov 15:40 delta ledger (edition 2): 189 new rows; combined 387 items: IN 44 (29 doc-only) / PARTIAL 129 / MISSING 205 / REJECTED 9; teachers.json already carries SVRO, San-po, recursion, spurt, Dalton 3-to-1 setups never shown (added to the SETUPS brief); 25 edition contradictions (8 high) recorded as owner decisions in the addendum; edition 2 lacks §8-§11, §6 roadmap, §13 code bodies despite its header. | 8 Nov 15:45 IPO v2 visual (Haiku, round 14): seven small multiples with buy-point / IPO-price / today lines and the 5% zone, stacked bar for the other 126, what-to-do table with plain reasons ('No usable base yet', 'Listing week', 'Above the buy point: wait'); 24/24 verify, tsc clean; executor's own 3-second gate: which = yes, why = partly. Orchestrator's 3-second read: the dots sitting on the buy-point line answer 'which' and 'how close' without text; the 'why' needs a chip. Accepted as the visual template; polish items added to the coherence round. Executor reported 3 vitest failures outside ipo to be resolved first. Premise corrected: buy point = prior 20-session high; nearBuy does not require a base (4 of 5 watch names have no base, shown honestly). | 8 Nov 16:20 DATA_POLY_LAYER (Haiku, PARTIAL): graded funnel shadow A/B live for 2026-11-06 (boolean 27 survivors; graded top-15 rescues 10: VRLLOG, MOTILALOFS, LENSKART, AUROPHARMA, TEXINFRA, PARAGMILK, PDSL, TCPLPACK, AARTIPHARM, MMFL), graded fields on 100 names + 8 desk rows, backdrop sentence in market_state, dvwap120 on 74 presence rows, state_used on verdicts (pooled where the study pooled), MBI/Landry/TLR context, 26 UNTESTED registry entries; avg_price only 2021+; not done: ledger tag, lab_provenance state_used, 11-06 circuit check; executor ran the nightly unguarded (build_ipo 1.6 GB) and declined to write the report file (orchestrator transcribed it). | 8 Nov 16:45 DATA_POLY_LAYER_2 (Haiku): market_state.json now carries transitions (state EXPANDING|BOUNCE, n_runs 125, P(holds 5/10/20) 0.50/0.24/0.00, median run 4 sessions), absorption (PC1 share 0.26, mean pairwise corr 0.21, house tercile mid, author's fixed bucket DISPERSION, n_history 3,754), vol null (GARCH as-of not built), stop_trust null (no research); 8 tests, 5 registry entries. Lanes-ledger rows tagged funnel=graded_shadow (236), lab provenance state_used=pooled. Muhurat: special_sessions.json (2024-01-20 store-confirmed; 2026-11-08 owner-stated), special_sessions.py helper, freshness flag; volume-normal exclusion NOT yet wired (sent back to the executor). | 8 Nov 18:15 COHERENCE ROUND (Sol, 16:07-17:55, cut by quota while finishing report links): single definitions implemented in plain.ts (breadth 785-list band on rounded value; tight 10/15/25; strong 75+, zone 85+; unusual buying = presence; radar = group activity; mood/phase = router; one size function with cause; four call words; verdict words with mood; glyph one meaning; min-n 5; windows + rank basis on faces; author's sunny/bumpy/stormy register), 29 of 33 C-items fixed (the rest belong to TODAY/MAP/RADAR/EP briefs), COMMAND wheel replaced by ranked bars (wheel in a drawer), IPO why-chips + collision-free labels, four teacher lanes + CandidateContext (backdrop, DVWAP120) + mother/child disclosure on the stock card; before/after counts second-routed (tightest zone 35 -> 5 under the corrected rule); 544 tests + tsc green; checkers pass on all five screens. Orchestrator 3-second gate: COMMAND ranked bars answer 'who had big buyers' (yes); IPO cards + chips answer 'which and why' (yes); MARKET river answers breadth (yes) but prints the mood twice and the behaviour row still says 'not computed' although data layer 2 keys exist -> UX_FOLLOWUPS_A. Accepted; owner re-sign requested. SETUPS v2 dispatched to Haiku (Sol capped until ~20:55). | 8 Nov 18:25 owner delegated the sign-off review to the orchestrator. Review of TONIGHT r19, MARKET r10, COMMAND r15, FLOW r12, IPO r19 against the owner's bar: hero visuals answer their questions in three seconds on all five; definitions agree; three clutter faults found (explainer lines grew into glossary walls on TONIGHT/COMMAND/FLOW; COMMAND rows repeat the rank basis; FLOW draws unlabelled tiny tiles) and added to UX_FOLLOWUPS_A with the MARKET mood duplication, the data-layer-2 wiring and the Muhurat flag. Signed off conditionally on that round. | 8 Nov 18:40 SETUPS v2 round 8 (Haiku, 22 min): polymorphic content on screen for the first time (graded 64/100 report card with base/nature/readiness/big-buyers bars, backdrop sentence, four coach lanes with edges + in-mood words, fired counts for SVRO 0 / recursion 22 / spurt 3 / Dalton 22, funnel 741->100->27->16->8, BUY AT / WRONG BELOW / FIRST SELL POINT); 52/52 verify, 135 tests, tsc clean. Orchestrator 3-second gate: which coach yes; which setups NO (headline 8, face 2; three empty columns); why NO (needs reading); 1,097 px. R2 dispatched: ranked desk strip of all 8 with one report-card bar + one-line why, coach band with fired counts, first row expanded. | 8 Nov 18:50 owner: 'what about the info clutter and low quality/quantity of data viz'. Orchestrator diagnosis: the overhaul replaced visuals with sentences and the coherence round added explainer paragraphs; faces now carry fewer pictures than before. VISUAL_STANDARD written (text budget per face, visual per panel by chart form, per-screen additions, textDensity/visualsOnFace checks, rounds that lower visuals rejected) and bound into every brief; visual pass A+ added to FOLLOWUPS_A. | 8 Nov 19:00 SETUPS R2 (Haiku, 17 min, r13): ranked desk strip of all 8 with report-card bars stepping 64->36, first row expanded with four sub-bars, coach band with fired counts, fits 1,000 px, 92/92 verify, 139 tests. Orchestrator 3-second read: which/how many yes, who is highest yes (bars), coach yes (all Manas today), why partly (text). Signed off conditionally; per-row four-segment mini bars and the repeated presence phrase -> footnote added to FOLLOWUPS_A. TODAY dispatched to Haiku; visual pass A+ scheduled for Sol at 20:56. | 8 Nov 19:20 owner asked whether mean reversion (strong stocks after several down days, oversold RSI, Manas) should work in this market. Evidence pulled: live dip-buy ledger 3,691 resolved since 2025-10-01, all -0.072R, last 40 -0.33R (RECOVERY -0.68R, STRIKE -0.44R, NORMAL -0.85R); WASHOUT_W5A study 16,771 events: -0.075R [-0.18, +0.04], lift vs random +0.024R; Phase 1 lift +0.164R but absolute +0.018R; R3 2022 chop A5a -0.19R n 98 / A5c -0.25R n 115. Found evidence_cells.json carries a typed '-0.58R over the last 40 trades' for WASHOUT in both moods, unsupported by the ledgers -> FOLLOWUPS_A item 14 (UI reads the ledger) + data-layer fix. | 8 Nov 19:40 TODAY (Haiku, 20 min, r7): headline answers which/broad in one line, ranked top-6 with share bars, 12-cell heat strips, 16/16 verify, 148 tests. Orchestrator 3-second read on r7_1600.png: which moved yes (Telecom led), broad yes (6 of 6 rose, bands lift at marker); river tangle adds nothing, cards text-heavy, 431 words on face. Signed off conditionally; river small multiples, heat legend, text budget, explainer hovers -> FOLLOWUPS_A item 15. | 8 Nov 19:50 MAP (Haiku, 23 min, r5): hero sentence from largest +/- blocks, one-row controls, legend in words, rail three panels, 30/31 verify, tsc 0, visuals 8->8, words 1170->526 (130 are tile labels). Orchestrator 3-second read on r5_1600.png: where money went yes (green Banks/Finance vs red IT/Electrical + hero line); which sectors lead no (numbers table). Signed off conditionally; mini bars, rail word cut, 390 sector-only map, EDGE+WATCH wording -> FOLLOWUPS_A item 16. Data labels excluded from the 180 budget (VISUAL_STANDARD amendment). Found bluelaw.test failing: command.css carried two [data-act=1] blue rules; moved them into theme/act.css, 4/4 green. | 8 Nov 20:00 OWNER CHALLENGE: 'rotating around the same screens with tweaks... why no major overhaul... not AI slop'. Orchestrator owned it (12-tab IA kept, grammar treated as identity, datapoint ledgers optimised for rows). Wrote OVERHAUL_V2_DIRECTION_2026-11-08.md: state-driven desk (5 questions, 5 continuous hero visuals) with the 12 screens as drill-downs, state band + in-state filtering everywhere, grammar v2 (palette stays, bars/chips/tables go), comps before build. Paused the 20:57 FOLLOWUPS_A Sol chain; RADAR left to finish. Three owner decisions open. | 8 Nov 20:50 RADAR (Haiku, 16 min, r7): seismograph scatter + lifecycle heat strips, fits 1,000, 18/19 verify, tsc 0, 633 tests. Orchestrator 3-second read on r7_1600.png: groups moving together yes (green cluster up-right), who is starting yes by section, names no. Visuals on face decreased (theme dot rows 3->2, rank strips 5->4, Quiet collapsed) against VISUAL_STANDARD: NOT signed off; structure accepted; Quiet row and third dot row restored in the v2 grammar pass (scroll past 1,000 allowed before dropping a visual). Words 327. Superseded by OVERHAUL_V2 step 4 for further rounds. | 8 Nov 21:05 DATA_BY_MOOD round 1 (Haiku, 40 min): mood_calendar.json 3,901 sessions (sunny 1,646 / bumpy 1,590 / stormy 395 / unassigned 270; 4-5 Nov missing from history), byMood in snipe summary (sums to 3,691) and 41 lane ledgers (0 fills), evidence_cells.json generated with n/CI/asof/source (manual file renamed), decision_strip by_mood + tonight_mood, refresh_all wired, 15 new tests. Drawable cells 5 of 15 (IPO sunny/bumpy, EP bumpy). WASHOUT CONTRADICTED->UNTESTED (the -0.58R was the snipe STRIKE day-type summary, not the lane). Orchestrator spot-check: cells carry n/CI/asof; passed. Round 2 ordered: FDR q<=0.10 gate on PROMISING (EP bumpy q=0.16 -> UNTESTED), tonight = effective small/mid mood, persist small_mid in the history writer. | 8 Nov 21:25 owner: 'top ready names, when clicked, still 0/5 or 1/5?' Verified live on 5197: SETUPS #1 READY PTCIL (64/100) opens a card saying 'no edge - 2/5 signals failing', 'Scored by the older rules', 'Not yet proven'. Mislinkage NOT fixed by the coherence round (stock card brief never written). UX_STOCK_CARD brief written and dispatched (Haiku): card leads with the engine that ranked it, old 5-signal score becomes a named secondary, checker cardAgreesWithRow. Owner also asked why hours passed with no visible progress: honest answer recorded - running app unchanged since the 14:40 sign-offs; comps, data layer and the cloud push consumed the evening; desk build was parked for cloud sessions that do not exist yet; now started locally (UX_DESK, Haiku) in parallel. | 8 Nov 21:50 STOCK CARD r1 (Haiku, 15 min): correction to the 21:25 note - the 64/100 row was NYKAA (SETUPS #1); PTCIL is desk #5 at 43/100; the contradiction (READY row vs 'no edge' card) stands. r1: card hero = the row's report card and verdict word (cardAgreesWithRow 8/8 desk, 6/6 theme), old 5-signal score demoted to one grey line, tsc 0, bluelaw green; 2 failures in src/lib/lists.test.tsx (nav aliases, not this executor's file - check against the desk build). Orchestrator read of r1_1600.png: hero agrees; the rest of the card still stacks the old engines (top bar 'Not yet proven', five PASS/FAIL tiles, THEME STATE 'Exit: tighten the stop' under 'Ready', WHY IT FIRED black block, NEAR placeholder). Round 2 queued after the desk build clears EdgeDrawer: top bar = row verdict with mood; tiles -> five ticks on the older-score line, tiles to Retired; theme block = context words only; NEAR sentence with number; WHY IT FIRED -> one explainer line; mood from effective state. | 8 Nov 22:05 DESK in the app (Haiku, 18 min, r5): new default landing #desk, five blocks, reusable StateRibbon, 29/29 verify at 1600 and 390, tsc 0, checker clean except shared masthead, lists.test fixed for the new default route. Orchestrator 3-second read on r5_1600.png: where is the market yes (two-tier headline + ribbon), anything working yes (one green lane in bumpy, one rust dip-buy row), who qualifies yes (swarm + ranked eight). ACCEPTED as the first v2 screen in the app. Premises corrected by the executor: by_mood carries ADR lift vs random (axis labelled), no CI field (parsed from text; by-mood round 2 should emit ci fields), coaches have no by_mood (one grey line), mood_calendar tonight mood null. Open: masthead chrome, textDensity/visuals counts, effective-mood fields pending by-mood r2. | 8 Nov 22:40 STOCK CARD r2 (Haiku, 6 min): top bar and 5 PASS/FAIL tiles off the face, verdict 'Ready in a bumpy market' from effective mood, distance sentence with buy point and stop, group context one line, why one line, plain block titles; verify 8/8 + 6/6, tsc 0, full vitest 648/648. Orchestrator read of r2_1600.png: the card agrees with its row in one read; contradiction closed. ACCEPTED as structure. Left for the grammar pass: 227 words (budget 180), tile components not yet in LAB > Retired, Weekly mother box, trend-template box, Kalman line hover. | 8 Nov 23:00 TONIGHT v2 (OPUS, 22 min, v2_r4): four routine questions in one viewport, state ribbon + two-tier mood, size dial, lane rows with proof bars + paper dots, ranked big-buyer bars, open sentence; 252 -> 178 words, visuals 2 -> ~25, verify 41/41, tsc 0, vitest 668/668; v1 routine kept at #holdings and LAB > Retired. Orchestrator 3-second read: all four questions answered from the picture. ACCEPTED. Premise fixed by Opus: v1 printed the large-cap mood as the headline. Open: paper strip shows share of all entries not last-20 trades (no resolved fills), IPO/unusual lanes have no paper ledger, small/mid ribbon history absent, shared masthead. | 8 Nov 23:10 MARKET v2 (OPUS, 23 min, v2_r6): L0-L7 backdrop strip (L6/L7 hatched not built), breadth river shaded by mood with '8 of last 10 rose', above-50-day band, hold odds dots 5/10/20, who is buying (FII futures share, foreign vs domestic cash, return and deals by size), nine readings vs own normal, sector heat strip 30 sessions, industry bars; 306 -> 177 words (231 counting tiles), verify 54/54, tsc 0, vitest 668; v1 panels in seven drawers. Orchestrator 3-second read: mood, better-or-worse, hold, leaders all from the picture. ACCEPTED. Cross-screen fix queued: DeskScreen.tsx:123 words large-cap hold odds as the small/mid mood. Two 'moving together' readings disagreed (fixed vs own-history scale); own-history kept on face. Muhurat flag lives in freshness.json not market_state. | 8 Nov 23:25 COMMAND v2 (OPUS, 23 min, v2_r4): headline '29 names had big buyers today; 3 have a report card, none is on the ready list', watch-only rule once, ranked big buyers with three dot-on-band strips vs own normal (delivery, order size, vs their cost) + move bar + report-card track, ready-list swarm, industry bunching bars, dip lane 'Not working in bumpy markets' with spark + plan ruler; 179 words, verify 45/45, tsc 0, vitest 692; eight drawers + Retired hold v1; wheel overflow bug fixed. Orchestrator 3-second read: all four answered from the picture. ACCEPTED. Open: presence rows are pooled (lists print 'all states'); no deal-buyer field in presence.json; 26 of 29 names have no report card yet; masthead. | 8 Nov 23:35 TODAY v2 (OPUS, 23 min, v2_r5, on the 8 Nov Muhurat today_slice): headline 'Broad rise in a bumpy market: 110 of 117 themes rose today. Shipping led.', eight theme small multiples (20-session ribbon, today solid, return, share strip with big-buyer dots), rank-climb strip with slopes + 10-session heat cells, broad-or-narrow scatter of all 117 themes with named quadrants; 431 -> 158 words (308 strict), verify 49/49, tsc 0, vitest 692; v1 river/cards/top-6 in five drawers. Orchestrator 3-second read: which moved, broad or narrow, who is climbing all from the picture. ACCEPTED. Open: honesty line says 'Data is from 6 Nov' while today_slice is 8 Nov (shared freshness line; nightly run 3 should resolve); nightly writes today_slice in two steps 12 min apart (capture between them is wrong); emerging min 3 vs 5 still an owner decision. | 8 Nov 23:50 MAP v2 (OPUS, 26 min, v2_r7, 8 Nov close): hero sentence from return x money, treemap unscaled with 12 px labels, sector lead-over-Nifty bars (20 sessions, mood strip, new/continuing words), industry rank slopes (20 ago / 5 ago / now), phase shift bars a week ago vs now; 158 words, verify 53/53, tsc 0, vitest 705; v1 rail + value table in four drawers; 390 = sector tiles only. Orchestrator 3-second read: all four from the picture. ACCEPTED. Two rule changes flagged to the owner, not reverted: hero ranks by return x money (was money alone); rank-slope window bug fixed (v1 read 60 sessions back under a '20 sessions ago' label), before/after lists in the report. Open: all lists pooled (no per-mood sector/industry returns); hero can name different groups at 390 vs 1600."
+   "evidence": "8 Nov 12:10 orchestrator reviewed all 16 routes from the snapshot after the owner said the app reads like data reports and is getting worse. Six global defects (debug bar, ledger strings in body, 14 NEW/CLASSIC toggles, 6 legacy blocks, repeated state banner, 9-10 px captions carrying the meaning) and a nine-item kill list written to design/UX_DIRECTOR_AUDIT_2026-11-08.md. BLOCKED on owner approval of the kill list (standing rule: no panel removal without OK). | 8 Nov 12:25 owner: 'Drop all other work... UI/UX overhaul only... datapoints should not be wiped off... visualized better for a beginner trader... frequent screenshots and visual analysis... save tokens without degrading quality.' Kill list K1-K9 becomes a relocation list (consolidate renderings, keep every number reachable on its screen). Executors DeepSeek/Grok/Sol/Haiku; Fable = spec + gates. | 8 Nov 12:30 TONIGHT round 13 (Sol via ladder, 35 min): fits one viewport, jargon 1 (the word 'bounce'), toggles 0, stamps 0, min font 12 px, blue outside ACT 0, overflow390 0, 117 + 48 tests, 27/27 interaction checks; every inventory row placed (report _UX_TONIGHT_report.md). Orchestrator viewed r13_1600 + step_unusual: accepted in structure; fix round R2 for (1) hero phase word vs phase row, (2) raw micro-tell id in body, (3) verdict pill placement on the Unusual step. | 8 Nov 12:35 TONIGHT R2 (Sol, 10 min): phase vocabulary unified (hero = marked phase, tested for 4 phases), micro-tell id map + underscore-id detector in the checker, entry-maturity line separated from the hindcast; round 14 checker all pass except the justified word 'bounce'; 149 + 10 tests, 34/34 interaction checks. Orchestrator viewed step_unusual: accepted. Owner sign-off pending. MARKET brief launched on the ladder. | 8 Nov 13:00 MARKET round 4 (Sol, 24 min): 2,882 px -> one viewport; state card + breadth river hero, Who is buying (flow panel re-voiced; cash 4 of 20 sessions stated plainly), behaviour row (PCA/GARCH/stop-trust honestly 'not computed nightly yet'), seven drawers holding all 76 datapoints (ledger per row); checker all pass; 185 tests, 14/14 runtime checks; constellation + dot heat moved to LAB > Retired. Orchestrator viewed r4_1600: accepted in structure; R2 for (1) 'Mood: expanding' vs 'bouncing' hero -> 'Trend:' label, (2) two breadth universes (43 vs 36.7%) labelled. | 8 Nov 13:08 MARKET R2 (Sol, 8 min): 'Trend: expanding' label via moodWord (shared), wider-list strip captioned, canonical hover corrected by the executor to the real 785-name universe (brief said 2,643; not used), VIX hover confirmed. MARKET accepted by the orchestrator, owner sign-off pending. COMMAND brief launched. | 8 Nov 13:50 COMMAND: Sol built rounds 1-3 (wheel with 8 collision-free labels, legend words, state band, hero + status line, table re-voiced, four drawers, step-0 inventory rows appended) then hit the Codex usage limit at 13:22 (reset 16:05); DeepSeek rung produced 44 bytes in 20 min and was killed (third dead run today); Grok exits in 30 s (no funds). Haiku finisher launched for rounds 4-5 + report. SETUPS ladder scheduled 16:06. Ladder stall watchdog cut from 20 to 8 min. | 8 Nov 14:12 COMMAND round 5 (Haiku finisher after Sol's rounds 1-3): checker all pass (jargon 0, toggles 0, stamps 0, min font 12, blue 0, overflow390 0, duplicates 0), tsc clean, 131 tests, verify_command 40/40; 'Other setups' drawer corrected to the 42 forming names; wheel labels outside the rim. Orchestrator viewed r5_1600: accepted; owner sign-off pending. FLOW dispatched to Haiku while the Sol quota is closed; SETUPS scheduled 16:06. | 8 Nov 14:35 FLOW round 5 (Haiku, 16 min): view toggle removed, coil map on screen, ladder + scatter as drawers with their controls, legend words, hero corrected by the executor against the payload (list strength runs 0.5-100; true RMV is a 0-100 tightness score, not % swing); checker all pass except 9 repeated block labels (justified); 26/26 verify, 132 tests, tsc clean. Orchestrator viewed r5_1600: accepted; owner sign-off pending. IPO dispatched to Haiku. | 8 Nov 14:40 OWNER SIGN-OFF: TONIGHT, MARKET, COMMAND, FLOW ('Sign off'). These four are the template for the remaining screens. | 8 Nov 15:00 owner challenge ('coding over a mess') accepted: FLOW min-n shade and TODAY window mismatch confirmed in code; COHERENCE_ADDENDUM binding (7 rules); coherence audit running (Haiku); decision (owner delegated): unify same-thing engines (strength, tightness, state, breadth, surge), rename different-thing engines (big buyers / group activity / volume surge). | 8 Nov 15:45 COHERENCE_AUDIT (Haiku): ~240 rules, 15 definition conflicts, 33 contradictions, missing explainers for 9 screens; orchestrator spot-checked C-04 (ladder tightMax 25) and C-06/C-07 (COMMAND size suffix + stray '?'): confirmed. Single definitions decided and written into UX_COHERENCE brief (breadth=regime.breadthPct 785 list; tight bands 10/15/25; strength RS63 pct, strong 75+, zone 85+; unusual buying=presence only, radar='group activity', reactor='volume surge'; mood=router state, phase=router phase; one size function with cause; four call words; verdict words with mood; one glyph meaning; min-n 5; rank basis + windows on the face). Scheduled on Sol 16:06 ahead of SETUPS. | 8 Nov 16:00 IPO round 10 (Haiku, 37 min): 1,734 px -> one viewport, jargon 16 -> 0, toggles 2 -> 0, stamps 2 -> 0, 659 sub-12px texts -> 0; coherence addendum applied (windows, n<5 'too small', rank basis on headers, top-5 reason labels, inline explainers); dead 'Are IPOs working' cohort chart revived inside Learn; 19/19 verify, 145 tests, tsc clean; residual: masthead overflow at 390 (shared nav), ladder drawer still prints NOT YET PROVEN/D3-D40 (shared component), VerdictFlow diagram says EDGE. Orchestrator viewed r10_1600: accepted; owner sign-off pending; shared-layer items go to the coherence round. v2.6 ledger landed: 198 rows, IN 29 / PARTIAL 70 / MISSING 91 / REJECTED 8; graph patch (new nodes for no-node items, DONE-but-absent notes) dispatched; DATA_POLY_LAYER_2 brief written (transitions, absorption, GARCH as-of, stop-trust into market_state.json). | 8 Nov ledger counts: 198 rows, IN 29, PARTIAL 70, MISSING 91, REJECTED 8; §2 polymorphic core 1 IN / 12 PARTIAL / 15 MISSING. | 8 Nov 15:30 plain-English guide (Sonnet via answer-me-with-html): 10 pages under design/guide/ (start here, report card, four coaches, footprints, sensors and sizing, night-shift AI, money flows, five screens, glossary A-L / M-Z), 0 renderer warnings, 143 concepts tagged BUILT 20 / PARTLY 42 / PLANNED 76 / DROPPED 5 from the ledger. Executor flagged: spec edition (2) lacks §8-§11 (read from edition 1); §14 pages 4-5 built from ledger rows; L7 undefined in the spec. IPO v2 visual redesign on Haiku after Sol's quota (reset 16:05) and a dead DeepSeek rung; coherence and SETUPS chained behind its done marker. | 8 Nov 15:40 delta ledger (edition 2): 189 new rows; combined 387 items: IN 44 (29 doc-only) / PARTIAL 129 / MISSING 205 / REJECTED 9; teachers.json already carries SVRO, San-po, recursion, spurt, Dalton 3-to-1 setups never shown (added to the SETUPS brief); 25 edition contradictions (8 high) recorded as owner decisions in the addendum; edition 2 lacks §8-§11, §6 roadmap, §13 code bodies despite its header. | 8 Nov 15:45 IPO v2 visual (Haiku, round 14): seven small multiples with buy-point / IPO-price / today lines and the 5% zone, stacked bar for the other 126, what-to-do table with plain reasons ('No usable base yet', 'Listing week', 'Above the buy point: wait'); 24/24 verify, tsc clean; executor's own 3-second gate: which = yes, why = partly. Orchestrator's 3-second read: the dots sitting on the buy-point line answer 'which' and 'how close' without text; the 'why' needs a chip. Accepted as the visual template; polish items added to the coherence round. Executor reported 3 vitest failures outside ipo to be resolved first. Premise corrected: buy point = prior 20-session high; nearBuy does not require a base (4 of 5 watch names have no base, shown honestly). | 8 Nov 16:20 DATA_POLY_LAYER (Haiku, PARTIAL): graded funnel shadow A/B live for 2026-11-06 (boolean 27 survivors; graded top-15 rescues 10: VRLLOG, MOTILALOFS, LENSKART, AUROPHARMA, TEXINFRA, PARAGMILK, PDSL, TCPLPACK, AARTIPHARM, MMFL), graded fields on 100 names + 8 desk rows, backdrop sentence in market_state, dvwap120 on 74 presence rows, state_used on verdicts (pooled where the study pooled), MBI/Landry/TLR context, 26 UNTESTED registry entries; avg_price only 2021+; not done: ledger tag, lab_provenance state_used, 11-06 circuit check; executor ran the nightly unguarded (build_ipo 1.6 GB) and declined to write the report file (orchestrator transcribed it). | 8 Nov 16:45 DATA_POLY_LAYER_2 (Haiku): market_state.json now carries transitions (state EXPANDING|BOUNCE, n_runs 125, P(holds 5/10/20) 0.50/0.24/0.00, median run 4 sessions), absorption (PC1 share 0.26, mean pairwise corr 0.21, house tercile mid, author's fixed bucket DISPERSION, n_history 3,754), vol null (GARCH as-of not built), stop_trust null (no research); 8 tests, 5 registry entries. Lanes-ledger rows tagged funnel=graded_shadow (236), lab provenance state_used=pooled. Muhurat: special_sessions.json (2024-01-20 store-confirmed; 2026-11-08 owner-stated), special_sessions.py helper, freshness flag; volume-normal exclusion NOT yet wired (sent back to the executor). | 8 Nov 18:15 COHERENCE ROUND (Sol, 16:07-17:55, cut by quota while finishing report links): single definitions implemented in plain.ts (breadth 785-list band on rounded value; tight 10/15/25; strong 75+, zone 85+; unusual buying = presence; radar = group activity; mood/phase = router; one size function with cause; four call words; verdict words with mood; glyph one meaning; min-n 5; windows + rank basis on faces; author's sunny/bumpy/stormy register), 29 of 33 C-items fixed (the rest belong to TODAY/MAP/RADAR/EP briefs), COMMAND wheel replaced by ranked bars (wheel in a drawer), IPO why-chips + collision-free labels, four teacher lanes + CandidateContext (backdrop, DVWAP120) + mother/child disclosure on the stock card; before/after counts second-routed (tightest zone 35 -> 5 under the corrected rule); 544 tests + tsc green; checkers pass on all five screens. Orchestrator 3-second gate: COMMAND ranked bars answer 'who had big buyers' (yes); IPO cards + chips answer 'which and why' (yes); MARKET river answers breadth (yes) but prints the mood twice and the behaviour row still says 'not computed' although data layer 2 keys exist -> UX_FOLLOWUPS_A. Accepted; owner re-sign requested. SETUPS v2 dispatched to Haiku (Sol capped until ~20:55). | 8 Nov 18:25 owner delegated the sign-off review to the orchestrator. Review of TONIGHT r19, MARKET r10, COMMAND r15, FLOW r12, IPO r19 against the owner's bar: hero visuals answer their questions in three seconds on all five; definitions agree; three clutter faults found (explainer lines grew into glossary walls on TONIGHT/COMMAND/FLOW; COMMAND rows repeat the rank basis; FLOW draws unlabelled tiny tiles) and added to UX_FOLLOWUPS_A with the MARKET mood duplication, the data-layer-2 wiring and the Muhurat flag. Signed off conditionally on that round. | 8 Nov 18:40 SETUPS v2 round 8 (Haiku, 22 min): polymorphic content on screen for the first time (graded 64/100 report card with base/nature/readiness/big-buyers bars, backdrop sentence, four coach lanes with edges + in-mood words, fired counts for SVRO 0 / recursion 22 / spurt 3 / Dalton 22, funnel 741->100->27->16->8, BUY AT / WRONG BELOW / FIRST SELL POINT); 52/52 verify, 135 tests, tsc clean. Orchestrator 3-second gate: which coach yes; which setups NO (headline 8, face 2; three empty columns); why NO (needs reading); 1,097 px. R2 dispatched: ranked desk strip of all 8 with one report-card bar + one-line why, coach band with fired counts, first row expanded. | 8 Nov 18:50 owner: 'what about the info clutter and low quality/quantity of data viz'. Orchestrator diagnosis: the overhaul replaced visuals with sentences and the coherence round added explainer paragraphs; faces now carry fewer pictures than before. VISUAL_STANDARD written (text budget per face, visual per panel by chart form, per-screen additions, textDensity/visualsOnFace checks, rounds that lower visuals rejected) and bound into every brief; visual pass A+ added to FOLLOWUPS_A. | 8 Nov 19:00 SETUPS R2 (Haiku, 17 min, r13): ranked desk strip of all 8 with report-card bars stepping 64->36, first row expanded with four sub-bars, coach band with fired counts, fits 1,000 px, 92/92 verify, 139 tests. Orchestrator 3-second read: which/how many yes, who is highest yes (bars), coach yes (all Manas today), why partly (text). Signed off conditionally; per-row four-segment mini bars and the repeated presence phrase -> footnote added to FOLLOWUPS_A. TODAY dispatched to Haiku; visual pass A+ scheduled for Sol at 20:56. | 8 Nov 19:20 owner asked whether mean reversion (strong stocks after several down days, oversold RSI, Manas) should work in this market. Evidence pulled: live dip-buy ledger 3,691 resolved since 2025-10-01, all -0.072R, last 40 -0.33R (RECOVERY -0.68R, STRIKE -0.44R, NORMAL -0.85R); WASHOUT_W5A study 16,771 events: -0.075R [-0.18, +0.04], lift vs random +0.024R; Phase 1 lift +0.164R but absolute +0.018R; R3 2022 chop A5a -0.19R n 98 / A5c -0.25R n 115. Found evidence_cells.json carries a typed '-0.58R over the last 40 trades' for WASHOUT in both moods, unsupported by the ledgers -> FOLLOWUPS_A item 14 (UI reads the ledger) + data-layer fix. | 8 Nov 19:40 TODAY (Haiku, 20 min, r7): headline answers which/broad in one line, ranked top-6 with share bars, 12-cell heat strips, 16/16 verify, 148 tests. Orchestrator 3-second read on r7_1600.png: which moved yes (Telecom led), broad yes (6 of 6 rose, bands lift at marker); river tangle adds nothing, cards text-heavy, 431 words on face. Signed off conditionally; river small multiples, heat legend, text budget, explainer hovers -> FOLLOWUPS_A item 15. | 8 Nov 19:50 MAP (Haiku, 23 min, r5): hero sentence from largest +/- blocks, one-row controls, legend in words, rail three panels, 30/31 verify, tsc 0, visuals 8->8, words 1170->526 (130 are tile labels). Orchestrator 3-second read on r5_1600.png: where money went yes (green Banks/Finance vs red IT/Electrical + hero line); which sectors lead no (numbers table). Signed off conditionally; mini bars, rail word cut, 390 sector-only map, EDGE+WATCH wording -> FOLLOWUPS_A item 16. Data labels excluded from the 180 budget (VISUAL_STANDARD amendment). Found bluelaw.test failing: command.css carried two [data-act=1] blue rules; moved them into theme/act.css, 4/4 green. | 8 Nov 20:00 OWNER CHALLENGE: 'rotating around the same screens with tweaks... why no major overhaul... not AI slop'. Orchestrator owned it (12-tab IA kept, grammar treated as identity, datapoint ledgers optimised for rows). Wrote OVERHAUL_V2_DIRECTION_2026-11-08.md: state-driven desk (5 questions, 5 continuous hero visuals) with the 12 screens as drill-downs, state band + in-state filtering everywhere, grammar v2 (palette stays, bars/chips/tables go), comps before build. Paused the 20:57 FOLLOWUPS_A Sol chain; RADAR left to finish. Three owner decisions open. | 8 Nov 20:50 RADAR (Haiku, 16 min, r7): seismograph scatter + lifecycle heat strips, fits 1,000, 18/19 verify, tsc 0, 633 tests. Orchestrator 3-second read on r7_1600.png: groups moving together yes (green cluster up-right), who is starting yes by section, names no. Visuals on face decreased (theme dot rows 3->2, rank strips 5->4, Quiet collapsed) against VISUAL_STANDARD: NOT signed off; structure accepted; Quiet row and third dot row restored in the v2 grammar pass (scroll past 1,000 allowed before dropping a visual). Words 327. Superseded by OVERHAUL_V2 step 4 for further rounds. | 8 Nov 21:05 DATA_BY_MOOD round 1 (Haiku, 40 min): mood_calendar.json 3,901 sessions (sunny 1,646 / bumpy 1,590 / stormy 395 / unassigned 270; 4-5 Nov missing from history), byMood in snipe summary (sums to 3,691) and 41 lane ledgers (0 fills), evidence_cells.json generated with n/CI/asof/source (manual file renamed), decision_strip by_mood + tonight_mood, refresh_all wired, 15 new tests. Drawable cells 5 of 15 (IPO sunny/bumpy, EP bumpy). WASHOUT CONTRADICTED->UNTESTED (the -0.58R was the snipe STRIKE day-type summary, not the lane). Orchestrator spot-check: cells carry n/CI/asof; passed. Round 2 ordered: FDR q<=0.10 gate on PROMISING (EP bumpy q=0.16 -> UNTESTED), tonight = effective small/mid mood, persist small_mid in the history writer. | 8 Nov 21:25 owner: 'top ready names, when clicked, still 0/5 or 1/5?' Verified live on 5197: SETUPS #1 READY PTCIL (64/100) opens a card saying 'no edge - 2/5 signals failing', 'Scored by the older rules', 'Not yet proven'. Mislinkage NOT fixed by the coherence round (stock card brief never written). UX_STOCK_CARD brief written and dispatched (Haiku): card leads with the engine that ranked it, old 5-signal score becomes a named secondary, checker cardAgreesWithRow. Owner also asked why hours passed with no visible progress: honest answer recorded - running app unchanged since the 14:40 sign-offs; comps, data layer and the cloud push consumed the evening; desk build was parked for cloud sessions that do not exist yet; now started locally (UX_DESK, Haiku) in parallel. | 8 Nov 21:50 STOCK CARD r1 (Haiku, 15 min): correction to the 21:25 note - the 64/100 row was NYKAA (SETUPS #1); PTCIL is desk #5 at 43/100; the contradiction (READY row vs 'no edge' card) stands. r1: card hero = the row's report card and verdict word (cardAgreesWithRow 8/8 desk, 6/6 theme), old 5-signal score demoted to one grey line, tsc 0, bluelaw green; 2 failures in src/lib/lists.test.tsx (nav aliases, not this executor's file - check against the desk build). Orchestrator read of r1_1600.png: hero agrees; the rest of the card still stacks the old engines (top bar 'Not yet proven', five PASS/FAIL tiles, THEME STATE 'Exit: tighten the stop' under 'Ready', WHY IT FIRED black block, NEAR placeholder). Round 2 queued after the desk build clears EdgeDrawer: top bar = row verdict with mood; tiles -> five ticks on the older-score line, tiles to Retired; theme block = context words only; NEAR sentence with number; WHY IT FIRED -> one explainer line; mood from effective state. | 8 Nov 22:05 DESK in the app (Haiku, 18 min, r5): new default landing #desk, five blocks, reusable StateRibbon, 29/29 verify at 1600 and 390, tsc 0, checker clean except shared masthead, lists.test fixed for the new default route. Orchestrator 3-second read on r5_1600.png: where is the market yes (two-tier headline + ribbon), anything working yes (one green lane in bumpy, one rust dip-buy row), who qualifies yes (swarm + ranked eight). ACCEPTED as the first v2 screen in the app. Premises corrected by the executor: by_mood carries ADR lift vs random (axis labelled), no CI field (parsed from text; by-mood round 2 should emit ci fields), coaches have no by_mood (one grey line), mood_calendar tonight mood null. Open: masthead chrome, textDensity/visuals counts, effective-mood fields pending by-mood r2. | 8 Nov 22:40 STOCK CARD r2 (Haiku, 6 min): top bar and 5 PASS/FAIL tiles off the face, verdict 'Ready in a bumpy market' from effective mood, distance sentence with buy point and stop, group context one line, why one line, plain block titles; verify 8/8 + 6/6, tsc 0, full vitest 648/648. Orchestrator read of r2_1600.png: the card agrees with its row in one read; contradiction closed. ACCEPTED as structure. Left for the grammar pass: 227 words (budget 180), tile components not yet in LAB > Retired, Weekly mother box, trend-template box, Kalman line hover. | 8 Nov 23:00 TONIGHT v2 (OPUS, 22 min, v2_r4): four routine questions in one viewport, state ribbon + two-tier mood, size dial, lane rows with proof bars + paper dots, ranked big-buyer bars, open sentence; 252 -> 178 words, visuals 2 -> ~25, verify 41/41, tsc 0, vitest 668/668; v1 routine kept at #holdings and LAB > Retired. Orchestrator 3-second read: all four questions answered from the picture. ACCEPTED. Premise fixed by Opus: v1 printed the large-cap mood as the headline. Open: paper strip shows share of all entries not last-20 trades (no resolved fills), IPO/unusual lanes have no paper ledger, small/mid ribbon history absent, shared masthead. | 8 Nov 23:10 MARKET v2 (OPUS, 23 min, v2_r6): L0-L7 backdrop strip (L6/L7 hatched not built), breadth river shaded by mood with '8 of last 10 rose', above-50-day band, hold odds dots 5/10/20, who is buying (FII futures share, foreign vs domestic cash, return and deals by size), nine readings vs own normal, sector heat strip 30 sessions, industry bars; 306 -> 177 words (231 counting tiles), verify 54/54, tsc 0, vitest 668; v1 panels in seven drawers. Orchestrator 3-second read: mood, better-or-worse, hold, leaders all from the picture. ACCEPTED. Cross-screen fix queued: DeskScreen.tsx:123 words large-cap hold odds as the small/mid mood. Two 'moving together' readings disagreed (fixed vs own-history scale); own-history kept on face. Muhurat flag lives in freshness.json not market_state. | 8 Nov 23:25 COMMAND v2 (OPUS, 23 min, v2_r4): headline '29 names had big buyers today; 3 have a report card, none is on the ready list', watch-only rule once, ranked big buyers with three dot-on-band strips vs own normal (delivery, order size, vs their cost) + move bar + report-card track, ready-list swarm, industry bunching bars, dip lane 'Not working in bumpy markets' with spark + plan ruler; 179 words, verify 45/45, tsc 0, vitest 692; eight drawers + Retired hold v1; wheel overflow bug fixed. Orchestrator 3-second read: all four answered from the picture. ACCEPTED. Open: presence rows are pooled (lists print 'all states'); no deal-buyer field in presence.json; 26 of 29 names have no report card yet; masthead. | 8 Nov 23:35 TODAY v2 (OPUS, 23 min, v2_r5, on the 8 Nov Muhurat today_slice): headline 'Broad rise in a bumpy market: 110 of 117 themes rose today. Shipping led.', eight theme small multiples (20-session ribbon, today solid, return, share strip with big-buyer dots), rank-climb strip with slopes + 10-session heat cells, broad-or-narrow scatter of all 117 themes with named quadrants; 431 -> 158 words (308 strict), verify 49/49, tsc 0, vitest 692; v1 river/cards/top-6 in five drawers. Orchestrator 3-second read: which moved, broad or narrow, who is climbing all from the picture. ACCEPTED. Open: honesty line says 'Data is from 6 Nov' while today_slice is 8 Nov (shared freshness line; nightly run 3 should resolve); nightly writes today_slice in two steps 12 min apart (capture between them is wrong); emerging min 3 vs 5 still an owner decision. | 8 Nov 23:50 MAP v2 (OPUS, 26 min, v2_r7, 8 Nov close): hero sentence from return x money, treemap unscaled with 12 px labels, sector lead-over-Nifty bars (20 sessions, mood strip, new/continuing words), industry rank slopes (20 ago / 5 ago / now), phase shift bars a week ago vs now; 158 words, verify 53/53, tsc 0, vitest 705; v1 rail + value table in four drawers; 390 = sector tiles only. Orchestrator 3-second read: all four from the picture. ACCEPTED. Two rule changes flagged to the owner, not reverted: hero ranks by return x money (was money alone); rank-slope window bug fixed (v1 read 60 sessions back under a '20 sessions ago' label), before/after lists in the report. Open: all lists pooled (no per-mood sector/industry returns); hero can name different groups at 390 vs 1600.",
+   "superseded_from": "IN_PROGRESS",
+   "superseded_by": [
+    "NAV_FIVE_PAGES"
+   ],
+   "reason": "15 Nov 2026 reconcile (evidence re-checked by the applier): Clean-look rebuild of 12-13 Nov: TASKS.md:304 @287046b \"RADAR rebuilt natively in the clean look ... thirteen of thirteen screens native\"; clean is the default look (SatMaps/web/src/theme/init.ts:7, readLook() returns \"clean\" unless the viewer chose classic); TASKS.md:646 @287046b \"2026-11-10 DECISION: no further full UI/UX overhaul. The 12 screens are frozen after the open fix list\". Re-verified 15 Nov: verify_ep_clean 94/94 and verify_ipo_clean 96/96 on port 5300. Its own residual list (TASKS.md:302 @287046b) was worked by the 13 Nov consistency and dark-theme pass (TASKS.md:291 @287046b); the next IA step is the five-page navigation (design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:587, decision 2).",
+   "salvage": "Carried to NAV_FIVE_PAGES (acceptance): the datapoint-inventory rule (no pre-overhaul datapoint lost) and the three open owner calls of TASKS.md:302 (retire the classic look and its switch; local RADAR v2; the one-screen / 180-word rules for the clean look)."
   },
   {
    "id": "STOCK_STATE_VECTOR_L0_L7",
@@ -2900,7 +3165,6 @@
    "priority": 2,
    "status": "TODO",
    "deps": [
-    "FUNNEL_GRADED",
     "PE_STATE"
    ],
    "sources": [
@@ -2908,7 +3172,13 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 1.07, 14.40"
    ],
    "acceptance": "Every SETUPS and COMMAND row carries L0-L7 values in its payload and shows a backdrop sentence built from them on the SETUPS and COMMAND screens.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "deps_note": [
+    "2026-11-15 dropped FUNNEL_GRADED: nominal; setups.json already carries L0-L7 on every row (1,126 L4 keys, 8 Nov payload); the graded-vs-boolean A/B is not an input to the vector."
+   ],
+   "runs_on": "cloud",
+   "lane": 1,
+   "size": "S"
   },
   {
    "id": "SETUP_TLR",
@@ -2925,7 +3195,9 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 2.15"
    ],
    "acceptance": "A TLR lane row with a verdict word is written to the lane payload and appears in the TONIGHT lane table, with fixture tests for fire and no-fire cases.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 6"
   },
   {
    "id": "SETUP_FPP_CPP",
@@ -2941,7 +3213,9 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 2.26"
    ],
    "acceptance": "Each setup row carries an FPP or CPP label after the 5-session wedge veto, the label shows on the SETUPS row, and fixture tests pass.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 6"
   },
   {
    "id": "EXIT_SQUAT_RULE",
@@ -2958,7 +3232,9 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 2.18, 14.64"
    ],
    "acceptance": "A held position meeting the rule shows a cut-50% alert on its HOLDINGS card, with fixture tests for fire and no-fire cases.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 12"
   },
   {
    "id": "SETUP_RS_VELOCITY",
@@ -2975,7 +3251,10 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 2.16"
    ],
    "acceptance": "Each setup row in the payload carries rs_change_20d, and the SETUPS and COMMAND rows show the rising or fading word.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "cloud",
+   "lane": 1,
+   "size": "S"
   },
   {
    "id": "STAT_NEFF_INSUFFICIENT_N",
@@ -2992,7 +3271,10 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 8.02, 13.04"
    ],
    "acceptance": "Every lane and study cell in the payloads carries n_eff and an INSUFFICIENT-N flag, and the LAB screen shows that flag on each cell.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "cloud",
+   "lane": 3,
+   "size": "M"
   },
   {
    "id": "STAT_BH_FDR_Q",
@@ -3001,15 +3283,20 @@
    "priority": 2,
    "status": "TODO",
    "deps": [
-    "AR_R2_ALPHA_ENGINE",
-    "PE_FORWARD_PAPER"
+    "AR_R2_ALPHA_ENGINE"
    ],
    "sources": [
     "C:/Users/satta/Downloads/satmaps_v2_6_master_specification (1).md §12 and §13.1",
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 13.03, 7.06"
    ],
    "acceptance": "Each study cell in the study payload carries a q-value field, and the LAB screen shows a q pill against the 0.10 threshold on each cell.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "deps_note": [
+    "2026-11-15 dropped PE_FORWARD_PAPER: nominal; the study files already carry BH q-values (design/data/asym_map.json, ride_the_wave.json, poly_read.json); PE_FORWARD_PAPER SUPERSEDED."
+   ],
+   "runs_on": "cloud",
+   "lane": 3,
+   "size": "S"
   },
   {
    "id": "LAB_FRIDAY_RULE_TRIAL",
@@ -3026,7 +3313,10 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 14.75"
    ],
    "acceptance": "A weekly shadow-log file exists with the four counts, and the LAB screen shows the Friday rule trial card with those counts and the 15-20 day probe status.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "cloud",
+   "lane": 3,
+   "size": "M"
   },
   {
    "id": "LAB_OPERATOR_2X2",
@@ -3043,7 +3333,9 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 14.76"
    ],
    "acceptance": "A 2x2 table built from the trade journal is written as a payload, and the LAB screen shows it with a size-rule sentence derived from it.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 12"
   },
   {
    "id": "SIZING_PROFILE_NAMES",
@@ -3060,7 +3352,10 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 4.05-4.08, 7.04, 14.53"
    ],
    "acceptance": "The sizing payload exposes the spec profile names as aliases, applies the 25% single-position notional cap in the sizing math, and the COMMAND sizing drawer shows three profile columns.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "cloud",
+   "lane": 1,
+   "size": "S"
   },
   {
    "id": "PRETRADE_EXANTE_CHECKLIST",
@@ -3069,15 +3364,20 @@
    "priority": 2,
    "status": "TODO",
    "deps": [
-    "EGE_A",
-    "V15"
+    "EGE_A"
    ],
    "sources": [
     "C:/Users/satta/Downloads/satmaps_v2_6_master_specification (1).md §14.3",
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 14.54"
    ],
    "acceptance": "Each archived plan stores the five fields before 09:15 in its decision record, and the screen that shows the plan displays them or an explicit empty-state sentence.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "deps_note": [
+    "2026-11-15 dropped V15: nominal; V15 SUPERSEDED (V2 drop) and this node is its v2.6 residual (POLYDOC row 14.54); nothing V15 would build is an input."
+   ],
+   "runs_on": "cloud",
+   "lane": "unlaned (low priority; needs StockScreen.tsx from NAV_FIVE_PAGES)",
+   "size": "M"
   },
   {
    "id": "STAT_STREAK_REVERSAL",
@@ -3094,7 +3394,9 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 9.07"
    ],
    "acceptance": "A study file under design/data/diagnostics holds the streak cohorts with forward 5/10/20-day returns, HAC or month-clustered N_eff and matched-baseline columns, and a LAB row cites it.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 10"
   },
   {
    "id": "STOP_TRUST_BAND",
@@ -3111,7 +3413,10 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 14.09"
    ],
    "acceptance": "One stop-reliability reading per night is written to market_state.json with its rule ID, and the MARKET behaviour row shows the word with the rule ID on hover.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "cloud",
+   "lane": 2,
+   "size": "M"
   },
   {
    "id": "CARD_UP_DOWN_BASE_LABEL",
@@ -3127,7 +3432,10 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 2.09, 14.45"
    ],
    "acceptance": "The stock card weekly pane shows the UP_BASE or DOWN_BASE label from the structure payload, verified on the stock card screen.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "cloud",
+   "lane": 2,
+   "size": "S"
   },
   {
    "id": "LOCAL_LLM_RUNTIME",
@@ -3144,7 +3452,9 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 5.04, 10.03"
    ],
    "acceptance": "An Ollama or LM Studio runtime answers a health check, the owner approval is recorded first, and a regex-vs-LLM extraction JSON for the 2025-12+ slice is written with a row count.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 15"
   },
   {
    "id": "REG30_EXTRACT_PAYLOAD",
@@ -3161,7 +3471,9 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 5.03"
    ],
    "acceptance": "web/public/data holds a Reg 30 extraction JSON with the four named fields and a row count, and the web app loads that file.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 13"
   },
   {
    "id": "RISK_DAY_LOCK_GUARD",
@@ -3170,15 +3482,19 @@
    "priority": 2,
    "status": "TODO",
    "deps": [
-    "PE_SURVIVAL",
-    "V25"
+    "PE_SURVIVAL"
    ],
    "sources": [
     "C:/Users/satta/Downloads/satmaps_v2_6_master_specification (1).md §14.4",
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 14.56, 14.57"
    ],
    "acceptance": "positions_copilot.json carries the day-lock and off-list-lock fields, and the HOLDINGS screen shows a sentence built from them.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen"
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "deps_note": [
+    "2026-11-15 dropped V25: nominal; V25 SUPERSEDED (V2 drop) and this node is its v2.6 residual; its fields come from positions_copilot.json + PE_SURVIVAL, not from the V25 monitor."
+   ],
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 12"
   },
   {
    "id": "SPECIAL_SESSION_HANDLING",
@@ -3192,7 +3508,357 @@
     "design/ux_overhaul/briefs/_DATA_SPECIAL_SESSION_report.md"
    ],
    "acceptance": "special_sessions.json calendar; every volume/turnover/range window in panel, footprint, features, build_* and teachers skips special-session bars (synthetic test per family); TRADED_CLOCK skips them; freshness carries the flag; HonestyLine and phase ticks show it on screen; the 8 Nov 2026 row ingested without changing any 20-session normal.",
-   "evidence": "8 Nov 17:10 owner raised the Muhurat session. Calendar + helper + freshness flag built (Haiku); windows masked in panel, footprint, features, build_ep, build_ipo, build_leaders, market_state, build_monitor, cluster_radar, structure and all teacher modules (13 tests, 702 affected-file tests green); two leftovers (chhirag pocket_volume, vdu_chhirag_at) in a final pass; UI honesty line + hatched tick pending (web/src); 8 Nov bhavcopy not ingested yet."
+   "evidence": "8 Nov 17:10 owner raised the Muhurat session. Calendar + helper + freshness flag built (Haiku); windows masked in panel, footprint, features, build_ep, build_ipo, build_leaders, market_state, build_monitor, cluster_radar, structure and all teacher modules (13 tests, 702 affected-file tests green); two leftovers (chhirag pocket_volume, vdu_chhirag_at) in a final pass; UI honesty line + hatched tick pending (web/src); 8 Nov bhavcopy not ingested yet.",
+   "runs_on": "cloud",
+   "lane": 6,
+   "size": "S"
+  },
+  {
+   "id": "STUDY_ASYM_MAP",
+   "title": "Asymmetry map: every setup in units of its own risk (R), measured zero line, base rates, data-driven fund screen, portfolio stress; three leader forward lanes (13 Nov)",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [],
+   "sources": [
+    "design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "design/data/asym_map.json (487 rows) and the report sections; asym_core tests pass; independent audit recorded (TASKS.md:234-285 @287046b)",
+    "paper_ledger_asym.py lanes LEADER_95 / MOTION_20 / NEARHIGH_95 frozen from the 13 Nov close with universe fingerprint and read rule"
+   ],
+   "evidence": "git 047078e, 955756e (consolidated report a972e19, 94070b5). Committed on ccr-4138f02b-agagxt and independently audited (commit message and TASKS.md audit entry)."
+  },
+  {
+   "id": "STUDY_EXPLOSION_SIGNS",
+   "title": "Upper-circuit precursor study: what explosive days showed the evening before; explosion_watch nightly",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [],
+   "sources": [
+    "design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "Study report + design/data/explosion_signs.json; web/public/data/explosion_watch.json built every cloud evening (cloud_sync step build_explosion_watch.py); independent audit, two passes (TASKS.md:197 @287046b)"
+   ],
+   "evidence": "git 87fd803. Committed on ccr-4138f02b-agagxt and independently audited (commit message and TASKS.md audit entry)."
+  },
+  {
+   "id": "STUDY_COMBINED_FACTORS",
+   "title": "Combined-factor study: stage, history of big moves, presence, ADR, base, right side, contraction; 43 pools tiered; combo_pool nightly",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [],
+   "sources": [
+    "design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "43 pools fixed in advance and tiered by the pre-written rule; web/public/data/combo_pool.json built every cloud evening; independent audit (TASKS.md:140 @287046b)"
+   ],
+   "evidence": "git dfe3f6e. Committed on ccr-4138f02b-agagxt and independently audited (commit message and TASKS.md audit entry)."
+  },
+  {
+   "id": "STUDY_FOLLOWUP_A1_A3",
+   "title": "Follow-up tests A1-A3 (pre-registered, exploratory) and the who-is-buying forward lanes (PI, PS_FII); local 2010 runner written",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "STUDY_COMBINED_FACTORS"
+   ],
+   "sources": [
+    "design/FOLLOWUP_TESTS_PREREG_2026-11-14.md",
+    "design/FOLLOWUP_TESTS_2026-11-14.md",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "Registration md5 checked before the run; every result EXPLORATORY; paper_ledger_who.py lanes frozen with fingerprint and read rule; tools/research/run_local_2010.py fails closed (test 5/5); independent audit (TASKS.md:90-102 @287046b)"
+   ],
+   "evidence": "git 69b3d4d. Committed on ccr-4138f02b-agagxt and independently audited (commit message and TASKS.md audit entry)."
+  },
+  {
+   "id": "STUDY_RIDE_THE_WAVE",
+   "title": "Ride the wave: 96 management recipes x 6 volatile pools (pre-registered, exploratory) and its six forward lanes with the finality guard",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "STUDY_COMBINED_FACTORS"
+   ],
+   "sources": [
+    "design/RIDE_THE_WAVE_PREREG_2026-11-14.md",
+    "design/RIDE_THE_WAVE_2026-11-14.md",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "576 cells; BH q <= 0.10: 0; registered support rule: 0; no recipe called an edge (RIDE_THE_WAVE_2026-11-14.md:15); independent audit (TASKS.md:61-73 @287046b)",
+    "paper_ledger_wave.py: six lanes frozen before any signal, read rule in file and JSON, finality guard (fingerprint fecb515537d23480); in cloud_sync step 8; independent audits (TASKS.md:13-18, 34-42, 51-60 @287046b)"
+   ],
+   "evidence": "git 73cc178 (study), 2eff1c6 + 53d3dc2 (lanes, cloud_sync step), 287046b (guard). Committed on ccr-4138f02b-agagxt and independently audited (commit message and TASKS.md audit entry)."
+  },
+  {
+   "id": "FWD_PAPER_LANES",
+   "title": "Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules",
+   "phase": "TR",
+   "priority": 2,
+   "status": "IN_PROGRESS",
+   "deps": [
+    "STUDY_ASYM_MAP",
+    "STUDY_FOLLOWUP_A1_A3",
+    "STUDY_RIDE_THE_WAVE"
+   ],
+   "sources": [
+    "design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "Each lane frozen before its first signal, with a fingerprint and a read rule written in the file and its JSON",
+    "Scored every evening by web/tools/cloud_sync.py steps 4, 6, 7, 8; finished rows never change (append-only decision + reveal record; absorbs V15's residual)",
+    "Every ledger independently audited",
+    "Each lane read when it reaches its stated count; the verdict is the read rule's output, recorded in findings / LAB, never set by hand",
+    "The who-is-buying lanes fill only after the local feed refresh (insider feed to 2026-11-07, shareholding to 2026-10-30)"
+   ],
+   "evidence": "Met: freeze + read rules + nightly scoring for all 14 (cloud_sync.py steps list; ledgers dated session 2026-11-13). Audited: asym (047078e/955756e), who (69b3d4d), wave (2eff1c6/287046b). Missing: an independent audit of the 12 Nov ledger web/tools/paper_ledger.py (git 76fc618, owner said yes TASKS.md:383 @287046b; no audit entry found); no lane has reached its read count.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "FWD_PAPER_PROOF_PAGE",
+   "title": "PROOF > Forward paper page: every lane's counts (waiting / open / closed), read rule and read status",
+   "phase": "UX",
+   "priority": 2,
+   "status": "IN_PROGRESS",
+   "deps": [
+    "FWD_PAPER_LANES",
+    "NAV_FIVE_PAGES"
+   ],
+   "sources": [
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "One page lists all 14 lanes with counts, status and read rule; every number equals the ledgers (verifier script)",
+    "Screenshot at 1600 in light and dark; absorbs PE_FORWARD_PAPER's 'LAB table'"
+   ],
+   "evidence": "web/src/views/read/PaperScreen.tsx, PaperStrip.tsx (untracked, five-page navigation agent).",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "POLY_READ_ENGINE",
+   "title": "Polymorphic read: market state, one playbook per stock, audited evidence and plan levels, built every cloud evening",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "STUDY_ASYM_MAP",
+    "STUDY_COMBINED_FACTORS"
+   ],
+   "sources": [
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "web/tools/poly_core.py + build_poly_read.py -> web/public/data/poly_read.json (983 rows, session 2026-11-13; cloud_sync step 11); no-look-ahead replay check; independent audit (TASKS.md:103-112 @287046b)"
+   ],
+   "evidence": "git 9f40358 (also measured the stalk_core.load_panel chain defect: LOAD_PANEL_CHAIN_FIX). Committed on ccr-4138f02b-agagxt and independently audited (commit message and TASKS.md audit entry)."
+  },
+  {
+   "id": "POLY_READ_SCREEN",
+   "title": "Tonight's read screen: headline, market block, the board (playbooks x states), what to do tonight",
+   "phase": "UX",
+   "priority": 1,
+   "status": "IN_PROGRESS",
+   "deps": [
+    "POLY_READ_ENGINE",
+    "NAV_FIVE_PAGES"
+   ],
+   "sources": [
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "Every number is poly_read.json's own (tools/ux_overhaul/verify_read_clean.cjs green)",
+    "3-second gate: tonight's state and playbook visible above the fold at 1600",
+    "Owner-visible on the default route; light and dark captures"
+   ],
+   "evidence": "web/src/views/read/ReadScreen.tsx, ReadBand.tsx, polyRead.ts, verify_read_clean.cjs (untracked, in progress).",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "FINDINGS_ON_SCREENS",
+   "title": "Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB)",
+   "phase": "UX",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "STUDY_ASYM_MAP",
+    "STUDY_EXPLOSION_SIGNS",
+    "STUDY_COMBINED_FACTORS"
+   ],
+   "sources": [
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "web/tools/build_findings.py -> web/public/data/findings.json (cloud_sync step 12); evidence lines carry the finding's numbers, verdict and window exactly (e.g. verify_ep_clean / verify_ipo_clean study-finding checks, re-run 15 Nov: PASS); independent audit (TASKS.md:43-50 @287046b)"
+   ],
+   "evidence": "git e209736. Committed on ccr-4138f02b-agagxt and independently audited (commit message and TASKS.md audit entry)."
+  },
+  {
+   "id": "NAV_FIVE_PAGES",
+   "title": "Five-page navigation (spec section 14) holding the thirteen screens, nothing removed",
+   "phase": "UX",
+   "priority": 1,
+   "status": "IN_PROGRESS",
+   "deps": [
+    "FINDINGS_ON_SCREENS"
+   ],
+   "sources": [
+    "design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:587 (decision 2)",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "Five top-level pages; every one of the 13 screens reachable inside them; no datapoint lost (inventory diff; absorbs UX_OVERHAUL_2026_11's datapoint-inventory rule)",
+    "Deep links and the back button work; old hashes still resolve",
+    "One timed owner-task walk recorded (absorbs HUMAN_USABILITY)",
+    "Open owner calls carried from TASKS.md:302 @287046b: retire the classic look and its switch; whether the local RADAR v2 replaces this RADAR; the one-screen / 180-word rules for the clean look"
+   ],
+   "evidence": "web/src/App.tsx, lib/routes.ts, components/nav/MastNav.tsx, nav-clean.css modified and web/src/views/read/* untracked (five-page navigation agent); tools/ux_overhaul/verify_nav5_clean.cjs untracked.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "PAYLOAD_FRESHNESS_CLOUD",
+   "title": "Rebuild in the cloud the 8 Nov local payloads that need only the daily price files (class B: member_history, rs_quality, kalman, footprint/, features, cluster_radar, alerts), with parity checks",
+   "phase": "DATA",
+   "priority": 1,
+   "status": "IN_PROGRESS",
+   "deps": [
+    "PER_CARD_DATA_DATES"
+   ],
+   "sources": [
+    "design/PAYLOAD_FRESHNESS_2026-11-15.md",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "web/tools/cloud_build.py runs the unedited nightly builders into a scratch folder only (refuses web/public/data)",
+    "8 Nov parity documented leaf by leaf before any file is promoted; promotion only after an independent audit",
+    "Promoted files appear on screens only with their own data date beside them (PER_CARD_DATA_DATES)",
+    "One cloud_sync.py step (cloud_build_fresh.py) added by the owner of that file (step 13 per the 15 Nov audit entry)"
+   ],
+   "evidence": "Parity measured (member_history/rs_quality/kalman/footprint 100%, features 99.98%, cluster_radar 99.85%, alerts 99.99%), fresh 13 Nov copies in scratch only (TASKS.md:19-33 @287046b). Independent audit and release recorded in the working-tree TASKS.md on 15 Nov (attr-satmaps-cloud-payload-freshness-audit-20261115-080: parity re-run, split/bonus guard, cloud_sync step 13 writes web/public/data_fresh); not committed when this node was written. Open: screens on the fresh files (not swapped in) and PER_CARD_DATA_DATES.",
+   "deps_note": [
+    "2026-11-15 added PER_CARD_DATA_DATES: TASKS.md:25 @287046b 'Swap after audit + per-card dates first' (SETUPS would otherwise show 13 Nov chips beside the 8 Nov list)."
+   ],
+   "runs_on": "cloud"
+  },
+  {
+   "id": "CLOUD_NATIVE_DAILY_PAYLOADS",
+   "title": "Cloud-native daily payloads from the NSE daily file alone (market, movers, groups, buyers, listings, data_dates) beside the nightly files, never replacing them",
+   "phase": "DATA",
+   "priority": 1,
+   "status": "IN_PROGRESS",
+   "deps": [],
+   "sources": [
+    "design/PAYLOAD_FRESHNESS_2026-11-15.md",
+    "web/tools/build_cloud_daily.py (docstring)"
+   ],
+   "acceptance": [
+    "cloud_market / cloud_movers / cloud_groups / cloud_buyers / cloud_listings / data_dates.json written for the latest session using daily files up to that session only; definitions imported from the audited cores, never re-typed",
+    "Tests (web/tools/test_build_cloud_daily.py) green; independent audit before any screen reads them",
+    "A cloud_sync.py step added by the owner of that file; the screens that read them say so with the file's own date"
+   ],
+   "evidence": "web/tools/build_cloud_daily.py, test_build_cloud_daily.py untracked (another agent, in progress); not reviewed here.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "PER_CARD_DATA_DATES",
+   "title": "Per-card data dates: every card prints the date of the file it reads; stale inputs named, amber when behind the masthead date",
+   "phase": "UX",
+   "priority": 1,
+   "status": "IN_PROGRESS",
+   "deps": [],
+   "sources": [
+    "design/PAYLOAD_FRESHNESS_2026-11-15.md (date-field proposal)",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "Each card's date comes from its payload (_meta.as_of / data_dates.json), never from the session clock",
+    "_meta.inputs_stale names stale parts; a card older than the masthead date shows it in amber words, not colour alone",
+    "Verified on all 13 screens at 1600 (verifier + captures)"
+   ],
+   "evidence": "Proposal in PAYLOAD_FRESHNESS_2026-11-15.md; data_dates.json producer in build_cloud_daily.py (untracked); nothing in web/src claimed yet.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "RESULTS_GROWTH_DOCS",
+   "title": "Results PDFs: YoY / QoQ sales, operating profit (EBITDA) and PAT growth from NSE filings (owner decision 1, 14 Nov)",
+   "phase": "FEED",
+   "priority": 2,
+   "status": "BLOCKED",
+   "deps": [],
+   "sources": [
+    "CLAUDE.md 'Results documents in the cloud (owner, 14 Nov 2026)'",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "Paced fetch from nsearchives.nseindia.com (one request at a time, 3-5 s, stop after 3 refusals), raw files out of git",
+    "web/tools/results_extract.py + test, 20-record hand check, design/data/feeds/results_growth.jsonl with growth fields per filing",
+    "Joined to the explosion-signs results bin"
+   ],
+   "evidence": "BLOCKED: fetch refused from the cloud (TASKS.md:131 @287046b 'BLOCKED (site, not proxy): downloads refused'; TASKS.md:87 @287046b pilot denied by the session permission system); web/tools/fetch_results_docs.py is ready. Runs on the local machine.",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 2a"
+  },
+  {
+   "id": "LOAD_PANEL_CHAIN_FIX",
+   "title": "Fix the adjustment-chain defect in the shared loader stalk_core.load_panel (chain restarts at the raw close after a missing session)",
+   "phase": "DATA",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [
+    "POLY_READ_ENGINE"
+   ],
+   "sources": [
+    "SatMaps/TASKS.md:110 @287046b (DEFECT, measured)",
+    "tools/research/chain_fix_rerun.py (load_panel_chainfix)"
+   ],
+   "acceptance": [
+    "The corrected chain (chain_fix_rerun.load_panel_chainfix logic) becomes the default in web/tools/stalk_core.load_panel; a regression test reproduces the synthetic split-across-a-gap case (-49.01% wrong vs +1.98% right)",
+    "The three studies (asymmetry map, explosion signs, combined factors) re-run on the corrected loader; no tier changes (any change is reported as a finding, not absorbed)",
+    "Frozen forward lanes keep their rows and fingerprints, or the change is versioned per the graph rule (a formula change invalidates the prior approval)"
+   ],
+   "evidence": "Measured in git 9f40358 (198 of 3,123 stocks have a gap; 7 with look-ahead inside a 250-session window); the conclusions stand; fix not yet applied to stalk_core. RIDE_THE_WAVE already used load_panel_chainfix and reproduced study 3 (TASKS.md:77 @287046b).",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "LOCAL_2010_RERUN",
+   "title": "Re-run studies 1-3 and the follow-up tests on the store from 2010 on the local machine (owner decision 3)",
+   "phase": "AR",
+   "priority": 3,
+   "status": "TODO",
+   "deps": [
+    "STUDY_ASYM_MAP",
+    "STUDY_EXPLOSION_SIGNS",
+    "STUDY_COMBINED_FACTORS",
+    "STUDY_FOLLOWUP_A1_A3",
+    "LOAD_PANEL_CHAIN_FIX"
+   ],
+   "sources": [
+    "design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:588 (decision 3)",
+    "tools/research/run_local_2010.py",
+    "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 6"
+   ],
+   "acceptance": [
+    "tools/research/run_local_2010.py with every input (2010 store, NSE fund list, board meetings, deals, insider, shareholding, fill-day intraday bars); outputs under --out only; same rules and tiers; diff table vs the 476-session results",
+    "Adds the 2022 golden-table reproduction (A1d -0.351R n 10,508; A5a -0.192R n 98; A5c -0.251R n 115) before other years are trusted (absorbs CLOUD_BACKTEST_REPO)",
+    "Adds teacher-setup x router-state sprint tables: lift vs matched control, N_eff, BH q, verdict words, never REJECTED (absorbs PE_SPRINTS; code written in the cloud first)"
+   ],
+   "evidence": "Runner committed in git 69b3d4d (test 5/5, fails closed); not executed (no 2010 store here).",
+   "runs_on": "local",
+   "local_step": "design/BUILD_GRAPH_RECONCILE_2026-11-15.md section 4 step 3",
+   "deps_note": [
+    "2026-11-15 added LOAD_PANEL_CHAIN_FIX: run_local_2010.py reads stalk_core.load_panel, whose chain defect grows with every gap in a 16-year store; running before the fix would spend the local run on known-wrong adjusted prices."
+   ]
   }
  ],
  "requirement_map": [

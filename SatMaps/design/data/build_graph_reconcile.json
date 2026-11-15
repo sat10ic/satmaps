@@ -1,0 +1,2616 @@
+{
+ "_meta": {
+  "built": "2026-11-15",
+  "by": "build-graph reconcile agent (read-only audit; nothing in build_graph_v2.json changed)",
+  "graph": "SatMaps/design/build_graph_v2.json",
+  "open_nodes": 68,
+  "note": "the graph has 68 open nodes (TODO 46 + IN_PROGRESS 20 + BLOCKED 2)",
+  "class_rules": "ALREADY_DONE / CLOUD_DOABLE / LOCAL_ONLY / OVERTAKEN / NEEDS_OWNER as defined in the brief",
+  "data_state": "local nightly payloads in web/public/data are dated 2026-11-08 (setups, teachers, presence, market_state, lane_ledgers, decisions, freshness); only cloud-built files reach 2026-11-13 (poly_read, findings, paper_ledger*, stalk, explosion_watch, combo_pool, asym_board, followup)",
+  "in_progress_files": [
+   "web/src/App.tsx",
+   "web/src/lib/routes.ts",
+   "web/src/components/nav/MastNav.tsx",
+   "web/src/components/nav/nav-clean.css",
+   "web/src/views/read/*",
+   "web/tools/cloud_build.py",
+   "web/tools/cloud_build_cluster_radar.py",
+   "web/tools/cloud_build_fresh.py",
+   "web/tools/paper_ledger_wave.py",
+   "web/tools/test_paper_ledger_wave.py",
+   "web/public/data/paper_ledger_wave.json",
+   "design/data/etf_symbols_derived.csv",
+   "design/data/shares_derived.json"
+  ],
+  "counts": {
+   "OVERTAKEN": 18,
+   "LOCAL_ONLY": 21,
+   "CLOUD_DOABLE": 26,
+   "ALREADY_DONE": 3
+  },
+  "decisions_applied": {
+   "date": "2026-11-15",
+   "by": "attr-satmaps-cloud-build-graph-reconcile-20261115-082 (applier re-verified the evidence; graph edited, this file only annotated)",
+   "graph_status_before": {
+    "DONE": 83,
+    "TODO": 46,
+    "IN_PROGRESS": 20,
+    "BLOCKED": 2,
+    "PARKED": 17,
+    "SUPERSEDED": 5,
+    "total": 173
+   },
+   "graph_status_after": {
+    "DONE": 93,
+    "TODO": 37,
+    "IN_PROGRESS": 18,
+    "BLOCKED": 2,
+    "PARKED": 17,
+    "SUPERSEDED": 23,
+    "total": 190
+   },
+   "overtaken_refused": [],
+   "changes_vs_proposal": [
+    "IMPECCABLE_RECHECK keeps EP_HORIZON_LADDER and IPO_OUTCOME_STUDY as deps (both DONE now, so satisfied)",
+    "PE_LOCAL_HARNESS and OPERATOR_STATE_MARKOV (PARKED) re-pointed from AR_R4_EDGE_BOOK to POLY_READ_ENGINE",
+    "17 new nodes, not 14: + CLOUD_NATIVE_DAILY_PAYLOADS, PER_CARD_DATA_DATES (IN_PROGRESS), LOAD_PANEL_CHAIN_FIX (TODO)",
+    "LOCAL_2010_RERUN depends on LOAD_PANEL_CHAIN_FIX (its runner reads the defective stalk_core.load_panel)",
+    "PAYLOAD_FRESHNESS_CLOUD depends on PER_CARD_DATA_DATES (TASKS.md:25 'Swap after audit + per-card dates first')",
+    "STUDY_FOLLOWUP_A1_A3 includes the who-is-buying lanes and STUDY_RIDE_THE_WAVE its six lanes (both DONE); FWD_PAPER_LANES stays IN_PROGRESS: the 12 Nov ledger (git 76fc618) has no independent audit",
+    "FWD_PAPER_LANES = 14 lanes: paper_ledger 3, asym 3, who 2 (PI, PS_FII; PI_under5 is a split row), wave 6"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "id": "V15",
+   "graph_status": "IN_PROGRESS",
+   "title": "Build Plan Dossier, simulated lifecycle, journal and Replay / AAR",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "The Plan Dossier, journal and Replay / AAR operate only on simulated historical scenarios and hypothetical plans; they do not manage personal-account state, cash, commit…",
+     "verdict": "NOT MET",
+     "evidence": "no Dossier / Replay / AAR / journal surface in web/src (grep 'Dossier|AAR' none); design/desk_v2 holds only shell/candidate views and 4 tests (tests/test_v2_*.cjs, test_selection_fabric.cjs)"
+    },
+    {
+     "statement": "Each simulated scenario keeps its decision, rationale, contextual stance revisions and reveal evidence append-only. A later reveal attaches evidence without changing the…",
+     "verdict": "NOT MET",
+     "evidence": "no Dossier / Replay / AAR / journal surface in web/src (grep 'Dossier|AAR' none); design/desk_v2 holds only shell/candidate views and 4 tests (tests/test_v2_*.cjs, test_selection_fabric.cjs)"
+    },
+    {
+     "statement": "The plan presentation reports stop distance, current normalized risk and gap exposure as separate fields. Widening a stop cannot appear as improved health.",
+     "verdict": "PARTLY",
+     "evidence": "paper ledgers keep signal/entry/stop path/exit append-only (web/public/data/paper_ledger_wave.json rows; TASKS.md:17 'no finished row changed')"
+    },
+    {
+     "statement": "Stance confirmation or revision records a reason; an after-action review describes the historical outcome and its evidence state without issuing an executable instructio…",
+     "verdict": "NOT MET",
+     "evidence": "no Dossier / Replay / AAR / journal surface in web/src (grep 'Dossier|AAR' none); design/desk_v2 holds only shell/candidate views and 4 tests (tests/test_v2_*.cjs, test_selection_fabric.cjs)"
+    },
+    {
+     "statement": "Live Monitor watches only predeclared EOD plans for trigger, gap-through / no-chase, invalidation, safety and data state. It never sends orders; an unapproved source rem…",
+     "verdict": "NOT MET",
+     "evidence": "no Live Monitor; V95 PARKED"
+    },
+    {
+     "statement": "Dossier, EOD Desk, Risk Review, Replay / AAR and Weekend Review retain the full candidate set and filter trail, including no-trade and skipped candidates.",
+     "verdict": "NOT MET",
+     "evidence": "no Dossier / Replay / AAR / journal surface in web/src (grep 'Dossier|AAR' none); design/desk_v2 holds only shell/candidate views and 4 tests (tests/test_v2_*.cjs, test_selection_fabric.cjs)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:756 (Owner, 2026-09-21: 'V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement ... Reactivate only by explicit owner decision.')",
+    "still_valuable": "append-only decision + reveal record and 'stop distance vs risk vs gap as separate fields' already live in the forward paper ledgers; nothing else needed"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "V25",
+   "graph_status": "IN_PROGRESS",
+   "title": "Build declared-plan Live Monitor with offline fixture and unavailable states",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "Live Monitor accepts only a predeclared EOD ACT plan and reports trigger, gap-through / no-chase, invalidation, safety and data state. It has no order action, broker int…",
+     "verdict": "NOT MET",
+     "evidence": "no plan-monitor screen; web/public/data/monitor.json is the breadth/thrust monitor, not a plan monitor"
+    },
+    {
+     "statement": "Offline fixtures cover AVAILABLE approved-source observations and explicit UNAVAILABLE, MISSING, STALE, WRONG_SESSION, DUPLICATE_SESSION and BUILD_DEGRADED states. An ab…",
+     "verdict": "NOT MET",
+     "evidence": "no fixture states for plan monitoring"
+    },
+    {
+     "statement": "The same append-only decision, planType, evidence/provenance statement and non-color accessible state render in Live Monitor, EOD Desk, Risk Review and Replay / AAR.",
+     "verdict": "NOT MET",
+     "evidence": "-"
+    },
+    {
+     "statement": "Named live-source activation remains PARKED in V95 and nonblocking for release; daily OHLC remains MODELED or ambiguous, never ACTUAL fill evidence.",
+     "verdict": "MET",
+     "evidence": "V95 PARKED in graph"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {
+    "V15": {
+     "status": "IN_PROGRESS",
+     "needed": false,
+     "why": "V15 is overtaken too"
+    }
+   },
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:756 (Owner, 2026-09-21: 'V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement ... Reactivate only by explicit owner decision.'); live source V95 PARKED",
+    "still_valuable": "HOLDINGS already shows held positions vs plan (web/src/views/holdings/HoldingsClean.tsx); RISK_DAY_LOCK_GUARD should drop its V25 dep"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "V29",
+   "graph_status": "IN_PROGRESS",
+   "title": "Build the intraday trigger lane: Strong Start / Busted / Spot Burst rule engine (offline fixtures first)",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "Owner directive 2026-09-20: the deterministic rule framework and the Fyers host spec form the canonical pair for the intraday lane (no third summary doc); the determinis…",
+     "verdict": "NOT MET",
+     "evidence": "no Strong Start/Busted state machine in web/tools (engine_rules.py:62 only labels the A_CORE paper entry 'STRONG_START')"
+    },
+    {
+     "statement": "Built offline-first on fixtures (synthetic 1-min/15-min series per the host spec acceptance): Strong Start / Busted / Spot Burst state machines with config-driven thresh…",
+     "verdict": "NOT MET",
+     "evidence": "no 1-min/15-min fixtures"
+    },
+    {
+     "statement": "Live mode requires the V95 owner activation; until then fixtures only, 200-symbol basket honesty (off-basket = 'not tracked live'), no pull-forward of parked live-feed w…",
+     "verdict": "MET",
+     "evidence": "fixtures-only rule holds because nothing live exists; V95 PARKED"
+    },
+    {
+     "statement": "Provenance separation held (Manas core != Umang context; context downgrades a valid trade, never upgrades an invalid trigger); no desk-face additions: the lane lives in …",
+     "verdict": "NOT MET",
+     "evidence": "-"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "EGE_W9 (same Manas Strong Start / Busted rules on Dhan minute bars) and PE_TEACHER_COVERAGE evidence ('intraday ones to EGE_W9', build_graph_v2.json PE_TEACHER_COVERAGE.evidence)",
+    "still_valuable": "the deterministic PASS/FAIL/WATCH state machine spec; fold its acceptance into EGE_W9"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "V31",
+   "graph_status": "TODO",
+   "title": "NUANCE + SIGNAL LAYER: the vault tips compile into deterministic signals that refine selection and management",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "AMENDED 2026-09-21 (owner directive, verbatim: \"so signal layer as well\"): the tips are BOTH a reading layer and a SIGNAL layer. Every tip that can be grounded verbatim …",
+     "verdict": "NOT MET",
+     "evidence": "no NUANCE-* tags in web/tools or web/src (grep empty)"
+    },
+    {
+     "statement": "Each encoded nuance is a named deterministic predicate with a verbatim citation (raw vault path + tip id), SPINE first.",
+     "verdict": "NOT MET",
+     "evidence": "vault not in this copy (design/knowledge holds 2 digests only)"
+    },
+    {
+     "statement": "Nuances refine selection (eligibility gates / ranking inputs) and management (ENTRY/EXIT sheets, Live Watch, invalidation) as DECLARED, cited rules - never silent change…",
+     "verdict": "NOT MET",
+     "evidence": "-"
+    },
+    {
+     "statement": "The GURU FILE surface shows per name which nuances are in play and which filter each refined (words + citation, no colour-only cues); the full catalog stays reachable.",
+     "verdict": "NOT MET",
+     "evidence": "no GURU FILE surface in web/src"
+    },
+    {
+     "statement": "No fabrication: a nuance that cannot be grounded verbatim in the vault does not ship. No P&L gamification anywhere.",
+     "verdict": "MET",
+     "evidence": "nothing fabricated"
+    },
+    {
+     "statement": "First slice = the nuances that already have a desk vocabulary home: Busted ordering (daily setup first), Big Red Day reclaim + its age/crossed exceptions, consolidation-…",
+     "verdict": "PARTLY",
+     "evidence": "Busted/BRD-style rules live as teacher setups in web/tools/teachers/*.py"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "PE_TEACHERS (DONE) + PE_TEACHER_COVERAGE: teacher rules from the manuals compiled as cited grade checks (design/research/teachers/RULE_IMPLEMENTATION_MAP.md, 755 rules)",
+    "still_valuable": "the four first-slice nuances (Busted ordering, BRD reclaim, consolidation vs 20DMA, second-extension warning) as rule ids inside PE_TEACHER_COVERAGE"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "THEME_HEAT_SEMANTICS",
+   "graph_status": "TODO",
+   "title": "Desk v2: theme heat semantics - descriptive reducers, fixed scale, proposed detectors (display-only)",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "Declared descriptive reducers implemented where exact inputs exist (median_rs63_pp, delta5_median_rs63_pp, breadth_above20, delta5_breadth, median_rvol20, rmv_distributi…",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    },
+    {
+     "statement": "One colour = one selected metric; colourScale metadata {metricKey,metricVersion,domain,transform,paletteVersion,cohortBasis,validFrom,validTo} fixed across time/drill/fl…",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    },
+    {
+     "statement": "HOT v0 / EMERGING v0 shipped only as PROPOSED/UNCALIBRATED display detectors with components and near misses; no label when coverage floor absent (INSUFFICIENT_DATA / MI…",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    },
+    {
+     "statement": "Pixel/isometric/list lenses produce identical metric values (parity); new test test_theme_heat_semantics.cjs (one metric drives colour; no silent rescale; coverage prese…",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:756 (Owner, 2026-09-21: 'V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement ... Reactivate only by explicit owner decision.'); the product is the React app (web/src, 13 clean screens), not design/desk_v2",
+    "still_valuable": "the fixed colour-scale metadata rule (one metric per colour, no silent rescale, neutral when min==max) is worth applying to MAP/RADAR heat strips in the React app"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "PRACTICE_PIT",
+   "graph_status": "TODO",
+   "title": "Desk v2: Practice apprenticeship on a declared PIT bundle + Career process exercises (no lockouts)",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "One blind PIT candidate per session: source/date visibility indicator, chart/evidence rail, W/A/S decision, then evidence-labelled reveal and process rubric; no future b…",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    },
+    {
+     "statement": "Practice availability declared by bundle state, never faked; no daily requirement; no P&L/speed/streak score; career stages (Analyst/Trader/Desk Lead/PM/Founder) are pro…",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    },
+    {
+     "statement": "New test test_practice_pit.cjs (future data unreachable before reveal; reveal does not mutate decision; no stage lockout).",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {
+    "PRACTICE_VIEW": {
+     "status": "TODO",
+     "needed": false,
+     "why": "both overtaken"
+    }
+   },
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:756 (Owner, 2026-09-21: 'V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement ... Reactivate only by explicit owner decision.'); the product is the React app (web/src, 13 clean screens), not design/desk_v2",
+    "still_valuable": "a blind practice mode is a product idea the owner never re-asked for; nothing to keep now"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "HUMAN_USABILITY",
+   "graph_status": "TODO",
+   "title": "Desk v2: human usability protocol (V00E matched-session) - artifact/human status recorded separately",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "Run the V00E matched-session protocol against the completed Desk v2 artifact; record task time and decision error separately; directional conclusions only.",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    },
+    {
+     "statement": "Results remain UNVERIFIED until conducted; artifact ships labelled human-usability unverified; artifact-complete and human-verified status recorded separately (R5/R11).",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {
+    "PRACTICE_PIT": {
+     "status": "TODO",
+     "needed": false,
+     "why": "both overtaken"
+    }
+   },
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:756 (Owner, 2026-09-21: 'V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement ... Reactivate only by explicit owner decision.'); the product is the React app (web/src, 13 clean screens), not design/desk_v2",
+    "still_valuable": "a timed owner task test is worth running once on the five-page navigation (fold into NAV_FIVE_PAGES acceptance)"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "MONITOR_VIEW",
+   "graph_status": "TODO",
+   "title": "Desk v2: Live Monitor (observe predeclared plans only)",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "Reads adapted domain state only: plan status, trigger/invalidation conditions, approved source condition, last observed state, evidence timeline; no create-plan action; …",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    },
+    {
+     "statement": "Source absence = UNAVAILABLE; no order/fill/chase/live-data implication; e2e monitor-subset green.",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:756 (Owner, 2026-09-21: 'V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement ... Reactivate only by explicit owner decision.'); the product is the React app (web/src, 13 clean screens), not design/desk_v2",
+    "still_valuable": "covered by HOLDINGS (React) for held names"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "REVIEW_JOURNAL_LIBRARY",
+   "graph_status": "TODO",
+   "title": "Desk v2: Weekend Review + Journal + Library (search-first, cited)",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "Weekend: decision timeline, frozen evidence, calibration/source cards, journal entries; review never mutates pre-reveal decision; decision/reveal linkage one-to-one.",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    },
+    {
+     "statement": "Library: search-first, cited, collapsible secondary reading - never a wall before a decision; e2e review/journal subset green.",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:756 (Owner, 2026-09-21: 'V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement ... Reactivate only by explicit owner decision.'); the product is the React app (web/src, 13 clean screens), not design/desk_v2",
+    "still_valuable": "weekly review = TR_REVIEW + LAB_FRIDAY_RULE_TRIAL in the React app"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "PRACTICE_VIEW",
+   "graph_status": "TODO",
+   "title": "Desk v2: Practice session (blind PIT -> W/A/S -> labelled reveal + process rubric)",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "One blind PIT candidate per session; source/date visibility indicator; chart/evidence rail; W/A/S; reveal AFTER pre-reveal decision only, evidence-labelled, never edits …",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    },
+    {
+     "statement": "Practice availability declared by bundle state (never faked); career stages never lock Desk/research; tests/test_practice_pit.cjs RED-first green.",
+     "verdict": "NOT MET",
+     "evidence": "no desk_v2 module/test for it: design/desk_v2/modules = analytics_reducers, chart, heat_model, quadrant_model; tests = test_v2_structure, test_v2_e2e, test_selection_fabric, test_desk_presentation_state"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:756 (Owner, 2026-09-21: 'V2 replacement, RTS/game mechanics, and their pending prototype/reconciliation execution are dropped from the active plan in favor of V1 refinement ... Reactivate only by explicit owner decision.'); the product is the React app (web/src, 13 clean screens), not design/desk_v2",
+    "still_valuable": "none now"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "PRESENCE_WEIGHT_FIT",
+   "graph_status": "TODO",
+   "title": "Dynamic signal contract D4-D5: fit Presence weights/thresholds from the live hindcast every 20 sessions; auto-demote decaying cells",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "design/data/presence_weights.json with fit date and n sessions; panel shows the fit date; a cell with rolling-12m lift <= 0 stops lighting | calendar-gated: needs >= 20 …",
+     "verdict": "NOT MET",
+     "evidence": "design/data/presence_weights.json absent; presence archive holds 6 sessions (design/data/presence_archive/presence_2026-10-26..11-08.json) of the 20 required"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "COMMAND/presence panel would show a fit date and decaying cells would stop lighting",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "presence.py in the local nightly (footprint store, git-ignored history); calendar-gated: >=20 live scored hindcast sessions; nightly has not run since 2026-11-08 (local nightly payloads in web/public/data are dated 2026-11-08 (setups, teachers, presence, market_state, lane_ledgers, decisions, freshness); only cloud-built files reach 2026-11-13 (poly_read, findings, paper_ledger*, stalk, explosion_watch, combo_pool, asym_board, followup))",
+    "code_here": "yes: fit + demotion code and fixture tests can be written against the 6 archived sessions"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "DISCOVERY_REASONER",
+   "graph_status": "TODO",
+   "title": "Discovery-and-comparison reasoning layer over the Presence pool (DECISION_ENGINE.md section 2-4): dossiers, recruit outside READY/WATCH, countercase, published decision contract",
+   "class": "LOCAL_ONLY",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "Deferred until Presence hindcast has >= 20 live sessions; then evaluated against the deterministic ranking on the same as-of pool (DECISION_ENGINE section 6) | absorbs E…",
+     "verdict": "NOT MET",
+     "evidence": "deferred until >=20 live Presence sessions (6 archived)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible until evaluated",
+   "conflicts": [],
+   "deps_not_done": {
+    "PRESENCE_WEIGHT_FIT": {
+     "status": "TODO",
+     "needed": true,
+     "why": "the acceptance is gated on the same 20 sessions"
+    }
+   },
+   "local_only": {
+    "needs": "20 live Presence sessions from the local nightly",
+    "code_here": "partly: poly_read (web/tools/poly_core.py) already routes every universe stock to a playbook with its evidence, which is most of 'recruit outside READY/WATCH'"
+   },
+   "overtaken": null,
+   "notes": "overlaps the cloud polymorphic read (web/public/data/poly_read.json, 983 rows, 13 Nov); consider re-scoping to 'countercase + decision contract on poly_read rows'",
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "EGE_W2",
+   "graph_status": "IN_PROGRESS",
+   "title": "Flow & microstructure feeds wave 2: AMC portfolios, NSDL FPI, participant OI, FII/DII, SLB, F&O ban/MWPL, IPO subscription, index events + daily NSE price-band feed + corporate-action ex-date feed + fno_symbols.json nightly refresh + surveillance age/ASM-1 check",
+   "class": "LOCAL_ONLY",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "Coverage + lag per feed recorded in feed_registry.json",
+     "verdict": "PARTLY",
+     "evidence": "design/data/feeds/feed_registry.json carries status/asof/max_lag_days/row_count per feed (25 feeds); AMC portfolios, SLB and IPO-subscription feeds absent from design/data/feeds"
+    },
+    {
+     "statement": "Fable §2.1 / §6 #9 safety feeds: (a) daily NSE price-band feed (2%/5%/10%/20%/no-band) replacing H==L circuit-lock heuristic; (b) corporate-action ex-date feed (splits/b…",
+     "verdict": "PARTLY",
+     "evidence": "(a) price_bands.jsonl to 2026-11-08 exists but circuit lock still uses high==low heuristic (web/tools/archetypes.py:244); (b) corp_actions.jsonl exists, consumed only in refresh_all.py; (c) fno refresh wired (web/tools/refresh_all.py:99); (d) MET: web/tools/surveillance_gate.py (age<5 d, ASM-1 0.5x, GSM/ASM2+ veto)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "fewer false circuit/breakout/stop events on screens after corporate actions; nothing else visible",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "NSE feed endpoints (scrapers forbidden in the cloud: CLAUDE.md cloud notes); feeds stale at 2026-11-08 (fo_ban 2026-11-02)",
+    "code_here": "yes: (a) swap archetypes.py:244 circuit check to price_bands and (b) corp-action ex-date suppression, both unit-testable on the checked-in feeds"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "EGE_W9",
+   "graph_status": "TODO",
+   "title": "Dhan intraday: minute backfill, ORB, VWAP reclaim, final-hour accumulation; + intraday teacher rules: Chhirag 2-at-2 (<= 2% range at 14:00), Manas Strong Start / Busted (first 15 min), Reg 30 t+1 open fills",
+   "class": "LOCAL_ONLY",
+   "size": "L",
+   "acceptance_met": [
+    {
+     "statement": "minute fixtures; prereg intraday study (needs owner Dhan re-auth); BLOCKED until tools/dhan_token.py status = OK (owner runs Dhan Login.cmd)",
+     "verdict": "NOT MET",
+     "evidence": "no minute fixtures/study; acceptance itself says BLOCKED until tools/dhan_token.py status = OK"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "intraday ORB/VWAP/2-at-2 reads on stock cards (later)",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "Dhan broker API minute bars after the owner's own login (Dhan Login.cmd); never in the cloud",
+    "code_here": "yes: state machines on synthetic minute fixtures (absorbs V29)"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "EGE_F",
+   "graph_status": "TODO",
+   "title": "Expansion: SMC axes (labelled estimates), economic links, ownership-conditioned entries, SEBI masked FPI data, ML three-outcome models",
+   "class": "LOCAL_ONLY",
+   "size": "L",
+   "acceptance_met": [
+    {
+     "statement": "Beats simpler version on forward evidence",
+     "verdict": "NOT MET",
+     "evidence": "no forward comparison exists"
+    },
+    {
+     "statement": "EGE §M ML ranker rules: train only within pre-filtered structural candidate pools (never universe-wide stock-days), fit per family separately (never pooling opposite mea…",
+     "verdict": "NOT MET",
+     "evidence": "no ML ranker in web/tools"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {
+    "DISCOVERY_REASONER": {
+     "status": "TODO",
+     "needed": false,
+     "why": "nominal: SMC/ownership/ML axes do not need the reasoner; they need forward evidence"
+    }
+   },
+   "local_only": {
+    "needs": "SEBI masked FPI data, ownership history before 2026, forward-paper months; 2010 store for training",
+    "code_here": "no value until data exists"
+   },
+   "overtaken": null,
+   "notes": "combined-factor study: who-is-buying is the only lead pointing beyond price data (ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:565); ML stays behind forward evidence",
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "RB_UI_SCREENS",
+   "graph_status": "IN_PROGRESS",
+   "title": "[Sonnet UI + Haiku] Screen fine-tune waves F3-F8 (SCREEN_EDGE_FINETUNE_PLAN_2026-11-01.md): wire K3-K7 engine outputs across TODAY, RADAR, MAP, MARKET, EP, IPO, FLOW, LAB, COMMAND, TONIGHT, HOLDINGS, and drawer overlays (all 12 tabs kept)",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "Executes F3-F8 of SCREEN_EDGE_FINETUNE_PLAN_2026-11-01.md as engine nodes land (EGE_W3 structure.json, EGE_W5 DPC 6, RB_BATCH1_STUDY/RB_DIALS_B verdicts, RB_LANES ledger…",
+     "verdict": "NOT MET",
+     "evidence": "F3-F8 were per-screen tweak waves of the classic tabs"
+    },
+    {
+     "statement": "Every screen screenshot vs fine-tune done-tests; no regressed visual; honesty layer on every tab; N1-N24 gated on explicit owner OK",
+     "verdict": "PARTLY",
+     "evidence": "every clean screen has a verify_<screen>_clean.cjs and captures (TASKS.md:22-29)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing more",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:282 ('RADAR rebuilt natively in the clean look ... thirteen of thirteen screens native'); clean look is the default (web/src/theme/init.ts:7 readLook() returns 'clean' unless localStorage says classic); SatMaps/TASKS.md:624 ('2026-11-10 DECISION: no further full UI/UX overhaul. The 12 screens are frozen after the open fix list')",
+    "still_valuable": "none beyond the a11y nodes UI_*"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "RB_UI_LAB_EVIDENCE",
+   "graph_status": "TODO",
+   "title": "[Sonnet] LAB evidence pages with provenance: studies, dials funnel, lane ledgers, FDR table; every number traced to a saved file by a second reader",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "provenance file complete; second-reader diff empty; vision check; includes WASHOUT W5a, Payoff model, Router/Breadth replication, PA Dials funnel, and Batch 1 rows per S…",
+     "verdict": "PARTLY",
+     "evidence": "web/public/data/lab_provenance.json lists WASHOUT_W5A, PAYOFF_MODEL, ROUTER_REPL, PA_DIALS, BATCH1-3, CATALYST_W5 + 45 lanes; LAB StudiesCard renders them (web/src/views/lab/LabClean.tsx:182-200); 14 Nov studies on LAB via findings.json (LabClean.tsx:248); second-reader test lab_provenance.test.ts: 8 pass, 1 FAIL only because PA_DIALS source design/data/pa_dials/phaseb/selection.json is not carried in this copy; no FDR table card"
+    }
+   ],
+   "remaining_work": [
+    "Add an FDR table card to LAB from the study files' own BH q (asym_map / explosion_signs / combo_factors / ride_the_wave) via build_findings.py",
+    "Mark PA_DIALS second-reader as LOCAL (source not carried) so the cloud test is honest (skip-with-reason, not delete)"
+   ],
+   "files": [
+    "web/tools/build_findings.py",
+    "web/public/data/findings.json",
+    "web/src/views/lab/LabClean.tsx",
+    "web/src/views/lab/lab_provenance.test.ts"
+   ],
+   "user_visible": "LAB gets one 'many tests' table: each study cell with its q-value against 0.10",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "PA_DIALS re-read only (design/data/pa_dials/ not carried)",
+    "code_here": "yes"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "RB_OPS",
+   "graph_status": "TODO",
+   "title": "[Haiku + Sonnet] Nightly pipeline & ops safety: dependency order (fno_symbols, surveillance, auction flags, 2y footprint strips, structure, lanes, decisions, ledgers), 2027 nse_holidays.json fix, freshness/stale states",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "refresh_all.py runs in strict dependency order so decisions.json is built from same-session inputs (never stale from prior run); failed runs emit explicit BUILD_DEGRADED…",
+     "verdict": "PARTLY",
+     "evidence": "strict order + BUILD_DEGRADED/STALE step states in web/tools/refresh_all.py:17,51-68; decisions.json run_status OK on 8 Nov; never verified end-to-end since 8 Nov"
+    },
+    {
+     "statement": "Fable §2.1 operational fixes: (a) update web/tools/nse_holidays.json with 2027 NSE calendar and make stamps.is_trading_day fail-safe with explicit warning instead of rai…",
+     "verdict": "PARTLY",
+     "evidence": "(a) stamps.is_trading_day fail-safe with UserWarning MET (web/tools/stamps.py:21-27) but nse_holidays.json has no 2027 list (keys: 2026, unverified_years); (b) fno refresh refresh_all.py:99 + surveillance_gate.py MET; (c) auction-aware footprint refresh: no 'auction' in refresh_all.py, UNDETERMINED in footprint_build.py"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible unless a run fails (then an honest STALE line)",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "NSE's 2027 holiday circular (published in December) + one full local nightly run",
+    "code_here": "the 2027 list is data entry once NSE publishes"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "RB_FINAL_AUDIT",
+   "graph_status": "TODO",
+   "title": "[Opus + Fable] Final audits: engine (data truth, no look-ahead, fills), AI (calibration, leakage, honesty), tool (nightly run end-to-end), usability + UX (screenshots every tab, first-time-user walk, ADHD load)",
+   "class": "CLOUD_DOABLE",
+   "size": "L",
+   "acceptance_met": [
+    {
+     "statement": "all four audits PASS with evidence files; open defects zero or parked with reason",
+     "verdict": "NOT MET",
+     "evidence": "no final audit files; deps open"
+    }
+   ],
+   "remaining_work": [
+    "Run after the lanes below close: engine (no look-ahead, fills) on the cloud cores, UX screenshot walk of the five-page nav, first-time-user walk",
+    "Nightly end-to-end leg is local"
+   ],
+   "files": [
+    "design/audit/*"
+   ],
+   "user_visible": "a dated audit report covering engine, AI, nightly and UX with screenshots",
+   "conflicts": [],
+   "deps_not_done": {
+    "RB_OPS": {
+     "status": "TODO",
+     "needed": true,
+     "why": "real input to the audit"
+    },
+    "RB_UI_SCREENS": {
+     "status": "IN_PROGRESS",
+     "needed": false,
+     "why": "overtaken: drop"
+    },
+    "RB_UI_LAB_EVIDENCE": {
+     "status": "TODO",
+     "needed": true,
+     "why": "real input to the audit"
+    },
+    "IMPECCABLE_RECHECK": {
+     "status": "TODO",
+     "needed": true,
+     "why": "real input to the audit"
+    },
+    "TR_CALL_AUDIT": {
+     "status": "TODO",
+     "needed": true,
+     "why": "real input to the audit"
+    },
+    "TR_REVIEW": {
+     "status": "TODO",
+     "needed": true,
+     "why": "real input to the audit"
+    },
+    "TR_WEAKNESS_DIAGNOSTICS": {
+     "status": "TODO",
+     "needed": true,
+     "why": "real input to the audit"
+    },
+    "TR_PATCH_VALIDATION": {
+     "status": "TODO",
+     "needed": true,
+     "why": "real input to the audit"
+    }
+   },
+   "local_only": {
+    "needs": "the 'tool (nightly run end-to-end)' audit leg",
+    "code_here": "yes for the other three audits"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "PE_TESTKIT",
+   "graph_status": "BLOCKED",
+   "title": "Dynamics-aware polymorphic test harness + single-variable sprint runner + forward-paper scoring",
+   "class": "LOCAL_ONLY",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "state-conditioned event-time tests; N_eff; delisted included; trials logged",
+     "verdict": "PARTLY",
+     "evidence": "tools/testlab/polykit/{stats,sprintcore,run,r5_report,asof_teachers}.py with N_eff; graph evidence: full S4 IPO provenance and S5 survival simulation unaccepted"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "complete PIT IPO universe + historical store (history/, R3 checkpoints, not in this copy)",
+    "code_here": "harness code exists; acceptance needs the heavy store"
+   },
+   "overtaken": null,
+   "notes": "the three 14 Nov studies used their own audited cores (asym_core, combo_core, wave_core), not polykit",
+   "proposed_status": null,
+   "applied_status": "BLOCKED"
+  },
+  {
+   "id": "PE_VLM",
+   "graph_status": "TODO",
+   "title": "EOD neuro-symbolic chart audit: 3-pane cards, schema, 3-gate arbitration, counterparty gate",
+   "class": "LOCAL_ONLY",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "runs only 18:00-21:30 via owner-logged-in path; schema-validated output",
+     "verdict": "NOT MET",
+     "evidence": "web/public/data/chart_review.json is an empty stub (0 KB of content)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "a nightly chart-audit note per candidate (later)",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "owner-logged-in LLM/VLM path 18:00-21:30 (owner logs in himself; never extract app auth)",
+    "code_here": "schema + validator can be written; no calls"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "PE_UI",
+   "graph_status": "IN_PROGRESS",
+   "title": "Surface router/phase, teacher:setup, intended state, mechanism, stage, IPO class, survival numbers in existing screens (no removals)",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "Preserve all twelve tabs and native brutalist newsprint. OwnerNov4 prioritizes desktop: parent screenshots of complete screens and framed panels at1280/1600, light/dark;…",
+     "verdict": "PARTLY",
+     "evidence": "all tabs kept (web/src/lib/routes.ts ROUTE); but the default look is now the clean rebuild, not the classic newsprint the acceptance names"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing more",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:282 ('RADAR rebuilt natively in the clean look ... thirteen of thirteen screens native'); clean look is the default (web/src/theme/init.ts:7 readLook() returns 'clean' unless localStorage says classic)",
+    "still_valuable": "keyboard-reachable teacher/exit/sizing disclosures = UI_PE_DISCLOSURES"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "PE_SPRINTS",
+   "graph_status": "BLOCKED",
+   "title": "Run sprints S1-S5 with tools/testlab/polykit (r5_run.main then r5_report.load_and_write); write design/research/PE_SPRINTS_S1_S5_2026-11-01.md and design/data/pe_forward_candidates.json",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "tables per sprint x router state: lift vs matched control, N_eff, FDR q, verdict words (never REJECTED); forward candidates file",
+     "verdict": "NOT MET",
+     "evidence": "design/research/PE_SPRINTS_S1_S5_2026-11-01.md and design/data/pe_forward_candidates.json absent"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {
+    "PE_TESTKIT": {
+     "status": "BLOCKED",
+     "needed": false,
+     "why": "the sprint questions were answered by other cores"
+    }
+   },
+   "local_only": null,
+   "overtaken": {
+    "by": "design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:11 ('No edge is established.'); the three audited studies already report lift vs matched (same-volatility) controls, BH q and the support rule by market state (ASYMMETRIC_EDGE_STUDIES_2026-11-14.md sections 5, 8, 16; RIDE_THE_WAVE_2026-11-14.md point 7: 0 of 576 cells q<=0.10)",
+    "still_valuable": "teacher-setup x router sprints on the 2010 store: add to the local 2010 runner (tools/research/run_local_2010.py)"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "PE_WRAPPERS_ASOF",
+   "graph_status": "IN_PROGRESS",
+   "title": "Make the 17 TagWrap + 6 ArchWrap teacher setups testable as-of (route a: re-run builder per session; b: daily archive forward-only; c: not testable now)",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "route table design/research/PE_WRAPPER_ROUTES.md; adapters in tools/testlab/polykit/ with no-look-ahead tests",
+     "verdict": "PARTLY",
+     "evidence": "design/research/PE_WRAPPER_ROUTES.md and tools/testlab/polykit/asof_teachers.py exist; independent archive acceptance and full nightly outstanding (graph evidence)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "the local nightly writing the forward snapshots",
+    "code_here": "the independent archive acceptance on code/tests can be done here"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "PE_TEACHER_COVERAGE",
+   "graph_status": "IN_PROGRESS",
+   "title": "Raise teacher rule coverage (design/research/teachers/RULE_IMPLEMENTATION_MAP.md, generated by web/tools/teachers/rule_map.py) by implementing NOT_YET rules as grade checks in web/tools/teachers/grade.py",
+   "class": "CLOUD_DOABLE",
+   "size": "L",
+   "acceptance_met": [
+    {
+     "statement": "map regenerated; each new check cites rule ids and has fire/no-fire/missing fixtures; partial branches remain PARTIAL and excluded from full-coverage numerators; no padd…",
+     "verdict": "PARTLY",
+     "evidence": "design/research/teachers/RULE_IMPLEMENTATION_MAP.md status counts NOT_YET 497, PARTIAL 1, IN_SETUP 103, ... (755 rules)"
+    }
+   ],
+   "remaining_work": [
+    "Pick the NOT_YET rules that have daily-bar inputs; implement as grade checks in web/tools/teachers/grade.py with fire/no-fire/missing fixtures",
+    "Regenerate the map with web/tools/teachers/rule_map.py"
+   ],
+   "files": [
+    "web/tools/teachers/grade.py",
+    "web/tools/teachers/*.py",
+    "design/research/teachers/RULE_IMPLEMENTATION_MAP.md"
+   ],
+   "user_visible": "more teacher rules graded on SETUPS rows (after the next local nightly)",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "teachers.json refresh is the local nightly",
+    "code_here": "yes, fully testable on fixtures"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "EP_HORIZON_LADDER",
+   "graph_status": "IN_PROGRESS",
+   "title": "EP/dEP outcome study by horizon D1/D3/D5/D10/D20 (+D60 as drift) from FILLABLE entries (day-2 open; buy-stop above day-1 high), MFE before a day-1-low break, share reaching +2 ADR before the stop, split by router state x gap bucket x shape; EP card shows the ladder instead of one 20-day dot",
+   "class": "ALREADY_DONE",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "ep.json study.ladder; EP card = horizon ladder per gap bucket with a state toggle. Owner 2026-11-01: is 30 days the right checkpoint for EP/dEP?",
+     "verdict": "MET",
+     "evidence": "web/public/data/ep.json study.ladder (schema ep-horizon-ladder.v1, horizons, gap_buckets, shapes, router_states, fill_definitions, cells; window 2024-06-06..2026-11-08, 600 sessions); EP clean card draws the ladder as small multiples per gap bucket and shape (web/src/views/ep/epV2Data.ts:70) with a one-state/all-states toggle (web/src/views/ep/EpClean.tsx:101,190-193)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "already on EP",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": "independent acceptance still owed: one screenshot per state and 3 raw-bar checks; event provenance 166 confirmed EP of 705 (graph evidence) stays a caveat",
+   "proposed_status": "DONE (after independent acceptance)",
+   "applied_status": "DONE"
+  },
+  {
+   "id": "IPO_OUTCOME_STUDY",
+   "graph_status": "IN_PROGRESS",
+   "title": "IPO-base outcome study, same design as EP_HORIZON_LADDER: per Chhirag class x listing-age bucket x router state; fillable entries at base breakout / initial-high breakout; horizons D3/D5/D10/D20/D40; MFE; share reaching +2 ADR before the base low; IPO screen card \"what usually happens after this base\"",
+   "class": "ALREADY_DONE",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "ipo.json study block; card on the IPO screen. Owner 2026-11-01: why is there no such study for IPO bases?",
+     "verdict": "MET",
+     "evidence": "web/public/data/ipo.json study.ladder (schema ipo-outcome-ladder-1: horizons, age_buckets, classes, router_states, fill_definition); shown in the IPO 'After a breakout' drawer (web/src/views/ipo/IpoScreen.tsx:141,196), which the clean face keeps (web/src/views/ipo/IpoClean.tsx:9)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "already on IPO",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": "listing provenance not PIT (graph evidence); the 14 Nov studies exclude IPOs in their first 62 sessions (ASYMMETRIC_EDGE_STUDIES_2026-11-14.md Limits), so this remains the only IPO evidence",
+   "proposed_status": "DONE (after independent acceptance)",
+   "applied_status": "DONE"
+  },
+  {
+   "id": "PE_FORWARD_PAPER",
+   "graph_status": "TODO",
+   "title": "Freeze PROMISING-IN-STATE triples from design/data/pe_forward_candidates.json as forward-paper lanes, score nightly, show on LAB",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "lanes frozen pre-session; nightly scoring; LAB table",
+     "verdict": "PARTLY",
+     "evidence": "frozen-before-signal forward lanes exist and are scored by the cloud evening run: paper_ledger (3 engines), paper_ledger_asym (3), paper_ledger_who (2), paper_ledger_wave (6) in web/public/data, steps 4/6/7/8 of web/tools/cloud_sync.py; not built from pe_forward_candidates.json; LAB table: PROOF > Forward paper page in progress (web/src/views/read/PaperScreen.tsx)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "already recording; the Proof page will show it",
+   "conflicts": [],
+   "deps_not_done": {
+    "PE_SPRINTS": {
+     "status": "BLOCKED",
+     "needed": false,
+     "why": "lanes now come from the audited studies"
+    }
+   },
+   "local_only": null,
+   "overtaken": {
+    "by": "the 14 forward lanes frozen 12-14 Nov (TASKS.md:30-37, 13-20; FOLLOWUP_TESTS_2026-11-14.md:16)",
+    "still_valuable": "the LAB/Proof table: tracked as new node FWD_PAPER_PROOF_PAGE"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "TR_CALL_AUDIT",
+   "graph_status": "TODO",
+   "title": "Track Record: reconcile saved-call provenance, fill rules and success-metric denominators",
+   "class": "CLOUD_DOABLE",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "Reuse existing score_calls/build_track_record producers. Define positive-return rate, target-before-stop and net profitable filled-trade rate separately, including horiz…",
+     "verdict": "NOT MET",
+     "evidence": "producers tools/score_calls.py and tools/build_track_record.py exist but build_track_record imports build_theme_matrix (monorepo, CLAUDE.md 'cannot'); the saved record design/data/track_record_full.json (session_end 2026-11-08, horizons 1/3/5/10/21/63, close-to-close basis, no costs per its notes) is here; no audit document"
+    }
+   ],
+   "remaining_work": [
+    "Write the metric definitions (positive-return rate, target-before-stop, net profitable filled-trade rate) with horizon/price basis/costs",
+    "Re-score 30 sampled calls from track_record_full.json against the scratchpad bhavcopy files (to 13 Nov) by own code; report mismatches",
+    "Separate published calls from reconstructed days (the file has reconstructed_days + reconstruction_validation)",
+    "Write design/TRACK_RECORD_CALL_AUDIT_2026-11-xx.md"
+   ],
+   "files": [
+    "tools/research/track_record_audit.py (new)",
+    "design/TRACK_RECORD_CALL_AUDIT_*.md (new)"
+   ],
+   "user_visible": "LAB/Record would say exactly what 'hit rate' means and how many calls stand behind it",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "re-running build_track_record itself",
+    "code_here": "yes for the audit"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "TR_REVIEW",
+   "graph_status": "TODO",
+   "title": "Restore integrated desktop Track Record review of recent calls and outcomes",
+   "class": "CLOUD_DOABLE",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "Native-newsprint LAB/list/card links to recent-session call review with provenance-tier,setup/teacher,state,version,maturity filters where supported. Show explicit metri…",
+     "verdict": "NOT MET",
+     "evidence": "classic RecordView only (web/src/App.tsx #record, 'read as history only'); no clean call-review page"
+    }
+   ],
+   "remaining_work": [
+    "Build a clean call-review card on LAB/Proof reading track_record_full.json + paper ledgers",
+    "Filters: setup, state, maturity; explicit n on every rate",
+    "Screenshots 1280/1600 light/dark"
+   ],
+   "files": [
+    "web/src/views/lab/LabClean.tsx or web/src/views/read/PaperScreen.tsx (in progress)",
+    "web/tools/build_track_review.py (new)"
+   ],
+   "user_visible": "a recent-calls review page under PROOF with denominators and filters",
+   "conflicts": [
+    "web/src/views/read/* (five-page nav agent)"
+   ],
+   "deps_not_done": {
+    "TR_CALL_AUDIT": {
+     "status": "TODO",
+     "needed": true,
+     "why": "the page must print the audited definitions"
+    }
+   },
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "TR_WEAKNESS_DIAGNOSTICS",
+   "graph_status": "TODO",
+   "title": "Diagnose data, selection, entry, fill, follow-through and exit weaknesses from saved calls",
+   "class": "CLOUD_DOABLE",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "Source-backed breakdown by supported setup/teacher/state/entry-style/liquidity/evidence fields; distinguish observations from causal hypotheses. Include counts,correlate…",
+     "verdict": "PARTLY",
+     "evidence": "one diagnostic exists: daily list rank carries no information, rank 1-5 excess -0.01% CI90 -0.42..+0.40 on track_record_full.json (TASKS.md:626); no linked diagnostic view"
+    }
+   ],
+   "remaining_work": [
+    "Breakdown by family/state/entry style/liquidity with day-block bootstrap",
+    "Independent arithmetic check",
+    "One LAB card"
+   ],
+   "files": [
+    "tools/research/track_record_diag.py (new)",
+    "web/src/views/lab/LabClean.tsx"
+   ],
+   "user_visible": "a LAB card: where the calls lose (entry, fill, follow-through, exit) with counts",
+   "conflicts": [],
+   "deps_not_done": {
+    "TR_CALL_AUDIT": {
+     "status": "TODO",
+     "needed": true,
+     "why": "same definitions"
+    }
+   },
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "TR_PATCH_VALIDATION",
+   "graph_status": "TODO",
+   "title": "Validate proposed weakness repairs against frozen baseline and later-session or forward-paper evidence",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "Existing experiment ledger records versioned hypothesis,baseline,one intended change,controls,source/code/costs and predeclared adoption/rollback criteria. Regressions+a…",
+     "verdict": "NOT MET",
+     "evidence": "no versioned patch experiments; the forward paper lanes (web/tools/paper_ledger_wave.py read rule) are the template"
+    }
+   ],
+   "remaining_work": [
+    "Register any patch as a frozen paper lane with a read rule (same machinery as paper_ledger_wave.py)",
+    "Evidence accrues forward; DONE = workflow, not approval"
+   ],
+   "files": [
+    "web/tools/paper_ledger_*.py"
+   ],
+   "user_visible": "nothing visible until a patch is judged",
+   "conflicts": [
+    "web/tools/paper_ledger_wave.py (paper-ledger guard agent)"
+   ],
+   "deps_not_done": {
+    "TR_WEAKNESS_DIAGNOSTICS": {
+     "status": "TODO",
+     "needed": true,
+     "why": "patches come from the diagnostics"
+    }
+   },
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "UI_IPO_CONTRAST",
+   "graph_status": "IN_PROGRESS",
+   "title": "P1: fix IPO highlighted-row dry-volume text contrast",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "Measure rendered dry-volume text/background at>=4.5:1 in light and dark, including highlighted rows. Preserve status meaning using native tokens; retain before/after scr…",
+     "verdict": "PARTLY",
+     "evidence": "source fixed: .iv-vol.is-dry now color:var(--text) (web/src/views/ipo/ipo.css:64), no longer --up #007a50; rendered >=4.5:1 light/dark incl. highlighted rows NOT measured, no before/after capture"
+    }
+   ],
+   "remaining_work": [
+    "Playwright capture light/dark at 1600 with a highlighted row; compute contrast from computed styles; record"
+   ],
+   "files": [
+    "tools/ux_overhaul/*.cjs (capture only)"
+   ],
+   "user_visible": "IPO volume words readable on highlighted rows",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "UI_GROUP_KEYBOARD",
+   "graph_status": "IN_PROGRESS",
+   "title": "P1: make group member sorting and stock opening keyboard accessible",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "First reproduce source-confirmed click-only headers/rows in a group drawer. Native keyboard controls sort and open members; preserve table semantics/aria-sort and verify…",
+     "verdict": "PARTLY",
+     "evidence": "source fixed: sort headers are <button> with aria-sort and member names are <button> (web/src/views/today/edge/EdgeDrawer.tsx:604-605); real-browser keyboard reproduction and focus return NOT verified"
+    }
+   ],
+   "remaining_work": [
+    "Playwright keyboard walk: Tab to header, Enter sorts, aria-sort flips, Enter on member opens card, Esc returns focus"
+   ],
+   "files": [
+    "tools/ux_overhaul/verify_*.cjs (new check)"
+   ],
+   "user_visible": "group tables in the stock/theme drawer usable by keyboard",
+   "conflicts": [
+    "web/src/views/today/edge/EdgeDrawer.tsx is imported by the in-progress web/src/views/read/StockScreen.tsx (read-only use; verify only, no edit needed)"
+   ],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "UI_OHLC_KEYBOARD",
+   "graph_status": "TODO",
+   "title": "P2: provide or verify an accessible equivalent for per-session OHLC chart inspection",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "Audit existing equivalent data first. If absent, provide keyboard-indexed day readout or semantic OHLC table and verify exact values against mouse readout in stock/EP/IP…",
+     "verdict": "NOT MET",
+     "evidence": "clean screens use web/src/components/charts/Candles.tsx (lightweight-charts crosshair readout, no keyboard handler); classic F17Candlestick still mouse-only (web/src/components/lieflat/F17Candlestick.tsx)"
+    }
+   ],
+   "remaining_work": [
+    "Add a focusable chart wrapper with Left/Right stepping the same readout line (Candles.tsx)",
+    "Verify values equal the mouse readout on stock, EP, IPO"
+   ],
+   "files": [
+    "web/src/components/charts/Candles.tsx"
+   ],
+   "user_visible": "arrow keys step a day readout on every candle chart",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "UI_PE_DISCLOSURES",
+   "graph_status": "IN_PROGRESS",
+   "title": "P2: expose teacher, exit and sizing explanations beyond title-only hover",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "Hidden teacher names, exit alternatives and sizing breakdowns have explicit keyboard/touch-accessible disclosure; verify focus, content parity and teacher-to-LAB definit…",
+     "verdict": "NOT MET",
+     "evidence": "teacher/stage/size chips are non-focusable <span title=...> (web/src/components/pe/PeLinks.tsx:134,147-150; PeEngine.tsx:82-116); AutoTips shows titles on focusin (web/src/components/dash/AutoTips.tsx:105) but spans never take focus"
+    }
+   ],
+   "remaining_work": [
+    "Make chips focusable buttons with aria-describedby, or tabIndex=0 so AutoTips fires",
+    "Link teacher chip to its LAB definition"
+   ],
+   "files": [
+    "web/src/components/pe/PeLinks.tsx",
+    "web/src/components/pe/PeEngine.tsx"
+   ],
+   "user_visible": "teacher, exit and sizing explanations open by keyboard/touch",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": "rendered on the clean face only via CommandClean.tsx (imports components/pe); the rest is classic look",
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "UI_STARTUP_PROFILE",
+   "graph_status": "TODO",
+   "title": "P2: measure startup and evaluate route splitting against the eager single bundle",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "Record cold/warm startup baseline, transfer/parse/render evidence and environment. Evaluate route splitting only against measured benefit; retain navigation/state regres…",
+     "verdict": "NOT MET",
+     "evidence": "no React.lazy / manualChunks (grep empty in web/src and vite.config); App.tsx imports every screen eagerly (web/src/App.tsx:1-31); no measured baseline"
+    }
+   ],
+   "remaining_work": [
+    "Measure cold/warm load with Playwright tracing on the built app",
+    "Decide keep/split from numbers; if split, lazy-load screens in App.tsx"
+   ],
+   "files": [
+    "web/src/App.tsx",
+    "web/vite.config.ts"
+   ],
+   "user_visible": "first screen may open faster (only if measured benefit)",
+   "conflicts": [
+    "web/src/App.tsx and web/src/lib/routes.ts are being edited by the five-page navigation agent: do this AFTER that lands"
+   ],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "IMPECCABLE_RECHECK",
+   "graph_status": "TODO",
+   "title": "Delta audit and parent screenshot acceptance after UI repairs and study integration",
+   "class": "CLOUD_DOABLE",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "OwnerNov4 desktop scope: delta recheck with complete1280/1600 light/dark screens, populated/empty studies, keyboard,200percent text scaling and full interlink chain. Mob…",
+     "verdict": "NOT MET",
+     "evidence": "no delta audit after the clean rebuild"
+    }
+   ],
+   "remaining_work": [
+    "Run after UI_* and NAV_FIVE_PAGES: 1280/1600 light/dark captures, keyboard, 200% text, interlink chain"
+   ],
+   "files": [],
+   "user_visible": "a scored accessibility/visual recheck of the five pages",
+   "conflicts": [
+    "after the five-page navigation lands"
+   ],
+   "deps_not_done": {
+    "TR_REVIEW": {
+     "status": "TODO",
+     "needed": false,
+     "why": "nominal for an a11y recheck; recheck the TR page later"
+    },
+    "TR_WEAKNESS_DIAGNOSTICS": {
+     "status": "TODO",
+     "needed": false,
+     "why": "nominal for an a11y recheck; recheck the TR page later"
+    },
+    "UI_IPO_CONTRAST": {
+     "status": "IN_PROGRESS",
+     "needed": true,
+     "why": "a11y inputs"
+    },
+    "UI_GROUP_KEYBOARD": {
+     "status": "IN_PROGRESS",
+     "needed": true,
+     "why": "a11y inputs"
+    },
+    "UI_OHLC_KEYBOARD": {
+     "status": "TODO",
+     "needed": true,
+     "why": "a11y inputs"
+    },
+    "UI_PE_DISCLOSURES": {
+     "status": "IN_PROGRESS",
+     "needed": true,
+     "why": "a11y inputs"
+    },
+    "UI_STARTUP_PROFILE": {
+     "status": "TODO",
+     "needed": true,
+     "why": "a11y inputs"
+    },
+    "PE_UI": {
+     "status": "IN_PROGRESS",
+     "needed": false,
+     "why": "overtaken / already done: drop"
+    },
+    "EP_HORIZON_LADDER": {
+     "status": "IN_PROGRESS",
+     "needed": false,
+     "why": "overtaken / already done: drop"
+    },
+    "IPO_OUTCOME_STUDY": {
+     "status": "IN_PROGRESS",
+     "needed": false,
+     "why": "overtaken / already done: drop"
+    }
+   },
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "YOUNG_IPO_BLINDSPOTS",
+   "graph_status": "TODO",
+   "title": "Make SatMaps see IPOs in their first 20 sessions: post-listing volume baseline, no-SMA20 near-pivot path, IPO_INITIAL lane for early-breakout classes, capacity from since-listing turnover, young-listings footprint strip + sector map",
+   "class": "LOCAL_ONLY",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "5 verified causes fixed as versioned rule IPO_YOUNG_V1 (old behaviour kept); new fields EXPERIMENTAL/attention-only; ZETWERK/JPL/TONBO/RENTOMOJO before->after for sessio…",
+     "verdict": "NOT MET",
+     "evidence": "no IPO_YOUNG_V1 rule anywhere in web/tools or web/src (grep empty); no before/after for ZETWERK/JPL/TONBO/RENTOMOJO"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "IPOs in their first 20 sessions appear on IPO/SETUPS with an attention-only tag",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "web/tools/build_ipo.py run (needed 1.6 GB locally, graph evidence UX_OVERHAUL 8 Nov 16:20) on the full store",
+    "code_here": "yes: the five fixes as versioned rule IPO_YOUNG_V1 with no-look-ahead fixture tests; the bhav files in the scratchpad include listing days since Dec 2024, so a cloud dry run is likely possible (UNDETERMINED until tried)"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "AR_R3B_ABLATION",
+   "graph_status": "TODO",
+   "title": "Feature ablation in chop: out-of-episode rank IC + purged-CV model; 4-pillar vs full feature set vs 1-feature baseline",
+   "class": "LOCAL_ONLY",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "feature table: signal vs noise in chop, with CIs",
+     "verdict": "NOT MET",
+     "evidence": "dep AR_R3_CHOP_STUDIES PARKED; no ablation table"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {
+    "AR_R3_CHOP_STUDIES": {
+     "status": "PARKED",
+     "needed": true,
+     "why": "uses the R3 chop episodes 2011-2026"
+    }
+   },
+   "local_only": {
+    "needs": "R3 yearly feature panels (1.1 GB, design/data/alpha_cache not carried) and the 2010 store",
+    "code_here": "no"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "AR_R4_EDGE_BOOK",
+   "graph_status": "TODO",
+   "title": "Edge book to lane definitions for forward paper (state-routed setups with mechanics and sizing)",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "each lane: state, setup, entry/stop/exit, size rule, evidence cell, forward-paper promotion bar; wired via PE_FORWARD_PAPER",
+     "verdict": "PARTLY",
+     "evidence": "state-routed playbooks with entry/stop/exit/size and evidence exist: web/public/data/poly_read.json playbooks (MOTION_20 etc.: entry NEXT_OPEN, stop LOW3, capital 150000, risk 1%, cap 25%); edge_book.json routes the 16-year table by regime (TASKS.md:633); 14 forward lanes frozen"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing more",
+   "conflicts": [],
+   "deps_not_done": {
+    "AR_R3_CHOP_STUDIES": {
+     "status": "PARKED",
+     "needed": false,
+     "why": "overtaken"
+    },
+    "AR_R3B_ABLATION": {
+     "status": "TODO",
+     "needed": false,
+     "why": "overtaken"
+    }
+   },
+   "local_only": null,
+   "overtaken": {
+    "by": "poly_read playbooks (audited 14 Nov, TASKS.md:81) + edge book (10 Nov) + forward lanes",
+    "still_valuable": "promotion bar per lane already written as each ledger's read rule"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "UX_P0_IPO_LANE",
+   "graph_status": "TODO",
+   "title": "IPO lane live: lane ledger for IPO windows / Chhirag classes; class + evidence word on each IPO row",
+   "class": "ALREADY_DONE",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "LAB shows IPO lane with frozen rows; IPO rows show class and PROMISING-IN-STATE where earned",
+     "verdict": "MET",
+     "evidence": "IPO lanes frozen in web/public/data/lane_ledgers.json (CHHIRAG:CHHIRAG_IPO_ARCH n_frozen 10, CHHIRAG:CHHIRAG_IPO_SETUP_TAG n_frozen 19) and listed in lab_provenance.json lanes (IPO_WINDOW + both); IPO rows show the base class in words and the IPO_SHALLOW_NARROW lane by mood (web/src/views/ipo/IpoClean.tsx:34,59-64; IpoV2Face.tsx:21,94); the 'PROMISING-IN-STATE' word on rows is replaced by verdict words per the later owner rule (.claude memory 'Evidence words in LAB only', 2026-11-08)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "already on IPO and LAB",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": "n_filled 0 in both lanes: frozen but not yet scored",
+   "proposed_status": "DONE (after independent acceptance)",
+   "applied_status": "DONE"
+  },
+  {
+   "id": "UX_P1_FLOW_PANEL",
+   "graph_status": "IN_PROGRESS",
+   "title": "MARKET flow panel (context, not a trigger): FII index-futures long % line with bottom decile shaded, FII vs DII 20-day bars, Nifty50-Smallcap250 spread, MF/Ins block-buy strip; sponsorship chips on stock rows (FPI/MF QoQ, block buyer, Deliv-Z); MF cash-to-AUM shown category-split (large-cap vs small-cap schemes) next to the Nifty50-Smallcap250 spread, never one aggregate band",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "panel answers 'who is buying, who is selling, where' in 3 seconds; screenshot review",
+     "verdict": "PARTLY",
+     "evidence": "MARKET clean block 7 'Who is buying?' draws foreign vs domestic cash by session, return by size, fund deals, foreign futures (web/src/views/market/MarketClean.tsx:176,280-293) from flow_panel.json (2026-11-08); fiidii_cash.jsonl has 10 rows so 20-session bars cannot fill; MF category split NOT-COVERED (no AMFI feed); sponsorship chips on stock rows absent"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "20 sessions of foreign/domestic bars and fund-category cash beside the large/small spread",
+   "conflicts": [],
+   "deps_not_done": {
+    "AR_FLOW_BACKFILL": {
+     "status": "PARKED",
+     "needed": true,
+     "why": "the 20-session history and MF split come from it"
+    }
+   },
+   "local_only": {
+    "needs": "FII/DII daily backfill + AMFI category feed (NSE/AMFI endpoints; local only)",
+    "code_here": "UI already reads whatever rows exist"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "UX_P2_POLISH",
+   "graph_status": "TODO",
+   "title": "Layout/jargon/overload pass: MARKET hero clip, LAB ID overprint, TODAY INFLOW collision, TONIGHT/COMMAND dead space, plain words with hover jargon, grouped TODAY sorts, MARKET setup grid grouped, RADAR headline/badge agreement",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "before/after screenshots of every touched tab at 1600x1000; nothing removed",
+     "verdict": "NOT MET",
+     "evidence": "the listed defects belong to the pre-clean classic faces"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing more",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:282 ('RADAR rebuilt natively in the clean look ... thirteen of thirteen screens native'); clean look is the default (web/src/theme/init.ts:7 readLook() returns 'clean' unless localStorage says classic)",
+    "still_valuable": "none"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "PRESENCE_DVWAP120",
+   "graph_status": "IN_PROGRESS",
+   "title": "Presence tell: 120-day delivery VWAP cost basis (sum DELIV_QTY*AVG_PRICE / sum DELIV_QTY); flag when price is -5%..+3% of it with ATR10/ATR50 <= 0.70, DELIV_PER >= 65% and ticket size expanding (doc v2 sec 9.3). Registered UNTESTED; axis in R3",
+   "class": "CLOUD_DOABLE",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "as-of feature in footprint.py with no-look-ahead test; chip on presence rows; R3 reports lift by this axis",
+     "verdict": "PARTLY",
+     "evidence": "as-of field on 76 presence rows (dvwap120, close_vs_dvwap120_pct, dvwap_chip_state; web/public/data/presence.json) with test web/tools/test_poly_layer.py; chip on the stock card (web/src/components/CandidateContext.tsx, StockCardV2.tsx) not on COMMAND rows; R3 lift by axis NOT MET"
+    }
+   ],
+   "remaining_work": [
+    "Measure lift of the dvwap120 band on the cloud store (bhavcopy carries AVG_PRICE and DELIV_QTY) with same-volatility control, EXPLORATORY, prereg first",
+    "Show the chip on COMMAND clean rows"
+   ],
+   "files": [
+    "tools/research/dvwap_axis.py (new)",
+    "web/src/views/command/CommandClean.tsx"
+   ],
+   "user_visible": "a 'near big buyers' cost' chip on COMMAND rows with its measured lift",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "the 2010 run for the R3 axis",
+    "code_here": "yes"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "REGIME_TRANSITION_TABLE",
+   "graph_status": "IN_PROGRESS",
+   "title": "Observable Markov transition matrix T_ij over router+phase states (and Cold/Neutral/Hot operator states) from market_state_history_asof.jsonl, rolling and per episode; each lane gets a base rate that its state holds for the trade horizon (doc v2 sec 11.2)",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "function + test on the 3,900-row history; table in LAB; strip shows 'state holds N days with p=..'",
+     "verdict": "PARTLY",
+     "evidence": "function + tests: web/tools/regime_dynamics.py, design/data/regime_transitions.json, design/research/REGIME_DYNAMICS_2026-11-07.md (tests 11/11 per graph evidence); market_state.json transitions null on 8 Nov ('no router state recorded for this session'); DESK strip prints p_holds when present (web/src/views/desk/DeskClean.tsx:148); no LAB table"
+    }
+   ],
+   "remaining_work": [
+    "Compute the transition/run-length table from the cloud market state (poly_read.json market.current_run / previous_six_runs, breadth rule) in build_poly_read.py or a small builder",
+    "LAB table card; read band line"
+   ],
+   "files": [
+    "web/tools/build_poly_read.py",
+    "web/src/views/lab/LabClean.tsx"
+   ],
+   "user_visible": "DESK/READ says 'this market state usually lasts N sessions' and LAB shows the table",
+   "conflicts": [
+    "web/src/views/read/ReadBand.tsx if the line goes on the read band"
+   ],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "GARCH_VOL_AXIS",
+   "graph_status": "TODO",
+   "title": "GARCH(1,1) conditional sigma per stock as a volatility-compression axis for VCP/Chhirag bases and a stop-buffer scaler (doc v2 sec 11.2); tested only as an axis",
+   "class": "CLOUD_DOABLE",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "panel column; no-look-ahead test; R3 reports lift by sigma tercile",
+     "verdict": "NOT MET",
+     "evidence": "market_state.json vol.garch_* null, not_covered 'web/tools/garch_vol_axis.py absent'"
+    }
+   ],
+   "remaining_work": [
+    "Write web/tools/garch_vol_axis.py as an expanding as-of refit (no full-sample targeting) + no-look-ahead test",
+    "Run on the 476-session cloud store; tercile lift EXPLORATORY",
+    "Expose per stock in poly_read rows"
+   ],
+   "files": [
+    "web/tools/garch_vol_axis.py (new)",
+    "web/tools/test_garch_vol_axis.py (new)",
+    "web/tools/build_poly_read.py"
+   ],
+   "user_visible": "a 'volatility squeezed / normal / wide' word per stock and a stop-buffer note",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "R3 lift on the 2010 store",
+    "code_here": "yes"
+   },
+   "overtaken": null,
+   "notes": "studies: high ADR alone is 1.03x vs same-volatility stocks (ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:26); test only as an axis",
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "FUNNEL_GRADED",
+   "graph_status": "IN_PROGRESS",
+   "title": "De-rigidify the setups funnel: every hard gate emits a graded distance (z/percentile vs own normal); ranking by weighted sum; boolean gates kept only for fillability (liquidity, circuit, series). Behind a flag; A/B vs boolean funnel in forward paper",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "same screens, no removals; forward-paper lift of graded vs boolean reported in LAB",
+     "verdict": "PARTLY",
+     "evidence": "graded shadow fields on setups.json deskBoard[].graded / stocks[].graded (graded_rank, rescued_by_graded) built by web/tools/funnel_graded.py; lanes tagged funnel=graded_shadow (graph evidence); forward lift graded vs boolean in LAB NOT MET"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "LAB shows whether the graded ranking beats the old yes/no checks",
+   "conflicts": [],
+   "deps_not_done": {
+    "AR_R3_CHOP_STUDIES": {
+     "status": "PARKED",
+     "needed": false,
+     "why": "nominal: A/B is forward paper, not R3"
+    }
+   },
+   "local_only": {
+    "needs": "nightly setups.json + lane scoring (local; last 8 Nov)",
+    "code_here": "yes: the LAB comparison card and its reader"
+   },
+   "overtaken": null,
+   "notes": "tightness lowered results in all three studies (design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:14 ('Tightness does not create asymmetry.')); graded weights still give tightness points",
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "CLOUD_BACKTEST_REPO",
+   "graph_status": "IN_PROGRESS",
+   "title": "Cloud backtest repo: R3/R3c studies run off-laptop (private repo + chunked workers)",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "Cloud run of the 2022 golden year reproduces the laptop table (A1d -0.351R n 10,508; A5a -0.192R n 98; A5c -0.251R n 115) before any other year is trusted; chunked per s…",
+     "verdict": "NOT MET",
+     "evidence": "the 2022 golden-year cloud reproduction never ran"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing visible",
+   "conflicts": [],
+   "deps_not_done": {
+    "AR_R3_CHOP_STUDIES": {
+     "status": "PARKED",
+     "needed": false,
+     "why": "overtaken"
+    }
+   },
+   "local_only": null,
+   "overtaken": {
+    "by": "this private snapshot repo runs studies in the cloud on the 476-session store, and the owner's decision 3 moves the long-history re-run to the local machine: design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:588 (decision 3: 're-run all three studies on the store from 2010 ... intraday bars for the fill day' on the local machine); runner tools/research/run_local_2010.py (TASKS.md:99)",
+    "still_valuable": "the 2022 golden table (A1d -0.351R n 10,508) as a reproduction check inside run_local_2010.py"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "UX_OVERHAUL_2026_11",
+   "graph_status": "IN_PROGRESS",
+   "title": "UI/UX overhaul for a beginner trader: every datapoint kept, re-visualized; verdict words on screens, evidence on hover/LAB",
+   "class": "OVERTAKEN",
+   "size": null,
+   "acceptance_met": [
+    {
+     "statement": "Per screen: one 1600x1000 viewport answers the question in a plain sentence + one hero visual; every pre-overhaul datapoint reachable on the same screen (drawer/hover) p…",
+     "verdict": "PARTLY",
+     "evidence": "clean rebuild of all 13 screens with per-screen verifiers and captures (TASKS.md:22-29, 269-338); owner sign-off per screen not recorded"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing more",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": {
+    "by": "SatMaps/TASKS.md:282 ('RADAR rebuilt natively in the clean look ... thirteen of thirteen screens native'); clean look is the default (web/src/theme/init.ts:7 readLook() returns 'clean' unless localStorage says classic); then the five-page navigation (ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:587 decision 2; web/src/views/read/* in progress)",
+    "still_valuable": "the datapoint-inventory rule (no datapoint lost) as an acceptance line of NAV_FIVE_PAGES"
+   },
+   "notes": null,
+   "proposed_status": "SUPERSEDED",
+   "applied_status": "SUPERSEDED"
+  },
+  {
+   "id": "STOCK_STATE_VECTOR_L0_L7",
+   "graph_status": "TODO",
+   "title": "Per-stock L0-L7 state vector stamped on every SETUPS and COMMAND row, with a rendered backdrop sentence",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "Every SETUPS and COMMAND row carries L0-L7 values in its payload and shows a backdrop sentence built from them on the SETUPS and COMMAND screens.",
+     "verdict": "PARTLY",
+     "evidence": "payload MET on both sources: setups.json stocks[].backdrop L0-L7 + backdrop_sentence (1,118 of 1,118) and presence.json rows backdrop/L5-L7/backdrop_sentence; SETUPS card prints it (web/src/views/setups/SetupsClean.tsx:132); COMMAND clean rows do not (no 'backdrop' in CommandClean.tsx); L4 is one market-wide value for all 1,118 stocks ('Telecommunication leading'), not the stock's own group; L7 null on 1,105"
+    }
+   ],
+   "remaining_work": [
+    "Print presence backdrop_sentence on COMMAND clean rows",
+    "Replace L4 on the face with the stock's own theme rank from today_slice/poly_read (display join, no producer change)"
+   ],
+   "files": [
+    "web/src/views/command/CommandClean.tsx",
+    "web/src/views/setups/SetupsClean.tsx"
+   ],
+   "user_visible": "every COMMAND row says the stock's world-to-pattern sentence; SETUPS already does",
+   "conflicts": [],
+   "deps_not_done": {
+    "FUNNEL_GRADED": {
+     "status": "IN_PROGRESS",
+     "needed": false,
+     "why": "nominal: the vector exists without the A/B"
+    }
+   },
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "SETUP_TLR",
+   "graph_status": "TODO",
+   "title": "Tandem low range (TLR) detector: two bars below ATR10 and 5-day tightness below 5% emitted as a lane with a verdict word",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "A TLR lane row with a verdict word is written to the lane payload and appears in the TONIGHT lane table, with fixture tests for fire and no-fire cases.",
+     "verdict": "NOT MET",
+     "evidence": "TLR only as market context in web/tools/market_state.py; 0 'TLR' in teachers.json, setups.json, lane_ledgers.json"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "a TLR row in TONIGHT's lane table",
+   "conflicts": [],
+   "deps_not_done": {
+    "PE_TEACHER_COVERAGE": {
+     "status": "IN_PROGRESS",
+     "needed": false,
+     "why": "nominal: one detector does not wait for coverage"
+    }
+   },
+   "local_only": {
+    "needs": "teachers/lanes nightly (local)",
+    "code_here": "yes: detector + fire/no-fire fixtures"
+   },
+   "overtaken": null,
+   "notes": "a tightness detector: all three studies found tightness lowers results (design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:14 ('Tightness does not create asymmetry.')); ship as UNTESTED attention-only",
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "SETUP_FPP_CPP",
+   "graph_status": "TODO",
+   "title": "First pocket pivot vs continuation pivot classifier with the 5-session upward-wedge veto, tested on fixtures",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "Each setup row carries an FPP or CPP label after the 5-session wedge veto, the label shows on the SETUPS row, and fixture tests pass.",
+     "verdict": "PARTLY",
+     "evidence": "separate setups CHHIRAG_FIRST_POCKET_PIVOT / CHHIRAG_CONTINUATION_PIVOT (web/tools/teachers/chhirag.py:52,90); no 5-session upward-wedge veto in the classifier (wedge only in funnel_graded.py:52 as a band); no FPP/CPP label on SETUPS rows"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "SETUPS rows say 'first pocket pivot' or 'continuation pivot'",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "teachers.json from the local nightly",
+    "code_here": "yes: wedge veto + fixtures; the UI label can read teachers.json diagnostics"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "EXIT_SQUAT_RULE",
+   "graph_status": "TODO",
+   "title": "Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "A held position meeting the rule shows a cut-50% alert on its HOLDINGS card, with fixture tests for fire and no-fire cases.",
+     "verdict": "NOT MET",
+     "evidence": "no squat rule for held positions (grep 'squat' only in build_ipo.py and asymmetric_movers_patch.py)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "HOLDINGS card says 'cut half' when Day-1 closes weak below entry",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "the owner's positions (positions_copilot.json, personal, local)",
+    "code_here": "yes: rule + fixtures in the copilot builder"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "SETUP_RS_VELOCITY",
+   "graph_status": "TODO",
+   "title": "RS velocity: rs_change_20d word (rising / fading) on each setup row, with the field present in the payload",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "Each setup row in the payload carries rs_change_20d, and the SETUPS and COMMAND rows show the rising or fading word.",
+     "verdict": "PARTLY",
+     "evidence": "features.json carries rs5/rs21/rs63 and rsAccelerating/rsDecelerating; no rs_change_20d field; SETUPS/COMMAND rows show no rising/fading word"
+    }
+   ],
+   "remaining_work": [
+    "Add rs_change_20d to features.py (cloud_build.py can rebuild features.json from bhav, per its docstring)",
+    "Show the word on SETUPS/COMMAND clean rows"
+   ],
+   "files": [
+    "web/tools/features.py",
+    "web/src/views/setups/SetupsClean.tsx",
+    "web/src/views/command/CommandClean.tsx"
+   ],
+   "user_visible": "a 'strength rising / fading' word on SETUPS and COMMAND rows",
+   "conflicts": [
+    "web/tools/cloud_build.py (in progress; consumer only)"
+   ],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "STAT_NEFF_INSUFFICIENT_N",
+   "graph_status": "TODO",
+   "title": "Effective sample size N_eff = N(1-rho)/(1+rho) with INSUFFICIENT-N below 30 stamped on every lane and study cell; N of at least 380 gate",
+   "class": "CLOUD_DOABLE",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "Every lane and study cell in the payloads carries n_eff and an INSUFFICIENT-N flag, and the LAB screen shows that flag on each cell.",
+     "verdict": "NOT MET",
+     "evidence": "no n_eff field in any web/public/data payload; INSUFFICIENT wording only in web/src/lib/plain.ts / commandV2.ts"
+    }
+   ],
+   "remaining_work": [
+    "Compute N_eff = N(1-rho)/(1+rho) per cell in build_findings.py (findings), build_poly_read.py (playbook evidence) and the paper ledgers' summaries",
+    "LAB flag on each cell",
+    "lane_ledgers.json part waits for the local nightly"
+   ],
+   "files": [
+    "web/tools/build_findings.py",
+    "web/tools/build_poly_read.py",
+    "web/tools/paper_ledger*.py",
+    "web/src/views/lab/LabClean.tsx"
+   ],
+   "user_visible": "every study cell and lane on LAB says 'too few to judge' when its effective sample is under 30",
+   "conflicts": [
+    "web/tools/paper_ledger_wave.py (paper-ledger guard agent): leave the wave ledger for after the guard; summaries are frozen-rule outputs, so N_eff must be a display-side addition, not a rule change"
+   ],
+   "deps_not_done": {},
+   "local_only": {
+    "needs": "lane_ledgers.json only",
+    "code_here": "yes"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "STAT_BH_FDR_Q",
+   "graph_status": "TODO",
+   "title": "Benjamini-Hochberg q-values on each study cell with the 0.10 threshold, payload field and LAB pill",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "Each study cell in the study payload carries a q-value field, and the LAB screen shows a q pill against the 0.10 threshold on each cell.",
+     "verdict": "NOT MET",
+     "evidence": "findings.json has no q field (0 matches); the study files compute BH (web/tools/asym_core.py; RIDE_THE_WAVE_2026-11-14.md point 7: smallest q 0.58)"
+    }
+   ],
+   "remaining_work": [
+    "Carry each study's own BH q into findings.json by key path",
+    "LAB pill"
+   ],
+   "files": [
+    "web/tools/build_findings.py",
+    "web/src/views/clean/Finding.tsx",
+    "web/src/views/lab/LabClean.tsx"
+   ],
+   "user_visible": "a q pill against 0.10 on each LAB study cell",
+   "conflicts": [],
+   "deps_not_done": {
+    "PE_FORWARD_PAPER": {
+     "status": "TODO",
+     "needed": false,
+     "why": "nominal: q-values exist in the study files now"
+    }
+   },
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "LAB_FRIDAY_RULE_TRIAL",
+   "graph_status": "TODO",
+   "title": "Friday rule trial: weekly shadow log of skipped signals (blocked wins, blocked losses, saved disasters, re-cleared %) and the 15-20 day probe",
+   "class": "CLOUD_DOABLE",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "A weekly shadow-log file exists with the four counts, and the LAB screen shows the Friday rule trial card with those counts and the 15-20 day probe status.",
+     "verdict": "NOT MET",
+     "evidence": "no shadow log of skipped signals"
+    }
+   ],
+   "remaining_work": [
+    "From the daily stalk lists (design/data/stalk_lists/, cloud-built nightly) and stalk.json gates, log names blocked by each rule",
+    "Score blocked wins/losses/saved disasters on the bhavcopy after 15-20 sessions",
+    "Weekly file + LAB card"
+   ],
+   "files": [
+    "web/tools/build_rule_trial.py (new)",
+    "web/tools/cloud_sync.py (one step)",
+    "web/src/views/lab/LabClean.tsx"
+   ],
+   "user_visible": "a weekly LAB card: what the rules blocked and what happened to those names",
+   "conflicts": [],
+   "deps_not_done": {
+    "RB_UI_LAB_EVIDENCE": {
+     "status": "TODO",
+     "needed": false,
+     "why": "nominal"
+    }
+   },
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "LAB_OPERATOR_2X2",
+   "graph_status": "TODO",
+   "title": "Operator 2x2: process followed or broken by win or loss, from the trade journal, feeding the next-trade size rule",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "A 2x2 table built from the trade journal is written as a payload, and the LAB screen shows it with a size-rule sentence derived from it.",
+     "verdict": "NOT MET",
+     "evidence": "no journal-based 2x2 anywhere"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "a LAB 2x2 (process kept/broken x win/loss) with a size-rule sentence",
+   "conflicts": [],
+   "deps_not_done": {
+    "RB_UI_LAB_EVIDENCE": {
+     "status": "TODO",
+     "needed": false,
+     "why": "nominal"
+    }
+   },
+   "local_only": {
+    "needs": "the owner's own trade journal (personal, not in this copy)",
+    "code_here": "yes against a fixture journal"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "SIZING_PROFILE_NAMES",
+   "graph_status": "TODO",
+   "title": "Sizing profile names: BAL/HIGH/ULTRA aliased to ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, 25% notional cap in the sizing math, three-column sizing drawer",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "The sizing payload exposes the spec profile names as aliases, applies the 25% single-position notional cap in the sizing math, and the COMMAND sizing drawer shows three …",
+     "verdict": "NOT MET",
+     "evidence": "web/tools/risk_profile.py defines BALANCED/HIGH/ULTRA_HIGH only (lines 11,63,76); STANDARD_1PCT / SHADOW_0_5PCT nowhere; no 25% single-position notional cap in risk_profile.py (poly_read plans do use position_cap_pct 25: poly_read.json _meta.inputs); no three-column sizing drawer"
+    }
+   ],
+   "remaining_work": [
+    "Aliases + 25% notional cap in risk_profile.size() with tests",
+    "Three-column drawer on COMMAND clean",
+    "risk.json refresh on the next local nightly"
+   ],
+   "files": [
+    "web/tools/risk_profile.py",
+    "web/tools/test_ege_w0_profiles.py",
+    "web/src/views/command/CommandClean.tsx"
+   ],
+   "user_visible": "COMMAND sizing drawer shows the three profiles side by side",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "PRETRADE_EXANTE_CHECKLIST",
+   "graph_status": "TODO",
+   "title": "Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan",
+   "class": "CLOUD_DOABLE",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "Each archived plan stores the five fields before 09:15 in its decision record, and the screen that shows the plan displays them or an explicit empty-state sentence.",
+     "verdict": "NOT MET",
+     "evidence": "no objective/thesis/counterparty/pre-mortem fields anywhere (grep empty)"
+    }
+   ],
+   "remaining_work": [
+    "Form on the stock page plan block; static app can keep it only in this browser (localStorage) with a JSON export",
+    "Empty-state sentence"
+   ],
+   "files": [
+    "web/src/views/read/StockScreen.tsx (in progress) or web/src/views/today/edge/StockCardV2.tsx"
+   ],
+   "user_visible": "a five-line pre-open form on each plan, or an explicit 'not filled' sentence",
+   "conflicts": [
+    "web/src/views/read/StockScreen.tsx (five-page nav agent)"
+   ],
+   "deps_not_done": {
+    "V15": {
+     "status": "IN_PROGRESS",
+     "needed": false,
+     "why": "V15 is overtaken"
+    }
+   },
+   "local_only": null,
+   "overtaken": null,
+   "notes": "durable per-plan storage needs the local nightly's decision record; the owner may not want a daily typed ritual (user profile: leaks are late entries) - low priority",
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "STAT_STREAK_REVERSAL",
+   "graph_status": "TODO",
+   "title": "Streak-reversal study: prior sell/buy streak cohorts, forward 5/10/20 day outcomes, HAC or month-clustered N_eff, matched on router state",
+   "class": "LOCAL_ONLY",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "A study file under design/data/diagnostics holds the streak cohorts with forward 5/10/20-day returns, HAC or month-clustered N_eff and matched-baseline columns, and a LA…",
+     "verdict": "NOT MET",
+     "evidence": "no design/data/diagnostics streak study; fiidii_cash.jsonl has 10 rows"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "a LAB row on what follows long foreign/domestic selling streaks",
+   "conflicts": [],
+   "deps_not_done": {
+    "AR_FLOW_BACKFILL": {
+     "status": "PARKED",
+     "needed": true,
+     "why": "streak cohorts need 2010+ flow history"
+    },
+    "EGE_W2": {
+     "status": "IN_PROGRESS",
+     "needed": false,
+     "why": "nominal"
+    }
+   },
+   "local_only": {
+    "needs": "FII/DII daily history to 2010 (feed backfill, local)",
+    "code_here": "yes against fixtures"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "STOP_TRUST_BAND",
+   "graph_status": "TODO",
+   "title": "Stop-trust band: stop-reliability word computed from data each night, with its rule ID in hover, replacing the not-computed placeholder",
+   "class": "CLOUD_DOABLE",
+   "size": "M",
+   "acceptance_met": [
+    {
+     "statement": "One stop-reliability reading per night is written to market_state.json with its rule ID, and the MARKET behaviour row shows the word with the rule ID on hover.",
+     "verdict": "NOT MET",
+     "evidence": "market_state.json stop_trust.band_active null, not_covered 'no stop-trust research defined'; MARKET shows 'not computed' (web/src/views/market/MarketReadings.tsx)"
+    }
+   ],
+   "remaining_work": [
+    "Define from study 1's own stop: share of recent LOW3 entries stopped within 3 sessions vs its 476-session normal (ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:14 gives the 57.92% / 37.9% spread)",
+    "Compute nightly in the cloud market block (poly_read.json market) rather than market_state.json",
+    "Word + rule id on MARKET/READ"
+   ],
+   "files": [
+    "web/tools/poly_core.py or a new web/tools/stop_trust.py",
+    "web/tools/build_poly_read.py",
+    "web/src/views/market/MarketClean.tsx"
+   ],
+   "user_visible": "MARKET says whether stops are holding this month, with its rule id on hover",
+   "conflicts": [],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": "acceptance names market_state.json (local-built); proposing the cloud-built poly_read market block instead",
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "CARD_UP_DOWN_BASE_LABEL",
+   "graph_status": "TODO",
+   "title": "UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "The stock card weekly pane shows the UP_BASE or DOWN_BASE label from the structure payload, verified on the stock card screen.",
+     "verdict": "NOT MET",
+     "evidence": "0 'UP_BASE' in structure.json; the axis exists in tools/research/alpha/r3d_axes.py (+ tests/test_r3d_axes.py) but is not emitted to a payload or the card"
+    }
+   ],
+   "remaining_work": [
+    "Run r3d_axes weekly-base on the cloud store into poly_read rows (ext) or a small payload",
+    "Label on the stock card weekly pane"
+   ],
+   "files": [
+    "tools/research/alpha/r3d_axes.py (import)",
+    "web/tools/build_poly_read.py",
+    "web/src/views/today/edge/StockCardV2.tsx"
+   ],
+   "user_visible": "stock card weekly pane says 'up base' or 'down base'",
+   "conflicts": [
+    "the stock card is hosted by the in-progress web/src/views/read/StockScreen.tsx"
+   ],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "LOCAL_LLM_RUNTIME",
+   "graph_status": "TODO",
+   "title": "Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item)",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "An Ollama or LM Studio runtime answers a health check, the owner approval is recorded first, and a regex-vs-LLM extraction JSON for the 2025-12+ slice is written with a …",
+     "verdict": "NOT MET",
+     "evidence": "owner item; no runtime here"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "nothing until used",
+   "conflicts": [],
+   "deps_not_done": {
+    "PE_LOCAL_HARNESS": {
+     "status": "PARKED",
+     "needed": false,
+     "why": "the regex-vs-LLM run does not need the harness"
+    }
+   },
+   "local_only": {
+    "needs": "Ollama/LM Studio on the owner's PC, owner approval first, the announcements archive (not carried)",
+    "code_here": "no"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "REG30_EXTRACT_PAYLOAD",
+   "graph_status": "TODO",
+   "title": "Reg 30 extraction JSON (order_value_cr, execution_months, is_binding_and_new, conditional_terms_found) published to web/public/data with a row count",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "web/public/data holds a Reg 30 extraction JSON with the four named fields and a row count, and the web app loads that file.",
+     "verdict": "NOT MET",
+     "evidence": "no order_value_cr in web/public/data, web/src or web/tools"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "order-win size on EP/announcement rows",
+   "conflicts": [],
+   "deps_not_done": {
+    "REG30_DRIFT_STUDY": {
+     "status": "PARKED",
+     "needed": false,
+     "why": "nominal: publishing the extraction does not need the study"
+    }
+   },
+   "local_only": {
+    "needs": "announcements_archive.jsonl + reg30 sqlite (not carried, CLAUDE.md)",
+    "code_here": "loader in the web app can be written against a fixture"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "RISK_DAY_LOCK_GUARD",
+   "graph_status": "TODO",
+   "title": "Day-lock guard: minus 2R day lock and 12:00 off-list lock as payload fields with a HOLDINGS sentence",
+   "class": "LOCAL_ONLY",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "positions_copilot.json carries the day-lock and off-list-lock fields, and the HOLDINGS screen shows a sentence built from them.",
+     "verdict": "NOT MET",
+     "evidence": "no day-lock fields in positions_copilot.json (grep 'day_lock' only in winners_study.py)"
+    }
+   ],
+   "remaining_work": [],
+   "files": [],
+   "user_visible": "HOLDINGS says 'day locked at -2R' / 'off-list lock after 12:00'",
+   "conflicts": [],
+   "deps_not_done": {
+    "V25": {
+     "status": "IN_PROGRESS",
+     "needed": false,
+     "why": "V25 is overtaken; fields come from positions + intraday"
+    }
+   },
+   "local_only": {
+    "needs": "the owner's live positions and intraday P&L (broker, local)",
+    "code_here": "yes: fields + sentence against fixtures"
+   },
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "TODO"
+  },
+  {
+   "id": "SPECIAL_SESSION_HANDLING",
+   "graph_status": "IN_PROGRESS",
+   "title": "Special sessions (Muhurat, Saturday/DR sessions): prices count, volume normals skip them, screens say so",
+   "class": "CLOUD_DOABLE",
+   "size": "S",
+   "acceptance_met": [
+    {
+     "statement": "special_sessions.json calendar; every volume/turnover/range window in panel, footprint, features, build_* and teachers skips special-session bars (synthetic test per fam…",
+     "verdict": "PARTLY",
+     "evidence": "calendar design/data/special_sessions.json + helper used by 16 web/tools modules incl. teachers/chhirag.py:32 pocket_volume(special=...) (the 'leftovers' are done); special_sessions.json not shipped to web/public/data; freshness.json has no special-session field, so MarketClean's specials marks (web/src/views/market/MarketClean.tsx:59,293) never light; DESK says 'one-hour special session' only from edge_book.special_session (DeskClean.tsx:226)"
+    }
+   ],
+   "remaining_work": [
+    "Ship special_sessions.json to web/public/data in the cloud evening step (or read it in the UI)",
+    "Point specialSessions() at it instead of freshness.json",
+    "Freshness field itself follows on the next local nightly"
+   ],
+   "files": [
+    "web/tools/cloud_sync.py",
+    "web/src/views/market/MarketClean.tsx",
+    "web/public/data/special_sessions.json (new)"
+   ],
+   "user_visible": "MARKET/TODAY mark the Muhurat bar and say volume normals skip it",
+   "conflicts": [
+    "web/tools/cloud_build_fresh.py appeared during this audit (another agent): check it does not already write a freshness file"
+   ],
+   "deps_not_done": {},
+   "local_only": null,
+   "overtaken": null,
+   "notes": null,
+   "proposed_status": null,
+   "applied_status": "IN_PROGRESS"
+  }
+ ],
+ "new_nodes": [
+  {
+   "id": "STUDY_ASYM_MAP",
+   "status": "DONE",
+   "title": "Asymmetry map: every setup in R, zero line, base rates, fund screen, portfolio stress (13 Nov, audited)",
+   "deps": [],
+   "acceptance": [
+    "design/data/asym_map.json + report sections 1-9 of ASYMMETRIC_EDGE_STUDIES_2026-11-14.md; independent audit recorded (TASKS.md:212-264)"
+   ],
+   "evidence": "git 047078e, 955756e",
+   "applied_status": "DONE"
+  },
+  {
+   "id": "STUDY_EXPLOSION_SIGNS",
+   "status": "DONE",
+   "title": "Upper-circuit precursor study: signs the evening before (14 Nov, audited)",
+   "deps": [],
+   "acceptance": [
+    "design/EXPLOSION_SIGNS_2026-11-14.md + explosion_watch.json nightly; audit two passes (TASKS.md:175)"
+   ],
+   "evidence": "git 87fd803",
+   "applied_status": "DONE"
+  },
+  {
+   "id": "STUDY_COMBINED_FACTORS",
+   "status": "DONE",
+   "title": "Combined-factor study: stage, history of big moves, presence, ADR, base, right side, contraction (14 Nov, audited)",
+   "deps": [],
+   "acceptance": [
+    "design/COMBINED_FACTORS_2026-11-14.md, design/data/combo_factors.json, combo_pool.json nightly; 43 pools tiered (TASKS.md:118)"
+   ],
+   "evidence": "git dfe3f6e",
+   "applied_status": "DONE"
+  },
+  {
+   "id": "STUDY_FOLLOWUP_A1_A3",
+   "status": "DONE",
+   "title": "Follow-up tests A1-A3 (contraction entry, stop floor, who is buying), pre-registered, exploratory",
+   "deps": [
+    "STUDY_COMBINED_FACTORS"
+   ],
+   "acceptance": [
+    "design/FOLLOWUP_TESTS_2026-11-14.md + prereg; audit (TASKS.md:68)"
+   ],
+   "evidence": "git 69b3d4d",
+   "applied_status": "DONE"
+  },
+  {
+   "id": "STUDY_RIDE_THE_WAVE",
+   "status": "DONE",
+   "title": "Ride the wave: 96 recipes x 6 pools management grid, pre-registered, exploratory",
+   "deps": [
+    "STUDY_COMBINED_FACTORS"
+   ],
+   "acceptance": [
+    "design/RIDE_THE_WAVE_2026-11-14.md, design/data/ride_the_wave.json; audit 795 PASS 0 FAIL (TASKS.md:39-50)"
+   ],
+   "evidence": "git 73cc178",
+   "applied_status": "DONE"
+  },
+  {
+   "id": "FWD_PAPER_LANES",
+   "status": "IN_PROGRESS",
+   "title": "Forward paper: 14 frozen lanes (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run",
+   "deps": [
+    "STUDY_ASYM_MAP",
+    "STUDY_FOLLOWUP_A1_A3",
+    "STUDY_RIDE_THE_WAVE"
+   ],
+   "acceptance": [
+    "Each lane frozen before its first signal with a fingerprint and a read rule written in the file",
+    "Scored nightly by web/tools/cloud_sync.py steps 4/6/7/8; finished rows never change",
+    "Read when each lane reaches its stated count (60 filled closed, or the asym rule); verdict written by the read rule, not by hand",
+    "who-is-buying lanes fill only after the local feed refresh (insider feed to 2026-11-07, shareholding to 2026-10-30)"
+   ],
+   "evidence": "web/public/data/paper_ledger*.json session 2026-11-13; paper_ledger_wave fingerprint in the working tree is fecb515537d23480 vs frozen 017e9decdd329df0 (TASKS.md:14): the paper-ledger guard in progress changes it before the first signal (TASKS.md:17 note 1)",
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "FWD_PAPER_PROOF_PAGE",
+   "status": "IN_PROGRESS",
+   "title": "PROOF > Forward paper page: every lane's count, waiting/open/closed and read status",
+   "deps": [
+    "FWD_PAPER_LANES",
+    "NAV_FIVE_PAGES"
+   ],
+   "acceptance": [
+    "One page lists all 14 lanes with n, status and read rule; numbers equal the ledgers (verifier)",
+    "Screenshot 1600 light/dark"
+   ],
+   "evidence": "web/src/views/read/PaperScreen.tsx, PaperStrip.tsx (untracked, in progress)",
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "POLY_READ_ENGINE",
+   "status": "DONE",
+   "title": "Polymorphic read: market state, one playbook per stock, audited evidence and plan levels, nightly in the cloud",
+   "deps": [
+    "STUDY_ASYM_MAP",
+    "STUDY_COMBINED_FACTORS"
+   ],
+   "acceptance": [
+    "web/tools/poly_core.py + build_poly_read.py -> poly_read.json (983 rows, session 2026-11-13); tests test_poly_core.py; independent audit (TASKS.md:81)"
+   ],
+   "evidence": "git 9f40358",
+   "applied_status": "DONE"
+  },
+  {
+   "id": "POLY_READ_SCREEN",
+   "status": "IN_PROGRESS",
+   "title": "Tonight's read screen (Funnel page): headline, market block, the board (playbooks x states), what to do tonight",
+   "deps": [
+    "POLY_READ_ENGINE",
+    "NAV_FIVE_PAGES"
+   ],
+   "acceptance": [
+    "Every number is poly_read.json's own (tools/ux_overhaul/verify_read_clean.cjs green)",
+    "3-second gate: tonight's state and playbook visible above the fold at 1600",
+    "Owner-visible on the default route"
+   ],
+   "evidence": "web/src/views/read/ReadScreen.tsx, ReadBand.tsx, polyRead.ts (untracked)",
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "FINDINGS_ON_SCREENS",
+   "status": "DONE",
+   "title": "Study findings printed on the clean screens (62 findings, evidence lines on 9 screens, full text on LAB)",
+   "deps": [
+    "STUDY_ASYM_MAP",
+    "STUDY_EXPLOSION_SIGNS",
+    "STUDY_COMBINED_FACTORS"
+   ],
+   "acceptance": [
+    "build_findings.py -> findings.json; audit 800/800 numbers re-read (TASKS.md:22-29)"
+   ],
+   "evidence": "git e209736",
+   "applied_status": "DONE"
+  },
+  {
+   "id": "NAV_FIVE_PAGES",
+   "status": "IN_PROGRESS",
+   "title": "Five-page navigation (spec section 14) holding the thirteen screens, nothing removed",
+   "deps": [
+    "FINDINGS_ON_SCREENS"
+   ],
+   "acceptance": [
+    "Five top-level pages; every one of the 13 screens reachable inside them; no datapoint lost (inventory diff)",
+    "Deep links and back button work; old hashes still resolve",
+    "A timed owner-task walk recorded (absorbs HUMAN_USABILITY's residual)"
+   ],
+   "evidence": "web/src/App.tsx, lib/routes.ts, components/nav/MastNav.tsx modified; ASYMMETRIC_EDGE_STUDIES_2026-11-14.md:587 decision 2",
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "PAYLOAD_FRESHNESS_CLOUD",
+   "status": "IN_PROGRESS",
+   "title": "Rebuild the 8 Nov local payloads that need only daily price files, in the cloud, with parity checks",
+   "deps": [],
+   "acceptance": [
+    "cloud_build.py runs unedited builders (member_history, rs_quality, features, kalman, footprint_build, cluster_radar) into a scratch folder only",
+    "Parity vs the 8 Nov payloads documented in design/PAYLOAD_FRESHNESS_2026-11-15.md before any file is promoted",
+    "Every screen's freshness line names the date of the file it reads"
+   ],
+   "evidence": "web/tools/cloud_build.py, cloud_build_cluster_radar.py, cloud_build_fresh.py untracked; PAYLOAD_FRESHNESS_2026-11-15.md appeared during this audit (other agent; not reviewed here)",
+   "applied_status": "IN_PROGRESS"
+  },
+  {
+   "id": "RESULTS_GROWTH_DOCS",
+   "status": "BLOCKED",
+   "title": "Results PDFs: YoY/QoQ sales, EBITDA, PAT growth from NSE filings (owner decision 1)",
+   "deps": [],
+   "acceptance": [
+    "Paced fetch from nsearchives.nseindia.com, raw files out of git; growth fields per filing; joined to the explosion-signs results bin"
+   ],
+   "evidence": "web/tools/fetch_results_docs.py; TASKS.md:109 'BLOCKED (site, not proxy): downloads refused'",
+   "applied_status": "BLOCKED"
+  },
+  {
+   "id": "LOCAL_2010_RERUN",
+   "status": "TODO",
+   "title": "Re-run the five studies on the store from 2010 on the local machine (owner decision 3)",
+   "deps": [
+    "STUDY_ASYM_MAP",
+    "STUDY_EXPLOSION_SIGNS",
+    "STUDY_COMBINED_FACTORS",
+    "STUDY_FOLLOWUP_A1_A3"
+   ],
+   "acceptance": [
+    "tools/research/run_local_2010.py outputs under --out only; same tiers/rules; diff table vs the 476-session results"
+   ],
+   "evidence": "TASKS.md:99",
+   "applied_status": "TODO"
+  }
+ ]
+}

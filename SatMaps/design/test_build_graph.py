@@ -80,7 +80,14 @@ class BuildGraphV2Tests(unittest.TestCase):
             if node["status"] in ("PARKED", "SUPERSEDED", "DROPPED")
         }
         self.assertTrue(terminal, "expected at least one parked or superseded node")
-        self.assertTrue(required.isdisjoint(terminal))
+        # AMENDED 2026-11-15 (attr-satmaps-cloud-build-graph-reconcile-20261115-082): the owner dropped the V2 line on
+        # 2026-09-21 (TASKS.md:778), so V15 and V25 are SUPERSEDED. A closure member may be terminal only as SUPERSEDED
+        # by that recorded owner decision (reason cites it, salvage names the carrier); never PARKED or DROPPED.
+        for node_id in sorted(required & terminal):
+            node = self.nodes[node_id]
+            self.assertEqual("SUPERSEDED", node["status"], node_id)
+            self.assertIn("TASKS.md:778", node.get("reason", ""), node_id)
+            self.assertTrue(node.get("superseded_by") and node.get("salvage"), node_id)
 
     def test_v00e_and_v00f_gate_v00a(self):
         self.assertEqual([], self.nodes["V00E"]["deps"])
