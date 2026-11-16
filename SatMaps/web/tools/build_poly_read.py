@@ -18,6 +18,7 @@ from panel_fixed import load_panel, PRICE_LOADER, LOADER_NOTE   # adjusted chain
 import asym_core as A
 import explosion_core as X
 import poly_core as PC
+import build_tier_corrections as TC   # dated tier corrections on top of the audited study files (16 Nov 2026); poly_core is not edited
 warnings.simplefilter("ignore", RuntimeWarning)
 
 OUT_PUB, OUT_KEEP = PUB / "poly_read.json", DATA / "poly_read.json"
@@ -25,6 +26,7 @@ F_MAP, F_EXP, F_PORT = DATA / "asym_map.json", DATA / "explosion_signs.json", DA
 F_RES, F_FNO, F_SETUPS = DATA / "feeds" / "ep_earnings_merged.jsonl", DATA / "feeds" / "fno_symbols.jsonl", PUB / "setups.json"
 F_CORES = [H / "stalk_core.py", H / "panel_fixed.py", H / "asym_core.py", H / "explosion_core.py", H / "poly_core.py"]
 F_AXES = PUB / "stock_axes.json"      # optional, built by build_stock_axes.py: DESCRIPTIVE values for three ext slots (15 Nov 2026)
+F_TC = TC.OUT                          # optional: design/data/tier_corrections.json (absent = no correction)
 AXES_NOTE = "descriptive reading from stock_axes.json (same session); not an audited study, no tier"
 
 
@@ -74,7 +76,9 @@ def load_inputs():
     feed_last = max((r.get("filing_day") or "" for r in feed), default=None) or None
     fno = [json.loads(l) for l in open(F_FNO, encoding="utf-8")] if F_FNO.exists() else []
     ax = json.loads(F_AXES.read_text(encoding="utf-8")) if F_AXES.exists() else None
-    return {"amap": amap, "esig": esig, "aport": aport, "feed": feed, "feed_last": feed_last,
+    mrows = {r["id"]: r.get("tier") for r in amap["rows"]}
+    corrs = TC.load(F_TC, known_rows=set(mrows), tiers=mrows)      # absent file -> []; unknown row id / stale original tier -> SystemExit
+    return {"corrections": corrs, "amap": amap, "esig": esig, "aport": aport, "feed": feed, "feed_last": feed_last,
             "axes_session": ((ax or {}).get("_meta") or {}).get("session"), "axes_rows": (ax or {}).get("rows"),
             "fno": {r["symbol"] for r in fno if r.get("symbol")}, "fno_date": max((r.get("as_of") or "" for r in fno), default=None) or None}
 
@@ -88,6 +92,96 @@ def day_cache(P, u):
         if S is None: c[u] = (None, np.nan)
         else: c[u] = (S["state"], float((P._EV["expl"][u] & X.universe_mask(P, u, S)).sum()))
     return c[u]
+
+
+# ---------------------------------------------------------------- dated tier corrections (design/data/tier_corrections.json, 16 Nov 2026)
+# Applied AFTER poly_core.build_matrix, so poly_core and the audited study files stay as they are. A corrected cell carries the corrected
+# pooled record (every figure from the correction file, read there by key from the check's JSON), the poly_core original under `original`,
+# and a `correction` note. Figures the check holds no corrected value for stay as before and are named in correction.not_corrected.
+CORR_KEYS = ("trades", "stocks", "days", "net_r_per_trade", "net_r_per_day", "excess_over_random_per_day", "q", "lacks_for_edge")
+
+
+def correction_note(c, not_corrected=()):
+    return {"date": c["date"], "original_tier": c["original_tier"], "corrected_tier": c["corrected_tier"], "short": c["tier_words"]["short"],
+            "original_short": c["tier_words"]["original_short"], "reason": c["reason"], "file": str(F_TC.relative_to(ROOT)),
+            "source": c["source"]["file"] + " " + "/".join(c["source"]["row_path"]), "audit_commit": c["audit_commit"], "note": TC.note(c),
+            "not_corrected": list(not_corrected),
+            "not_corrected_note": ("these figures are the audited study's, before the correction (the check holds no without-newly-liquid value for them; "
+                                  "for concentration, the corrected row's five best stocks and its result without them are in concentration_after)") if not_corrected else None}
+
+
+def correct_cell(ev, c):
+    ev = dict(ev); rec = TC.corrected_record(c)
+    orig = {k: ev[k] for k in ("tier", "tier_words", "tier_class") + CORR_KEYS if k in ev}
+    for k in CORR_KEYS:
+        if k in ev: ev[k] = rec[k]
+    suffix = f" ({PC.POOLED})" if PC.POOLED in (ev.get("tier_words") or "") else ""
+    ev["tier"], ev["tier_words"], ev["tier_class"] = c["corrected_tier"], c["tier_words"]["long"] + suffix, c["tier_words"]["class"]
+    nc = [k for k in ("market_phases", "p_3r_before_stop_pct", "median_risk_pct", "late_net_r_per_day", "concentration", "tonight_state", "best_in_sample", "portfolio_rs_150000") if k in ev]
+    ev["original"] = orig; ev["correction"] = correction_note(c, nc)
+    if "concentration" in ev:            # the corrected row's own concentration, as far as the check stores it (no share of the gain is stored)
+        F = c["figures"]
+        ev["correction"]["concentration_after"] = {
+            "top5_stocks": F["corrected.top5_stocks"], "net_r_per_trade_without_top5": F["corrected.without_top5_per_trade"],
+            "net_r_per_day_without_top5": F["corrected.without_top5_per_day"], "top5_share_of_gross_r": None,
+            "note": "the corrected row's five best stocks and its result without them (first_entry_check_s12.json); the check stores no share of the gain"}
+    return ev
+
+
+def correct_matrix(matrix, corrs):
+    """in place: every cell whose study row has a correction. Returns {playbook: correction}. A correction no cell carries is a hard error."""
+    hit = {}
+    for c in corrs:
+        for pb, cells in matrix.items():
+            for s, ev in cells.items():
+                if ev.get("row") == c["row"]:
+                    cells[s] = correct_cell(ev, c); hit[pb] = c
+        if c["row"] not in {ev.get("row") for cells in matrix.values() for ev in cells.values()}:
+            raise SystemExit(f"tier correction for row {c['row']!r}: no playbook cell reads that row")
+    return hit
+
+
+def annotate_corrected(out, corr_pbs, state):
+    """the parts poly_core.compact / board drop: original + note on the board's cells and on every row's evidence that points at the
+    corrected playbook; the board's empty-list reason, sentence and header rewritten for the corrected tiers"""
+    B, PBk = out["board"], out["playbooks"]
+    for pb in corr_pbs:
+        for s, cell in B["matrix"][pb].items():
+            full = PBk[pb]["by_state"][s]; cell["original"] = full["original"]; cell["correction"] = full["correction"]
+    tab = out.get("evidence_table") or {}
+    for r in out["rows"]:
+        ev = r["evidence"]; pb = r["playbook"]["id"]
+        if pb in corr_pbs:
+            full = PBk[pb]["by_state"][state]
+            ev["original"] = {k: full["original"][k] for k in ("tier", "tier_words", "tier_class")}; ev["correction"] = full["correction"]
+        for o, v in (ev.get("overlays") or {}).items():
+            if o not in corr_pbs: continue
+            full = PBk[o]["by_state"][state]
+            tgt = v if isinstance(v, dict) else tab.get(v)
+            if tgt is not None and "correction" not in tgt: tgt["original"] = full["original"]; tgt["correction"] = full["correction"]
+    names = [PC.PLAYBOOKS[pb]["name"] for pb in corr_pbs]
+    money_left = [pb for pb, cells in B["matrix"].items() if any(c_.get("tier_class") == "money" for c_ in cells.values())]
+    if money_left:                       # a correction that leaves another money record: keep poly_core's own sentences, add the note only
+        B["correction"] = {"playbooks": list(corr_pbs), "names": names, "date": max(c["date"] for c in corr_pbs.values()), "note": " ".join(correction_note(c)["note"] for c in corr_pbs.values())}
+        return
+    pb0 = next(iter(corr_pbs)); c0 = corr_pbs[pb0]; nm = PC.PLAYBOOKS[pb0]["name"]
+    routed = [r for r in out["rows"] if r["playbook"]["id"] == pb0]; wide = [r for r in routed if r["plan"]["status"] != "plan"]
+    why = (f"no playbook has been shown to make money since the {int(c0['date'][8:])} Nov correction: {nm} ({pb0}), the only one that was, "
+           f"now beats a random stock only")
+    sm = B["shown_to_make_money"]
+    sm["why_empty"] = why
+    sm["header"] = (f"Stocks that fit tonight a record 'shown to make money': none since the {int(c0['date'][8:])} Nov correction ({nm} was downgraded once stocks newly on the "
+                    "liquid list were removed). Past data, not a forecast: forward paper trading is the judge.")
+    B["nothing_to_do_sentence"] = (f"Nothing to do tonight: {why}. Every stock fits a record that at best beats a random stock, or one never tested as a trade; "
+                                   "the forward-paper lanes are the test now.")
+    B["correction"] = {
+        "playbooks": list(corr_pbs), "names": names, "playbook": pb0, "name": nm, "date": c0["date"],
+        "face": f"No playbook has been shown to make money; the nearest, {nm}, beats a random stock only, and the forward-paper lanes are the test now.",
+        "routed_tonight": len(routed), "routed_stop_too_wide": len(wide),
+        "wide_note": (f"{nm} tonight: {len(wide)} {'stock' if len(wide) == 1 else 'stocks'}, each with a stop wider than the study tested (description, not a plan)." if wide else None),
+        "headline_part": f"Nothing to do: no playbook has been shown to make money since the {int(c0['date'][8:])} Nov correction ({nm} now beats a random stock only).",
+        "legend_money": f"none tonight or in the studies after the {int(c0['date'][8:])} Nov correction",
+        "note": correction_note(c0)["note"]}
 
 
 def compute(P, t, I, inline_evidence=True):
@@ -116,6 +210,7 @@ def compute(P, t, I, inline_evidence=True):
     to_raw = C[t] / AC[t]; locked = np.isfinite(AH[t]) & (AH[t] == AL[t]); a250 = max(0, t - 249)
     counts_pb = {pb: int((pbs[js] == pb).sum()) for pb in PC.PLAYBOOK_IDS}
     matrix = PC.build_matrix(amap, esig, aport, S["state"], counts_pb)
+    corr_pbs = correct_matrix(matrix, I.get("corrections") or [])   # {playbook: correction}; the rows, board and playbooks below read the corrected cells
     # sign bin lookups (study 2) for the per-stock values
     def bins_of(sign):
         return {b["bin"]: b for b in ((esig.get("signs") or {}).get(sign) or {}).get("bins") or []}
@@ -185,6 +280,13 @@ def compute(P, t, I, inline_evidence=True):
            "market": market, "playbooks": playbooks, "board": bd, "rows": rows}
     if not inline_evidence: out["evidence_table"] = ev_table
     m = bd["shown_to_make_money"]
+    if corr_pbs:
+        annotate_corrected(out, corr_pbs, S["state"])
+        out["headline"] = (f"Market {S['state']} tonight: {S['breadth']:.1f}% of liquid stocks closed above their 50-day average. " + bd["correction"]["headline_part"] +
+                           f" In all, {bd['beats_random_only']['count']} stocks fit records that beat a random stock but are not shown to make money, {bd['no_advantage']['count']} fit records with no advantage shown,"
+                           f" and {bd['not_tested']['count']} fit signs never tested as a trade." +
+                           ("" if covered else f" The results-day sign is off tonight: the results feed ends {I['feed_last']}."))
+        return out
     out["headline"] = (f"Market {S['state']} tonight: {S['breadth']:.1f}% of liquid stocks closed above their 50-day average. " +
                        (f"{m['count']} stock(s) fit a record shown to make money (all market states pooled; its gain rests on five stocks)." if m["count"] else "Nothing to do: " + (m["why_empty"] or "") + ".") +
                        f" Of the rest, {bd['beats_random_only']['count']} fit records that beat a random stock but are not shown to make money, {bd['no_advantage']['count']} fit records with no advantage shown,"
@@ -206,6 +308,8 @@ def meta_static(P, I, t):
             "ext_axes": {"file": "web/public/data/stock_axes.json", "session": I.get("axes_session"), "used": I.get("axes_session") == str(P.dates[t]),
                          "note": "ext.base / ext.vcp / ext.presence carry DESCRIPTIVE values from stock_axes.json when it holds this session; no tier; stage, rhs and catalyst_dates stay null"},
             "code_files": [file_info(p) for p in F_CORES],
+            "tier_corrections": file_info(F_TC) | {"applied": [{"row": c["row"], "key": c["key"], "from": c["original_tier"], "to": c["corrected_tier"], "date": c["date"]} for c in I.get("corrections") or []],
+                                                   "rule": "applied after poly_core.build_matrix (web/tools/build_tier_corrections.py): a corrected cell carries the corrected pooled record, `original` and `correction`; absent file = no change, unknown row id = hard error"},
             "evidence_built": {"asym_map": (I["amap"].get("_meta") or {}).get("generated_on_session"), "explosion_signs": (I["esig"].get("_meta") or {}).get("built_at")},
             "fno_file_date": I["fno_date"],
             "tiers": {"words": PC.TIER_WORDS, "study_1_rule": (I["amap"].get("_meta") or {}).get("pass_rule_v2"), "study_2_rule": (I["esig"].get("_meta") or {}).get("pass_rule"),

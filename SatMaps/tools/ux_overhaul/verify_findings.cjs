@@ -77,7 +77,7 @@ const sq = (s) => String(s || '').replace(/\s+/g, ' ').trim();
   check((await L.locator('[data-el=LC-F-HEAD] h2').innerText()).trim() === FJ._meta.lab_title, 'LAB: the study section is titled by its answer (_meta.lab_title)');
   const cards = await L.$$eval('[data-el=LC-FINDINGS] .dc-card', (e) => e.map((c) => ({ el: c.dataset.el, sub: (c.querySelector('.dc-sub') || {}).textContent || '', not: !!c.querySelector('[data-el=LC-F-NOT]'), title: c.querySelector('h2').textContent })));
   const NEW = ['LC-F-WAVE', 'LC-F-GROUP', 'LC-F-TOOLS', 'LC-F-TRAP', 'LC-F-REGIME'];
-  const NEED = ['LC-F-HEAD', ...NEW, 'LC-F-ZERO', 'LC-F-TIGHT', 'LC-F-TYPES', 'LC-F-RULES', 'LC-F-ONE', 'LC-F-LEAD', 'LC-F-EXPL', 'LC-F-LISTS', 'LC-F-COMBO', 'LC-F-PAPER'];
+  const NEED = ['LC-F-HEAD', ...NEW, 'LC-F-ZERO', 'LC-F-TIGHT', 'LC-F-TYPES', 'LC-F-RULES', 'LC-F-ONE', 'LC-F-LEAD', 'LC-F-PAPER', 'LC-F-EXPL', 'LC-F-LISTS', 'LC-F-COMBO']; // 16 Nov: PAPER beside LEAD (its lanes test the leader accounts; balances the row)
   check(JSON.stringify(cards.map((c) => c.el)) === JSON.stringify(NEED), 'LAB: the sixteen study cards by id, in order, above the older cards', cards.map((c) => c.el));
   const studyCards = cards.filter((c) => c.el !== 'LC-F-HEAD');
   const KIND = { 'LC-F-PAPER': /forward/, 'LC-F-REGIME': /history, /, 'LC-F-TRAP': /audit, / };
@@ -124,11 +124,19 @@ const sq = (s) => String(s || '').replace(/\s+/g, ' ').trim();
     const stamps = await L.$$eval('[data-el=LC-FINDINGS] [data-finding-stamp]', (e) => e.map((x) => ({ id: x.dataset.findingStamp, k: x.dataset.stamp, q: x.dataset.q, qk: x.dataset.qKey, n: x.dataset.n, nk: x.dataset.nKey, few: x.dataset.tooFew, text: x.textContent })));
     const badS = stamps.filter((x) => { const f = F[x.id]; if (!f || !f.stats) return true; const ks = x.k.split('|'), qs = x.q.split('|'), ns = x.n.split('|'), qks = x.qk.split('|'), nks = x.nk.split('|');
       return ks.some((k, i) => { const st = f.stats[k]; if (!st) return true; const qv = st.q ? f.numbers[st.q] : null, nvv = st.n ? f.numbers[st.n] : null;
-        return (qks[i] || null) !== st.q || (nks[i] || null) !== st.n || num(qs[i]) !== qv || num(ns[i]) !== nvv || (qv == null ? !/not corrected/.test(x.text) : !x.text.includes(`q ${qv < 0.01 ? qv.toFixed(3) : qv.toFixed(2)}`)) || (nvv != null && !x.text.includes(nvv.toLocaleString('en-IN'))) || (nvv != null && !x.text.includes('(raw count)')); }) || (x.few === '1') !== ks.some((k) => f.stats[k].too_few); });
-    check(stamps.length >= 100 && badS.length === 0, `LAB: every statistics stamp = its finding's stats (q or "not corrected", count, unit, not-enough flag) (${stamps.length} stamps)`, badS.slice(0, 3));
-    // 16 Nov 2026 audit: a raw count is never labelled or styled as an effective sample (no study stores the per-evening series N_eff needs)
-    const pills = await L.$$eval('[data-el=LC-FINDINGS] .lw-st .lw-n, [data-el=LC-STUDY-ROWS] .lw-st .lw-n', (e) => e.map((x) => x.textContent));
-    check(pills.length >= 100 && pills.every((t) => /\(raw count\)/.test(t) && !/effective|N_eff|n_eff/i.test(t)) && Object.values(F).every((f) => Object.values(f.stats || {}).every((st) => st.n_eff === null)), `LAB: every count pill reads "(raw count)", none claims an effective sample (${pills.length} pills)`, pills.filter((t) => !/\(raw count\)/.test(t)).slice(0, 3));
+        return (qks[i] || null) !== st.q || (nks[i] || null) !== st.n || num(qs[i]) !== qv || num(ns[i]) !== nvv || (qv == null ? !/not corrected/.test(x.text) : !x.text.includes(`q ${qv < 0.01 ? qv.toFixed(3) : qv.toFixed(2)}`)) || (nvv != null && !x.text.includes(nvv.toLocaleString('en-IN'))) || (nvv != null && (st.effective ? !x.text.includes(`effective sample ${Math.round(st.effective.n_eff)}`) : ks.length === 1 && !x.text.includes('(raw count)'))); }) || (x.few === '1') !== ks.some((k) => (f.stats[k].effective ? f.stats[k].effective.too_few : f.stats[k].too_few)); });
+    check(stamps.length >= 100 && badS.length === 0, `LAB: every statistics stamp = its finding's stats (q or "not corrected", count, unit; the effective sample where stats.<k>.effective exists, else "(raw count)"; not-enough flag from the effective sample where it exists) (${stamps.length} stamps)`, badS.slice(0, 3));
+    // 16 Nov 2026: the effective sample is shown where the study stores the per-evening series (stats.<k>.effective), and only there; every other
+    // count pill reads "(raw count)" and never claims an effective sample; the raw-count fields (n_eff null) stay as they were
+    const pills = await L.$$eval('[data-el=LC-FINDINGS] .lw-st, [data-el=LC-STUDY-ROWS] .lw-st', (e) => e.filter((x) => x.querySelector('.lw-n')).map((x) => ({ id: x.dataset.findingStamp || '', k: x.dataset.stamp, neff: x.dataset.neff || '', t: x.querySelector('.lw-n').textContent })));
+    const effOf = (x) => (x.id && F[x.id] ? x.k.split('|').map((k) => (F[x.id].stats[k] || {}).effective || null) : [null]);
+    const badP = pills.filter((x) => { const es = effOf(x), any = es.some(Boolean), all = es.every(Boolean);
+      if (!any) return !/\(raw count\)/.test(x.t) || /effective|N_eff|n_eff/i.test(x.t) || x.neff.replace(/\|/g, '') !== '';
+      const want = es.map((e) => (e ? Math.round(e.n_eff) : null)); const nums = x.neff.split('|').map((v) => (v === '' ? null : Number(v)));
+      return !nums.every((v, i) => (es[i] ? v === es[i].n_eff : v === null)) || !want.filter((v) => v != null).every((v) => x.t.includes(String(v))) || !/effective sample/.test(x.t) || (all && /raw count/.test(x.t)) || / evenings/.test(x.t) !== all; });
+    const nEffDrawn = pills.filter((x) => effOf(x).some(Boolean)).length;
+    check(pills.length >= 100 && badP.length === 0 && nEffDrawn >= 10 && Object.values(F).every((f) => Object.values(f.stats || {}).every((st) => st.n_eff === null)),
+      `LAB: count pills show the effective sample in evenings where stats.<k>.effective exists (${nEffDrawn} pills, value = the file), "(raw count)" everywhere else (${pills.length} pills)`, badP.slice(0, 3));
     const drawn = new Set(stamps.flatMap((x) => x.k.split('|').map((k) => `${x.id}|${k}`)));
     const onLab = new Set(await L.$$eval('[data-el=LC-FINDINGS] [data-finding]', (e) => e.map((x) => x.dataset.finding)));
     const missingS = Object.values(F).filter((f) => onLab.has(f.id)).flatMap((f) => Object.keys(f.stats || {}).map((k) => `${f.id}|${k}`)).filter((k) => !drawn.has(k));
@@ -139,7 +147,47 @@ const sq = (s) => String(s || '').replace(/\s+/g, ' ').trim();
     const older = await L.$$eval('[data-el=LC-STUDY-ROWS] [data-study]', (e) => e.map((r) => [r.dataset.study, r.dataset.n, (r.querySelector('.lw-st') || { dataset: {} }).dataset.n, (r.querySelector('.lw-st') || { textContent: '' }).textContent]));
     check(older.length > 0 && older.every(([, n, sn, t]) => (n || '') === (sn || '') && /not corrected/.test(t)), 'LAB: every older study row carries a stamp ("not corrected", its case count)', older.filter(([, n, sn]) => (n || '') !== (sn || '')).slice(0, 3));
     const stTxt = sq(await L.locator('[data-el=LC-F-STATS]').innerText());
-    check(stTxt.includes(sq(FJ._meta.stat_rule.explainer)) && /0\.10/.test(stTxt) && /not yet computed for any row/.test(stTxt) && /per-evening series/.test(stTxt), 'LAB: q and effective sample explained once, in plain words, in the section head (the effective sample not yet computed for any row, and why)');
+    const er = FJ._meta.stat_rule;
+    check(stTxt.includes(sq(er.explainer)) && /0\.10/.test(stTxt) && stTxt.includes(`computed for ${er.n_eff_rows} of ${er.rows} rows`) && /per-evening series/.test(stTxt) && !/not yet computed for any row/.test(stTxt), `LAB: q and effective sample explained once, in plain words, in the section head (computed for ${er.n_eff_rows} of ${er.rows} rows, the rest raw counts)`);
+    // ---- the 16 Nov tier correction on LAB: LC-F-ONE (before / after pairs, the tier word, 10 / 20 / 40 evenings) and LC-F-LEAD (corrected account bars)
+    const mo = F.in_motion_20.numbers, ld = F.leaders.numbers;
+    const one = await L.evaluate(() => { const c = document.querySelector('[data-el=LC-F-ONE]'); const t = c.querySelector('[data-el=LC-F-ONE-TIER]');
+      return { title: c.querySelector('h2').textContent, tier: t ? { b: t.dataset.before, a: t.dataset.after, text: t.textContent } : null, rows: [...c.querySelectorAll('.lc-frow[data-key]')].map((r) => ({ k: r.dataset.key, cls: r.className, text: r.querySelector('.lc-fname').textContent })) }; });
+    const TW = { EDGE: 'Made money', LEAD: 'Beats random only', NONE: 'No advantage' };
+    check(one.title.startsWith(`${mo.rows_passing_after} of ${mo.rows_total.toLocaleString('en-IN')} setups pass the pre-set rule after the`) && one.title.includes(`(${mo.rows_passing_before} before)`) && !/made money/i.test(one.title), 'LC-F-ONE: retitled to what is true now (0 of 487 pass after the correction, 1 before), no "made money"', one.title);
+    const pa = one.rows.find((r) => /lc-pair-a/.test(r.cls)), pb = one.rows.find((r) => /lc-pair-b/.test(r.cls));
+    check(pa && pb && pa.k === 'own_per_day' && pb.k === 'corrected_own_per_day' && pa.text.includes(`${mo.trades.toLocaleString('en-IN')} trades`) && pb.text.includes(`${mo.corrected_trades.toLocaleString('en-IN')} trades`), `LC-F-ONE: paired bars, own result a day with ranges, before (${mo.trades} trades) and after (${mo.corrected_trades} trades)`, [pa, pb]);
+    check(one.tier && one.tier.b === mo.tier_original && one.tier.a === mo.tier && one.tier.text.includes(TW[mo.tier_original]) && one.tier.text.includes(TW[mo.tier]) && /before/.test(one.tier.text) && /after/.test(one.tier.text), 'LC-F-ONE: the tier word before and after, from findings.json', one.tier);
+    const rob = one.rows.filter((r) => /lc-pair-r/.test(r.cls));
+    check(rob.length === 3 && ['10', '20', '40'].every((d, i) => rob[i].text.startsWith(`First ${d}:`) && rob[i].text.includes(`${(d === '20' ? mo.corrected_trades : mo[`k${d}.trades`]).toLocaleString('en-IN')} trades`) && rob[i].text.includes(TW[d === '20' ? mo.tier : mo[`k${d}.tier`]]) && rob[i].k === (d === '20' ? 'corrected_own_per_day' : `k${d}.own_per_day_mean`)), 'LC-F-ONE: the definition row, 10 / 20 / 40 evenings, each with its trades, own result a day and tier word', rob);
+    // the 10 / 20 / 40 rows sit behind "More" (balanced row); the summary states the answer from the file, and opening it shows all three rows
+    { const kt = [mo['k10.tier'], mo.tier, mo['k40.tier']], same = kt.every((t) => t === kt[0]), md = L.locator('[data-el=LC-F-ONE-MORE]');
+      const sum = await md.locator('summary').innerText(), dt = await md.getAttribute('data-tiers');
+      check(dt === kt.join(',') && (same ? /^Same if/.test(sum) && sum.includes(`10, 20 or 40 evenings: ${TW[kt[0]]}`) : /the tier changes/.test(sum)) && /10, 20 or 40/.test(sum), `LC-F-ONE "More": summary carries the 10 / 20 / 40 answer from findings.json (${kt.join(', ')})`, sum);
+      await md.locator('summary').click(); await L.waitForTimeout(200);
+      const vis = await L.$$eval('[data-el=LC-F-ONE-MORE] .lc-frow.lc-pair-r', (e) => e.filter((x) => x.getClientRects().length && x.getBoundingClientRect().height > 0).length);
+      check(vis === 3, 'LC-F-ONE "More" opens to the three definition rows', vis);
+      await md.locator('summary').click(); await L.waitForTimeout(200); }
+    // rows balanced at 1600: no half-width card shares a row with one more than 400 px taller than its own content
+    { const hs = await L.evaluate(() => { const g = document.querySelector('[data-el=LC-F-ONE]').parentElement; const st = document.createElement('style'); st.textContent = '.lc-fgrid{align-items:start !important}'; document.head.appendChild(st);
+        const r = [...g.children].filter((c) => /^LC-F-/.test(c.dataset.el || '')).map((c) => { const b = c.getBoundingClientRect(); return { el: c.dataset.el, top: Math.round(b.top + scrollY), h: Math.round(b.height) }; }); st.remove(); return r; });
+      const rows = {}; for (const x of hs) (rows[x.top] = rows[x.top] || []).push(x);
+      const bad = Object.values(rows).filter((r) => r.length > 1).map((r) => ({ cards: r.map((x) => `${x.el}:${x.h}`), gap: Math.max(...r.map((x) => x.h)) - Math.min(...r.map((x) => x.h)) })).filter((x) => x.gap > 400);
+      check(bad.length === 0, 'LAB study cards: every shared row balanced (no card left with more than 400 px of empty space)', bad); }
+    // the before bars are outlined (ghost), the after bars filled, with a legend naming both
+    { const st = await L.$$eval('[data-el=LC-F-LEAD-BARS] [data-key]', (e) => e.map((r) => { const b = r.querySelector('.lc-flt-b'), cs = getComputedStyle(b); return { side: r.dataset.side, ghost: b.classList.contains('is-ghost'), bg: cs.backgroundColor, bw: parseFloat(cs.borderTopWidth) }; }));
+      const key = await L.locator('[data-el=LC-F-LEAD-KEY]').innerText().catch(() => '');
+      check(st.every((x) => (x.side === 'before') === x.ghost) && st.filter((x) => x.side === 'before').every((x) => /rgba\(0, 0, 0, 0\)|transparent/.test(x.bg) && x.bw >= 1) && st.filter((x) => x.side === 'after').every((x) => !/rgba\(0, 0, 0, 0\)|transparent/.test(x.bg)) && /before the .* correction/.test(key) && /after it/.test(key),
+        'LC-F-LEAD: before bars outlined (no fill), after bars filled, legend names both', [st.slice(0, 2), key]); }
+    const lead = await L.$$eval('[data-el=LC-F-LEAD-BARS] [data-key]', (e) => e.map((r) => ({ k: r.dataset.key, side: r.dataset.side, v: Number(r.dataset.v), text: r.querySelector('.lc-fval').textContent })));
+    const LK = ['lane_return_pct', 'corrected_return_pct', 'starts_median_pct', 'corrected_starts_median_pct', 'without_top3_pct', 'corrected_without_top3_pct', 'without_top5_pct', 'corrected_without_top5_pct', 'without_top10_pct', 'corrected_without_top10_pct', 'buy_and_hold_pct'];
+    const s1 = (v) => `${v < 0 && Number(Math.abs(v).toFixed(1)) !== 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}%`;
+    check(JSON.stringify(lead.map((r) => r.k)) === JSON.stringify(LK) && lead.every((r) => r.v === ld[r.k] && r.text === s1(ld[r.k]) && r.side === (r.k === 'buy_and_hold_pct' ? 'bench' : r.k.startsWith('corrected_') ? 'after' : 'before')), 'LC-F-LEAD: every account bar before and after the correction (first start, median, without top 3 / 5 / 10) and holding every stock = findings.json', lead.filter((r) => r.v !== ld[r.k]));
+    // every "made money" on the LAB face is in a negation, except the struck-through before-word of LC-F-ONE's tier pair (checked above against
+    // tier_original); that element is taken out of the face text here and nowhere else
+    const labFace = await L.evaluate(() => { const m = document.querySelector('main[data-el=LC]').cloneNode(true); m.querySelectorAll('[data-el=LC-F-ONE-TIER] s').forEach((x) => x.remove()); document.body.appendChild(m); const t = m.innerText; m.remove(); return t; });
+    const mm = [...labFace.matchAll(/[^.\n]{0,80}made money/gi)].map((m) => m[0]).filter((t) => !/\b(no|none|not|0)\b[^.]*made money/i.test(t));
+    check(!/\b1 of 487\b/.test(labFace) && mm.length === 0, 'LAB face: no "1 of 487", and "made money" only in a negation (the tier pair\'s before-word excepted, checked above)', mm.slice(0, 3));
     const words = await L.$$eval(NEW.map((e) => `[data-el=${e}]`).join(','), (e) => e.map((c) => [c.dataset.el, c.innerText]));
     const strong = words.filter(([, t]) => /made money|make money|makes money|\ban edge\b|\bworks\b|proven\b(?! here)/i.test(t.replace(/unproven/gi, '')) || !/exploratory|unproven|descriptive|a count/i.test(t));
     check(strong.length === 0, 'LAB: the five new cards say nothing stronger than exploratory / unproven in this window', strong.map(([e, t]) => [e, (t.match(/.{0,40}(made money|make money|an edge|works|proven).{0,40}/i) || [''])[0]]));

@@ -122,12 +122,42 @@ const dayShort = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB
   const sumTonight = ids.reduce((a, id) => a + (B.matrix[id][now].stocks_routed_tonight || 0), 0);
   check(sumTonight === B.rows_counted && sumTonight === P.rows.length, `tonight's counts add up to the rows read (${sumTonight} = ${B.rows_counted})`, [sumTonight, B.rows_counted]);
   check(['Made money', 'Beats random only', 'No advantage', 'Not tested'].every((w) => bd.key.includes(w)), 'board legend carries the four verdict words', bd.key);
+  // ---- the 16 Nov tier correction (poly_read.json board.correction, cells' correction/original): no "Made money" cell; the corrected cell marked
+  const BC = B.correction;
+  if (BC) {
+    const kn = await p.evaluate(() => document.querySelector('[data-el=RD-KEY-MONEY-NOTE]')?.textContent ?? null);
+    check(kn === `(${BC.legend_money})` && bd.key.includes(`Made money(${BC.legend_money})`), 'legend: the made-money swatch carries the file\'s correction note', kn);
+    check(bd.cells.every((x) => x.word !== 'Made money' && x.ds.tierClass !== 'money'), 'board: no cell reads "Made money" after the correction', bd.cells.filter((x) => x.word === 'Made money').map((x) => x.ds.playbook));
+    const corr = await p.evaluate(() => [...document.querySelectorAll('[data-el=RD-BOARD] [data-el=RD-CORR]')].map((e) => ({ pb: e.closest('.rd-cell').dataset.playbook, was: e.dataset.was, now: e.dataset.now, text: e.textContent, title: e.getAttribute('title') })));
+    const want = ids.filter((id) => B.matrix[id][now].correction);
+    check(corr.length === want.length && want.length >= 1 && corr.every((c) => { const k = B.matrix[c.pb][now].correction; return k && c.was === k.original_tier && c.now === k.corrected_tier && c.text === `corrected ${dayShort(k.date)}` && c.title.startsWith(k.note); }),
+      `corrected cells (${want.join(', ')}) carry the dated mark with the file's note in the hover`, corr);
+    const ct = await p.evaluate((ids) => ids.map((id) => document.querySelector(`[data-el=RD-BOARD] .rd-cell[data-playbook="${id}"][data-pooled="1"], [data-el=RD-BOARD] .rd-cell[data-playbook="${id}"].is-now`)?.getAttribute('title') ?? ''), want);
+    check(want.every((id, i) => { const k = B.matrix[id][now], ca = k.correction.concentration_after; return /Before the correction, its five best stocks/.test(ct[i]) && /, before the correction:/.test(ct[i]) === !!k.tonight_state?.net_r_per_day && (!ca || ct[i].includes(`After the correction, its five best stocks (${ca.top5_stocks.join(', ')})`)); }),
+      'corrected cell hover: before-correction concentration and tonight-state figures labelled as such; the corrected row\'s five best stocks after it', ct.map((x) => x.slice(0, 120)));
+  }
 
   // ---- (iv) what to do tonight
   const td = await p.evaluate(() => ({ nothing: document.querySelector('[data-el=RD-TODO]').dataset.nothing, say: document.querySelector('[data-el=RD-TODO-SAY]')?.textContent.trim(), title: document.querySelector('[data-el=RD-TODO-SAY]')?.getAttribute('title'), full: document.querySelector('[data-el=RD-TODO-FULL] p')?.textContent.trim(),
     wide: [...document.querySelectorAll('[data-el=RD-WIDE] .rd-wide-r')].map((r) => ({ sym: r.dataset.sym, risk: Number(r.dataset.risk), ceil: Number(r.dataset.ceiling), text: r.textContent, w: [...r.querySelectorAll('.rd-wide-b i')].map((i) => i.getBoundingClientRect().width) })),
     cav: document.querySelector('[data-el=RD-TODO-CAVEAT]')?.textContent ?? null }));
-  if (B.nothing_to_do) {
+  if (B.nothing_to_do && BC && BC.face) {
+    const head = first(B.nothing_to_do_sentence).split(': ')[0];
+    check(td.nothing === '1' && td.say === `${head}. ${BC.face}` && td.full === first(B.nothing_to_do_sentence) && td.title === `${first(B.nothing_to_do_sentence)} ${BC.note}`,
+      'nothing to do (corrected): head + the file\'s one plain sentence (no playbook shown to make money; the nearest beats a random stock only; forward paper is the test); full sentence in the hover and under "In full"', [td.say, td.full]);
+    check(/no playbook has been shown to make money/i.test(td.say) && /beats a random stock only/.test(td.say) && /forward-paper lanes are the test now/.test(td.say), 'the face sentence says all three things', td.say);
+    const wr = P.rows.filter((r) => r.playbook.id === BC.playbook && r.plan.status !== 'plan');
+    const wh = await p.evaluate(() => document.querySelector('[data-el=RD-WIDE-H]')?.textContent ?? null);
+    const ok = td.wide.length === wr.length && wr.length === BC.routed_stop_too_wide && (wr.length === 0 || wh === BC.wide_note) && wr.every((r) => { const d = td.wide.find((x) => x.sym === r.sym); const ceil = Number((/ceiling of [^(]*\(([\d.]+)%\)/.exec(r.plan.reason) || [])[1]);
+      return d && d.risk === r.plan.risk_pct && d.ceil === ceil && d.text.includes(`risk ${r.plan.risk_pct}%`) && d.text.includes(`limit ${ceil}%`) && Math.abs(d.w[0] / d.w[1] - r.plan.risk_pct / ceil) < 0.03; });
+    check(ok, `the ${wr.length} names in ${BC.name} with stops over the limit stay as description: the file's note, risk % and the ceiling as two bars`, [wh, td.wide]);
+    // the corrected record's own concentration, as far as the check stores it (concentration_after: five best stocks, result without them; no share)
+    const CA = B.matrix[BC.playbook]?.[now]?.correction?.concentration_after;
+    const sgn = (v) => `${v < 0 && Number(Math.abs(v).toFixed(2)) !== 0 ? '\u2212' : '+'}${Math.abs(v).toFixed(2)}`;
+    const cavA = await p.evaluate(() => { const e = document.querySelector('[data-el=RD-TODO-CAVEAT]'); return e ? { after: e.dataset.after, wo5: e.dataset.wo5, share: e.dataset.share ?? null, title: e.getAttribute('title') } : null; });
+    check(CA ? td.cav === `Still rests on five stocks: ${sgn(CA.net_r_per_trade_without_top5)} a trade without them.` && cavA.after === '1' && Number(cavA.wo5) === CA.net_r_per_trade_without_top5 && cavA.share === null && cavA.title.includes(CA.top5_stocks.join(', ')) && /stores no share of the gain/.test(cavA.title) && !/84\.1/.test(td.cav)
+      : td.cav === null, CA ? `five-stock caveat = the CORRECTED record's (concentration_after: ${CA.top5_stocks.join(', ')}; without them ${CA.net_r_per_trade_without_top5} a trade), not the before-correction 84.1%` : 'no five-stock caveat: the file holds no corrected concentration', [td.cav, cavA]);
+  } else if (B.nothing_to_do) {
     const nW = B.shown_to_make_money.routed_but_stop_too_wide, nM = ids.filter((id) => CLS(B.matrix[id][now].tier, B.matrix[id][now].tier_class) === 'money').length;
     const faceWant = `${first(B.nothing_to_do_sentence).split(': ')[0]}. The ${nW === 1 ? 'stock' : `${nW} stocks`} in ${nM === 1 ? 'the only record' : `the ${nM} records`} that made money need${nW === 1 ? 's' : ''} ${nW === 1 ? 'a stop' : 'stops'} wider than the study tested.`;
     check(td.nothing === '1' && (nW > 0 ? td.say === faceWant && td.full === first(B.nothing_to_do_sentence) && td.title === first(B.nothing_to_do_sentence) : td.say === first(B.nothing_to_do_sentence)), 'nothing to do: a short face sentence from the file\'s fields (count too wide, money records tonight); the file\'s full sentence verbatim in the hover and under "In full"', [td.say, td.full]);
@@ -171,10 +201,10 @@ const dayShort = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB
 
   // ---- no tier word stronger than the file's, anywhere on the face
   const words = await p.evaluate(() => document.querySelector('main.rd').innerText);
-  const shownN = (words.match(/Made money/g) || []).length, moneyCells = 1 /* pooled MOTION_20 cell */ + 1 /* group */ + 1 /* legend */;
+  const shownN = (words.match(/Made money/g) || []).length, moneyCells = 1 /* pooled cell */ + 1 /* group */ + 1 /* legend */;
   const anyMoney = Object.values(B.matrix).some((r) => STATES.some((s) => CLS(r[s].tier, r[s].tier_class) === 'money'));
-  check(anyMoney ? shownN === moneyCells : shownN <= 1, `"Made money" only where the file's tier is EDGE / MAKES MONEY (${shownN} on the face: the cell, its group, the legend)`, shownN);
-  check(!/\bshown to make money\b/.test(words.replace(/not shown to make money/g, '').replace(/a record shown to make money \(all market states pooled\)/, '')), 'no "shown to make money" claim on the face beyond the file\'s own nothing-to-do sentence', null);
+  check(anyMoney ? shownN === moneyCells : shownN === 1 && /Made money\s?\(none/.test(words), `"Made money" only where the file's tier is EDGE / MAKES MONEY (${shownN} on the face${anyMoney ? ': the cell, its group, the legend' : ': the legend only, no cell, no group'})`, shownN);
+  check(!/\bshown to make money\b/.test(words.replace(/not shown to make money/g, '').replace(/[Nn]o playbook has been shown to make money/g, '').replace(/a record shown to make money \(all market states pooled\)/, '')), 'no "shown to make money" claim on the face (only negations)', (words.match(/.{40}shown to make money/g) || []).slice(0, 3));
   check(!/\d\s?R\b/.test(words.replace(/₹/g, '')), 'no bare "R" straight after a number on the face', (words.match(/.{12}\d\s?R\b.{4}/g) || []).slice(0, 3));
   // ---- text budget (owner ~180 words a face; audit 084 measured 304 -> 243): words in main.rd drawn on the first 1600x1000 screen
   // (text nodes whose box meets the viewport and that render: closed <details>, read-aloud-only and hidden text not counted)

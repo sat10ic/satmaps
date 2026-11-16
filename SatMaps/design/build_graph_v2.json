@@ -3350,7 +3350,7 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 8.02, 13.04"
    ],
    "acceptance": "Every lane and study cell in the payloads carries n_eff and an INSUFFICIENT-N flag, and the LAB screen shows that flag on each cell.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 LAB wave 5f71432 (attr-satmaps-cloud-lab-wave-audit-20261116-101): every stamp shows the raw count marked \"raw\"; n_eff null everywhere (no study stores a per-evening series); MBI RED flagged too few (11 evenings). Missing for DONE: n_eff per cell (needs per-evening series from the study builders). | 2026-11-16 9596453 (study hygiene audit): per-evening series sidecars (design/data/series/) give an effective sample on 57 stamps in findings.json; the LAB explainer still says N_eff is not computed for any row. Missing for DONE: n_eff and the INSUFFICIENT-N flag on every lane and study cell, shown on LAB.",
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen | 2026-11-16 LAB wave 5f71432 (attr-satmaps-cloud-lab-wave-audit-20261116-101): every stamp shows the raw count marked \"raw\"; n_eff null everywhere (no study stores a per-evening series); MBI RED flagged too few (11 evenings). Missing for DONE: n_eff per cell (needs per-evening series from the study builders). | 2026-11-16 9596453 (study hygiene audit): per-evening series sidecars (design/data/series/) give an effective sample on 57 stamps in findings.json; the LAB explainer still says N_eff is not computed for any row. Missing for DONE: n_eff and the INSUFFICIENT-N flag on every lane and study cell, shown on LAB. | 2026-11-16 edge-to-lead correction audit: the effective sample is now on screen for 57 rows (LAB pills read 'N trades · effective sample K evenings', 'not enough to judge' from it; explainer says computed for 57 of 137 rows); every other pill reads '(raw count)'. Missing for DONE: per-evening series and n_eff for the remaining 80 study rows and for the paper lanes, and the INSUFFICIENT-N flag in every payload cell.",
    "runs_on": "cloud",
    "lane": 3,
    "size": "M"
@@ -3651,7 +3651,8 @@
     "design/data/asym_map.json (487 rows) and the report sections; asym_core tests pass; independent audit recorded (TASKS.md:234-285 @287046b)",
     "paper_ledger_asym.py lanes LEADER_95 / MOTION_20 / NEARHIGH_95 frozen from the 13 Nov close with universe fingerprint and read rule"
    ],
-   "evidence": "git 047078e, 955756e (consolidated report a972e19, 94070b5). Committed on ccr-4138f02b-agagxt and independently audited (commit message and TASKS.md audit entry)."
+   "evidence": "git 047078e, 955756e (consolidated report a972e19, 94070b5). Committed on ccr-4138f02b-agagxt and independently audited (commit message and TASKS.md audit entry).",
+   "corrected": "2026-11-16: row D|IN_MOTION|ret5_pct|20..999|LOW3 (MOTION_20) reads LEAD, not EDGE, once newly-liquid stocks are removed; applied as a dated layer, asym_map.json unchanged: see TIER_CORRECTION_MOTION_20"
   },
   {
    "id": "STUDY_EXPLOSION_SIGNS",
@@ -4106,6 +4107,32 @@
    ],
    "evidence": "2026-11-16: queued by the newly-liquid audit (d60d824). DONE at 9596453 (attr-satmaps-cloud-study-hygiene-audit-20261116-104): study 1 and study 2 re-run without newly-liquid entries, share and headlines with and without them reproduced by the auditor's own code (200 of 200 figures), design/FIRST_ENTRY_CHECK_STUDIES_1_2_2026-11-16.md + design/data/first_entry_check_s12.json.",
    "runs_on": "cloud"
+  },
+  {
+   "id": "TIER_CORRECTION_MOTION_20",
+   "title": "Dated tier correction: MOTION_20 (in motion, up 20%+ in 5 sessions) EDGE -> LEAD after the first-entry check; no setup is called \"made money\"",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "FIRST_ENTRY_CHECK_STUDIES_1_2",
+    "STUDY_ASYM_MAP"
+   ],
+   "sources": [
+    "design/FIRST_ENTRY_CHECK_STUDIES_1_2_2026-11-16.md",
+    "design/data/first_entry_check_s12.json",
+    "design/data/first_entry_check_s12_audit.json",
+    "design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md section 25"
+   ],
+   "acceptance": [
+    "Correction layer generated from the audited check (web/tools/build_tier_corrections.py -> design/data/tier_corrections.json, 125 figures by key path; absent file = no change, unknown row id or stale original tier = hard error; test 168 checks)",
+    "Engine (poly_read.json), board (asym_board.json), findings (findings.json), LAB, Tonight's read, DESK and the consolidated report carry the corrected tier with the original kept and dated",
+    "Original study files untouched (md5 = HEAD); forward lanes unchanged (paper_ledger_asym.py frozen; MOTION_20 lane is now the test)"
+   ],
+   "evidence": "2026-11-16: builder attr-satmaps-cloud-edge-to-lead-correction-20261116-105; independent audit attr-satmaps-cloud-edge-to-lead-correction-audit-20261116-106 (audit JSON re-run byte-equal apart from run time with the seasoned q family; tier_corrections byte-identical on rebuild; 30 figures sampled by own script; poly_read diff classified; findings numbers traced; LAB/Read/DESK/paper checked by own Playwright script). Corrected concentration of the row (five best stocks, -0.018 a trade without them; no share stored) now on Tonight's read.",
+   "runs_on": "cloud",
+   "lane": 3,
+   "size": "M"
   },
   {
    "id": "MEMORY_RULE_FILES_MISSING",

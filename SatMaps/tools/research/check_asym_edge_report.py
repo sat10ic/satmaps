@@ -4,7 +4,7 @@
 Extracts integers of 3+ digits (commas allowed, Indian grouping too), every decimal,
 every percentage and every 'x' lift from the report, and confirms each one appears, to
 the printed precision, somewhere in the sources:
-  - the result JSON files of the studies, including the later ones of sections 20 to 24 (every numeric leaf, and numbers written
+  - the result JSON files of the studies, including the later ones of sections 20 to 25 (every numeric leaf, and numbers written
     inside their strings), a fraction may appear printed as a percentage (x100);
   - the three study reports (ASYMMETRY_MAP_2026-11-13.md, EXPLOSION_SIGNS_2026-11-14.md, COMBINED_FACTORS_2026-11-14.md);
   - the studies' dated TASKS.md entries (13 Nov asymmetry map, 14 Nov explosions, 14 Nov combined factors).
@@ -27,7 +27,9 @@ JSONS = ["design/data/asym_map.json", "design/data/asym_portfolio.json", "web/pu
          # the later studies (sections 20 to 24, added 16 Nov 2026)
          "design/data/followup_tests.json", "design/data/ride_the_wave.json", "design/data/chain_fix_comparison.json",
          "design/data/rs_group_strength.json", "design/data/rs_group_audit_extra.json",
-         "design/data/paper_ledger_who.json", "design/data/paper_ledger_wave.json"]
+         "design/data/paper_ledger_who.json", "design/data/paper_ledger_wave.json",
+         # the 16 Nov correction (section 25): the first-entry check of studies 1 and 2, its independent audit, and the correction layer
+         "design/data/first_entry_check_s12.json", "design/data/first_entry_check_s12_audit.json", "design/data/tier_corrections.json"]
 MDS = ["design/ASYMMETRY_MAP_2026-11-13.md", "design/EXPLOSION_SIGNS_2026-11-14.md", "design/COMBINED_FACTORS_2026-11-14.md"]
 TASK_HEADS = ("## 2026-11-14 (cloud) Combined-factor study",
               "## 2026-11-14 (cloud) Upper-circuit precursor study",

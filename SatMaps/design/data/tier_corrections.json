@@ -1,0 +1,1496 @@
+{
+ "_meta": {
+  "built_by": "web/tools/build_tier_corrections.py",
+  "kind": "dated correction layer on top of the audited study files (which stay as audited)",
+  "inputs": {
+   "design/data/first_entry_check_s12.json": {
+    "md5": "332f690e756a7eae7fa74649dec6e247"
+   },
+   "design/data/first_entry_check_s12_audit.json": {
+    "md5": "a50c5917a5249f7c432f80d1529a1eb9"
+   },
+   "design/data/asym_map.json": {
+    "md5": "ddd0b9673c7347f6cbf120be7367a0b9"
+   }
+  },
+  "rule": "every figure is read by key path (figure_sources) from the check's JSON or its independent audit's JSON; appliers: file absent = no change, unknown row id = hard error, original_tier not the study file's tier = hard error",
+  "applied_by": [
+   "web/tools/build_poly_read.py",
+   "web/tools/build_asym_board.py",
+   "web/tools/build_findings.py",
+   "web/tools/asym_edge_report.py"
+  ],
+  "not_applied_to": "web/tools/paper_ledger_asym.py and its ledger (frozen): its MOTION_20 lane keeps recording, the forward test of the corrected row"
+ },
+ "corrections": [
+  {
+   "row": "D|IN_MOTION|ret5_pct|20..999|LOW3",
+   "key": "MOTION_20",
+   "study_file": "design/data/asym_map.json",
+   "label": "in motion, up 20%+ in 5 sessions (passed)",
+   "original_tier": "EDGE",
+   "corrected_tier": "LEAD",
+   "date": "2026-11-16",
+   "reason": "With stocks in their first 20 evenings on the liquid list removed from the row and from its benchmark, the row's own result a day is no longer clear of zero, so it beats a random stock but is not shown to make money.",
+   "tier_words": {
+    "long": "beats a random stock; not shown to make money (corrected 16 Nov: was 'shown to make money' before stocks newly on the liquid list were removed)",
+    "short": "Beats random only",
+    "class": "beats",
+    "original_long": "shown to make money",
+    "original_short": "Made money",
+    "original_class": "money"
+   },
+   "audit_commit": "9596453",
+   "source": {
+    "file": "design/data/first_entry_check_s12.json",
+    "row_path": [
+     "study1",
+     "rows",
+     "[key=MOTION_20]"
+    ],
+    "audit_file": "design/data/first_entry_check_s12_audit.json",
+    "audit_script": "tools/research/first_entry_check_s12_audit.py",
+    "check_script": "tools/research/first_entry_check_s12.py",
+    "report": "design/FIRST_ENTRY_CHECK_STUDIES_1_2_2026-11-16.md"
+   },
+   "figures": {
+    "original.tier": "EDGE",
+    "corrected.tier": "LEAD",
+    "original.trades": 716,
+    "original.stocks": 311,
+    "original.days": 232,
+    "original.net_r_per_trade": 0.1614,
+    "original.q": 0.0052,
+    "original.without_top5_per_trade": -0.0151,
+    "original.without_top5_per_day": -0.0815,
+    "original.lacks": [],
+    "original.top5_stocks": [
+     "STALLION",
+     "INDOTHAI",
+     "STLTECH",
+     "CUPID",
+     "TBZ"
+    ],
+    "original.net_r_per_day.mean": 0.1889,
+    "original.net_r_per_day.lo": 0.0401,
+    "original.net_r_per_day.hi": 0.4366,
+    "original.excess_per_day.mean": 0.4627,
+    "original.excess_per_day.lo": 0.2992,
+    "original.excess_per_day.hi": 0.7194,
+    "corrected.trades": 577,
+    "corrected.stocks": 259,
+    "corrected.days": 204,
+    "corrected.net_r_per_trade": 0.1228,
+    "corrected.q": 0.012,
+    "corrected.without_top5_per_trade": -0.018,
+    "corrected.without_top5_per_day": -0.0903,
+    "corrected.lacks": [
+     "own net R range above zero"
+    ],
+    "corrected.top5_stocks": [
+     "STLTECH",
+     "CUPID",
+     "TBZ",
+     "STALLION",
+     "THANGAMAYL"
+    ],
+    "corrected.net_r_per_day.mean": 0.0756,
+    "corrected.net_r_per_day.lo": -0.0718,
+    "corrected.net_r_per_day.hi": 0.2926,
+    "corrected.excess_per_day.mean": 0.3396,
+    "corrected.excess_per_day.lo": 0.2021,
+    "corrected.excess_per_day.hi": 0.5524,
+    "newly_liquid_share_pct": 19.41,
+    "rows_passing.with": 1,
+    "rows_passing.without": 0,
+    "robust.k10.trades": 632,
+    "robust.k10.tier": "LEAD",
+    "robust.k10.own_per_day.mean": 0.1406,
+    "robust.k10.own_per_day.lo": -0.0199,
+    "robust.k10.own_per_day.hi": 0.3885,
+    "robust.k10.excess_per_day.mean": 0.416,
+    "robust.k10.excess_per_day.lo": 0.2738,
+    "robust.k10.excess_per_day.hi": 0.6632,
+    "robust.k20.trades": 577,
+    "robust.k20.tier": "LEAD",
+    "robust.k20.own_per_day.mean": 0.0756,
+    "robust.k20.own_per_day.lo": -0.0718,
+    "robust.k20.own_per_day.hi": 0.2926,
+    "robust.k20.excess_per_day.mean": 0.3396,
+    "robust.k20.excess_per_day.lo": 0.2021,
+    "robust.k20.excess_per_day.hi": 0.5524,
+    "robust.k40.trades": 531,
+    "robust.k40.tier": "LEAD",
+    "robust.k40.own_per_day.mean": 0.0613,
+    "robust.k40.own_per_day.lo": -0.0902,
+    "robust.k40.own_per_day.hi": 0.2982,
+    "robust.k40.excess_per_day.mean": 0.318,
+    "robust.k40.excess_per_day.lo": 0.1661,
+    "robust.k40.excess_per_day.hi": 0.553,
+    "robust.row_only.trades": 577,
+    "robust.row_only.tier": "LEAD",
+    "robust.row_only.own_per_day.mean": 0.0756,
+    "robust.row_only.own_per_day.lo": -0.0718,
+    "robust.row_only.own_per_day.hi": 0.2926,
+    "robust.row_only.excess_per_day.mean": 0.3375,
+    "robust.row_only.excess_per_day.lo": 0.2018,
+    "robust.row_only.excess_per_day.hi": 0.5504,
+    "newly_liquid_trades.trades": 139,
+    "newly_liquid_trades.net_r_per_trade": 0.3217,
+    "newly_liquid_trades.share_of_row_gross_r_pct": 33.7,
+    "top5_share_of_row_gross_pct": 84.1,
+    "accounts.LEADER_95.original.return_pct": 70.05,
+    "accounts.LEADER_95.original.starts_median_pct": 41.67,
+    "accounts.LEADER_95.original.starts_min_pct": 20.0,
+    "accounts.LEADER_95.original.starts_max_pct": 70.05,
+    "accounts.LEADER_95.original.trades": 222,
+    "accounts.LEADER_95.original.max_drawdown_pct": -23.76,
+    "accounts.LEADER_95.original.without_top3_pct": 18.6,
+    "accounts.LEADER_95.original.without_top5_pct": 6.99,
+    "accounts.LEADER_95.original.without_top10_pct": -3.19,
+    "accounts.LEADER_95.corrected.return_pct": 29.62,
+    "accounts.LEADER_95.corrected.starts_median_pct": 33.855000000000004,
+    "accounts.LEADER_95.corrected.starts_min_pct": 23.9,
+    "accounts.LEADER_95.corrected.starts_max_pct": 53.14,
+    "accounts.LEADER_95.corrected.trades": 245,
+    "accounts.LEADER_95.corrected.max_drawdown_pct": -27.17,
+    "accounts.LEADER_95.corrected.without_top3_pct": -14.9,
+    "accounts.LEADER_95.corrected.without_top5_pct": -14.69,
+    "accounts.LEADER_95.corrected.without_top10_pct": -27.81,
+    "accounts.MOTION_20.original.return_pct": 26.13,
+    "accounts.MOTION_20.original.starts_median_pct": 20.715,
+    "accounts.MOTION_20.original.starts_min_pct": 15.41,
+    "accounts.MOTION_20.original.starts_max_pct": 30.86,
+    "accounts.MOTION_20.original.trades": 116,
+    "accounts.MOTION_20.original.max_drawdown_pct": -9.27,
+    "accounts.MOTION_20.original.without_top3_pct": 5.49,
+    "accounts.MOTION_20.original.without_top5_pct": -7.36,
+    "accounts.MOTION_20.original.without_top10_pct": -15.27,
+    "accounts.MOTION_20.corrected.return_pct": 2.36,
+    "accounts.MOTION_20.corrected.starts_median_pct": 5.015000000000001,
+    "accounts.MOTION_20.corrected.starts_min_pct": 0.77,
+    "accounts.MOTION_20.corrected.starts_max_pct": 11.42,
+    "accounts.MOTION_20.corrected.trades": 108,
+    "accounts.MOTION_20.corrected.max_drawdown_pct": -11.05,
+    "accounts.MOTION_20.corrected.without_top3_pct": -12.91,
+    "accounts.MOTION_20.corrected.without_top5_pct": -17.29,
+    "accounts.MOTION_20.corrected.without_top10_pct": -27.87,
+    "accounts.NEARHIGH_95.original.return_pct": -12.73,
+    "accounts.NEARHIGH_95.original.starts_median_pct": 5.06,
+    "accounts.NEARHIGH_95.original.starts_min_pct": -12.73,
+    "accounts.NEARHIGH_95.original.starts_max_pct": 19.81,
+    "accounts.NEARHIGH_95.original.trades": 263,
+    "accounts.NEARHIGH_95.original.max_drawdown_pct": -39.38,
+    "accounts.NEARHIGH_95.original.without_top3_pct": -32.38,
+    "accounts.NEARHIGH_95.original.without_top5_pct": -38.69,
+    "accounts.NEARHIGH_95.original.without_top10_pct": -48.58,
+    "accounts.NEARHIGH_95.corrected.return_pct": -1.75,
+    "accounts.NEARHIGH_95.corrected.starts_median_pct": 2.615,
+    "accounts.NEARHIGH_95.corrected.starts_min_pct": -1.83,
+    "accounts.NEARHIGH_95.corrected.starts_max_pct": 24.81,
+    "accounts.NEARHIGH_95.corrected.trades": 265,
+    "accounts.NEARHIGH_95.corrected.max_drawdown_pct": -38.9,
+    "accounts.NEARHIGH_95.corrected.without_top3_pct": -22.55,
+    "accounts.NEARHIGH_95.corrected.without_top5_pct": -32.05,
+    "accounts.NEARHIGH_95.corrected.without_top10_pct": -48.81
+   },
+   "figure_sources": {
+    "original.tier": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "tier"
+     ]
+    },
+    "corrected.tier": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "tier"
+     ]
+    },
+    "original.trades": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "trades"
+     ]
+    },
+    "original.stocks": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "stocks"
+     ]
+    },
+    "original.days": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "days"
+     ]
+    },
+    "original.net_r_per_trade": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "net_r_per_trade"
+     ]
+    },
+    "original.q": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "q"
+     ]
+    },
+    "original.without_top5_per_trade": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "without_top5_per_trade"
+     ]
+    },
+    "original.without_top5_per_day": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "without_top5_per_day"
+     ]
+    },
+    "original.lacks": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "lacks"
+     ]
+    },
+    "original.top5_stocks": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "top5_stocks"
+     ]
+    },
+    "original.net_r_per_day.mean": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "net_r_per_day",
+      "mean"
+     ]
+    },
+    "original.net_r_per_day.lo": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "net_r_per_day",
+      "lo"
+     ]
+    },
+    "original.net_r_per_day.hi": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "net_r_per_day",
+      "hi"
+     ]
+    },
+    "original.excess_per_day.mean": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "excess_per_day",
+      "mean"
+     ]
+    },
+    "original.excess_per_day.lo": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "excess_per_day",
+      "lo"
+     ]
+    },
+    "original.excess_per_day.hi": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "excess_per_day",
+      "hi"
+     ]
+    },
+    "corrected.trades": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "trades"
+     ]
+    },
+    "corrected.stocks": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "stocks"
+     ]
+    },
+    "corrected.days": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "days"
+     ]
+    },
+    "corrected.net_r_per_trade": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "net_r_per_trade"
+     ]
+    },
+    "corrected.q": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "q"
+     ]
+    },
+    "corrected.without_top5_per_trade": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "without_top5_per_trade"
+     ]
+    },
+    "corrected.without_top5_per_day": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "without_top5_per_day"
+     ]
+    },
+    "corrected.lacks": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "lacks"
+     ]
+    },
+    "corrected.top5_stocks": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "top5_stocks"
+     ]
+    },
+    "corrected.net_r_per_day.mean": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "net_r_per_day",
+      "mean"
+     ]
+    },
+    "corrected.net_r_per_day.lo": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "net_r_per_day",
+      "lo"
+     ]
+    },
+    "corrected.net_r_per_day.hi": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "net_r_per_day",
+      "hi"
+     ]
+    },
+    "corrected.excess_per_day.mean": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "excess_per_day",
+      "mean"
+     ]
+    },
+    "corrected.excess_per_day.lo": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "excess_per_day",
+      "lo"
+     ]
+    },
+    "corrected.excess_per_day.hi": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "excess_per_day",
+      "hi"
+     ]
+    },
+    "newly_liquid_share_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "newly_liquid_share_pct"
+     ]
+    },
+    "rows_passing.with": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "tiers_with",
+      "EDGE"
+     ]
+    },
+    "rows_passing.without": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "tiers_without",
+      "EDGE"
+     ]
+    },
+    "robust.k10.trades": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "trades"
+     ]
+    },
+    "robust.k10.tier": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "tier_rule",
+      "asym_core.boot",
+      "tier"
+     ]
+    },
+    "robust.k10.own_per_day.mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "own_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "robust.k10.own_per_day.lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "own_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "robust.k10.own_per_day.hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "own_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "robust.k10.excess_per_day.mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "excess_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "robust.k10.excess_per_day.lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "excess_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "robust.k10.excess_per_day.hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "excess_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "robust.k20.trades": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "trades"
+     ]
+    },
+    "robust.k20.tier": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "tier_rule",
+      "asym_core.boot",
+      "tier"
+     ]
+    },
+    "robust.k20.own_per_day.mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "own_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "robust.k20.own_per_day.lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "own_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "robust.k20.own_per_day.hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "own_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "robust.k20.excess_per_day.mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "excess_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "robust.k20.excess_per_day.lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "excess_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "robust.k20.excess_per_day.hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "excess_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "robust.k40.trades": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "trades"
+     ]
+    },
+    "robust.k40.tier": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "tier_rule",
+      "asym_core.boot",
+      "tier"
+     ]
+    },
+    "robust.k40.own_per_day.mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "own_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "robust.k40.own_per_day.lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "own_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "robust.k40.own_per_day.hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "own_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "robust.k40.excess_per_day.mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "excess_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "robust.k40.excess_per_day.lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "excess_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "robust.k40.excess_per_day.hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "excess_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "robust.row_only.trades": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20_row_only",
+      "trades"
+     ]
+    },
+    "robust.row_only.tier": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20_row_only",
+      "tier_rule",
+      "asym_core.boot",
+      "tier"
+     ]
+    },
+    "robust.row_only.own_per_day.mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20_row_only",
+      "own_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "robust.row_only.own_per_day.lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20_row_only",
+      "own_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "robust.row_only.own_per_day.hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20_row_only",
+      "own_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "robust.row_only.excess_per_day.mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20_row_only",
+      "excess_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "robust.row_only.excess_per_day.lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20_row_only",
+      "excess_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "robust.row_only.excess_per_day.hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20_row_only",
+      "excess_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "newly_liquid_trades.trades": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "newly_liquid_trades",
+      "trades"
+     ]
+    },
+    "newly_liquid_trades.net_r_per_trade": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "newly_liquid_trades",
+      "net_r_per_trade"
+     ]
+    },
+    "newly_liquid_trades.share_of_row_gross_r_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "newly_liquid_trades",
+      "share_of_row_gross_r_pct"
+     ]
+    },
+    "top5_share_of_row_gross_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "newly_liquid_trades",
+      "top5_share_of_row_gross_pct"
+     ]
+    },
+    "accounts.LEADER_95.original.return_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "with",
+      "return_pct"
+     ]
+    },
+    "accounts.LEADER_95.original.starts_median_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "with",
+      "starts_median_pct"
+     ]
+    },
+    "accounts.LEADER_95.original.starts_min_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "with",
+      "starts_min_pct"
+     ]
+    },
+    "accounts.LEADER_95.original.starts_max_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "with",
+      "starts_max_pct"
+     ]
+    },
+    "accounts.LEADER_95.original.trades": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "with",
+      "trades"
+     ]
+    },
+    "accounts.LEADER_95.original.max_drawdown_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "with",
+      "max_drawdown_pct"
+     ]
+    },
+    "accounts.LEADER_95.original.without_top3_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "LEADER_95",
+      "with",
+      "without",
+      "top3",
+      "return_pct"
+     ]
+    },
+    "accounts.LEADER_95.original.without_top5_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "LEADER_95",
+      "with",
+      "without",
+      "top5",
+      "return_pct"
+     ]
+    },
+    "accounts.LEADER_95.original.without_top10_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "LEADER_95",
+      "with",
+      "without",
+      "top10",
+      "return_pct"
+     ]
+    },
+    "accounts.LEADER_95.corrected.return_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "without",
+      "return_pct"
+     ]
+    },
+    "accounts.LEADER_95.corrected.starts_median_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "without",
+      "starts_median_pct"
+     ]
+    },
+    "accounts.LEADER_95.corrected.starts_min_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "without",
+      "starts_min_pct"
+     ]
+    },
+    "accounts.LEADER_95.corrected.starts_max_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "without",
+      "starts_max_pct"
+     ]
+    },
+    "accounts.LEADER_95.corrected.trades": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "without",
+      "trades"
+     ]
+    },
+    "accounts.LEADER_95.corrected.max_drawdown_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "without",
+      "max_drawdown_pct"
+     ]
+    },
+    "accounts.LEADER_95.corrected.without_top3_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "LEADER_95",
+      "without",
+      "without",
+      "top3",
+      "return_pct"
+     ]
+    },
+    "accounts.LEADER_95.corrected.without_top5_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "LEADER_95",
+      "without",
+      "without",
+      "top5",
+      "return_pct"
+     ]
+    },
+    "accounts.LEADER_95.corrected.without_top10_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "LEADER_95",
+      "without",
+      "without",
+      "top10",
+      "return_pct"
+     ]
+    },
+    "accounts.MOTION_20.original.return_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "with",
+      "return_pct"
+     ]
+    },
+    "accounts.MOTION_20.original.starts_median_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "with",
+      "starts_median_pct"
+     ]
+    },
+    "accounts.MOTION_20.original.starts_min_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "with",
+      "starts_min_pct"
+     ]
+    },
+    "accounts.MOTION_20.original.starts_max_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "with",
+      "starts_max_pct"
+     ]
+    },
+    "accounts.MOTION_20.original.trades": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "with",
+      "trades"
+     ]
+    },
+    "accounts.MOTION_20.original.max_drawdown_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "with",
+      "max_drawdown_pct"
+     ]
+    },
+    "accounts.MOTION_20.original.without_top3_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "MOTION_20",
+      "with",
+      "without",
+      "top3",
+      "return_pct"
+     ]
+    },
+    "accounts.MOTION_20.original.without_top5_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "MOTION_20",
+      "with",
+      "without",
+      "top5",
+      "return_pct"
+     ]
+    },
+    "accounts.MOTION_20.original.without_top10_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "MOTION_20",
+      "with",
+      "without",
+      "top10",
+      "return_pct"
+     ]
+    },
+    "accounts.MOTION_20.corrected.return_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "without",
+      "return_pct"
+     ]
+    },
+    "accounts.MOTION_20.corrected.starts_median_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "without",
+      "starts_median_pct"
+     ]
+    },
+    "accounts.MOTION_20.corrected.starts_min_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "without",
+      "starts_min_pct"
+     ]
+    },
+    "accounts.MOTION_20.corrected.starts_max_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "without",
+      "starts_max_pct"
+     ]
+    },
+    "accounts.MOTION_20.corrected.trades": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "without",
+      "trades"
+     ]
+    },
+    "accounts.MOTION_20.corrected.max_drawdown_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "without",
+      "max_drawdown_pct"
+     ]
+    },
+    "accounts.MOTION_20.corrected.without_top3_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "MOTION_20",
+      "without",
+      "without",
+      "top3",
+      "return_pct"
+     ]
+    },
+    "accounts.MOTION_20.corrected.without_top5_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "MOTION_20",
+      "without",
+      "without",
+      "top5",
+      "return_pct"
+     ]
+    },
+    "accounts.MOTION_20.corrected.without_top10_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "MOTION_20",
+      "without",
+      "without",
+      "top10",
+      "return_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.original.return_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "with",
+      "return_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.original.starts_median_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "with",
+      "starts_median_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.original.starts_min_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "with",
+      "starts_min_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.original.starts_max_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "with",
+      "starts_max_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.original.trades": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "with",
+      "trades"
+     ]
+    },
+    "accounts.NEARHIGH_95.original.max_drawdown_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "with",
+      "max_drawdown_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.original.without_top3_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "NEARHIGH_95",
+      "with",
+      "without",
+      "top3",
+      "return_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.original.without_top5_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "NEARHIGH_95",
+      "with",
+      "without",
+      "top5",
+      "return_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.original.without_top10_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "NEARHIGH_95",
+      "with",
+      "without",
+      "top10",
+      "return_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.corrected.return_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "without",
+      "return_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.corrected.starts_median_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "without",
+      "starts_median_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.corrected.starts_min_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "without",
+      "starts_min_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.corrected.starts_max_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "without",
+      "starts_max_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.corrected.trades": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "without",
+      "trades"
+     ]
+    },
+    "accounts.NEARHIGH_95.corrected.max_drawdown_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "NEARHIGH_95",
+      "without",
+      "max_drawdown_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.corrected.without_top3_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "NEARHIGH_95",
+      "without",
+      "without",
+      "top3",
+      "return_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.corrected.without_top5_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "NEARHIGH_95",
+      "without",
+      "without",
+      "top5",
+      "return_pct"
+     ]
+    },
+    "accounts.NEARHIGH_95.corrected.without_top10_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "NEARHIGH_95",
+      "without",
+      "without",
+      "top10",
+      "return_pct"
+     ]
+    }
+   }
+  }
+ ]
+}

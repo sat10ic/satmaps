@@ -215,6 +215,32 @@ TV = {"EDGE": "shown to make money", "LEAD": "beats a random stock; not shown to
 for fid, F in FJ["findings"].items():
     if "tier" in F["numbers"]:
         check(F["verdict"] == TV[F["numbers"]["tier"]], f"{fid}: verdict follows its tier", [F["numbers"]["tier"], F["verdict"]])
+# the 16 Nov tier correction (design/data/tier_corrections.json): no setup is "shown to make money" any more; the phrase survives only in
+# negations, in before-the-correction clauses and in the verdict legend (_meta.verdicts / verdict_rule)
+TCF = doc("design/data/tier_corrections.json")
+check(FJ["findings"]["in_motion_20"]["numbers"]["tier"] == TCF["corrections"][0]["corrected_tier"] == "LEAD"
+      and FJ["findings"]["in_motion_20"]["numbers"]["tier_original"] == TCF["corrections"][0]["original_tier"] == "EDGE", "in_motion_20: tier from the correction, original kept")
+check(all(F["verdict"] != "shown to make money" for F in FJ["findings"].values()), "no finding's verdict is 'shown to make money' after the correction")
+check(FJ["_meta"]["lab_title_numbers"]["rows_edge"] == 0 and FJ["_meta"]["lab_title_numbers"]["rows_edge_before_correction"] == 1, "LAB title numbers: 0 pass after, 1 before")
+NEG = re.compile(r"(\bnot\b|\bno\b|\bnone\b|\b0\b|cannot|read then as|before the|was ')[^.;:]{0,70}$", re.I)
+
+
+def _strs(o, p=()):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k not in ("source", "terms", "verdict"):
+                yield from _strs(v, p + (k,))
+    elif isinstance(o, list):
+        for v in o:
+            yield from _strs(v, p)
+    elif isinstance(o, str):
+        yield p, o
+
+
+for p_, s_ in _strs(FJ["findings"]):
+    for m_ in re.finditer(r"made money|shown to make money|makes money|MAKES MONEY", s_):
+        check(bool(NEG.search(s_[:m_.start()])), f"'{m_.group(0)}' only in a negation or a before-the-correction clause: {'/'.join(map(str, p_))}", s_[max(0, m_.start() - 80):m_.end()])
+check(not re.search(r"\b1 of 487\b", json.dumps(FJ, ensure_ascii=False)), "no '1 of 487' anywhere in findings.json")
 # tonight's state by the study's own measure
 ts = FJ["_meta"]["tonight_state"]
 L = doc(ts["source"]["file"])

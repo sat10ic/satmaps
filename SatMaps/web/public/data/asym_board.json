@@ -24,39 +24,33 @@
   "geometry_note": "GEOMETRY ONLY, not a tested edge: the 25 liquid names with the smallest LOW3 risk % (after the 0.5-normal-day floor; too-wide stops excluded) that sit within 1 normal day of their prior 20-session high (above or below) with at least 5R of room or no prior supply.",
   "paper_only": true,
   "not_advice": "A research list for paper trading; no orders.",
+  "tier_corrections": {
+   "file": "design/data/tier_corrections.json",
+   "applied": [
+    {
+     "row": "D|IN_MOTION|ret5_pct|20..999|LOW3",
+     "from": "EDGE",
+     "to": "LEAD",
+     "date": "2026-11-16",
+     "note": "Corrected 2026-11-16 (EDGE -> LEAD): With stocks in their first 20 evenings on the liquid list removed from the row and from its benchmark, the row's own result a day is no longer clear of zero, so it beats a random stock but is not shown to make money. Source: design/data/first_entry_check_s12.json study1/rows/[key=MOTION_20]; audit commit 9596453."
+    }
+   ],
+   "tiers_in_map": {
+    "EDGE": 1,
+    "LEAD": 98,
+    "NONE": 388,
+    "NONE_among_tested": 130
+   },
+   "note": "tiers, edge_rows and the lists apply the dated corrections above to asym_map.json (which stays as audited); the edge list is empty by correction: no row is EDGE after it"
+  },
   "tiers": {
-   "EDGE": 1,
-   "LEAD": 98,
+   "EDGE": 0,
+   "LEAD": 99,
    "NONE": 388,
    "NONE_among_tested": 130
   },
-  "status": "EDGE rows 1, LEAD rows 98; tonight 0 names under EDGE rows and 911 under LEAD rows only (counted, not listed)",
-  "edge_rows": [
-   {
-    "row": "D|IN_MOTION|ret5_pct|20..999|LOW3",
-    "label": "5-session move % in [20, 999) (open-ended), IN_MOTION",
-    "tier": "EDGE",
-    "n": 716,
-    "days": 232,
-    "episodes": 38,
-    "own_net_r_half3": {
-     "mean": 0.1889,
-     "lo": 0.0401,
-     "hi": 0.4366,
-     "p": 0.1194,
-     "days": 232
-    },
-    "excess_vs_base": {
-     "mean": 0.4627,
-     "lo": 0.2992,
-     "hi": 0.7194,
-     "p": 0.001,
-     "days": 232
-    },
-    "q": 0.0052,
-    "names_tonight": 0
-   }
-  ],
+  "status": "EDGE rows 0, LEAD rows 99; tonight 0 names under EDGE rows and 911 under LEAD rows only (counted, not listed)",
+  "edge_rows": [],
   "nearest_misses_v2": [
    {
     "id": "B|NEAR_HIGH|rising|LOW3",
@@ -152,7 +146,7 @@
  },
  "edge": [],
  "lead": {
-  "lead_rows": 98,
+  "lead_rows": 99,
   "names_in_lead_rows_tonight": 911,
   "plain": "beats a random stock; has not been shown to make money; too broad to be a list",
   "note": "no names: a LEAD row is not an edge, and the LEAD rows together cover most of the universe (second audit, 13 Nov 2026)"

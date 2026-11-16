@@ -216,6 +216,15 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
       check(got.length === LA.summary.length && LA.summary.every((x, i) => JSON.stringify(got[i]) === JSON.stringify([x.lane, x.waiting, x.open, x.closed, x.closed_picked, x.mean_r_final_net == null ? '' : String(x.mean_r_final_net)])), `${t} leader-lane paper card = paper_ledger_asym.json summary`, got);
       const BD = data('asym_board.json'), WT = data('explosion_watch.json'), bl = await page.locator('[data-el=DC-BOARD-LINE]').first(), wl = await page.$$eval('[data-el=DC-WATCH-LISTS] [data-list]', (els) => els.map((e) => [e.dataset.list, +e.dataset.names, e.dataset.label]));
       check(Number(await bl.getAttribute('data-edge')) === BD.edge.length && Number(await bl.getAttribute('data-lead')) === BD.lead.names_in_lead_rows_tonight && JSON.stringify(wl) === JSON.stringify(Object.entries(WT.lists).map(([k, l]) => [k, l.names_tonight, l.label])), `${t} tonight's study lists card = asym_board.json and explosion_watch.json`, wl);
+      /* 16 Nov tier correction: the card's passing-setup count, the before-correction count and the date are asym_board.json's fields, and no
+         line on the card says a setup made money in the present tense */
+      { const sub = page.locator('[data-el=DC-TONIGHT-LISTS-SUB]').first(), card = page.locator('[data-el=DC-TONIGHT-LISTS]').first();
+        const nP = BD._meta.tiers?.EDGE, nB = BD._meta.tier_corrections?.tiers_in_map?.EDGE, cd = BD._meta.tier_corrections?.applied?.[0]?.date ?? '';
+        check((await sub.getAttribute('data-pass')) === String(nP ?? '') && (await sub.getAttribute('data-before')) === String(nB ?? '') && (await sub.getAttribute('data-date')) === cd, `${t} tonight's study lists: passing setups ${nP}, before correction ${nB}, date ${cd} = asym_board.json _meta`);
+        const ttl = (await card.locator('h2').first().innerText()).replace(/\s+/g, ' '), txt = (await card.innerText()).replace(/\s+/g, ' ');
+        const want = nP === 0 ? 'no setup passes the pre-set rule' : `${nP === 1 ? 'one setup passes' : `${nP} setups pass`} the pre-set rule`;
+        check(ttl.includes(want) && (nB == null || nB === nP || ttl.includes(`(${nB === 1 ? 'one' : nB} did before)`)) && (BD.edge.length !== 0 || ttl.includes('so no names are listed')), `${t} tonight's study lists title states the corrected count from the file`, ttl);
+        check(!/the one setup that made money|setup that made money|gain rests on five stocks|from a setup or list that made money/i.test(txt), `${t} tonight's study lists card: no present-tense "made money" setup claim`, txt.slice(0, 160)); }
     }
     check(errors.length === 0, `${t} no page or console errors`, errors.slice(0, 2));
     await ctx.close();

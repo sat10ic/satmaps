@@ -44,7 +44,11 @@ F_CFX = "design/data/chain_fix_comparison.json"
 F_SA = "web/public/data/stock_axes.json"           # market block: the market-state transition table (REGIME_TRANSITION_TABLE)
 F_PW = "web/public/data/paper_ledger_who.json"     # the lane count on LAB's head line
 F_PV = "web/public/data/paper_ledger_wave.json"
-FILES = [F_MAP, F_PORT, F_EXP, F_BOARD, F_WATCH, F_LGA, F_LG, F_CF, F_CP, F_FU, F_X, F_RG, F_RW, F_TS, F_TSX, F_CFX, F_SA, F_PW, F_PV]
+# the 16 Nov tier correction (EDGE -> LEAD for the in-motion-20 row), a dated layer on top of the audited files, which stay as audited
+F_TC = "design/data/tier_corrections.json"         # web/tools/build_tier_corrections.py
+F_S12 = "design/data/first_entry_check_s12.json"   # the first-entry check of studies 1 and 2 (with / without newly-liquid stocks)
+F_AUD = "design/data/first_entry_check_s12_audit.json"   # its independent audit's own output (definition robustness, account without top N)
+FILES = [F_MAP, F_PORT, F_EXP, F_BOARD, F_WATCH, F_LGA, F_LG, F_CF, F_CP, F_FU, F_X, F_RG, F_RW, F_TS, F_TSX, F_CFX, F_SA, F_PW, F_PV, F_TC, F_S12, F_AUD]
 DOCS = {f: json.loads((ROOT / f).read_text()) for f in FILES}
 
 SHOWN, BEATS, NONE_, NM = "shown to make money", "beats a random stock; not shown to make money", "no advantage shown", "not_measured"
@@ -309,15 +313,31 @@ f.term("95", F_MAP, row(RS95) + ["id"])
 f.term("3", F_PORT, L + ["without_top3_stocks"])
 f.term("5", F_PORT, L + ["without_top5_stocks"])
 f.term("10", F_PORT, L + ["without_top10_stocks"])
-add(f.set(headline=f"Leaders (strength rank 95 or more) beat a random stock by {sg(ex)} a day but on their own made about nothing ({sg(own)} a day); as one account they made "
-                   f"{sg(full, 1)}% at their best start (median of ten starts {sg(smed, 1)}%) against {sg(bh, 1)}% for holding every stock, but {sg(w3, 1)}% without the top 3 stocks, "
-                   f"{sg(w5, 1)}% without the top 5 and {sg(w10, 1)}% without the top 10.",
+# 16 Nov correction: the same account with signals in stocks newly on the liquid list removed and slots re-filled (the check, and its audit's own engine for without top N)
+LC = ["portfolios", "lanes", "LEADER_95", "without"]; LA = ["accounts", "LEADER_95", "without"]
+c_ret = f.num("corrected_return_pct", F_S12, LC + ["return_pct"])
+c_med = f.num("corrected_starts_median_pct", F_S12, LC + ["starts_median_pct"])
+f.num("corrected_starts_min_pct", F_S12, LC + ["starts_min_pct"])
+f.num("corrected_starts_max_pct", F_S12, LC + ["starts_max_pct"])
+c_w3 = f.num("corrected_without_top3_pct", F_AUD, LA + ["without", "top3", "return_pct"])
+c_w5 = f.num("corrected_without_top5_pct", F_AUD, LA + ["without", "top5", "return_pct"])
+c_w10 = f.num("corrected_without_top10_pct", F_AUD, LA + ["without", "top10", "return_pct"])
+f.term("20", F_S12, ["_meta", "newly_liquid"])
+add(f.set(headline=f"Leaders (strength rank 95 or more) beat a random stock by {sg(ex)} a day but on their own made about nothing ({sg(own)} a day); as one account, once stocks "
+                   f"newly on the liquid list are removed, they returned {sg(c_ret, 1)}% from the first start (median of ten starts {sg(c_med, 1)}%) against {sg(bh, 1)}% for holding "
+                   f"every stock, and {sg(c_w5, 1)}% without the top 5 stocks; before that correction {sg(full, 1)}% (median {sg(smed, 1)}%), {sg(w5, 1)}% without the top 5.",
           verdict=TIER_VERDICT[tier], kind="study1",
-          caveat="One simulated path through one window of history; the lead over holding the market rests on a few stocks; the best of ten start dates is the headline figure."))
+          caveat="One simulated path through one window of history; the lead over holding the market rests on a few stocks."))
+f.d["correction"] = (f"Correction, 16 Nov 2026: with signals in stocks in their first 20 evenings on the liquid list removed and the slots re-filled, the account returned "
+                     f"{sg(c_ret, 1)}% (was {sg(full, 1)}%; median of ten starts {sg(c_med, 1)}%, was {sg(smed, 1)}%) and {sg(c_w3, 1)}% / {sg(c_w5, 1)}% / {sg(c_w10, 1)}% "
+                     f"without its top 3 / 5 / 10 stocks (was {sg(w3, 1)}% / {sg(w5, 1)}% / {sg(w10, 1)}%).")
+f.d["caveat"] += " " + f.d["correction"]
 
 ER = "D|IN_MOTION|ret5_pct|20..999|LOW3"
 f = Finding("in_motion_20", "asymmetry map", WIN["map"], ASOF["map"])
-tier = f.num("tier", F_MAP, row(ER) + ["tier"])
+# tier: the dated correction's (EDGE -> LEAD, 16 Nov 2026); the study file's own tier kept beside it as tier_original
+tier = f.num("tier", F_TC, ["corrections", f"[row={ER}]", "corrected_tier"])
+f.num("tier_original", F_MAP, row(ER) + ["tier"])
 pt = f.num("net_per_trade", F_MAP, row(ER) + ["net_mean_r", H])
 tr = f.num("trades", F_MAP, row(ER) + ["n"])
 stk = f.num("stocks", F_MAP, row(ER) + ["stocks"])
@@ -337,10 +357,51 @@ f.d["numbers"]["top5_stocks"] = resolve(A, C5 + ["top_5_stocks"]); f.d["source"]
 f.num("rows_total", F_MAP, ["_meta", "rows_total"])
 f.num("rows_edge", F_MAP, ["_meta", "tiers", "EDGE"])
 f.term("20", F_MAP, row(ER) + ["id"])
-add(f.set(headline=f"A stock already moving that rose 20% or more in five sessions averaged {sg(pt)} per ₹1 risked a trade over {n(tr)} trades in {n(stk)} stocks, "
-                   f"but five stocks carry {p1(sh * 100)} of its gain: without them {sg(w5)} a trade; with a stop one normal day wide, about nothing ({sg(ad)} a day).",
+own0, lo0, hi0 = (out_ := f.d["numbers"])["own_per_day"], out_["own_per_day_lo"], out_["own_per_day_hi"]
+# the corrected row (newly-liquid stock-days removed from the row AND its benchmark), by key from the check's JSON
+S1 = ["study1", "rows", "[key=MOTION_20]"]
+ctr = f.num("corrected_trades", F_S12, S1 + ["without", "trades"])
+f.num("corrected_stocks", F_S12, S1 + ["without", "stocks"])
+cpt = f.num("corrected_net_per_trade", F_S12, S1 + ["without", "net_r_per_trade"])
+cown = f.num("corrected_own_per_day", F_S12, S1 + ["without", "net_r_per_day", "mean"])
+clo = f.num("corrected_own_per_day_lo", F_S12, S1 + ["without", "net_r_per_day", "lo"])
+chi = f.num("corrected_own_per_day_hi", F_S12, S1 + ["without", "net_r_per_day", "hi"])
+cex = f.num("corrected_excess_per_day", F_S12, S1 + ["without", "excess_per_day", "mean"])
+cexlo = f.num("corrected_excess_per_day_lo", F_S12, S1 + ["without", "excess_per_day", "lo"])
+cexhi = f.num("corrected_excess_per_day_hi", F_S12, S1 + ["without", "excess_per_day", "hi"])
+f.num("corrected_q", F_S12, S1 + ["without", "q"])
+f.num("excess_per_day", F_S12, S1 + ["with", "excess_per_day", "mean"])
+f.num("excess_per_day_lo", F_S12, S1 + ["with", "excess_per_day", "lo"])
+f.num("excess_per_day_hi", F_S12, S1 + ["with", "excess_per_day", "hi"])
+nls = f.num("newly_liquid_share_pct", F_S12, S1 + ["newly_liquid_share_pct"])
+pw_ = f.num("rows_passing_before", F_S12, ["study1", "tiers_with", "EDGE"])
+pn_ = f.num("rows_passing_after", F_S12, ["study1", "tiers_without", "EDGE"])
+# definition robustness (the independent audit's own code): newly liquid = first 10 / 20 / 40 liquid evenings
+for kk, vn in (("10", "without_K10"), ("20", "without_K20"), ("40", "without_K40")):
+    f.num(f"k{kk}.trades", F_AUD, ["study1", "MOTION_20", vn, "trades"])
+    f.num(f"k{kk}.tier", F_AUD, ["study1", "MOTION_20", vn, "tier_rule", "asym_core.boot", "tier"])
+    for e_ in ("mean", "lo", "hi"):
+        f.num(f"k{kk}.own_per_day_{e_}", F_AUD, ["study1", "MOTION_20", vn, "own_per_day", "asym_core_boot", e_])
+f.term("10", F_AUD, ["study1", "MOTION_20", "without_K10"])
+f.term("40", F_AUD, ["study1", "MOTION_20", "without_K40"])
+# the account lane (Rs 1.5 lakh, 1% a trade) with newly-liquid signals removed and slots re-filled
+ML = ["portfolios", "lanes", "MOTION_20"]
+a0 = f.num("account_return_pct", F_S12, ML + ["with", "return_pct"])
+a1 = f.num("corrected_account_return_pct", F_S12, ML + ["without", "return_pct"])
+m0 = f.num("account_starts_median_pct", F_S12, ML + ["with", "starts_median_pct"])
+m1 = f.num("corrected_account_starts_median_pct", F_S12, ML + ["without", "starts_median_pct"])
+add(f.set(headline=f"Stocks already moving that rose 20% or more in five sessions beat a random stock but are not shown to make money: once stocks in their first 20 evenings on the "
+                   f"liquid list are removed, {n(ctr)} trades averaged {sg(cpt)} per ₹1 risked a trade and {sg(cown)} a day, a range of {sg(clo)} to {sg(chi)} that is not clear of zero, "
+                   f"and {sg(cex)} a day against a random stock ({sg(cexlo)} to {sg(cexhi)}).",
           verdict=TIER_VERDICT[tier], kind="study1",
-          caveat="Rests on five stocks in one window of history; inside any one market state its result is not clear of zero; with a different stop the same signals make about nothing."))
+          caveat=(f"Before the newly-liquid correction: {n(tr)} trades in {n(stk)} stocks, {sg(pt)} a trade, own {sg(own0)} a day ({sg(lo0)} to {sg(hi0)}), read then as passing the pre-set rule; "
+                  f"five stocks carried {p1(sh * 100)} of that gain ({sg(w5)} a trade without them) and a stop one normal day wide made about nothing ({sg(ad)} a day). "
+                  f"The downgrade holds when newly liquid means the first 10 or 40 evenings. One window of history.")))
+f.d["correction"] = (f"Correction, 16 Nov 2026: tier EDGE to LEAD. {p1(nls)} of its {n(tr)} trades were in stocks newly on the liquid list; without them its own result a day is "
+                     f"{sg(cown)} ({sg(clo)} to {sg(chi)}), no longer clear of zero, and as one account it returned {sg(a1, 1)}% (was {sg(a0, 1)}%; median of ten starts "
+                     f"{sg(m1, 1)}%, was {sg(m0, 1)}%). Setups passing the pre-set rule: {pn_} (was {pw_}).")
+f.d["caveat"] += " " + f.d["correction"]
+f.d["correction_source"] = {"file": F_TC, "audit_commit": DOCS[F_TC]["corrections"][0]["audit_commit"], "check": F_S12, "audit": F_AUD}
 
 # ======================= controls =======================
 f = Finding("random_picks", "asymmetry map (account simulation)", WIN["port"], ASOF["port"])
@@ -534,6 +595,16 @@ add(f.set(headline=(f"{WORDS.get(len(money), len(money)).capitalize()} of the {W
                     f"{WORDS.get(len(beats), len(beats))} beat a random stock ({', '.join(LIST_SHORT[k] for k in beats)}) and the rest showed no advantage."),
           verdict=best, names=LIST_WORD, kind="study2",
           caveat="Each list's own result is measured on a buy-stop above the evening's high; the learned score's lead disappears against a control with the same stop width."))
+PASS_A = ["study1", "tiers_without", "EDGE"]; PASS_B = ["study1", "tiers_with", "EDGE"]
+
+
+def pass_clause(f_, when="the 16 Nov correction"):
+    """'0 of 487 measured setups pass ... after the 16 Nov correction (1 before it)', every number by key"""
+    a_ = f_.num("study1_rows_passing", F_S12, PASS_A); b_ = f_.num("study1_rows_passing_before", F_S12, PASS_B); t_ = f_.num("study1_rows_total", F_MAP, ["_meta", "rows_total"])
+    return f"{a_} of {t_:,} measured setups of study 1 pass its pre-set rule after {when} ({b_} before it)"
+
+
+f.d["caveat"] += " Across the replay studies, " + pass_clause(f) + "."
 
 f = Finding("buy_stop_capture", "upper-circuit study", WIN["late"], ASOF["exp"])
 fd5 = f.num("day_two_fill_day", F_EXP, ["capture", "S5", "take", "late", "fill_day_R_close_vs_entry", "mean"])
@@ -796,6 +867,7 @@ f.d["numbers"]["pools_making_money"] = nmoney; f.d["source"]["pools_making_money
 f.d["numbers"]["pools_beating_random"] = nbeat; f.d["source"]["pools_beating_random"] = {"file": F_CF, "path": ["tiers"], "count": "BEATS RANDOM ONLY"}
 add(f.set(headline=f"Of {npool} factor pools fixed in advance, {nmoney} made money; {nbeat} beat a random stock (promoter and insider purchases, on a short window).",
           verdict=SHOWN if nmoney else BEATS if nbeat else NONE_, kind="study3"))
+f.d["caveat"] = "Across the replay studies, " + pass_clause(f) + "."
 
 f = Finding("combo_tonight", "combined-factor pools tonight", {"text": f"the {dword(DOCS[F_CP]['_meta']['session'])} close", "source": {"session": [F_CP, ["_meta", "session"]]}}, DOCS[F_CP]["_meta"]["session"])
 for k in DOCS[F_CP]["pools"]:
@@ -1245,7 +1317,8 @@ f.num("watch_headline", F_WATCH, ["headline"])
 for k in W["lists"]:
     f.num(f"watch.{k}.names_tonight", F_WATCH, ["lists", k, "names_tonight"])
     f.num(f"watch.{k}.tier", F_WATCH, ["lists", k, "label"])
-add(f.set(headline=f"Nothing clears the bar tonight: {"no" if not BD['edge'] else n(len(BD['edge']))} names sit under the one setup that made money in the replay (a gain resting on five stocks), {n(nl)} sit under setups "
+pc_ = pass_clause(f, "the newly-liquid correction")
+add(f.set(headline=f"Nothing clears the bar tonight: {pc_}, so {'no' if not BD['edge'] else n(len(BD['edge']))} names are listed; {n(nl)} sit under setups "
                    f"that only beat a random stock (counted, not listed), and the explosion watch lists no names because no list made money.",
           verdict=NM, kind="tonight", names=LIST_WORD))
 
@@ -1275,8 +1348,8 @@ SHORT = {
     "rule_ignition": f"The ignition-day rule lost {sg(NN('rule_ignition')['net_per_trade'])} per ₹1 risked a trade; better than a random stock, still a loss.",
     "rule_ignition_gated": f"Gated ignition days lost {sg(NN('rule_ignition_gated')['net_per_trade'])} per ₹1 risked a trade; better than a random stock, still a loss.",
     "rule_group_push": f"The first push with its group lost {sg(NN('rule_group_push')['net_per_trade'])} per ₹1 risked a trade.",
-    "leaders": f"Leaders as one account: {sg(NN('leaders')['lane_return_pct'], 1)}% at the best of ten starts, {sg(NN('leaders')['without_top5_pct'], 1)}% without the top 5 stocks; holding all {sg(NN('leaders')['buy_and_hold_pct'], 1)}%.",
-    "in_motion_20": f"Stocks up 20% or more in five sessions: {sg(NN('in_motion_20')['net_per_trade'])} per ₹1 risked a trade, but five stocks carry it ({sg(NN('in_motion_20')['without_top5_per_trade'])} without).",
+    "leaders": f"Leaders account minus newly liquid stocks: {sg(NN('leaders')['corrected_return_pct'], 1)}% first start (was {sg(NN('leaders')['lane_return_pct'], 1)}%), {sg(NN('leaders')['corrected_without_top5_pct'], 1)}% without top 5.",
+    "in_motion_20": f"Up 20% in five sessions: {sg(NN('in_motion_20')['corrected_net_per_trade'])} per ₹1 risked a trade minus newly liquid stocks; own result not clear of zero.",
     "random_picks": f"Random picks under the same rules grew the account in {p1(NN('random_picks')['grew_pct'])} of {NN('random_picks')['runs']} runs.",
     "buy_and_hold": f"Holding all {n(NN('buy_and_hold')['names'])} stocks equally made {sg(NN('buy_and_hold')['return_pct'])}% over the window.",
     "explosions_per_day": f"About {NN('explosions_per_day')['a_day']:.1f} liquid stocks a day have an explosive day (an upper circuit or a 10% close).",
@@ -1304,8 +1377,8 @@ SHORT = {
     "combo_account": f"As one account your combination returned {sg(NN('combo_account')['return_pct'], 1)}%, against {sg(NN('combo_account')['buy_and_hold_pct'], 1)}% for holding every stock.",
     "combo_pools": f"Of {NN('combo_pools')['pools']} factor pools fixed in advance, {NN('combo_pools')['pools_making_money']} made money; {NN('combo_pools')['pools_beating_random']} beat a random stock on a short window.",
     "combo_tonight": f"{NN('combo_tonight')['pools']} factor pools hold names tonight; none made money, so no names are listed.",
-    "tonight_lists": (f"Nothing clears the bar tonight: no names under the one setup that made money (it rests on five stocks)." if not NN('tonight_lists')['board_edge_names']
-                      else f"{NN('tonight_lists')['board_edge_names']} names under the one setup that made money; it rests on five stocks."),
+    "tonight_lists": (f"Nothing clears the bar tonight: {NN('tonight_lists')['study1_rows_passing']} of {NN('tonight_lists')['study1_rows_total']} setups pass after the newly-liquid correction "
+                      f"({NN('tonight_lists')['study1_rows_passing_before']} before)."),
     "fu_contraction_10high": f"Exploratory: the contraction bought at its 10-session high averaged {sg(NN('fu_contraction_10high')['high10_net_per_trade'])} per ₹1 risked a trade; no support.",
     "fu_stop_floor": f"Exploratory, wider stop, average stock: {sg(NN('fu_stop_floor')['avg_narrow_floor_net_R'], 3)} to {sg(NN('fu_stop_floor')['avg_wide_floor_net_R'], 3)} per ₹1 risked; per trade {sg(NN('fu_stop_floor')['avg_narrow_floor_net_pct_entry'])}% to {sg(NN('fu_stop_floor')['avg_wide_floor_net_pct_entry'])}% of entry.",
     "fu_who_history": f"Exploratory: insider or foreign buying plus a big-move history: {sg(NN('fu_who_history')['who_history_net_per_trade'])} per ₹1 risked a trade; no support.",
@@ -1346,6 +1419,8 @@ out["tightness"]["note"] = f"Coiling describes the chart, not a sign a move is n
 assert len(out["tightness"]["note"]) <= 110
 NEW_WAVE = ["wave_path_order", "wave_pullback", "wave_patience", "wave_wide_trail", "wave_recipes", "wave_newly_liquid", "rs_like_for_like", "rs_placebo", "rs_persistence",
             "ts_mswing", "ts_mbi", "ts_mbi_red", "ts_reactor", "loader_fix", "regime_transitions", "first_entry_contamination"]
+for k in ("in_motion_20", "leaders", "tonight_lists"):   # 16 Nov correction: no present-tense claim that a setup made money
+    assert "made money" not in (out[k]["short"] + out[k]["headline"]).replace("no list made money", ""), k
 for k in NEW_WAVE + ["first_entry_trap"]:
     assert "made money" not in (out[k]["short"] + out[k]["headline"]).replace("not shown to make money", ""), k   # nothing stronger than exploratory
     assert out[k]["verdict"] == NM, k
@@ -1430,6 +1505,11 @@ for typ in TYPE_WORD:
         stamp(f"type_{typ}_{st}", "main", n="trades", q=ROWQ(f"B|{typ}|{st}|LOW3"))
 stamp("in_motion_20", "main", n="trades", q=ROWQ(ER))
 stamp("in_motion_20", "robust", n="trades", q_note="not corrected: a robustness check of the row, outside the many-tests family")
+# the 16 Nov correction: the row without newly-liquid stocks (its q is the study's own, from the check's re-run of the family), and the
+# definition checks (newly liquid = first 10 / 40 liquid evenings; the independent audit's own code)
+stamp("in_motion_20", "corrected", n="corrected_trades", q="corrected_q")
+stamp("in_motion_20", "k10", n="k10.trades", q_note="not corrected: a definition check of the row, outside the many-tests family")
+stamp("in_motion_20", "k40", n="k40.trades", q_note="not corrected: a definition check of the row, outside the many-tests family")
 stamp("leaders", "main", n=(F_MAP, row(RS95) + ["n"]), q=ROWQ(RS95))
 SIGN_N = {("sign_just_exploded", "today_lift"): binp("ret_today", "10+"), ("sign_just_exploded", "two_to_five_lift"): binp("since10_split", "2-5 sessions ago"),
           ("sign_character", "three_plus_lift"): binp("n10_60", "3+"), ("sign_character", "none_in_a_year_lift"): binp("since10_split", "none"),
@@ -1508,7 +1588,10 @@ meta = {
                       "source": {"file": F_LGA, "path": ["rows", "*", "market"], "rule": "rows whose signal_date equals _meta.session"},
                       "session": LGA["_meta"]["session"],
                       "measure": "the study's own market measure: the share of liquid stocks above their 50-day average (60 in 100 or more rising, 40 or fewer falling)"},
-    "lab_title_numbers": {"rows_total": A["_meta"]["rows_total"], "rows_edge": A["_meta"]["tiers"]["EDGE"], "lists_making_money": len(money), "lists": len(tiers)},
+    "lab_title_numbers": {"rows_total": A["_meta"]["rows_total"], "rows_edge": DOCS[F_S12]["study1"]["tiers_without"]["EDGE"], "rows_edge_before_correction": A["_meta"]["tiers"]["EDGE"],
+                          "lists_making_money": len(money), "lists": len(tiers)},
+    "tier_corrections": {"file": F_TC, "applied": [{"finding": "in_motion_20", "row": c_["row"], "from": c_["original_tier"], "to": c_["corrected_tier"], "date": c_["date"],
+                                                     "audit_commit": c_["audit_commit"]} for c_ in DOCS[F_TC]["corrections"]]},
 }
 # LAB card g: the signs on one chart (label = the study's definition in plain words; values are read from the findings named)
 meta["sign_chart"] = [
@@ -1534,7 +1617,7 @@ for r_ in meta["sign_chart"]:
 out["explosions_per_day"]["numbers"]  # stock_days for the share of a compression row: explosions_per_day.numbers.stock_days
 ts_ = meta["tonight_state"]["value"]
 meta["tonight_state"]["value"] = ts_[0] if len(ts_) == 1 else None
-ttl_edge = A["_meta"]["tiers"]["EDGE"]
+ttl_edge = DOCS[F_S12]["study1"]["tiers_without"]["EDGE"]; ttl_edge0 = A["_meta"]["tiers"]["EDGE"]   # after / before the 16 Nov correction
 # the studies behind LAB (16 Nov 2026): one entry per study result file; the loader re-run and the newly-liquid audit are checks, not studies
 STUDIES = [("asymmetry map", F_MAP), ("upper-circuit signs", F_EXP), ("combined factors", F_CF), ("follow-up tests", F_FU), ("ride the wave", F_RW),
            ("stock and group strength", F_RG), ("the tool's own signals", F_TS)]
@@ -1543,8 +1626,8 @@ nst = len(STUDIES)
 # "no ... held up": no factor pool made money, no exit recipe survived the many-tests check, no tool-signal money cell has q 0.10 or under
 tool_money_pass = sum(1 for k_, v_ in TSD["fdr"].items() if v_["q_le_0.10"] and ("net_R" in k_ or "net_pct" in k_))
 assert out["combo_pools"]["numbers"]["pools_making_money"] == 0 and out["wave_recipes"]["numbers"]["cells_q_le_010"] == 0 and tool_money_pass == 0
-meta["lab_title"] = (f"{WORDS[nst].capitalize()} studies, no edge established: {ttl_edge} of {A['_meta']['rows_total']:,} measured setups made money, resting on five stocks; "
-                     f"no factor pool, exit recipe or tool signal held up")
+meta["lab_title"] = (f"{WORDS[nst].capitalize()} studies, no edge established: {ttl_edge} of {A['_meta']['rows_total']:,} setups pass after the 16 Nov correction "
+                     f"({ttl_edge0} before); no factor pool, exit recipe or tool signal held up")
 PLANES = [(LG, "closed"), (LGA, "closed"), (DOCS[F_PW], "closed"), (DOCS[F_PV], "closed")]
 n_lanes = sum(len(d_["summary"]) for d_, _ in PLANES)
 n_closed = sum(int(r_.get(k_) or 0) for d_, k_ in PLANES for r_ in d_["summary"])
@@ -1557,9 +1640,9 @@ meta["stat_rule"] = {"q_line": Q_LINE, "n_eff_min": NEFF_MIN, "n_eff_formula": "
                                      "to [0, 1], so N_eff never exceeds N and no value is paired across a gap (a type x state cell's next market-state episode)"),
                      "n_eff_note": NEFF_NOTE,
                      "explainer": ("q: the chance a result is luck once the many cells a study tested are allowed for; 0.10 or under passes, 'not corrected' means the study made no such "
-                                   "allowance for that row. Every count is a raw count, not an effective sample: the effective sample (the count once evenings that move together "
-                                   "are allowed for) is not yet computed for any row, because no stored study result keeps the per-evening series it needs. A raw count under 30: "
-                                   "not enough to judge."),
+                                   "allowance for that row. The effective sample (the count once evenings that move together are allowed for) is computed for "
+                                   f"{n_neff} of {n_stamps} rows, from per-evening series stored beside studies 1 and 2; the other rows show a raw count, marked as such. "
+                                   "Under 30 (effective, or raw where no effective sample exists): not enough to judge."),
                      "effective_explainer": ("The effective sample (the count once evenings that move together are allowed for) is computed for "
                                              f"{n_neff} of {n_stamps} rows (studies 1 and 2) from per-evening series stored beside the study files; it is in each stamp's "
                                              "'effective' field. Under 30 effective evenings: not enough to judge."),

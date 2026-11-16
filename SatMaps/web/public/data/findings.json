@@ -50,7 +50,7 @@
     "md5": "2d40c12ec5ce8bc47d9bea7fb328fd7f"
    },
    "web/public/data/asym_board.json": {
-    "md5": "59448e309b6f79b9c20212bfc24bbe9c"
+    "md5": "3a22f602015d3be80afec536f1e6dd07"
    },
    "web/public/data/explosion_watch.json": {
     "md5": "64699b2dd8b8993a8c67747145b4b919"
@@ -96,6 +96,15 @@
    },
    "web/public/data/paper_ledger_wave.json": {
     "md5": "ca084406ae2847dba7fa524841218330"
+   },
+   "design/data/tier_corrections.json": {
+    "md5": "c51c6a1ad832d796ac5d6382a450a86b"
+   },
+   "design/data/first_entry_check_s12.json": {
+    "md5": "332f690e756a7eae7fa74649dec6e247"
+   },
+   "design/data/first_entry_check_s12_audit.json": {
+    "md5": "a50c5917a5249f7c432f80d1529a1eb9"
    }
   },
   "tonight_state": {
@@ -114,9 +123,23 @@
   },
   "lab_title_numbers": {
    "rows_total": 487,
-   "rows_edge": 1,
+   "rows_edge": 0,
+   "rows_edge_before_correction": 1,
    "lists_making_money": 0,
    "lists": 9
+  },
+  "tier_corrections": {
+   "file": "design/data/tier_corrections.json",
+   "applied": [
+    {
+     "finding": "in_motion_20",
+     "row": "D|IN_MOTION|ret5_pct|20..999|LOW3",
+     "from": "EDGE",
+     "to": "LEAD",
+     "date": "2026-11-16",
+     "audit_commit": "9596453"
+    }
+   ]
   },
   "sign_chart": [
    {
@@ -252,7 +275,7 @@
     "file": "design/data/tool_signals.json"
    }
   ],
-  "lab_title": "Seven studies, no edge established: 1 of 487 measured setups made money, resting on five stocks; no factor pool, exit recipe or tool signal held up",
+  "lab_title": "Seven studies, no edge established: 0 of 487 setups pass after the 16 Nov correction (1 before); no factor pool, exit recipe or tool signal held up",
   "lab_numbers": {
    "studies": 7,
    "paper_lanes": 18,
@@ -265,10 +288,10 @@
    "n_eff_formula": "N(1-rho)/(1+rho), rho = lag-1 autocorrelation of the per-evening series",
    "n_eff_pairs": "rho pairs only neighbouring evenings of the study's calendar (sidecar _meta.calendar), scaled by (N-1)/pairs, and is clamped to [0, 1], so N_eff never exceeds N and no value is paired across a gap (a type x state cell's next market-state episode)",
    "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
-   "explainer": "q: the chance a result is luck once the many cells a study tested are allowed for; 0.10 or under passes, 'not corrected' means the study made no such allowance for that row. Every count is a raw count, not an effective sample: the effective sample (the count once evenings that move together are allowed for) is not yet computed for any row, because no stored study result keeps the per-evening series it needs. A raw count under 30: not enough to judge.",
-   "effective_explainer": "The effective sample (the count once evenings that move together are allowed for) is computed for 57 of 134 rows (studies 1 and 2) from per-evening series stored beside the study files; it is in each stamp's 'effective' field. Under 30 effective evenings: not enough to judge.",
+   "explainer": "q: the chance a result is luck once the many cells a study tested are allowed for; 0.10 or under passes, 'not corrected' means the study made no such allowance for that row. The effective sample (the count once evenings that move together are allowed for) is computed for 57 of 137 rows, from per-evening series stored beside studies 1 and 2; the other rows show a raw count, marked as such. Under 30 (effective, or raw where no effective sample exists): not enough to judge.",
+   "effective_explainer": "The effective sample (the count once evenings that move together are allowed for) is computed for 57 of 137 rows (studies 1 and 2) from per-evening series stored beside the study files; it is in each stamp's 'effective' field. Under 30 effective evenings: not enough to judge.",
    "n_eff_rows": 57,
-   "rows": 134,
+   "rows": 137,
    "series_files": {
     "design/data/series/asym_map_series.json": {
      "md5": "c67bb9766603d050777ab80d266c8405"
@@ -5763,7 +5786,7 @@
     ]
    },
    "as_of": "2026-11-13",
-   "headline": "Leaders (strength rank 95 or more) beat a random stock by +0.28 a day but on their own made about nothing (−0.01 a day); as one account they made +70.0% at their best start (median of ten starts +41.7%) against +6.9% for holding every stock, but +18.6% without the top 3 stocks, +7.0% without the top 5 and −3.2% without the top 10.",
+   "headline": "Leaders (strength rank 95 or more) beat a random stock by +0.28 a day but on their own made about nothing (−0.01 a day); as one account, once stocks newly on the liquid list are removed, they returned +29.6% from the first start (median of ten starts +33.9%) against +6.9% for holding every stock, and −14.7% without the top 5 stocks; before that correction +70.0% (median +41.7%), +7.0% without the top 5.",
    "verdict": "beats a random stock; not shown to make money",
    "numbers": {
     "tier": "LEAD",
@@ -5781,6 +5804,13 @@
     "without_top5_pct": 6.99,
     "without_top10_pct": -3.19,
     "buy_and_hold_pct": 6.86,
+    "corrected_return_pct": 29.62,
+    "corrected_starts_median_pct": 33.855000000000004,
+    "corrected_starts_min_pct": 23.9,
+    "corrected_starts_max_pct": 53.14,
+    "corrected_without_top3_pct": -14.9,
+    "corrected_without_top5_pct": -14.69,
+    "corrected_without_top10_pct": -27.81,
     "stat.main.q": 0.0035,
     "stat.main.n": 12659
    },
@@ -5921,6 +5951,79 @@
       "total_return_pct"
      ]
     },
+    "corrected_return_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "without",
+      "return_pct"
+     ]
+    },
+    "corrected_starts_median_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "without",
+      "starts_median_pct"
+     ]
+    },
+    "corrected_starts_min_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "without",
+      "starts_min_pct"
+     ]
+    },
+    "corrected_starts_max_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "LEADER_95",
+      "without",
+      "starts_max_pct"
+     ]
+    },
+    "corrected_without_top3_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "LEADER_95",
+      "without",
+      "without",
+      "top3",
+      "return_pct"
+     ]
+    },
+    "corrected_without_top5_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "LEADER_95",
+      "without",
+      "without",
+      "top5",
+      "return_pct"
+     ]
+    },
+    "corrected_without_top10_pct": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "accounts",
+      "LEADER_95",
+      "without",
+      "without",
+      "top10",
+      "return_pct"
+     ]
+    },
     "stat.main.q": {
      "file": "design/data/asym_map.json",
      "path": [
@@ -5970,11 +6073,19 @@
       "LEADER_95",
       "without_top10_stocks"
      ]
+    },
+    "20": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "_meta",
+      "newly_liquid"
+     ]
     }
    },
    "kind": "study1",
-   "caveat": "One simulated path through one window of history; the lead over holding the market rests on a few stocks; the best of ten start dates is the headline figure.",
-   "short": "Leaders as one account: +70.0% at the best of ten starts, +7.0% without the top 5 stocks; holding all +6.9%.",
+   "caveat": "One simulated path through one window of history; the lead over holding the market rests on a few stocks. Correction, 16 Nov 2026: with signals in stocks in their first 20 evenings on the liquid list removed and the slots re-filled, the account returned +29.6% (was +70.0%; median of ten starts +33.9%, was +41.7%) and −14.9% / −14.7% / −27.8% without its top 3 / 5 / 10 stocks (was +18.6% / +7.0% / −3.2%).",
+   "correction": "Correction, 16 Nov 2026: with signals in stocks in their first 20 evenings on the liquid list removed and the slots re-filled, the account returned +29.6% (was +70.0%; median of ten starts +33.9%, was +41.7%) and −14.9% / −14.7% / −27.8% without its top 3 / 5 / 10 stocks (was +18.6% / +7.0% / −3.2%).",
+   "short": "Leaders account minus newly liquid stocks: +29.6% first start (was +70.0%), −14.7% without top 5.",
    "stats": {
     "main": {
      "q": "stat.main.q",
@@ -6035,10 +6146,11 @@
     ]
    },
    "as_of": "2026-11-13",
-   "headline": "A stock already moving that rose 20% or more in five sessions averaged +0.16 per ₹1 risked a trade over 716 trades in 311 stocks, but five stocks carry 84.1% of its gain: without them −0.02 a trade; with a stop one normal day wide, about nothing (+0.00 a day).",
-   "verdict": "shown to make money",
+   "headline": "Stocks already moving that rose 20% or more in five sessions beat a random stock but are not shown to make money: once stocks in their first 20 evenings on the liquid list are removed, 577 trades averaged +0.12 per ₹1 risked a trade and +0.08 a day, a range of −0.07 to +0.29 that is not clear of zero, and +0.34 a day against a random stock (+0.20 to +0.55).",
+   "verdict": "beats a random stock; not shown to make money",
    "numbers": {
-    "tier": "EDGE",
+    "tier": "LEAD",
+    "tier_original": "EDGE",
     "net_per_trade": 0.1614,
     "trades": 716,
     "stocks": 311,
@@ -6062,10 +6174,53 @@
     ],
     "rows_total": 487,
     "rows_edge": 1,
+    "corrected_trades": 577,
+    "corrected_stocks": 259,
+    "corrected_net_per_trade": 0.1228,
+    "corrected_own_per_day": 0.0756,
+    "corrected_own_per_day_lo": -0.0718,
+    "corrected_own_per_day_hi": 0.2926,
+    "corrected_excess_per_day": 0.3396,
+    "corrected_excess_per_day_lo": 0.2021,
+    "corrected_excess_per_day_hi": 0.5524,
+    "corrected_q": 0.012,
+    "excess_per_day": 0.4627,
+    "excess_per_day_lo": 0.2992,
+    "excess_per_day_hi": 0.7194,
+    "newly_liquid_share_pct": 19.41,
+    "rows_passing_before": 1,
+    "rows_passing_after": 0,
+    "k10.trades": 632,
+    "k10.tier": "LEAD",
+    "k10.own_per_day_mean": 0.1406,
+    "k10.own_per_day_lo": -0.0199,
+    "k10.own_per_day_hi": 0.3885,
+    "k20.trades": 577,
+    "k20.tier": "LEAD",
+    "k20.own_per_day_mean": 0.0756,
+    "k20.own_per_day_lo": -0.0718,
+    "k20.own_per_day_hi": 0.2926,
+    "k40.trades": 531,
+    "k40.tier": "LEAD",
+    "k40.own_per_day_mean": 0.0613,
+    "k40.own_per_day_lo": -0.0902,
+    "k40.own_per_day_hi": 0.2982,
+    "account_return_pct": 26.13,
+    "corrected_account_return_pct": 2.36,
+    "account_starts_median_pct": 20.715,
+    "corrected_account_starts_median_pct": 5.015000000000001,
     "stat.main.q": 0.0052
    },
    "source": {
     "tier": {
+     "file": "design/data/tier_corrections.json",
+     "path": [
+      "corrections",
+      "[row=D|IN_MOTION|ret5_pct|20..999|LOW3]",
+      "corrected_tier"
+     ]
+    },
+    "tier_original": {
      "file": "design/data/asym_map.json",
      "path": [
       "rows",
@@ -6230,6 +6385,369 @@
       "EDGE"
      ]
     },
+    "corrected_trades": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "trades"
+     ]
+    },
+    "corrected_stocks": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "stocks"
+     ]
+    },
+    "corrected_net_per_trade": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "net_r_per_trade"
+     ]
+    },
+    "corrected_own_per_day": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "net_r_per_day",
+      "mean"
+     ]
+    },
+    "corrected_own_per_day_lo": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "net_r_per_day",
+      "lo"
+     ]
+    },
+    "corrected_own_per_day_hi": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "net_r_per_day",
+      "hi"
+     ]
+    },
+    "corrected_excess_per_day": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "excess_per_day",
+      "mean"
+     ]
+    },
+    "corrected_excess_per_day_lo": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "excess_per_day",
+      "lo"
+     ]
+    },
+    "corrected_excess_per_day_hi": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "excess_per_day",
+      "hi"
+     ]
+    },
+    "corrected_q": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "without",
+      "q"
+     ]
+    },
+    "excess_per_day": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "excess_per_day",
+      "mean"
+     ]
+    },
+    "excess_per_day_lo": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "excess_per_day",
+      "lo"
+     ]
+    },
+    "excess_per_day_hi": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "with",
+      "excess_per_day",
+      "hi"
+     ]
+    },
+    "newly_liquid_share_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "rows",
+      "[key=MOTION_20]",
+      "newly_liquid_share_pct"
+     ]
+    },
+    "rows_passing_before": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "tiers_with",
+      "EDGE"
+     ]
+    },
+    "rows_passing_after": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "tiers_without",
+      "EDGE"
+     ]
+    },
+    "k10.trades": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "trades"
+     ]
+    },
+    "k10.tier": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "tier_rule",
+      "asym_core.boot",
+      "tier"
+     ]
+    },
+    "k10.own_per_day_mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "own_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "k10.own_per_day_lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "own_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "k10.own_per_day_hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10",
+      "own_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "k20.trades": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "trades"
+     ]
+    },
+    "k20.tier": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "tier_rule",
+      "asym_core.boot",
+      "tier"
+     ]
+    },
+    "k20.own_per_day_mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "own_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "k20.own_per_day_lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "own_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "k20.own_per_day_hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K20",
+      "own_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "k40.trades": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "trades"
+     ]
+    },
+    "k40.tier": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "tier_rule",
+      "asym_core.boot",
+      "tier"
+     ]
+    },
+    "k40.own_per_day_mean": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "own_per_day",
+      "asym_core_boot",
+      "mean"
+     ]
+    },
+    "k40.own_per_day_lo": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "own_per_day",
+      "asym_core_boot",
+      "lo"
+     ]
+    },
+    "k40.own_per_day_hi": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40",
+      "own_per_day",
+      "asym_core_boot",
+      "hi"
+     ]
+    },
+    "account_return_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "with",
+      "return_pct"
+     ]
+    },
+    "corrected_account_return_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "without",
+      "return_pct"
+     ]
+    },
+    "account_starts_median_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "with",
+      "starts_median_pct"
+     ]
+    },
+    "corrected_account_starts_median_pct": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "portfolios",
+      "lanes",
+      "MOTION_20",
+      "without",
+      "starts_median_pct"
+     ]
+    },
     "stat.main.q": {
      "file": "design/data/asym_map.json",
      "path": [
@@ -6247,11 +6765,34 @@
       "[id=D|IN_MOTION|ret5_pct|20..999|LOW3]",
       "id"
      ]
+    },
+    "10": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K10"
+     ]
+    },
+    "40": {
+     "file": "design/data/first_entry_check_s12_audit.json",
+     "path": [
+      "study1",
+      "MOTION_20",
+      "without_K40"
+     ]
     }
    },
    "kind": "study1",
-   "caveat": "Rests on five stocks in one window of history; inside any one market state its result is not clear of zero; with a different stop the same signals make about nothing.",
-   "short": "Stocks up 20% or more in five sessions: +0.16 per ₹1 risked a trade, but five stocks carry it (−0.02 without).",
+   "caveat": "Before the newly-liquid correction: 716 trades in 311 stocks, +0.16 a trade, own +0.19 a day (+0.04 to +0.44), read then as passing the pre-set rule; five stocks carried 84.1% of that gain (−0.02 a trade without them) and a stop one normal day wide made about nothing (+0.00 a day). The downgrade holds when newly liquid means the first 10 or 40 evenings. One window of history. Correction, 16 Nov 2026: tier EDGE to LEAD. 19.4% of its 716 trades were in stocks newly on the liquid list; without them its own result a day is +0.08 (−0.07 to +0.29), no longer clear of zero, and as one account it returned +2.4% (was +26.1%; median of ten starts +5.0%, was +20.7%). Setups passing the pre-set rule: 0 (was 1).",
+   "correction": "Correction, 16 Nov 2026: tier EDGE to LEAD. 19.4% of its 716 trades were in stocks newly on the liquid list; without them its own result a day is +0.08 (−0.07 to +0.29), no longer clear of zero, and as one account it returned +2.4% (was +26.1%; median of ten starts +5.0%, was +20.7%). Setups passing the pre-set rule: 0 (was 1).",
+   "correction_source": {
+    "file": "design/data/tier_corrections.json",
+    "audit_commit": "9596453",
+    "check": "design/data/first_entry_check_s12.json",
+    "audit": "design/data/first_entry_check_s12_audit.json"
+   },
+   "short": "Up 20% in five sessions: +0.12 per ₹1 risked a trade minus newly liquid stocks; own result not clear of zero.",
    "stats": {
     "main": {
      "q": "stat.main.q",
@@ -6304,6 +6845,39 @@
       },
       "note": "effective sample 126 of 224 evenings (evenings that move together counted once), from the per-evening series in design/data/series/asym_map_series.json"
      }
+    },
+    "corrected": {
+     "q": "corrected_q",
+     "q_line": 0.1,
+     "q_note": "",
+     "n": "corrected_trades",
+     "unit": "trades",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    },
+    "k10": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: a definition check of the row, outside the many-tests family",
+     "n": "k10.trades",
+     "unit": "trades",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    },
+    "k40": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: a definition check of the row, outside the many-tests family",
+     "n": "k40.trades",
+     "unit": "trades",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
     }
    }
   },
@@ -8280,6 +8854,9 @@
     "LEARNED_TOP20.own_per_day": -0.1373,
     "LEARNED_TOP20.own_per_day_lo": -0.2505,
     "LEARNED_TOP20.own_per_day_hi": 0.0571,
+    "study1_rows_passing": 0,
+    "study1_rows_passing_before": 1,
+    "study1_rows_total": 487,
     "stat.S1.q": 0.4613,
     "stat.S1.n": 193,
     "stat.S2.q": 0.4613,
@@ -8944,6 +9521,29 @@
       "hi"
      ]
     },
+    "study1_rows_passing": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "tiers_without",
+      "EDGE"
+     ]
+    },
+    "study1_rows_passing_before": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "tiers_with",
+      "EDGE"
+     ]
+    },
+    "study1_rows_total": {
+     "file": "design/data/asym_map.json",
+     "path": [
+      "_meta",
+      "rows_total"
+     ]
+    },
     "stat.S1.q": {
      "file": "design/data/explosion_signs.json",
      "path": [
@@ -9102,7 +9702,7 @@
     "LEARNED_TOP20": "learned score, top 20 a day"
    },
    "kind": "study2",
-   "caveat": "Each list's own result is measured on a buy-stop above the evening's high; the learned score's lead disappears against a control with the same stop width.",
+   "caveat": "Each list's own result is measured on a buy-stop above the evening's high; the learned score's lead disappears against a control with the same stop width. Across the replay studies, 0 of 487 measured setups of study 1 pass its pre-set rule after the 16 Nov correction (1 before it).",
    "short": "None of the nine lists fixed in advance made money; four beat a random stock.",
    "stats": {
     "S1": {
@@ -12120,7 +12720,10 @@
     "FULL_VCP_PN.tier": "cannot be judged: 6 events",
     "pools": 43,
     "pools_making_money": 0,
-    "pools_beating_random": 1
+    "pools_beating_random": 1,
+    "study1_rows_passing": 0,
+    "study1_rows_passing_before": 1,
+    "study1_rows_total": 487
    },
    "source": {
     "STAGE12.tier": {
@@ -12487,10 +13090,34 @@
       "tiers"
      ],
      "count": "BEATS RANDOM ONLY"
+    },
+    "study1_rows_passing": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "tiers_without",
+      "EDGE"
+     ]
+    },
+    "study1_rows_passing_before": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "tiers_with",
+      "EDGE"
+     ]
+    },
+    "study1_rows_total": {
+     "file": "design/data/asym_map.json",
+     "path": [
+      "_meta",
+      "rows_total"
+     ]
     }
    },
    "terms": {},
    "kind": "study3",
+   "caveat": "Across the replay studies, 0 of 487 measured setups of study 1 pass its pre-set rule after the 16 Nov correction (1 before it).",
    "short": "Of 43 factor pools fixed in advance, 0 made money; 1 beat a random stock on a short window."
   },
   "combo_tonight": {
@@ -20036,12 +20663,12 @@
     ]
    },
    "as_of": "2026-11-13",
-   "headline": "Nothing clears the bar tonight: no names sit under the one setup that made money in the replay (a gain resting on five stocks), 911 sit under setups that only beat a random stock (counted, not listed), and the explosion watch lists no names because no list made money.",
+   "headline": "Nothing clears the bar tonight: 0 of 487 measured setups of study 1 pass its pre-set rule after the newly-liquid correction (1 before it), so no names are listed; 911 sit under setups that only beat a random stock (counted, not listed), and the explosion watch lists no names because no list made money.",
    "verdict": "not_measured",
    "numbers": {
     "board_edge_names": 0,
     "board_lead_names": 911,
-    "board_lead_rows": 98,
+    "board_lead_rows": 99,
     "board_plain": "beats a random stock; has not been shown to make money; too broad to be a list",
     "watch_headline": "No list makes money on this evidence: no names are listed. S4, S5, S6, LEARNED_TOP20 beat the same order on a random stock but have not been shown to make money.",
     "watch.S1.names_tonight": 10,
@@ -20061,7 +20688,10 @@
     "watch.S8.names_tonight": 5,
     "watch.S8.tier": "NOTHING",
     "watch.LEARNED_TOP20.names_tonight": 20,
-    "watch.LEARNED_TOP20.tier": "BEATS RANDOM ONLY"
+    "watch.LEARNED_TOP20.tier": "BEATS RANDOM ONLY",
+    "study1_rows_passing": 0,
+    "study1_rows_passing_before": 1,
+    "study1_rows_total": 487
    },
    "source": {
     "board_edge_names": {
@@ -20241,6 +20871,29 @@
       "LEARNED_TOP20",
       "label"
      ]
+    },
+    "study1_rows_passing": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "tiers_without",
+      "EDGE"
+     ]
+    },
+    "study1_rows_passing_before": {
+     "file": "design/data/first_entry_check_s12.json",
+     "path": [
+      "study1",
+      "tiers_with",
+      "EDGE"
+     ]
+    },
+    "study1_rows_total": {
+     "file": "design/data/asym_map.json",
+     "path": [
+      "_meta",
+      "rows_total"
+     ]
     }
    },
    "terms": {},
@@ -20256,7 +20909,7 @@
     "S8": "past exploder near its trigger",
     "LEARNED_TOP20": "learned score, top 20 a day"
    },
-   "short": "Nothing clears the bar tonight: no names under the one setup that made money (it rests on five stocks)."
+   "short": "Nothing clears the bar tonight: 0 of 487 setups pass after the newly-liquid correction (1 before)."
   }
  }
 }

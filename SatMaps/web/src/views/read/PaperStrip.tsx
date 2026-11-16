@@ -63,7 +63,8 @@ export function useCohorts(on: boolean): J | null | undefined {
   return v;
 }
 
-export function PaperStrip({ el = "RD-PAPER", cohorts = false }: { el?: string; cohorts?: boolean }) {
+/** notes: one extra plain line under a group, keyed by group key (the PROOF page passes the 16 Nov correction line for the leader lanes) */
+export function PaperStrip({ el = "RD-PAPER", cohorts = false, notes }: { el?: string; cohorts?: boolean; notes?: Partial<Record<string, string>> }) {
   const f = usePaper(), C = useCohorts(cohorts);
   if (!f) return <p className="dc-empty" data-el={el} data-kind="loading">Paper ledgers loading…</p>;
   const G = paperGroups(f), lanes = G.flatMap((g) => g.lanes ?? []), closed = lanes.reduce((a, l) => a + l.closed, 0);
@@ -88,6 +89,7 @@ export function PaperStrip({ el = "RD-PAPER", cohorts = false }: { el?: string; 
                   <span className="pc-sea-v">{co.seasonedClosed} of {l.need}{co.newlyWaiting > 0 ? <em className="pc-new"> · {co.newlyWaiting} new</em> : null}</span></>}
               </div>); }) : <p className="dc-empty" data-missing="1">Ledger not built ({g.file}).</p>}
             {g.note && <p className="rd-pg-note" data-el={`${el}-STALE`}>{g.note}</p>}
+            {notes?.[g.key] && <p className="rd-pg-note" data-el={`${el}-CORR`} data-group={g.key}>{notes[g.key]}</p>}
           </div>))}
       </div>
     </div>);

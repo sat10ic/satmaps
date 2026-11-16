@@ -20,21 +20,28 @@ const clamp = (v: number, [a, b]: [number, number]) => ((Math.max(a, Math.min(b,
 const pct = (v: number | null, d = 1) => (v == null ? "–" : `${v.toFixed(d)}%`);
 const day = (iso?: string | null) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 
-/* ---- the statistics stamp: the study's own q against 0.10 (or "not corrected"), and the count with its unit; the effective sample needs a
-   per-evening series no stored result keeps, so the count is labelled "(raw count)", never an effective sample (hover says why); under 30: too few
-   to judge ---- */
-export interface StatDoc { q: string | null; q_line: number; q_note: string; n: string | null; unit: string; n_eff: number | null; n_eff_note: string; too_few: boolean }
+/* ---- the statistics stamp: the study's own q against 0.10 (or "not corrected"), and the count with its unit. Where the study stores the
+   per-evening series (stats.<k>.effective, 57 rows of studies 1 and 2), the pill prints the effective sample in evenings and "not enough to judge"
+   follows it; elsewhere the count is labelled "(raw count)", never an effective sample (hover says why); under 30: too few to judge ---- */
+export interface StatDoc { q: string | null; q_line: number; q_note: string; n: string | null; unit: string; n_eff: number | null; n_eff_note: string; too_few: boolean; effective?: Effective }
+/** the real effective sample where the study stores the per-evening series (16 Nov 2026, build_series_sidecars.py; stats.<k>.effective) */
+export interface Effective { n_eff: number; rho: number; n_evenings: number; too_few: boolean; note: string }
+const effN = (e: Effective) => Math.round(e.n_eff);
+const fewOf = (s: StatDoc) => (s.effective ? s.effective.too_few : s.too_few);
+/** the count part of a pill: "142 trades · effective sample 124 evenings" where an effective sample exists, else "142 trades (raw count)" */
+const countWords = (n: number, s: StatDoc) => (s.effective ? `${fmtN(n)} ${s.unit} · effective sample ${effN(s.effective)} evenings` : `${fmtN(n)} ${s.unit} (raw count)`) + (fewOf(s) ? ": not enough to judge" : "");
 const qWord = (q: number | null, line: number) => (q == null ? "not corrected" : `q ${q < 0.01 ? q.toFixed(3) : q.toFixed(2)} ${q <= line ? "≤" : ">"} 0.10`);
 const qTip = (q: number | null, note: string) => (q == null ? `${note}.` : `Many-tests q ${q}: ${q <= 0.1 ? "at or under" : "over"} the 0.10 line (Benjamini-Hochberg, inside the study's own family of tests).`);
+const effTip = (n: number, unit: string, e: Effective) => `${fmtN(n)} ${unit}; effective sample ${effN(e)} of ${fmtN(e.n_evenings)} evenings (evenings that move together counted once; lag-1 correlation ${e.rho.toFixed(2)})${e.too_few ? ": under 30, not enough to judge" : ""}. ${e.note}.`;
 const nTip = (n: number, unit: string, note: string) => `${fmtN(n)} ${unit}, a raw count${n < 30 ? " (under 30: too few to judge)" : ""}. Effective sample not yet computed: ${note}.`;
 export function Stamp({ f, k = "main" }: { f: F; k?: string }) {
   const s = (f as (FindingDoc & { stats?: Record<string, StatDoc> }) | undefined)?.stats?.[k];
   if (!f || !s) return null;
   const q = s.q ? nv(f, s.q) : null, n = s.n ? nv(f, s.n) : null, pass = q != null && q <= s.q_line;
   return (
-    <span className="lw-st" data-stamp={k} data-finding-stamp={f.id} data-q={q ?? ""} data-q-key={s.q ?? ""} data-n={n ?? ""} data-n-key={s.n ?? ""} data-unit={s.unit} data-too-few={s.too_few ? "1" : ""} data-neff="">
-      <em className={`lw-pill is-${q == null ? "none" : pass ? "pass" : "fail"}${s.too_few ? " is-few" : ""}`} data-share="label" title={[qTip(q, s.q_note), n != null ? nTip(n, s.unit, s.n_eff_note) : ""].join(" ")}>
-        <span className="lw-q">{qWord(q, s.q_line)}</span>{n != null && <span className="lw-n"> · {fmtN(n)} {s.unit} (raw count){s.too_few ? ": not enough to judge" : ""}</span>}
+    <span className="lw-st" data-stamp={k} data-finding-stamp={f.id} data-q={q ?? ""} data-q-key={s.q ?? ""} data-n={n ?? ""} data-n-key={s.n ?? ""} data-unit={s.unit} data-too-few={fewOf(s) ? "1" : ""} data-neff={s.effective ? s.effective.n_eff : ""}>
+      <em className={`lw-pill is-${q == null ? "none" : pass ? "pass" : "fail"}${fewOf(s) ? " is-few" : ""}`} data-share="label" title={[qTip(q, s.q_note), n != null ? (s.effective ? effTip(n, s.unit, s.effective) : nTip(n, s.unit, s.n_eff_note)) : ""].join(" ")}>
+        <span className="lw-q">{qWord(q, s.q_line)}</span>{n != null && <span className="lw-n"> · {countWords(n, s)}</span>}
       </em>
     </span>);
 }
@@ -42,12 +49,13 @@ export function Stamp({ f, k = "main" }: { f: F; k?: string }) {
 export function StampPair({ f, a, b }: { f: F; a: string; b: string }) {
   const S = (f as (FindingDoc & { stats?: Record<string, StatDoc> }) | undefined)?.stats, sa = S?.[a], sb = S?.[b];
   if (!f || !sa || !sb) return null;
-  const qa = sa.q ? nv(f, sa.q) : null, qb = sb.q ? nv(f, sb.q) : null, na = sa.n ? nv(f, sa.n) : null, nb = sb.n ? nv(f, sb.n) : null, few = sa.too_few || sb.too_few;
+  const qa = sa.q ? nv(f, sa.q) : null, qb = sb.q ? nv(f, sb.q) : null, na = sa.n ? nv(f, sa.n) : null, nb = sb.n ? nv(f, sb.n) : null, few = fewOf(sa) || fewOf(sb);
+  const both = !!(sa.effective && sb.effective);
   const qt = qa === qb ? qWord(qa, sa.q_line) : `${qWord(qa, sa.q_line)} / ${qWord(qb, sb.q_line)}`;
   return (
-    <span className="lw-st" data-stamp={`${a}|${b}`} data-finding-stamp={f.id} data-q={`${qa ?? ""}|${qb ?? ""}`} data-q-key={`${sa.q ?? ""}|${sb.q ?? ""}`} data-n={`${na ?? ""}|${nb ?? ""}`} data-n-key={`${sa.n ?? ""}|${sb.n ?? ""}`} data-unit={sa.unit} data-too-few={few ? "1" : ""} data-neff="">
+    <span className="lw-st" data-stamp={`${a}|${b}`} data-finding-stamp={f.id} data-q={`${qa ?? ""}|${qb ?? ""}`} data-q-key={`${sa.q ?? ""}|${sb.q ?? ""}`} data-n={`${na ?? ""}|${nb ?? ""}`} data-n-key={`${sa.n ?? ""}|${sb.n ?? ""}`} data-unit={sa.unit} data-too-few={few ? "1" : ""} data-neff={`${sa.effective?.n_eff ?? ""}|${sb.effective?.n_eff ?? ""}`}>
       <em className={`lw-pill is-${qa == null && qb == null ? "none" : (qa ?? 1) <= sa.q_line || (qb ?? 1) <= sb.q_line ? "pass" : "fail"}${few ? " is-few" : ""}`} data-share="label" title={[qTip(qa, sa.q_note), na != null ? nTip(na, sa.unit, sa.n_eff_note) : "", qb !== qa ? qTip(qb, sb.q_note) : "", nb != null ? nTip(nb, sb.unit, sb.n_eff_note) : ""].filter(Boolean).join(" ")}>
-        <span className="lw-q">{qt}</span>{na != null && nb != null && <span className="lw-n"> · {fmtN(na)} / {fmtN(nb)} {sa.unit} (raw count){few ? ": not enough to judge" : ""}</span>}
+        <span className="lw-q">{qt}</span>{na != null && nb != null && <span className="lw-n"> · {fmtN(na)} / {fmtN(nb)} {sa.unit}{both ? ` · effective sample ${effN(sa.effective!)} / ${effN(sb.effective!)} evenings` : sa.effective || sb.effective ? ` · effective sample ${sa.effective ? effN(sa.effective) : "raw count"} / ${sb.effective ? effN(sb.effective) : "raw count"}` : " (raw count)"}{few ? ": not enough to judge" : ""}</span>}
       </em>
     </span>);
 }

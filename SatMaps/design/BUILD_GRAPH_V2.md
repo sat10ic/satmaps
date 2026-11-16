@@ -24,6 +24,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | STUDY_EXPLOSION_SIGNS | AR | Upper-circuit precursor study: what explosive days showed the evening before; explosion_watch nightly | — | DONE |
 | STUDY_FOLLOWUP_A1_A3 | AR | Follow-up tests A1-A3 (pre-registered, exploratory) and the who-is-buying forward lanes (PI, PS_FII); local 2010 runner written | STUDY_COMBINED_FACTORS | DONE |
 | STUDY_RIDE_THE_WAVE | AR | Ride the wave: 96 management recipes x 6 volatile pools (pre-registered, exploratory) and its six forward lanes with the finality guard | STUDY_COMBINED_FACTORS | DONE |
+| TIER_CORRECTION_MOTION_20 | AR | Dated tier correction: MOTION_20 (in motion, up 20%+ in 5 sessions) EDGE -> LEAD after the first-entry check; no setup is called "made money" | FIRST_ENTRY_CHECK_STUDIES_1_2, STUDY_ASYM_MAP | DONE |
 | UX_OVERHAUL_2026_11 | UX | UI/UX overhaul for a beginner trader: every datapoint kept, re-visualized; verdict words on screens, evidence on hover/LAB | — | SUPERSEDED |
 | UX_P0_DATA_TRUTH | UX | UX-P0 data truth: lane rows without entry/stop (EP 74/141, WASHOUT 9/19 unresolvable), lanes freeze despite later nightly failures, 'need EXPANDING while EXPANDING' bug, IPO 'Expired' (H4), LAB failure source | — | DONE |
 | V00B | P-1 | Freeze professional working-surface routes, disclosure tiers and state model | V00A | DONE |
@@ -304,6 +305,12 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - 576 cells; BH q <= 0.10: 0; registered support rule: 0; no recipe called an edge (RIDE_THE_WAVE_2026-11-14.md:15); independent audit (TASKS.md:61-73 @287046b)
 - paper_ledger_wave.py: six lanes frozen before any signal, read rule in file and JSON, finality guard (fingerprint fecb515537d23480); in cloud_sync step 8; independent audits (TASKS.md:13-18, 34-42, 51-60 @287046b)
+
+### TIER_CORRECTION_MOTION_20 — Dated tier correction: MOTION_20 (in motion, up 20%+ in 5 sessions) EDGE -> LEAD after the first-entry check; no setup is called "made money"
+
+- Correction layer generated from the audited check (web/tools/build_tier_corrections.py -> design/data/tier_corrections.json, 125 figures by key path; absent file = no change, unknown row id or stale original tier = hard error; test 168 checks)
+- Engine (poly_read.json), board (asym_board.json), findings (findings.json), LAB, Tonight's read, DESK and the consolidated report carry the corrected tier with the original kept and dated
+- Original study files untouched (md5 = HEAD); forward lanes unchanged (paper_ledger_asym.py frozen; MOTION_20 lane is now the test)
 
 ### UX_OVERHAUL_2026_11 — UI/UX overhaul for a beginner trader: every datapoint kept, re-visualized; verdict words on screens, evidence on hover/LAB
 

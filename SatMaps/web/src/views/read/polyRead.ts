@@ -13,7 +13,12 @@ export interface Cell {
   explosion_next_day?: { p_next_day_pct?: number; p_pct?: number; lift?: number; bin?: string };
   tonight_state?: { state: string; days?: number; trades?: number; net_r_per_trade?: number; net_r_per_day?: Band; excess_over_random_per_day?: Band; note: string };
   window?: string;
+  /** a dated tier correction applied by the builder on top of the audited study file (design/data/tier_corrections.json) */
+  correction?: TierCorrection; original?: { tier: string | null; tier_words: string; tier_class: string; trades?: number; net_r_per_day?: Band; excess_over_random_per_day?: Band; net_r_per_trade?: number };
 }
+export interface TierCorrection { date: string; original_tier: string; corrected_tier: string; short: string; original_short: string; reason: string; file: string; source: string; audit_commit: string; note: string; not_corrected: string[];
+  concentration_after?: { top5_stocks: string[]; net_r_per_trade_without_top5: number; net_r_per_day_without_top5: number; top5_share_of_gross_r: null; note: string } }
+export interface BoardCorrection { playbooks: string[]; names: string[]; date: string; playbook?: string; name?: string; face?: string; routed_tonight?: number; routed_stop_too_wide?: number; wide_note?: string | null; headline_part?: string; legend_money?: string; note: string }
 export interface Plan {
   entry_kind: string; status: string; trigger: number | null; reference_entry: number; stop: number; risk_pct: number; plus3r?: number; shares?: number;
   position_rs?: number; risk_rs?: number; reason?: string; entry_note?: string; stop_rule: string; exit: string;
@@ -40,6 +45,7 @@ export interface PolyRead {
     market_state: string; matrix: Record<string, Record<StateKey, Cell>>;
     shown_to_make_money: { header: string; names: (string | { sym: string })[]; count: number; routed_but_stop_too_wide: number; why_empty: string };
     nothing_to_do: boolean; nothing_to_do_sentence: string; rows_counted: number;
+    correction?: BoardCorrection;
   };
   rows: PolyRow[];
 }

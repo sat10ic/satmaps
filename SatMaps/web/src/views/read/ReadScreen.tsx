@@ -26,7 +26,7 @@ export function ReadScreen({ onNav }: { onNav: (t: string) => void }) {
   return (
     <div className="satmaps-app dc-root" data-screen="read-clean" data-look="clean">
       <div className="sm-root"><Masthead current="read" onNav={onNav} /></div>
-      <HonestyLine screen="read" el="RD-HON" what="which playbook each stock is in tonight and what its record says" doText="act only where the record made money" files={["poly_read.json"]} primary="poly_read.json" />
+      <HonestyLine screen="read" el="RD-HON" what="which playbook each stock is in tonight and what its record says" doText="act only on a record shown to make money; since the 16 Nov correction there is none, so the forward-paper lanes are the test" files={["poly_read.json"]} primary="poly_read.json" />
       {P === undefined ? <main className="dc rd" data-el="RD" data-kind="loading"><p className="dc-empty">Loading tonight’s read…</p></main>
         : !P ? <main className="dc rd" data-el="RD" data-missing="1"><h1>Tonight’s read</h1><p className="dc-empty" data-missing="1">Tonight’s read is not built (poly_read.json). It is written by the evening run (web/tools/build_poly_read.py).</p><Card title="Forward paper" el="RD-PAPER-CARD"><PaperStrip /></Card></main>
         : <ReadBody P={P} onOpen={setOpen} />}
@@ -108,9 +108,12 @@ function cellTitle(name: string, st: string, c: Cell, pooled: boolean) {
   const lines = [`${name}, ${pooled ? "all market states pooled" : `${st} market`}: ${c.tier_words}.`, `Scope: ${c.scope}.`];
   if (c.tested && c.net_r_per_day && c.excess_over_random_per_day) lines.push(`Own result: ${sg(c.net_r_per_day.mean)} per ₹1 risked a day (likely range ${sg(c.net_r_per_day.lo)} to ${sg(c.net_r_per_day.hi)}, ${c.net_r_per_day.days} days, ${c.trades?.toLocaleString("en-IN")} trades).`, `Against a random stock: ${sg(c.excess_over_random_per_day.mean)} a day (${sg(c.excess_over_random_per_day.lo)} to ${sg(c.excess_over_random_per_day.hi)}).`);
   const ts = c.tonight_state;
-  if (ts?.net_r_per_day) lines.push(`Inside ${ts.state} markets only: ${sg(ts.net_r_per_day.mean)} a day (${sg(ts.net_r_per_day.lo)} to ${sg(ts.net_r_per_day.hi)}, ${ts.days} days).`);
+  if (ts?.net_r_per_day) lines.push(`Inside ${ts.state} markets only${c.correction ? ", before the correction" : ""}: ${sg(ts.net_r_per_day.mean)} a day (${sg(ts.net_r_per_day.lo)} to ${sg(ts.net_r_per_day.hi)}, ${ts.days} days).`);
   else if (ts && typeof ts.net_r_per_trade === "number") lines.push(`Inside ${ts.state} markets only: ${sg(ts.net_r_per_trade)} per ₹1 risked a trade over ${ts.trades} trades (${ts.note}).`);
-  if (c.concentration) lines.push(`Its five best stocks (${c.concentration.top5_stocks.join(", ")}) carry ${(c.concentration.top5_share_of_gross_r * 100).toFixed(1)}% of the gain; without them ${sg(c.concentration.net_r_per_trade_without_top5, 4)} per ₹1 risked a trade.`);
+  if (c.correction) lines.push(`Corrected ${dayShort(c.correction.date)}: was "${c.correction.original_short}" (${c.original?.trades?.toLocaleString("en-IN") ?? "?"} trades) before stocks newly on the liquid list were removed; ${c.correction.reason}`);
+  if (c.concentration) lines.push(`${c.correction ? "Before the correction, its" : "Its"} five best stocks (${c.concentration.top5_stocks.join(", ")}) carry ${(c.concentration.top5_share_of_gross_r * 100).toFixed(1)}% of the gain; without them ${sg(c.concentration.net_r_per_trade_without_top5, 4)} per ₹1 risked a trade.`);
+  const ca = c.correction?.concentration_after;
+  if (ca) lines.push(`After the correction, its five best stocks (${ca.top5_stocks.join(", ")}): without them ${sg(ca.net_r_per_trade_without_top5, 4)} per ₹1 risked a trade (${sg(ca.net_r_per_day_without_top5, 4)} a day); the check stores no share of the gain for the corrected row.`);
   const en = c.explosion_next_day, pn = en?.p_next_day_pct ?? en?.p_pct;
   if (en && typeof pn === "number" && typeof en.lift === "number") lines.push(`Odds of a 10%+ day next session: ${pn.toFixed(2)}% (${en.lift.toFixed(2)}x a random stock-day)${c.tested ? "" : "; no trade record"}.`);
   return lines.join(" ");
@@ -134,7 +137,7 @@ function Board({ P }: { P: PolyRead }) {
               <div key={`${id}-p`} className={`rd-cell is-span is-${TIER_TONE[tc]}`} data-playbook={id} data-states={STATES.join(",")} data-pooled="1" data-tier={c0.tier ?? ""} data-tier-class={tc} data-scope={c0.scope}
                 data-tested={c0.tested ? 1 : 0} data-mean={c0.net_r_per_day?.mean ?? ""} data-lo={c0.net_r_per_day?.lo ?? ""} data-hi={c0.net_r_per_day?.hi ?? ""} data-ex={c0.excess_over_random_per_day?.mean ?? ""} data-trades={c0.trades ?? ""} data-count={n ?? ""}
                 title={cellTitle(name, now, c0, true)} tabIndex={0} style={{ ["--r" as string]: r, ["--nc" as string]: ni + 1, ["--wc" as string]: ni === 0 ? 2 : 1 }}>
-                <span className="rd-cell-w"><i className="rd-dot" aria-hidden="true" /><b data-el="RD-CELL-WORD">{TIER_WORD[tc]}</b><span className="rd-scope" data-el="RD-SCOPE">{scopeFace(c0.scope)}</span></span>
+                <span className="rd-cell-w"><i className="rd-dot" aria-hidden="true" /><b data-el="RD-CELL-WORD">{TIER_WORD[tc]}</b><span className="rd-scope" data-el="RD-SCOPE">{scopeFace(c0.scope)}</span>{c0.correction && <span className="rd-corr" data-el="RD-CORR" data-was={c0.correction.original_tier} data-now={c0.correction.corrected_tier} title={`${c0.correction.note} Was “${c0.correction.original_short}” before it.`}>corrected {dayShort(c0.correction.date)}</span>}</span>
                 {c0.tested && c0.net_r_per_day && c0.excess_over_random_per_day ? <span className="rd-span-t"><Track c={c0} D={D} /></span> : <span className="rd-span-t rd-untested" title="No trade record: the studies hold next-day odds only" aria-label="no trade record">–</span>}
                 <span className="rd-cell-n" data-el="RD-COUNT" title={n != null ? `${n.toLocaleString("en-IN")} stocks tonight` : undefined}>{n != null ? n.toLocaleString("en-IN") : ""}</span>
               </div>];
@@ -154,7 +157,7 @@ function Board({ P }: { P: PolyRead }) {
       <p className="dc-legend rd-key" data-el="RD-KEY">
         <span title="Bar: the record's own result a day, per ₹1 risked, after cost"><i className="rd-k-fill" />own result a day, after cost</span><span title="Whisker: the likely range"><i className="rd-k-whisk" />range</span><span title="Ring: the result against a random stock"><i className="rd-k-ring" />vs random</span>
         <span className="rd-k-sc" title={`Scale ${sg(-D, 1)} to ${sg(D, 1)} per ₹1 risked a day`}>{sg(-D, 1)} to {sg(D, 1)}</span>
-        <span className="rd-kws" data-el="RD-KEY-WORDS">{(["money", "beats", "none", "not_tested"] as TierClass[]).map((k) => <span key={k} className={`rd-kw is-${TIER_TONE[k]}`}><i className="rd-dot" />{TIER_WORD[k]}</span>)}</span>
+        <span className="rd-kws" data-el="RD-KEY-WORDS">{(["money", "beats", "none", "not_tested"] as TierClass[]).map((k) => <span key={k} className={`rd-kw is-${TIER_TONE[k]}`}><i className="rd-dot" />{TIER_WORD[k]}{k === "money" && P.board.correction?.legend_money ? <em className="rd-kw-note" data-el="RD-KEY-MONEY-NOTE">({P.board.correction.legend_money})</em> : null}</span>)}</span>
       </p>
     </section>);
 }
@@ -171,25 +174,35 @@ function Todo({ P, onOpen }: { P: PolyRead; onOpen: (s: string) => void }) {
   const nWide = B.shown_to_make_money.routed_but_stop_too_wide, nMoney = Object.values(B.matrix).filter((row) => tierClassOf(row[now]?.tier, row[now]?.tier_class) === "money").length;
   const face = B.nothing_to_do && nWide > 0 && nWide === wide.length && B.shown_to_make_money.count === 0
     ? `The ${nWide === 1 ? "stock" : `${nWide} stocks`} in ${nMoney === 1 ? "the only record" : `the ${nMoney} records`} that made money need${nWide === 1 ? "s" : ""} ${nWide === 1 ? "a stop" : "stops"} wider than the study tested.` : null;
-  const mx = Math.max(1, ...wide.map((r) => Math.max(r.plan.risk_pct, ceilingOf(r.plan) ?? 0))) * 1.08;
+  /* 16 Nov correction (poly_read.json board.correction): no money record left; the face sentence is the file's, and the names routed to the
+     downgraded playbook with stops over the study's limit stay as description */
+  const C = B.nothing_to_do && B.correction?.face ? B.correction : null;
+  const shown = C ? P.rows.filter((r) => r.playbook.id === C.playbook && !hasPlan(r.plan)) : wide;
+  /* the corrected record's own concentration, as far as the check stores it (no share of the gain): replaces the before-correction 84.1% caveat */
+  const ca = C?.playbook ? B.matrix[C.playbook]?.[now]?.correction?.concentration_after : undefined;
+  const mx = Math.max(1, ...shown.map((r) => Math.max(r.plan.risk_pct, ceilingOf(r.plan) ?? 0))) * 1.08;
   return (
-    <section className="dc-card rd-card rd-todo" data-el="RD-TODO" data-nothing={B.nothing_to_do ? 1 : 0}>
+    <section className="dc-card rd-card rd-todo" data-el="RD-TODO" data-nothing={B.nothing_to_do ? 1 : 0} data-correction={C ? 1 : 0}>
       <header className="dc-card-h"><div><h2>What to do tonight</h2></div><DataDate src={CARD_SRC["RD-TODO"]} /></header>
       {B.nothing_to_do ? <>
-        {face ? <>
+        {C ? <>
+          <p className="rd-todo-say" data-el="RD-TODO-SAY" data-sentence={sentence} data-face="1" data-correction="1" title={`${sentence} ${C.note}`}><b>{head}.</b> {C.face}</p>
+          <details className="rd-todo-full" data-el="RD-TODO-FULL"><summary>In full</summary><p>{sentence}</p></details>
+        </> : face ? <>
           <p className="rd-todo-say" data-el="RD-TODO-SAY" data-sentence={sentence} data-face="1" title={sentence}><b>{head}.</b> {face}</p>
           <details className="rd-todo-full" data-el="RD-TODO-FULL"><summary>In full</summary><p>{sentence}</p></details>
         </> : <p className="rd-todo-say" data-el="RD-TODO-SAY" data-sentence={sentence}><b>{head}</b>{rest.length ? `: ${rest.join(": ")}` : ""}</p>}
-        {wide.length > 0 && <div className="rd-wide" data-el="RD-WIDE" data-n={wide.length}>
-          <p className="rd-wide-h" title="Risk to the stop, as % of the entry, against the study's limit">Risk vs the study’s limit</p>
-          {wide.map((r) => { const c = ceilingOf(r.plan); return (
+        {shown.length > 0 && <div className="rd-wide" data-el="RD-WIDE" data-n={shown.length} data-playbook={C?.playbook ?? ""}>
+          <p className="rd-wide-h" data-el="RD-WIDE-H" title="Risk to the stop, as % of the entry, against the study's limit">{C?.wide_note ?? "Risk vs the study’s limit"}</p>
+          {shown.map((r) => { const c = ceilingOf(r.plan); return (
             <div key={r.sym} className="rd-wide-r" data-sym={r.sym} data-risk={r.plan.risk_pct} data-ceiling={c ?? ""} title={r.plan.reason}>
               <button type="button" className="tn-sym" onClick={() => onOpen(r.sym)}>{r.sym}</button>
               <span className="rd-wide-b"><span><i className="is-risk" style={{ width: `${(r.plan.risk_pct / mx) * 100}%` }} /></span><em>risk {r.plan.risk_pct}%</em></span>
               <span className="rd-wide-b"><span><i className="is-ceil" style={{ width: `${((c ?? 0) / mx) * 100}%` }} /></span><em>limit {c ?? "n/a"}%</em></span>
             </div>); })}
         </div>}
-        {conc && <p className="rd-todo-c" data-el="RD-TODO-CAVEAT" data-share={conc.top5_share_of_gross_r}>Five stocks carry {(conc.top5_share_of_gross_r * 100).toFixed(1)}% of that record’s gain; without them {sg(conc.net_r_per_trade_without_top5)} per ₹1 risked a trade.</p>}
+        {ca && <p className="rd-todo-c" data-el="RD-TODO-CAVEAT" data-after="1" data-wo5={ca.net_r_per_trade_without_top5} title={`After the correction, its five best stocks: ${ca.top5_stocks.join(", ")}; without them ${sg(ca.net_r_per_trade_without_top5, 4)} per ₹1 risked a trade, ${sg(ca.net_r_per_day_without_top5, 4)} a day. The check stores no share of the gain.`}>Still rests on five stocks: {sg(ca.net_r_per_trade_without_top5)} a trade without them.</p>}
+        {!ca && conc && <p className="rd-todo-c" data-el="RD-TODO-CAVEAT" data-share={conc.top5_share_of_gross_r}>Five stocks carry {(conc.top5_share_of_gross_r * 100).toFixed(1)}% of that record’s gain; without them {sg(conc.net_r_per_trade_without_top5)} per ₹1 risked a trade.</p>}
       </> : <>
         <p className="rd-todo-say" data-el="RD-TODO-SAY"><b>{listedRows.length} {listedRows.length === 1 ? "stock fits" : "stocks fit"} a record that made money.</b></p>
         <div className="rd-rows" data-el="RD-TODO-ROWS">{listedRows.map((r) => <Row key={r.sym} r={r} P={P} onOpen={onOpen} max={25} />)}</div>

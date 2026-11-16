@@ -24,7 +24,8 @@ import { AxisChips } from "@/views/clean/FreshCards";
 /* forward paper for the three leader lanes (web/tools/paper_ledger_asym.py) and tonight's board / explosion watch (14 Nov 2026) */
 interface AsymLane { lane: string; rule: string; signals: number; waiting: number; open: number; closed: number; closed_picked: number; mean_r_final_net: number | null; read_at: string }
 interface AsymLedger { _meta: { session: string; first_signal: string; read_rule: string; lanes: Record<string, string> }; summary: AsymLane[] }
-interface AsymBoard { _meta: { session: string }; edge: unknown[]; lead: { names_in_lead_rows_tonight: number; lead_rows: number; plain: string } }
+/* _meta.tiers = the board's tiers after any dated correction; _meta.tier_corrections (16 Nov 2026) keeps the map's own counts and the dates */
+interface AsymBoard { _meta: { session: string; rows_total?: number; tiers?: Record<string, number>; tier_corrections?: { applied?: { date: string; from: string; to: string }[]; tiers_in_map?: Record<string, number> } }; edge: unknown[]; lead: { names_in_lead_rows_tonight: number; lead_rows: number; plain: string } }
 interface ComboPoolFile { _meta: { session: string }; pools: Record<string, { tier: string; words: string; tonight_count: number }> }
 interface WatchFile { _meta: { session: string }; lists: Record<string, { label: string; names_tonight: number; record: string }> }
 
@@ -306,17 +307,21 @@ export function DeskClean({ d: raw, onNav, onOpen, switchTheme, steps, extra }: 
             </div>
           </Card>); })() : null}
 
-          {board && watchF ? (
-          <Card el="DC-TONIGHT-LISTS" span="is-6" title={`Tonight's study lists: ${board.edge.length} names under the one setup that made money (its gain rests on five stocks); the explosion watch lists ${Object.values(watchF.lists).filter((l) => l.label === "MAKES MONEY").length ? "names" : "no names"}`}
-            sub={<>The {day(board._meta.session)} close · the asymmetry board and the explosion watch list names only from a setup or list that made money in the replay</>}>
+          {board && watchF ? (() => { /* the passing-setup count and the correction date come from asym_board.json (_meta.tiers, _meta.tier_corrections), never constants */
+            const nPass = board._meta.tiers?.EDGE ?? null, TC = board._meta.tier_corrections, nBefore = TC?.tiers_in_map?.EDGE ?? null, cd = TC?.applied?.[0]?.date;
+            const num = (n: number) => (n === 1 ? "one" : n.toLocaleString("en-IN")), wMoney = Object.values(watchF.lists).filter((l) => l.label === "MAKES MONEY").length;
+            const passW = nPass == null ? `${board.edge.length} names under a setup that passes the pre-set rule` : `${nPass === 0 ? "no setup passes" : `${num(nPass)} ${nPass === 1 ? "setup passes" : "setups pass"}`} the pre-set rule${cd && nBefore != null && nBefore !== nPass ? ` after the ${dShort(cd)} correction (${num(nBefore)} did before)` : ""}`;
+            return (
+          <Card el="DC-TONIGHT-LISTS" span="is-6" title={`Tonight's study lists: ${passW}, so ${board.edge.length === 0 ? "no names are" : `${board.edge.length} names are`} listed; the explosion watch lists ${wMoney ? "names" : "no names"}`}
+            sub={<span data-el="DC-TONIGHT-LISTS-SUB" data-pass={nPass ?? ""} data-before={nBefore ?? ""} data-date={cd ?? ""}>The {day(board._meta.session)} close · the asymmetry board and the explosion watch list names only from a setup or list whose replay record passed its pre-set rule{nPass === 0 && !wMoney ? "; tonight none does" : ""}</span>}>
             <Finding id="tonight_lists" />
-            <p className="dc-sub" data-el="DC-BOARD-LINE" data-edge={board.edge.length} data-lead={board.lead.names_in_lead_rows_tonight}>Board: {board.edge.length} names under that setup; {board.lead.names_in_lead_rows_tonight.toLocaleString("en-IN")} names under {board.lead.lead_rows} setups the board marks: {board.lead.plain.replace(/; /g, ", ")}.</p>
+            <p className="dc-sub" data-el="DC-BOARD-LINE" data-edge={board.edge.length} data-lead={board.lead.names_in_lead_rows_tonight}>Board: {board.edge.length} names under a passing setup; {board.lead.names_in_lead_rows_tonight.toLocaleString("en-IN")} names under {board.lead.lead_rows} setups the board marks: {board.lead.plain.replace(/; /g, ", ")}.</p>
             {cpool?.pools && (() => { const ps = Object.values(cpool.pools), money = ps.filter((x) => x.tier === "MAKES MONEY"), beat = ps.filter((x) => x.tier === "BEATS RANDOM ONLY"), cant = ps.filter((x) => x.tier.startsWith("cannot")); return (
               <p className="dc-sub" data-el="DC-COMBO-POOLS" data-pools={ps.length} data-money={money.length} data-beat={beat.length} data-cannot={cant.length} data-names={ps.reduce((a, x) => a + x.tonight_count, 0)}>
                 Factor pools on the {day(cpool._meta.session)} close: {ps.length} pools, {money.length} made money in the replay, so no names are listed; {beat.map((x) => `${x.words} beats a random stock (${x.tonight_count} names tonight, counted)`).join("; ") || "none beats a random stock"}; {cant.length} too small to judge; the rest no advantage shown.</p>); })()}
             <Finding id="combo_tonight" />
             <div className="dc-wl" data-el="DC-WATCH-LISTS">{Object.entries(watchF.lists).map(([k, l]) => <span key={k} className="dc-wl-r" data-list={k} data-names={l.names_tonight} data-label={l.label}><b>{FND?.findings?.list_tiers?.names?.[k] ?? "a list"}</b><em data-share="label">{l.names_tonight} names tonight, none listed · {l.record}</em></span>)}</div>
-          </Card>) : null}
+          </Card>); })() : null}
 
           {tab === "all" ? <SecHead kind="nightly" el="DC-SEC-NIGHTLY-2" /> : null}
           <Card el="DC-ROUTER" span="is-12" title="Tonight’s market state decides which rules run" sub={<>One square per rule, in four coach lanes · the state switches rules on and off and changes how a trade is managed · flip the state to see the other playbook · coach rules are untested here: they point attention, the edge card below is the evidence</>}>

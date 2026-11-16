@@ -4,7 +4,8 @@
 //  3. each lane's seasoned-only closed count and newly-liquid rows waiting = web/public/data/paper_read_cohorts.json rows (ledger, lane, window);
 //  4. the rule line is printed once; the who-is-buying group carries its stale-feed note when its feeds are dated;
 //  5. the cohort file missing: one plain line, every lane and bar still drawn, no page error;
-//  6. Tonight's read keeps the plain strip (no cohort bars); 390 px: no sideways scroll; dark theme renders.
+//  6. Tonight's read keeps the plain strip (no cohort bars); 390 px: no sideways scroll; dark theme renders;
+//  7. 16 Nov correction: one line under the leader lanes, dated from poly_read.json board.correction.
 // Usage (from SatMaps/): UX_BASE=http://127.0.0.1:5300 [UX_OUT=<dir for 1600 light/dark captures>] node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_paper_clean.cjs
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -50,6 +51,11 @@ const J = (x) => JSON.stringify(x);
   check(await P.locator('[data-el=PP-PAPER-RULE]').count() === 1 && /counts only if it passes on all its trades and on seasoned stocks alone/.test(rule), 'the rule in one line, once', rule);
   const fd = pw?._meta?.feeds;
   check(!fd || /Feeds stale/.test((got.find((g) => g.file === 'paper_ledger_who.json') || {}).note || ''), 'who-is-buying lanes carry the stale-feed note');
+  // 16 Nov tier correction: one line under the leader lanes, dated from poly_read.json board.correction
+  const BC = D('poly_read.json')?.board?.correction;
+  const corr = await P.$$eval('[data-el=PP-PAPER-CORR]', (e) => e.map((x) => ({ g: x.dataset.group, file: x.closest('.rd-pg')?.dataset.file, t: x.textContent })));
+  check(BC ? corr.length === 1 && corr[0].g === 'asym' && corr[0].file === 'paper_ledger_asym.json' && corr[0].t === `The replay result these lanes test was downgraded on ${dd(BC.date)}; these lanes are now the test.` : corr.length === 0,
+    'leader lanes: one line saying the replay result they test was downgraded (date from poly_read.json) and the lanes are now the test', corr);
   if (OUT) { fs.mkdirSync(OUT, { recursive: true }); await P.screenshot({ path: path.join(OUT, 'paper_1600_light.png'), fullPage: true }); }
   await P.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark')); await P.waitForTimeout(400);
   const bg = await P.evaluate(() => getComputedStyle(document.querySelector('.dc-root') || document.body).backgroundColor);
@@ -62,7 +68,7 @@ const J = (x) => JSON.stringify(x);
     'cohort file missing: one plain line, every lane still drawn, no cohort bars');
   await M.close();
   const R = await open('/?desk=clean#read');
-  check(await R.locator('[data-el=RD-PAPER]').count() === 1 && await R.locator('[data-el=RD-PAPER] .pc-sea-b, [data-el=RD-PAPER-RULE]').count() === 0, "Tonight's read keeps the plain strip (no cohort bars)");
+  check(await R.locator('[data-el=RD-PAPER]').count() === 1 && await R.locator('[data-el=RD-PAPER] .pc-sea-b, [data-el=RD-PAPER-RULE], [data-el=RD-PAPER-CORR]').count() === 0, "Tonight's read keeps the plain strip (no cohort bars, no extra line)");
   await R.close();
   const S = await open('/?desk=clean#paper', 390); const ov = await S.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   check(ov[0] <= ov[1], '390: no sideways page scroll', ov); await S.close();

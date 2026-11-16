@@ -19,6 +19,7 @@ from stalk_core import score_day, PUB, DATA, TOP_N
 from panel_fixed import load_panel, PRICE_LOADER   # adjusted chain carried across missing sessions (15 Nov 2026)
 import engine_rules as ER
 import asym_core as A
+import build_tier_corrections as TC   # dated tier corrections on top of asym_map.json (16 Nov 2026); the map stays as audited
 MAP, OUT = DATA / "asym_map.json", PUB / "asym_board.json"
 GEOMETRY_N, GEO_BELOW, GEO_ROOM = 25, 1.0, 5.0
 r2 = lambda x, n=2: None if x is None or not np.isfinite(x) else round(float(x), n)
@@ -64,9 +65,27 @@ def tonight_members(P, t, S, Sprev, rows_pass, uni, ty, tv, ctx):
     return out
 
 
+def apply_corrections(mm, rows, corrs):
+    """(map _meta, {row id: row}) with the dated tier corrections applied to copies; the loaded study rows are never edited in place.
+    No corrections -> the same objects back. A correction for a row id not in the map -> SystemExit."""
+    if not corrs: return mm, rows
+    mm = dict(mm, edge_rows=list(mm["edge_rows"]), lead_rows=list(mm["lead_rows"]), tiers=dict(mm["tiers"])); rows = dict(rows)
+    for c in corrs:
+        rid, a, b = c["row"], c["original_tier"], c["corrected_tier"]
+        if rid not in rows: raise SystemExit(f"tier correction for unknown row id {rid!r}")
+        rows[rid] = dict(rows[rid], tier=b, tier_original=a, correction=TC.note(c))
+        for t_, lst in (("EDGE", "edge_rows"), ("LEAD", "lead_rows")):
+            if t_ == a and rid in mm[lst]: mm[lst].remove(rid)
+            if t_ == b and rid not in mm[lst]: mm[lst].append(rid)
+        mm["tiers"][a] -= 1; mm["tiers"][b] = mm["tiers"].get(b, 0) + 1
+    return mm, rows
+
+
 def main():
     P = load_panel(); t = P.T - 1; date = str(P.dates[t]); S = score_day(P, t); amap = json.loads(MAP.read_text(encoding="utf-8"))
     mm = amap["_meta"]; rows = {r["id"]: r for r in amap["rows"]}
+    corrs = TC.load(TC.OUT, known_rows=set(rows), tiers={i: r.get("tier") for i, r in rows.items()})   # absent -> []; unknown row id -> SystemExit
+    mm, rows = apply_corrections(mm, rows, corrs)
     meta = {"built_by": "web/tools/build_asym_board.py", "session": date, "price_loader": PRICE_LOADER, "map_built_on": mm["generated_on_session"], "map_window": mm["window"], "pass_rule_v2": mm["pass_rule_v2"],
             "lists": "edge = names in rows that are EDGE under rule v2, each under its strongest row with the row's record. lead = a SUMMARY only (counts, no names): LEAD rows beat a random stock but have not been shown to make money, and together they are too broad to be a list. geometry = small-risk names near their high, not a tested edge.",
             "entry_note": "Risk %, stops and R prices use tonight's close as the entry. The tested trade enters at TOMORROW's open: a gap moves the real risk (a gap up widens it, a gap down narrows it; an open at or under a structure stop was widened to 0.5 normal days in the test).",
@@ -111,6 +130,11 @@ def main():
             cd = card(j, sorted(r["id"] for r in rs_)); cd["strongest_row"] = rec_of(best)
             lists["edge" if best["tier"] == "EDGE" else "lead"].append(cd)
         for k in lists: lists[k].sort(key=lambda c: (-c["strongest_row"]["excess_vs_base"]["mean"], c["low3"]["risk_pct"] if c["low3"]["risk_pct"] is not None else 99))
+    if corrs:
+        meta["tier_corrections"] = {"file": str(TC.OUT.relative_to(TC.ROOT)), "applied": [{"row": c["row"], "from": c["original_tier"], "to": c["corrected_tier"], "date": c["date"], "note": TC.note(c)} for c in corrs],
+                                    "tiers_in_map": amap["_meta"]["tiers"],
+                                    "note": ("tiers, edge_rows and the lists apply the dated corrections above to asym_map.json (which stays as audited); "
+                                             f"the edge list is empty by correction{'' if mm['edge_rows'] else ': no row is EDGE after it'}")}
     meta["tiers"] = mm["tiers"]; meta["status"] = (f"EDGE rows {len(mm['edge_rows'])}, LEAD rows {len(mm['lead_rows'])}; tonight {len(lists['edge'])} names under EDGE rows and {len(lists['lead'])} under LEAD rows only (counted, not listed)"
                                                    if tiered else "No row is EDGE or LEAD. Both lists are empty on purpose.")
     meta["edge_rows"] = [dict(rec_of(rows[i]), names_tonight=sum(1 for c in lists["edge"] if c["strongest_row"]["row"] == i)) for i in mm["edge_rows"]]
