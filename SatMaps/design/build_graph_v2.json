@@ -2450,7 +2450,7 @@
    "title": "Track Record: reconcile saved-call provenance, fill rules and success-metric denominators",
    "phase": "TR",
    "priority": 13,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "V06",
     "V07"
@@ -2462,14 +2462,33 @@
    "evidence": "OwnerNov4 requested recent-call review as a weakness-and-patch feedback loop. Legacy Track Record tab exists; stored %up and daily fill-relative close scores are different metrics. No new implementation or hit-rate claim.",
    "runs_on": "cloud",
    "lane": 5,
-   "size": "M"
+   "size": "M",
+   "data_side": {
+    "date": "2026-11-16",
+    "status_note": "IN_PROGRESS: data side met in part",
+    "met": [
+     "saved-call sources found and ruled (3,660 calls with a plan; 2,391 whose save time git shows, all for 9 Nov; 1,269 for 2 and 5 Nov on their files' own freeze stamps only; snipe ledger, 8 Nov conviction list, 3 Nov decisions, legacy shortlists, call_scores rejected with reasons)",
+     "published time vs replay audited: lanes_index sha256 match all three frozen files; first commits and GitHub push times checked; paper-ledger gap rows identified as replays",
+     "denominators reconciled (lane_ledgers.json resolved 83 = the 83 no-plan rows; by 13 Nov 33 closed / 507 not filled / 2,061 open / 3 void under the lane's own rule)",
+     "legacy E3 touch vs lane trade-through named; sample outcomes reproduced independently"
+    ],
+    "missing": [
+     "the three named metrics (positive-return rate, target-before-stop, net profitable filled-trade rate) are not reported separately with their own denominators",
+     "lane resolver has not run since 8 Nov (local step, design/LOCAL_CHECKLIST_2026-11-16.md step 12)"
+    ],
+    "evidence": "web/tools/build_track_record.py -> design/data/track_record_audit.json; independent audit attr-satmaps-cloud-track-record-audit-20261116-110 (tools/research/track_record_audit_check.py, own raw-CSV loops; design/data/track_record_audit_check.json): all 3,743 per-call rows of design/data/track_record_audit.json reproduced (0 mismatches), 60 seeded calls re-scored, fills unchanged on a store cut at each fill day",
+    "payload_fields": [
+     "design/data/track_record_audit.json sources, reconciliation, calls",
+     "web/public/data/track_record.json counts"
+    ]
+   }
   },
   {
    "id": "TR_REVIEW",
    "title": "Restore integrated desktop Track Record review of recent calls and outcomes",
    "phase": "TR",
    "priority": 14,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "TR_CALL_AUDIT",
     "RB_UI_FOUNDATION"
@@ -2480,14 +2499,34 @@
    "acceptance": "Native-newsprint LAB/list/card links to recent-session call review with provenance-tier,setup/teacher,state,version,maturity filters where supported. Show explicit metric/count denominators, return/MFE/MAE/expectancy/cost coverage and source calls; portfolio drawdown requires declared capital model. Parent screenshots1280/1600 light/dark, keyboard and back/filter/card chain; no second scoring implementation or fabricated missing inputs.",
    "runs_on": "cloud",
    "lane": 5,
-   "size": "M"
+   "size": "M",
+   "data_side": {
+    "date": "2026-11-16",
+    "status_note": "IN_PROGRESS: payload ready, screen not built",
+    "met": [
+     "web/public/data/track_record.json: recent calls per session (latest three call sessions, up to 20 each, 9 Nov split 10 frozen / 10 Muhurat), provenance and save-time group per call, six summary blocks equal to the audit JSON, what_this_is_not, byte-stable",
+     "field guide design/TRACK_RECORD_FIELD_GUIDE_2026-11-16.md"
+    ],
+    "missing": [
+     "React screen, filters, screenshots 1280/1600 light/dark, keyboard and card chain",
+     "metric denominators for the three named metrics (see TR_CALL_AUDIT)"
+    ],
+    "evidence": "web/tools/test_build_track_record.py ALL PASS (byte-stable, 20/20 plain re-score, cut store at 11 Nov identical, report numbers = JSON); independent audit attr-satmaps-cloud-track-record-audit-20261116-110 (tools/research/track_record_audit_check.py, own raw-CSV loops; design/data/track_record_audit_check.json): all 3,743 per-call rows of design/data/track_record_audit.json reproduced (0 mismatches), 60 seeded calls re-scored, fills unchanged on a store cut at each fill day",
+    "payload_fields": [
+     "recent_calls[]",
+     "summary",
+     "counts.by_provenance",
+     "counts.closed_under_lane_rule",
+     "counts.marked_at_latest_close"
+    ]
+   }
   },
   {
    "id": "TR_WEAKNESS_DIAGNOSTICS",
    "title": "Diagnose data, selection, entry, fill, follow-through and exit weaknesses from saved calls",
    "phase": "TR",
    "priority": 15,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "TR_CALL_AUDIT",
     "V07"
@@ -2498,14 +2537,33 @@
    "acceptance": "Source-backed breakdown by supported setup/teacher/state/entry-style/liquidity/evidence fields; distinguish observations from causal hypotheses. Include counts,correlated-event caveats,uncertainty and declared matched controls/costs. Rank review candidates by net impact and evidence, with call links/counterevidence and independent arithmetic check. Linked desktop diagnostic view; insufficient cohorts remain insufficient. No automatic rule,selection or sizing change.",
    "runs_on": "cloud",
    "lane": 5,
-   "size": "M"
+   "size": "M",
+   "data_side": {
+    "date": "2026-11-16",
+    "status_note": "IN_PROGRESS: data side met in part",
+    "met": [
+     "data, selection, entry, fill, follow-through and exit families with counts, stock-resampled 90% ranges, matched same-day average-stock control, costs 0.40%",
+     "headline measures also split by save-time evidence group; observations, not causes; only three call days stated",
+     "independent arithmetic check (auditor's own code) agrees on every headline figure"
+    ],
+    "missing": [
+     "no desktop diagnostic view (screen not built)",
+     "no ranking of review candidates by net impact beyond the five registered in TR_PATCH_PLAN_PREREG",
+     "most results are marked at the latest close, not closed; breakdowns by setup/teacher/state not in the report"
+    ],
+    "evidence": "design/TRACK_RECORD_AUDIT_2026-11-16.md (every number scripted from the audit JSON); independent audit attr-satmaps-cloud-track-record-audit-20261116-110 (tools/research/track_record_audit_check.py, own raw-CSV loops; design/data/track_record_audit_check.json): all 3,743 per-call rows of design/data/track_record_audit.json reproduced (0 mismatches), 60 seeded calls re-scored, fills unchanged on a store cut at each fill day",
+    "payload_fields": [
+     "track_record.json summary.data/selection/entry/fill/follow_through/exit",
+     "track_record_audit.json families.by_provenance"
+    ]
+   }
   },
   {
    "id": "TR_PATCH_VALIDATION",
    "title": "Validate proposed weakness repairs against frozen baseline and later-session or forward-paper evidence",
    "phase": "TR",
    "priority": 16,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "TR_WEAKNESS_DIAGNOSTICS",
     "V07"
@@ -2516,7 +2574,20 @@
    "acceptance": "Existing experiment ledger records versioned hypothesis,baseline,one intended change,controls,source/code/costs and predeclared adoption/rollback criteria. Regressions+appropriate chronological validation; no spent holdout reuse, ambiguous fill invention or PE testkit/sprint/forward-paper gate bypass. Demonstrate reproducible comparison and guarded pending/insufficient/decision/monitoring paths. Later-session or forward-paper evidence precedes any authorized adoption; workflow DONE is not candidate approval.",
    "runs_on": "cloud",
    "lane": 5,
-   "size": "S"
+   "size": "S",
+   "data_side": {
+    "date": "2026-11-16",
+    "status_note": "IN_PROGRESS: plan only",
+    "met": [
+     "design/TR_PATCH_PLAN_PREREG_2026-11-16.md: five candidates, each with a frozen baseline, evidence requirement, pass rule, exploratory until forward paper; evidence sessions start after 13 Nov; nothing run"
+    ],
+    "missing": [
+     "candidates not entered in design/data/experiment_ledger.json",
+     "no comparison run (no evidence sessions yet); pending/insufficient/decision paths not demonstrated"
+    ],
+    "evidence": "design/TR_PATCH_PLAN_PREREG_2026-11-16.md (numbers from track_record_audit.json sha256 e0d75d3d...)",
+    "payload_fields": []
+   }
   },
   {
    "id": "IMPECCABLE_AUDIT_20261103",

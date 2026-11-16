@@ -12,14 +12,15 @@
   8. paper_ledger_who.py    forward paper ledger of the two who-is-buying lanes (PI, PS_FII; frozen 14 Nov 2026; no real orders; new events only after the local feed refresh)
   9. paper_ledger_wave.py   forward paper ledger of the six ride-the-wave management lanes (frozen 14 Nov 2026; no real orders; daily files only)
  10. paper_read_cohorts.py  read only: each forward lane's registered read beside its seasoned-cohort read (design/PAPER_READ_COHORTS_PREREG_2026-11-16.md); writes no ledger
- 11. build_explosion_watch.py  tonight's names per explosion stack (S1-S8, learned top 20) with the study's buy-stop and record
- 12. build_combo_pool.py    tonight's counts per combined-factor pool, with each pool's tier from design/data/combo_factors.json
- 13. build_stock_axes.py    stock_axes.json: descriptive per-stock axes (RS velocity, stop trust, GARCH, weekly base, DVWAP120, L0-L7, sizing) + market transitions; before poly_read, whose ext slots read it
- 14. build_tool_signals_daily.py  tool_signals_daily.json: descriptive MBI-EM, Mswing and Reactor fields for the latest session (study design/TOOL_SIGNALS_2026-11-16.md, EXPLORATORY)
- 15. build_poly_read.py     the polymorphic read: every universe stock's state, playbook, audited evidence (tier corrections applied) and plan levels
- 16. build_findings.py      the study findings the clean screens print (web/public/data/findings.json), re-read from the study files and tonight's lists
- 17. build_cloud_daily.py   cloud_market / cloud_movers / cloud_groups / cloud_buyers / cloud_listings / data_dates from the daily file alone; after poly_read (playbook copied when its session matches) and findings (data_dates reads it)
- 18. cloud_build_fresh.py   member_history, rs_quality, features, kalman, footprint/, cluster_radar + alerts rebuilt from the daily files by the unedited builders (derived ETF list and share counts) into the git-ignored web/public/data_fresh/; web/public/data is not touched
+ 11. build_track_record.py  track_record.json + design/data/track_record_audit.json: the saved calls (frozen lane calls, Muhurat plans) scored to the latest session, read only (no ledger written); after the paper ledgers, whose summaries it reconciles
+ 12. build_explosion_watch.py  tonight's names per explosion stack (S1-S8, learned top 20) with the study's buy-stop and record
+ 13. build_combo_pool.py    tonight's counts per combined-factor pool, with each pool's tier from design/data/combo_factors.json
+ 14. build_stock_axes.py    stock_axes.json: descriptive per-stock axes (RS velocity, stop trust, GARCH, weekly base, DVWAP120, L0-L7, sizing) + market transitions; before poly_read, whose ext slots read it
+ 15. build_tool_signals_daily.py  tool_signals_daily.json: descriptive MBI-EM, Mswing and Reactor fields for the latest session (study design/TOOL_SIGNALS_2026-11-16.md, EXPLORATORY)
+ 16. build_poly_read.py     the polymorphic read: every universe stock's state, playbook, audited evidence (tier corrections applied) and plan levels
+ 17. build_findings.py      the study findings the clean screens print (web/public/data/findings.json), re-read from the study files and tonight's lists
+ 18. build_cloud_daily.py   cloud_market / cloud_movers / cloud_groups / cloud_buyers / cloud_listings / data_dates from the daily file alone; after poly_read (playbook copied when its session matches) and findings (data_dates reads it)
+ 19. cloud_build_fresh.py   member_history, rs_quality, features, kalman, footprint/, cluster_radar + alerts rebuilt from the daily files by the unedited builders (derived ETF list and share counts) into the git-ignored web/public/data_fresh/; web/public/data is not touched
   (--replay also re-runs stalk_hindcast.py; about 40 s)
 The nightly's own lists (watch list, plans, market state) are NOT rebuilt here: they need the local machine.
 Usage: BHAV=<folder> python web/tools/cloud_sync.py [--days 30] [--replay]
@@ -43,7 +44,7 @@ def main():
     if not BHAV: raise SystemExit("set BHAV to the folder that holds the bhavcopy files")
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 10
     fetch(days)
-    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_tier_corrections.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "paper_read_cohorts.py", "build_explosion_watch.py", "build_combo_pool.py", "build_stock_axes.py", "build_tool_signals_daily.py", "build_poly_read.py", "build_findings.py", "build_cloud_daily.py", ("cloud_build_fresh.py", "--out-dir", os.path.join(H, "..", "public", "data_fresh"))]
+    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_tier_corrections.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "paper_read_cohorts.py", "build_track_record.py", "build_explosion_watch.py", "build_combo_pool.py", "build_stock_axes.py", "build_tool_signals_daily.py", "build_poly_read.py", "build_findings.py", "build_cloud_daily.py", ("cloud_build_fresh.py", "--out-dir", os.path.join(H, "..", "public", "data_fresh"))]
     for s in steps:
         s, *args = (s,) if isinstance(s, str) else s
         r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(H, s), *args], capture_output=True, text=True)

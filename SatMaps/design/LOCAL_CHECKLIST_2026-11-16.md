@@ -95,3 +95,18 @@ python tools\research\run_local_2010.py --store <bhav folder from 2010> --fund-l
 It checks every input first and stops, naming each missing one, before running anything. Corrected prices throughout. It runs studies 1 to 3, the follow-up tests, ride the wave, stock × group strength, the tool's own signals, and the first-entry check (how much of each headline came from stocks new to the liquid list, and the headline without them). Results go only under `--out`.
 - **Unblocks:** node LOCAL_2010_RERUN: LAB studies judged on many market phases, not one 23-month window.
 - **It worked when:** it ends with `done: results in <out>\data` and `<out>\FIRST_ENTRY_CHECK_STUDIES_1_2_2010.md` exists.
+
+## 12. Close the frozen lane calls (lane ledger resolver)
+
+The lane resolver books each frozen lane call once its whole 10-session window exists; it runs inside the nightly (step 1, `lane_ledger_step` in `refresh_all.py`) and has not run since 8 Nov (`web\public\data\lane_ledgers.json` is as of 2026-11-08). If you skip the nightly, run it alone from the monorepo root (it reads the local wide price store, `SatMaps\web\tools\.bhav_wide`, which the cloud does not have):
+```
+cd C:\Users\satta\Downloads\koreanguy
+python SatMaps\web\tools\lane_ledger.py --asof 2026-11-13
+cd C:\Users\satta\Downloads\satmaps-cloud
+robocopy C:\Users\satta\Downloads\koreanguy\SatMaps\design\data\lane_ledgers SatMaps\design\data\lane_ledgers /E
+copy C:\Users\satta\Downloads\koreanguy\SatMaps\web\public\data\lane_ledgers.json SatMaps\web\public\data\
+git add SatMaps/design/data/lane_ledgers SatMaps/web/public/data/lane_ledgers.json; git commit -m "lane ledger resolutions <date>"; git push origin ccr-4138f02b-agagxt
+```
+It appends rows (resolutions, and any frozen decisions file on your machine not yet in the ledger); it never rewrites an existing row.
+- **Closes:** on the 13 Nov store, the 33 calls for 2 Nov with a plan (their 10 sessions are complete). The 1,236 calls for 5 Nov close once the store holds their 10th session (about 18 Nov) and the 1,335 for 9 Nov at about 23 Nov; until then the cloud Track Record marks them at the latest close (`design/TRACK_RECORD_AUDIT_2026-11-16.md`).
+- **It worked when:** `lane_ledgers.json` has the new `asof` and `n_filled` above 0; the cloud's `python web/tools/build_track_record.py` then reports the same closed count under the lane's own rule.
