@@ -5,6 +5,7 @@
 // the current ones (aria-current); the date pill = the classic G-DATE; the honesty line text, producing state,
 // warning and disclosure list = the classic line for that route; no horizontal page overflow at 390; every shell word >= 12 px;
 // no page error; at 390 the five pages sit in one row without a sideways scroll and the current sub-tab is scrolled into view.
+// Design v3 preview (16 Nov 2026): plus one added masthead item after the five pages, "Preview: new design" (#step/1), on every route and width.
 // Then: clicking each screen's page and then its sub-tab lands on its route and marks both current (both widths); the look switch flips to classic,
 // the choice survives a reload, the desk switch flips back and that survives a reload too.
 // Classic: masthead + honesty-line outerHTML on desk, tonight, flow (1600 and 390) = a snapshot taken before the clean shell existed.
@@ -92,6 +93,10 @@ const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok
         small: (() => { const out = []; for (const root of document.querySelectorAll('.sn-mast, [data-hon]')) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let t = w.nextNode(); t; t = w.nextNode()) { const el = t.parentElement; if (!t.textContent.trim() || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue; const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < 12) out.push([t.textContent.trim().slice(0, 30), fs]); } } return out; })(),
       }));
       check(m.clean === 1 && m.old === 0, `${T} clean masthead present, classic one absent`, m);
+      /* design v3 preview (16 Nov 2026): one added item after the five pages, "Preview: new design" (#step/1); not current here; inside the width; >= 12 px */
+      const pv = await p.evaluate(() => { const m = document.querySelector('.sn-mast'), a = m?.querySelector('.sn-preview'), pg = [...m.querySelectorAll('.sn-page')]; if (!a) return null; const r = a.getBoundingClientRect();
+        return { n: m.querySelectorAll('.sn-preview').length, text: a.textContent, href: a.getAttribute('href'), cur: a.getAttribute('aria-current'), after: pg.every((e) => e.compareDocumentPosition(a) & 4), right: r.right, vis: r.width > 0 && r.height > 0, fs: parseFloat(getComputedStyle(a).fontSize) }; });
+      check(!!pv && pv.n === 1 && pv.text === 'Preview: new design' && pv.href === '#step/1' && pv.cur === null && pv.after && pv.vis && pv.right <= w && pv.fs >= 12, `${T} "Preview: new design" (#step/1) after the five pages; not current here; visible inside the width`, pv);
       const pg = pageOf(r);
       check(JSON.stringify(m.pages) === JSON.stringify(PAGES.map((x) => [x[0], x[1], '#' + x[2][0]])), `${T} the five pages in order (Market, Funnel, Stock, Trade, Proof), each a real link to its first screen`, m.pages);
       check(m.subPage === pg[0] && JSON.stringify(m.subs.map((x) => x[0])) === JSON.stringify(pg[2]) && m.subs.find((x) => x[0] === r)?.[1] === LABEL[r] && m.links, `${T} the ${pg[1]} page's screens as sub-tabs (this screen named "${LABEL[r]}"), each a real link to its route`, m.subs);

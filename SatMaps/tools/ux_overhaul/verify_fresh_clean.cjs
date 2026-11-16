@@ -271,7 +271,7 @@ const VERDICT = /\b(edge|edges|works|work|proven|made money|beats random|no adva
     const FRESH_HON = ['market', 'today', 'map', 'radar', 'command', 'tonight', 'ipo', 'desk'];
     for (const [route, [pre, lead]] of Object.entries(LEAD)) for (const w of route === 'market' ? [1600, 390] : [1600]) {
       const { c, p, errs } = await open(route, w);
-      const v = await p.evaluate(([pre, OLD]) => { const q = (s) => document.querySelector(s), main = q('main.dc');
+      const v = await p.evaluate(([pre, OLD, pdS, ndS]) => { const q = (s) => document.querySelector(s), main = q('main.dc');
         const sf = q(`[data-el=${pre}-SEC-FRESH]`) || q('[data-el=DC-SEC-FRESH]'), sn = q(`[data-el=${pre}-SEC-NIGHTLY]`), top = q(`[data-el=${pre}-TOP]`);
         const head = (sec) => sec ? (sec.matches('.dd-sec') ? sec : sec.querySelector(':scope > .dd-sec')) : null, hf = head(sf), hn = head(sn);
         // first visible text of "13 Nov" and of "8 Nov" inside the page (masthead and honesty line excluded), in reading order
@@ -281,7 +281,7 @@ const VERDICT = /\b(edge|edges|works|work|proven|made money|beats random|no adva
           order: sf && sn ? !!(sf.compareDocumentPosition(sn) & 4) : null, topFirst: top && (sn || sf) ? !!(top.compareDocumentPosition(sn || sf) & 4) : false,
           oldIn: OLD.map((id) => [id, !!q(`[data-el=${id}]`), !!(sn && sn.contains(q(`[data-el=${id}]`)))]), tiles: sn ? sn.querySelectorAll('.dc-tiles > .dc-tile').length : 0,
           freshCards: sf && sf.matches('section') ? [...sf.querySelectorAll('.dc-card[data-el]')].map((e) => e.dataset.el) : [],
-          hon: q('[data-hon]')?.textContent ?? '', d13: first(/\b13 Nov\b/), d8: first(/\b8 Nov\b/) }; }, [pre, OLD[route]]);
+          hon: q('[data-hon]')?.textContent ?? '', d13: first(new RegExp(`\\b${pdS}\\b`)), d8: first(new RegExp(`\\b${ndS}\\b`)) }; }, [pre, OLD[route], dS(DD.prices), dS(DD.nightly)]);
       const T = `${route}@${w}`, nd = DD.nightly, older = nd < DD.prices;
       check(v.h1n === 1 && !!v.h1 && v.topFirst, `${T}: one H1, in the page head above both sections`, [v.h1n, v.h1]);
       if (lead) check(v.lead === lead, `${T}: page sub-line leads with the fresh fact from its payload`, [v.lead, lead]);
@@ -294,8 +294,8 @@ const VERDICT = /\b(edge|edges|works|work|proven|made money|beats random|no adva
       check(errs.length === 0, `${T}: no page error`, errs.slice(0, 2)); await c.close();
     }
     // Tonight's read: the newest date first too
-    const { c, p } = await open('read'); const r = await p.evaluate(() => { const m = document.querySelector('main.dc'), t = m.innerText; return [t.indexOf('13 Nov'), t.indexOf('8 Nov')]; });
-    check(r[0] >= 0 && (r[1] < 0 || r[0] < r[1]), "TONIGHT'S READ: 13 Nov is read before any 8 Nov", r); await c.close();
+    const { c, p } = await open('read'); const r = await p.evaluate(([pd, nd]) => { const m = document.querySelector('main.dc'), t = m.innerText; return [t.indexOf(pd), t.indexOf(nd)]; }, [dS(DD.prices), dS(DD.nightly)]);
+    check(r[0] >= 0 && (r[1] < 0 || r[0] < r[1]), `TONIGHT'S READ: ${dS(DD.prices)} (prices, data_dates.json) is read before any ${dS(DD.nightly)} (nightly)`, r); await c.close();
   }
 
   // ---- words: no verdict word, face size

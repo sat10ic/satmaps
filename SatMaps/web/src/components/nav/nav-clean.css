@@ -61,3 +61,12 @@
   :root[data-look="clean"] .sn-tab { padding: 5px 9px; font-size: 13px; }
   :root[data-look="clean"] .sn-hon { padding: 8px 16px 0; }
 }
+
+/* design v3 preview (16 Nov 2026): one quiet link after the five pages, "Preview: new design" (#step/1); current on the step screens and the gallery */
+:root[data-look="clean"] .sn-preview { order: 1; flex: none; padding: 5px 11px; border-radius: 999px; font: 500 13px/1.1 var(--sn-font); color: var(--text-2); text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--hair); }
+:root[data-look="clean"] .sn-preview:hover { background: var(--card); color: var(--text); }
+:root[data-look="clean"] .sn-preview.is-on { background: var(--text); color: var(--page); box-shadow: none; }
+:root[data-look="clean"] .sn-preview:focus-visible { outline: 2px solid var(--up-mark, #0b9a9c); outline-offset: 2px; }
+@media (max-width: 760px) {
+  :root[data-look="clean"] .sn-preview { order: 6; margin: -4px 0 0; padding: 3px 9px; font-size: 12px; line-height: 1.1; }   /* one short row; the masthead stays within three short rows (150 px) */
+}

@@ -61,6 +61,15 @@ const CLASSIC_GROUPS = [['routine', ['desk', 'tonight']], ['1 WEATHER', ['market
     check(s.roots.includes('RD') && s.page.join() === 'funnel' && s.sub.join() === 'read', 'clean look, no hash: lands on Tonight\'s read (Funnel)', s);
     await p.goto(`${BASE}/?desk=clean#nonsense`, { waitUntil: 'load' }); await waitRoot(p, 'read'); s = await state(p);
     check(s.roots.includes('RD') && s.sub.join() === 'read', 'clean look, unknown hash: lands on Tonight\'s read', s);
+    /* design v3 preview (16 Nov 2026, main session: preview, not default): the landing above is unchanged; the masthead adds ONE item after the
+       five pages, "Preview: new design" (#step/1); clicking it opens step 1 with the preview link current and no page current */
+    await p.goto(`${BASE}/?desk=clean#map`, { waitUntil: 'load' }); await waitRoot(p, 'map');
+    const pv = await p.evaluate(() => { const m = document.querySelector('.sn-mast'), a = m?.querySelector('.sn-preview'), pg = [...m.querySelectorAll('.sn-page')];
+      return { n: m.querySelectorAll('.sn-preview').length, text: a?.textContent, href: a?.getAttribute('href'), cur: a?.getAttribute('aria-current'), after: !!a && pg.every((e) => e.compareDocumentPosition(a) & 4), pages: pg.length, tonight: m.querySelectorAll('.sn-tonight, .sn-all').length }; });
+    check(pv.n === 1 && pv.text === 'Preview: new design' && pv.href === '#step/1' && pv.cur === null && pv.after && pv.pages === 5 && pv.tonight === 0, 'clean masthead: the five pages, then one added item "Preview: new design" (#step/1), not current on a page', pv);
+    await p.locator('.sn-mast .sn-preview').click(); await p.waitForSelector('main[data-el=STEP][data-step="1"]', { timeout: 20000 }).catch(() => {});
+    const pv2 = await p.evaluate(() => ({ hash: location.hash, step: document.querySelector('main[data-el=STEP]')?.dataset.step, cur: document.querySelector('.sn-mast .sn-preview')?.getAttribute('aria-current'), pageCur: document.querySelectorAll('.sn-mast .sn-page[aria-current]').length }));
+    check(pv2.hash === '#step/1' && pv2.step === '1' && pv2.cur === 'true' && pv2.pageCur === 0, 'clicking "Preview: new design" opens step 1; the preview link current, no page current', pv2);
     await p.goto(`${BASE}/?desk=clean#map`, { waitUntil: 'load' }); await waitRoot(p, 'map'); await p.locator('.sn-mast .sn-page[data-page=proof]').click(); await waitRoot(p, 'lab');
     await p.goBack(); await waitRoot(p, 'map'); s = await state(p);
     check(s.hash === '#map' && s.roots.includes('PC') && s.page.join() === 'market' && s.sub.join() === 'map', 'back button returns to the previous screen with its page and sub-tab highlighted', s);

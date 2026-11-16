@@ -32,11 +32,13 @@ import { ReadScreen } from "@/views/read/ReadScreen";
 import { StockScreen } from "@/views/read/StockScreen";
 import { PaperScreen } from "@/views/read/PaperScreen";
 import { useThemeVersion } from "@/theme/theme";
+import { StepsScreen } from "@/views/steps/StepsScreen";
+import { GalleryScreen } from "@/views/steps/Gallery";
 
 const hashName = (): string => (typeof window === "undefined" ? "" : window.location.hash.replace(/^#\/?/, "").split(/[/?]/)[0] ?? "");
 const isClean = () => typeof document !== "undefined" && document.documentElement.dataset.look === "clean";
 /* five-page shell (15 Nov 2026): in the clean look an empty or unknown hash lands on Tonight's read; the classic look keeps DESK,
-   and the clean-only screens (#read, #stock, #paper) open DESK there */
+   and the clean-only screens (#read, #stock, #paper, and the design v3 preview #step, #viz) open DESK there */
 const lookTab = (t: TabKey, name: string): TabKey => (isClean() ? (!ROUTE_KNOWN(name) ? "read" : t) : CLEAN_ONLY.has(t) ? "desk" : t);
 const ROUTE_KNOWN = (name: string) => resolveRoute(name).to === name || name === "matrix";
 const routeFromHash = (): TabKey => {
@@ -75,7 +77,9 @@ export default function App() {
   if (typeof window !== "undefined" && window.location.hash === "#lieflat") return <LieflatGallery />; // port-vs-template harness, not in the nav
   const onNav = nav;
   let screen: ReactNode = null;
-  if (tab === "read") screen = <ReadScreen key={tv} onNav={onNav} />;
+  if (tab === "step") screen = <StepsScreen key={tv} onNav={onNav} />;
+  else if (tab === "viz") screen = <GalleryScreen key={tv} onNav={onNav} />;
+  else if (tab === "read") screen = <ReadScreen key={tv} onNav={onNav} />;
   else if (tab === "stock") screen = <StockScreen key={tv} onNav={onNav} />;
   else if (tab === "paper") screen = <PaperScreen key={tv} onNav={onNav} />;
   else if (tab === "desk") screen = <DeskScreen key={tv} onNav={onNav} />;

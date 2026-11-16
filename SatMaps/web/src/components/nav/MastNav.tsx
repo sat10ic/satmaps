@@ -79,8 +79,12 @@ export const PAGES: readonly NavPage[] = [
 const cleanAlias = (route: string) => NAV_ALIAS[route] ?? (route === "matrix" ? "lab" : route);   // #compare renders tab "matrix": a LAB door, like #record
 export const pageOf = (route: string): NavPage => { const r = cleanAlias(route); return PAGES.find((p) => p.subs.some(([, k]) => k === r)) ?? PAGES[1]!; };
 
+/* design v3 preview (16 Nov 2026): the five steps (#step/1..5) and the picture gallery (#viz) are a preview, not the default. The masthead
+   keeps its five pages in their order and adds one last item, "Preview: new design" (#step/1). On a step screen or the gallery no page is
+   current, the preview link is, and the sub-tab row is not drawn (the step bar takes its place). */
+export const STEP_ROUTES: ReadonlySet<string> = new Set(["step", "viz"]);
 function CleanMasthead({ current, onNav, dark, day, own, dateTitle }: { current: string; onNav: (tab: string) => void; dark: boolean; day: string | null; own: boolean; dateTitle: string }) {
-  const cur = cleanAlias(current), page = pageOf(cur);
+  const cur = cleanAlias(current), onSteps = STEP_ROUTES.has(cur), page = pageOf(cur);
   const ref = useRef<HTMLElement>(null);
   /* the current sub-tab scrolled into view inside its strip when the strip scrolls; the page never scrolls sideways */
   useEffect(() => {
@@ -93,12 +97,13 @@ function CleanMasthead({ current, onNav, dark, day, own, dateTitle }: { current:
   /* 15 Nov 2026: the pill names both dates, prices and the nightly run, from data_dates.json; the old single date only while it loads or is missing */
   const dd = useDataDates(), pill = dd ? mastPill(dd) : null;
   return (
-    <header className="sn-mast" ref={ref} data-look-shell="clean" data-page={page.key}>
+    <header className="sn-mast" ref={ref} data-look-shell="clean" data-page={onSteps ? "steps" : page.key}>
       <div className="sn-in">
         <div className="sn-brand"><i className="sn-mark brand" aria-hidden="true" /><span>SatMaps</span></div>
         <nav className="sn-nav sn-pages" aria-label="Pages" {...hooks("G-NAV")}>
-          {PAGES.map((p, i) => <a key={p.key} href={`#${p.subs[0]![1]}`} className={`sn-page${p.key === page.key ? " is-on" : ""}`} aria-current={p.key === page.key ? "true" : undefined} data-page={p.key} title={p.means} onClick={go(p.subs[0]![1])}><span className="sn-pn" aria-hidden="true">{i + 1}</span>{p.label}</a>)}
+          {PAGES.map((p, i) => <a key={p.key} href={`#${p.subs[0]![1]}`} className={`sn-page${!onSteps && p.key === page.key ? " is-on" : ""}`} aria-current={!onSteps && p.key === page.key ? "true" : undefined} data-page={p.key} title={p.means} onClick={go(p.subs[0]![1])}><span className="sn-pn" aria-hidden="true">{i + 1}</span>{p.label}</a>)}
         </nav>
+        <a href="#step/1" className={`sn-preview${onSteps ? " is-on" : ""}`} aria-current={onSteps ? "true" : undefined} data-page="steps" data-el="G-PREVIEW" title="A preview of the new design: the evening in five steps. Not the default yet.">Preview: new design</a>
         {pill ? <span className="sn-date" {...hooks("G-DATE")} data-prices={dd!.prices} data-nightly={dd!.nightly ?? ""} title={pill.title}>{pill.text.split(" · ").map((t, i) => <span key={t}>{i > 0 && <span className="sn-dsep"> · </span>}<span className="sn-dp">{t}</span></span>)}</span>
           : <span className="sn-date" {...hooks("G-DATE")} data-own={own ? "1" : undefined} title={dateTitle}>{day ? <>{day}{own ? null : <span className="sn-eod"> · end of day</span>}</> : "date unknown"}</span>}
         <div className="sn-tools">
@@ -108,11 +113,11 @@ function CleanMasthead({ current, onNav, dark, day, own, dateTitle }: { current:
           <button type="button" className="sn-theme" aria-pressed={dark} aria-label={dark ? "Switch to the light theme" : "Switch to the dark theme"} title={dark ? "Switch to the light theme" : "Switch to the dark theme"} onClick={toggleTheme}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d={dark ? "M8 1.75a6.25 6.25 0 0 0 0 12.5z" : "M8 1.75a6.25 6.25 0 0 1 0 12.5z"} fill="currentColor" /></svg></button>
         </div>
       </div>
-      <div className="sn-sub">
+      {onSteps ? null : <div className="sn-sub">
         <nav className="sn-subnav" aria-label={`${page.label} screens`} data-page={page.key}>
           {page.subs.map(([l, k]) => <a key={k} href={`#${k}`} className={`sn-tab${k === cur ? " is-on" : ""}`} aria-current={k === cur ? "page" : undefined} data-nav={k} onClick={go(k)}>{l}</a>)}
         </nav>
-      </div>
+      </div>}
     </header>
   );
 }
