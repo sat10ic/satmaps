@@ -203,10 +203,12 @@ def test_explosive_13nov():
     S = SC.score_day(P, t); ev = X.events(P); m = ev['expl'][t] & X.universe_mask(P, t, S)
     want = sorted(P.syms[j] for j in np.where(m)[0])
     mv = F['res']['cloud_movers.json']; got = sorted(mv['lists']['explosive']['names'])
-    assert got == want and len(got) == 3 == mv['counts']['explosive'], (got, want)
-    assert _load('poly_read.json')['market']['explosions_today']['tonight'] == 3
-    assert F['res']['cloud_market.json']['today']['explosive_days'] == 3
-    print(f'   explosive 13 Nov: {got}')
+    # the count 3 holds for 13 Nov only; on a newer store the recount above is the reference (16 Nov 2026: was pinned to 3 on every session)
+    n = 3 if str(P.dates[t]) == '2026-11-13' else len(want)
+    assert got == want and len(got) == n == mv['counts']['explosive'], (got, want)
+    assert _load('poly_read.json')['market']['explosions_today']['tonight'] == n
+    assert F['res']['cloud_market.json']['today']['explosive_days'] == n
+    print(f'   explosive {P.dates[t]}: {got}')
 
 
 def _cmp(a, b, path='', tol=0.011, out=None):

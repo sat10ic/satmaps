@@ -18,6 +18,9 @@
  14. build_stock_axes.py    stock_axes.json: descriptive per-stock axes (RS velocity, stop trust, GARCH, weekly base, DVWAP120, L0-L7, sizing) + market transitions; before poly_read, whose ext slots read it
  15. build_tool_signals_daily.py  tool_signals_daily.json: descriptive MBI-EM, Mswing and Reactor fields for the latest session (study design/TOOL_SIGNALS_2026-11-16.md, EXPLORATORY)
  16. build_poly_read.py     the polymorphic read: every universe stock's state, playbook, audited evidence (tier corrections applied) and plan levels
+ 16b. build_stock_axes.py + build_poly_read.py again (16 Nov 2026): stock_axes takes its per-stock sizing from tonight's poly_read and poly_read reads
+     stock_axes, so one pass leaves sizing null on every row on a new session; the second stock_axes pass changes only `sizing`, the second
+     poly_read pass only its recorded stock_axes md5 (checked on the 16 Nov run)
  17. build_findings.py      the study findings the clean screens print (web/public/data/findings.json), re-read from the study files and tonight's lists
  18. build_cloud_daily.py   cloud_market / cloud_movers / cloud_groups / cloud_buyers / cloud_listings / data_dates from the daily file alone; after poly_read (playbook copied when its session matches) and findings (data_dates reads it)
  19. cloud_build_fresh.py   member_history, rs_quality, features, kalman, footprint/, cluster_radar + alerts rebuilt from the daily files by the unedited builders (derived ETF list and share counts) into the git-ignored web/public/data_fresh/; web/public/data is not touched
@@ -44,7 +47,7 @@ def main():
     if not BHAV: raise SystemExit("set BHAV to the folder that holds the bhavcopy files")
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 10
     fetch(days)
-    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_tier_corrections.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "paper_read_cohorts.py", "build_track_record.py", "build_explosion_watch.py", "build_combo_pool.py", "build_stock_axes.py", "build_tool_signals_daily.py", "build_poly_read.py", "build_findings.py", "build_cloud_daily.py", ("cloud_build_fresh.py", "--out-dir", os.path.join(H, "..", "public", "data_fresh"))]
+    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_tier_corrections.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "paper_read_cohorts.py", "build_track_record.py", "build_explosion_watch.py", "build_combo_pool.py", "build_stock_axes.py", "build_tool_signals_daily.py", "build_poly_read.py", "build_stock_axes.py", "build_poly_read.py", "build_findings.py", "build_cloud_daily.py", ("cloud_build_fresh.py", "--out-dir", os.path.join(H, "..", "public", "data_fresh"))]
     for s in steps:
         s, *args = (s,) if isinstance(s, str) else s
         r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(H, s), *args], capture_output=True, text=True)
