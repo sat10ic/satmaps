@@ -6,7 +6,8 @@
 3. cut-store: the store cut at 2026-11-11 (STALK_UNTIL) gives the same inputs for every call and the same fill and result for every
    call that had filled or closed by the cut; no call reads a session before its own first session.
 4. denominators: the S1 states add up to the frozen rows, recounted straight from the jsonl files.
-5. report: every number in design/TRACK_RECORD_AUDIT_2026-11-16.md equals a number in design/data/track_record_audit.json.
+5. report: every number in design/TRACK_RECORD_AUDIT_2026-11-16.md equals a number in its frozen source design/data/track_record_audit_2026-11-16.json
+   (the dated report is point-in-time; the nightly track_record_audit.json keeps moving).
 """
 import csv
 import glob
@@ -249,7 +250,8 @@ def main():
 
     # ---- 5. report numbers
     md = (SAT / "design" / "TRACK_RECORD_AUDIT_2026-11-16.md").read_text(encoding="utf-8")
-    txt = B.OUT_AUDIT.read_text(encoding="utf-8")
+    import build_track_record_report as BR
+    txt = BR.SRC.read_text(encoding="utf-8"); frozen = json.loads(txt)
     nums = set()
     for m in re.finditer(r"-?\d+(?:\.\d+)?", txt):
         nums.add(float(m.group()))
@@ -261,11 +263,11 @@ def main():
         x = float(m.group().replace(",", ""))
         if not any(abs(x - v) <= 0.0051 for v in nums):
             missing.append(m.group())
-    check(not missing, f"every number in the report is in the audit JSON (missing: {missing[:10]})")
+    check(not missing, f"every number in the report is in its frozen audit JSON {BR.SRC.name} (missing: {missing[:10]})")
     words = len([t for t in md.split() if any(ch.isalnum() for ch in t)])
     check(words < 1500, f"report under 1,500 words ({words})")
     first = md.splitlines()[2]
-    closed = [x for x in audit["reconciliation"] if x["file"] == "web/public/data/lane_ledgers.json"][0]["counted"]["stated_rule_closed_by_13nov"]
+    closed = [x for x in frozen["reconciliation"] if x["file"] == "web/public/data/lane_ledgers.json"][0]["counted"]["stated_rule_closed_by_13nov"]
     check(first.startswith(f"**Only {closed} ") and "closed" in first, "line 1 of the report states how few calls have closed")
     check("git shows" in md and "own freeze stamps only" in md, "the report separates calls whose save time git shows from stamp-only calls")
 

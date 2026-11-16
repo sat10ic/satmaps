@@ -22,8 +22,12 @@
      stock_axes, so one pass leaves sizing null on every row on a new session; the second stock_axes pass changes only `sizing`, the second
      poly_read pass only its recorded stock_axes md5 (checked on the 16 Nov run)
  17. build_findings.py      the study findings the clean screens print (web/public/data/findings.json), re-read from the study files and tonight's lists
- 18. build_cloud_daily.py   cloud_market / cloud_movers / cloud_groups / cloud_buyers / cloud_listings / data_dates from the daily file alone; after poly_read (playbook copied when its session matches) and findings (data_dates reads it)
- 19. cloud_build_fresh.py   member_history, rs_quality, features, kalman, footprint/, cluster_radar + alerts rebuilt from the daily files by the unedited builders (derived ETF list and share counts) into the git-ignored web/public/data_fresh/; web/public/data is not touched
+ 18. build_outcome_shapes.py --no-audit-loader  outcome_shapes.json: the spread and day-by-day path of past trades per kind of setup (study 1's
+     fixed window, descriptive); the evening run skips the second (audited-loader) pass, so _meta.reproduction's audited_loader columns are null that night
+ 19. build_group_history.py  group_history.json: 26 weekly snapshots of every sector / industry / sub-industry / theme (returns, ranks, rotation
+     quarter) and the latest members' moves and turnover (descriptive)
+ 20. build_cloud_daily.py   cloud_market / cloud_movers / cloud_groups / cloud_buyers / cloud_listings / data_dates from the daily file alone; after poly_read (playbook copied when its session matches) and findings (data_dates reads it)
+ 21. cloud_build_fresh.py   member_history, rs_quality, features, kalman, footprint/, cluster_radar + alerts rebuilt from the daily files by the unedited builders (derived ETF list and share counts) into the git-ignored web/public/data_fresh/; web/public/data is not touched
   (--replay also re-runs stalk_hindcast.py; about 40 s)
 The nightly's own lists (watch list, plans, market state) are NOT rebuilt here: they need the local machine.
 Usage: BHAV=<folder> python web/tools/cloud_sync.py [--days 30] [--replay]
@@ -47,7 +51,7 @@ def main():
     if not BHAV: raise SystemExit("set BHAV to the folder that holds the bhavcopy files")
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 10
     fetch(days)
-    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_tier_corrections.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "paper_read_cohorts.py", "build_track_record.py", "build_explosion_watch.py", "build_combo_pool.py", "build_stock_axes.py", "build_tool_signals_daily.py", "build_poly_read.py", "build_stock_axes.py", "build_poly_read.py", "build_findings.py", "build_cloud_daily.py", ("cloud_build_fresh.py", "--out-dir", os.path.join(H, "..", "public", "data_fresh"))]
+    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_tier_corrections.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "paper_read_cohorts.py", "build_track_record.py", "build_explosion_watch.py", "build_combo_pool.py", "build_stock_axes.py", "build_tool_signals_daily.py", "build_poly_read.py", "build_stock_axes.py", "build_poly_read.py", "build_findings.py", ("build_outcome_shapes.py", "--no-audit-loader"), "build_group_history.py", "build_cloud_daily.py", ("cloud_build_fresh.py", "--out-dir", os.path.join(H, "..", "public", "data_fresh"))]
     for s in steps:
         s, *args = (s,) if isinstance(s, str) else s
         r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(H, s), *args], capture_output=True, text=True)

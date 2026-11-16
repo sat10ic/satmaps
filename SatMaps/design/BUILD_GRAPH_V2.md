@@ -11,6 +11,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | CLOUD_BACKTEST_REPO | OPS | Cloud backtest repo: R3/R3c studies run off-laptop (private repo + chunked workers) | AR_R3_CHOP_STUDIES | SUPERSEDED |
 | CLOUD_NATIVE_DAILY_PAYLOADS | DATA | Cloud-native daily payloads from the NSE daily file alone (market, movers, groups, buyers, listings, data_dates) beside the nightly files, never replacing them | — | DONE |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
+| LAYMAN_DESIGN_V3 | UX | Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md | V3_DATA_PAYLOADS, NAV_FIVE_PAGES | IN_PROGRESS |
 | NAV_FIVE_PAGES | UX | Five-page navigation (spec section 14) holding the thirteen screens, nothing removed | FINDINGS_ON_SCREENS | IN_PROGRESS |
 | PAYLOAD_FRESHNESS_CLOUD | DATA | Rebuild in the cloud the 8 Nov local payloads that need only the daily price files (class B: member_history, rs_quality, kalman, footprint/, features, cluster_radar, alerts), with parity checks | PER_CARD_DATA_DATES | DONE |
 | PER_CARD_DATA_DATES | UX | Per-card data dates: every card prints the date of the file it reads; stale inputs named, amber when behind the masthead date | — | DONE |
@@ -28,6 +29,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | UX_OVERHAUL_2026_11 | UX | UI/UX overhaul for a beginner trader: every datapoint kept, re-visualized; verdict words on screens, evidence on hover/LAB | — | SUPERSEDED |
 | UX_P0_DATA_TRUTH | UX | UX-P0 data truth: lane rows without entry/stop (EP 74/141, WASHOUT 9/19 unresolvable), lanes freeze despite later nightly failures, 'need EXPANDING while EXPANDING' bug, IPO 'Expired' (H4), LAB failure source | — | DONE |
 | V00B | P-1 | Freeze professional working-surface routes, disclosure tiers and state model | V00A | DONE |
+| V3_DATA_PAYLOADS | DATA | Data behind the v3 design's pictures: outcome_shapes.json (dot pile, path fan) and group_history.json (rank race, dot rows, rotation quarters, market map, peer row) | POLY_READ_ENGINE, FIRST_ENTRY_CHECK_STUDIES_1_2, CLOUD_NATIVE_DAILY_PAYLOADS, LOAD_PANEL_CHAIN_FIX | DONE |
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
@@ -242,6 +244,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - web/tools/build_findings.py -> web/public/data/findings.json (cloud_sync step 12); evidence lines carry the finding's numbers, verdict and window exactly (e.g. verify_ep_clean / verify_ipo_clean study-finding checks, re-run 15 Nov: PASS); independent audit (TASKS.md:43-50 @287046b)
 
+### LAYMAN_DESIGN_V3 — Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md
+
+- the design's own "Done means" paragraph (design/LAYMAN_DESIGN_V3_2026-11-16.md)
+
 ### NAV_FIVE_PAGES — Five-page navigation (spec section 14) holding the thirteen screens, nothing removed
 
 - Five top-level pages; every one of the 13 screens reachable inside them; no datapoint lost (inventory diff; absorbs UX_OVERHAUL_2026_11's datapoint-inventory rule)
@@ -327,6 +333,12 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 - Focus order, drawer/page behavior, focus return, direct-link behavior, persistence, and empty/loading/error/unavailable/no-trade states are specified for every route.
 - workflowPhase is BRIEF, DECIDE, REVEAL and REVIEW with explicit acknowledgement. Card lifecycle, reviewState and append-only Watch / Act / Skip records are canonical state, not rendering details.
 - The six pillars and disclosed candidate-family overlap organise evidence. Composites remain unavailable until calibrated and approved; raw evidence, provenance and safety state remain available at T2.
+
+### V3_DATA_PAYLOADS — Data behind the v3 design's pictures: outcome_shapes.json (dot pile, path fan) and group_history.json (rank race, dot rows, rotation quarters, market map, peer row)
+
+- outcome shapes per the engine's ten kinds of setup, routed as-of each evening, reproduce the audited study figures on the studies' loader and are stable night to night
+- group history's latest week equals cloud_groups.json; weekly returns, ranks and rotation recomputed by plain loops; no look-ahead on cut stores
+- descriptive only; both files byte-stable and under 1.5 MB; evening steps in web/tools/cloud_sync.py
 
 ### AR_R2_ALPHA_ENGINE — Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid
 

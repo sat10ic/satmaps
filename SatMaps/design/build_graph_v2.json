@@ -4220,6 +4220,49 @@
    ],
    "evidence": "2026-11-16: CLAUDE.md references .claude/memory/*.md but the folder is not in this repository; the owner copies it from the local machine.",
    "runs_on": "local"
+  },
+  {
+   "id": "V3_DATA_PAYLOADS",
+   "title": "Data behind the v3 design's pictures: outcome_shapes.json (dot pile, path fan) and group_history.json (rank race, dot rows, rotation quarters, market map, peer row)",
+   "phase": "DATA",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "POLY_READ_ENGINE",
+    "FIRST_ENTRY_CHECK_STUDIES_1_2",
+    "CLOUD_NATIVE_DAILY_PAYLOADS",
+    "LOAD_PANEL_CHAIN_FIX"
+   ],
+   "sources": [
+    "design/LAYMAN_DESIGN_V3_2026-11-16.md",
+    "design/V3_DATA_FIELD_GUIDE_2026-11-16.md"
+   ],
+   "acceptance": [
+    "outcome shapes per the engine's ten kinds of setup, routed as-of each evening, reproduce the audited study figures on the studies' loader and are stable night to night",
+    "group history's latest week equals cloud_groups.json; weekly returns, ranks and rotation recomputed by plain loops; no look-ahead on cut stores",
+    "descriptive only; both files byte-stable and under 1.5 MB; evening steps in web/tools/cloud_sync.py"
+   ],
+   "evidence": "2026-11-16: builders web/tools/build_outcome_shapes.py, build_group_history.py with tests (MODEL_WORK_LOG 109); independent audit attr-satmaps-cloud-v3-data-audit-20261116-111 (tools/research/v3_data_audit.py, own loops): 236 + 21 + 10 checks pass on the 13 Nov store (routing of all 10 kinds, six cells' dot piles and fans, MOTION_20 +0.1614 / 716 and +0.1228 / 577, average stock -0.2719 / 274,062, 18 type x state cells, cut stores 2025-12-15 and 2026-06-01, 148 groups); outcome-shapes store pinned at 13 Nov after the 16 Nov store moved one value",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "LAYMAN_DESIGN_V3",
+   "title": "Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md",
+   "phase": "UX",
+   "priority": 1,
+   "status": "IN_PROGRESS",
+   "deps": [
+    "V3_DATA_PAYLOADS",
+    "NAV_FIVE_PAGES"
+   ],
+   "sources": [
+    "design/LAYMAN_DESIGN_V3_2026-11-16.md"
+   ],
+   "acceptance": [
+    "the design's own \"Done means\" paragraph (design/LAYMAN_DESIGN_V3_2026-11-16.md)"
+   ],
+   "evidence": "2026-11-16: design written by the main session at design/LAYMAN_DESIGN_V3_2026-11-16.md; gallery and steps being built (web/src/views/steps/, design/screens/overhaul/v3/); data side V3_DATA_PAYLOADS DONE",
+   "runs_on": "cloud"
   }
  ],
  "requirement_map": [

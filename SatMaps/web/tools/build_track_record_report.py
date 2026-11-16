@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Write design/TRACK_RECORD_AUDIT_2026-11-16.md from design/data/track_record_audit.json (16 Nov 2026).
+"""Write design/TRACK_RECORD_AUDIT_2026-11-16.md from design/data/track_record_audit_2026-11-16.json (16 Nov 2026).
+
+The dated report is a point-in-time document: it reads the FROZEN copy of the audit JSON it was written from (the 13 Nov store,
+git e7be318), not design/data/track_record_audit.json, which the nightly rebuilds for the screens. --src FILE reads another copy.
 
 Every number in the report is read from the JSON; the script computes nothing new (test_build_track_record.py checks each number
 in the Markdown against the JSON). Run after build_track_record.py:  python web/tools/build_track_record_report.py
@@ -8,7 +11,8 @@ import json
 from pathlib import Path
 
 SAT = Path(__file__).resolve().parents[2]
-SRC = SAT / "design" / "data" / "track_record_audit.json"
+SRC = SAT / "design" / "data" / "track_record_audit_2026-11-16.json"      # frozen source of the dated report (git e7be318)
+NIGHTLY = SAT / "design" / "data" / "track_record_audit.json"            # rebuilt every evening; the screens read it, not this report
 OUT = SAT / "design" / "TRACK_RECORD_AUDIT_2026-11-16.md"
 
 
@@ -33,7 +37,9 @@ def sh(b):
 
 
 def main():
-    A = json.loads(SRC.read_text(encoding="utf-8"))
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--src", default=str(SRC)); a = ap.parse_args()
+    A = json.loads(Path(a.src).read_text(encoding="utf-8"))
     M, R, F, L, C = A["_meta"], A["reconciliation"], A["families"], A["leaks"], A["counts"]
     K = M["constants"]
     src = {s["source"]: s for s in A["sources"]}
