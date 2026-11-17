@@ -4343,6 +4343,27 @@
    ],
    "evidence": "2026-11-17: web/tools/paper_portfolio_leaders.py (test 119 checks), paper_portfolio_dip.py (85), paper_ledger_results.py (346; empty until the local results feed refresh); first signal evening 2026-11-17, first buys at the 18 Nov open; web/src/views/read/PaperAccounts.tsx. Built to the registration by a subagent (paused by the owner), finished, checked and released by the main session; no independent auditor. Reads are time-bound (26 weeks) and live under FWD_PAPER_LANES.",
    "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_HUNT_D",
+   "title": "Edge hunt D: bonus / split price loader, core-hold exits, no-chase entries, reason reader v0",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_A",
+    "EDGE_HUNT_C"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_D_PREREG_2026-11-18.md",
+    "design/EDGE_HUNT_D_2026-11-18.md",
+    "design/REASON_READER_2026-11-18.md"
+   ],
+   "acceptance": [
+    "registered before the run; engine reproduces edge hunt A's account on the baseline (test); paper ledgers untouched"
+   ],
+   "evidence": "2026-11-18 (main session alone; tests 215 + 114). EXPLORATORY on a used window: baseline worst start +7.1% on corrected prices (was +23.9%); 4 of 20 accounts pass (leaders or dip leaders or held gaps with a core held to the 20-session average); limit entries, the 10-week core exit and limit-style closes not supported; reason reader is a subject-line baseline, the test needs the local archive.",
+   "runs_on": "cloud"
   }
  ],
  "requirement_map": [
