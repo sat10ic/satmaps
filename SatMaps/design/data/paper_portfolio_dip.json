@@ -1,0 +1,106 @@
+{
+ "_meta": {
+  "built_by": "web/tools/paper_portfolio_dip.py",
+  "built_utc": "2026-11-17T18:18:31Z",
+  "paper_only": true,
+  "session": "2026-11-17",
+  "store": "2024-12-11..2026-11-17 (478 sessions)",
+  "registration": "design/PAPER_PORTFOLIO_DIP_PREREG_2026-11-17.md",
+  "registration_md5": "c665166bc6c8c2e338b367aa9fb66f34",
+  "fingerprint": "db9d26b3a70219f5",
+  "start_after": "2026-11-16",
+  "start_from": null,
+  "status": "EXPLORATORY candidate from edge hunt C (passed its registered rule in the window, lost on the unseen stretch). Paper portfolio only; never called proven by this file",
+  "read_rule": "Kill check at the first run with 26+ weeks run (calendar days from the first signal evening to the latest session / 7) AND 100+ closed trades: 'stopped' if max drawdown (equity line from Rs 1,50,000) is beyond -20%, or the whole 90% range of net % per closed trade is below zero (asym_core.boot over closed trades' net % of the buy value in exit order: exit session, signal evening, symbol; blocks of 10, 2,000 draws, seed 11; upper end < 0); otherwise 'kill check passed: keep running'. Forward read on the first 200 closed trades in exit order: 'holds forward (exploratory)' only if the win rate is 60% or more AND the 90% range of net % per closed trade is above zero; otherwise 'does not hold forward'. Each written once, kept as written. This file never calls the account proven or an edge.",
+  "engine": "tools/research/edge_hunt_c.py run_account_c / signs / dip_orders / dip_stop_of / QuickExit + tools/research/edge_hunt_a.py prepare / basket_curve, imported",
+  "loader": "web/tools/panel_fixed.load_panel; liquid age web/tools/liquid_age.py",
+  "prices": "rupees at the entry session's share count (adjusted price x close / adjusted close on the entry session)",
+  "net_r": "result in rupees after costs / (shares x (entry - exit price if wrong)) = per Rs 1 risked",
+  "finality": "equity points, evenings' orders and closed trades are kept as first written; open positions, counters and tonight are rewritten each run",
+  "replay_conflicts": {
+   "LEADER_DIP_ACCOUNT": 0
+  },
+  "replay_conflict_examples": {},
+  "starts_empty_when": "no session after 2026-11-16 is in the store yet: correct, not a fault"
+ },
+ "portfolios": [
+  {
+   "id": "LEADER_DIP_ACCOUNT",
+   "rule": "seasoned stocks (20+ evenings on the liquid list) with strength rank 80+ over 63 sessions and the close above the 50-session average, after a sharp dip (2-session RSI 10 or less), deepest dip first; up to 2 new a day and 8 open; risk 1% of equity a trade, 25% position cap, 12% total open risk cap; buy at the next open; exit price if wrong 3 usual daily moves under the entry; sold at the open after the first close above the previous session's high; 10-session limit; cost 0.20% a side",
+   "status": "running: kill check at 26 weeks and 100 closed",
+   "first_signal_evening": "2026-11-17",
+   "first_entry_session": null,
+   "counters": {
+    "weeks_run": 0,
+    "signal_evenings": 0,
+    "closed_trades": 0,
+    "open_positions": 0,
+    "end_equity_rs": 150000.0,
+    "return_pct": 0.0,
+    "hold_every_seasoned_stock_pct": null,
+    "max_drawdown_pct": 0.0,
+    "win_rate_pct": null,
+    "net_pct_per_closed_trade": null,
+    "net_r_per_closed_trade": null,
+    "study": {
+     "win_rate_pct_account_first_start": 68.0,
+     "win_rate_pct_per_trade": 64.9,
+     "net_pct_per_trade": 0.78,
+     "worst_drawdown_pct_ten_starts": -10.6,
+     "median_return_pct_ten_starts": 17.1,
+     "unseen_net_pct_per_trade": -0.77,
+     "unseen_win_rate_pct": 53.9
+    },
+    "cost_paid_rs": 0.0,
+    "cash_rs": 150000.0
+   },
+   "first_read": null,
+   "forward_read": null,
+   "tonight": {
+    "signal_evening": "2026-11-17",
+    "market_state": "choppy",
+    "breadth_above_50d_pct": 50.4,
+    "pool": 3,
+    "leaders_in_uptrend": 163,
+    "orders": [
+     {
+      "sym": "SHRINGARMS",
+      "rank": 92.8,
+      "rsi2": 2.0,
+      "shares": 27,
+      "buy_at": "next open (about Rs 284.40, the close)",
+      "estimated_entry": 284.4,
+      "exit_price": 229.34,
+      "risk_rs": 1486.59,
+      "value_rs": 7678.8
+     },
+     {
+      "sym": "KROSS",
+      "rank": 96.9,
+      "rsi2": 5.8,
+      "shares": 28,
+      "buy_at": "next open (about Rs 277.15, the close)",
+      "estimated_entry": 277.15,
+      "exit_price": 224.17,
+      "risk_rs": 1483.56,
+      "value_rs": 7760.2
+     }
+    ],
+    "account_equity_rs": 150000.0,
+    "cash_rs": 150000.0,
+    "open_positions": 0,
+    "note": "plan only: the real entry is the next open; the exit price is recomputed from that open (and the name is skipped if it does not print or is locked)",
+    "holding": []
+   },
+   "open_positions": [],
+   "trades": [],
+   "orders": [],
+   "equity": [],
+   "equity_columns": [
+    "session",
+    "account_rs",
+    "hold_every_seasoned_stock_rs"
+   ]
+  }
+ ]
+}

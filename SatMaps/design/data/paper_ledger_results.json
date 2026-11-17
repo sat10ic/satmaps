@@ -1,0 +1,93 @@
+{
+ "_meta": {
+  "built_by": "web/tools/paper_ledger_results.py",
+  "built_utc": "2026-11-17T18:20:13Z",
+  "paper_only": true,
+  "session": "2026-11-17",
+  "store": "2024-12-11..2026-11-17 (478 sessions)",
+  "registration": "design/PAPER_PORTFOLIOS_PREREG_2026-11-16.md",
+  "registration_md5": "d4cdd03843887af36525b2b676fff24f",
+  "fingerprint": "a58238d9715b2bbc",
+  "filings_after": "2026-11-16",
+  "filings_from": null,
+  "status": "EXPLORATORY: the edge hunt B auditor's post-hoc lane proposal (no registered cell passed); forward rows judge it; never called proven by this file",
+  "lanes": {
+   "RESULTS_GAP6": {
+    "role": "candidate",
+    "words": "results filed out of hours; on the liquid list the evening before; reaction-day gap 6%+, close in the top third of the day's range, volume 2x+ its 50-session median; buy the next open; stop at the reaction day's low; trail 3 usual daily moves under the highest close, or out at the close of session 20; cost 0.40%"
+   },
+   "GAP6_NO_RESULTS": {
+    "role": "comparison",
+    "words": "the same reaction rule on days with no results filing in the 5 sessions before or on that day; one entry per stock per 20 sessions; only on days on or before the results feed's last filing date; reported, not judged"
+   }
+  },
+  "read_rule": "First read on the first 30 RESULTS_GAP6 trades in reaction-day order (then symbol), once all 30 are closed, their 20-session excess is known, and no row with an earlier or equal reaction day is pending. Supported only if ALL hold: (1) net R per trade has a 90% range above zero (asym_core.boot over the 30 in order, blocks of 10, 2,000 draws, seed 11); (2) the 20-session excess (entry open to the close of session 20, minus the same sessions' mean over every seasoned universe stock of the reaction evening) has a 90% range above zero; (3) the lane's mean net R is at least the comparison lane's over its closed trades with reaction days up to the cohort's last (fewer than 10: the read waits); (4) (1) and (2) also pass on the cohort's seasoned rows (under 20: not passed). Never called proven by this file.",
+  "differences_from_the_words": [
+   "comparison lane: 'no filing in the 5 sessions before or on that day' uses results_reaction_core.filing_sessions (the first session on or after the IST filing date, any timing), as the auditor's comparison did; for an evening filing that is one session before its reaction day",
+   "entry: results_reaction_core.next_open also refuses a risk under 1% of the entry ('risk under 1%'), as in the study and the audit",
+   "usual daily move for the trail: score_day's adr on the evening before the reaction day, as the study",
+   "the read also waits until the 30 trades' 20-session excess is known (20 sessions after entry), since condition (2) needs it",
+   "one row per stock and reaction day: a filing the feed carries under two period labels counts once (the study and the audit counted it twice; 1 case in the store: WAAREEENER 2025-04-23)"
+  ],
+  "feed": {
+   "file": "design/data/feeds/ep_earnings_merged.jsonl",
+   "md5": "02aff621e756d8874fb320dd85e4784a",
+   "last_filing_date": "2026-11-07",
+   "rows": 44384,
+   "note": "the results feed here ends 2026-11-07: RESULTS_GAP6 stays empty until the feed is refreshed on the local machine (design/LOCAL_CHECKLIST_2026-11-16.md); next season (December-quarter results): 10% of filings by about 22-23 Jan 2027",
+   "comparison_days_counted_to": "2026-11-06",
+   "events_after_the_store": 0
+  },
+  "skipped_events": {
+   "not on the liquid list the evening before": 0,
+   "reaction rule not met": 0
+  },
+  "rules_from": "web/tools/results_reaction_core.py (classify, load_events, filing_sessions, reaction_arrays, cir_third, next_open, gather, run_exits, net), imported",
+  "loader": "web/tools/panel_fixed.load_panel; liquid list and age web/tools/liquid_age.py",
+  "prices": "rupees at the entry session's share count; R and % are ratio-free; net = after the 0.40% round trip",
+  "cohort": "seasoned = liquid age 20+ on the reaction evening (registered); age_evening_before is shown for the audit's definition (SEAS[k-1])",
+  "replay_conflicts": 0,
+  "replay_conflict_examples": [],
+  "starts_empty_when": "no out-of-hours filing after 16 Nov 2026 is in the feed (the feed ends 7 Nov 2026 here): correct, not a fault"
+ },
+ "summary": [
+  {
+   "lane": "RESULTS_GAP6",
+   "role": "candidate",
+   "rule": "results filed out of hours; on the liquid list the evening before; reaction-day gap 6%+, close in the top third of the day's range, volume 2x+ its 50-session median; buy the next open; stop at the reaction day's low; trail 3 usual daily moves under the highest close, or out at the close of session 20; cost 0.40%",
+   "rows": 0,
+   "seasoned": 0,
+   "newly_liquid": 0,
+   "entry_next_open": 0,
+   "not_taken": 0,
+   "open": 0,
+   "closed": 0,
+   "mean_net_r_closed": null,
+   "read": {
+    "read_at": 30,
+    "cohort_filled": 0,
+    "cohort_closed": 0,
+    "closed_all": 0,
+    "ready": false,
+    "verdict": "not read yet"
+   }
+  },
+  {
+   "lane": "GAP6_NO_RESULTS",
+   "role": "comparison",
+   "rule": "the same reaction rule on days with no results filing in the 5 sessions before or on that day; one entry per stock per 20 sessions; only on days on or before the results feed's last filing date; reported, not judged",
+   "rows": 0,
+   "seasoned": 0,
+   "newly_liquid": 0,
+   "entry_next_open": 0,
+   "not_taken": 0,
+   "open": 0,
+   "closed": 0,
+   "mean_net_r_closed": null,
+   "read": {
+    "verdict": "reported, not judged"
+   }
+  }
+ ],
+ "rows": []
+}

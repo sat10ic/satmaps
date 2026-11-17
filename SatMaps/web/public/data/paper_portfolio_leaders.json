@@ -1,0 +1,241 @@
+{
+ "_meta": {
+  "built_by": "web/tools/paper_portfolio_leaders.py",
+  "built_utc": "2026-11-17T18:16:51Z",
+  "paper_only": true,
+  "session": "2026-11-17",
+  "store": "2024-12-11..2026-11-17 (478 sessions)",
+  "registration": "design/PAPER_PORTFOLIOS_PREREG_2026-11-16.md",
+  "registration_md5": "d4cdd03843887af36525b2b676fff24f",
+  "fingerprint": "cda6a94ced6bf1ea",
+  "start_after": "2026-11-16",
+  "start_from": null,
+  "status": "EXPLORATORY candidates from edge hunt A (registered rule not passed: C3). Paper portfolios only; never called proven by this file",
+  "read_rule": "First read = kill check only, at the first run with 26+ weeks run (calendar days from the first signal evening to the latest session / 7) AND 40+ closed trades (LEADER_ACCOUNT_ATR2: 30). 'stopped' if max drawdown (equity line from Rs 1,50,000) is beyond -35%, or the whole 90% range of net R per closed trade is below zero (asym_core.boot over closed trades' net R in exit order: exit session, signal evening, symbol; blocks of 10, 2,000 draws, seed 11; upper end < 0); otherwise 'kill check passed: keep running'. Written once, kept as written; a stopped portfolio keeps recording under its label. Always reported: +5R trades per 100 closed beside the study's 5.48 and random picks' 2.2. GATE vs base compared (no verdict) only after 10+ counted falling evenings. The decisive read is the local 2010 re-run or about 30 months forward, not this file. This file never calls a portfolio proven, supported or an edge.",
+  "gate_vs_base": {
+   "falling_evenings": 0,
+   "note": "compared only after 10 counted falling evenings"
+  },
+  "engine": "tools/research/edge_hunt_a.py prepare / leader_orders / run_account / basket_curve / Pos / _trade + asym_core.HalfTrail, imported; the order record loop equals run_account (trades, equity line, counters) on every run",
+  "loader": "web/tools/panel_fixed.load_panel; liquid age web/tools/liquid_age.py",
+  "prices": "rupees at the entry session's share count (adjusted price x close / adjusted close on the entry session)",
+  "net_r": "result in rupees after costs / (shares x (entry - stop)) = per Rs 1 risked",
+  "finality": "equity points, evenings' orders and closed trades are kept as first written; open positions, counters and tonight are rewritten each run",
+  "replay_conflicts": {
+   "LEADER_ACCOUNT": 0,
+   "LEADER_ACCOUNT_GATE": 0,
+   "LEADER_ACCOUNT_ATR2": 0
+  },
+  "replay_conflict_examples": {},
+  "starts_empty_when": "no session after 2026-11-16 is in the store yet: correct, not a fault"
+ },
+ "portfolios": [
+  {
+   "id": "LEADER_ACCOUNT",
+   "rule": "seasoned stocks (20+ evenings on the liquid list), strength rank 95+ over 63 sessions, strongest first; up to 2 new a day and 8 open; risk 1% of equity a trade, 25% position cap, 12% total open risk cap; buy at the next open; stop under the 3-session low (at least half, at most 2.5 usual daily moves); half sold at 3x the risk, the rest trailed under the 5-session low once a close is 2x the risk up; 40-session limit; cost 0.20% a side",
+   "status": "running: first read at 26 weeks and 40 closed",
+   "first_signal_evening": "2026-11-17",
+   "first_entry_session": null,
+   "counters": {
+    "weeks_run": 0,
+    "signal_evenings": 0,
+    "falling_evenings": 0,
+    "gated_evenings": 0,
+    "closed_trades": 0,
+    "open_positions": 0,
+    "end_equity_rs": 150000.0,
+    "return_pct": 0.0,
+    "hold_every_seasoned_stock_pct": null,
+    "max_drawdown_pct": 0.0,
+    "plus5r_trades": 0,
+    "plus5r_per_100_closed": null,
+    "study_plus5r_per_100": 5.48,
+    "random_picks_plus5r_per_100": 2.2,
+    "net_r_per_closed_trade": null,
+    "cost_paid_rs": 0.0,
+    "cash_rs": 150000.0
+   },
+   "first_read": null,
+   "tonight": {
+    "signal_evening": "2026-11-17",
+    "market_state": "choppy",
+    "breadth_above_50d_pct": 50.4,
+    "pool": 43,
+    "orders": [
+     {
+      "sym": "TBZ",
+      "rank": 100.0,
+      "shares": 62,
+      "buy_at": "next open (about Rs 601.75, the close)",
+      "estimated_entry": 601.75,
+      "exit_price": 584.93,
+      "risk_rs": 1043.13,
+      "value_rs": 37308.5
+     },
+     {
+      "sym": "SPECTRUM",
+      "rank": 99.9,
+      "shares": 8,
+      "buy_at": "next open (about Rs 4591.10, the close)",
+      "estimated_entry": 4591.1,
+      "exit_price": 4421.4,
+      "risk_rs": 1357.6,
+      "value_rs": 36728.8
+     }
+    ],
+    "account_equity_rs": 150000.0,
+    "cash_rs": 150000.0,
+    "open_positions": 0,
+    "note": "plan only: the real entry is the next open; the stop is recomputed from that open (and the name is skipped if it does not print or is locked)",
+    "holding": []
+   },
+   "open_positions": [],
+   "trades": [],
+   "orders": [],
+   "equity": [],
+   "equity_columns": [
+    "session",
+    "account_rs",
+    "hold_every_seasoned_stock_rs"
+   ]
+  },
+  {
+   "id": "LEADER_ACCOUNT_GATE",
+   "rule": "LEADER_ACCOUNT, but no new buys on an evening when 40% or fewer liquid stocks are above their 50-session average (market falling)",
+   "status": "running: first read at 26 weeks and 40 closed",
+   "first_signal_evening": "2026-11-17",
+   "first_entry_session": null,
+   "counters": {
+    "weeks_run": 0,
+    "signal_evenings": 0,
+    "falling_evenings": 0,
+    "gated_evenings": 0,
+    "closed_trades": 0,
+    "open_positions": 0,
+    "end_equity_rs": 150000.0,
+    "return_pct": 0.0,
+    "hold_every_seasoned_stock_pct": null,
+    "max_drawdown_pct": 0.0,
+    "plus5r_trades": 0,
+    "plus5r_per_100_closed": null,
+    "study_plus5r_per_100": 5.48,
+    "random_picks_plus5r_per_100": 2.2,
+    "net_r_per_closed_trade": null,
+    "cost_paid_rs": 0.0,
+    "cash_rs": 150000.0
+   },
+   "first_read": null,
+   "tonight": {
+    "signal_evening": "2026-11-17",
+    "market_state": "choppy",
+    "breadth_above_50d_pct": 50.4,
+    "pool": 43,
+    "orders": [
+     {
+      "sym": "TBZ",
+      "rank": 100.0,
+      "shares": 62,
+      "buy_at": "next open (about Rs 601.75, the close)",
+      "estimated_entry": 601.75,
+      "exit_price": 584.93,
+      "risk_rs": 1043.13,
+      "value_rs": 37308.5
+     },
+     {
+      "sym": "SPECTRUM",
+      "rank": 99.9,
+      "shares": 8,
+      "buy_at": "next open (about Rs 4591.10, the close)",
+      "estimated_entry": 4591.1,
+      "exit_price": 4421.4,
+      "risk_rs": 1357.6,
+      "value_rs": 36728.8
+     }
+    ],
+    "account_equity_rs": 150000.0,
+    "cash_rs": 150000.0,
+    "open_positions": 0,
+    "note": "plan only: the real entry is the next open; the stop is recomputed from that open (and the name is skipped if it does not print or is locked)",
+    "holding": []
+   },
+   "open_positions": [],
+   "trades": [],
+   "orders": [],
+   "equity": [],
+   "equity_columns": [
+    "session",
+    "account_rs",
+    "hold_every_seasoned_stock_rs"
+   ]
+  },
+  {
+   "id": "LEADER_ACCOUNT_ATR2",
+   "rule": "LEADER_ACCOUNT, with the stop 2 usual daily moves under the entry (same floor and ceiling)",
+   "status": "running: first read at 26 weeks and 30 closed",
+   "first_signal_evening": "2026-11-17",
+   "first_entry_session": null,
+   "counters": {
+    "weeks_run": 0,
+    "signal_evenings": 0,
+    "falling_evenings": 0,
+    "gated_evenings": 0,
+    "closed_trades": 0,
+    "open_positions": 0,
+    "end_equity_rs": 150000.0,
+    "return_pct": 0.0,
+    "hold_every_seasoned_stock_pct": null,
+    "max_drawdown_pct": 0.0,
+    "plus5r_trades": 0,
+    "plus5r_per_100_closed": null,
+    "study_plus5r_per_100": 5.48,
+    "random_picks_plus5r_per_100": 2.2,
+    "net_r_per_closed_trade": null,
+    "cost_paid_rs": 0.0,
+    "cash_rs": 150000.0
+   },
+   "first_read": null,
+   "tonight": {
+    "signal_evening": "2026-11-17",
+    "market_state": "choppy",
+    "breadth_above_50d_pct": 50.4,
+    "pool": 43,
+    "orders": [
+     {
+      "sym": "TBZ",
+      "rank": 100.0,
+      "shares": 22,
+      "buy_at": "next open (about Rs 601.75, the close)",
+      "estimated_entry": 601.75,
+      "exit_price": 534.45,
+      "risk_rs": 1480.57,
+      "value_rs": 13238.5
+     },
+     {
+      "sym": "SPECTRUM",
+      "rank": 99.9,
+      "shares": 2,
+      "buy_at": "next open (about Rs 4591.10, the close)",
+      "estimated_entry": 4591.1,
+      "exit_price": 3999.55,
+      "risk_rs": 1183.11,
+      "value_rs": 9182.2
+     }
+    ],
+    "account_equity_rs": 150000.0,
+    "cash_rs": 150000.0,
+    "open_positions": 0,
+    "note": "plan only: the real entry is the next open; the stop is recomputed from that open (and the name is skipped if it does not print or is locked)",
+    "holding": []
+   },
+   "open_positions": [],
+   "trades": [],
+   "orders": [],
+   "equity": [],
+   "equity_columns": [
+    "session",
+    "account_rs",
+    "hold_every_seasoned_stock_rs"
+   ]
+  }
+ ]
+}
