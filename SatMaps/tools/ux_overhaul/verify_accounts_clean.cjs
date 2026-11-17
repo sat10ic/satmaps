@@ -32,10 +32,10 @@ const read = (root) => [...document.querySelectorAll(`[data-el=${root}] [data-el
   const exp = docs.flatMap((d) => d?.portfolios || []);
   check(docs.every(Boolean) && exp.length === 4, 'both files on disk, four portfolios', exp.map((p) => p.id));
   const b = await chromium.launch(); const errs = [];
-  const open = async (hash, w = 1600, route, dark) => {
-    const p = await b.newPage({ viewport: { width: w, height: 1000 }, colorScheme: dark ? 'dark' : 'light' }); p.on('pageerror', (e) => errs.push(hash + ': ' + String(e)));
+  const open = async (hash, w = 1600, route) => {
+    const p = await b.newPage({ viewport: { width: w, height: 1000 } }); p.on('pageerror', (e) => errs.push(hash + ': ' + String(e)));
     if (route) await p.route(route[0], route[1]);
-    await p.goto(BASE + '/?desk=clean' + (dark ? '&theme=dark' : '') + '#' + hash, { waitUntil: 'load' }); await p.reload({ waitUntil: 'load' });
+    await p.goto(BASE + '/?desk=clean#' + hash, { waitUntil: 'load' }); await p.reload({ waitUntil: 'load' });
     await p.waitForSelector('[data-el=PP-PA], [data-el=RD-PA]', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(1200); return p; };
 
   // ---- PROOF > Forward paper (full cards)
@@ -89,8 +89,10 @@ const read = (root) => [...document.querySelectorAll(`[data-el=${root}] [data-el
   check(clip === 0, '8. 390 px: no clipped order, meter or caption text', clip);
   if (OUT) await s.locator('[data-el=PP-ACCOUNTS]').screenshot({ path: path.join(OUT, 'accounts_390.png') });
   await s.close();
-  const d = await open('paper', 1600, null, true); const dk = await d.evaluate(() => { const a = document.querySelector('[data-el=PA-ACCOUNT]'); return a ? [getComputedStyle(a).backgroundColor, getComputedStyle(a.querySelector('[data-el=PA-VALUE]')).color] : null; });
-  check(dk && dk[0] !== dk[1], '8. dark theme renders the account card', dk);
+  const d = await open('paper', 1600); await d.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark')); await d.waitForTimeout(400);
+  const dk = await d.evaluate(() => { const a = document.querySelector('[data-el=PA-ACCOUNT]'); const lum = (c) => { const m = /rgba?\((\d+), (\d+), (\d+)/.exec(c); return m ? (Number(m[1]) + Number(m[2]) + Number(m[3])) / 3 : -1; };
+    return a ? [lum(getComputedStyle(a).backgroundColor), lum(getComputedStyle(a.querySelector('[data-el=PA-VALUE]')).color), lum(getComputedStyle(a.querySelector('.pa-o-top b, .pa-none')).color)] : null; });
+  check(dk && dk[0] >= 0 && dk[0] < 60 && dk[1] > 180 && dk[2] > 120, '8. dark theme: dark card, light value and order text', dk);
   if (OUT) await d.locator('[data-el=PP-ACCOUNTS]').screenshot({ path: path.join(OUT, 'accounts_1600_dark.png') });
   await d.close();
   check(errs.length === 0, 'no page error', errs);
