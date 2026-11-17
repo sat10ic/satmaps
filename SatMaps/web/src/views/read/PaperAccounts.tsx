@@ -1,6 +1,6 @@
-/* PAPER ACCOUNTS (17 Nov 2026). Four Rs 1,50,000 paper accounts run forward by fixed rules: three "ride the leaders" accounts
-   (paper_portfolio_leaders.json, web/tools/paper_portfolio_leaders.py) and "leaders on a dip" (paper_portfolio_dip.json,
-   web/tools/paper_portfolio_dip.py). PAPER ONLY: nothing here places an order.
+/* PAPER ACCOUNTS (17 Nov 2026; four more on 18 Nov). Rs 1,50,000 paper accounts run forward by fixed rules: three "ride the leaders" accounts
+   (paper_portfolio_leaders.json, web/tools/paper_portfolio_leaders.py), "leaders on a dip" (paper_portfolio_dip.json,
+   web/tools/paper_portfolio_dip.py) and four from edge hunt D (paper_portfolio_core.json, web/tools/paper_portfolio_core.py). PAPER ONLY: nothing here places an order.
    Each account answers three questions with a picture: what would it buy at the next open (price ladders), is it ahead of simply
    holding every stock (two lines from the same start), and how did its trades end (one square per trade).
    Display only: every number is the file's own (verify: tools/ux_overhaul/verify_accounts_clean.cjs). A missing file draws one plain line. */
@@ -18,12 +18,16 @@ interface Counters { weeks_run: number; closed_trades: number; open_positions: n
 export interface Pf { id: string; rule: string; status: string; first_signal_evening: string | null; first_entry_session: string | null; counters: Counters; tonight: Tonight; trades: Trade[]; equity: [string, number, number | null][] }
 interface Doc { _meta: { session: string; paper_only?: boolean; preview_not_counted?: J }; portfolios: Pf[] }
 
-const FILES = ["paper_portfolio_leaders.json", "paper_portfolio_dip.json"] as const;
+const FILES = ["paper_portfolio_leaders.json", "paper_portfolio_dip.json", "paper_portfolio_core.json"] as const;
 const NAME: Record<string, [string, string]> = {
   LEADER_ACCOUNT: ["Ride the leaders", "Buys the strongest stocks, cuts losers fast, lets winners run"],
   LEADER_ACCOUNT_GATE: ["Ride the leaders, sit out falling markets", "The same, but no new buys while the market is falling"],
   LEADER_ACCOUNT_ATR2: ["Ride the leaders, wider exit", "The same, with more room before it gives up on a stock"],
   LEADER_DIP_ACCOUNT: ["Leaders on a dip", "Buys a strong stock after a sharp dip, sells the first bounce"],
+  LEADER_CORE20: ["Ride the leaders, keep a core", "Sells half at 3x the risk, then holds the rest until the trend breaks"],
+  LEADER_WIDE: ["Ride the leaders, never a tight exit", "The first account, with the exit price at least 3.5% away"],
+  DIP_CORE20_WIDE: ["Leaders after a pullback, keep a core", "Strong stocks off their high, room to breathe, half held for the trend"],
+  GAP_CORE20: ["Gap up that held, keep a core", "Buys the day after a 5% gap that did not fade, half held for the trend"],
 };
 const START = 150000;
 const inr = (v: number) => `${v < 0 ? "−" : ""}₹${Math.abs(Math.round(v)).toLocaleString("en-IN")}`;
@@ -48,7 +52,7 @@ export function usePaperAccounts(): { pfs: Pf[]; session: string | null; missing
 function Lines({ pf }: { pf: Pf }) {
   const eq = pf.equity, W = 340, H = 136, L = 4, R = 106, T = 10, B = 18;
   if (eq.length < 2) {
-    return <div className="pa-lines is-empty" data-el="PA-LINES" data-points={eq.length}><span>{pf.first_entry_session ? `The line starts with the first buys, ${dayShort(pf.first_entry_session)} open` : pf.first_signal_evening ? `First buys at the next open after ${dayShort(pf.first_signal_evening)}` : "Not started: waiting for the first evening after 16 Nov"}</span></div>;
+    return <div className="pa-lines is-empty" data-el="PA-LINES" data-points={eq.length}><span>{pf.first_entry_session ? `The line starts with the first buys, ${dayShort(pf.first_entry_session)} open` : pf.first_signal_evening ? `First buys at the next open after ${dayShort(pf.first_signal_evening)}` : "Not started yet: its first evening has not traded"}</span></div>;
   }
   const a = eq.map((r) => r[1]), h = eq.map((r) => r[2] ?? START), all = [...a, ...h, START];
   const lo = Math.min(...all), hi = Math.max(...all), pad = Math.max((hi - lo) * 0.12, START * 0.004), y0 = lo - pad, y1 = hi + pad;
@@ -143,7 +147,7 @@ function Account({ pf, compact }: { pf: Pf; compact?: boolean }) {
 export function PaperAccounts({ compact, el = "PA" }: { compact?: boolean; el?: string }) {
   const v = usePaperAccounts();
   if (v === undefined) return <p className="dc-empty" data-el={el} data-kind="loading">Loading the paper accounts…</p>;
-  if (!v.pfs.length) return <p className="dc-empty" data-el={el} data-missing="1">Paper accounts are not built yet (paper_portfolio_leaders.json, paper_portfolio_dip.json). The evening run writes them.</p>;
+  if (!v.pfs.length) return <p className="dc-empty" data-el={el} data-missing="1">Paper accounts are not built yet (paper_portfolio_leaders.json, paper_portfolio_dip.json, paper_portfolio_core.json). The evening run writes them.</p>;
   return (
     <div className="pa" data-el={el} data-accounts={v.pfs.length} data-session={v.session ?? ""} data-compact={compact ? "1" : "0"}>
       <p className="pa-note" data-el="PA-NOTE">Paper only: no order is placed. Each account starts with ₹1,50,000 and follows one fixed rule every evening. Not proven; this is the test.</p>

@@ -158,7 +158,7 @@ def run_account_d(P, days, cfg, t_start, order_fn, u_last, make_exit, cost=E.COS
         pos = keep
         curve.append(cash + sum(p.value() for p in pos))
     for p in pos: trades.append(E._trade(p, None, p.got + p.value() - p.spent, True))
-    return {"trades": trades, "curve": curve, "counts": cnt, "end_equity": curve[-1] if curve else eq0, "u_first": t_start + 1, "u_last": u_last}
+    return {"trades": trades, "curve": curve, "counts": cnt, "end_equity": curve[-1] if curve else eq0, "u_first": t_start + 1, "u_last": u_last, "pos": pos, "cash": cash}
 
 
 def extra(res):

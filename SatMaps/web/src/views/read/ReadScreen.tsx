@@ -55,7 +55,7 @@ function ReadBody({ P, onOpen }: { P: PolyRead; onOpen: (s: string) => void }) {
         <Board P={P} />
         <Todo P={P} onOpen={onOpen} />
       </div>
-      <Card title="Paper accounts: what the two candidate rules would do at the next open" sub="Four ₹1,50,000 accounts on paper; orders, value and how each compares with holding every stock" el="RD-ACCOUNTS"><PaperAccounts compact el="RD-PA" /></Card>
+      <Card title="Paper accounts: what each candidate rule would do at the next open" sub="Eight ₹1,50,000 accounts on paper; orders, value and how each compares with holding every stock" el="RD-ACCOUNTS"><PaperAccounts compact el="RD-PA" /></Card>
       <Lists P={P} onOpen={onOpen} />
       <Card title="Forward paper: is any of this working after the study?" sub="Every paper lane, closed trades against the count its rule needs before it is judged" el="RD-PAPER-CARD"><PaperStrip /></Card>
     </main>);

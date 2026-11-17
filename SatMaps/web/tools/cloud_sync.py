@@ -13,6 +13,8 @@
   9. paper_ledger_wave.py   forward paper ledger of the six ride-the-wave management lanes (frozen 14 Nov 2026; no real orders; daily files only)
   9b. paper_portfolio_leaders.py, paper_portfolio_dip.py  four Rs 1,50,000 paper accounts from the 16 Nov 2026 close (three leader accounts of edge hunt A,
      leaders-on-a-dip of edge hunt C): equity against holding every stock, every order, tonight's plan (no real orders)
+  9b2. paper_portfolio_core.py  four more Rs 1,50,000 paper accounts from the 17 Nov 2026 close (edge hunt D / D2: core-hold exit, wide stop floor, dip and gap
+     entries) on the corrected price loader panel_ca.py (no real orders)
   9c. paper_ledger_results.py  forward paper lane for out-of-hours results gaps (edge hunt B); empty until the results feed is refreshed on the local machine
  10. paper_read_cohorts.py  read only: each forward lane's registered read beside its seasoned-cohort read (design/PAPER_READ_COHORTS_PREREG_2026-11-16.md); writes no ledger
  11. build_track_record.py  track_record.json + design/data/track_record_audit.json: the saved calls (frozen lane calls, Muhurat plans) scored to the latest session, read only (no ledger written); after the paper ledgers, whose summaries it reconciles
@@ -54,7 +56,7 @@ def main():
     if not BHAV: raise SystemExit("set BHAV to the folder that holds the bhavcopy files")
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 10
     fetch(days)
-    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_tier_corrections.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "paper_portfolio_leaders.py", "paper_portfolio_dip.py", "paper_ledger_results.py", "paper_read_cohorts.py", "build_track_record.py", "build_explosion_watch.py", "build_combo_pool.py", "build_stock_axes.py", "build_tool_signals_daily.py", "build_poly_read.py", "build_stock_axes.py", "build_poly_read.py", "build_findings.py", ("build_outcome_shapes.py", "--no-audit-loader"), "build_group_history.py", "build_cloud_daily.py", ("cloud_build_fresh.py", "--out-dir", os.path.join(H, "..", "public", "data_fresh"))]
+    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_tier_corrections.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "paper_portfolio_leaders.py", "paper_portfolio_dip.py", "paper_portfolio_core.py", "paper_ledger_results.py", "paper_read_cohorts.py", "build_track_record.py", "build_explosion_watch.py", "build_combo_pool.py", "build_stock_axes.py", "build_tool_signals_daily.py", "build_poly_read.py", "build_stock_axes.py", "build_poly_read.py", "build_findings.py", ("build_outcome_shapes.py", "--no-audit-loader"), "build_group_history.py", "build_cloud_daily.py", ("cloud_build_fresh.py", "--out-dir", os.path.join(H, "..", "public", "data_fresh"))]
     for s in steps:
         s, *args = (s,) if isinstance(s, str) else s
         r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(H, s), *args], capture_output=True, text=True)

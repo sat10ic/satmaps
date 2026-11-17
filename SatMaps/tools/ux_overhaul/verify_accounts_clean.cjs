@@ -1,4 +1,4 @@
-// PAPER ACCOUNTS (17 Nov 2026): every number drawn equals paper_portfolio_leaders.json and paper_portfolio_dip.json.
+// PAPER ACCOUNTS (17 Nov 2026; +4 accounts 18 Nov): every number drawn equals paper_portfolio_leaders.json, paper_portfolio_dip.json and paper_portfolio_core.json.
 //  1. PROOF > Forward paper draws every portfolio of both files once, in file order; value, return, closed and open counts = counters;
 //  2. each order drawn = the file's tonight.orders (symbol, shares, estimated entry, exit price, rupees at risk, value); "No buy" with the file's reason when there are none;
 //  3. the line picture: point count and end values = the equity rows (an empty-state line when under two points);
@@ -28,9 +28,9 @@ const read = (root) => [...document.querySelectorAll(`[data-el=${root}] [data-el
 }));
 
 (async () => {
-  const docs = [D('paper_portfolio_leaders.json'), D('paper_portfolio_dip.json')];
+  const docs = [D('paper_portfolio_leaders.json'), D('paper_portfolio_dip.json'), D('paper_portfolio_core.json')];
   const exp = docs.flatMap((d) => d?.portfolios || []);
-  check(docs.every(Boolean) && exp.length === 4, 'both files on disk, four portfolios', exp.map((p) => p.id));
+  check(docs.every(Boolean) && exp.length === 8, 'three files on disk, eight portfolios', exp.map((p) => p.id));
   const b = await chromium.launch(); const errs = [];
   const open = async (hash, w = 1600, route) => {
     const p = await b.newPage({ viewport: { width: w, height: 1000 } }); p.on('pageerror', (e) => errs.push(hash + ': ' + String(e)));
@@ -77,7 +77,7 @@ const read = (root) => [...document.querySelectorAll(`[data-el=${root}] [data-el
   // ---- missing files
   const m1 = await open('paper', 1600, ['**/data/paper_portfolio_dip.json', (rt) => rt.fulfill({ status: 404, body: '' })]);
   const g1 = await m1.evaluate(() => ({ n: document.querySelectorAll('[data-el=PP-PA] [data-el=PA-ACCOUNT]').length, miss: document.querySelector('[data-el=PP-PA] [data-missing="1"]')?.textContent ?? null }));
-  check(g1.n === (docs[0]?.portfolios.length ?? 0) && /paper_portfolio_dip\.json/.test(g1.miss || ''), '7. dip file missing: leader accounts drawn, one line names the file', g1); await m1.close();
+  check(g1.n === (docs[0]?.portfolios.length ?? 0) + (docs[2]?.portfolios.length ?? 0) && /paper_portfolio_dip\.json/.test(g1.miss || ''), '7. dip file missing: leader accounts drawn, one line names the file', g1); await m1.close();
   const m2 = await open('paper', 1600, ['**/data/paper_portfolio_*.json', (rt) => rt.fulfill({ status: 404, body: '' })]);
   const g2 = await m2.evaluate(() => ({ n: document.querySelectorAll('[data-el=PA-ACCOUNT]').length, miss: document.querySelector('[data-el=PP-PA][data-missing="1"]')?.textContent ?? null, strip: !!document.querySelector('[data-el=PP-PAPER]') }));
   check(g2.n === 0 && /not built yet/.test(g2.miss || '') && g2.strip, '7. both files missing: one plain line, the lanes strip still drawn', g2); await m2.close();
