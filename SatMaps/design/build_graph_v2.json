@@ -3818,7 +3818,7 @@
     "Each lane read when it reaches its stated count; the verdict is the read rule's output, recorded in findings / LAB, never set by hand",
     "The who-is-buying lanes fill only after the local feed refresh (insider feed to 2026-11-07, shareholding to 2026-10-30)"
    ],
-   "evidence": "Met: freeze + read rules + nightly scoring for all 14 (cloud_sync.py steps list; ledgers dated session 2026-11-13). Audited: asym (047078e/955756e), who (69b3d4d), wave (2eff1c6/287046b). Missing: an independent audit of the 12 Nov ledger web/tools/paper_ledger.py (git 76fc618, owner said yes TASKS.md:383 @287046b; no audit entry found); no lane has reached its read count.",
+   "evidence": "Met: freeze + read rules + nightly scoring for all 14 (cloud_sync.py steps list; ledgers dated session 2026-11-13). Audited: asym (047078e/955756e), who (69b3d4d), wave (2eff1c6/287046b). Missing: an independent audit of the 12 Nov ledger web/tools/paper_ledger.py (git 76fc618, owner said yes TASKS.md:383 @287046b; no audit entry found); no lane has reached its read count. | 2026-11-17: four paper accounts added beside the lanes (PAPER_ACCOUNTS); evening run now by the main session itself (owner order).",
    "runs_on": "cloud"
   },
   {
@@ -4261,7 +4261,87 @@
    "acceptance": [
     "the design's own \"Done means\" paragraph (design/LAYMAN_DESIGN_V3_2026-11-16.md)"
    ],
-   "evidence": "2026-11-16: design written by the main session at design/LAYMAN_DESIGN_V3_2026-11-16.md; gallery and steps being built (web/src/views/steps/, design/screens/overhaul/v3/); data side V3_DATA_PAYLOADS DONE",
+   "evidence": "2026-11-16: design written by the main session at design/LAYMAN_DESIGN_V3_2026-11-16.md; gallery and steps being built (web/src/views/steps/, design/screens/overhaul/v3/); data side V3_DATA_PAYLOADS DONE | 2026-11-16 git 52c2712: steps and gallery released as a PREVIEW (not the default) after the owner rejected the pictures' quality; redraw from the main session's own comps (design/ux_overhaul/comps/v4, f5c0c6a) pending.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_HUNT_A",
+   "title": "Edge hunt A: is the leader portfolio a repeatable way to make money (ten starts, 15 variants, random controls, big winners, gate, leaks, unseen stretch)",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "STUDY_ASYM_MAP"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_A_PREREG_2026-11-16.md",
+    "design/EDGE_HUNT_A_2026-11-16.md"
+   ],
+   "acceptance": [
+    "registered before the run; audited accounts reproduced exactly; independent audit recorded"
+   ],
+   "evidence": "git 8e194ef (independently audited). EXPLORATORY: ten starts worst +23.9 / median +33.86 / best +53.14%, worst drawdown -31.43%; registered rule not passed (C3). Strong candidate, not proven; the 2010 re-run and forward paper decide.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_HUNT_B",
+   "title": "Edge hunt B: the market's reaction to out-of-hours results, described and traded (drift map, 12 fixed cells, controls, holdout)",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [
+    "STUDY_ASYM_MAP"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_B_PREREG_2026-11-16.md",
+    "design/EDGE_HUNT_B_2026-11-16.md"
+   ],
+   "acceptance": [
+    "registered before the run; independent audit recorded"
+   ],
+   "evidence": "git 6527c0a (independently audited, one defect fixed with a dated note). EXPLORATORY: 0 of 12 cells pass; an edge in trading results reactions is not shown here (not rejected).",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_HUNT_C",
+   "title": "Edge hunt C: a high-win-rate rule (dip x trend filter x exit, 18 cells) and the leader rule on stocks trading Rs 0.5-5 crore a day",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_A"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_C_PREREG_2026-11-17.md",
+    "design/EDGE_HUNT_C_2026-11-17.md"
+   ],
+   "acceptance": [
+    "registered before the run; account engine reproduces edge hunt A's audited account exactly (test)"
+   ],
+   "evidence": "git e60079c (main session alone, second-route test 35/35, no independent auditor). EXPLORATORY: 3 of 18 cells pass, all leaders-on-a-dip sold on the first bounce (primary cell 64.9% wins, +0.78% a trade; account median +17.1%, worst drawdown -10.6%); lost on the unseen stretch (-0.77% a trade); smaller-stock band fails B1-B3 (median -36.9%); both candidates fall to about zero at 0.50% cost a side.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "PAPER_ACCOUNTS",
+   "title": "Paper accounts: four Rs 1,50,000 forward accounts (three leader accounts, leaders on a dip) with tonight's orders on the screens; results-gap lane registered",
+   "phase": "TR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_A",
+    "EDGE_HUNT_C",
+    "FWD_PAPER_LANES"
+   ],
+   "sources": [
+    "design/PAPER_PORTFOLIOS_PREREG_2026-11-16.md",
+    "design/PAPER_PORTFOLIO_DIP_PREREG_2026-11-17.md"
+   ],
+   "acceptance": [
+    "registered before the first forward row, fingerprinted; ledger loop equals the study engine on every run; final rows never change (grow-the-store test)",
+    "tonight's orders, account value against holding every stock, and trade results drawn on Tonight's read and PROOF > Forward paper; every number equals the files (verify_accounts_clean)",
+    "scored every evening by web/tools/cloud_sync.py"
+   ],
+   "evidence": "2026-11-17: web/tools/paper_portfolio_leaders.py (test 119 checks), paper_portfolio_dip.py (85), paper_ledger_results.py (346; empty until the local results feed refresh); first signal evening 2026-11-17, first buys at the 18 Nov open; web/src/views/read/PaperAccounts.tsx. Built to the registration by a subagent (paused by the owner), finished, checked and released by the main session; no independent auditor. Reads are time-bound (26 weeks) and live under FWD_PAPER_LANES.",
    "runs_on": "cloud"
   }
  ],

@@ -1,0 +1,99 @@
+// PAPER ACCOUNTS (17 Nov 2026): every number drawn equals paper_portfolio_leaders.json and paper_portfolio_dip.json.
+//  1. PROOF > Forward paper draws every portfolio of both files once, in file order; value, return, closed and open counts = counters;
+//  2. each order drawn = the file's tonight.orders (symbol, shares, estimated entry, exit price, rupees at risk, value); "No buy" with the file's reason when there are none;
+//  3. the line picture: point count and end values = the equity rows (an empty-state line when under two points);
+//  4. the result bars: finished / winning / open counts and best / worst = the trade rows;
+//  5. the two meters = weeks and finished trades against the counts in the status label;
+//  6. Tonight's read draws the compact card (orders, value, line; no bars or meters); the paper note is printed once on each page;
+//  7. one file missing: the other accounts still draw and one plain line names the missing file; both missing: one plain line; no page error;
+//  8. 390 px: no sideways scroll; dark theme renders; first-screen words of the card within the budget.
+// Usage (from SatMaps/): UX_BASE=http://127.0.0.1:5300 [UX_OUT=<dir>] node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_accounts_clean.cjs
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const BASE = process.env.UX_BASE || 'http://127.0.0.1:5300', OUT = process.env.UX_OUT || '';
+const D = (f) => { try { return JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'web', 'public', 'data', f), 'utf8')); } catch { return null; } };
+let pass = 0, fail = 0;
+const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok ? 'PASS' : 'FAIL') + '  ' + name + (ok ? '' : '  ' + JSON.stringify(info === undefined ? '' : info).slice(0, 600))); };
+const inr = (v) => `${v < 0 ? '−' : ''}₹${Math.abs(Math.round(v)).toLocaleString('en-IN')}`;
+
+const read = (root) => [...document.querySelectorAll(`[data-el=${root}] [data-el=PA-ACCOUNT]`)].map((a) => ({
+  id: a.dataset.id, equity: Number(a.dataset.equity), ret: Number(a.dataset.return), closed: Number(a.dataset.closed), open: Number(a.dataset.open), status: a.dataset.status,
+  value: a.querySelector('[data-el=PA-VALUE]').textContent, vs: a.querySelector('[data-el=PA-VS]').textContent,
+  lines: (() => { const l = a.querySelector('[data-el=PA-LINES]'); return { points: Number(l.dataset.points), end: l.dataset.end === undefined ? null : Number(l.dataset.end), hold: l.dataset.hold === undefined ? null : Number(l.dataset.hold), svg: l.tagName.toLowerCase() === 'svg', paths: l.querySelectorAll('path').length }; })(),
+  orders: [...a.querySelectorAll('[data-el=PA-ORDER]')].map((o) => ({ sym: o.dataset.sym, shares: Number(o.dataset.shares), entry: Number(o.dataset.entry), exit: Number(o.dataset.exit), risk: Number(o.dataset.risk), value: Number(o.dataset.value), text: o.textContent })),
+  none: a.querySelector('[data-el=PA-NONE]')?.textContent ?? null, evening: a.querySelector('[data-el=PA-ORDERS]').dataset.evening,
+  tape: (() => { const t = a.querySelector('[data-el=PA-TAPE]'); return t ? { closed: Number(t.dataset.closed), wins: Number(t.dataset.wins ?? 0), open: Number(t.dataset.open ?? 0), best: Number(t.dataset.best ?? 0), worst: Number(t.dataset.worst ?? 0), bars: t.querySelectorAll('rect').length, win: t.querySelectorAll('rect.is-win').length, loss: t.querySelectorAll('rect.is-loss').length, hollow: t.querySelectorAll('rect.is-open').length } : null; })(),
+  meters: [...a.querySelectorAll('.pa-meter em')].map((e) => e.textContent), hasMeters: !!a.querySelector('[data-el=PA-METERS]'),
+}));
+
+(async () => {
+  const docs = [D('paper_portfolio_leaders.json'), D('paper_portfolio_dip.json')];
+  const exp = docs.flatMap((d) => d?.portfolios || []);
+  check(docs.every(Boolean) && exp.length === 4, 'both files on disk, four portfolios', exp.map((p) => p.id));
+  const b = await chromium.launch(); const errs = [];
+  const open = async (hash, w = 1600, route, dark) => {
+    const p = await b.newPage({ viewport: { width: w, height: 1000 }, colorScheme: dark ? 'dark' : 'light' }); p.on('pageerror', (e) => errs.push(hash + ': ' + String(e)));
+    if (route) await p.route(route[0], route[1]);
+    await p.goto(BASE + '/?desk=clean' + (dark ? '&theme=dark' : '') + '#' + hash, { waitUntil: 'load' }); await p.reload({ waitUntil: 'load' });
+    await p.waitForSelector('[data-el=PP-PA], [data-el=RD-PA]', { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(1200); return p; };
+
+  // ---- PROOF > Forward paper (full cards)
+  const p = await open('paper'); const got = await p.evaluate(read, 'PP-PA');
+  check(JSON.stringify(got.map((g) => g.id)) === JSON.stringify(exp.map((e) => e.id)), '1. every portfolio drawn once, in file order', got.map((g) => g.id));
+  for (const e of exp) {
+    const g = got.find((x) => x.id === e.id); if (!g) { check(false, `${e.id} drawn`); continue; }
+    const c = e.counters, eq = c.end_equity_rs ?? 150000;
+    check(g.equity === eq && g.value === inr(eq) && g.ret === c.return_pct && g.closed === c.closed_trades && g.open === c.open_positions && g.status === e.status, `1. ${e.id}: value, return, counts, status = counters`, [g.value, g.ret, g.closed, g.open, c]);
+    const started = e.equity.length > 0, hv = c.hold_every_seasoned_stock_pct;
+    check(!started ? /starts at ₹1,50,000/.test(g.vs) : hv == null ? true : g.vs.includes(`${Math.abs(c.return_pct - hv).toFixed(1)} points ${c.return_pct - hv >= 0 ? 'ahead of' : 'behind'}`), `1. ${e.id}: the comparison with holding every stock`, g.vs);
+    const eo = e.tonight.orders || [];
+    check(g.orders.length === eo.length && g.orders.every((o, i) => o.sym === eo[i].sym && o.shares === eo[i].shares && o.entry === eo[i].estimated_entry && o.exit === eo[i].exit_price && o.risk === eo[i].risk_rs && o.value === eo[i].value_rs), `2. ${e.id}: orders = tonight.orders`, [g.orders.map((o) => o.sym), eo.map((o) => o.sym)]);
+    check(g.orders.every((o, i) => o.text.includes(`${eo[i].shares} shares`) && o.text.includes(inr(eo[i].risk_rs)) && o.text.includes(inr(eo[i].value_rs))), `2. ${e.id}: order text carries shares, value and rupees at risk`, g.orders.map((o) => o.text));
+    check(eo.length ? g.none === null : (g.none || '').includes(e.tonight.none_because || 'nothing qualifies'), `2. ${e.id}: "No buy" with the file's reason when there is no order`, g.none);
+    check(g.evening === (e.tonight.signal_evening || ''), `2. ${e.id}: the plan's evening`, g.evening);
+    const n = e.equity.length;
+    check(g.lines.points === n && (n < 2 ? !g.lines.svg : g.lines.svg && g.lines.paths === 2 && g.lines.end === e.equity[n - 1][1] && g.lines.hold === (e.equity[n - 1][2] ?? 150000)), `3. ${e.id}: line picture = equity rows`, g.lines);
+    const cl = e.trades.filter((t) => t.status === 'closed'), op = e.trades.filter((t) => t.status === 'open'), wins = cl.filter((t) => t.result_rs > 0).length;
+    const best = cl.reduce((m, t) => Math.max(m, t.result_rs), 0), worst = cl.reduce((m, t) => Math.min(m, t.result_rs), 0);
+    check(g.tape && g.tape.closed === cl.length && (cl.length + op.length === 0 || (g.tape.wins === wins && g.tape.open === op.length && g.tape.best === best && g.tape.worst === worst && g.tape.hollow === op.length &&
+      g.tape.bars === Math.min(160, cl.length) + op.length && (cl.length > 160 || (g.tape.win === wins && g.tape.loss === cl.length - wins)))), `4. ${e.id}: result bars = trade rows`, g.tape);
+    const need = /(\d+) weeks and (\d+) closed/.exec(e.status);
+    check(need ? g.hasMeters && g.meters[0] === `${c.weeks_run} of ${need[1]}` && g.meters[1] === `${c.closed_trades} of ${need[2]}` : !g.hasMeters, `5. ${e.id}: meters = weeks and finished trades against the status label`, [g.meters, e.status]);
+  }
+  check((await p.evaluate(() => document.querySelectorAll('[data-el=PA-NOTE]').length)) === 1 && /Paper only: no order is placed/.test(await p.evaluate(() => document.querySelector('[data-el=PA-NOTE]').textContent)), '6. the paper-only note is printed once');
+  const words = await p.evaluate(() => { const c = document.querySelector('[data-el=PP-ACCOUNTS]'); const a = c.querySelector('[data-el=PA-ACCOUNT]'); const k = a.cloneNode(true); k.querySelectorAll('title').forEach((t) => t.remove()); return (c.querySelector('header').textContent + ' ' + c.querySelector('[data-el=PA-NOTE]').textContent + ' ' + k.textContent).trim().split(/\s+/).length; });
+  check(words <= 180, '8. header + note + one account within 180 words', words);
+  if (OUT) { fs.mkdirSync(OUT, { recursive: true }); await p.locator('[data-el=PP-ACCOUNTS]').screenshot({ path: path.join(OUT, 'accounts_1600.png') }); }
+  await p.close();
+
+  // ---- Tonight's read (compact)
+  const r = await open('read'); const gr = await r.evaluate(read, 'RD-PA');
+  check(gr.length === exp.length && gr.every((g) => g.tape === null && !g.hasMeters) && gr.every((g, i) => g.orders.length === (exp[i].tonight.orders || []).length && g.equity === (exp[i].counters.end_equity_rs ?? 150000)), "6. Tonight's read: compact cards with value and orders, no bars or meters", gr.map((g) => [g.id, g.orders.length]));
+  const fold = await r.evaluate(() => ['RD-HEADLINE', 'RD-TODO-SAY'].map((k) => Math.round(document.querySelector(`[data-el=${k}]`)?.getBoundingClientRect().bottom ?? 9999)));
+  check(fold.every((y) => y < 1000), "6. Tonight's read keeps its headline and what-to-do sentence above the fold", fold);
+  await r.close();
+
+  // ---- missing files
+  const m1 = await open('paper', 1600, ['**/data/paper_portfolio_dip.json', (rt) => rt.fulfill({ status: 404, body: '' })]);
+  const g1 = await m1.evaluate(() => ({ n: document.querySelectorAll('[data-el=PP-PA] [data-el=PA-ACCOUNT]').length, miss: document.querySelector('[data-el=PP-PA] [data-missing="1"]')?.textContent ?? null }));
+  check(g1.n === (docs[0]?.portfolios.length ?? 0) && /paper_portfolio_dip\.json/.test(g1.miss || ''), '7. dip file missing: leader accounts drawn, one line names the file', g1); await m1.close();
+  const m2 = await open('paper', 1600, ['**/data/paper_portfolio_*.json', (rt) => rt.fulfill({ status: 404, body: '' })]);
+  const g2 = await m2.evaluate(() => ({ n: document.querySelectorAll('[data-el=PA-ACCOUNT]').length, miss: document.querySelector('[data-el=PP-PA][data-missing="1"]')?.textContent ?? null, strip: !!document.querySelector('[data-el=PP-PAPER]') }));
+  check(g2.n === 0 && /not built yet/.test(g2.miss || '') && g2.strip, '7. both files missing: one plain line, the lanes strip still drawn', g2); await m2.close();
+
+  // ---- 390 and dark
+  const s = await open('paper', 390); const sc = await s.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth, document.querySelectorAll('[data-el=PA-ACCOUNT]').length]);
+  check(sc[0] <= sc[1] + 1 && sc[2] === exp.length, '8. 390 px: no sideways scroll, every account drawn', sc);
+  const clip = await s.evaluate(() => [...document.querySelectorAll('.pa-l-lab, .pa-o-top, .pa-meter, .pa-tape-say')].filter((e) => e.scrollWidth > e.clientWidth + 1).length);
+  check(clip === 0, '8. 390 px: no clipped order, meter or caption text', clip);
+  if (OUT) await s.locator('[data-el=PP-ACCOUNTS]').screenshot({ path: path.join(OUT, 'accounts_390.png') });
+  await s.close();
+  const d = await open('paper', 1600, null, true); const dk = await d.evaluate(() => { const a = document.querySelector('[data-el=PA-ACCOUNT]'); return a ? [getComputedStyle(a).backgroundColor, getComputedStyle(a.querySelector('[data-el=PA-VALUE]')).color] : null; });
+  check(dk && dk[0] !== dk[1], '8. dark theme renders the account card', dk);
+  if (OUT) await d.locator('[data-el=PP-ACCOUNTS]').screenshot({ path: path.join(OUT, 'accounts_1600_dark.png') });
+  await d.close();
+  check(errs.length === 0, 'no page error', errs);
+  await b.close();
+  console.log(`\n${pass} PASS, ${fail} FAIL`); process.exit(fail ? 1 : 0);
+})();

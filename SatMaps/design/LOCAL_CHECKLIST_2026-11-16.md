@@ -110,3 +110,9 @@ git add SatMaps/design/data/lane_ledgers SatMaps/web/public/data/lane_ledgers.js
 It appends rows (resolutions, and any frozen decisions file on your machine not yet in the ledger); it never rewrites an existing row.
 - **Closes:** on the 13 Nov store, the 33 calls for 2 Nov with a plan (their 10 sessions are complete). The 1,236 calls for 5 Nov close once the store holds their 10th session (about 18 Nov) and the 1,335 for 9 Nov at about 23 Nov; until then the cloud Track Record marks them at the latest close (`design/TRACK_RECORD_AUDIT_2026-11-16.md`).
 - **It worked when:** `lane_ledgers.json` has the new `asof` and `n_filled` above 0; the cloud's `python web/tools/build_track_record.py` then reports the same closed count under the lane's own rule.
+
+## 13. Results feed for the results paper lane (RESULTS_GAP6)
+
+The forward results lane (`web/tools/paper_ledger_results.py`, registration `design/PAPER_PORTFOLIOS_PREREG_2026-11-16.md`) reads `SatMaps\design\data\feeds\ep_earnings_merged.jsonl`, which ends 7 Nov 2026 in the repo. Step 1's nightly and robocopy of `design\data\feeds` carry it; make sure that file is in the push. Do it before the December-quarter season: about 10% of filings arrive by 22-23 Jan 2027.
+- **Unblocks:** RESULTS_GAP6 and its comparison lane (both empty until then; the cloud evening run fills them once the feed is in the branch).
+- **It worked when:** after the cloud run, `web/public/data/paper_ledger_results.json` `_meta.feed.last_filing_date` shows the new date.

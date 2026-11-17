@@ -16,6 +16,10 @@ paper_ledger_wave.json (0 rows) has 0 closed trades):
  4. Verdict: "not read yet" / "supported" (BOTH pass) / "passes on newly-liquid entries only" (registered passes, seasoned does not) /
     "not supported" (registered fails); wave reference lanes and VOL_TRAIL "reported, not judged". The ledgers' own words are unchanged.
 Output: web/public/data/paper_read_cohorts.json and an identical design/data/paper_read_cohorts.json, byte-stable (no clock in it).
+Additive (16 Nov 2026, design/PAPER_PORTFOLIOS_PREREG_2026-11-16.md part C): when present, paper_portfolio_leaders.json adds the key
+"portfolios" (each portfolio's registered kill-check state and counters; no per-lane 60-trade read) and paper_ledger_results.json adds
+"results_lane" (its registered read, reproduced by paper_ledger_results.read_lane, with the seasoned read); _meta gains "new_ledgers".
+No existing field changes; with neither file present the output is as before.
 Usage, from SatMaps/, after the ledgers: BHAV=<folder> python3 web/tools/paper_read_cohorts.py      Test: python3 web/tools/test_paper_read_cohorts.py
 """
 import hashlib, json, sys, warnings
@@ -223,7 +227,46 @@ def build(L, age_fn, store):
                              "session": L[nm]["_meta"]["session"], "rows": len(L[nm]["rows"])} for nm in LEDGERS},
             "closed_trades_now": {f"{x['ledger']}|{x['lane']}": x["closed"] for x in lanes}, "verdicts": tally,
             "three_rule_gap_window": "rows of the three-rule ledger's gap window are listed with their age but never counted, as that ledger says"}
-    return {"_meta": meta, "lanes": lanes, "rows": rows}
+    doc = {"_meta": meta, "lanes": lanes, "rows": rows}
+    doc.update(read_new_ledgers(meta))      # additive (16 Nov 2026): nothing is added when the two new files are absent
+    return doc
+
+
+# ---------------------------------------------------------------- additive (16 Nov 2026): paper portfolios and the results lane
+NEW_LEDGERS = ("paper_portfolio_leaders", "paper_ledger_results")
+NEW_PREREG = "design/PAPER_PORTFOLIOS_PREREG_2026-11-16.md"
+
+
+def read_new_ledgers(meta):
+    """registered state of the leader portfolios (kill check and counters; no per-lane 60-trade read) and of the results lane (its
+    registered read, reproduced by paper_ledger_results.read_lane, and the seasoned read). Adds new keys only."""
+    have = [nm for nm in NEW_LEDGERS if (PUB / f"{nm}.json").exists()]
+    if not have: return {}
+    out = {}
+    meta["new_ledgers"] = {nm: {"file": f"web/public/data/{nm}.json", "md5": md5(PUB / f"{nm}.json"),
+                                "design_copy_identical": (DATA / f"{nm}.json").exists() and md5(PUB / f"{nm}.json") == md5(DATA / f"{nm}.json")} for nm in have}
+    meta["new_ledgers_prereg"] = NEW_PREREG
+    if "paper_portfolio_leaders" in have:
+        D = json.loads((PUB / "paper_portfolio_leaders.json").read_text(encoding="utf-8")); keys = ("weeks_run", "signal_evenings", "falling_evenings", "closed_trades",
+            "open_positions", "return_pct", "hold_every_seasoned_stock_pct", "max_drawdown_pct", "plus5r_per_100_closed", "study_plus5r_per_100", "random_picks_plus5r_per_100",
+            "net_r_per_closed_trade", "cost_paid_rs")
+        out["portfolios"] = {"session": D["_meta"]["session"], "registered_read": D["_meta"]["read_rule"], "gate_vs_base": D["_meta"]["gate_vs_base"],
+                             "items": [{"id": p["id"], "status": p["status"], "first_signal_evening": p["first_signal_evening"],
+                                        "kill_check": p["first_read"]["result"] if p["first_read"] else "not due",
+                                        "first_read": p["first_read"], "counters": {k: p["counters"].get(k) for k in keys}} for p in D["portfolios"]]}
+    if "paper_ledger_results" in have:
+        import paper_ledger_results as PLR
+        D = json.loads((PUB / "paper_ledger_results.json").read_text(encoding="utf-8"))
+        rs = [r for r in D["rows"] if r["lane"] == "RESULTS_GAP6"]; comp = [r for r in D["rows"] if r["lane"] == "GAP6_NO_RESULTS"]
+        reg = PLR.read_lane(rs, comp); s = next(x for x in D["summary"] if x["lane"] == "RESULTS_GAP6")
+        if reg != s["read"]: raise SystemExit(f"the results lane's registered read does not reproduce its ledger's read: {json.dumps([reg, s['read']])[:1500]}")
+        sea = reg.get("seasoned")
+        out["results_lane"] = {"session": D["_meta"]["session"], "lane": "RESULTS_GAP6", "rows": len(rs), "seasoned_rows": sum(r["cohort"] == "seasoned" for r in rs),
+                               "newly_liquid_rows": sum(r["cohort"] == "newly liquid" for r in rs), "closed": sum(r["status"] == "closed" for r in rs),
+                               "registered_read": reg, "seasoned_read": sea, "verdict": reg["verdict"], "reproduces_ledger_read": True,
+                               "comparison_lane": {"lane": "GAP6_NO_RESULTS", "rows": len(comp), "closed": sum(r["status"] == "closed" for r in comp), "verdict": REPORTED},
+                               "feed_last_filing_date": D["_meta"]["feed"]["last_filing_date"]}
+    return out
 
 
 def main():

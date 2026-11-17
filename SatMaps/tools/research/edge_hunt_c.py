@@ -34,6 +34,7 @@ STOP_MOVES, COST_RT = 3.0, 0.40
 N_BOOT, BLOCK, SEED = 2000, 10, 7
 WIDE_MIN, BAND_LINE, MIN_PRICE = 50.0, 500.0, 20.0      # turnover in Rs lakh: 0.5 crore, 5 crore
 N_CTRL_B = 200
+DIP_CFG = {"max_new": 2, "max_open": 8, "risk": 0.01}
 r2 = E.r2
 
 
@@ -191,9 +192,10 @@ class PosC:
     def open_risk(self): return self.left * max(0.0, self.entry_raw - self.ht.cur * self.f)
 
 
-def run_account_c(P, days, cfg, t_start, order_fn, u_last, make_exit, stop_of, cost=E.COST_SIDE, eq0=EQ0):
+def run_account_c(P, days, cfg, t_start, order_fn, u_last, make_exit, stop_of, cost=E.COST_SIDE, eq0=EQ0, book=None):
     """edge_hunt_a.run_account with the exit (make_exit(j, u, entry, stop, d, i)), the stop and status (stop_of(d) -> (stops, status))
-    and the cost a side as parameters; same order of arithmetic."""
+    and the cost a side as parameters; same order of arithmetic. book (optional dict) receives, per evening, every candidate walked as
+    (index, outcome) with outcome = shares bought or a skip word, and the count not reached; it does not change the account."""
     max_new, max_open, risk = cfg["max_new"], cfg["max_open"], cfg["risk"]
     cash = eq0; pos = []; trades = []; curve = []; cnt = {"entries": 0, "skip_locked": 0, "skip_too_wide": 0, "skip_no_data": 0, "skip_too_expensive": 0}
     for u in range(t_start + 1, u_last + 1):
@@ -202,18 +204,23 @@ def run_account_c(P, days, cfg, t_start, order_fn, u_last, make_exit, stop_of, c
             idx = order_fn(t, d)
             if idx is not None and len(idx):
                 eq = cash + sum(p.value() for p in pos); new = 0; held = {p.j for p in pos}; stp, stv = stop_of(d)
-                for i in idx:
-                    if new >= max_new or len(pos) >= max_open: break
+                rows = book.setdefault(t, {"rows": [], "not_reached": 0, "why": None})["rows"] if book is not None else None
+                note = (lambda i, w: rows.append((int(i), w))) if rows is not None else (lambda i, w: None)
+                for n_i, i in enumerate(idx):
+                    if new >= max_new or len(pos) >= max_open:
+                        if book is not None: book[t]["not_reached"] = len(idx) - n_i; book[t]["why"] = f"{max_open} open" if len(pos) >= max_open else f"{max_new} new already that day"
+                        break
                     j = int(d["js"][i])
-                    if j in held: continue
-                    if stv[i] != 0: cnt[f"skip_{E.STATUS[stv[i]]}"] += 1; continue
+                    if j in held: note(i, "held"); continue
+                    if stv[i] != 0: cnt[f"skip_{E.STATUS[stv[i]]}"] += 1; note(i, E.STATUS[stv[i]]); continue
                     entry, stop, f = float(d["entry"][i]), float(stp[i]), float(d["f"][i])
                     e_raw, r_raw = entry * f, (entry - stop) * f
                     want = int(np.floor(risk * eq / r_raw)); c25 = int(np.floor(CAP * eq / e_raw))
                     room = HEAT * eq - sum(p.open_risk() for p in pos); hh = int(np.floor(max(0.0, room) / r_raw)); cc = int(np.floor(cash / (e_raw * (1 + cost))))
                     n = min(want, c25, hh, cc)
-                    if c25 == 0: cnt["skip_too_expensive"] += 1; continue
-                    if n <= 0: continue
+                    if c25 == 0: cnt["skip_too_expensive"] += 1; note(i, "too_expensive"); continue
+                    if n <= 0: note(i, "risk_under_one_share" if want == 0 else "heat" if hh == 0 else "cash"); continue
+                    note(i, n)
                     p = PosC(make_exit(j, u, entry, stop, d, int(i)), j, u, entry, stop, f, n, t, int(i), cost); cash -= p.spent; pos.append(p); held.add(j); new += 1; cnt["entries"] += 1
         keep = []
         for p in pos:
@@ -230,11 +237,13 @@ def run_account_c(P, days, cfg, t_start, order_fn, u_last, make_exit, stop_of, c
         pos = keep
         curve.append(cash + sum(p.value() for p in pos))
     for p in pos: trades.append(_trade(p, None, p.got + p.value() - p.spent, True))
-    return {"trades": trades, "curve": curve, "counts": cnt, "end_equity": curve[-1] if curve else eq0, "u_first": t_start + 1, "u_last": u_last}
+    return {"trades": trades, "curve": curve, "counts": cnt, "end_equity": curve[-1] if curve else eq0, "u_first": t_start + 1, "u_last": u_last, "pos": pos, "cash": cash}
 
 
 def _trade(p, u, pnl, is_open):
-    x = E._trade(p, u, pnl, is_open); x["locked_skips"] = int(getattr(p.ht, "skipped", 0)); return x
+    x = E._trade(p, u, pnl, is_open); x["locked_skips"] = int(getattr(p.ht, "skipped", 0))
+    x["exit_raw"] = None if is_open or getattr(p.ht, "px", None) is None else float(p.ht.px * p.f); x["entry_raw"] = float(p.entry_raw); x["stop_raw"] = float(p.entry_raw - p.r_raw)
+    return x
 
 
 def starts_c(P, days, cfg, u_last, order_fn, make_exit, stop_of, cost, baskets=None):
@@ -256,6 +265,21 @@ def basket_pct(P, js, t0, u_last):
     for u in range(e, u_last + 1):
         c = P.AC[u, js]; last = np.where(np.isfinite(c), c, last)
     return r2(100 * (float(np.mean((last / p0)[ok])) - 1))
+
+
+def dip_orders(days, S, key):
+    """per evening, the cell's candidates in walking order: lowest RSI first, ties by 20-session median turnover high to low"""
+    f, dp, _ = key; out = {}
+    for t, d in days.items():
+        m = S[t][f] & S[t][dp]
+        o = np.lexsort((-np.nan_to_num(d["to20"], nan=-1), np.nan_to_num(S[t]["rsi"], nan=99))); out[t] = o[m[o]]
+    return out
+
+
+def dip_stop_of(d):
+    """stop 3 usual daily moves under the entry; status 1 = no print, 2 = locked bar on the entry session, 0 = ok"""
+    e_ok = np.isfinite(d["entry"]) & np.isfinite(d["adr"]); st = d["entry"] * (1 - STOP_MOVES * d["adr"] / 100)
+    return st, np.where(~e_ok, 1, np.where(d["status"]["LOW3"] == 2, 2, 0)).astype(np.int8)
 
 
 # ================================================================ part 2: the wide list and the smaller band
@@ -339,15 +363,8 @@ def study():
     hold = {t0: r2(100 * (E.basket_curve(P, days, t0, u_last)[-1] / EQ0 - 1)) for t0 in E.ten_starts(days)}
     S = {t: signs(P, t, days[t]) for t in evenings}
     def account(key, cost=E.COST_SIDE):
-        f, dp, x = key; orders = {}
-        for t in evenings:
-            d = days[t]; m = S[t][f] & S[t][dp]
-            o = np.lexsort((-np.nan_to_num(d["to20"], nan=-1), np.nan_to_num(S[t]["rsi"], nan=99))); orders[t] = o[m[o]]
-        def stop_of(d):
-            e_ok = np.isfinite(d["entry"]) & np.isfinite(d["adr"]); st = d["entry"] * (1 - STOP_MOVES * d["adr"] / 100)
-            return st, np.where(~e_ok, 1, np.where(d["status"]["LOW3"] == 2, 2, 0)).astype(np.int8)
-        cfg = {"max_new": 2, "max_open": 8, "risk": 0.01}
-        return starts_c(P, days, cfg, u_last, lambda t, d: orders.get(t), lambda j, u, entry, stop, d, i: QuickExit(P, j, u, entry, stop, x), stop_of, cost, hold)[0]
+        x = key[2]; orders = dip_orders(days, S, key)
+        return starts_c(P, days, DIP_CFG, u_last, lambda t, d: orders.get(t), lambda j, u, entry, stop, d, i: QuickExit(P, j, u, entry, stop, x), dip_stop_of, cost, hold)[0]
     out["part1"]["account_primary"] = account(PRIMARY)
     # ---- added after the first run to explain it (NOT registered; descriptive): the primary cell month by month, and its account at 0.50% a side
     rec = cells[PRIMARY]; bym = {}

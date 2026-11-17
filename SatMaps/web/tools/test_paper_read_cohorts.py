@@ -78,6 +78,18 @@ check(PRC.OUT.read_bytes() == PRC.KEEP.read_bytes(), "design/data copy is byte-i
 check(len(OUTJ["rows"]) == sum(len(L[nm]["rows"]) for nm in PRC.LEDGERS), "every ledger row is listed with its liquid age", len(OUTJ["rows"]))
 check(OUTJ["_meta"]["prereg_md5"] == md5(PRC.PREREG), "the registration file is the one the output names (md5)")
 
+# ---- 5. additive (16 Nov 2026): the two new files are read only as new keys
+newf = [nm for nm in PRC.NEW_LEDGERS if (PRC.PUB / f"{nm}.json").exists()]
+check(set(doc) == {"_meta", "lanes", "rows"} | ({"portfolios"} if "paper_portfolio_leaders" in newf else set()) | ({"results_lane"} if "paper_ledger_results" in newf else set()),
+      "new top-level keys only when the new files exist", sorted(doc))
+if "paper_portfolio_leaders" in newf:
+    PPL = json.loads((PRC.PUB / "paper_portfolio_leaders.json").read_text(encoding="utf-8"))
+    check([(x["id"], x["status"], x["first_read"]) for x in doc["portfolios"]["items"]] == [(p["id"], p["status"], p["first_read"]) for p in PPL["portfolios"]],
+          "portfolios: registered state as the ledger writes it")
+if "paper_ledger_results" in newf:
+    check(doc["results_lane"]["reproduces_ledger_read"] and doc["results_lane"]["verdict"] in ("not read yet", "waiting for the comparison", "supported (forward, exploratory)",
+          "passes on newly-liquid entries only", "not supported"), "results lane: registered read reproduced, verdict word registered")
+
 for x in fails: print(x)
 print(f"{passes[0]} of {passes[0] + len(fails)} PASS")
 sys.exit(1 if fails else 0)
