@@ -4484,6 +4484,29 @@
    ],
    "evidence": "2026-11-18 (main session alone). Test 34 checks; accounts verifier 122 PASS; both accounts not started until MOMENTUM_15's first monthly change.",
    "runs_on": "cloud"
+  },
+  {
+   "id": "LAB_LONG_HISTORY",
+   "title": "LAB shows the 18 Nov long-history tests: six findings, four cards",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_LONG",
+    "EDGE_HUNT_F",
+    "EDGE_HUNT_G",
+    "EDGE_HUNT_H"
+   ],
+   "sources": [
+    "web/tools/build_findings.py",
+    "web/src/views/lab/LabLong.tsx",
+    "tools/ux_overhaul/verify_lab_long.cjs"
+   ],
+   "acceptance": [
+    "every number on the cards read from a study file by key path; LAB house rules met; a verifier reads every drawn value back and fails on a changed file"
+   ],
+   "evidence": "2026-11-18 (main session alone). findings.json 85 findings, test 4327 of 4327; verify_lab_long 30 PASS (97 values), verify_lab_clean 109, verify_findings 183.",
+   "runs_on": "cloud"
   }
  ],
  "requirement_map": [

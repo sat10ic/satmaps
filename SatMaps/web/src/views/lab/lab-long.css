@@ -1,0 +1,46 @@
+/* LAB, the 18 Nov long-history cards (clean look). Teal = ahead / the rule, amber = behind / worse, dark ink = the comparison, grey = plain dilution. */
+.ll-svg { display: block; width: 100%; height: auto; margin-top: 6px; }
+.ll-zero, .ll-axis { stroke: var(--dc-ink3); stroke-width: 0.8; } .ll-grid { stroke: var(--dc-line); stroke-width: 0.8; } .ll-tk { stroke: var(--dc-ink3); stroke-width: 0.8; }
+.ll-link { stroke-width: 2; } .ll-link.is-up { stroke: var(--dc-mark-teal); opacity: .45; } .ll-link.is-dn { stroke: var(--dc-mark-amber); opacity: .45; }
+.ll-hold { stroke: var(--dc-ink); stroke-width: 2.25; }
+.ll-lead.is-up { fill: var(--dc-mark-teal); } .ll-lead.is-dn { fill: var(--dc-mark-amber); } .ll-lead { stroke: var(--dc-page); stroke-width: 1.5; }
+.ll-v { font-size: 12px; text-anchor: middle; font-variant-numeric: tabular-nums; } .ll-v.is-up { fill: var(--dc-teal-ink); } .ll-v.is-dn { fill: var(--dc-amber); }
+.ll-x { font-size: 12px; text-anchor: middle; fill: var(--dc-ink3); } .ll-yt { font-size: 12px; text-anchor: end; fill: var(--dc-ink3); }
+.ll-ax { font-size: 12px; text-anchor: end; fill: var(--dc-ink3); } .ll-ax.is-l { text-anchor: start; }
+.ll-key-tick { display: inline-block; width: 14px !important; height: 2.5px !important; background: var(--dc-ink) !important; border-radius: 0 !important; vertical-align: 3px; }
+.ll-key-ring { display: inline-block; width: 9px !important; height: 9px !important; border-radius: 50% !important; background: var(--dc-page) !important; border: 2.5px solid var(--dc-ink); box-sizing: border-box; }
+.ll-bars { display: grid; gap: 5px; margin-top: 8px; }
+.ll-bar { display: grid; grid-template-columns: minmax(0, 220px) minmax(40px, 1fr) 96px; gap: 10px; align-items: center; font-size: 13px; color: var(--dc-ink2); }
+.ll-bar i { display: block; height: 12px; } .ll-bar i b { display: block; height: 100%; border-radius: 1px; }
+.ll-bar .is-teal { background: var(--dc-mark-teal); } .ll-bar .is-ink { background: var(--dc-ink); } .ll-bar .is-grey { background: var(--dc-grey); }
+.ll-bar em { font-style: normal; text-align: right; color: var(--dc-ink); font-variant-numeric: tabular-nums; font-weight: 700; }
+.ll-h { margin: 14px 0 0; font-size: 12px; font-weight: 400; color: var(--dc-ink2); }
+.ll-need { stroke: var(--dc-amber); stroke-width: 1.25; stroke-dasharray: 3 3; }
+.ll-ver { stroke: var(--dc-page); stroke-width: 1.25; } .ll-ver.is-up { fill: var(--dc-mark-teal); } .ll-ver.is-dn { fill: var(--dc-mark-amber); }
+.ll-prim { fill: var(--dc-page); stroke: var(--dc-ink); stroke-width: 2.5; }
+.ll-cash { fill: none; stroke: var(--dc-grey); stroke-width: 2; } .ll-cash-dot { fill: var(--dc-grey); }
+.ll-cl { font-size: 12px; fill: var(--dc-ink3); text-anchor: start; } .ll-cl.is-end { text-anchor: end; } 
+.ll-rule { fill: var(--dc-ink); stroke: var(--dc-page); stroke-width: 1.5; }
+.ll-sd { stroke: var(--dc-page); stroke-width: 1.5; } .ll-sd.is-up { fill: var(--dc-mark-teal); } .ll-sd.is-dn { fill: var(--dc-mark-amber); } .ll-sd.is-ink { fill: var(--dc-ink3); }
+.ll-sn { font-size: 12px; font-weight: 700; text-anchor: middle; fill: var(--dc-page); pointer-events: none; }
+.ll-softkey { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 16px; font-size: 12.5px; color: var(--dc-ink2); }
+.ll-softkey li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.ll-softkey i { font-style: normal; font-size: 12px; font-weight: 700; width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 50%; color: var(--dc-page); background: var(--dc-ink3); }
+.ll-softkey .is-up i { background: var(--dc-mark-teal); } .ll-softkey .is-dn i { background: var(--dc-mark-amber); }
+.ll-softkey em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--dc-ink); white-space: nowrap; } .ll-softkey .is-dn em { color: var(--dc-amber); } .ll-softkey .is-up em { color: var(--dc-teal-ink); }
+@media (max-width: 760px) { .ll-softkey { grid-template-columns: minmax(0, 1fr); } .ll-bar { grid-template-columns: minmax(0, 1fr) 84px; } .ll-bar i { grid-column: 1 / -1; grid-row: 2; } }
+.ll-rows { display: grid; gap: 0; margin-top: 8px; }
+.ll-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(70px, 1fr) 76px; gap: 10px; align-items: center; padding: 5px 0; border-top: 1px solid var(--dc-line); font-size: 13px; color: var(--dc-ink2); }
+.ll-rl2 { display: flex; flex-direction: column; gap: 1px; min-width: 0; } .ll-row.is-ref .ll-rl2 > span:first-child { color: var(--dc-ink3); }
+.ll-track { position: relative; display: block; height: 16px; }
+.ll-track i { position: absolute; top: 0; bottom: 0; } .ll-z { width: 1px; background: var(--dc-ink3); opacity: .6; } .ll-ref { width: 0; border-left: 1.5px dashed var(--dc-ink); }
+.ll-rng { top: 6px !important; bottom: 6px !important; background: var(--dc-mark-teal); opacity: .35; border-radius: 2px; }
+.ll-dot { top: 3px !important; bottom: 3px !important; width: 10px; margin-left: -5px; border-radius: 50%; background: var(--dc-mark-teal); }
+.ll-row.is-ref .ll-rng, .ll-row.is-ref .ll-dot { background: var(--dc-ink3); }
+.ll-rv { text-align: right; font-variant-numeric: tabular-nums; color: var(--dc-ink); } .ll-row.is-few .ll-rv { color: var(--dc-amber); font-weight: 400; }
+.ll-key-dot { display: inline-block; width: 9px !important; height: 9px !important; border-radius: 50% !important; background: var(--dc-mark-teal) !important; }
+.ll-key-rng { display: inline-block; width: 16px !important; height: 5px !important; background: var(--dc-mark-teal) !important; opacity: .35; vertical-align: 2px; }
+.ll-key-ref { display: inline-block; width: 0 !important; height: 12px !important; border-left: 1.5px dashed var(--dc-ink); background: none !important; vertical-align: -2px; }
+@media (max-width: 760px) { .ll-row { grid-template-columns: minmax(0, 1fr) 76px; } .ll-track { grid-column: 1 / -1; grid-row: 2; } }
+.ll-key-rule { display: inline-block; width: 10px !important; height: 10px !important; border-radius: 50% !important; background: var(--dc-ink) !important; }
+.ll-key-cash { display: inline-block; width: 16px !important; height: 2.5px !important; background: var(--dc-grey) !important; border-radius: 0 !important; vertical-align: 3px; }

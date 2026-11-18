@@ -21,6 +21,7 @@ import "@/views/command/command-clean.css";
 import "./lab-clean.css";
 import { SecHead } from "@/views/clean/dates";
 import { GroupCard, LoaderRow, RegimeCard, Stamp, StampRaw, ToolsCard, TrapCard, WaveCard } from "./LabWave";
+import { LongCards } from "./LabLong";
 
 const day = (iso?: string | null) => { if (!iso) return "date not read"; const d = new Date(`${iso}T00:00:00Z`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 const sg = (v: number, d = 2) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(d)}`;
@@ -322,6 +323,7 @@ function FindingsSection({ F }: { F: FindingsFile }) {
       <p className="lc-fkey" data-el="LC-F-KEY">{F._meta.verdicts.map((v) => <span key={v}><Vword v={v as Verdict} /></span>)}<span className="lc-fkey-n">Each card below answers one question; every line on the other screens that says what the replay found points here.</span></p>
     </Card>
 
+    <LongCards G={G} />
     <WaveCard G={G} />
     <GroupCard G={G} />
     <ToolsCard G={G} />

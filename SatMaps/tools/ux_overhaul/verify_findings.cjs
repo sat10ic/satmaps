@@ -77,8 +77,9 @@ const sq = (s) => String(s || '').replace(/\s+/g, ' ').trim();
   check((await L.locator('[data-el=LC-F-HEAD] h2').innerText()).trim() === FJ._meta.lab_title, 'LAB: the study section is titled by its answer (_meta.lab_title)');
   const cards = await L.$$eval('[data-el=LC-FINDINGS] .dc-card', (e) => e.map((c) => ({ el: c.dataset.el, sub: (c.querySelector('.dc-sub') || {}).textContent || '', not: !!c.querySelector('[data-el=LC-F-NOT]'), title: c.querySelector('h2').textContent })));
   const NEW = ['LC-F-WAVE', 'LC-F-GROUP', 'LC-F-TOOLS', 'LC-F-TRAP', 'LC-F-REGIME'];
-  const NEED = ['LC-F-HEAD', ...NEW, 'LC-F-ZERO', 'LC-F-TIGHT', 'LC-F-TYPES', 'LC-F-RULES', 'LC-F-ONE', 'LC-F-LEAD', 'LC-F-PAPER', 'LC-F-EXPL', 'LC-F-LISTS', 'LC-F-COMBO']; // 16 Nov: PAPER beside LEAD (its lanes test the leader accounts; balances the row)
-  check(JSON.stringify(cards.map((c) => c.el)) === JSON.stringify(NEED), 'LAB: the sixteen study cards by id, in order, above the older cards', cards.map((c) => c.el));
+  const LONG = ['LL-ACCTS', 'LL-MOM', 'LL-SOFT', 'LL-SETUPS'];   // 18 Nov 2026: the four long-history cards, under the head (their values: verify_lab_long.cjs)
+  const NEED = ['LC-F-HEAD', ...LONG, ...NEW, 'LC-F-ZERO', 'LC-F-TIGHT', 'LC-F-TYPES', 'LC-F-RULES', 'LC-F-ONE', 'LC-F-LEAD', 'LC-F-PAPER', 'LC-F-EXPL', 'LC-F-LISTS', 'LC-F-COMBO']; // 16 Nov: PAPER beside LEAD (its lanes test the leader accounts; balances the row)
+  check(JSON.stringify(cards.map((c) => c.el)) === JSON.stringify(NEED), 'LAB: the twenty study cards by id, in order, above the older cards', cards.map((c) => c.el));
   const studyCards = cards.filter((c) => c.el !== 'LC-F-HEAD');
   const KIND = { 'LC-F-PAPER': /forward/, 'LC-F-REGIME': /history, /, 'LC-F-TRAP': /audit, / };
   check(studyCards.every((c) => (KIND[c.el] || /replay, /).test(c.sub) && /\d{4}/.test(c.sub) && /day|evening/.test(c.sub)), 'LAB: every study card sub-line names its window and its kind of evidence ("replay"; paper: forward; market state: history; first-entry trap: audit)', studyCards.map((c) => [c.el, c.sub.slice(-90)]));

@@ -47,6 +47,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | FWD_PAPER_LANES | TR | Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules | STUDY_ASYM_MAP, STUDY_FOLLOWUP_A1_A3, STUDY_RIDE_THE_WAVE | IN_PROGRESS |
 | FWD_PAPER_PROOF_PAGE | UX | PROOF > Forward paper page: every lane's counts (waiting / open / closed), read rule and read status | FWD_PAPER_LANES, NAV_FIVE_PAGES | IN_PROGRESS |
 | LAB_FRIDAY_RULE_TRIAL | RB4 | Friday rule trial: weekly shadow log of skipped signals (blocked wins, blocked losses, saved disasters, re-cleared %) and the 15-20 day probe | RB_UI_LAB_EVIDENCE, RB_LANES | TODO |
+| LAB_LONG_HISTORY | AR | LAB shows the 18 Nov long-history tests: six findings, four cards | EDGE_HUNT_LONG, EDGE_HUNT_F, EDGE_HUNT_G, EDGE_HUNT_H | DONE |
 | LAB_OPERATOR_2X2 | RB4 | Operator 2x2: process followed or broken by win or loss, from the trade journal, feeding the next-trade size rule | RB_UI_LAB_EVIDENCE, EGE_A | TODO |
 | LOAD_PANEL_CHAIN_FIX | DATA | Correct the adjustment-chain defect of the shared loader for every screen-feeding builder (chain restarts at the raw close after a missing session), without moving the frozen ledgers | POLY_READ_ENGINE | DONE |
 | LOCAL_LLM_RUNTIME | POST-CORE | Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item) | PE_LOCAL_HARNESS, REG30_ARCHIVE_EXTRACTOR | TODO |
@@ -425,6 +426,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### LAB_FRIDAY_RULE_TRIAL — Friday rule trial: weekly shadow log of skipped signals (blocked wins, blocked losses, saved disasters, re-cleared %) and the 15-20 day probe
 
 - A weekly shadow-log file exists with the four counts, and the LAB screen shows the Friday rule trial card with those counts and the 15-20 day probe status.
+
+### LAB_LONG_HISTORY — LAB shows the 18 Nov long-history tests: six findings, four cards
+
+- every number on the cards read from a study file by key path; LAB house rules met; a verifier reads every drawn value back and fails on a changed file
 
 ### LAB_OPERATOR_2X2 — Operator 2x2: process followed or broken by win or loss, from the trade journal, feeding the next-trade size rule
 

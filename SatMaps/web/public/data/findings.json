@@ -105,6 +105,24 @@
    },
    "design/data/first_entry_check_s12_audit.json": {
     "md5": "a50c5917a5249f7c432f80d1529a1eb9"
+   },
+   "design/data/edge_hunt_long.json": {
+    "md5": "dcac1037c676347d495d6281d1541357"
+   },
+   "design/data/edge_hunt_e.json": {
+    "md5": "0f6844ffc6dc939305fab4bee8d88eb0"
+   },
+   "design/data/edge_hunt_f.json": {
+    "md5": "a1d9173bb6159d580a4f40e92c39a575"
+   },
+   "design/data/edge_hunt_f2.json": {
+    "md5": "adc98882cd22a403f7c1ed0ad8d7d379"
+   },
+   "design/data/edge_hunt_g.json": {
+    "md5": "2b45e8474ea902d851cbd554d3f87f51"
+   },
+   "design/data/edge_hunt_h.json": {
+    "md5": "a8152395cf70c3fedf656845e8470083"
    }
   },
   "tonight_state": {
@@ -288,10 +306,10 @@
    "n_eff_formula": "N(1-rho)/(1+rho), rho = lag-1 autocorrelation of the per-evening series",
    "n_eff_pairs": "rho pairs only neighbouring evenings of the study's calendar (sidecar _meta.calendar), scaled by (N-1)/pairs, and is clamped to [0, 1], so N_eff never exceeds N and no value is paired across a gap (a type x state cell's next market-state episode)",
    "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
-   "explainer": "q: the chance a result is luck once the many cells a study tested are allowed for; 0.10 or under passes, 'not corrected' means the study made no such allowance for that row. The effective sample (the count once evenings that move together are allowed for) is computed for 57 of 137 rows, from per-evening series stored beside studies 1 and 2; the other rows show a raw count, marked as such. Under 30 (effective, or raw where no effective sample exists): not enough to judge.",
-   "effective_explainer": "The effective sample (the count once evenings that move together are allowed for) is computed for 57 of 137 rows (studies 1 and 2) from per-evening series stored beside the study files; it is in each stamp's 'effective' field. Under 30 effective evenings: not enough to judge.",
+   "explainer": "q: the chance a result is luck once the many cells a study tested are allowed for; 0.10 or under passes, 'not corrected' means the study made no such allowance for that row. The effective sample (the count once evenings that move together are allowed for) is computed for 57 of 146 rows, from per-evening series stored beside studies 1 and 2; the other rows show a raw count, marked as such. Under 30 (effective, or raw where no effective sample exists): not enough to judge.",
+   "effective_explainer": "The effective sample (the count once evenings that move together are allowed for) is computed for 57 of 146 rows (studies 1 and 2) from per-evening series stored beside the study files; it is in each stamp's 'effective' field. Under 30 effective evenings: not enough to judge.",
    "n_eff_rows": 57,
-   "rows": 137,
+   "rows": 146,
    "series_files": {
     "design/data/series/asym_map_series.json": {
      "md5": "c67bb9766603d050777ab80d266c8405"
@@ -20910,6 +20928,2527 @@
     "LEARNED_TOP20": "learned score, top 20 a day"
    },
    "short": "Nothing clears the bar tonight: 0 of 487 setups pass after the newly-liquid correction (1 before)."
+  },
+  "long_accounts": {
+   "id": "long_accounts",
+   "study": "long-history test",
+   "window": "11 windows of prices the rules had not seen, signals 7 Sep 2011 to 16 Jun 2025",
+   "window_source": {
+    "days": [
+     "design/data/edge_hunt_long.json",
+     [
+      "_meta",
+      "unseen_windows"
+     ]
+    ],
+    "first": [
+     "design/data/edge_hunt_long.json",
+     [
+      "windows",
+      "[k=11]",
+      "signals_from"
+     ]
+    ],
+    "last": [
+     "design/data/edge_hunt_long.json",
+     [
+      "windows",
+      "[k=1]",
+      "signals_to"
+     ]
+    ]
+   },
+   "as_of": "2026-11-18",
+   "headline": "On 11 windows of prices the rules had never seen, none of the 30 evening-rule accounts held up. The leader account made +2.9% in its middle window and −38.4% in its worst, beat holding every stock in 4 of 11, and had made +34.8% on the prices it was built on.",
+   "verdict": "no advantage shown",
+   "numbers": {
+    "windows": 11,
+    "accounts": 30,
+    "accounts_holding": 0,
+    "leader_middle_window_pct": 2.87,
+    "leader_worst_window_pct": -38.35,
+    "leader_best_window_pct": 81.33,
+    "leader_beats_holding": 4,
+    "leader_windows_positive": 6,
+    "leader_seen_window_pct": 34.84,
+    "leader_windows_above_95_of_random": 2,
+    "random_lost_windows": 8,
+    "leader.1": -38.35,
+    "hold.1": -3.99,
+    "from.1": "2024-03-14",
+    "leader.2": 12.51,
+    "hold.2": 65.03,
+    "from.2": "2022-12-14",
+    "leader.3": -13.11,
+    "hold.3": 0.59,
+    "from.3": "2021-09-15",
+    "leader.4": 59.4,
+    "hold.4": 81.24,
+    "from.4": "2020-06-22",
+    "leader.5": 6.3,
+    "hold.5": -3.31,
+    "from.5": "2019-03-14",
+    "leader.6": -31.19,
+    "hold.6": -21.7,
+    "from.6": "2017-12-13",
+    "leader.7": 81.33,
+    "hold.7": 23.02,
+    "from.7": "2016-09-15",
+    "leader.8": 2.87,
+    "hold.8": 1.31,
+    "from.8": "2015-06-16",
+    "leader.9": -3.53,
+    "hold.9": 19.52,
+    "from.9": "2014-03-06",
+    "leader.10": 23.8,
+    "hold.10": 10.43,
+    "from.10": "2012-12-07",
+    "leader.11": -8.22,
+    "hold.11": 8.28,
+    "from.11": "2011-09-07"
+   },
+   "source": {
+    "windows": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "_meta",
+      "unseen_windows"
+     ]
+    },
+    "accounts": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "accounts"
+     ],
+     "len": true
+    },
+    "accounts_holding": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "accounts"
+     ],
+     "rule": "sum:holds"
+    },
+    "leader_middle_window_pct": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "accounts",
+      "LEADER|std|SWING",
+      "median_of_window_medians_pct"
+     ]
+    },
+    "leader_worst_window_pct": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "accounts",
+      "LEADER|std|SWING",
+      "worst_window_pct"
+     ]
+    },
+    "leader_best_window_pct": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "accounts",
+      "LEADER|std|SWING",
+      "best_window_pct"
+     ]
+    },
+    "leader_beats_holding": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "accounts",
+      "LEADER|std|SWING",
+      "beats_holding"
+     ]
+    },
+    "leader_windows_positive": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "accounts",
+      "LEADER|std|SWING",
+      "windows_positive"
+     ]
+    },
+    "leader_seen_window_pct": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "accounts",
+      "LEADER|std|SWING",
+      "seen_window_pct"
+     ]
+    },
+    "leader_windows_above_95_of_random": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "leader_vs_random",
+      "windows_above_95"
+     ]
+    },
+    "random_lost_windows": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "random_picks_same_rules",
+      "windows_where_random_median_lost"
+     ]
+    },
+    "leader.1": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=1]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.1": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=1]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.1": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=1]",
+      "signals_from"
+     ]
+    },
+    "leader.2": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=2]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.2": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=2]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.2": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=2]",
+      "signals_from"
+     ]
+    },
+    "leader.3": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=3]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.3": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=3]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.3": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=3]",
+      "signals_from"
+     ]
+    },
+    "leader.4": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=4]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.4": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=4]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.4": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=4]",
+      "signals_from"
+     ]
+    },
+    "leader.5": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=5]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.5": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=5]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.5": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=5]",
+      "signals_from"
+     ]
+    },
+    "leader.6": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=6]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.6": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=6]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.6": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=6]",
+      "signals_from"
+     ]
+    },
+    "leader.7": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=7]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.7": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=7]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.7": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=7]",
+      "signals_from"
+     ]
+    },
+    "leader.8": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=8]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.8": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=8]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.8": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=8]",
+      "signals_from"
+     ]
+    },
+    "leader.9": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=9]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.9": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=9]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.9": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=9]",
+      "signals_from"
+     ]
+    },
+    "leader.10": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=10]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.10": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=10]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.10": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=10]",
+      "signals_from"
+     ]
+    },
+    "leader.11": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=11]",
+      "baseline_median_pct"
+     ]
+    },
+    "hold.11": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=11]",
+      "hold_every_stock_median_pct"
+     ]
+    },
+    "from.11": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "windows",
+      "[k=11]",
+      "signals_from"
+     ]
+    }
+   },
+   "terms": {},
+   "kind": "long",
+   "caveat": "That these ideas can never pay: the rules were run as written, on daily prices, with no reading of news or filings. The window they were built on flattered every one of them. Tested on 18 Nov 2026 on daily files from 2010, rules registered before each run; one history, and no independent auditor read it. Not shown here is not the same as no edge: these are the rules as written, on daily prices.",
+   "short": "Unseen prices: none of 30 evening-rule accounts held; leaders beat holding in 4 of 11."
+  },
+  "long_dip_bounce": {
+   "id": "long_dip_bounce",
+   "study": "long-history test",
+   "window": "11 windows of prices the rules had not seen, signals 7 Sep 2011 to 16 Jun 2025",
+   "window_source": {
+    "days": [
+     "design/data/edge_hunt_long.json",
+     [
+      "_meta",
+      "unseen_windows"
+     ]
+    ],
+    "first": [
+     "design/data/edge_hunt_long.json",
+     [
+      "windows",
+      "[k=11]",
+      "signals_from"
+     ]
+    ],
+    "last": [
+     "design/data/edge_hunt_long.json",
+     [
+      "windows",
+      "[k=1]",
+      "signals_to"
+     ]
+    ]
+   },
+   "as_of": "2026-11-18",
+   "headline": "Leaders bought on a sharp dip and sold on the first bounce were positive in 9 of 11 unseen windows (+6.5% in the middle one, −9.4% in the worst) and won at least 60% of their trades in 8, but beat holding every stock in only 5: a steadier ride, not more money.",
+   "verdict": "no advantage shown",
+   "numbers": {
+    "windows": 11,
+    "windows_positive": 9,
+    "beats_holding": 5,
+    "middle_window_pct": 6.52,
+    "worst_window_pct": -9.39,
+    "windows_with_win_rate_60": 8,
+    "worst_drawdown_pct": -18.82
+   },
+   "source": {
+    "windows": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "dip_bounce",
+      "windows"
+     ]
+    },
+    "windows_positive": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "dip_bounce",
+      "windows_positive"
+     ]
+    },
+    "beats_holding": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "dip_bounce",
+      "beats_holding"
+     ]
+    },
+    "middle_window_pct": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "dip_bounce",
+      "median_of_window_medians_pct"
+     ]
+    },
+    "worst_window_pct": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "dip_bounce",
+      "worst_window_pct"
+     ]
+    },
+    "windows_with_win_rate_60": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "dip_bounce",
+      "windows_with_win_rate_60"
+     ]
+    },
+    "worst_drawdown_pct": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "dip_bounce",
+      "worst_drawdown_pct"
+     ]
+    }
+   },
+   "terms": {
+    "60": {
+     "file": "design/data/edge_hunt_long.json",
+     "path": [
+      "dip_bounce",
+      "windows_with_win_rate_60"
+     ]
+    }
+   },
+   "kind": "long",
+   "caveat": "That buying dips cannot pay: this is one fixed rule, sold on the first bounce. Tested on 18 Nov 2026 on daily files from 2010, rules registered before each run; one history, and no independent auditor read it. Not shown here is not the same as no edge: these are the rules as written, on daily prices.",
+   "short": "Dip-and-bounce: positive in 9 of 11 unseen windows, ahead of holding in 5."
+  },
+  "momentum_15y": {
+   "id": "momentum_15y",
+   "study": "slow momentum portfolio",
+   "window": "190 monthly changes, 1 Feb 2011 to 17 Nov 2026",
+   "window_source": {
+    "days": [
+     "design/data/edge_hunt_f.json",
+     [
+      "_meta",
+      "rebalances"
+     ]
+    ],
+    "first": [
+     "design/data/edge_hunt_f.json",
+     [
+      "_meta",
+      "first_trade"
+     ]
+    ],
+    "last": [
+     "design/data/edge_hunt_f.json",
+     [
+      "_meta",
+      "store"
+     ]
+    ]
+   },
+   "as_of": "2026-11-18",
+   "headline": "One rule held on the long history: the strongest 15 liquid stocks, changed monthly, made +28.9% a year against +10.9% for holding every liquid stock, ahead in 10 of 15 full years and above every one of 200 random portfolios; 13 of 13 one-change versions stayed ahead. It fell 54.9% from a high once.",
+   "verdict": "not_measured",
+   "numbers": {
+    "yearly_return_pct": 28.9,
+    "worst_fall_pct": -54.9,
+    "end_value_rs": 8215702,
+    "years_ahead": 10,
+    "full_years": 15,
+    "without_top5_yearly_pct": 23.3,
+    "cost050_yearly_pct": 27.1,
+    "above_random_pct": 100.0,
+    "random_runs": 200,
+    "all_yearly_pct": 10.9,
+    "all_worst_fall_pct": -54.2,
+    "all_end_value_rs": 767101,
+    "random_median_yearly_pct": 9.5,
+    "positions": 737,
+    "second_route_yearly_pct": 30.2,
+    "by_year_pct": {
+     "2011": -13.0,
+     "2012": 60.1,
+     "2013": -21.5,
+     "2014": 71.0,
+     "2015": 15.0,
+     "2016": -21.5,
+     "2017": 150.4,
+     "2018": -10.2,
+     "2019": -9.8,
+     "2020": 83.0,
+     "2021": 135.3,
+     "2022": -17.2,
+     "2023": 58.7,
+     "2024": 68.5,
+     "2025": -9.8,
+     "2026": 85.9
+    },
+    "all_by_year_pct": {
+     "2011": -30.0,
+     "2012": 34.0,
+     "2013": -10.7,
+     "2014": 47.3,
+     "2015": 4.0,
+     "2016": 0.4,
+     "2017": 49.3,
+     "2018": -21.3,
+     "2019": -5.8,
+     "2020": 27.8,
+     "2021": 49.5,
+     "2022": 1.1,
+     "2023": 46.8,
+     "2024": 24.4,
+     "2025": -4.7,
+     "2026": 6.7
+    },
+    "versions_ahead": 13,
+    "versions": 13,
+    "both_halves_ahead": true,
+    "primary_ahead_points": 18.0,
+    "version.0.ahead_points": 14.8,
+    "version.0.worst_fall_pct": -60.9,
+    "version.1.ahead_points": 15.1,
+    "version.1.worst_fall_pct": -53.9,
+    "version.2.ahead_points": 11.7,
+    "version.2.worst_fall_pct": -53.4,
+    "version.3.ahead_points": 6.7,
+    "version.3.worst_fall_pct": -51.3,
+    "version.4.ahead_points": 18.0,
+    "version.4.worst_fall_pct": -43.4,
+    "version.5.ahead_points": 15.9,
+    "version.5.worst_fall_pct": -51.0,
+    "version.6.ahead_points": 16.9,
+    "version.6.worst_fall_pct": -50.6,
+    "version.7.ahead_points": 8.1,
+    "version.7.worst_fall_pct": -46.9,
+    "version.8.ahead_points": 5.6,
+    "version.8.worst_fall_pct": -49.9,
+    "version.9.ahead_points": 15.0,
+    "version.9.worst_fall_pct": -54.8,
+    "version.10.ahead_points": 19.5,
+    "version.10.worst_fall_pct": -55.1,
+    "version.11.ahead_points": 14.5,
+    "version.11.worst_fall_pct": -50.5,
+    "version.12.ahead_points": 10.3,
+    "version.12.worst_fall_pct": -55.1,
+    "half.2011.yearly_pct": 18.4,
+    "half.2011.all_yearly_pct": 5.4,
+    "half.2019.yearly_pct": 41.0,
+    "half.2019.all_yearly_pct": 16.7
+   },
+   "source": {
+    "yearly_return_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "lock_rule",
+      "MOM12_1",
+      "yearly_return_pct"
+     ]
+    },
+    "worst_fall_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "lock_rule",
+      "MOM12_1",
+      "worst_drawdown_pct"
+     ]
+    },
+    "end_value_rs": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "lock_rule",
+      "MOM12_1",
+      "end_value_rs"
+     ]
+    },
+    "years_ahead": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "lock_rule",
+      "MOM12_1",
+      "years_beating_all"
+     ]
+    },
+    "full_years": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "MOM12_1",
+      "full_years"
+     ]
+    },
+    "without_top5_yearly_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "lock_rule",
+      "MOM12_1",
+      "yearly_return_without_top5_pct"
+     ]
+    },
+    "cost050_yearly_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "lock_rule",
+      "MOM12_1",
+      "yearly_return_pct_cost050"
+     ]
+    },
+    "above_random_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "lock_rule",
+      "MOM12_1",
+      "position_vs_100_random_pct"
+     ]
+    },
+    "random_runs": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "RANDOM",
+      "runs"
+     ]
+    },
+    "all_yearly_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "ALL",
+      "yearly_return_pct"
+     ]
+    },
+    "all_worst_fall_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "ALL",
+      "worst_drawdown_pct"
+     ]
+    },
+    "all_end_value_rs": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "ALL",
+      "end_value_rs"
+     ]
+    },
+    "random_median_yearly_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "RANDOM",
+      "median_yearly_return_pct"
+     ]
+    },
+    "positions": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "MOM12_1",
+      "positions_opened"
+     ]
+    },
+    "second_route_yearly_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "checks",
+      "second_route_full_monthly_rebalance_close_to_close",
+      "MOM12_1_yearly_return_pct"
+     ]
+    },
+    "by_year_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "lock_rule",
+      "MOM12_1",
+      "by_year_pct"
+     ]
+    },
+    "all_by_year_pct": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "ALL",
+      "by_year_pct"
+     ]
+    },
+    "versions_ahead": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows_5_points_ahead"
+     ]
+    },
+    "versions": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "one_change_rows"
+     ]
+    },
+    "both_halves_ahead": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "both_halves_5_points_ahead"
+     ]
+    },
+    "primary_ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "primary (top 15, 12-month, month-end, Rs 5 crore)",
+      "ahead_by_points"
+     ]
+    },
+    "version.0.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "10 holdings",
+      "ahead_by_points"
+     ]
+    },
+    "version.0.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "10 holdings",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.1.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "20 holdings",
+      "ahead_by_points"
+     ]
+    },
+    "version.1.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "20 holdings",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.2.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "30 holdings",
+      "ahead_by_points"
+     ]
+    },
+    "version.2.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "30 holdings",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.3.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "6-month ranking",
+      "ahead_by_points"
+     ]
+    },
+    "version.3.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "6-month ranking",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.4.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "9-month ranking",
+      "ahead_by_points"
+     ]
+    },
+    "version.4.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "9-month ranking",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.5.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "12-month ranking, latest month not skipped",
+      "ahead_by_points"
+     ]
+    },
+    "version.5.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "12-month ranking, latest month not skipped",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.6.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "rebalance on the 10th session of the month",
+      "ahead_by_points"
+     ]
+    },
+    "version.6.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "rebalance on the 10th session of the month",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.7.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "only stocks trading Rs 20 crore+ a day",
+      "ahead_by_points"
+     ]
+    },
+    "version.7.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "only stocks trading Rs 20 crore+ a day",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.8.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "only stocks trading Rs 50 crore+ a day",
+      "ahead_by_points"
+     ]
+    },
+    "version.8.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "only stocks trading Rs 50 crore+ a day",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.9.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "only stocks priced Rs 100+",
+      "ahead_by_points"
+     ]
+    },
+    "version.9.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "only stocks priced Rs 100+",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.10.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "no buffer (sold on leaving the top 15)",
+      "ahead_by_points"
+     ]
+    },
+    "version.10.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "no buffer (sold on leaving the top 15)",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.11.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "rebalance every second month",
+      "ahead_by_points"
+     ]
+    },
+    "version.11.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "rebalance every second month",
+      "worst_drawdown_pct"
+     ]
+    },
+    "version.12.ahead_points": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "rebalance every third month",
+      "ahead_by_points"
+     ]
+    },
+    "version.12.worst_fall_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "rows",
+      "rebalance every third month",
+      "worst_drawdown_pct"
+     ]
+    },
+    "half.2011.yearly_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "halves",
+      "2011 to 2018",
+      "primary_yearly_pct"
+     ]
+    },
+    "half.2011.all_yearly_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "halves",
+      "2011 to 2018",
+      "every_liquid_stock_yearly_pct"
+     ]
+    },
+    "half.2019.yearly_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "halves",
+      "2019 to 2026",
+      "primary_yearly_pct"
+     ]
+    },
+    "half.2019.all_yearly_pct": {
+     "file": "design/data/edge_hunt_f2.json",
+     "path": [
+      "halves",
+      "2019 to 2026",
+      "every_liquid_stock_yearly_pct"
+     ]
+    }
+   },
+   "terms": {
+    "15": {
+     "file": "design/data/edge_hunt_f.json",
+     "path": [
+      "top15_at_last_month_end",
+      "date"
+     ]
+    }
+   },
+   "kind": "long",
+   "caveat": "That it will repeat: it held by its five pre-set conditions on one history that no independent auditor has read, so it carries no verdict word and forward paper judges it. No stop-loss, so the falls are the price: every version tested fell 43% to 61% at its worst. Runs forward as the paper account MOMENTUM_15 from the first month-end after 17 Nov 2026. Tested on 18 Nov 2026 on daily files from 2010, rules registered before each run; one history, and no independent auditor read it. Not shown here is not the same as no edge: these are the rules as written, on daily prices.",
+   "version_names": [
+    "10 holdings",
+    "20 holdings",
+    "30 holdings",
+    "6-month ranking",
+    "9-month ranking",
+    "12-month ranking, latest month not skipped",
+    "rebalance on the 10th session of the month",
+    "only stocks trading Rs 20 crore+ a day",
+    "only stocks trading Rs 50 crore+ a day",
+    "only stocks priced Rs 100+",
+    "no buffer (sold on leaving the top 15)",
+    "rebalance every second month",
+    "rebalance every third month"
+   ],
+   "short": "Strongest 15, monthly: +28.9% a year against +10.9%; fell 54.9% once.",
+   "stats": {
+    "main": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: one registered reading a study, no many-tests family",
+     "n": "positions",
+     "unit": "positions",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    }
+   }
+  },
+  "momentum_soften": {
+   "id": "momentum_soften",
+   "study": "slow momentum portfolio",
+   "window": "190 monthly changes, 1 Feb 2011 to 17 Nov 2026",
+   "window_source": {
+    "days": [
+     "design/data/edge_hunt_f.json",
+     [
+      "_meta",
+      "rebalances"
+     ]
+    ],
+    "first": [
+     "design/data/edge_hunt_f.json",
+     [
+      "_meta",
+      "first_trade"
+     ]
+    ],
+    "last": [
+     "design/data/edge_hunt_f.json",
+     [
+      "_meta",
+      "store"
+     ]
+    ]
+   },
+   "as_of": "2026-11-18",
+   "headline": "Softening the rule's 54.9% fall: of 7 fixed ways, only a fall brake passed the pre-set tests (+22.5% a year, worst fall −39.5%), and narrowly: 1 of 10 nearby settings pass. Simply keeping 70% in the rule and 30% in cash gave +20.7% a year with a −40.9% worst fall.",
+   "verdict": "not_measured",
+   "numbers": {
+    "rule_yearly_pct": 28.9,
+    "rule_worst_fall_pct": -54.9,
+    "falls_of_20": 8,
+    "softeners": 7,
+    "soft.0.yearly_pct": 25.1,
+    "soft.0.worst_fall_pct": -51.5,
+    "soft.0.over_dilution_points": -1.7,
+    "soft.0.verdict": "no better than keeping part in cash",
+    "soft.1.yearly_pct": 30.1,
+    "soft.1.worst_fall_pct": -53.7,
+    "soft.1.over_dilution_points": 2.0,
+    "soft.1.verdict": "no better than keeping part in cash",
+    "soft.2.yearly_pct": 23.6,
+    "soft.2.worst_fall_pct": -52.7,
+    "soft.2.over_dilution_points": -3.9,
+    "soft.2.verdict": "worse than keeping part in cash",
+    "soft.3.yearly_pct": 22.5,
+    "soft.3.worst_fall_pct": -39.5,
+    "soft.3.over_dilution_points": 2.6,
+    "soft.3.verdict": "useful",
+    "soft.4.yearly_pct": 28.9,
+    "soft.4.worst_fall_pct": -43.4,
+    "soft.4.over_dilution_points": 6.8,
+    "soft.4.verdict": "no better than keeping part in cash",
+    "soft.5.yearly_pct": 19.0,
+    "soft.5.worst_fall_pct": -46.9,
+    "soft.5.over_dilution_points": -5.0,
+    "soft.5.verdict": "worse than keeping part in cash",
+    "soft.6.yearly_pct": 26.3,
+    "soft.6.worst_fall_pct": -50.3,
+    "soft.6.over_dilution_points": 0.2,
+    "soft.6.verdict": "no better than keeping part in cash",
+    "cash.0.30.yearly_pct": 9.0,
+    "cash.0.30.worst_fall_pct": -18.9,
+    "cash.0.35.yearly_pct": 10.5,
+    "cash.0.35.worst_fall_pct": -21.9,
+    "cash.0.40.yearly_pct": 12.0,
+    "cash.0.40.worst_fall_pct": -24.8,
+    "cash.0.45.yearly_pct": 13.5,
+    "cash.0.45.worst_fall_pct": -27.6,
+    "cash.0.50.yearly_pct": 14.9,
+    "cash.0.50.worst_fall_pct": -30.4,
+    "cash.0.55.yearly_pct": 16.4,
+    "cash.0.55.worst_fall_pct": -33.1,
+    "cash.0.60.yearly_pct": 17.8,
+    "cash.0.60.worst_fall_pct": -35.8,
+    "cash.0.65.yearly_pct": 19.2,
+    "cash.0.65.worst_fall_pct": -38.4,
+    "cash.0.70.yearly_pct": 20.7,
+    "cash.0.70.worst_fall_pct": -40.9,
+    "cash.0.75.yearly_pct": 22.1,
+    "cash.0.75.worst_fall_pct": -43.4,
+    "cash.0.80.yearly_pct": 23.4,
+    "cash.0.80.worst_fall_pct": -45.8,
+    "cash.0.85.yearly_pct": 24.8,
+    "cash.0.85.worst_fall_pct": -48.2,
+    "cash.0.90.yearly_pct": 26.2,
+    "cash.0.90.worst_fall_pct": -50.5,
+    "cash.0.95.yearly_pct": 27.5,
+    "cash.0.95.worst_fall_pct": -52.7,
+    "cash.1.00.yearly_pct": 28.9,
+    "cash.1.00.worst_fall_pct": -54.9,
+    "brake_nearby_useful": 1,
+    "brake_nearby": 10,
+    "brake_second_route_fall_pct": -40.3
+   },
+   "source": {
+    "rule_yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "primary",
+      "yearly_return_pct"
+     ]
+    },
+    "rule_worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "primary",
+      "worst_drawdown_pct"
+     ]
+    },
+    "falls_of_20": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "primary_falls"
+     ],
+     "len": true
+    },
+    "softeners": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners"
+     ],
+     "len": true
+    },
+    "soft.0.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "CALM-SIZE",
+      "yearly_return_pct"
+     ]
+    },
+    "soft.0.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "CALM-SIZE",
+      "worst_drawdown_pct"
+     ]
+    },
+    "soft.0.over_dilution_points": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "CALM-SIZE",
+      "over_dilution_points"
+     ]
+    },
+    "soft.0.verdict": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "CALM-SIZE",
+      "verdict"
+     ]
+    },
+    "soft.1.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "OWN-TREND",
+      "yearly_return_pct"
+     ]
+    },
+    "soft.1.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "OWN-TREND",
+      "worst_drawdown_pct"
+     ]
+    },
+    "soft.1.over_dilution_points": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "OWN-TREND",
+      "over_dilution_points"
+     ]
+    },
+    "soft.1.verdict": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "OWN-TREND",
+      "verdict"
+     ]
+    },
+    "soft.2.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "MARKET-DOWN HALF",
+      "yearly_return_pct"
+     ]
+    },
+    "soft.2.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "MARKET-DOWN HALF",
+      "worst_drawdown_pct"
+     ]
+    },
+    "soft.2.over_dilution_points": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "MARKET-DOWN HALF",
+      "over_dilution_points"
+     ]
+    },
+    "soft.2.verdict": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "MARKET-DOWN HALF",
+      "verdict"
+     ]
+    },
+    "soft.3.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "FALL-BRAKE",
+      "yearly_return_pct"
+     ]
+    },
+    "soft.3.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "FALL-BRAKE",
+      "worst_drawdown_pct"
+     ]
+    },
+    "soft.3.over_dilution_points": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "FALL-BRAKE",
+      "over_dilution_points"
+     ]
+    },
+    "soft.3.verdict": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "FALL-BRAKE",
+      "verdict"
+     ]
+    },
+    "soft.4.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "NINE-MONTH",
+      "yearly_return_pct"
+     ]
+    },
+    "soft.4.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "NINE-MONTH",
+      "worst_drawdown_pct"
+     ]
+    },
+    "soft.4.over_dilution_points": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "NINE-MONTH",
+      "over_dilution_points"
+     ]
+    },
+    "soft.4.verdict": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "NINE-MONTH",
+      "verdict"
+     ]
+    },
+    "soft.5.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "BIGGER-STOCKS",
+      "yearly_return_pct"
+     ]
+    },
+    "soft.5.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "BIGGER-STOCKS",
+      "worst_drawdown_pct"
+     ]
+    },
+    "soft.5.over_dilution_points": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "BIGGER-STOCKS",
+      "over_dilution_points"
+     ]
+    },
+    "soft.5.verdict": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "BIGGER-STOCKS",
+      "verdict"
+     ]
+    },
+    "soft.6.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "CALM-SIZE + OWN-TREND",
+      "yearly_return_pct"
+     ]
+    },
+    "soft.6.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "CALM-SIZE + OWN-TREND",
+      "worst_drawdown_pct"
+     ]
+    },
+    "soft.6.over_dilution_points": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "CALM-SIZE + OWN-TREND",
+      "over_dilution_points"
+     ]
+    },
+    "soft.6.verdict": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "softeners",
+      "CALM-SIZE + OWN-TREND",
+      "verdict"
+     ]
+    },
+    "cash.0.30.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.30",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.30.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.30",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.35.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.35",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.35.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.35",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.40.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.40",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.40.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.40",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.45.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.45",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.45.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.45",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.50.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.50",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.50.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.50",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.55.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.55",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.55.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.55",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.60.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.60",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.60.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.60",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.65.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.65",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.65.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.65",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.70.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.70",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.70.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.70",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.75.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.75",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.75.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.75",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.80.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.80",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.80.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.80",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.85.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.85",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.85.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.85",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.90.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.90",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.90.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.90",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.0.95.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.95",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.0.95.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.95",
+      "worst_drawdown_pct"
+     ]
+    },
+    "cash.1.00.yearly_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "1.00",
+      "yearly_return_pct"
+     ]
+    },
+    "cash.1.00.worst_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "1.00",
+      "worst_drawdown_pct"
+     ]
+    },
+    "brake_nearby_useful": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "fall_brake_nearby_useful"
+     ]
+    },
+    "brake_nearby": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "fall_brake_nearby_settings"
+     ],
+     "len": true
+    },
+    "brake_second_route_fall_pct": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "checks",
+      "fall_brake_second_route",
+      "worst_drawdown_pct"
+     ]
+    }
+   },
+   "terms": {
+    "70": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.70",
+      "yearly_return_pct"
+     ]
+    },
+    "30": {
+     "file": "design/data/edge_hunt_h.json",
+     "path": [
+      "main",
+      "control_cash_w",
+      "0.30",
+      "yearly_return_pct"
+     ]
+    }
+   },
+   "kind": "long",
+   "caveat": "That the fall cannot be softened: these are 7 fixed ways at one setting each. The deep falls are few (8 of 20% or more in 16 years), so this rests on one or two episodes. Cash earns nothing in these figures; rows computed on the account's daily results do not model whole shares. Tested on 18 Nov 2026 on daily files from 2010, rules registered before each run; one history, and no independent auditor read it. Not shown here is not the same as no edge: these are the rules as written, on daily prices.",
+   "softener_names": [
+    "CALM-SIZE",
+    "OWN-TREND",
+    "MARKET-DOWN HALF",
+    "FALL-BRAKE",
+    "NINE-MONTH",
+    "BIGGER-STOCKS",
+    "CALM-SIZE + OWN-TREND"
+   ],
+   "short": "Softening the fall: 1 of 10 brake settings pass; not shown to beat part in cash."
+  },
+  "long_new_listings": {
+   "id": "long_new_listings",
+   "study": "long-history test",
+   "window": "11 windows of prices the rules had not seen, signals 7 Sep 2011 to 16 Jun 2025",
+   "window_source": {
+    "days": [
+     "design/data/edge_hunt_long.json",
+     [
+      "_meta",
+      "unseen_windows"
+     ]
+    ],
+    "first": [
+     "design/data/edge_hunt_e.json",
+     [
+      "_meta",
+      "windows",
+      "[k=11]",
+      "signals_from"
+     ]
+    ],
+    "last": [
+     "design/data/edge_hunt_e.json",
+     [
+      "_meta",
+      "windows",
+      "[k=1]",
+      "signals_to"
+     ]
+    ]
+   },
+   "as_of": "2026-11-18",
+   "headline": "New listings: buying any of them after the first days averaged +2.46% a signal; a new high after a rest +4.13% (363 signals), a pullback turn +0.46%, a tight-range break +2.58%. None clears buying any new listing by the pre-set margin.",
+   "verdict": "no advantage shown",
+   "numbers": {
+    "any.signals": 1904,
+    "any.mean_pct": 2.46,
+    "any.lo": 0.72,
+    "any.hi": 4.13,
+    "any.win_per_100": 38.6,
+    "any.up50_per_100": 9.4,
+    "new_high.signals": 363,
+    "new_high.mean_pct": 4.13,
+    "new_high.lo": 1.42,
+    "new_high.hi": 6.65,
+    "new_high.win_per_100": 41.0,
+    "new_high.up50_per_100": 13.8,
+    "pullback.signals": 339,
+    "pullback.mean_pct": 0.46,
+    "pullback.lo": -2.38,
+    "pullback.hi": 3.62,
+    "pullback.win_per_100": 35.4,
+    "pullback.up50_per_100": 8.8,
+    "tight_break.signals": 550,
+    "tight_break.mean_pct": 2.58,
+    "tight_break.lo": 0.21,
+    "tight_break.hi": 5.19,
+    "tight_break.win_per_100": 37.5,
+    "tight_break.up50_per_100": 10.4,
+    "leader.signals": 3555,
+    "leader.mean_pct": 2.46,
+    "leader.lo": 1.25,
+    "leader.hi": 3.72,
+    "leader.win_per_100": 38.6,
+    "leader.up50_per_100": 11.8
+   },
+   "source": {
+    "any.signals": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E0",
+      "signals"
+     ]
+    },
+    "any.mean_pct": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E0",
+      "mean_result_exit_2_5_pct"
+     ]
+    },
+    "any.lo": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E0",
+      "range90",
+      0
+     ]
+    },
+    "any.hi": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E0",
+      "range90",
+      1
+     ]
+    },
+    "any.win_per_100": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E0",
+      "win_per_100"
+     ]
+    },
+    "any.up50_per_100": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E0",
+      "up50_per_100"
+     ]
+    },
+    "new_high.signals": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E1",
+      "signals"
+     ]
+    },
+    "new_high.mean_pct": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E1",
+      "mean_result_exit_2_5_pct"
+     ]
+    },
+    "new_high.lo": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E1",
+      "range90",
+      0
+     ]
+    },
+    "new_high.hi": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E1",
+      "range90",
+      1
+     ]
+    },
+    "new_high.win_per_100": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E1",
+      "win_per_100"
+     ]
+    },
+    "new_high.up50_per_100": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E1",
+      "up50_per_100"
+     ]
+    },
+    "pullback.signals": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E2",
+      "signals"
+     ]
+    },
+    "pullback.mean_pct": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E2",
+      "mean_result_exit_2_5_pct"
+     ]
+    },
+    "pullback.lo": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E2",
+      "range90",
+      0
+     ]
+    },
+    "pullback.hi": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E2",
+      "range90",
+      1
+     ]
+    },
+    "pullback.win_per_100": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E2",
+      "win_per_100"
+     ]
+    },
+    "pullback.up50_per_100": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E2",
+      "up50_per_100"
+     ]
+    },
+    "tight_break.signals": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E3",
+      "signals"
+     ]
+    },
+    "tight_break.mean_pct": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E3",
+      "mean_result_exit_2_5_pct"
+     ]
+    },
+    "tight_break.lo": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E3",
+      "range90",
+      0
+     ]
+    },
+    "tight_break.hi": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E3",
+      "range90",
+      1
+     ]
+    },
+    "tight_break.win_per_100": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E3",
+      "win_per_100"
+     ]
+    },
+    "tight_break.up50_per_100": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "E3",
+      "up50_per_100"
+     ]
+    },
+    "leader.signals": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "LEADER",
+      "signals"
+     ]
+    },
+    "leader.mean_pct": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "LEADER",
+      "mean_result_exit_2_5_pct"
+     ]
+    },
+    "leader.lo": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "LEADER",
+      "range90",
+      0
+     ]
+    },
+    "leader.hi": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "LEADER",
+      "range90",
+      1
+     ]
+    },
+    "leader.win_per_100": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "LEADER",
+      "win_per_100"
+     ]
+    },
+    "leader.up50_per_100": {
+     "file": "design/data/edge_hunt_e.json",
+     "path": [
+      "unseen",
+      "LEADER",
+      "up50_per_100"
+     ]
+    }
+   },
+   "terms": {},
+   "kind": "long",
+   "caveat": "That new listings hold nothing: these are three fixed setups on daily prices. Per signal, 60 sessions, exit 2.5 usual moves under the entry, 0.40% cost. A stock listed under 63 sessions is still invisible to the evening engines. Tested on 18 Nov 2026 on daily files from 2010, rules registered before each run; one history, and no independent auditor read it. Not shown here is not the same as no edge: these are the rules as written, on daily prices.",
+   "short": "New listings: no setup clears buying any new listing (+2.46% a signal).",
+   "stats": {
+    "any": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: one registered reading a study, no many-tests family",
+     "n": "any.signals",
+     "unit": "signals",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    },
+    "new_high": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: one registered reading a study, no many-tests family",
+     "n": "new_high.signals",
+     "unit": "signals",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    },
+    "pullback": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: one registered reading a study, no many-tests family",
+     "n": "pullback.signals",
+     "unit": "signals",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    },
+    "tight_break": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: one registered reading a study, no many-tests family",
+     "n": "tight_break.signals",
+     "unit": "signals",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    }
+   }
+  },
+  "long_tight_ranges": {
+   "id": "long_tight_ranges",
+   "study": "long-history test",
+   "window": "11 windows of prices the rules had not seen, signals 7 Sep 2011 to 16 Jun 2025",
+   "window_source": {
+    "days": [
+     "design/data/edge_hunt_long.json",
+     [
+      "_meta",
+      "unseen_windows"
+     ]
+    ],
+    "first": [
+     "design/data/edge_hunt_g.json",
+     [
+      "_meta",
+      "windows",
+      "[k=11]",
+      "signals_from"
+     ]
+    ],
+    "last": [
+     "design/data/edge_hunt_g.json",
+     [
+      "_meta",
+      "windows",
+      "[k=1]",
+      "signals_to"
+     ]
+    ]
+   },
+   "as_of": "2026-11-18",
+   "headline": "Tightening ranges with drying volume: the setup averaged +2.71% a signal (5,628 signals) and its breakout +3.48%, against +2.46% for a leader's first signal; 36.9% of setups ended in profit. Positive, and not clear of the comparison by the pre-set margin.",
+   "verdict": "no advantage shown",
+   "numbers": {
+    "setup.signals": 5628,
+    "setup.mean_pct": 2.71,
+    "setup.lo": 1.57,
+    "setup.hi": 3.87,
+    "setup.win_per_100": 36.9,
+    "setup.verdict": "does not hold",
+    "breakout.signals": 739,
+    "breakout.mean_pct": 3.48,
+    "breakout.lo": 1.3,
+    "breakout.hi": 5.63,
+    "breakout.win_per_100": 36.5,
+    "breakout.verdict": "does not hold",
+    "new_listing_setup.signals": 301,
+    "new_listing_setup.mean_pct": 3.88,
+    "new_listing_setup.lo": 0.38,
+    "new_listing_setup.hi": 7.49,
+    "new_listing_setup.win_per_100": 36.2,
+    "new_listing_setup.verdict": "does not hold",
+    "new_listing_breakout.signals": 41,
+    "new_listing_breakout.mean_pct": 0.02,
+    "new_listing_breakout.lo": -5.33,
+    "new_listing_breakout.hi": 5.24,
+    "new_listing_breakout.win_per_100": 29.3,
+    "new_listing_breakout.verdict": "too few to read",
+    "leader.signals": 3555,
+    "leader.mean_pct": 2.46,
+    "leader.lo": 1.25,
+    "leader.hi": 3.72
+   },
+   "source": {
+    "setup.signals": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G1",
+      "signals"
+     ]
+    },
+    "setup.mean_pct": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G1",
+      "mean_result_exit_2_5_pct"
+     ]
+    },
+    "setup.lo": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G1",
+      "range90",
+      0
+     ]
+    },
+    "setup.hi": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G1",
+      "range90",
+      1
+     ]
+    },
+    "setup.win_per_100": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G1",
+      "win_per_100"
+     ]
+    },
+    "setup.verdict": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G1",
+      "verdict"
+     ]
+    },
+    "breakout.signals": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G2",
+      "signals"
+     ]
+    },
+    "breakout.mean_pct": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G2",
+      "mean_result_exit_2_5_pct"
+     ]
+    },
+    "breakout.lo": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G2",
+      "range90",
+      0
+     ]
+    },
+    "breakout.hi": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G2",
+      "range90",
+      1
+     ]
+    },
+    "breakout.win_per_100": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G2",
+      "win_per_100"
+     ]
+    },
+    "breakout.verdict": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G2",
+      "verdict"
+     ]
+    },
+    "new_listing_setup.signals": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G3",
+      "signals"
+     ]
+    },
+    "new_listing_setup.mean_pct": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G3",
+      "mean_result_exit_2_5_pct"
+     ]
+    },
+    "new_listing_setup.lo": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G3",
+      "range90",
+      0
+     ]
+    },
+    "new_listing_setup.hi": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G3",
+      "range90",
+      1
+     ]
+    },
+    "new_listing_setup.win_per_100": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G3",
+      "win_per_100"
+     ]
+    },
+    "new_listing_setup.verdict": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G3",
+      "verdict"
+     ]
+    },
+    "new_listing_breakout.signals": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G4",
+      "signals"
+     ]
+    },
+    "new_listing_breakout.mean_pct": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G4",
+      "mean_result_exit_2_5_pct"
+     ]
+    },
+    "new_listing_breakout.lo": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G4",
+      "range90",
+      0
+     ]
+    },
+    "new_listing_breakout.hi": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G4",
+      "range90",
+      1
+     ]
+    },
+    "new_listing_breakout.win_per_100": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G4",
+      "win_per_100"
+     ]
+    },
+    "new_listing_breakout.verdict": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "unseen",
+      "G4",
+      "verdict"
+     ]
+    },
+    "leader.signals": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "compare",
+      "LEADER",
+      "signals"
+     ]
+    },
+    "leader.mean_pct": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "compare",
+      "LEADER",
+      "mean_result_exit_2_5_pct"
+     ]
+    },
+    "leader.lo": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "compare",
+      "LEADER",
+      "range90",
+      0
+     ]
+    },
+    "leader.hi": {
+     "file": "design/data/edge_hunt_g.json",
+     "path": [
+      "compare",
+      "LEADER",
+      "range90",
+      1
+     ]
+    }
+   },
+   "terms": {},
+   "kind": "long",
+   "caveat": "That tight ranges never lead anywhere: this is one fixed definition on daily prices. On new listings the setup averaged +3.88% on 301 signals; its breakout has 41 signals, too few to read. Tested on 18 Nov 2026 on daily files from 2010, rules registered before each run; one history, and no independent auditor read it. Not shown here is not the same as no edge: these are the rules as written, on daily prices.",
+   "short": "Tight ranges, drying volume: +2.71% a signal against +2.46% for any leader.",
+   "stats": {
+    "setup": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: one registered reading a study, no many-tests family",
+     "n": "setup.signals",
+     "unit": "signals",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    },
+    "breakout": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: one registered reading a study, no many-tests family",
+     "n": "breakout.signals",
+     "unit": "signals",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    },
+    "new_listing_setup": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: one registered reading a study, no many-tests family",
+     "n": "new_listing_setup.signals",
+     "unit": "signals",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    },
+    "new_listing_breakout": {
+     "q": null,
+     "q_line": 0.1,
+     "q_note": "not corrected: one registered reading a study, no many-tests family",
+     "n": "new_listing_breakout.signals",
+     "unit": "signals",
+     "n_eff": null,
+     "n_eff_note": "not computable from the stored result: the study file keeps no per-evening series",
+     "too_few": false,
+     "too_few_basis": "raw count (N_eff not computable)"
+    }
+   }
   }
  }
 }

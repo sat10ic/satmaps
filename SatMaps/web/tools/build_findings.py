@@ -48,7 +48,14 @@ F_PV = "web/public/data/paper_ledger_wave.json"
 F_TC = "design/data/tier_corrections.json"         # web/tools/build_tier_corrections.py
 F_S12 = "design/data/first_entry_check_s12.json"   # the first-entry check of studies 1 and 2 (with / without newly-liquid stocks)
 F_AUD = "design/data/first_entry_check_s12_audit.json"   # its independent audit's own output (definition robustness, account without top N)
-FILES = [F_MAP, F_PORT, F_EXP, F_BOARD, F_WATCH, F_LGA, F_LG, F_CF, F_CP, F_FU, F_X, F_RG, F_RW, F_TS, F_TSX, F_CFX, F_SA, F_PW, F_PV, F_TC, F_S12, F_AUD]
+# the 18 Nov long-history tests (2010-2026 daily files downloaded in the cloud; registered before each run; main session alone, no independent auditor)
+F_LONG = "design/data/edge_hunt_long.json"         # every evening-rule account on 11 unseen windows
+F_EE = "design/data/edge_hunt_e.json"              # new listings
+F_EF = "design/data/edge_hunt_f.json"              # slow momentum portfolio
+F_EF2 = "design/data/edge_hunt_f2.json"            # its robustness sweep
+F_EG = "design/data/edge_hunt_g.json"              # tightening ranges with drying volume
+F_EH = "design/data/edge_hunt_h.json"              # softening the momentum rule's fall
+FILES = [F_MAP, F_PORT, F_EXP, F_BOARD, F_WATCH, F_LGA, F_LG, F_CF, F_CP, F_FU, F_X, F_RG, F_RW, F_TS, F_TSX, F_CFX, F_SA, F_PW, F_PV, F_TC, F_S12, F_AUD, F_LONG, F_EE, F_EF, F_EF2, F_EG, F_EH]
 DOCS = {f: json.loads((ROOT / f).read_text()) for f in FILES}
 
 SHOWN, BEATS, NONE_, NM = "shown to make money", "beats a random stock; not shown to make money", "no advantage shown", "not_measured"
@@ -1323,6 +1330,107 @@ add(f.set(headline=f"Nothing clears the bar tonight: {pc_}, so {'no' if not BD['
           verdict=NM, kind="tonight", names=LIST_WORD))
 
 
+# ======================= 18 Nov 2026: the long-history tests (LAB only) =======================
+LG_, EF_, EF2_, EE_, EG_, EH_ = DOCS[F_LONG], DOCS[F_EF], DOCS[F_EF2], DOCS[F_EE], DOCS[F_EG], DOCS[F_EH]
+assert [w["k"] for w in LG_["windows"]] == list(range(12)) and len(EE_["_meta"]["windows"]) == 12 and len(EG_["_meta"]["windows"]) == 12 and LG_["_meta"]["unseen_windows"] == 11
+ASOF_LONG = "2026-11-18"
+def long_win(fl, base):
+    w1, w11 = resolve(DOCS[fl], base + ["[k=1]"]), resolve(DOCS[fl], base + ["[k=11]"])
+    return {"text": f"{LG_['_meta']['unseen_windows']} windows of prices the rules had not seen, signals {dword(w11['signals_from'])} to {dword(w1['signals_to'])}",
+            "source": {"days": [F_LONG, ["_meta", "unseen_windows"]], "first": [fl, base + ["[k=11]", "signals_from"]], "last": [fl, base + ["[k=1]", "signals_to"]]}}
+WLONG = long_win(F_LONG, ["windows"])
+WMOM = {"text": f"{EF_['_meta']['rebalances']} monthly changes, {dword(EF_['_meta']['first_trade'])} to {dword(EF_['_meta']['store'].split(' .. ')[1][:10])}",
+        "source": {"days": [F_EF, ["_meta", "rebalances"]], "first": [F_EF, ["_meta", "first_trade"]], "last": [F_EF, ["_meta", "store"]]}}
+assert EF_["_meta"]["store"].split(" .. ")[1][:10] == "2026-11-17", EF_["_meta"]["store"]
+LONG_CAVEAT = ("Tested on 18 Nov 2026 on daily files from 2010, rules registered before each run; one history, and no independent auditor read it. "
+               "Not shown here is not the same as no edge: these are the rules as written, on daily prices.")
+
+BASE_ = ["accounts", "LEADER|std|SWING"]
+f = Finding("long_accounts", "long-history test", WLONG, ASOF_LONG)
+W_ = f.num("windows", F_LONG, ["_meta", "unseen_windows"])
+f.d["numbers"]["accounts"] = len(LG_["accounts"]); f.d["source"]["accounts"] = {"file": F_LONG, "path": ["accounts"], "len": True}
+f.d["numbers"]["accounts_holding"] = sum(v["holds"] for v in LG_["accounts"].values()); f.d["source"]["accounts_holding"] = {"file": F_LONG, "path": ["accounts"], "rule": "sum:holds"}
+mid = f.num("leader_middle_window_pct", F_LONG, BASE_ + ["median_of_window_medians_pct"]); wst = f.num("leader_worst_window_pct", F_LONG, BASE_ + ["worst_window_pct"]); f.num("leader_best_window_pct", F_LONG, BASE_ + ["best_window_pct"])
+bh = f.num("leader_beats_holding", F_LONG, BASE_ + ["beats_holding"]); f.num("leader_windows_positive", F_LONG, BASE_ + ["windows_positive"]); seen = f.num("leader_seen_window_pct", F_LONG, BASE_ + ["seen_window_pct"])
+f.num("leader_windows_above_95_of_random", F_LONG, ["leader_vs_random", "windows_above_95"]); f.num("random_lost_windows", F_LONG, ["random_picks_same_rules", "windows_where_random_median_lost"])
+for k_ in range(1, 12):
+    f.num(f"leader.{k_}", F_LONG, ["windows", f"[k={k_}]", "baseline_median_pct"]); f.num(f"hold.{k_}", F_LONG, ["windows", f"[k={k_}]", "hold_every_stock_median_pct"]); f.num(f"from.{k_}", F_LONG, ["windows", f"[k={k_}]", "signals_from"])
+N_ = f.d["numbers"]; assert N_["accounts_holding"] == 0 and sum(N_[f"leader.{k_}"] > N_[f"hold.{k_}"] for k_ in range(1, 12)) == bh
+add(f.set(headline=f"On {W_} windows of prices the rules had never seen, none of the {N_['accounts']} evening-rule accounts held up. The leader account made {sg(mid, 1)}% in its middle window and {sg(wst, 1)}% in its worst, "
+                   f"beat holding every stock in {bh} of {W_}, and had made {sg(seen, 1)}% on the prices it was built on.",
+          verdict=NONE_, kind="long", caveat="That these ideas can never pay: the rules were run as written, on daily prices, with no reading of news or filings. The window they were built on flattered every one of them. " + LONG_CAVEAT))
+
+f = Finding("long_dip_bounce", "long-history test", WLONG, ASOF_LONG)
+DB_ = ["dip_bounce"]; W_ = f.num("windows", F_LONG, DB_ + ["windows"]); pos = f.num("windows_positive", F_LONG, DB_ + ["windows_positive"]); bh = f.num("beats_holding", F_LONG, DB_ + ["beats_holding"])
+mid = f.num("middle_window_pct", F_LONG, DB_ + ["median_of_window_medians_pct"]); wst = f.num("worst_window_pct", F_LONG, DB_ + ["worst_window_pct"]); wr = f.num("windows_with_win_rate_60", F_LONG, DB_ + ["windows_with_win_rate_60"])
+f.num("worst_drawdown_pct", F_LONG, DB_ + ["worst_drawdown_pct"]); f.term("60", F_LONG, DB_ + ["windows_with_win_rate_60"])
+add(f.set(headline=f"Leaders bought on a sharp dip and sold on the first bounce were positive in {pos} of {W_} unseen windows ({sg(mid, 1)}% in the middle one, {sg(wst, 1)}% in the worst) and won at least 60% of their trades in {wr}, "
+                   f"but beat holding every stock in only {bh}: a steadier ride, not more money.",
+          verdict=NONE_, kind="long", caveat="That buying dips cannot pay: this is one fixed rule, sold on the first bounce. " + LONG_CAVEAT))
+
+LK_ = ["lock_rule", "MOM12_1"]
+f = Finding("momentum_15y", "slow momentum portfolio", WMOM, ASOF_LONG)
+y = f.num("yearly_return_pct", F_EF, LK_ + ["yearly_return_pct"]); fall = f.num("worst_fall_pct", F_EF, LK_ + ["worst_drawdown_pct"]); f.num("end_value_rs", F_EF, LK_ + ["end_value_rs"])
+ya = f.num("years_ahead", F_EF, LK_ + ["years_beating_all"]); fy = f.num("full_years", F_EF, ["MOM12_1", "full_years"]); f.num("without_top5_yearly_pct", F_EF, LK_ + ["yearly_return_without_top5_pct"])
+f.num("cost050_yearly_pct", F_EF, LK_ + ["yearly_return_pct_cost050"]); f.num("above_random_pct", F_EF, LK_ + ["position_vs_100_random_pct"]); rr = f.num("random_runs", F_EF, ["RANDOM", "runs"])
+ay = f.num("all_yearly_pct", F_EF, ["ALL", "yearly_return_pct"]); f.num("all_worst_fall_pct", F_EF, ["ALL", "worst_drawdown_pct"]); f.num("all_end_value_rs", F_EF, ["ALL", "end_value_rs"]); f.num("random_median_yearly_pct", F_EF, ["RANDOM", "median_yearly_return_pct"])
+f.num("positions", F_EF, ["MOM12_1", "positions_opened"]); f.num("second_route_yearly_pct", F_EF, ["checks", "second_route_full_monthly_rebalance_close_to_close", "MOM12_1_yearly_return_pct"])
+f.num("by_year_pct", F_EF, LK_ + ["by_year_pct"]); f.num("all_by_year_pct", F_EF, ["ALL", "by_year_pct"])
+v13 = f.num("versions_ahead", F_EF2, ["rows_5_points_ahead"]); vall = f.num("versions", F_EF2, ["one_change_rows"]); f.num("both_halves_ahead", F_EF2, ["both_halves_5_points_ahead"])
+VER_ = [k for k in EF2_["rows"] if not k.startswith("primary")]; assert len(VER_) == vall
+f.num("primary_ahead_points", F_EF2, ["rows", next(k for k in EF2_["rows"] if k.startswith("primary")), "ahead_by_points"]);
+for i_, k in enumerate(VER_):
+    f.num(f"version.{i_}.ahead_points", F_EF2, ["rows", k, "ahead_by_points"]); f.num(f"version.{i_}.worst_fall_pct", F_EF2, ["rows", k, "worst_drawdown_pct"]); f.d["numbers"][f"version.{i_}.name"] = k; f.d["source"][f"version.{i_}.name"] = {"file": F_EF2, "path": ["rows", k, "yearly_return_pct"], "name_of": True}
+for hk, hv in EF2_["halves"].items():
+    f.num(f"half.{hk[:4]}.yearly_pct", F_EF2, ["halves", hk, "primary_yearly_pct"]); f.num(f"half.{hk[:4]}.all_yearly_pct", F_EF2, ["halves", hk, "every_liquid_stock_yearly_pct"])
+f.term("15", F_EF, ["top15_at_last_month_end", "date"])
+assert f.d["numbers"]["above_random_pct"] == 100.0
+add(f.set(headline=f"One rule held on the long history: the strongest 15 liquid stocks, changed monthly, made {sg(y, 1)}% a year against {sg(ay, 1)}% for holding every liquid stock, ahead in {ya} of {fy} full years "
+                   f"and above every one of {rr} random portfolios; {v13} of {vall} one-change versions stayed ahead. It fell {abs(fall):.1f}% from a high once.",
+          verdict=NM, kind="long", caveat="That it will repeat: it held by its five pre-set conditions on one history that no independent auditor has read, so it carries no verdict word and forward paper judges it. No stop-loss, so the falls are the price: every version tested fell 43% to 61% at its worst. Runs forward as the paper account MOMENTUM_15 from the first month-end after 17 Nov 2026. " + LONG_CAVEAT))
+for k in [x for x in f.d["source"] if f.d["source"][x].get("name_of")]:      # a version's name is the key of its row: keep the path, read the key
+    del f.d["numbers"][k]; del f.d["source"][k]
+out["momentum_15y"]["version_names"] = VER_
+
+f = Finding("momentum_soften", "slow momentum portfolio", WMOM, ASOF_LONG)
+M_ = ["main"]; f.num("rule_yearly_pct", F_EH, M_ + ["primary", "yearly_return_pct"]); pf_ = f.num("rule_worst_fall_pct", F_EH, M_ + ["primary", "worst_drawdown_pct"])
+f.d["numbers"]["falls_of_20"] = len(EH_["main"]["primary_falls"]); f.d["source"]["falls_of_20"] = {"file": F_EH, "path": M_ + ["primary_falls"], "len": True}
+SOFT_ = list(EH_["main"]["softeners"])
+f.d["numbers"]["softeners"] = len(SOFT_); f.d["source"]["softeners"] = {"file": F_EH, "path": M_ + ["softeners"], "len": True}
+for i_, k in enumerate(SOFT_):
+    f.num(f"soft.{i_}.yearly_pct", F_EH, M_ + ["softeners", k, "yearly_return_pct"]); f.num(f"soft.{i_}.worst_fall_pct", F_EH, M_ + ["softeners", k, "worst_drawdown_pct"]); f.num(f"soft.{i_}.over_dilution_points", F_EH, M_ + ["softeners", k, "over_dilution_points"])
+    f.num(f"soft.{i_}.verdict", F_EH, M_ + ["softeners", k, "verdict"])
+for w_ in EH_["main"]["control_cash_w"]:
+    f.num(f"cash.{w_}.yearly_pct", F_EH, M_ + ["control_cash_w", w_, "yearly_return_pct"]); f.num(f"cash.{w_}.worst_fall_pct", F_EH, M_ + ["control_cash_w", w_, "worst_drawdown_pct"])
+nb = f.num("brake_nearby_useful", F_EH, M_ + ["fall_brake_nearby_useful"]); f.d["numbers"]["brake_nearby"] = len(EH_["main"]["fall_brake_nearby_settings"]); f.d["source"]["brake_nearby"] = {"file": F_EH, "path": M_ + ["fall_brake_nearby_settings"], "len": True}
+f.num("brake_second_route_fall_pct", F_EH, M_ + ["checks", "fall_brake_second_route", "worst_drawdown_pct"])
+N_ = f.d["numbers"]; bi = SOFT_.index("FALL-BRAKE"); assert EH_["main"]["useful"] == ["FALL-BRAKE"]
+f.term("70", F_EH, M_ + ["control_cash_w", "0.70", "yearly_return_pct"]); f.term("30", F_EH, M_ + ["control_cash_w", "0.30", "yearly_return_pct"])
+add(f.set(headline=f"Softening the rule's {abs(pf_):.1f}% fall: of {N_['softeners']} fixed ways, only a fall brake passed the pre-set tests ({sg(N_[f'soft.{bi}.yearly_pct'], 1)}% a year, worst fall {sg(N_[f'soft.{bi}.worst_fall_pct'], 1)}%), "
+                   f"and narrowly: {nb} of {N_['brake_nearby']} nearby settings pass. Simply keeping 70% in the rule and 30% in cash gave {sg(N_['cash.0.70.yearly_pct'], 1)}% a year with a {sg(N_['cash.0.70.worst_fall_pct'], 1)}% worst fall.",
+          verdict=NM, kind="long", caveat=f"That the fall cannot be softened: these are {N_['softeners']} fixed ways at one setting each. The deep falls are few ({N_['falls_of_20']} of 20% or more in 16 years), so this rests on one or two episodes. Cash earns nothing in these figures; rows computed on the account's daily results do not model whole shares. " + LONG_CAVEAT))
+out["momentum_soften"]["softener_names"] = SOFT_
+
+f = Finding("long_new_listings", "long-history test", long_win(F_EE, ["_meta", "windows"]), ASOF_LONG)
+for k, nm in (("E0", "any"), ("E1", "new_high"), ("E2", "pullback"), ("E3", "tight_break"), ("LEADER", "leader")):
+    f.num(f"{nm}.signals", F_EE, ["unseen", k, "signals"]); f.num(f"{nm}.mean_pct", F_EE, ["unseen", k, "mean_result_exit_2_5_pct"]); f.num(f"{nm}.lo", F_EE, ["unseen", k, "range90", 0]); f.num(f"{nm}.hi", F_EE, ["unseen", k, "range90", 1])
+    f.num(f"{nm}.win_per_100", F_EE, ["unseen", k, "win_per_100"]); f.num(f"{nm}.up50_per_100", F_EE, ["unseen", k, "up50_per_100"])
+N_ = f.d["numbers"]; assert all(EE_["unseen"][k]["verdict"] == "does not hold" for k in ("E1", "E2", "E3"))
+add(f.set(headline=f"New listings: buying any of them after the first days averaged {sg(N_['any.mean_pct'])}% a signal; a new high after a rest {sg(N_['new_high.mean_pct'])}% ({N_['new_high.signals']} signals), "
+                   f"a pullback turn {sg(N_['pullback.mean_pct'])}%, a tight-range break {sg(N_['tight_break.mean_pct'])}%. None clears buying any new listing by the pre-set margin.",
+          verdict=NONE_, kind="long", caveat="That new listings hold nothing: these are three fixed setups on daily prices. Per signal, 60 sessions, exit 2.5 usual moves under the entry, 0.40% cost. A stock listed under 63 sessions is still invisible to the evening engines. " + LONG_CAVEAT))
+
+f = Finding("long_tight_ranges", "long-history test", long_win(F_EG, ["_meta", "windows"]), ASOF_LONG)
+for k, nm in (("G1", "setup"), ("G2", "breakout"), ("G3", "new_listing_setup"), ("G4", "new_listing_breakout")):
+    f.num(f"{nm}.signals", F_EG, ["unseen", k, "signals"]); f.num(f"{nm}.mean_pct", F_EG, ["unseen", k, "mean_result_exit_2_5_pct"]); f.num(f"{nm}.lo", F_EG, ["unseen", k, "range90", 0]); f.num(f"{nm}.hi", F_EG, ["unseen", k, "range90", 1])
+    f.num(f"{nm}.win_per_100", F_EG, ["unseen", k, "win_per_100"]); f.num(f"{nm}.verdict", F_EG, ["unseen", k, "verdict"])
+f.num("leader.signals", F_EG, ["compare", "LEADER", "signals"]); f.num("leader.mean_pct", F_EG, ["compare", "LEADER", "mean_result_exit_2_5_pct"]); f.num("leader.lo", F_EG, ["compare", "LEADER", "range90", 0]); f.num("leader.hi", F_EG, ["compare", "LEADER", "range90", 1])
+N_ = f.d["numbers"]; assert N_["new_listing_breakout.verdict"] == "too few to read" and all(N_[f"{k}.verdict"] == "does not hold" for k in ("setup", "breakout", "new_listing_setup"))
+add(f.set(headline=f"Tightening ranges with drying volume: the setup averaged {sg(N_['setup.mean_pct'])}% a signal ({n(N_['setup.signals'])} signals) and its breakout {sg(N_['breakout.mean_pct'])}%, "
+                   f"against {sg(N_['leader.mean_pct'])}% for a leader's first signal; {N_['setup.win_per_100']:.1f}% of setups ended in profit. Positive, and not clear of the comparison by the pre-set margin.",
+          verdict=NONE_, kind="long", caveat=f"That tight ranges never lead anywhere: this is one fixed definition on daily prices. On new listings the setup averaged {sg(N_['new_listing_setup.mean_pct'])}% on {N_['new_listing_setup.signals']} signals; its breakout has {N_['new_listing_breakout.signals']} signals, too few to read. " + LONG_CAVEAT))
+
+
 # ======================= short forms (one sentence, at most 110 characters; the screens' face) =======================
 def NN(fid):
     return out[fid]["numbers"]
@@ -1410,6 +1518,14 @@ for t in TYPE_SHORT:
         w5t = NN(k).get("without_top5_per_trade")
         SHORT[k] = (f"{TYPE_SHORT[t]}, {st} market: {sg(NN(k)['net_per_trade'])} per ₹1 risked a trade, {sg(w5t)} without five stocks." if w5t is not None and NN(k)['net_per_trade'] > 0
                     else f"{TYPE_SHORT[t]}, {st} market: {sg(NN(k)['net_per_trade'])} per ₹1 risked a trade; {sg(NN(k)['excess_per_day'])} a day vs a random stock.")
+SHORT.update({
+    "long_accounts": f"Unseen prices: none of {NN('long_accounts')['accounts']} evening-rule accounts held; leaders beat holding in {NN('long_accounts')['leader_beats_holding']} of {NN('long_accounts')['windows']}.",
+    "long_dip_bounce": f"Dip-and-bounce: positive in {NN('long_dip_bounce')['windows_positive']} of {NN('long_dip_bounce')['windows']} unseen windows, ahead of holding in {NN('long_dip_bounce')['beats_holding']}.",
+    "momentum_15y": f"Strongest 15, monthly: {sg(NN('momentum_15y')['yearly_return_pct'], 1)}% a year against {sg(NN('momentum_15y')['all_yearly_pct'], 1)}%; fell {abs(NN('momentum_15y')['worst_fall_pct']):.1f}% once.",
+    "momentum_soften": f"Softening the fall: {NN('momentum_soften')['brake_nearby_useful']} of {NN('momentum_soften')['brake_nearby']} brake settings pass; not shown to beat part in cash.",
+    "long_new_listings": f"New listings: no setup clears buying any new listing ({sg(NN('long_new_listings')['any.mean_pct'])}% a signal).",
+    "long_tight_ranges": f"Tight ranges, drying volume: {sg(NN('long_tight_ranges')['setup.mean_pct'])}% a signal against {sg(NN('long_tight_ranges')['leader.mean_pct'])}% for any leader.",
+})
 missing = [k for k in out if k not in SHORT]
 assert not missing, missing
 for k, v in SHORT.items():
@@ -1563,6 +1679,10 @@ for a_ in ST3:
 stamp("first_entry_trap", "crossers", n="crossers_stocks", unit="stocks", q_note="not corrected: descriptive, measured after the study")
 stamp("first_entry_trap", "first20", n="first20_rows", unit="stock-evenings", q_note="not corrected: descriptive, measured after the study")
 stamp("first_entry_trap", "seasoned", n="seasoned_rows", unit="stock-evenings", q_note="not corrected: descriptive, measured after the study")
+LQ_ = "not corrected: one registered reading a study, no many-tests family"
+stamp("momentum_15y", "main", n="positions", unit="positions", q_note=LQ_)
+for nm_ in ("any", "new_high", "pullback", "tight_break"): stamp("long_new_listings", nm_, n=f"{nm_}.signals", unit="signals", q_note=LQ_)
+for nm_ in ("setup", "breakout", "new_listing_setup", "new_listing_breakout"): stamp("long_tight_ranges", nm_, n=f"{nm_}.signals", unit="signals", q_note=LQ_)
 for s_, _r, _fk in CROWS:
     k_ = s_.replace("|", ".")
     stamp("first_entry_contamination", f"{k_}.with", n=f"{k_}.with_fills", q_note="not corrected: descriptive, measured after the study")
