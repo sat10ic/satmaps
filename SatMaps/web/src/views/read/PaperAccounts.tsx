@@ -150,7 +150,7 @@ export function PaperAccounts({ compact, el = "PA" }: { compact?: boolean; el?: 
   if (!v.pfs.length) return <p className="dc-empty" data-el={el} data-missing="1">Paper accounts are not built yet (paper_portfolio_leaders.json, paper_portfolio_dip.json, paper_portfolio_core.json). The evening run writes them.</p>;
   return (
     <div className="pa" data-el={el} data-accounts={v.pfs.length} data-session={v.session ?? ""} data-compact={compact ? "1" : "0"}>
-      <p className="pa-note" data-el="PA-NOTE">Paper only: no order is placed. Each account starts with ₹1,50,000 and follows one fixed rule every evening. Not proven; this is the test.</p>
+      <p className="pa-note" data-el="PA-NOTE">Paper only: no order is placed. Each account starts with ₹1,50,000 and follows one fixed rule every evening. Tested on 2011 to 2025 prices on 18 Nov: none of these rules beat simply holding every stock. Kept running as a record, not as a recommendation.</p>
       <div className="pa-grid">{v.pfs.map((pf) => <Account key={pf.id} pf={pf} compact={compact} />)}</div>
       {v.missing.length > 0 && <p className="dc-empty" data-missing="1">Not built tonight: {v.missing.join(", ")}.</p>}
     </div>);
