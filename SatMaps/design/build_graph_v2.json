@@ -4384,6 +4384,67 @@
    ],
    "evidence": "2026-11-18 (main session alone). 0 of 30 accounts hold; leader rule median window +2.9%, beats holding every stock in 4 of 11; dip-and-bounce positive in 9 of 11 but below holding in 6; wider exit price and core hold are small consistent improvements; no new-listing setup beats the base rate. The seen window flattered every candidate.",
    "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_HUNT_F",
+   "title": "Slow momentum portfolio (edge hunt F) and its robustness sweep (F2): the strongest 15 liquid stocks, changed monthly, 2011-2026",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_LONG"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_F_PREREG_2026-11-18.md",
+    "design/EDGE_HUNT_F_2026-11-18.md",
+    "design/EDGE_HUNT_F2_PREREG_2026-11-18.md",
+    "design/EDGE_HUNT_F2_2026-11-18.md"
+   ],
+   "acceptance": [
+    "registrations committed before the runs; five pre-set conditions read as written; stitching, extreme-move removal and a second-route calculation checked; one-change versions and both halves of the history read against a pre-set margin"
+   ],
+   "evidence": "2026-11-18 (main session alone). Primary holds: +28.9% a year against +10.9% for every liquid stock (lock rule), worst fall -54.9%, 7 losing years of 16, ahead in 10 of 15 full years, above 100% of random portfolios. F2: 13 of 13 one-change versions 5+ points ahead; 2011-2018 +18.4% vs +5.4%, 2019-2026 +41.0% vs +16.7%. One history; no independent auditor.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_HUNT_G",
+   "title": "Tightening ranges with drying volume (edge hunt G), seasoned stocks and new listings, 2011-2025",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_LONG"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_G_PREREG_2026-11-18.md",
+    "design/EDGE_HUNT_G_2026-11-18.md"
+   ],
+   "acceptance": [
+    "registration committed before the run; per-signal results on 11 unseen windows against a leader's first signal and any new listing; pre-set margins applied as written"
+   ],
+   "evidence": "2026-11-18 (main session alone). Seasoned setup 5,628 signals +2.71% a signal; breakout 739 signals +3.48%; new-listing setup 301 signals +3.88%; new-listing breakout 41 signals, too few. Comparison +2.46%. None clears its pre-set margin: not shown here.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "PAPER_MOMENTUM",
+   "title": "Ninth paper account MOMENTUM_15: edge hunt F's rule run forward, with its own card on the accounts screens",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_F",
+    "PAPER_ACCOUNTS"
+   ],
+   "sources": [
+    "design/PAPER_PORTFOLIO_MOMENTUM_PREREG_2026-11-18.md",
+    "web/tools/paper_portfolio_momentum.py",
+    "web/src/views/read/PaperAccounts.tsx"
+   ],
+   "acceptance": [
+    "registration committed before any forward row; the script's run equals an independent month-by-month replay; store growth changes no past row; the card's numbers equal the file (tools/ux_overhaul/verify_accounts_clean.cjs)"
+   ],
+   "evidence": "2026-11-18 (main session alone). Registration committed first (0029ec7). First file: not started, 889 liquid stocks ranked, 15 would-buy rows. Test 65 checks incl. an independent month-by-month replay within 1 paisa and 0 replay conflicts on store growth; accounts verifier 108 PASS. First monthly change: 30 Nov ranking, 1 Dec open.",
+   "runs_on": "cloud"
   }
  ],
  "requirement_map": [

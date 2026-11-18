@@ -3,6 +3,8 @@
    web/tools/paper_portfolio_dip.py) and four from edge hunt D (paper_portfolio_core.json, web/tools/paper_portfolio_core.py). PAPER ONLY: nothing here places an order.
    Each account answers three questions with a picture: what would it buy at the next open (price ladders), is it ahead of simply
    holding every stock (two lines from the same start), and how did its trades end (one square per trade).
+   Ninth account (18 Nov): MOMENTUM_15 (paper_portfolio_momentum.json, web/tools/paper_portfolio_momentum.py), the strongest 15 changed once a month. It has no
+   exit price, so it gets its own card: the past year by year (bars), and what a month-end tonight would buy, keep and sell (ranked bars).
    Display only: every number is the file's own (verify: tools/ux_overhaul/verify_accounts_clean.cjs). A missing file draws one plain line. */
 import { useEffect, useState } from "react";
 import { loadJson } from "@/lib/fileMeta";
@@ -13,12 +15,16 @@ type J = Record<string, unknown>;
 interface Order { sym: string; rank?: number; rsi2?: number; shares: number; estimated_entry: number; exit_price: number; risk_rs: number; value_rs: number }
 interface Hold { sym: string; shares: number; exit_if_below: number; sell_at_next_open?: boolean }
 interface Trade { sym: string; status: "closed" | "open"; signal_date: string; fill_date: string; exit_date?: string; result_rs?: number; result_pct?: number; net_r?: number; result_rs_now?: number; exit_reason?: string }
-interface Tonight { orders: Order[]; none_because?: string; holding?: Hold[]; signal_evening?: string; market_state?: string; account_equity_rs?: number }
+interface MomRow { sym: string; rank: number | null; strength_pct: number | null; action: "buy" | "hold" | "sell"; shares: number | null; estimated_entry: number | null; value_rs: number | null }
+interface MomHist { yearly_return_pct: number; every_liquid_stock_yearly_pct: number; worst_fall_pct: number; every_liquid_stock_worst_fall_pct: number; losing_years: number; years: number; years_ahead: number; years_compared: number;
+  by_year_pct: Record<string, number>; every_liquid_stock_by_year_pct: Record<string, number> }
+interface Tonight { orders: Order[]; none_because?: string; holding?: Hold[]; signal_evening?: string; market_state?: string; account_equity_rs?: number; rows?: MomRow[]; month_end_tonight_likely?: boolean }
 interface Counters { weeks_run: number; closed_trades: number; open_positions: number; end_equity_rs: number; return_pct: number; hold_every_seasoned_stock_pct: number | null; max_drawdown_pct: number; win_rate_pct?: number | null; study?: { win_rate_pct_per_trade?: number }; plus5r_trades?: number }
-export interface Pf { id: string; rule: string; status: string; first_signal_evening: string | null; first_entry_session: string | null; counters: Counters; tonight: Tonight; trades: Trade[]; equity: [string, number, number | null][] }
+export interface Pf { id: string; rule: string; status: string; first_signal_evening: string | null; first_entry_session: string | null; counters: Counters; tonight: Tonight; trades: Trade[]; equity: [string, number, number | null][]; history?: MomHist }
 interface Doc { _meta: { session: string; paper_only?: boolean; preview_not_counted?: J }; portfolios: Pf[] }
 
 const FILES = ["paper_portfolio_leaders.json", "paper_portfolio_dip.json", "paper_portfolio_core.json"] as const;
+const MOM_FILE = "paper_portfolio_momentum.json", MOM_ID = "MOMENTUM_15";
 const NAME: Record<string, [string, string]> = {
   LEADER_ACCOUNT: ["Ride the leaders", "Buys the strongest stocks, cuts losers fast, lets winners run"],
   LEADER_ACCOUNT_GATE: ["Ride the leaders, sit out falling markets", "The same, but no new buys while the market is falling"],
@@ -34,14 +40,16 @@ const inr = (v: number) => `${v < 0 ? "−" : ""}₹${Math.abs(Math.round(v)).to
 const px = (v: number) => `₹${v.toLocaleString("en-IN", { maximumFractionDigits: v >= 1000 ? 0 : 2 })}`;
 const sg = (v: number, d = 1) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`;
 
-export function usePaperAccounts(): { pfs: Pf[]; session: string | null; missing: string[] } | undefined {
-  const [v, setV] = useState<{ pfs: Pf[]; session: string | null; missing: string[] } | undefined>(undefined);
+type Accounts = { pfs: Pf[]; mom: Pf | null; session: string | null; missing: string[] };
+export function usePaperAccounts(): Accounts | undefined {
+  const [v, setV] = useState<Accounts | undefined>(undefined);
   useEffect(() => {
     let live = true;
-    void Promise.all(FILES.map((f) => loadJson<Doc>(f))).then((docs) => {
+    void Promise.all([...FILES, MOM_FILE].map((f) => loadJson<Doc>(f))).then((docs) => {
       if (!live) return;
-      const ok = docs.map((d) => (d && typeof d === "object" && Array.isArray(d.portfolios) ? d : null));
-      setV({ pfs: ok.flatMap((d) => d?.portfolios ?? []), session: ok.map((d) => d?._meta?.session ?? null).filter(Boolean).sort().pop() ?? null, missing: FILES.filter((_, i) => !ok[i]) });
+      const ok = docs.map((d) => (d && typeof d === "object" && Array.isArray(d.portfolios) ? d : null)), all = [...FILES, MOM_FILE];
+      setV({ pfs: ok.slice(0, FILES.length).flatMap((d) => d?.portfolios ?? []), mom: ok[FILES.length]?.portfolios.find((p) => p.id === MOM_ID) ?? null,
+        session: ok.map((d) => d?._meta?.session ?? null).filter(Boolean).sort().pop() ?? null, missing: all.filter((_, i) => !ok[i]) });
     });
     return () => { live = false; };
   }, []);
@@ -144,13 +152,88 @@ function Account({ pf, compact }: { pf: Pf; compact?: boolean }) {
     </article>);
 }
 
+/* ---- the monthly strongest-15 account: no exit price, so no ladders. Two pictures instead.
+   Years: how rough was the ride? one bar per year of the rule on past prices (teal up, amber down), a dark tick = holding every liquid stock that year.
+   MonthEnd: what would a month-end tonight do? stocks by rank, bar = the rise that ranks them, then buy / keep / sell. ---- */
+function Years({ h }: { h: MomHist }) {
+  const ys = Object.keys(h.by_year_pct).sort(), W = 384, H = 156, T = 15, B = 28;
+  const vals = ys.flatMap((y) => [h.by_year_pct[y]!, h.every_liquid_stock_by_year_pct[y] ?? 0]), hi = Math.max(0, ...vals), lo = Math.min(0, ...vals), k = (H - T - B) / (hi - lo), z = T + hi * k, sw = W / ys.length, bw = Math.min(14, sw * 0.56), lab = (v: number) => `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(0)}`;
+  return (
+    <svg className="pm-years" data-el="PM-YEARS" data-n={ys.length} viewBox={`0 0 ${W} ${H}`} role="img"
+      aria-label={`The rule year by year on past prices, ${ys[0]} to ${ys[ys.length - 1]}: it lost money in ${h.losing_years} of ${h.years} years; best ${sg(Math.max(...ys.map((y) => h.by_year_pct[y]!)), 0)}%, worst ${sg(Math.min(...ys.map((y) => h.by_year_pct[y]!)), 0)}%`}>
+      {ys.map((y, i) => { const v = h.by_year_pct[y]!, b = h.every_liquid_stock_by_year_pct[y], cx = sw * (i + 0.5), hh = Math.max(1.5, Math.abs(v) * k); return (
+        <g key={y} data-el="PM-YEAR" data-year={y} data-v={v} data-b={b ?? ""}>
+          <rect className={v >= 0 ? "is-up" : "is-dn"} x={cx - bw / 2} width={bw} y={v >= 0 ? z - hh : z} height={hh} rx={1} />
+          {b !== undefined && <><line className="pm-bench-halo" x1={cx - sw * 0.4} x2={cx + sw * 0.4} y1={z - b * k} y2={z - b * k} /><line className="pm-bench" x1={cx - sw * 0.4} x2={cx + sw * 0.4} y1={z - b * k} y2={z - b * k} /></>}
+          <text className={`pm-yv${v < 0 ? " is-dn" : ""}`} x={cx} y={v >= 0 ? Math.min(z - hh, b !== undefined ? z - b * k : z) - 4 : Math.max(z + hh, b !== undefined ? z - b * k : z) + 10}>{lab(v)}</text>
+          <text className="pm-yl" x={cx} y={H - 4}>’{y.slice(2)}</text>
+          <title>{`${y}: the rule ${sg(v)}%${b !== undefined ? `, holding every liquid stock ${sg(b)}%` : ""}`}</title>
+        </g>); })}
+      <line className="pa-zero" x1={0} x2={W} y1={z} y2={z} />
+    </svg>);
+}
+
+const monthOf = (d?: string | null) => (d ? new Date(`${d}T00:00:00Z`).toLocaleString("en-GB", { month: "long", timeZone: "UTC" }) : "the month");
+
+function MonthEnd({ pf, compact }: { pf: Pf; compact?: boolean }) {
+  const t = pf.tonight, rows = t.rows ?? [], max = Math.max(1, ...rows.map((r) => r.strength_pct ?? 0)), show = compact ? rows.slice(0, 6) : rows, rest = rows.slice(show.length);
+  const month = monthOf(t.signal_evening), has = (a: MomRow["action"]) => rows.some((r) => r.action === a);
+  return (
+    <div className="pm-rows" data-el="PM-ROWS" data-n={rows.length} data-evening={t.signal_evening ?? ""} data-likely={t.month_end_tonight_likely ? "1" : "0"}>
+      <h4>If the month ended tonight{t.signal_evening ? <em> · ranked at the {dayShort(t.signal_evening)} close</em> : null}</h4>
+      <p className="pm-key">{has("buy") && <span><i className="is-buy" />would buy</span>}{has("hold") && <span><i className="is-hold" />keep</span>}{has("sell") && <span><i className="is-sell" />sell</span>}<span>bar = rise over the measured year</span></p>
+      {rows.length === 0 ? <p className="pa-none" data-el="PM-NONE">Nothing ranked tonight.</p> : (
+        <ol>{show.map((r) => (
+          <li key={r.sym} className={`pm-row is-${r.action}`} data-el="PM-ROW" data-sym={r.sym} data-rank={r.rank ?? ""} data-strength={r.strength_pct ?? ""} data-action={r.action} data-shares={r.shares ?? ""} data-value={r.value_rs ?? ""}>
+            <span className="pm-rk">{r.rank ?? "–"}</span><b className="pm-sym">{r.sym}</b>
+            <span className="pm-bar"><i style={{ width: `${Math.max(2, (100 * Math.max(0, r.strength_pct ?? 0)) / max)}%` }} /></span>
+            <em className="pm-up">{r.strength_pct === null ? "" : `${sg(r.strength_pct, 0)}%`}</em>
+            <span className="pm-act">{r.action === "buy" ? `buy ${r.shares} · ${inr(r.value_rs ?? 0)}` : r.action === "hold" ? `keep · ${inr(r.value_rs ?? 0)}` : "sell: left the top 30"}</span>
+          </li>))}</ol>)}
+      {rest.length > 0 && <p className="pm-more" data-el="PM-MORE" data-n={rest.length}>and {rest.length} more: {rest.map((r) => r.sym).join(", ")}</p>}
+      <p className="pm-foot" data-el="PM-FOOT">{t.month_end_tonight_likely ? "Tonight looks like the month’s last session: these are its trades at the next open." : `A preview, not an order. It trades only after ${month}’s last session.`}</p>
+    </div>);
+}
+
+function MomentumAccount({ pf, compact }: { pf: Pf; compact?: boolean }) {
+  const c = pf.counters, h = pf.history, eq = c.end_equity_rs ?? START, started = pf.equity.length > 0, stopped = pf.status === "stopped";
+  const vs = c.hold_every_seasoned_stock_pct === null || c.hold_every_seasoned_stock_pct === undefined ? null : c.return_pct - c.hold_every_seasoned_stock_pct;
+  return (
+    <article className={`pm-card${stopped ? " is-stopped" : ""}`} data-el="PA-MOM" data-id={pf.id} data-equity={eq} data-return={c.return_pct} data-closed={c.closed_trades} data-open={c.open_positions} data-status={pf.status} data-started={started ? "1" : "0"}>
+      <div className="pm-a">
+        <header><span className="pm-chip" data-el="PM-CHIP">The one rule here that beat holding every stock</span><h3>Strongest 15, changed once a month</h3>
+          <p>Holds the 15 stocks that rose most over the past year. Checks once a month. No stop-loss.</p></header>
+        <div className="pa-hero"><b className="pa-val" data-el="PA-VALUE">{inr(eq)}</b>
+          <span className={`pa-vs${vs === null ? "" : vs >= 0 ? " is-up" : " is-dn"}`} data-el="PA-VS">
+            {!started ? `not started: first buys at the open after ${monthOf(pf.tonight.signal_evening)}’s last session` : vs === null ? `${sg(c.return_pct)}%` : `${sg(c.return_pct)}% · ${Math.abs(vs).toFixed(1)} points ${vs >= 0 ? "ahead of" : "behind"} holding every stock`}</span></div>
+        {started && <Lines pf={pf} />}
+        {!compact && started && <Tape pf={pf} />}
+        {started && <p className="pa-dd" data-el="PA-DD">Deepest fall so far {sg(c.max_drawdown_pct)}%</p>}
+        {started && <p className={`pa-status${stopped ? " is-stopped" : ""}`} data-el="PA-STATUS">{pf.status}</p>}
+      </div>
+      {h && (
+        <div className="pm-b" data-el="PM-PAST">
+          <h4>The past, 2011 to 2026 <em>· not this account</em></h4>
+          <div className="pm-stats">
+            <div data-el="PM-STAT" data-k="year" data-v={h.yearly_return_pct}><b>{sg(h.yearly_return_pct)}%</b><span>a year · holding every stock {sg(h.every_liquid_stock_yearly_pct)}%</span></div>
+            <div className="is-warn" data-el="PM-STAT" data-k="fall" data-v={h.worst_fall_pct}><b>{sg(h.worst_fall_pct)}%</b><span>its worst fall from a high</span></div>
+            <div className="is-warn" data-el="PM-STAT" data-k="losing" data-v={h.losing_years}><b>{h.losing_years} of {h.years}</b><span>years lost money</span></div>
+          </div>
+          <Years h={h} />
+          <p className="pm-key"><span><i className="is-buy" />a year up, %</span><span><i className="is-sell" />a year down</span><span><i className="is-tick" />holding every stock</span></p>
+        </div>)}
+      <MonthEnd pf={pf} compact={compact} />
+    </article>);
+}
+
 export function PaperAccounts({ compact, el = "PA" }: { compact?: boolean; el?: string }) {
   const v = usePaperAccounts();
   if (v === undefined) return <p className="dc-empty" data-el={el} data-kind="loading">Loading the paper accounts…</p>;
-  if (!v.pfs.length) return <p className="dc-empty" data-el={el} data-missing="1">Paper accounts are not built yet (paper_portfolio_leaders.json, paper_portfolio_dip.json, paper_portfolio_core.json). The evening run writes them.</p>;
+  if (!v.pfs.length && !v.mom) return <p className="dc-empty" data-el={el} data-missing="1">Paper accounts are not built yet (paper_portfolio_leaders.json, paper_portfolio_dip.json, paper_portfolio_core.json, paper_portfolio_momentum.json). The evening run writes them.</p>;
   return (
-    <div className="pa" data-el={el} data-accounts={v.pfs.length} data-session={v.session ?? ""} data-compact={compact ? "1" : "0"}>
-      <p className="pa-note" data-el="PA-NOTE">Paper only: no order is placed. Each account starts with ₹1,50,000 and follows one fixed rule every evening. Tested on 2011 to 2025 prices on 18 Nov: none of these rules beat simply holding every stock. Kept running as a record, not as a recommendation.</p>
+    <div className="pa" data-el={el} data-accounts={v.pfs.length + (v.mom ? 1 : 0)} data-session={v.session ?? ""} data-compact={compact ? "1" : "0"}>
+      <p className="pa-note" data-el="PA-NOTE">Paper only: no order is placed. Each account starts with ₹1,50,000 and follows one fixed rule. On 2011 to 2025 prices only the monthly strongest-15 beat simply holding every stock; the eight evening rules did not. All run on as a record, not as a recommendation.</p>
+      {v.mom && <MomentumAccount pf={v.mom} compact={compact} />}
       <div className="pa-grid">{v.pfs.map((pf) => <Account key={pf.id} pf={pf} compact={compact} />)}</div>
       {v.missing.length > 0 && <p className="dc-empty" data-missing="1">Not built tonight: {v.missing.join(", ")}.</p>}
     </div>);

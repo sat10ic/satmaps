@@ -13,11 +13,13 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_A | AR | Edge hunt A: is the leader portfolio a repeatable way to make money (ten starts, 15 variants, random controls, big winners, gate, leaks, unseen stretch) | STUDY_ASYM_MAP | DONE |
 | EDGE_HUNT_C | AR | Edge hunt C: a high-win-rate rule (dip x trend filter x exit, 18 cells) and the leader rule on stocks trading Rs 0.5-5 crore a day | EDGE_HUNT_A | DONE |
 | EDGE_HUNT_D | AR | Edge hunt D: bonus / split price loader, core-hold exits, no-chase entries, reason reader v0 | EDGE_HUNT_A, EDGE_HUNT_C | DONE |
+| EDGE_HUNT_F | AR | Slow momentum portfolio (edge hunt F) and its robustness sweep (F2): the strongest 15 liquid stocks, changed monthly, 2011-2026 | EDGE_HUNT_LONG | DONE |
 | EDGE_HUNT_LONG | AR | The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E) | EDGE_HUNT_D | DONE |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
 | LAYMAN_DESIGN_V3 | UX | Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md | V3_DATA_PAYLOADS, NAV_FIVE_PAGES | IN_PROGRESS |
 | NAV_FIVE_PAGES | UX | Five-page navigation (spec section 14) holding the thirteen screens, nothing removed | FINDINGS_ON_SCREENS | IN_PROGRESS |
 | PAPER_ACCOUNTS | TR | Paper accounts: four Rs 1,50,000 forward accounts (three leader accounts, leaders on a dip) with tonight's orders on the screens; results-gap lane registered | EDGE_HUNT_A, EDGE_HUNT_C, FWD_PAPER_LANES | DONE |
+| PAPER_MOMENTUM | AR | Ninth paper account MOMENTUM_15: edge hunt F's rule run forward, with its own card on the accounts screens | EDGE_HUNT_F, PAPER_ACCOUNTS | DONE |
 | PAYLOAD_FRESHNESS_CLOUD | DATA | Rebuild in the cloud the 8 Nov local payloads that need only the daily price files (class B: member_history, rs_quality, kalman, footprint/, features, cluster_radar, alerts), with parity checks | PER_CARD_DATA_DATES | DONE |
 | PER_CARD_DATA_DATES | UX | Per-card data dates: every card prints the date of the file it reads; stale inputs named, amber when behind the masthead date | — | DONE |
 | PE_STATE | PE-A | Market-state vector + 2-state router (EXPANDING/CHOPPY), phases, breadth thrust, rotation, VIX, FII/DII streaks, expiry/results flags, correlation, Hurst+ADF secondary | — | DONE |
@@ -38,6 +40,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
 | EDGE_HUNT_B | AR | Edge hunt B: the market's reaction to out-of-hours results, described and traded (drift map, 12 fixed cells, controls, holdout) | STUDY_ASYM_MAP | DONE |
+| EDGE_HUNT_G | AR | Tightening ranges with drying volume (edge hunt G), seasoned stocks and new listings, 2011-2025 | EDGE_HUNT_LONG | DONE |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
 | FIRST_ENTRY_CHECK_STUDIES_1_2 | AR | Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries | NEWLY_LIQUID_CORRECTIONS | DONE |
 | FWD_PAPER_LANES | TR | Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules | STUDY_ASYM_MAP, STUDY_FOLLOWUP_A1_A3, STUDY_RIDE_THE_WAVE | IN_PROGRESS |
@@ -258,6 +261,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - registered before the run; engine reproduces edge hunt A's account on the baseline (test); paper ledgers untouched
 
+### EDGE_HUNT_F — Slow momentum portfolio (edge hunt F) and its robustness sweep (F2): the strongest 15 liquid stocks, changed monthly, 2011-2026
+
+- registrations committed before the runs; five pre-set conditions read as written; stitching, extreme-move removal and a second-route calculation checked; one-change versions and both halves of the history read against a pre-set margin
+
 ### EDGE_HUNT_LONG — The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E)
 
 - registrations committed before any old price was loaded; harness reproduces edge hunt D on the seen window; pre-set reading rules applied as written
@@ -282,6 +289,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 - registered before the first forward row, fingerprinted; ledger loop equals the study engine on every run; final rows never change (grow-the-store test)
 - tonight's orders, account value against holding every stock, and trade results drawn on Tonight's read and PROOF > Forward paper; every number equals the files (verify_accounts_clean)
 - scored every evening by web/tools/cloud_sync.py
+
+### PAPER_MOMENTUM — Ninth paper account MOMENTUM_15: edge hunt F's rule run forward, with its own card on the accounts screens
+
+- registration committed before any forward row; the script's run equals an independent month-by-month replay; store growth changes no past row; the card's numbers equal the file (tools/ux_overhaul/verify_accounts_clean.cjs)
 
 ### PAYLOAD_FRESHNESS_CLOUD — Rebuild in the cloud the 8 Nov local payloads that need only the daily price files (class B: member_history, rs_quality, kalman, footprint/, features, cluster_radar, alerts), with parity checks
 
@@ -379,6 +390,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### EDGE_HUNT_B — Edge hunt B: the market's reaction to out-of-hours results, described and traded (drift map, 12 fixed cells, controls, holdout)
 
 - registered before the run; independent audit recorded
+
+### EDGE_HUNT_G — Tightening ranges with drying volume (edge hunt G), seasoned stocks and new listings, 2011-2025
+
+- registration committed before the run; per-signal results on 11 unseen windows against a leader's first signal and any new listing; pre-set margins applied as written
 
 ### EXIT_SQUAT_RULE — Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars
 
