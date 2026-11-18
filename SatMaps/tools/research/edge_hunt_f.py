@@ -185,7 +185,7 @@ def study():
                 "still above it without its five best stocks": wo["yearly_return_pct"] > A_["yearly_return_pct"]}
         s["holds"] = all(cond.values()); s["failed"] = [k for k, v in cond.items() if not v]; out[name] = s
         if name == "MOM12_1":
-            out["_curves"] = {"dates": dates[start:][::5], "MOM12_1": [round(float(x)) for x in res["curve"][start:][::5]], "ALL": [round(float(x)) for x in allc[start:][::5]]}
+            out["_curves"] = {"dates": (dates[start:][::5] + [dates[-1]]), "MOM12_1": [round(float(x)) for x in list(res["curve"][start:][::5]) + [res["curve"][-1]]], "ALL": [round(float(x)) for x in list(allc[start:][::5]) + [allc[-1]]]}
             j_now = sorted(res["book"].pos, key=lambda j: -res["book"].pos[j] * (AC[-1, j] if np.isfinite(AC[-1, j]) else 0)); out["holdings_now"] = [syms[j] for j in j_now]
             r = reb[-1]; ok = liq[r] & np.isfinite(score[252][r]); order = np.argsort(-np.where(ok, score[252][r], -np.inf))[:15]; out["top15_at_last_month_end"] = {"date": dates[r], "stocks": [[syms[j], round(100 * float(score[252][r][j]))] for j in order]}
     # ---- checks added after the first run (not registered; each is stricter than the registered run or a second route)
@@ -200,7 +200,7 @@ def study():
             for j, bd, sd_, pnl in r["closed"]: by[j] = by.get(j, 0.0) + pnl
             top = sorted(by.items(), key=lambda kv: -kv[1])[:5]; chk[name]["top5"] = [[syms[j], round(v)] for j, v in top]
             chk[name]["yearly_return_without_top5_pct"] = summary(run_portfolio(D, spec, exclude=[j for j, _ in top], lock=True)["curve"], dates, start)["yearly_return_pct"]
-            out["_curves"]["MOM12_1_LOCK"] = [round(float(x)) for x in r["curve"][start:][::5]]; out["holdings_now_lock_rule"] = [syms[j] for j in r["book"].pos]
+            out["_curves"]["MOM12_1_LOCK"] = [round(float(x)) for x in list(r["curve"][start:][::5]) + [r["curve"][-1]]]; out["holdings_now_lock_rule"] = [syms[j] for j in r["book"].pos]
     out["lock_rule"] = chk
     with np.errstate(all="ignore"):
         ret = np.vstack([np.zeros((1, N)), np.nan_to_num(AC[1:] / AC[:-1] - 1, nan=0.0)]); rr = np.where(ret > 0.205, 0.0, ret); AC3 = np.where(np.isfinite(AC), np.exp(np.cumsum(np.log1p(np.maximum(rr, -0.99)), 0)), np.nan)

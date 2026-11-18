@@ -2,7 +2,7 @@
 
 Attribution-ID: attr-satmaps-cloud-edge-hunt-f-20261118-128
 
-Rules committed before any run (`design/EDGE_HUNT_F_PREREG_2026-11-18.md`). One continuous run from 2011-02-01 to 2026-11-11, 190 monthly rebalances, Rs 1,50,000, 0.20% a side, whole shares. Liquid stocks: 214 at the start, 875 now. Generated from `design/data/edge_hunt_f.json`.
+Rules committed before any run (`design/EDGE_HUNT_F_PREREG_2026-11-18.md`). One continuous run from 2011-02-01 to 2026-11-17, 190 monthly rebalances, Rs 1,50,000, 0.20% a side, whole shares. Liquid stocks: 214 at the start, 875 now. Generated from `design/data/edge_hunt_f.json`.
 
 ![Momentum portfolio](screens/edge_report/momentum_portfolio.png)
 
