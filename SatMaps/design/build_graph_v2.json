@@ -4364,6 +4364,26 @@
    ],
    "evidence": "2026-11-18 (main session alone; tests 215 + 114). EXPLORATORY on a used window: baseline worst start +7.1% on corrected prices (was +23.9%); 4 of 20 accounts pass (leaders or dip leaders or held gaps with a core held to the 20-session average); limit entries, the 10-week core exit and limit-style closes not supported; reason reader is a subject-line baseline, the test needs the local archive.",
    "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_HUNT_LONG",
+   "title": "The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E)",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_D"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_LONG_PREREG_2026-11-18.md",
+    "design/EDGE_HUNT_LONG_2026-11-18.md",
+    "design/EDGE_HUNT_E_2026-11-18.md"
+   ],
+   "acceptance": [
+    "registrations committed before any old price was loaded; harness reproduces edge hunt D on the seen window; pre-set reading rules applied as written"
+   ],
+   "evidence": "2026-11-18 (main session alone). 0 of 30 accounts hold; leader rule median window +2.9%, beats holding every stock in 4 of 11; dip-and-bounce positive in 9 of 11 but below holding in 6; wider exit price and core hold are small consistent improvements; no new-listing setup beats the base rate. The seen window flattered every candidate.",
+   "runs_on": "cloud"
   }
  ],
  "requirement_map": [

@@ -13,6 +13,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_A | AR | Edge hunt A: is the leader portfolio a repeatable way to make money (ten starts, 15 variants, random controls, big winners, gate, leaks, unseen stretch) | STUDY_ASYM_MAP | DONE |
 | EDGE_HUNT_C | AR | Edge hunt C: a high-win-rate rule (dip x trend filter x exit, 18 cells) and the leader rule on stocks trading Rs 0.5-5 crore a day | EDGE_HUNT_A | DONE |
 | EDGE_HUNT_D | AR | Edge hunt D: bonus / split price loader, core-hold exits, no-chase entries, reason reader v0 | EDGE_HUNT_A, EDGE_HUNT_C | DONE |
+| EDGE_HUNT_LONG | AR | The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E) | EDGE_HUNT_D | DONE |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
 | LAYMAN_DESIGN_V3 | UX | Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md | V3_DATA_PAYLOADS, NAV_FIVE_PAGES | IN_PROGRESS |
 | NAV_FIVE_PAGES | UX | Five-page navigation (spec section 14) holding the thirteen screens, nothing removed | FINDINGS_ON_SCREENS | IN_PROGRESS |
@@ -256,6 +257,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### EDGE_HUNT_D — Edge hunt D: bonus / split price loader, core-hold exits, no-chase entries, reason reader v0
 
 - registered before the run; engine reproduces edge hunt A's account on the baseline (test); paper ledgers untouched
+
+### EDGE_HUNT_LONG — The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E)
+
+- registrations committed before any old price was loaded; harness reproduces edge hunt D on the seen window; pre-set reading rules applied as written
 
 ### FINDINGS_ON_SCREENS — Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB)
 
