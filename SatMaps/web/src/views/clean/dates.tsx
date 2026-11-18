@@ -68,7 +68,7 @@ export const CARD_SRC: Record<string, string[]> = {
   /* TONIGHT'S READ, STOCK, FORWARD PAPER */
   "RD-BOARD": ["poly_read.json"], "RD-TODO": ["poly_read.json"], "RD-LISTS": ["poly_read.json"], "RD-PAPER-CARD": ["paper_ledger_asym.json", "paper_ledger.json", "paper_ledger_who.json", "paper_ledger_wave.json"],
   "PP-CARD": ["paper_ledger_asym.json", "paper_ledger.json", "paper_ledger_who.json", "paper_ledger_wave.json"],
-  "RD-ACCOUNTS": ["paper_portfolio_leaders.json", "paper_portfolio_dip.json", "paper_portfolio_core.json", "paper_portfolio_momentum.json"], "PP-ACCOUNTS": ["paper_portfolio_leaders.json", "paper_portfolio_dip.json", "paper_portfolio_core.json", "paper_portfolio_momentum.json"],
+  "RD-ACCOUNTS": ["paper_portfolio_leaders.json", "paper_portfolio_dip.json", "paper_portfolio_core.json", "paper_portfolio_momentum.json", "paper_portfolio_momentum_soft.json"], "PP-ACCOUNTS": ["paper_portfolio_leaders.json", "paper_portfolio_dip.json", "paper_portfolio_core.json", "paper_portfolio_momentum.json", "paper_portfolio_momentum_soft.json"],
   "ST-AXES": ["stock_axes.json", "tool_signals_daily.json"], "ST-CARD": ["edge.json", "today_slice.json"],
 };
 
@@ -78,7 +78,7 @@ const FILE_WORD: Record<string, string> = { "stock_axes.json": "stock chips", "p
 /* a payload data_dates.json does not list yet: its date is read from the payload's own _meta.session.
    fable: tool_signals_daily.json (web/tools/build_tool_signals_daily.py, 16 Nov) is not in data_dates.json; the dates builder
    (web/tools/build_cloud_daily.py) must add it — recorded in SatMaps/TASKS.md for the local machine. */
-export const SELF_DATED = new Set(["tool_signals_daily.json", "paper_portfolio_leaders.json", "paper_portfolio_dip.json", "paper_portfolio_core.json", "paper_portfolio_momentum.json"]);
+export const SELF_DATED = new Set(["tool_signals_daily.json", "paper_portfolio_leaders.json", "paper_portfolio_dip.json", "paper_portfolio_core.json", "paper_portfolio_momentum.json", "paper_portfolio_momentum_soft.json"]);
 interface CardDates { dates: Record<string, string | null>; fresh: Record<string, boolean>; stale: StaleInput[] }
 /** the date of every payload a card reads: the fresh copy's date where the clean look reads one (lib/freshData), else data_dates.json,
  *  else (SELF_DATED) the payload's own date; plus every stale input those payloads name (_meta / _cloud inputs_stale) */

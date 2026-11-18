@@ -24,7 +24,10 @@ export interface Pf { id: string; rule: string; status: string; first_signal_eve
 interface Doc { _meta: { session: string; paper_only?: boolean; preview_not_counted?: J }; portfolios: Pf[] }
 
 const FILES = ["paper_portfolio_leaders.json", "paper_portfolio_dip.json", "paper_portfolio_core.json"] as const;
-const MOM_FILE = "paper_portfolio_momentum.json", MOM_ID = "MOMENTUM_15";
+const MOM_FILE = "paper_portfolio_momentum.json", MOM_ID = "MOMENTUM_15", SOFT_FILE = "paper_portfolio_momentum_soft.json";
+interface SoftHist { yearly_return_pct: number; worst_fall_pct: number }
+interface SoftPf { id: string; status: string; counters: { end_equity_rs: number; return_pct: number; max_drawdown_pct: number; share_in_rule_now_pct: number | null; target_share_pct: number }; equity: [string, number, number][] }
+interface SoftDoc { _meta: { session: string; history: { momentum_15: SoftHist; brake: SoftHist; cash70: SoftHist; brake_nearby_settings_useful: number; brake_nearby_settings: number } }; portfolios: SoftPf[] }
 const NAME: Record<string, [string, string]> = {
   LEADER_ACCOUNT: ["Ride the leaders", "Buys the strongest stocks, cuts losers fast, lets winners run"],
   LEADER_ACCOUNT_GATE: ["Ride the leaders, sit out falling markets", "The same, but no new buys while the market is falling"],
@@ -40,15 +43,16 @@ const inr = (v: number) => `${v < 0 ? "−" : ""}₹${Math.abs(Math.round(v)).to
 const px = (v: number) => `₹${v.toLocaleString("en-IN", { maximumFractionDigits: v >= 1000 ? 0 : 2 })}`;
 const sg = (v: number, d = 1) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`;
 
-type Accounts = { pfs: Pf[]; mom: Pf | null; session: string | null; missing: string[] };
+type Accounts = { pfs: Pf[]; mom: Pf | null; soft: SoftDoc | null; session: string | null; missing: string[] };
 export function usePaperAccounts(): Accounts | undefined {
   const [v, setV] = useState<Accounts | undefined>(undefined);
   useEffect(() => {
     let live = true;
-    void Promise.all([...FILES, MOM_FILE].map((f) => loadJson<Doc>(f))).then((docs) => {
+    void Promise.all([...FILES, MOM_FILE, SOFT_FILE].map((f) => loadJson<Doc>(f))).then((docs) => {
       if (!live) return;
-      const ok = docs.map((d) => (d && typeof d === "object" && Array.isArray(d.portfolios) ? d : null)), all = [...FILES, MOM_FILE];
-      setV({ pfs: ok.slice(0, FILES.length).flatMap((d) => d?.portfolios ?? []), mom: ok[FILES.length]?.portfolios.find((p) => p.id === MOM_ID) ?? null,
+      const ok = docs.map((d) => (d && typeof d === "object" && Array.isArray(d.portfolios) ? d : null)), all = [...FILES, MOM_FILE, SOFT_FILE];
+      const soft = ok[FILES.length + 1] as unknown as SoftDoc | null;
+      setV({ pfs: ok.slice(0, FILES.length).flatMap((d) => d?.portfolios ?? []), mom: ok[FILES.length]?.portfolios.find((p) => p.id === MOM_ID) ?? null, soft: soft?._meta?.history ? soft : null,
         session: ok.map((d) => d?._meta?.session ?? null).filter(Boolean).sort().pop() ?? null, missing: all.filter((_, i) => !ok[i]) });
     });
     return () => { live = false; };
@@ -195,7 +199,26 @@ function MonthEnd({ pf, compact }: { pf: Pf; compact?: boolean }) {
     </div>);
 }
 
-function MomentumAccount({ pf, compact }: { pf: Pf; compact?: boolean }) {
+/* ---- softer versions of the same rule (edge hunt H), tracked from the same day. What does softening buy and cost? One row each: an amber bar for the
+   worst fall on past prices, the yearly return beside it, and (once started) the forward value. ---- */
+const SOFT_ROWS: [string, "momentum_15" | "brake" | "cash70", string][] = [["MOMENTUM_15", "momentum_15", "As it is"], ["MOMENTUM_15_BRAKE", "brake", "Half size after a 20% fall"], ["MOMENTUM_15_CASH70", "cash70", "Steady 70%, 30% in cash"]];
+function Softer({ mom, soft }: { mom: Pf; soft: SoftDoc }) {
+  const h = soft._meta.history, started = mom.equity.length > 0, deep = Math.max(...SOFT_ROWS.map(([, k]) => Math.abs(h[k].worst_fall_pct)), 1);
+  return (
+    <div className="pm-soft" data-el="PM-SOFT" data-started={started ? "1" : "0"}>
+      <h4>Softer versions <em>· past worst fall, yearly return</em></h4>
+      {SOFT_ROWS.map(([id, k, label]) => { const p = soft.portfolios.find((x) => x.id === id), c = id === "MOMENTUM_15" ? { end_equity_rs: mom.counters.end_equity_rs, return_pct: mom.counters.return_pct, share_in_rule_now_pct: 100 } : p?.counters; return (
+        <div key={id} className="pm-soft-row" data-el="PM-SOFT-ROW" data-id={id} data-fall={h[k].worst_fall_pct} data-year={h[k].yearly_return_pct} data-value={started && c ? c.end_equity_rs : ""} data-share={started && c ? c.share_in_rule_now_pct ?? "" : ""}>
+          <span className="pm-soft-l">{label}</span>
+          <span className="pm-soft-bar"><i style={{ width: `${(100 * Math.abs(h[k].worst_fall_pct)) / deep}%` }} /><b>{sg(h[k].worst_fall_pct)}%</b></span>
+          <em className="pm-soft-y">{sg(h[k].yearly_return_pct)}% a year</em>
+          {started && c && <span className="pm-soft-now" data-el="PM-SOFT-NOW">now {inr(c.end_equity_rs)}{id === "MOMENTUM_15_BRAKE" ? ` · ${Math.round(c.share_in_rule_now_pct ?? 100) >= 99 ? "fully in" : `${Math.round(c.share_in_rule_now_pct ?? 0)}% in`}` : ""}</span>}
+        </div>); })}
+      <p className="pm-foot" data-el="PM-SOFT-FOOT">Paper-tracked from the same day. Only {h.brake_nearby_settings_useful} of {h.brake_nearby_settings} brake settings passed the test: not shown to beat the steady 70/30.</p>
+    </div>);
+}
+
+function MomentumAccount({ pf, compact, soft }: { pf: Pf; compact?: boolean; soft?: SoftDoc | null }) {
   const c = pf.counters, h = pf.history, eq = c.end_equity_rs ?? START, started = pf.equity.length > 0, stopped = pf.status === "stopped";
   const vs = c.hold_every_seasoned_stock_pct === null || c.hold_every_seasoned_stock_pct === undefined ? null : c.return_pct - c.hold_every_seasoned_stock_pct;
   return (
@@ -210,6 +233,7 @@ function MomentumAccount({ pf, compact }: { pf: Pf; compact?: boolean }) {
         {!compact && started && <Tape pf={pf} />}
         {started && <p className="pa-dd" data-el="PA-DD">Deepest fall so far {sg(c.max_drawdown_pct)}%</p>}
         {started && <p className={`pa-status${stopped ? " is-stopped" : ""}`} data-el="PA-STATUS">{pf.status}</p>}
+        {soft && <Softer mom={pf} soft={soft} />}
       </div>
       {h && (
         <div className="pm-b" data-el="PM-PAST">
@@ -233,7 +257,7 @@ export function PaperAccounts({ compact, el = "PA" }: { compact?: boolean; el?: 
   return (
     <div className="pa" data-el={el} data-accounts={v.pfs.length + (v.mom ? 1 : 0)} data-session={v.session ?? ""} data-compact={compact ? "1" : "0"}>
       <p className="pa-note" data-el="PA-NOTE">Paper only: no order is placed. Each account starts with ₹1,50,000 and follows one fixed rule. On 2011 to 2025 prices only the monthly strongest-15 beat simply holding every stock; the eight evening rules did not. All run on as a record, not as a recommendation.</p>
-      {v.mom && <MomentumAccount pf={v.mom} compact={compact} />}
+      {v.mom && <MomentumAccount pf={v.mom} compact={compact} soft={v.soft} />}
       <div className="pa-grid">{v.pfs.map((pf) => <Account key={pf.id} pf={pf} compact={compact} />)}</div>
       {v.missing.length > 0 && <p className="dc-empty" data-missing="1">Not built tonight: {v.missing.join(", ")}.</p>}
     </div>);

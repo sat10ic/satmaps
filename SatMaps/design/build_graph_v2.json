@@ -4445,6 +4445,45 @@
    ],
    "evidence": "2026-11-18 (main session alone). Registration committed first (0029ec7). First file: not started, 889 liquid stocks ranked, 15 would-buy rows. Test 65 checks incl. an independent month-by-month replay within 1 paisa and 0 replay conflicts on store growth; accounts verifier 108 PASS. First monthly change: 30 Nov ranking, 1 Dec open.",
    "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_HUNT_H",
+   "title": "Can the momentum rule's 55% fall be softened? (edge hunt H): seven fixed softeners against plain dilution with cash, 2011-2026",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_F"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_H_PREREG_2026-11-18.md",
+    "design/EDGE_HUNT_H_2026-11-18.md"
+   ],
+   "acceptance": [
+    "registration committed before the run; four pre-set tests read as written; the overlay at 100% reproduces the rule; a second-route calculation and nearby settings reported"
+   ],
+   "evidence": "2026-11-18 (main session alone). Only the fall brake passes (+22.5% a year, worst fall -39.5%, +2.6 points above dilution), by small margins; 1 of 10 nearby settings pass; second route -40.3%. Read as not shown to beat plain dilution (70% in the rule: +20.7%, -40.9%).",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "PAPER_MOMENTUM_SOFT",
+   "title": "Two softer versions of MOMENTUM_15 tracked forward (fall brake, steady 70/30) and shown on its card",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_H",
+    "PAPER_MOMENTUM"
+   ],
+   "sources": [
+    "design/PAPER_PORTFOLIO_MOMENTUM_SOFT_PREREG_2026-11-18.md",
+    "web/tools/paper_portfolio_momentum_soft.py"
+   ],
+   "acceptance": [
+    "registration committed before any forward row; rule functions reproduce edge hunt H on the 2011-2026 line; the strip's numbers equal the file; started state checked with a fixture"
+   ],
+   "evidence": "2026-11-18 (main session alone). Test 34 checks; accounts verifier 122 PASS; both accounts not started until MOMENTUM_15's first monthly change.",
+   "runs_on": "cloud"
   }
  ],
  "requirement_map": [

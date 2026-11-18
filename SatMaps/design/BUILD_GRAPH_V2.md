@@ -14,6 +14,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_C | AR | Edge hunt C: a high-win-rate rule (dip x trend filter x exit, 18 cells) and the leader rule on stocks trading Rs 0.5-5 crore a day | EDGE_HUNT_A | DONE |
 | EDGE_HUNT_D | AR | Edge hunt D: bonus / split price loader, core-hold exits, no-chase entries, reason reader v0 | EDGE_HUNT_A, EDGE_HUNT_C | DONE |
 | EDGE_HUNT_F | AR | Slow momentum portfolio (edge hunt F) and its robustness sweep (F2): the strongest 15 liquid stocks, changed monthly, 2011-2026 | EDGE_HUNT_LONG | DONE |
+| EDGE_HUNT_H | AR | Can the momentum rule's 55% fall be softened? (edge hunt H): seven fixed softeners against plain dilution with cash, 2011-2026 | EDGE_HUNT_F | DONE |
 | EDGE_HUNT_LONG | AR | The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E) | EDGE_HUNT_D | DONE |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
 | LAYMAN_DESIGN_V3 | UX | Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md | V3_DATA_PAYLOADS, NAV_FIVE_PAGES | IN_PROGRESS |
@@ -51,6 +52,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | LOCAL_LLM_RUNTIME | POST-CORE | Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item) | PE_LOCAL_HARNESS, REG30_ARCHIVE_EXTRACTOR | TODO |
 | MEMORY_RULE_FILES_MISSING | OPS | Owner memory rule files (.claude/memory/) missing from the cloud snapshot | — | TODO |
 | NEWLY_LIQUID_CORRECTIONS | AR | Newly-liquid corrections across the asymmetric-edge studies and the forward-paper cohort read | — | DONE |
+| PAPER_MOMENTUM_SOFT | AR | Two softer versions of MOMENTUM_15 tracked forward (fall brake, steady 70/30) and shown on its card | EDGE_HUNT_H, PAPER_MOMENTUM | DONE |
 | PE_FOOTPRINT | PE-A | HV1/HVE/HVIPO, volume step-up, acc/dist delta, red-green VDU, Deliv_Z+Ticket_Z+close>VWAP (auction-aware), day-2 confirm, stage/freshness/base count, touch decay, beach ball | — | DONE |
 | PRETRADE_EXANTE_CHECKLIST | P2 | Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan | EGE_A | TODO |
 | RB_AUCTION_FIX | RB1 | [Sonnet] F&O closing-auction break (from 2026-08-03): LS / late-lift / LAST-vs-CLOSE / kyle features -> None for F&O rows after the switch, auction_close flag, separate post-switch definition; footprint.py, presence.py, features.py | — | DONE |
@@ -265,6 +267,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - registrations committed before the runs; five pre-set conditions read as written; stitching, extreme-move removal and a second-route calculation checked; one-change versions and both halves of the history read against a pre-set margin
 
+### EDGE_HUNT_H — Can the momentum rule's 55% fall be softened? (edge hunt H): seven fixed softeners against plain dilution with cash, 2011-2026
+
+- registration committed before the run; four pre-set tests read as written; the overlay at 100% reproduces the rule; a second-route calculation and nearby settings reported
+
 ### EDGE_HUNT_LONG — The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E)
 
 - registrations committed before any old price was loaded; harness reproduces edge hunt D on the seen window; pre-set reading rules applied as written
@@ -444,6 +450,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### NEWLY_LIQUID_CORRECTIONS — Newly-liquid corrections across the asymmetric-edge studies and the forward-paper cohort read
 
 - Corrections appended to the study reports with every number traced; cohort reader and liquid_age audited
+
+### PAPER_MOMENTUM_SOFT — Two softer versions of MOMENTUM_15 tracked forward (fall brake, steady 70/30) and shown on its card
+
+- registration committed before any forward row; rule functions reproduce edge hunt H on the 2011-2026 line; the strip's numbers equal the file; started state checked with a fixture
 
 ### PE_FOOTPRINT — HV1/HVE/HVIPO, volume step-up, acc/dist delta, red-green VDU, Deliv_Z+Ticket_Z+close>VWAP (auction-aware), day-2 confirm, stage/freshness/base count, touch decay, beach ball
 

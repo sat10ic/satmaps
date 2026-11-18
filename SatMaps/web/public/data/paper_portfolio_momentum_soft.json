@@ -1,0 +1,103 @@
+{
+ "_meta": {
+  "built_by": "web/tools/paper_portfolio_momentum_soft.py",
+  "built_utc": "2026-11-18T09:10:11Z",
+  "paper_only": true,
+  "session": "2026-11-17",
+  "source": "web/public/data/paper_portfolio_momentum.json",
+  "source_fingerprint": "1ac0e5e8b903bd3d",
+  "registration": "design/PAPER_PORTFOLIO_MOMENTUM_SOFT_PREREG_2026-11-18.md",
+  "registration_md5": "f3c59116737c6c922fdf341c90bcada5",
+  "fingerprint": "973858d758c28ca1",
+  "status": "Edge hunt H: the fall brake passed its pre-set tests narrowly (1 of 10 nearby settings pass); not shown to beat a steady share in cash. Paper accounts only; never called proven or a recommendation",
+  "history": {
+   "source": "design/data/edge_hunt_h.json, 2011-2026, cash earning nothing",
+   "momentum_15": {
+    "yearly_return_pct": 28.9,
+    "worst_fall_pct": -54.9
+   },
+   "brake": {
+    "yearly_return_pct": 22.5,
+    "worst_fall_pct": -39.5
+   },
+   "cash70": {
+    "yearly_return_pct": 20.7,
+    "worst_fall_pct": -40.9
+   },
+   "brake_nearby_settings_useful": 1,
+   "brake_nearby_settings": 10
+  },
+  "read_rule": "Read once, at the first run after MOMENTUM_15 has fallen 20% or more from a high and regained half of that fall, or after 36 monthly changes: 'the brake did its job' if the brake account's worst fall is at least 5.0 points shallower than MOMENTUM_15's and its return is at least the 70/30 account's; otherwise 'no better than a steady 70/30'. Until then 'recording'. Never called proven or a recommendation.",
+  "limit": "whole shares are not modelled: at half size a Rs 1,50,000 account cannot buy every share MOMENTUM_15 holds",
+  "finality": "equity points before the latest session are kept as first written",
+  "replay_conflicts": {
+   "MOMENTUM_15_BRAKE": 0,
+   "MOMENTUM_15_CASH70": 0
+  },
+  "replay_conflict_examples": {}
+ },
+ "portfolios": [
+  {
+   "id": "MOMENTUM_15_BRAKE",
+   "rule": "all of the account in the monthly strongest-15 rule; at a month-end half goes to cash once that rule is more than 20% under its highest value since the start; back to all of it when it is within 10% of that high",
+   "status": "not started: starts with MOMENTUM_15's first monthly change",
+   "first_entry_session": null,
+   "counters": {
+    "monthly_changes": 0,
+    "end_equity_rs": 150000.0,
+    "return_pct": 0.0,
+    "momentum_15_return_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "momentum_15_max_drawdown_pct": 0.0,
+    "share_in_rule_now_pct": null,
+    "target_share_pct": 100.0
+   },
+   "first_read": null,
+   "tonight": {
+    "signal_evening": "2026-11-17",
+    "share_in_rule_now_pct": null,
+    "target_share_pct": 100.0,
+    "brake_on": false,
+    "momentum_15_under_its_high_pct": null
+   },
+   "share_changes": [],
+   "equity": [],
+   "equity_columns": [
+    "session",
+    "account_rs",
+    "momentum_15_rs"
+   ]
+  },
+  {
+   "id": "MOMENTUM_15_CASH70",
+   "rule": "70% in the monthly strongest-15 rule and 30% in cash, reset to 70/30 at each month-end",
+   "status": "not started: starts with MOMENTUM_15's first monthly change",
+   "first_entry_session": null,
+   "counters": {
+    "monthly_changes": 0,
+    "end_equity_rs": 150000.0,
+    "return_pct": 0.0,
+    "momentum_15_return_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "momentum_15_max_drawdown_pct": 0.0,
+    "share_in_rule_now_pct": null,
+    "target_share_pct": 70.0
+   },
+   "first_read": null,
+   "tonight": {
+    "signal_evening": "2026-11-17",
+    "share_in_rule_now_pct": null,
+    "target_share_pct": 70.0,
+    "brake_on": null,
+    "momentum_15_under_its_high_pct": null
+   },
+   "share_changes": [],
+   "equity": [],
+   "equity_columns": [
+    "session",
+    "account_rs",
+    "momentum_15_rs"
+   ]
+  }
+ ]
+}

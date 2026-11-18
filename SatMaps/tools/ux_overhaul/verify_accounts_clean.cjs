@@ -9,7 +9,9 @@
 //  8. 390 px: no sideways scroll; dark theme renders; first-screen words of the card within the budget;
 //  9. the monthly strongest-15 account (paper_portfolio_momentum.json) is drawn once above the grid: value and status = counters; the three past figures and the
 //     16 year bars (height sign, value, the holding-every-stock tick) = its history block; the month-end rows = tonight.rows (rank, strength, action, shares, value),
-//     all of them on the paper page, the first six plus a "more" line on Tonight's read; the foot line follows month_end_tonight_likely; missing file = one plain line.
+//     all of them on the paper page, the first six plus a "more" line on Tonight's read; the foot line follows month_end_tonight_likely; missing file = one plain line;
+// 10. the softer versions strip (paper_portfolio_momentum_soft.json): three rows, past worst fall and yearly return = _meta.history, bar lengths to one scale, the
+//     "1 of 10" sentence = the file; once started each row prints its value (a made-up started pair of files, served to this browser only, checks that state).
 // Usage (from SatMaps/): UX_BASE=http://127.0.0.1:5300 [UX_OUT=<dir>] node -r ./tools/ux_overhaul/pw_shim_linux.cjs tools/ux_overhaul/verify_accounts_clean.cjs
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -30,19 +32,22 @@ const read = (root) => [...document.querySelectorAll(`[data-el=${root}] [data-el
   meters: [...a.querySelectorAll('.pa-meter em')].map((e) => e.textContent), hasMeters: !!a.querySelector('[data-el=PA-METERS]'),
 }));
 
-const readMom = (root) => { const a = document.querySelector(`[data-el=${root}] [data-el=PA-MOM]`); if (!a) return null; const k = a.cloneNode(true); k.querySelectorAll('svg, ol, title').forEach((t) => t.remove());
+const readMom = (root) => { const a = document.querySelector(`[data-el=${root}] [data-el=PA-MOM]`); if (!a) return null; const k = a.cloneNode(true); k.querySelectorAll('svg, ol, title, [data-el=PM-MORE]').forEach((t) => t.remove());   /* words: pictures, row lists and the list of stock names are not prose */
   return { n: document.querySelectorAll(`[data-el=${root}] [data-el=PA-MOM]`).length, id: a.dataset.id, equity: Number(a.dataset.equity), status: a.dataset.status, started: a.dataset.started, value: a.querySelector('[data-el=PA-VALUE]').textContent, vs: a.querySelector('[data-el=PA-VS]').textContent,
     lines: !!a.querySelector('[data-el=PA-LINES]'), before: !!(a.compareDocumentPosition(document.querySelector(`[data-el=${root}] .pa-grid`)) & Node.DOCUMENT_POSITION_FOLLOWING),
     stats: Object.fromEntries([...a.querySelectorAll('[data-el=PM-STAT]')].map((e) => [e.dataset.k, [Number(e.dataset.v), e.textContent]])),
     years: [...a.querySelectorAll('[data-el=PM-YEAR]')].map((g) => ({ y: g.dataset.year, v: Number(g.dataset.v), b: Number(g.dataset.b), up: !!g.querySelector('rect.is-up'), dn: !!g.querySelector('rect.is-dn'), h: Number(g.querySelector('rect').getAttribute('height')), tick: g.querySelectorAll('line.pm-bench').length, lab: g.querySelector('text.pm-yv').textContent })),
     rows: [...a.querySelectorAll('[data-el=PM-ROW]')].map((r) => ({ sym: r.dataset.sym, rank: r.dataset.rank, strength: r.dataset.strength, action: r.dataset.action, shares: r.dataset.shares, value: r.dataset.value, text: r.textContent, bar: parseFloat(r.querySelector('.pm-bar i').style.width) })),
     n_rows: Number(a.querySelector('[data-el=PM-ROWS]').dataset.n), evening: a.querySelector('[data-el=PM-ROWS]').dataset.evening, more: a.querySelector('[data-el=PM-MORE]')?.textContent ?? null, foot: a.querySelector('[data-el=PM-FOOT]').textContent,
+    soft: (() => { const q = a.querySelector('[data-el=PM-SOFT]'); return q ? { started: q.dataset.started, foot: q.querySelector('[data-el=PM-SOFT-FOOT]').textContent,
+      rows: [...q.querySelectorAll('[data-el=PM-SOFT-ROW]')].map((r) => ({ id: r.dataset.id, fall: Number(r.dataset.fall), year: Number(r.dataset.year), value: r.dataset.value, share: r.dataset.share, bar: parseFloat(r.querySelector('.pm-soft-bar i').style.width), text: r.textContent, now: r.querySelector('[data-el=PM-SOFT-NOW]')?.textContent ?? null })) } : null; })(),
     words: k.textContent.trim().split(/\s+/).length }; };
 const sgn = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`;
 const s_ = (v) => (v === null || v === undefined ? '' : String(v));
 
 (async () => {
-  const mdoc = D('paper_portfolio_momentum.json'), mom = mdoc?.portfolios?.find((x) => x.id === 'MOMENTUM_15');
+  const mdoc = D('paper_portfolio_momentum.json'), mom = mdoc?.portfolios?.find((x) => x.id === 'MOMENTUM_15'), sdoc = D('paper_portfolio_momentum_soft.json');
+  check(!!sdoc && sdoc._meta.paper_only === true && sdoc.portfolios.length === 2, '10. softer-versions file on disk, paper only, two accounts', sdoc?._meta?.session);
   check(!!mom && mdoc._meta.paper_only === true, '9. momentum file on disk, paper only', mdoc?._meta);
   const momChecks = (g, where, compact) => {
     if (!g || !mom) { check(false, `9. ${where}: momentum account drawn`, g); return; }
@@ -59,7 +64,17 @@ const s_ = (v) => (v === null || v === undefined ? '' : String(v));
     check(g.rows.every((r, i) => (er[i].action === 'buy' ? r.text.includes(`buy ${er[i].shares} · ${inr(er[i].value_rs)}`) : er[i].action === 'hold' ? r.text.includes(`keep · ${inr(er[i].value_rs)}`) : r.text.includes('sell: left the top 30')) && Math.abs(r.bar - Math.max(2, 100 * Math.max(0, er[i].strength_pct ?? 0) / max)) < 0.01), `9. ${where}: row text and bar length = the row`, g.rows.slice(0, 2));
     check(compact && t.rows.length > 6 ? (g.more || '').startsWith(`and ${t.rows.length - 6} more: `) && t.rows.slice(6).every((r) => g.more.includes(r.sym)) : g.more === null, `9. ${where}: the "more" line names the rows not drawn`, g.more);
     check(g.evening === t.signal_evening && (t.month_end_tonight_likely ? /these are its trades at the next open/.test(g.foot) : /A preview, not an order/.test(g.foot)), `9. ${where}: the foot line follows the month-end hint`, g.foot);
-    check(g.words <= 110, `9. ${where}: words outside the pictures within 110`, g.words);
+    check(g.words <= 180, `9. ${where}: words outside the pictures within the 180-word budget of one face`, g.words);
+    softChecks(g, where, mom, sdoc);
+  };
+  const softChecks = (g, where, m, sd) => {
+    if (!sd) { check(g.soft === null, `10. ${where}: no softer strip without its file`); return; }
+    const h = sd._meta.history, K = [['MOMENTUM_15', 'momentum_15'], ['MOMENTUM_15_BRAKE', 'brake'], ['MOMENTUM_15_CASH70', 'cash70']], deep = Math.max(...K.map(([, k]) => Math.abs(h[k].worst_fall_pct))), started = m.equity.length > 0;
+    check(g.soft && g.soft.rows.length === 3 && g.soft.rows.every((r, i) => r.id === K[i][0] && r.fall === h[K[i][1]].worst_fall_pct && r.year === h[K[i][1]].yearly_return_pct && r.text.includes(`${sgn(r.fall)}%`) && r.text.includes(`${sgn(r.year)}% a year`) &&
+      Math.abs(r.bar - 100 * Math.abs(r.fall) / deep) < 0.01), `10. ${where}: three rows, past fall and yearly return = history, bars to one scale`, g.soft);
+    check(g.soft && g.soft.foot.includes(`Only ${h.brake_nearby_settings_useful} of ${h.brake_nearby_settings} brake settings passed`) && /not shown to beat the steady 70\/30/.test(g.soft.foot), `10. ${where}: the narrow-pass sentence = the file`, g.soft?.foot);
+    const val = (id) => (id === 'MOMENTUM_15' ? m.counters.end_equity_rs : sd.portfolios.find((x) => x.id === id).counters.end_equity_rs);
+    check(g.soft && g.soft.started === (started ? '1' : '0') && g.soft.rows.every((r) => (started ? r.now && r.now.includes(inr(val(r.id))) && Number(r.value) === val(r.id) : r.now === null && r.value === '')), `10. ${where}: forward values printed only once started, = counters`, g.soft?.rows.map((r) => r.now));
   };
   const docs = [D('paper_portfolio_leaders.json'), D('paper_portfolio_dip.json'), D('paper_portfolio_core.json')];
   const exp = docs.flatMap((d) => d?.portfolios || []);
@@ -116,6 +131,28 @@ const s_ = (v) => (v === null || v === undefined ? '' : String(v));
   const m3 = await open('paper', 1600, ['**/data/paper_portfolio_momentum.json', (rt) => rt.fulfill({ status: 404, body: '' })]);
   const g3 = await m3.evaluate(() => ({ n: document.querySelectorAll('[data-el=PP-PA] [data-el=PA-ACCOUNT]').length, mom: document.querySelectorAll('[data-el=PA-MOM]').length, miss: document.querySelector('[data-el=PP-PA] [data-missing="1"]')?.textContent ?? null }));
   check(g3.n === exp.length && g3.mom === 0 && /paper_portfolio_momentum\.json/.test(g3.miss || ''), '9. momentum file missing: the eight accounts drawn, one line names the file', g3); await m3.close();
+  // a made-up started state, served to this browser only: the lines, the result bars and the softer rows' values must draw from the files
+  if (mom && sdoc) {
+    const fm = JSON.parse(JSON.stringify(mdoc)), fp = fm.portfolios[0], fs2 = JSON.parse(JSON.stringify(sdoc)), ds = ['2026-12-01', '2026-12-02', '2026-12-03'];
+    fp.equity = [[ds[0], 149700, 149800], [ds[1], 151200.5, 150100], [ds[2], 148300.25, 149500]]; fp.status = 'running: first check after 12 monthly changes'; fp.first_signal_evening = '2026-11-30'; fp.first_entry_session = ds[0];
+    Object.assign(fp.counters, { end_equity_rs: 148300.25, return_pct: -1.13, hold_every_seasoned_stock_pct: -0.33, max_drawdown_pct: -1.92, closed_trades: 1, open_positions: 1, rebalances_done: 1 });
+    fp.trades = [{ sym: 'AAA', signal_date: '2026-11-30', fill_date: ds[0], status: 'closed', exit_date: ds[2], sessions: 3, result_rs: -420.5 }, { sym: 'BBB', signal_date: '2026-11-30', fill_date: ds[0], status: 'open', result_rs_now: 310.25 }];
+    fp.tonight.rows = [{ sym: 'CCC', rank: 1, strength_pct: 400.0, action: 'buy', shares: 3, estimated_entry: 3000, value_rs: 9000 }, { sym: 'BBB', rank: 4, strength_pct: 210.5, action: 'hold', shares: null, estimated_entry: null, value_rs: 10310.25 }, { sym: 'DDD', rank: 44, strength_pct: 90.1, action: 'sell', shares: null, estimated_entry: null, value_rs: 9800 }];
+    fs2.portfolios.forEach((q, i) => { q.status = 'recording'; q.equity = fp.equity.map((r) => [r[0], r[1] - 100 * (i + 1), r[1]]); Object.assign(q.counters, { end_equity_rs: 148300.25 - 100 * (i + 1), return_pct: -1.2, share_in_rule_now_pct: i === 0 ? 50.2 : 69.9 }); });
+    const pg = await b.newPage({ viewport: { width: 1600, height: 1000 } }); pg.on('pageerror', (e) => errs.push('started fixture: ' + String(e)));
+    await pg.route('**/data/paper_portfolio_momentum.json*', (rt) => rt.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fm) }));
+    await pg.route('**/data/paper_portfolio_momentum_soft.json*', (rt) => rt.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fs2) }));
+    await pg.goto(BASE + '/?desk=clean#paper', { waitUntil: 'load' }); await pg.reload({ waitUntil: 'load' }); await pg.waitForSelector('[data-el=PA-MOM]', { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(1200);
+    const gs = await pg.evaluate(readMom, 'PP-PA'); const ex = await pg.evaluate(() => { const a = document.querySelector('[data-el=PA-MOM]'); const l = a.querySelector('[data-el=PA-LINES]'), t = a.querySelector('[data-el=PA-TAPE]');
+      return { points: Number(l?.dataset.points), end: Number(l?.dataset.end), hold: Number(l?.dataset.hold), closed: Number(t?.dataset.closed), open: Number(t?.dataset.open), status: a.querySelector('[data-el=PA-STATUS]')?.textContent, dd: a.querySelector('[data-el=PA-DD]')?.textContent, acts: [...a.querySelectorAll('[data-el=PM-ROW]')].map((r) => [r.dataset.sym, r.dataset.action, r.textContent]) }; });
+    check(gs && gs.started === '1' && gs.lines && ex.points === 3 && ex.end === 148300.25 && ex.hold === 149500 && gs.value === inr(148300.25) && /0\.8 points behind holding every stock/.test(gs.vs), '10. started state: value, the two lines and the comparison draw from the file', [gs?.value, gs?.vs, ex]);
+    check(ex.closed === 1 && ex.open === 1 && ex.status === fp.status && /Deepest fall so far −1\.9%/.test(ex.dd || ''), '10. started state: result bars, status and deepest fall', ex);
+    check(JSON.stringify(ex.acts.map((r) => [r[0], r[1]])) === JSON.stringify([['CCC', 'buy'], ['BBB', 'hold'], ['DDD', 'sell']]) && ex.acts[1][2].includes('keep · ₹10,310') && ex.acts[0][2].includes('buy 3 · ₹9,000') && ex.acts[2][2].includes('sell: left the top 30'), '10. started state: buy, keep and sell rows', ex.acts);
+    softChecks(gs, 'started state', fp, fs2);
+    check(gs.soft.rows[1].now.includes('50% in') && !gs.soft.rows[2].now.includes('% in'), '10. started state: the brake row says how much is in the rule', gs.soft.rows.map((r) => r.now));
+    if (OUT) await pg.locator('[data-el=PA-MOM]').screenshot({ path: path.join(OUT, 'accounts_momentum_started_fixture.png') });
+    await pg.close();
+  }
   const m2 = await open('paper', 1600, ['**/data/paper_portfolio_*.json', (rt) => rt.fulfill({ status: 404, body: '' })]);
   const g2 = await m2.evaluate(() => ({ n: document.querySelectorAll('[data-el=PA-ACCOUNT]').length, miss: document.querySelector('[data-el=PP-PA][data-missing="1"]')?.textContent ?? null, strip: !!document.querySelector('[data-el=PP-PAPER]') }));
   check(g2.n === 0 && /not built yet/.test(g2.miss || '') && g2.strip, '7. both files missing: one plain line, the lanes strip still drawn', g2); await m2.close();
