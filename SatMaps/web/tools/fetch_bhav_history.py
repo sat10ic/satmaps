@@ -31,7 +31,7 @@ def main():
             else:
                 ok = False
                 if d >= FULL_FROM:
-                    code = get(FULL.format(d), full); ok = code == "200" and os.path.getsize(full) > 30000
+                    code = get(FULL.format(d), full); ok = code == "200" and os.path.exists(full) and os.path.getsize(full) > 30000
                     if not ok and os.path.exists(full): os.remove(full)
                 if not ok:
                     tmp = old + ".zip"; code = get(OLD.format(d, mon, d, mon, d), tmp)
@@ -39,7 +39,7 @@ def main():
                         if code == "200":
                             z = zipfile.ZipFile(tmp); data = z.read(z.namelist()[0])
                             if len(data) > 30000: open(old, "wb").write(data); ok = True
-                    except zipfile.BadZipFile: pass
+                    except (zipfile.BadZipFile, OSError): code = 'err'
                     if os.path.exists(tmp): os.remove(tmp)
                     if not ok and code in ("404", "200"): missing.add(d.isoformat()); open(miss_f, "a").write(d.isoformat() + "\n")
                     elif not ok: bad += 1
