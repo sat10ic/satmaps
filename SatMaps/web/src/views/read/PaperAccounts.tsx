@@ -256,7 +256,7 @@ export function PaperAccounts({ compact, el = "PA" }: { compact?: boolean; el?: 
   if (!v.pfs.length && !v.mom) return <p className="dc-empty" data-el={el} data-missing="1">Paper accounts are not built yet (paper_portfolio_leaders.json, paper_portfolio_dip.json, paper_portfolio_core.json, paper_portfolio_momentum.json). The evening run writes them.</p>;
   return (
     <div className="pa" data-el={el} data-accounts={v.pfs.length + (v.mom ? 1 : 0)} data-session={v.session ?? ""} data-compact={compact ? "1" : "0"}>
-      <p className="pa-note" data-el="PA-NOTE">Paper only: no order is placed. Each account starts with ₹1,50,000 and follows one fixed rule. On 2011 to 2025 prices only the monthly strongest-15 beat simply holding every stock; the eight evening rules did not. All run on as a record, not as a recommendation.</p>
+      <p className="pa-note" data-el="PA-NOTE">Paper only: no order is placed. Each account starts with ₹1,50,000 and follows one fixed rule. On 2011 to 2025 prices only the monthly strongest-15 beat holding every stock; the eight evening rules did not. All run on as a record, not a recommendation.</p>
       {v.mom && <MomentumAccount pf={v.mom} compact={compact} soft={v.soft} />}
       <div className="pa-grid">{v.pfs.map((pf) => <Account key={pf.id} pf={pf} compact={compact} />)}</div>
       {v.missing.length > 0 && <p className="dc-empty" data-missing="1">Not built tonight: {v.missing.join(", ")}.</p>}
