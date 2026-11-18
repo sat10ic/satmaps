@@ -143,19 +143,28 @@ def summary(curve, dates, start):
             "drawdown_recovered": d[rec] if rec is not None else None, "by_year_pct": by, "worst_year_pct": min(by.values())}
 
 
+def month_ends(dates, first=253):
+    months = [d[:7] for d in dates]; return [t for t in range(len(dates) - 1) if months[t] != months[t + 1] and t >= first]
+
+
+def build_inputs(dates, AC, AO, C, TO, RG, fund, reb=None, looks=((252, 21), (126, 21)), liq_floor=500.0, price_floor=20.0, extra_days=()):
+    """liquid mask, strength scores and the share of liquid stocks above their 200-session average on each rebalance day (and extra_days).
+    score keys: the window (252, 126, ...) when the last 21 sessions are skipped, else '<window>_<skip>'."""
+    T, N = AC.shape; reb = month_ends(dates) if reb is None else list(reb); liq = np.zeros((T, N), bool); score = {(a if b == 21 else f"{a}_{b}"): np.full((T, N), np.nan) for a, b in looks}; b200 = np.full(T, np.nan)
+    with np.errstate(all="ignore"):
+        cx = np.vstack([np.zeros((1, N)), np.cumsum(np.nan_to_num(AC), 0)]); cn = np.vstack([np.zeros((1, N)), np.cumsum(np.isfinite(AC), 0)])
+        for r in sorted(set(reb) | set(extra_days)):
+            med = np.nanmedian(TO[r - 19:r + 1], axis=0); hist = np.isfinite(AC[r - 251:r + 1]).sum(axis=0) >= 240; fl = np.nanmedian(RG[r - 249:r + 1], axis=0) < 0.4
+            liq[r] = (med >= liq_floor) & (C[r] >= price_floor) & hist & np.isfinite(AC[r]) & ~fund & ~fl
+            for a, b in looks: score[a if b == 21 else f"{a}_{b}"][r] = np.where(liq[r], AC[r - b] / AC[r - a] - 1, np.nan)
+            ma200 = (cx[r + 1] - cx[r - 199]) / np.maximum(1, cn[r + 1] - cn[r - 199]); b200[r] = 100 * np.mean((AC[r] > ma200)[liq[r]]) if liq[r].any() else np.nan
+    return {"dates": dates, "AC": AC, "AO": AO, "C": C, "liq": liq, "score": score, "reb": reb, "b200": b200, "RG": RG}
+
+
 def study():
     import asym_core  # noqa: F401  (fund screens were applied per block)
     dates, syms, AC, AO, C, TO, RG, fund = stitch(); T, N = AC.shape
-    with np.errstate(all="ignore"):
-        liq = np.zeros((T, N), bool); score = {252: np.full((T, N), np.nan), 126: np.full((T, N), np.nan)}; b200 = np.full(T, np.nan)
-        months = [d[:7] for d in dates]; reb_all = [t for t in range(T - 1) if months[t] != months[t + 1]]; reb = [r for r in reb_all if r >= 253]
-        cx = np.vstack([np.zeros((1, N)), np.cumsum(np.nan_to_num(AC), 0)]); cn = np.vstack([np.zeros((1, N)), np.cumsum(np.isfinite(AC), 0)])
-        for r in reb:
-            med = np.nanmedian(TO[r - 19:r + 1], axis=0); hist = np.isfinite(AC[r - 251:r + 1]).sum(axis=0) >= 240; fl = np.nanmedian(RG[r - 249:r + 1], axis=0) < 0.4
-            liq[r] = (med >= 500) & (C[r] >= 20) & hist & np.isfinite(AC[r]) & ~fund & ~fl
-            for look in (252, 126): score[look][r] = np.where(liq[r], AC[r - 21] / AC[r - look] - 1, np.nan)
-            ma200 = (cx[r + 1] - cx[r - 199]) / np.maximum(1, cn[r + 1] - cn[r - 199]); b200[r] = 100 * np.mean((AC[r] > ma200)[liq[r]]) if liq[r].any() else np.nan
-    D = {"dates": dates, "AC": AC, "AO": AO, "C": C, "liq": liq, "score": score, "reb": reb, "b200": b200, "RG": RG}; start = reb[0] + 1
+    D = build_inputs(dates, AC, AO, C, TO, RG, fund); liq, score, reb, b200 = D["liq"], D["score"], D["reb"], D["b200"]; start = reb[0] + 1
     out = {"_meta": {"built_by": "tools/research/edge_hunt_f.py", "registration": str(REG.relative_to(ROOT)), "registration_md5": REG_MD5, "store": f"{dates[0]} .. {dates[-1]} ({T} sessions, {N} symbols)", "first_trade": dates[start],
                      "rebalances": len(reb), "liquid_stocks_first_last": [int(liq[reb[0]].sum()), int(liq[reb[-1]].sum())], "liquid_stocks_median": int(np.median([liq[r].sum() for r in reb])),
                      "notes": ["new buys are sized at a fifteenth (or an eighth) of the account; holdings are not trimmed back, so winners grow", "random portfolios replace as many holdings each month as the primary did, chosen at random",
