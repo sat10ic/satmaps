@@ -3,8 +3,8 @@
   "built_by": "web/tools/build_stalk_live.py",
   "mode": "NSE daily file, replica scorer (the one replayed)",
   "price_loader": "panel_fixed",
-  "session": "2026-11-17",
-  "history_sessions": 478,
+  "session": "2026-11-18",
+  "history_sessions": 479,
   "note": "Stalk score orders attention among strong stocks still under their trigger (the prior 20-session high). Not a probability; nothing is sized by it.",
   "sources": [
    "NSE sec_bhavdata_full daily files",
@@ -14,7 +14,7 @@
  },
  "regime": {
   "label": "CHOP",
-  "breadth_pct": 50.4,
+  "breadth_pct": 45.3,
   "rule": "share of liquid stocks above their 50-day average: 60 or more = rising, 40 or less = falling, else choppy (liquid = Rs 5 Cr a day median turnover)"
  },
  "stand_aside": false,
@@ -1424,31 +1424,48 @@
   "n": 3952
  },
  "counts": {
-  "liquid": 1049,
-  "passed_gates": 248,
+  "liquid": 1047,
+  "passed_gates": 253,
   "listed": 12,
   "themes": 36,
-  "themes_quiet_unmoved": 2
+  "themes_quiet_unmoved": 3
  },
  "theme_cuts": {
-  "quiet_pct_top_quarter": 50,
-  "market_move10_pct": 3.97,
+  "quiet_pct_top_quarter": 57,
+  "market_move10_pct": 0.73,
   "rule": "quiet buying = the theme's share of members with 3 or more of 5 quiet-buying signs is in the top quarter of themes (and at least 2 such members); price not moved = the theme's median member rose no more than the median liquid stock over 10 sessions"
  },
  "sign_rule": "each sign = in the top third of liquid stocks tonight (volume on dips: bottom third)",
  "fired": [
   {
+   "s": "ICIL",
+   "theme": "Other Textile Products",
+   "fired_on": "2026-11-18",
+   "sessions_ago": 0,
+   "fire_close": 576.55,
+   "trigger": 562.65,
+   "buy_up_to": 578.92,
+   "stop": 541.0,
+   "risk_pct": 6.17,
+   "last": 576.55,
+   "since_pct": 0.0,
+   "adr_pct": 5.78,
+   "stopped": false,
+   "zone_now": "inside the buy zone",
+   "days_listed_before": 2
+  },
+  {
    "s": "MAHABANK",
    "theme": "Public Sector Bank",
    "fired_on": "2026-11-17",
-   "sessions_ago": 0,
+   "sessions_ago": 1,
    "fire_close": 95.99,
    "trigger": 92.6,
    "buy_up_to": 94.11,
    "stop": 92.0,
    "risk_pct": 4.16,
-   "last": 95.99,
-   "since_pct": 0.0,
+   "last": 96.0,
+   "since_pct": 0.01,
    "adr_pct": 3.26,
    "stopped": false,
    "zone_now": "past the buy zone",
@@ -1458,14 +1475,14 @@
    "s": "MANOMAY",
    "theme": "Other Textile Products",
    "fired_on": "2026-11-17",
-   "sessions_ago": 0,
+   "sessions_ago": 1,
    "fire_close": 272.04,
    "trigger": 270.0,
    "buy_up_to": 274.8,
    "stop": 262.0,
    "risk_pct": 3.69,
-   "last": 272.04,
-   "since_pct": 0.0,
+   "last": 270.36,
+   "since_pct": -0.62,
    "adr_pct": 3.56,
    "stopped": false,
    "zone_now": "inside the buy zone",
@@ -1475,16 +1492,16 @@
    "s": "SHREEJISPG",
    "theme": "Shipping",
    "fired_on": "2026-11-16",
-   "sessions_ago": 1,
+   "sessions_ago": 2,
    "fire_close": 914.9,
    "trigger": 914.4,
    "buy_up_to": 931.16,
    "stop": 900.7,
    "risk_pct": 1.55,
-   "last": 910.35,
-   "since_pct": -0.5,
+   "last": 901.05,
+   "since_pct": -1.51,
    "adr_pct": 3.67,
-   "stopped": false,
+   "stopped": true,
    "zone_now": "back under the trigger",
    "days_listed_before": 1
   },
@@ -1492,49 +1509,32 @@
    "s": "PARAGMILK",
    "theme": "Dairy Products",
    "fired_on": "2026-11-16",
-   "sessions_ago": 1,
+   "sessions_ago": 2,
    "fire_close": 344.14,
    "trigger": 336.99,
    "buy_up_to": 347.81,
    "stop": 322.01,
    "risk_pct": 6.43,
-   "last": 334.83,
-   "since_pct": -2.71,
+   "last": 329.97,
+   "since_pct": -4.12,
    "adr_pct": 6.42,
    "stopped": false,
    "zone_now": "back under the trigger",
    "days_listed_before": 1
-  },
-  {
-   "s": "ATHERENERG",
-   "theme": "2/3 Wheelers",
-   "fired_on": "2026-11-13",
-   "sessions_ago": 2,
-   "fire_close": 1945.0,
-   "trigger": 1926.8,
-   "buy_up_to": 1971.65,
-   "stop": 1910.0,
-   "risk_pct": 1.8,
-   "last": 1908.6,
-   "since_pct": -1.87,
-   "adr_pct": 4.66,
-   "stopped": true,
-   "zone_now": "back under the trigger",
-   "days_listed_before": 2
   }
  ],
  "fired_rule": "a name on the stalk list in any of the 5 sessions before, closing at or above its trigger in the top 30% of the day's range, in the last 3 sessions; stop = that day's low; buy-up-to = trigger plus half a normal day",
  "stocks": [
   {
-   "s": "APLLTD",
-   "theme": "Pharmaceuticals",
-   "score": 75,
+   "s": "BANKBARODA",
+   "theme": "Public Sector Bank",
+   "score": 78,
    "parts": [
     {
      "k": "strong",
-     "points": 25,
+     "points": 20,
      "max": 25,
-     "why": "stronger than 93 in 100 liquid stocks over 3 months"
+     "why": "stronger than 83 in 100 liquid stocks over 3 months"
     },
     {
      "k": "tight",
@@ -1544,45 +1544,45 @@
     },
     {
      "k": "linear",
-     "points": 16,
+     "points": 18,
      "max": 20,
-     "why": "straighter than 79 in 100 liquid stocks (efficiency 0.79, up days 57%)"
+     "why": "straighter than 89 in 100 liquid stocks (efficiency 0.63, up days 51%)"
     },
     {
      "k": "quiet buying",
      "points": 16,
      "max": 20,
-     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 3 in 20 sessions; up days 2.66x the size of down days; beat the market by 1.23 points on its red days; 3 up-days on volume above every recent down-day"
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 4 in 20 sessions; up days 2.28x the size of down days; beat the market by 0.47 points on its red days; 6 up-days on volume above every recent down-day"
     },
     {
      "k": "theme",
-     "points": 6,
+     "points": 12,
      "max": 15,
-     "why": "Pharmaceuticals: 20 of 43 members show quiet buying; 58% are strong"
+     "why": "Public Sector Bank: 5 of 7 members show quiet buying; 86% are strong"
     }
    ],
-   "last": 1050.65,
-   "trigger": 1075.0,
-   "below_adr": 0.52,
-   "adr_pct": 4.42,
+   "last": 274.5,
+   "trigger": 276.85,
+   "below_adr": 0.36,
+   "adr_pct": 2.35,
    "coil3_adr": 1.12,
-   "linear_pct": 79,
-   "rs63": 93.2,
+   "linear_pct": 89,
+   "rs63": 83.4,
    "quiet_signs": 4,
    "sas10": 0,
-   "early_stop_pct": 4.97,
+   "early_stop_pct": 2.63,
    "plan_stop_pct": null,
-   "quiet_run": 6,
-   "theme_state": "no unusual buying",
-   "adtv_cr": 18.47,
+   "quiet_run": 1,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 214.7,
    "early_entry_tested": false,
    "plans": [],
    "days_on_list": 1
   },
   {
-   "s": "ICIL",
-   "theme": "Other Textile Products",
-   "score": 73,
+   "s": "AARTIDRUGS",
+   "theme": "Pharmaceuticals",
+   "score": 72,
    "parts": [
     {
      "k": "strong",
@@ -1592,43 +1592,97 @@
     },
     {
      "k": "tight",
-     "points": 8,
+     "points": 16,
      "max": 20,
-     "why": "last 3 days span 0.86 of a normal day's range"
+     "why": "last 3 days span 0.71 of a normal day's range; narrowest day in 7 or an inside day"
     },
     {
      "k": "linear",
-     "points": 16,
+     "points": 13,
      "max": 20,
-     "why": "straighter than 79 in 100 liquid stocks (efficiency 0.54, up days 51%)"
+     "why": "straighter than 64 in 100 liquid stocks (efficiency 0.36, up days 51%)"
     },
     {
      "k": "quiet buying",
      "points": 12,
      "max": 20,
-     "why": "3 of 5 quiet-buying signs: strong closes beat weak closes by 6 in 20 sessions; up days 2.07x the size of down days; 3 up-days on volume above every recent down-day"
+     "why": "3 of 5 quiet-buying signs: up days 1.94x the size of down days; beat the market by 0.54 points on its red days; 6 up-days on volume above every recent down-day"
     },
     {
      "k": "theme",
-     "points": 12,
+     "points": 6,
      "max": 15,
-     "why": "Other Textile Products: 5 of 10 members show quiet buying; 60% are strong"
+     "why": "Pharmaceuticals: 21 of 43 members show quiet buying; 60% are strong"
     }
    ],
-   "last": 550.25,
-   "trigger": 560.0,
-   "below_adr": 0.31,
-   "adr_pct": 5.67,
-   "coil3_adr": 0.86,
-   "linear_pct": 79,
+   "last": 505.75,
+   "trigger": 527.5,
+   "below_adr": 0.76,
+   "adr_pct": 5.65,
+   "coil3_adr": 0.71,
+   "linear_pct": 64,
    "rs63": 92.4,
    "quiet_signs": 3,
    "sas10": 0,
-   "early_stop_pct": 4.89,
+   "early_stop_pct": 3.99,
    "plan_stop_pct": null,
    "quiet_run": 4,
-   "theme_state": "quiet buying, already moving",
-   "adtv_cr": 18.84,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 25.48,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 1
+  },
+  {
+   "s": "BHARTIARTL",
+   "theme": "Telecom - Cellular & Fixed line services",
+   "score": 72,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 20,
+     "max": 25,
+     "why": "stronger than 82 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.11 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 13,
+     "max": 20,
+     "why": "straighter than 65 in 100 liquid stocks (efficiency 0.53, up days 51%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 3 in 20 sessions; up days 2.14x the size of down days; beat the market by 1.21 points on its red days; 4 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 15,
+     "max": 15,
+     "why": "Telecom - Cellular & Fixed line services: 4 of 5 members show quiet buying; 60% are strong"
+    }
+   ],
+   "last": 2132.0,
+   "trigger": 2172.3,
+   "below_adr": 0.89,
+   "adr_pct": 2.12,
+   "coil3_adr": 1.11,
+   "linear_pct": 65,
+   "rs63": 82.3,
+   "quiet_signs": 4,
+   "sas10": 0,
+   "early_stop_pct": 2.35,
+   "plan_stop_pct": null,
+   "quiet_run": 2,
+   "theme_state": "quiet buying, price not moved",
+   "adtv_cr": 1732.89,
    "early_entry_tested": false,
    "plans": [],
    "days_on_list": 2
@@ -1642,25 +1696,25 @@
      "k": "strong",
      "points": 25,
      "max": 25,
-     "why": "stronger than 94 in 100 liquid stocks over 3 months"
+     "why": "stronger than 93 in 100 liquid stocks over 3 months"
     },
     {
      "k": "tight",
      "points": 4,
      "max": 20,
-     "why": "last 3 days span 1.54 of a normal day's range"
+     "why": "last 3 days span 1.31 of a normal day's range"
     },
     {
      "k": "linear",
      "points": 15,
      "max": 20,
-     "why": "straighter than 74 in 100 liquid stocks (efficiency 0.66, up days 54%)"
+     "why": "straighter than 74 in 100 liquid stocks (efficiency 0.67, up days 54%)"
     },
     {
      "k": "quiet buying",
      "points": 16,
      "max": 20,
-     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 1 in 20 sessions; up days 2.07x the size of down days; beat the market by 1.07 points on its red days; 7 up-days on volume above every recent down-day"
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 1 in 20 sessions; up days 2.29x the size of down days; beat the market by 1.11 points on its red days; 7 up-days on volume above every recent down-day"
     },
     {
      "k": "theme",
@@ -1669,136 +1723,82 @@
      "why": "Private Sector Bank: 4 of 6 members show quiet buying; 100% are strong"
     }
    ],
-   "last": 497.25,
-   "trigger": 497.9,
-   "below_adr": 0.06,
-   "adr_pct": 2.14,
-   "coil3_adr": 1.54,
+   "last": 494.85,
+   "trigger": 499.9,
+   "below_adr": 0.48,
+   "adr_pct": 2.11,
+   "coil3_adr": 1.31,
    "linear_pct": 74,
-   "rs63": 93.8,
+   "rs63": 93.2,
    "quiet_signs": 4,
    "sas10": 0,
-   "early_stop_pct": 3.3,
+   "early_stop_pct": 2.76,
    "plan_stop_pct": null,
-   "quiet_run": 4,
+   "quiet_run": 5,
    "theme_state": "quiet buying, already moving",
-   "adtv_cr": 946.03,
+   "adtv_cr": 964.97,
    "early_entry_tested": false,
    "plans": [],
-   "days_on_list": 1
+   "days_on_list": 2
   },
   {
-   "s": "WELSPUNLIV",
-   "theme": "Other Textile Products",
-   "score": 70,
+   "s": "RAYMOND",
+   "theme": "Industrial Products",
+   "score": 72,
    "parts": [
     {
      "k": "strong",
      "points": 25,
      "max": 25,
-     "why": "stronger than 98 in 100 liquid stocks over 3 months"
+     "why": "stronger than 100 in 100 liquid stocks over 3 months"
     },
     {
      "k": "tight",
-     "points": 0,
+     "points": 8,
      "max": 20,
-     "why": "last 3 days span 1.74 of a normal day's range"
+     "why": "last 3 days span 1.37 of a normal day's range; narrowest day in 7 or an inside day"
     },
     {
      "k": "linear",
-     "points": 17,
+     "points": 13,
      "max": 20,
-     "why": "straighter than 84 in 100 liquid stocks (efficiency 0.39, up days 63%)"
+     "why": "straighter than 66 in 100 liquid stocks (efficiency 0.42, up days 49%)"
     },
     {
      "k": "quiet buying",
-     "points": 16,
+     "points": 20,
      "max": 20,
-     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 1 in 20 sessions; up days 1.69x the size of down days; beat the market by 0.69 points on its red days; 5 up-days on volume above every recent down-day"
-    },
-    {
-     "k": "theme",
-     "points": 12,
-     "max": 15,
-     "why": "Other Textile Products: 5 of 10 members show quiet buying; 60% are strong"
-    }
-   ],
-   "last": 265.62,
-   "trigger": 267.42,
-   "below_adr": 0.12,
-   "adr_pct": 5.7,
-   "coil3_adr": 1.74,
-   "linear_pct": 84,
-   "rs63": 98.5,
-   "quiet_signs": 4,
-   "sas10": 0,
-   "early_stop_pct": 9.92,
-   "plan_stop_pct": null,
-   "quiet_run": 0,
-   "theme_state": "quiet buying, already moving",
-   "adtv_cr": 83.59,
-   "early_entry_tested": false,
-   "plans": [],
-   "days_on_list": 1
-  },
-  {
-   "s": "RATNAVEER",
-   "theme": "Iron & Steel Products",
-   "score": 69,
-   "parts": [
-    {
-     "k": "strong",
-     "points": 25,
-     "max": 25,
-     "why": "stronger than 98 in 100 liquid stocks over 3 months"
-    },
-    {
-     "k": "tight",
-     "points": 12,
-     "max": 20,
-     "why": "last 3 days span 1.04 of a normal day's range; narrowest day in 7 or an inside day"
-    },
-    {
-     "k": "linear",
-     "points": 14,
-     "max": 20,
-     "why": "straighter than 68 in 100 liquid stocks (efficiency 0.13, up days 52%)"
-    },
-    {
-     "k": "quiet buying",
-     "points": 12,
-     "max": 20,
-     "why": "3 of 5 quiet-buying signs: beat the market by 0.50 points on its red days; 5 up-days on volume above every recent down-day; volume on dips 0.45x normal"
+     "why": "5 of 5 quiet-buying signs: strong closes beat weak closes by 1 in 20 sessions; up days 1.46x the size of down days; beat the market by 0.70 points on its red days; 3 up-days on volume above every recent down-day; volume on dips 0.40x normal"
     },
     {
      "k": "theme",
      "points": 6,
      "max": 15,
-     "why": "Iron & Steel Products: 4 of 12 members show quiet buying; 58% are strong"
+     "why": "Industrial Products: 5 of 16 members show quiet buying; 62% are strong"
     }
    ],
-   "last": 359.25,
-   "trigger": 389.9,
-   "below_adr": 1.76,
-   "adr_pct": 4.86,
-   "coil3_adr": 1.04,
-   "linear_pct": 68,
-   "rs63": 97.7,
-   "quiet_signs": 3,
+   "last": 1210.5,
+   "trigger": 1237.8,
+   "below_adr": 0.41,
+   "adr_pct": 5.49,
+   "coil3_adr": 1.37,
+   "linear_pct": 66,
+   "rs63": 99.7,
+   "quiet_signs": 5,
    "sas10": 0,
-   "early_stop_pct": 5.05,
+   "early_stop_pct": 7.49,
    "plan_stop_pct": null,
-   "quiet_run": 11,
+   "quiet_run": 8,
    "theme_state": "no unusual buying",
-   "adtv_cr": 77.43,
+   "adtv_cr": 76.46,
    "early_entry_tested": false,
    "plans": [],
    "days_on_list": 1
   },
   {
-   "s": "SOUTHBANK",
-   "theme": "Private Sector Bank",
-   "score": 69,
+   "s": "IGIL",
+   "theme": "Diversified Commercial Services",
+   "score": 72,
    "parts": [
     {
      "k": "strong",
@@ -1810,157 +1810,49 @@
      "k": "tight",
      "points": 8,
      "max": 20,
-     "why": "last 3 days span 1.09 of a normal day's range"
+     "why": "last 3 days span 1.30 of a normal day's range; narrowest day in 7 or an inside day"
     },
     {
      "k": "linear",
-     "points": 16,
+     "points": 17,
      "max": 20,
-     "why": "straighter than 82 in 100 liquid stocks (efficiency 0.46, up days 60%)"
+     "why": "straighter than 87 in 100 liquid stocks (efficiency 0.43, up days 54%)"
     },
     {
      "k": "quiet buying",
-     "points": 8,
+     "points": 16,
      "max": 20,
-     "why": "2 of 5 quiet-buying signs: strong closes beat weak closes by 2 in 20 sessions; beat the market by 1.41 points on its red days"
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 5 in 20 sessions; up days 2.46x the size of down days; beat the market by 1.33 points on its red days; 6 up-days on volume above every recent down-day"
     },
     {
      "k": "theme",
-     "points": 12,
+     "points": 6,
      "max": 15,
-     "why": "Private Sector Bank: 4 of 6 members show quiet buying; 100% are strong"
+     "why": "Diversified Commercial Services: 1 of 6 members show quiet buying; 67% are strong"
     }
    ],
-   "last": 60.7,
-   "trigger": 62.57,
-   "below_adr": 0.89,
-   "adr_pct": 3.47,
-   "coil3_adr": 1.09,
-   "linear_pct": 82,
-   "rs63": 96.3,
-   "quiet_signs": 2,
+   "last": 444.1,
+   "trigger": 453.65,
+   "below_adr": 0.42,
+   "adr_pct": 5.06,
+   "coil3_adr": 1.3,
+   "linear_pct": 87,
+   "rs63": 95.5,
+   "quiet_signs": 4,
    "sas10": 0,
-   "early_stop_pct": 3.78,
+   "early_stop_pct": 6.56,
    "plan_stop_pct": null,
-   "quiet_run": 4,
-   "theme_state": "quiet buying, already moving",
-   "adtv_cr": 81.45,
+   "quiet_run": 1,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 51.68,
    "early_entry_tested": false,
    "plans": [],
    "days_on_list": 3
   },
   {
-   "s": "ATHERENERG",
-   "theme": "2/3 Wheelers",
-   "score": 69,
-   "parts": [
-    {
-     "k": "strong",
-     "points": 25,
-     "max": 25,
-     "why": "stronger than 95 in 100 liquid stocks over 3 months"
-    },
-    {
-     "k": "tight",
-     "points": 4,
-     "max": 20,
-     "why": "last 3 days span 1.26 of a normal day's range"
-    },
-    {
-     "k": "linear",
-     "points": 15,
-     "max": 20,
-     "why": "straighter than 76 in 100 liquid stocks (efficiency 0.49, up days 49%)"
-    },
-    {
-     "k": "quiet buying",
-     "points": 16,
-     "max": 20,
-     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 5 in 20 sessions; up days 1.80x the size of down days; beat the market by 0.67 points on its red days; 3 up-days on volume above every recent down-day"
-    },
-    {
-     "k": "theme",
-     "points": 9,
-     "max": 15,
-     "why": "2/3 Wheelers: 5 of 6 members show quiet buying; 17% are strong"
-    }
-   ],
-   "last": 1908.6,
-   "trigger": 2021.5,
-   "below_adr": 1.23,
-   "adr_pct": 4.81,
-   "coil3_adr": 1.26,
-   "linear_pct": 76,
-   "rs63": 94.7,
-   "quiet_signs": 4,
-   "sas10": 0,
-   "early_stop_pct": 6.06,
-   "plan_stop_pct": null,
-   "quiet_run": 3,
-   "theme_state": "quiet buying, price not moved",
-   "adtv_cr": 429.07,
-   "early_entry_tested": false,
-   "plans": [],
-   "days_on_list": 1
-  },
-  {
-   "s": "THELEELA",
-   "theme": "Hotels & Resorts",
-   "score": 69,
-   "parts": [
-    {
-     "k": "strong",
-     "points": 25,
-     "max": 25,
-     "why": "stronger than 95 in 100 liquid stocks over 3 months"
-    },
-    {
-     "k": "tight",
-     "points": 12,
-     "max": 20,
-     "why": "last 3 days span 0.83 of a normal day's range; narrowest day in 7 or an inside day"
-    },
-    {
-     "k": "linear",
-     "points": 16,
-     "max": 20,
-     "why": "straighter than 81 in 100 liquid stocks (efficiency 0.40, up days 62%)"
-    },
-    {
-     "k": "quiet buying",
-     "points": 4,
-     "max": 20,
-     "why": "1 of 5 quiet-buying signs: beat the market by 0.70 points on its red days"
-    },
-    {
-     "k": "theme",
-     "points": 12,
-     "max": 15,
-     "why": "Hotels & Resorts: 5 of 6 members show quiet buying; 83% are strong"
-    }
-   ],
-   "last": 676.3,
-   "trigger": 706.7,
-   "below_adr": 0.95,
-   "adr_pct": 4.75,
-   "coil3_adr": 0.83,
-   "linear_pct": 81,
-   "rs63": 94.8,
-   "quiet_signs": 1,
-   "sas10": 0,
-   "early_stop_pct": 3.95,
-   "plan_stop_pct": null,
-   "quiet_run": 5,
-   "theme_state": "quiet buying, already moving",
-   "adtv_cr": 26.08,
-   "early_entry_tested": false,
-   "plans": [],
-   "days_on_list": 1
-  },
-  {
-   "s": "DIVISLAB",
+   "s": "APLLTD",
    "theme": "Pharmaceuticals",
-   "score": 68,
+   "score": 71,
    "parts": [
     {
      "k": "strong",
@@ -1970,51 +1862,51 @@
     },
     {
      "k": "tight",
-     "points": 4,
+     "points": 8,
      "max": 20,
-     "why": "last 3 days span 2.03 of a normal day's range; narrowest day in 7 or an inside day"
+     "why": "last 3 days span 0.91 of a normal day's range"
     },
     {
      "k": "linear",
-     "points": 17,
+     "points": 16,
      "max": 20,
-     "why": "straighter than 84 in 100 liquid stocks (efficiency 0.57, up days 57%)"
+     "why": "straighter than 79 in 100 liquid stocks (efficiency 0.75, up days 56%)"
     },
     {
      "k": "quiet buying",
      "points": 16,
      "max": 20,
-     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 7 in 20 sessions; up days 1.54x the size of down days; beat the market by 0.75 points on its red days; 3 up-days on volume above every recent down-day"
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 2 in 20 sessions; up days 2.56x the size of down days; beat the market by 1.33 points on its red days; 3 up-days on volume above every recent down-day"
     },
     {
      "k": "theme",
      "points": 6,
      "max": 15,
-     "why": "Pharmaceuticals: 20 of 43 members show quiet buying; 58% are strong"
+     "why": "Pharmaceuticals: 21 of 43 members show quiet buying; 60% are strong"
     }
    ],
-   "last": 11150.0,
-   "trigger": 11824.0,
-   "below_adr": 1.94,
-   "adr_pct": 3.11,
-   "coil3_adr": 2.03,
-   "linear_pct": 84,
-   "rs63": 94.5,
+   "last": 1044.35,
+   "trigger": 1075.0,
+   "below_adr": 0.66,
+   "adr_pct": 4.43,
+   "coil3_adr": 0.91,
+   "linear_pct": 79,
+   "rs63": 93.8,
    "quiet_signs": 4,
    "sas10": 0,
-   "early_stop_pct": 6.31,
+   "early_stop_pct": 4.02,
    "plan_stop_pct": null,
-   "quiet_run": 1,
+   "quiet_run": 7,
    "theme_state": "no unusual buying",
-   "adtv_cr": 780.67,
+   "adtv_cr": 22.09,
    "early_entry_tested": false,
    "plans": [],
    "days_on_list": 2
   },
   {
-   "s": "INDHOTEL",
-   "theme": "Hotels & Resorts",
-   "score": 68,
+   "s": "EMCURE",
+   "theme": "Pharmaceuticals",
+   "score": 71,
    "parts": [
     {
      "k": "strong",
@@ -2024,151 +1916,259 @@
     },
     {
      "k": "tight",
-     "points": 4,
+     "points": 12,
      "max": 20,
-     "why": "last 3 days span 1.34 of a normal day's range"
+     "why": "last 3 days span 0.77 of a normal day's range"
     },
     {
      "k": "linear",
-     "points": 15,
-     "max": 20,
-     "why": "straighter than 77 in 100 liquid stocks (efficiency 0.59, up days 59%)"
-    },
-    {
-     "k": "quiet buying",
      "points": 12,
      "max": 20,
-     "why": "3 of 5 quiet-buying signs: strong closes beat weak closes by 5 in 20 sessions; up days 1.62x the size of down days; beat the market by 1.11 points on its red days"
-    },
-    {
-     "k": "theme",
-     "points": 12,
-     "max": 15,
-     "why": "Hotels & Resorts: 5 of 6 members show quiet buying; 83% are strong"
-    }
-   ],
-   "last": 901.55,
-   "trigger": 902.6,
-   "below_adr": 0.04,
-   "adr_pct": 2.76,
-   "coil3_adr": 1.34,
-   "linear_pct": 77,
-   "rs63": 92.2,
-   "quiet_signs": 3,
-   "sas10": 0,
-   "early_stop_pct": 3.69,
-   "plan_stop_pct": null,
-   "quiet_run": 0,
-   "theme_state": "quiet buying, already moving",
-   "adtv_cr": 483.43,
-   "early_entry_tested": false,
-   "plans": [],
-   "days_on_list": 2
-  },
-  {
-   "s": "IGIL",
-   "theme": "Diversified Commercial Services",
-   "score": 68,
-   "parts": [
-    {
-     "k": "strong",
-     "points": 25,
-     "max": 25,
-     "why": "stronger than 94 in 100 liquid stocks over 3 months"
-    },
-    {
-     "k": "tight",
-     "points": 4,
-     "max": 20,
-     "why": "last 3 days span 1.28 of a normal day's range"
-    },
-    {
-     "k": "linear",
-     "points": 17,
-     "max": 20,
-     "why": "straighter than 87 in 100 liquid stocks (efficiency 0.55, up days 54%)"
+     "why": "straighter than 60 in 100 liquid stocks (efficiency 0.63, up days 44%)"
     },
     {
      "k": "quiet buying",
      "points": 16,
      "max": 20,
-     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 6 in 20 sessions; up days 2.94x the size of down days; beat the market by 1.45 points on its red days; 6 up-days on volume above every recent down-day"
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 2 in 20 sessions; up days 2.93x the size of down days; beat the market by 0.55 points on its red days; 5 up-days on volume above every recent down-day"
     },
     {
      "k": "theme",
      "points": 6,
      "max": 15,
-     "why": "Diversified Commercial Services: 1 of 5 members show quiet buying; 60% are strong"
+     "why": "Pharmaceuticals: 21 of 43 members show quiet buying; 60% are strong"
     }
    ],
-   "last": 450.6,
-   "trigger": 453.65,
-   "below_adr": 0.13,
-   "adr_pct": 5.15,
-   "coil3_adr": 1.28,
-   "linear_pct": 87,
-   "rs63": 94.1,
+   "last": 2334.8,
+   "trigger": 2429.9,
+   "below_adr": 0.96,
+   "adr_pct": 4.26,
+   "coil3_adr": 0.77,
+   "linear_pct": 60,
+   "rs63": 92.1,
    "quiet_signs": 4,
    "sas10": 0,
-   "early_stop_pct": 6.59,
+   "early_stop_pct": 3.27,
    "plan_stop_pct": null,
-   "quiet_run": 0,
+   "quiet_run": 4,
    "theme_state": "no unusual buying",
-   "adtv_cr": 51.68,
+   "adtv_cr": 33.59,
    "early_entry_tested": false,
    "plans": [],
-   "days_on_list": 2
+   "days_on_list": 1
   },
   {
-   "s": "BHARTIARTL",
-   "theme": "Telecom - Cellular & Fixed line services",
-   "score": 67,
+   "s": "SOUTHBANK",
+   "theme": "Private Sector Bank",
+   "score": 71,
    "parts": [
     {
      "k": "strong",
-     "points": 20,
+     "points": 25,
      "max": 25,
-     "why": "stronger than 81 in 100 liquid stocks over 3 months"
+     "why": "stronger than 96 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.03 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 18,
+     "max": 20,
+     "why": "straighter than 89 in 100 liquid stocks (efficiency 0.46, up days 62%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 8,
+     "max": 20,
+     "why": "2 of 5 quiet-buying signs: strong closes beat weak closes by 2 in 20 sessions; beat the market by 1.37 points on its red days"
+    },
+    {
+     "k": "theme",
+     "points": 12,
+     "max": 15,
+     "why": "Private Sector Bank: 4 of 6 members show quiet buying; 100% are strong"
+    }
+   ],
+   "last": 61.02,
+   "trigger": 62.57,
+   "below_adr": 0.75,
+   "adr_pct": 3.37,
+   "coil3_adr": 1.03,
+   "linear_pct": 89,
+   "rs63": 96.5,
+   "quiet_signs": 2,
+   "sas10": 0,
+   "early_stop_pct": 3.47,
+   "plan_stop_pct": null,
+   "quiet_run": 5,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 78.79,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 4
+  },
+  {
+   "s": "ATHERENERG",
+   "theme": "2/3 Wheelers",
+   "score": 70,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 96 in 100 liquid stocks over 3 months"
     },
     {
      "k": "tight",
      "points": 4,
      "max": 20,
-     "why": "last 3 days span 2.01 of a normal day's range; narrowest day in 7 or an inside day"
+     "why": "last 3 days span 1.35 of a normal day's range"
     },
     {
      "k": "linear",
-     "points": 12,
+     "points": 16,
      "max": 20,
-     "why": "straighter than 59 in 100 liquid stocks (efficiency 0.43, up days 51%)"
+     "why": "straighter than 79 in 100 liquid stocks (efficiency 0.54, up days 49%)"
     },
     {
      "k": "quiet buying",
      "points": 16,
      "max": 20,
-     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 4 in 20 sessions; up days 1.92x the size of down days; beat the market by 1.23 points on its red days; 5 up-days on volume above every recent down-day"
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 5 in 20 sessions; up days 1.86x the size of down days; beat the market by 0.73 points on its red days; 3 up-days on volume above every recent down-day"
     },
     {
      "k": "theme",
-     "points": 15,
+     "points": 9,
      "max": 15,
-     "why": "Telecom - Cellular & Fixed line services: 3 of 5 members show quiet buying; 60% are strong"
+     "why": "2/3 Wheelers: 5 of 6 members show quiet buying; 17% are strong"
     }
    ],
-   "last": 2138.3,
-   "trigger": 2172.3,
-   "below_adr": 0.74,
-   "adr_pct": 2.16,
-   "coil3_adr": 2.01,
-   "linear_pct": 59,
-   "rs63": 80.6,
+   "last": 1901.1,
+   "trigger": 2021.5,
+   "below_adr": 1.35,
+   "adr_pct": 4.7,
+   "coil3_adr": 1.35,
+   "linear_pct": 79,
+   "rs63": 95.7,
    "quiet_signs": 4,
    "sas10": 0,
-   "early_stop_pct": 4.34,
+   "early_stop_pct": 6.33,
    "plan_stop_pct": null,
-   "quiet_run": 1,
+   "quiet_run": 4,
    "theme_state": "quiet buying, price not moved",
-   "adtv_cr": 1778.57,
+   "adtv_cr": 429.07,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 2
+  },
+  {
+   "s": "LENSKART",
+   "theme": "Speciality Retail",
+   "score": 70,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 20,
+     "max": 25,
+     "why": "stronger than 86 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.09 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 13,
+     "max": 20,
+     "why": "straighter than 67 in 100 liquid stocks (efficiency 0.32, up days 56%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 20,
+     "max": 20,
+     "why": "5 of 5 quiet-buying signs: strong closes beat weak closes by 6 in 20 sessions; up days 1.59x the size of down days; beat the market by 0.70 points on its red days; 6 up-days on volume above every recent down-day; volume on dips 0.61x normal"
+    },
+    {
+     "k": "theme",
+     "points": 9,
+     "max": 15,
+     "why": "Speciality Retail: 4 of 7 members show quiet buying; 43% are strong"
+    }
+   ],
+   "last": 732.1,
+   "trigger": 762.75,
+   "below_adr": 1.24,
+   "adr_pct": 3.37,
+   "coil3_adr": 1.09,
+   "linear_pct": 67,
+   "rs63": 85.8,
+   "quiet_signs": 5,
+   "sas10": 0,
+   "early_stop_pct": 3.66,
+   "plan_stop_pct": null,
+   "quiet_run": 9,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 249.91,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 1
+  },
+  {
+   "s": "DLF",
+   "theme": "Residential, Commercial Projects",
+   "score": 69,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 20,
+     "max": 25,
+     "why": "stronger than 85 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.32 of a normal day's range; narrowest day in 7 or an inside day"
+    },
+    {
+     "k": "linear",
+     "points": 18,
+     "max": 20,
+     "why": "straighter than 90 in 100 liquid stocks (efficiency 0.56, up days 59%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 20,
+     "max": 20,
+     "why": "5 of 5 quiet-buying signs: strong closes beat weak closes by 9 in 20 sessions; up days 2.54x the size of down days; beat the market by 0.41 points on its red days; 4 up-days on volume above every recent down-day; volume on dips 0.57x normal"
+    },
+    {
+     "k": "theme",
+     "points": 3,
+     "max": 15,
+     "why": "Residential, Commercial Projects: 4 of 11 members show quiet buying; 45% are strong"
+    }
+   ],
+   "last": 764.3,
+   "trigger": 773.65,
+   "below_adr": 0.49,
+   "adr_pct": 2.5,
+   "coil3_adr": 1.32,
+   "linear_pct": 90,
+   "rs63": 85.1,
+   "quiet_signs": 5,
+   "sas10": 0,
+   "early_stop_pct": 3.3,
+   "plan_stop_pct": null,
+   "quiet_run": 4,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 183.94,
    "early_entry_tested": false,
    "plans": [],
    "days_on_list": 1
@@ -2180,7 +2180,7 @@
    "n": 6,
    "quiet_n": 5,
    "quiet_pct": 83,
-   "move10_pct": 2.99,
+   "move10_pct": 0.26,
    "strong_pct": 17,
    "pocket_pct": null,
    "state": "quiet buying, price not moved",
@@ -2191,9 +2191,9 @@
   {
    "theme": "Telecom - Cellular & Fixed line services",
    "n": 5,
-   "quiet_n": 3,
-   "quiet_pct": 60,
-   "move10_pct": 2.44,
+   "quiet_n": 4,
+   "quiet_pct": 80,
+   "move10_pct": 0.72,
    "strong_pct": 60,
    "pocket_pct": null,
    "state": "quiet buying, price not moved",
@@ -2202,37 +2202,34 @@
    ]
   },
   {
-   "theme": "Hotels & Resorts",
-   "n": 6,
-   "quiet_n": 5,
-   "quiet_pct": 83,
-   "move10_pct": 7.18,
-   "strong_pct": 83,
+   "theme": "Other Agricultural Products",
+   "n": 5,
+   "quiet_n": 3,
+   "quiet_pct": 60,
+   "move10_pct": 0.01,
+   "strong_pct": 20,
    "pocket_pct": null,
-   "state": "quiet buying, already moving",
-   "stalk_names": [
-    "THELEELA",
-    "INDHOTEL"
-   ]
+   "state": "quiet buying, price not moved",
+   "stalk_names": []
   },
   {
    "theme": "Cement & Cement Products",
    "n": 5,
    "quiet_n": 4,
    "quiet_pct": 80,
-   "move10_pct": 5.04,
+   "move10_pct": 4.43,
    "strong_pct": 40,
    "pocket_pct": null,
    "state": "quiet buying, already moving",
    "stalk_names": []
   },
   {
-   "theme": "Passenger Cars & Utility Vehicles",
+   "theme": "Refineries & Marketing",
    "n": 5,
    "quiet_n": 4,
    "quiet_pct": 80,
-   "move10_pct": 6.37,
-   "strong_pct": 20,
+   "move10_pct": 1.26,
+   "strong_pct": 60,
    "pocket_pct": null,
    "state": "quiet buying, already moving",
    "stalk_names": []
@@ -2242,18 +2239,20 @@
    "n": 7,
    "quiet_n": 5,
    "quiet_pct": 71,
-   "move10_pct": 14.26,
-   "strong_pct": 100,
+   "move10_pct": 15.93,
+   "strong_pct": 86,
    "pocket_pct": null,
    "state": "quiet buying, already moving",
-   "stalk_names": []
+   "stalk_names": [
+    "BANKBARODA"
+   ]
   },
   {
    "theme": "Private Sector Bank",
    "n": 6,
    "quiet_n": 4,
    "quiet_pct": 67,
-   "move10_pct": 12.1,
+   "move10_pct": 10.24,
    "strong_pct": 100,
    "pocket_pct": null,
    "state": "quiet buying, already moving",
@@ -2263,28 +2262,27 @@
    ]
   },
   {
-   "theme": "Refineries & Marketing",
+   "theme": "Passenger Cars & Utility Vehicles",
    "n": 5,
    "quiet_n": 3,
    "quiet_pct": 60,
-   "move10_pct": 4.52,
-   "strong_pct": 40,
+   "move10_pct": 5.31,
+   "strong_pct": 20,
    "pocket_pct": null,
    "state": "quiet buying, already moving",
    "stalk_names": []
   },
   {
-   "theme": "Other Textile Products",
-   "n": 10,
-   "quiet_n": 5,
-   "quiet_pct": 50,
-   "move10_pct": 8.02,
-   "strong_pct": 60,
+   "theme": "Speciality Retail",
+   "n": 7,
+   "quiet_n": 4,
+   "quiet_pct": 57,
+   "move10_pct": 4.25,
+   "strong_pct": 43,
    "pocket_pct": null,
    "state": "quiet buying, already moving",
    "stalk_names": [
-    "ICIL",
-    "WELSPUNLIV"
+    "LENSKART"
    ]
   },
   {
@@ -2292,33 +2290,56 @@
    "n": 6,
    "quiet_n": 3,
    "quiet_pct": 50,
-   "move10_pct": 6.62,
+   "move10_pct": 4.99,
    "strong_pct": 17,
    "pocket_pct": null,
-   "state": "quiet buying, already moving",
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Hotels & Resorts",
+   "n": 6,
+   "quiet_n": 3,
+   "quiet_pct": 50,
+   "move10_pct": 3.45,
+   "strong_pct": 83,
+   "pocket_pct": null,
+   "state": "no unusual buying",
    "stalk_names": []
   },
   {
    "theme": "Pharmaceuticals",
    "n": 43,
-   "quiet_n": 20,
-   "quiet_pct": 47,
-   "move10_pct": 2.24,
-   "strong_pct": 58,
+   "quiet_n": 21,
+   "quiet_pct": 49,
+   "move10_pct": 1.72,
+   "strong_pct": 60,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": [
+    "AARTIDRUGS",
     "APLLTD",
-    "DIVISLAB"
+    "EMCURE"
    ]
   },
   {
    "theme": "Auto Components & Equipments",
    "n": 30,
-   "quiet_n": 12,
-   "quiet_pct": 40,
-   "move10_pct": 5.1,
-   "strong_pct": 37,
+   "quiet_n": 14,
+   "quiet_pct": 47,
+   "move10_pct": 2.61,
+   "strong_pct": 33,
+   "pocket_pct": null,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Other Textile Products",
+   "n": 9,
+   "quiet_n": 4,
+   "quiet_pct": 44,
+   "move10_pct": 2.78,
+   "strong_pct": 67,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
@@ -2328,19 +2349,8 @@
    "n": 5,
    "quiet_n": 2,
    "quiet_pct": 40,
-   "move10_pct": 5.24,
+   "move10_pct": 0.94,
    "strong_pct": 40,
-   "pocket_pct": null,
-   "state": "no unusual buying",
-   "stalk_names": []
-  },
-  {
-   "theme": "Speciality Retail",
-   "n": 8,
-   "quiet_n": 3,
-   "quiet_pct": 38,
-   "move10_pct": 5.27,
-   "strong_pct": 50,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
@@ -2350,23 +2360,36 @@
    "n": 11,
    "quiet_n": 4,
    "quiet_pct": 36,
-   "move10_pct": 8.8,
+   "move10_pct": 6.15,
    "strong_pct": 45,
    "pocket_pct": null,
    "state": "no unusual buying",
-   "stalk_names": []
+   "stalk_names": [
+    "DLF"
+   ]
   },
   {
    "theme": "Iron & Steel Products",
    "n": 12,
    "quiet_n": 4,
    "quiet_pct": 33,
-   "move10_pct": 1.84,
-   "strong_pct": 58,
+   "move10_pct": -0.53,
+   "strong_pct": 67,
+   "pocket_pct": null,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Industrial Products",
+   "n": 16,
+   "quiet_n": 5,
+   "quiet_pct": 31,
+   "move10_pct": 1.15,
+   "strong_pct": 62,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": [
-    "RATNAVEER"
+    "RAYMOND"
    ]
   },
   {
@@ -2374,7 +2397,7 @@
    "n": 7,
    "quiet_n": 2,
    "quiet_pct": 29,
-   "move10_pct": 5.25,
+   "move10_pct": 2.44,
    "strong_pct": 14,
    "pocket_pct": null,
    "state": "no unusual buying",
@@ -2385,8 +2408,8 @@
    "n": 15,
    "quiet_n": 4,
    "quiet_pct": 27,
-   "move10_pct": -3.05,
-   "strong_pct": 53,
+   "move10_pct": -2.89,
+   "strong_pct": 40,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
@@ -2396,7 +2419,7 @@
    "n": 11,
    "quiet_n": 3,
    "quiet_pct": 27,
-   "move10_pct": 6.45,
+   "move10_pct": 4.49,
    "strong_pct": 27,
    "pocket_pct": null,
    "state": "no unusual buying",
@@ -2407,8 +2430,19 @@
    "n": 11,
    "quiet_n": 3,
    "quiet_pct": 27,
-   "move10_pct": 2.89,
+   "move10_pct": 0.0,
    "strong_pct": 9,
+   "pocket_pct": null,
+   "state": "no unusual buying",
+   "stalk_names": []
+  },
+  {
+   "theme": "Non Banking Financial Company (NBFC)",
+   "n": 16,
+   "quiet_n": 4,
+   "quiet_pct": 25,
+   "move10_pct": 3.9,
+   "strong_pct": 19,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
@@ -2418,32 +2452,8 @@
    "n": 8,
    "quiet_n": 2,
    "quiet_pct": 25,
-   "move10_pct": 5.82,
+   "move10_pct": 4.6,
    "strong_pct": 75,
-   "pocket_pct": null,
-   "state": "no unusual buying",
-   "stalk_names": []
-  },
-  {
-   "theme": "Diversified Commercial Services",
-   "n": 5,
-   "quiet_n": 1,
-   "quiet_pct": 20,
-   "move10_pct": 4.77,
-   "strong_pct": 60,
-   "pocket_pct": null,
-   "state": "no unusual buying",
-   "stalk_names": [
-    "IGIL"
-   ]
-  },
-  {
-   "theme": "Other Agricultural Products",
-   "n": 5,
-   "quiet_n": 1,
-   "quiet_pct": 20,
-   "move10_pct": 2.34,
-   "strong_pct": 40,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
@@ -2453,30 +2463,19 @@
    "n": 5,
    "quiet_n": 1,
    "quiet_pct": 20,
-   "move10_pct": 0.13,
+   "move10_pct": -0.98,
    "strong_pct": 0,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
   },
   {
-   "theme": "Non Banking Financial Company (NBFC)",
-   "n": 16,
-   "quiet_n": 3,
-   "quiet_pct": 19,
-   "move10_pct": 7.59,
-   "strong_pct": 19,
-   "pocket_pct": null,
-   "state": "no unusual buying",
-   "stalk_names": []
-  },
-  {
-   "theme": "Industrial Products",
-   "n": 17,
-   "quiet_n": 3,
+   "theme": "Aerospace & Defense",
+   "n": 11,
+   "quiet_n": 2,
    "quiet_pct": 18,
-   "move10_pct": 4.41,
-   "strong_pct": 65,
+   "move10_pct": 0.79,
+   "strong_pct": 55,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
@@ -2486,19 +2485,32 @@
    "n": 6,
    "quiet_n": 1,
    "quiet_pct": 17,
-   "move10_pct": 4.89,
+   "move10_pct": 2.53,
    "strong_pct": 33,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
   },
   {
-   "theme": "Gems, Jewellery And Watches",
-   "n": 13,
-   "quiet_n": 2,
-   "quiet_pct": 15,
-   "move10_pct": 3.17,
-   "strong_pct": 46,
+   "theme": "Diversified Commercial Services",
+   "n": 6,
+   "quiet_n": 1,
+   "quiet_pct": 17,
+   "move10_pct": 3.46,
+   "strong_pct": 67,
+   "pocket_pct": null,
+   "state": "no unusual buying",
+   "stalk_names": [
+    "IGIL"
+   ]
+  },
+  {
+   "theme": "Pesticides & Agrochemicals",
+   "n": 6,
+   "quiet_n": 1,
+   "quiet_pct": 17,
+   "move10_pct": 0.85,
+   "strong_pct": 0,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
@@ -2508,19 +2520,19 @@
    "n": 8,
    "quiet_n": 1,
    "quiet_pct": 12,
-   "move10_pct": 3.07,
-   "strong_pct": 12,
+   "move10_pct": -2.05,
+   "strong_pct": 25,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
   },
   {
-   "theme": "Aerospace & Defense",
-   "n": 11,
+   "theme": "Gems, Jewellery And Watches",
+   "n": 12,
    "quiet_n": 1,
-   "quiet_pct": 9,
-   "move10_pct": 5.12,
-   "strong_pct": 55,
+   "quiet_pct": 8,
+   "move10_pct": -2.23,
+   "strong_pct": 42,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
@@ -2530,30 +2542,19 @@
    "n": 7,
    "quiet_n": 0,
    "quiet_pct": 0,
-   "move10_pct": 2.2,
+   "move10_pct": -5.0,
    "strong_pct": 14,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
   },
   {
-   "theme": "Pesticides & Agrochemicals",
-   "n": 6,
-   "quiet_n": 0,
-   "quiet_pct": 0,
-   "move10_pct": 3.14,
-   "strong_pct": 0,
-   "pocket_pct": null,
-   "state": "no unusual buying",
-   "stalk_names": []
-  },
-  {
    "theme": "Household Appliances",
-   "n": 6,
+   "n": 7,
    "quiet_n": 0,
    "quiet_pct": 0,
-   "move10_pct": 2.41,
-   "strong_pct": 33,
+   "move10_pct": 0.28,
+   "strong_pct": 29,
    "pocket_pct": null,
    "state": "no unusual buying",
    "stalk_names": []
@@ -2563,7 +2564,7 @@
    "n": 6,
    "quiet_n": 0,
    "quiet_pct": 0,
-   "move10_pct": 1.87,
+   "move10_pct": -0.9,
    "strong_pct": 67,
    "pocket_pct": null,
    "state": "no unusual buying",
@@ -2574,7 +2575,7 @@
    "n": 5,
    "quiet_n": 0,
    "quiet_pct": 0,
-   "move10_pct": 1.61,
+   "move10_pct": -3.08,
    "strong_pct": 0,
    "pocket_pct": null,
    "state": "no unusual buying",
@@ -2585,7 +2586,7 @@
    "n": 5,
    "quiet_n": 0,
    "quiet_pct": 0,
-   "move10_pct": 1.93,
+   "move10_pct": -5.74,
    "strong_pct": 40,
    "pocket_pct": null,
    "state": "no unusual buying",

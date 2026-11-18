@@ -1,0 +1,670 @@
+{
+ "_meta": {
+  "built_by": "web/tools/build_stalk_live.py",
+  "mode": "NSE daily file, replica scorer (the one replayed)",
+  "price_loader": "panel_fixed",
+  "session": "2026-11-18",
+  "history_sessions": 479,
+  "note": "Stalk score orders attention among strong stocks still under their trigger (the prior 20-session high). Not a probability; nothing is sized by it.",
+  "sources": [
+   "NSE sec_bhavdata_full daily files",
+   "setups.json (theme map only)",
+   "design/data/stalk_hindcast.json"
+  ]
+ },
+ "regime": {
+  "label": "CHOP",
+  "breadth_pct": 45.3,
+  "rule": "share of liquid stocks above their 50-day average: 60 or more = rising, 40 or less = falling, else choppy (liquid = Rs 5 Cr a day median turnover)"
+ },
+ "stocks": [
+  {
+   "s": "BANKBARODA",
+   "theme": "Public Sector Bank",
+   "score": 78,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 20,
+     "max": 25,
+     "why": "stronger than 83 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 12,
+     "max": 20,
+     "why": "last 3 days span 1.12 of a normal day's range; narrowest day in 7 or an inside day"
+    },
+    {
+     "k": "linear",
+     "points": 18,
+     "max": 20,
+     "why": "straighter than 89 in 100 liquid stocks (efficiency 0.63, up days 51%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 4 in 20 sessions; up days 2.28x the size of down days; beat the market by 0.47 points on its red days; 6 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 12,
+     "max": 15,
+     "why": "Public Sector Bank: 5 of 7 members show quiet buying; 86% are strong"
+    }
+   ],
+   "last": 274.5,
+   "trigger": 276.85,
+   "below_adr": 0.36,
+   "adr_pct": 2.35,
+   "coil3_adr": 1.12,
+   "linear_pct": 89,
+   "rs63": 83.4,
+   "quiet_signs": 4,
+   "sas10": 0,
+   "early_stop_pct": 2.63,
+   "plan_stop_pct": null,
+   "quiet_run": 1,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 214.7,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 1
+  },
+  {
+   "s": "AARTIDRUGS",
+   "theme": "Pharmaceuticals",
+   "score": 72,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 92 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 16,
+     "max": 20,
+     "why": "last 3 days span 0.71 of a normal day's range; narrowest day in 7 or an inside day"
+    },
+    {
+     "k": "linear",
+     "points": 13,
+     "max": 20,
+     "why": "straighter than 64 in 100 liquid stocks (efficiency 0.36, up days 51%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 12,
+     "max": 20,
+     "why": "3 of 5 quiet-buying signs: up days 1.94x the size of down days; beat the market by 0.54 points on its red days; 6 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 6,
+     "max": 15,
+     "why": "Pharmaceuticals: 21 of 43 members show quiet buying; 60% are strong"
+    }
+   ],
+   "last": 505.75,
+   "trigger": 527.5,
+   "below_adr": 0.76,
+   "adr_pct": 5.65,
+   "coil3_adr": 0.71,
+   "linear_pct": 64,
+   "rs63": 92.4,
+   "quiet_signs": 3,
+   "sas10": 0,
+   "early_stop_pct": 3.99,
+   "plan_stop_pct": null,
+   "quiet_run": 4,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 25.48,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 1
+  },
+  {
+   "s": "BHARTIARTL",
+   "theme": "Telecom - Cellular & Fixed line services",
+   "score": 72,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 20,
+     "max": 25,
+     "why": "stronger than 82 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.11 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 13,
+     "max": 20,
+     "why": "straighter than 65 in 100 liquid stocks (efficiency 0.53, up days 51%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 3 in 20 sessions; up days 2.14x the size of down days; beat the market by 1.21 points on its red days; 4 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 15,
+     "max": 15,
+     "why": "Telecom - Cellular & Fixed line services: 4 of 5 members show quiet buying; 60% are strong"
+    }
+   ],
+   "last": 2132.0,
+   "trigger": 2172.3,
+   "below_adr": 0.89,
+   "adr_pct": 2.12,
+   "coil3_adr": 1.11,
+   "linear_pct": 65,
+   "rs63": 82.3,
+   "quiet_signs": 4,
+   "sas10": 0,
+   "early_stop_pct": 2.35,
+   "plan_stop_pct": null,
+   "quiet_run": 2,
+   "theme_state": "quiet buying, price not moved",
+   "adtv_cr": 1732.89,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 2
+  },
+  {
+   "s": "KOTAKBANK",
+   "theme": "Private Sector Bank",
+   "score": 72,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 93 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 4,
+     "max": 20,
+     "why": "last 3 days span 1.31 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 15,
+     "max": 20,
+     "why": "straighter than 74 in 100 liquid stocks (efficiency 0.67, up days 54%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 1 in 20 sessions; up days 2.29x the size of down days; beat the market by 1.11 points on its red days; 7 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 12,
+     "max": 15,
+     "why": "Private Sector Bank: 4 of 6 members show quiet buying; 100% are strong"
+    }
+   ],
+   "last": 494.85,
+   "trigger": 499.9,
+   "below_adr": 0.48,
+   "adr_pct": 2.11,
+   "coil3_adr": 1.31,
+   "linear_pct": 74,
+   "rs63": 93.2,
+   "quiet_signs": 4,
+   "sas10": 0,
+   "early_stop_pct": 2.76,
+   "plan_stop_pct": null,
+   "quiet_run": 5,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 964.97,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 2
+  },
+  {
+   "s": "RAYMOND",
+   "theme": "Industrial Products",
+   "score": 72,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 100 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.37 of a normal day's range; narrowest day in 7 or an inside day"
+    },
+    {
+     "k": "linear",
+     "points": 13,
+     "max": 20,
+     "why": "straighter than 66 in 100 liquid stocks (efficiency 0.42, up days 49%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 20,
+     "max": 20,
+     "why": "5 of 5 quiet-buying signs: strong closes beat weak closes by 1 in 20 sessions; up days 1.46x the size of down days; beat the market by 0.70 points on its red days; 3 up-days on volume above every recent down-day; volume on dips 0.40x normal"
+    },
+    {
+     "k": "theme",
+     "points": 6,
+     "max": 15,
+     "why": "Industrial Products: 5 of 16 members show quiet buying; 62% are strong"
+    }
+   ],
+   "last": 1210.5,
+   "trigger": 1237.8,
+   "below_adr": 0.41,
+   "adr_pct": 5.49,
+   "coil3_adr": 1.37,
+   "linear_pct": 66,
+   "rs63": 99.7,
+   "quiet_signs": 5,
+   "sas10": 0,
+   "early_stop_pct": 7.49,
+   "plan_stop_pct": null,
+   "quiet_run": 8,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 76.46,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 1
+  },
+  {
+   "s": "IGIL",
+   "theme": "Diversified Commercial Services",
+   "score": 72,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 96 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.30 of a normal day's range; narrowest day in 7 or an inside day"
+    },
+    {
+     "k": "linear",
+     "points": 17,
+     "max": 20,
+     "why": "straighter than 87 in 100 liquid stocks (efficiency 0.43, up days 54%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 5 in 20 sessions; up days 2.46x the size of down days; beat the market by 1.33 points on its red days; 6 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 6,
+     "max": 15,
+     "why": "Diversified Commercial Services: 1 of 6 members show quiet buying; 67% are strong"
+    }
+   ],
+   "last": 444.1,
+   "trigger": 453.65,
+   "below_adr": 0.42,
+   "adr_pct": 5.06,
+   "coil3_adr": 1.3,
+   "linear_pct": 87,
+   "rs63": 95.5,
+   "quiet_signs": 4,
+   "sas10": 0,
+   "early_stop_pct": 6.56,
+   "plan_stop_pct": null,
+   "quiet_run": 1,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 51.68,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 3
+  },
+  {
+   "s": "APLLTD",
+   "theme": "Pharmaceuticals",
+   "score": 71,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 94 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 0.91 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 16,
+     "max": 20,
+     "why": "straighter than 79 in 100 liquid stocks (efficiency 0.75, up days 56%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 2 in 20 sessions; up days 2.56x the size of down days; beat the market by 1.33 points on its red days; 3 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 6,
+     "max": 15,
+     "why": "Pharmaceuticals: 21 of 43 members show quiet buying; 60% are strong"
+    }
+   ],
+   "last": 1044.35,
+   "trigger": 1075.0,
+   "below_adr": 0.66,
+   "adr_pct": 4.43,
+   "coil3_adr": 0.91,
+   "linear_pct": 79,
+   "rs63": 93.8,
+   "quiet_signs": 4,
+   "sas10": 0,
+   "early_stop_pct": 4.02,
+   "plan_stop_pct": null,
+   "quiet_run": 7,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 22.09,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 2
+  },
+  {
+   "s": "EMCURE",
+   "theme": "Pharmaceuticals",
+   "score": 71,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 92 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 12,
+     "max": 20,
+     "why": "last 3 days span 0.77 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 12,
+     "max": 20,
+     "why": "straighter than 60 in 100 liquid stocks (efficiency 0.63, up days 44%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 2 in 20 sessions; up days 2.93x the size of down days; beat the market by 0.55 points on its red days; 5 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 6,
+     "max": 15,
+     "why": "Pharmaceuticals: 21 of 43 members show quiet buying; 60% are strong"
+    }
+   ],
+   "last": 2334.8,
+   "trigger": 2429.9,
+   "below_adr": 0.96,
+   "adr_pct": 4.26,
+   "coil3_adr": 0.77,
+   "linear_pct": 60,
+   "rs63": 92.1,
+   "quiet_signs": 4,
+   "sas10": 0,
+   "early_stop_pct": 3.27,
+   "plan_stop_pct": null,
+   "quiet_run": 4,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 33.59,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 1
+  },
+  {
+   "s": "SOUTHBANK",
+   "theme": "Private Sector Bank",
+   "score": 71,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 96 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.03 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 18,
+     "max": 20,
+     "why": "straighter than 89 in 100 liquid stocks (efficiency 0.46, up days 62%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 8,
+     "max": 20,
+     "why": "2 of 5 quiet-buying signs: strong closes beat weak closes by 2 in 20 sessions; beat the market by 1.37 points on its red days"
+    },
+    {
+     "k": "theme",
+     "points": 12,
+     "max": 15,
+     "why": "Private Sector Bank: 4 of 6 members show quiet buying; 100% are strong"
+    }
+   ],
+   "last": 61.02,
+   "trigger": 62.57,
+   "below_adr": 0.75,
+   "adr_pct": 3.37,
+   "coil3_adr": 1.03,
+   "linear_pct": 89,
+   "rs63": 96.5,
+   "quiet_signs": 2,
+   "sas10": 0,
+   "early_stop_pct": 3.47,
+   "plan_stop_pct": null,
+   "quiet_run": 5,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 78.79,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 4
+  },
+  {
+   "s": "ATHERENERG",
+   "theme": "2/3 Wheelers",
+   "score": 70,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 25,
+     "max": 25,
+     "why": "stronger than 96 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 4,
+     "max": 20,
+     "why": "last 3 days span 1.35 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 16,
+     "max": 20,
+     "why": "straighter than 79 in 100 liquid stocks (efficiency 0.54, up days 49%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 16,
+     "max": 20,
+     "why": "4 of 5 quiet-buying signs: strong closes beat weak closes by 5 in 20 sessions; up days 1.86x the size of down days; beat the market by 0.73 points on its red days; 3 up-days on volume above every recent down-day"
+    },
+    {
+     "k": "theme",
+     "points": 9,
+     "max": 15,
+     "why": "2/3 Wheelers: 5 of 6 members show quiet buying; 17% are strong"
+    }
+   ],
+   "last": 1901.1,
+   "trigger": 2021.5,
+   "below_adr": 1.35,
+   "adr_pct": 4.7,
+   "coil3_adr": 1.35,
+   "linear_pct": 79,
+   "rs63": 95.7,
+   "quiet_signs": 4,
+   "sas10": 0,
+   "early_stop_pct": 6.33,
+   "plan_stop_pct": null,
+   "quiet_run": 4,
+   "theme_state": "quiet buying, price not moved",
+   "adtv_cr": 429.07,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 2
+  },
+  {
+   "s": "LENSKART",
+   "theme": "Speciality Retail",
+   "score": 70,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 20,
+     "max": 25,
+     "why": "stronger than 86 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.09 of a normal day's range"
+    },
+    {
+     "k": "linear",
+     "points": 13,
+     "max": 20,
+     "why": "straighter than 67 in 100 liquid stocks (efficiency 0.32, up days 56%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 20,
+     "max": 20,
+     "why": "5 of 5 quiet-buying signs: strong closes beat weak closes by 6 in 20 sessions; up days 1.59x the size of down days; beat the market by 0.70 points on its red days; 6 up-days on volume above every recent down-day; volume on dips 0.61x normal"
+    },
+    {
+     "k": "theme",
+     "points": 9,
+     "max": 15,
+     "why": "Speciality Retail: 4 of 7 members show quiet buying; 43% are strong"
+    }
+   ],
+   "last": 732.1,
+   "trigger": 762.75,
+   "below_adr": 1.24,
+   "adr_pct": 3.37,
+   "coil3_adr": 1.09,
+   "linear_pct": 67,
+   "rs63": 85.8,
+   "quiet_signs": 5,
+   "sas10": 0,
+   "early_stop_pct": 3.66,
+   "plan_stop_pct": null,
+   "quiet_run": 9,
+   "theme_state": "quiet buying, already moving",
+   "adtv_cr": 249.91,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 1
+  },
+  {
+   "s": "DLF",
+   "theme": "Residential, Commercial Projects",
+   "score": 69,
+   "parts": [
+    {
+     "k": "strong",
+     "points": 20,
+     "max": 25,
+     "why": "stronger than 85 in 100 liquid stocks over 3 months"
+    },
+    {
+     "k": "tight",
+     "points": 8,
+     "max": 20,
+     "why": "last 3 days span 1.32 of a normal day's range; narrowest day in 7 or an inside day"
+    },
+    {
+     "k": "linear",
+     "points": 18,
+     "max": 20,
+     "why": "straighter than 90 in 100 liquid stocks (efficiency 0.56, up days 59%)"
+    },
+    {
+     "k": "quiet buying",
+     "points": 20,
+     "max": 20,
+     "why": "5 of 5 quiet-buying signs: strong closes beat weak closes by 9 in 20 sessions; up days 2.54x the size of down days; beat the market by 0.41 points on its red days; 4 up-days on volume above every recent down-day; volume on dips 0.57x normal"
+    },
+    {
+     "k": "theme",
+     "points": 3,
+     "max": 15,
+     "why": "Residential, Commercial Projects: 4 of 11 members show quiet buying; 45% are strong"
+    }
+   ],
+   "last": 764.3,
+   "trigger": 773.65,
+   "below_adr": 0.49,
+   "adr_pct": 2.5,
+   "coil3_adr": 1.32,
+   "linear_pct": 90,
+   "rs63": 85.1,
+   "quiet_signs": 5,
+   "sas10": 0,
+   "early_stop_pct": 3.3,
+   "plan_stop_pct": null,
+   "quiet_run": 4,
+   "theme_state": "no unusual buying",
+   "adtv_cr": 183.94,
+   "early_entry_tested": false,
+   "plans": [],
+   "days_on_list": 1
+  }
+ ]
+}
