@@ -22,7 +22,7 @@ export function PaperScreen({ onNav }: { onNav: (t: string) => void }) {
       <HonestyLine screen="paper" el="PP-HON" what="every forward paper lane" doText="wait for a lane's bar to fill before trusting it" files={["paper_ledger.json", "paper_ledger_asym.json", "paper_ledger_who.json", "paper_ledger_wave.json"]} primary="paper_ledger_asym.json" />
       <main className="dc pp" data-el="PP">
         <header className="rd-top"><div className="rd-headl"><h1>Forward paper</h1><p className="dc-meta">The judge for every study: trades recorded after each rule was frozen. A lane is read only when its bar fills.</p></div></header>
-        <section className="dc-card rd-card" data-el="PP-ACCOUNTS"><header className="dc-card-h"><div><h2>Paper accounts</h2><p className="dc-sub">Eight ₹1,50,000 accounts, each following one fixed rule (four from the 16 Nov close, four from the 17 Nov close)</p></div><DataDate src={CARD_SRC["PP-ACCOUNTS"]} /></header><PaperAccounts el="PP-PA" /></section>
+        <section className="dc-card rd-card" data-el="PP-ACCOUNTS"><header className="dc-card-h"><div><h2>Paper accounts</h2><p className="dc-sub">Nine ₹1,50,000 accounts, each following one fixed rule: the monthly one first, then eight evening rules</p></div><DataDate src={CARD_SRC["PP-ACCOUNTS"]} /></header><PaperAccounts el="PP-PA" /></section>
         <section className="dc-card rd-card" data-el="PP-CARD"><header className="dc-card-h"><div><h2>Every paper lane</h2></div><DataDate src={CARD_SRC["PP-CARD"]} /></header><PaperStrip el="PP-PAPER" cohorts notes={notes} /></section>
       </main>
     </div>);
