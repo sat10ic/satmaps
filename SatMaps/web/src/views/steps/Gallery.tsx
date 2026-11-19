@@ -8,7 +8,7 @@ import "@/views/clean/kit.css";
 import "./steps.css";
 import { useStepData, type StepData } from "./data";
 import * as M from "./model";
-import { YearCalendar, NestedBars, FlowRibbons, MirroredBars, PastSpells } from "./pictures/market";
+import { MarketYear, YearCalendar, NestedBars, FlowRibbons, MirroredBars, PastSpells } from "./pictures/market";
 import { MarketMap, RankRace, DotRows, BusyMap, RotationQuarters } from "./pictures/movers";
 import { CandidateMap, Funnel, Shortlist, DotPile, ProgressRings, type ShortRow } from "./pictures/candidates";
 import { PriceRiskAim, AccountBar, PathFan, PeerRow, PlanTimeline } from "./pictures/plan";
@@ -52,6 +52,7 @@ function Pictures({ D, C3, cl, first, SL }: { D: StepData; C3: ReturnType<typeof
   const kindName = first ? String(P.playbooks?.[first.row.playbook.id]?.name ?? "").toLowerCase() : "";
   return (<>
     <Sec n={1} q="Is the market helping or hurting tonight?">
+      <MarketYear days={M.yearDays(cm)} run={run} change={M.breadthChange(cm)} before={<T rows={[["Market", String(cm?.today?.state)], ["Above 50-day", `${Number(cm?.today?.breadth_50d_pct).toFixed(1)}%`], ["New highs / lows", `${cm?.today?.new_52w_highs ?? "–"} / ${cm?.today?.new_52w_lows ?? "–"}`]]} />} />
       <YearCalendar days={days} run={run} before={<T rows={[["Market", String(cm?.today?.state)], ["Above 50-day", `${Number(cm?.today?.breadth_50d_pct).toFixed(1)}%`], ["Run", `${run.sessions} sessions`]]} />} />
       <NestedBars {...tr} before={<T rows={[["20-day", tr.short.toFixed(1)], ["50-day", tr.mid.toFixed(1)], ["200-day", tr.long.toFixed(1)]]} />} />
       {fl ? <FlowRibbons {...fl} before={<T rows={[["from \\ to", "rise", "mixed", "fall"], [fl.from, ...fl.flows.map((f) => f.count)]]} />} /> : null}

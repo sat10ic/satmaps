@@ -11,7 +11,7 @@ import "./steps.css";
 import { useStepData, type StepData } from "./data";
 import * as M from "./model";
 import { marketWord, W } from "./words";
-import { YearCalendar, NestedBars, FlowRibbons, MirroredBars, PastSpells } from "./pictures/market";
+import { MarketYear, NestedBars, FlowRibbons, MirroredBars, PastSpells } from "./pictures/market";
 import { MarketMap, RankRace, DotRows, BusyMap, RotationQuarters } from "./pictures/movers";
 import { CandidateMap, Funnel, Shortlist, DotPile, ProgressRings, underWords } from "./pictures/candidates";
 import { PriceRiskAim, AccountBar, PathFan, PeerRow, PlanTimeline } from "./pictures/plan";
@@ -95,7 +95,7 @@ export function Step1({ D }: { D: StepData }) {
   const run = M.runOf(D.cm, D.P), w = marketWord(D.P.market.state), b = Number(D.P.market.breadth_pct_above_50d_average), sp = M.spellsFrom(D.ax), fl = M.flowsFrom(D.ax);
   return (<>
     <Answer word={w} tone={w === "Helping" ? "teal" : w === "Hurting" ? "amber" : "grey"}>{Math.round(b)} of 100 stocks are in an uptrend; {w.toLowerCase()} for {run.sessions} trading days{sp ? `; spells like this usually last ${sp.median}` : ""}.</Answer>
-    <YearCalendar days={M.calendarDays(D.cm)} run={run} />
+    <MarketYear days={M.yearDays(D.cm)} run={run} change={M.breadthChange(D.cm)} />
     <div className="st-whys">
       <Why q="Is the strength new or old?" open><NestedBars {...M.trendShares(D.cm)} /></Why>
       <Why q="What usually comes next?" open>{fl ? <FlowRibbons {...fl} /> : <p className="dc-meta">Not on file.</p>}</Why>

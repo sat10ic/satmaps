@@ -1,6 +1,6 @@
 /* Step 1 pictures (design v3 rev 2, section 4, step 1): year calendar, nested trend bars, flow ribbons, mirrored highs/lows, past spells. */
 import type { ReactNode } from "react";
-import { C, Figure, day, lin, useHit, useWidth, type TableSpec } from "./kit";
+import { C, Figure, NotBuilt, day, lin, sgn, useHit, useWidth, type TableSpec } from "./kit";
 import { marketWord } from "../words";
 
 export type MState = "rising" | "choppy" | "falling";
@@ -41,6 +41,84 @@ export function YearCalendar({ days, run, before }: { days: CalDay[]; run: { sta
           <div className="pc-keyrow" aria-hidden="true"><span><b style={{ background: C.teal }} />Helping</span><span><b style={{ background: C.grey }} />Mixed</span><span><b style={{ background: C.amber }} />Hurting</span></div>
         </div>
         <div className="pc-ptr" data-pc="pointer"><div className="pc-big" style={{ color: C.ink }}>{w}</div><div className="pc-big-sub">today, {day(today!.d)} · {run.sessions} days running</div></div>
+      </div>
+    </Figure>
+  );
+}
+
+/* ---------- the market's year (redraw of 19 Nov 2026 from design/ux_overhaul/comps/v4/comp_market_year.png; the Step 1 hero) ----------
+   One x position per trading day, three panels on that one axis:
+     A  how many of 100 stocks are in an uptrend (a line), behind it the spells: teal tint = the market was helping, amber tint = hurting;
+        the 60 and 40 lines that define those words; the year's peak and low named; today ringed at the right edge
+     B  new yearly highs (up, teal) and new yearly lows (down, amber) each day
+     C  stocks that had an explosive day (an upper circuit, or a close 10% or more up)
+   and a rail that says today in words. Every mark carries its day and value (data-d / data-v) for tools/ux_overhaul/verify_steps_clean.cjs. */
+export interface YearDay { d: string; state: string | null; uptrend: number | null; highs: number; lows: number; explosive: number }
+export function MarketYear({ days, run, change, before }: { days: YearDay[]; run: { state: string; sessions: number }; change: { week: number | null; month: number | null }; before?: ReactNode }) {
+  const hit = useHit(); const [ref, w] = useWidth(900);
+  const n = days.length, today = days[n - 1], small = w < 560;
+  if (!today || n < 2) return <NotBuilt pic="market-year" file="cloud_market.json" before={before} />;
+  const L = small ? 26 : 32, R = small ? 10 : 122, PW = Math.max(60, w - L - R), X = (i: number) => L + (PW * i) / (n - 1), bw = Math.max(0.6, (PW / n) * 0.72);
+  const HA = small ? 170 : 236, HB = small ? 64 : 84, HC = small ? 42 : 54, GAP = 30, TA = 6, TB = TA + HA + GAP, TC = TB + HB + GAP, H = TC + HC + 22;
+  const YA = (v: number) => TA + HA - (HA * v) / 100;
+  /* spells: runs of one state */
+  const spells: { s: string; a: number; b: number }[] = []; days.forEach((x, i) => { const s = x.state ?? ""; const l = spells[spells.length - 1]; if (l && l.s === s) l.b = i; else spells.push({ s, a: i, b: i }); });
+  const tinted = spells.filter((k) => k.s === "rising" || k.s === "falling");
+  const longest = (s: string) => tinted.filter((k) => k.s === s).sort((p, q) => (q.b - q.a) - (p.b - p.a))[0];
+  const ups = days.map((x, i) => ({ i, v: x.uptrend })).filter((x): x is { i: number; v: number } => x.v != null);
+  const path = ups.map((k, j) => `${j ? "L" : "M"}${X(k.i).toFixed(1)},${YA(k.v).toFixed(1)}`).join("");
+  const peak = ups.reduce((m, k) => (k.v > m.v ? k : m), ups[0]!), low = ups.reduce((m, k) => (k.v < m.v ? k : m), ups[0]!);
+  /* the two bar panels are capped near the 97th percentile so one extreme day does not flatten the rest; a capped bar is drawn to the cap and the axis says "N+" */
+  const capOf = (v: number[]) => { const a = [...v].sort((p, q) => p - q); return Math.max(1, a[Math.min(a.length - 1, Math.floor(a.length * 0.97))] ?? 1); };
+  const hlMax = capOf(days.flatMap((x) => [x.highs, x.lows])), hlCapped = days.some((x) => x.highs > hlMax || x.lows > hlMax), zB = TB + HB / 2, kB = HB / 2 / hlMax;
+  const exMax = capOf(days.map((x) => x.explosive)), exCapped = days.some((x) => x.explosive > exMax), kC = HC / exMax, cut = (v: number, m: number) => Math.min(v, m);
+  const months: { i: number; m: number; y: string }[] = []; days.forEach((x, i) => { if (i === 0 || x.d.slice(0, 7) !== days[i - 1]!.d.slice(0, 7)) months.push({ i, m: Number(x.d.slice(5, 7)) - 1, y: x.d.slice(0, 4) }); });
+  const MS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const counts = { rising: days.filter((x) => x.state === "rising").length, choppy: days.filter((x) => x.state === "choppy").length, falling: days.filter((x) => x.state === "falling").length };
+  const word = marketWord(run.state), up = today.uptrend ?? 0, ch = change.month;
+  const title = `Stocks in an uptrend: ${ch == null ? `${Math.round(up)} of 100 today` : Math.round(ch) === 0 ? "the same as a month ago" : `${ch > 0 ? "up" : "down"} ${Math.abs(Math.round(ch))} in a month`}; the year's range is ${Math.round(low.v)} (${day(days[low.i]!.d)}) to ${Math.round(peak.v)} (${day(days[peak.i]!.d)})`;
+  const alt = `One year of the market, ${day(days[0]!.d)} to ${day(today.d)}, ${n} trading days: Helping on ${counts.rising} days, Mixed on ${counts.choppy}, Hurting on ${counts.falling}. Stocks in an uptrend peaked at ${Math.round(peak.v)} of 100 on ${day(days[peak.i]!.d)} and fell to ${Math.round(low.v)} on ${day(days[low.i]!.d)}; today ${Math.round(up)}. Today ${today.highs} stocks made a new yearly high and ${today.lows} a new yearly low; ${today.explosive} had an explosive day.`;
+  const table: TableSpec = { cols: ["Day", "Market", "Stocks in an uptrend, of 100", "New yearly highs", "New yearly lows", "Explosive days"], rows: [...days].reverse().map((x) => [x.d, marketWord(x.state), x.uptrend == null ? "–" : x.uptrend.toFixed(1), x.highs, x.lows, x.explosive]) };
+  const anchor = (i: number) => (X(i) > L + PW * 0.82 ? "end" : X(i) < L + PW * 0.12 ? "start" : "middle");
+  return (
+    <Figure pic="market-year" title={title} how="Line: stocks in an uptrend, of 100. Teal bands helped buyers, amber hurt. Ring: today." alt={alt} table={table} before={before}
+      values={{ days: n, helping: counts.rising, mixed: counts.choppy, hurting: counts.falling, today: today.d, run: run.sessions, uptrend: up, highs: today.highs, lows: today.lows, explosive: today.explosive, peak: peak.v, peakday: days[peak.i]!.d, low: low.v, lowday: days[low.i]!.d, spells: tinted.length }}>
+      <div className="my-wrap">
+        <div ref={ref} style={{ minWidth: 0 }}>
+          <svg width={w} height={H} viewBox={`0 0 ${w} ${H}`} aria-hidden="true">
+            {/* A: spells behind the line */}
+            {tinted.map((k) => <rect key={k.a} className="my-spell" data-state={k.s} data-from={days[k.a]!.d} data-to={days[k.b]!.d} data-n={k.b - k.a + 1} x={X(k.a) - PW / n / 2} width={Math.max(1, X(k.b) - X(k.a) + PW / n)} y={TA} height={HA} fill={k.s === "rising" ? C.tealSoft : C.amberSoft} />)}
+            {[0, 20, 40, 60, 80, 100].map((t) => <g key={t}><line x1={L} x2={L + PW} y1={YA(t)} y2={YA(t)} stroke={t === 40 || t === 60 ? C.ink3 : C.line} strokeWidth={t === 40 || t === 60 ? 1 : 0.8} /><text className="pc-muted" x={L - 5} y={YA(t) + 4} textAnchor="end">{t}</text></g>)}
+            {!small && <><text data-my="rule60" x={L + PW + 14} y={YA(60) + 4}>helping above 60</text><text data-my="rule40" x={L + PW + 14} y={YA(40) + 4}>hurting below 40</text></>}
+            {(["rising", "falling"] as const).map((s) => { const k = longest(s); if (!k || X(k.b) - X(k.a) < (small ? 64 : 84)) return null; return <text key={s} className="my-halo pc-strong" data-my="longest" data-state={s} data-n={k.b - k.a + 1} x={(X(k.a) + X(k.b)) / 2} y={TA + HA - 7} textAnchor="middle">{`${s === "rising" ? "helping" : "hurting"} · ${k.b - k.a + 1} days`}</text>; })}
+            <path className="my-line" d={path} fill="none" stroke={C.ink} strokeWidth={1.75} strokeLinejoin="round" />
+            <circle cx={X(peak.i)} cy={YA(peak.v)} r={3.5} fill={C.ink} /><text className="my-halo pc-strong" data-my="peak" x={X(peak.i)} y={Math.max(TA + 12, YA(peak.v) - 9)} textAnchor={anchor(peak.i)}>{`peak ${Math.round(peak.v)} · ${day(days[peak.i]!.d)}`}</text>
+            <circle cx={X(low.i)} cy={YA(low.v)} r={3.5} fill={C.ink} /><text className="my-halo pc-strong" data-my="low" x={X(low.i) + (X(low.i) > L + PW * 0.75 ? -9 : 9)} y={YA(low.v) + 4} textAnchor={X(low.i) > L + PW * 0.75 ? "end" : "start"}>{`low ${Math.round(low.v)} · ${day(days[low.i]!.d)}`}</text>
+            <line x1={X(n - 1)} x2={X(n - 1)} y1={TA} y2={TC + HC} stroke={C.ink} strokeWidth={1} strokeDasharray="2 3" />
+            <circle className="my-today" cx={X(n - 1)} cy={YA(up)} r={5.5} fill={C.page} stroke={C.ink} strokeWidth={2.5} />
+            {/* B: new yearly highs and lows */}
+            <text className="pc-strong" x={L} y={TB - 8}>{small ? "New yearly highs (up) and lows (down)" : "New yearly highs (up) and lows (down), each day"}</text>
+            {days.map((x, i) => <g key={x.d}>{x.highs > 0 && <rect className="my-hi" data-d={x.d} data-v={x.highs} x={X(i) - bw / 2} width={bw} y={zB - cut(x.highs, hlMax) * kB} height={cut(x.highs, hlMax) * kB} fill={C.teal} />}{x.lows > 0 && <rect className="my-lo" data-d={x.d} data-v={x.lows} x={X(i) - bw / 2} width={bw} y={zB} height={cut(x.lows, hlMax) * kB} fill={C.amber} />}</g>)}
+            <line x1={L} x2={L + PW} y1={zB} y2={zB} stroke={C.ink3} strokeWidth={0.8} /><text className="pc-muted" data-my="hlcap" data-v={hlMax} x={L - 5} y={TB + 10} textAnchor="end">{`${hlMax}${hlCapped ? "+" : ""}`}</text><text className="pc-muted" x={L - 5} y={TB + HB} textAnchor="end">{`${hlMax}${hlCapped ? "+" : ""}`}</text>
+            {/* C: explosive days */}
+            <text className="pc-strong" x={L} y={TC - 8}>{small ? "Jumped 10% or hit the upper limit" : "Stocks that jumped 10% or hit the upper limit, each day"}</text>
+            {days.map((x, i) => (x.explosive > 0 ? <rect key={x.d} className="my-ex" data-d={x.d} data-v={x.explosive} x={X(i) - bw / 2} width={bw} y={TC + HC - cut(x.explosive, exMax) * kC} height={cut(x.explosive, exMax) * kC} fill={C.ink2} /> : null))}
+            <line x1={L} x2={L + PW} y1={TC + HC} y2={TC + HC} stroke={C.ink3} strokeWidth={0.8} /><text className="pc-muted" data-my="excap" data-v={exMax} x={L - 5} y={TC + 10} textAnchor="end">{`${exMax}${exCapped ? "+" : ""}`}</text>
+            {months.filter((m, j) => j > 0 && (!small || j % 2 === 0)).map((m) => <text key={m.i} className="pc-muted" x={X(m.i)} y={H - 5} textAnchor="middle">{m.m === 0 ? `Jan ${m.y}` : MS[m.m]}</text>)}
+            {/* one hit column per day */}
+            {days.map((x, i) => <rect key={x.d} className="my-hit" data-d={x.d} x={X(i) - PW / n / 2} width={PW / n} y={TA} height={TC + HC - TA} fill="transparent" {...hit(`${day(x.d)}: ${marketWord(x.state)}${x.uptrend == null ? "" : `, ${Math.round(x.uptrend)} of 100 in an uptrend`}; ${x.highs} new highs, ${x.lows} new lows; ${x.explosive} jumped`)} />)}
+          </svg>
+          <div className="pc-keyrow" aria-hidden="true"><span><b style={{ background: C.tealSoft }} />the market was helping</span><span><b style={{ background: C.amberSoft }} />hurting</span><span><b style={{ background: C.teal }} />new highs</span><span><b style={{ background: C.amber }} />new lows</span></div>
+        </div>
+        <div className="my-rail" data-pc="pointer">
+          <div className="my-k">Today · {day(today.d)}</div>
+          <div className="pc-big">{word}</div><div className="pc-big-sub">day {run.sessions} of this spell</div>
+          <div className="my-stat"><b data-my="uptrend">{Math.round(up)}</b><span>of 100 in an uptrend</span></div>
+          {(change.month != null || change.week != null) && <div className="my-sub" data-my="change">{change.month != null ? `${sgn(Math.round(change.month))} in a month` : ""}{change.month != null && change.week != null ? " · " : ""}{change.week != null ? `${sgn(Math.round(change.week))} in a week` : ""}</div>}
+          <div className="my-stat is-s"><b data-my="highs">{today.highs}</b><span>new highs</span></div>
+          <div className="my-stat is-s"><b data-my="lows">{today.lows}</b><span>new lows</span></div>
+          <div className="my-stat is-s"><b data-my="explosive">{today.explosive}</b><span>jumped 10% or hit the limit</span></div>
+        </div>
       </div>
     </Figure>
   );

@@ -4,7 +4,7 @@
    cloud_groups.json, cloud_movers.json, findings.json, asym_board.json, the four paper_ledger*.json, positions_copilot.json, data_dates.json. */
 import { statusOf, type Held, type StatusRead } from "./status";
 import { marketWord, plain } from "./words";
-import type { CalDay, Flow, HL, MState } from "./pictures/market";
+import type { CalDay, Flow, HL, MState, YearDay } from "./pictures/market";
 import type { MapGroup, RaceGroup, DotRow, BusyDot, RotGroup } from "./pictures/movers";
 import type { Band, CandDot, Ring } from "./pictures/candidates";
 import type { Pair, Result } from "./pictures/proof";
@@ -19,6 +19,12 @@ export function calendarDays(cm: J): CalDay[] {
   const h = cm?.history; if (!h?.date) return [];
   return (h.date as string[]).map((d, i) => ({ d, state: h.state?.[i] ?? null, uptrend: num(h.breadth_50d_pct?.[i]) }));
 }
+/** the Step 1 hero: every session of cloud_market.json's history with its state, uptrend share, new yearly highs and lows, and explosive days */
+export function yearDays(cm: J): YearDay[] {
+  const h = cm?.history; if (!h?.date) return [];
+  return (h.date as string[]).map((d, i) => ({ d, state: h.state?.[i] ?? null, uptrend: num(h.breadth_50d_pct?.[i]), highs: Number(h.new_52w_highs?.[i] ?? 0), lows: Number(h.new_52w_lows?.[i] ?? 0), explosive: Number(h.explosive_days?.[i] ?? 0) }));
+}
+export const breadthChange = (cm: J) => ({ week: num(cm?.today?.breadth_change_5_sessions_pts), month: num(cm?.today?.breadth_change_20_sessions_pts) });
 export const runOf = (cm: J, P: J) => ({ state: String(cm?.today?.run?.state ?? P?.market?.current_run?.state ?? "choppy"), sessions: Number(cm?.today?.run?.sessions ?? P?.market?.current_run?.sessions ?? 0) });
 export const trendShares = (cm: J) => ({ short: Number(cm?.today?.above_20d_pct ?? last(cm?.history?.above_20d_pct)), mid: Number(cm?.today?.breadth_50d_pct ?? last(cm?.history?.breadth_50d_pct)), long: Number(cm?.today?.above_200d_pct ?? last(cm?.history?.above_200d_pct)) });
 const last = (a: unknown) => (Array.isArray(a) && a.length ? a[a.length - 1] : null);

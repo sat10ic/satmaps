@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ReactElement } from "react";
-import { YearCalendar, NestedBars, FlowRibbons, MirroredBars, PastSpells } from "./market";
+import { MarketYear, YearCalendar, NestedBars, FlowRibbons, MirroredBars, PastSpells } from "./market";
 import { MarketMap, RankRace, DotRows, BusyMap, RotationQuarters, squarify } from "./movers";
 import { CandidateMap, Funnel, Shortlist, DotPile, ProgressRings, zoneOf, underWords } from "./candidates";
 import { PriceRiskAim, AccountBar, PathFan, PeerRow, PlanTimeline } from "./plan";
@@ -20,6 +20,7 @@ const SHAPE = { id: "NEAR_HIGH", name: "Strong, resting near its high", state: "
 
 const days = Array.from({ length: 30 }, (_, i) => ({ d: `2026-10-${String(i + 1).padStart(2, "0")}`, state: i < 10 ? "falling" : i < 25 ? "choppy" : "rising", uptrend: 30 + i }));
 const PICS: [string, () => ReactElement, string[]][] = [
+  ["market-year", () => <MarketYear days={days.map((x, i) => ({ ...x, highs: i, lows: 30 - i, explosive: i % 4 }))} run={{ state: "rising", sessions: 5 }} change={{ week: 3.2, month: -11.6 }} />, ["Helping on 5 days, Mixed on 15, Hurting on 10", "peaked at 59 of 100", "fell to 30"]],
   ["year-calendar", () => <YearCalendar days={days} run={{ state: "rising", sessions: 5 }} />, ["Helping on 5", "Mixed on 15", "Hurting on 10"]],
   ["nested-bars", () => <NestedBars short={75.2} mid={53.3} long={56.2} />, ["75.2", "53.3", "56.2"]],
   ["flow-ribbons", () => <FlowRibbons from="choppy" total={142} flows={[{ to: "rising", count: 27, p: 0.19 }, { to: "choppy", count: 74, p: 0.52 }, { to: "falling", count: 41, p: 0.29 }]} />, ["Mixed 74 (52 of 100)"]],

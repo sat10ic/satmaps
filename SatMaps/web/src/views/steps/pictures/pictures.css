@@ -82,3 +82,18 @@
   .pc-short-row { grid-template-columns: 120px minmax(0, 1fr); gap: 6px 10px; }
   .pc-short-row svg { width: 120px; } .pc-short-marks, .pc-short-d { grid-column: 1 / 3; } .pc-short-row .st-chip { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; }
 }
+
+/* the market's year (Step 1 hero, redraw of 19 Nov 2026) */
+.my-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 20px; align-items: start; }
+.my-rail { border-left: 2px solid var(--dc-ink); padding: 2px 0 2px 16px; display: flex; flex-direction: column; gap: 2px; }
+.my-k { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--dc-ink2); margin-bottom: 4px; }
+.my-stat { display: flex; align-items: baseline; gap: 7px; margin-top: 12px; font-size: 14px; color: var(--dc-ink2); }
+.my-stat b { font: 700 40px/1 "Space Grotesk", system-ui, sans-serif; letter-spacing: -0.02em; color: var(--dc-ink); font-variant-numeric: tabular-nums; }
+.my-stat.is-s { margin-top: 6px; font-size: 13px; } .my-stat.is-s b { font-size: 24px; min-width: 1.3em; }
+.my-sub { font-size: 13px; color: var(--dc-ink2); margin-bottom: 8px; }
+.pc-draw-box svg text.my-halo { paint-order: stroke; stroke: var(--dc-page); stroke-width: 3.5px; stroke-linejoin: round; }
+@media (max-width: 900px) {
+  .my-wrap { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .my-rail { order: -1; border-left: 0; border-bottom: 2px solid var(--dc-ink); padding: 0 0 10px; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+  .my-k { flex-basis: 100%; margin: 0; } .my-stat, .my-stat.is-s { margin-top: 2px; } .my-stat b { font-size: 28px; } .my-stat.is-s b { font-size: 20px; min-width: 0; } .my-sub { margin: 0; }
+}
