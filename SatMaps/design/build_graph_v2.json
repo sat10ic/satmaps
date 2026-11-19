@@ -4507,6 +4507,28 @@
    ],
    "evidence": "2026-11-18 (main session alone). findings.json 85 findings, test 4327 of 4327; verify_lab_long 30 PASS (97 values), verify_lab_clean 109, verify_findings 183.",
    "runs_on": "cloud"
+  },
+  {
+   "id": "DAILY_PATTERNS",
+   "title": "Daily patterns: accumulation, liquidity building, trend forming and surges noticed every evening, each with a measured confidence",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_LONG"
+   ],
+   "sources": [
+    "design/DAILY_PATTERNS_PREREG_2026-11-19.md",
+    "design/DAILY_PATTERNS_2026-11-19.md",
+    "web/tools/patterns_core.py",
+    "web/tools/build_patterns_tonight.py",
+    "web/src/views/read/PatternsTonight.tsx"
+   ],
+   "acceptance": [
+    "registration committed before any run; one definition for study and nightly list; grades by the pre-set rule; the nightly list in the evening chain and on Tonight's read with every number checked against its files; the evening report carries it"
+   ],
+   "evidence": "2026-11-19 (main session alone). Owner order of 19 Nov. No pattern grades high: two medium (+0.11%, +0.14% over 20 sessions against the average stock), two low, three fade (-0.87%, -0.23%, -0.87%). test_patterns_core 57, verify_patterns_clean 15, fresh 309. Evening task prompt updated.",
+   "runs_on": "cloud"
   }
  ],
  "requirement_map": [

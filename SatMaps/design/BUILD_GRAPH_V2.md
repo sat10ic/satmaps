@@ -10,6 +10,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | AR_R0_REGIME_2010 | AR | Regime history 2010-2026: index backfill (merge-safe), as-of router extended back, equal-weight breadth regime lens | — | DONE |
 | CLOUD_BACKTEST_REPO | OPS | Cloud backtest repo: R3/R3c studies run off-laptop (private repo + chunked workers) | AR_R3_CHOP_STUDIES | SUPERSEDED |
 | CLOUD_NATIVE_DAILY_PAYLOADS | DATA | Cloud-native daily payloads from the NSE daily file alone (market, movers, groups, buyers, listings, data_dates) beside the nightly files, never replacing them | — | DONE |
+| DAILY_PATTERNS | AR | Daily patterns: accumulation, liquidity building, trend forming and surges noticed every evening, each with a measured confidence | EDGE_HUNT_LONG | DONE |
 | EDGE_HUNT_A | AR | Edge hunt A: is the leader portfolio a repeatable way to make money (ten starts, 15 variants, random controls, big winners, gate, leaks, unseen stretch) | STUDY_ASYM_MAP | DONE |
 | EDGE_HUNT_C | AR | Edge hunt C: a high-win-rate rule (dip x trend filter x exit, 18 cells) and the leader rule on stocks trading Rs 0.5-5 crore a day | EDGE_HUNT_A | DONE |
 | EDGE_HUNT_D | AR | Edge hunt D: bonus / split price loader, core-hold exits, no-chase entries, reason reader v0 | EDGE_HUNT_A, EDGE_HUNT_C | DONE |
@@ -251,6 +252,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 - cloud_market / cloud_movers / cloud_groups / cloud_buyers / cloud_listings / data_dates.json written for the latest session using daily files up to that session only; definitions imported from the audited cores, never re-typed
 - Tests (web/tools/test_build_cloud_daily.py) green; independent audit before any screen reads them
 - A cloud_sync.py step added by the owner of that file; the screens that read them say so with the file's own date
+
+### DAILY_PATTERNS — Daily patterns: accumulation, liquidity building, trend forming and surges noticed every evening, each with a measured confidence
+
+- registration committed before any run; one definition for study and nightly list; grades by the pre-set rule; the nightly list in the evening chain and on Tonight's read with every number checked against its files; the evening report carries it
 
 ### EDGE_HUNT_A — Edge hunt A: is the leader portfolio a repeatable way to make money (ten starts, 15 variants, random controls, big winners, gate, leaks, unseen stretch)
 

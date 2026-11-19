@@ -16,6 +16,7 @@ import {
 } from "./polyRead";
 import { PaperStrip } from "./PaperStrip";
 import { PaperAccounts } from "./PaperAccounts";
+import { PatternsTonight } from "./PatternsTonight";
 import "./read.css";
 import { CARD_SRC, DataDate } from "@/views/clean/dates";
 import { RunLine } from "@/views/clean/FreshCards";
@@ -55,6 +56,7 @@ function ReadBody({ P, onOpen }: { P: PolyRead; onOpen: (s: string) => void }) {
         <Board P={P} />
         <Todo P={P} onOpen={onOpen} />
       </div>
+      <PatternsTonight onOpen={onOpen} />
       <Card title="Paper accounts: what each candidate rule would do at the next open" sub="Nine ₹1,50,000 accounts on paper; orders, value and how each compares with holding every stock" el="RD-ACCOUNTS"><PaperAccounts compact el="RD-PA" /></Card>
       <Lists P={P} onOpen={onOpen} />
       <Card title="Forward paper: is any of this working after the study?" sub="Every paper lane, closed trades against the count its rule needs before it is judged" el="RD-PAPER-CARD"><PaperStrip /></Card>

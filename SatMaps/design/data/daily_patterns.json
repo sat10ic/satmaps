@@ -1,0 +1,805 @@
+{
+ "_meta": {
+  "built_by": "tools/research/daily_patterns.py",
+  "registration": "design/DAILY_PATTERNS_PREREG_2026-11-19.md",
+  "registration_md5": "3adce50037cfac68b9ac72c787327a42",
+  "core_md5": "d8aff18850f6fb3818b1aef1fe812fa1",
+  "slices": [
+   {
+    "k": 0,
+    "since": "2024-07-05",
+    "until": "2026-11-17",
+    "signals_from": "2025-07-17",
+    "signals_to": "2026-10-16",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 309,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 1,
+    "since": "2023-04-03",
+    "until": "2025-08-14",
+    "signals_from": "2024-04-19",
+    "signals_to": "2025-07-16",
+    "evenings": 309,
+    "fund_mask": "edge hunt F's blocks (268 fund symbols): the frozen screen fails on this slice",
+    "delivery_evenings": 309,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 2,
+    "since": "2022-01-03",
+    "until": "2024-05-18",
+    "signals_from": "2023-01-13",
+    "signals_to": "2024-04-18",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 309,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 3,
+    "since": "2020-10-06",
+    "until": "2023-02-13",
+    "signals_from": "2021-10-18",
+    "signals_to": "2023-01-12",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 309,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 4,
+    "since": "2019-07-05",
+    "until": "2021-11-16",
+    "signals_from": "2020-07-22",
+    "signals_to": "2021-10-14",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 309,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 5,
+    "since": "2018-04-05",
+    "until": "2020-08-19",
+    "signals_from": "2019-04-16",
+    "signals_to": "2020-07-21",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 198,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 6,
+    "since": "2017-01-04",
+    "until": "2019-05-20",
+    "signals_from": "2018-01-15",
+    "signals_to": "2019-04-15",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 0,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 7,
+    "since": "2015-10-01",
+    "until": "2018-02-14",
+    "signals_from": "2016-10-19",
+    "signals_to": "2018-01-12",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 0,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 8,
+    "since": "2014-06-27",
+    "until": "2016-11-18",
+    "signals_from": "2015-07-16",
+    "signals_to": "2016-10-18",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 0,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 9,
+    "since": "2013-03-25",
+    "until": "2015-08-13",
+    "signals_from": "2014-04-09",
+    "signals_to": "2015-07-15",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 0,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 10,
+    "since": "2011-12-28",
+    "until": "2014-05-13",
+    "signals_from": "2013-01-09",
+    "signals_to": "2014-04-07",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 0,
+    "trade_count_evenings": 309
+   },
+   {
+    "k": 11,
+    "since": "2010-09-30",
+    "until": "2013-02-06",
+    "signals_from": "2011-10-10",
+    "signals_to": "2013-01-08",
+    "evenings": 309,
+    "fund_mask": null,
+    "delivery_evenings": 0,
+    "trade_count_evenings": 309
+   }
+  ],
+  "graded_on": "slices 1 and older",
+  "measure": "close to close from the next open, no cost, no exit price",
+  "base": "every stock looked at that evening"
+ },
+ "patterns": {
+  "A1": {
+   "name": "Quiet accumulation",
+   "plain": "far more shares taken into delivery than usual over 10 sessions, while the price barely moved",
+   "needs": "DQ",
+   "graded": {
+    "signals": 8950,
+    "stocks": 1360,
+    "evenings_with_a_signal": 1291,
+    "mean_r5_pct": 0.44,
+    "mean_r10_pct": 1.19,
+    "mean_r20_pct": 1.99,
+    "median_r20_pct": 0.52,
+    "base_r20_pct": 1.88,
+    "mean_excess_pct": 0.11,
+    "excess_range90_pct": [
+     -0.11,
+     0.31
+    ],
+    "up10_per_100": 32.1,
+    "base_up10_per_100": 30.7,
+    "dn10_per_100": 22.6,
+    "base_dn10_per_100": 21.4,
+    "rose_per_100": 52.2,
+    "by_slice": {
+     "1": {
+      "signals": 2443,
+      "mean_excess_pct": 0.18
+     },
+     "2": {
+      "signals": 2526,
+      "mean_excess_pct": -0.02
+     },
+     "3": {
+      "signals": 1684,
+      "mean_excess_pct": 0.36
+     },
+     "4": {
+      "signals": 1802,
+      "mean_excess_pct": -0.1
+     },
+     "5": {
+      "signals": 495,
+      "mean_excess_pct": 0.31
+     }
+    },
+    "slices_counted": 5,
+    "slices_above_zero": 3,
+    "grade": "medium"
+   },
+   "recent_slice": {
+    "signals": 2387,
+    "stocks": 1109,
+    "evenings_with_a_signal": 305,
+    "mean_r5_pct": -0.28,
+    "mean_r10_pct": -0.36,
+    "mean_r20_pct": -0.3,
+    "median_r20_pct": -1.69,
+    "base_r20_pct": -0.25,
+    "mean_excess_pct": -0.06,
+    "excess_range90_pct": [
+     -0.45,
+     0.32
+    ],
+    "up10_per_100": 24.2,
+    "base_up10_per_100": 22.8,
+    "dn10_per_100": 26.9,
+    "base_dn10_per_100": 24.6,
+    "rose_per_100": 42.4,
+    "by_slice": {
+     "0": {
+      "signals": 2387,
+      "mean_excess_pct": -0.06
+     }
+    },
+    "slices_counted": 1,
+    "slices_above_zero": 0
+   }
+  },
+  "A2": {
+   "name": "More volume on up days",
+   "plain": "over 20 sessions, much more volume on up days than on down days, before any big rise",
+   "needs": null,
+   "graded": {
+    "signals": 20360,
+    "stocks": 1576,
+    "evenings_with_a_signal": 3163,
+    "mean_r5_pct": 0.21,
+    "mean_r10_pct": 0.59,
+    "mean_r20_pct": 1.33,
+    "median_r20_pct": 0.19,
+    "base_r20_pct": 1.19,
+    "mean_excess_pct": 0.14,
+    "excess_range90_pct": [
+     0.01,
+     0.26
+    ],
+    "up10_per_100": 29.8,
+    "base_up10_per_100": 28.5,
+    "dn10_per_100": 23.5,
+    "base_dn10_per_100": 22.9,
+    "rose_per_100": 50.7,
+    "by_slice": {
+     "1": {
+      "signals": 3735,
+      "mean_excess_pct": 0.01
+     },
+     "2": {
+      "signals": 3314,
+      "mean_excess_pct": 0.13
+     },
+     "3": {
+      "signals": 2430,
+      "mean_excess_pct": -0.02
+     },
+     "4": {
+      "signals": 2522,
+      "mean_excess_pct": 0.54
+     },
+     "5": {
+      "signals": 1221,
+      "mean_excess_pct": 0.0
+     },
+     "6": {
+      "signals": 1352,
+      "mean_excess_pct": -0.35
+     },
+     "7": {
+      "signals": 1768,
+      "mean_excess_pct": 0.11
+     },
+     "8": {
+      "signals": 1182,
+      "mean_excess_pct": 0.14
+     },
+     "9": {
+      "signals": 1261,
+      "mean_excess_pct": 0.74
+     },
+     "10": {
+      "signals": 736,
+      "mean_excess_pct": 0.53
+     },
+     "11": {
+      "signals": 839,
+      "mean_excess_pct": -0.23
+     }
+    },
+    "slices_counted": 11,
+    "slices_above_zero": 7,
+    "grade": "medium"
+   },
+   "recent_slice": {
+    "signals": 3504,
+    "stocks": 1183,
+    "evenings_with_a_signal": 308,
+    "mean_r5_pct": -0.44,
+    "mean_r10_pct": -0.53,
+    "mean_r20_pct": -0.65,
+    "median_r20_pct": -2.0,
+    "base_r20_pct": -0.55,
+    "mean_excess_pct": -0.1,
+    "excess_range90_pct": [
+     -0.36,
+     0.19
+    ],
+    "up10_per_100": 24.3,
+    "base_up10_per_100": 22.5,
+    "dn10_per_100": 28.9,
+    "base_dn10_per_100": 25.1,
+    "rose_per_100": 41.4,
+    "by_slice": {
+     "0": {
+      "signals": 3504,
+      "mean_excess_pct": -0.1
+     }
+    },
+    "slices_counted": 1,
+    "slices_above_zero": 0
+   }
+  },
+  "A3": {
+   "name": "Bigger tickets",
+   "plain": "the typical trade has become much bigger than it was",
+   "needs": "NT",
+   "graded": {
+    "signals": 12178,
+    "stocks": 1612,
+    "evenings_with_a_signal": 2803,
+    "mean_r5_pct": 0.08,
+    "mean_r10_pct": 0.67,
+    "mean_r20_pct": 1.4,
+    "median_r20_pct": 0.37,
+    "base_r20_pct": 1.28,
+    "mean_excess_pct": 0.12,
+    "excess_range90_pct": [
+     -0.07,
+     0.3
+    ],
+    "up10_per_100": 31.4,
+    "base_up10_per_100": 28.7,
+    "dn10_per_100": 25.9,
+    "base_dn10_per_100": 22.6,
+    "rose_per_100": 51.4,
+    "by_slice": {
+     "1": {
+      "signals": 2393,
+      "mean_excess_pct": -0.12
+     },
+     "2": {
+      "signals": 2057,
+      "mean_excess_pct": -0.37
+     },
+     "3": {
+      "signals": 1424,
+      "mean_excess_pct": 0.4
+     },
+     "4": {
+      "signals": 1403,
+      "mean_excess_pct": -0.17
+     },
+     "5": {
+      "signals": 810,
+      "mean_excess_pct": 0.36
+     },
+     "6": {
+      "signals": 697,
+      "mean_excess_pct": -0.08
+     },
+     "7": {
+      "signals": 1113,
+      "mean_excess_pct": -0.38
+     },
+     "8": {
+      "signals": 725,
+      "mean_excess_pct": 1.27
+     },
+     "9": {
+      "signals": 699,
+      "mean_excess_pct": 1.14
+     },
+     "10": {
+      "signals": 363,
+      "mean_excess_pct": 0.73
+     },
+     "11": {
+      "signals": 494,
+      "mean_excess_pct": 0.85
+     }
+    },
+    "slices_counted": 11,
+    "slices_above_zero": 6,
+    "grade": "low"
+   },
+   "recent_slice": {
+    "signals": 2114,
+    "stocks": 1083,
+    "evenings_with_a_signal": 304,
+    "mean_r5_pct": -0.09,
+    "mean_r10_pct": -0.25,
+    "mean_r20_pct": -0.84,
+    "median_r20_pct": -2.14,
+    "base_r20_pct": -0.46,
+    "mean_excess_pct": -0.38,
+    "excess_range90_pct": [
+     -0.78,
+     0.02
+    ],
+    "up10_per_100": 25.0,
+    "base_up10_per_100": 23.4,
+    "dn10_per_100": 29.2,
+    "base_dn10_per_100": 24.7,
+    "rose_per_100": 41.0,
+    "by_slice": {
+     "0": {
+      "signals": 2114,
+      "mean_excess_pct": -0.38
+     }
+    },
+    "slices_counted": 1,
+    "slices_above_zero": 0
+   }
+  },
+  "L1": {
+   "name": "Liquidity building",
+   "plain": "the money traded in it has doubled against the months before",
+   "needs": null,
+   "graded": {
+    "signals": 9904,
+    "stocks": 1650,
+    "evenings_with_a_signal": 2626,
+    "mean_r5_pct": 0.03,
+    "mean_r10_pct": 0.59,
+    "mean_r20_pct": 1.41,
+    "median_r20_pct": -0.05,
+    "base_r20_pct": 1.12,
+    "mean_excess_pct": 0.3,
+    "excess_range90_pct": [
+     0.08,
+     0.51
+    ],
+    "up10_per_100": 34.7,
+    "base_up10_per_100": 28.6,
+    "dn10_per_100": 29.6,
+    "base_dn10_per_100": 23.0,
+    "rose_per_100": 49.8,
+    "by_slice": {
+     "1": {
+      "signals": 1578,
+      "mean_excess_pct": -0.22
+     },
+     "2": {
+      "signals": 1822,
+      "mean_excess_pct": -0.01
+     },
+     "3": {
+      "signals": 1047,
+      "mean_excess_pct": 1.13
+     },
+     "4": {
+      "signals": 1472,
+      "mean_excess_pct": -0.13
+     },
+     "5": {
+      "signals": 586,
+      "mean_excess_pct": -0.28
+     },
+     "6": {
+      "signals": 503,
+      "mean_excess_pct": -0.13
+     },
+     "7": {
+      "signals": 957,
+      "mean_excess_pct": 0.23
+     },
+     "8": {
+      "signals": 589,
+      "mean_excess_pct": 1.31
+     },
+     "9": {
+      "signals": 679,
+      "mean_excess_pct": 1.68
+     },
+     "10": {
+      "signals": 283,
+      "mean_excess_pct": 1.25
+     },
+     "11": {
+      "signals": 388,
+      "mean_excess_pct": 0.13
+     }
+    },
+    "slices_counted": 11,
+    "slices_above_zero": 6,
+    "grade": "low"
+   },
+   "recent_slice": {
+    "signals": 1519,
+    "stocks": 965,
+    "evenings_with_a_signal": 304,
+    "mean_r5_pct": 0.04,
+    "mean_r10_pct": 0.02,
+    "mean_r20_pct": -0.16,
+    "median_r20_pct": -2.1,
+    "base_r20_pct": 0.2,
+    "mean_excess_pct": -0.36,
+    "excess_range90_pct": [
+     -0.89,
+     0.14
+    ],
+    "up10_per_100": 30.0,
+    "base_up10_per_100": 24.7,
+    "dn10_per_100": 32.1,
+    "base_dn10_per_100": 23.2,
+    "rose_per_100": 43.6,
+    "by_slice": {
+     "0": {
+      "signals": 1519,
+      "mean_excess_pct": -0.36
+     }
+    },
+    "slices_counted": 1,
+    "slices_above_zero": 0
+   }
+  },
+  "T1": {
+   "name": "Trend forming",
+   "plain": "closed above its 50-session average for the first time in 30+ sessions, on more volume",
+   "needs": null,
+   "graded": {
+    "signals": 1538,
+    "stocks": 688,
+    "evenings_with_a_signal": 834,
+    "mean_r5_pct": -0.45,
+    "mean_r10_pct": 0.02,
+    "mean_r20_pct": 0.86,
+    "median_r20_pct": -0.41,
+    "base_r20_pct": 1.73,
+    "mean_excess_pct": -0.87,
+    "excess_range90_pct": [
+     -1.32,
+     -0.42
+    ],
+    "up10_per_100": 29.3,
+    "base_up10_per_100": 30.2,
+    "dn10_per_100": 26.0,
+    "base_dn10_per_100": 22.2,
+    "rose_per_100": 48.8,
+    "by_slice": {
+     "1": {
+      "signals": 345,
+      "mean_excess_pct": -1.34
+     },
+     "2": {
+      "signals": 175,
+      "mean_excess_pct": 0.8
+     },
+     "3": {
+      "signals": 233,
+      "mean_excess_pct": -1.81
+     },
+     "4": {
+      "signals": 111,
+      "mean_excess_pct": -0.13
+     },
+     "5": {
+      "signals": 116,
+      "mean_excess_pct": -1.62
+     },
+     "6": {
+      "signals": 169,
+      "mean_excess_pct": -1.63
+     },
+     "7": {
+      "signals": 91,
+      "mean_excess_pct": 0.74
+     },
+     "8": {
+      "signals": 85,
+      "mean_excess_pct": -1.02
+     },
+     "9": {
+      "signals": 51,
+      "mean_excess_pct": -2.41
+     },
+     "10": {
+      "signals": 76,
+      "mean_excess_pct": -0.38
+     },
+     "11": {
+      "signals": 86,
+      "mean_excess_pct": 0.64
+     }
+    },
+    "slices_counted": 11,
+    "slices_above_zero": 3,
+    "grade": "fades"
+   },
+   "recent_slice": {
+    "signals": 263,
+    "stocks": 232,
+    "evenings_with_a_signal": 125,
+    "mean_r5_pct": -1.16,
+    "mean_r10_pct": -2.67,
+    "mean_r20_pct": -3.54,
+    "median_r20_pct": -4.01,
+    "base_r20_pct": -0.94,
+    "mean_excess_pct": -2.6,
+    "excess_range90_pct": [
+     -3.55,
+     -1.64
+    ],
+    "up10_per_100": 18.6,
+    "base_up10_per_100": 21.8,
+    "dn10_per_100": 34.6,
+    "base_dn10_per_100": 24.5,
+    "rose_per_100": 29.3,
+    "by_slice": {
+     "0": {
+      "signals": 263,
+      "mean_excess_pct": -2.6
+     }
+    },
+    "slices_counted": 1,
+    "slices_above_zero": 0
+   }
+  },
+  "T2": {
+   "name": "New three-month high on heavy delivery",
+   "plain": "a new three-month closing high with twice the usual delivery",
+   "needs": "DQ",
+   "graded": {
+    "signals": 9697,
+    "stocks": 1310,
+    "evenings_with_a_signal": 1300,
+    "mean_r5_pct": 0.06,
+    "mean_r10_pct": 0.69,
+    "mean_r20_pct": 1.79,
+    "median_r20_pct": 0.41,
+    "base_r20_pct": 2.02,
+    "mean_excess_pct": -0.23,
+    "excess_range90_pct": [
+     -0.46,
+     -0.01
+    ],
+    "up10_per_100": 32.3,
+    "base_up10_per_100": 30.0,
+    "dn10_per_100": 26.2,
+    "base_dn10_per_100": 20.8,
+    "rose_per_100": 51.4,
+    "by_slice": {
+     "1": {
+      "signals": 2625,
+      "mean_excess_pct": -0.31
+     },
+     "2": {
+      "signals": 2820,
+      "mean_excess_pct": -0.29
+     },
+     "3": {
+      "signals": 1488,
+      "mean_excess_pct": -0.15
+     },
+     "4": {
+      "signals": 2186,
+      "mean_excess_pct": 0.14
+     },
+     "5": {
+      "signals": 578,
+      "mean_excess_pct": -1.23
+     }
+    },
+    "slices_counted": 5,
+    "slices_above_zero": 1,
+    "grade": "fades"
+   },
+   "recent_slice": {
+    "signals": 2323,
+    "stocks": 996,
+    "evenings_with_a_signal": 300,
+    "mean_r5_pct": -0.43,
+    "mean_r10_pct": -0.34,
+    "mean_r20_pct": -0.49,
+    "median_r20_pct": -1.82,
+    "base_r20_pct": -0.71,
+    "mean_excess_pct": 0.21,
+    "excess_range90_pct": [
+     -0.18,
+     0.6
+    ],
+    "up10_per_100": 25.1,
+    "base_up10_per_100": 22.0,
+    "dn10_per_100": 30.4,
+    "base_dn10_per_100": 25.0,
+    "rose_per_100": 42.7,
+    "by_slice": {
+     "0": {
+      "signals": 2323,
+      "mean_excess_pct": 0.21
+     }
+    },
+    "slices_counted": 1,
+    "slices_above_zero": 1
+   }
+  },
+  "S1": {
+   "name": "Dry, then a surge",
+   "plain": "volume dried up, then a day of heavy volume closing strongly",
+   "needs": null,
+   "graded": {
+    "signals": 1627,
+    "stocks": 722,
+    "evenings_with_a_signal": 981,
+    "mean_r5_pct": -0.44,
+    "mean_r10_pct": -0.65,
+    "mean_r20_pct": 0.38,
+    "median_r20_pct": -1.47,
+    "base_r20_pct": 1.25,
+    "mean_excess_pct": -0.87,
+    "excess_range90_pct": [
+     -1.43,
+     -0.3
+    ],
+    "up10_per_100": 31.5,
+    "base_up10_per_100": 28.0,
+    "dn10_per_100": 33.9,
+    "base_dn10_per_100": 23.4,
+    "rose_per_100": 44.1,
+    "by_slice": {
+     "1": {
+      "signals": 431,
+      "mean_excess_pct": -1.25
+     },
+     "2": {
+      "signals": 360,
+      "mean_excess_pct": -0.71
+     },
+     "3": {
+      "signals": 213,
+      "mean_excess_pct": -1.21
+     },
+     "4": {
+      "signals": 264,
+      "mean_excess_pct": -0.19
+     },
+     "5": {
+      "signals": 43,
+      "mean_excess_pct": -2.65
+     },
+     "6": {
+      "signals": 53,
+      "mean_excess_pct": -2.33
+     },
+     "7": {
+      "signals": 98,
+      "mean_excess_pct": 1.54
+     },
+     "8": {
+      "signals": 50,
+      "mean_excess_pct": -2.44
+     },
+     "9": {
+      "signals": 62,
+      "mean_excess_pct": -0.19
+     }
+    },
+    "slices_counted": 9,
+    "slices_above_zero": 1,
+    "grade": "fades"
+   },
+   "recent_slice": {
+    "signals": 466,
+    "stocks": 347,
+    "evenings_with_a_signal": 225,
+    "mean_r5_pct": -1.03,
+    "mean_r10_pct": -1.29,
+    "mean_r20_pct": -0.91,
+    "median_r20_pct": -2.2,
+    "base_r20_pct": -0.17,
+    "mean_excess_pct": -0.74,
+    "excess_range90_pct": [
+     -1.76,
+     0.27
+    ],
+    "up10_per_100": 25.8,
+    "base_up10_per_100": 21.8,
+    "dn10_per_100": 33.7,
+    "base_dn10_per_100": 23.8,
+    "rose_per_100": 41.4,
+    "by_slice": {
+     "0": {
+      "signals": 466,
+      "mean_excess_pct": -0.74
+     }
+    },
+    "slices_counted": 1,
+    "slices_above_zero": 0
+   }
+  }
+ }
+}
