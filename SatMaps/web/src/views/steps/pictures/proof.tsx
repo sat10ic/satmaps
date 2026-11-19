@@ -117,8 +117,8 @@ export function SlowRuleYears({ h, started, asOf, before }: { h: SlowHist; start
   const w = Math.max(300, W), phone = w < 560, H = 250, T = 22, B = strip ? 58 : 34, vals = rows.flatMap((r) => [r.v, r.b ?? 0]), hi = Math.max(0, ...vals), lo = Math.min(0, ...vals);
   const y = lin(hi, lo, T, H - B - 14), sw = (w - 8) / rows.length, bw = Math.min(22, sw * 0.5), cx = (i: number) => 4 + sw * (i + 0.5), best = rows.reduce((a, r) => (r.v > a.v ? r : a)), worst = rows.reduce((a, r) => (r.v < a.v ? r : a));
   const title = `On past prices one slow rule beat holding every stock in ${h.years_ahead} of ${h.years_compared} years; it once fell ${Math.abs(h.worst_fall_pct).toFixed(1)}%`;
-  /* the tick's key sits in whichever top corner has the lower bars under it */
-  const span = Math.max(1, Math.ceil(170 / sw)), keyLeft = Math.max(...rows.slice(0, span).map((r) => r.v)) <= Math.max(...rows.slice(-span).map((r) => r.v));
+  /* the tick's key sits in the top corner away from the best year's label */
+  const keyLeft = cx(rows.indexOf(best)) > w / 2;
   return (
     <Figure pic="slow-years" title={title} how="Bars: the rule each year. Tick: holding every stock. A replay, not traded." howMore={`Once a month, hold the 15 stocks that rose most over the past year. ${h.source}.`}
       alt={`The slow monthly rule year by year, ${ys[0]} to ${ys[ys.length - 1]}: ${rows.map((r) => `${r.y} ${pct(r.v, 0)}${r.b != null ? ` (holding every stock ${pct(r.b, 0)})` : ""}`).join(", ")}. About ${pct(h.yearly_return_pct)} a year against ${pct(h.every_liquid_stock_yearly_pct)}; ${h.losing_years} losing years of ${h.years}; worst fall ${pct(h.worst_fall_pct)}.`}

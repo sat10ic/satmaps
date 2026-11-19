@@ -173,7 +173,7 @@ export function BusyMap({ dots, named, before }: { dots: BusyDot[]; named: numbe
         <text x={4} y={y(my) + 4} className="pc-muted">+{my.toFixed(0)}%</text><text x={4} y={y(-my) + 4} className="pc-muted">{MINUS}{my.toFixed(0)}%</text>
         {dots.map((d, i) => { const f = far.includes(d); return <circle key={d.sym} className="pc-in" style={{ ["--i" as string]: Math.round(i / 3) }} cx={x(lx(d.volx))} cy={y(clamp(d.move, -my, my))} r={f ? 4 : 2.5} fill={f ? C.ink : C.grey} fillOpacity={f ? 1 : 0.45} {...hit(`${d.sym}: ${d.volx.toFixed(1)}× its usual volume, ${pct(d.move, 2)} today`)} />; })}
         {/* a name that would sit on a corner word is not drawn (the table and hover still name it) */}
-        {place(far.map((d) => ({ d, x: x(lx(d.volx)) + (x(lx(d.volx)) > w - 70 ? -6 : 6), end: x(lx(d.volx)) > w - 70, y: y(clamp(d.move, -my, my)) - 6, w: tw(d.sym, 11) })), 13)
+        {place(far.map((d) => ({ d, x: x(lx(d.volx)) + (x(lx(d.volx)) > w - 70 ? -6 : 6), end: x(lx(d.volx)) > w - 70, y: y(clamp(d.move, -my, my)) - 6, w: tw(d.sym, 11) * 1.25 + 2 })), 13)   /* capitals run wider than the kit's estimate */
           .filter((l) => { const x0 = l.end ? l.x - l.w : l.x, x1 = x0 + l.w, cx0 = x(xmax) - 4 - tw("bought hard", 13) - 6; return !(x1 > cx0 && (l.ly < y(my) + 14 + 13 || l.ly > y(-my) - 6 - 15)); })
           .map((l) => <text key={l.d.sym} x={l.x} y={l.ly} textAnchor={l.end ? "end" : "start"} style={{ fontSize: 11 }}>{l.d.sym}</text>)}
       </svg></div>

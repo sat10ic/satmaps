@@ -24,9 +24,9 @@ export function CandidateMap({ dots, highlight, before, onPick }: { dots: CandDo
         <text x={(x(READY[0]) + x(READY[1])) / 2} y={w < 560 ? H - 40 : 28} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer">ready zone</text>
         <text x={44} y={28} className="pc-muted">← not there yet</text><text x={w - 14} y={28} textAnchor="end" className="pc-strong pc-ptr" data-pc="pointer">already ran →</text>
         <line x1={x(0)} x2={x(0)} y1={12} y2={H - 32} stroke={C.ink3} strokeDasharray="2 3" />
-        <text x={x(0)} y={H - 18} textAnchor="middle" className="pc-muted">recent high</text>
+        <text x={x(0)} y={H - 21} textAnchor="middle" className="pc-muted">recent high</text>
         <text x={4} y={y(100) + 4} className="pc-muted">100</text><text x={4} y={y(ymin) + 4} className="pc-muted">{Math.round(ymin)}</text>
-        <text x={4} y={H - 4} className="pc-muted">strength ↑ · distance from recent high, in usual daily moves →</text>
+        <text x={4} y={H - 3} className="pc-muted">{w < 560 ? "strength ↑ · usual daily moves from recent high →" : "strength ↑ · distance from recent high, in usual daily moves →"}</text>
         {dots.map((d, i) => { const n = named.includes(d.sym); return <g key={d.sym} className="pc-in" style={{ ["--i" as string]: i * 3, cursor: onPick ? "pointer" : undefined }} data-sym={d.sym} data-dist={d.dist} data-strength={d.strength} onClick={onPick ? () => onPick(d.sym) : undefined} {...(onPick ? {} : {})}>
           <circle cx={cx(d)} cy={y(d.strength)} r={9} fill="transparent" {...hit(`${d.sym}: ${sgn(d.dist, 1)} usual daily moves from its recent high (${zoneOf(d.dist)}), strength ${Math.round(d.strength)}`)} />
           <circle cx={cx(d)} cy={y(d.strength)} r={n ? 5 : 2.5} fill={n ? C.teal : C.grey} fillOpacity={n ? 1 : 0.45} pointerEvents="none" />
@@ -36,10 +36,11 @@ export function CandidateMap({ dots, highlight, before, onPick }: { dots: CandDo
           const hl = named.map((sym, i) => ({ d: dots.find((q) => q.sym === sym), n: i + 1 })).filter((q): q is { d: CandDot; n: number } => !!q.d);
           const pts = hl.map((q) => ({ px: cx(q.d), py: y(q.d.strength) })), boxes: [number, number, number, number][] = pts.map((q) => [q.px - 6, q.py - 6, q.px + 6, q.py + 6]);
           const hitBox = (r: [number, number, number, number], skip: number) => boxes.some((o, k) => k !== skip && r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
-          return hl.map((q, i) => { const { px, py } = pts[i]!, lw = q.n > 9 ? 15 : 9, tries: [number, number][] = [[9, 4], [-9 - lw, 4], [-lw / 2, -9], [-lw / 2, 19], [9, -8], [9, 16], [-9 - lw, -8], [-9 - lw, 16]];
-            let at: [number, number] | null = null;
-            for (const [dx, dy] of tries) { const r: [number, number, number, number] = [px + dx - 1, py + dy - 11, px + dx + lw + 1, py + dy + 2]; if (!hitBox(r, i)) { at = [px + dx, py + dy]; boxes.push(r); break; } }
-            const far = at == null; if (at == null) { at = [px + 26, py + 4 + (i % 2 ? 12 : -10)]; boxes.push([at[0] - 1, at[1] - 11, at[0] + lw + 1, at[1] + 2]); }
+          return hl.map((q, i) => { const { px, py } = pts[i]!, lw = q.n > 9 ? 15 : 9, near: [number, number][] = [[9, 4], [-9 - lw, 4], [-lw / 2, -9], [-lw / 2, 19], [9, -8], [9, 16], [-9 - lw, -8], [-9 - lw, 16]],
+              tries: [number, number][] = [...near, ...[18, 28, 40].flatMap((g): [number, number][] => [[g, 4], [-g - lw, 4], [g, -g * 0.6], [g, g * 0.6 + 8], [-g - lw, -g * 0.6], [-g - lw, g * 0.6 + 8], [-lw / 2, -g], [-lw / 2, g + 10]])];   // then three wider rings, each on a short line
+            let at: [number, number] | null = null, ring = false;
+            for (const [k, [dx, dy]] of tries.entries()) { const r: [number, number, number, number] = [px + dx - 2, py + dy - 13, px + dx + lw + 2, py + dy + 4]; if (r[0] < 30 || r[2] > w - 4 || r[1] < 30 || r[3] > H - 34) continue; if (!hitBox(r, i)) { at = [px + dx, py + dy]; boxes.push(r); ring = k >= near.length; break; } }
+            const far = at == null || ring; if (at == null) { at = [px + 26, py + 4 + (i % 2 ? 12 : -10)]; boxes.push([at[0] - 1, at[1] - 11, at[0] + lw + 1, at[1] + 2]); }
             return <g key={q.d.sym} pointerEvents="none" data-label={q.d.sym} data-n={q.n}>
               {far ? <line x1={px + 5} y1={py} x2={at[0] - 2} y2={at[1] - 4} stroke={C.teal} strokeWidth={1} /> : null}
               <text x={at[0]} y={at[1]} className="pc-strong" style={{ fontSize: 12 }}>{q.n}</text></g>; }); })()}

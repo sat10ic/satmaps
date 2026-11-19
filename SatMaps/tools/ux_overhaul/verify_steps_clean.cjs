@@ -251,6 +251,11 @@ const OVERLAPS = (scope) => { const out = []; for (const f of document.querySele
     check(na.length > 0 && na.every((x) => x[0] === 'pc-in' && x[1] === '1'), 'motion on: marks draw in once, never loop', na.slice(0, 2)); await a.c.close(); await n.c.close(); }
 
   /* gallery at 390 and dark */
+  /* 20 Nov: label overlaps were being found one width at a time (390, then 560, 640, 768). One sweep: every step, every why-picture open, six widths between a small phone and a laptop */
+  { const bad = []; for (const w of [360, 390, 560, 640, 768, 1024]) { const { c, p } = await ctx({ w }); for (const n of [1, 2, 3, 4, 5]) { await open(p, `step/${n}`, 'main[data-el=STEP] [data-pic]');
+        const ol = await p.evaluate(async (fn) => { document.querySelectorAll('main[data-el=STEP] .st-why').forEach((d) => { d.open = true; }); await new Promise((r) => setTimeout(r, 500)); return (0, eval)(`(${fn})`)('main[data-el=STEP]'); }, OVERLAPS.toString());
+        ol.forEach((x) => bad.push([w, n, ...x])); } await c.close(); }
+    check(bad.length === 0, 'width sweep: no two labels overlap inside any picture on any step at 360, 390, 560, 640, 768 and 1024 wide (30 pages)', bad.slice(0, 8)); }
   for (const o of [{ w: 390 }, { w: 1600, dark: true }]) { const { c, p, errs } = await ctx(o); await open(p, 'viz', '[data-pic="setup-squares"]');
     const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     check(ov <= 0, `gallery @${o.w}${o.dark ? ' dark' : ''}: no sideways scroll`, ov); check(errs.length === 0, `gallery @${o.w}${o.dark ? ' dark' : ''}: no page error`, errs.slice(0, 2)); await c.close(); }

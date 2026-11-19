@@ -9,6 +9,14 @@ OWNER DECISION (MAP, still open, quantified 2026-11-09 in _V2_MAP_REVIEW_2026-11
 SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = CLOUD-OPUS (claimed 2026-11-09 by cloud session on branch ccr-4138f02b-agagxt; one Opus executor per screen, cloud orchestrator gates; local session: do not edit these screens' files until released here)
 
 # SatMaps task record
+## 2026-11-20 (cloud) Step pictures: label overlaps cleared at every width from 320 to 1920, and a width sweep added to the verifier
+Attribution-ID: attr-satmaps-cloud-steps-overlaps-20261120-145 · main session alone · no independent auditor
+- [x] Measured with the verifier's own overlap test, all five steps, every section open. At 390 wide: 2 overlaps, both on Step 3's candidate map (the old record said dot rows and busy map; those were already clear after the redraws). Sweeping more widths found five more: path fan at 390 and 768, the year picture at 560 and 640, the busy map at 640, the new slow-rule picture at 360.
+- [x] Fixes, each at its cause: candidate-map numbers try three wider rings before the fallback and stay inside the plot; its axis caption is shorter on a phone; the fan's "most trades" label moves left when the top note needs the room; the year picture's longest-spell label moves to the top of its band when the "low" label is in the way, and a month name is drawn only if it clears the one before; busy-map names use a wider width estimate for capitals; the slow-rule key sits in the corner away from the best year.
+- [x] Result: 0 overlaps on all five steps at 21 widths (320, 360, 375, 390, 412, 430, 480, 560, 600, 640, 700, 768, 834, 900, 1024, 1180, 1280, 1366, 1440, 1600, 1920).
+- [x] New permanent check in `verify_steps_clean.cjs`: six widths (360, 390, 560, 640, 768, 1024) by five steps. 199 of 199. `npx tsc --noEmit` clean; `npx vitest run` 982 of 983 (the known `lab_provenance` failure).
+- [ ] Left on LAYMAN_DESIGN_V3: only the owner's ten-second walk through the five steps.
+
 ## 2026-11-20 (cloud) Step-screen pictures redraw, part 4 of 4: Step 5 (the proof) now shows the one rule that beat holding in replay, beside the 487 squares
 Attribution-ID: attr-satmaps-cloud-steps-redraw-4-20261120-144 · main session alone · no independent auditor
 - [x] Fault: the proof page answered "0 of 487" and stopped; the long-history result (the slow monthly rule) was only on Tonight's read and LAB. Half of the hero card was also empty.
