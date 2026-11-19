@@ -1,12 +1,13 @@
 /* Step 3 pictures (design v3 rev 2, section 4, step 3): candidate map, funnel, mini price charts, dot pile, progress rings. */
 import { useState, type ReactNode } from "react";
-import { C, Figure, MINUS, clamp, day, lin, place, price, rupees, sgn, tw, useHit, useWidth } from "./kit";
+import { C, Figure, MINUS, clamp, day, lin, price, rupees, sgn, tw, useHit, useWidth } from "./kit";
 
 /* ---------- candidate map: across = distance from its 20-day high in usual daily moves, up = strength; ready zone shaded ---------- */
 export interface CandDot { sym: string; dist: number; strength: number; status: string }
 export const READY: readonly [number, number] = [-1, 0.5];   // ready zone: from one usual daily move under the recent high to half a move above it
 export function zoneOf(dist: number): "not there yet" | "ready zone" | "already ran" { return dist < READY[0] ? "not there yet" : dist > READY[1] ? "already ran" : "ready zone"; }
-/** highlight: tonight's eight, drawn teal and named in a label column beside the ready zone with a leader line each; the rest small grey */
+/** highlight: tonight's eight, drawn teal and numbered 1..8 in the order of the cards above (redraw of 20 Nov 2026: the label column with
+ *  leader lines crossed itself whenever the eight sat close together); the rest small grey */
 export function CandidateMap({ dots, highlight, before, onPick }: { dots: CandDot[]; highlight: string[]; before?: ReactNode; onPick?: (s: string) => void }) {
   const named = highlight;
   const hit = useHit(); const [ref, W] = useWidth();
@@ -30,13 +31,18 @@ export function CandidateMap({ dots, highlight, before, onPick }: { dots: CandDo
           <circle cx={cx(d)} cy={y(d.strength)} r={9} fill="transparent" {...hit(`${d.sym}: ${sgn(d.dist, 1)} usual daily moves from its recent high (${zoneOf(d.dist)}), strength ${Math.round(d.strength)}`)} />
           <circle cx={cx(d)} cy={y(d.strength)} r={n ? 5 : 2.5} fill={n ? C.teal : C.grey} fillOpacity={n ? 1 : 0.45} pointerEvents="none" />
           </g>; })}
-        {(() => { /* label column right of the ready zone, one row per name in the order of the dots' heights (no two labels touch) */
-          const hl = dots.filter((d) => named.includes(d.sym)).sort((a, b) => y(a.strength) - y(b.strength)), lx = x(READY[1]) + 26, top = 44, step = Math.max(15, Math.min(22, (H - 80) / Math.max(1, hl.length)));
-          const ls: number[] = []; hl.forEach((d, i) => ls.push(Math.max(y(d.strength) + 4, i ? ls[i - 1]! + step : top)));
-          const over = (ls[ls.length - 1] ?? 0) - (H - 40); if (over > 0) for (let i = 0; i < ls.length; i++) ls[i] = Math.max(top + i * step, ls[i]! - over);
-          return hl.map((d, i) => { const ly = ls[i]!; return <g key={d.sym} pointerEvents="none" data-label={d.sym}>
-            <line x1={cx(d) + 5} y1={y(d.strength)} x2={lx - 3} y2={ly - 4} stroke={C.teal} strokeWidth={1} />
-            <text x={lx} y={ly} className="pc-strong" style={{ fontSize: 12 }}>{d.sym}</text></g>; }); })()}
+        {(() => { /* each of the eight gets its card number beside its dot: right of it, else left, above or below, wherever it touches no other
+                     highlighted dot and no number already placed; a number that fits nowhere close goes further right on a short line */
+          const hl = named.map((sym, i) => ({ d: dots.find((q) => q.sym === sym), n: i + 1 })).filter((q): q is { d: CandDot; n: number } => !!q.d);
+          const pts = hl.map((q) => ({ px: cx(q.d), py: y(q.d.strength) })), boxes: [number, number, number, number][] = pts.map((q) => [q.px - 6, q.py - 6, q.px + 6, q.py + 6]);
+          const hitBox = (r: [number, number, number, number], skip: number) => boxes.some((o, k) => k !== skip && r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
+          return hl.map((q, i) => { const { px, py } = pts[i]!, lw = q.n > 9 ? 15 : 9, tries: [number, number][] = [[9, 4], [-9 - lw, 4], [-lw / 2, -9], [-lw / 2, 19], [9, -8], [9, 16], [-9 - lw, -8], [-9 - lw, 16]];
+            let at: [number, number] | null = null;
+            for (const [dx, dy] of tries) { const r: [number, number, number, number] = [px + dx - 1, py + dy - 11, px + dx + lw + 1, py + dy + 2]; if (!hitBox(r, i)) { at = [px + dx, py + dy]; boxes.push(r); break; } }
+            const far = at == null; if (at == null) { at = [px + 26, py + 4 + (i % 2 ? 12 : -10)]; boxes.push([at[0] - 1, at[1] - 11, at[0] + lw + 1, at[1] + 2]); }
+            return <g key={q.d.sym} pointerEvents="none" data-label={q.d.sym} data-n={q.n}>
+              {far ? <line x1={px + 5} y1={py} x2={at[0] - 2} y2={at[1] - 4} stroke={C.teal} strokeWidth={1} /> : null}
+              <text x={at[0]} y={at[1]} className="pc-strong" style={{ fontSize: 12 }}>{q.n}</text></g>; }); })()}
       </svg></div>
     </Figure>
   );
@@ -71,32 +77,33 @@ export interface ShortRow { sym: string; desc: string; status: string; tone: str
 export const FIVE_LABELS = ["In the ready zone: within 1 usual daily move under its recent high", "Strength 90 or more, of 100", "Its group is leading", "Signs of steady buying today: 2 or more", "Its tight exit usually holds"];
 export const underWords = (d: number) => (Math.abs(d) < 0.05 ? "at its recent high" : d < 0 ? `${Math.abs(d).toFixed(1)} usual daily moves under its high` : `${d.toFixed(1)} usual daily moves above its high`);
 export function Shortlist({ rows, before, onPick }: { rows: ShortRow[]; before?: ReactNode; onPick?: (s: string) => void }) {
-  const hit = useHit(); const cw = 150, ch = 46;
+  /* redraw of 20 Nov 2026: the eight are the answer of this step, so they lead it as eight small price charts side by side (one form, one scale
+     rule: each chart runs from its own 60-day low to its own high, the recent high dashed, the ready band tinted). Card number = the dot's number below. */
+  const hit = useHit(); const cw = 260, ch = 104;
   const byN = new Map<number, number>(); rows.forEach((r) => byN.set(r.count, (byN.get(r.count) ?? 0) + 1));
   const title = `Tonight's ${rows.length === 8 ? "eight" : rows.length}: ${[...byN.entries()].sort((a, b) => b[0] - a[0]).map(([n, k]) => `${k} with ${n} of 5 things lining up`).join(", ")}`;
   const last = rows.map((r) => r.mini?.dates[r.mini.dates.length - 1]).filter(Boolean).sort().reverse()[0];
   return (
-    <Figure pic="mini-charts" title={title} how="Each row: 60 days of price, its group, five marks (filled = lines up)."
+    <Figure pic="mini-charts" title={title} how="Each card: 60 days of price, its group, five marks (filled = lines up)."
       alt={rows.map((r) => `${r.sym}: ${r.count} of 5 (${FIVE_LABELS.filter((_, i) => r.marks[i]).join("; ")}); ${underWords(r.dist)}; group ${r.group ? `${r.group.name}, ${r.group.word}` : "not on file"}`).join(". ")}
       table={{ cols: ["Stock", "Lines up", ...FIVE_LABELS, "Distance from its high", "Group"], rows: rows.map((r) => [r.sym, `${r.count} of 5`, ...r.marks.map((m) => (m ? "yes" : "no")), underWords(r.dist), r.group ? `${r.group.name} (${r.group.word})` : "–"]) }} before={before}
       note={`Prices to ${last ? day(last) : "–"}.`} values={{ rows: rows.length, syms: rows.map((r) => r.sym).join(",") }}
       after={<p className="pc-under" data-pc="under">Sorted by how many of five things line up. This ordering has not been tested.</p>}>
       <ol className="pc-short">
-        {rows.map((r, k) => { const m = r.mini;
-          return <li key={r.sym} className="pc-in" style={{ ["--i" as string]: k * 90 }} data-sym={r.sym} data-status={r.status} data-count={r.count} data-marks={r.marks.map((x) => (x ? 1 : 0)).join("")}>
+        {rows.map((r, k) => { const m = r.mini, chg = m && m.closes.length > 1 ? 100 * (m.closes[m.closes.length - 1]! / m.closes[0]! - 1) : null;
+          return <li key={r.sym} className="pc-in" style={{ ["--i" as string]: k * 90 }} data-sym={r.sym} data-status={r.status} data-count={r.count} data-marks={r.marks.map((x) => (x ? 1 : 0)).join("")} data-n={k + 1}>
             <button type="button" className="pc-short-row" onClick={onPick ? () => onPick(r.sym) : undefined}>
-              {m ? (() => { const lo = Math.min(...m.closes, m.band), hi = Math.max(...m.closes, m.high), x = lin(0, m.closes.length - 1, 2, cw - 4), y = lin(hi, lo, 4, ch - 4);
-                return <svg width={cw} height={ch} viewBox={`0 0 ${cw} ${ch}`} data-n={m.closes.length} data-last={m.dates[m.dates.length - 1]} {...hit(`${r.sym}: last close ${price(m.closes[m.closes.length - 1]!)} on ${day(m.dates[m.dates.length - 1]!)}; recent high ${price(m.high)}`)}>
+              <span className="pc-short-top"><i className="pc-short-n" data-el="ST-N">{k + 1}</i><span className="pc-short-id"><b>{r.sym}</b><span>{r.group ? `${r.group.name} · ${r.group.word}` : "group not on file"}</span></span><span className={`st-chip is-${r.tone}`} data-el="ST-STATUS">{r.status}</span></span>
+              {m ? (() => { const lo = Math.min(...m.closes, m.band), hi = Math.max(...m.closes, m.high), x = lin(0, m.closes.length - 1, 3, cw - 8), y = lin(hi, lo, 16, ch - 6), lc = m.closes[m.closes.length - 1]!;
+                return <svg className="pc-short-svg" viewBox={`0 0 ${cw} ${ch}`} preserveAspectRatio="none" data-n={m.closes.length} data-last={m.dates[m.dates.length - 1]} data-chg={chg == null ? "" : chg.toFixed(2)} {...hit(`${r.sym}: last close ${price(lc)} on ${day(m.dates[m.dates.length - 1]!)}; recent high ${price(m.high)}; ${chg == null ? "" : `${sgn(chg, 0)}% over these ${m.closes.length} sessions`}`)}>
                   <rect x={0} y={y(m.high)} width={cw} height={Math.max(1, y(m.band) - y(m.high))} fill={C.tealSoft} />
-                  <line x1={0} x2={cw} y1={y(m.high)} y2={y(m.high)} stroke={C.ink3} strokeDasharray="3 2" />
-                  <path d={m.closes.map((c, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(c).toFixed(1)}`).join("")} fill="none" stroke={C.ink} strokeWidth={1.5} />
-                  <circle cx={x(m.closes.length - 1)} cy={y(m.closes[m.closes.length - 1]!)} r={2.5} fill={C.ink} />
-                  {k === 0 ? <text x={2} y={Math.max(10, y(m.high) - 3)} className="pc-ptr pc-strong" data-pc="pointer" style={{ fontSize: 10 }}>recent high</text> : null}
+                  <line x1={0} x2={cw} y1={y(m.high)} y2={y(m.high)} stroke={C.ink3} strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
+                  <path d={m.closes.map((c, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(c).toFixed(1)}`).join("")} fill="none" stroke={C.ink} strokeWidth={1.75} vectorEffect="non-scaling-stroke" />
+                  <circle cx={x(m.closes.length - 1)} cy={y(lc)} r={3} fill={C.ink} />
                 </svg>; })() : <span className="pc-short-none">no prices here</span>}
-              <span className="pc-short-id"><b>{r.sym}</b><span>{r.group ? `${r.group.name} · ${r.group.word}` : "group not on file"}</span></span>
+              <span className="pc-short-cap">{k === 0 ? <span className="pc-ptr pc-strong" data-pc="pointer">dashed = recent high</span> : <span />}{chg == null ? null : <em data-el="ST-CHG">{`${sgn(chg, 0)}% in ${m!.closes.length} sessions`}</em>}</span>
               <span className="pc-short-marks" aria-label={`${r.count} of 5 line up`}>{r.marks.map((on, i) => <i key={i} className={on ? "is-on" : ""} title={`${FIVE_LABELS[i]}: ${on ? "yes" : "no"}`} {...hit(`${FIVE_LABELS[i]}: ${on ? "yes" : "no"}`)} />)}<b>{r.count} of 5</b></span>
               <span className="pc-short-d" data-el="ST-DESC">{underWords(r.dist)}</span>
-              <span className={`st-chip is-${r.tone}`} data-el="ST-STATUS">{r.status}</span>
             </button></li>; })}
       </ol>
     </Figure>

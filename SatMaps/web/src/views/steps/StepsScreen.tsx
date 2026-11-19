@@ -138,7 +138,6 @@ export function Step3({ D }: { D: StepData }) {
   return (<>
     {list.length ? <Answer word={ready ? "Ready" : "Watch"} tone={ready ? "teal" : "amber"}>{`${S.eight.length} to look at first tonight; ${more} more qualify; ${ready ? `${ready} ready to buy tomorrow` : "none is ready to buy, as no kind of setup has made money"}.`}</Answer>
       : <Answer word="None tonight" tone="grey">{C3.all.length ? "No stock fits a kind of setup that beats picking at random with a tested exit price. The closest two are below." : "No rows tonight."}</Answer>}
-    {list.length ? <CandidateMap dots={M.candDots(list)} highlight={S.eight.map((x) => x.sym)} onPick={pick} /> : null}
     {list.length ? <Shortlist rows={rows} onPick={pick} /> : null}
     {more > 0 ? <button type="button" className="st-more" data-el="ST-MORE" onClick={() => setAll((v) => !v)}>{all ? "Hide the others" : `Show the other ${more}`}</button> : null}
     {(all || !list.length) ? <ol className="st-list" data-el="ST-LIST" data-n={list.length ? S.rest.length : C3.closest.length}>
@@ -148,11 +147,12 @@ export function Step3({ D }: { D: StepData }) {
           <span className={`st-chip is-${c.st.tone}`} data-el="ST-STATUS">{c.st.status}</span><span className="st-str" title="how many of five things line up">{"count" in c ? `${(c as M.Short).count} of 5` : ""}</span></a></li>)}
     </ol> : null}
     <div className="st-whys">
-      <Why q="Why so few?" open><Funnel bands={M.funnel(D.P, D.ax, list.length, S.ready, S.three, S.eight.length)} /></Why>
       <Why q="How have stocks like these done?" open>
         <DotPile shape={M.shapesOf(D.os, M.mainKind(list) ?? "NEAR_HIGH", String(D.P.board.market_state))} />
         <details className="st-maths" data-maths="1"><summary>The maths</summary><ul>{kinds.map((k) => <li key={k.id}>{k.name}: {k.per100 == null ? "never tested as a trade" : `${sgn(k.per100 / 100, 4)} rupees per ₹1 risked a trade (${k.scope === "all" ? W.allMarkets : `${mw} markets`}, ${k.trades ?? "?"} trades)`}</li>)}</ul></details>
       </Why>
+      {list.length ? <Why q="Where do these sit among everything that qualifies?" open><CandidateMap dots={M.candDots(list)} highlight={rows.map((x) => x.sym)} onPick={pick} /></Why> : null}
+      <Why q="Why so few?"><Funnel bands={M.funnel(D.P, D.ax, list.length, S.ready, S.three, S.eight.length)} /></Why>
       <Why q="What is being tested right now?"><ProgressRings rings={M.stepRings(rings)} /></Why>
     </div>
     <SeeAll links={[["Tonight’s read", "read"], ["Desk", "desk"], ["Tonight", "tonight"], ["Command", "command"], ["Setups", "setups"], ["EP", "ep"], ["IPO", "ipo"]]} />

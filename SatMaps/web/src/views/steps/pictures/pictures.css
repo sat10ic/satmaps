@@ -69,18 +69,22 @@
 .pc-under { margin: 6px 0 0; font-size: 14px; color: var(--dc-ink); }
 .pc-empty { margin: 8px 0; padding: 18px; border-radius: 8px; background: var(--dc-panel); color: var(--dc-ink2); font-size: 14px; }
 .pc-more { color: var(--dc-ink3); cursor: help; }
-.pc-short { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-.pc-short-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 150px minmax(140px, 1.3fr) auto minmax(150px, 1fr) auto; gap: 14px; align-items: center; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--dc-line); }
+.pc-short { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pc-short-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 11px; border-radius: 8px; border: 1px solid var(--dc-line); }
 .pc-short-row:hover { background: var(--dc-panel); } .pc-short-row:focus-visible { outline: 2px solid var(--dc-teal); outline-offset: 2px; }
+.pc-short-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.pc-short-n { font-style: normal; font-size: 12px; font-weight: 700; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; background: var(--dc-teal); color: var(--dc-on-solid); margin-top: 1px; }
 .pc-short-id { display: flex; flex-direction: column; min-width: 0; font-size: 12px; color: var(--dc-ink2); } .pc-short-id b { font-size: 15px; color: var(--dc-ink); }
 .pc-short-id span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-short-svg { display: block; width: 100%; height: 104px; }
+.pc-short-cap { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--dc-ink3); min-height: 16px; } .pc-short-cap em { font-style: normal; color: var(--dc-ink2); font-variant-numeric: tabular-nums; }
 .pc-short-marks { display: inline-flex; align-items: center; gap: 4px; } .pc-short-marks i { display: block; width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--dc-grey); }
 .pc-short-marks i.is-on { background: var(--dc-teal); box-shadow: none; } .pc-short-marks b { margin-left: 6px; font-size: 13px; color: var(--dc-ink); white-space: nowrap; }
 .pc-short-d { font-size: 13px; color: var(--dc-ink2); }
+@media (max-width: 1100px) { .pc-short { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pc-short { grid-template-columns: minmax(0, 1fr); } .pc-short-svg { height: 84px; } }
 .pc-short-none { font-size: 12px; color: var(--dc-ink3); }
 @media (max-width: 760px) {
-  .pc-short-row { grid-template-columns: 120px minmax(0, 1fr); gap: 6px 10px; }
-  .pc-short-row svg { width: 120px; } .pc-short-marks, .pc-short-d { grid-column: 1 / 3; } .pc-short-row .st-chip { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; }
 }
 
 /* the market's year (Step 1 hero, redraw of 19 Nov 2026) */
