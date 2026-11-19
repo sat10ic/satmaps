@@ -50,7 +50,9 @@ const lastOf = (a: unknown) => (Array.isArray(a) && a.length ? a[a.length - 1] :
 export function groupMove(gh: J, members: string[]): number | null { const v = members.map((m) => num(gh?.stocks?.[m]?.ret_1d_pct)).filter((x): x is number => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
 export function mapGroups(gh: J, level = MAP_LEVEL): { groups: MapGroup[]; sizeBy: string } {
   return { sizeBy: "money traded today", groups: ghRows(gh, level).flatMap(([name, r]) => { const t = num(r?.latest?.turnover_today_cr), mem = (r?.latest?.members ?? []) as string[], mv = groupMove(gh, mem);
-    return t != null && t > 0 && mv != null ? [{ name, size: t, move: mv, members: mem.length }] : []; }) };
+    /* how many of its stocks rose, and its best and worst stock that day (the same per-stock moves the group's average is made of) */
+    const ms = mem.map((m) => ({ sym: m, move: num(gh?.stocks?.[m]?.ret_1d_pct) })).filter((x): x is { sym: string; move: number } => x.move != null).sort((p, q) => q.move - p.move || (p.sym < q.sym ? -1 : 1));
+    return t != null && t > 0 && mv != null ? [{ name, size: t, move: mv, members: mem.length, up: ms.filter((x) => x.move > 0).length, best: ms[0] ?? null, worst: ms[ms.length - 1] ?? null }] : []; }) };
 }
 /** tonight's industry groups from cloud_groups.json (the price session): 1-session move and actively traded members */
 export function todayGroups(cg: J, level = MAP_LEVEL): { name: string; move: number; members: number }[] {

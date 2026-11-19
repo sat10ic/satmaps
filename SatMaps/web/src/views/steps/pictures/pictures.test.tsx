@@ -26,7 +26,7 @@ const PICS: [string, () => ReactElement, string[]][] = [
   ["flow-ribbons", () => <FlowRibbons from="choppy" total={142} flows={[{ to: "rising", count: 27, p: 0.19 }, { to: "choppy", count: 74, p: 0.52 }, { to: "falling", count: 41, p: 0.29 }]} />, ["Mixed 74 (52 of 100)"]],
   ["mirrored-bars", () => <MirroredBars days={[{ d: "2026-11-12", highs: 20, lows: 5 }, { d: "2026-11-13", highs: 37, lows: 4 }]} />, ["57 new one-year highs", "37 highs and 4 lows"]],
   ["past-spells", () => <PastSpells state="choppy" lengths={[1, 2, 4, 9]} current={5} median={3} reached={2} longer={1} />, ["median 3", "5 days so far"]],
-  ["market-map", () => <MarketMap level="industry" sizeBy="number of actively traded stocks" groups={[{ name: "A", size: 10, move: 1.2, members: 10 }, { name: "B", size: 5, move: -0.4, members: 5 }, { name: "C", size: 2, move: 3, members: 2 }]} />, ["Best A +1.20%"]],
+  ["market-map", () => <MarketMap level="industry" sizeBy="number of actively traded stocks" groups={[{ name: "A", size: 10, move: 1.2, members: 10 }, { name: "B", size: 5, move: -0.4, members: 5 }, { name: "C", size: 2, move: 3, members: 2 }]} />, ["Best of the bigger groups A +1.20%"]],
   ["rank-race", () => <RankRace of={3} stamps={["20 days ago", "5 days ago", "today"]} groups={[{ name: "A", ranks: [3, 2, 1] }, { name: "B", ranks: [1, 1, 2] }, { name: "C", ranks: [2, 3, 3] }]} />, ["A 3 to 2 to 1"]],
   ["dot-rows", () => <DotRows rows={[{ group: "G", members: [{ sym: "X", move: 1 }, { sym: "Y", move: 2 }, { sym: "Z", move: -1 }, { sym: "W", move: 0.5 }] }]} />, ["G: 4 stocks, 3 up"]],
   ["busy-map", () => <BusyMap named={1} dots={[{ sym: "X", volx: 5, move: 4 }, { sym: "Y", volx: 0.8, move: -1 }]} />, ["1 at twice usual or more and up"]],

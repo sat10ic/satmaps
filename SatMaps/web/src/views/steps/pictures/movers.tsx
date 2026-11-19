@@ -18,28 +18,59 @@ export function squarify<T extends { size: number }>(items: T[], box: Box): (T &
   return out;
 }
 
-/* ---------- market map: one box per group, size = money traded (or members), colour = today's move ---------- */
-export interface MapGroup { name: string; size: number; move: number; members: number }
+/* ---------- the money map (redraw of 19 Nov 2026 from design/ux_overhaul/comps/v4/comp_money_map.png; the Step 2 hero) ----------
+   One box per group: size = money traded that day, colour = the group's average move on one fixed scale (2% either way is the full colour, so
+   two days can be compared). A big box says its name in full, its move, how many of its stocks rose, and its best and worst stock; a middling
+   box its name and move; a small one is colour only (hover names it). The best and the worst of the bigger groups carry a pointer. */
+export interface MapStock { sym: string; move: number }
+export interface MapGroup { name: string; size: number; move: number; members: number; up?: number; best?: MapStock | null; worst?: MapStock | null }
+export const MAP_FULL = 2;   // a move of 2% or more, either way, takes the full colour
+/** a name broken into at most `lines` lines of about `chars` characters, at spaces; the last line is cut with an ellipsis if it still does not fit */
+export function wrapName(name: string, chars: number, lines: number): string[] {
+  const out: string[] = []; let cur = "";
+  for (const w of name.split(" ")) { const t = cur ? `${cur} ${w}` : w; if (t.length <= chars || !cur) cur = t; else { out.push(cur); cur = w; } }
+  if (cur) out.push(cur);
+  const cut = (t: string) => (t.length > chars ? `${t.slice(0, Math.max(1, chars - 1))}…` : t);
+  return out.length <= lines ? out.map(cut) : [...out.slice(0, lines - 1).map(cut), cut(`${out[lines - 1]}…`.replace(/……$/, "…"))];
+}
 export function MarketMap({ groups, sizeBy, level, before, asOf, prices }: { groups: MapGroup[]; sizeBy: string; level: string; before?: ReactNode; asOf?: string; prices?: string }) {
   const when = whenOf(asOf, prices);
   const hit = useHit(); const [ref, W] = useWidth();
   if (!groups.length) return <NotBuilt pic="market-map" file="group_history.json" before={before} />;
-  const w = Math.max(300, W), H = w < 500 ? 360 : 380; const lay = squarify(groups, { x: 0, y: 0, w, h: H });
-  const mx = Math.max(0.5, ...groups.map((g) => Math.abs(g.move)));
+  const w = Math.max(300, W), H = w < 500 ? 460 : Math.round(clamp(w * 0.46, 420, 600)); const lay = squarify(groups, { x: 0, y: 0, w, h: H });
   /* best and worst among groups of 5+ stocks, so a two-stock group does not name the day */
   const big5 = groups.filter((g) => g.members >= 5), pool = big5.length ? big5 : groups;
   const best = [...pool].sort((a, b) => b.move - a.move)[0]!, worst = [...pool].sort((a, b) => a.move - b.move)[0]!;
   const up = groups.filter((g) => g.move > 0).length;
-  const title = up * 2 >= groups.length ? `Money went into most groups ${when}; ${best.name} rose most of the bigger groups (${pct(best.move, 2)})` : `${groups.length - up} of ${groups.length} groups fell ${when}; of the bigger groups ${best.name} held up best (${pct(best.move, 2)})`;
+  const title = `Among the bigger groups ${best.name} ${best.move > 0 ? "rose most" : "held up best"} ${when} (${pct(best.move, 1)}) and ${worst.name} ${worst.move < 0 ? "fell most" : "rose least"} (${pct(worst.move, 1)})`;
+  /* colour in eight steps a side (0, 10 .. 50, 75, 100% of the full colour): the steps skip the two bands where neither dark nor light text
+     reaches 4.5:1 on the fill (measured 19 Nov 2026: 85-95% in the light theme, 55-65% in the dark), so every label stays readable */
+  const step = (m: number) => { const a = Math.abs(clamp(m / MAP_FULL, -1, 1)) * 100; return a <= 50 ? Math.round(a / 10) * 10 : a < 62.5 ? 50 : a < 87.5 ? 75 : 100; };
+  const tone = (m: number) => (Math.sign(m) * step(m)) / 100;
   return (
-    <Figure pic="market-map" title={title} how="Bigger box = more money traded that day. Teal rose; amber fell; grey flat." alt={`${groups.length} ${level} groups sized by ${sizeBy}: ${up} rose today and ${groups.length - up} fell or were flat. Best ${best.name} ${pct(best.move, 2)}, worst ${worst.name} ${pct(worst.move, 2)}.`}
-      table={{ cols: ["Group", `${sizeBy} (Rs crore)`, `Move ${when}`], rows: [...groups].sort((a, b) => b.size - a.size).map((g) => [g.name, Math.round(g.size), pct(g.move, 2)]) }} before={before} note={fileNote("group_history.json", asOf, prices)} values={{ groups: groups.length, up, best: best.name, asof: asOf ?? "" }}>
+    <Figure pic="market-map" title={title} how="Bigger box = more money traded that day. Teal rose; amber fell; grey flat." alt={`${groups.length} ${level} groups sized by ${sizeBy}: ${up} rose ${when} and ${groups.length - up} fell or were flat. Best of the bigger groups ${best.name} ${pct(best.move, 2)}, worst ${worst.name} ${pct(worst.move, 2)}.`}
+      table={{ cols: ["Group", `${sizeBy} (Rs crore)`, `Move ${when}`, "Stocks that rose", "Best stock", "Worst stock"], rows: [...groups].sort((a, b) => b.size - a.size).map((g) => [g.name, Math.round(g.size), pct(g.move, 2), g.up == null ? "–" : `${g.up} of ${g.members}`, g.best ? `${g.best.sym} ${pct(g.best.move, 1)}` : "–", g.worst ? `${g.worst.sym} ${pct(g.worst.move, 1)}` : "–"]) }}
+      before={before} note={fileNote("group_history.json", asOf, prices)} values={{ groups: groups.length, up, best: best.name, worst: worst.name, asof: asOf ?? "", full: MAP_FULL }}>
       <div ref={ref}><svg width={w} height={H} viewBox={`0 0 ${w} ${H}`}>
-        {lay.map((g, i) => { const big = g.w > 70 && g.h > 38, hi = g.name === best.name; return <g key={g.name} className="pc-in" style={{ ["--i" as string]: i * 15 }} data-name={g.name} data-move={g.move} {...hit(`${g.name}: ${pct(g.move, 2)} today; ${g.size} ${sizeBy}`)}>
-          <rect x={g.x + 1} y={g.y + 1} width={Math.max(0, g.w - 2)} height={Math.max(0, g.h - 2)} fill={diverge(g.move / mx)} stroke={hi ? C.ink : "none"} strokeWidth={hi ? 2 : 0} />
-          {big ? <><text x={g.x + 6} y={g.y + 16} className="pc-strong" style={{ fontSize: 12 }}>{fit(g.name, g.w - 10)}</text><text x={g.x + 6} y={g.y + 33} style={{ fill: C.ink }}>{pct(g.move, 1)}</text></> : null}</g>; })}
-        {(() => { const b = lay.find((g) => g.name === best.name)!; return <text x={clamp(b.x + b.w / 2, 60, w - 60)} y={b.y + b.h - 6} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer" style={{ fill: C.ink }}>{b.h > 44 && b.w > 70 ? "held up best" : ""}</text>; })()}
+        {lay.map((g, i) => { const t = tone(g.move), lv = step(g.move), cls = `mm-t${lv}`, tier = g.w >= 150 && g.h >= 150 ? "L" : g.w >= 86 && g.h >= 52 ? "M" : g.w >= 58 && g.h >= 34 ? "S" : "";
+          /* a name is printed whole or not at all below the big tier: as many lines as the box is tall, never a chopped word */
+          const whole = (chars: number, lines: number) => { for (let k = 1; k <= lines; k++) { const t2 = wrapName(g.name, chars, k); if (!t2.some((x) => x.endsWith("…"))) return t2; } return []; };
+          const nm = tier === "L" ? wrapName(g.name, Math.floor((g.w - 16) / 8), 2) : tier === "M" ? whole(Math.floor((g.w - 12) / 6.7), Math.max(1, Math.floor((g.h - 30) / 17))) : tier === "S" ? whole(Math.floor((g.w - 10) / 6.7), g.h >= 48 ? 1 : 0) : [];
+          /* stacked lines keep clear of one another: 12 px lines 17 apart, 14 px names 20, the move a full line below the name */
+          const lh = tier === "L" ? 20 : 17, y0 = g.y + (tier === "L" ? 21 : 16), yMove = nm.length ? y0 + (nm.length - 1) * lh + (tier === "L" ? 25 : 19) : y0 + 3, yRose = yMove + 19, yPtr = yRose + 18, ptr = g.name === best.name ? (best.move > 0 ? "rose most" : "held up best") : g.name === worst.name ? (worst.move < 0 ? "fell most" : "rose least") : null;
+          return <g key={g.name} className="pc-in" style={{ ["--i" as string]: i * 15 }} data-name={g.name} data-move={g.move} data-tier={tier} data-up={g.up ?? ""} data-step={lv}
+            {...hit(`${g.name}: ${pct(g.move, 2)} ${when}${g.up == null ? "" : `; ${g.up} of ${g.members} stocks rose`}; ${Math.round(g.size).toLocaleString("en-IN")} crore traded${g.best ? `; best ${g.best.sym} ${pct(g.best.move, 1)}` : ""}${g.worst ? `, worst ${g.worst.sym} ${pct(g.worst.move, 1)}` : ""}`)}>
+            <rect className="mm-box" x={g.x + 1} y={g.y + 1} width={Math.max(0, g.w - 2)} height={Math.max(0, g.h - 2)} fill={diverge(t)} />
+            {nm.map((line, k) => <text key={k} className={`${cls} mm-name`} x={g.x + (tier === "L" ? 9 : 6)} y={y0 + k * lh} style={{ fontSize: tier === "L" ? 14 : 12 }}>{line}</text>)}
+            {tier && (nm.length || ptr) ? <text className={`${cls} mm-move`} data-mm="move" x={g.x + (tier === "L" ? 9 : 6)} y={yMove} style={{ fontSize: tier === "L" ? 19 : 14 }}>{pct(g.move, 1)}</text> : null}
+            {tier === "L" && g.up != null ? <text className={cls} data-mm="rose" x={g.x + 9} y={yRose}>{`${g.up} of ${g.members} stocks rose`}</text> : null}
+            {tier === "L" && ptr ? <text className={`${cls} mm-name`} data-pc="pointer" data-mm="pointer" x={g.x + 9} y={yPtr}>{ptr}</text> : null}
+            {tier === "L" && g.best && g.worst && g.best.sym !== g.worst.sym ? <><text className={cls} data-mm="best" x={g.x + 9} y={g.y + g.h - 27}>{`▲ ${g.best.sym} ${pct(g.best.move, 1)}`}</text><text className={cls} data-mm="worst" x={g.x + 9} y={g.y + g.h - 9}>{`▼ ${g.worst.sym} ${pct(g.worst.move, 1)}`}</text></> : null}
+            {tier !== "L" && ptr && tier ? <text className={`${cls} mm-name`} data-pc="pointer" data-mm="pointer" x={g.x + 6} y={g.y + g.h - 7}>{g.w >= 86 && g.y + g.h - 7 >= yMove + 19 ? ptr : ""}</text> : null}
+          </g>; })}
       </svg></div>
+      <div className="mm-key" aria-hidden="true"><span>Box size = money traded {when}; colour = the group’s average move</span>
+        <span className="mm-scale"><em>fell {MAP_FULL}% or more</em>{[-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1].map((t) => <b key={t} style={{ background: diverge(t) }} />)}<em>rose {MAP_FULL}% or more</em></span></div>
     </Figure>
   );
 }

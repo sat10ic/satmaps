@@ -97,3 +97,10 @@
   .my-rail { order: -1; border-left: 0; border-bottom: 2px solid var(--dc-ink); padding: 0 0 10px; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
   .my-k { flex-basis: 100%; margin: 0; } .my-stat, .my-stat.is-s { margin-top: 2px; } .my-stat b { font-size: 28px; } .my-stat.is-s b { font-size: 20px; min-width: 0; } .my-sub { margin: 0; }
 }
+
+/* the money map (Step 2 hero, redraw of 19 Nov 2026): text is ink on pale boxes, the on-solid colour on full-colour boxes */
+.pc-draw-box svg text[class*="mm-t"] { fill: var(--dc-ink); } .pc-draw-box svg text.mm-t100 { fill: var(--dc-on-solid); }
+:root[data-theme="dark"] .pc-draw-box svg text.mm-t75 { fill: var(--dc-on-solid); }
+.pc-draw-box svg text.mm-name { font-weight: 700; } .pc-draw-box svg text.mm-move { font-weight: 700; font-variant-numeric: tabular-nums; }
+.mm-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin-top: 8px; font-size: 12px; color: var(--dc-ink2); }
+.mm-scale { display: inline-flex; align-items: center; gap: 0; } .mm-scale em { font-style: normal; margin: 0 8px; } .mm-scale b { display: inline-block; width: 18px; height: 12px; }
