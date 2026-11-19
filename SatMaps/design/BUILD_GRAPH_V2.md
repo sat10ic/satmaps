@@ -50,6 +50,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | LAB_FRIDAY_RULE_TRIAL | RB4 | Friday rule trial: weekly shadow log of skipped signals (blocked wins, blocked losses, saved disasters, re-cleared %) and the 15-20 day probe | RB_UI_LAB_EVIDENCE, RB_LANES | TODO |
 | LAB_LONG_HISTORY | AR | LAB shows the 18 Nov long-history tests: six findings, four cards | EDGE_HUNT_LONG, EDGE_HUNT_F, EDGE_HUNT_G, EDGE_HUNT_H | DONE |
 | LAB_OPERATOR_2X2 | RB4 | Operator 2x2: process followed or broken by win or loss, from the trade journal, feeding the next-trade size rule | RB_UI_LAB_EVIDENCE, EGE_A | TODO |
+| LEARNING_TUTOR | AR | SatMaps tutor: the Socratic tutoring method with a ten-subskill curriculum tied to the evidence, real past cases to drill on, progress saved in the repo | DAILY_PATTERNS, EDGE_HUNT_LONG | DONE |
 | LOAD_PANEL_CHAIN_FIX | DATA | Correct the adjustment-chain defect of the shared loader for every screen-feeding builder (chain restarts at the raw close after a missing session), without moving the frozen ledgers | POLY_READ_ENGINE | DONE |
 | LOCAL_LLM_RUNTIME | POST-CORE | Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item) | PE_LOCAL_HARNESS, REG30_ARCHIVE_EXTRACTOR | TODO |
 | MEMORY_RULE_FILES_MISSING | OPS | Owner memory rule files (.claude/memory/) missing from the cloud snapshot | — | TODO |
@@ -93,6 +94,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | UX_P2_POLISH | UX | Layout/jargon/overload pass: MARKET hero clip, LAB ID overprint, TODAY INFLOW collision, TONIGHT/COMMAND dead space, plain words with hover jargon, grouped TODAY sorts, MARKET setup grid grouped, RADAR headline/badge agreement | UX_P0_DATA_TRUTH | SUPERSEDED |
 | AR_R4_EDGE_BOOK | AR | Edge book to lane definitions for forward paper (state-routed setups with mechanics and sizing) | AR_R3_CHOP_STUDIES, AR_R3B_ABLATION | SUPERSEDED |
 | PE_TEACHERS | PE-B | Four teacher engines + polymorphic dispatcher; new setups (SVRO, San-po, flush-reclaim, Oops, Launch Pad, quiet-base, mother-child/WIB, deep-base cheat, inside-week, EP intraday-results rule); 18 setups mapped, none deleted | PE_STATE, PE_FOOTPRINT | DONE |
+| PRACTICE_DRILLS_SCREEN | AR | Practice screen: a past case drawn to its signal day, the learner's call, then the reveal beside the pattern's long-run numbers | LEARNING_TUTOR, LAYMAN_DESIGN_V3 | TODO |
 | RB_BATCH1_STUDY | RB2 | [Sonnet] Catalogue Batch 1 study families: F17 theme laggard vs leader, F11 insider buys, F12 deal events (buyer class, t+1), F04 trend pullback (ADR-capped stop), F18 momentum rank as ranker; payoff model as in-family ranker | EGE_W1, RB_AUCTION_FIX | DONE |
 | PE_IPO | PE-B | Chhirag 5-class IPO taxonomy + initial-high breakout + fast trim | PE_FOOTPRINT | DONE |
 | PE_REVIEW_FIXES | PE-C | Fix the 7 verified findings of design/agent_briefs/CODEX_PE_ENGINE_REVIEW_report.md (RC exhausted, theme cap open book, dispatcher as-of artifacts, gates->grades, provisional labels, SK-089, missing liquidity) | PE_TEACHERS, PE_SURVIVAL | DONE |
@@ -440,6 +442,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - A 2x2 table built from the trade journal is written as a payload, and the LAB screen shows it with a size-rule sentence derived from it.
 
+### LEARNING_TUTOR — SatMaps tutor: the Socratic tutoring method with a ten-subskill curriculum tied to the evidence, real past cases to drill on, progress saved in the repo
+
+- upstream skill unmodified with licence and checksum; every file path the curriculum names exists; drill cases drawn at random from the rows the grades rest on, outcome kept apart from what is shown, reproducible
+
 ### LOAD_PANEL_CHAIN_FIX — Correct the adjustment-chain defect of the shared loader for every screen-feeding builder (chain restarts at the raw close after a missing session), without moving the frozen ledgers
 
 - The corrected chain is its own module, web/tools/panel_fixed.py (load_panel = stalk_core.load_panel + fix_chain, same signature and panel); a regression test reproduces the synthetic split-across-a-gap case (+1.98% right vs -49.01% on the old loader), no-gap stocks bit-identical to the old loader, no look-ahead at store cuts, CCAVENUE 50-session average 142.68 on 13 Nov
@@ -647,6 +653,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### PE_TEACHERS — Four teacher engines + polymorphic dispatcher; new setups (SVRO, San-po, flush-reclaim, Oops, Launch Pad, quiet-base, mother-child/WIB, deep-base cheat, inside-week, EP intraday-results rule); 18 setups mapped, none deleted
 
 - decisions rows carry teacher, intended_state, mechanism; dispatcher fires only in intended states
+
+### PRACTICE_DRILLS_SCREEN — Practice screen: a past case drawn to its signal day, the learner's call, then the reveal beside the pattern's long-run numbers
+
+- cases from drill_cases.json only, in file order; the chart stops at the signal day until the call is made; the stock is not named before the reveal; every number on the reveal equals the file; nothing on the screen is an instruction to trade
 
 ### RB_BATCH1_STUDY — [Sonnet] Catalogue Batch 1 study families: F17 theme laggard vs leader, F11 insider buys, F12 deal events (buyer class, t+1), F04 trend pullback (ADR-capped stop), F18 momentum rank as ranker; payoff model as in-family ranker
 

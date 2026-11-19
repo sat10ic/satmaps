@@ -4529,6 +4529,48 @@
    ],
    "evidence": "2026-11-19 (main session alone). Owner order of 19 Nov. No pattern grades high: two medium (+0.11%, +0.14% over 20 sessions against the average stock), two low, three fade (-0.87%, -0.23%, -0.87%). test_patterns_core 57, verify_patterns_clean 15, fresh 309. Evening task prompt updated.",
    "runs_on": "cloud"
+  },
+  {
+   "id": "LEARNING_TUTOR",
+   "title": "SatMaps tutor: the Socratic tutoring method with a ten-subskill curriculum tied to the evidence, real past cases to drill on, progress saved in the repo",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [
+    "DAILY_PATTERNS",
+    "EDGE_HUNT_LONG"
+   ],
+   "sources": [
+    "design/learning/README.md",
+    "design/learning/skills/satmaps-tutor/SKILL.md",
+    "design/learning/skills/socratic-tutor/SOURCE.md",
+    "tools/research/build_drill_cases.py"
+   ],
+   "acceptance": [
+    "upstream skill unmodified with licence and checksum; every file path the curriculum names exists; drill cases drawn at random from the rows the grades rest on, outcome kept apart from what is shown, reproducible"
+   ],
+   "evidence": "2026-11-20 (main session alone). 13 of 13 named paths exist; 140 cases, identical on a second run; pool sizes asserted equal to the study's signal counts. Absorbs the intent of PRACTICE_PIT (blind past case, decide, reveal) in chat form. No session run yet.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "PRACTICE_DRILLS_SCREEN",
+   "title": "Practice screen: a past case drawn to its signal day, the learner's call, then the reveal beside the pattern's long-run numbers",
+   "phase": "AR",
+   "priority": 6,
+   "status": "TODO",
+   "deps": [
+    "LEARNING_TUTOR",
+    "LAYMAN_DESIGN_V3"
+   ],
+   "sources": [
+    "design/learning/drill_cases.json",
+    "design/DESK_APPRENTICESHIP_DIRECTION_20260921.md"
+   ],
+   "acceptance": [
+    "cases from drill_cases.json only, in file order; the chart stops at the signal day until the call is made; the stock is not named before the reveal; every number on the reveal equals the file; nothing on the screen is an instruction to trade"
+   ],
+   "evidence": "2026-11-20: created; replaces the superseded PRACTICE_VIEW / PRACTICE_PIT in a smaller form. Needs the price series to the signal day for each case (from the 2010-2026 store) added to the deck.",
+   "runs_on": "cloud"
   }
  ],
  "requirement_map": [
