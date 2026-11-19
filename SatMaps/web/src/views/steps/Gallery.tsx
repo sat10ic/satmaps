@@ -12,7 +12,7 @@ import { MarketYear, YearCalendar, NestedBars, FlowRibbons, MirroredBars, PastSp
 import { MarketMap, RankRace, DotRows, BusyMap, RotationQuarters } from "./pictures/movers";
 import { CandidateMap, Funnel, Shortlist, DotPile, ProgressRings, type ShortRow } from "./pictures/candidates";
 import { PriceRiskAim, AccountBar, PathFan, PeerRow, PlanTimeline } from "./pictures/plan";
-import { SetupSquares, Connectors, ResultsLine, CallTimeline } from "./pictures/proof";
+import { SetupSquares, Connectors, ResultsLine, CallTimeline, SlowRuleYears, type SlowHist } from "./pictures/proof";
 import { day, pct, rupees, sgn } from "./pictures/kit";
 import type { Closes } from "./prices";
 import { DateLine, useCandCloses, useShortlist } from "./parts";
@@ -83,6 +83,7 @@ function Pictures({ D, C3, cl, first, SL }: { D: StepData; C3: ReturnType<typeof
     </Sec> : null}
     <Sec n={5} q="Has any of this actually worked?">
       {sq ? <SetupSquares {...sq} before={<T rows={[["made money", sq.money], ["beats random", sq.beats], ["no advantage", sq.total - sq.money - sq.beats]]} />} /> : null}
+      {D.mom?.portfolios?.[0]?.history ? (() => { const h = D.mom.portfolios[0].history as SlowHist; return <SlowRuleYears h={h} started={null} asOf={String(D.mom._meta.session)} before={<T rows={[["the rule, a year", `${h.yearly_return_pct}%`], ["holding every stock, a year", `${h.every_liquid_stock_yearly_pct}%`], ["worst fall", `${h.worst_fall_pct}%`], ["years ahead", `${h.years_ahead} of ${h.years_compared}`]]} />} />; })() : null}
       <Connectors pairs={pairs} what="rupees per ₹100 risked a trade" beforeWord="with stocks new to active trading" afterWord="without them" before={<T rows={pairs.map((p) => [p.label, sgn(p.before, 1), sgn(p.after, 1)])} />} />
       <ResultsLine items={res} before={<T rows={res.slice(0, 4).map((r) => [r.label, sgn(r.mean, 1)])} />} />
       <CallTimeline calls={M.callsOf(trk)} latest={String(trk?._meta?.latest_price_session ?? "")} before={<T rows={[["calls", M.callsOf(trk).length], ["open", M.callsOf(trk).filter((c) => c.status === "OPEN").length]]} />} />

@@ -15,7 +15,7 @@ import { MarketYear, NestedBars, FlowRibbons, MirroredBars, PastSpells } from ".
 import { MarketMap, RankRace, DotRows, BusyMap, RotationQuarters } from "./pictures/movers";
 import { CandidateMap, Funnel, Shortlist, DotPile, ProgressRings, underWords } from "./pictures/candidates";
 import { PriceRiskAim, AccountBar, PathFan, PeerRow, PlanTimeline } from "./pictures/plan";
-import { SetupSquares, Connectors, ResultsLine, CallTimeline } from "./pictures/proof";
+import { SetupSquares, Connectors, ResultsLine, CallTimeline, SlowRuleYears, type SlowHist } from "./pictures/proof";
 import { day, price, rupees, sgn } from "./pictures/kit";
 import { DateLine, useCandCloses, useShortlist } from "./parts";
 
@@ -218,9 +218,10 @@ export function Step4({ D, sym }: { D: StepData; sym: string | null }) {
 /* ---------------- Step 5 ---------------- */
 export function Step5({ D }: { D: StepData }) {
   const sq = M.setupCounts(D.F, D.board), rings = D.paper ? M.ringsFrom(D.paper) : [], closed = rings.reduce((s2, r) => s2 + r.closed, 0), calls = M.callsOf(D.tr);
+  const slow = D.mom?.portfolios?.[0], hist = slow?.history as SlowHist | undefined;
   return (<>
-    <Answer word={sq && sq.money > 0 ? "Some" : "Not yet"} tone={sq && sq.money > 0 ? "teal" : "amber"}>{sq ? `${sq.money} of ${sq.total} setups tested have been shown to make money; ${D.paperFinished ?? closed} paper trades have finished so far.` : "The study counts are not on file."}</Answer>
-    {sq ? <SetupSquares {...sq} /> : null}
+    <Answer word={sq && sq.money > 0 ? "Some" : "Not yet"} tone={sq && sq.money > 0 ? "teal" : "amber"}>{sq ? `${sq.money} of ${sq.total} evening setups have been shown to make money; ${D.paperFinished ?? closed} paper trades have finished.${hist ? " One slow monthly rule beat holding every stock on past prices." : ""}` : "The study counts are not on file."}</Answer>
+    <div className={`st-proof${hist ? "" : " one"}`} data-el="ST-PROOF">{sq ? <SetupSquares {...sq} /> : null}{hist ? <SlowRuleYears h={hist} started={slow.first_entry_session ? day(String(slow.first_entry_session)) : null} asOf={String(D.mom._meta.session)} /> : null}</div>
     <div className="st-whys">
       <Why q="What changed when the trap was removed?" open><Connectors pairs={M.correctionPairs(D.F)} what="rupees per ₹100 risked a trade" beforeWord="with stocks new to active trading" afterWord="without them" /></Why>
       <Why q="Which ideas came closest?" open><ResultsLine items={M.results(D.F, D.P)} /></Why>

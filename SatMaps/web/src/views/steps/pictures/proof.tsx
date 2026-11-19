@@ -1,6 +1,6 @@
 /* Step 5 pictures (design v3 rev 2, section 4, step 5): every tested setup as a square, before-and-after connectors, results on one line. */
 import type { ReactNode } from "react";
-import { C, Figure, MINUS, lin, sgn, useHit, useWidth } from "./kit";
+import { C, Figure, MINUS, fileNote, lin, pct, sgn, useHit, useWidth } from "./kit";
 
 /* ---------- 487 squares: one per setup tested; teal made money, grey better than random only, amber no advantage ---------- */
 export function SetupSquares({ total, money, beats, before }: { total: number; money: number; beats: number; before?: ReactNode }) {
@@ -9,7 +9,7 @@ export function SetupSquares({ total, money, beats, before }: { total: number; m
   const cells = Array.from({ length: total }, (_, i) => (i < money ? "money" : i < money + beats ? "beats" : "none"));
   const col = { money: C.teal, beats: C.grey, none: C.amber } as const, word = { money: "made money", beats: "better than picking at random, but has not made money", none: "no advantage" } as const;
   return (
-    <Figure pic="setup-squares" title={title} how="One square per setup tested. Teal made money; grey beat random; amber nothing." alt={`${total} setups tested: ${money} made money, ${beats} better than picking at random but have not made money, ${none} showed no advantage.`}
+    <Figure pic="setup-squares" title={title} how="One square per setup tested." alt={`${total} setups tested: ${money} made money, ${beats} better than picking at random but have not made money, ${none} showed no advantage.`}
       table={{ cols: ["Result", "Setups"], rows: [["made money", money], ["better than picking at random, but has not made money", beats], ["no advantage", none]] }} before={before} values={{ total, money, beats, none }}>
       <div className="pc-squares" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, maxWidth: 640 }}>
         {cells.map((k, i) => <i key={i} className="pc-in" data-k={k} style={{ background: col[k], ["--i" as string]: Math.floor(i / cols) * 40 }} {...hit(`${word[k]}: ${k === "money" ? money : k === "beats" ? beats : none} of ${total}`)} />)}
@@ -102,6 +102,43 @@ export function CallTimeline({ calls, latest, before }: { calls: Call[]; latest:
                 : <circle key={c.id} className="pc-in" style={{ ["--i" as string]: k * 200 + i * 10 }} cx={cx} cy={y(c.pct)} r={4} fill={isOpen ? C.page : C.ink} stroke={C.ink} strokeWidth={1.5} {...hit(`${c.sym} (${dd(c.day)}): ${c.pct >= 0 ? "+" : MINUS}${Math.abs(c.pct).toFixed(1)}% ${isOpen ? `so far, marked at ${dd(latest)}` : "closed"}${c.avg != null ? `; the average stock ${c.avg >= 0 ? "+" : MINUS}${Math.abs(c.avg).toFixed(1)}%` : ""}`)} />; })}
           </g>; })}
         <text x={w - 10} y={14} textAnchor="end" className="pc-strong pc-ptr" data-pc="pointer">hollow = still open, marked at {dd(latest)}</text>
+      </svg></div>
+    </Figure>
+  );
+}
+
+/* ---------- the slow monthly rule, year by year, against holding every stock (paper_portfolio_momentum.json, history block: a replay on past prices) ---------- */
+export interface SlowHist { source: string; yearly_return_pct: number; every_liquid_stock_yearly_pct: number; worst_fall_pct: number; losing_years: number; years: number; years_ahead: number; years_compared: number; by_year_pct: Record<string, number>; every_liquid_stock_by_year_pct: Record<string, number> }
+export function SlowRuleYears({ h, started, asOf, before }: { h: SlowHist; started: string | null; asOf?: string; before?: ReactNode }) {
+  const hit = useHit(); const [ref, W] = useWidth();
+  const ys = Object.keys(h.by_year_pct).sort(), rows = ys.map((y) => ({ y, v: h.by_year_pct[y]!, b: h.every_liquid_stock_by_year_pct[y] ?? null }));
+  /* the years the study compared are the first `years_compared`; the strip is drawn only if counting them gives the study's own figure */
+  const cmp = rows.slice(0, h.years_compared), ahead = cmp.filter((r) => r.b != null && r.v > r.b).length, strip = ahead === h.years_ahead;
+  const w = Math.max(300, W), phone = w < 560, H = 250, T = 22, B = strip ? 58 : 34, vals = rows.flatMap((r) => [r.v, r.b ?? 0]), hi = Math.max(0, ...vals), lo = Math.min(0, ...vals);
+  const y = lin(hi, lo, T, H - B - 14), sw = (w - 8) / rows.length, bw = Math.min(22, sw * 0.5), cx = (i: number) => 4 + sw * (i + 0.5), best = rows.reduce((a, r) => (r.v > a.v ? r : a)), worst = rows.reduce((a, r) => (r.v < a.v ? r : a));
+  const title = `On past prices one slow rule beat holding every stock in ${h.years_ahead} of ${h.years_compared} years; it once fell ${Math.abs(h.worst_fall_pct).toFixed(1)}%`;
+  /* the tick's key sits in whichever top corner has the lower bars under it */
+  const span = Math.max(1, Math.ceil(170 / sw)), keyLeft = Math.max(...rows.slice(0, span).map((r) => r.v)) <= Math.max(...rows.slice(-span).map((r) => r.v));
+  return (
+    <Figure pic="slow-years" title={title} how="Bars: the rule each year. Tick: holding every stock. A replay, not traded." howMore={`Once a month, hold the 15 stocks that rose most over the past year. ${h.source}.`}
+      alt={`The slow monthly rule year by year, ${ys[0]} to ${ys[ys.length - 1]}: ${rows.map((r) => `${r.y} ${pct(r.v, 0)}${r.b != null ? ` (holding every stock ${pct(r.b, 0)})` : ""}`).join(", ")}. About ${pct(h.yearly_return_pct)} a year against ${pct(h.every_liquid_stock_yearly_pct)}; ${h.losing_years} losing years of ${h.years}; worst fall ${pct(h.worst_fall_pct)}.`}
+      table={{ cols: ["Year", "The rule", "Holding every stock", "Ahead?"], rows: rows.map((r, i) => [r.y, pct(r.v), r.b != null ? pct(r.b) : "–", i < h.years_compared ? (r.b != null && r.v > r.b ? "ahead" : "behind") : "not counted"]) }} before={before}
+      note={fileNote("paper_portfolio_momentum.json", asOf)} values={{ years: rows.length, ahead: h.years_ahead, compared: h.years_compared, yearly: h.yearly_return_pct, bench: h.every_liquid_stock_yearly_pct, worst: h.worst_fall_pct, losing: h.losing_years, strip: strip ? 1 : 0, started: started ?? "" }}
+      after={<p className="pc-under" data-pc="under">About {pct(h.yearly_return_pct)} a year against {pct(h.every_liquid_stock_yearly_pct)}; {h.losing_years} losing years of {h.years}. {started ? `On paper since ${started}.` : "Not tried on paper yet."}</p>}>
+      <div ref={ref}><svg width={w} height={H} viewBox={`0 0 ${w} ${H}`}>
+        <line x1={4} x2={w - 4} y1={y(0)} y2={y(0)} stroke={C.ink3} />
+        {rows.map((r, i) => { const top = Math.min(y(r.v), y(0)), hh = Math.max(1.5, Math.abs(y(r.v) - y(0))), lab = !phone || r.y === best.y || r.y === worst.y; return (
+          <g key={r.y} data-pc="year" data-year={r.y} data-v={r.v} data-b={r.b ?? ""}>
+            <rect className="pc-in" style={{ ["--i" as string]: i * 30 }} x={cx(i) - bw / 2} y={top} width={bw} height={hh} rx={1.5} fill={r.v >= 0 ? C.teal : C.amber} fillOpacity={i < h.years_compared ? 1 : 0.5} />
+            {r.b != null ? <><line x1={cx(i) - sw * 0.4} x2={cx(i) + sw * 0.4} y1={y(r.b)} y2={y(r.b)} stroke={C.page} strokeWidth={5} /><line x1={cx(i) - sw * 0.4} x2={cx(i) + sw * 0.4} y1={y(r.b)} y2={y(r.b)} stroke={C.ink} strokeWidth={2} /></> : null}
+            {lab ? <text x={cx(i)} y={r.v >= 0 ? Math.min(y(r.v), r.b != null ? y(r.b) : H) - 5 : Math.max(y(r.v), r.b != null ? y(r.b) : 0) + 13} textAnchor="middle" className={r.y === best.y || r.y === worst.y ? "pc-strong" : ""} style={{ fontSize: 11 }}>{sgn(r.v)}</text> : null}
+            {!phone || i % 2 === 0 ? <text x={cx(i)} y={H - B + 16} textAnchor="middle" className="pc-muted" style={{ fontSize: 11 }}>’{r.y.slice(2)}</text> : null}
+            {strip ? <rect x={cx(i) - Math.min(9, sw * 0.32)} y={H - 26} width={Math.min(18, sw * 0.64)} height={9} rx={2} data-pc="ahead" data-a={i < h.years_compared ? (r.b != null && r.v > r.b ? "1" : "0") : ""} fill={i >= h.years_compared ? "none" : r.b != null && r.v > r.b ? C.teal : C.amber} stroke={i >= h.years_compared ? C.ink3 : "none"} strokeDasharray={i >= h.years_compared ? "2 2" : undefined} /> : null}
+            <rect x={cx(i) - sw / 2} y={T - 10} width={sw} height={H - T + 10} fill="transparent" {...hit(`${r.y}: the rule ${pct(r.v)}${r.b != null ? `; holding every stock ${pct(r.b)}` : ""}${i >= h.years_compared ? " (part year, not counted)" : ""}`)} />
+          </g>); })}
+        {keyLeft ? <><line x1={4} x2={22} y1={10} y2={10} stroke={C.ink} strokeWidth={2} /><text x={27} y={14} className="pc-strong pc-ptr" data-pc="pointer" style={{ fontSize: 11 }}>holding every stock</text></>
+          : <><line x1={w - 22} x2={w - 4} y1={10} y2={10} stroke={C.ink} strokeWidth={2} /><text x={w - 27} y={14} textAnchor="end" className="pc-strong pc-ptr" data-pc="pointer" style={{ fontSize: 11 }}>holding every stock</text></>}
+        {strip ? <text x={4} y={H - 2} className="pc-muted" style={{ fontSize: 11 }}>teal: ahead of holding that year ({h.years_ahead}); amber: behind ({h.years_compared - h.years_ahead})</text> : null}
       </svg></div>
     </Figure>
   );
