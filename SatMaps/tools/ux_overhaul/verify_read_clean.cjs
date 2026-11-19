@@ -252,7 +252,8 @@ const dayShort = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB
   }
 
   // ---- the read band on the stock card (clean), from a name on this page; classic card has none
-  { const o = await open(1600); await o.p.locator('[data-el=RD-TODO] .tn-sym').first().click().catch(() => {}); await o.p.waitForSelector('[role=dialog] [data-el=RD-BAND]', { timeout: 20000 }).catch(() => {});
+  // (19 Nov 2026: on an evening with no name in the what-to-do card, the card is opened from the first name anywhere on the page; the band check is the same)
+  { const o = await open(1600); const inTodo = await o.p.locator('[data-el=RD-TODO] .tn-sym').count(); await o.p.locator(inTodo ? '[data-el=RD-TODO] .tn-sym' : '[data-el=RD] .tn-sym, main .tn-sym').first().click().catch(() => {}); await o.p.waitForSelector('[role=dialog] [data-el=RD-BAND]', { timeout: 20000 }).catch(() => {});
     const bd2 = await o.p.evaluate(() => { const e = document.querySelector('[role=dialog] [data-el=RD-BAND]'); return e ? { ...e.dataset, word: e.querySelector('[data-el=RD-BAND-WORD]')?.textContent, why: e.querySelector('[data-el=RD-BAND-WHY]')?.textContent, plan: e.querySelector('[data-el=RD-BAND-PLAN]')?.textContent, top: e.getBoundingClientRect().top, dlgTop: e.closest('[role=dialog]').getBoundingClientRect().top } : null; });
     const r = bd2 && by.get(bd2.sym); const cls = r && CLS(r.evidence.tier, r.evidence.tier_class);
     check(!!r && bd2.playbook === r.playbook.id && bd2.market === r.state.market && bd2.word === WORD[cls] && bd2.why === r.playbook.why && eq(bd2.stop, r.plan.stop) && bd2.status === r.plan.status && bd2.top - bd2.dlgTop < 40, 'stock card (clean): read band at the top = the stock\'s row (playbook, market, verdict word, why, plan)', bd2);
