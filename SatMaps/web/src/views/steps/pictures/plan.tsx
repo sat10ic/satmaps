@@ -5,23 +5,24 @@ import { C, Figure, MINUS, clamp, day, fileNote, lin, pct, price, rupees, sgn, u
 
 /* ---------- price chart with the trade drawn on it ---------- */
 export interface TradeDraw { entry: number; stop: number; target: number; shares: number; riskRs: number; aimRs: number; entryLabel: string; reference?: boolean }
-/** zoom: "the trade, close up": the last 30 closes only, so the risk and aim boxes are drawn large */
+/** zoom: "the trade, close up": the last ZOOM_DAYS closes only, so the price scale is the trade's own and the risk and aim boxes are drawn large */
+export const ZOOM_DAYS = 10;
 export function PriceRiskAim({ sym, closes: closes0, dates: dates0, trade, lastDate, tonight, source, before, zoom }: { sym: string; closes: number[]; dates: string[]; trade: TradeDraw | null; lastDate: string | null; tonight: { d: string; close: number }; source: string; before?: ReactNode; zoom?: boolean }) {
   const hit = useHit(); const [ref, W] = useWidth();
-  const closes = zoom ? closes0.slice(-30) : closes0, dates = zoom ? dates0.slice(-30) : dates0;
-  const w = Math.max(300, W), phone = w < 560, H = zoom ? (phone ? 240 : 300) : phone ? 300 : 400, n = closes.length;
+  const closes = zoom ? closes0.slice(-ZOOM_DAYS) : closes0, dates = zoom ? dates0.slice(-ZOOM_DAYS) : dates0;
+  const w = Math.max(300, W), phone = w < 560, H = zoom ? (phone ? 240 : 300) : phone ? 300 : 480, n = closes.length;
   /* layout: price line | boxes (the trade, to the right of today) | labels column (desktop); on a phone the labels sit over the line */
   const labW = phone ? 0 : 220, boxW = phone ? 86 : Math.min(150, Math.max(100, w * 0.12)), bx = w - labW - boxW - 8, plotR = bx - 16;
   /* vertical scale: every close drawn and all three price levels, with padding (nothing clipped) */
   const vals = [...closes, tonight.close, ...(trade ? [trade.entry, trade.stop, trade.target] : [])];
   const lo = Math.min(...vals), hi = Math.max(...vals), padv = (hi - lo) * 0.08 || hi * 0.02 || 1, y = lin(hi + padv, lo - padv, 14, H - 28);
   const x = lin(0, Math.max(1, n - 1), 8, plotR), ends = !!lastDate && lastDate !== tonight.d, hx = ends || !n ? plotR : x(n - 1);
-  const title = zoom ? (trade ? `Close up: ${rupees(trade.riskRs)} at risk, ${rupees(trade.aimRs)} aimed for` : `${sym}: no trade to draw close up`)
+  const title = zoom ? (trade ? `Aim: ${(trade.aimRs / Math.max(1, trade.riskRs)).toFixed(1)} times the risk` : `${sym}: no trade to draw close up`)
     : trade ? `${trade.reference ? "For reference only: " : ""}risk ${rupees(trade.riskRs)} to aim for ${rupees(trade.aimRs)} on ${trade.shares} shares` : `${sym}: no plan tonight, so no trade is drawn`;
   const labs = trade ? spread([{ v: trade.target, t: `first target ${price(trade.target)}`, k: "target" }, { v: trade.entry, t: `${trade.entryLabel} ${price(trade.entry)}`, k: "entry" }, { v: trade.stop, t: `exit below ${price(trade.stop)}`, k: "stop" }].map((l) => ({ ...l, y: y(l.v) })), 16) : [];
   const cid = `pra-${zoom ? "z" : "f"}-${sym.replace(/[^A-Za-z0-9]/g, "")}`;
   return (
-    <Figure pic="price-risk-aim" title={title} how={zoom ? "The same plan, last 30 days only." : "Amber: lost if wrong. Teal: what you aim to make."} alt={`${sym} price, ${n} closes${n ? ` from ${day(dates[0]!)} to ${day(dates[n - 1]!)}` : ""}, tonight's close ${price(tonight.close)} on ${day(tonight.d)}.${trade ? ` ${trade.entryLabel} ${price(trade.entry)}, exit below ${price(trade.stop)}, first target ${price(trade.target)}; ${trade.shares} shares risk ${rupees(trade.riskRs)} to aim for ${rupees(trade.aimRs)}.` : " No plan tonight."}`}
+    <Figure pic="price-risk-aim" title={title} how={zoom ? `Close up: last ${ZOOM_DAYS} days only.` : "Amber: lost if wrong. Teal: the aim."} alt={`${sym} price, ${n} closes${n ? ` from ${day(dates[0]!)} to ${day(dates[n - 1]!)}` : ""}, tonight's close ${price(tonight.close)} on ${day(tonight.d)}.${trade ? ` ${trade.entryLabel} ${price(trade.entry)}, exit below ${price(trade.stop)}, first target ${price(trade.target)}; ${trade.shares} shares risk ${rupees(trade.riskRs)} to aim for ${rupees(trade.aimRs)}.` : " No plan tonight."}`}
       table={{ cols: ["Day", "Close"], rows: [...dates.map((d, i) => [d, price(closes[i]!)]).reverse(), ...(trade ? [["buy", price(trade.entry)], ["exit below", price(trade.stop)], ["first target", price(trade.target)]] : [])] }} before={before}
       note={zoom ? undefined : `${n ? `Line ends ${day(lastDate ?? dates[n - 1]!)} (${source}).` : `No daily prices for ${sym} here; only tonight's close is drawn.`}${ends ? ` Dot: tonight's close, ${day(tonight.d)}.` : ""}`}
       values={{ sym, zoom: zoom ? 1 : 0, lo: Math.min(...vals), hi: Math.max(...vals), closes: n, last: lastDate ?? "", ...(trade ? { entry: trade.entry, stop: trade.stop, target: trade.target, shares: trade.shares, risk: trade.riskRs, aim: trade.aimRs } : {}) }}>
@@ -33,7 +34,7 @@ export function PriceRiskAim({ sym, closes: closes0, dates: dates0, trade, lastD
           <rect x={bx} y={y(trade.entry) + 1} width={boxW} height={Math.max(2, y(trade.stop) - y(trade.entry) - 1)} fill={C.amberSoft} stroke={C.amber} className="pc-in" style={{ ["--i" as string]: 500 }} {...hit(`Risk: ${rupees(trade.riskRs)} if it closes under ${price(trade.stop)} (${trade.shares} shares)`)} />
           <text x={bx + boxW / 2} y={(y(trade.target) + y(trade.entry)) / 2 + 4} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer">aim {rupees(trade.aimRs)}</text>
           <text x={bx + boxW / 2} y={y(trade.stop) - y(trade.entry) > 18 ? (y(trade.entry) + y(trade.stop)) / 2 + 4 : y(trade.stop) + 15} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer">risk {rupees(trade.riskRs)}</text>
-          {phone ? labs.map((l) => <text key={l.k} x={10} y={l.k === "stop" ? l.y + 14 : l.y - 5} className={l.k === "entry" ? "pc-strong" : ""} style={{ fontSize: 11, paintOrder: "stroke", stroke: "var(--dc-page)", strokeWidth: 4, strokeLinejoin: "round" }}>{l.t}</text>)
+          {phone ? labs.map((l) => <text key={l.k} x={10} y={l.k === "stop" ? l.y + 14 : l.y - 5} className={l.k === "entry" ? "pc-strong" : ""} style={{ fontSize: 11, paintOrder: "stroke", stroke: "var(--dc-page)", strokeWidth: 4, strokeLinejoin: "round" }} data-pc="lvl-short">{l.k === "target" ? `target ${price(l.v)}` : l.k === "entry" ? `${/above/.test(trade.entryLabel) ? "buy above" : "buy"} ${price(l.v)}` : `exit ${price(l.v)}`}</text>)
             : labs.map((l) => <text key={l.k} x={bx + boxW + 10} y={l.ly + 4} className={l.k === "entry" ? "pc-strong" : ""}>{l.t}</text>)}
         </> : null}
         <g clipPath={`url(#${cid})`}>
@@ -58,9 +59,9 @@ function spread<T extends { y: number }>(ls: T[], gap: number): (T & { ly: numbe
 export function AccountBar({ capital, position, risk, before }: { capital: number; position: number; risk: number; before?: ReactNode }) {
   const hit = useHit(); const [ref, W] = useWidth();
   const w = Math.max(300, W), H = 96, x = lin(0, capital, 2, w - 2), p = (position / capital) * 100, r = (risk / capital) * 100;
-  const title = `This trade uses ${rupees(position)} of your ${rupees(capital)} (${Math.round(p)} in 100); if wrong you lose ${rupees(risk)} (${r.toFixed(1)} in 100)`;
+  const title = `Uses ${Math.round(p)} in 100 of your account; loses ${r.toFixed(1)} in 100 if wrong`;
   return (
-    <Figure pic="account-bar" title={title} how="The whole bar is your account. Grey: this trade. Amber: lost if wrong." alt={`Account ${rupees(capital)}: this trade uses ${rupees(position)} (${p.toFixed(1)}%); the loss if the exit price is hit is ${rupees(risk)} (${r.toFixed(2)}%).`}
+    <Figure pic="account-bar" title={title} how="One bar: your whole account." alt={`Account ${rupees(capital)}: this trade uses ${rupees(position)} (${p.toFixed(1)}%); the loss if the exit price is hit is ${rupees(risk)} (${r.toFixed(2)}%).`}
       table={{ cols: ["Part", "Rupees", "Of the account"], rows: [["Account", rupees(capital), "100%"], ["This trade", rupees(position), `${p.toFixed(1)}%`], ["Lost if wrong", rupees(risk), `${r.toFixed(2)}%`]] }} before={before} values={{ capital, position, risk }}>
       <div ref={ref}><svg width={w} height={H} viewBox={`0 0 ${w} ${H}`}>
         <rect x={x(0)} y={28} width={x(capital) - x(0)} height={30} fill={C.greySoft} {...hit(`Your account: ${rupees(capital)}`)} />
@@ -86,27 +87,29 @@ export function PathFan({ shape, before }: { shape: PileShape | null; before?: R
   }
   const p10 = f.p10 as number[], p25 = f.p25 as number[], p50 = f.p50 as number[], p75 = f.p75 as number[], p90 = f.p90 as number[], stop = Number(f.stop_level_per_100 ?? -100), days = p50.map((_, i) => i);
   const out = losersOutOf(f), mw = MKT[shape.state] ?? shape.state;
-  const w = Math.max(300, W), H = 280, lo = Math.min(...p10, stop, 0), hiAll = Math.max(...p90), hi = Math.min(hiAll, Math.max(100, Math.max(...p75) + 60));   // fable: the light band's top is cut so the loss side stays readable; the table keeps every value
-  const x = lin(0, days.length - 1, 40, w - 110), y = lin(hi, lo, 14, H - 46);
+  const w = Math.max(300, W), phone = w < 560, H = 280, lo = Math.min(...p10, stop, 0), hiAll = Math.max(...p90), hi = Math.min(hiAll, Math.max(100, Math.max(...p75) + 60));   // fable: the light band's top is cut so the loss side stays readable; the table keeps every value
+  const x = lin(0, days.length - 1, 40, phone ? w - 10 : w - 110), y = lin(hi, lo, 14, H - 46), halo = { paintOrder: "stroke", stroke: "var(--dc-page)", strokeWidth: 4, strokeLinejoin: "round" } as const;
   const area = (a: number[], b: number[]) => `${a.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join("")}${[...b].reverse().map((v, i) => `L${x(b.length - 1 - i)},${y(v)}`).join("")}Z`;
   const title = `After a buy like this, the middle trade reached the exit price within ${firstAt(p50, stop + 5) ?? days.length - 1} sessions${out ? `; ${Math.round(out.pct)} of 100 losers were out within ${out.n}` : ""}`;
   return (
-    <Figure pic="path-fan" title={title} how="Line: the middle trade. Dark band: half of trades. Light band: most." howMore={`${ROUTING_NOTE} ${shape.name}, ${mw} markets. A trade that has exited keeps its result from then on; after the 0.40% cost.`}
+    <Figure pic="path-fan" title={title} how="Line: the middle trade. Coloured band: half of trades (amber = losing). Grey: most." howMore={`${ROUTING_NOTE} ${shape.name}, ${mw} markets. A trade that has exited keeps its result from then on; after the 0.40% cost.`}
       alt={`Rupees per ₹100 risked after a ${shape.name} buy in ${mw} markets, sessions 0 to ${days.length - 1} (${cell!.trades} trades): middle path ${p50.map((v) => Math.round(v)).join(", ")}; exit price at ${rupees(stop)}.${out ? ` ${Math.round(out.pct)} of 100 losing trades were out within ${out.n} sessions.` : ""}`}
       table={{ cols: ["Session", "Middle", "Half: low", "Half: high", "Most: low", "Most: high", "Still open, of 100"], rows: days.map((d) => [d, sgn(p50[d]!, 1), sgn(p25[d]!, 1), sgn(p75[d]!, 1), sgn(p10[d]!, 1), sgn(p90[d]!, 1), (f.open_pct as number[])?.[d] ?? "–"]) }} before={before} extra={sw}
       note={shapeNote(shape)} values={{ kind: shape.id, state: shape.state, which: allStocks ? "all" : "seasoned", trades: cell!.trades, out_n: out?.n ?? "", out_pct: out?.pct ?? "", asof: shape.asOf ?? "" }}>
       <div ref={ref}><svg width={w} height={H} viewBox={`0 0 ${w} ${H}`}>
         <defs><clipPath id={`fan-${shape.id}`}><rect x={0} y={12} width={w} height={H - 30} /></clipPath></defs>
-        <g clipPath={`url(#fan-${shape.id})`}><path d={area(p10, p90)} fill={C.greySoft} className="pc-in" /></g>
-        {hiAll > hi ? <text x={x(days.length - 1)} y={24} textAnchor="end" className="pc-muted">the best trades go higher, up to {rupees(hiAll)}</text> : null}<path d={area(p25, p75)} fill={C.grey} fillOpacity={0.6} className="pc-in" style={{ ["--i" as string]: 200 }} />
-        <line x1={x(0)} x2={x(days.length - 1)} y1={y(0)} y2={y(0)} stroke={C.ink3} /><text x={w - 104} y={y(0) + 4} className="pc-muted">bought (₹0)</text>
+        <clipPath id={`fan-up-${shape.id}`}><rect x={0} y={0} width={w} height={y(0)} /></clipPath><clipPath id={`fan-dn-${shape.id}`}><rect x={0} y={y(0)} width={w} height={H} /></clipPath>
+        <g clipPath={`url(#fan-${shape.id})`}><path d={area(p10, p90)} fill={C.greySoft} fillOpacity={0.55} className="pc-in" /></g>
+        {hiAll > hi ? <text x={x(days.length - 1)} y={24} textAnchor="end" className="pc-muted">the best trades go higher, up to {rupees(hiAll)}</text> : null}{/* half of trades: teal where it sits above the buy price, amber where it sits below */}
+        <g className="pc-in" style={{ ["--i" as string]: 200 }}><path d={area(p25, p75)} fill={C.tealSoft} stroke={C.teal} strokeWidth={0.75} clipPath={`url(#fan-up-${shape.id})`} data-pc="fan-gain" /><path d={area(p25, p75)} fill={C.amberSoft} stroke={C.amber} strokeWidth={0.75} clipPath={`url(#fan-dn-${shape.id})`} data-pc="fan-loss" /></g>
+        <line x1={x(0)} x2={x(days.length - 1)} y1={y(0)} y2={y(0)} stroke={C.ink3} />{phone ? <text x={w - 14} y={y(0) - 5} textAnchor="end" className="pc-muted" style={halo}>bought (₹0)</text> : <text x={w - 104} y={y(0) + 4} className="pc-muted">bought (₹0)</text>}
         <text x={4} y={y(0) - 8} className="pc-muted">gain ↑</text><text x={4} y={y(0) + 16} className="pc-muted">loss ↓</text>
         {(() => { const i = Math.min(days.length - 1, 12); return <><text x={x(i)} y={Math.max(30, y(p75[i]!) + 14)} textAnchor="middle" className="pc-strong" style={{ fontSize: 11 }}>half of trades</text>
-          <text x={x(i)} y={Math.max(28, y(Math.min(hi, p90[i]!)) + 14)} textAnchor="middle" className="pc-muted" style={{ fontSize: 11 }}>most trades</text></>; })()}
+          {phone && hiAll > hi ? null : <text x={x(i)} y={Math.max(28, y(Math.min(hi, p90[i]!)) + 14)} textAnchor="middle" className="pc-muted" style={{ fontSize: 11 }}>most trades</text>}</>; })()}
         <line x1={x(0)} x2={x(days.length - 1)} y1={y(stop)} y2={y(stop)} stroke={C.amber} strokeWidth={1.5} strokeDasharray="4 3" />
-        <text x={w - 104} y={y(stop) + 4} className="pc-strong">exit price if wrong</text>
+        {phone ? <text x={w - 14} y={y(stop) - 6} textAnchor="end" className="pc-strong" style={halo}>exit price if wrong</text> : <text x={w - 104} y={y(stop) + 4} className="pc-strong">exit price if wrong</text>}
         <path d={p50.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join("")} fill="none" stroke={C.ink} strokeWidth={2.5} className="pc-in" style={{ ["--i" as string]: 400 }} />
-        {out ? <><line x1={x(out.n)} x2={x(out.n)} y1={y(stop) - 8} y2={y(stop) + 8} stroke={C.ink} strokeWidth={2} /><text x={x(out.n) + 6} y={Math.min(H - 10, y(lo) + 16)} className="pc-strong pc-ptr" data-pc="pointer">↑ most losers are out within {out.n} sessions</text></> : null}
+        {out ? <><line x1={x(out.n)} x2={x(out.n)} y1={y(stop) - 8} y2={y(stop) + 8} stroke={C.ink} strokeWidth={2} /><text x={x(out.n) + 6} y={Math.min(H - 10, y(lo) + 16)} className="pc-strong pc-ptr" data-pc="pointer">{phone ? `↑ most losers out by session ${out.n}` : `↑ most losers are out within ${out.n} sessions`}</text></> : null}
         {days.map((d) => <rect key={d} x={x(d) - 6} y={14} width={12} height={H - 42} fill="transparent" {...hit(`Session ${d}: middle ${rupees(p50[d]!)}; half between ${rupees(p25[d]!)} and ${rupees(p75[d]!)}`)} />)}
         <text x={x(0)} y={H - 6} className="pc-muted">buy</text><text x={x(days.length - 1)} y={H - 6} textAnchor="end" className="pc-muted">session {days.length - 1}</text>
       </svg></div>

@@ -184,7 +184,7 @@ export function Step4({ D, sym }: { D: StepData; sym: string | null }) {
   return (<>
     <Answer word={c.st.status} tone={c.st.tone}>{c.sym}: {c.st.reason.charAt(0).toLowerCase() + c.st.reason.slice(1)}</Answer>
     <div className="st-plan">
-      <div className="st-plan-l"><PriceRiskAim {...pa} />{drawTrade ? <PriceRiskAim {...pa} zoom /> : null}</div>
+      <div className="st-plan-l"><PriceRiskAim {...pa} /></div>
       <aside className="st-box-col">
         <div className="st-box" data-el="ST-BOX" data-sym={c.sym}>
           <h2>{act ? (c.st.status === "Watch" ? "Plan (watch only)" : "Plan for tomorrow") : "No plan tonight"}</h2>
@@ -192,18 +192,19 @@ export function Step4({ D, sym }: { D: StepData; sym: string | null }) {
           {t && (act || has) ? <dl>
             <div data-k="entry"><dt>{plan.entry_kind === "NEXT_OPEN" ? "Buy at next open, about" : "Buy above"}</dt><dd>{price(t.entry)}</dd></div>
             <div data-k="stop"><dt>Exit below</dt><dd>{price(t.stop)}</dd></div>
-            <div data-k="shares"><dt>Shares and rupees at risk</dt><dd>{t.shares} shares · {rupees(t.riskRs)}</dd></div>
+            <div data-k="shares"><dt>Shares, rupees at risk</dt><dd>{t.shares} shares · {rupees(t.riskRs)}</dd></div>
           </dl> : null}
           {act && t ? <><button type="button" className="st-copy" data-el="ST-COPY" onClick={() => { void copyText(orderText(c.sym, r, c.st.status, c.st.reason, session, cap)).then((ok) => setCopied(ok ? "Copied: plain text only, no order placed." : "Could not copy here.")); }}>Copy order</button>
             <p className="st-copied" role="status" data-el="ST-COPIED">{copied ?? "Text only; places no order."}</p></> : null}
           {stt && typeof stt.hit_within_3_pct === "number" ? <p className="st-hit" data-el="ST-HIT" data-pct={stt.hit_within_3_pct} data-hits={stt.hits} data-tries={stt.entries}>Exits this tight were hit within three days {Math.round(stt.hit_within_3_pct)} of 100 times here ({stt.hits} of {stt.entries}).</p> : null}
         </div>
-        <DotPile shape={shape} compact />
+        {t ? <AccountBar capital={cap} position={Number(plan.position_rs)} risk={t.riskRs} /> : null}
       </aside>
     </div>
+    {/* second row: the trade at its own scale, beside how plans like it ended */}
+    <div className={`st-plan2${drawTrade ? "" : " one"}`} data-el="ST-PLAN2">{drawTrade ? <PriceRiskAim {...pa} zoom /> : null}<DotPile shape={shape} compact /></div>
     {t ? <div className="st-whys">
       <Why q="What usually happens next?" open><PathFan shape={shape} /></Why>
-      <Why q="How much of my money?" open><AccountBar capital={cap} position={Number(plan.position_rs)} risk={t.riskRs} /></Why>
       {pe ? <Why q="Is its group and the market behind it?"><PeerRow sym={c.sym} {...pe} asOf={D.gh?._meta?.session} prices={D.dd?.prices} />
         <p className="st-real" data-el="ST-MKT">The market: {Math.round(Number(D.P.market.breadth_pct_above_50d_average))} of 100 stocks in an uptrend ({marketWord(D.P.market.state)}).</p></Why> : null}
       <Why q="When would the plan change?"><PlanTimeline rules={M.rulesOf(r)} horizon={40} />

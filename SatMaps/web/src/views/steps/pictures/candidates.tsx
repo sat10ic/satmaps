@@ -133,13 +133,24 @@ export function DotPile({ shape, before, compact }: { shape: PileShape | null; b
       <Figure pic="dot-pile" title={sentence} how="Each dot: 2 in 100 past trades of this kind." howMore={`${ROUTING_NOTE} ${shape.name}, ${mw} markets, ${which}, ${cell!.trades} trades.`}
         alt={`${sentence}. ${q.length} dots, ${which}, ${cell!.trades} trades of ${shape.name} in ${mw} markets.`} table={{ cols: ["Dot (percentile)", "Rupees per ₹100 risked"], rows: q.map((v, i) => [`${2 * i + 1}`, sgn(v, 1)]) }}
         note={shapeNote(shape)} values={{ kind: shape.id, state: shape.state, which: allStocks ? "all" : "seasoned", trades: cell!.trades, lost, avg, dots: q.length, compact: 1, asof: shape.asOf ?? "" }}>
-        <div ref={ref}><svg width={w} height={H} viewBox={`0 0 ${w} ${H}`}>
+        <div ref={ref}>{w >= 280 ? (() => {   /* room to pile: the same dots stacked, so the heap of stopped trades is seen as a heap */
+          const xw = lin(lo, hi, 14, w - 14), bin = (hi - lo) / Math.max(24, Math.floor(w / 12)), st = new Map<number, number>();
+          const pos = q.map((v) => { const b2 = Math.round((v - lo) / bin), k = st.get(b2) ?? 0; st.set(b2, k + 1); return { v, b: b2, k }; });
+          const maxK = Math.max(...st.values()), step = clamp(230 / maxK, 5, 11), r = step / 2 - 0.5, Hp = Math.round(maxK * step + 64), base = Hp - 44, top = [...st.entries()].sort((m, n2) => n2[1] - m[1])[0]!, tx = xw(lo + top[0] * bin), full = q.filter((v) => v <= -90).length * 2;   // each dot is 2 in 100; "the whole risk" = ₹90 or more of every ₹100 risked
+          return <svg width={w} height={Hp} viewBox={`0 0 ${w} ${Hp}`} data-pc="pile-stacked">
+            <line x1={14} x2={w - 14} y1={base + 1} y2={base + 1} stroke={C.line} /><line x1={xw(0)} x2={xw(0)} y1={base - 8} y2={base + 6} stroke={C.ink} strokeWidth={2} /><text x={Math.abs(xw(avg) - xw(0)) < 16 ? xw(0) + 5 : xw(0)} y={base + 18} textAnchor={Math.abs(xw(avg) - xw(0)) < 16 ? "start" : "middle"} className="pc-strong">₹0</text>
+            <text x={14} y={base + 18} className="pc-muted">← lost</text><text x={w - 14} y={base + 18} textAnchor="end" className="pc-muted">gained →</text>
+            {pos.map((d, i) => <circle key={i} className="pc-in" style={{ ["--i" as string]: i * 14 }} cx={xw(lo + d.b * bin)} cy={base - r - 1 - d.k * step} r={r} fill={d.v < 0 ? C.amber : C.teal} {...hit(`2 in 100 trades: ${rupees(d.v)} per ₹100 risked`)} />)}
+            <text x={tx + 14} y={Math.max(14, base - top[1] * step + 12)} className="pc-strong pc-ptr" data-pc="pointer" data-full={full}>← lost the whole risk: {full} in 100</text>
+            <line x1={xw(avg)} x2={xw(avg)} y1={base + 2} y2={base + 26} stroke={C.ink} strokeWidth={2.5} />
+            <text x={xw(avg) + 5} y={Hp - 4} className="pc-strong pc-ptr" data-pc="pointer">average {rupees(avg)}</text>
+          </svg>; })() : <svg width={w} height={H} viewBox={`0 0 ${w} ${H}`}>
           <line x1={x(0)} x2={x(0)} y1={14} y2={38} stroke={C.ink} strokeWidth={1.5} />
           {q.map((v, i) => <circle key={i} cx={x(v)} cy={yy} r={4.5} fill={v < 0 ? C.amber : C.teal} fillOpacity={0.55} {...hit(`2 in 100 trades: ${rupees(v)} per ₹100 risked`)} />)}
           <line x1={x(avg)} x2={x(avg)} y1={30} y2={42} stroke={C.ink} strokeWidth={2.5} />
           <text x={x(0) + 4} y={10} className="pc-muted">₹0</text>
           {(() => { const lbl = `average ${rupees(avg)}`, fitsLeft = x(avg) - 4 - tw(lbl) >= 2; return <text x={fitsLeft ? x(avg) - 4 : x(avg) + 4} y={H - 2} textAnchor={fitsLeft ? "end" : "start"} className="pc-strong pc-ptr" data-pc="pointer">{lbl}</text>; })()}
-        </svg></div>
+        </svg>}</div>
       </Figure>
     );
   }
