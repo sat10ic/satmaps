@@ -6,6 +6,7 @@
    3. lib/bars loadBars (bars/, ipo_series/, ep_series/, rts_ohlc.json) real closes, which may end before the session (the face says so).
    null = no daily prices for the stock here. */
 import { loadBars } from "@/lib/bars";
+import type { Bars } from "./pictures/candles";
 
 export interface Closes { closes: number[]; dates: string[]; source: string; last: string }
 type SeriesFile = { d?: string[]; c?: number[] };
@@ -33,4 +34,25 @@ export function loadCloses(sym: string, close: number, session: string, n = 120)
     return null;
   })();
   cache.set(key, p); return p;
+}
+
+/* ---- daily candles (20 Nov 2026). Order tried: step_bars.json (tracked: tonight's shortlist stocks, adjusted for bonus and split days),
+   data_fresh/candles/<S>.json (this copy: every stock of tonight's read, same builder), bars/<S>.json (raw NSE daily file) when it ends on the session.
+   null = no candles for the stock here; the picture then falls back to the closing line and says so. */
+type BarsFile = { d?: string[]; n?: number; o: number[]; h: number[]; l: number[]; c: number[]; v: number[] };
+let stepBars: Promise<{ _meta?: { session?: string; dates?: string[] }; rows?: Record<string, BarsFile> } | null> | null = null;
+const candleCache = new Map<string, Promise<Bars | null>>();
+const okBars = (b: BarsFile | null | undefined, d: string[] | undefined, session: string) => !!b && !!d && d.length >= 2 && d.length === b.c.length && b.o.length === d.length && b.h.length === d.length && b.l.length === d.length && b.v.length === d.length && d[d.length - 1] === session;
+export function loadCandles(sym: string, session: string): Promise<Bars | null> {
+  const key = `${sym}|${session}`, hit = candleCache.get(key); if (hit) return hit;
+  const p = (async (): Promise<Bars | null> => {
+    stepBars ??= get("/data/step_bars.json"); const sb = await stepBars, r = sb?.rows?.[sym], cal = sb?._meta?.dates;
+    if (r) { const d = r.d ?? (cal && r.n ? cal.slice(-r.n) : undefined); if (okBars(r, d, session)) return { d: d!, o: r.o, h: r.h, l: r.l, c: r.c, v: r.v, source: "NSE daily file, adjusted for splits and bonuses" }; }
+    const s = encodeURIComponent(sym), f = await get<BarsFile & { session?: string }>(`/data_fresh/candles/${s}.json`);
+    if (okBars(f, f?.d, session)) return { d: f!.d!, o: f!.o, h: f!.h, l: f!.l, c: f!.c, v: f!.v, source: "NSE daily file, adjusted for splits and bonuses" };
+    const raw = await get<BarsFile>(`/data/bars/${s}.json`);
+    if (okBars(raw, raw?.d, session)) return { d: raw!.d!, o: raw!.o, h: raw!.h, l: raw!.l, c: raw!.c, v: raw!.v, source: "NSE daily file, not adjusted for splits" };
+    return null;
+  })();
+  candleCache.set(key, p); return p;
 }

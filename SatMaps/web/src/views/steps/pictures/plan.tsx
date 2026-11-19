@@ -2,49 +2,68 @@
 import { useState, type ReactNode } from "react";
 import { ROUTING_NOTE, shapeNote, type PileShape } from "./candidates";
 import { C, Figure, MINUS, clamp, day, fileNote, lin, pct, price, rupees, sgn, useHit, useWidth } from "./kit";
+import { Averages, Candles, MAS, Volume, sma, volumeTimes, type Bars } from "./candles";
 
 /* ---------- price chart with the trade drawn on it ---------- */
 export interface TradeDraw { entry: number; stop: number; target: number; shares: number; riskRs: number; aimRs: number; entryLabel: string; reference?: boolean }
 /** zoom: "the trade, close up": the last ZOOM_DAYS closes only, so the price scale is the trade's own and the risk and aim boxes are drawn large */
 export const ZOOM_DAYS = 10;
-export function PriceRiskAim({ sym, closes: closes0, dates: dates0, trade, lastDate, tonight, source, before, zoom }: { sym: string; closes: number[]; dates: string[]; trade: TradeDraw | null; lastDate: string | null; tonight: { d: string; close: number }; source: string; before?: ReactNode; zoom?: boolean }) {
+/** days drawn on the full chart when the stock has candles */
+export const SHOW_DAYS = 110;
+/** and on a phone, where 110 candles would be under 2 px each */
+export const SHOW_PHONE = 60;
+export function PriceRiskAim({ sym, closes: closes0, dates: dates0, trade, lastDate, tonight, source, before, zoom, bars, usualPct }: { sym: string; closes: number[]; dates: string[]; trade: TradeDraw | null; lastDate: string | null; tonight: { d: string; close: number }; source: string; before?: ReactNode; zoom?: boolean; bars?: Bars | null; usualPct?: number | null }) {
   const hit = useHit(); const [ref, W] = useWidth();
-  const closes = zoom ? closes0.slice(-ZOOM_DAYS) : closes0, dates = zoom ? dates0.slice(-ZOOM_DAYS) : dates0;
-  const w = Math.max(300, W), phone = w < 560, H = zoom ? (phone ? 240 : 300) : phone ? 300 : 480, n = closes.length;
-  /* layout: price line | boxes (the trade, to the right of today) | labels column (desktop); on a phone the labels sit over the line */
+  /* candles when the stock has them (open, high, low, close, volume); the closing line only as the fallback, and the face then says so */
+  const w = Math.max(300, W), phone = w < 560;
+  const B = bars && bars.c.length >= 2 ? bars : null, k0 = B ? Math.max(0, B.c.length - (zoom ? ZOOM_DAYS : phone ? SHOW_PHONE : SHOW_DAYS)) : 0;
+  const closes = B ? B.c.slice(k0) : zoom ? closes0.slice(-ZOOM_DAYS) : closes0, dates = B ? B.d.slice(k0) : zoom ? dates0.slice(-ZOOM_DAYS) : dates0, last = B ? B.d[B.d.length - 1]! : lastDate;
+  const H = zoom ? (phone ? 240 : 300) : phone ? 300 : 480, n = closes.length, VH = B ? (phone ? 40 : zoom ? 44 : 64) : 0, HT = B ? H - 18 + VH + 22 : H;
+  /* layout: price panel | boxes (the trade, to the right of today) | labels column (desktop); on a phone the labels sit over the chart. Volume sits under the price panel on the same days. */
   const labW = phone ? 0 : 220, boxW = phone ? 86 : Math.min(150, Math.max(100, w * 0.12)), bx = w - labW - boxW - 8, plotR = bx - 16;
-  /* vertical scale: every close drawn and all three price levels, with padding (nothing clipped) */
-  const vals = [...closes, tonight.close, ...(trade ? [trade.entry, trade.stop, trade.target] : [])];
+  /* vertical scale: every high, low and close drawn and all three price levels, with padding (nothing clipped) */
+  const vals = [...closes, ...(B ? [...B.h.slice(k0), ...B.l.slice(k0)] : []), tonight.close, ...(trade ? [trade.entry, trade.stop, trade.target] : [])];
   const lo = Math.min(...vals), hi = Math.max(...vals), padv = (hi - lo) * 0.08 || hi * 0.02 || 1, y = lin(hi + padv, lo - padv, 14, H - 28);
-  const x = lin(0, Math.max(1, n - 1), 8, plotR), ends = !!lastDate && lastDate !== tonight.d, hx = ends || !n ? plotR : x(n - 1);
+  const cwid = (plotR - 8) / Math.max(1, n), bw = Math.max(1.5, Math.min(14, cwid * 0.66)), x = B ? (i: number) => 8 + cwid * (i + 0.5) : lin(0, Math.max(1, n - 1), 8, plotR), ends = !!last && last !== tonight.d, hx = ends || !n ? plotR : x(n - 1);
+  const stopMoves = trade && usualPct && usualPct > 0 ? ((trade.entry - trade.stop) / trade.entry) * 100 / usualPct : null, vt = B ? volumeTimes(B) : null;
+  /* how stretched tonight's close is from its 20-day average, in the stock's own usual daily moves (late entries are bought far above it) */
+  const m20 = B ? sma(B.c, 20)[B.c.length - 1] ?? null : null, stretch = m20 != null && usualPct && usualPct > 0 ? ((tonight.close - m20) / m20) * 100 / usualPct : null;
   const title = zoom ? (trade ? `Aim: ${(trade.aimRs / Math.max(1, trade.riskRs)).toFixed(1)} times the risk` : `${sym}: no trade to draw close up`)
     : trade ? `${trade.reference ? "For reference only: " : ""}risk ${rupees(trade.riskRs)} to aim for ${rupees(trade.aimRs)} on ${trade.shares} shares` : `${sym}: no plan tonight, so no trade is drawn`;
   const labs = trade ? spread([{ v: trade.target, t: `first target ${price(trade.target)}`, k: "target" }, { v: trade.entry, t: `${trade.entryLabel} ${price(trade.entry)}`, k: "entry" }, { v: trade.stop, t: `exit below ${price(trade.stop)}`, k: "stop" }].map((l) => ({ ...l, y: y(l.v) })), 16) : [];
-  const cid = `pra-${zoom ? "z" : "f"}-${sym.replace(/[^A-Za-z0-9]/g, "")}`;
+  const cid = `pra-${zoom ? "z" : "f"}-${sym.replace(/[^A-Za-z0-9]/g, "")}`, lastHigh = B ? B.h[B.h.length - 1]! : tonight.close, vTop = H - 18;
   return (
-    <Figure pic="price-risk-aim" title={title} how={zoom ? `Close up: last ${ZOOM_DAYS} days only.` : "Amber: lost if wrong. Teal: the aim."} alt={`${sym} price, ${n} closes${n ? ` from ${day(dates[0]!)} to ${day(dates[n - 1]!)}` : ""}, tonight's close ${price(tonight.close)} on ${day(tonight.d)}.${trade ? ` ${trade.entryLabel} ${price(trade.entry)}, exit below ${price(trade.stop)}, first target ${price(trade.target)}; ${trade.shares} shares risk ${rupees(trade.riskRs)} to aim for ${rupees(trade.aimRs)}.` : " No plan tonight."}`}
-      table={{ cols: ["Day", "Close"], rows: [...dates.map((d, i) => [d, price(closes[i]!)]).reverse(), ...(trade ? [["buy", price(trade.entry)], ["exit below", price(trade.stop)], ["first target", price(trade.target)]] : [])] }} before={before}
-      note={zoom ? undefined : `${n ? `Line ends ${day(lastDate ?? dates[n - 1]!)} (${source}).` : `No daily prices for ${sym} here; only tonight's close is drawn.`}${ends ? ` Dot: tonight's close, ${day(tonight.d)}.` : ""}`}
-      values={{ sym, zoom: zoom ? 1 : 0, lo: Math.min(...vals), hi: Math.max(...vals), closes: n, last: lastDate ?? "", ...(trade ? { entry: trade.entry, stop: trade.stop, target: trade.target, shares: trade.shares, risk: trade.riskRs, aim: trade.aimRs } : {}) }}>
-      <div ref={ref}><svg width={w} height={H} viewBox={`0 0 ${w} ${H}`}>
-        <defs><clipPath id={cid}><rect x={0} y={8} width={plotR + 4} height={H - 30} /></clipPath></defs>
+    <Figure pic="price-risk-aim" title={title} how={zoom ? `Close up: last ${ZOOM_DAYS} days only.` : B ? "One candle a day: teal rose, amber fell. Boxes: risk and aim." : "Amber: lost if wrong. Teal: the aim."}
+      alt={`${sym} ${B ? "daily candles" : "closing price"}, ${n} days${n ? ` from ${day(dates[0]!)} to ${day(dates[n - 1]!)}` : ""}, tonight's close ${price(tonight.close)} on ${day(tonight.d)}.${trade ? ` ${trade.entryLabel} ${price(trade.entry)}, exit below ${price(trade.stop)}, first target ${price(trade.target)}; ${trade.shares} shares risk ${rupees(trade.riskRs)} to aim for ${rupees(trade.aimRs)}.` : " No plan tonight."}${stopMoves != null ? ` The exit is ${stopMoves.toFixed(1)} usual daily moves under the buy price.` : ""}${vt != null ? ` Today's volume was ${vt.toFixed(1)} times its 50-day average.` : ""}${stretch != null ? ` Tonight's close is ${Math.abs(stretch).toFixed(1)} usual daily moves ${stretch >= 0 ? "above" : "below"} its 20-day average.` : ""}`}
+      table={B ? { cols: ["Day", "Open", "High", "Low", "Close", "Volume"], rows: [...dates.map((d, i) => [d, price(B.o[k0 + i]!), price(B.h[k0 + i]!), price(B.l[k0 + i]!), price(B.c[k0 + i]!), B.v[k0 + i]!.toLocaleString("en-IN")]).reverse(), ...(trade ? [["buy", price(trade.entry), "", "", "", ""], ["exit below", price(trade.stop), "", "", "", ""], ["first target", price(trade.target), "", "", "", ""]] : [])] }
+        : { cols: ["Day", "Close"], rows: [...dates.map((d, i) => [d, price(closes[i]!)]).reverse(), ...(trade ? [["buy", price(trade.entry)], ["exit below", price(trade.stop)], ["first target", price(trade.target)]] : [])] }} before={before}
+      note={zoom ? undefined : `${n ? `${B ? "Candles end" : "Line ends"} ${day(last ?? dates[n - 1]!)} (${B ? B.source : source}).` : `No daily prices for ${sym} here; only tonight's close is drawn.`}${ends ? ` Dot: tonight's close, ${day(tonight.d)}.` : ""}${B || !n ? "" : " No candles for this stock here: closes only."}`}
+      values={{ sym, zoom: zoom ? 1 : 0, lo: Math.min(...vals), hi: Math.max(...vals), closes: n, candles: B ? n : 0, last: last ?? "", ...(stopMoves != null ? { stopmoves: stopMoves.toFixed(2) } : {}), ...(vt != null ? { voltimes: vt.toFixed(2) } : {}), ...(stretch != null ? { stretch: stretch.toFixed(2) } : {}), ...(trade ? { entry: trade.entry, stop: trade.stop, target: trade.target, shares: trade.shares, risk: trade.riskRs, aim: trade.aimRs } : {}) }}>
+      <div ref={ref}><svg width={w} height={HT} viewBox={`0 0 ${w} ${HT}`}>
+        <defs><clipPath id={cid}><rect x={0} y={8} width={plotR + 4} height={H - 32} /></clipPath></defs>
         {trade ? <>
           {[trade.target, trade.entry, trade.stop].map((v, i) => <line key={i} x1={8} x2={bx + boxW} y1={y(v)} y2={y(v)} stroke={i === 1 ? C.ink : i === 0 ? C.teal : C.amber} strokeWidth={i === 1 ? 1.5 : 1} strokeDasharray={i === 1 ? undefined : "4 3"} />)}
           <rect x={bx} y={y(trade.target)} width={boxW} height={Math.max(1, y(trade.entry) - y(trade.target) - 1)} fill={C.tealSoft} stroke={C.teal} className="pc-in" style={{ ["--i" as string]: 700 }} {...hit(`Aim: ${rupees(trade.aimRs)} if it reaches ${price(trade.target)} (${trade.shares} shares)`)} />
-          <rect x={bx} y={y(trade.entry) + 1} width={boxW} height={Math.max(2, y(trade.stop) - y(trade.entry) - 1)} fill={C.amberSoft} stroke={C.amber} className="pc-in" style={{ ["--i" as string]: 500 }} {...hit(`Risk: ${rupees(trade.riskRs)} if it closes under ${price(trade.stop)} (${trade.shares} shares)`)} />
+          <rect x={bx} y={y(trade.entry) + 1} width={boxW} height={Math.max(2, y(trade.stop) - y(trade.entry) - 1)} fill={C.amberSoft} stroke={C.amber} className="pc-in" style={{ ["--i" as string]: 500 }} data-pc="risk-box" {...hit(`Risk: ${rupees(trade.riskRs)} if it closes under ${price(trade.stop)} (${trade.shares} shares)`)} />
           <text x={bx + boxW / 2} y={(y(trade.target) + y(trade.entry)) / 2 + 4} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer">aim {rupees(trade.aimRs)}</text>
           <text x={bx + boxW / 2} y={y(trade.stop) - y(trade.entry) > 18 ? (y(trade.entry) + y(trade.stop)) / 2 + 4 : y(trade.stop) + 15} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer">risk {rupees(trade.riskRs)}</text>
           {phone ? labs.map((l) => <text key={l.k} x={10} y={l.k === "stop" ? l.y + 14 : l.y - 5} className={l.k === "entry" ? "pc-strong" : ""} style={{ fontSize: 11, paintOrder: "stroke", stroke: "var(--dc-page)", strokeWidth: 4, strokeLinejoin: "round" }} data-pc="lvl-short">{l.k === "target" ? `target ${price(l.v)}` : l.k === "entry" ? `${/above/.test(trade.entryLabel) ? "buy above" : "buy"} ${price(l.v)}` : `exit ${price(l.v)}`}</text>)
             : labs.map((l) => <text key={l.k} x={bx + boxW + 10} y={l.ly + 4} className={l.k === "entry" ? "pc-strong" : ""}>{l.t}</text>)}
+          {!phone && stopMoves != null ? <text x={bx + boxW + 10} y={labs.find((l) => l.k === "stop")!.ly + 20} className="pc-muted" data-pc="stop-moves" style={{ fontSize: 11 }}>{stopMoves.toFixed(1)} usual daily moves away</text> : null}
         </> : null}
-        <g clipPath={`url(#${cid})`}>
-          {n > 1 ? <path className="pc-in" d={closes.map((c, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(c).toFixed(1)}`).join("")} fill="none" stroke={C.ink2} strokeWidth={1.5} /> : null}
-        </g>
-        {n > 1 ? closes.map((c, i) => <rect key={i} x={x(i) - plotR / n / 2} y={10} width={Math.max(2, plotR / n)} height={H - 38} fill="transparent" {...hit(`${day(dates[i]!)}: ${price(c)}`)} />) : null}
-        <circle cx={hx} cy={y(tonight.close)} r={5} fill={C.ink} stroke={C.page} strokeWidth={2} {...hit(`Tonight (${day(tonight.d)}): ${price(tonight.close)}`)} />
-        <text x={hx - 10} y={y(tonight.close) - 15} textAnchor="end" className="pc-strong pc-ptr" data-pc="pointer" style={{ paintOrder: "stroke", stroke: "var(--dc-page)", strokeWidth: 5, strokeLinejoin: "round" }}>you are here</text>
-        {n ? <><text x={8} y={H - 8} className="pc-muted">{day(dates[0]!)}</text><text x={x(n - 1)} y={H - 8} textAnchor="end" className="pc-muted">{day(dates[n - 1]!)}</text></> : null}
-      </svg></div>
+        {B ? <><g clipPath={`url(#${cid})`}><Averages b={B} k0={k0} x={x} y={y} /></g><Candles b={B} k0={k0} x={x} y={y} bw={bw} />
+            <Volume b={B} k0={k0} x={x} bw={bw} top={vTop} height={VH} />
+            <text x={plotR + 10} y={vTop + VH - 4} className="pc-muted" data-pc="vol-label" style={{ fontSize: 11 }}>{phone || vt == null ? "volume" : `volume: today ${vt.toFixed(1)}× its usual`}</text>
+            {!phone && !zoom && stretch != null ? <text x={plotR + 10} y={vTop + VH - 21} className="pc-strong pc-ptr" data-pc="pointer" data-stretch={stretch.toFixed(2)} style={{ fontSize: 11 }}>price: {Math.abs(stretch).toFixed(1)} usual daily moves {stretch >= 0 ? "above" : "below"} its 20-day average</text> : null}</>
+          : <g clipPath={`url(#${cid})`}>
+            {n > 1 ? <path className="pc-in" d={closes.map((c, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(c).toFixed(1)}`).join("")} fill="none" stroke={C.ink2} strokeWidth={1.5} data-pc="close-line" /> : null}
+          </g>}
+        {n > 1 ? closes.map((c, i) => <rect key={i} x={x(i) - (plotR - 8) / n / 2} y={10} width={Math.max(2, (plotR - 8) / n)} height={HT - 30} fill="transparent" {...hit(B ? `${day(dates[i]!)}: open ${price(B.o[k0 + i]!)}, high ${price(B.h[k0 + i]!)}, low ${price(B.l[k0 + i]!)}, close ${price(c)}; volume ${B.v[k0 + i]!.toLocaleString("en-IN")}` : `${day(dates[i]!)}: ${price(c)}`)} />) : null}
+        <circle cx={hx} cy={y(tonight.close)} r={B ? 3.5 : 5} fill={C.ink} stroke={C.page} strokeWidth={B ? 1.5 : 2} {...hit(`Tonight (${day(tonight.d)}): ${price(tonight.close)}`)} />
+        <text x={hx - 10} y={y(Math.max(tonight.close, lastHigh)) - 12} textAnchor="end" className="pc-strong pc-ptr" data-pc="pointer" style={{ paintOrder: "stroke", stroke: "var(--dc-page)", strokeWidth: 5, strokeLinejoin: "round" }}>you are here</text>
+        {n ? <><text x={8} y={HT - 6} className="pc-muted">{day(dates[0]!)}</text><text x={x(n - 1)} y={HT - 6} textAnchor="end" className="pc-muted">{day(dates[n - 1]!)}</text></> : null}
+      </svg>
+      {B && !zoom ? <div className="pc-keyrow" data-pc="chart-key">{MAS.map((m) => <span key={m.n}><b style={{ height: 0, width: 18, borderTop: `${Math.max(2, Math.round(m.w))}px ${m.dash ? "dashed" : "solid"} ${m.stroke}`, borderRadius: 0, verticalAlign: 3 }} />{m.n}-day average</span>)}<span><b style={{ height: 0, width: 18, borderTop: `1px solid ${C.ink3}`, borderRadius: 0, verticalAlign: 3 }} />usual volume</span></div> : null}</div>
     </Figure>
   );
 }

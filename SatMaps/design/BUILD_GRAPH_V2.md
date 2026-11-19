@@ -35,6 +35,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | STUDY_FOLLOWUP_A1_A3 | AR | Follow-up tests A1-A3 (pre-registered, exploratory) and the who-is-buying forward lanes (PI, PS_FII); local 2010 runner written | STUDY_COMBINED_FACTORS | DONE |
 | STUDY_RIDE_THE_WAVE | AR | Ride the wave: 96 management recipes x 6 volatile pools (pre-registered, exploratory) and its six forward lanes with the finality guard | STUDY_COMBINED_FACTORS | DONE |
 | TIER_CORRECTION_MOTION_20 | AR | Dated tier correction: MOTION_20 (in motion, up 20%+ in 5 sessions) EDGE -> LEAD after the first-entry check; no setup is called "made money" | FIRST_ENTRY_CHECK_STUDIES_1_2, STUDY_ASYM_MAP | DONE |
+| UI_STEP_CANDLES | AR | Step screens: one stock is drawn as daily candles with volume and the 10-, 20- and 50-day averages, never a closing line (owner, 20 Nov) | LAYMAN_DESIGN_V3 | DONE |
 | UX_OVERHAUL_2026_11 | UX | UI/UX overhaul for a beginner trader: every datapoint kept, re-visualized; verdict words on screens, evidence on hover/LAB | — | SUPERSEDED |
 | UX_P0_DATA_TRUTH | UX | UX-P0 data truth: lane rows without entry/stop (EP 74/141, WASHOUT 9/19 unresolvable), lanes freeze despite later nightly failures, 'need EXPANDING while EXPANDING' bug, IPO 'Expired' (H4), LAB failure source | — | DONE |
 | V00B | P-1 | Freeze professional working-surface routes, disclosure tiers and state model | V00A | DONE |
@@ -80,6 +81,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | LOCAL_2010_RERUN | AR | Re-run studies 1-3 and the follow-up tests on the store from 2010 on the local machine (owner decision 3) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS, STUDY_FOLLOWUP_A1_A3, LOAD_PANEL_CHAIN_FIX | TODO |
 | PE_SURVIVAL | PE-A | Survival layer inside ULTRA_HIGH: RC_t, 3-loss halving, 5% ADV cap, cap-tier turnover, gap buffer, round-number shading, no averaging down, EQ/circuit validator, pre-earnings trim, 10% theme cap, conviction lock until 100 live trades | — | DONE |
 | RB_DIALS_A | RB1 | [Sonnet] Price-action dials engine Phase A: rulebook + engine + sanity checks + behaviour tests + smoke (incl. BO100_CONFIRM named version) | — | DONE |
+| UI_CANDLES_EVERYWHERE | AR | Candles with volume and averages on the remaining one-stock charts: classic stock workbench, LAB cards, holdings; weekly view; relative-strength line under the chart | UI_STEP_CANDLES | TODO |
 | UX_P0_IPO_LANE | UX | IPO lane live: lane ledger for IPO windows / Chhirag classes; class + evidence word on each IPO row | UX_P0_DATA_TRUTH | DONE |
 | V00D | P0 | Version source, security and screen data contracts | V00B | DONE |
 | AR_R3_CHOP_STUDIES | AR | Chop-edge studies across every chop episode 2011-2026: families A1-A9 + teacher rows, full L0-L7 state vector, tight-stop / X-LUK / doc chop-harvest exits, residual alpha, RC_t sizing, walk-forward by episode, BH-FDR | AR_R0_REGIME_2010, AR_R2_ALPHA_ENGINE | PARKED |
@@ -371,6 +373,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 - Engine (poly_read.json), board (asym_board.json), findings (findings.json), LAB, Tonight's read, DESK and the consolidated report carry the corrected tier with the original kept and dated
 - Original study files untouched (md5 = HEAD); forward lanes unchanged (paper_ledger_asym.py frozen; MOTION_20 lane is now the test)
 
+### UI_STEP_CANDLES — Step screens: one stock is drawn as daily candles with volume and the 10-, 20- and 50-day averages, never a closing line (owner, 20 Nov)
+
+- Step 3 small charts and Step 4 hero and close-up draw candles from step_bars.json with volume; averages 10, 20, 50 on the plan chart; candle count, dates and last-day figures equal the file; a closing line only when a stock has no candles, said on the face
+
 ### UX_OVERHAUL_2026_11 — UI/UX overhaul for a beginner trader: every datapoint kept, re-visualized; verdict words on screens, evidence on hover/LAB
 
 - Per screen: one 1600x1000 viewport answers the question in a plain sentence + one hero visual; every pre-overhaul datapoint reachable on the same screen (drawer/hover) per DATAPOINT_INVENTORY ledger (zero 'missing'); zero ledger strings in body text outside LAB; zero NEW/CLASSIC toggles outside LAB; every analytic has a one-line plain meaning + a visual before its number; screenshot vs wireframe element-for-element; blue only on ACT; owner sign-off per screen.
@@ -578,6 +584,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### RB_DIALS_A — [Sonnet] Price-action dials engine Phase A: rulebook + engine + sanity checks + behaviour tests + smoke (incl. BO100_CONFIRM named version)
 
 - Opus review + orchestrator verify: random entries lose a little, cheat wins big, no-look-ahead property test, prereg hash (Phase A review blockers B1/B2 and majors M1-M5 gated in RB_DIALS_B)
+
+### UI_CANDLES_EVERYWHERE — Candles with volume and averages on the remaining one-stock charts: classic stock workbench, LAB cards, holdings; weekly view; relative-strength line under the chart
+
+- every picture of one stock's price in the tool is candles with volume, or says on its face why it is not; no screen, panel or figure removed
 
 ### UX_P0_IPO_LANE — IPO lane live: lane ledger for IPO windows / Chhirag classes; class + evidence word on each IPO row
 

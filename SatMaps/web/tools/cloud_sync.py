@@ -17,6 +17,7 @@
      entries) on the corrected price loader panel_ca.py (no real orders)
   9b3. paper_portfolio_momentum.py  ninth paper account, MOMENTUM_15 (edge hunt F's primary with the lock rule): the strongest 15 liquid stocks, changed at each
      month-end from the first one after the 17 Nov 2026 close; between month-ends it writes a preview of what a month-end tonight would do (no real orders)
+  (after the second build_poly_read.py) build_step_bars.py  daily candles (open, high, low, close, volume; split-adjusted) for tonight's shortlist stocks: step_bars.json
   (late in the chain) build_patterns_tonight.py  the seven daily patterns of patterns_core.py (accumulation, liquidity building, trend forming, surges) looked for on
      the latest evening, each beside the grade it earned on 2011-2026 prices (design/data/daily_patterns.json); a noticing layer, no orders
   9b4. paper_portfolio_momentum_soft.py  two softer versions of MOMENTUM_15 from its own daily results (edge hunt H): half size after a 20% fall, and a steady
@@ -62,7 +63,7 @@ def main():
     if not BHAV: raise SystemExit("set BHAV to the folder that holds the bhavcopy files")
     days = int(sys.argv[sys.argv.index("--days") + 1]) if "--days" in sys.argv else 10
     fetch(days)
-    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_tier_corrections.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "paper_portfolio_leaders.py", "paper_portfolio_dip.py", "paper_portfolio_core.py", "paper_portfolio_momentum.py", "paper_portfolio_momentum_soft.py", "paper_ledger_results.py", "paper_read_cohorts.py", "build_track_record.py", "build_explosion_watch.py", "build_combo_pool.py", "build_stock_axes.py", "build_tool_signals_daily.py", "build_poly_read.py", "build_stock_axes.py", "build_poly_read.py", "build_findings.py", ("build_outcome_shapes.py", "--no-audit-loader"), "build_group_history.py", "build_patterns_tonight.py", "build_cloud_daily.py", ("cloud_build_fresh.py", "--out-dir", os.path.join(H, "..", "public", "data_fresh"))]
+    steps = (["stalk_hindcast.py"] if "--replay" in sys.argv else []) + ["build_stalk_live.py", "sync_bhav_followup.py", "paper_ledger.py", "build_tier_corrections.py", "build_asym_board.py", "paper_ledger_asym.py", "paper_ledger_who.py", "paper_ledger_wave.py", "paper_portfolio_leaders.py", "paper_portfolio_dip.py", "paper_portfolio_core.py", "paper_portfolio_momentum.py", "paper_portfolio_momentum_soft.py", "paper_ledger_results.py", "paper_read_cohorts.py", "build_track_record.py", "build_explosion_watch.py", "build_combo_pool.py", "build_stock_axes.py", "build_tool_signals_daily.py", "build_poly_read.py", "build_stock_axes.py", "build_poly_read.py", "build_step_bars.py", "build_findings.py", ("build_outcome_shapes.py", "--no-audit-loader"), "build_group_history.py", "build_patterns_tonight.py", "build_cloud_daily.py", ("cloud_build_fresh.py", "--out-dir", os.path.join(H, "..", "public", "data_fresh"))]
     for s in steps:
         s, *args = (s,) if isinstance(s, str) else s
         r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(H, s), *args], capture_output=True, text=True)

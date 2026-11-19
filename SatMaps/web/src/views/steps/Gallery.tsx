@@ -15,7 +15,7 @@ import { PriceRiskAim, AccountBar, PathFan, PeerRow, PlanTimeline } from "./pict
 import { SetupSquares, Connectors, ResultsLine, CallTimeline, SlowRuleYears, type SlowHist } from "./pictures/proof";
 import { day, pct, rupees, sgn } from "./pictures/kit";
 import type { Closes } from "./prices";
-import { DateLine, useCandCloses, useShortlist } from "./parts";
+import { DateLine, useCandCloses, useCandles, useShortlist } from "./parts";
 
 const T = ({ rows }: { rows: (string | number)[][] }) => <table><tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table>;
 const Bars = ({ rows }: { rows: [string, number, number][] }) => <div>{rows.map(([l, v, mx]) => <div key={l}>{l} {Math.round(v)}<span className="pc-bbar" style={{ width: `${Math.max(2, (Math.abs(v) / mx) * 100)}%` }} /></div>)}</div>;
@@ -42,6 +42,7 @@ export function GalleryScreen({ onNav }: { onNav: (t: string) => void }) {
 }
 
 function Pictures({ D, C3, cl, first, SL }: { D: StepData; C3: ReturnType<typeof M.candidates> | null; cl: Record<string, Closes | null>; first: M.Cand | null; SL: { S: ReturnType<typeof M.eightOf> | null; rows: ShortRow[] } }) {
+  const cb = useCandles(D, first ? [first.sym] : []);
   const { P, ax, cm, cg, mv, F, board, os, gh, tr: trk } = D;
   const days = M.calendarDays(cm), run = M.runOf(cm, P), tr = M.trendShares(cm), fl = M.flowsFrom(ax), hl = M.highsLows(cm), sp = M.spellsFrom(ax);
   const mg = M.mapGroups(gh), rr = M.raceGroups(gh), dr = M.dotRowsFrom(gh), bz = M.busyDots(mv), ro = M.rotation(gh);
@@ -74,8 +75,8 @@ function Pictures({ D, C3, cl, first, SL }: { D: StepData; C3: ReturnType<typeof
       <ProgressRings rings={rings} before={<p>{rings.reduce((s, r) => s + r.closed, 0)} closed of {rings.reduce((s, r) => s + r.need, 0)} needed.</p>} />
     </Sec>
     {first && r4 ? <Sec n={4} q="If I buy this one: where, how much, and when am I wrong?">
-      <PriceRiskAim sym={first.sym} closes={c4?.closes ?? []} dates={c4?.dates ?? []} lastDate={c4?.last ?? null} source={c4?.source ?? ""} tonight={{ d: String(P.market.session), close: Number(r4.close) }} trade={tr4} before={<T rows={[["Entry", `₹${M.entryOf(r4.plan).toFixed(2)}`], ["Stop", `₹${Number(r4.plan.stop).toFixed(2)}`], ["Shares", r4.plan.shares]]} />} />
-      <PriceRiskAim zoom sym={first.sym} closes={c4?.closes ?? []} dates={c4?.dates ?? []} lastDate={c4?.last ?? null} source={c4?.source ?? ""} tonight={{ d: String(P.market.session), close: Number(r4.close) }} trade={tr4} before={<p>The same plan at full scale: the boxes are small.</p>} />
+      <PriceRiskAim sym={first.sym} closes={c4?.closes ?? []} dates={c4?.dates ?? []} lastDate={c4?.last ?? null} source={c4?.source ?? ""} tonight={{ d: String(P.market.session), close: Number(r4.close) }} trade={tr4} bars={cb[first.sym] ?? null} usualPct={Number(r4.state?.normal_day_pct) || null} before={<T rows={[["Entry", `₹${M.entryOf(r4.plan).toFixed(2)}`], ["Stop", `₹${Number(r4.plan.stop).toFixed(2)}`], ["Shares", r4.plan.shares]]} />} />
+      <PriceRiskAim zoom sym={first.sym} closes={c4?.closes ?? []} dates={c4?.dates ?? []} lastDate={c4?.last ?? null} source={c4?.source ?? ""} tonight={{ d: String(P.market.session), close: Number(r4.close) }} trade={tr4} bars={cb[first.sym] ?? null} usualPct={Number(r4.state?.normal_day_pct) || null} before={<p>The same plan at full scale: the boxes are small.</p>} />
       <AccountBar capital={Number(P._meta.inputs.capital_rs)} position={Number(r4.plan.position_rs)} risk={Number(r4.plan.risk_rs)} before={<p>{((Number(r4.plan.position_rs) / Number(P._meta.inputs.capital_rs)) * 100).toFixed(1)}% of account</p>} />
       <PathFan shape={M.shapesOf(os, String(r4.playbook.id), String(P.board.market_state))} before={<p>average result a trade: {rupees((M.kindRecords(P).find((k) => k.id === r4.playbook.id)?.per100) ?? 0)} per ₹100 risked</p>} />
       {pe ? <PeerRow sym={first.sym} {...pe} asOf={gh?._meta?.session} prices={D.dd?.prices} before={<T rows={[["Group rank", `${M.groupOf(ax, first.sym)?.rank} of ${M.groupOf(ax, first.sym)?.of}`]]} />} /> : null}

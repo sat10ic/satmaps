@@ -4,7 +4,8 @@ import type { ShortRow } from "./pictures/candidates";
 import type { StepData } from "./data";
 import * as M from "./model";
 import { day } from "./pictures/kit";
-import { loadCloses, type Closes } from "./prices";
+import { loadCandles, loadCloses, type Closes } from "./prices";
+import type { Bars } from "./pictures/candles";
 
 export function DateLine({ dd }: { dd: StepData["dd"] }) {
   const d = M.dateLine(dd);
@@ -19,12 +20,20 @@ export function useCandCloses(D: StepData | null, syms: string[]): Record<string
   return m;
 }
 
+export function useCandles(D: StepData | null, syms: string[]): Record<string, Bars | null> {
+  const [m, setM] = useState<Record<string, Bars | null>>({}); const key = syms.join(",");
+  useEffect(() => { if (!D?.P) return; let live = true; const session = String(D.P.market?.session ?? "");
+    syms.forEach((s) => { void loadCandles(s, session).then((c) => { if (live) setM((q) => ({ ...q, [s]: c })); }); });
+    return () => { live = false; }; }, [D?.P, key]); // eslint-disable-line react-hooks/exhaustive-deps
+  return m;
+}
+
 /** tonight's eight with their mini charts (Step 3, Step 4's default stock, the gallery) */
 export function useShortlist(D: StepData | null) {
   const C3 = useMemo(() => (D?.P ? M.candidates(D.P, D.held) : null), [D?.P, D?.held]);
   const S = useMemo(() => (C3 && D ? M.eightOf(M.scoreFive(C3.list, D.ax, D.buyers)) : null), [C3, D]);
-  const cl = useCandCloses(D, S ? S.eight.map((x) => x.sym) : []);
+  const cl = useCandCloses(D, S ? S.eight.map((x) => x.sym) : []), cb = useCandles(D, S ? S.eight.map((x) => x.sym) : []);
   const rows: ShortRow[] = (S?.eight ?? []).map((c) => { const x = cl[c.sym], nd = Number(c.row.state.normal_day_pct), high = c.row.close * (1 + (Number(c.row.state.normal_days_under_20d_high) * nd) / 100);
-    return { sym: c.sym, desc: c.desc, status: c.st.status, tone: c.st.tone, group: c.group, marks: c.marks, count: c.count, dist: c.dist, mini: x ? { sym: c.sym, closes: x.closes.slice(-60), dates: x.dates.slice(-60), high, band: high * (1 - nd / 100), kind: c.row.playbook.id } : null }; });
+    return { sym: c.sym, desc: c.desc, status: c.st.status, tone: c.st.tone, group: c.group, marks: c.marks, count: c.count, dist: c.dist, mini: x ? { sym: c.sym, closes: x.closes.slice(-60), dates: x.dates.slice(-60), high, band: high * (1 - nd / 100), kind: c.row.playbook.id } : null, bars: cb[c.sym] ?? null }; });
   return { C3, S, rows };
 }

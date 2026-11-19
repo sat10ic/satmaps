@@ -4265,6 +4265,46 @@
    "runs_on": "cloud"
   },
   {
+   "id": "UI_STEP_CANDLES",
+   "title": "Step screens: one stock is drawn as daily candles with volume and the 10-, 20- and 50-day averages, never a closing line (owner, 20 Nov)",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "LAYMAN_DESIGN_V3"
+   ],
+   "sources": [
+    "web/tools/build_step_bars.py",
+    "web/src/views/steps/pictures/candles.tsx",
+    "web/src/views/steps/pictures/plan.tsx",
+    "tools/ux_overhaul/verify_steps_clean.cjs"
+   ],
+   "acceptance": [
+    "Step 3 small charts and Step 4 hero and close-up draw candles from step_bars.json with volume; averages 10, 20, 50 on the plan chart; candle count, dates and last-day figures equal the file; a closing line only when a stock has no candles, said on the face"
+   ],
+   "evidence": "2026-11-20 (main session alone). step_bars.json 196 stocks to 19 Nov, split-adjusted; test_build_step_bars 596; verify_steps_clean 203 of 203; builder in cloud_sync.py after the second build_poly_read.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "UI_CANDLES_EVERYWHERE",
+   "title": "Candles with volume and averages on the remaining one-stock charts: classic stock workbench, LAB cards, holdings; weekly view; relative-strength line under the chart",
+   "phase": "AR",
+   "priority": 3,
+   "status": "TODO",
+   "deps": [
+    "UI_STEP_CANDLES"
+   ],
+   "sources": [
+    "web/src/views/steps/pictures/candles.tsx",
+    "web/src/lib/bars.ts"
+   ],
+   "acceptance": [
+    "every picture of one stock's price in the tool is candles with volume, or says on its face why it is not; no screen, panel or figure removed"
+   ],
+   "evidence": "2026-11-20: created from the owner's correction. Audit of every one-stock chart in the tool is the first step.",
+   "runs_on": "cloud"
+  },
+  {
    "id": "EDGE_HUNT_A",
    "title": "Edge hunt A: is the leader portfolio a repeatable way to make money (ten starts, 15 variants, random controls, big winners, gate, leaks, unseen stretch)",
    "phase": "AR",

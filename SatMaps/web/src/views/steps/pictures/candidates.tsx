@@ -1,6 +1,7 @@
 /* Step 3 pictures (design v3 rev 2, section 4, step 3): candidate map, funnel, mini price charts, dot pile, progress rings. */
 import { useState, type ReactNode } from "react";
 import { C, Figure, MINUS, clamp, day, lin, price, rupees, sgn, tw, useHit, useWidth } from "./kit";
+import { Candles, Volume, type Bars } from "./candles";
 
 /* ---------- candidate map: across = distance from its 20-day high in usual daily moves, up = strength; ready zone shaded ---------- */
 export interface CandDot { sym: string; dist: number; strength: number; status: string }
@@ -74,7 +75,7 @@ export function Funnel({ bands, before }: { bands: Band[]; before?: ReactNode })
 
 /* ---------- tonight's eight as mini price charts, one row each: price, group, five marks, distance under its high ---------- */
 export interface Mini { sym: string; closes: number[]; dates: string[]; high: number; band: number; kind: string }
-export interface ShortRow { sym: string; desc: string; status: string; tone: string; group: { name: string; word: string } | null; marks: boolean[]; count: number; dist: number; mini: Mini | null }
+export interface ShortRow { sym: string; desc: string; status: string; tone: string; group: { name: string; word: string } | null; marks: boolean[]; count: number; dist: number; mini: Mini | null; bars?: Bars | null }
 export const FIVE_LABELS = ["In the ready zone: within 1 usual daily move under its recent high", "Strength 90 or more, of 100", "Its group is leading", "Signs of steady buying today: 2 or more", "Its tight exit usually holds"];
 export const underWords = (d: number) => (Math.abs(d) < 0.05 ? "at its recent high" : d < 0 ? `${Math.abs(d).toFixed(1)} usual daily moves under its high` : `${d.toFixed(1)} usual daily moves above its high`);
 export function Shortlist({ rows, before, onPick }: { rows: ShortRow[]; before?: ReactNode; onPick?: (s: string) => void }) {
@@ -99,8 +100,12 @@ export function Shortlist({ rows, before, onPick }: { rows: ShortRow[]; before?:
                 return <svg className="pc-short-svg" viewBox={`0 0 ${cw} ${ch}`} preserveAspectRatio="none" data-n={m.closes.length} data-last={m.dates[m.dates.length - 1]} data-chg={chg == null ? "" : chg.toFixed(2)} {...hit(`${r.sym}: last close ${price(lc)} on ${day(m.dates[m.dates.length - 1]!)}; recent high ${price(m.high)}; ${chg == null ? "" : `${sgn(chg, 0)}% over these ${m.closes.length} sessions`}`)}>
                   <rect x={0} y={y(m.high)} width={cw} height={Math.max(1, y(m.band) - y(m.high))} fill={C.tealSoft} />
                   <line x1={0} x2={cw} y1={y(m.high)} y2={y(m.high)} stroke={C.ink3} strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
-                  <path d={m.closes.map((c, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(c).toFixed(1)}`).join("")} fill="none" stroke={C.ink} strokeWidth={1.75} vectorEffect="non-scaling-stroke" />
-                  <circle cx={x(m.closes.length - 1)} cy={y(lc)} r={3} fill={C.ink} />
+                  {(() => { const B = r.bars && r.bars.c.length >= m.closes.length && r.bars.d[r.bars.d.length - 1] === m.dates[m.dates.length - 1] ? r.bars : null;
+                    if (!B) return <><path d={m.closes.map((c, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(c).toFixed(1)}`).join("")} fill="none" stroke={C.ink} strokeWidth={1.75} vectorEffect="non-scaling-stroke" data-pc="close-line" /><circle cx={x(m.closes.length - 1)} cy={y(lc)} r={3} fill={C.ink} /></>;
+                    /* candles for the same days, on a scale that holds every high and low; volume in the strip under them */
+                    const k0 = B.c.length - m.closes.length, n = m.closes.length, hs = B.h.slice(k0), ls = B.l.slice(k0), lo2 = Math.min(...ls, m.band), hi2 = Math.max(...hs, m.high), VS = 16, yc = lin(hi2, lo2, 14, ch - VS - 6), cwd = (cw - 6) / n, xc = (i: number) => 3 + cwd * (i + 0.5);
+                    return <g data-pc="mini-candles" data-n={n}><rect x={0} y={0} width={cw} height={ch} fill={C.page} /><rect x={0} y={yc(m.high)} width={cw} height={Math.max(1, yc(m.band) - yc(m.high))} fill={C.tealSoft} /><line x1={0} x2={cw} y1={yc(m.high)} y2={yc(m.high)} stroke={C.ink3} strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
+                      <Candles b={B} k0={k0} x={xc} y={yc} bw={Math.max(1.2, cwd * 0.62)} thin /><Volume b={B} k0={k0} x={xc} bw={Math.max(1.2, cwd * 0.62)} top={ch - VS - 1} height={VS} /></g>; })()}
                 </svg>; })() : <span className="pc-short-none">no prices here</span>}
               <span className="pc-short-cap">{k === 0 ? <span className="pc-ptr pc-strong" data-pc="pointer">dashed = recent high</span> : <span />}{chg == null ? null : <em data-el="ST-CHG">{`${sgn(chg, 0)}% in ${m!.closes.length} sessions`}</em>}</span>
               <span className="pc-short-marks" aria-label={`${r.count} of 5 line up`}>{r.marks.map((on, i) => <i key={i} className={on ? "is-on" : ""} title={`${FIVE_LABELS[i]}: ${on ? "yes" : "no"}`} {...hit(`${FIVE_LABELS[i]}: ${on ? "yes" : "no"}`)} />)}<b>{r.count} of 5</b></span>

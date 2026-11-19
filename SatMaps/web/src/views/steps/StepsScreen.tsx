@@ -17,7 +17,7 @@ import { CandidateMap, Funnel, Shortlist, DotPile, ProgressRings, underWords } f
 import { PriceRiskAim, AccountBar, PathFan, PeerRow, PlanTimeline } from "./pictures/plan";
 import { SetupSquares, Connectors, ResultsLine, CallTimeline, SlowRuleYears, type SlowHist } from "./pictures/proof";
 import { day, price, rupees, sgn } from "./pictures/kit";
-import { DateLine, useCandCloses, useShortlist } from "./parts";
+import { DateLine, useCandCloses, useCandles, useShortlist } from "./parts";
 
 export const STEPS = [
   { n: 1, short: "Market", q: "Is the market helping or hurting tonight?" },
@@ -172,7 +172,7 @@ async function copyText(s: string): Promise<boolean> {
 export function Step4({ D, sym }: { D: StepData; sym: string | null }) {
   const { C3, S } = useShortlist(D);
   const pickSym = sym ?? S?.eight[0]?.sym ?? C3?.list[0]?.sym ?? C3?.closest[0]?.sym ?? null, c = C3?.all.find((x) => x.sym === pickSym) ?? null;
-  const cl = useCandCloses(D, c ? [c.sym] : []), x = c ? cl[c.sym] : undefined;
+  const cl = useCandCloses(D, c ? [c.sym] : []), x = c ? cl[c.sym] : undefined, cb = useCandles(D, c ? [c.sym] : []);
   const [copied, setCopied] = useState<string | null>(null);
   if (!C3) return null;
   if (!c) return <p className="dc-meta" data-el="ST-NONE">{pickSym ? `${pickSym} is not in tonight’s engine read.` : "No stock tonight."} <a href="#step/3">Back to the list</a></p>;
@@ -180,7 +180,7 @@ export function Step4({ D, sym }: { D: StepData; sym: string | null }) {
   const t = M.tradeOf(r, !act), cap = Number(D.P._meta.inputs.capital_rs), session = String(D.P.market.session), state = String(D.P.board.market_state);
   const drawTrade = has || act ? t : null;   // the engine gives no usable plan when the exit price is too wide: nothing is drawn
   const pe = M.peers(D.P, D.ax, D.gh, c.sym), shape = M.shapesOf(D.os, String(r.playbook.id), state), stt = D.ax?.rows?.[c.sym]?.stop_trust;
-  const pa = { sym: c.sym, closes: x?.closes ?? [], dates: x?.dates ?? [], lastDate: x?.last ?? null, source: x?.source ?? "", tonight: { d: session, close: Number(r.close) }, trade: drawTrade };
+  const pa = { sym: c.sym, closes: x?.closes ?? [], dates: x?.dates ?? [], lastDate: x?.last ?? null, source: x?.source ?? "", tonight: { d: session, close: Number(r.close) }, trade: drawTrade, bars: cb[c.sym] ?? null, usualPct: Number(r.state?.normal_day_pct) || null };
   return (<>
     <Answer word={c.st.status} tone={c.st.tone}>{c.sym}: {c.st.reason.charAt(0).toLowerCase() + c.st.reason.slice(1)}</Answer>
     <div className="st-plan">
