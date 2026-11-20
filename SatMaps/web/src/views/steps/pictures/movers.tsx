@@ -68,6 +68,21 @@ export function MarketMap({ groups, sizeBy, level, before, asOf, prices }: { gro
             {tier === "L" && g.best && g.worst && g.best.sym !== g.worst.sym ? <><text className={cls} data-mm="best" x={g.x + 9} y={g.y + g.h - 27}>{`▲ ${g.best.sym} ${pct(g.best.move, 1)}`}</text><text className={cls} data-mm="worst" x={g.x + 9} y={g.y + g.h - 9}>{`▼ ${g.worst.sym} ${pct(g.worst.move, 1)}`}</text></> : null}
             {tier !== "L" && ptr && tier ? <text className={`${cls} mm-name`} data-pc="pointer" data-mm="pointer" x={g.x + 6} y={g.y + g.h - 7}>{g.w >= 86 && g.y + g.h - 7 >= yMove + 19 ? ptr : ""}</text> : null}
           </g>; })}
+        {/* the day's best or worst group can sit in a box too small for words: it is then outlined and its pointer is set beside it, over boxes that carry no text */}
+        {[best, worst].map((bw, k) => { const g = lay.find((q) => q.name === bw.name); if (!g) return null;
+          const tierOf = (q: typeof g) => (q.w >= 150 && q.h >= 150 ? "L" : q.w >= 86 && q.h >= 52 ? "M" : q.w >= 58 && q.h >= 34 ? "S" : ""), tg = tierOf(g);
+          /* does the box print the pointer itself? the same rule as the box's own drawing: big tier always; a smaller box only when the word fits under its move */
+          const whole2 = (chars: number, lines: number) => { for (let q = 1; q <= lines; q++) { const t2 = wrapName(g.name, chars, q); if (!t2.some((x) => x.endsWith("…"))) return t2; } return [] as string[]; };
+          const nm2 = tg === "M" ? whole2(Math.floor((g.w - 12) / 6.7), Math.max(1, Math.floor((g.h - 30) / 17))) : tg === "S" ? whole2(Math.floor((g.w - 10) / 6.7), g.h >= 48 ? 1 : 0) : [], yMove2 = nm2.length ? g.y + 16 + (nm2.length - 1) * 17 + 19 : g.y + 19;
+          if (tg === "L" || (tg && g.w >= 86 && g.y + g.h - 7 >= yMove2 + 19)) return null;
+          const word = k === 0 ? (best.move > 0 ? "rose most" : "held up best") : worst.move < 0 ? "fell most" : "rose least", pw = word.length * 7 + 14, ph = 20;
+          const texty = lay.filter((q) => q.name !== g.name && tierOf(q)), cands: [number, number][] = [[g.x - pw - 4, g.y + g.h / 2 - ph / 2], [g.x + g.w + 4, g.y + g.h / 2 - ph / 2], [g.x + g.w / 2 - pw / 2, g.y - ph - 4], [g.x + g.w / 2 - pw / 2, g.y + g.h + 4]];
+          /* each place is pulled inside the picture (the box may sit in a corner); one that would cover the box itself is not used */
+          const inside = cands.map(([px, py]): [number, number] => [clamp(px, 2, w - pw - 2), clamp(py, 2, H - ph - 2)]).filter(([px, py]) => !(px < g.x + g.w - 2 && px + pw > g.x + 2 && py < g.y + g.h - 2 && py + ph > g.y + 2));
+          const clear = ([px, py]: [number, number]) => !texty.some((q) => px < q.x + q.w && px + pw > q.x && py < q.y + q.h && py + ph > q.y);
+          const at = inside.find(clear) ?? inside[0]; if (!at) return null;
+          return <g key={bw.name} data-mm="callout" data-for={bw.name} pointerEvents="none"><rect x={g.x + 1} y={g.y + 1} width={Math.max(0, g.w - 2)} height={Math.max(0, g.h - 2)} fill="none" stroke={C.ink} strokeWidth={2} />
+            <rect x={at[0]} y={at[1]} width={pw} height={ph} rx={4} fill={C.page} stroke={C.ink} strokeWidth={1} /><text x={at[0] + pw / 2} y={at[1] + 14} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer" style={{ fontSize: 12 }}>{word}</text></g>; })}
       </svg></div>
       <div className="mm-key" aria-hidden="true"><span>Box size = money traded {when}; colour = the group’s average move</span>
         <span className="mm-scale"><em>fell {MAP_FULL}% or more</em>{[-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1].map((t) => <b key={t} style={{ background: diverge(t) }} />)}<em>rose {MAP_FULL}% or more</em></span></div>

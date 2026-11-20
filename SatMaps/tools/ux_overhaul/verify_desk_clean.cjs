@@ -127,7 +127,7 @@ const sg = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
       const hotWant = SK.themes.filter((x) => x.state.startsWith('quiet buying, price')), ttl = await page.locator('[data-el=DC-THEMES] h2').innerText();
       const hotUi = await page.$$eval('[data-el=DC-THEMES-HOT] li b:first-child', (els) => els.map((e) => e.textContent));
       const td = await page.$$eval('[data-el=DC-THEME-MAP] .dc-tmdot', (els) => els.map((e) => [e.dataset.theme, e.dataset.state, Number(e.dataset.q), Number(e.dataset.m)]));
-      check(JSON.stringify(hotUi) === JSON.stringify(hotWant.map((x) => x.theme)) && ttl.startsWith(`${hotWant.length} `) && td.length === SK.themes.filter((x) => x.move10_pct != null).length && td.every(([th, st, q, m]) => { const w = SK.themes.find((x) => x.theme === th); return w && w.state === st && w.quiet_pct === q && w.move10_pct === m; }), `${t} theme map and list = stalk.json (state, share with quiet buying, 10-session move)`, `${hotUi.join(' | ')} · ${td.length} dots`);
+      check(JSON.stringify(hotUi) === JSON.stringify(hotWant.map((x) => x.theme)) && (hotWant.length ? ttl.startsWith(`${hotWant.length} `) : ttl === 'No theme shows quiet buying ahead of price tonight') /* 20 Nov: an evening with none is a real state; its title is checked word for word */ && td.length === SK.themes.filter((x) => x.move10_pct != null).length && td.every(([th, st, q, m]) => { const w = SK.themes.find((x) => x.theme === th); return w && w.state === st && w.quiet_pct === q && w.move10_pct === m; }), `${t} theme map and list = stalk.json (state, share with quiet buying, 10-session move)`, `${hotUi.join(' | ')} · ${td.length} dots`);
     }
     /* chart forms: timing map, slope lines, breadth line, all against the payload */
     {
