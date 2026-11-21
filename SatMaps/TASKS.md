@@ -9,6 +9,13 @@ OWNER DECISION (MAP, still open, quantified 2026-11-09 in _V2_MAP_REVIEW_2026-11
 SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = CLOUD-OPUS (claimed 2026-11-09 by cloud session on branch ccr-4138f02b-agagxt; one Opus executor per screen, cloud orchestrator gates; local session: do not edit these screens' files until released here)
 
 # SatMaps task record
+## 2026-11-21 (cloud) Edge hunt L: absorption days and distribution days (from the supplied flow document)
+Attribution-ID: attr-satmaps-cloud-edge-hunt-l-20261121-153 · main session alone · no independent auditor · registered 1a91680, run once
+- [x] `tools/research/edge_hunt_l.py` -> `design/data/edge_hunt_l.json`, `design/EDGE_HUNT_L_2026-11-21.md`.
+- [x] **Nothing shown.** Absorption day (heavy delivery, close above the day's average traded price and in the top 30% of the range): -0.63% net to 2024 and -0.35% from 2025 on 8,445 and 5,238 events (about zero before the 0.40% cost; registered reading "the opposite is shown on history"). Cluster of three in ten: not shown. Distribution day and cluster: no lag afterwards (-0.07%, +0.15%; +0.11%, +0.23%): not shown as a danger sign.
+- [x] The signs are common: 8.05 and 10.97 in 100 liquid stocks on an average evening; 50.9 in 100 have had an absorption day in the last ten sessions. Before a named institutional buy: 67.0 in 100, lift 1.32 (1.17 to 1.46), short of the 1.5 set beforehand.
+- [x] Nothing added to the daily screens. LAB card (LAB_WHO_WHY_CARD) now covers edge hunts J, K and L.
+
 ## 2026-11-21 (cloud) Two more owner-supplied documents on spotting institutional buying: read by the main session, decisions
 Attribution-ID: attr-satmaps-cloud-flow-docs-20261121-152 · main session alone (both read by me; the Word file's sections 3, 5 (part), 6 and 7 in full, the rest by headings) · no independent auditor
 - [x] Saved unchanged: `design/reviews/SATMAPS_INSTITUTIONAL_FLOWS_AND_BREAKOUTS_2026-11-21.md` (a short review written against this repo at commit 8af8b5a), `design/reviews/INDIAN_INSTITUTIONAL_FLOW_DETECTION_TOOL_2026-11-21.md` (a long synthesis; machine-written by its look, restating this project's numbers, with a modelled cost table and a 10,000-trade simulation that are not evidence).

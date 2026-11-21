@@ -4779,6 +4779,26 @@
    "runs_on": "cloud"
   },
   {
+   "id": "EDGE_HUNT_L",
+   "title": "Edge hunt L: absorption days and distribution days (heavy delivery, close against the day's average traded price)",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_K"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_L_2026-11-21.md",
+    "design/data/edge_hunt_l.json",
+    "tools/research/edge_hunt_l.py"
+   ],
+   "acceptance": [
+    "registered before the run; design and holdout periods; the average liquid stock at the same open as the control"
+   ],
+   "evidence": "2026-11-21: nothing shown. Absorption day -0.63% and -0.35% net; distribution day -0.07% and +0.15%; lift before a named institutional buy 1.32.",
+   "runs_on": "cloud"
+  },
+  {
    "id": "EXIT_DANGER_RULES",
    "title": "Exit and danger rules that need only daily bars, as one paired test on the same entries",
    "phase": "AR",
@@ -4869,7 +4889,7 @@
    "acceptance": [
     "every number read from edge_hunt_j.json through findings.json; each test shown with its evidence word; the patterns card says the footprint showed more often before a named institutional deal and, in the same sentence, that following those deals did not beat the average stock; verifiers updated with changes stated"
    ],
-   "evidence": "2026-11-21: created; not built in the session that ran the study. Also to carry edge hunt K (design/data/edge_hunt_k.json).",
+   "evidence": "2026-11-21: created; not built in the session that ran the study. Also to carry edge hunt K (design/data/edge_hunt_k.json). And edge hunt L (design/data/edge_hunt_l.json).",
    "runs_on": "cloud"
   },
   {
