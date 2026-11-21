@@ -3535,7 +3535,7 @@
     "design/ux_overhaul/POLYDOC_V26_UI_LEDGER_2026-11-08.md row 14.54"
    ],
    "acceptance": "Each archived plan stores the five fields before 09:15 in its decision record, and the screen that shows the plan displays them or an explicit empty-state sentence.",
-   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen",
+   "evidence": "8 Nov: created from POLYDOC_V26_UI_LEDGER section D; MISSING on screen 2026-11-21: fields added from the outside review: thesis, signal time, pivot, exit level, first resistance, maximum acceptable fill, size; every no-fill logged.",
    "deps_note": [
     "2026-11-15 dropped V15: nominal; V15 SUPERSEDED (V2 drop) and this node is its v2.6 residual (POLYDOC row 14.54); nothing V15 would build is an input."
    ],
@@ -4569,6 +4569,138 @@
    ],
    "evidence": "2026-11-19 (main session alone). Owner order of 19 Nov. No pattern grades high: two medium (+0.11%, +0.14% over 20 sessions against the average stock), two low, three fade (-0.87%, -0.23%, -0.87%). test_patterns_core 57, verify_patterns_clean 15, fresh 309. Evening task prompt updated.",
    "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_F_EXECUTION_AUDIT",
+   "title": "Slow monthly rule: registered audit of sales booked at a stale price",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_LONG"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_F_EXECUTION_AUDIT_2026-11-21.md",
+    "tools/research/edge_hunt_f_execution_audit.py"
+   ],
+   "acceptance": [
+    "registration committed before the run; copy check to the rupee; count, parity run and same-terms random controls reported; after-the-run checks labelled"
+   ],
+   "evidence": "2026-11-21: 13 of 708 sales at a stale price, all symbol changes or mergers; parity run +20.9% a year, above 100 of 100 random; benchmark shown to be on the published run's terms (Rs 767,101 against Rs 767,098). Quoted from now on as +20.9% to +28.9%.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_F_SYMBOL_CONTINUITY",
+   "title": "Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control",
+   "phase": "AR",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [
+    "EDGE_F_EXECUTION_AUDIT"
+   ],
+   "sources": [
+    "design/data/edge_hunt_f_execution_audit.json",
+    "design/reviews/SWING_EDGE_REVIEW_GPT_SOL_2026-11-20.md"
+   ],
+   "acceptance": [
+    "a table of symbol changes built from the store by a stated rule and spot-checked; registered before any run; rule, random and benchmark on identical terms; the paper account's handling of a symbol change decided before its first monthly change"
+   ],
+   "evidence": "2026-11-21: created. Ten clear pairs already found by the audit (next-session start, price within 10%). Direction of the effect unknown. The IIM Ahmedabad factor series could not be reached from this session.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "SLOW_RULE_RANGE_ON_SCREENS",
+   "title": "Quote the slow rule as +20.9% to +28.9% a year on every screen that shows it: paper-accounts card, LAB long card, findings headline",
+   "phase": "AR",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [
+    "EDGE_F_EXECUTION_AUDIT"
+   ],
+   "sources": [
+    "web/public/data/slow_rule_audit.json"
+   ],
+   "acceptance": [
+    "no screen or document quotes +28.9% alone; each figure read from slow_rule_audit.json; verifiers updated with the change stated"
+   ],
+   "evidence": "2026-11-21: Step 5 and the learnings report done; three places left.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "PLAN_ROOM_AND_MAX_FILL",
+   "title": "Plan step: nearest earlier high above the buy price, room to it in units of risk, and the highest fill that still leaves twice the risk; a gap past it is logged as no fill",
+   "phase": "AR",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [
+    "UI_STEP_CANDLES"
+   ],
+   "sources": [
+    "design/reviews/SWING_EDGE_REVIEW_GPT_SOL_2026-11-20.md",
+    "web/src/views/steps/pictures/plan.tsx"
+   ],
+   "acceptance": [
+    "levels drawn on the candle chart from step_bars.json and recomputed by the verifier; descriptive, labelled untested until a registered test says otherwise; no instruction to trade"
+   ],
+   "evidence": "2026-11-21: created from the review's sections 4 and 5 (ROSSTECH 1.08 and LEMONTREE 0.76 times the risk to the first earlier high). Bears on the owner's late-entry leak.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "SETUP_CONTRACTION_SEQUENCE",
+   "title": "Contraction inside a base (inside days, higher lows) as the alert, entry on the break, exit on a close back inside: one registered paired test from the first achievable entry",
+   "phase": "AR",
+   "priority": 3,
+   "status": "TODO",
+   "deps": [
+    "DAILY_PATTERNS"
+   ],
+   "sources": [
+    "design/reviews/SWING_EDGE_REVIEW_GPT_SOL_2026-11-20.md",
+    "design/ASYMMETRIC_EDGE_STUDIES_2026-11-14.md"
+   ],
+   "acceptance": [
+    "registered before the run; return measured from the first achievable entry with the signal-close-to-open gap recorded separately; five sessions primary; whole periods held out; same-bar fills and exits not credited; plain controls"
+   ],
+   "evidence": "2026-11-21: created. Existing evidence: 152 buy-stop fills on tight bases lost 0.193 per Rs 1 risked, so the entry and the exit are the things under test.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "RESEARCH_LABEL_FIXES",
+   "title": "Research hygiene from the outside review: doubler study downside measured like its upside; no exit credited on the bar of a resting-limit fill",
+   "phase": "AR",
+   "priority": 5,
+   "status": "TODO",
+   "deps": [],
+   "sources": [
+    "tools/research/doubler_signatures.py",
+    "tools/research/edge_hunt_d.py"
+   ],
+   "acceptance": [
+    "both fixed in new, registered versions (the old files stay as run); numbers that move are corrected wherever quoted"
+   ],
+   "evidence": "2026-11-21: created; both points read in the code and confirmed.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "WHO_ENGINE_CALIBRATED",
+   "title": "Who is buying: named events (bulk and block deals, insider and promoter filings, quarterly holdings, FII/DII and FPI flows) as the truth, the daily-file footprints graded against them, every reading shown with its measured hit rate",
+   "phase": "AR",
+   "priority": 1,
+   "status": "TODO",
+   "deps": [
+    "DAILY_PATTERNS"
+   ],
+   "sources": [
+    "design/data/feeds/feed_registry.json",
+    "web/tools/presence.py",
+    "web/tools/paper_ledger_who.py",
+    "web/public/data/patterns_tonight.json"
+   ],
+   "acceptance": [
+    "three layers kept apart on screen: named (a fact with its filing date), inferred from the daily file (with the share of past cases a named buyer later confirmed), market flow (an axis, never a gate); each inferred sign registered and graded before it is shown as more than a description"
+   ],
+   "evidence": "2026-11-21: created from the owner's question. Named feeds exist from the local nightly and are stale here (deals 8 Nov 26,841 rows, insider 7 Nov 10,636, takeover-code filings 29 Oct 5,483, shareholding 26 Oct 5,714, FII/DII cash only 10 rows). Earlier who-lanes: promoter or insider buying and FII holding rise showed no support on small samples; forward lanes have 0 rows since 14 Nov for want of fresh feeds.",
+   "runs_on": "local"
   },
   {
    "id": "LEARNING_TUTOR",

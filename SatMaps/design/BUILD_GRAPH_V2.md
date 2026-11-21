@@ -11,6 +11,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | CLOUD_BACKTEST_REPO | OPS | Cloud backtest repo: R3/R3c studies run off-laptop (private repo + chunked workers) | AR_R3_CHOP_STUDIES | SUPERSEDED |
 | CLOUD_NATIVE_DAILY_PAYLOADS | DATA | Cloud-native daily payloads from the NSE daily file alone (market, movers, groups, buyers, listings, data_dates) beside the nightly files, never replacing them | — | DONE |
 | DAILY_PATTERNS | AR | Daily patterns: accumulation, liquidity building, trend forming and surges noticed every evening, each with a measured confidence | EDGE_HUNT_LONG | DONE |
+| EDGE_F_EXECUTION_AUDIT | AR | Slow monthly rule: registered audit of sales booked at a stale price | EDGE_HUNT_LONG | DONE |
 | EDGE_HUNT_A | AR | Edge hunt A: is the leader portfolio a repeatable way to make money (ten starts, 15 variants, random controls, big winners, gate, leaks, unseen stretch) | STUDY_ASYM_MAP | DONE |
 | EDGE_HUNT_C | AR | Edge hunt C: a high-win-rate rule (dip x trend filter x exit, 18 cells) and the leader rule on stocks trading Rs 0.5-5 crore a day | EDGE_HUNT_A | DONE |
 | EDGE_HUNT_D | AR | Edge hunt D: bonus / split price loader, core-hold exits, no-chase entries, reason reader v0 | EDGE_HUNT_A, EDGE_HUNT_C | DONE |
@@ -40,8 +41,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | UX_P0_DATA_TRUTH | UX | UX-P0 data truth: lane rows without entry/stop (EP 74/141, WASHOUT 9/19 unresolvable), lanes freeze despite later nightly failures, 'need EXPANDING while EXPANDING' bug, IPO 'Expired' (H4), LAB failure source | — | DONE |
 | V00B | P-1 | Freeze professional working-surface routes, disclosure tiers and state model | V00A | DONE |
 | V3_DATA_PAYLOADS | DATA | Data behind the v3 design's pictures: outcome_shapes.json (dot pile, path fan) and group_history.json (rank race, dot rows, rotation quarters, market map, peer row) | POLY_READ_ENGINE, FIRST_ENTRY_CHECK_STUDIES_1_2, CLOUD_NATIVE_DAILY_PAYLOADS, LOAD_PANEL_CHAIN_FIX | DONE |
+| WHO_ENGINE_CALIBRATED | AR | Who is buying: named events (bulk and block deals, insider and promoter filings, quarterly holdings, FII/DII and FPI flows) as the truth, the daily-file footprints graded against them, every reading shown with its measured hit rate | DAILY_PATTERNS | TODO |
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
+| EDGE_F_SYMBOL_CONTINUITY | AR | Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control | EDGE_F_EXECUTION_AUDIT | TODO |
 | EDGE_HUNT_B | AR | Edge hunt B: the market's reaction to out-of-hours results, described and traded (drift map, 12 fixed cells, controls, holdout) | STUDY_ASYM_MAP | DONE |
 | EDGE_HUNT_G | AR | Tightening ranges with drying volume (edge hunt G), seasoned stocks and new listings, 2011-2025 | EDGE_HUNT_LONG | DONE |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
@@ -58,6 +61,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | NEWLY_LIQUID_CORRECTIONS | AR | Newly-liquid corrections across the asymmetric-edge studies and the forward-paper cohort read | — | DONE |
 | PAPER_MOMENTUM_SOFT | AR | Two softer versions of MOMENTUM_15 tracked forward (fall brake, steady 70/30) and shown on its card | EDGE_HUNT_H, PAPER_MOMENTUM | DONE |
 | PE_FOOTPRINT | PE-A | HV1/HVE/HVIPO, volume step-up, acc/dist delta, red-green VDU, Deliv_Z+Ticket_Z+close>VWAP (auction-aware), day-2 confirm, stage/freshness/base count, touch decay, beach ball | — | DONE |
+| PLAN_ROOM_AND_MAX_FILL | AR | Plan step: nearest earlier high above the buy price, room to it in units of risk, and the highest fill that still leaves twice the risk; a gap past it is logged as no fill | UI_STEP_CANDLES | TODO |
 | PRETRADE_EXANTE_CHECKLIST | P2 | Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan | EGE_A | TODO |
 | RB_AUCTION_FIX | RB1 | [Sonnet] F&O closing-auction break (from 2026-08-03): LS / late-lift / LAST-vs-CLOSE / kyle features -> None for F&O rows after the switch, auction_close flag, separate post-switch definition; footprint.py, presence.py, features.py | — | DONE |
 | REG30_EXTRACT_PAYLOAD | AR | Reg 30 extraction JSON (order_value_cr, execution_months, is_binding_and_new, conditional_terms_found) published to web/public/data with a row count | REG30_ARCHIVE_EXTRACTOR, REG30_DRIFT_STUDY | TODO |
@@ -68,6 +72,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | SETUP_RS_VELOCITY | PE-B | RS velocity: rs_change_20d word (rising / fading) on each setup row, with the field present in the payload | PE_TEACHERS, PRESENCE_ENGINE | IN_PROGRESS |
 | SETUP_TLR | PE-C | Tandem low range (TLR) detector: two bars below ATR10 and 5-day tightness below 5% emitted as a lane with a verdict word | PE_TEACHER_COVERAGE, PE_TEACHERS | TODO |
 | SIZING_PROFILE_NAMES | P2 | Sizing profile names: BAL/HIGH/ULTRA aliased to ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, 25% notional cap in the sizing math, three-column sizing drawer | EGE_W0, EGE_W7 | DONE |
+| SLOW_RULE_RANGE_ON_SCREENS | AR | Quote the slow rule as +20.9% to +28.9% a year on every screen that shows it: paper-accounts card, LAB long card, findings headline | EDGE_F_EXECUTION_AUDIT | TODO |
 | STAT_BH_FDR_Q | AR | Benjamini-Hochberg q-values on each study cell with the 0.10 threshold, payload field and LAB pill | AR_R2_ALPHA_ENGINE | IN_PROGRESS |
 | STAT_NEFF_INSUFFICIENT_N | AR | Effective sample size N_eff = N(1-rho)/(1+rho) with INSUFFICIENT-N below 30 stamped on every lane and study cell; N of at least 380 gate | AR_R2_ALPHA_ENGINE, RB_LANES | IN_PROGRESS |
 | STAT_STREAK_REVERSAL | AR | Streak-reversal study: prior sell/buy streak cohorts, forward 5/10/20 day outcomes, HAC or month-clustered N_eff, matched on router state | AR_FLOW_BACKFILL, EGE_W2 | TODO |
@@ -81,6 +86,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | LOCAL_2010_RERUN | AR | Re-run studies 1-3 and the follow-up tests on the store from 2010 on the local machine (owner decision 3) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS, STUDY_FOLLOWUP_A1_A3, LOAD_PANEL_CHAIN_FIX | TODO |
 | PE_SURVIVAL | PE-A | Survival layer inside ULTRA_HIGH: RC_t, 3-loss halving, 5% ADV cap, cap-tier turnover, gap buffer, round-number shading, no averaging down, EQ/circuit validator, pre-earnings trim, 10% theme cap, conviction lock until 100 live trades | — | DONE |
 | RB_DIALS_A | RB1 | [Sonnet] Price-action dials engine Phase A: rulebook + engine + sanity checks + behaviour tests + smoke (incl. BO100_CONFIRM named version) | — | DONE |
+| SETUP_CONTRACTION_SEQUENCE | AR | Contraction inside a base (inside days, higher lows) as the alert, entry on the break, exit on a close back inside: one registered paired test from the first achievable entry | DAILY_PATTERNS | TODO |
 | UI_CANDLES_EVERYWHERE | AR | Candles with volume and averages on the remaining one-stock charts: classic stock workbench, LAB cards, holdings; weekly view; relative-strength line under the chart | UI_STEP_CANDLES | TODO |
 | UX_P0_IPO_LANE | UX | IPO lane live: lane ledger for IPO windows / Chhirag classes; class + evidence word on each IPO row | UX_P0_DATA_TRUTH | DONE |
 | V00D | P0 | Version source, security and screen data contracts | V00B | DONE |
@@ -93,6 +99,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | AR_R3C_TEACHER_EXITS_AXES | AR | R3c: teacher exit arms (Manas 20-MA close + emergency swing-low stop; Sakata x=1/(m+1) de-risk; Chhirag 25% at +4R) vs X-LUK/thirds/chop-harvest; graded axes (Umang stock-nature quartet, UP/DOWN base, MBI ratios, warning day; Chhirag FPP vs continuation PP + upward-wedge penalty; Sakata TLR, Landry pct; IPO time-compression and crowding context); two-tranche IPO shakeout entry; exit variants implemented inside sim.py ExitPlan per the exact table in the author-code review (CHOP_HARVEST_1R_BE, PRYZBY_LUK_R55/R81, MANAS_DUAL_TRAIL_20_10_5, SAKATA_CHHIRAG_DERISK_4R); no second simulator | AR_R3_CHOP_STUDIES | PARKED |
 | PE_KALMAN | PE-A | 2D local-linear-trend Kalman with noise matching; velocity gate, residual-Z gate, uncertainty, trail; gap/listing re-init | — | DONE |
 | RB_DIALS_B | RB2 | [Sonnet] Dials Phase B funnel (after fixing Phase A review blockers B1/B2 & majors M1-M5/m2): 40k spread + common + as-traded versions; matched twins; universe A/B; two eras; includes catalogue F03 flip zone, F05 CHoCH, F23 BO100_CONFIRM | RB_DIALS_A | DONE |
+| RESEARCH_LABEL_FIXES | AR | Research hygiene from the outside review: doubler study downside measured like its upside; no exit credited on the bar of a resting-limit fill | — | TODO |
 | UX_P2_POLISH | UX | Layout/jargon/overload pass: MARKET hero clip, LAB ID overprint, TODAY INFLOW collision, TONIGHT/COMMAND dead space, plain words with hover jargon, grouped TODAY sorts, MARKET setup grid grouped, RADAR headline/badge agreement | UX_P0_DATA_TRUTH | SUPERSEDED |
 | AR_R4_EDGE_BOOK | AR | Edge book to lane definitions for forward paper (state-routed setups with mechanics and sizing) | AR_R3_CHOP_STUDIES, AR_R3B_ABLATION | SUPERSEDED |
 | PE_TEACHERS | PE-B | Four teacher engines + polymorphic dispatcher; new setups (SVRO, San-po, flush-reclaim, Oops, Launch Pad, quiet-base, mother-child/WIB, deep-base cheat, inside-week, EP intraday-results rule); 18 setups mapped, none deleted | PE_STATE, PE_FOOTPRINT | DONE |
@@ -261,6 +268,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - registration committed before any run; one definition for study and nightly list; grades by the pre-set rule; the nightly list in the evening chain and on Tonight's read with every number checked against its files; the evening report carries it
 
+### EDGE_F_EXECUTION_AUDIT — Slow monthly rule: registered audit of sales booked at a stale price
+
+- registration committed before the run; copy check to the rupee; count, parity run and same-terms random controls reported; after-the-run checks labelled
+
 ### EDGE_HUNT_A — Edge hunt A: is the leader portfolio a repeatable way to make money (ten starts, 15 variants, random controls, big winners, gate, leaks, unseen stretch)
 
 - registered before the run; audited accounts reproduced exactly; independent audit recorded
@@ -399,6 +410,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 - group history's latest week equals cloud_groups.json; weekly returns, ranks and rotation recomputed by plain loops; no look-ahead on cut stores
 - descriptive only; both files byte-stable and under 1.5 MB; evening steps in web/tools/cloud_sync.py
 
+### WHO_ENGINE_CALIBRATED — Who is buying: named events (bulk and block deals, insider and promoter filings, quarterly holdings, FII/DII and FPI flows) as the truth, the daily-file footprints graded against them, every reading shown with its measured hit rate
+
+- three layers kept apart on screen: named (a fact with its filing date), inferred from the daily file (with the share of past cases a named buyer later confirmed), market flow (an axis, never a gate); each inferred sign registered and graded before it is shown as more than a description
+
 ### AR_R2_ALPHA_ENGINE — Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid
 
 - 5 sim fixtures + no-look-ahead + portfolio tests green; smoke run 2011-2026 vs random twin reported as SMOKE
@@ -406,6 +421,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### CARD_UP_DOWN_BASE_LABEL — UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI
 
 - The stock card weekly pane shows the UP_BASE or DOWN_BASE label from the structure payload, verified on the stock card screen.
+
+### EDGE_F_SYMBOL_CONTINUITY — Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control
+
+- a table of symbol changes built from the store by a stated rule and spot-checked; registered before any run; rule, random and benchmark on identical terms; the paper account's handling of a symbol change decided before its first monthly change
 
 ### EDGE_HUNT_B — Edge hunt B: the market's reaction to out-of-hours results, described and traded (drift map, 12 fixed cells, controls, holdout)
 
@@ -481,6 +500,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - fields in structure/footprint outputs with tests; fire rates reported
 
+### PLAN_ROOM_AND_MAX_FILL — Plan step: nearest earlier high above the buy price, room to it in units of risk, and the highest fill that still leaves twice the risk; a gap past it is logged as no fill
+
+- levels drawn on the candle chart from step_bars.json and recomputed by the verifier; descriptive, labelled untested until a registered test says otherwise; no instruction to trade
+
 ### PRETRADE_EXANTE_CHECKLIST — Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan
 
 - Each archived plan stores the five fields before 09:15 in its decision record, and the screen that shows the plan displays them or an explicit empty-state sentence.
@@ -522,6 +545,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### SIZING_PROFILE_NAMES — Sizing profile names: BAL/HIGH/ULTRA aliased to ULTRA_HIGH / STANDARD_1PCT / SHADOW_0_5PCT, 25% notional cap in the sizing math, three-column sizing drawer
 
 - The sizing payload exposes the spec profile names as aliases, applies the 25% single-position notional cap in the sizing math, and the COMMAND sizing drawer shows three profile columns.
+
+### SLOW_RULE_RANGE_ON_SCREENS — Quote the slow rule as +20.9% to +28.9% a year on every screen that shows it: paper-accounts card, LAB long card, findings headline
+
+- no screen or document quotes +28.9% alone; each figure read from slow_rule_audit.json; verifiers updated with the change stated
 
 ### STAT_BH_FDR_Q — Benjamini-Hochberg q-values on each study cell with the 0.10 threshold, payload field and LAB pill
 
@@ -584,6 +611,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### RB_DIALS_A — [Sonnet] Price-action dials engine Phase A: rulebook + engine + sanity checks + behaviour tests + smoke (incl. BO100_CONFIRM named version)
 
 - Opus review + orchestrator verify: random entries lose a little, cheat wins big, no-look-ahead property test, prereg hash (Phase A review blockers B1/B2 and majors M1-M5 gated in RB_DIALS_B)
+
+### SETUP_CONTRACTION_SEQUENCE — Contraction inside a base (inside days, higher lows) as the alert, entry on the break, exit on a close back inside: one registered paired test from the first achievable entry
+
+- registered before the run; return measured from the first achievable entry with the signal-close-to-open gap recorded separately; five sessions primary; whole periods held out; same-bar fills and exits not credited; plain controls
 
 ### UI_CANDLES_EVERYWHERE — Candles with volume and averages on the remaining one-stock charts: classic stock workbench, LAB cards, holdings; weekly view; relative-strength line under the chart
 
@@ -651,6 +682,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 - Gate 0 (PA_DIALS_PHASE_A_REVIEW_2026-11.md): fix Phase A blockers/majors BEFORE grid run — B1 build 6-stage funnel driver; B2 purge 68 ETFs/Gold/Liquidbees from stock pool; M1 weekly setups use weekly ATR on twins; M2 fix twin IndexError on late-2026 bars; M4 fix BO100 ADR twin axis; M5 require close > pivot on ma_reclaim_after_failed_bo; m2 carry lower-circuit locked stops to first unlocked bar instead of filling on locked bar
 - Configs hashed before run; 6-stage funnel table per setup; candidates + working setups hashed
 - EGE §M rules enforced in Dials Phase B grid: include 1.25–1.8 ADR structural stops (avoiding <= 1.0 ADR 65% noise stop-out guillotine) and 10–20 session swing / EMA-trail exit dials alongside short time stops
+
+### RESEARCH_LABEL_FIXES — Research hygiene from the outside review: doubler study downside measured like its upside; no exit credited on the bar of a resting-limit fill
+
+- both fixed in new, registered versions (the old files stay as run); numbers that move are corrected wherever quoted
 
 ### UX_P2_POLISH — Layout/jargon/overload pass: MARKET hero clip, LAB ID overprint, TODAY INFLOW collision, TONIGHT/COMMAND dead space, plain words with hover jargon, grouped TODAY sorts, MARKET setup grid grouped, RADAR headline/badge agreement
 

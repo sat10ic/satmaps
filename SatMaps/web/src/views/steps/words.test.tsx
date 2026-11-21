@@ -32,7 +32,7 @@ describe("glossary", () => {
 
 /* render each step on the real payloads (no effects in this environment: the price lines stay empty, everything else is drawn) */
 const P = j("poly_read.json");
-const D = P ? { P, ax: j("stock_axes.json"), cm: j("cloud_market.json"), cg: j("cloud_groups.json"), mv: j("cloud_movers.json"), F: j("findings.json"), board: j("asym_board.json"), dd: j("data_dates.json"), os: j("outcome_shapes.json"), gh: j("group_history.json"), buyers: j("cloud_buyers.json"), tr: j("track_record.json"), mom: j("paper_portfolio_momentum.json"), held: heldFrom(j("positions_copilot.json")),
+const D = P ? { P, ax: j("stock_axes.json"), cm: j("cloud_market.json"), cg: j("cloud_groups.json"), mv: j("cloud_movers.json"), F: j("findings.json"), board: j("asym_board.json"), dd: j("data_dates.json"), os: j("outcome_shapes.json"), gh: j("group_history.json"), buyers: j("cloud_buyers.json"), tr: j("track_record.json"), mom: j("paper_portfolio_momentum.json"), audit: j("slow_rule_audit.json"), held: heldFrom(j("positions_copilot.json")),
   paper: paperGroups(Object.fromEntries(["paper_ledger.json", "paper_ledger_asym.json", "paper_ledger_who.json", "paper_ledger_wave.json"].map((f) => [f, j(f)]))), paperFinished: paperFinished(Object.fromEntries(["paper_ledger.json", "paper_ledger_asym.json", "paper_ledger_who.json", "paper_ledger_wave.json"].map((f) => [f, j(f)]))) } : null;
 const text = (html: string) => html.replace(/<details class="st-maths"[\s\S]*?<\/details>/g, " ").replace(/<(style|script)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ");
 const altText = (html: string) => [...html.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1]).join(" ");
