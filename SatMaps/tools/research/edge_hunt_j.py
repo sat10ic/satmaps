@@ -90,7 +90,7 @@ def main():
     for r in jl("insider.jsonl"):
         j = col.get(str(r.get("symbol")))
         if not (r.get("is_promoter") and r.get("acq_disp") == "ACQ" and r.get("mode") == "Market Purchase") or j is None or not r.get("filed_at"): continue
-        dt = datetime.strptime(r["filed_at"], "%d-%b-%Y %H:%M:%S"); t, tp = when(dt.strftime("%Y-%m-%d"), dt.strftime("%H:%M"))
+        fa = r["filed_at"].strip(); dt = datetime.strptime(fa, "%d-%b-%Y %H:%M:%S" if fa.count(":") == 2 else "%d-%b-%Y %H:%M"); t, tp = when(dt.strftime("%Y-%m-%d"), dt.strftime("%H:%M"))   # some filings carry no seconds
         tf = r.get("trade_from"); q = (di[tf] - 1 if tf in di else last_before(tf)) if tf else None
         raw["PROMOTER_BUY"].append((j, t, tp, q))
 
