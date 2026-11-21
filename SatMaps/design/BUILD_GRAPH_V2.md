@@ -17,8 +17,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_D | AR | Edge hunt D: bonus / split price loader, core-hold exits, no-chase entries, reason reader v0 | EDGE_HUNT_A, EDGE_HUNT_C | DONE |
 | EDGE_HUNT_F | AR | Slow momentum portfolio (edge hunt F) and its robustness sweep (F2): the strongest 15 liquid stocks, changed monthly, 2011-2026 | EDGE_HUNT_LONG | DONE |
 | EDGE_HUNT_H | AR | Can the momentum rule's 55% fall be softened? (edge hunt H): seven fixed softeners against plain dilution with cash, 2011-2026 | EDGE_HUNT_F | DONE |
+| EDGE_HUNT_J | AR | Edge hunt J: results filings, named institutional and promoter buying, and the accumulation footprint, from the first achievable open | DAILY_PATTERNS | DONE |
 | EDGE_HUNT_LONG | AR | The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E) | EDGE_HUNT_D | DONE |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
+| LAB_WHO_WHY_CARD | AR | LAB card for edge hunt J, and one calibration sentence on the patterns card | EDGE_HUNT_J | TODO |
 | LAYMAN_DESIGN_V3 | UX | Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md | V3_DATA_PAYLOADS, NAV_FIVE_PAGES | IN_PROGRESS |
 | NAV_FIVE_PAGES | UX | Five-page navigation (spec section 14) holding the thirteen screens, nothing removed | FINDINGS_ON_SCREENS | IN_PROGRESS |
 | PAPER_ACCOUNTS | TR | Paper accounts: four Rs 1,50,000 forward accounts (three leader accounts, leaders on a dip) with tonight's orders on the screens; results-gap lane registered | EDGE_HUNT_A, EDGE_HUNT_C, FWD_PAPER_LANES | DONE |
@@ -41,7 +43,8 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | UX_P0_DATA_TRUTH | UX | UX-P0 data truth: lane rows without entry/stop (EP 74/141, WASHOUT 9/19 unresolvable), lanes freeze despite later nightly failures, 'need EXPANDING while EXPANDING' bug, IPO 'Expired' (H4), LAB failure source | — | DONE |
 | V00B | P-1 | Freeze professional working-surface routes, disclosure tiers and state model | V00A | DONE |
 | V3_DATA_PAYLOADS | DATA | Data behind the v3 design's pictures: outcome_shapes.json (dot pile, path fan) and group_history.json (rank race, dot rows, rotation quarters, market map, peer row) | POLY_READ_ENGINE, FIRST_ENTRY_CHECK_STUDIES_1_2, CLOUD_NATIVE_DAILY_PAYLOADS, LOAD_PANEL_CHAIN_FIX | DONE |
-| WHO_ENGINE_CALIBRATED | AR | Who is buying: named events (bulk and block deals, insider and promoter filings, quarterly holdings, FII/DII and FPI flows) as the truth, the daily-file footprints graded against them, every reading shown with its measured hit rate | DAILY_PATTERNS | TODO |
+| WHO_ENGINE_CALIBRATED | AR | Who is buying: named events (bulk and block deals, insider and promoter filings, quarterly holdings, FII/DII and FPI flows) as the truth, the daily-file footprints graded against them, every reading shown with its measured hit rate | DAILY_PATTERNS | IN_PROGRESS |
+| WHO_PROMOTER_LANE | AR | Forward paper lane: promoter market purchase filed, bought at the first open after the filing, held 20 sessions, against the average liquid stock | EDGE_HUNT_J | TODO |
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
 | EDGE_F_SYMBOL_CONTINUITY | AR | Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control | EDGE_F_EXECUTION_AUDIT | TODO |
@@ -292,6 +295,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - registration committed before the run; four pre-set tests read as written; the overlay at 100% reproduces the rule; a second-route calculation and nearby settings reported
 
+### EDGE_HUNT_J — Edge hunt J: results filings, named institutional and promoter buying, and the accumulation footprint, from the first achievable open
+
+- registered before the run; frozen pattern definitions; design and holdout periods; plain control (the average liquid stock at the same open); the one pass recomputed by a second route
+
 ### EDGE_HUNT_LONG — The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E)
 
 - registrations committed before any old price was loaded; harness reproduces edge hunt D on the seen window; pre-set reading rules applied as written
@@ -299,6 +306,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### FINDINGS_ON_SCREENS — Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB)
 
 - web/tools/build_findings.py -> web/public/data/findings.json (cloud_sync step 12); evidence lines carry the finding's numbers, verdict and window exactly (e.g. verify_ep_clean / verify_ipo_clean study-finding checks, re-run 15 Nov: PASS); independent audit (TASKS.md:43-50 @287046b)
+
+### LAB_WHO_WHY_CARD — LAB card for edge hunt J, and one calibration sentence on the patterns card
+
+- every number read from edge_hunt_j.json through findings.json; each test shown with its evidence word; the patterns card says the footprint showed more often before a named institutional deal and, in the same sentence, that following those deals did not beat the average stock; verifiers updated with changes stated
 
 ### LAYMAN_DESIGN_V3 — Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md
 
@@ -413,6 +424,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### WHO_ENGINE_CALIBRATED — Who is buying: named events (bulk and block deals, insider and promoter filings, quarterly holdings, FII/DII and FPI flows) as the truth, the daily-file footprints graded against them, every reading shown with its measured hit rate
 
 - three layers kept apart on screen: named (a fact with its filing date), inferred from the daily file (with the share of past cases a named buyer later confirmed), market flow (an axis, never a gate); each inferred sign registered and graded before it is shown as more than a description
+
+### WHO_PROMOTER_LANE — Forward paper lane: promoter market purchase filed, bought at the first open after the filing, held 20 sessions, against the average liquid stock
+
+- rule frozen exactly as tested (entry, 20 sessions, 0.40% cost, a stock counts again after 20 sessions, liquid universe); fingerprinted; read at 60 finished trades; shown on the forward-paper page with its count toward the read; no order placed
 
 ### AR_R2_ALPHA_ENGINE — Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid
 

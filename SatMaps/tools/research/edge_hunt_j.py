@@ -155,5 +155,42 @@ def main():
     print(json.dumps({k: out[k] for k in ("R0", "R1", "R2", "N1", "N3", "N2", "N4", "C1", "C2")}, indent=1)); print(json.dumps(out["_meta"], indent=1)[:1500])
 
 
+def render():
+    """the report, written from the saved numbers only (no price data needed): python3 tools/research/edge_hunt_j.py --render"""
+    d = json.loads(OUT.read_text(encoding="utf-8")); m = d["_meta"]; sg = lambda v: "n/a" if v is None else f"{v:+.2f}%"; rg = lambda r: "n/a" if not r else f"{r[0]:+.2f} to {r[1]:+.2f}"
+    R0, R1, R2, N1, N2, N3, N4, C1, C2 = (d[k] for k in ("R0", "R1", "R2", "N1", "N2", "N3", "N4", "C1", "C2"))
+    row = lambda code, what, n, val, rng_, reading: f"| {code} | {what} | {n} | {val} | {rng_} | **{reading}** |"
+    L = [f"# Edge hunt J: who is buying, why now, and the footprint (21 Nov 2026)", "",
+         f"Registration: `{m['registration']}` (md5 {m['registration_md5']}), committed before the run (fc8ac4b). Numbers: `design/data/edge_hunt_j.json`. Prices {m['store']}. The first attempt stopped on a date format before any outcome was computed; the run reported here is the first to produce numbers.", "",
+         "**Nothing here is proven. One named signal earned a forward paper lane; one calibration passed; the rest is not shown here or too few to read.**", "",
+         "All returns are 20 sessions from the first open after the information was public, against the average liquid stock bought at the same open. \"Net\" takes off 0.40% for the round trip. Ranges are 90%, resampling evenings.", "",
+         "| Test | What | Events | Result | Range | Reading |", "|---|---|---|---|---|---|",
+         row("R0", "every results filing, net (context)", f"{R0['design']['events']:,} / {R0['holdout']['events']:,}", f"{sg(R0['design']['mean_pct'])} / {sg(R0['holdout']['mean_pct'])}", f"{rg(R0['design']['range90_pct'])} / {rg(R0['holdout']['range90_pct'])}", "context"),
+         row("R1", "results with the footprint the evening before, against without", f"{R1['design']['with_footprint']:,} / {R1['holdout']['with_footprint']:,} with", f"{sg(R1['design']['difference_pct'])} / {sg(R1['holdout']['difference_pct'])}", f"{rg(R1['design']['range90_pct'])} / {rg(R1['holdout']['range90_pct'])}", R1["reading"]),
+         row("R2", "results with the footprint the evening before, net", f"{R2['design']['events']:,} / {R2['holdout']['events']:,}", f"{sg(R2['design']['mean_pct'])} / {sg(R2['holdout']['mean_pct'])}", f"{rg(R2['design']['range90_pct'])} / {rg(R2['holdout']['range90_pct'])}", R2["reading"]),
+         row("N1", "an institution was a net bulk or block buyer, net", N1["events"], sg(N1["mean_pct"]), rg(N1["range90_pct"]), N1["reading"]),
+         row("N2", "a promoter market purchase was filed, net", N2["events"], sg(N2["mean_pct"]), rg(N2["range90_pct"]), N2["reading"]),
+         row("N3", "institution buy with the footprint, against without", f"{N3['with_footprint']} with", sg(N3["difference_pct"]), rg(N3["range90_pct"]), N3["reading"]),
+         row("N4", "promoter purchase with the footprint, against without", f"{N4['with_footprint']} with", sg(N4["difference_pct"]), rg(N4["range90_pct"]), N4["reading"]),
+         row("C1", "footprint the evening before an institution's deal, against any stock", C1["events"], f"{C1['footprint_showed_per_100']} against {C1['any_stock_per_100']} in 100 (lift {C1['lift']})", f"{C1['range90'][0]} to {C1['range90'][1]}", C1["reading"]),
+         row("C2", "footprint the evening before a promoter began buying, against any stock", C2["events"], f"{C2['footprint_showed_per_100']} against {C2['any_stock_per_100']} in 100 (lift {C2['lift']})", f"{C2['range90'][0]} to {C2['range90'][1]}", C2["reading"]), "",
+         "For R0, R1 and R2 the two figures are the design period (entries to 31 Dec 2024) and the holdout (from 1 Jan 2025).", "",
+         "## What each line means", "",
+         f"- **Buying every results filing at the next open lost to the average stock** in both periods ({sg(R0['design']['mean_pct'])} and {sg(R0['holdout']['mean_pct'])} net). A results filing by itself is not a reason to buy.",
+         f"- **The footprint before results looked real to 2024 and vanished after.** With the footprint a results stock did {sg(R1['design']['difference_pct'])} better than one without in the design period ({rg(R1['design']['range90_pct'])}); in the holdout {sg(R1['holdout']['difference_pct'])} ({rg(R1['holdout']['range90_pct'])}). This is the pattern the holdout exists to catch.",
+         f"- **A named institution buying in bulk did not help** ({sg(N1['mean_pct'])} net over {N1['events']} events; in the second half of 2026 {sg(N1['halves']['second_half']['mean_pct'])}, range {rg(N1['halves']['second_half']['range90_pct'])}). By the time a deal is in the evening file the price has often moved.",
+         f"- **A promoter buying in the market is the one that held**: {sg(N2['mean_pct'])} net over {N2['events']} events ({rg(N2['range90_pct'])}), above zero in both halves ({sg(N2['halves']['first_half']['mean_pct'])} on {N2['halves']['first_half']['events']}, {sg(N2['halves']['second_half']['mean_pct'])} on {N2['halves']['second_half']['events']}); {N2['rose_10pct_per_100']} in 100 closed 10% up at some point against {N2['fell_10pct_per_100']} that closed 10% down. Ten months of one year, {N2['events']} events: a forward lane, not a rule.",
+         f"- **The footprint does pick up institutions before the deal is public** (it showed {C1['footprint_showed_per_100']} times in 100 the evening before, against {C1['any_stock_per_100']} for any stock; the lift of {C1['lift']} only just clears the 1.5 set beforehand). It does not pick up promoters ({C2['lift']}).",
+         f"- **Institution deal plus footprint**: {sg(N3['difference_pct'])} better than a deal without it ({rg(N3['range90_pct'])}), on {N3['with_footprint']} events where 30 were required: too few to read by one event. Recorded as the thing to watch when the feed is fresh, not as a result.", "",
+         "## What goes into the tool", "",
+         "- Earned by the rules set beforehand: **a frozen forward paper lane for promoter market purchases** (enter at the first open after the filing, hold 20 sessions, measure against the average liquid stock, a stock counts again after 20 sessions, read at 60 finished trades). It can only run once the insider-filing feed is fresh; that feed ends 7 Nov and is refreshed by the local nightly.",
+         "- Earned as a description: the patterns card may say that the accumulation footprint showed more often than usual the evening before a named institutional deal, with its numbers, and must say in the same breath that following those deals did not beat the average stock.",
+         "- Not earned: any tag, score or verdict word from a results filing, an institutional deal, or the footprint before results. They go to LAB as not shown here.", "",
+         *((["## After the run (not registered, so labelled)", "", (lambda q: f"The promoter-purchase result was recomputed with separate code on the nightly price store (the entry session found directly from the filing time): {q['events']} events, {q['net_pct']:+.2f}% net, halves {q['first_half_net_pct']:+.2f}% and {q['second_half_net_pct']:+.2f}%: the same figures. Looking inside it: the middle event beat the average stock by only {q['median_excess_before_cost_pct']}% before cost, {round(100 * q['share_above_zero'])} in 100 events were above zero, and without its five best events the net figure is {q['net_without_best_5_pct']:+.2f}%. So it is a few large winners over a slightly better than even base, the same shape as every other positive result in this project. That is a reason for the forward lane to read at 60 finished trades and not sooner.")(d["after_the_run_not_registered"]["n2_second_route"]), ""]) if d.get("after_the_run_not_registered") else []),
+         "## Limits", "",
+         "Named data is 1 Jan to 8 Nov 2026 only, and its first half holds the March to April rebound. Deals carry no publication time. Promoter filings arrive after the trade. The results feed has no numbers (sales, profit), only the fact and time of filing: a test of strong numbers still needs the results documents. Seven pass tests were run; one pass can happen by chance, though this one is not at the edge of its range. Events dropped and why: `_meta.dropped` in the numbers file (most results rows are stocks outside the liquid universe).", ""]
+    MD.write_text("\n".join(L), encoding="utf-8"); print("wrote", MD)
+
+
 if __name__ == "__main__":
-    main()
+    render() if "--render" in sys.argv else (main(), render())

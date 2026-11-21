@@ -4686,7 +4686,7 @@
    "title": "Who is buying: named events (bulk and block deals, insider and promoter filings, quarterly holdings, FII/DII and FPI flows) as the truth, the daily-file footprints graded against them, every reading shown with its measured hit rate",
    "phase": "AR",
    "priority": 1,
-   "status": "TODO",
+   "status": "IN_PROGRESS",
    "deps": [
     "DAILY_PATTERNS"
    ],
@@ -4699,8 +4699,68 @@
    "acceptance": [
     "three layers kept apart on screen: named (a fact with its filing date), inferred from the daily file (with the share of past cases a named buyer later confirmed), market flow (an axis, never a gate); each inferred sign registered and graded before it is shown as more than a description"
    ],
-   "evidence": "2026-11-21: created from the owner's question. Named feeds exist from the local nightly and are stale here (deals 8 Nov 26,841 rows, insider 7 Nov 10,636, takeover-code filings 29 Oct 5,483, shareholding 26 Oct 5,714, FII/DII cash only 10 rows). Earlier who-lanes: promoter or insider buying and FII holding rise showed no support on small samples; forward lanes have 0 rows since 14 Nov for want of fresh feeds.",
+   "evidence": "2026-11-21: created from the owner's question. Named feeds exist from the local nightly and are stale here (deals 8 Nov 26,841 rows, insider 7 Nov 10,636, takeover-code filings 29 Oct 5,483, shareholding 26 Oct 5,714, FII/DII cash only 10 rows). Earlier who-lanes: promoter or insider buying and FII holding rise showed no support on small samples; forward lanes have 0 rows since 14 Nov for want of fresh feeds. 2026-11-21: first calibration done in edge hunt J (footprint before a named institutional deal: lift 1.53; before promoter buying: 1.16, not shown).",
    "runs_on": "local"
+  },
+  {
+   "id": "EDGE_HUNT_J",
+   "title": "Edge hunt J: results filings, named institutional and promoter buying, and the accumulation footprint, from the first achievable open",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "DAILY_PATTERNS"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_J_2026-11-21.md",
+    "design/data/edge_hunt_j.json",
+    "tools/research/edge_hunt_j.py"
+   ],
+   "acceptance": [
+    "registered before the run; frozen pattern definitions; design and holdout periods; plain control (the average liquid stock at the same open); the one pass recomputed by a second route"
+   ],
+   "evidence": "2026-11-21: nothing proven. Promoter market purchase filed: +2.10% net over 20 sessions (127 events, +0.75 to +3.43, both halves above zero): forward lane. Footprint before an institutional deal: lift 1.53 (a tell, just). Results with footprint: failed its holdout. Institutional deals: not shown.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "WHO_PROMOTER_LANE",
+   "title": "Forward paper lane: promoter market purchase filed, bought at the first open after the filing, held 20 sessions, against the average liquid stock",
+   "phase": "AR",
+   "priority": 1,
+   "status": "TODO",
+   "deps": [
+    "EDGE_HUNT_J"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_J_PREREG_2026-11-21.md",
+    "web/tools/paper_ledger_who.py",
+    "design/data/feeds/insider.jsonl"
+   ],
+   "acceptance": [
+    "rule frozen exactly as tested (entry, 20 sessions, 0.40% cost, a stock counts again after 20 sessions, liquid universe); fingerprinted; read at 60 finished trades; shown on the forward-paper page with its count toward the read; no order placed"
+   ],
+   "evidence": "2026-11-21: earned by edge hunt J. Needs a fresh insider-filing feed (ends 7 Nov; refreshed by the local nightly) before it can record a row.",
+   "runs_on": "local"
+  },
+  {
+   "id": "LAB_WHO_WHY_CARD",
+   "title": "LAB card for edge hunt J, and one calibration sentence on the patterns card",
+   "phase": "AR",
+   "priority": 1,
+   "status": "TODO",
+   "deps": [
+    "EDGE_HUNT_J"
+   ],
+   "sources": [
+    "design/data/edge_hunt_j.json",
+    "web/src/views/lab/LabLong.tsx",
+    "web/src/views/read/PatternsTonight.tsx"
+   ],
+   "acceptance": [
+    "every number read from edge_hunt_j.json through findings.json; each test shown with its evidence word; the patterns card says the footprint showed more often before a named institutional deal and, in the same sentence, that following those deals did not beat the average stock; verifiers updated with changes stated"
+   ],
+   "evidence": "2026-11-21: created; not built in the session that ran the study.",
+   "runs_on": "cloud"
   },
   {
    "id": "LEARNING_TUTOR",
