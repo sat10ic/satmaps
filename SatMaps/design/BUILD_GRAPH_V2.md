@@ -28,6 +28,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | PAYLOAD_FRESHNESS_CLOUD | DATA | Rebuild in the cloud the 8 Nov local payloads that need only the daily price files (class B: member_history, rs_quality, kalman, footprint/, features, cluster_radar, alerts), with parity checks | PER_CARD_DATA_DATES | DONE |
 | PER_CARD_DATA_DATES | UX | Per-card data dates: every card prints the date of the file it reads; stale inputs named, amber when behind the masthead date | — | DONE |
 | PE_STATE | PE-A | Market-state vector + 2-state router (EXPANDING/CHOPPY), phases, breadth thrust, rotation, VIX, FII/DII streaks, expiry/results flags, correlation, Hurst+ADF secondary | — | DONE |
+| PLAN_ROOM_AND_MAX_FILL | AR | Plan step: nearest earlier high above the buy price, room to it in units of risk, and the highest fill that still leaves twice the risk; a gap past it is logged as no fill | UI_STEP_CANDLES | TODO |
 | POLY_READ_ENGINE | AR | Polymorphic read: market state, one playbook per stock, audited evidence and plan levels, built every cloud evening | STUDY_ASYM_MAP, STUDY_COMBINED_FACTORS | DONE |
 | POLY_READ_SCREEN | UX | Tonight's read screen: headline, market block, the board (playbooks x states), what to do tonight | POLY_READ_ENGINE, NAV_FIVE_PAGES | IN_PROGRESS |
 | RB_GEMINI_LEDGER | RB1 | [Haiku] Implementation-status ledger for every item in QUANT_EDGE_UPGRADE_SPEC, EDGE_ENGINE_RESEARCH_DESIGN, POLYMORPHIC_AI_STUDY and EGE §C Gemini additions: BUILT / PARTIAL / MISSING / TESTED-result, each mapped to a node | — | DONE |
@@ -44,8 +45,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | V00B | P-1 | Freeze professional working-surface routes, disclosure tiers and state model | V00A | DONE |
 | V3_DATA_PAYLOADS | DATA | Data behind the v3 design's pictures: outcome_shapes.json (dot pile, path fan) and group_history.json (rank race, dot rows, rotation quarters, market map, peer row) | POLY_READ_ENGINE, FIRST_ENTRY_CHECK_STUDIES_1_2, CLOUD_NATIVE_DAILY_PAYLOADS, LOAD_PANEL_CHAIN_FIX | DONE |
 | WHO_ENGINE_CALIBRATED | AR | Who is buying: named events (bulk and block deals, insider and promoter filings, quarterly holdings, FII/DII and FPI flows) as the truth, the daily-file footprints graded against them, every reading shown with its measured hit rate | DAILY_PATTERNS | IN_PROGRESS |
+| WHO_FPI_TRADEWISE | AR | Foreign investors' trade-by-trade record by stock (SEBI, six-month lag) as the truth to grade the daily-file footprints against, 2010 onward | WHO_ENGINE_CALIBRATED | TODO |
 | WHO_PROMOTER_LANE | AR | Forward paper lane: promoter market purchase filed, bought at the first open after the filing, held 20 sessions, against the average liquid stock | EDGE_HUNT_J | TODO |
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
+| BUYERS_SCREEN_BASE_RATE | AR | Buyer screen: say how common each sign is, lead with stocks carrying several | — | TODO |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
 | DATA_NEEDS_FROM_DOCS | AR | Data the supplied documents' ideas need and this copy lacks: results numbers, intraday bars, surveillance lists and price bands, promoter pledges, margin funding by stock, daily FII and DII flows | — | TODO |
 | EDGE_F_SYMBOL_CONTINUITY | AR | Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control | EDGE_F_EXECUTION_AUDIT | TODO |
@@ -67,7 +70,6 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | NEWLY_LIQUID_CORRECTIONS | AR | Newly-liquid corrections across the asymmetric-edge studies and the forward-paper cohort read | — | DONE |
 | PAPER_MOMENTUM_SOFT | AR | Two softer versions of MOMENTUM_15 tracked forward (fall brake, steady 70/30) and shown on its card | EDGE_HUNT_H, PAPER_MOMENTUM | DONE |
 | PE_FOOTPRINT | PE-A | HV1/HVE/HVIPO, volume step-up, acc/dist delta, red-green VDU, Deliv_Z+Ticket_Z+close>VWAP (auction-aware), day-2 confirm, stage/freshness/base count, touch decay, beach ball | — | DONE |
-| PLAN_ROOM_AND_MAX_FILL | AR | Plan step: nearest earlier high above the buy price, room to it in units of risk, and the highest fill that still leaves twice the risk; a gap past it is logged as no fill | UI_STEP_CANDLES | TODO |
 | PRETRADE_EXANTE_CHECKLIST | P2 | Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan | EGE_A | TODO |
 | RB_AUCTION_FIX | RB1 | [Sonnet] F&O closing-auction break (from 2026-08-03): LS / late-lift / LAST-vs-CLOSE / kyle features -> None for F&O rows after the switch, auction_close flag, separate post-switch definition; footprint.py, presence.py, features.py | — | DONE |
 | REG30_EXTRACT_PAYLOAD | AR | Reg 30 extraction JSON (order_value_cr, execution_months, is_binding_and_new, conditional_terms_found) published to web/public/data with a row count | REG30_ARCHIVE_EXTRACTOR, REG30_DRIFT_STUDY | TODO |
@@ -353,6 +355,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - market_state.json nightly, no look-ahead test, both 21-EMA variants, post-flush reclaim tested on fixtures
 
+### PLAN_ROOM_AND_MAX_FILL — Plan step: nearest earlier high above the buy price, room to it in units of risk, and the highest fill that still leaves twice the risk; a gap past it is logged as no fill
+
+- levels drawn on the candle chart from step_bars.json and recomputed by the verifier; descriptive, labelled untested until a registered test says otherwise; no instruction to trade
+
 ### POLY_READ_ENGINE — Polymorphic read: market state, one playbook per stock, audited evidence and plan levels, built every cloud evening
 
 - web/tools/poly_core.py + build_poly_read.py -> web/public/data/poly_read.json (983 rows, session 2026-11-13; cloud_sync step 11); no-look-ahead replay check; independent audit (TASKS.md:103-112 @287046b)
@@ -428,14 +434,23 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### WHO_ENGINE_CALIBRATED — Who is buying: named events (bulk and block deals, insider and promoter filings, quarterly holdings, FII/DII and FPI flows) as the truth, the daily-file footprints graded against them, every reading shown with its measured hit rate
 
 - three layers kept apart on screen: named (a fact with its filing date), inferred from the daily file (with the share of past cases a named buyer later confirmed), market flow (an axis, never a gate); each inferred sign registered and graded before it is shown as more than a description
+- every named field says "source stale" when its feed is behind the price date and "no qualifying disclosure found" when the feed is current and empty
+
+### WHO_FPI_TRADEWISE — Foreign investors' trade-by-trade record by stock (SEBI, six-month lag) as the truth to grade the daily-file footprints against, 2010 onward
+
+- files fetched on the local machine or with the owner's explicit yes for the cloud; purchases less sales per stock per day, amendments handled; each footprint's hit rate against actual net foreign buying, registered before the run; unknown stays missing
 
 ### WHO_PROMOTER_LANE — Forward paper lane: promoter market purchase filed, bought at the first open after the filing, held 20 sessions, against the average liquid stock
 
-- rule frozen exactly as tested (entry, 20 sessions, 0.40% cost, a stock counts again after 20 sessions, liquid universe); fingerprinted; read at 60 finished trades; shown on the forward-paper page with its count toward the read; no order placed
+- rule frozen exactly as tested (entry, 20 sessions, 0.40% cost, a stock counts again after 20 sessions, liquid universe); fingerprinted; read at 150 finished trades, early stop at 60 only if clearly below zero; shown on the forward-paper page with its count toward the read; no order placed
 
 ### AR_R2_ALPHA_ENGINE — Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid
 
 - 5 sim fixtures + no-look-ahead + portfolio tests green; smoke run 2011-2026 vs random twin reported as SMOKE
+
+### BUYERS_SCREEN_BASE_RATE — Buyer screen: say how common each sign is, lead with stocks carrying several
+
+- the card states how many of the universe show at least one sign tonight; ordering by number of signs; no screen, panel or figure removed; verifier recomputes the counts
 
 ### CARD_UP_DOWN_BASE_LABEL — UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI
 
@@ -530,10 +545,6 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### PE_FOOTPRINT — HV1/HVE/HVIPO, volume step-up, acc/dist delta, red-green VDU, Deliv_Z+Ticket_Z+close>VWAP (auction-aware), day-2 confirm, stage/freshness/base count, touch decay, beach ball
 
 - fields in structure/footprint outputs with tests; fire rates reported
-
-### PLAN_ROOM_AND_MAX_FILL — Plan step: nearest earlier high above the buy price, room to it in units of risk, and the highest fill that still leaves twice the risk; a gap past it is logged as no fill
-
-- levels drawn on the candle chart from step_bars.json and recomputed by the verifier; descriptive, labelled untested until a registered test says otherwise; no instruction to trade
 
 ### PRETRADE_EXANTE_CHECKLIST — Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan
 

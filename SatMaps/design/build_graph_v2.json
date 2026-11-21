@@ -4630,7 +4630,7 @@
    "id": "PLAN_ROOM_AND_MAX_FILL",
    "title": "Plan step: nearest earlier high above the buy price, room to it in units of risk, and the highest fill that still leaves twice the risk; a gap past it is logged as no fill",
    "phase": "AR",
-   "priority": 2,
+   "priority": 1,
    "status": "TODO",
    "deps": [
     "UI_STEP_CANDLES"
@@ -4642,7 +4642,7 @@
    "acceptance": [
     "levels drawn on the candle chart from step_bars.json and recomputed by the verifier; descriptive, labelled untested until a registered test says otherwise; no instruction to trade"
    ],
-   "evidence": "2026-11-21: created from the review's sections 4 and 5 (ROSSTECH 1.08 and LEMONTREE 0.76 times the risk to the first earlier high). Bears on the owner's late-entry leak.",
+   "evidence": "2026-11-21: created from the review's sections 4 and 5 (ROSSTECH 1.08 and LEMONTREE 0.76 times the risk to the first earlier high). Bears on the owner's late-entry leak. 2026-11-21: a second outside review makes the same point (CCL: 0.58 of the risk to the nearest earlier high); raised to priority 1.",
    "runs_on": "cloud"
   },
   {
@@ -4697,10 +4697,46 @@
     "web/public/data/patterns_tonight.json"
    ],
    "acceptance": [
-    "three layers kept apart on screen: named (a fact with its filing date), inferred from the daily file (with the share of past cases a named buyer later confirmed), market flow (an axis, never a gate); each inferred sign registered and graded before it is shown as more than a description"
+    "three layers kept apart on screen: named (a fact with its filing date), inferred from the daily file (with the share of past cases a named buyer later confirmed), market flow (an axis, never a gate); each inferred sign registered and graded before it is shown as more than a description",
+    "every named field says \"source stale\" when its feed is behind the price date and \"no qualifying disclosure found\" when the feed is current and empty"
    ],
    "evidence": "2026-11-21: created from the owner's question. Named feeds exist from the local nightly and are stale here (deals 8 Nov 26,841 rows, insider 7 Nov 10,636, takeover-code filings 29 Oct 5,483, shareholding 26 Oct 5,714, FII/DII cash only 10 rows). Earlier who-lanes: promoter or insider buying and FII holding rise showed no support on small samples; forward lanes have 0 rows since 14 Nov for want of fresh feeds. 2026-11-21: first calibration done in edge hunt J (footprint before a named institutional deal: lift 1.53; before promoter buying: 1.16, not shown).",
    "runs_on": "local"
+  },
+  {
+   "id": "WHO_FPI_TRADEWISE",
+   "title": "Foreign investors' trade-by-trade record by stock (SEBI, six-month lag) as the truth to grade the daily-file footprints against, 2010 onward",
+   "phase": "AR",
+   "priority": 1,
+   "status": "TODO",
+   "deps": [
+    "WHO_ENGINE_CALIBRATED"
+   ],
+   "sources": [
+    "design/reviews/SATMAPS_INSTITUTIONAL_FLOWS_AND_BREAKOUTS_2026-11-21.md"
+   ],
+   "acceptance": [
+    "files fetched on the local machine or with the owner's explicit yes for the cloud; purchases less sales per stock per day, amendments handled; each footprint's hit rate against actual net foreign buying, registered before the run; unknown stays missing"
+   ],
+   "evidence": "2026-11-21: created from the outside review. Existence, coverage and format of the archive not checked from this session (host not reachable).",
+   "runs_on": "local"
+  },
+  {
+   "id": "BUYERS_SCREEN_BASE_RATE",
+   "title": "Buyer screen: say how common each sign is, lead with stocks carrying several",
+   "phase": "AR",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [],
+   "sources": [
+    "web/public/data/cloud_buyers.json",
+    "design/reviews/SATMAPS_INSTITUTIONAL_FLOWS_AND_BREAKOUTS_2026-11-21.md"
+   ],
+   "acceptance": [
+    "the card states how many of the universe show at least one sign tonight; ordering by number of signs; no screen, panel or figure removed; verifier recomputes the counts"
+   ],
+   "evidence": "2026-11-21: 515 of 968 liquid stocks carry at least one of six signs on 20 Nov.",
+   "runs_on": "cloud"
   },
   {
    "id": "EDGE_HUNT_J",
@@ -4811,9 +4847,9 @@
     "design/data/feeds/insider.jsonl"
    ],
    "acceptance": [
-    "rule frozen exactly as tested (entry, 20 sessions, 0.40% cost, a stock counts again after 20 sessions, liquid universe); fingerprinted; read at 60 finished trades; shown on the forward-paper page with its count toward the read; no order placed"
+    "rule frozen exactly as tested (entry, 20 sessions, 0.40% cost, a stock counts again after 20 sessions, liquid universe); fingerprinted; read at 150 finished trades, early stop at 60 only if clearly below zero; shown on the forward-paper page with its count toward the read; no order placed"
    ],
-   "evidence": "2026-11-21: earned by edge hunt J. Needs a fresh insider-filing feed (ends 7 Nov; refreshed by the local nightly) before it can record a row.",
+   "evidence": "2026-11-21: earned by edge hunt J. Needs a fresh insider-filing feed (ends 7 Nov; refreshed by the local nightly) before it can record a row. 2026-11-21: each event recorded with its size (share of the buyer's prior holding; value against the stock's usual daily turnover). Read at 150 finished trades (60 cannot confirm a +2.1% lean at about 9 points per event); at 60 the lane only stops if clearly below zero.",
    "runs_on": "local"
   },
   {
