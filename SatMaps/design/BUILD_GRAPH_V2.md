@@ -56,6 +56,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_G | AR | Tightening ranges with drying volume (edge hunt G), seasoned stocks and new listings, 2011-2025 | EDGE_HUNT_LONG | DONE |
 | EDGE_HUNT_K | AR | Edge hunt K: stretch at entry and the overnight gap on leader signals | EDGE_HUNT_J | DONE |
 | EDGE_HUNT_L | AR | Edge hunt L: absorption days and distribution days (heavy delivery, close against the day's average traded price) | EDGE_HUNT_K | DONE |
+| EDGE_HUNT_N | AR | Edge hunt N: ratio charts (stock over market, group over market) | EDGE_HUNT_K | DONE |
 | EXIT_DANGER_RULES | AR | Exit and danger rules that need only daily bars, as one paired test on the same entries | EDGE_HUNT_LONG | DONE |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
 | FIRST_ENTRY_CHECK_STUDIES_1_2 | AR | Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries | NEWLY_LIQUID_CORRECTIONS | DONE |
@@ -91,6 +92,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | UX_P0_DECISION_STRIP | UX | TONIGHT decision strip: holistic state sentence (router + breadth + large-vs-small spread + FII futures long trend) and one row per lane with tonight count, evidence word and action word (PILOT/WATCH/STAND ASIDE; blue only for PROVEN ACT) | UX_P0_DATA_TRUTH | DONE |
 | V00C | P-1 | Freeze professional desk component and interaction grammar | V00A | DONE |
 | AR_FLOW_BACKFILL | AR | Flow/macro history backfill: NSE participant OI to ~2012, FII/DII daily to 2010, FRED US10Y/USDINR/Brent, IPO cohort from the NSE IPO list (not first appearance in bhav) | AR_R0_REGIME_2010 | PARKED |
+| GROUP_RATIO_LONG | AR | A stock at a ratio high inside a group at its own ratio high: one test on the 2011-2026 store with a group map as it stood | EDGE_HUNT_N | TODO |
 | LOAD_PANEL_INPLACE_AFTER_READS | DATA | After the forward-paper lanes are read: fix the chain in stalk_core.load_panel itself and regenerate the study files on the corrected loader | FWD_PAPER_LANES, LOAD_PANEL_CHAIN_FIX | TODO |
 | LOCAL_2010_RERUN | AR | Re-run studies 1-3 and the follow-up tests on the store from 2010 on the local machine (owner decision 3) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS, STUDY_FOLLOWUP_A1_A3, LOAD_PANEL_CHAIN_FIX | TODO |
 | PE_SURVIVAL | PE-A | Survival layer inside ULTRA_HIGH: RC_t, 3-loss halving, 5% ADV cap, cap-tier turnover, gap buffer, round-number shading, no averaging down, EQ/circuit validator, pre-earnings trim, 10% theme cap, conviction lock until 100 live trades | — | DONE |
@@ -481,6 +483,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - registered before the run; design and holdout periods; the average liquid stock at the same open as the control
 
+### EDGE_HUNT_N — Edge hunt N: ratio charts (stock over market, group over market)
+
+- registered before the run; design and holdout periods; the average liquid stock at the same open as the control
+
 ### EXIT_DANGER_RULES — Exit and danger rules that need only daily bars, as one paired test on the same entries
 
 - registered before the run; every rule applied to the same entries and fills on the unseen 2011-2025 windows; compared with the plain exit and with a random exit of the same average holding time; no exit credited on the entry bar
@@ -638,6 +644,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### AR_FLOW_BACKFILL — Flow/macro history backfill: NSE participant OI to ~2012, FII/DII daily to 2010, FRED US10Y/USDINR/Brent, IPO cohort from the NSE IPO list (not first appearance in bhav)
 
 - merge-safe feeds; coverage table per year; gaps recorded as NOT-COVERED, never imputed; all flow quantities Z-scored (60-day) or divided by NSE cash turnover, never nominal rupee thresholds; includes the streak-reversal test: positive-flow days (Z_FII60 > +1) partitioned by prior sell-streak length {0,1-3,4-6,>=7}, forward 5/10/20-day Nifty 50 and MidSmall 400 returns vs matched baselines (axis only)
+
+### GROUP_RATIO_LONG — A stock at a ratio high inside a group at its own ratio high: one test on the 2011-2026 store with a group map as it stood
+
+- registered before the run with exactly edge hunt N's definitions; the longer store so that each period has 200 or more events; the group map's date problem stated or solved
 
 ### LOAD_PANEL_INPLACE_AFTER_READS — After the forward-paper lanes are read: fix the chain in stalk_core.load_panel itself and regenerate the study files on the corrected loader
 

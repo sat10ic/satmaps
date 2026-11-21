@@ -4799,6 +4799,44 @@
    "runs_on": "cloud"
   },
   {
+   "id": "EDGE_HUNT_N",
+   "title": "Edge hunt N: ratio charts (stock over market, group over market)",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_K"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_N_2026-11-21.md",
+    "design/data/edge_hunt_n.json",
+    "tools/research/edge_hunt_n.py"
+   ],
+   "acceptance": [
+    "registered before the run; design and holdout periods; the average liquid stock at the same open as the control"
+   ],
+   "evidence": "2026-11-21: ratio new high not shown (-0.03%, +0.33% net); line leads price reversed in the holdout; group on top of stock +1.40% and +1.15% on too few events.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "GROUP_RATIO_LONG",
+   "title": "A stock at a ratio high inside a group at its own ratio high: one test on the 2011-2026 store with a group map as it stood",
+   "phase": "AR",
+   "priority": 3,
+   "status": "TODO",
+   "deps": [
+    "EDGE_HUNT_N"
+   ],
+   "sources": [
+    "design/data/edge_hunt_n.json"
+   ],
+   "acceptance": [
+    "registered before the run with exactly edge hunt N's definitions; the longer store so that each period has 200 or more events; the group map's date problem stated or solved"
+   ],
+   "evidence": "2026-11-21: created. Edge hunt N: same sign in both periods, ranges just touching zero, 165 events in the holdout.",
+   "runs_on": "cloud"
+  },
+  {
    "id": "EXIT_DANGER_RULES",
    "title": "Exit and danger rules that need only daily bars, as one paired test on the same entries",
    "phase": "AR",
@@ -4890,7 +4928,7 @@
    "acceptance": [
     "every number read from edge_hunt_j.json through findings.json; each test shown with its evidence word; the patterns card says the footprint showed more often before a named institutional deal and, in the same sentence, that following those deals did not beat the average stock; verifiers updated with changes stated"
    ],
-   "evidence": "2026-11-21: created; not built in the session that ran the study. Also to carry edge hunt K (design/data/edge_hunt_k.json). And edge hunt L (design/data/edge_hunt_l.json). And edge hunt M (design/data/edge_hunt_m.json).",
+   "evidence": "2026-11-21: created; not built in the session that ran the study. Also to carry edge hunt K (design/data/edge_hunt_k.json). And edge hunt L (design/data/edge_hunt_l.json). And edge hunt M (design/data/edge_hunt_m.json). And edge hunt N (design/data/edge_hunt_n.json).",
    "runs_on": "cloud"
   },
   {

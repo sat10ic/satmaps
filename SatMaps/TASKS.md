@@ -9,6 +9,14 @@ OWNER DECISION (MAP, still open, quantified 2026-11-09 in _V2_MAP_REVIEW_2026-11
 SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = CLOUD-OPUS (claimed 2026-11-09 by cloud session on branch ccr-4138f02b-agagxt; one Opus executor per screen, cloud orchestrator gates; local session: do not edit these screens' files until released here)
 
 # SatMaps task record
+## 2026-11-21 (cloud) Edge hunt N: ratio charts (owner: "Do ratio charts have any edge")
+Attribution-ID: attr-satmaps-cloud-edge-hunt-n-20261121-155 · main session alone · no independent auditor · registered ddab567, run once
+- [x] `tools/research/edge_hunt_n.py` -> `design/data/edge_hunt_n.json`, `design/EDGE_HUNT_N_2026-11-21.md`. Ratio = a stock's adjusted close over an equal-weight line of liquid stocks; group lines from the panel's 168 industry groups.
+- [x] **Ratio at a new 250-session high: not shown here** (-0.03% and +0.33% net, both ranges include zero; 2,650 and 1,430 events).
+- [x] **"The line leads the price" (ratio at a high, price 3% or more under its own): not shown here**: +0.78% to 2024, -0.96% from 2025 (clear below zero). Against "price high without the ratio": +1.31% then -1.02%, each clear of zero in opposite directions.
+- [x] **Ratio high in a group that is itself at a ratio high, against one that is not: too few to read** (165 events from 2025 where 200 were required): +1.40% and +1.15%, same sign, ranges just touching zero. The one pointer worth a larger test -> GROUP_RATIO_LONG.
+- [x] Summary given to the owner: relative strength has an edge slow (the monthly rule) and none shown fast (63-session rank, ratio new highs).
+
 ## 2026-11-21 (cloud) Edge hunt M: six exit rules on daily bars, each against the plain exit on the same 2,431 leader trades
 Attribution-ID: attr-satmaps-cloud-edge-hunt-m-20261121-154 · main session alone · no independent auditor · registered c069dc5, simulator checked on seven hand-made paths, run once
 - [x] `tools/research/edge_hunt_m.py` -> `design/data/edge_hunt_m.json`, `design/EDGE_HUNT_M_2026-11-21.md`. Exit price 2.0 usual daily moves under the entry; R per trade after 0.40%; design to 2024 (1,587 trades), holdout from 2025 (844).
