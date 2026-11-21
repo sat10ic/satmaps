@@ -9,6 +9,15 @@ OWNER DECISION (MAP, still open, quantified 2026-11-09 in _V2_MAP_REVIEW_2026-11
 SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = CLOUD-OPUS (claimed 2026-11-09 by cloud session on branch ccr-4138f02b-agagxt; one Opus executor per screen, cloud orchestrator gates; local session: do not edit these screens' files until released here)
 
 # SatMaps task record
+## 2026-11-21 (cloud) Edge hunt M: six exit rules on daily bars, each against the plain exit on the same 2,431 leader trades
+Attribution-ID: attr-satmaps-cloud-edge-hunt-m-20261121-154 · main session alone · no independent auditor · registered c069dc5, simulator checked on seven hand-made paths, run once
+- [x] `tools/research/edge_hunt_m.py` -> `design/data/edge_hunt_m.json`, `design/EDGE_HUNT_M_2026-11-21.md`. Exit price 2.0 usual daily moves under the entry; R per trade after 0.40%; design to 2024 (1,587 trades), holdout from 2025 (844).
+- [x] **No extra reason to leave helped.** Early-failure cut: -0.064R to 2024, +0.037R from 2025 (sign flipped): not shown. Lower lows, dead after 8 sessions, climax day: within about 0.01R of the plain exit: not shown. Sell a fifth at +3R: no difference.
+- [x] **Two closes under the 20-session average: the opposite is shown on history**: -0.147R and -0.106R against holding to 60 sessions, ranges clear below zero, both neighbours the same sign. It mostly acts as a shorter hold.
+- [x] Plain exits: to 2024 a longer hold was better (-0.029R at 5 sessions, +0.091R at 20, +0.259R at 60); from 2025 every holding time is at or under zero. The middle trade loses at every holding time.
+- [x] Measured: the leader signals' usual daily move is 5.55% (middle 5.36%). The pasted note's 5.4% to 5.7% was right as a number; I had faulted how it was inferred.
+- [x] Nothing added to the daily screens; LAB card (LAB_WHO_WHY_CARD) now covers edge hunts J, K, L and M. EXIT_DANGER_RULES closed by this study. Next: SIZING_OVERLAYS.
+
 ## 2026-11-21 (cloud) Edge hunt L: absorption days and distribution days (from the supplied flow document)
 Attribution-ID: attr-satmaps-cloud-edge-hunt-l-20261121-153 · main session alone · no independent auditor · registered 1a91680, run once
 - [x] `tools/research/edge_hunt_l.py` -> `design/data/edge_hunt_l.json`, `design/EDGE_HUNT_L_2026-11-21.md`.

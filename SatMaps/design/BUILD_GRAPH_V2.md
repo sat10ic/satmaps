@@ -56,7 +56,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_G | AR | Tightening ranges with drying volume (edge hunt G), seasoned stocks and new listings, 2011-2025 | EDGE_HUNT_LONG | DONE |
 | EDGE_HUNT_K | AR | Edge hunt K: stretch at entry and the overnight gap on leader signals | EDGE_HUNT_J | DONE |
 | EDGE_HUNT_L | AR | Edge hunt L: absorption days and distribution days (heavy delivery, close against the day's average traded price) | EDGE_HUNT_K | DONE |
-| EXIT_DANGER_RULES | AR | Exit and danger rules that need only daily bars, as one paired test on the same entries | EDGE_HUNT_LONG | TODO |
+| EXIT_DANGER_RULES | AR | Exit and danger rules that need only daily bars, as one paired test on the same entries | EDGE_HUNT_LONG | DONE |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
 | FIRST_ENTRY_CHECK_STUDIES_1_2 | AR | Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries | NEWLY_LIQUID_CORRECTIONS | DONE |
 | FWD_PAPER_LANES | TR | Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules | STUDY_ASYM_MAP, STUDY_FOLLOWUP_A1_A3, STUDY_RIDE_THE_WAVE | IN_PROGRESS |

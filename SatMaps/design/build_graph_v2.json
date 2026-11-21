@@ -4803,18 +4803,19 @@
    "title": "Exit and danger rules that need only daily bars, as one paired test on the same entries",
    "phase": "AR",
    "priority": 2,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "EDGE_HUNT_LONG"
    ],
    "sources": [
-    "design/reviews/TWO_DOCUMENTS_ITEM_LEDGER_2026-11-21.md",
-    "design/reviews/ASYMMETRIC_INDIAN_EQUITY_BREAKOUT_FRAMEWORKS_2026-11-21.md"
+    "design/EDGE_HUNT_M_2026-11-21.md",
+    "design/data/edge_hunt_m.json",
+    "tools/research/edge_hunt_m.py"
    ],
    "acceptance": [
     "registered before the run; every rule applied to the same entries and fills on the unseen 2011-2025 windows; compared with the plain exit and with a random exit of the same average holding time; no exit credited on the entry bar"
    ],
-   "evidence": "2026-11-21: created from the second supplied document (items 91, 98-107). Bears on the owner's late exits.",
+   "evidence": "2026-11-21: created from the second supplied document (items 91, 98-107). Bears on the owner's late exits. 2026-11-21: run as edge hunt M on the 2021-2026 leader trades (not the 2011-2025 windows: stated). None of six rules helped; two closes under the 20-session average -0.147R and -0.106R against holding (the opposite is shown on history).",
    "runs_on": "cloud"
   },
   {
@@ -4889,7 +4890,7 @@
    "acceptance": [
     "every number read from edge_hunt_j.json through findings.json; each test shown with its evidence word; the patterns card says the footprint showed more often before a named institutional deal and, in the same sentence, that following those deals did not beat the average stock; verifiers updated with changes stated"
    ],
-   "evidence": "2026-11-21: created; not built in the session that ran the study. Also to carry edge hunt K (design/data/edge_hunt_k.json). And edge hunt L (design/data/edge_hunt_l.json).",
+   "evidence": "2026-11-21: created; not built in the session that ran the study. Also to carry edge hunt K (design/data/edge_hunt_k.json). And edge hunt L (design/data/edge_hunt_l.json). And edge hunt M (design/data/edge_hunt_m.json).",
    "runs_on": "cloud"
   },
   {
