@@ -9,6 +9,15 @@ OWNER DECISION (MAP, still open, quantified 2026-11-09 in _V2_MAP_REVIEW_2026-11
 SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = CLOUD-OPUS (claimed 2026-11-09 by cloud session on branch ccr-4138f02b-agagxt; one Opus executor per screen, cloud orchestrator gates; local session: do not edit these screens' files until released here)
 
 # SatMaps task record
+## 2026-11-21 (cloud) Edge hunt K: stretch at entry and the overnight gap (from the two supplied documents)
+Attribution-ID: attr-satmaps-cloud-edge-hunt-k-20261121-151 · main session alone · no independent auditor · registered 2b58d06, run once
+- [x] `tools/research/edge_hunt_k.py` -> `design/data/edge_hunt_k.json`, `design/EDGE_HUNT_K_2026-11-21.md`. 2,575 leader signals, Apr 2021 to Oct 2026; design to 2024, holdout from 2025.
+- [x] **Overnight gap, measured**: a leader opens +0.70% higher on average to 2024 and +0.34% from 2025 (0.13 and 0.06 of a usual daily move; opens higher 70.5 and 59.7 times in 100). About a tenth of a usual move, not the half the documents quote.
+- [x] **Near its average against stretched: not shown here.** +0.98% (-0.75 to +2.69) to 2024; -2.30% (-4.20 to -0.40) from 2025: the sign flipped.
+- [x] **The documents' "more than 20% above the 10-day average" rule: too few to read** (156 and 47 extended signals where 200 were required in each period).
+- [x] Correction to what I told the owner on 20 Nov: the stretch line on the plan step "bears on your late entries" was a guess. Tested, it does not sort leaders into better and worse buys. It stays on the chart as a description only.
+- [ ] The LAB card (LAB_WHO_WHY_CARD) now covers edge hunts J and K.
+
 ## 2026-11-21 (cloud) Two owner-supplied documents read in full by a delegated reader; decisions on what to take up
 Attribution-ID: attr-satmaps-cloud-two-docs-20261121-150 · owner 21 Nov: "What about these? (Use Opus to give you the detailed update and you decide what's worth looking into)" · reading delegated once at the owner's instruction (the 17 Nov "no subagents" split set aside for this task only); decisions mine; no independent auditor
 - [x] Text of both saved unchanged: `design/reviews/INDIAN_SWING_TRADING_ALPHA_DIAGNOSTICS_2026-11-21.md`, `design/reviews/ASYMMETRIC_INDIAN_EQUITY_BREAKOUT_FRAMEWORKS_2026-11-21.md`. Full item ledger (116 and 123 items, each with section, quote, kind, citation, data needed, covered/partly/new): `design/reviews/TWO_DOCUMENTS_ITEM_LEDGER_2026-11-21.md`.

@@ -4723,6 +4723,26 @@
    "runs_on": "cloud"
   },
   {
+   "id": "EDGE_HUNT_K",
+   "title": "Edge hunt K: stretch at entry and the overnight gap on leader signals",
+   "phase": "AR",
+   "priority": 2,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_J"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_K_2026-11-21.md",
+    "design/data/edge_hunt_k.json",
+    "tools/research/edge_hunt_k.py"
+   ],
+   "acceptance": [
+    "registered before the run; design and holdout periods; the average liquid stock at the same open as the control"
+   ],
+   "evidence": "2026-11-21: gap 0.13 and 0.06 of a usual daily move; near-against-stretched not shown (sign flipped in the holdout); the 20%-above-10-day-average rule too few to read.",
+   "runs_on": "cloud"
+  },
+  {
    "id": "EXIT_DANGER_RULES",
    "title": "Exit and danger rules that need only daily bars, as one paired test on the same entries",
    "phase": "AR",
@@ -4813,7 +4833,7 @@
    "acceptance": [
     "every number read from edge_hunt_j.json through findings.json; each test shown with its evidence word; the patterns card says the footprint showed more often before a named institutional deal and, in the same sentence, that following those deals did not beat the average stock; verifiers updated with changes stated"
    ],
-   "evidence": "2026-11-21: created; not built in the session that ran the study.",
+   "evidence": "2026-11-21: created; not built in the session that ran the study. Also to carry edge hunt K (design/data/edge_hunt_k.json).",
    "runs_on": "cloud"
   },
   {

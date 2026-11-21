@@ -51,6 +51,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_F_SYMBOL_CONTINUITY | AR | Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control | EDGE_F_EXECUTION_AUDIT | TODO |
 | EDGE_HUNT_B | AR | Edge hunt B: the market's reaction to out-of-hours results, described and traded (drift map, 12 fixed cells, controls, holdout) | STUDY_ASYM_MAP | DONE |
 | EDGE_HUNT_G | AR | Tightening ranges with drying volume (edge hunt G), seasoned stocks and new listings, 2011-2025 | EDGE_HUNT_LONG | DONE |
+| EDGE_HUNT_K | AR | Edge hunt K: stretch at entry and the overnight gap on leader signals | EDGE_HUNT_J | DONE |
 | EXIT_DANGER_RULES | AR | Exit and danger rules that need only daily bars, as one paired test on the same entries | EDGE_HUNT_LONG | TODO |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
 | FIRST_ENTRY_CHECK_STUDIES_1_2 | AR | Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries | NEWLY_LIQUID_CORRECTIONS | DONE |
@@ -455,6 +456,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### EDGE_HUNT_G — Tightening ranges with drying volume (edge hunt G), seasoned stocks and new listings, 2011-2025
 
 - registration committed before the run; per-signal results on 11 unseen windows against a leader's first signal and any new listing; pre-set margins applied as written
+
+### EDGE_HUNT_K — Edge hunt K: stretch at entry and the overnight gap on leader signals
+
+- registered before the run; design and holdout periods; the average liquid stock at the same open as the control
 
 ### EXIT_DANGER_RULES — Exit and danger rules that need only daily bars, as one paired test on the same entries
 
