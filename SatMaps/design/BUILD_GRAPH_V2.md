@@ -47,9 +47,11 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | WHO_PROMOTER_LANE | AR | Forward paper lane: promoter market purchase filed, bought at the first open after the filing, held 20 sessions, against the average liquid stock | EDGE_HUNT_J | TODO |
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
+| DATA_NEEDS_FROM_DOCS | AR | Data the supplied documents' ideas need and this copy lacks: results numbers, intraday bars, surveillance lists and price bands, promoter pledges, margin funding by stock, daily FII and DII flows | — | TODO |
 | EDGE_F_SYMBOL_CONTINUITY | AR | Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control | EDGE_F_EXECUTION_AUDIT | TODO |
 | EDGE_HUNT_B | AR | Edge hunt B: the market's reaction to out-of-hours results, described and traded (drift map, 12 fixed cells, controls, holdout) | STUDY_ASYM_MAP | DONE |
 | EDGE_HUNT_G | AR | Tightening ranges with drying volume (edge hunt G), seasoned stocks and new listings, 2011-2025 | EDGE_HUNT_LONG | DONE |
+| EXIT_DANGER_RULES | AR | Exit and danger rules that need only daily bars, as one paired test on the same entries | EDGE_HUNT_LONG | TODO |
 | EXIT_SQUAT_RULE | PE-B | Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars | PE_EXITS, PE_TEACHERS | TODO |
 | FIRST_ENTRY_CHECK_STUDIES_1_2 | AR | Check study 1 (asymmetry map) and study 2 (explosion signs) for newly-liquid entries | NEWLY_LIQUID_CORRECTIONS | DONE |
 | FWD_PAPER_LANES | TR | Forward paper: 14 frozen lanes in four ledgers (paper_ledger 3, asym 3, who 2, wave 6) scored by the cloud evening run and read only by their written rules | STUDY_ASYM_MAP, STUDY_FOLLOWUP_A1_A3, STUDY_RIDE_THE_WAVE | IN_PROGRESS |
@@ -90,6 +92,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | PE_SURVIVAL | PE-A | Survival layer inside ULTRA_HIGH: RC_t, 3-loss halving, 5% ADV cap, cap-tier turnover, gap buffer, round-number shading, no averaging down, EQ/circuit validator, pre-earnings trim, 10% theme cap, conviction lock until 100 live trades | — | DONE |
 | RB_DIALS_A | RB1 | [Sonnet] Price-action dials engine Phase A: rulebook + engine + sanity checks + behaviour tests + smoke (incl. BO100_CONFIRM named version) | — | DONE |
 | SETUP_CONTRACTION_SEQUENCE | AR | Contraction inside a base (inside days, higher lows) as the alert, entry on the break, exit on a close back inside: one registered paired test from the first achievable entry | DAILY_PATTERNS | TODO |
+| SIZING_OVERLAYS | AR | Sizing overlays as account tests: smaller pilot positions, halve after three failures in a row, add only after a gain | EDGE_HUNT_LONG | TODO |
 | UI_CANDLES_EVERYWHERE | AR | Candles with volume and averages on the remaining one-stock charts: classic stock workbench, LAB cards, holdings; weekly view; relative-strength line under the chart | UI_STEP_CANDLES | TODO |
 | UX_P0_IPO_LANE | UX | IPO lane live: lane ledger for IPO windows / Chhirag classes; class + evidence word on each IPO row | UX_P0_DATA_TRUTH | DONE |
 | V00D | P0 | Version source, security and screen data contracts | V00B | DONE |
@@ -437,6 +440,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - The stock card weekly pane shows the UP_BASE or DOWN_BASE label from the structure payload, verified on the stock card screen.
 
+### DATA_NEEDS_FROM_DOCS — Data the supplied documents' ideas need and this copy lacks: results numbers, intraday bars, surveillance lists and price bands, promoter pledges, margin funding by stock, daily FII and DII flows
+
+- each feed either refreshed by the local nightly or allowed for the cloud by the owner in his own words; a hazard flag (surveillance stage, narrow price band, pledge) shown on the plan step only from a dated file
+
 ### EDGE_F_SYMBOL_CONTINUITY — Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control
 
 - a table of symbol changes built from the store by a stated rule and spot-checked; registered before any run; rule, random and benchmark on identical terms; the paper account's handling of a symbol change decided before its first monthly change
@@ -448,6 +455,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### EDGE_HUNT_G — Tightening ranges with drying volume (edge hunt G), seasoned stocks and new listings, 2011-2025
 
 - registration committed before the run; per-signal results on 11 unseen windows against a leader's first signal and any new listing; pre-set margins applied as written
+
+### EXIT_DANGER_RULES — Exit and danger rules that need only daily bars, as one paired test on the same entries
+
+- registered before the run; every rule applied to the same entries and fills on the unseen 2011-2025 windows; compared with the plain exit and with a random exit of the same average holding time; no exit credited on the entry bar
 
 ### EXIT_SQUAT_RULE — Squat rule: CHOPPY/FLUSH Day-1 DCR at or below 0.25 with close below entry flags cut 50% on HOLDINGS, from daily bars
 
@@ -630,6 +641,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### SETUP_CONTRACTION_SEQUENCE — Contraction inside a base (inside days, higher lows) as the alert, entry on the break, exit on a close back inside: one registered paired test from the first achievable entry
 
 - registered before the run; return measured from the first achievable entry with the signal-close-to-open gap recorded separately; five sessions primary; whole periods held out; same-bar fills and exits not credited; plain controls
+
+### SIZING_OVERLAYS — Sizing overlays as account tests: smaller pilot positions, halve after three failures in a row, add only after a gain
+
+- registered before the run; overlays on the existing accounts over the unseen windows; plain controls (the same account without the overlay, and with cash dilution of equal average exposure)
 
 ### UI_CANDLES_EVERYWHERE — Candles with volume and averages on the remaining one-stock charts: classic stock workbench, LAB cards, holdings; weekly view; relative-strength line under the chart
 

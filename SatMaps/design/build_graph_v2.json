@@ -4723,6 +4723,60 @@
    "runs_on": "cloud"
   },
   {
+   "id": "EXIT_DANGER_RULES",
+   "title": "Exit and danger rules that need only daily bars, as one paired test on the same entries",
+   "phase": "AR",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [
+    "EDGE_HUNT_LONG"
+   ],
+   "sources": [
+    "design/reviews/TWO_DOCUMENTS_ITEM_LEDGER_2026-11-21.md",
+    "design/reviews/ASYMMETRIC_INDIAN_EQUITY_BREAKOUT_FRAMEWORKS_2026-11-21.md"
+   ],
+   "acceptance": [
+    "registered before the run; every rule applied to the same entries and fills on the unseen 2011-2025 windows; compared with the plain exit and with a random exit of the same average holding time; no exit credited on the entry bar"
+   ],
+   "evidence": "2026-11-21: created from the second supplied document (items 91, 98-107). Bears on the owner's late exits.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "SIZING_OVERLAYS",
+   "title": "Sizing overlays as account tests: smaller pilot positions, halve after three failures in a row, add only after a gain",
+   "phase": "AR",
+   "priority": 3,
+   "status": "TODO",
+   "deps": [
+    "EDGE_HUNT_LONG"
+   ],
+   "sources": [
+    "design/reviews/TWO_DOCUMENTS_ITEM_LEDGER_2026-11-21.md"
+   ],
+   "acceptance": [
+    "registered before the run; overlays on the existing accounts over the unseen windows; plain controls (the same account without the overlay, and with cash dilution of equal average exposure)"
+   ],
+   "evidence": "2026-11-21: created from the second supplied document (items 92, 115). Bears on over-trading.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "DATA_NEEDS_FROM_DOCS",
+   "title": "Data the supplied documents' ideas need and this copy lacks: results numbers, intraday bars, surveillance lists and price bands, promoter pledges, margin funding by stock, daily FII and DII flows",
+   "phase": "AR",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [],
+   "sources": [
+    "design/reviews/TWO_DOCUMENTS_ITEM_LEDGER_2026-11-21.md",
+    "design/data/feeds/feed_registry.json"
+   ],
+   "acceptance": [
+    "each feed either refreshed by the local nightly or allowed for the cloud by the owner in his own words; a hazard flag (surveillance stage, narrow price band, pledge) shown on the plan step only from a dated file"
+   ],
+   "evidence": "2026-11-21: created. On file: pledge feed 0 rows; FII/DII cash 10 rows; price bands 3,623 rows to 8 Nov; no surveillance list; no intraday store.",
+   "runs_on": "local"
+  },
+  {
    "id": "WHO_PROMOTER_LANE",
    "title": "Forward paper lane: promoter market purchase filed, bought at the first open after the filing, held 20 sessions, against the average liquid stock",
    "phase": "AR",
