@@ -4823,7 +4823,7 @@
    "title": "Edge hunt O: a model free to combine liquidity, gaps, footprints, strength, group and market situation, scored on unseen years; with the situation map",
    "phase": "AR",
    "priority": 1,
-   "status": "IN_PROGRESS",
+   "status": "DONE",
    "deps": [
     "EDGE_HUNT_N"
    ],
@@ -4837,7 +4837,45 @@
    "acceptance": [
     "registered scoring; trained on earlier years only; compared with plain strength and with any stock; the model's own situations reported in plain words; standing method: new ideas enter as measures and are read by situation, never as a lone averaged pass/fail"
    ],
-   "evidence": "2026-11-22: model's 20 a night 28.8 runners in 100, any stock 16.2, slow strength 30.6: not shown that combining adds to plain strength. Target found to reward jumpiness; O2 (own-unit runner) registered and running.",
+   "evidence": "2026-11-22: model's 20 a night 28.8 runners in 100, any stock 16.2, slow strength 30.6: not shown that combining adds to plain strength. Target found to reward jumpiness; O2 (own-unit runner) registered and running. O2 (own-unit runner): model 33.9 runners in 100, slow strength 31.1, 63-session leaders 25.5, any stock 26.2; ahead of both in 2 of 4 years: registered bar not met; leans on the market's state first.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "COMBO_FORWARD_LANE",
+   "title": "Forward paper lane: the combination model's 20 a night against the slow-strength 20, frozen before the first evening",
+   "phase": "AR",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [
+    "EDGE_HUNT_O"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_O2_2026-11-22.md",
+    "tools/research/edge_hunt_o.py"
+   ],
+   "acceptance": [
+    "model, measures and target frozen and fingerprinted before the first forward evening; scored only on evenings after the freeze; runners and early falls in each stock's own units; read at a count fixed beforehand from the spread seen in edge hunt O2"
+   ],
+   "evidence": "2026-11-22: created. O2: ahead of both strength lists overall, in 2 of 4 unseen years. Needs scikit-learn in the evening chain.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "MARKET_STATE_BY_OWN_MOVE",
+   "title": "The evening's market read: add the market line's own 20-session move beside breadth, and test on the long store whether it shifts runner odds",
+   "phase": "AR",
+   "priority": 2,
+   "status": "TODO",
+   "deps": [
+    "EDGE_HUNT_O"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_O2_2026-11-22.md",
+    "design/SITUATION_MAP_2026-11-22.md"
+   ],
+   "acceptance": [
+    "registered before the run on 2011-2020 prices (years the model never saw); runners and early falls in own units by market state; the screen shows the measure with its record, no instruction to trade"
+   ],
+   "evidence": "2026-11-22: created. O2's model leans on the market's 20-session move first; lead: up more than 2.76%: 31.0 runners to 34.5 fallers in 100; otherwise 23.8 to 45.7.",
    "runs_on": "cloud"
   },
   {

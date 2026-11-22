@@ -9,6 +9,15 @@ OWNER DECISION (MAP, still open, quantified 2026-11-09 in _V2_MAP_REVIEW_2026-11
 SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = CLOUD-OPUS (claimed 2026-11-09 by cloud session on branch ccr-4138f02b-agagxt; one Opus executor per screen, cloud orchestrator gates; local session: do not edit these screens' files until released here)
 
 # SatMaps task record
+## 2026-11-22 (cloud) Edge hunt O2: the combination model with the runner in each stock's own units
+Attribution-ID: attr-satmaps-cloud-combinations-o2-20261122-157 · main session alone · no independent auditor · registered as a follow-up after O (md5 6be9238f...), run once
+- [x] `tools/research/edge_hunt_o.py --own` -> `design/data/edge_hunt_o2.json`, `design/EDGE_HUNT_O2_2026-11-22.md`. Runner = +6 usual daily moves before -3 within 60 sessions.
+- [x] Model's 20 a night: 33.9 runners in 100; any stock 26.2; 20 strongest over 63 sessions 25.5; 20 strongest over the year to a month ago 31.1. Ahead of both overall with ranges clear (+8.36, +2.76), but ahead of both in only 2 of 4 years (2023, 2025; behind in 2024, 2026): **registered reading not met; a lead that did not hold every year**.
+- [x] With jumpiness neutral the 63-session leader list is no better than any stock (25.5 against 26.2); the slow list keeps a lead.
+- [x] The model leaned first on the market's state (20-session move, breadth), then slow strength and nearness to the 250-session high; footprints and gaps appear with about a thirtieth of the market's weight.
+- [x] Lead (found by looking): market line up more than 2.76% over 20 sessions: 31.0 runners to 34.5 fallers in 100; not up that much: 23.8 to 45.7.
+- [ ] COMBO_FORWARD_LANE: the model's 20 against the slow list's 20 on forward evenings, frozen first. MARKET_STATE_BY_OWN_MOVE: add the market line's 20-session move to the evening's market read and test it on the long store.
+
 ## 2026-11-22 (cloud) Owner correction on method; situation map; edge hunt O (a model free to combine every measure)
 Attribution-ID: attr-satmaps-cloud-combinations-20261122-156 · main session alone · no independent auditor
 Owner, 22 Nov: "As AI aren't you supposed to think deep, and evaluate multiple aspects and situations, rather than only testing everything mechanically, and deeming everything a failure" and "I asked to evaluate non mechanical ways ... different permutation and combinations ... liquidity, gaps, market situational awareness, institutional footprints ... which you keep testing in mechanical unidimensional ways only ... even though I have asked you for weeks".

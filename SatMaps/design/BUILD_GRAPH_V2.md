@@ -19,7 +19,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_H | AR | Can the momentum rule's 55% fall be softened? (edge hunt H): seven fixed softeners against plain dilution with cash, 2011-2026 | EDGE_HUNT_F | DONE |
 | EDGE_HUNT_J | AR | Edge hunt J: results filings, named institutional and promoter buying, and the accumulation footprint, from the first achievable open | DAILY_PATTERNS | DONE |
 | EDGE_HUNT_LONG | AR | The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E) | EDGE_HUNT_D | DONE |
-| EDGE_HUNT_O | AR | Edge hunt O: a model free to combine liquidity, gaps, footprints, strength, group and market situation, scored on unseen years; with the situation map | EDGE_HUNT_N | IN_PROGRESS |
+| EDGE_HUNT_O | AR | Edge hunt O: a model free to combine liquidity, gaps, footprints, strength, group and market situation, scored on unseen years; with the situation map | EDGE_HUNT_N | DONE |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
 | LAB_WHO_WHY_CARD | AR | LAB card for edge hunt J, and one calibration sentence on the patterns card | EDGE_HUNT_J | TODO |
 | LAYMAN_DESIGN_V3 | UX | Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md | V3_DATA_PAYLOADS, NAV_FIVE_PAGES | IN_PROGRESS |
@@ -51,6 +51,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
 | BUYERS_SCREEN_BASE_RATE | AR | Buyer screen: say how common each sign is, lead with stocks carrying several | — | TODO |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
+| COMBO_FORWARD_LANE | AR | Forward paper lane: the combination model's 20 a night against the slow-strength 20, frozen before the first evening | EDGE_HUNT_O | TODO |
 | DATA_NEEDS_FROM_DOCS | AR | Data the supplied documents' ideas need and this copy lacks: results numbers, intraday bars, surveillance lists and price bands, promoter pledges, margin funding by stock, daily FII and DII flows | — | TODO |
 | EDGE_F_SYMBOL_CONTINUITY | AR | Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control | EDGE_F_EXECUTION_AUDIT | TODO |
 | EDGE_HUNT_B | AR | Edge hunt B: the market's reaction to out-of-hours results, described and traded (drift map, 12 fixed cells, controls, holdout) | STUDY_ASYM_MAP | DONE |
@@ -69,6 +70,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | LEARNING_TUTOR | AR | SatMaps tutor: the Socratic tutoring method with a ten-subskill curriculum tied to the evidence, real past cases to drill on, progress saved in the repo | DAILY_PATTERNS, EDGE_HUNT_LONG | DONE |
 | LOAD_PANEL_CHAIN_FIX | DATA | Correct the adjustment-chain defect of the shared loader for every screen-feeding builder (chain restarts at the raw close after a missing session), without moving the frozen ledgers | POLY_READ_ENGINE | DONE |
 | LOCAL_LLM_RUNTIME | POST-CORE | Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item) | PE_LOCAL_HARNESS, REG30_ARCHIVE_EXTRACTOR | TODO |
+| MARKET_STATE_BY_OWN_MOVE | AR | The evening's market read: add the market line's own 20-session move beside breadth, and test on the long store whether it shifts runner odds | EDGE_HUNT_O | TODO |
 | MEMORY_RULE_FILES_MISSING | OPS | Owner memory rule files (.claude/memory/) missing from the cloud snapshot | — | TODO |
 | NEWLY_LIQUID_CORRECTIONS | AR | Newly-liquid corrections across the asymmetric-edge studies and the forward-paper cohort read | — | DONE |
 | PAPER_MOMENTUM_SOFT | AR | Two softer versions of MOMENTUM_15 tracked forward (fall brake, steady 70/30) and shown on its card | EDGE_HUNT_H, PAPER_MOMENTUM | DONE |
@@ -464,6 +466,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - The stock card weekly pane shows the UP_BASE or DOWN_BASE label from the structure payload, verified on the stock card screen.
 
+### COMBO_FORWARD_LANE — Forward paper lane: the combination model's 20 a night against the slow-strength 20, frozen before the first evening
+
+- model, measures and target frozen and fingerprinted before the first forward evening; scored only on evenings after the freeze; runners and early falls in each stock's own units; read at a count fixed beforehand from the spread seen in edge hunt O2
+
 ### DATA_NEEDS_FROM_DOCS — Data the supplied documents' ideas need and this copy lacks: results numbers, intraday bars, surveillance lists and price bands, promoter pledges, margin funding by stock, daily FII and DII flows
 
 - each feed either refreshed by the local nightly or allowed for the cloud by the owner in his own words; a hazard flag (surveillance stage, narrow price band, pledge) shown on the plan step only from a dated file
@@ -545,6 +551,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### LOCAL_LLM_RUNTIME — Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item)
 
 - An Ollama or LM Studio runtime answers a health check, the owner approval is recorded first, and a regex-vs-LLM extraction JSON for the 2025-12+ slice is written with a row count.
+
+### MARKET_STATE_BY_OWN_MOVE — The evening's market read: add the market line's own 20-session move beside breadth, and test on the long store whether it shifts runner odds
+
+- registered before the run on 2011-2020 prices (years the model never saw); runners and early falls in own units by market state; the screen shows the measure with its record, no instruction to trade
 
 ### MEMORY_RULE_FILES_MISSING — Owner memory rule files (.claude/memory/) missing from the cloud snapshot
 
