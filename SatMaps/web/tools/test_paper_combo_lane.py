@@ -23,6 +23,7 @@ def check(c, msg, got=None):
 
 # ---- fingerprints and the sidecar
 check(L.md5(ROOT / L.REG_REL) == L.REG_MD5, "registration md5")
+check(L.md5(ROOT / L.AMEND_REL) == L.AMEND_MD5, "read amendment md5")
 check(L.md5(ROOT / L.MODEL_REL) == L.MODEL_MD5, "model file md5")
 check(L.md5(ROOT / L.CORE_REL) == L.CORE_MD5, "core md5")
 check(L.fingerprint() == L.FINGERPRINT, "rule fingerprint", L.fingerprint())
@@ -92,6 +93,14 @@ check(r["difference_per_100"] == 20.0 and r["range90"] == [20.0, 20.0] and L.ver
 evs2 = [{"MODEL_20": {"entries": 10, "runners": k % 3, "fell_first": 0}, "PLAIN_20": {"entries": 10, "runners": 3 + k % 2, "fell_first": 0}} for k in range(40)]
 r = L.read(evs2, 40)
 check(r["range90"][1] < 0 and L.verdict(r, True) == "stopped: the model's 20 hold fewer runners" and L.verdict(r, False).startswith("not shown"), "behind with the range below zero: the early stop", r)
+
+# the range respects neighbouring evenings: the same 200 evening counts in long runs give a wider range than the same counts alternating
+run = [{"MODEL_20": {"entries": 10, "runners": 6 if (k // 25) % 2 else 1, "fell_first": 0}, "PLAIN_20": {"entries": 10, "runners": 3, "fell_first": 0}} for k in range(200)]
+alt = [{"MODEL_20": {"entries": 10, "runners": 6 if k % 2 else 1, "fell_first": 0}, "PLAIN_20": {"entries": 10, "runners": 3, "fell_first": 0}} for k in range(200)]
+ra, rb = L.read(run, 200), L.read(alt, 200)
+check(ra["difference_per_100"] == rb["difference_per_100"] == 5.0 and (ra["range90"][1] - ra["range90"][0]) > 3 * (rb["range90"][1] - rb["range90"][0]) and ra["range90"][0] < 5.0 < ra["range90"][1],
+      "block bootstrap: runs of like evenings widen the range, alternating evenings do not", (ra, rb))
+check(L.read(run, 7)["range90"] is not None, "read on fewer evenings than one block still returns a range")
 
 # ---- store checks
 if os.environ.get("BHAV"):

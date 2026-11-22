@@ -32,6 +32,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | PLAN_ROOM_AND_MAX_FILL | AR | Plan step: nearest earlier high above the buy price, room to it in units of risk, and the highest fill that still leaves twice the risk; a gap past it is logged as no fill | UI_STEP_CANDLES | TODO |
 | POLY_READ_ENGINE | AR | Polymorphic read: market state, one playbook per stock, audited evidence and plan levels, built every cloud evening | STUDY_ASYM_MAP, STUDY_COMBINED_FACTORS | DONE |
 | POLY_READ_SCREEN | UX | Tonight's read screen: headline, market block, the board (playbooks x states), what to do tonight | POLY_READ_ENGINE, NAV_FIVE_PAGES | IN_PROGRESS |
+| RANGES_RESPECT_NEIGHBOURS | AR | Re-read the earlier studies' positive findings with ranges that respect neighbouring evenings (block bootstrap) | EDGE_HUNT_O | TODO |
 | RB_GEMINI_LEDGER | RB1 | [Haiku] Implementation-status ledger for every item in QUANT_EDGE_UPGRADE_SPEC, EDGE_ENGINE_RESEARCH_DESIGN, POLYMORPHIC_AI_STUDY and EGE §C Gemini additions: BUILT / PARTIAL / MISSING / TESTED-result, each mapped to a node | — | DONE |
 | RECENT_IPO_EARNINGS_CHECK | AR | Recent IPO bases and earnings plays: what happened, case by case (owner question 22 Nov 2026) | EDGE_HUNT_O | DONE |
 | SPECIAL_SESSION_HANDLING | DATA | Special sessions (Muhurat, Saturday/DR sessions): prices count, volume normals skip them, screens say so | — | IN_PROGRESS |
@@ -52,7 +53,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | AR_R2_ALPHA_ENGINE | AR | Alpha engine tools/research/alpha: as-of panel (RS, linearity, tightness, VDU, EP, IPO), tail-aware trade sim, portfolio sim, random twins, walk-forward grid | — | DONE |
 | BUYERS_SCREEN_BASE_RATE | AR | Buyer screen: say how common each sign is, lead with stocks carrying several | — | TODO |
 | CARD_UP_DOWN_BASE_LABEL | AR | UP_BASE / DOWN_BASE label on the stock card weekly pane, emitted by AR_R3D and shown in the UI | AR_R3D_GAP_AXES | IN_PROGRESS |
-| COMBO_FORWARD_LANE | AR | Forward paper lane: the combination model's 20 a night against the slow-strength 20, frozen before the first evening | EDGE_HUNT_O | TODO |
+| COMBO_FORWARD_LANE | AR | Forward paper lane: the combination model's 20 a night against the slow-strength 20, frozen before the first evening | EDGE_HUNT_O | IN_PROGRESS |
 | DATA_NEEDS_FROM_DOCS | AR | Data the supplied documents' ideas need and this copy lacks: results numbers, intraday bars, surveillance lists and price bands, promoter pledges, margin funding by stock, daily FII and DII flows | — | TODO |
 | EDGE_F_SYMBOL_CONTINUITY | AR | Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control | EDGE_F_EXECUTION_AUDIT | TODO |
 | EDGE_HUNT_B | AR | Edge hunt B: the market's reaction to out-of-hours results, described and traded (drift map, 12 fixed cells, controls, holdout) | STUDY_ASYM_MAP | DONE |
@@ -380,6 +381,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 - Every number is poly_read.json's own (tools/ux_overhaul/verify_read_clean.cjs green)
 - 3-second gate: tonight's state and playbook visible above the fold at 1600
 - Owner-visible on the default route; light and dark captures
+
+### RANGES_RESPECT_NEIGHBOURS — Re-read the earlier studies' positive findings with ranges that respect neighbouring evenings (block bootstrap)
+
+- Leader tail lift, footprint-before-named-deal lift, promoter-purchase result and edge hunts P and Q each carry a block-bootstrap range beside the reported one; any reading that changes is corrected in its report, TASKS.md and on screen.
 
 ### RB_GEMINI_LEDGER — [Haiku] Implementation-status ledger for every item in QUANT_EDGE_UPGRADE_SPEC, EDGE_ENGINE_RESEARCH_DESIGN, POLYMORPHIC_AI_STUDY and EGE §C Gemini additions: BUILT / PARTIAL / MISSING / TESTED-result, each mapped to a node
 

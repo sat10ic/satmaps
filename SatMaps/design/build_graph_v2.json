@@ -4837,7 +4837,7 @@
    "acceptance": [
     "registered scoring; trained on earlier years only; compared with plain strength and with any stock; the model's own situations reported in plain words; standing method: new ideas enter as measures and are read by situation, never as a lone averaged pass/fail"
    ],
-   "evidence": "2026-11-22: model's 20 a night 28.8 runners in 100, any stock 16.2, slow strength 30.6: not shown that combining adds to plain strength. Target found to reward jumpiness; O2 (own-unit runner) registered and running. O2 (own-unit runner): model 33.9 runners in 100, slow strength 31.1, 63-session leaders 25.5, any stock 26.2; ahead of both in 2 of 4 years: registered bar not met; leans on the market's state first.",
+   "evidence": "2026-11-22: model's 20 a night 28.8 runners in 100, any stock 16.2, slow strength 30.6: not shown that combining adds to plain strength. Target found to reward jumpiness; O2 (own-unit runner) registered and running. O2 (own-unit runner): model 33.9 runners in 100, slow strength 31.1, 63-session leaders 25.5, any stock 26.2; ahead of both in 2 of 4 years: registered bar not met; leans on the market's state first. CORRECTION 22 Nov 2026: O2's lead of 2.76 in 100 over the slow list is not clear of zero once neighbouring evenings are respected (block-of-20 range -1.36 to 8.41; the reported 1.0 to 4.55 treated evenings as independent). Read as unproven.",
    "runs_on": "cloud"
   },
   {
@@ -4878,18 +4878,40 @@
    "title": "Forward paper lane: the combination model's 20 a night against the slow-strength 20, frozen before the first evening",
    "phase": "AR",
    "priority": 2,
+   "status": "IN_PROGRESS",
+   "deps": [
+    "EDGE_HUNT_O"
+   ],
+   "sources": [
+    "design/COMBO_FORWARD_LANE_PREREG_2026-11-22.md",
+    "design/COMBO_FORWARD_LANE_READ_AMENDMENT_2026-11-22.md",
+    "design/EDGE_HUNT_O2_2026-11-22.md",
+    "tools/research/edge_hunt_o.py",
+    "web/public/data/paper_combo_lane.json",
+    "web/tools/paper_combo_lane.py",
+    "web/tools/runner_model_core.py"
+   ],
+   "acceptance": [
+    "model, measures and target frozen and fingerprinted before the first forward evening; scored only on evenings after the freeze; runners and early falls in each stock's own units; read at a count fixed beforehand from the spread seen in edge hunt O2"
+   ],
+   "evidence": "Built and checked 22 Nov 2026: ledger 'not started', 0 rows, first evening is the first session after 22 Nov; test_paper_combo_lane.py 1,963 passed with the nightly store; re-run byte-identical; step is last in cloud_sync.py. Read amended before any forward evening (design/COMBO_FORWARD_LANE_READ_AMENDMENT_2026-11-22.md, commit aa684f7): block bootstrap, and about 24 in 100 chance of a clear read at 283 evenings for a true lead of 2.76. Runs forward nightly; read at 283 evenings.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "RANGES_RESPECT_NEIGHBOURS",
+   "title": "Re-read the earlier studies' positive findings with ranges that respect neighbouring evenings (block bootstrap)",
+   "phase": "AR",
+   "priority": 1,
    "status": "TODO",
    "deps": [
     "EDGE_HUNT_O"
    ],
    "sources": [
-    "design/EDGE_HUNT_O2_2026-11-22.md",
-    "tools/research/edge_hunt_o.py"
+    "design/COMBO_FORWARD_LANE_READ_AMENDMENT_2026-11-22.md",
+    "tools/research/edge_hunt_j.py"
    ],
-   "acceptance": [
-    "model, measures and target frozen and fingerprinted before the first forward evening; scored only on evenings after the freeze; runners and early falls in each stock's own units; read at a count fixed beforehand from the spread seen in edge hunt O2"
-   ],
-   "evidence": "2026-11-22: created. O2: ahead of both strength lists overall, in 2 of 4 unseen years. Needs scikit-learn in the evening chain.",
+   "acceptance": "Leader tail lift, footprint-before-named-deal lift, promoter-purchase result and edge hunts P and Q each carry a block-bootstrap range beside the reported one; any reading that changes is corrected in its report, TASKS.md and on screen.",
+   "evidence": "Opened 22 Nov 2026: evening-to-evening correlation 0.73 on O2's test evenings; ranges drawn over independent evenings are too narrow wherever outcomes overlap.",
    "runs_on": "cloud"
   },
   {

@@ -4,7 +4,7 @@ Every evening the frozen combination model (edge hunt O2's classifier, trained o
 evening's liquid stocks; the lane records the model's 20 highest-scored (MODEL_20) and, beside them, the 20 strongest over the year to a month
 ago (PLAIN_20, the control), each as a paper entry at the next session's open, and follows each for 60 sessions: a runner (a close +6 usual
 daily moves above the entry before a close -3 below it), fell first, or neither. It answers, on evenings nobody has seen, whether the model's
-20 hold more runners than the plain list's 20. Registration: design/COMBO_FORWARD_LANE_PREREG_2026-11-22.md (md5-guarded; read at 283 evenings).
+20 hold more runners than the plain list's 20. Registration: design/COMBO_FORWARD_LANE_PREREG_2026-11-22.md (md5-guarded; read at 283 evenings) with design/COMBO_FORWARD_LANE_READ_AMENDMENT_2026-11-22.md (block-bootstrap range).
 Measures and the outcome rule: web/tools/runner_model_core.py (tested equal to tools/research/edge_hunt_o.py's block).
 DEPENDENCY: scikit-learn and joblib (the evening chain now needs both; the step refuses to run on a scikit-learn version other than the
 model's). Refuses to run if the model file's md5, the core's md5, the registration's md5 or the rule fingerprint differ from the frozen ones.
@@ -18,6 +18,8 @@ Test: python3 web/tools/test_paper_combo_lane.py (BHAV=<folder> adds the store c
 # ============================================================================================================== FROZEN 22 Nov 2026
 REG_REL = "design/COMBO_FORWARD_LANE_PREREG_2026-11-22.md"
 REG_MD5 = "aceba3bd6225b4bd2241e2547a433ab3"
+AMEND_REL = "design/COMBO_FORWARD_LANE_READ_AMENDMENT_2026-11-22.md"   # the read's range is a block bootstrap; written with the ledger at 0 rows
+AMEND_MD5 = "4b2b6f7a67499bd1e076811a303bae5a"
 MODEL_REL = "web/tools/models/runner_model_o2_v1.joblib"
 MODEL_MD5 = "9b96af36d8d672dcf72f374f858bb3c9"
 CORE_REL = "web/tools/runner_model_core.py"
@@ -29,11 +31,12 @@ LANE = "COMBO_FORWARD_LANE"
 TOPN = 20
 LISTS = {"MODEL_20": "the 20 stocks of the evening's universe with the highest score of the frozen model",
          "PLAIN_20": "the 20 stocks of the evening's universe with the highest rank of the rise over the year to a month ago (close 21 sessions ago against 252 ago): the control"}
-READ_AT, EARLY_AT, BOOT_DRAWS, BOOT_SEED = 283, 142, 2000, 20261122
+READ_AT, EARLY_AT, BOOT_DRAWS, BOOT_SEED, BLOCK = 283, 142, 2000, 20261122, 20
 READ_RULE = ("Read once, at the first 283 forward evenings, when every row picked on them has finished: runners in 100 entered rows, MODEL_20 minus PLAIN_20, "
-             "90% range by bootstrap over evenings (2,000 draws, seed 20261122, 5th to 95th percentile). 'The model's 20 hold more runners' if the range is clear "
+             "90% range by a moving-block bootstrap over the evenings in date order (blocks of 20 consecutive evenings, 2,000 draws, seed 20261122, 5th to 95th percentile; amendment of 22 Nov 2026). 'The model's 20 hold more runners' if the range is clear "
              "above zero, otherwise 'not shown'. One early stop at 142 evenings: if the model's 20 are behind with the whole range below zero, the lane stops with "
-             "'the model's 20 hold fewer runners'. Running counts before then are counts, not a verdict. 283 = ((1.645 + 0.842) x 18.66 / 2.76)^2 from edge hunt O2's spread.")
+             "'the model's 20 hold fewer runners'. Running counts before then are counts, not a verdict. Evenings share most of their result with their neighbours, so at a true lead of 2.76 the chance of a clear read is about 24 in 100, not 80: "
+             "'not shown' will mean this lane could not tell.")
 # ==================================================================================================================================
 import hashlib, inspect, json, os, sys, warnings
 os.environ.setdefault("OMP_NUM_THREADS", "1")   # scoring is per-row tree traversal: the same scores on any thread count; one thread avoids stalls on a shared machine
@@ -83,11 +86,12 @@ def pooled(evs, lst):
 
 
 def read(evs, k):
-    """the registered read on the first k evenings (each a per-list count of entered rows and runners): difference in runners per 100 and its bootstrap 90% range"""
+    """the registered read on the first k evenings (each a per-list count of entered rows and runners): difference in runners per 100 and its block-bootstrap 90% range"""
     ev = evs[:k]; em, rm, _ = pooled(ev, "MODEL_20"); ep, rp, _ = pooled(ev, "PLAIN_20")
     d = 100 * (rm / em - rp / ep) if em and ep else float("nan")
     a = np.array([[v["MODEL_20"]["entries"], v["MODEL_20"]["runners"], v["PLAIN_20"]["entries"], v["PLAIN_20"]["runners"]] for v in ev], float)
-    idx = np.random.default_rng(BOOT_SEED).integers(0, len(ev), (BOOT_DRAWS, len(ev))); s = a[idx].sum(axis=1)
+    n = len(ev); L = max(1, min(BLOCK, n)); nb = -(-n // L)   # moving blocks of L consecutive evenings, joined and cut to n: neighbouring evenings stay together
+    starts = np.random.default_rng(BOOT_SEED).integers(0, n - L + 1, (BOOT_DRAWS, nb)); idx = (starts[:, :, None] + np.arange(L)).reshape(BOOT_DRAWS, -1)[:, :n]; s = a[idx].sum(axis=1)
     with np.errstate(all="ignore"): bd = 100 * (s[:, 1] / s[:, 0] - s[:, 3] / s[:, 2])
     lo, hi = (float(np.nanpercentile(bd, 5)), float(np.nanpercentile(bd, 95))) if np.isfinite(bd).any() else (float("nan"), float("nan"))
     return {"evenings": len(ev), "model_runners_per_100": round(100 * rm / em, 2) if em else None, "plain_runners_per_100": round(100 * rp / ep, 2) if ep else None,
@@ -104,17 +108,17 @@ RULE_FUNCS = (picks, blocking, follow, pooled, read, verdict)
 
 
 def fingerprint():
-    parts = (REG_REL, REG_MD5, MODEL_REL, MODEL_MD5, CORE_REL, CORE_MD5, SKLEARN, MODEL_LAST_TRAINING_EVENING, START_AFTER, LANE, TOPN, LISTS, READ_AT, EARLY_AT, BOOT_DRAWS, BOOT_SEED, READ_RULE,
+    parts = (REG_REL, REG_MD5, AMEND_REL, AMEND_MD5, BLOCK, MODEL_REL, MODEL_MD5, CORE_REL, CORE_MD5, SKLEARN, MODEL_LAST_TRAINING_EVENING, START_AFTER, LANE, TOPN, LISTS, READ_AT, EARLY_AT, BOOT_DRAWS, BOOT_SEED, READ_RULE,
              *(inspect.getsource(f) for f in RULE_FUNCS))
     return hashlib.sha256(repr(parts).encode()).hexdigest()[:16]
 
 
-FINGERPRINT = "96a59eb6c543e778"
+FINGERPRINT = "906827614ae565a7"
 
 
 def check_frozen():
     import sklearn
-    for rel, want in ((REG_REL, REG_MD5), (MODEL_REL, MODEL_MD5), (CORE_REL, CORE_MD5)):
+    for rel, want in ((REG_REL, REG_MD5), (AMEND_REL, AMEND_MD5), (MODEL_REL, MODEL_MD5), (CORE_REL, CORE_MD5)):
         got = md5(ROOT / rel)
         if got != want: raise SystemExit(f"{rel} changed (md5 {got} != {want}); refusing to run: a changed model, core or registration is a new lane")
     if sklearn.__version__ != SKLEARN: raise SystemExit(f"scikit-learn {sklearn.__version__} is not the model's {SKLEARN}; refusing to run")
@@ -184,7 +188,7 @@ def run(start_after, out_paths, old_path):
                    **{lst: [{"rank": k + 1, "sym": syms[j], "score": round(v, 6)} for k, (j, v) in enumerate(order[lst][:TOPN])] for lst in LISTS}}
     out_rows = sorted((public(r) for r in rows), key=lambda r: (r["pick_evening"], r["list"], r["rank"]))
     meta = {"built_by": "web/tools/paper_combo_lane.py", "lane": LANE, "paper_only": True, "session": dates[-1], "store": f"{dates[0]}..{dates[-1]} ({T} sessions)", "loader": "web/tools/panel_ca.load_panel",
-            "registration": REG_REL, "registration_md5": REG_MD5, "model": MODEL_REL, "model_md5": MODEL_MD5, "model_last_training_evening": MODEL_LAST_TRAINING_EVENING, "core": CORE_REL, "core_md5": CORE_MD5,
+            "registration": REG_REL, "registration_md5": REG_MD5, "read_amendment": AMEND_REL, "read_amendment_md5": AMEND_MD5, "model": MODEL_REL, "model_md5": MODEL_MD5, "model_last_training_evening": MODEL_LAST_TRAINING_EVENING, "core": CORE_REL, "core_md5": CORE_MD5,
             "sklearn": SKLEARN, "fingerprint": fingerprint(), "fund_mask": R.context(P)["fund_source"], "start_after": start_after, "status": status, "lists": LISTS, "read_rule": READ_RULE,
             "what_this_is": "Every evening the frozen combination model's 20 top stocks and the 20 strongest over the year to a month ago are each taken as a paper entry at the next open and followed for 60 sessions: runner (+6 usual daily moves on a close before -3), fell first, or neither.",
             "what_it_is_not": "Not orders, not advice, not a verdict before the read: nothing is placed with a broker, no costs or sizing are modelled, and the counts before 283 finished evenings decide nothing.",
