@@ -194,8 +194,9 @@ def main():
                 lc = C[f0 - 1, k]; pv0 = first_eq.get(s, (None, None))[1]; cand = [O[f0, j], np.nan if pv0 is None else pv0]
                 if any(np.isfinite(x) and abs(x / lc - 1) <= 0.10 for x in cand): ren = syms[k]; break
         if ren: excluded["rename (an old symbol stopped the session before at a price within 10%)"].append(f"{s} <- {ren} {dates[f0]}"); continue
-        kind = "ipo" if on_list else ("store only" if dates[f0] < LIST_START else "other")
         pv = first_eq.get(s, (None, None))[1]; pv = np.nan if pv is None else float(pv)
+        whole = bool(np.isfinite(pv) and pv >= 10 and abs(pv - round(pv)) < 1e-6)   # an IPO's previous-close field on day 1 is its issue price, a whole number of rupees
+        kind = "ipo" if on_list else ("store only" if (dates[f0] < LIST_START and whole) else "store only, not an issue price" if dates[f0] < LIST_START else "other")
         listings.append({"sym": s, "j": j, "first": f0, "listing_date": dates[f0], "kind": kind, "name": names.get(s),
                          "issue_price": listed[s][1] if s in listed else None, "day1_prev_field": None if not np.isfinite(pv) else round(float(pv), 2)})
     agree = [l for l in listings if l["kind"] == "ipo" and l["issue_price"] not in (None, "", "-")]
@@ -215,7 +216,7 @@ def main():
 
     ipo_events = {"B": [], "L": [], "N": []}; lo_t = int(np.searchsorted(dates, "2025-12-01"))
     for l in listings:
-        if l["kind"] == "other": continue                                          # demerger / relisting / direct listing: not an IPO base
+        if l["kind"] not in ("ipo", "store only"): continue                                          # demerger / relisting / direct listing: not an IPO base
         j, f0 = l["j"], l["first"]; c = AC[:, j]
         lastN = -999; doneL = False
         for t in range(f0 + 1, min(T, f0 + 251)):
@@ -284,10 +285,12 @@ def main():
     print(f"reactions kept {len(reactions)}; plays {dict((p, sum(p in r['plays'] for r in reactions)) for p in ('G5', 'GH', 'SC'))}", flush=True)
     meta = {"built_by": "tools/research/recent_ipo_earnings_check.py", "built_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "store": f"{dates[0]} .. {dates[-1]} ({T} sessions)",
             "windows": WINDOWS, "results_feed_last_filing": feed_last, "results_coverage_in_windows": dict(cov), "results_event_counts_all_time": counts,
-            "listings_found": {k: sum(1 for l in listings if l["kind"] == k) for k in ("ipo", "store only", "other")}, "listings_excluded": {k: len(v) for k, v in excluded.items()},
+            "listings_found": {k: sum(1 for l in listings if l["kind"] == k) for k in ("ipo", "store only", "store only, not an issue price", "other")}, "listings_excluded": {k: len(v) for k, v in excluded.items()},
             "listings_excluded_examples": {k: v[:40] for k, v in excluded.items()}, "nse_list_day1_prev_equals_issue_price": f"{agree_n} of {len(agree)}",
             "other_listings": [f"{l['sym']} {l['listing_date']}" for l in listings if l["kind"] == "other"],
-            "store_only_listings": [f"{l['sym']} {l['listing_date']}" for l in listings if l["kind"] == "store only"],
+            "store_only_listings": [f"{l['sym']} {l['listing_date']} day-1 previous close {l['day1_prev_field']}" for l in listings if l["kind"] == "store only"],
+            "store_only_dropped_not_whole_prev": [f"{l['sym']} {l['listing_date']} {l['day1_prev_field']}" for l in listings if l["kind"] == "store only, not an issue price"],
+            "whole_number_day1_prev_rate": {k: f"{sum(1 for l in listings if l['kind'] == k and l['day1_prev_field'] and l['day1_prev_field'] >= 10 and abs(l['day1_prev_field'] - round(l['day1_prev_field'])) < 1e-6)} of {sum(1 for l in listings if l['kind'] == k)}" for k in ("ipo", "other")},
             "thresholds": {"runner_adr": RUN_ADR, "fell_first_adr": FALL_ADR, "runner_pct": RUN_PCT, "fell_first_pct": FALL_PCT, "ipo_money_floor_cr": MIN_CR_LAKH / 100, "few": FEW}}
     doc = {"_meta": meta, "ipo": ipo_events, "results": reactions}
     doc["summary"] = summarise(doc)
