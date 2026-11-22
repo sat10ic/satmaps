@@ -4911,7 +4911,62 @@
     "tools/research/edge_hunt_j.py"
    ],
    "acceptance": "Leader tail lift, footprint-before-named-deal lift, promoter-purchase result and edge hunts P and Q each carry a block-bootstrap range beside the reported one; any reading that changes is corrected in its report, TASKS.md and on screen.",
-   "evidence": "Opened 22 Nov 2026: evening-to-evening correlation 0.73 on O2's test evenings; ranges drawn over independent evenings are too narrow wherever outcomes overlap.",
+   "evidence": "Opened 22 Nov 2026: evening-to-evening correlation 0.73 on O2's test evenings; ranges drawn over independent evenings are too narrow wherever outcomes overlap. Narrowed 22 Nov: the 12-18 Nov studies used blocks of 10 or 5 sessions; the one-by-one kind is daily patterns and edge hunts J to P (design/DAILY_DATA_STUDIES_REPORT_2026-11-22.md, caution 9). Q uses blocks of 10.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_HUNT_P",
+   "title": "Edge hunt P: O2's market-state lead and the combination model on an older decade (2011-2020)",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_O"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_P_2026-11-22.md",
+    "design/EDGE_HUNT_P_PREREG_2026-11-22.md",
+    "design/data/edge_hunt_p.json",
+    "tools/research/edge_hunt_p.py"
+   ],
+   "acceptance": "Both registered readings reported with what could and could not be scored.",
+   "evidence": "Commits f04c289, 1596298, 9829fa7. Part 1 not shown. Part 2 'not shown here': 4 of 7 years scorable, ahead of both lists in all 4 (33.4 against 23.5 and 27.1 runners in 100), 60-session result +2.81% against the slow list's +4.51%.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "EDGE_HUNT_Q",
+   "title": "Edge hunt Q: the tells before a short burst (2 to 5 sessions)",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_O"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_Q_2026-11-22.md",
+    "design/EDGE_HUNT_Q_PREREG_2026-11-22.md",
+    "design/data/edge_hunt_q.json",
+    "tools/research/edge_hunt_q.py"
+   ],
+   "acceptance": "Both registered readings reported for the four outcomes; tells labelled leads.",
+   "evidence": "Commits fc37d1d, 2656789. The model finds bursts (4.65 against 1.74 in 100; 4 of 4 years, all four outcomes); not shown to pay after cost (-0.30%, -0.41 to -0.20).",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "DAILY_DATA_STUDIES_REPORT",
+   "title": "One report of every study on the daily data, 12 to 22 Nov 2026 (owner request)",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_P",
+    "EDGE_HUNT_Q"
+   ],
+   "sources": [
+    "design/DAILY_DATA_STUDIES_REPORT_2026-11-22.md"
+   ],
+   "acceptance": "Every study from 12 Nov has a block with question, data, scoring, result, limits, corrections and files; counts in the short answer equal the master table.",
+   "evidence": "42 studies: shown 3, leads 7, unproven 5, not shown here 27; 11 forward ledgers. Counts recounted by script by the parent.",
    "runs_on": "cloud"
   },
   {
@@ -4919,7 +4974,7 @@
    "title": "The evening's market read: add the market line's own 20-session move beside breadth, and test on the long store whether it shifts runner odds",
    "phase": "AR",
    "priority": 2,
-   "status": "TODO",
+   "status": "DONE",
    "deps": [
     "EDGE_HUNT_O"
    ],
@@ -4930,7 +4985,7 @@
    "acceptance": [
     "registered before the run on 2011-2020 prices (years the model never saw); runners and early falls in own units by market state; the screen shows the measure with its record, no instruction to trade"
    ],
-   "evidence": "2026-11-22: created. O2's model leans on the market's 20-session move first; lead: up more than 2.76%: 31.0 runners to 34.5 fallers in 100; otherwise 23.8 to 45.7.",
+   "evidence": "2026-11-22: created. O2's model leans on the market's 20-session move first; lead: up more than 2.76%: 31.0 runners to 34.5 fallers in 100; otherwise 23.8 to 45.7. DONE 22 Nov 2026 (edge hunt P part 1): the lead is not shown on 2011-2020: runners +1.70 in 100 (-0.31 to +3.81), early falls the other way; 3 and 1 of 10 years. design/EDGE_HUNT_P_2026-11-22.md.",
    "runs_on": "cloud"
   },
   {

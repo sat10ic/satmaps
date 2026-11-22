@@ -10,6 +10,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | AR_R0_REGIME_2010 | AR | Regime history 2010-2026: index backfill (merge-safe), as-of router extended back, equal-weight breadth regime lens | — | DONE |
 | CLOUD_BACKTEST_REPO | OPS | Cloud backtest repo: R3/R3c studies run off-laptop (private repo + chunked workers) | AR_R3_CHOP_STUDIES | SUPERSEDED |
 | CLOUD_NATIVE_DAILY_PAYLOADS | DATA | Cloud-native daily payloads from the NSE daily file alone (market, movers, groups, buyers, listings, data_dates) beside the nightly files, never replacing them | — | DONE |
+| DAILY_DATA_STUDIES_REPORT | AR | One report of every study on the daily data, 12 to 22 Nov 2026 (owner request) | EDGE_HUNT_P, EDGE_HUNT_Q | DONE |
 | DAILY_PATTERNS | AR | Daily patterns: accumulation, liquidity building, trend forming and surges noticed every evening, each with a measured confidence | EDGE_HUNT_LONG | DONE |
 | EDGE_F_EXECUTION_AUDIT | AR | Slow monthly rule: registered audit of sales booked at a stale price | EDGE_HUNT_LONG | DONE |
 | EDGE_HUNT_A | AR | Edge hunt A: is the leader portfolio a repeatable way to make money (ten starts, 15 variants, random controls, big winners, gate, leaks, unseen stretch) | STUDY_ASYM_MAP | DONE |
@@ -20,6 +21,8 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_J | AR | Edge hunt J: results filings, named institutional and promoter buying, and the accumulation footprint, from the first achievable open | DAILY_PATTERNS | DONE |
 | EDGE_HUNT_LONG | AR | The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E) | EDGE_HUNT_D | DONE |
 | EDGE_HUNT_O | AR | Edge hunt O: a model free to combine liquidity, gaps, footprints, strength, group and market situation, scored on unseen years; with the situation map | EDGE_HUNT_N | DONE |
+| EDGE_HUNT_P | AR | Edge hunt P: O2's market-state lead and the combination model on an older decade (2011-2020) | EDGE_HUNT_O | DONE |
+| EDGE_HUNT_Q | AR | Edge hunt Q: the tells before a short burst (2 to 5 sessions) | EDGE_HUNT_O | DONE |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
 | LAB_WHO_WHY_CARD | AR | LAB card for edge hunt J, and one calibration sentence on the patterns card | EDGE_HUNT_J | TODO |
 | LAYMAN_DESIGN_V3 | UX | Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md | V3_DATA_PAYLOADS, NAV_FIVE_PAGES | IN_PROGRESS |
@@ -72,7 +75,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | LEARNING_TUTOR | AR | SatMaps tutor: the Socratic tutoring method with a ten-subskill curriculum tied to the evidence, real past cases to drill on, progress saved in the repo | DAILY_PATTERNS, EDGE_HUNT_LONG | DONE |
 | LOAD_PANEL_CHAIN_FIX | DATA | Correct the adjustment-chain defect of the shared loader for every screen-feeding builder (chain restarts at the raw close after a missing session), without moving the frozen ledgers | POLY_READ_ENGINE | DONE |
 | LOCAL_LLM_RUNTIME | POST-CORE | Local LLM runtime installed and a regex-vs-LLM run on the 2025-12+ announcement slice (owner item) | PE_LOCAL_HARNESS, REG30_ARCHIVE_EXTRACTOR | TODO |
-| MARKET_STATE_BY_OWN_MOVE | AR | The evening's market read: add the market line's own 20-session move beside breadth, and test on the long store whether it shifts runner odds | EDGE_HUNT_O | TODO |
+| MARKET_STATE_BY_OWN_MOVE | AR | The evening's market read: add the market line's own 20-session move beside breadth, and test on the long store whether it shifts runner odds | EDGE_HUNT_O | DONE |
 | MEMORY_RULE_FILES_MISSING | OPS | Owner memory rule files (.claude/memory/) missing from the cloud snapshot | — | TODO |
 | NEWLY_LIQUID_CORRECTIONS | AR | Newly-liquid corrections across the asymmetric-edge studies and the forward-paper cohort read | — | DONE |
 | PAPER_MOMENTUM_SOFT | AR | Two softer versions of MOMENTUM_15 tracked forward (fall brake, steady 70/30) and shown on its card | EDGE_HUNT_H, PAPER_MOMENTUM | DONE |
@@ -282,6 +285,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 - Tests (web/tools/test_build_cloud_daily.py) green; independent audit before any screen reads them
 - A cloud_sync.py step added by the owner of that file; the screens that read them say so with the file's own date
 
+### DAILY_DATA_STUDIES_REPORT — One report of every study on the daily data, 12 to 22 Nov 2026 (owner request)
+
+- Every study from 12 Nov has a block with question, data, scoring, result, limits, corrections and files; counts in the short answer equal the master table.
+
 ### DAILY_PATTERNS — Daily patterns: accumulation, liquidity building, trend forming and surges noticed every evening, each with a measured confidence
 
 - registration committed before any run; one definition for study and nightly list; grades by the pre-set rule; the nightly list in the evening chain and on Tonight's read with every number checked against its files; the evening report carries it
@@ -321,6 +328,14 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### EDGE_HUNT_O — Edge hunt O: a model free to combine liquidity, gaps, footprints, strength, group and market situation, scored on unseen years; with the situation map
 
 - registered scoring; trained on earlier years only; compared with plain strength and with any stock; the model's own situations reported in plain words; standing method: new ideas enter as measures and are read by situation, never as a lone averaged pass/fail
+
+### EDGE_HUNT_P — Edge hunt P: O2's market-state lead and the combination model on an older decade (2011-2020)
+
+- Both registered readings reported with what could and could not be scored.
+
+### EDGE_HUNT_Q — Edge hunt Q: the tells before a short burst (2 to 5 sessions)
+
+- Both registered readings reported for the four outcomes; tells labelled leads.
 
 ### FINDINGS_ON_SCREENS — Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB)
 
