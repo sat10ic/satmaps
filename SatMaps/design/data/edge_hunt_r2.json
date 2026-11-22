@@ -1,0 +1,3063 @@
+{
+ "_meta": {
+  "built_by": "tools/research/edge_hunt_r2.py",
+  "registration": "design/EDGE_HUNT_R_PREREG_2026-11-23.md",
+  "registration_md5": "3fbe97868a63883780ca8501ccd9f63f",
+  "cost_pct": 0.4,
+  "top_n": 20,
+  "bootstrap": "moving blocks of 20 consecutive evenings, 2000 draws, seed 20261123, 90% range = 5th to 95th percentile",
+  "model": "HistGradientBoosting depth 4, learning rate 0.05, 300 rounds, 200 rows a leaf, L2 1.0, seed 20261122",
+  "checklist_measures": {
+   "m_perm": "market line not below both its 10- and 20-session averages",
+   "stage2": "close above the 150-session average, 200-session average rising over 20 sessions",
+   "leg": "first leg: rise to the 60-session highest close from the lowest close of the 60 before it (%)",
+   "leg_big": "big up days on heavy volume inside that leg",
+   "base_depth": "fall from that highest close to the lowest low since (%)",
+   "base_len": "sessions since that highest close",
+   "vol_dry10": "volume of the last 10 sessions against the 50 before",
+   "bo_q3": "breakout: close above that highest close, top quarter of the range, volume 1.5x",
+   "to_spike": "today's money traded against its 50-session median",
+   "undercut": "low under the 20-session EMA in the last 5 sessions, close back above it",
+   "lin_r2": "straightness of the last 60 sessions (R-squared of log closes)",
+   "wick20": "average upper wick over 20 sessions, share of the range",
+   "ema20_share": "share of the last 20 closes above the 20-session EMA",
+   "above_emas": "close above the 10-, 20- and 50-session EMAs"
+  },
+  "R2a": {
+   "store": "2020-04-01 .. 2026-11-17 (1640 sessions)",
+   "rows": 299134,
+   "evenings": 421,
+   "measures_base": 38,
+   "measures_plus": 52,
+   "fund_list": "asym_core.fund_symbol_mask",
+   "runners_per_100_all_rows": 23.82,
+   "measure_coverage_finite_share": {
+    "m_perm": 1.0,
+    "stage2": 1.0,
+    "leg": 1.0,
+    "leg_big": 1.0,
+    "base_depth": 1.0,
+    "base_len": 1.0,
+    "vol_dry10": 1.0,
+    "bo_q3": 1.0,
+    "to_spike": 1.0,
+    "undercut": 1.0,
+    "lin_r2": 0.9999,
+    "wick20": 1.0,
+    "ema20_share": 1.0,
+    "above_emas": 1.0
+   },
+   "measure_middle_values": {
+    "m_perm": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "stage2": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "leg": [
+     10.241,
+     28.035,
+     66.438
+    ],
+    "leg_big": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "base_depth": [
+     2.998,
+     14.123,
+     28.845
+    ],
+    "base_len": [
+     2.0,
+     23.0,
+     58.0
+    ],
+    "vol_dry10": [
+     0.438,
+     0.888,
+     2.093
+    ],
+    "bo_q3": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "to_spike": [
+     0.473,
+     1.018,
+     3.172
+    ],
+    "undercut": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lin_r2": [
+     0.03,
+     0.468,
+     0.841
+    ],
+    "wick20": [
+     0.222,
+     0.292,
+     0.37
+    ],
+    "ema20_share": [
+     0.05,
+     0.55,
+     1.0
+    ],
+    "above_emas": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "R2b": {
+   "store": "2019-06-03 .. 2026-11-17",
+   "fund_list": "asym_core.fund_symbol_mask",
+   "first_evening": "2021-01-01",
+   "last_evening_with_outcome": "2026-08-19"
+  }
+ },
+ "_checks": {
+  "new14_plain_loops_R2a_rows": {
+   "stock_evenings": 300,
+   "measures": 14,
+   "mismatches": {},
+   "first_mismatch": {},
+   "matrix_rows_equal_plain": 300
+  },
+  "R2b_outcome_flags_by_loop": {
+   "HASEEB_3Q": {
+    "signals": 256,
+    "runner_flags_equal_loop_outcome": 256
+   },
+   "QUALITY": {
+    "signals": 22,
+    "runner_flags_equal_loop_outcome": 22
+   },
+   "YASH_SMALL_ACCOUNT": {
+    "signals": 2469,
+    "runner_flags_equal_loop_outcome": 2469
+   }
+  },
+  "R2b_rules_plain_code_sample": {
+   "HASEEB_3Q": {
+    "checked": 48,
+    "agree": 48.0,
+    "disagree": []
+   },
+   "QUALITY": {
+    "checked": 48,
+    "agree": 48.0,
+    "disagree": []
+   },
+   "YASH_SMALL_ACCOUNT": {
+    "checked": 48,
+    "agree": 48.0,
+    "disagree": []
+   }
+  }
+ },
+ "R2a_reading": {
+  "registered_text": "the posts' measures add something if PLUS's 20 a night hold more own-unit runners than BASE's 20 in 3 or more of the 4 test years, AND the pooled difference has its 90% range above zero (moving-block bootstrap over test evenings, blocks of 20 evenings, 2,000 draws, seed 20261123), AND PLUS's 60-session result against the average stock is not below BASE's. Otherwise not shown here.",
+  "years_plus_ahead_of_base": 3,
+  "of": 4,
+  "pooled_plus_minus_base_runners_per_100": [
+   -0.2,
+   -0.9,
+   0.7
+  ],
+  "pooled_after_60_vs_average_pct": {
+   "plus": 2.358,
+   "base": 2.072
+  },
+  "word": "not shown here"
+ },
+ "R2a_pooled": {
+  "test_evenings": 299,
+  "any_stock": {
+   "runners_per_100": [
+    26.2,
+    21.6,
+    32.1
+   ],
+   "fell_first_per_100": [
+    41.2,
+    33.0,
+    48.4
+   ],
+   "after_20_vs_average_net_pct": -0.4
+  },
+  "base": {
+   "runners_per_100": [
+    33.9,
+    28.3,
+    42.1
+   ],
+   "fell_first_per_100": [
+    44.0,
+    35.0,
+    51.7
+   ],
+   "after_60_vs_average_pct": [
+    2.072,
+    0.42,
+    3.986
+   ],
+   "after_20_vs_average_net_pct": [
+    0.101,
+    -0.535,
+    0.884
+   ]
+  },
+  "plus": {
+   "runners_per_100": [
+    33.7,
+    28.2,
+    41.7
+   ],
+   "fell_first_per_100": [
+    43.0,
+    34.4,
+    49.6
+   ],
+   "after_60_vs_average_pct": [
+    2.358,
+    0.739,
+    4.199
+   ],
+   "after_20_vs_average_net_pct": [
+    0.287,
+    -0.285,
+    1.005
+   ]
+  },
+  "strongyear": {
+   "runners_per_100": [
+    31.1,
+    25.8,
+    37.4
+   ],
+   "fell_first_per_100": [
+    37.5,
+    29.6,
+    44.1
+   ],
+   "after_60_vs_average_pct": [
+    5.107,
+    2.792,
+    7.095
+   ],
+   "after_20_vs_average_net_pct": [
+    1.276,
+    0.625,
+    2.184
+   ]
+  },
+  "plus_minus_base": {
+   "runners_per_100": [
+    -0.2,
+    -0.9,
+    0.7
+   ],
+   "fell_first_per_100": [
+    -1.0,
+    -2.1,
+    -0.3
+   ],
+   "after_60_vs_average_pct": [
+    0.286,
+    -0.036,
+    0.68
+   ],
+   "after_20_vs_average_pct": [
+    0.186,
+    0.021,
+    0.384
+   ]
+  },
+  "plus_minus_strongyear_runners_per_100": [
+   2.6,
+   -1.5,
+   7.8
+  ],
+  "plus_minus_any_runners_per_100": [
+   7.5,
+   4.7,
+   11.3
+  ]
+ },
+ "R2a_by_state": {
+  "helping": {
+   "test_evenings": 149,
+   "any_stock": {
+    "runners_per_100": [
+     28.8,
+     22.0,
+     34.6
+    ],
+    "fell_first_per_100": [
+     36.6,
+     30.9,
+     43.5
+    ],
+    "after_20_vs_average_net_pct": -0.4
+   },
+   "base": {
+    "runners_per_100": [
+     35.4,
+     26.4,
+     45.7
+    ],
+    "fell_first_per_100": [
+     41.1,
+     31.8,
+     51.2
+    ],
+    "after_60_vs_average_pct": [
+     2.164,
+     -0.173,
+     4.636
+    ],
+    "after_20_vs_average_net_pct": [
+     0.032,
+     -0.815,
+     1.109
+    ]
+   },
+   "plus": {
+    "runners_per_100": [
+     35.6,
+     26.1,
+     44.7
+    ],
+    "fell_first_per_100": [
+     39.9,
+     31.2,
+     48.9
+    ],
+    "after_60_vs_average_pct": [
+     2.6,
+     0.245,
+     5.243
+    ],
+    "after_20_vs_average_net_pct": [
+     0.139,
+     -0.511,
+     1.148
+    ]
+   },
+   "strongyear": {
+    "runners_per_100": [
+     34.7,
+     26.1,
+     41.4
+    ],
+    "fell_first_per_100": [
+     33.3,
+     27.0,
+     42.4
+    ],
+    "after_60_vs_average_pct": [
+     6.262,
+     2.653,
+     7.816
+    ],
+    "after_20_vs_average_net_pct": [
+     1.789,
+     0.781,
+     2.492
+    ]
+   },
+   "plus_minus_base": {
+    "runners_per_100": [
+     0.2,
+     -0.9,
+     1.0
+    ],
+    "fell_first_per_100": [
+     -1.2,
+     -2.5,
+     -0.3
+    ],
+    "after_60_vs_average_pct": [
+     0.436,
+     -0.105,
+     0.885
+    ],
+    "after_20_vs_average_pct": [
+     0.107,
+     -0.077,
+     0.322
+    ]
+   },
+   "plus_minus_strongyear_runners_per_100": [
+    0.8,
+    -2.6,
+    7.9
+   ],
+   "plus_minus_any_runners_per_100": [
+    6.8,
+    3.2,
+    11.6
+   ]
+  },
+  "mixed": {
+   "test_evenings": 77,
+   "any_stock": {
+    "runners_per_100": [
+     21.0,
+     15.7,
+     27.4
+    ],
+    "fell_first_per_100": [
+     50.3,
+     39.7,
+     59.9
+    ],
+    "after_20_vs_average_net_pct": -0.4
+   },
+   "base": {
+    "runners_per_100": [
+     28.6,
+     22.2,
+     35.3
+    ],
+    "fell_first_per_100": [
+     51.8,
+     43.8,
+     60.6
+    ],
+    "after_60_vs_average_pct": [
+     2.839,
+     0.373,
+     5.957
+    ],
+    "after_20_vs_average_net_pct": [
+     0.383,
+     -1.149,
+     1.809
+    ]
+   },
+   "plus": {
+    "runners_per_100": [
+     27.9,
+     22.1,
+     34.9
+    ],
+    "fell_first_per_100": [
+     51.3,
+     43.0,
+     59.2
+    ],
+    "after_60_vs_average_pct": [
+     2.781,
+     0.548,
+     5.685
+    ],
+    "after_20_vs_average_net_pct": [
+     0.537,
+     -0.792,
+     1.928
+    ]
+   },
+   "strongyear": {
+    "runners_per_100": [
+     24.1,
+     19.8,
+     28.6
+    ],
+    "fell_first_per_100": [
+     46.5,
+     38.4,
+     55.4
+    ],
+    "after_60_vs_average_pct": [
+     3.232,
+     0.826,
+     4.66
+    ],
+    "after_20_vs_average_net_pct": [
+     -0.194,
+     -0.417,
+     0.725
+    ]
+   },
+   "plus_minus_base": {
+    "runners_per_100": [
+     -0.7,
+     -1.5,
+     0.6
+    ],
+    "fell_first_per_100": [
+     -0.5,
+     -2.7,
+     0.4
+    ],
+    "after_60_vs_average_pct": [
+     -0.058,
+     -0.422,
+     0.258
+    ],
+    "after_20_vs_average_pct": [
+     0.154,
+     -0.024,
+     0.484
+    ]
+   },
+   "plus_minus_strongyear_runners_per_100": [
+    3.8,
+    -1.6,
+    10.6
+   ],
+   "plus_minus_any_runners_per_100": [
+    6.9,
+    2.0,
+    13.1
+   ]
+  },
+  "hurting": {
+   "test_evenings": 73,
+   "any_stock": {
+    "runners_per_100": [
+     26.4,
+     17.9,
+     31.1
+    ],
+    "fell_first_per_100": [
+     41.0,
+     31.9,
+     54.7
+    ],
+    "after_20_vs_average_net_pct": -0.4
+   },
+   "base": {
+    "runners_per_100": [
+     36.3,
+     24.9,
+     45.3
+    ],
+    "fell_first_per_100": [
+     41.8,
+     31.6,
+     55.3
+    ],
+    "after_60_vs_average_pct": [
+     1.075,
+     0.671,
+     3.101
+    ],
+    "after_20_vs_average_net_pct": [
+     -0.057,
+     -0.097,
+     0.931
+    ]
+   },
+   "plus": {
+    "runners_per_100": [
+     36.0,
+     25.8,
+     44.3
+    ],
+    "fell_first_per_100": [
+     40.5,
+     30.1,
+     52.6
+    ],
+    "after_60_vs_average_pct": [
+     1.419,
+     0.832,
+     3.76
+    ],
+    "after_20_vs_average_net_pct": [
+     0.324,
+     0.348,
+     1.322
+    ]
+   },
+   "strongyear": {
+    "runners_per_100": [
+     31.1,
+     17.0,
+     37.7
+    ],
+    "fell_first_per_100": [
+     36.4,
+     28.3,
+     51.2
+    ],
+    "after_60_vs_average_pct": [
+     4.726,
+     -1.011,
+     6.364
+    ],
+    "after_20_vs_average_net_pct": [
+     1.781,
+     0.091,
+     2.324
+    ]
+   },
+   "plus_minus_base": {
+    "runners_per_100": [
+     -0.3,
+     -0.9,
+     1.8
+    ],
+    "fell_first_per_100": [
+     -1.3,
+     -2.7,
+     -0.5
+    ],
+    "after_60_vs_average_pct": [
+     0.344,
+     -0.141,
+     1.288
+    ],
+    "after_20_vs_average_pct": [
+     0.381,
+     0.248,
+     0.644
+    ]
+   },
+   "plus_minus_strongyear_runners_per_100": [
+    4.9,
+    1.8,
+    15.4
+   ],
+   "plus_minus_any_runners_per_100": [
+    9.6,
+    7.4,
+    15.5
+   ]
+  }
+ },
+ "R2a_years": {
+  "2023": {
+   "train_rows": 56150,
+   "test_rows": 51708,
+   "test_evenings": 81,
+   "any_stock": {
+    "runners_per_100": 39.94,
+    "fell_first_per_100": 26.31,
+    "after_20_vs_average_net_pct": -0.4
+   },
+   "base": {
+    "runners_per_100": 54.07,
+    "fell_first_per_100": 24.44,
+    "after_60_vs_average_pct": 4.808,
+    "after_20_vs_average_net_pct": 1.069
+   },
+   "plus": {
+    "runners_per_100": 52.53,
+    "fell_first_per_100": 24.63,
+    "after_60_vs_average_pct": 5.493,
+    "after_20_vs_average_net_pct": 0.993
+   },
+   "strongyear": {
+    "runners_per_100": 43.83,
+    "fell_first_per_100": 21.05,
+    "after_60_vs_average_pct": 8.309,
+    "after_20_vs_average_net_pct": 1.196
+   },
+   "strong63": {
+    "runners_per_100": 35.49,
+    "fell_first_per_100": 23.21,
+    "after_60_vs_average_pct": 7.406,
+    "after_20_vs_average_net_pct": -0.057
+   }
+  },
+  "2024": {
+   "train_rows": 103964,
+   "test_rows": 70455,
+   "test_evenings": 83,
+   "any_stock": {
+    "runners_per_100": 21.97,
+    "fell_first_per_100": 47.48,
+    "after_20_vs_average_net_pct": -0.4
+   },
+   "base": {
+    "runners_per_100": 23.07,
+    "fell_first_per_100": 59.28,
+    "after_60_vs_average_pct": -0.525,
+    "after_20_vs_average_net_pct": -0.789
+   },
+   "plus": {
+    "runners_per_100": 23.43,
+    "fell_first_per_100": 56.69,
+    "after_60_vs_average_pct": -0.204,
+    "after_20_vs_average_net_pct": -0.621
+   },
+   "strongyear": {
+    "runners_per_100": 28.92,
+    "fell_first_per_100": 44.4,
+    "after_60_vs_average_pct": 5.41,
+    "after_20_vs_average_net_pct": 1.94
+   },
+   "strong63": {
+    "runners_per_100": 19.52,
+    "fell_first_per_100": 40.78,
+    "after_60_vs_average_pct": -1.019,
+    "after_20_vs_average_net_pct": -0.106
+   }
+  },
+  "2025": {
+   "train_rows": 172449,
+   "test_rows": 65784,
+   "test_evenings": 83,
+   "any_stock": {
+    "runners_per_100": 18.59,
+    "fell_first_per_100": 47.31,
+    "after_20_vs_average_net_pct": -0.4
+   },
+   "base": {
+    "runners_per_100": 30.9,
+    "fell_first_per_100": 43.13,
+    "after_60_vs_average_pct": 4.086,
+    "after_20_vs_average_net_pct": 1.023
+   },
+   "plus": {
+    "runners_per_100": 31.02,
+    "fell_first_per_100": 42.47,
+    "after_60_vs_average_pct": 3.94,
+    "after_20_vs_average_net_pct": 1.394
+   },
+   "strongyear": {
+    "runners_per_100": 18.13,
+    "fell_first_per_100": 49.34,
+    "after_60_vs_average_pct": -1.487,
+    "after_20_vs_average_net_pct": -0.562
+   },
+   "strong63": {
+    "runners_per_100": 17.35,
+    "fell_first_per_100": 47.77,
+    "after_60_vs_average_pct": -0.651,
+    "after_20_vs_average_net_pct": -1.109
+   }
+  },
+  "2026": {
+   "train_rows": 239295,
+   "test_rows": 44138,
+   "test_evenings": 52,
+   "any_stock": {
+    "runners_per_100": 23.86,
+    "fell_first_per_100": 44.73,
+    "after_20_vs_average_net_pct": -0.4
+   },
+   "base": {
+    "runners_per_100": 24.33,
+    "fell_first_per_100": 51.73,
+    "after_60_vs_average_pct": -1.256,
+    "after_20_vs_average_net_pct": -1.458
+   },
+   "plus": {
+    "runners_per_100": 25.1,
+    "fell_first_per_100": 50.67,
+    "after_60_vs_average_pct": -0.961,
+    "after_20_vs_average_net_pct": -1.132
+   },
+   "strongyear": {
+    "runners_per_100": 35.48,
+    "fell_first_per_100": 32.98,
+    "after_60_vs_average_pct": 10.16,
+    "after_20_vs_average_net_pct": 3.276
+   },
+   "strong63": {
+    "runners_per_100": 32.5,
+    "fell_first_per_100": 31.06,
+    "after_60_vs_average_pct": 9.72,
+    "after_20_vs_average_net_pct": 2.997
+   }
+  }
+ },
+ "R2a_left_out_columns": {
+  "2023": {
+   "base": [],
+   "plus": []
+  },
+  "2024": {
+   "base": [],
+   "plus": []
+  },
+  "2025": {
+   "base": [],
+   "plus": []
+  },
+  "2026": {
+   "base": [],
+   "plus": []
+  }
+ },
+ "R2a_weights_plus": {
+  "2023": [
+   {
+    "rank": 1,
+    "key": "usual",
+    "measure": "usual daily move (%)",
+    "checklist": false,
+    "weight": 0.03138
+   },
+   {
+    "rank": 2,
+    "key": "price",
+    "measure": "price (log)",
+    "checklist": false,
+    "weight": 0.01826
+   },
+   {
+    "rank": 3,
+    "key": "m_highs",
+    "measure": "market: share of stocks at a 250-session high",
+    "checklist": false,
+    "weight": 0.01251
+   },
+   {
+    "rank": 4,
+    "key": "rkyear",
+    "measure": "rise over the year to a month ago, rank",
+    "checklist": false,
+    "weight": 0.0106
+   },
+   {
+    "rank": 5,
+    "key": "m_b20",
+    "measure": "market: that share's change over 20 sessions",
+    "checklist": false,
+    "weight": 0.00298
+   },
+   {
+    "rank": 6,
+    "key": "vs200",
+    "measure": "distance from its 200-session average (%)",
+    "checklist": false,
+    "weight": 0.00216
+   },
+   {
+    "rank": 7,
+    "key": "liq_chg",
+    "measure": "money traded against the 100 sessions before",
+    "checklist": false,
+    "weight": 0.00162
+   },
+   {
+    "rank": 8,
+    "key": "deliv10",
+    "measure": "delivery over 10 sessions against the 50 before",
+    "checklist": false,
+    "weight": 0.00157
+   },
+   {
+    "rank": 9,
+    "key": "leg",
+    "measure": "first leg: rise to the 60-session highest close from the lowest close of the 60 before it (%)",
+    "checklist": true,
+    "weight": 0.0014
+   },
+   {
+    "rank": 10,
+    "key": "base_depth",
+    "measure": "fall from that highest close to the lowest low since (%)",
+    "checklist": true,
+    "weight": 0.00118
+   },
+   {
+    "rank": 11,
+    "key": "rk63",
+    "measure": "63-session rise, rank",
+    "checklist": false,
+    "weight": 0.00098
+   },
+   {
+    "rank": 12,
+    "key": "under_high",
+    "measure": "distance under its 250-session high (%)",
+    "checklist": false,
+    "weight": 0.00094
+   },
+   {
+    "rank": 13,
+    "key": "leg_big",
+    "measure": "big up days on heavy volume inside that leg",
+    "checklist": true,
+    "weight": 0.00073
+   },
+   {
+    "rank": 14,
+    "key": "deliv_share",
+    "measure": "delivered share of volume",
+    "checklist": false,
+    "weight": 0.00069
+   },
+   {
+    "rank": 15,
+    "key": "vol_x",
+    "measure": "volume against its 50-session mean",
+    "checklist": false,
+    "weight": 0.00049
+   },
+   {
+    "rank": 16,
+    "key": "span3",
+    "measure": "last 3 sessions' span, in usual moves",
+    "checklist": false,
+    "weight": 0.00048
+   },
+   {
+    "rank": 17,
+    "key": "vol_dry10",
+    "measure": "volume of the last 10 sessions against the 50 before",
+    "checklist": true,
+    "weight": 0.00035
+   },
+   {
+    "rank": 18,
+    "key": "g_breadth",
+    "measure": "share of its group above the 50-session average",
+    "checklist": false,
+    "weight": 0.00024
+   },
+   {
+    "rank": 19,
+    "key": "contract",
+    "measure": "last 5 sessions' range against the last 60",
+    "checklist": false,
+    "weight": 0.00022
+   },
+   {
+    "rank": 20,
+    "key": "to_spike",
+    "measure": "today's money traded against its 50-session median",
+    "checklist": true,
+    "weight": 0.0002
+   },
+   {
+    "rank": 21,
+    "key": "base_len",
+    "measure": "sessions since that highest close",
+    "checklist": true,
+    "weight": 0.00016
+   },
+   {
+    "rank": 22,
+    "key": "ema20_share",
+    "measure": "share of the last 20 closes above the 20-session EMA",
+    "checklist": true,
+    "weight": 0.00012
+   },
+   {
+    "rank": 23,
+    "key": "deliv_today",
+    "measure": "today's delivery against 20 sessions",
+    "checklist": false,
+    "weight": 0.00012
+   },
+   {
+    "rank": 24,
+    "key": "liq",
+    "measure": "money traded a day (20-session middle, log)",
+    "checklist": false,
+    "weight": 9e-05
+   },
+   {
+    "rank": 25,
+    "key": "above_avg10",
+    "measure": "share of last 10 sessions closing above the day's average price",
+    "checklist": false,
+    "weight": 8e-05
+   },
+   {
+    "rank": 26,
+    "key": "rk21",
+    "measure": "21-session rise, rank",
+    "checklist": false,
+    "weight": 3e-05
+   },
+   {
+    "rank": 27,
+    "key": "gap_n20",
+    "measure": "opening gaps over 3% in 20 sessions",
+    "checklist": false,
+    "weight": 1e-05
+   },
+   {
+    "rank": 28,
+    "key": "undercut",
+    "measure": "low under the 20-session EMA in the last 5 sessions, close back above it",
+    "checklist": true,
+    "weight": 0.0
+   },
+   {
+    "rank": 29,
+    "key": "m_since",
+    "measure": "market: sessions since a washout (capped at 60)",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 30,
+    "key": "bo_q3",
+    "measure": "breakout: close above that highest close, top quarter of the range, volume 1.5x",
+    "checklist": true,
+    "weight": 0.0
+   },
+   {
+    "rank": 31,
+    "key": "g_high",
+    "measure": "its group's ratio to the market at a 63-session high",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 32,
+    "key": "closed_up",
+    "measure": "closed above its open today",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 33,
+    "key": "rk126",
+    "measure": "126-session rise, rank",
+    "checklist": false,
+    "weight": -1e-05
+   },
+   {
+    "rank": 34,
+    "key": "above_emas",
+    "measure": "close above the 10-, 20- and 50-session EMAs",
+    "checklist": true,
+    "weight": -1e-05
+   },
+   {
+    "rank": 35,
+    "key": "move",
+    "measure": "today's move, in usual moves",
+    "checklist": false,
+    "weight": -2e-05
+   },
+   {
+    "rank": 36,
+    "key": "stage2",
+    "measure": "close above the 150-session average, 200-session average rising over 20 sessions",
+    "checklist": true,
+    "weight": -6e-05
+   },
+   {
+    "rank": 37,
+    "key": "clv",
+    "measure": "where it closed in today's range",
+    "checklist": false,
+    "weight": -8e-05
+   },
+   {
+    "rank": 38,
+    "key": "updown",
+    "measure": "volume on up days against down days (20 sessions)",
+    "checklist": false,
+    "weight": -8e-05
+   },
+   {
+    "rank": 39,
+    "key": "c_vs_avg",
+    "measure": "close against the day's average traded price (%)",
+    "checklist": false,
+    "weight": -0.0001
+   },
+   {
+    "rank": 40,
+    "key": "m_perm",
+    "measure": "market line not below both its 10- and 20-session averages",
+    "checklist": true,
+    "weight": -0.00017
+   },
+   {
+    "rank": 41,
+    "key": "m_b5",
+    "measure": "market: that share's change over 5 sessions",
+    "checklist": false,
+    "weight": -0.00019
+   },
+   {
+    "rank": 42,
+    "key": "vs50",
+    "measure": "distance from its 50-session average (%)",
+    "checklist": false,
+    "weight": -0.00022
+   },
+   {
+    "rank": 43,
+    "key": "wick20",
+    "measure": "average upper wick over 20 sessions, share of the range",
+    "checklist": true,
+    "weight": -0.00023
+   },
+   {
+    "rank": 44,
+    "key": "lin_r2",
+    "measure": "straightness of the last 60 sessions (R-squared of log closes)",
+    "checklist": true,
+    "weight": -0.0004
+   },
+   {
+    "rank": 45,
+    "key": "gap",
+    "measure": "today's opening gap, in usual moves",
+    "checklist": false,
+    "weight": -0.00048
+   },
+   {
+    "rank": 46,
+    "key": "vs20",
+    "measure": "distance from its 20-session average (%)",
+    "checklist": false,
+    "weight": -0.00069
+   },
+   {
+    "rank": 47,
+    "key": "ticket",
+    "measure": "trade size over 10 sessions against the 50 before",
+    "checklist": false,
+    "weight": -0.00124
+   },
+   {
+    "rank": 48,
+    "key": "gap_max20",
+    "measure": "largest opening gap in 20 sessions (%)",
+    "checklist": false,
+    "weight": -0.0013
+   },
+   {
+    "rank": 49,
+    "key": "m_ret20",
+    "measure": "market: 20-session move (%)",
+    "checklist": false,
+    "weight": -0.00152
+   },
+   {
+    "rank": 50,
+    "key": "g_rank",
+    "measure": "its group's 63-session rise, rank among groups",
+    "checklist": false,
+    "weight": -0.00205
+   },
+   {
+    "rank": 51,
+    "key": "m_breadth",
+    "measure": "market: share of stocks above their 50-session average",
+    "checklist": false,
+    "weight": -0.00399
+   },
+   {
+    "rank": 52,
+    "key": "m_spread",
+    "measure": "market: how spread out stocks' 20-session moves are",
+    "checklist": false,
+    "weight": -0.01035
+   }
+  ],
+  "2024": [
+   {
+    "rank": 1,
+    "key": "usual",
+    "measure": "usual daily move (%)",
+    "checklist": false,
+    "weight": 0.0192
+   },
+   {
+    "rank": 2,
+    "key": "m_breadth",
+    "measure": "market: share of stocks above their 50-session average",
+    "checklist": false,
+    "weight": 0.01408
+   },
+   {
+    "rank": 3,
+    "key": "m_ret20",
+    "measure": "market: 20-session move (%)",
+    "checklist": false,
+    "weight": 0.01053
+   },
+   {
+    "rank": 4,
+    "key": "m_spread",
+    "measure": "market: how spread out stocks' 20-session moves are",
+    "checklist": false,
+    "weight": 0.00495
+   },
+   {
+    "rank": 5,
+    "key": "rkyear",
+    "measure": "rise over the year to a month ago, rank",
+    "checklist": false,
+    "weight": 0.00395
+   },
+   {
+    "rank": 6,
+    "key": "under_high",
+    "measure": "distance under its 250-session high (%)",
+    "checklist": false,
+    "weight": 0.00342
+   },
+   {
+    "rank": 7,
+    "key": "g_rank",
+    "measure": "its group's 63-session rise, rank among groups",
+    "checklist": false,
+    "weight": 0.00157
+   },
+   {
+    "rank": 8,
+    "key": "leg",
+    "measure": "first leg: rise to the 60-session highest close from the lowest close of the 60 before it (%)",
+    "checklist": true,
+    "weight": 0.00127
+   },
+   {
+    "rank": 9,
+    "key": "vs200",
+    "measure": "distance from its 200-session average (%)",
+    "checklist": false,
+    "weight": 0.00121
+   },
+   {
+    "rank": 10,
+    "key": "deliv10",
+    "measure": "delivery over 10 sessions against the 50 before",
+    "checklist": false,
+    "weight": 0.00117
+   },
+   {
+    "rank": 11,
+    "key": "base_depth",
+    "measure": "fall from that highest close to the lowest low since (%)",
+    "checklist": true,
+    "weight": 0.00057
+   },
+   {
+    "rank": 12,
+    "key": "g_breadth",
+    "measure": "share of its group above the 50-session average",
+    "checklist": false,
+    "weight": 0.00028
+   },
+   {
+    "rank": 13,
+    "key": "deliv_share",
+    "measure": "delivered share of volume",
+    "checklist": false,
+    "weight": 0.00026
+   },
+   {
+    "rank": 14,
+    "key": "to_spike",
+    "measure": "today's money traded against its 50-session median",
+    "checklist": true,
+    "weight": 0.00024
+   },
+   {
+    "rank": 15,
+    "key": "clv",
+    "measure": "where it closed in today's range",
+    "checklist": false,
+    "weight": 0.00023
+   },
+   {
+    "rank": 16,
+    "key": "m_perm",
+    "measure": "market line not below both its 10- and 20-session averages",
+    "checklist": true,
+    "weight": 0.00023
+   },
+   {
+    "rank": 17,
+    "key": "vol_x",
+    "measure": "volume against its 50-session mean",
+    "checklist": false,
+    "weight": 0.00022
+   },
+   {
+    "rank": 18,
+    "key": "rk63",
+    "measure": "63-session rise, rank",
+    "checklist": false,
+    "weight": 0.00014
+   },
+   {
+    "rank": 19,
+    "key": "ema20_share",
+    "measure": "share of the last 20 closes above the 20-session EMA",
+    "checklist": true,
+    "weight": 0.00012
+   },
+   {
+    "rank": 20,
+    "key": "stage2",
+    "measure": "close above the 150-session average, 200-session average rising over 20 sessions",
+    "checklist": true,
+    "weight": 0.00012
+   },
+   {
+    "rank": 21,
+    "key": "deliv_today",
+    "measure": "today's delivery against 20 sessions",
+    "checklist": false,
+    "weight": 0.00011
+   },
+   {
+    "rank": 22,
+    "key": "gap",
+    "measure": "today's opening gap, in usual moves",
+    "checklist": false,
+    "weight": 7e-05
+   },
+   {
+    "rank": 23,
+    "key": "gap_n20",
+    "measure": "opening gaps over 3% in 20 sessions",
+    "checklist": false,
+    "weight": 7e-05
+   },
+   {
+    "rank": 24,
+    "key": "span3",
+    "measure": "last 3 sessions' span, in usual moves",
+    "checklist": false,
+    "weight": 7e-05
+   },
+   {
+    "rank": 25,
+    "key": "leg_big",
+    "measure": "big up days on heavy volume inside that leg",
+    "checklist": true,
+    "weight": 6e-05
+   },
+   {
+    "rank": 26,
+    "key": "move",
+    "measure": "today's move, in usual moves",
+    "checklist": false,
+    "weight": 6e-05
+   },
+   {
+    "rank": 27,
+    "key": "undercut",
+    "measure": "low under the 20-session EMA in the last 5 sessions, close back above it",
+    "checklist": true,
+    "weight": 5e-05
+   },
+   {
+    "rank": 28,
+    "key": "contract",
+    "measure": "last 5 sessions' range against the last 60",
+    "checklist": false,
+    "weight": 4e-05
+   },
+   {
+    "rank": 29,
+    "key": "vs20",
+    "measure": "distance from its 20-session average (%)",
+    "checklist": false,
+    "weight": 3e-05
+   },
+   {
+    "rank": 30,
+    "key": "ticket",
+    "measure": "trade size over 10 sessions against the 50 before",
+    "checklist": false,
+    "weight": 2e-05
+   },
+   {
+    "rank": 31,
+    "key": "above_avg10",
+    "measure": "share of last 10 sessions closing above the day's average price",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 32,
+    "key": "c_vs_avg",
+    "measure": "close against the day's average traded price (%)",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 33,
+    "key": "closed_up",
+    "measure": "closed above its open today",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 34,
+    "key": "g_high",
+    "measure": "its group's ratio to the market at a 63-session high",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 35,
+    "key": "above_emas",
+    "measure": "close above the 10-, 20- and 50-session EMAs",
+    "checklist": true,
+    "weight": 0.0
+   },
+   {
+    "rank": 36,
+    "key": "bo_q3",
+    "measure": "breakout: close above that highest close, top quarter of the range, volume 1.5x",
+    "checklist": true,
+    "weight": 0.0
+   },
+   {
+    "rank": 37,
+    "key": "vs50",
+    "measure": "distance from its 50-session average (%)",
+    "checklist": false,
+    "weight": -3e-05
+   },
+   {
+    "rank": 38,
+    "key": "gap_max20",
+    "measure": "largest opening gap in 20 sessions (%)",
+    "checklist": false,
+    "weight": -5e-05
+   },
+   {
+    "rank": 39,
+    "key": "updown",
+    "measure": "volume on up days against down days (20 sessions)",
+    "checklist": false,
+    "weight": -6e-05
+   },
+   {
+    "rank": 40,
+    "key": "wick20",
+    "measure": "average upper wick over 20 sessions, share of the range",
+    "checklist": true,
+    "weight": -0.0001
+   },
+   {
+    "rank": 41,
+    "key": "lin_r2",
+    "measure": "straightness of the last 60 sessions (R-squared of log closes)",
+    "checklist": true,
+    "weight": -0.00012
+   },
+   {
+    "rank": 42,
+    "key": "rk21",
+    "measure": "21-session rise, rank",
+    "checklist": false,
+    "weight": -0.00013
+   },
+   {
+    "rank": 43,
+    "key": "liq",
+    "measure": "money traded a day (20-session middle, log)",
+    "checklist": false,
+    "weight": -0.00019
+   },
+   {
+    "rank": 44,
+    "key": "liq_chg",
+    "measure": "money traded against the 100 sessions before",
+    "checklist": false,
+    "weight": -0.00022
+   },
+   {
+    "rank": 45,
+    "key": "price",
+    "measure": "price (log)",
+    "checklist": false,
+    "weight": -0.00024
+   },
+   {
+    "rank": 46,
+    "key": "base_len",
+    "measure": "sessions since that highest close",
+    "checklist": true,
+    "weight": -0.0003
+   },
+   {
+    "rank": 47,
+    "key": "vol_dry10",
+    "measure": "volume of the last 10 sessions against the 50 before",
+    "checklist": true,
+    "weight": -0.0004
+   },
+   {
+    "rank": 48,
+    "key": "m_since",
+    "measure": "market: sessions since a washout (capped at 60)",
+    "checklist": false,
+    "weight": -0.00055
+   },
+   {
+    "rank": 49,
+    "key": "rk126",
+    "measure": "126-session rise, rank",
+    "checklist": false,
+    "weight": -0.00117
+   },
+   {
+    "rank": 50,
+    "key": "m_b5",
+    "measure": "market: that share's change over 5 sessions",
+    "checklist": false,
+    "weight": -0.00233
+   },
+   {
+    "rank": 51,
+    "key": "m_highs",
+    "measure": "market: share of stocks at a 250-session high",
+    "checklist": false,
+    "weight": -0.00372
+   },
+   {
+    "rank": 52,
+    "key": "m_b20",
+    "measure": "market: that share's change over 20 sessions",
+    "checklist": false,
+    "weight": -0.00463
+   }
+  ],
+  "2025": [
+   {
+    "rank": 1,
+    "key": "m_breadth",
+    "measure": "market: share of stocks above their 50-session average",
+    "checklist": false,
+    "weight": 0.01989
+   },
+   {
+    "rank": 2,
+    "key": "m_b20",
+    "measure": "market: that share's change over 20 sessions",
+    "checklist": false,
+    "weight": 0.0122
+   },
+   {
+    "rank": 3,
+    "key": "price",
+    "measure": "price (log)",
+    "checklist": false,
+    "weight": 0.0085
+   },
+   {
+    "rank": 4,
+    "key": "usual",
+    "measure": "usual daily move (%)",
+    "checklist": false,
+    "weight": 0.00837
+   },
+   {
+    "rank": 5,
+    "key": "m_b5",
+    "measure": "market: that share's change over 5 sessions",
+    "checklist": false,
+    "weight": 0.00599
+   },
+   {
+    "rank": 6,
+    "key": "rkyear",
+    "measure": "rise over the year to a month ago, rank",
+    "checklist": false,
+    "weight": 0.00444
+   },
+   {
+    "rank": 7,
+    "key": "m_highs",
+    "measure": "market: share of stocks at a 250-session high",
+    "checklist": false,
+    "weight": 0.00438
+   },
+   {
+    "rank": 8,
+    "key": "under_high",
+    "measure": "distance under its 250-session high (%)",
+    "checklist": false,
+    "weight": 0.00436
+   },
+   {
+    "rank": 9,
+    "key": "m_since",
+    "measure": "market: sessions since a washout (capped at 60)",
+    "checklist": false,
+    "weight": 0.00239
+   },
+   {
+    "rank": 10,
+    "key": "base_depth",
+    "measure": "fall from that highest close to the lowest low since (%)",
+    "checklist": true,
+    "weight": 0.00211
+   },
+   {
+    "rank": 11,
+    "key": "m_perm",
+    "measure": "market line not below both its 10- and 20-session averages",
+    "checklist": true,
+    "weight": 0.0013
+   },
+   {
+    "rank": 12,
+    "key": "updown",
+    "measure": "volume on up days against down days (20 sessions)",
+    "checklist": false,
+    "weight": 0.00111
+   },
+   {
+    "rank": 13,
+    "key": "vs20",
+    "measure": "distance from its 20-session average (%)",
+    "checklist": false,
+    "weight": 0.00067
+   },
+   {
+    "rank": 14,
+    "key": "deliv_share",
+    "measure": "delivered share of volume",
+    "checklist": false,
+    "weight": 0.00052
+   },
+   {
+    "rank": 15,
+    "key": "g_rank",
+    "measure": "its group's 63-session rise, rank among groups",
+    "checklist": false,
+    "weight": 0.0004
+   },
+   {
+    "rank": 16,
+    "key": "base_len",
+    "measure": "sessions since that highest close",
+    "checklist": true,
+    "weight": 0.00038
+   },
+   {
+    "rank": 17,
+    "key": "liq_chg",
+    "measure": "money traded against the 100 sessions before",
+    "checklist": false,
+    "weight": 0.00038
+   },
+   {
+    "rank": 18,
+    "key": "to_spike",
+    "measure": "today's money traded against its 50-session median",
+    "checklist": true,
+    "weight": 0.00035
+   },
+   {
+    "rank": 19,
+    "key": "leg",
+    "measure": "first leg: rise to the 60-session highest close from the lowest close of the 60 before it (%)",
+    "checklist": true,
+    "weight": 0.0003
+   },
+   {
+    "rank": 20,
+    "key": "vol_x",
+    "measure": "volume against its 50-session mean",
+    "checklist": false,
+    "weight": 0.0003
+   },
+   {
+    "rank": 21,
+    "key": "vs50",
+    "measure": "distance from its 50-session average (%)",
+    "checklist": false,
+    "weight": 0.00026
+   },
+   {
+    "rank": 22,
+    "key": "gap_max20",
+    "measure": "largest opening gap in 20 sessions (%)",
+    "checklist": false,
+    "weight": 0.00022
+   },
+   {
+    "rank": 23,
+    "key": "deliv_today",
+    "measure": "today's delivery against 20 sessions",
+    "checklist": false,
+    "weight": 0.00014
+   },
+   {
+    "rank": 24,
+    "key": "lin_r2",
+    "measure": "straightness of the last 60 sessions (R-squared of log closes)",
+    "checklist": true,
+    "weight": 0.00013
+   },
+   {
+    "rank": 25,
+    "key": "contract",
+    "measure": "last 5 sessions' range against the last 60",
+    "checklist": false,
+    "weight": 0.0001
+   },
+   {
+    "rank": 26,
+    "key": "c_vs_avg",
+    "measure": "close against the day's average traded price (%)",
+    "checklist": false,
+    "weight": 9e-05
+   },
+   {
+    "rank": 27,
+    "key": "leg_big",
+    "measure": "big up days on heavy volume inside that leg",
+    "checklist": true,
+    "weight": 4e-05
+   },
+   {
+    "rank": 28,
+    "key": "span3",
+    "measure": "last 3 sessions' span, in usual moves",
+    "checklist": false,
+    "weight": 3e-05
+   },
+   {
+    "rank": 29,
+    "key": "vol_dry10",
+    "measure": "volume of the last 10 sessions against the 50 before",
+    "checklist": true,
+    "weight": 3e-05
+   },
+   {
+    "rank": 30,
+    "key": "ticket",
+    "measure": "trade size over 10 sessions against the 50 before",
+    "checklist": false,
+    "weight": 2e-05
+   },
+   {
+    "rank": 31,
+    "key": "gap",
+    "measure": "today's opening gap, in usual moves",
+    "checklist": false,
+    "weight": 1e-05
+   },
+   {
+    "rank": 32,
+    "key": "g_high",
+    "measure": "its group's ratio to the market at a 63-session high",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 33,
+    "key": "undercut",
+    "measure": "low under the 20-session EMA in the last 5 sessions, close back above it",
+    "checklist": true,
+    "weight": 0.0
+   },
+   {
+    "rank": 34,
+    "key": "bo_q3",
+    "measure": "breakout: close above that highest close, top quarter of the range, volume 1.5x",
+    "checklist": true,
+    "weight": 0.0
+   },
+   {
+    "rank": 35,
+    "key": "above_emas",
+    "measure": "close above the 10-, 20- and 50-session EMAs",
+    "checklist": true,
+    "weight": 0.0
+   },
+   {
+    "rank": 36,
+    "key": "closed_up",
+    "measure": "closed above its open today",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 37,
+    "key": "gap_n20",
+    "measure": "opening gaps over 3% in 20 sessions",
+    "checklist": false,
+    "weight": -1e-05
+   },
+   {
+    "rank": 38,
+    "key": "above_avg10",
+    "measure": "share of last 10 sessions closing above the day's average price",
+    "checklist": false,
+    "weight": -3e-05
+   },
+   {
+    "rank": 39,
+    "key": "wick20",
+    "measure": "average upper wick over 20 sessions, share of the range",
+    "checklist": true,
+    "weight": -5e-05
+   },
+   {
+    "rank": 40,
+    "key": "g_breadth",
+    "measure": "share of its group above the 50-session average",
+    "checklist": false,
+    "weight": -0.00011
+   },
+   {
+    "rank": 41,
+    "key": "ema20_share",
+    "measure": "share of the last 20 closes above the 20-session EMA",
+    "checklist": true,
+    "weight": -0.00024
+   },
+   {
+    "rank": 42,
+    "key": "stage2",
+    "measure": "close above the 150-session average, 200-session average rising over 20 sessions",
+    "checklist": true,
+    "weight": -0.00038
+   },
+   {
+    "rank": 43,
+    "key": "rk63",
+    "measure": "63-session rise, rank",
+    "checklist": false,
+    "weight": -0.00039
+   },
+   {
+    "rank": 44,
+    "key": "move",
+    "measure": "today's move, in usual moves",
+    "checklist": false,
+    "weight": -0.00041
+   },
+   {
+    "rank": 45,
+    "key": "clv",
+    "measure": "where it closed in today's range",
+    "checklist": false,
+    "weight": -0.00042
+   },
+   {
+    "rank": 46,
+    "key": "deliv10",
+    "measure": "delivery over 10 sessions against the 50 before",
+    "checklist": false,
+    "weight": -0.00046
+   },
+   {
+    "rank": 47,
+    "key": "rk21",
+    "measure": "21-session rise, rank",
+    "checklist": false,
+    "weight": -0.0007
+   },
+   {
+    "rank": 48,
+    "key": "rk126",
+    "measure": "126-session rise, rank",
+    "checklist": false,
+    "weight": -0.00124
+   },
+   {
+    "rank": 49,
+    "key": "vs200",
+    "measure": "distance from its 200-session average (%)",
+    "checklist": false,
+    "weight": -0.00181
+   },
+   {
+    "rank": 50,
+    "key": "liq",
+    "measure": "money traded a day (20-session middle, log)",
+    "checklist": false,
+    "weight": -0.00194
+   },
+   {
+    "rank": 51,
+    "key": "m_ret20",
+    "measure": "market: 20-session move (%)",
+    "checklist": false,
+    "weight": -0.0032
+   },
+   {
+    "rank": 52,
+    "key": "m_spread",
+    "measure": "market: how spread out stocks' 20-session moves are",
+    "checklist": false,
+    "weight": -0.01082
+   }
+  ],
+  "2026": [
+   {
+    "rank": 1,
+    "key": "m_ret20",
+    "measure": "market: 20-session move (%)",
+    "checklist": false,
+    "weight": 0.00966
+   },
+   {
+    "rank": 2,
+    "key": "m_breadth",
+    "measure": "market: share of stocks above their 50-session average",
+    "checklist": false,
+    "weight": 0.00636
+   },
+   {
+    "rank": 3,
+    "key": "rkyear",
+    "measure": "rise over the year to a month ago, rank",
+    "checklist": false,
+    "weight": 0.00621
+   },
+   {
+    "rank": 4,
+    "key": "under_high",
+    "measure": "distance under its 250-session high (%)",
+    "checklist": false,
+    "weight": 0.0044
+   },
+   {
+    "rank": 5,
+    "key": "vs200",
+    "measure": "distance from its 200-session average (%)",
+    "checklist": false,
+    "weight": 0.00296
+   },
+   {
+    "rank": 6,
+    "key": "m_perm",
+    "measure": "market line not below both its 10- and 20-session averages",
+    "checklist": true,
+    "weight": 0.00136
+   },
+   {
+    "rank": 7,
+    "key": "liq",
+    "measure": "money traded a day (20-session middle, log)",
+    "checklist": false,
+    "weight": 0.0011
+   },
+   {
+    "rank": 8,
+    "key": "m_since",
+    "measure": "market: sessions since a washout (capped at 60)",
+    "checklist": false,
+    "weight": 0.00052
+   },
+   {
+    "rank": 9,
+    "key": "price",
+    "measure": "price (log)",
+    "checklist": false,
+    "weight": 0.00046
+   },
+   {
+    "rank": 10,
+    "key": "base_depth",
+    "measure": "fall from that highest close to the lowest low since (%)",
+    "checklist": true,
+    "weight": 0.00044
+   },
+   {
+    "rank": 11,
+    "key": "wick20",
+    "measure": "average upper wick over 20 sessions, share of the range",
+    "checklist": true,
+    "weight": 0.00041
+   },
+   {
+    "rank": 12,
+    "key": "span3",
+    "measure": "last 3 sessions' span, in usual moves",
+    "checklist": false,
+    "weight": 0.00032
+   },
+   {
+    "rank": 13,
+    "key": "vs50",
+    "measure": "distance from its 50-session average (%)",
+    "checklist": false,
+    "weight": 0.00029
+   },
+   {
+    "rank": 14,
+    "key": "c_vs_avg",
+    "measure": "close against the day's average traded price (%)",
+    "checklist": false,
+    "weight": 0.00029
+   },
+   {
+    "rank": 15,
+    "key": "updown",
+    "measure": "volume on up days against down days (20 sessions)",
+    "checklist": false,
+    "weight": 0.00028
+   },
+   {
+    "rank": 16,
+    "key": "lin_r2",
+    "measure": "straightness of the last 60 sessions (R-squared of log closes)",
+    "checklist": true,
+    "weight": 0.00026
+   },
+   {
+    "rank": 17,
+    "key": "vol_x",
+    "measure": "volume against its 50-session mean",
+    "checklist": false,
+    "weight": 0.00023
+   },
+   {
+    "rank": 18,
+    "key": "gap",
+    "measure": "today's opening gap, in usual moves",
+    "checklist": false,
+    "weight": 0.00021
+   },
+   {
+    "rank": 19,
+    "key": "deliv_today",
+    "measure": "today's delivery against 20 sessions",
+    "checklist": false,
+    "weight": 0.00015
+   },
+   {
+    "rank": 20,
+    "key": "ticket",
+    "measure": "trade size over 10 sessions against the 50 before",
+    "checklist": false,
+    "weight": 0.00012
+   },
+   {
+    "rank": 21,
+    "key": "vol_dry10",
+    "measure": "volume of the last 10 sessions against the 50 before",
+    "checklist": true,
+    "weight": 0.00011
+   },
+   {
+    "rank": 22,
+    "key": "ema20_share",
+    "measure": "share of the last 20 closes above the 20-session EMA",
+    "checklist": true,
+    "weight": 7e-05
+   },
+   {
+    "rank": 23,
+    "key": "move",
+    "measure": "today's move, in usual moves",
+    "checklist": false,
+    "weight": 6e-05
+   },
+   {
+    "rank": 24,
+    "key": "gap_max20",
+    "measure": "largest opening gap in 20 sessions (%)",
+    "checklist": false,
+    "weight": 6e-05
+   },
+   {
+    "rank": 25,
+    "key": "clv",
+    "measure": "where it closed in today's range",
+    "checklist": false,
+    "weight": 4e-05
+   },
+   {
+    "rank": 26,
+    "key": "to_spike",
+    "measure": "today's money traded against its 50-session median",
+    "checklist": true,
+    "weight": 3e-05
+   },
+   {
+    "rank": 27,
+    "key": "gap_n20",
+    "measure": "opening gaps over 3% in 20 sessions",
+    "checklist": false,
+    "weight": 1e-05
+   },
+   {
+    "rank": 28,
+    "key": "g_high",
+    "measure": "its group's ratio to the market at a 63-session high",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 29,
+    "key": "undercut",
+    "measure": "low under the 20-session EMA in the last 5 sessions, close back above it",
+    "checklist": true,
+    "weight": 0.0
+   },
+   {
+    "rank": 30,
+    "key": "bo_q3",
+    "measure": "breakout: close above that highest close, top quarter of the range, volume 1.5x",
+    "checklist": true,
+    "weight": 0.0
+   },
+   {
+    "rank": 31,
+    "key": "above_emas",
+    "measure": "close above the 10-, 20- and 50-session EMAs",
+    "checklist": true,
+    "weight": 0.0
+   },
+   {
+    "rank": 32,
+    "key": "closed_up",
+    "measure": "closed above its open today",
+    "checklist": false,
+    "weight": 0.0
+   },
+   {
+    "rank": 33,
+    "key": "deliv_share",
+    "measure": "delivered share of volume",
+    "checklist": false,
+    "weight": -1e-05
+   },
+   {
+    "rank": 34,
+    "key": "stage2",
+    "measure": "close above the 150-session average, 200-session average rising over 20 sessions",
+    "checklist": true,
+    "weight": -1e-05
+   },
+   {
+    "rank": 35,
+    "key": "vs20",
+    "measure": "distance from its 20-session average (%)",
+    "checklist": false,
+    "weight": -1e-05
+   },
+   {
+    "rank": 36,
+    "key": "leg_big",
+    "measure": "big up days on heavy volume inside that leg",
+    "checklist": true,
+    "weight": -1e-05
+   },
+   {
+    "rank": 37,
+    "key": "contract",
+    "measure": "last 5 sessions' range against the last 60",
+    "checklist": false,
+    "weight": -1e-05
+   },
+   {
+    "rank": 38,
+    "key": "above_avg10",
+    "measure": "share of last 10 sessions closing above the day's average price",
+    "checklist": false,
+    "weight": -2e-05
+   },
+   {
+    "rank": 39,
+    "key": "g_rank",
+    "measure": "its group's 63-session rise, rank among groups",
+    "checklist": false,
+    "weight": -3e-05
+   },
+   {
+    "rank": 40,
+    "key": "deliv10",
+    "measure": "delivery over 10 sessions against the 50 before",
+    "checklist": false,
+    "weight": -3e-05
+   },
+   {
+    "rank": 41,
+    "key": "rk21",
+    "measure": "21-session rise, rank",
+    "checklist": false,
+    "weight": -7e-05
+   },
+   {
+    "rank": 42,
+    "key": "liq_chg",
+    "measure": "money traded against the 100 sessions before",
+    "checklist": false,
+    "weight": -9e-05
+   },
+   {
+    "rank": 43,
+    "key": "rk63",
+    "measure": "63-session rise, rank",
+    "checklist": false,
+    "weight": -9e-05
+   },
+   {
+    "rank": 44,
+    "key": "g_breadth",
+    "measure": "share of its group above the 50-session average",
+    "checklist": false,
+    "weight": -0.00015
+   },
+   {
+    "rank": 45,
+    "key": "rk126",
+    "measure": "126-session rise, rank",
+    "checklist": false,
+    "weight": -0.00047
+   },
+   {
+    "rank": 46,
+    "key": "base_len",
+    "measure": "sessions since that highest close",
+    "checklist": true,
+    "weight": -0.00061
+   },
+   {
+    "rank": 47,
+    "key": "leg",
+    "measure": "first leg: rise to the 60-session highest close from the lowest close of the 60 before it (%)",
+    "checklist": true,
+    "weight": -0.00064
+   },
+   {
+    "rank": 48,
+    "key": "m_b5",
+    "measure": "market: that share's change over 5 sessions",
+    "checklist": false,
+    "weight": -0.00103
+   },
+   {
+    "rank": 49,
+    "key": "m_spread",
+    "measure": "market: how spread out stocks' 20-session moves are",
+    "checklist": false,
+    "weight": -0.00195
+   },
+   {
+    "rank": 50,
+    "key": "m_highs",
+    "measure": "market: share of stocks at a 250-session high",
+    "checklist": false,
+    "weight": -0.0093
+   },
+   {
+    "rank": 51,
+    "key": "usual",
+    "measure": "usual daily move (%)",
+    "checklist": false,
+    "weight": -0.01636
+   },
+   {
+    "rank": 52,
+    "key": "m_b20",
+    "measure": "market: that share's change over 20 sessions",
+    "checklist": false,
+    "weight": -0.03979
+   }
+  ]
+ },
+ "R2a_checklist_ranks": {
+  "2023": {
+   "leg": 9,
+   "base_depth": 10,
+   "leg_big": 13,
+   "vol_dry10": 17,
+   "to_spike": 20,
+   "base_len": 21,
+   "ema20_share": 22,
+   "undercut": 28,
+   "bo_q3": 30,
+   "above_emas": 34,
+   "stage2": 36,
+   "m_perm": 40,
+   "wick20": 43,
+   "lin_r2": 44
+  },
+  "2024": {
+   "leg": 8,
+   "base_depth": 11,
+   "to_spike": 14,
+   "m_perm": 16,
+   "ema20_share": 19,
+   "stage2": 20,
+   "leg_big": 25,
+   "undercut": 27,
+   "above_emas": 35,
+   "bo_q3": 36,
+   "wick20": 40,
+   "lin_r2": 41,
+   "base_len": 46,
+   "vol_dry10": 47
+  },
+  "2025": {
+   "base_depth": 10,
+   "m_perm": 11,
+   "base_len": 16,
+   "to_spike": 18,
+   "leg": 19,
+   "lin_r2": 24,
+   "leg_big": 27,
+   "vol_dry10": 29,
+   "undercut": 33,
+   "bo_q3": 34,
+   "above_emas": 35,
+   "wick20": 39,
+   "ema20_share": 41,
+   "stage2": 42
+  },
+  "2026": {
+   "m_perm": 6,
+   "base_depth": 10,
+   "wick20": 11,
+   "lin_r2": 16,
+   "vol_dry10": 21,
+   "ema20_share": 22,
+   "to_spike": 26,
+   "undercut": 29,
+   "bo_q3": 30,
+   "above_emas": 31,
+   "stage2": 34,
+   "leg_big": 36,
+   "base_len": 46,
+   "leg": 47
+  }
+ },
+ "BASE_vs_O2": {
+  "rows_this_run": 299134,
+  "rows_o2": 299134,
+  "evenings_this_run": 421,
+  "evenings_o2": 421,
+  "store": "2020-04-01 .. 2026-11-17",
+  "store_o2": "2020-04-01 .. 2026-11-17",
+  "per_year_figures_compared": 52,
+  "per_year_figures_identical": 52,
+  "differences": [],
+  "pooled_identical_incl_O_bootstrap": true,
+  "pooled_this_run": {
+   "test_evenings": 299,
+   "model": 33.9,
+   "strong63": 25.5,
+   "strongyear": 31.1,
+   "any_stock": 26.2,
+   "model_minus_strong63": {
+    "difference_per_100": 8.36,
+    "range90": [
+     6.44,
+     10.25
+    ]
+   },
+   "model_minus_strongyear": {
+    "difference_per_100": 2.76,
+    "range90": [
+     1.0,
+     4.55
+    ]
+   },
+   "model_minus_any_stock": {
+    "difference_per_100": 7.63,
+    "range90": [
+     6.3,
+     8.97
+    ]
+   }
+  },
+  "word": "BASE reproduces O2's published figures"
+ },
+ "R2b": {
+  "evenings": "2021-01-01 .. 2026-08-19",
+  "store": "2019-06-03 .. 2026-11-17 (1845 sessions)",
+  "any_universe_stock_all_evenings": {
+   "evenings": 1391,
+   "runners_per_100_evening_mean": 25.2,
+   "fell_first_per_100_evening_mean": 41.34,
+   "evenings_by_state": {
+    "helping": 710,
+    "mixed": 371,
+    "hurting": 310
+   }
+  },
+  "rules": {
+   "HASEEB_3Q": {
+    "counted_signals_with_outcome": 256,
+    "signals_without_outcome_next_bar_or_60th_close_missing": 1,
+    "stocks": 221,
+    "all": {
+     "signals": 256,
+     "evenings_with_a_signal": 209,
+     "runners_per_100": [
+      25.8,
+      19.9,
+      31.0
+     ],
+     "fell_first_per_100": [
+      45.3,
+      39.1,
+      51.9
+     ],
+     "after_60_vs_average_pct": [
+      0.694,
+      -2.033,
+      3.424
+     ],
+     "after_20_vs_average_net_pct": [
+      -0.485,
+      -1.95,
+      0.95
+     ],
+     "any_stock_same_evenings": {
+      "runners_per_100": 26.07,
+      "fell_first_per_100": 41.87,
+      "after_60_vs_average_pct": 0.0,
+      "after_20_vs_average_net_pct": -0.4
+     },
+     "runners_minus_any_stock_per_100": [
+      -0.3,
+      -4.2,
+      3.1
+     ],
+     "fell_first_minus_any_stock_per_100": [
+      3.4,
+      -1.2,
+      7.8
+     ]
+    },
+    "by_year": {
+     "2021": {
+      "signals": 50,
+      "note": "under 100 signals: count only"
+     },
+     "2022": {
+      "signals": 25,
+      "note": "under 100 signals: count only"
+     },
+     "2023": {
+      "signals": 75,
+      "note": "under 100 signals: count only"
+     },
+     "2024": {
+      "signals": 58,
+      "note": "under 100 signals: count only"
+     },
+     "2025": {
+      "signals": 28,
+      "note": "under 100 signals: count only"
+     },
+     "2026": {
+      "signals": 20,
+      "note": "under 100 signals: count only"
+     }
+    },
+    "by_state": {
+     "helping": {
+      "signals": 200,
+      "evenings_with_a_signal": 160,
+      "runners_per_100": [
+       27.0,
+       20.1,
+       33.0
+      ],
+      "fell_first_per_100": [
+       45.5,
+       38.4,
+       53.6
+      ],
+      "after_60_vs_average_pct": [
+       0.145,
+       -2.849,
+       3.241
+      ],
+      "after_20_vs_average_net_pct": [
+       -0.989,
+       -2.606,
+       0.645
+      ],
+      "any_stock_same_evenings": {
+       "runners_per_100": 27.52,
+       "fell_first_per_100": 39.66,
+       "after_60_vs_average_pct": 0.0,
+       "after_20_vs_average_net_pct": -0.4
+      },
+      "runners_minus_any_stock_per_100": [
+       -0.5,
+       -5.0,
+       3.3
+      ],
+      "fell_first_minus_any_stock_per_100": [
+       5.8,
+       1.3,
+       11.0
+      ]
+     },
+     "mixed": {
+      "signals": 48,
+      "note": "under 100 signals: count only"
+     },
+     "hurting": {
+      "signals": 8,
+      "note": "under 100 signals: count only"
+     }
+    },
+    "by_year_and_state_counts": {
+     "2021": {
+      "helping": 43,
+      "mixed": 7,
+      "hurting": 0
+     },
+     "2022": {
+      "helping": 14,
+      "mixed": 8,
+      "hurting": 3
+     },
+     "2023": {
+      "helping": 67,
+      "mixed": 7,
+      "hurting": 1
+     },
+     "2024": {
+      "helping": 48,
+      "mixed": 9,
+      "hurting": 1
+     },
+     "2025": {
+      "helping": 11,
+      "mixed": 14,
+      "hurting": 3
+     },
+     "2026": {
+      "helping": 17,
+      "mixed": 3,
+      "hurting": 0
+     }
+    }
+   },
+   "QUALITY": {
+    "counted_signals_with_outcome": 22,
+    "signals_without_outcome_next_bar_or_60th_close_missing": 1,
+    "stocks": 20,
+    "all": {
+     "signals": 22,
+     "note": "under 100 signals: count only"
+    },
+    "by_year": {
+     "2021": {
+      "signals": 7,
+      "note": "under 100 signals: count only"
+     },
+     "2022": {
+      "signals": 1,
+      "note": "under 100 signals: count only"
+     },
+     "2023": {
+      "signals": 5,
+      "note": "under 100 signals: count only"
+     },
+     "2024": {
+      "signals": 8,
+      "note": "under 100 signals: count only"
+     },
+     "2025": {
+      "signals": 0,
+      "note": "under 100 signals: count only"
+     },
+     "2026": {
+      "signals": 1,
+      "note": "under 100 signals: count only"
+     }
+    },
+    "by_state": {
+     "helping": {
+      "signals": 22,
+      "note": "under 100 signals: count only"
+     },
+     "mixed": {
+      "signals": 0,
+      "note": "under 100 signals: count only"
+     },
+     "hurting": {
+      "signals": 0,
+      "note": "under 100 signals: count only"
+     }
+    },
+    "by_year_and_state_counts": {
+     "2021": {
+      "helping": 7,
+      "mixed": 0,
+      "hurting": 0
+     },
+     "2022": {
+      "helping": 1,
+      "mixed": 0,
+      "hurting": 0
+     },
+     "2023": {
+      "helping": 5,
+      "mixed": 0,
+      "hurting": 0
+     },
+     "2024": {
+      "helping": 8,
+      "mixed": 0,
+      "hurting": 0
+     },
+     "2025": {
+      "helping": 0,
+      "mixed": 0,
+      "hurting": 0
+     },
+     "2026": {
+      "helping": 1,
+      "mixed": 0,
+      "hurting": 0
+     }
+    }
+   },
+   "YASH_SMALL_ACCOUNT": {
+    "counted_signals_with_outcome": 2469,
+    "signals_without_outcome_next_bar_or_60th_close_missing": 30,
+    "stocks": 900,
+    "all": {
+     "signals": 2469,
+     "evenings_with_a_signal": 941,
+     "runners_per_100": [
+      24.6,
+      21.7,
+      27.3
+     ],
+     "fell_first_per_100": [
+      42.5,
+      38.0,
+      47.4
+     ],
+     "after_60_vs_average_pct": [
+      1.224,
+      0.138,
+      2.071
+     ],
+     "after_20_vs_average_net_pct": [
+      -0.142,
+      -0.778,
+      0.366
+     ],
+     "any_stock_same_evenings": {
+      "runners_per_100": 25.37,
+      "fell_first_per_100": 41.95,
+      "after_60_vs_average_pct": 0.0,
+      "after_20_vs_average_net_pct": -0.4
+     },
+     "runners_minus_any_stock_per_100": [
+      -0.7,
+      -2.7,
+      0.9
+     ],
+     "fell_first_minus_any_stock_per_100": [
+      0.5,
+      -0.9,
+      2.7
+     ]
+    },
+    "by_year": {
+     "2021": {
+      "signals": 387,
+      "evenings_with_a_signal": 165,
+      "runners_per_100": [
+       26.1,
+       21.0,
+       30.9
+      ],
+      "fell_first_per_100": [
+       35.9,
+       26.9,
+       45.1
+      ],
+      "after_60_vs_average_pct": [
+       2.604,
+       0.285,
+       5.06
+      ],
+      "after_20_vs_average_net_pct": [
+       0.246,
+       -1.037,
+       1.694
+      ],
+      "any_stock_same_evenings": {
+       "runners_per_100": 28.0,
+       "fell_first_per_100": 36.2,
+       "after_60_vs_average_pct": 0.0,
+       "after_20_vs_average_net_pct": -0.4
+      },
+      "runners_minus_any_stock_per_100": [
+       -1.9,
+       -5.4,
+       1.5
+      ],
+      "fell_first_minus_any_stock_per_100": [
+       -0.3,
+       -4.5,
+       5.2
+      ]
+     },
+     "2022": {
+      "signals": 335,
+      "evenings_with_a_signal": 139,
+      "runners_per_100": [
+       17.6,
+       13.6,
+       22.8
+      ],
+      "fell_first_per_100": [
+       54.6,
+       37.9,
+       67.1
+      ],
+      "after_60_vs_average_pct": [
+       -0.437,
+       -2.758,
+       1.684
+      ],
+      "after_20_vs_average_net_pct": [
+       -1.162,
+       -2.327,
+       0.045
+      ],
+      "any_stock_same_evenings": {
+       "runners_per_100": 17.93,
+       "fell_first_per_100": 53.95,
+       "after_60_vs_average_pct": 0.0,
+       "after_20_vs_average_net_pct": -0.4
+      },
+      "runners_minus_any_stock_per_100": [
+       -0.3,
+       -3.9,
+       2.5
+      ],
+      "fell_first_minus_any_stock_per_100": [
+       0.7,
+       -2.1,
+       5.0
+      ]
+     },
+     "2023": {
+      "signals": 450,
+      "evenings_with_a_signal": 178,
+      "runners_per_100": [
+       40.2,
+       34.7,
+       45.7
+      ],
+      "fell_first_per_100": [
+       25.6,
+       19.0,
+       30.3
+      ],
+      "after_60_vs_average_pct": [
+       4.28,
+       2.286,
+       6.916
+      ],
+      "after_20_vs_average_net_pct": [
+       0.209,
+       -1.186,
+       1.93
+      ],
+      "any_stock_same_evenings": {
+       "runners_per_100": 43.19,
+       "fell_first_per_100": 24.26,
+       "after_60_vs_average_pct": 0.0,
+       "after_20_vs_average_net_pct": -0.4
+      },
+      "runners_minus_any_stock_per_100": [
+       -3.0,
+       -8.0,
+       2.3
+      ],
+      "fell_first_minus_any_stock_per_100": [
+       1.3,
+       -1.9,
+       3.6
+      ]
+     },
+     "2024": {
+      "signals": 552,
+      "evenings_with_a_signal": 194,
+      "runners_per_100": [
+       19.7,
+       14.7,
+       23.0
+      ],
+      "fell_first_per_100": [
+       51.8,
+       41.9,
+       59.6
+      ],
+      "after_60_vs_average_pct": [
+       -1.296,
+       -2.991,
+       0.057
+      ],
+      "after_20_vs_average_net_pct": [
+       -0.887,
+       -2.195,
+       0.185
+      ],
+      "any_stock_same_evenings": {
+       "runners_per_100": 22.34,
+       "fell_first_per_100": 47.99,
+       "after_60_vs_average_pct": 0.0,
+       "after_20_vs_average_net_pct": -0.4
+      },
+      "runners_minus_any_stock_per_100": [
+       -2.6,
+       -6.6,
+       -0.3
+      ],
+      "fell_first_minus_any_stock_per_100": [
+       3.8,
+       0.9,
+       7.8
+      ]
+     },
+     "2025": {
+      "signals": 466,
+      "evenings_with_a_signal": 161,
+      "runners_per_100": [
+       18.9,
+       14.7,
+       24.8
+      ],
+      "fell_first_per_100": [
+       49.1,
+       36.5,
+       58.5
+      ],
+      "after_60_vs_average_pct": [
+       -0.258,
+       -1.471,
+       1.544
+      ],
+      "after_20_vs_average_net_pct": [
+       -0.123,
+       -1.01,
+       1.191
+      ],
+      "any_stock_same_evenings": {
+       "runners_per_100": 17.51,
+       "fell_first_per_100": 46.32,
+       "after_60_vs_average_pct": 0.0,
+       "after_20_vs_average_net_pct": -0.4
+      },
+      "runners_minus_any_stock_per_100": [
+       1.4,
+       -1.3,
+       4.9
+      ],
+      "fell_first_minus_any_stock_per_100": [
+       2.8,
+       -0.4,
+       5.4
+      ]
+     },
+     "2026": {
+      "signals": 279,
+      "evenings_with_a_signal": 104,
+      "runners_per_100": [
+       25.1,
+       21.0,
+       30.4
+      ],
+      "fell_first_per_100": [
+       34.8,
+       25.5,
+       38.5
+      ],
+      "after_60_vs_average_pct": [
+       3.838,
+       0.454,
+       6.396
+      ],
+      "after_20_vs_average_net_pct": [
+       1.424,
+       -0.418,
+       2.761
+      ],
+      "any_stock_same_evenings": {
+       "runners_per_100": 21.02,
+       "fell_first_per_100": 44.79,
+       "after_60_vs_average_pct": 0.0,
+       "after_20_vs_average_net_pct": -0.4
+      },
+      "runners_minus_any_stock_per_100": [
+       4.1,
+       -2.9,
+       9.4
+      ],
+      "fell_first_minus_any_stock_per_100": [
+       -10.0,
+       -15.0,
+       -2.2
+      ]
+     }
+    },
+    "by_state": {
+     "helping": {
+      "signals": 1796,
+      "evenings_with_a_signal": 597,
+      "runners_per_100": [
+       25.3,
+       21.3,
+       28.6
+      ],
+      "fell_first_per_100": [
+       40.8,
+       35.8,
+       46.5
+      ],
+      "after_60_vs_average_pct": [
+       0.969,
+       -0.484,
+       1.826
+      ],
+      "after_20_vs_average_net_pct": [
+       0.036,
+       -0.805,
+       0.593
+      ],
+      "any_stock_same_evenings": {
+       "runners_per_100": 26.4,
+       "fell_first_per_100": 40.03,
+       "after_60_vs_average_pct": 0.0,
+       "after_20_vs_average_net_pct": -0.4
+      },
+      "runners_minus_any_stock_per_100": [
+       -1.1,
+       -3.6,
+       0.6
+      ],
+      "fell_first_minus_any_stock_per_100": [
+       0.8,
+       -0.5,
+       3.4
+      ]
+     },
+     "mixed": {
+      "signals": 522,
+      "evenings_with_a_signal": 240,
+      "runners_per_100": [
+       22.0,
+       17.4,
+       25.8
+      ],
+      "fell_first_per_100": [
+       46.7,
+       38.8,
+       55.9
+      ],
+      "after_60_vs_average_pct": [
+       1.587,
+       -0.038,
+       2.901
+      ],
+      "after_20_vs_average_net_pct": [
+       -0.602,
+       -1.648,
+       0.091
+      ],
+      "any_stock_same_evenings": {
+       "runners_per_100": 22.14,
+       "fell_first_per_100": 48.05,
+       "after_60_vs_average_pct": 0.0,
+       "after_20_vs_average_net_pct": -0.4
+      },
+      "runners_minus_any_stock_per_100": [
+       -0.1,
+       -3.1,
+       1.7
+      ],
+      "fell_first_minus_any_stock_per_100": [
+       -1.3,
+       -3.4,
+       2.3
+      ]
+     },
+     "hurting": {
+      "signals": 151,
+      "evenings_with_a_signal": 104,
+      "runners_per_100": [
+       25.2,
+       18.4,
+       30.8
+      ],
+      "fell_first_per_100": [
+       47.7,
+       40.3,
+       57.7
+      ],
+      "after_60_vs_average_pct": [
+       3.004,
+       -0.055,
+       5.972
+      ],
+      "after_20_vs_average_net_pct": [
+       -0.663,
+       -3.112,
+       1.937
+      ],
+      "any_stock_same_evenings": {
+       "runners_per_100": 24.22,
+       "fell_first_per_100": 43.72,
+       "after_60_vs_average_pct": 0.0,
+       "after_20_vs_average_net_pct": -0.4
+      },
+      "runners_minus_any_stock_per_100": [
+       1.0,
+       -4.3,
+       5.5
+      ],
+      "fell_first_minus_any_stock_per_100": [
+       4.0,
+       -1.0,
+       10.7
+      ]
+     }
+    },
+    "by_year_and_state_counts": {
+     "2021": {
+      "helping": 333,
+      "mixed": 46,
+      "hurting": 8
+     },
+     "2022": {
+      "helping": 222,
+      "mixed": 82,
+      "hurting": 31
+     },
+     "2023": {
+      "helping": 361,
+      "mixed": 65,
+      "hurting": 24
+     },
+     "2024": {
+      "helping": 410,
+      "mixed": 114,
+      "hurting": 28
+     },
+     "2025": {
+      "helping": 267,
+      "mixed": 156,
+      "hurting": 43
+     },
+     "2026": {
+      "helping": 203,
+      "mixed": 59,
+      "hurting": 17
+     }
+    }
+   }
+  }
+ }
+}
