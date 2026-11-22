@@ -35,7 +35,8 @@ READ_RULE = ("Read once, at the first 283 forward evenings, when every row picke
              "above zero, otherwise 'not shown'. One early stop at 142 evenings: if the model's 20 are behind with the whole range below zero, the lane stops with "
              "'the model's 20 hold fewer runners'. Running counts before then are counts, not a verdict. 283 = ((1.645 + 0.842) x 18.66 / 2.76)^2 from edge hunt O2's spread.")
 # ==================================================================================================================================
-import hashlib, inspect, json, sys, warnings
+import hashlib, inspect, json, os, sys, warnings
+os.environ.setdefault("OMP_NUM_THREADS", "1")   # scoring is per-row tree traversal: the same scores on any thread count; one thread avoids stalls on a shared machine
 from pathlib import Path
 import numpy as np
 H = Path(__file__).resolve().parent; ROOT = H.parents[1]; sys.path.insert(0, str(H)); warnings.simplefilter("ignore")
