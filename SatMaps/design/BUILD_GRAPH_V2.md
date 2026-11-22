@@ -19,6 +19,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_H | AR | Can the momentum rule's 55% fall be softened? (edge hunt H): seven fixed softeners against plain dilution with cash, 2011-2026 | EDGE_HUNT_F | DONE |
 | EDGE_HUNT_J | AR | Edge hunt J: results filings, named institutional and promoter buying, and the accumulation footprint, from the first achievable open | DAILY_PATTERNS | DONE |
 | EDGE_HUNT_LONG | AR | The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E) | EDGE_HUNT_D | DONE |
+| EDGE_HUNT_O | AR | Edge hunt O: a model free to combine liquidity, gaps, footprints, strength, group and market situation, scored on unseen years; with the situation map | EDGE_HUNT_N | IN_PROGRESS |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
 | LAB_WHO_WHY_CARD | AR | LAB card for edge hunt J, and one calibration sentence on the patterns card | EDGE_HUNT_J | TODO |
 | LAYMAN_DESIGN_V3 | UX | Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md | V3_DATA_PAYLOADS, NAV_FIVE_PAGES | IN_PROGRESS |
@@ -311,6 +312,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### EDGE_HUNT_LONG — The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E)
 
 - registrations committed before any old price was loaded; harness reproduces edge hunt D on the seen window; pre-set reading rules applied as written
+
+### EDGE_HUNT_O — Edge hunt O: a model free to combine liquidity, gaps, footprints, strength, group and market situation, scored on unseen years; with the situation map
+
+- registered scoring; trained on earlier years only; compared with plain strength and with any stock; the model's own situations reported in plain words; standing method: new ideas enter as measures and are read by situation, never as a lone averaged pass/fail
 
 ### FINDINGS_ON_SCREENS — Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB)
 

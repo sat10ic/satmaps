@@ -31,7 +31,10 @@ def pct_rank(v, m):
     return out
 
 
-def main():
+def main(own=False):
+    """own=True is edge hunt O2 (design/EDGE_HUNT_O2_PREREG_2026-11-22.md): the runner measured in the stock's own usual daily moves (+6 before -3); nothing else differs"""
+    global REG, REG_MD5, OUT
+    if own: REG = ROOT / "design" / "EDGE_HUNT_O2_PREREG_2026-11-22.md"; REG_MD5 = "6be9238f4dca78f0614883cc5e87892c"; OUT = ROOT / "design" / "data" / "edge_hunt_o2.json"
     if hashlib.md5(REG.read_bytes()).hexdigest() != REG_MD5: raise SystemExit("the registration file changed: nothing is run")
     os.environ["STALK_SINCE"] = "2020-04-01"; os.environ["STALK_UNTIL"] = "2026-11-20"
     import panel_ca, patterns_core as PC, asym_core as A
@@ -62,7 +65,8 @@ def main():
         with np.errstate(all="ignore"):
             o = AO[e]; path = AC[e:e + LONG] / o - 1; good = u & np.isfinite(o) & (AH[e] != AL[e]) & np.isfinite(path[LONG - 1])
             if good.sum() < 200: continue
-            pu = np.where(np.isfinite(path), path, -np.inf) >= UP; pd_ = np.where(np.isfinite(path), path, np.inf) <= DN
+            usual0 = np.nanmean(RG[t - 19:t + 1], axis=0); upt = 6.0 * usual0 / 100 if own else UP; dnt = -3.0 * usual0 / 100 if own else DN
+            pu = np.where(np.isfinite(path), path, -np.inf) >= upt; pd_ = np.where(np.isfinite(path), path, np.inf) <= dnt
             iu = np.where(pu.any(axis=0), pu.argmax(axis=0), 10 ** 6); idn = np.where(pd_.any(axis=0), pd_.argmax(axis=0), 10 ** 6); runner = iu < idn; fell = idn < iu
             x60 = 100 * (path[LONG - 1] - float(np.nanmean(path[LONG - 1][good])))
             usual = np.nanmean(RG[t - 19:t + 1], axis=0); to20 = np.nanmedian(TO[t - 19:t + 1], axis=0); to100 = np.nanmedian(TO[t - 119:t - 19], axis=0)
@@ -89,7 +93,7 @@ def main():
         idx = np.nonzero(good)[0]; M = np.column_stack([np.where(np.isfinite(f[k][idx]), f[k][idx], np.nan) for k in FEATS]).astype(np.float32)
         X.append(M); Y.append(runner[idx]); FELL.append(fell[idx]); X60.append(x60[idx]); TT.append(np.full(idx.size, t)); ENTRY.append(np.full(idx.size, int(dates[e][:4])))
     X = np.vstack(X); Y = np.concatenate(Y).astype(int); FELL = np.concatenate(FELL); X60 = np.concatenate(X60); TT = np.concatenate(TT); YR = np.concatenate(ENTRY)
-    fi = {k: i for i, k in enumerate(FEATS)}; rng = np.random.default_rng(SEED); out = {"_meta": {"built_by": "tools/research/edge_hunt_o.py", "registration": str(REG.relative_to(ROOT)), "registration_md5": REG_MD5, "store": f"{dates[0]} .. {dates[-1]}",
+    fi = {k: i for i, k in enumerate(FEATS)}; rng = np.random.default_rng(SEED); out = {"_meta": {"built_by": "tools/research/edge_hunt_o.py", "registration": str(REG.relative_to(ROOT)), "registration_md5": REG_MD5, "store": f"{dates[0]} .. {dates[-1]}", "runner": "+6 usual daily moves before -3" if own else "+30% before -15%",
            "rows": int(len(Y)), "evenings": int(len(set(TT.tolist()))), "measures": len(FEATS), "runners_per_100_all_rows": round(100 * float(Y.mean()), 2), "fell_first_per_100_all_rows": round(100 * float(FELL.mean()), 2)}, "years": {}}
     per_evening = []; score_all = np.full(len(Y), np.nan); last_model = None; last_test = None
     for yr in YEARS:
@@ -129,4 +133,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(own="--own" in sys.argv)
