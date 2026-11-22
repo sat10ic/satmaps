@@ -201,7 +201,7 @@ class _Cols:
     def __sklearn_tags__(self): return self.m.__sklearn_tags__()
 
 
-def walk(X, Y, FELL, X60, TT, YR, dates, years, rng, importance_every_fold=False):
+def walk(X, Y, FELL, X60, TT, YR, dates, years, rng, importance_every_fold=False, min_train=50000):
     """edge_hunt_o.main lines 98-131 (folds, scoring, bootstrap, importance, favourite situations), unchanged except: test years and the reading's year count are
     parameters, TT/dates may be the store's global session index, and the weights can be reported for every fold"""
     from sklearn.ensemble import HistGradientBoostingClassifier
@@ -210,11 +210,11 @@ def walk(X, Y, FELL, X60, TT, YR, dates, years, rng, importance_every_fold=False
     out = {"years": {}}; per_evening = []; score_all = np.full(len(Y), np.nan); last_model = None; last_test = None; fold_weights = {}; left_out = {}
     for yr in years:
         first = next((i for i, d in enumerate(dates) if d[:4] == yr), None); te = YR == int(yr); tr = TT + LONG + 1 < first
-        if te.sum() == 0 or tr.sum() < 50000: out["years"][yr] = {"note": "not enough rows", "train_rows": int(tr.sum())}; continue
+        if te.sum() == 0 or tr.sum() < min_train: out["years"][yr] = {"note": "not enough rows", "train_rows": int(tr.sum()), "test_rows": int(te.sum())}; print("fold", yr, "not scored", int(tr.sum()), flush=True); continue
         # sklearn's binning raises on a column with fewer than two distinct values in training (the delivery measures before late 2019); such a column
         # can never be split on, so it is left out of that fold's fit and given weight 0; with every column usable this is O's fit exactly
         use = [i for i in range(X.shape[1]) if np.unique(X[tr][:, i][np.isfinite(X[tr][:, i])]).size >= 2]; left_out[yr] = [FEATS[i] for i in range(X.shape[1]) if i not in use]
-        model = _Cols(HistGradientBoostingClassifier(max_depth=4, learning_rate=0.05, max_iter=300, min_samples_leaf=200, l2_regularization=1.0, random_state=SEED), use).fit(X[tr], Y[tr])
+        print("fold", yr, "train", int(tr.sum()), "test", int(te.sum()), flush=True); model = _Cols(HistGradientBoostingClassifier(max_depth=4, learning_rate=0.05, max_iter=300, min_samples_leaf=200, l2_regularization=1.0, random_state=SEED), use).fit(X[tr], Y[tr])
         sc = model.predict_proba(X[te])[:, 1]; score_all[te] = sc; last_model, last_test = model, te; tt = TT[te]; yy, ff, xx = Y[te], FELL[te], X60[te]; r63, ryr = X[te][:, fi["rk63"]], X[te][:, fi["rkyear"]]; rows = []
         for t in sorted(set(tt.tolist())):
             m = np.nonzero(tt == t)[0]; pick = lambda v: m[np.argsort(-np.nan_to_num(v[m], nan=-1e9))[:TOPN]]
@@ -266,9 +266,14 @@ def evaluate():
     passed = W["years_ahead_of_both"] >= 5 and p["model_minus_strong63"]["range90"][0] > 0 and p["model_minus_strongyear"]["range90"][0] > 0
     W["reading"] = {"years_ahead_of_both": W["years_ahead_of_both"], "of": W["years_scored"], "word": "the combination adds something" if passed else "not shown here",
                     "leans_on_market_first": "yes" if W["leans_on"][0]["key"] in MKT else "no"}
-    out["part2"] = W
+    out["part2"] = W; OUT.write_text(json.dumps(out, indent=1), encoding="utf-8"); print("part2 written", flush=True)
     Xn = D["X"].copy(); Xn[:, [fi[k] for k in DELIV]] = np.nan          # reported only: delivery measures blanked on every row
     S = walk(Xn, D["Y"], D["FELL"], D["X60"], D["gTT"], D["YR"], gdates, YEARS, np.random.default_rng(SEED)); out["part2_no_delivery_reported_only"] = {k: S[k] for k in ("years", "pooled", "years_ahead_of_both", "leans_on", "first_market_measure_rank")}
+    print("no-delivery look done", flush=True)
+    # after the run, not registered (added once the pause ended): the registered rows, folds with under 50,000 training rows scored anyway down to 10,000
+    W2 = walk(D["X"], D["Y"], D["FELL"], D["X60"], D["gTT"], D["YR"], gdates, YEARS, np.random.default_rng(SEED), min_train=10000)
+    out["after_the_run_not_registered_small_training"] = {"why": "the registered rule leaves a fold unscored under 50,000 training rows; this look scores folds down to 10,000", **{k: W2[k] for k in ("years", "pooled", "years_ahead_of_both", "years_scored", "leans_on", "first_market_measure_rank")}}
+    OUT.write_text(json.dumps(out, indent=1), encoding="utf-8"); print("small-training look done", flush=True)
     # after the run, not registered: O's 200-usable-stocks floor removes most 2011-13 evenings, so the same two parts on evenings with 100 or more
     D1, _, _, _ = stitch(100); E1 = evenings(D1); W1 = walk(D1["X"], D1["Y"], D1["FELL"], D1["X60"], D1["gTT"], D1["YR"], gdates, YEARS, np.random.default_rng(SEED))
     out["after_the_run_not_registered_floor_100"] = {"why": "edge hunt O's rule skips an evening with fewer than 200 usable stocks; in 2011-13 most evenings have fewer, so this look keeps evenings with 100 or more (the top 20 is then up to a fifth of the universe)",
