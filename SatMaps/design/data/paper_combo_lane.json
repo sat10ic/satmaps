@@ -1,0 +1,274 @@
+{
+ "_meta": {
+  "built_by": "web/tools/paper_combo_lane.py",
+  "lane": "COMBO_FORWARD_LANE",
+  "paper_only": true,
+  "session": "2026-11-20",
+  "store": "2024-12-11..2026-11-20 (481 sessions)",
+  "loader": "web/tools/panel_ca.load_panel",
+  "registration": "design/COMBO_FORWARD_LANE_PREREG_2026-11-22.md",
+  "registration_md5": "aceba3bd6225b4bd2241e2547a433ab3",
+  "model": "web/tools/models/runner_model_o2_v1.joblib",
+  "model_md5": "9b96af36d8d672dcf72f374f858bb3c9",
+  "model_last_training_evening": "2026-08-19",
+  "core": "web/tools/runner_model_core.py",
+  "core_md5": "31a34e650578aac5e54c12a1ec4671ca",
+  "sklearn": "1.9.1",
+  "fingerprint": "96a59eb6c543e778",
+  "fund_mask": "asym_core.fund_symbol_mask",
+  "start_after": "2026-11-22",
+  "status": "not started: first evening is the next session (the first after 22 Nov 2026)",
+  "lists": {
+   "MODEL_20": "the 20 stocks of the evening's universe with the highest score of the frozen model",
+   "PLAIN_20": "the 20 stocks of the evening's universe with the highest rank of the rise over the year to a month ago (close 21 sessions ago against 252 ago): the control"
+  },
+  "read_rule": "Read once, at the first 283 forward evenings, when every row picked on them has finished: runners in 100 entered rows, MODEL_20 minus PLAIN_20, 90% range by bootstrap over evenings (2,000 draws, seed 20261122, 5th to 95th percentile). 'The model's 20 hold more runners' if the range is clear above zero, otherwise 'not shown'. One early stop at 142 evenings: if the model's 20 are behind with the whole range below zero, the lane stops with 'the model's 20 hold fewer runners'. Running counts before then are counts, not a verdict. 283 = ((1.645 + 0.842) x 18.66 / 2.76)^2 from edge hunt O2's spread.",
+  "what_this_is": "Every evening the frozen combination model's 20 top stocks and the 20 strongest over the year to a month ago are each taken as a paper entry at the next open and followed for 60 sessions: runner (+6 usual daily moves on a close before -3), fell first, or neither.",
+  "what_it_is_not": "Not orders, not advice, not a verdict before the read: nothing is placed with a broker, no costs or sizing are modelled, and the counts before 283 finished evenings decide nothing.",
+  "outcome_rule": "on closes, as ratios to the entry open (split-adjusted); a close at or under the lower level ends the row as fell first, also when a gap opens through it; a close reaching both levels (usual move 0) counts as fell first; 60 store sessions from the entry day",
+  "counts_toward_read": {
+   "forward_evenings": 0,
+   "finished_in_order": 0,
+   "read_at": 283,
+   "early_check_at": 142
+  },
+  "totals": {
+   "MODEL_20": {
+    "new_rows": 0,
+    "entries": 0,
+    "not_entered": 0,
+    "waiting": 0,
+    "open": 0,
+    "runners": 0,
+    "fell_first": 0,
+    "neither": 0
+   },
+   "PLAIN_20": {
+    "new_rows": 0,
+    "entries": 0,
+    "not_entered": 0,
+    "waiting": 0,
+    "open": 0,
+    "runners": 0,
+    "fell_first": 0,
+    "neither": 0
+   }
+  },
+  "early_check": null,
+  "read": null,
+  "finality": "rows are never dropped; a finished row is kept exactly as first written; an evening's picks are written once",
+  "replay_conflicts": 0,
+  "replay_conflict_examples": []
+ },
+ "preview": {
+  "evening": "2026-11-20",
+  "note": "a preview of what the lists would be on the store's last evening, before the first forward evening: not entries, never counted",
+  "MODEL_20": [
+   {
+    "rank": 1,
+    "sym": "SBC",
+    "score": 0.426682
+   },
+   {
+    "rank": 2,
+    "sym": "SOUTHBANK",
+    "score": 0.365956
+   },
+   {
+    "rank": 3,
+    "sym": "BLISSGVS",
+    "score": 0.360961
+   },
+   {
+    "rank": 4,
+    "sym": "MAHABANK",
+    "score": 0.344358
+   },
+   {
+    "rank": 5,
+    "sym": "GCSL",
+    "score": 0.340263
+   },
+   {
+    "rank": 6,
+    "sym": "MUFIN",
+    "score": 0.339985
+   },
+   {
+    "rank": 7,
+    "sym": "ORIENTHOT",
+    "score": 0.335594
+   },
+   {
+    "rank": 8,
+    "sym": "CASTROLIND",
+    "score": 0.334248
+   },
+   {
+    "rank": 9,
+    "sym": "TFCILTD",
+    "score": 0.333478
+   },
+   {
+    "rank": 10,
+    "sym": "JSWCEMENT",
+    "score": 0.307228
+   },
+   {
+    "rank": 11,
+    "sym": "NHPC",
+    "score": 0.305266
+   },
+   {
+    "rank": 12,
+    "sym": "CENTRALBK",
+    "score": 0.297136
+   },
+   {
+    "rank": 13,
+    "sym": "IDFCFIRSTB",
+    "score": 0.294727
+   },
+   {
+    "rank": 14,
+    "sym": "ANANDRATHI",
+    "score": 0.293674
+   },
+   {
+    "rank": 15,
+    "sym": "PNB",
+    "score": 0.291541
+   },
+   {
+    "rank": 16,
+    "sym": "MBAPL",
+    "score": 0.288676
+   },
+   {
+    "rank": 17,
+    "sym": "UNIONBANK",
+    "score": 0.286649
+   },
+   {
+    "rank": 18,
+    "sym": "BANKINDIA",
+    "score": 0.284224
+   },
+   {
+    "rank": 19,
+    "sym": "KRISHANA",
+    "score": 0.281463
+   },
+   {
+    "rank": 20,
+    "sym": "ITCHOTELS",
+    "score": 0.280723
+   }
+  ],
+  "PLAIN_20": [
+   {
+    "rank": 1,
+    "sym": "STLTECH",
+    "score": 100.0
+   },
+   {
+    "rank": 2,
+    "sym": "CUPID",
+    "score": 99.885452
+   },
+   {
+    "rank": 3,
+    "sym": "BLISSGVS",
+    "score": 99.770905
+   },
+   {
+    "rank": 4,
+    "sym": "TBZ",
+    "score": 99.656357
+   },
+   {
+    "rank": 5,
+    "sym": "HFCL",
+    "score": 99.541809
+   },
+   {
+    "rank": 6,
+    "sym": "INDSWFTLAB",
+    "score": 99.427261
+   },
+   {
+    "rank": 7,
+    "sym": "SKYGOLD",
+    "score": 99.312714
+   },
+   {
+    "rank": 8,
+    "sym": "AEROFLEX",
+    "score": 99.198166
+   },
+   {
+    "rank": 9,
+    "sym": "SANSERA",
+    "score": 99.083618
+   },
+   {
+    "rank": 10,
+    "sym": "WELCORP",
+    "score": 98.96907
+   },
+   {
+    "rank": 11,
+    "sym": "KMEW",
+    "score": 98.854523
+   },
+   {
+    "rank": 12,
+    "sym": "SPECTRUM",
+    "score": 98.739975
+   },
+   {
+    "rank": 13,
+    "sym": "MOREPENLAB",
+    "score": 98.625427
+   },
+   {
+    "rank": 14,
+    "sym": "MTARTECH",
+    "score": 98.51088
+   },
+   {
+    "rank": 15,
+    "sym": "SBC",
+    "score": 98.396332
+   },
+   {
+    "rank": 16,
+    "sym": "RPTECH",
+    "score": 98.281784
+   },
+   {
+    "rank": 17,
+    "sym": "SHREEJISPG",
+    "score": 98.167236
+   },
+   {
+    "rank": 18,
+    "sym": "SAKAR",
+    "score": 98.052689
+   },
+   {
+    "rank": 19,
+    "sym": "MENONBE",
+    "score": 97.938141
+   },
+   {
+    "rank": 20,
+    "sym": "PAISALO",
+    "score": 97.823593
+   }
+  ]
+ },
+ "evenings": [],
+ "summary": [],
+ "rows": []
+}

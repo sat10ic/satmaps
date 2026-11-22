@@ -111,7 +111,9 @@ if os.environ.get("BHAV"):
     ledger_checks(b, "dry run")
     fin_a = {(r["list"], r["sym"], r["pick_evening"]): r for r in a["rows"] if r["status"] in L.FINISHED}; rows_b = {(r["list"], r["sym"], r["pick_evening"]): r for r in b["rows"]}
     check(fin_a and all(rows_b.get(k) == r for k, r in fin_a.items()), f"growing the store leaves every finished row unchanged ({len(fin_a)} rows)")
-    check(b["rows"] == cc["rows"] and b["evenings"] == cc["evenings"] and b["summary"] == cc["summary"] and b["_meta"]["replay_conflicts"] == 0, "grown ledger = a fresh full run, 0 replay conflicts")
+    # the cut store's split adjustment can differ from the full store's in the last float digit (rows keep the usual move as first written), so usual_pct is compared to 1e-12
+    same = len(b["rows"]) == len(cc["rows"]) and all(set(x) == set(y) and all(x[k] == y[k] for k in x if k != "usual_pct") and abs(x["usual_pct"] / y["usual_pct"] - 1) < 1e-12 for x, y in zip(b["rows"], cc["rows"]))
+    check(same and b["evenings"] == cc["evenings"] and b["summary"] == cc["summary"] and b["_meta"]["replay_conflicts"] == 0, "grown ledger = a fresh full run (usual move to 1e-12), 0 replay conflicts")
     check(B.read_bytes() == B2.read_bytes(), "idempotent: the same evening again changes nothing (byte-identical)")
     check(len(b["evenings"]) > 60 and sum(s["finished"] for s in b["summary"]) > 0, "the dry run has evenings and finished ones", len(b["evenings"]))
     # every entry = the next open; outcomes by an independent walk; the picks by an independent ranking
