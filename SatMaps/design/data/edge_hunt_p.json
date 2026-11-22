@@ -2149,5 +2149,2019 @@
    "word": "not shown here",
    "leans_on_market_first": "no"
   }
+ },
+ "part2_no_delivery_reported_only": {
+  "years": {
+   "2014": {
+    "note": "not enough rows",
+    "train_rows": 10614,
+    "test_rows": 15860
+   },
+   "2015": {
+    "note": "not enough rows",
+    "train_rows": 21080,
+    "test_rows": 21205
+   },
+   "2016": {
+    "note": "not enough rows",
+    "train_rows": 42710,
+    "test_rows": 21740
+   },
+   "2017": {
+    "train_rows": 63536,
+    "test_evenings": 83,
+    "any_stock_runners_per_100": 30.9,
+    "any_stock_fell_first_per_100": 32.0,
+    "model": {
+     "runners_per_100": 39.0,
+     "fell_first_per_100": 29.4,
+     "after_60_vs_average_pct": -0.08
+    },
+    "strong63": {
+     "runners_per_100": 28.5,
+     "fell_first_per_100": 23.6,
+     "after_60_vs_average_pct": 9.07
+    },
+    "strongyear": {
+     "runners_per_100": 36.1,
+     "fell_first_per_100": 27.9,
+     "after_60_vs_average_pct": 9.58
+    }
+   },
+   "2018": {
+    "train_rows": 89420,
+    "test_evenings": 82,
+    "any_stock_runners_per_100": 11.1,
+    "any_stock_fell_first_per_100": 56.6,
+    "model": {
+     "runners_per_100": 20.8,
+     "fell_first_per_100": 54.6,
+     "after_60_vs_average_pct": 2.48
+    },
+    "strong63": {
+     "runners_per_100": 16.3,
+     "fell_first_per_100": 45.0,
+     "after_60_vs_average_pct": 3.24
+    },
+    "strongyear": {
+     "runners_per_100": 14.3,
+     "fell_first_per_100": 59.1,
+     "after_60_vs_average_pct": -0.99
+    }
+   },
+   "2019": {
+    "train_rows": 120117,
+    "test_evenings": 82,
+    "any_stock_runners_per_100": 20.6,
+    "any_stock_fell_first_per_100": 45.7,
+    "model": {
+     "runners_per_100": 30.8,
+     "fell_first_per_100": 43.5,
+     "after_60_vs_average_pct": 2.9
+    },
+    "strong63": {
+     "runners_per_100": 21.5,
+     "fell_first_per_100": 40.6,
+     "after_60_vs_average_pct": 1.38
+    },
+    "strongyear": {
+     "runners_per_100": 22.0,
+     "fell_first_per_100": 36.9,
+     "after_60_vs_average_pct": 3.81
+    }
+   },
+   "2020": {
+    "train_rows": 143330,
+    "test_evenings": 83,
+    "any_stock_runners_per_100": 32.6,
+    "any_stock_fell_first_per_100": 29.3,
+    "model": {
+     "runners_per_100": 43.0,
+     "fell_first_per_100": 33.2,
+     "after_60_vs_average_pct": 5.96
+    },
+    "strong63": {
+     "runners_per_100": 27.7,
+     "fell_first_per_100": 30.5,
+     "after_60_vs_average_pct": 1.62
+    },
+    "strongyear": {
+     "runners_per_100": 35.8,
+     "fell_first_per_100": 26.6,
+     "after_60_vs_average_pct": 5.57
+    }
+   }
+  },
+  "pooled": {
+   "test_evenings": 330,
+   "model": 33.4,
+   "strong63": 23.5,
+   "strongyear": 27.1,
+   "any_stock": 23.9,
+   "model_minus_strong63": {
+    "difference_per_100": 9.92,
+    "range90": [
+     8.45,
+     11.35
+    ]
+   },
+   "model_minus_strongyear": {
+    "difference_per_100": 6.33,
+    "range90": [
+     5.03,
+     7.56
+    ]
+   },
+   "model_minus_any_stock": {
+    "difference_per_100": 9.58,
+    "range90": [
+     8.59,
+     10.54
+    ]
+   },
+   "after_60_vs_average_pct": {
+    "model": 2.81,
+    "strong63": 3.84,
+    "strongyear": 4.51
+   },
+   "fell_first_per_100": {
+    "model": 40.1,
+    "strong63": 34.9,
+    "strongyear": 37.6,
+    "any_stock": 40.8
+   }
+  },
+  "years_ahead_of_both": 4,
+  "leans_on": [
+   {
+    "measure": "usual daily move (%)",
+    "key": "usual",
+    "weight": 0.042
+   },
+   {
+    "measure": "market: share of stocks above their 50-session average",
+    "key": "m_breadth",
+    "weight": 0.0113
+   },
+   {
+    "measure": "money traded against the 100 sessions before",
+    "key": "liq_chg",
+    "weight": 0.0036
+   },
+   {
+    "measure": "distance from its 200-session average (%)",
+    "key": "vs200",
+    "weight": 0.0033
+   },
+   {
+    "measure": "last 5 sessions' range against the last 60",
+    "key": "contract",
+    "weight": 0.0033
+   },
+   {
+    "measure": "distance under its 250-session high (%)",
+    "key": "under_high",
+    "weight": 0.0022
+   },
+   {
+    "measure": "largest opening gap in 20 sessions (%)",
+    "key": "gap_max20",
+    "weight": 0.0018
+   },
+   {
+    "measure": "price (log)",
+    "key": "price",
+    "weight": 0.001
+   },
+   {
+    "measure": "trade size over 10 sessions against the 50 before",
+    "key": "ticket",
+    "weight": 0.0008
+   },
+   {
+    "measure": "closed above its open today",
+    "key": "closed_up",
+    "weight": 0.0001
+   },
+   {
+    "measure": "close against the day's average traded price (%)",
+    "key": "c_vs_avg",
+    "weight": 0.0001
+   },
+   {
+    "measure": "volume on up days against down days (20 sessions)",
+    "key": "updown",
+    "weight": 0.0
+   }
+  ],
+  "first_market_measure_rank": 2
+ },
+ "after_the_run_not_registered_small_training": {
+  "why": "the registered rule leaves a fold unscored under 50,000 training rows; this look scores folds down to 10,000",
+  "years": {
+   "2014": {
+    "train_rows": 10614,
+    "test_evenings": 61,
+    "any_stock_runners_per_100": 33.3,
+    "any_stock_fell_first_per_100": 29.5,
+    "model": {
+     "runners_per_100": 45.2,
+     "fell_first_per_100": 30.4,
+     "after_60_vs_average_pct": 3.1
+    },
+    "strong63": {
+     "runners_per_100": 29.9,
+     "fell_first_per_100": 23.4,
+     "after_60_vs_average_pct": 2.11
+    },
+    "strongyear": {
+     "runners_per_100": 39.5,
+     "fell_first_per_100": 23.9,
+     "after_60_vs_average_pct": 8.06
+    }
+   },
+   "2015": {
+    "train_rows": 21080,
+    "test_evenings": 82,
+    "any_stock_runners_per_100": 13.3,
+    "any_stock_fell_first_per_100": 51.7,
+    "model": {
+     "runners_per_100": 20.5,
+     "fell_first_per_100": 47.0,
+     "after_60_vs_average_pct": 3.83
+    },
+    "strong63": {
+     "runners_per_100": 14.3,
+     "fell_first_per_100": 42.9,
+     "after_60_vs_average_pct": 2.43
+    },
+    "strongyear": {
+     "runners_per_100": 15.8,
+     "fell_first_per_100": 50.2,
+     "after_60_vs_average_pct": 1.59
+    }
+   },
+   "2016": {
+    "train_rows": 42710,
+    "test_evenings": 82,
+    "any_stock_runners_per_100": 25.2,
+    "any_stock_fell_first_per_100": 35.9,
+    "model": {
+     "runners_per_100": 31.2,
+     "fell_first_per_100": 39.3,
+     "after_60_vs_average_pct": 0.08
+    },
+    "strong63": {
+     "runners_per_100": 18.5,
+     "fell_first_per_100": 34.5,
+     "after_60_vs_average_pct": -2.18
+    },
+    "strongyear": {
+     "runners_per_100": 17.0,
+     "fell_first_per_100": 44.0,
+     "after_60_vs_average_pct": -2.46
+    }
+   },
+   "2017": {
+    "train_rows": 63536,
+    "test_evenings": 83,
+    "any_stock_runners_per_100": 30.9,
+    "any_stock_fell_first_per_100": 32.0,
+    "model": {
+     "runners_per_100": 39.0,
+     "fell_first_per_100": 29.4,
+     "after_60_vs_average_pct": -0.08
+    },
+    "strong63": {
+     "runners_per_100": 28.5,
+     "fell_first_per_100": 23.6,
+     "after_60_vs_average_pct": 9.07
+    },
+    "strongyear": {
+     "runners_per_100": 36.1,
+     "fell_first_per_100": 27.9,
+     "after_60_vs_average_pct": 9.58
+    }
+   },
+   "2018": {
+    "train_rows": 89420,
+    "test_evenings": 82,
+    "any_stock_runners_per_100": 11.1,
+    "any_stock_fell_first_per_100": 56.6,
+    "model": {
+     "runners_per_100": 20.8,
+     "fell_first_per_100": 54.6,
+     "after_60_vs_average_pct": 2.48
+    },
+    "strong63": {
+     "runners_per_100": 16.3,
+     "fell_first_per_100": 45.0,
+     "after_60_vs_average_pct": 3.24
+    },
+    "strongyear": {
+     "runners_per_100": 14.3,
+     "fell_first_per_100": 59.1,
+     "after_60_vs_average_pct": -0.99
+    }
+   },
+   "2019": {
+    "train_rows": 120117,
+    "test_evenings": 82,
+    "any_stock_runners_per_100": 20.6,
+    "any_stock_fell_first_per_100": 45.7,
+    "model": {
+     "runners_per_100": 30.8,
+     "fell_first_per_100": 43.5,
+     "after_60_vs_average_pct": 2.9
+    },
+    "strong63": {
+     "runners_per_100": 21.5,
+     "fell_first_per_100": 40.6,
+     "after_60_vs_average_pct": 1.38
+    },
+    "strongyear": {
+     "runners_per_100": 22.0,
+     "fell_first_per_100": 36.9,
+     "after_60_vs_average_pct": 3.81
+    }
+   },
+   "2020": {
+    "train_rows": 143330,
+    "test_evenings": 83,
+    "any_stock_runners_per_100": 32.6,
+    "any_stock_fell_first_per_100": 29.3,
+    "model": {
+     "runners_per_100": 43.0,
+     "fell_first_per_100": 33.2,
+     "after_60_vs_average_pct": 5.96
+    },
+    "strong63": {
+     "runners_per_100": 27.7,
+     "fell_first_per_100": 30.5,
+     "after_60_vs_average_pct": 1.62
+    },
+    "strongyear": {
+     "runners_per_100": 35.8,
+     "fell_first_per_100": 26.6,
+     "after_60_vs_average_pct": 5.57
+    }
+   }
+  },
+  "pooled": {
+   "test_evenings": 555,
+   "model": 32.5,
+   "strong63": 22.1,
+   "strongyear": 25.3,
+   "any_stock": 23.5,
+   "model_minus_strong63": {
+    "difference_per_100": 10.4,
+    "range90": [
+     9.27,
+     11.52
+    ]
+   },
+   "model_minus_strongyear": {
+    "difference_per_100": 7.21,
+    "range90": [
+     6.18,
+     8.14
+    ]
+   },
+   "model_minus_any_stock": {
+    "difference_per_100": 8.97,
+    "range90": [
+     8.16,
+     9.74
+    ]
+   },
+   "after_60_vs_average_pct": {
+    "model": 2.59,
+    "strong63": 2.55,
+    "strongyear": 3.44
+   },
+   "fell_first_per_100": {
+    "model": 40.0,
+    "strong63": 34.7,
+    "strongyear": 38.9,
+    "any_stock": 40.5
+   }
+  },
+  "years_ahead_of_both": 7,
+  "years_scored": 7,
+  "leans_on": [
+   {
+    "measure": "usual daily move (%)",
+    "key": "usual",
+    "weight": 0.0408
+   },
+   {
+    "measure": "market: share of stocks above their 50-session average",
+    "key": "m_breadth",
+    "weight": 0.0103
+   },
+   {
+    "measure": "money traded against the 100 sessions before",
+    "key": "liq_chg",
+    "weight": 0.0028
+   },
+   {
+    "measure": "last 5 sessions' range against the last 60",
+    "key": "contract",
+    "weight": 0.0028
+   },
+   {
+    "measure": "distance from its 200-session average (%)",
+    "key": "vs200",
+    "weight": 0.0027
+   },
+   {
+    "measure": "distance under its 250-session high (%)",
+    "key": "under_high",
+    "weight": 0.0018
+   },
+   {
+    "measure": "largest opening gap in 20 sessions (%)",
+    "key": "gap_max20",
+    "weight": 0.0015
+   },
+   {
+    "measure": "price (log)",
+    "key": "price",
+    "weight": 0.001
+   },
+   {
+    "measure": "trade size over 10 sessions against the 50 before",
+    "key": "ticket",
+    "weight": 0.0008
+   },
+   {
+    "measure": "volume on up days against down days (20 sessions)",
+    "key": "updown",
+    "weight": 0.0001
+   },
+   {
+    "measure": "closed above its open today",
+    "key": "closed_up",
+    "weight": 0.0001
+   },
+   {
+    "measure": "close against the day's average traded price (%)",
+    "key": "c_vs_avg",
+    "weight": 0.0001
+   }
+  ],
+  "first_market_measure_rank": 2
+ },
+ "after_the_run_not_registered_floor_100": {
+  "why": "edge hunt O's rule skips an evening with fewer than 200 usable stocks; in 2011-13 most evenings have fewer, so this look keeps evenings with 100 or more (the top 20 is then up to a fifth of the universe)",
+  "rows": 211375,
+  "evenings": 800,
+  "evenings_by_year": {
+   "2011": 60,
+   "2012": 82,
+   "2013": 83,
+   "2014": 81,
+   "2015": 82,
+   "2016": 82,
+   "2017": 83,
+   "2018": 82,
+   "2019": 82,
+   "2020": 83
+  },
+  "part1": {
+   "threshold_pct": 2.76,
+   "evenings": 800,
+   "by_population": {
+    "any": {
+     "pooled": {
+      "evenings_above": 334,
+      "evenings_other": 466,
+      "run_above": [
+       23.0,
+       21.5,
+       24.4
+      ],
+      "run_other": [
+       21.5,
+       20.3,
+       22.7
+      ],
+      "run_difference": [
+       1.5,
+       -0.32,
+       3.41
+      ],
+      "fell_above": [
+       42.8,
+       40.5,
+       45.1
+      ],
+      "fell_other": [
+       42.5,
+       40.6,
+       44.4
+      ],
+      "fell_difference": [
+       0.34,
+       -2.48,
+       3.34
+      ]
+     },
+     "by_year": {
+      "2011": {
+       "evenings_above": 11,
+       "evenings_other": 49,
+       "run_above": [
+        3.8,
+        2.9,
+        4.6
+       ],
+       "run_other": [
+        12.5,
+        9.3,
+        16.3
+       ],
+       "run_difference": [
+        -8.7,
+        -12.55,
+        -5.03
+       ],
+       "fell_above": [
+        77.4,
+        73.2,
+        81.4
+       ],
+       "fell_other": [
+        58.2,
+        53.4,
+        62.8
+       ],
+       "fell_difference": [
+        19.21,
+        12.94,
+        25.56
+       ]
+      },
+      "2012": {
+       "evenings_above": 36,
+       "evenings_other": 46,
+       "run_above": [
+        18.8,
+        15.8,
+        21.8
+       ],
+       "run_other": [
+        23.9,
+        19.7,
+        28.3
+       ],
+       "run_difference": [
+        -5.19,
+        -10.4,
+        0.58
+       ],
+       "fell_above": [
+        43.5,
+        38.2,
+        48.5
+       ],
+       "fell_other": [
+        33.9,
+        28.4,
+        39.0
+       ],
+       "fell_difference": [
+        9.64,
+        2.16,
+        16.69
+       ]
+      },
+      "2013": {
+       "evenings_above": 32,
+       "evenings_other": 51,
+       "run_above": [
+        14.8,
+        12.5,
+        16.9
+       ],
+       "run_other": [
+        14.0,
+        12.4,
+        15.6
+       ],
+       "run_difference": [
+        0.78,
+        -1.99,
+        3.57
+       ],
+       "fell_above": [
+        45.4,
+        36.5,
+        53.9
+       ],
+       "fell_other": [
+        55.1,
+        49.7,
+        60.6
+       ],
+       "fell_difference": [
+        -9.68,
+        -19.85,
+        1.06
+       ]
+      },
+      "2014": {
+       "evenings_above": 43,
+       "evenings_other": 38,
+       "run_above": [
+        36.1,
+        31.0,
+        41.3
+       ],
+       "run_other": [
+        39.1,
+        34.5,
+        44.0
+       ],
+       "run_difference": [
+        -3.0,
+        -10.12,
+        3.56
+       ],
+       "fell_above": [
+        31.8,
+        27.8,
+        35.6
+       ],
+       "fell_other": [
+        25.1,
+        21.8,
+        28.6
+       ],
+       "fell_difference": [
+        6.66,
+        1.47,
+        12.06
+       ]
+      },
+      "2015": {
+       "evenings_above": 31,
+       "evenings_other": 51,
+       "run_above": [
+        11.7,
+        9.9,
+        13.6
+       ],
+       "run_other": [
+        14.2,
+        12.2,
+        16.3
+       ],
+       "run_difference": [
+        -2.52,
+        -5.25,
+        0.21
+       ],
+       "fell_above": [
+        59.2,
+        54.1,
+        64.0
+       ],
+       "fell_other": [
+        47.2,
+        42.2,
+        52.1
+       ],
+       "fell_difference": [
+        11.98,
+        5.06,
+        19.46
+       ]
+      },
+      "2016": {
+       "evenings_above": 42,
+       "evenings_other": 40,
+       "run_above": [
+        26.2,
+        22.5,
+        29.9
+       ],
+       "run_other": [
+        24.2,
+        20.4,
+        28.1
+       ],
+       "run_difference": [
+        2.01,
+        -3.28,
+        7.27
+       ],
+       "fell_above": [
+        40.0,
+        33.7,
+        47.0
+       ],
+       "fell_other": [
+        31.5,
+        24.9,
+        38.2
+       ],
+       "fell_difference": [
+        8.5,
+        -1.09,
+        17.83
+       ]
+      },
+      "2017": {
+       "evenings_above": 43,
+       "evenings_other": 40,
+       "run_above": [
+        30.1,
+        27.5,
+        32.7
+       ],
+       "run_other": [
+        31.8,
+        29.2,
+        34.7
+       ],
+       "run_difference": [
+        -1.7,
+        -5.44,
+        2.01
+       ],
+       "fell_above": [
+        34.6,
+        31.4,
+        37.8
+       ],
+       "fell_other": [
+        29.2,
+        26.1,
+        32.6
+       ],
+       "fell_difference": [
+        5.34,
+        0.75,
+        9.99
+       ]
+      },
+      "2018": {
+       "evenings_above": 23,
+       "evenings_other": 59,
+       "run_above": [
+        6.9,
+        5.6,
+        8.2
+       ],
+       "run_other": [
+        12.8,
+        11.2,
+        14.3
+       ],
+       "run_difference": [
+        -5.88,
+        -7.8,
+        -3.95
+       ],
+       "fell_above": [
+        69.1,
+        62.1,
+        75.4
+       ],
+       "fell_other": [
+        51.7,
+        47.4,
+        56.2
+       ],
+       "fell_difference": [
+        17.34,
+        8.98,
+        25.46
+       ]
+      },
+      "2019": {
+       "evenings_above": 24,
+       "evenings_other": 58,
+       "run_above": [
+        15.3,
+        12.7,
+        17.9
+       ],
+       "run_other": [
+        22.8,
+        20.2,
+        25.5
+       ],
+       "run_difference": [
+        -7.53,
+        -11.05,
+        -3.99
+       ],
+       "fell_above": [
+        46.4,
+        40.2,
+        52.9
+       ],
+       "fell_other": [
+        45.5,
+        40.9,
+        50.1
+       ],
+       "fell_difference": [
+        0.94,
+        -6.62,
+        9.08
+       ]
+      },
+      "2020": {
+       "evenings_above": 49,
+       "evenings_other": 34,
+       "run_above": [
+        33.7,
+        30.1,
+        37.3
+       ],
+       "run_other": [
+        31.0,
+        24.7,
+        37.2
+       ],
+       "run_difference": [
+        2.68,
+        -4.54,
+        9.73
+       ],
+       "fell_above": [
+        27.5,
+        21.3,
+        34.1
+       ],
+       "fell_other": [
+        31.8,
+        21.4,
+        42.0
+       ],
+       "fell_difference": [
+        -4.29,
+        -17.57,
+        8.05
+       ]
+      }
+     },
+     "years_runner_difference_above_zero": 3,
+     "years_fall_difference_below_zero": 2,
+     "reading": "not shown here",
+     "by_breadth": {
+      "60 or more": {
+       "evenings": 401,
+       "runners_per_100": [
+        23.4,
+        22.0,
+        24.7
+       ],
+       "early_falls_per_100": [
+        44.6,
+        42.6,
+        46.7
+       ],
+       "by_year": {
+        "2011": {
+         "evenings": 14,
+         "runners_per_100": 4.0,
+         "early_falls_per_100": 78.8
+        },
+        "2012": {
+         "evenings": 46,
+         "runners_per_100": 18.6,
+         "early_falls_per_100": 44.1
+        },
+        "2013": {
+         "evenings": 35,
+         "runners_per_100": 13.9,
+         "early_falls_per_100": 50.2
+        },
+        "2014": {
+         "evenings": 53,
+         "runners_per_100": 36.1,
+         "early_falls_per_100": 31.6
+        },
+        "2015": {
+         "evenings": 34,
+         "runners_per_100": 11.4,
+         "early_falls_per_100": 62.1
+        },
+        "2016": {
+         "evenings": 51,
+         "runners_per_100": 26.0,
+         "early_falls_per_100": 42.3
+        },
+        "2017": {
+         "evenings": 60,
+         "runners_per_100": 30.2,
+         "early_falls_per_100": 34.6
+        },
+        "2018": {
+         "evenings": 25,
+         "runners_per_100": 7.0,
+         "early_falls_per_100": 78.0
+        },
+        "2019": {
+         "evenings": 31,
+         "runners_per_100": 18.8,
+         "early_falls_per_100": 45.5
+        },
+        "2020": {
+         "evenings": 52,
+         "runners_per_100": 34.0,
+         "early_falls_per_100": 31.2
+        }
+       }
+      },
+      "40 or less": {
+       "evenings": 230,
+       "runners_per_100": [
+        20.0,
+        18.4,
+        21.6
+       ],
+       "early_falls_per_100": [
+        37.4,
+        34.8,
+        39.9
+       ],
+       "by_year": {
+        "2011": {
+         "evenings": 35,
+         "runners_per_100": 15.2,
+         "early_falls_per_100": 53.4
+        },
+        "2012": {
+         "evenings": 17,
+         "runners_per_100": 22.7,
+         "early_falls_per_100": 26.3
+        },
+        "2013": {
+         "evenings": 35,
+         "runners_per_100": 16.3,
+         "early_falls_per_100": 47.8
+        },
+        "2014": {
+         "evenings": 8,
+         "runners_per_100": 56.7,
+         "early_falls_per_100": 12.4
+        },
+        "2015": {
+         "evenings": 23,
+         "runners_per_100": 16.0,
+         "early_falls_per_100": 31.4
+        },
+        "2016": {
+         "evenings": 26,
+         "runners_per_100": 22.9,
+         "early_falls_per_100": 24.9
+        },
+        "2017": {
+         "evenings": 2,
+         "runners_per_100": 53.0,
+         "early_falls_per_100": 10.3
+        },
+        "2018": {
+         "evenings": 39,
+         "runners_per_100": 14.5,
+         "early_falls_per_100": 40.2
+        },
+        "2019": {
+         "evenings": 29,
+         "runners_per_100": 24.5,
+         "early_falls_per_100": 40.5
+        },
+        "2020": {
+         "evenings": 16,
+         "runners_per_100": 19.1,
+         "early_falls_per_100": 23.3
+        }
+       }
+      },
+      "between": {
+       "evenings": 169,
+       "runners_per_100": [
+        22.0,
+        19.8,
+        24.1
+       ],
+       "early_falls_per_100": [
+        44.9,
+        41.6,
+        48.2
+       ],
+       "by_year": {
+        "2011": {
+         "evenings": 11,
+         "runners_per_100": 5.9,
+         "early_falls_per_100": 66.4
+        },
+        "2012": {
+         "evenings": 19,
+         "runners_per_100": 28.1,
+         "early_falls_per_100": 34.2
+        },
+        "2013": {
+         "evenings": 13,
+         "runners_per_100": 10.0,
+         "early_falls_per_100": 64.0
+        },
+        "2014": {
+         "evenings": 20,
+         "runners_per_100": 33.8,
+         "early_falls_per_100": 27.5
+        },
+        "2015": {
+         "evenings": 25,
+         "runners_per_100": 13.3,
+         "early_falls_per_100": 56.2
+        },
+        "2016": {
+         "evenings": 5,
+         "runners_per_100": 29.2,
+         "early_falls_per_100": 27.5
+        },
+        "2017": {
+         "evenings": 21,
+         "runners_per_100": 30.6,
+         "early_falls_per_100": 26.7
+        },
+        "2018": {
+         "evenings": 18,
+         "runners_per_100": 9.4,
+         "early_falls_per_100": 62.4
+        },
+        "2019": {
+         "evenings": 22,
+         "runners_per_100": 18.1,
+         "early_falls_per_100": 53.0
+        },
+        "2020": {
+         "evenings": 15,
+         "runners_per_100": 42.1,
+         "early_falls_per_100": 29.0
+        }
+       }
+      }
+     },
+     "secondary_inside_O2_branch_spread_10.72_to_12.30": {
+      "evenings_above": 71,
+      "evenings_other": 137,
+      "run_above": [
+       25.0,
+       21.7,
+       28.3
+      ],
+      "run_other": [
+       21.2,
+       19.2,
+       23.3
+      ],
+      "run_difference": [
+       3.71,
+       -0.12,
+       7.73
+      ],
+      "fell_above": [
+       42.8,
+       37.5,
+       48.2
+      ],
+      "fell_other": [
+       39.6,
+       36.4,
+       43.0
+      ],
+      "fell_difference": [
+       3.19,
+       -2.72,
+       8.71
+      ]
+     }
+    },
+    "slow": {
+     "pooled": {
+      "evenings_above": 334,
+      "evenings_other": 466,
+      "run_above": [
+       25.1,
+       23.6,
+       26.6
+      ],
+      "run_other": [
+       23.0,
+       21.8,
+       24.2
+      ],
+      "run_difference": [
+       2.08,
+       0.1,
+       4.07
+      ],
+      "fell_above": [
+       39.6,
+       37.4,
+       41.9
+      ],
+      "fell_other": [
+       38.2,
+       36.3,
+       40.2
+      ],
+      "fell_difference": [
+       1.41,
+       -1.53,
+       4.32
+      ]
+     },
+     "by_year": {
+      "2011": {
+       "evenings_above": 11,
+       "evenings_other": 49,
+       "run_above": [
+        10.9,
+        6.8,
+        15.0
+       ],
+       "run_other": [
+        14.4,
+        11.7,
+        17.1
+       ],
+       "run_difference": [
+        -3.48,
+        -8.47,
+        1.72
+       ],
+       "fell_above": [
+        58.2,
+        48.2,
+        67.3
+       ],
+       "fell_other": [
+        49.4,
+        45.4,
+        53.4
+       ],
+       "fell_difference": [
+        8.79,
+        -1.49,
+        18.96
+       ]
+      },
+      "2012": {
+       "evenings_above": 36,
+       "evenings_other": 46,
+       "run_above": [
+        24.6,
+        20.1,
+        29.2
+       ],
+       "run_other": [
+        24.9,
+        21.3,
+        28.5
+       ],
+       "run_difference": [
+        -0.31,
+        -6.01,
+        5.35
+       ],
+       "fell_above": [
+        32.1,
+        27.1,
+        36.9
+       ],
+       "fell_other": [
+        22.1,
+        18.6,
+        25.5
+       ],
+       "fell_difference": [
+        10.02,
+        4.15,
+        16.12
+       ]
+      },
+      "2013": {
+       "evenings_above": 32,
+       "evenings_other": 51,
+       "run_above": [
+        19.8,
+        17.2,
+        22.5
+       ],
+       "run_other": [
+        17.0,
+        14.5,
+        19.5
+       ],
+       "run_difference": [
+        2.88,
+        -0.8,
+        6.61
+       ],
+       "fell_above": [
+        37.8,
+        29.8,
+        45.6
+       ],
+       "fell_other": [
+        47.6,
+        42.2,
+        53.1
+       ],
+       "fell_difference": [
+        -9.83,
+        -19.39,
+        -0.2
+       ]
+      },
+      "2014": {
+       "evenings_above": 43,
+       "evenings_other": 38,
+       "run_above": [
+        39.9,
+        36.3,
+        43.6
+       ],
+       "run_other": [
+        36.6,
+        32.9,
+        40.8
+       ],
+       "run_difference": [
+        3.3,
+        -2.1,
+        8.45
+       ],
+       "fell_above": [
+        26.2,
+        22.6,
+        30.2
+       ],
+       "fell_other": [
+        24.6,
+        21.1,
+        28.3
+       ],
+       "fell_difference": [
+        1.56,
+        -3.83,
+        6.85
+       ]
+      },
+      "2015": {
+       "evenings_above": 31,
+       "evenings_other": 51,
+       "run_above": [
+        14.5,
+        11.1,
+        18.1
+       ],
+       "run_other": [
+        16.6,
+        14.1,
+        19.2
+       ],
+       "run_difference": [
+        -2.05,
+        -6.3,
+        2.39
+       ],
+       "fell_above": [
+        61.9,
+        55.5,
+        68.4
+       ],
+       "fell_other": [
+        43.1,
+        37.7,
+        48.6
+       ],
+       "fell_difference": [
+        18.8,
+        10.38,
+        27.32
+       ]
+      },
+      "2016": {
+       "evenings_above": 42,
+       "evenings_other": 40,
+       "run_above": [
+        15.0,
+        12.5,
+        17.6
+       ],
+       "run_other": [
+        19.0,
+        15.0,
+        23.6
+       ],
+       "run_difference": [
+        -4.0,
+        -9.12,
+        0.77
+       ],
+       "fell_above": [
+        51.2,
+        45.4,
+        56.8
+       ],
+       "fell_other": [
+        36.4,
+        29.2,
+        44.1
+       ],
+       "fell_difference": [
+        14.82,
+        4.93,
+        24.09
+       ]
+      },
+      "2017": {
+       "evenings_above": 43,
+       "evenings_other": 40,
+       "run_above": [
+        31.6,
+        29.1,
+        34.2
+       ],
+       "run_other": [
+        41.0,
+        37.6,
+        44.4
+       ],
+       "run_difference": [
+        -9.37,
+        -13.47,
+        -5.08
+       ],
+       "fell_above": [
+        32.4,
+        29.4,
+        35.3
+       ],
+       "fell_other": [
+        23.0,
+        19.4,
+        26.6
+       ],
+       "fell_difference": [
+        9.44,
+        4.9,
+        14.26
+       ]
+      },
+      "2018": {
+       "evenings_above": 23,
+       "evenings_other": 59,
+       "run_above": [
+        9.8,
+        7.0,
+        12.6
+       ],
+       "run_other": [
+        16.0,
+        13.6,
+        18.3
+       ],
+       "run_difference": [
+        -6.23,
+        -9.72,
+        -2.69
+       ],
+       "fell_above": [
+        70.0,
+        62.6,
+        77.8
+       ],
+       "fell_other": [
+        54.9,
+        49.9,
+        59.9
+       ],
+       "fell_difference": [
+        15.08,
+        5.58,
+        24.24
+       ]
+      },
+      "2019": {
+       "evenings_above": 24,
+       "evenings_other": 58,
+       "run_above": [
+        17.3,
+        13.5,
+        20.8
+       ],
+       "run_other": [
+        24.0,
+        20.9,
+        27.0
+       ],
+       "run_difference": [
+        -6.67,
+        -11.47,
+        -1.87
+       ],
+       "fell_above": [
+        36.2,
+        31.7,
+        41.0
+       ],
+       "fell_other": [
+        37.2,
+        32.7,
+        41.6
+       ],
+       "fell_difference": [
+        -0.91,
+        -7.27,
+        5.63
+       ]
+      },
+      "2020": {
+       "evenings_above": 49,
+       "evenings_other": 34,
+       "run_above": [
+        39.6,
+        35.6,
+        43.5
+       ],
+       "run_other": [
+        30.3,
+        25.0,
+        35.9
+       ],
+       "run_difference": [
+        9.3,
+        2.35,
+        15.87
+       ],
+       "fell_above": [
+        23.8,
+        18.9,
+        29.4
+       ],
+       "fell_other": [
+        30.7,
+        21.2,
+        41.3
+       ],
+       "fell_difference": [
+        -6.96,
+        -18.35,
+        4.67
+       ]
+      }
+     },
+     "years_runner_difference_above_zero": 3,
+     "years_fall_difference_below_zero": 3,
+     "reading": "not shown here",
+     "by_breadth": {
+      "60 or more": {
+       "evenings": 401,
+       "runners_per_100": [
+        25.7,
+        24.4,
+        27.2
+       ],
+       "early_falls_per_100": [
+        40.9,
+        38.9,
+        42.9
+       ],
+       "by_year": {
+        "2011": {
+         "evenings": 14,
+         "runners_per_100": 10.7,
+         "early_falls_per_100": 59.6
+        },
+        "2012": {
+         "evenings": 46,
+         "runners_per_100": 23.0,
+         "early_falls_per_100": 32.3
+        },
+        "2013": {
+         "evenings": 35,
+         "runners_per_100": 19.4,
+         "early_falls_per_100": 41.7
+        },
+        "2014": {
+         "evenings": 53,
+         "runners_per_100": 40.8,
+         "early_falls_per_100": 26.4
+        },
+        "2015": {
+         "evenings": 34,
+         "runners_per_100": 12.9,
+         "early_falls_per_100": 65.1
+        },
+        "2016": {
+         "evenings": 51,
+         "runners_per_100": 15.8,
+         "early_falls_per_100": 52.2
+        },
+        "2017": {
+         "evenings": 60,
+         "runners_per_100": 32.5,
+         "early_falls_per_100": 32.0
+        },
+        "2018": {
+         "evenings": 25,
+         "runners_per_100": 11.2,
+         "early_falls_per_100": 77.0
+        },
+        "2019": {
+         "evenings": 31,
+         "runners_per_100": 22.1,
+         "early_falls_per_100": 36.1
+        },
+        "2020": {
+         "evenings": 52,
+         "runners_per_100": 40.6,
+         "early_falls_per_100": 26.7
+        }
+       }
+      },
+      "40 or less": {
+       "evenings": 230,
+       "runners_per_100": [
+        20.1,
+        18.7,
+        21.8
+       ],
+       "early_falls_per_100": [
+        34.3,
+        31.8,
+        36.8
+       ],
+       "by_year": {
+        "2011": {
+         "evenings": 35,
+         "runners_per_100": 15.0,
+         "early_falls_per_100": 45.4
+        },
+        "2012": {
+         "evenings": 17,
+         "runners_per_100": 25.0,
+         "early_falls_per_100": 17.4
+        },
+        "2013": {
+         "evenings": 35,
+         "runners_per_100": 18.0,
+         "early_falls_per_100": 41.6
+        },
+        "2014": {
+         "evenings": 8,
+         "runners_per_100": 31.9,
+         "early_falls_per_100": 13.1
+        },
+        "2015": {
+         "evenings": 23,
+         "runners_per_100": 18.7,
+         "early_falls_per_100": 26.1
+        },
+        "2016": {
+         "evenings": 26,
+         "runners_per_100": 20.2,
+         "early_falls_per_100": 28.5
+        },
+        "2017": {
+         "evenings": 2,
+         "runners_per_100": 67.5,
+         "early_falls_per_100": 0.0
+        },
+        "2018": {
+         "evenings": 39,
+         "runners_per_100": 17.3,
+         "early_falls_per_100": 44.4
+        },
+        "2019": {
+         "evenings": 29,
+         "runners_per_100": 24.1,
+         "early_falls_per_100": 34.7
+        },
+        "2020": {
+         "evenings": 16,
+         "runners_per_100": 20.6,
+         "early_falls_per_100": 23.4
+        }
+       }
+      },
+      "between": {
+       "evenings": 169,
+       "runners_per_100": [
+        24.5,
+        22.4,
+        26.6
+       ],
+       "early_falls_per_100": [
+        39.9,
+        36.7,
+        43.2
+       ],
+       "by_year": {
+        "2011": {
+         "evenings": 11,
+         "runners_per_100": 13.6,
+         "early_falls_per_100": 57.7
+        },
+        "2012": {
+         "evenings": 19,
+         "runners_per_100": 28.7,
+         "early_falls_per_100": 20.5
+        },
+        "2013": {
+         "evenings": 13,
+         "runners_per_100": 14.6,
+         "early_falls_per_100": 55.8
+        },
+        "2014": {
+         "evenings": 20,
+         "runners_per_100": 34.2,
+         "early_falls_per_100": 27.8
+        },
+        "2015": {
+         "evenings": 25,
+         "runners_per_100": 17.0,
+         "early_falls_per_100": 52.2
+        },
+        "2016": {
+         "evenings": 5,
+         "runners_per_100": 12.0,
+         "early_falls_per_100": 41.0
+        },
+        "2017": {
+         "evenings": 21,
+         "runners_per_100": 43.6,
+         "early_falls_per_100": 18.8
+        },
+        "2018": {
+         "evenings": 18,
+         "runners_per_100": 11.9,
+         "early_falls_per_100": 66.4
+        },
+        "2019": {
+         "evenings": 22,
+         "runners_per_100": 19.1,
+         "early_falls_per_100": 40.9
+        },
+        "2020": {
+         "evenings": 15,
+         "runners_per_100": 35.3,
+         "early_falls_per_100": 29.7
+        }
+       }
+      }
+     },
+     "secondary_inside_O2_branch_spread_10.72_to_12.30": {
+      "evenings_above": 71,
+      "evenings_other": 137,
+      "run_above": [
+       24.1,
+       21.1,
+       27.1
+      ],
+      "run_other": [
+       23.0,
+       20.8,
+       25.3
+      ],
+      "run_difference": [
+       1.06,
+       -2.96,
+       4.97
+      ],
+      "fell_above": [
+       40.6,
+       36.1,
+       45.5
+      ],
+      "fell_other": [
+       35.9,
+       32.5,
+       39.5
+      ],
+      "fell_difference": [
+       4.68,
+       -0.95,
+       10.55
+      ]
+     }
+    }
+   }
+  },
+  "part2": {
+   "years": {
+    "2014": {
+     "note": "not enough rows",
+     "train_rows": 37718,
+     "test_rows": 19341
+    },
+    "2015": {
+     "train_rows": 54909,
+     "test_evenings": 82,
+     "any_stock_runners_per_100": 13.3,
+     "any_stock_fell_first_per_100": 51.7,
+     "model": {
+      "runners_per_100": 16.8,
+      "fell_first_per_100": 52.4,
+      "after_60_vs_average_pct": 1.34
+     },
+     "strong63": {
+      "runners_per_100": 14.3,
+      "fell_first_per_100": 42.9,
+      "after_60_vs_average_pct": 2.43
+     },
+     "strongyear": {
+      "runners_per_100": 15.8,
+      "fell_first_per_100": 50.2,
+      "after_60_vs_average_pct": 1.59
+     }
+    },
+    "2016": {
+     "train_rows": 76539,
+     "test_evenings": 82,
+     "any_stock_runners_per_100": 25.2,
+     "any_stock_fell_first_per_100": 35.9,
+     "model": {
+      "runners_per_100": 31.5,
+      "fell_first_per_100": 40.7,
+      "after_60_vs_average_pct": -0.76
+     },
+     "strong63": {
+      "runners_per_100": 18.5,
+      "fell_first_per_100": 34.5,
+      "after_60_vs_average_pct": -2.18
+     },
+     "strongyear": {
+      "runners_per_100": 17.0,
+      "fell_first_per_100": 44.0,
+      "after_60_vs_average_pct": -2.46
+     }
+    },
+    "2017": {
+     "train_rows": 97365,
+     "test_evenings": 83,
+     "any_stock_runners_per_100": 30.9,
+     "any_stock_fell_first_per_100": 32.0,
+     "model": {
+      "runners_per_100": 40.2,
+      "fell_first_per_100": 30.7,
+      "after_60_vs_average_pct": -0.04
+     },
+     "strong63": {
+      "runners_per_100": 28.5,
+      "fell_first_per_100": 23.6,
+      "after_60_vs_average_pct": 9.07
+     },
+     "strongyear": {
+      "runners_per_100": 36.1,
+      "fell_first_per_100": 27.9,
+      "after_60_vs_average_pct": 9.58
+     }
+    },
+    "2018": {
+     "train_rows": 123249,
+     "test_evenings": 82,
+     "any_stock_runners_per_100": 11.1,
+     "any_stock_fell_first_per_100": 56.6,
+     "model": {
+      "runners_per_100": 24.6,
+      "fell_first_per_100": 51.2,
+      "after_60_vs_average_pct": 3.95
+     },
+     "strong63": {
+      "runners_per_100": 16.3,
+      "fell_first_per_100": 45.0,
+      "after_60_vs_average_pct": 3.24
+     },
+     "strongyear": {
+      "runners_per_100": 14.3,
+      "fell_first_per_100": 59.1,
+      "after_60_vs_average_pct": -0.99
+     }
+    },
+    "2019": {
+     "train_rows": 153946,
+     "test_evenings": 82,
+     "any_stock_runners_per_100": 20.6,
+     "any_stock_fell_first_per_100": 45.7,
+     "model": {
+      "runners_per_100": 29.6,
+      "fell_first_per_100": 44.3,
+      "after_60_vs_average_pct": 2.83
+     },
+     "strong63": {
+      "runners_per_100": 21.5,
+      "fell_first_per_100": 40.6,
+      "after_60_vs_average_pct": 1.38
+     },
+     "strongyear": {
+      "runners_per_100": 22.0,
+      "fell_first_per_100": 36.9,
+      "after_60_vs_average_pct": 3.81
+     }
+    },
+    "2020": {
+     "train_rows": 177159,
+     "test_evenings": 83,
+     "any_stock_runners_per_100": 32.6,
+     "any_stock_fell_first_per_100": 29.3,
+     "model": {
+      "runners_per_100": 42.2,
+      "fell_first_per_100": 34.2,
+      "after_60_vs_average_pct": 6.77
+     },
+     "strong63": {
+      "runners_per_100": 27.7,
+      "fell_first_per_100": 30.5,
+      "after_60_vs_average_pct": 1.62
+     },
+     "strongyear": {
+      "runners_per_100": 35.8,
+      "fell_first_per_100": 26.6,
+      "after_60_vs_average_pct": 5.57
+     }
+    }
+   },
+   "pooled": {
+    "test_evenings": 494,
+    "model": 30.9,
+    "strong63": 21.1,
+    "strongyear": 23.5,
+    "any_stock": 22.3,
+    "model_minus_strong63": {
+     "difference_per_100": 9.73,
+     "range90": [
+      8.59,
+      10.84
+     ]
+    },
+    "model_minus_strongyear": {
+     "difference_per_100": 7.33,
+     "range90": [
+      6.24,
+      8.47
+     ]
+    },
+    "model_minus_any_stock": {
+     "difference_per_100": 8.54,
+     "range90": [
+      7.76,
+      9.33
+     ]
+    },
+    "after_60_vs_average_pct": {
+     "model": 2.35,
+     "strong63": 2.61,
+     "strongyear": 2.87
+    },
+    "fell_first_per_100": {
+     "model": 42.2,
+     "strong63": 36.2,
+     "strongyear": 40.7,
+     "any_stock": 41.8
+    }
+   },
+   "years_ahead_of_both": 6,
+   "years_scored": 6,
+   "leans_on": [
+    {
+     "measure": "usual daily move (%)",
+     "key": "usual",
+     "weight": 0.0439
+    },
+    {
+     "measure": "market: that share's change over 20 sessions",
+     "key": "m_b20",
+     "weight": 0.017
+    },
+    {
+     "measure": "market: share of stocks above their 50-session average",
+     "key": "m_breadth",
+     "weight": 0.0063
+    },
+    {
+     "measure": "last 5 sessions' range against the last 60",
+     "key": "contract",
+     "weight": 0.0051
+    },
+    {
+     "measure": "money traded against the 100 sessions before",
+     "key": "liq_chg",
+     "weight": 0.0041
+    },
+    {
+     "measure": "market: that share's change over 5 sessions",
+     "key": "m_b5",
+     "weight": 0.0028
+    },
+    {
+     "measure": "distance under its 250-session high (%)",
+     "key": "under_high",
+     "weight": 0.002
+    },
+    {
+     "measure": "distance from its 200-session average (%)",
+     "key": "vs200",
+     "weight": 0.0018
+    },
+    {
+     "measure": "trade size over 10 sessions against the 50 before",
+     "key": "ticket",
+     "weight": 0.0014
+    },
+    {
+     "measure": "close against the day's average traded price (%)",
+     "key": "c_vs_avg",
+     "weight": 0.0003
+    },
+    {
+     "measure": "largest opening gap in 20 sessions (%)",
+     "key": "gap_max20",
+     "weight": 0.0002
+    },
+    {
+     "measure": "rise over the year to a month ago, rank",
+     "key": "rkyear",
+     "weight": 0.0001
+    }
+   ],
+   "first_market_measure_rank": 2,
+   "favourite_situations": [
+    {
+     "situation": "usual daily move (%) at or under 3.09 and usual daily move (%) at or under 2.28 and price (log) over 3.29",
+     "rows": 3538,
+     "runners_per_100": 33.4,
+     "fell_first_per_100": 47.5,
+     "after_60_vs_average_pct": 1.69,
+     "model_score": 0.352
+    },
+    {
+     "situation": "usual daily move (%) at or under 3.09 and usual daily move (%) at or under 2.28 and price (log) at or under 3.29",
+     "rows": 10479,
+     "runners_per_100": 30.0,
+     "fell_first_per_100": 48.6,
+     "after_60_vs_average_pct": 1.85,
+     "model_score": 0.302
+    },
+    {
+     "situation": "usual daily move (%) at or under 3.09 and usual daily move (%) over 2.28 and market: sessions since a washout (capped at 60) over 59.00",
+     "rows": 21647,
+     "runners_per_100": 25.4,
+     "fell_first_per_100": 52.1,
+     "after_60_vs_average_pct": 0.11,
+     "model_score": 0.27
+    },
+    {
+     "situation": "usual daily move (%) over 3.09 and market: sessions since a washout (capped at 60) over 59.00 and usual daily move (%) at or under 4.19",
+     "rows": 28203,
+     "runners_per_100": 23.4,
+     "fell_first_per_100": 48.2,
+     "after_60_vs_average_pct": -0.12,
+     "model_score": 0.231
+    },
+    {
+     "situation": "usual daily move (%) at or under 3.09 and usual daily move (%) over 2.28 and market: sessions since a washout (capped at 60) at or under 59.00",
+     "rows": 14107,
+     "runners_per_100": 26.3,
+     "fell_first_per_100": 42.0,
+     "after_60_vs_average_pct": 0.53,
+     "model_score": 0.213
+    },
+    {
+     "situation": "usual daily move (%) over 3.09 and market: sessions since a washout (capped at 60) at or under 59.00 and market: share of stocks above their 50-session average at or under 14.93",
+     "rows": 5329,
+     "runners_per_100": 15.6,
+     "fell_first_per_100": 16.9,
+     "after_60_vs_average_pct": 0.21,
+     "model_score": 0.204
+    },
+    {
+     "situation": "usual daily move (%) over 3.09 and market: sessions since a washout (capped at 60) over 59.00 and usual daily move (%) over 4.19",
+     "rows": 26050,
+     "runners_per_100": 18.1,
+     "fell_first_per_100": 41.5,
+     "after_60_vs_average_pct": -0.57,
+     "model_score": 0.184
+    },
+    {
+     "situation": "usual daily move (%) over 3.09 and market: sessions since a washout (capped at 60) at or under 59.00 and market: share of stocks above their 50-session average over 14.93",
+     "rows": 41719,
+     "runners_per_100": 19.3,
+     "fell_first_per_100": 34.4,
+     "after_60_vs_average_pct": -0.43,
+     "model_score": 0.148
+    }
+   ]
+  }
  }
 }

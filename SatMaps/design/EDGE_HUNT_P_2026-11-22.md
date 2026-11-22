@@ -1,8 +1,13 @@
-# Edge hunt P: the market-state lead on 2011-2020 (22 Nov 2026). Part 1 done, Part 2 not yet run
+# Edge hunt P: the market-state lead and the combination model on 2011-2020 (22 Nov 2026)
 
 Registration: `design/EDGE_HUNT_P_PREREG_2026-11-22.md` (md5 d686c211ebd9fdfa8aa8a936b70fc549, committed before any outcome was computed: f04c289). Numbers: `design/data/edge_hunt_p.json`. Script: `tools/research/edge_hunt_p.py`. Prices: the joined NSE daily files from 4 Jan 2010, read in three overlapping slices; 605 evenings with entries from 2011 to 2020, 177,546 stock-evenings.
 
-**Part 2 (the combination model on 2014-2020) has not run yet.** The first full run was ended from outside after 18 minutes. It printed nothing and left no error, and the cause is not known. The owner then paused heavy jobs on the machine. Part 1 needs no model and was computed from the saved feature rows. A later `--eval` recomputes Part 1 with the same seed and adds Part 2.
+**Part 1 reading: not shown here.** The market-state lead does not repeat on 2011-2020. Early falls were, if anything, more common after a strong market month.
+
+**Part 2 reading: not shown here.**
+- Only 4 of the 7 test years had enough training rows to score; 5 were needed.
+- In all 4 the model's 20 held more own-unit runners than both strength lists, and the pooled ranges are clear of zero.
+- It leaned first on how much the stock usually moves (calm stocks), not on the market's state; breadth came second.
 
 ## Part 1. Registered reading: not shown here, for any stock and for the slow strength list
 
@@ -95,17 +100,132 @@ Edge hunt O skips any evening with fewer than 200 usable stocks. With the Rs 5 c
 
 - **The copied feature code matches O's own code**: run from edge_hunt_o.py's own source text on the same panel (1 Apr 2020 - 31 Dec 2021) on the evening of 13 Jul 2021, it gives identical values for all 605 rows × 38 measures, and identical runner and fall labels.
 - **The slices agree where they overlap**: on the evenings two slices both cover, the two computations agree on every row, every measure and every label. Those were 3 evenings in Sept 2015 (695 rows) and 2 in Feb 2020 (635 rows).
-- **Part 1 was not computed a second way.** Its numbers come from one code path.
+- **Part 1 and Part 2 were not computed by separate code.** Part 1 came out identical on two runs; Part 2 has one run.
 
-## Still to run (Part 2, heavy, paused)
+## Part 2. Registered reading: not shown here. Only 4 of the 7 test years could be scored, and the model was ahead of both strength lists in all 4
 
-`python3 tools/research/edge_hunt_p.py --eval` will produce the rest. It needs an idle machine for about 20 minutes or more.
+The registered bar was "ahead of both strength lists in 5 or more of 7 years, and pooled ranges clear of zero".
 
-- **What it produces**: test years 2014-2020, the model's 20 against both strength lists and any stock, pooled differences, what the model leans on in the last fold (and in each fold), its situations, and a run with the delivery measures blanked (reported only).
-- **What to expect**:
-  - The 2014 and probably the 2015 and 2016 folds may have under 50,000 training rows and go unscored under O's rule, because 2011-2013 lost most evenings to the 200-stock floor. The registered 5-of-7 bar may then be unreachable.
-  - A column with no values in a fold's training rows (delivery before late 2019) is left out of that fold's fit, because the installed sklearn (1.9.1) refuses such a column. A tree could not split on it anyway; with every column usable the fit is O's exactly.
-- **Not run either**: `--reproduce-o2`, which would rerun O2 in its own 2020-2026 setting with this script as a third check.
+- **Three folds were not scored.** 2014, 2015 and 2016 had 10,614, 21,080 and 42,710 training rows. Edge hunt O's rule needs 50,000, and it was not changed. The rows are short because O's 200-usable-stock floor removes most evenings of 2011-2013 (see Data problems).
+- **So 5 of 7 could not be reached.** In the 4 scored years (2017-2020) the model's 20 had more own-unit runners than both lists every year.
+- **The pooled ranges are clear of zero** (scored years, 330 evenings):
+  - against the 63-session list: +9.92 (+8.45 to +11.35)
+  - against the slow list: +6.33 (+5.03 to +7.56)
+  - against any stock: +9.58 (+8.59 to +10.54)
+- **Net: the combination did better in every year that could be tested, but on too few years for the bar set beforehand.** That makes it a lead that held on unseen years, not a pass.
+
+| Year | Training rows | Any stock: runners in 100 | Model's 20 | 20 strongest over 63 sessions | 20 strongest over the year to a month ago | Model ahead of both? |
+|---|---|---|---|---|---|---|
+| 2014 | 10,614 | not scored: under 50,000 training rows | | | | |
+| 2015 | 21,080 | not scored: under 50,000 training rows | | | | |
+| 2016 | 42,710 | not scored: under 50,000 training rows | | | | |
+| 2017 | 63,536 | 30.9 | 39.0 | 28.5 | 36.1 | yes |
+| 2018 | 89,420 | 11.1 | 20.8 | 16.3 | 14.3 | yes |
+| 2019 | 120,117 | 20.6 | 30.8 | 21.5 | 22.0 | yes |
+| 2020 | 143,330 | 32.6 | 43.0 | 27.7 | 35.8 | yes |
+| **scored years** | | **23.9** | **33.4** | **23.5** | **27.1** | |
+
+The same story as O2 shows in the other measures:
+
+- **Early falls**: the model's 20 had more than either list (pooled 40.1 in 100, against 34.9 for the 63-session list, 37.6 for the slow list and 40.8 for any stock).
+- **60-session result**: less on average than either list (+2.81% against the average stock, against +3.84% and +4.51%).
+- **So**: more runners, about as many early falls as any stock, a lower average. It picks a different kind of stock, not a better one on average.
+
+| Year | Early falls in 100: any stock / model / 63-session / slow | 60 sessions against the average stock, %: model / 63-session / slow |
+|---|---|---|
+| 2017 | 32.0 / 29.4 / 23.6 / 27.9 | -0.08 / +9.07 / +9.58 |
+| 2018 | 56.6 / 54.6 / 45.0 / 59.1 | +2.48 / +3.24 / -0.99 |
+| 2019 | 45.7 / 43.5 / 40.6 / 36.9 | +2.90 / +1.38 / +3.81 |
+| 2020 | 29.3 / 33.2 / 30.5 / 26.6 | +5.96 / +1.62 / +5.57 |
+
+### What the model leans on (last fold, 2020): not the market's state first
+
+1. usual daily move (%) (0.042)
+2. market: share of stocks above their 50-session average (0.0113)
+3. money traded against the 100 sessions before (0.0036)
+4. distance from its 200-session average (%) (0.0033)
+5. last 5 sessions' range against the last 60 (0.0033)
+6. distance under its 250-session high (%) (0.0022)
+7. largest opening gap in 20 sessions (%) (0.0018)
+8. price (log) (0.001)
+9. trade size over 10 sessions against the 50 before (0.0008)
+10. closed above its open today (0.0001)
+11. close against the day's average traded price (%) (0.0001)
+12. volume on up days against down days (20 sessions) (0.0)
+
+- **Registered question, "does it again lean on the market's state first?": no.**
+  - The largest weight, by far, is the stock's own usual daily move (0.042).
+  - The market's breadth comes second (0.0113). The first market measure ranks 2nd.
+- **Every earlier fold has the same order**: usual daily move first, then a market measure.
+- 2017: usual daily move (%) (0.031); market: share of stocks above their 50-session average (0.0108); market: that share's change over 20 sessions (0.0049)
+- 2018: usual daily move (%) (0.0354); rise over the year to a month ago, rank (0.0053); market: 20-session move (%) (0.005)
+- 2019: usual daily move (%) (0.0295); market: how spread out stocks' 20-session moves are (0.011); market: share of stocks at a 250-session high (0.0075)
+- **In O2 on 2021-2026**, the market's 20-session move came first and usual daily move was not in the first twelve.
+
+The runner here is measured in the stock's own usual moves, which was meant to make jumpiness neutral, yet on this decade the model still sorts by it. Its favourite situations, below, say which way: **calm stocks** (usual daily move 3.01% or less), in a broad market. One possible reading, not tested: over 60 sessions a steady trend is worth more of a calm stock's small daily range than of a jumpy one's. If so, "6 usual moves up" is easier for calm stocks in a rising decade. This is the opposite of edge hunt O, where the %-based runner rewarded jumpy stocks.
+
+### Its situations in plain words (test years 2017-2020)
+
+| Situation | Stock-evenings | Runners in 100 | Fell 3 usual moves first, in 100 | 60 sessions v average |
+|---|---|---|---|---|
+| usual daily move (%) at or under 3.01 and market: share of stocks above their 50-session average over 77.85 and market: sessions since a washout (capped at 60) over 59.00 | 4,927 | 30.5 | 49.6 | +0.67% |
+| usual daily move (%) at or under 3.01 and market: share of stocks above their 50-session average at or under 77.85 and market: that share's change over 20 sessions at or under -8.60 | 8,909 | 28.7 | 46.1 | +1.02% |
+| usual daily move (%) at or under 3.01 and market: share of stocks above their 50-session average over 77.85 and market: sessions since a washout (capped at 60) at or under 59.00 | 3,320 | 37.6 | 31.4 | +0.04% |
+| usual daily move (%) at or under 3.01 and market: share of stocks above their 50-session average at or under 77.85 and market: that share's change over 20 sessions over -8.60 | 15,828 | 26.0 | 50.2 | +1.23% |
+| usual daily move (%) over 3.01 and usual daily move (%) at or under 4.58 and distance from its 200-session average (%) over 7.07 | 20,537 | 27.3 | 37.3 | +1.29% |
+| usual daily move (%) over 3.01 and usual daily move (%) over 4.58 and distance from its 200-session average (%) over 28.29 | 8,160 | 22.6 | 28.9 | +3.26% |
+| usual daily move (%) over 3.01 and usual daily move (%) at or under 4.58 and distance from its 200-session average (%) at or under 7.07 | 25,426 | 20.7 | 46.9 | -1.32% |
+| usual daily move (%) over 3.01 and usual daily move (%) over 4.58 and distance from its 200-session average (%) at or under 28.29 | 21,020 | 16.9 | 32.9 | -2.45% |
+
+- Any stock in the scored test years: 23.7 runners in 100.
+- **The first split is on the stock's usual daily move**; then, for calm stocks, on the market's breadth.
+- **Best cell (a lead found by looking)**: calm stocks, breadth above 77.85%, and a washout within the last 59 sessions. 3,320 stock-evenings: 37.6 runners and 31.4 early falls in 100.
+
+### Reported only (registered as such): delivery measures blanked on every row
+
+Identical to the registered run in every number. That follows from the data:
+
+- **Every scored fold had already left the three delivery measures out.** In every fold's training rows they had fewer than two distinct values (`measures_left_out_of_fit_by_fold`).
+- **That includes 2020**: its training rows end before the delivery column fills in late 2019.
+- **So on this decade the delivery footprints were never available to the model at all.**
+
+### After the run, not registered (added when the pause ended): the unscored folds scored anyway
+
+**Folds scored down to 10,000 training rows**, same rows as the registered run:
+
+- Ahead of both lists in **7 of 7** years.
+- Pooled: model 32.5, 63-session list 22.1, slow list 25.3, any stock 23.5 runners in 100.
+- Model minus the 63-session list: +10.40 (+9.27 to +11.52).
+- Model minus the slow list: +7.21 (+6.18 to +8.14).
+- First weight: usual daily move, then breadth.
+
+| Year | Training rows | Any stock | Model's 20 | 63-session list | Slow list |
+|---|---|---|---|---|---|
+| 2014 | 10,614 | 33.3 | 45.2 | 29.9 | 39.5 |
+| 2015 | 21,080 | 13.3 | 20.5 | 14.3 | 15.8 |
+| 2016 | 42,710 | 25.2 | 31.2 | 18.5 | 17.0 |
+| 2017 | 63,536 | 30.9 | 39.0 | 28.5 | 36.1 |
+| 2018 | 89,420 | 11.1 | 20.8 | 16.3 | 14.3 |
+| 2019 | 120,117 | 20.6 | 30.8 | 21.5 | 22.0 |
+| 2020 | 143,330 | 32.6 | 43.0 | 27.7 | 35.8 |
+| **all scored** | | **23.5** | **32.5** | **22.1** | **25.3** |
+
+**Evenings with 100 or more usable stocks** (more evenings in 2011-2014; 2014 still under 50,000 training rows):
+
+- Ahead of both in **6 of 6** scored years.
+- Model 30.9 against 21.1 and 23.5.
+- Ranges: +9.73 (+8.59 to +10.84) and +7.33 (+6.24 to +8.47).
+- First weight: usual daily move again.
+
+These are looks after the run: they say the registered result was not held back by an unlucky early fold. They cannot turn "not shown here" into a pass.
+
+## Run notes
+
+- **The first full run stopped after 18 minutes** with no output and no error. Its log and exit status were not captured, so the cause is unknown.
+- **The second run finished normally** (exit status 0). Available memory never fell below 8.6 GB, and the script itself used about 0.35 GB. It took about 1 h 45 min on a shared machine.
+- **Part 1 matches**: its numbers from the second run are identical to the Part 1 committed earlier (1596298).
+- **One forced change from O's model code**: sklearn 1.9.1 refuses a column with fewer than two distinct values in training. Such a column (the delivery measures, every fold) is left out of that fold's fit and given weight 0. A tree cannot split on such a column, and with every column usable the fit is O's exactly. Checked on synthetic data: same predictions and weights as a fit without the column.
+- **Not run**: `--reproduce-o2` (this script rerun on O2's own 2020-2026 setting). The full pipeline is checked against O's code at the feature level only.
 
 ## Limits
 
