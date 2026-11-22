@@ -1,0 +1,634 @@
+{
+ "_meta": {
+  "built_by": "tools/research/edge_hunt_r1.py",
+  "registration": "design/EDGE_HUNT_R_PREREG_2026-11-23.md",
+  "registration_md5": "3fbe97868a63883780ca8501ccd9f63f",
+  "dry_run": true,
+  "cost_pct_round_trip": 0.4,
+  "settings": {
+   "swing": {
+    "learning_period": 200,
+    "prediction_horizon": 10
+   },
+   "default": {
+    "learning_period": 100,
+    "prediction_horizon": 5
+   }
+  },
+  "primary": "ML_swing (learning period 200, horizon 10, Buy 0.60 / Sell 0.40)",
+  "bootstrap": "moving blocks of 60 consecutive entry sessions, 2000 draws, seed 20261123, 90%",
+  "votes": [
+   "SuperTrend (10, 3)",
+   "close above its 20-session EMA",
+   "close above the day's average traded price (VWAP)",
+   "14-session regression slope above zero",
+   "close above the previous day's central pivot range (CPR)"
+  ]
+ },
+ "periods": {
+  "2019-2026": {
+   "label": "2019-2026",
+   "store": "2024-06-03 .. 2026-11-17 (609 sessions)",
+   "counted_entries": "2025-06-01 .. 2026-11-17",
+   "fund_list": "asym_core.fund_symbol_mask",
+   "universe_stock_sessions_counted": 300782,
+   "accuracy_the_indicators_way_pct": {
+    "swing": {
+     "SuperTrend (10, 3)": 48.54,
+     "close above its 20-session EMA": 49.65,
+     "close above the day's average traded price (VWAP)": 50.73,
+     "14-session regression slope above zero": 49.78,
+     "close above the previous day's central pivot range (CPR)": 50.7,
+     "ML composite": 49.74,
+     "EQUAL composite": 49.74,
+     "stock_sessions": 291599
+    },
+    "default": {
+     "SuperTrend (10, 3)": 48.87,
+     "close above its 20-session EMA": 49.85,
+     "close above the day's average traded price (VWAP)": 50.36,
+     "14-session regression slope above zero": 50.08,
+     "close above the previous day's central pivot range (CPR)": 50.41,
+     "ML composite": 49.88,
+     "EQUAL composite": 49.9,
+     "stock_sessions": 296115
+    }
+   },
+   "ml_mean_weights": {
+    "swing": {
+     "SuperTrend (10, 3)": 0.2022,
+     "close above its 20-session EMA": 0.1969,
+     "close above the day's average traded price (VWAP)": 0.2013,
+     "14-session regression slope above zero": 0.1983,
+     "close above the previous day's central pivot range (CPR)": 0.2012
+    },
+    "default": {
+     "SuperTrend (10, 3)": 0.2007,
+     "close above its 20-session EMA": 0.1974,
+     "close above the day's average traded price (VWAP)": 0.203,
+     "14-session regression slope above zero": 0.1961,
+     "close above the previous day's central pivot range (CPR)": 0.2028
+    }
+   },
+   "systems": {
+    "ML_swing": {
+     "not_entered_locked_or_missing_open": 12,
+     "trades": 18939,
+     "mean_net_pct": -0.328,
+     "mean_net_excess_pct": -0.498,
+     "middle_net_pct": -1.589,
+     "made_money_per_100": 25.8,
+     "avg_days_held": 7.1,
+     "middle_days_held": 3.0,
+     "trades_per_stock_year": 15.74,
+     "time_in_market_pct": 44.8,
+     "sum_of_net_pct": -6206.3,
+     "closed_at_end_or_gone": 546,
+     "worst_5": [
+      {
+       "stock": "POLICYBZR",
+       "entry": "2026-09-22",
+       "exit": "2026-09-25",
+       "net_pct": -35.75
+      },
+      {
+       "stock": "RELINFRA",
+       "entry": "2025-12-19",
+       "exit": "2026-02-20",
+       "net_pct": -33.14
+      },
+      {
+       "stock": "HCC",
+       "entry": "2025-12-03",
+       "exit": "2025-12-08",
+       "net_pct": -25.44
+      },
+      {
+       "stock": "JSLL",
+       "entry": "2026-11-12",
+       "exit": "2026-11-16",
+       "net_pct": -24.13
+      },
+      {
+       "stock": "EIMCOELECO",
+       "entry": "2025-10-09",
+       "exit": "2025-10-27",
+       "net_pct": -22.5
+      }
+     ],
+     "by_state": {
+      "helping": {
+       "trades": 6563,
+       "mean_net_excess_pct": -0.527
+      },
+      "hurting": {
+       "trades": 4865,
+       "mean_net_excess_pct": -0.442
+      },
+      "mixed": {
+       "trades": 7511,
+       "mean_net_excess_pct": -0.508
+      }
+     },
+     "by_year": {
+      "2025": {
+       "trades": 7232,
+       "mean_net_excess_pct": -0.502
+      },
+      "2026": {
+       "trades": 11707,
+       "mean_net_excess_pct": -0.495
+      }
+     },
+     "mean_net_excess_range90_pct": [
+      -0.533,
+      -0.426
+     ]
+    },
+    "EQUAL": {
+     "not_entered_locked_or_missing_open": 15,
+     "trades": 27254,
+     "mean_net_pct": -0.345,
+     "mean_net_excess_pct": -0.49,
+     "middle_net_pct": -1.257,
+     "made_money_per_100": 26.2,
+     "avg_days_held": 4.6,
+     "middle_days_held": 2.0,
+     "trades_per_stock_year": 22.65,
+     "time_in_market_pct": 41.8,
+     "sum_of_net_pct": -9411.2,
+     "closed_at_end_or_gone": 506,
+     "worst_5": [
+      {
+       "stock": "POLICYBZR",
+       "entry": "2026-09-22",
+       "exit": "2026-09-25",
+       "net_pct": -35.75
+      },
+      {
+       "stock": "RELINFRA",
+       "entry": "2025-12-18",
+       "exit": "2026-02-20",
+       "net_pct": -31.91
+      },
+      {
+       "stock": "HCC",
+       "entry": "2025-12-03",
+       "exit": "2025-12-08",
+       "net_pct": -25.44
+      },
+      {
+       "stock": "JSLL",
+       "entry": "2026-11-12",
+       "exit": "2026-11-16",
+       "net_pct": -24.13
+      },
+      {
+       "stock": "TFCILTD",
+       "entry": "2026-01-01",
+       "exit": "2026-01-05",
+       "net_pct": -21.95
+      }
+     ],
+     "by_state": {
+      "helping": {
+       "trades": 8899,
+       "mean_net_excess_pct": -0.495
+      },
+      "hurting": {
+       "trades": 7369,
+       "mean_net_excess_pct": -0.496
+      },
+      "mixed": {
+       "trades": 10986,
+       "mean_net_excess_pct": -0.48
+      }
+     },
+     "by_year": {
+      "2025": {
+       "trades": 10635,
+       "mean_net_excess_pct": -0.477
+      },
+      "2026": {
+       "trades": 16619,
+       "mean_net_excess_pct": -0.498
+      }
+     },
+     "mean_net_excess_range90_pct": [
+      -0.511,
+      -0.434
+     ]
+    },
+    "EMA20": {
+     "not_entered_locked_or_missing_open": 15,
+     "trades": 18981,
+     "mean_net_pct": -0.29,
+     "mean_net_excess_pct": -0.514,
+     "middle_net_pct": -1.711,
+     "made_money_per_100": 23.1,
+     "avg_days_held": 6.7,
+     "middle_days_held": 3.0,
+     "trades_per_stock_year": 15.78,
+     "time_in_market_pct": 42.3,
+     "sum_of_net_pct": -5499.9,
+     "closed_at_end_or_gone": 518,
+     "worst_5": [
+      {
+       "stock": "POLICYBZR",
+       "entry": "2026-09-22",
+       "exit": "2026-09-25",
+       "net_pct": -35.75
+      },
+      {
+       "stock": "HCC",
+       "entry": "2025-12-03",
+       "exit": "2025-12-08",
+       "net_pct": -25.44
+      },
+      {
+       "stock": "SUPRIYA",
+       "entry": "2026-11-06",
+       "exit": "2026-11-08",
+       "net_pct": -24.34
+      },
+      {
+       "stock": "JSLL",
+       "entry": "2026-11-12",
+       "exit": "2026-11-16",
+       "net_pct": -24.13
+      },
+      {
+       "stock": "TFCILTD",
+       "entry": "2026-01-01",
+       "exit": "2026-01-05",
+       "net_pct": -21.95
+      }
+     ],
+     "by_state": {
+      "helping": {
+       "trades": 5933,
+       "mean_net_excess_pct": -0.508
+      },
+      "hurting": {
+       "trades": 5334,
+       "mean_net_excess_pct": -0.445
+      },
+      "mixed": {
+       "trades": 7714,
+       "mean_net_excess_pct": -0.568
+      }
+     },
+     "by_year": {
+      "2025": {
+       "trades": 7203,
+       "mean_net_excess_pct": -0.527
+      },
+      "2026": {
+       "trades": 11778,
+       "mean_net_excess_pct": -0.507
+      }
+     },
+     "mean_net_excess_range90_pct": [
+      -0.559,
+      -0.433
+     ]
+    },
+    "SUPERTREND": {
+     "not_entered_locked_or_missing_open": 6,
+     "trades": 3728,
+     "mean_net_pct": -0.314,
+     "mean_net_excess_pct": -0.536,
+     "middle_net_pct": -4.44,
+     "made_money_per_100": 32.5,
+     "avg_days_held": 31.5,
+     "middle_days_held": 23.0,
+     "trades_per_stock_year": 3.1,
+     "time_in_market_pct": 39.0,
+     "sum_of_net_pct": -1170.7,
+     "closed_at_end_or_gone": 520,
+     "worst_5": [
+      {
+       "stock": "POLICYBZR",
+       "entry": "2026-08-12",
+       "exit": "2026-09-25",
+       "net_pct": -33.46
+      },
+      {
+       "stock": "YATRA",
+       "entry": "2026-02-13",
+       "exit": "2026-02-25",
+       "net_pct": -32.38
+      },
+      {
+       "stock": "GOKEX",
+       "entry": "2026-02-05",
+       "exit": "2026-03-02",
+       "net_pct": -27.54
+      },
+      {
+       "stock": "EIMCOELECO",
+       "entry": "2025-10-09",
+       "exit": "2025-11-06",
+       "net_pct": -27.12
+      },
+      {
+       "stock": "NEWGEN",
+       "entry": "2026-02-20",
+       "exit": "2026-03-12",
+       "net_pct": -25.8
+      }
+     ],
+     "by_state": {
+      "helping": {
+       "trades": 1150,
+       "mean_net_excess_pct": -1.138
+      },
+      "hurting": {
+       "trades": 817,
+       "mean_net_excess_pct": -0.597
+      },
+      "mixed": {
+       "trades": 1761,
+       "mean_net_excess_pct": -0.115
+      }
+     },
+     "by_year": {
+      "2025": {
+       "trades": 1128,
+       "mean_net_excess_pct": -0.131
+      },
+      "2026": {
+       "trades": 2600,
+       "mean_net_excess_pct": -0.712
+      }
+     },
+     "mean_net_excess_range90_pct": [
+      -1.284,
+      0.275
+     ]
+    },
+    "ML_default": {
+     "not_entered_locked_or_missing_open": 14,
+     "trades": 18742,
+     "mean_net_pct": -0.321,
+     "mean_net_excess_pct": -0.49,
+     "middle_net_pct": -1.573,
+     "made_money_per_100": 25.5,
+     "avg_days_held": 7.2,
+     "middle_days_held": 3.0,
+     "trades_per_stock_year": 15.58,
+     "time_in_market_pct": 44.7,
+     "sum_of_net_pct": -6008.6,
+     "closed_at_end_or_gone": 549,
+     "worst_5": [
+      {
+       "stock": "POLICYBZR",
+       "entry": "2026-09-22",
+       "exit": "2026-09-25",
+       "net_pct": -35.75
+      },
+      {
+       "stock": "RELINFRA",
+       "entry": "2025-12-19",
+       "exit": "2026-02-20",
+       "net_pct": -33.14
+      },
+      {
+       "stock": "HCC",
+       "entry": "2025-12-03",
+       "exit": "2025-12-08",
+       "net_pct": -25.44
+      },
+      {
+       "stock": "JSLL",
+       "entry": "2026-11-13",
+       "exit": "2026-11-16",
+       "net_pct": -23.58
+      },
+      {
+       "stock": "KPEL",
+       "entry": "2026-11-11",
+       "exit": "2026-11-17",
+       "net_pct": -20.83
+      }
+     ],
+     "by_state": {
+      "helping": {
+       "trades": 6488,
+       "mean_net_excess_pct": -0.52
+      },
+      "hurting": {
+       "trades": 4786,
+       "mean_net_excess_pct": -0.456
+      },
+      "mixed": {
+       "trades": 7468,
+       "mean_net_excess_pct": -0.485
+      }
+     },
+     "by_year": {
+      "2025": {
+       "trades": 7609,
+       "mean_net_excess_pct": -0.502
+      },
+      "2026": {
+       "trades": 11133,
+       "mean_net_excess_pct": -0.482
+      }
+     },
+     "mean_net_excess_range90_pct": [
+      -0.531,
+      -0.403
+     ]
+    },
+    "ML_swing_strong": {
+     "not_entered_locked_or_missing_open": 13,
+     "trades": 11518,
+     "mean_net_pct": -0.327,
+     "mean_net_excess_pct": -0.539,
+     "middle_net_pct": -2.305,
+     "made_money_per_100": 26.0,
+     "avg_days_held": 12.3,
+     "middle_days_held": 8.0,
+     "trades_per_stock_year": 9.57,
+     "time_in_market_pct": 47.1,
+     "sum_of_net_pct": -3770.1,
+     "closed_at_end_or_gone": 619,
+     "worst_5": [
+      {
+       "stock": "POLICYBZR",
+       "entry": "2026-09-22",
+       "exit": "2026-09-25",
+       "net_pct": -35.75
+      },
+      {
+       "stock": "RELINFRA",
+       "entry": "2025-12-19",
+       "exit": "2026-02-20",
+       "net_pct": -33.14
+      },
+      {
+       "stock": "YATRA",
+       "entry": "2026-02-13",
+       "exit": "2026-02-25",
+       "net_pct": -32.38
+      },
+      {
+       "stock": "WEL",
+       "entry": "2026-08-24",
+       "exit": "2026-08-28",
+       "net_pct": -29.76
+      },
+      {
+       "stock": "HCC",
+       "entry": "2025-12-03",
+       "exit": "2025-12-08",
+       "net_pct": -25.44
+      }
+     ],
+     "by_state": {
+      "helping": {
+       "trades": 4233,
+       "mean_net_excess_pct": -0.654
+      },
+      "hurting": {
+       "trades": 2633,
+       "mean_net_excess_pct": -0.488
+      },
+      "mixed": {
+       "trades": 4652,
+       "mean_net_excess_pct": -0.464
+      }
+     },
+     "by_year": {
+      "2025": {
+       "trades": 4670,
+       "mean_net_excess_pct": -0.61
+      },
+      "2026": {
+       "trades": 6848,
+       "mean_net_excess_pct": -0.492
+      }
+     },
+     "mean_net_excess_range90_pct": [
+      -0.598,
+      -0.383
+     ]
+    },
+    "EQUAL_strong": {
+     "not_entered_locked_or_missing_open": 13,
+     "trades": 11572,
+     "mean_net_pct": -0.33,
+     "mean_net_excess_pct": -0.539,
+     "middle_net_pct": -2.302,
+     "made_money_per_100": 26.0,
+     "avg_days_held": 12.2,
+     "middle_days_held": 8.0,
+     "trades_per_stock_year": 9.62,
+     "time_in_market_pct": 47.0,
+     "sum_of_net_pct": -3824.3,
+     "closed_at_end_or_gone": 619,
+     "worst_5": [
+      {
+       "stock": "POLICYBZR",
+       "entry": "2026-09-22",
+       "exit": "2026-09-25",
+       "net_pct": -35.75
+      },
+      {
+       "stock": "RELINFRA",
+       "entry": "2025-12-19",
+       "exit": "2026-02-20",
+       "net_pct": -33.14
+      },
+      {
+       "stock": "YATRA",
+       "entry": "2026-02-13",
+       "exit": "2026-02-25",
+       "net_pct": -32.38
+      },
+      {
+       "stock": "WEL",
+       "entry": "2026-08-24",
+       "exit": "2026-08-28",
+       "net_pct": -29.76
+      },
+      {
+       "stock": "HCC",
+       "entry": "2025-12-03",
+       "exit": "2025-12-08",
+       "net_pct": -25.44
+      }
+     ],
+     "by_state": {
+      "helping": {
+       "trades": 4249,
+       "mean_net_excess_pct": -0.657
+      },
+      "hurting": {
+       "trades": 2651,
+       "mean_net_excess_pct": -0.487
+      },
+      "mixed": {
+       "trades": 4672,
+       "mean_net_excess_pct": -0.462
+      }
+     },
+     "by_year": {
+      "2025": {
+       "trades": 4684,
+       "mean_net_excess_pct": -0.613
+      },
+      "2026": {
+       "trades": 6888,
+       "mean_net_excess_pct": -0.489
+      }
+     },
+     "mean_net_excess_range90_pct": [
+      -0.593,
+      -0.382
+     ]
+    }
+   },
+   "differences_pct": {
+    "ML_swing minus EQUAL": [
+     -0.008,
+     -0.038,
+     0.025
+    ],
+    "ML_swing minus EMA20": [
+     0.017,
+     -0.02,
+     0.055
+    ],
+    "ML_swing minus SUPERTREND": [
+     0.038,
+     -0.702,
+     0.789
+    ],
+    "EQUAL minus EMA20": [
+     0.025,
+     -0.012,
+     0.059
+    ],
+    "ML_default minus EQUAL": [
+     -0.0,
+     -0.036,
+     0.034
+    ]
+   },
+   "second_route": {
+    "stocks": [
+     "NOVAAGRI",
+     "OAL",
+     "NYKAA",
+     "NV20IETF",
+     "NV20BEES",
+     "NV20"
+    ],
+    "mismatches": {},
+    "stock_sessions_compared": 2094
+   }
+  }
+ }
+}
