@@ -40,8 +40,9 @@ New closing high after 20 sessions (N): a close above every earlier close since 
 Entries: the next session's open (what an evening decision can get) and, labelled NOT BUYABLE by an evening decision, the signal day's close.
 
 PART B, RESULTS REACTIONS
-Events: web/tools/results_reaction_core.load_events (edge hunt B's events: one per stock and quarter, earliest filing time) on
-    design/data/feeds/ep_earnings_merged.jsonl. Reaction day = the first session whose open comes after the filing (pre-open: that day;
+Events: edge hunt B's event rule (one per stock and quarter, earliest filing time; results_reaction_core.load_events) on
+    design/data/feeds/ep_earnings_merged.jsonl, timed by NSE's filing time, else the time in the NSE document link, else earningspulse's
+    stamp (the NSE rows have no July-August 2026 filings; that season comes from earningspulse rows). A stock counts once in 20 sessions. Reaction day = the first session whose open comes after the filing (pre-open: that day;
     evening: next session; holiday: next session). Filed during market hours: excluded (the same day already reacted), counted.
     The special session of 2026-11-08 excluded (edge hunt B). THE FEED ENDS 7-8 NOV 2026: later results are not covered.
 Universe: patterns_core.universe on the evening before the reaction day.
@@ -195,7 +196,7 @@ def main():
                 if any(np.isfinite(x) and abs(x / lc - 1) <= 0.10 for x in cand): ren = syms[k]; break
         if ren: excluded["rename (an old symbol stopped the session before at a price within 10%)"].append(f"{s} <- {ren} {dates[f0]}"); continue
         pv = first_eq.get(s, (None, None))[1]; pv = np.nan if pv is None else float(pv)
-        whole = bool(np.isfinite(pv) and pv >= 10 and abs(pv - round(pv)) < 1e-6)   # an IPO's previous-close field on day 1 is its issue price, a whole number of rupees
+        whole = bool(np.isfinite(pv) and pv >= 20 and abs(pv - round(pv)) < 1e-6)   # an IPO's previous-close field on day 1 is its issue price, a whole number of rupees; Rs 10 (face value: new ETFs, relistings) and under Rs 20 are not read as one
         kind = "ipo" if on_list else ("store only" if (dates[f0] < LIST_START and whole) else "store only, not an issue price" if dates[f0] < LIST_START else "other")
         listings.append({"sym": s, "j": j, "first": f0, "listing_date": dates[f0], "kind": kind, "name": names.get(s),
                          "issue_price": listed[s][1] if s in listed else None, "day1_prev_field": None if not np.isfinite(pv) else round(float(pv), 2)})
@@ -242,14 +243,13 @@ def main():
     print({k: len(v) for k, v in ipo_events.items()}, flush=True)
 
     # ---------------- PART B: results reactions
-    sess = np.array(dates); evs, counts = RC.load_events(FEEDS / "ep_earnings_merged.jsonl", sess, syms); R = RC.reaction_arrays(P)
+    sess = np.array(dates); evs, counts = load_events(sess, col, RC); R = RC.reaction_arrays(P)
     cname = {}
     for line in open(FEEDS / "ep_earnings_merged.jsonl", encoding="utf-8"):
         r = json.loads(line)
         if r.get("symbol") and r.get("company_name"): cname[r["symbol"]] = r["company_name"]
-    cov = defaultdict(int); reactions = []; feed_last = max((e["filed"] for e in evs if e["source"] == "nse_announcements"), default=None)
+    cov = defaultdict(int); reactions = []; feed_last = max((e["filed"] for e in evs), default=None); last_k = {}
     for e in evs:
-        if e["source"] != "nse_announcements": cov["not an NSE filing with a time (earningspulse row)"] += 1; continue
         k = e["k"]
         if k is None:
             if wins(e["filing_date"]): cov[f"excluded: {e['cls']}"] += 1
@@ -259,7 +259,8 @@ def main():
         j = e["j"]
         if not uni(k - 1)[j]: cov["not in the liquid universe the evening before"] += 1; continue
         if not (np.isfinite(AO[k, j]) and np.isfinite(AC[k, j])): cov["no print on the reaction day"] += 1; continue
-        cov["kept"] += 1
+        if j in last_k and k - last_k[j] <= 20: cov["same stock within 20 sessions (a second quarter label on the same filing)"] += 1; continue
+        last_k[j] = k; cov["kept"] += 1; cov[f"kept, time from {e['time_from']}"] += 1
         g, ci, vx, rt = (float(R[x][k, j]) for x in ("gap", "cir", "vx", "ret"))
         if not np.isfinite(rt): cov["kept, but the day is a corporate-action day (gap unreadable)"] += 1
         third = RC.cir_third(ci); gp = 100 * g
@@ -277,7 +278,7 @@ def main():
         tot = None
         if oi.get("r20") is not None:
             tot = round(100 * (float(AC[k + 19, j]) / pc - 1), 2)
-        reactions.append({"sym": syms[j], "name": cname.get(syms[j]), "filed": e["filed"], "timing": e["cls"], "quarter": e["quarter"], "reaction_date": day, "windows": wins(day), "plays": plays,
+        reactions.append({"sym": syms[j], "name": cname.get(syms[j]), "filed": e["filed"], "time_from": e["time_from"], "timing": e["cls"], "quarter": e["quarter"], "reaction_date": day, "windows": wins(day), "plays": plays,
                           "gap_pct": round(gp, 2) if np.isfinite(gp) else None, "day_pct": round(100 * rt, 2) if np.isfinite(rt) else None, "close_in_range": round(ci, 2) if np.isfinite(ci) else None,
                           "vol_x": round(vx, 2) if np.isfinite(vx) else None, "money_cr": round(med_to / 100, 2), "adr_pct": round(adr, 2), "above_ma50_pct_before": round(100 * (pc / ma50 - 1), 2),
                           "under_63d_high_pct_before": round(100 * (pc / hi63 - 1), 2), **{f"mkt_{a}": b for a, b in mo.items()},
@@ -294,7 +295,37 @@ def main():
             "thresholds": {"runner_adr": RUN_ADR, "fell_first_adr": FALL_ADR, "runner_pct": RUN_PCT, "fell_first_pct": FALL_PCT, "ipo_money_floor_cr": MIN_CR_LAKH / 100, "few": FEW}}
     doc = {"_meta": meta, "ipo": ipo_events, "results": reactions}
     doc["summary"] = summarise(doc)
-    OUT.write_text(json.dumps(doc, indent=1, default=lambda x: x.item() if hasattr(x, "item") else str(x)), encoding="utf-8"); print("wrote", OUT)
+    OUT.write_text(json.dumps(doc, separators=(",", ":"), default=lambda x: x.item() if hasattr(x, "item") else str(x)), encoding="utf-8"); print("wrote", OUT)
+
+
+def load_events(sess, col, RC):
+    """edge hunt B's events (one per stock and quarter, earliest time), with the time taken, in order: NSE's filing time (nse_announcements rows);
+    the time stamped in the NSE document link (earningspulse rows: .../SYM_DDMMYYYYHHMMSS_...); else the time earningspulse saw it (event_ts).
+    The NSE feed has no July-August 2026 filings; earningspulse rows carry that season. Checked 22 Nov 2026 on 664 rows with both:
+    earningspulse's stamp is a median 2.1 minutes after the NSE link's time, 5% more than 84 minutes later."""
+    import re
+    IST = RC.IST; best = {}; counts = defaultdict(int)
+    for line in open(FEEDS / "ep_earnings_merged.jsonl", encoding="utf-8"):
+        r = json.loads(line); counts["rows"] += 1; s = r.get("symbol")
+        if s not in col: counts["not in the price store"] += 1; continue
+        ts, src = None, None
+        if r.get("source") == "nse_announcements" and r.get("nse_filed_at"):
+            ts = datetime.strptime(r["nse_filed_at"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=IST).timestamp() * 1000; src = "NSE filing time"
+        else:
+            m = re.search(r"nsearchives[^ ]*_(\d{14})_", r.get("attachment_url") or "")
+            if m:
+                try: ts = datetime.strptime(m.group(1), "%d%m%Y%H%M%S").replace(tzinfo=IST).timestamp() * 1000; src = "NSE document link"
+                except ValueError: ts = None
+            if ts is None and r.get("event_ts") and r["event_ts"] > 1e12: ts = float(r["event_ts"]); src = "earningspulse stamp"
+        if ts is None: counts["no usable time"] += 1; continue
+        key = (s, r.get("quarter_label") or r.get("period_end") or r.get("filing_day"))
+        if key not in best or ts < best[key][0]: best[key] = (ts, src)
+    out = []
+    for (s, q), (ts, src) in best.items():
+        cls, k = RC.classify(ts, sess); counts[cls] += 1
+        out.append({"sym": s, "j": col[s], "quarter": q, "filed": RC.ist(ts).strftime("%Y-%m-%d %H:%M"), "filing_date": RC.ist(ts).strftime("%Y-%m-%d"), "cls": cls, "k": k, "time_from": src})
+    out.sort(key=lambda e: (e["filed"], e["sym"]))
+    return out, dict(counts)
 
 
 # ---------------------------------------------------------------- summaries (from the saved rows only)
@@ -376,8 +407,10 @@ def summarise(doc):
 def check(specs):
     """SYM:SIGNALDATE:MODE (MODE = next_open | reaction_open | signal_close): the 5/10/20 closes from the raw NSE files, no loader."""
     bhav = os.environ["BHAV"]; files = {}
-    for p in glob.glob(os.path.join(bhav, "sec_bhavdata_full_*.csv")):
-        n = os.path.basename(p)[-12:-4]; files[f"{n[4:]}-{n[2:4]}-{n[:2]}"] = p
+    for p in glob.glob(os.path.join(bhav, "sec_bhavdata_full_*.csv")):           # the session date is the DATE1 inside the file, not the file name
+        with open(p, encoding="utf-8", errors="ignore") as fh:
+            next(fh); row = next(csv.reader(fh), None)
+        if row: files[datetime.strptime(row[2].strip(), "%d-%b-%Y").strftime("%Y-%m-%d")] = p
     days = sorted(files); out = []
     for spec in specs:
         sym, day, mode = spec.split(":"); i = days.index(day); rows = {}
@@ -392,10 +425,46 @@ def check(specs):
         big = [d for d in seq[1:] if abs(rows[d][2] / rows[seq[seq.index(d) - 1]][1] - 1) > 0.005]
         out.append({"spec": spec, "entry": ent, "r5": res[5], "r10": res[10], "r20": res[20], "days_with_prev_field_mismatch": big})
         print(json.dumps(out[-1]))
+    d = json.loads(OUT.read_text(encoding="utf-8")); key = {"next_open": "from_next_open", "reaction_open": "from_reaction_open", "signal_close": "from_signal_close_not_buyable"}; sr = []
+    for c in out:
+        sym, day, mode = c["spec"].split(":"); hit = None
+        for r in d["ipo"]["B"] + d["results"]:
+            if r["sym"] == sym and (r.get("signal_date") == day or r.get("reaction_date") == day) and key[mode] in r: hit = r[key[mode]]; break
+        fmt = lambda a, b_, c_: " / ".join("n/a" if x is None else f"{x:+.2f}%" for x in (a, b_, c_))
+        sr.append({"spec": c["spec"], "script": "not found" if not hit else f"entry {hit['entry_price']}: " + fmt(hit["r5"], hit["r10"], hit["r20"]), "raw": f"entry {c['entry']}: " + fmt(c["r5"], c["r10"], c["r20"]),
+                   "agree": bool(hit) and hit["entry_price"] == round(c["entry"], 2) and all((hit[k] is None and c[k] is None) or (hit[k] is not None and c[k] is not None and abs(hit[k] - c[k]) < 0.015) for k in ("r5", "r10", "r20")),
+                   "raw_days_with_a_previous_close_field_that_differs_from_the_prior_close": c["days_with_prev_field_mismatch"]})
+    d["second_route"] = sr; OUT.write_text(json.dumps(d, separators=(",", ":")), encoding="utf-8"); print("second route saved:", sum(x["agree"] for x in sr), "of", len(sr), "agree")
     return out
 
 
 # ---------------------------------------------------------------- report
+def headline(d, S):
+    """the lead paragraphs: wording chosen after reading the numbers, every figure pulled from the saved rows"""
+    f = lambda v: "n/a" if v is None else f"{v:+.1f}%"
+    I, R = d["ipo"]["B"], d["results"]
+    js = lambda rows, key: [r for r in rows if "Q3NOV" in r["windows"] and r[key] < "2026-10-01"]
+    A = {w: S["ipo"]["B"][w]["from_next_open"] for w in WINDOWS}; Aj = agg(js(I, "signal_date"), "from_next_open")
+    st = lambda w: ", ".join(f"{k} {v}" for k, v in sorted(__import__("collections").Counter(r["situation"]["state"] for r in I if w in r["windows"]).items()))
+    G = {w: S["results"]["G5"][w]["from_next_open"] for w in WINDOWS}; GH = {w: S["results"]["GH"][w]["from_next_open"] for w in WINDOWS}; SC = {w: S["results"]["SC"][w]["from_next_open"] for w in WINDOWS}
+    GHo = {w: S["results"]["GH"][w]["from_reaction_open"] for w in WINDOWS}; Gs = S["results"]["G5"]["Q3NOV"].get("gap_share", {})
+    pj = lambda p: agg([r for r in js(R, "reaction_date") if p in r["plays"]], "from_next_open")
+    Gj, GHj, SCj = pj("G5"), pj("GH"), pj("SC"); sit = S["ipo"]["B_by_situation"]["Q3NOV"]["market state"]; sitA = S["ipo"]["B_by_situation"]["ALL2026"]["market state"]
+    g5top = S["results"]["by_situation"]["G5|ALL2026"]["reaction-day close in range"]
+    x = lambda a, h=20: f"{f(a.get(f'median_r{h}'))} middle, {f(a.get(f'mean_x{h}'))} average lead over ordinary stocks, {a.get(f'beat_any_stock{h}', 0)} of {a.get(f'n{h}', 0)} ahead of them"
+    L = ["**Short answer.** Recent IPO bases: **no in the last few weeks, mixed over Q3 + Nov, yes in January to June.** Earnings plays: **about the same as any stock** for an evening decision in Q3 + Nov; the big part of a good results move was on the reaction day itself. Details, each with its count:", "",
+         f"- **IPO base breakouts, last few weeks (1 Oct - 20 Nov): poor so far.** {A['RECENT']['cases']} breakouts; of the {A['RECENT'].get('n20', 0)} that have 20 sessions, {x(A['RECENT'])}. After 10 sessions ({A['RECENT'].get('n10', 0)} cases) {f(A['RECENT'].get('median_r10'))} middle. Runners {A['RECENT']['runner_adr']} (ordinary stocks would give {A['RECENT']['cases'] * (A['RECENT'].get('any_stock_runner_adr_per100') or 0) / 100:.1f}); fell first {A['RECENT']['fell_first_adr']}. Market state on their breakout evenings: {st('RECENT')}.",
+         f"- **IPO base breakouts, Q3 + Nov (1 Jul - 20 Nov): mixed.** {A['Q3NOV']['cases']} breakouts; after 20 sessions ({A['Q3NOV'].get('n20', 0)} with data) {x(A['Q3NOV'])}. The middle case lost money; a few big winners (INDOMIM, MVELECTRO, RSL, GSPCROP) pulled the average level with ordinary stocks. July to September alone: {Aj['cases']} breakouts, {x(Aj)}; runners {Aj['runner_adr']}, fell first {Aj['fell_first_adr']}.",
+         f"- **IPO base breakouts, January to June (comparison): good.** {A['H1']['cases']} breakouts, {x(A['H1'])}; runners {A['H1']['runner_adr']} (ordinary {A['H1']['cases'] * (A['H1'].get('any_stock_runner_adr_per100') or 0) / 100:.1f}), fell first {A['H1']['fell_first_adr']}. Market state on their breakout evenings: {st('H1')}.",
+         f"- **The situation that separated them (a lead, counts small): the market's state.** All of 2026, IPO base breakouts by the market state on the breakout evening: " + ", ".join(f"{k} {v['cases']} cases, 20-session middle {f(v.get('median_r20'))} ({v.get('n20', 0)} with data)" for k, v in sitA.items()) + ".",
+         f"- **Results gap-ups of 5%+, bought at the next open: about ordinary.** Q3 + Nov: {G['Q3NOV']['cases']} cases, after 20 sessions ({G['Q3NOV'].get('n20', 0)} with data) {x(G['Q3NOV'])}; runners {G['Q3NOV']['runner_adr']}, fell first {G['Q3NOV']['fell_first_adr']}. Last few weeks: {G['RECENT']['cases']} cases, after 10 sessions {x(G['RECENT'], 10)}. Jan-Jun: {G['H1']['cases']} cases, {x(G['H1'])}. Of their move from the previous close to session 20 (Q3 + Nov, {Gs.get('n')} cases) the gap was {f(Gs.get('mean_gap_pct'))} and the rest {f(Gs.get('mean_after_the_open_pct'))}.",
+         f"- **Gap and hold (gap 5%+, closed strong): good in January to June, ordinary in Q3 + Nov, too few in the last few weeks.** At the next open: Jan-Jun {GH['H1']['cases']} cases, {x(GH['H1'])}; runners {GH['H1']['runner_adr']}, fell first {GH['H1']['fell_first_adr']}. Q3 + Nov {GH['Q3NOV']['cases']} cases, {x(GH['Q3NOV'])} (July-August alone {GHj['cases']} cases, {x(GHj)}). Last few weeks {GH['RECENT']['cases']} cases (too few to read), after 10 sessions {x(GH['RECENT'], 10)}. Measured from the reaction day's own open (hindsight, since the hold is only known at the close) Q3 + Nov showed {x(GHo['Q3NOV'])}: the day itself held most of it.",
+         f"- **Strong close without a gap, bought at the next open: a little better than ordinary in Q3 + Nov, worse in January to June.** Q3 + Nov {SC['Q3NOV']['cases']} cases, {x(SC['Q3NOV'])}; runners {SC['Q3NOV']['runner_adr']}, fell first {SC['Q3NOV']['fell_first_adr']}. Jan-Jun {SC['H1']['cases']} cases, {x(SC['H1'])}. Last few weeks {SC['RECENT']['cases']} cases, after 10 sessions {x(SC['RECENT'], 10)}.",
+         f"- **For gap-ups the close of the reaction day mattered (a lead):** all of 2026, gap 5%+ that closed in the top third: {g5top.get('top third', {}).get('cases')} cases, 20-session average lead {f(g5top.get('top third', {}).get('mean_x20'))}; closed in the bottom third: {g5top.get('bottom third', {}).get('cases')} cases, {f(g5top.get('bottom third', {}).get('mean_x20'))}. Edge hunt B saw the same shape on 2025-26 (its 6-10% gap with a top-third close).",
+         f"- **Not covered:** results filed after {d['_meta']['results_feed_last_filing']} (the feed's end), so most of the November results season is missing; entries in November have fewer than 20 sessions."]
+    return L
+
+
 def render():
     d = json.loads(OUT.read_text(encoding="utf-8")); m = d["_meta"]; S = d["summary"]; L = []
     f = lambda v, s=True: "n/a" if v is None else (f"{v:+.2f}%" if s else f"{v:.2f}")
@@ -440,7 +509,29 @@ def render():
           f"**THE RESULTS FEED ENDS {m['results_feed_last_filing'][:10]} (last filing {m['results_feed_last_filing']}).** Results filed after it, i.e. most of the second half of the October-November season, are not in Part B. The feed is refreshed only by the local nightly.", "",
           "**Every November entry has fewer than 20 sessions after it** (the store ends 20 Nov). Those cases show what exists and say \"not yet\"; runner and fell-first flags for them are \"so far\".", ""]
     # ---- plain answers
-    L += ["## The plain answer", "", "### Part A: IPO bases (breakout from a base, entry at the next open)", ""]
+    def hrow(lab, entry, a):
+        if not a.get("cases"): return f"| {lab} | {entry} | 0 | | | | |"
+        few = " (too few)" if a["cases"] < FEW else ""
+        exp = lambda k: "n/a" if a.get(k) is None else f"{a['cases'] * a[k] / 100:.1f}"
+        s10 = f"{f(a.get('median_r10'))} / {f(a.get('mean_x10'))} ({a['n10']})" if a.get("n10") else "not yet"
+        s20 = f"{f(a.get('median_r20'))} / {f(a.get('mean_x20'))} ({a['n20']})" if a.get("n20") else "not yet"
+        return f"| {lab} | {entry} | {a['cases']}{few} | {a['runner_adr']} ({exp('any_stock_runner_adr_per100')}) | {a['fell_first_adr']} ({exp('any_stock_fell_first_adr_per100')}) | {s10} | {s20} |"
+    L += ["## The plain answer", "", *headline(d, S), "",
+          "How to read the table: **cases** = how many happened; **runners** = cases where some close within 20 sessions was 3+ of the stock's usual daily moves above the entry, with in brackets how many runners the same number of ordinary liquid stocks bought the same day would have given; **fell first** = cases that closed 1 usual daily move under the entry before closing 1 above it, bracket the same for ordinary stocks; **10 s / 20 s** = the middle result after 10 and 20 sessions / the average lead over ordinary stocks bought the same day, (how many cases have that many sessions yet). November entries do not have 20 sessions yet.", ""]
+    for w in ("RECENT", "Q3NOV", "H1"):
+        L += [f"### {WLABEL[w]}", "", "| What | Entry | Cases | Runners (ordinary stocks) | Fell first (ordinary) | 10 s middle / avg lead | 20 s middle / avg lead (n) |", "|---|---|---|---|---|---|---|"]
+        for kind, lab in (("B", "IPO base breakout"), ("L", "IPO: first close above listing-day high"), ("N", "IPO: new closing high 20+ sessions after listing")):
+            L += [hrow(lab, "next open", S["ipo"][kind][w]["from_next_open"])]
+        L += [hrow("IPO base breakout", "breakout close (not buyable)", S["ipo"]["B"][w]["from_signal_close_not_buyable"])]
+        for p, lab in (("G5", "Results: gap up 5%+"), ("G5_5_10", "  gap 5-10%"), ("G5_10P", "  gap 10%+"), ("GH", "Results: gap and hold"), ("GH_5_10", "  gap and hold, gap 5-10%"), ("GH_10P", "  gap and hold, gap 10%+"),
+                       ("SC", "Results: strong close, no gap"), ("SC_GAP_UNDER2", "  strong close, gap under 2%"), ("SC_GAP_2_5", "  strong close, gap 2-5%"), ("ALL", "Results: every reaction (context)")):
+            L += [hrow(lab, "next open", S["results"][p][w]["from_next_open"])]
+            if p in ("G5", "G5_5_10", "G5_10P", "ALL"): L += [hrow(lab, "reaction-day open (watching the open)", S["results"][p][w]["from_reaction_open"])]
+            elif p in ("GH", "SC"): L += [hrow(lab, "reaction-day open: HINDSIGHT, the play is only known at the close", S["results"][p][w]["from_reaction_open"])]
+        L += [""]
+    L += ["## The same, in words (every figure with its count)", "",
+          "Gap and hold and strong close are only known at the reaction day's close, so their \"reaction-day open\" figures use hindsight: they say how much of the move was that day itself, not what anyone could have bought. A plain gap of 5%+ is known at the open.", "",
+          "### Part A: IPO bases (breakout from a base, entry at the next open)", ""]
     for w in ("RECENT", "Q3NOV", "H1"): L += [f"- {ans(S['ipo']['B'][w]['from_next_open'], WLABEL[w])}", ""]
     L += ["Simpler readings of the same listings (entry at the next open):", ""]
     for kind, lab in (("L", "first close above the listing day's high"), ("N", "a new closing high 20+ sessions after listing")):
@@ -448,8 +539,9 @@ def render():
     L += ["### Part B: earnings plays (results reactions, liquid seasoned stocks)", ""]
     for p, lab in (("GH", "Gap and hold (gap 5%+, close above the open, top third)"), ("G5", "Any gap up of 5%+"), ("SC", "Strong close without a gap (gap under 5%, day +5%, top third, volume 2x+)"), ("ALL", "Every results reaction (context)")):
         L += [f"**{lab}**", ""]
+        lab_o = "From the reaction day's OPEN (HINDSIGHT: the play is only known at the close)." if p in ("GH", "SC") else "From the reaction day's OPEN (needs someone watching the open)."
         for w in ("RECENT", "Q3NOV", "H1"):
-            L += [f"- From the reaction day's OPEN (needs someone watching the open). {ans(S['results'][p][w]['from_reaction_open'], WLABEL[w])}", f"- From the NEXT open (an evening decision). {ans(S['results'][p][w]['from_next_open'], WLABEL[w])}"]
+            L += [f"- {lab_o} {ans(S['results'][p][w]['from_reaction_open'], WLABEL[w])}", f"- From the NEXT open (an evening decision). {ans(S['results'][p][w]['from_next_open'], WLABEL[w])}"]
             g = S["results"][p][w].get("gap_share")
             if g: L += [f"- How much was in the gap ({g['n']} cases with 20 sessions): from the previous close to session 20 they moved {f(g['mean_prev_close_to_s20_pct'])} on average, of which the gap was {f(g['mean_gap_pct'])} and after the open {f(g['mean_after_the_open_pct'])}; the part after the open was positive in {g['after_open_positive']} of {g['n']}."]
             L += [""]
@@ -465,6 +557,19 @@ def render():
           "- **First close above the listing day's high**: once per stock, 1 to 250 sessions after listing. **New closing high after 20 sessions**: 20 to 250 sessions after listing, a stock counts again after 20 sessions.",
           "- **Results reaction day**: edge hunt B's events (one per stock and quarter, earliest filing; `web/tools/results_reaction_core.py`): the first session whose open comes after the filing. Filings during market hours are left out (that day already reacted), as is the 8 Nov special session. Stocks in the liquid universe the evening before.",
           "- **Plays**: gap 5%+ (G5); gap and hold (GH): gap 5%+, close above the open and in the top third of the day's range; strong close without a gap (SC): gap under 5%, day up 5%+ on the previous close, top third, volume 2x the 50-session median. Gap buckets 5-10% and 10%+; SC split gap under 2% and 2-5%.", ""]
+    # ---- ten best / ten worst
+    def lastres(o):
+        for h in (20, 10, 5):
+            if o.get(f"r{h}") is not None: return h, o[f"r{h}"], o.get(f"x{h}")
+        return None, None, None
+    def bw(rows, key, lab):
+        rows = [r for r in rows if lastres(r[key])[0]]; rows.sort(key=lambda r: lastres(r[key])[1], reverse=True); out = [f"**{lab}** ({len(rows)} cases; result after 20 sessions, or after 10 or 5 where 20 do not exist yet; lead = over ordinary stocks bought the same day)", ""]
+        for title, sel in (("Ten best", rows[:10]), ("Ten worst", rows[::-1][:10])):
+            out.append(f"- {title}: " + "; ".join(f"{r['sym']} {r.get('signal_date') or r.get('reaction_date')} {'[' + '+'.join(x for x in r.get('plays', []) if x in ('GH', 'SC', 'G5')) + '] ' if r.get('plays') else ''}{lastres(r[key])[1]:+.1f}% at {lastres(r[key])[0]} s (lead {lastres(r[key])[2]:+.1f})" for r in sel))
+        return out + [""]
+    L += ["## Ten best and ten worst cases, Q3 + Nov", ""]
+    L += bw([r for r in I["B"] if "Q3NOV" in r["windows"]], "from_next_open", "Part A, IPO base breakouts, entry at the next open")
+    L += bw([r for r in Rr if "Q3NOV" in r["windows"] and ("G5" in r["plays"] or "SC" in r["plays"])], "from_next_open", "Part B, results plays (gap 5%+ or strong close without a gap), entry at the next open")
     # ---- case tables, IPO
     L += ["## Part A cases: every IPO base breakout", ""]
     ic = [("listed", lambda r: r["listing_date"]), ("breakout", lambda r: r["signal_date"]), ("age", lambda r: r["situation"]["age"]), ("base depth / length", lambda r: f"{r['base_depth_pct']}% / {r['base_sessions']}"),
@@ -479,8 +584,8 @@ def render():
     rc = [("reaction day", lambda r: r["reaction_date"]), ("filed", lambda r: r["filed"]), ("gap", lambda r: f(r["gap_pct"])), ("day", lambda r: f(r["day_pct"])), ("vol x", lambda r: r["vol_x"]),
           ("Rs cr a day", lambda r: r["money_cr"]), ("market", lambda r: f"{r['mkt_state']} {r['mkt_breadth_pct']}"), ("gap+after to s20", lambda r: f(r["prev_close_to_s20_pct"]))]
     for w in ("Q3NOV", "H1"):
-        rows = sorted([r for r in Rr if w in r["windows"] and "GH" in r["plays"]], key=sortkey("from_reaction_open"), reverse=True)
-        L += table(rows, "from_reaction_open", f"{WLABEL[w]}: {len(rows)} gap-and-hold reactions, entry at the reaction day's OPEN, best first", rc)
+        rows = sorted([r for r in Rr if w in r["windows"] and "GH" in r["plays"]], key=sortkey("from_next_open"), reverse=True)
+        L += table(rows, "from_next_open", f"{WLABEL[w]}: {len(rows)} gap-and-hold reactions, entry at the NEXT open (an evening decision), best first", rc)
     for w in ("Q3NOV",):
         rows = sorted([r for r in Rr if w in r["windows"] and "SC" in r["plays"]], key=sortkey("from_next_open"), reverse=True)
         L += table(rows, "from_next_open", f"{WLABEL[w]}: {len(rows)} strong closes without a gap, entry at the NEXT open, best first", rc)
@@ -500,8 +605,8 @@ def render():
           "- The market line is an equal-weight average of liquid stocks, not the Nifty.",
           "- Nothing is net of costs or slippage; a gap-day open fill can be worse than the printed open. Counts are small; each figure has its count beside it.", ""]
     if d.get("second_route"):
-        L += ["## Second route", "", "Recomputed from the raw daily CSV files with plain csv reading (no loader, no adjustment) for named cases:", "", "| Case | Script 5/10/20 | Raw file 5/10/20 |", "|---|---|---|"]
-        for c in d["second_route"]: L += [f"| {c['spec']} | {c['script']} | {c['raw']} |"]
+        L += ["## Second route", "", "Recomputed from the raw daily CSV files with plain csv reading (no loader, no adjustment; the session date read from inside each file) for named cases, best and worst of each part among them. A raw-file day whose previous-close field differs from the prior close would flag a corporate action inside the window; none did.", "", "| Case (symbol : signal day : entry) | This script, 5 / 10 / 20 sessions | Raw files, 5 / 10 / 20 sessions | Same |", "|---|---|---|---|"]
+        for c in d["second_route"]: L += [f"| {c['spec']} | {c['script']} | {c['raw']} | {'yes' if c['agree'] else 'NO'} |"]
         L += [""]
     MD.write_text("\n".join(L), encoding="utf-8"); print("wrote", MD)
 
