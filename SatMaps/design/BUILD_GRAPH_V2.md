@@ -23,6 +23,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_O | AR | Edge hunt O: a model free to combine liquidity, gaps, footprints, strength, group and market situation, scored on unseen years; with the situation map | EDGE_HUNT_N | DONE |
 | EDGE_HUNT_P | AR | Edge hunt P: O2's market-state lead and the combination model on an older decade (2011-2020) | EDGE_HUNT_O | DONE |
 | EDGE_HUNT_Q | AR | Edge hunt Q: the tells before a short burst (2 to 5 sessions) | EDGE_HUNT_O | DONE |
+| EDGE_HUNT_R | AR | Edge hunt R: the TradingView ML composite indicator and the X-post checklists on NSE daily data | EDGE_HUNT_O | DONE |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
 | LAB_WHO_WHY_CARD | AR | LAB card for edge hunt J, and one calibration sentence on the patterns card | EDGE_HUNT_J | TODO |
 | LAYMAN_DESIGN_V3 | UX | Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md | V3_DATA_PAYLOADS, NAV_FIVE_PAGES | IN_PROGRESS |
@@ -336,6 +337,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### EDGE_HUNT_Q — Edge hunt Q: the tells before a short burst (2 to 5 sessions)
 
 - Both registered readings reported for the four outcomes; tells labelled leads.
+
+### EDGE_HUNT_R — Edge hunt R: the TradingView ML composite indicator and the X-post checklists on NSE daily data
+
+- Both parts run as registered; readings reported word for word; second-route checks listed.
 
 ### FINDINGS_ON_SCREENS — Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB)
 

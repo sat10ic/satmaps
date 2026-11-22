@@ -4953,6 +4953,28 @@
    "runs_on": "cloud"
   },
   {
+   "id": "EDGE_HUNT_R",
+   "title": "Edge hunt R: the TradingView ML composite indicator and the X-post checklists on NSE daily data",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_O"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_R_2026-11-23.md",
+    "design/EDGE_HUNT_R2_2026-11-23.md",
+    "design/EDGE_HUNT_R_PREREG_2026-11-23.md",
+    "design/data/edge_hunt_r1.json",
+    "design/data/edge_hunt_r2.json",
+    "tools/research/edge_hunt_r1.py",
+    "tools/research/edge_hunt_r2.py"
+   ],
+   "acceptance": "Both parts run as registered; readings reported word for word; second-route checks listed.",
+   "evidence": "Commits 68d0158 (registration), 51d3b56 (R1), b610ea1 (R2). R1 not shown here on both readings: composite -0.508% and -0.459% per trade against the average stock after cost, ranges below zero; vote accuracy 49.3-50.6%. R2a not shown here (pooled -0.2 runners in 100, -0.9 to 0.7); BASE reproduces O2 exactly.",
+   "runs_on": "cloud"
+  },
+  {
    "id": "DAILY_DATA_STUDIES_REPORT",
    "title": "One report of every study on the daily data, 12 to 22 Nov 2026 (owner request)",
    "phase": "AR",
