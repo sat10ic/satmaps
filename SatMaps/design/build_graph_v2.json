@@ -4841,6 +4841,39 @@
    "runs_on": "cloud"
   },
   {
+   "id": "RECENT_IPO_EARNINGS_CHECK",
+   "title": "Recent IPO bases and earnings plays: what happened, case by case (owner question 22 Nov 2026)",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_HUNT_O"
+   ],
+   "sources": [
+    "design/RECENT_IPO_EARNINGS_CHECK_2026-11-22.md",
+    "design/data/recent_ipo_earnings_check.json",
+    "tools/research/recent_ipo_earnings_check.py"
+   ],
+   "acceptance": "A case-by-case description with counts, tails and the market's state for the last few weeks, Q3 + Nov and January to June 2026; what is not covered is stated.",
+   "evidence": "Commit a9b2554. IPO base breakouts: last few weeks 22, the 9 with 20 sessions -12.7% middle, 0 of 9 ahead of ordinary stocks; Q3 + Nov 54, -3.8% middle, 17 of 40 ahead; January to June 60, +3.7% middle, 33 of 60 ahead. Results gap-ups 5%+ at the next open, Q3 + Nov 61 cases, +0.8% middle. Lead: market state on the breakout evening (hurting 19 cases -11.0% middle). Not covered: results filed after 2026-11-07 20:25.",
+   "runs_on": "cloud"
+  },
+  {
+   "id": "RESULTS_FEED_AFTER_8NOV",
+   "title": "Results filings after 8 November (alternate source: BSE announcements listing)",
+   "phase": "AR",
+   "priority": 2,
+   "status": "BLOCKED",
+   "deps": [],
+   "sources": [
+    "web/tools/fetch_bse_results.py",
+    "TASKS.md"
+   ],
+   "acceptance": "design/data/feeds/results_bse.jsonl holds the results filings for 2026-11-09 to 2026-11-20 with NSE symbols and times, unmatched names listed; the IPO and earnings check is re-run on them.",
+   "evidence": "BLOCKED (site, not proxy): with the host allowed and the owner's allow rule in place (22 Nov 2026), api.bseindia.com answered page 1 with HTTP 403 'Access Denied' from this cloud address; nothing written, nothing routed around. Runs on the local machine: python web/tools/fetch_bse_results.py --from 2026-11-09 --to 2026-11-20, or the local nightly.",
+   "runs_on": "local"
+  },
+  {
    "id": "COMBO_FORWARD_LANE",
    "title": "Forward paper lane: the combination model's 20 a night against the slow-strength 20, frozen before the first evening",
    "phase": "AR",

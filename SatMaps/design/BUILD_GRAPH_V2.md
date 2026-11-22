@@ -33,6 +33,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | POLY_READ_ENGINE | AR | Polymorphic read: market state, one playbook per stock, audited evidence and plan levels, built every cloud evening | STUDY_ASYM_MAP, STUDY_COMBINED_FACTORS | DONE |
 | POLY_READ_SCREEN | UX | Tonight's read screen: headline, market block, the board (playbooks x states), what to do tonight | POLY_READ_ENGINE, NAV_FIVE_PAGES | IN_PROGRESS |
 | RB_GEMINI_LEDGER | RB1 | [Haiku] Implementation-status ledger for every item in QUANT_EDGE_UPGRADE_SPEC, EDGE_ENGINE_RESEARCH_DESIGN, POLYMORPHIC_AI_STUDY and EGE §C Gemini additions: BUILT / PARTIAL / MISSING / TESTED-result, each mapped to a node | — | DONE |
+| RECENT_IPO_EARNINGS_CHECK | AR | Recent IPO bases and earnings plays: what happened, case by case (owner question 22 Nov 2026) | EDGE_HUNT_O | DONE |
 | SPECIAL_SESSION_HANDLING | DATA | Special sessions (Muhurat, Saturday/DR sessions): prices count, volume normals skip them, screens say so | — | IN_PROGRESS |
 | STUDY_ASYM_MAP | AR | Asymmetry map: every setup in units of its own risk (R), measured zero line, base rates, data-driven fund screen, portfolio stress; three leader forward lanes (13 Nov) | — | DONE |
 | STUDY_COMBINED_FACTORS | AR | Combined-factor study: stage, history of big moves, presence, ADR, base, right side, contraction; 43 pools tiered; combo_pool nightly | — | DONE |
@@ -78,6 +79,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | PRETRADE_EXANTE_CHECKLIST | P2 | Ex-ante checklist: five pre-09:15 fields (objective, thesis, counterparty, pre-mortem, auto risk checks) stored per plan | EGE_A | TODO |
 | RB_AUCTION_FIX | RB1 | [Sonnet] F&O closing-auction break (from 2026-08-03): LS / late-lift / LAST-vs-CLOSE / kyle features -> None for F&O rows after the switch, auction_close flag, separate post-switch definition; footprint.py, presence.py, features.py | — | DONE |
 | REG30_EXTRACT_PAYLOAD | AR | Reg 30 extraction JSON (order_value_cr, execution_months, is_binding_and_new, conditional_terms_found) published to web/public/data with a row count | REG30_ARCHIVE_EXTRACTOR, REG30_DRIFT_STUDY | TODO |
+| RESULTS_FEED_AFTER_8NOV | AR | Results filings after 8 November (alternate source: BSE announcements listing) | — | BLOCKED |
 | RESULTS_GROWTH_DOCS | FEED | Results PDFs: YoY / QoQ sales, operating profit (EBITDA) and PAT growth from NSE filings (owner decision 1, 14 Nov) | — | BLOCKED |
 | RISK_DAY_LOCK_GUARD | PE-A | Day-lock guard: minus 2R day lock and 12:00 off-list lock as payload fields with a HOLDINGS sentence | PE_SURVIVAL | TODO |
 | RS_GROUP_STRENGTH | AR | Stock strength x group strength study | — | DONE |
@@ -383,6 +385,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 
 - every item has a row with file:line evidence; counts in = out; MISSING items attached to a node
 
+### RECENT_IPO_EARNINGS_CHECK — Recent IPO bases and earnings plays: what happened, case by case (owner question 22 Nov 2026)
+
+- A case-by-case description with counts, tails and the market's state for the last few weeks, Q3 + Nov and January to June 2026; what is not covered is stated.
+
 ### SPECIAL_SESSION_HANDLING — Special sessions (Muhurat, Saturday/DR sessions): prices count, volume normals skip them, screens say so
 
 - special_sessions.json calendar; every volume/turnover/range window in panel, footprint, features, build_* and teachers skips special-session bars (synthetic test per family); TRADED_CLOCK skips them; freshness carries the flag; HonestyLine and phase ticks show it on screen; the 8 Nov 2026 row ingested without changing any 20-session normal.
@@ -583,6 +589,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### REG30_EXTRACT_PAYLOAD — Reg 30 extraction JSON (order_value_cr, execution_months, is_binding_and_new, conditional_terms_found) published to web/public/data with a row count
 
 - web/public/data holds a Reg 30 extraction JSON with the four named fields and a row count, and the web app loads that file.
+
+### RESULTS_FEED_AFTER_8NOV — Results filings after 8 November (alternate source: BSE announcements listing)
+
+- design/data/feeds/results_bse.jsonl holds the results filings for 2026-11-09 to 2026-11-20 with NSE symbols and times, unmatched names listed; the IPO and earnings check is re-run on them.
 
 ### RESULTS_GROWTH_DOCS — Results PDFs: YoY / QoQ sales, operating profit (EBITDA) and PAT growth from NSE filings (owner decision 1, 14 Nov)
 

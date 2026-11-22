@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Results filings from BSE's public corporate-announcements listing (22 Nov 2026), an alternate source for the days the NSE-derived feed does not cover.
 
-NOT YET RUN from the cloud: the host is allowed in the cloud environment (owner approved 22 Nov) but this session's permission system refused the request itself.
-Run it on the local machine, or in the cloud once the owner adds an allow rule for it. Nothing here places orders or logs in anywhere.
+RUN FROM THE CLOUD ON 22 NOV 2026 AND REFUSED BY THE SITE: with the host allowed in the cloud environment and the owner's allow rule for this one command in place, BSE's own
+servers answered the first page with HTTP 403 "Access Denied" (an HTML page, not the session's network proxy). Nothing was written and nothing was retried or routed
+around. Run it on the local machine. Nothing here places orders or logs in anywhere.
 
 What it does: asks api.bseindia.com for announcements in the "Result" category between two dates, one page at a time with a pause between pages (public
 listing, no login), keeps each filing's company, BSE code, headline and dissemination time, maps the company to its NSE symbol by name using the company names
@@ -13,7 +14,7 @@ sends a browser-style header, which the site requires.
 Usage, from SatMaps/: python3 web/tools/fetch_bse_results.py --from 2026-11-09 --to 2026-11-20 [--pause 2.5] [--max-pages 80]
 Then: tools that read results events can add rows of results_bse.jsonl whose symbol and time are present (field names match the NSE-derived feed: symbol,
 company_name, source="bse_announcements", nse_filed_at = the BSE dissemination time, filing_day)."""
-import json, re, sys, time, urllib.parse, urllib.request
+import json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; FEEDS = ROOT / "design" / "data" / "feeds"; OUT = FEEDS / "results_bse.jsonl"; META = FEEDS / "results_bse.meta.json"
@@ -37,7 +38,10 @@ def name_map():
 
 def page(d0, d1, n):
     q = urllib.parse.urlencode({"pageno": n, "strCat": "Result", "subcategory": "-1", "strPrevDate": d0.strftime("%Y%m%d"), "strToDate": d1.strftime("%Y%m%d"), "strSearch": "P", "strScrip": "", "strType": "C"})
-    with urllib.request.urlopen(urllib.request.Request(URL + "?" + q, headers=HEAD), timeout=40) as r: return json.loads(r.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(URL + "?" + q, headers=HEAD), timeout=40) as r: return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:  # say who refused (the site or the session's network proxy) and stop; nothing is retried or routed around
+        raise SystemExit(f"page {n}: HTTP {e.code} {e.reason}; server={e.headers.get('Server')!r} via={e.headers.get('Via')!r} type={e.headers.get('Content-Type')!r}; body starts: {e.read()[:300]!r}")
 
 
 def when(row):
