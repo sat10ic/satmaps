@@ -4975,6 +4975,25 @@
    "runs_on": "cloud"
   },
   {
+   "id": "INTRADAY_GATE",
+   "title": "Intraday execution gate on the evening shortlist (owner's spec, adapted): offline Phase 1 built; live Phase 2 local",
+   "phase": "AR",
+   "priority": 1,
+   "status": "IN_PROGRESS",
+   "deps": [
+    "EDGE_HUNT_R"
+   ],
+   "sources": [
+    "design/reviews/INTRADAY_EXECUTION_GATE_SPEC_SUPPLIED_2026-11-23.md",
+    "design/INTRADAY_GATE_SPEC_ADAPTED_2026-11-23.md",
+    "tools/intraday/GATE_README.md",
+    "tools/intraday/gate_engine.py"
+   ],
+   "acceptance": "Phase 1: engine, replay adapter, shortlist, three-arm ledger and tests (done). Phase 2: live Dhan adapter on the owner's machine, registration md5 frozen before live Day 1. Phase 3: read at 100 closed non-overlapping trades over 60+ days.",
+   "evidence": "Commit 2a6fc09: 35 new tests, 77 with bars and studies, all pass. Exporter admitted 30 for 2026-11-24 with a liquid-age file from the nightly store.",
+   "runs_on": "local"
+  },
+  {
    "id": "DAILY_DATA_STUDIES_REPORT",
    "title": "One report of every study on the daily data, 12 to 22 Nov 2026 (owner request)",
    "phase": "AR",

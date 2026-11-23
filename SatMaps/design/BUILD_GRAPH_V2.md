@@ -25,6 +25,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_Q | AR | Edge hunt Q: the tells before a short burst (2 to 5 sessions) | EDGE_HUNT_O | DONE |
 | EDGE_HUNT_R | AR | Edge hunt R: the TradingView ML composite indicator and the X-post checklists on NSE daily data | EDGE_HUNT_O | DONE |
 | FINDINGS_ON_SCREENS | UX | Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB) | STUDY_ASYM_MAP, STUDY_EXPLOSION_SIGNS, STUDY_COMBINED_FACTORS | DONE |
+| INTRADAY_GATE | AR | Intraday execution gate on the evening shortlist (owner's spec, adapted): offline Phase 1 built; live Phase 2 local | EDGE_HUNT_R | IN_PROGRESS |
 | LAB_WHO_WHY_CARD | AR | LAB card for edge hunt J, and one calibration sentence on the patterns card | EDGE_HUNT_J | TODO |
 | LAYMAN_DESIGN_V3 | UX | Layman design v3: the gallery and steps screens built to design/LAYMAN_DESIGN_V3_2026-11-16.md | V3_DATA_PAYLOADS, NAV_FIVE_PAGES | IN_PROGRESS |
 | NAV_FIVE_PAGES | UX | Five-page navigation (spec section 14) holding the thirteen screens, nothing removed | FINDINGS_ON_SCREENS | IN_PROGRESS |
@@ -345,6 +346,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### FINDINGS_ON_SCREENS — Study findings printed on the clean screens (62 findings: evidence lines on the screens, full text on LAB)
 
 - web/tools/build_findings.py -> web/public/data/findings.json (cloud_sync step 12); evidence lines carry the finding's numbers, verdict and window exactly (e.g. verify_ep_clean / verify_ipo_clean study-finding checks, re-run 15 Nov: PASS); independent audit (TASKS.md:43-50 @287046b)
+
+### INTRADAY_GATE — Intraday execution gate on the evening shortlist (owner's spec, adapted): offline Phase 1 built; live Phase 2 local
+
+- Phase 1: engine, replay adapter, shortlist, three-arm ledger and tests (done). Phase 2: live Dhan adapter on the owner's machine, registration md5 frozen before live Day 1. Phase 3: read at 100 closed non-overlapping trades over 60+ days.
 
 ### LAB_WHO_WHY_CARD — LAB card for edge hunt J, and one calibration sentence on the patterns card
 
