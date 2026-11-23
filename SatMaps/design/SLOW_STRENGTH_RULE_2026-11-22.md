@@ -66,6 +66,21 @@ For an account of Rs 1,50,000, one fifteenth is Rs 10,000 a stock.
 
 (Year by year is the published run, with the locked-day rule.)
 
+## After Indian tax and small-account costs (edge hunt F3, 23 Nov 2026)
+
+Re-run with renamed stocks followed into their new symbols (matched from prices; see the caution below), the itemised costs of a Rs 10,000 trade (STT 0.10% each side, levies, Rs 16 depository charge per sale, 0.15% slippage each side) and today's capital-gains tax applied to every year (short-term 20.80%, long-term 13.00% above Rs 1,25,000 a year, losses set off and carried forward; no surcharge, basic exemption or other income modelled). A holding that truly stopped trading is valued at half its last close. Source: `design/EDGE_HUNT_F3_2026-11-23.md`, `design/data/edge_hunt_f3_isin_tax.json`.
+
+| Feb 2011 to 17 Nov 2026 | A year | Rs 1,50,000 became | Worst fall |
+|---|---|---|---|
+| The rule, before tax | +25.8% | Rs 56,02,449 | -57.2% |
+| The rule, after tax | +23.1% | Rs 39,90,269 | -56.9% |
+| Holding every liquid stock, after tax | +9.7% | Rs 6,50,061 | |
+
+- After tax it stayed above all 100 random portfolios (their middle +6.9% a year after tax).
+- Tax paid over the whole period: Rs 4,57,681; 82.4% of the gains were short-term (686 short-term sales, 30 long-term). The largest bill was FY2023-24, Rs 2,20,454. Selling everything on the last day would cost another Rs 2,07,052 in tax.
+- Costs Rs 2,04,630 over the period. Worst financial year after tax: FY2022-23, -28.7%.
+- **Caution on renamed stocks:** the matching rule joined 10 of the 13 vanished holdings to a new symbol, but by name 3 of those 10 went to a different company. The check against NSE's official symbol-change list is a local-machine step. The three ways of valuing a truly delisted holding (last close, half, zero) gave +23.3%, +23.1% and +22.7% a year after tax.
+
 ## Was it one lucky setting?
 
 No. Thirteen versions, each with one thing changed, were all 5 points a year or more ahead of holding every liquid stock:

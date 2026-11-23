@@ -17,6 +17,7 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 | EDGE_HUNT_C | AR | Edge hunt C: a high-win-rate rule (dip x trend filter x exit, 18 cells) and the leader rule on stocks trading Rs 0.5-5 crore a day | EDGE_HUNT_A | DONE |
 | EDGE_HUNT_D | AR | Edge hunt D: bonus / split price loader, core-hold exits, no-chase entries, reason reader v0 | EDGE_HUNT_A, EDGE_HUNT_C | DONE |
 | EDGE_HUNT_F | AR | Slow momentum portfolio (edge hunt F) and its robustness sweep (F2): the strongest 15 liquid stocks, changed monthly, 2011-2026 | EDGE_HUNT_LONG | DONE |
+| EDGE_HUNT_F3 | AR | Edge hunt F3: the slow strength rule after Indian tax, itemised small-account costs and symbol continuity | EDGE_F_EXECUTION_AUDIT | DONE |
 | EDGE_HUNT_H | AR | Can the momentum rule's 55% fall be softened? (edge hunt H): seven fixed softeners against plain dilution with cash, 2011-2026 | EDGE_HUNT_F | DONE |
 | EDGE_HUNT_J | AR | Edge hunt J: results filings, named institutional and promoter buying, and the accumulation footprint, from the first achievable open | DAILY_PATTERNS | DONE |
 | EDGE_HUNT_LONG | AR | The long-history test: every candidate on 11 unseen 15-month windows, 2011-2025; new listings (edge hunt E) | EDGE_HUNT_D | DONE |
@@ -314,6 +315,10 @@ Canonical source: `design/build_graph_v2.json`. This file is generated with `pyt
 ### EDGE_HUNT_F — Slow momentum portfolio (edge hunt F) and its robustness sweep (F2): the strongest 15 liquid stocks, changed monthly, 2011-2026
 
 - registrations committed before the runs; five pre-set conditions read as written; stitching, extreme-move removal and a second-route calculation checked; one-change versions and both halves of the history read against a pre-set margin
+
+### EDGE_HUNT_F3 — Edge hunt F3: the slow strength rule after Indian tax, itemised small-account costs and symbol continuity
+
+- Registered bars read; F reproduced with all changes off; tax ledger tested and hand-checked.
 
 ### EDGE_HUNT_H — Can the momentum rule's 55% fall be softened? (edge hunt H): seven fixed softeners against plain dilution with cash, 2011-2026
 

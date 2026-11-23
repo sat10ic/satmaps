@@ -4590,6 +4590,27 @@
    "runs_on": "cloud"
   },
   {
+   "id": "EDGE_HUNT_F3",
+   "title": "Edge hunt F3: the slow strength rule after Indian tax, itemised small-account costs and symbol continuity",
+   "phase": "AR",
+   "priority": 1,
+   "status": "DONE",
+   "deps": [
+    "EDGE_F_EXECUTION_AUDIT"
+   ],
+   "sources": [
+    "design/EDGE_HUNT_F3_2026-11-23.md",
+    "design/EDGE_HUNT_F3_PREREG_2026-11-23.md",
+    "design/reviews/EDGE_HUNT_F3_ISIN_TAX_SPEC_SUPPLIED_2026-11-23.md",
+    "design/data/edge_hunt_f3_isin_tax.json",
+    "tools/research/edge_hunt_f3_isin_tax.py",
+    "tools/research/indian_tax_ledger.py"
+   ],
+   "acceptance": "Registered bars read; F reproduced with all changes off; tax ledger tested and hand-checked.",
+   "evidence": "Commits 8e81cd9, 40c96c8, 3d31730. 'Holds after tax and costs': +23.09% a year after tax vs benchmark +9.73%; above 100 of 100 randoms; continuity 10 of 13 by the rule but 7 of 13 by name (caution). NSE symbol-change list check is local (EDGE_F_SYMBOL_CONTINUITY).",
+   "runs_on": "cloud"
+  },
+  {
    "id": "EDGE_F_SYMBOL_CONTINUITY",
    "title": "Follow a stock into its new symbol across the 2010-2026 store; re-run the slow rule, its random portfolios and the benchmark on it; liquidity floor that scales with the years; factor benchmark as a control",
    "phase": "AR",
@@ -4605,7 +4626,7 @@
    "acceptance": [
     "a table of symbol changes built from the store by a stated rule and spot-checked; registered before any run; rule, random and benchmark on identical terms; the paper account's handling of a symbol change decided before its first monthly change"
    ],
-   "evidence": "2026-11-21: created. Ten clear pairs already found by the audit (next-session start, price within 10%). Direction of the effect unknown. The IIM Ahmedabad factor series could not be reached from this session.",
+   "evidence": "2026-11-21: created. Ten clear pairs already found by the audit (next-session start, price within 10%). Direction of the effect unknown. The IIM Ahmedabad factor series could not be reached from this session. 23 Nov 2026: price-matched continuity in edge hunt F3 joined 10 of 13 audit holdings, 3 of them to a different company by name; the official NSE symbol-change file (local fetch) is the remaining step.",
    "runs_on": "cloud"
   },
   {
