@@ -603,7 +603,7 @@ def render(doc):
           "The tax for every year was recomputed from the list of buys and sales by code that does not use the ledger (it carries each position's rupee cost and splits it in proportion on a part sale, and runs its own set-off and carry-forward). The registered years:", "",
           "| Financial year | Short-term net | Long-term net | Tax, ledger | Tax, separate code | Difference | Short-term loss carried forward |", "|---|---|---|---|---|---|---|"]
     for r in hc["registered_years"]:
-        L.append(f"| {r['fy']} | {_rs(r['stcg_net_rs'])} | {_rs(r['ltcg_net_rs'])} | Rs {r['ledger_tax_rs']:,.2f} | Rs {r['separate_code_tax_rs']:,.2f} | Rs {r['difference_rs']:.2f} | {_rs(r['st_loss_carried_rs'])} |")
+        L.append(f"| {r['fy']} | {_rs(r['stcg_net_rs'])} | {_rs(r['ltcg_net_rs'])} | Rs {r['ledger_tax_rs']:,.2f} | Rs {r['separate_code_tax_rs']:,.2f} | Rs {abs(r['difference_rs']):.2f} | {_rs(r['st_loss_carried_rs'])} |")
     y19 = next((r for r in hc["registered_years"] if r["fy"] == "FY2018-19"), None); cfy = [r["fy"] for r in hc["every_year"] if r["st_loss_carried_rs"] > 0]
     if y19 and y19["stcg_net_rs"] < 0 and y19["st_loss_carried_rs"] == 0:
         L += ["", f"FY2018-19 was a losing year for short-term trades ({_rs(y19['stcg_net_rs'])} net), but that loss was set off inside the year against {_rs(y19['ltcg_net_rs'])} of long-term gains, so nothing was carried into FY2019-20. "
@@ -614,6 +614,12 @@ def render(doc):
     for arm in ARMS:
         x = A[arm][Ca]; y = doc["benchmark"][arm][Ca]; z = doc["random"][arm]
         L.append(f"| {ARM_WORDS[arm]} | {_p(x['pre_tax']['yearly_return_pct'])} | {_p(x['post_tax']['yearly_return_pct'])} | {_p(y['pre_tax']['yearly_return_pct'])} | {_p(y['post_tax']['yearly_return_pct'])} | {_p(z['post_tax']['median_yearly_pct'])} | {z['post_tax']['rule_above']} of 100 |")
+    lc = A["DELIST_LAST_CLOSE"]; f0 = lc["FLAT_020"]["pre_tax"]; b0 = doc["benchmark"]["DELIST_LAST_CLOSE"]["FLAT_020"]["pre_tax"]
+    g_lc = lc[Ca]["post_tax"]["yearly_return_pct_unrounded"] - doc["benchmark"]["DELIST_LAST_CLOSE"][Ca]["post_tax"]["yearly_return_pct_unrounded"]
+    g_z = A["DELIST_ZERO"][Ca]["post_tax"]["yearly_return_pct_unrounded"] - doc["benchmark"]["DELIST_ZERO"][Ca]["post_tax"]["yearly_return_pct_unrounded"]
+    L += ["", f"Continuity alone (delisted holdings at their last close, edge hunt F's 0.20% a side, before tax): the rule makes {_p(f0['yearly_return_pct'])} a year ({_rs(f0['end_value_rs'])}), against edge hunt F's +28.9% and the execution audit's range of +20.9% to +28.9%; the benchmark {_p(b0['yearly_return_pct'])}.", "",
+          "Several of the \"true delistings\" listed further down are mergers paid in the buyer's shares at a ratio other than one for one (for example HDFC into HDFCBANK, MINDTREE into LTIM, GSKCONS into HINDUNILVR). The price rule cannot follow those, so the half and zero arms overstate what a holder lost; this weighs more on the benchmark and the random portfolios, which hold more of them. "
+          f"After tax with itemised costs, the rule is {g_lc:+.1f} points a year ahead of the benchmark when delisted holdings keep their last close, {b['2_post_tax_growth']['ahead_by_points']:+.1f} at half, {g_z:+.1f} at zero."]
     L += ["", "## Every arm and cost model, a year", "", "| Delisted valued | Costs | Rule before tax | Rule after tax | Benchmark before tax | Benchmark after tax | Rule worst fall after tax |", "|---|---|---|---|---|---|---|"]
     for arm in ARMS:
         for cn in COSTS:
@@ -621,7 +627,8 @@ def render(doc):
             L.append(f"| {ARM_WORDS[arm]} | {COST_WORDS[cn]} | {_p(x['pre_tax']['yearly_return_pct'])} | {_p(x['post_tax']['yearly_return_pct'])} | {_p(y['pre_tax']['yearly_return_pct'])} | {_p(y['post_tax']['yearly_return_pct'])} | {_p(x['post_tax']['worst_drawdown_pct'])} |")
     bd = doc["benchmark_with_dp_charge_on_every_trim"]
     lit = lambda x: f"is wiped out by {x['wiped_out_on']} (DP charges {_rs(x['dp_charges_rs'])} by then)" if "wiped_out_on" in x else f"makes {_p(x['yearly_return_pct'])} a year (DP charges {_rs(x['dp_charges_rs'])})"
-    L += ["", f"The benchmark above pays the percentage costs on every trade but not the Rs 16 DP charge on its monthly trims (a build-time choice that makes it stronger). Read literally, with Rs 16 on every trim, it {lit(bd['pre_tax'])} before tax, and {lit(bd['post_tax'])} after tax: "
+    both = lit(bd['pre_tax']) == lit(bd['post_tax']); litx = f"{lit(bd['pre_tax'])}, before and after tax" if both else f"{lit(bd['pre_tax'])} before tax, and {lit(bd['post_tax'])} after tax"
+    L += ["", f"The benchmark above pays the percentage costs on every trade but not the Rs 16 DP charge on its monthly trims (a build-time choice that makes it stronger). Read literally, with Rs 16 on every trim, it {litx}: "
           "a basket of hundreds of stocks trimmed every month cannot be held this way by a Rs 1.5 lakh account. Reported, not read.", "",
           "## Reported beside, with no verdict", ""]
     c7 = doc["cash70"]
