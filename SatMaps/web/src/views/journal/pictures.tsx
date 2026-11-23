@@ -212,9 +212,9 @@ export function LadderKey() {
     ["exit", (x) => <rect x={x} y={3} width={3} height={12} fill={C.amber} />], ["plan buy", (x) => <rect x={x} y={3} width={2} height={12} fill={C.ink} />],
     ["highest", (x) => <line x1={x} x2={x} y1={3} y2={15} stroke={C.ink} strokeDasharray="2 2" />], ["you bought", (x) => <circle cx={x + 4} cy={9} r={4} fill={C.page} stroke={C.ink} strokeWidth={1.6} />],
     ["you sold", (x) => <text x={x} y={14} className="pc-strong">✱</text>], ["last close", (x) => <circle cx={x + 2} cy={9} r={2.5} fill={C.ink} />]];
-  let x = 0;
-  return (<svg className="tj-key" width={460} height={18} role="img" aria-label="Ladder key: amber bar = exit price, ink bar = planned buy, dashed = highest price you'd pay, ring = you bought, star = you sold, dot = last close">
-    {items.map(([l, m]) => { const x0 = x; x += 22 + l.length * 6.4 + 10; return <g key={l}>{m(x0)}<text x={x0 + 12} y={13} className="pc-muted">{l}</text></g>; })}
+  let x = 0; const at = items.map(([l]) => { const x0 = x; x += 22 + l.length * 6.4 + 10; return x0; }), Wk = Math.ceil(x);
+  return (<svg className="tj-key" width={Wk} height={18} viewBox={`0 0 ${Wk} 18`} role="img" aria-label="Ladder key: amber bar = exit price, ink bar = planned buy, dashed = highest price you'd pay, ring = you bought, star = you sold, dot = last close">
+    {items.map(([l, m], i) => <g key={l}>{m(at[i]!)}<text x={at[i]! + 12} y={13} className="pc-muted">{l}</text></g>)}
   </svg>);
 }
 export { x1 };

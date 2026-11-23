@@ -1,0 +1,89 @@
+/* Trade › Your trades (#journal, 23 Nov 2026). Clean look, brutalist newsprint: ink rules, square corners, colours from the --dc-* tokens only
+   (light and dark); teal = as planned, amber = off plan, grey = the rest. Electric Blue only on the two actions and the selected trade
+   (theme/act.css, under [data-act="1"]). Layout = spec 4.1 at 1600 (hero | trades, four meters, footer) and 4.2 at 390 (hero, meters, trades). */
+.dc.tj { max-width: 1320px; margin: 0 auto; padding: 8px 28px 40px; box-sizing: content-box; font-family: "Space Grotesk", system-ui, sans-serif; color: var(--dc-ink);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.tj > * { min-width: 0; }
+.tj-sample, .tj-top, .tj-foot { grid-column: 1 / -1; }
+.tj-hero { grid-column: 1 / 3; } .tj-trades { grid-column: 3 / 5; grid-row: span 1; }
+.tj-sample { margin: 6px 0 0; padding: 8px 12px; border: 2px solid var(--dc-amber); color: var(--dc-ink); font-size: 14px; background: var(--dc-amber-soft); }
+.tj-sample a { color: var(--dc-ink); margin-left: 6px; }
+
+.tj-top { padding-bottom: 4px; }
+.tj-qrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.tj-qrow .st-q { margin: 6px 0 0; }
+.tj .dc-seg { border-radius: 0; } .tj .dc-seg button { min-height: 32px; display: inline-flex; align-items: center; }
+.tj-ws { display: none; }
+.tj-ans { margin: 8px 0 8px; } .tj .st-word { border-radius: 0; }
+.tj-past { margin: 0 0 8px; padding: 6px 10px; border-left: 4px solid var(--dc-amber); font-size: 15px; }
+.tj-act { display: flex; gap: 10px; flex-wrap: wrap; }
+.tj-actb { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; padding: 10px 18px; font: 600 15px/1.2 "Space Grotesk", system-ui, sans-serif; border: 2px solid var(--dc-ink); background: var(--dc-ink); color: var(--dc-page); }
+.tj-actb:focus-visible, .tj-b1:focus-visible, .tj-b2:focus-visible, .tj-card:focus-visible { outline: 2px solid var(--dc-teal); outline-offset: 2px; }
+
+/* square corners and ink rules on the kit's frames */
+.tj .pc-fig { border-radius: 0; border: 0; border-top: 2px solid var(--dc-ink); padding: 10px 0 8px; background: transparent; display: flex; flex-direction: column; }
+.tj .pc-fig .pc-cap, .tj .pc-fig .pc-body, .tj .pc-fig .pc-main { display: contents; }
+.tj .pc-fig .pc-title { order: 0; margin-bottom: 8px; } .tj .pc-fig .pc-draw-box { order: 1; } .tj .pc-fig .tj-run, .tj .pc-fig .tj-under, .tj .pc-fig .tj-fine { order: 2; }
+.tj .pc-fig .pc-how { order: 3; margin-top: 6px; } .tj .pc-fig .pc-table-wrap { order: 4; margin-top: 6px; } .tj .pc-fig .pc-foot { order: 5; margin-top: 4px; }
+.tj .pc-table-wrap { border-radius: 0; }
+.tj svg text { font-family: "Space Grotesk", system-ui, sans-serif; fill: var(--dc-ink2); font-size: 12px; }
+.tj svg text.pc-strong { fill: var(--dc-ink); font-weight: 600; } .tj svg text.pc-muted { fill: var(--dc-ink3); }
+.tj .pc-empty { border-radius: 0; }
+.tj-under { margin-top: 6px; } .tj-result { margin: 0; font-size: 15px; } .tj-result b.is-dn { color: var(--dc-amber); } .tj-result b.is-up { color: var(--dc-teal); }
+.tj-fine { margin: 4px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--dc-ink3); }
+.tj-run { margin-top: 6px; }
+
+.tj-trades { border-top: 2px solid var(--dc-ink); padding-top: 10px; }
+.tj-th { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; } .tj-th h2 { margin: 0; font: 600 17px/1.3 "Space Grotesk", system-ui, sans-serif; }
+.tj-key { max-width: 100%; height: auto; }
+.tj-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tj-card { box-sizing: border-box; border: 1.5px solid var(--dc-ink); padding: 7px 10px 8px; cursor: pointer; background: var(--dc-page); min-width: 0; }
+.tj-card:hover { background: var(--dc-panel); }
+.tj-ch { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 13px; }
+.tj-ch b { font-size: 14px; } .tj-ch span { color: var(--dc-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tj-res { font-weight: 600; font-variant-numeric: tabular-nums; } .tj-ch .tj-res.is-dn { color: var(--dc-amber); } .tj-ch .tj-res.is-up { color: var(--dc-teal); }
+.tj-ladder { margin: 4px 0 4px; }
+.tj-chips { display: flex; flex-wrap: wrap; gap: 4px; } .tj .st-chip { border-radius: 0; font-size: 12.5px; }
+.tj-more { margin: 8px 0 0; font-size: 14px; color: var(--dc-ink2); } .tj-more .st-more { margin: 0; min-height: 32px; }
+
+.tj-m { grid-column: span 1; }
+.tj-foot { border-top: 2px solid var(--dc-ink); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.tj-foot p { margin: 0; } .tj-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .tj-priv { color: var(--dc-ink2); } .tj-note { color: var(--dc-ink); }
+.tj-frow { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .tj-date { color: var(--dc-ink2); }
+.tj-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tj-b1, .tj-b2 { all: unset; box-sizing: border-box; cursor: pointer; min-height: 36px; padding: 7px 14px; font: 600 14px/1.2 "Space Grotesk", system-ui, sans-serif; border: 1.5px solid var(--dc-ink); color: var(--dc-ink); background: var(--dc-page); }
+.tj-b1 { background: var(--dc-ink); color: var(--dc-page); } .tj-b2:hover { background: var(--dc-panel); }
+.tj-b1:disabled, .tj-b2:disabled { opacity: .45; cursor: not-allowed; }
+
+/* drawers */
+.tj-scrim { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .35); display: flex; justify-content: flex-end; }
+.tj-drawer { width: min(560px, 100vw); height: 100%; overflow: auto; background: var(--dc-page); color: var(--dc-ink); border-left: 2px solid var(--dc-ink); box-sizing: border-box; font-family: "Space Grotesk", system-ui, sans-serif; }
+.tj-dh { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: var(--dc-page); border-bottom: 2px solid var(--dc-ink); }
+.tj-dh h2 { margin: 0; font-size: 18px; } .tj-x { all: unset; cursor: pointer; padding: 8px 10px; min-height: 28px; border: 1.5px solid var(--dc-ink); font-weight: 600; font-size: 14px; }
+.tj-db { padding: 14px 16px 30px; display: flex; flex-direction: column; gap: 12px; }
+.tj-form { display: flex; flex-direction: column; gap: 10px; }
+.tj-f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--dc-ink2); } .tj-f > span { font-weight: 600; color: var(--dc-ink); } .tj-f em { font-style: normal; font-size: 12px; color: var(--dc-ink3); }
+.tj-f input, .tj-f select, .tj-db select, .tj-db input[type=file] { font: 500 15px/1.2 "Space Grotesk", system-ui, sans-serif; padding: 8px 10px; min-height: 40px; box-sizing: border-box; border: 1.5px solid var(--dc-ink); border-radius: 0; background: var(--dc-page); color: var(--dc-ink); }
+.tj-f input:disabled { opacity: .6; }
+.tj-ro { margin: 0; font-size: 14px; } .tj-bad { margin: 0; color: var(--dc-amber); font-size: 13px; padding-left: 18px; } p.tj-bad { padding-left: 0; }
+.tj-tabs { align-self: flex-start; }
+.tj-map h3, .tj-sec h3 { margin: 6px 0; font-size: 16px; } .tj-map h4, .tj-sec h4 { margin: 8px 0 4px; font-size: 14px; }
+.tj-map { display: flex; flex-direction: column; gap: 10px; }
+.tj-tablewrap { overflow: auto; max-width: 100%; border: 1px solid var(--dc-line); } .tj-tablewrap .pc-table { font-size: 12px; white-space: nowrap; }
+.tj-mapgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tj-preview { border-top: 2px solid var(--dc-ink); padding-top: 8px; display: flex; flex-direction: column; gap: 8px; } .tj-preview p { margin: 0; }
+.tj-sec { border-top: 1.5px solid var(--dc-line); padding-top: 6px; }
+.tj-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; margin: 0; font-size: 14px; } .tj-dl dt { color: var(--dc-ink3); } .tj-dl dd { margin: 0; }
+.tj-list { margin: 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+
+@media (max-width: 1100px) { .dc.tj { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tj-hero, .tj-trades { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .dc.tj { grid-template-columns: minmax(0, 1fr); padding: 6px 16px 30px; gap: 12px; }
+  .tj-hero, .tj-trades, .tj-m { grid-column: 1 / -1; }
+  .tj-sample { order: 0; } .tj-top { order: 1; } .tj-hero { order: 2; } .tj-m { order: 3; } .tj-trades { order: 4; } .tj-foot { order: 5; }
+  .tj-qrow { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .tj-wl { display: none; } .tj-ws { display: inline; } .tj .dc-seg button { min-height: 44px; padding: 6px 14px; }
+  .tj-cards { grid-template-columns: minmax(0, 1fr); }
+  .tj-b1, .tj-b2, .tj-more .st-more { min-height: 44px; } .tj-card { min-height: 44px; }
+  .tj-mapgrid { grid-template-columns: minmax(0, 1fr); }
+}

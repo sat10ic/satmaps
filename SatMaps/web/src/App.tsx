@@ -34,6 +34,7 @@ import { PaperScreen } from "@/views/read/PaperScreen";
 import { useThemeVersion } from "@/theme/theme";
 import { StepsScreen } from "@/views/steps/StepsScreen";
 import { GalleryScreen } from "@/views/steps/Gallery";
+import { JournalScreen } from "@/views/journal/JournalScreen";
 
 const hashName = (): string => (typeof window === "undefined" ? "" : window.location.hash.replace(/^#\/?/, "").split(/[/?]/)[0] ?? "");
 const isClean = () => typeof document !== "undefined" && document.documentElement.dataset.look === "clean";
@@ -82,6 +83,7 @@ export default function App() {
   else if (tab === "read") screen = <ReadScreen key={tv} onNav={onNav} />;
   else if (tab === "stock") screen = <StockScreen key={tv} onNav={onNav} />;
   else if (tab === "paper") screen = <PaperScreen key={tv} onNav={onNav} />;
+  else if (tab === "journal") screen = <JournalScreen key={tv} onNav={onNav} />;   // Trade › Your trades (23 Nov 2026, clean look only)
   else if (tab === "desk") screen = <DeskScreen key={tv} onNav={onNav} />;
   else if (tab === "holdings") screen = <HoldingsV2 key={tv} onNav={onNav} />; // HOLDINGS v2 (9 Nov 2026); v1 holdings step lives in LAB › Retired (TONIGHT v1 routine)
   else if (tab === "tonight") screen =<TonightScreen key={tv} onNav={onNav} initialStep="weather" />;

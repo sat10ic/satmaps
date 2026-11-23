@@ -72,7 +72,7 @@ export const PAGES: readonly NavPage[] = [
   { key: "market", label: "Market", means: "Macro and flow context: where the market is and where money is moving (spec screen 1)", subs: [["Market", "market"], ["Today", "today"], ["Map", "map"], ["Radar", "radar"], ["Flow", "flow"]] },
   { key: "funnel", label: "Funnel", means: "Tonight's read, the graded funnel and the screeners (spec screen 2)", subs: [["Tonight’s read", "read"], ["Desk", "desk"], ["Tonight", "tonight"], ["Command", "command"], ["Setups", "setups"], ["EP", "ep"], ["IPO", "ipo"]] },
   { key: "stock", label: "Stock", means: "The single-stock workbench and the pre-open check (spec screen 3)", subs: [["Workbench", "stock"]] },
-  { key: "trade", label: "Trade", means: "Live execution and what you hold (spec screen 4)", subs: [["Holdings", "holdings"]] },
+  { key: "trade", label: "Trade", means: "Live execution and what you hold (spec screen 4)", subs: [["Holdings", "holdings"], ["Your trades", "journal"]] },
   { key: "proof", label: "Proof", means: "The research lab and the forward-paper judge (spec screen 5)", subs: [["Lab", "lab"], ["Forward paper", "paper"]] },
 ];
 /** the page a route belongs to (Record and Compare are doors inside LAB) */

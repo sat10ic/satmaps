@@ -10,8 +10,8 @@ const { chromium } = require('playwright');
 const BASE = process.env.UX_BASE || 'http://127.0.0.1:5300';
 let pass = 0, fail = 0;
 const check = (ok, name, info) => { if (ok) pass++; else fail++; console.log((ok ? 'PASS' : 'FAIL') + '  ' + name + (ok ? '' : '  ' + JSON.stringify(info === undefined ? '' : info).slice(0, 400))); };
-const PAGES = [['market', 'Market', ['market', 'today', 'map', 'radar', 'flow']], ['funnel', 'Funnel', ['read', 'desk', 'tonight', 'command', 'setups', 'ep', 'ipo']], ['stock', 'Stock', ['stock']], ['trade', 'Trade', ['holdings']], ['proof', 'Proof', ['lab', 'paper']]];
-const ROOT = { desk: 'DC', tonight: 'TN', market: 'MC', today: 'TC', map: 'PC', radar: 'RC', command: 'CC', flow: 'FC', ep: 'EC', ipo: 'IC', setups: 'SC', holdings: 'HC', lab: 'LC', read: 'RD', stock: 'ST', paper: 'PP' };
+const PAGES = [['market', 'Market', ['market', 'today', 'map', 'radar', 'flow']], ['funnel', 'Funnel', ['read', 'desk', 'tonight', 'command', 'setups', 'ep', 'ipo']], ['stock', 'Stock', ['stock']], ['trade', 'Trade', ['holdings', 'journal']], ['proof', 'Proof', ['lab', 'paper']]];
+const ROOT = { desk: 'DC', tonight: 'TN', market: 'MC', today: 'TC', map: 'PC', radar: 'RC', command: 'CC', flow: 'FC', ep: 'EC', ipo: 'IC', setups: 'SC', holdings: 'HC', lab: 'LC', read: 'RD', stock: 'ST', paper: 'PP', journal: 'TJ' };   // journal: Trade › Your trades (23 Nov 2026)
 const LEGACY = ['desk', 'tonight', 'market', 'today', 'map', 'radar', 'command', 'flow', 'ep', 'ipo', 'setups', 'holdings', 'lab'];
 const pageOf = (r) => PAGES.find((x) => x[2].includes(r));
 const CLASSIC_GROUPS = [['routine', ['desk', 'tonight']], ['1 WEATHER', ['market', 'today', 'map', 'radar']], ['2 UNUSUAL', ['command', 'flow']], ['3 ENTRY', ['ep', 'ipo', 'setups']], ['4 MANAGE', ['holdings']], ['PROOF', ['lab']]];
@@ -26,13 +26,13 @@ const CLASSIC_GROUPS = [['routine', ['desk', 'tonight']], ['1 WEATHER', ['market
 
   // ---- direct load of every route (13 legacy + 3 new): right screen, right page, right sub-tab
   { const { c, p, errs } = await ctx(); const bad = [];
-    for (const r of [...LEGACY, 'read', 'stock', 'paper']) {
+    for (const r of [...LEGACY, 'read', 'stock', 'paper', 'journal']) {
       await p.goto(`${BASE}/?desk=clean#${r}`, { waitUntil: 'load' }); await waitRoot(p, r); const s = await state(p), pg = pageOf(r);
       if (!s.roots.includes(ROOT[r]) || s.page.join() !== pg[0] || s.sub.join() !== r || s.subs.join() !== pg[2].join() || s.classic !== 0) bad.push([r, s]);
       if (r === 'desk') check(s.pages.length === 5 && JSON.stringify(s.pages) === JSON.stringify(PAGES.map((x) => [x[0], x[1]])), 'clean masthead: exactly five pages, in order: Market, Funnel, Stock, Trade, Proof', s.pages);
     }
-    check(bad.length === 0, 'every route (13 screens + read, stock, paper) loaded by its hash renders its own root and highlights its page and sub-tab', bad.slice(0, 3));
-    check(new Set(PAGES.flatMap((x) => x[2])).size === 16 && LEGACY.every((r) => PAGES.filter((x) => x[2].includes(r)).length === 1), 'all 13 existing screens placed, each in exactly one page', null);
+    check(bad.length === 0, 'every route (13 screens + read, stock, paper, journal) loaded by its hash renders its own root and highlights its page and sub-tab', bad.slice(0, 3));
+    check(new Set(PAGES.flatMap((x) => x[2])).size === 17 && LEGACY.every((r) => PAGES.filter((x) => x[2].includes(r)).length === 1), 'all 13 existing screens placed, each in exactly one page', null);
     check(errs.length === 0, 'direct loads: no page error', errs.slice(0, 2)); await c.close(); }
 
   // ---- one click: from Tonight's read, every screen is page-click + sub-tab click; sub-tabs of the current page are one click
@@ -44,7 +44,7 @@ const CLASSIC_GROUPS = [['routine', ['desk', 'tonight']], ['1 WEATHER', ['market
       for (const r of pg[2]) { await p.locator(`.sn-mast .sn-tab[data-nav=${r}]`).click(); await waitRoot(p, r); s = await state(p);
         if (s.hash !== '#' + r || s.sub.join() !== r || s.page.join() !== pg[0] || !s.roots.includes(ROOT[r])) bad.push([r, s]); else oneClick++; }
     }
-    check(bad.length === 0 && oneClick === 16, `${w}: each page opens its first screen; inside it every screen is one sub-tab click away (${oneClick} of 16)`, bad.slice(0, 3));
+    check(bad.length === 0 && oneClick === 17, `${w}: each page opens its first screen; inside it every screen is one sub-tab click away (${oneClick} of 17)`, bad.slice(0, 3));
     const fit = await p.evaluate(() => { const n = document.querySelector('.sn-nav'), ps = [...document.querySelectorAll('.sn-page')].map((e) => e.getBoundingClientRect()); return { scroll: n.scrollWidth - n.clientWidth, rows: new Set(ps.map((r) => Math.round(r.top))).size, right: Math.max(...ps.map((r) => r.right)), ov: document.documentElement.scrollWidth - innerWidth }; });
     check(fit.scroll <= 0 && fit.rows === 1 && fit.right <= w && fit.ov <= 0, `${w}: the five pages fit one row without a sideways scroll; no page overflow`, fit);
     check(errs.length === 0, `${w}: clicking through: no page error`, errs.slice(0, 2)); await c.close();
