@@ -23,17 +23,19 @@ Every number below is copied from a report, registration or JSON file in this re
 
 ## 1. The short answer
 
-The master table holds **42 studies on past prices** and **11 forward paper ledgers and accounts**, still recording, none yet at its registered read.
+**Updated 23 Nov 2026** with three more studies (#43 to #45: the TradingView "ML composite" indicator, the X-post checklists, the slow rule after Indian tax), a final recommendation for SatMaps (section 6) and the X posts the owner shared, set against the evidence (section 7).
+
+The master table holds **45 studies on past prices** and **11 forward paper ledgers and accounts**, still recording, none yet at its registered read.
 
 | Result word | Studies |
 |---|---|
-| Shown | 3 (one slow strength rule and two checks of it) |
+| Shown | 4 (one slow strength rule and three checks of it, the last after Indian tax and costs) |
 | Leads (found by looking) | 7 |
 | Unproven | 5 |
-| Not shown here (on that study's data and scoring) | 27 |
+| Not shown here (on that study's data and scoring) | 29 |
 | Still running | 0 (the two that were running when this report was first written, P part 2 and Q, finished the same evening and are in) |
 
-To carry away: **one rule held on 2011 to 2026 prices, and it is slow. Hold the 15 liquid stocks that rose most over the past year (leaving out the latest month), change them monthly, no stop-loss: +20.9% to +28.9% a year against +10.9% for holding every liquid stock, with one 54.9% fall.** Rules that buy and sell within days or weeks on this end-of-day data were not shown here to beat holding every liquid stock; leaders carry more big runners than other stocks (25.8 against 15.8 in 100 rose 30% within 60 sessions) and also more big falls (40.5 against 29.6 fell 15%). The last two studies add one thing worth knowing: a model given every measure together does find more runners and more short bursts than the plain lists, in every year it was scored, but in money terms it was behind the slow list over 60 sessions (#41) and under its cost over 3 sessions (#42).
+To carry away: **one rule held on 2011 to 2026 prices, and it is slow. Hold the 15 liquid stocks that rose most over the past year (leaving out the latest month), change them monthly, no stop-loss: +20.9% to +28.9% a year against +10.9% for holding every liquid stock, with one 54.9% fall; after Indian tax and Rs 10,000-trade costs +23.1% against +9.7% (#45).** Rules that buy and sell within days or weeks on this end-of-day data were not shown here to beat holding every liquid stock; leaders carry more big runners than other stocks (25.8 against 15.8 in 100 rose 30% within 60 sessions) and also more big falls (40.5 against 29.6 fell 15%). The last two studies add one thing worth knowing: a model given every measure together does find more runners and more short bursts than the plain lists, in every year it was scored, but in money terms it was behind the slow list over 60 sessions (#41) and under its cost over 3 sessions (#42).
 
 ---
 
@@ -85,6 +87,9 @@ To carry away: **one rule held on 2011 to 2026 prices, and it is slow. Hold the 
 | 40 | 22 Nov | Edge hunt P part 1 (market-state lead on 2011 to 2020) | Does O2's market lead repeat in an older decade? | 2011 .. 2020 | Not shown here | runners +1.70 (-0.31 to +3.81), early falls +1.74 (wrong way) | EDGE_HUNT_P_2026-11-22.md |
 | 41 | 22 Nov | Edge hunt P part 2 (combination model on 2014 to 2020) | Does the model beat plain strength in that decade? | scored years 2017 .. 2020 | Not shown here | 4 of 7 years could be scored (5 needed); ahead of both lists in all 4; 60-session result +2.81% against the slow list's +4.51% | EDGE_HUNT_P_2026-11-22.md |
 | 42 | 22 Nov | Edge hunt Q (short-burst tells, 2 to 5 sessions) | What shows before a 2-3 session burst? | test years 2023 .. 2026 | Not shown here (to pay after cost) | finds bursts (4.65 against 1.74 in 100, 4 of 4 years) but -0.30% after cost (-0.41 to -0.20) | EDGE_HUNT_Q_2026-11-22.md |
+| 43 | 23 Nov | Edge hunt R1: the TradingView "ML composite" indicator rebuilt | Do five trend votes with learned weights pay on NSE daily bars? | 2011-03-01 .. 2026-11-17 | Not shown here | each vote 49.3-50.6% right; -0.51% and -0.46% a trade against the average stock after cost | EDGE_HUNT_R_2026-11-23.md |
+| 44 | 23 Nov | Edge hunt R2: the X-post checklists | Do the posts' checklists add to the combination model, or pick better stocks as written? | test years 2023 .. 2026; rules 2021 .. 2026 | Not shown here | runners -0.2 in 100 (-0.9 to 0.7); Haseeb 3Q 25.8 runners in 100 against 26.1 for any stock | EDGE_HUNT_R2_2026-11-23.md |
+| 45 | 23 Nov | Edge hunt F3: slow rule after Indian tax, itemised costs, symbol continuity | Does the slow rule survive tax and Rs 10,000-trade costs? | 2011-02-01 .. 2026-11-17 | Shown | +23.1% a year after tax against +9.7%; above 100 of 100 random portfolios (continuity caution) | EDGE_HUNT_F3_2026-11-23.md |
 
 ### Part B. Forward paper ledgers and accounts (still recording; state as of the 20 Nov 2026 session, the last evening run)
 
@@ -116,6 +121,8 @@ Only one rule, the slow strength rule, with two checks of it:
 - **#26 Edge hunt F2**: "not one lucky setting": 13 of 13 one-change versions and both halves of the history stay 5 points a year or more ahead.
 - **#30 F execution audit**: its registered reading is "changed" (the figure moved by more than a point): with 13 renamed or merged holdings frozen for ever, +20.9% a year, still ahead of holding every stock and above all 100 random portfolios. The rule is now quoted as +20.9% to +28.9% a year.
 
+- **#45 Edge hunt F3**: after Indian tax (current law applied to every year), itemised costs of a Rs 10,000 trade and renamed stocks followed into new symbols: "holds after tax and costs", +23.1% a year against +9.7% for holding every liquid stock, above 100 of 100 random portfolios; worst fall -56.9%. Caution: by name, 3 of the 10 matched renamed holdings went to a different company; NSE's official symbol-change list is a local-machine check.
+
 "Shown" here means shown on one history of past prices. It has not been traded; its paper account (B9) has not made its first monthly change.
 
 ### Leads (found by looking, not confirmed)
@@ -138,7 +145,7 @@ Only one rule, the slow strength rule, with two checks of it:
 
 ### Not shown here
 
-Each of these is "not shown" on that study's own data and scoring (named in its block), not shown to be absent: #1 stalk replay, #2 Chartink scan, #3 high movers, #4 AVWAP contraction, #6 asymmetry map, #7 explosion signs, #8 combined factors, #9 follow-up tests, #10 ride the wave, #11 group strength, #13 first-entry check, #15 edge hunt A, #16 B, #18 C, #19 D, #23 long-history test, #24 E, #27 G, #28 H, #32 K, #33 L, #34 M, #35 N, #37 O, #40 P part 1, #41 P part 2 (ahead in every year that could be scored, too few years to meet its bar, and behind the slow list in money), #42 Q (finds bursts; not shown to pay after cost).
+Each of these is "not shown" on that study's own data and scoring (named in its block), not shown to be absent: #1 stalk replay, #2 Chartink scan, #3 high movers, #4 AVWAP contraction, #6 asymmetry map, #7 explosion signs, #8 combined factors, #9 follow-up tests, #10 ride the wave, #11 group strength, #13 first-entry check, #15 edge hunt A, #16 B, #18 C, #19 D, #23 long-history test, #24 E, #27 G, #28 H, #32 K, #33 L, #34 M, #35 N, #37 O, #40 P part 1, #43 the ML composite indicator, #44 the X-post checklists, #41 P part 2 (ahead in every year that could be scored, too few years to meet its bar, and behind the slow list in money), #42 Q (finds bursts; not shown to pay after cost).
 
 ### Still running
 
@@ -599,6 +606,36 @@ Each of these is "not shown" on that study's own data and scoring (named in its 
 6. **Stated limits.** The test years were already used by O and O2; daily closes only (no exit on the jump day itself, which needs intraday data); flat 0.40% cost; four outcomes read; the report states a fault in its own burst measure (the usual move trails a stock that has just woken up, so early falls rose with bursts). Reported by its author; the headline figures above were checked against the JSON by the main session, the tells and interaction figures were not.
 7. **Files.** `design/EDGE_HUNT_Q_2026-11-22.md`, `design/EDGE_HUNT_Q_PREREG_2026-11-22.md`, `tools/research/edge_hunt_q.py`, `design/data/edge_hunt_q.json`. Commit 2656789.
 
+### #43 Edge hunt R1: the TradingView "ML composite" indicator (23 Nov)
+
+1. **Question.** Owner, 22 Nov: "You have all this bhavcopy data, you can run the ML part, right?" The indicator (SuperTrend 10/3, 20-EMA, VWAP, 14-bar regression slope, CPR; weights moved toward each vote's accuracy) rebuilt from its published text.
+2. **Data.** Every liquid NSE stock, 2011-03-01 to 2026-11-17, two slices; its own daily setting (learning 200 bars, horizon 10).
+3. **Scoring.** Registered (md5 3fbe97868a63883780ca8501ccd9f63f): long only, Buy at 0.60, Sell at 0.40, next open, 0.40% cost; against equal weights, 20-EMA alone, SuperTrend alone; ranges by 60-session blocks.
+4. **What came out (JSON).** Both readings **not shown here**. Learned minus equal weights: -0.006% and +0.012% a trade. Against the average stock: -0.508% (-0.577 to -0.409) in 2011-2018, -0.459% (-0.523 to -0.380) in 2019-2026. Each vote right 49.3-50.6% of the time; weights stayed 0.197-0.204. About 15 trades per stock a year; under 3 in 10 made money.
+5. **Not covered.** Intraday bars (its promoted use); the closed script's exact details.
+6. **Correction.** After-run check (labelled): the daily-rebalanced average line ran 3.6 points a year ahead of buy-and-hold; on that yardstick about -0.34% a trade, reading unchanged.
+7. **Files.** `design/EDGE_HUNT_R_2026-11-23.md`, `design/EDGE_HUNT_R_PREREG_2026-11-23.md`, `tools/research/edge_hunt_r1.py`, `design/data/edge_hunt_r1.json`.
+
+### #44 Edge hunt R2: the X-post checklists (23 Nov)
+
+1. **Question.** Owner: "Also tuned to some of these photos I shared?" (section 7 shows them).
+2. **Data.** O2's rows (299,134 on 421 evenings, 2020-2026) for the model; every evening 2021-2026 for the rules as written.
+3. **Scoring.** Registered: 14 checklist measures added to O2's 38 (PLUS against BASE, test years 2023-2026); three rules as written (Haseeb 3Q, the quality checklist, Yash's small-account recipe) described by year and market state.
+4. **What came out (JSON).** **Not shown here**: PLUS ahead of BASE in 3 of 4 years but pooled -0.2 runners in 100 (-0.9 to 0.7). Leads: early falls -1.0 in 100, 20-session result after cost +0.19 points. Rules: Haseeb 3Q 256 signals, runners 25.8 against 26.1, early falls 45.3 against 41.9; quality checklist 22 signals in six years; Yash recipe 2,469 signals, runners 24.6 against 25.4. The slow list made more money over 60 sessions (+5.11% against +2.36% for PLUS).
+5. **Not covered.** Company size and free float; intraday "room left"; the posters' own stops and sizing.
+6. **Correction.** None.
+7. **Files.** `design/EDGE_HUNT_R2_2026-11-23.md`, `tools/research/edge_hunt_r2.py`, `design/data/edge_hunt_r2.json`.
+
+### #45 Edge hunt F3: the slow rule after Indian tax and small-account costs (23 Nov)
+
+1. **Question.** An owner-supplied specification: does the only surviving rule hold after tax, Rs 10,000-ticket costs and renamed stocks?
+2. **Data.** Joined store 2011-02-01 to 2026-11-17; the rule, the equal-weight benchmark and 100 random portfolios.
+3. **Scoring.** Registered (md5 b85613f7b859cb8b5b3fbcdd6493aacc): short-term 20.80%, long-term 13.00% above Rs 1,25,000, set-off and 8-year carry-forward, tax paid each 31 March; STT 0.10% each side, levies, Rs 16 DP charge, 0.15% slippage; delisted holdings at last close / half / zero; the specification's bars (+16% a year, 5 points over the benchmark, above 98 of 100 randoms, 10 of 13 renamed holdings joined).
+4. **What came out (JSON).** **"Holds after tax and costs."** Rule +23.1% a year after tax (Rs 39,90,269; before tax +25.8%) against +9.7%; randoms' middle +6.9%; above 100 of 100. Tax Rs 4,57,681, 82.4% of gains short-term. Worst fall -56.9%; worst financial year FY2022-23 -28.7%. Delisting arms +23.3% / +23.1% / +22.7%. The engine reproduces F to the rupee with every change switched off.
+5. **Not covered.** NSE's official symbol-change list (local); surcharge, basic exemption, other income; contract-note costs.
+6. **Correction.** Continuity bar met at exactly 10 of 13, but by name 3 of those joins went to a different company; read honestly as "holds, continuity unsettled".
+7. **Files.** `design/EDGE_HUNT_F3_2026-11-23.md`, `design/EDGE_HUNT_F3_PREREG_2026-11-23.md`, `tools/research/edge_hunt_f3_isin_tax.py`, `tools/research/indian_tax_ledger.py`, `design/data/edge_hunt_f3_isin_tax.json`.
+
 ### The forward paper ledgers and accounts (B1 to B11)
 
 These record on evenings after their freeze and are read once, at a count set before any row existed. None has reached its count. "Paper" means no order goes to a broker. State is as of the 20 Nov 2026 session. Since 16 Nov each lane is also read on its seasoned rows only (`design/PAPER_READ_COHORTS_PREREG_2026-11-16.md`, `paper_read_cohorts.json`): a lane counts as supported only if both reads pass.
@@ -616,6 +653,50 @@ These record on evenings after their freeze and are read once, at a count set be
 - **B11 COMBO_FORWARD_LANE** (registered 22 Nov; from #38). The frozen O2 model's 20 against the slow list's 20, own-unit runners over 60 sessions. Read once at 283 evenings (early stop at 142), range by blocks of 20 evenings (amendment). The amendment states: at a true lead of 2.76 "the chance of a range clear above zero at 283 evenings... is about 24 in 100, not 80", so "a 'not shown' at 283 evenings will mean 'this lane could not tell', not 'no lead'". Not started, 0 rows.
 
 Files: registrations `design/PAPER_PORTFOLIOS_PREREG_2026-11-16.md` (B5, B6), `PAPER_PORTFOLIO_DIP_PREREG_2026-11-17.md`, `PAPER_PORTFOLIO_CORE_PREREG_2026-11-18.md`, `PAPER_PORTFOLIO_MOMENTUM_PREREG_2026-11-18.md`, `PAPER_PORTFOLIO_MOMENTUM_SOFT_PREREG_2026-11-18.md`, `PAPER_READ_COHORTS_PREREG_2026-11-16.md`, `COMBO_FORWARD_LANE_PREREG_2026-11-22.md` and `COMBO_FORWARD_LANE_READ_AMENDMENT_2026-11-22.md`; read rules of B1 to B4 in each file's `_meta.read_rule` and in the reports of #5, #6, #9, #10.
+
+---
+
+## 6. Final recommendation for SatMaps (23 Nov 2026)
+
+What 45 studies on 15 years of NSE daily data support, and what the tool should be for a Rs 1.5 lakh account. A description of evidence and a tool plan, not advice to buy or sell anything.
+
+1. **Stop searching daily data for an entry or exit tell.** Short-horizon rules, indicators, setups and checklists were not shown to beat holding every liquid stock after cost (#1-#24, #27, #32-#35, #37, #40-#44). Models given everything at once sort stocks a little (more runners, more bursts, every year: #38, #41, #42) but that did not turn into money after cost. More tests on the same data are now mostly noise.
+2. **The one rule that held is slow.** Hold the 15 liquid stocks that rose most over the past year (leaving out the latest month), change monthly, sell only when one leaves the top 30, no stop-loss: +23.1% a year after Indian tax and costs against +9.7% (#45), with one fall of -56.9% and losing years in runs. It asks for one sitting a month and holding through a halving. Written up in `design/SLOW_STRENGTH_RULE_2026-11-22.md`; its paper account (B9) makes its first change at the end of November 2026.
+3. **The biggest controllable cost is the owner's own trading.** His 420-trade broker audit: 86 late exits costing about Rs 4,381 and one unmanaged -91% position; leaks: late entries, late exits, micro-size, over-trading. The new screen **Trade › Your trades** (`#journal`, built 23 Nov) measures each leak on every trade in rupees: write a plan before, import fills after.
+4. **The tool's three jobs**, everything else kept but secondary:
+   - **Market state tonight** (helping / mixed / hurting; a lead for timing new buys, never a gate: #36, #39, #40).
+   - **The slow list once a month** (#25, #26, #30, #45), with its after-tax figure now on Step 5, the paper accounts and LAB.
+   - **Your trades against your plan** (the journal), fed by the plan step's buy price, exit price and highest acceptable fill (next build: PLAN_ROOM_AND_MAX_FILL).
+5. **Keep every forward paper lane running**; they cost nothing nightly and read themselves at their registered counts (B1-B11).
+6. **Reopen research only with new data:** intraday bars (the intraday gate, Phase 1 built: `design/INTRADAY_GATE_SPEC_ADAPTED_2026-11-23.md`), NSE's symbol-change list, fresh named-buyer and results feeds, contract notes. All are local-machine steps behind the owner's logins.
+7. **Growing a small account fast:** at this size, money added from income moves the total more than any rule found here; the slow rule's history doubled the account in some years and halved it once. Speed beyond that comes from the owner's own execution, which the journal now measures.
+
+## 7. The X posts the owner shared, against the evidence
+
+Screenshots saved in `design/reviews/x_posts_2026-11-22/`. Each post describes what winners looked like; the studies ask whether the same description, applied to every stock on every evening, picked better stocks after cost.
+
+| Post | Claim | What the studies showed |
+|---|---|---|
+| Haseeb Badar, rules 1-3 | Market gives permission; trade leaders near highs; only the 3Q setup | Permission: a lead, mixed (#39, #40, #45's cash version did worse). Leaders: real both ways (#36). 3Q rule as written: runners 25.8 against 26.1 in 100, more early falls (#44). |
+| Haseeb Badar, who is buying | Repeated heavy days = footprint; count rupees; Rs 3 cr to 100 cr | Liquidity building +0.30% over 20 sessions, graded low (#29); absorption days not shown (#33); stocks crossing the liquidity line had already risen a median 21.3% and moved -0.7% after (caution 10). |
+| Haseeb Badar, urgency and "footprint comes first" | Money against company size; volume before headlines | Company size is not in the daily file (not tested); results plus footprint failed its holdout (#31); footprint before a named institutional deal lift 1.53, a lead (#31). |
+| Yash, high ADR recipe; Spitty, ADR room left | High ADR + liquidity rush + MA undercut + VCP + RHS | Recipe as written: 2,469 signals, runners 24.6 against 25.4 (#44); stretch at entry not shown (#32); tightening ranges with drying volume "does not hold" (#27). |
+| Siddharth Porwal, Hiren Gabani, Kaushal Thapa | Linear, smooth, liquid, leading sector, stage 2, contraction, above EMAs | Quality checklist fired 22 times in six years (#44); calm stocks were the models' top measure but did not out-earn the slow list (#41, #42); strong group 1.07x (#11). |
+| Chhirag Kedia, yay or nay at first glance | A trained eye decides in a fraction of a second | Not testable with fixed rules; the journal measures whether trades follow the plan. |
+| TradingView "ML composite" indicator | AI-tuned weights, 60-77% accuracy | On NSE daily stocks each vote 49.3-50.6% right; learning added nothing; -0.46% to -0.51% a trade after cost (#43). |
+
+What the posts leave out: stops, size, win rate, the failures. The examples are picked after the move; some link to paid sites. As discipline (trade only in a healthy market, only leaders, few names, say no fast) they fit the owner's leaks; as stock pickers they were not shown to add anything on this data.
+
+![Haseeb Badar: rules 1-3](reviews/x_posts_2026-11-22/01_haseeb_rules_permission_universe_3q.jpg)
+![Haseeb Badar: who is buying, count rupees](reviews/x_posts_2026-11-22/02_haseeb_who_is_buying_rupees.jpg)
+![Haseeb Badar: urgency, footprint comes first](reviews/x_posts_2026-11-22/03_haseeb_urgency_footprint_first.jpg)
+![Yash: high ADR recipe; Spitty: ADR room left](reviews/x_posts_2026-11-22/04_yash_high_adr_spitty_room_left.jpg)
+![Siddharth Porwal: linear stocks](reviews/x_posts_2026-11-22/05_linear_stocks_siddharth.jpg)
+![Hiren Gabani checklist; Chhirag Kedia yay or nay](reviews/x_posts_2026-11-22/06_hiren_checklist_kedia_yay_nay.jpg)
+![Kaushal Thapa: quality setup checklist](reviews/x_posts_2026-11-22/07_kaushal_quality_checklist.jpg)
+![ML composite indicator: its panel](reviews/x_posts_2026-11-22/08_ml_composite_indicator_panel.jpg)
+![ML composite indicator: the post](reviews/x_posts_2026-11-22/09_ml_composite_indicator_post.jpg)
+![ML composite indicator: on the owner's chart](reviews/x_posts_2026-11-22/10_ml_composite_indicator_owner_chart.jpg)
 
 ---
 
