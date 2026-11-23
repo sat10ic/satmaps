@@ -25,6 +25,9 @@ interface Doc { _meta: { session: string; paper_only?: boolean; preview_not_coun
 
 const FILES = ["paper_portfolio_leaders.json", "paper_portfolio_dip.json", "paper_portfolio_core.json"] as const;
 const MOM_FILE = "paper_portfolio_momentum.json", MOM_ID = "MOMENTUM_15", SOFT_FILE = "paper_portfolio_momentum_soft.json";
+/* edge hunt F3 (slow_rule_after_tax.json, tools/research/f3_payload.py): the same rule after Indian tax and costs, with its caution in `more`. Missing file: no line. */
+const TAX_FILE = "slow_rule_after_tax.json";
+interface TaxDoc { yearly_after_tax_pct: number; every_stock_yearly_after_tax_pct: number; more: string }
 interface SoftHist { yearly_return_pct: number; worst_fall_pct: number }
 interface SoftPf { id: string; status: string; counters: { end_equity_rs: number; return_pct: number; max_drawdown_pct: number; share_in_rule_now_pct: number | null; target_share_pct: number }; equity: [string, number, number][] }
 interface SoftDoc { _meta: { session: string; history: { momentum_15: SoftHist; brake: SoftHist; cash70: SoftHist; brake_nearby_settings_useful: number; brake_nearby_settings: number } }; portfolios: SoftPf[] }
@@ -43,16 +46,18 @@ const inr = (v: number) => `${v < 0 ? "−" : ""}₹${Math.abs(Math.round(v)).to
 const px = (v: number) => `₹${v.toLocaleString("en-IN", { maximumFractionDigits: v >= 1000 ? 0 : 2 })}`;
 const sg = (v: number, d = 1) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`;
 
-type Accounts = { pfs: Pf[]; mom: Pf | null; soft: SoftDoc | null; session: string | null; missing: string[] };
+type Accounts = { pfs: Pf[]; mom: Pf | null; soft: SoftDoc | null; tax: TaxDoc | null; session: string | null; missing: string[] };
 export function usePaperAccounts(): Accounts | undefined {
   const [v, setV] = useState<Accounts | undefined>(undefined);
   useEffect(() => {
     let live = true;
-    void Promise.all([...FILES, MOM_FILE, SOFT_FILE].map((f) => loadJson<Doc>(f))).then((docs) => {
+    void Promise.all([...[...FILES, MOM_FILE, SOFT_FILE].map((f) => loadJson<Doc>(f)), loadJson<TaxDoc>(TAX_FILE).catch(() => null)]).then((all0) => {
       if (!live) return;
+      const docs = all0.slice(0, -1) as (Doc | null)[], t = all0[all0.length - 1] as TaxDoc | null;
+      const tax = t && typeof t.yearly_after_tax_pct === "number" && typeof t.every_stock_yearly_after_tax_pct === "number" && typeof t.more === "string" ? t : null;
       const ok = docs.map((d) => (d && typeof d === "object" && Array.isArray(d.portfolios) ? d : null)), all = [...FILES, MOM_FILE, SOFT_FILE];
       const soft = ok[FILES.length + 1] as unknown as SoftDoc | null;
-      setV({ pfs: ok.slice(0, FILES.length).flatMap((d) => d?.portfolios ?? []), mom: ok[FILES.length]?.portfolios.find((p) => p.id === MOM_ID) ?? null, soft: soft?._meta?.history ? soft : null,
+      setV({ pfs: ok.slice(0, FILES.length).flatMap((d) => d?.portfolios ?? []), mom: ok[FILES.length]?.portfolios.find((p) => p.id === MOM_ID) ?? null, soft: soft?._meta?.history ? soft : null, tax,
         session: ok.map((d) => d?._meta?.session ?? null).filter(Boolean).sort().pop() ?? null, missing: all.filter((_, i) => !ok[i]) });
     });
     return () => { live = false; };
@@ -218,7 +223,7 @@ function Softer({ mom, soft }: { mom: Pf; soft: SoftDoc }) {
     </div>);
 }
 
-function MomentumAccount({ pf, compact, soft }: { pf: Pf; compact?: boolean; soft?: SoftDoc | null }) {
+function MomentumAccount({ pf, compact, soft, tax }: { pf: Pf; compact?: boolean; soft?: SoftDoc | null; tax?: TaxDoc | null }) {
   const c = pf.counters, h = pf.history, eq = c.end_equity_rs ?? START, started = pf.equity.length > 0, stopped = pf.status === "stopped";
   const vs = c.hold_every_seasoned_stock_pct === null || c.hold_every_seasoned_stock_pct === undefined ? null : c.return_pct - c.hold_every_seasoned_stock_pct;
   return (
@@ -243,6 +248,8 @@ function MomentumAccount({ pf, compact, soft }: { pf: Pf; compact?: boolean; sof
             <div className="is-warn" data-el="PM-STAT" data-k="fall" data-v={h.worst_fall_pct}><b>{sg(h.worst_fall_pct)}%</b><span>its worst fall from a high</span></div>
             <div className="is-warn" data-el="PM-STAT" data-k="losing" data-v={h.losing_years}><b>{h.losing_years} of {h.years}</b><span>years lost money</span></div>
           </div>
+          {tax && <p className="pm-tax" data-el="PM-TAX" data-v={tax.yearly_after_tax_pct} data-bench={tax.every_stock_yearly_after_tax_pct} title={tax.more}><b>{sg(tax.yearly_after_tax_pct)}%</b>
+            <span>a year after Indian tax and costs · holding every stock {sg(tax.every_stock_yearly_after_tax_pct)}%<span className="pm-more" aria-label={tax.more}> ⓘ</span></span></p>}
           <Years h={h} />
           <p className="pm-key"><span><i className="is-buy" />a year up, %</span><span><i className="is-sell" />a year down</span><span><i className="is-tick" />holding every stock</span></p>
         </div>)}
@@ -257,7 +264,7 @@ export function PaperAccounts({ compact, el = "PA" }: { compact?: boolean; el?: 
   return (
     <div className="pa" data-el={el} data-accounts={v.pfs.length + (v.mom ? 1 : 0)} data-session={v.session ?? ""} data-compact={compact ? "1" : "0"}>
       <p className="pa-note" data-el="PA-NOTE">Paper only: no order is placed. Each account starts with ₹1,50,000 and follows one fixed rule. On 2011 to 2025 prices only the monthly strongest-15 beat holding every stock; the eight evening rules did not. All run on as a record, not a recommendation.</p>
-      {v.mom && <MomentumAccount pf={v.mom} compact={compact} soft={v.soft} />}
+      {v.mom && <MomentumAccount pf={v.mom} compact={compact} soft={v.soft} tax={v.tax} />}
       <div className="pa-grid">{v.pfs.map((pf) => <Account key={pf.id} pf={pf} compact={compact} />)}</div>
       {v.missing.length > 0 && <p className="dc-empty" data-missing="1">Not built tonight: {v.missing.join(", ")}.</p>}
     </div>);

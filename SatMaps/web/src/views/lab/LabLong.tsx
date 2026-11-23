@@ -5,7 +5,9 @@
      LL-MOM     did anything hold?  the monthly strongest-15: yearly return against holding and random, and its 13 one-change versions on one strip
      LL-SOFT    can its fall be softened?  each softener against the line of simply keeping part in cash
      LL-SETUPS  new listings and tight ranges: average result a signal with its range, against a leader's first signal */
+import { useEffect, useState } from "react";
 import { Card } from "@/views/desk/DeskClean";
+import { loadJson } from "@/lib/fileMeta";
 import type { FindingDoc } from "@/views/clean/Finding";
 import { Stamp } from "./LabWave";
 import "./lab-long.css";
@@ -51,7 +53,15 @@ function Accounts({ G }: { G: (id: string) => F }) {
     </Card>);
 }
 
+/* edge hunt F3 (slow_rule_after_tax.json, tools/research/f3_payload.py): the same rule after Indian tax and costs; not findings.json, so no data-finding keys */
+interface Tax { yearly_after_tax_pct: number; every_stock_yearly_after_tax_pct: number; random_middle_yearly_after_tax_pct: number; random_below_rule: number; random_runs: number; word: string; more: string }
+function useTax(): Tax | null {
+  const [t, setT] = useState<Tax | null>(null);
+  useEffect(() => { let live = true; void loadJson<Tax>("slow_rule_after_tax.json").then((j) => { if (live && j && typeof j.yearly_after_tax_pct === "number" && typeof j.more === "string") setT(j); }).catch(() => {}); return () => { live = false; }; }, []);
+  return t;
+}
 function Momentum({ G }: { G: (id: string) => F }) {
+  const tax = useTax();
   const f = G("momentum_15y") as FX; if (!f) return null;
   const names = f.version_names ?? [], vs = names.map((nm, i) => ({ nm, ahead: nv(f, `version.${i}.ahead_points`) ?? 0, fall: nv(f, `version.${i}.worst_fall_pct`) ?? 0, i }));
   const bars: [string, string, string][] = [["yearly_return_pct", "Strongest 15, monthly", "is-teal"], ["all_yearly_pct", "Holding every liquid stock", "is-ink"], ["random_median_yearly_pct", "15 picked at random (middle run)", "is-grey"]];
@@ -70,6 +80,8 @@ function Momentum({ G }: { G: (id: string) => F }) {
       </svg>
       <p className="dc-legend"><span><i className="is-teal" />one changed setting</span><span><i className="ll-key-ring" />the rule as registered</span></p>
       <p className="lw-say" data-el="LL-MOM-SAY"><V f={f} k="versions_ahead" plain /> of <V f={f} k="versions" plain /> versions stayed ahead; ahead in <V f={f} k="years_ahead" plain /> of <V f={f} k="full_years" plain /> full years; without its five best stocks <V f={f} k="without_top5_yearly_pct" /> a year; at 0.50% cost a side <V f={f} k="cost050_yearly_pct" />. </p>
+      {tax && <p className="lw-say" data-el="LL-MOM-TAX" data-v={tax.yearly_after_tax_pct} data-bench={tax.every_stock_yearly_after_tax_pct} data-random={tax.random_middle_yearly_after_tax_pct} title={tax.more}>
+        <b data-share="label">After Indian tax and costs ({tax.word}):</b> <b>{sg(tax.yearly_after_tax_pct)}%</b> a year against {sg(tax.every_stock_yearly_after_tax_pct)}% for holding every stock; above {tax.random_below_rule} of {tax.random_runs} random portfolios (middle {sg(tax.random_middle_yearly_after_tax_pct)}%). <span className="pc-more" aria-label={tax.more}>ⓘ</span></p>}
       <Not f={f} />
     </Card>);
 }

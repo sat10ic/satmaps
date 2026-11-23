@@ -9,7 +9,7 @@ export function SetupSquares({ total, money, beats, before }: { total: number; m
   const cells = Array.from({ length: total }, (_, i) => (i < money ? "money" : i < money + beats ? "beats" : "none"));
   const col = { money: C.teal, beats: C.grey, none: C.amber } as const, word = { money: "made money", beats: "better than picking at random, but has not made money", none: "no advantage" } as const;
   return (
-    <Figure pic="setup-squares" title={title} how="One square per setup tested." alt={`${total} setups tested: ${money} made money, ${beats} better than picking at random but have not made money, ${none} showed no advantage.`}
+    <Figure pic="setup-squares" title={title} how="One square per setup." alt={`${total} setups tested: ${money} made money, ${beats} better than picking at random but have not made money, ${none} showed no advantage.`}
       table={{ cols: ["Result", "Setups"], rows: [["made money", money], ["better than picking at random, but has not made money", beats], ["no advantage", none]] }} before={before} values={{ total, money, beats, none }}>
       <div className="pc-squares" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, maxWidth: 640 }}>
         {cells.map((k, i) => <i key={i} className="pc-in" data-k={k} style={{ background: col[k], ["--i" as string]: Math.floor(i / cols) * 40 }} {...hit(`${word[k]}: ${k === "money" ? money : k === "beats" ? beats : none} of ${total}`)} />)}
@@ -109,7 +109,11 @@ export function CallTimeline({ calls, latest, before }: { calls: Call[]; latest:
 
 /* ---------- the slow monthly rule, year by year, against holding every stock (paper_portfolio_momentum.json, history block: a replay on past prices) ---------- */
 export interface SlowHist { source: string; yearly_return_pct: number; every_liquid_stock_yearly_pct: number; worst_fall_pct: number; losing_years: number; years: number; years_ahead: number; years_compared: number; by_year_pct: Record<string, number>; every_liquid_stock_by_year_pct: Record<string, number> }
-export function SlowRuleYears({ h, started, asOf, before, low }: { h: SlowHist; started: string | null; asOf?: string; before?: ReactNode; low?: { pct: number; n: number } | null }) {
+/* edge hunt F3 (slow_rule_after_tax.json, tools/research/f3_payload.py): the same rule after Indian tax and costs; the caution travels in `more` */
+export interface SlowTax { yearly: number; bench: number; more: string }
+export const taxOf = (t: unknown): SlowTax | null => { const j = t as { yearly_after_tax_pct?: unknown; every_stock_yearly_after_tax_pct?: unknown; more?: unknown } | null;
+  return j && typeof j.yearly_after_tax_pct === "number" && typeof j.every_stock_yearly_after_tax_pct === "number" && typeof j.more === "string" ? { yearly: j.yearly_after_tax_pct, bench: j.every_stock_yearly_after_tax_pct, more: j.more } : null; };
+export function SlowRuleYears({ h, started, asOf, before, low, tax }: { h: SlowHist; started: string | null; asOf?: string; before?: ReactNode; low?: { pct: number; n: number } | null; tax?: SlowTax | null }) {
   const hit = useHit(); const [ref, W] = useWidth();
   const ys = Object.keys(h.by_year_pct).sort(), rows = ys.map((y) => ({ y, v: h.by_year_pct[y]!, b: h.every_liquid_stock_by_year_pct[y] ?? null }));
   /* the years the study compared are the first `years_compared`; the strip is drawn only if counting them gives the study's own figure */
@@ -120,11 +124,13 @@ export function SlowRuleYears({ h, started, asOf, before, low }: { h: SlowHist; 
   /* the tick's key sits in the top corner away from the best year's label */
   const keyLeft = cx(rows.indexOf(best)) > w / 2;
   return (
-    <Figure pic="slow-years" title={title} how="Bars: the rule each year. Tick: holding every stock. A replay, not traded." howMore={`Once a month, hold the 15 stocks that rose most over the past year. ${h.source}.${low ? ` The lower yearly figure locks the money of ${low.n} renamed or merged holdings away for ever; the higher takes them out at their last price, as the benchmark does.` : ""}`}
-      alt={`The slow monthly rule year by year, ${ys[0]} to ${ys[ys.length - 1]}: ${rows.map((r) => `${r.y} ${pct(r.v, 0)}${r.b != null ? ` (holding every stock ${pct(r.b, 0)})` : ""}`).join(", ")}. About ${pct(h.yearly_return_pct)} a year against ${pct(h.every_liquid_stock_yearly_pct)}; ${h.losing_years} losing years of ${h.years}; worst fall ${pct(h.worst_fall_pct)}.`}
+    <Figure pic="slow-years" title={title} how="Bars: the rule each year. A replay, not traded." howMore={`Once a month, hold the 15 stocks that rose most over the past year. ${h.source}.${low ? ` The lower yearly figure locks the money of ${low.n} renamed or merged holdings away for ever; the higher takes them out at their last price, as the benchmark does.` : ""}`}
+      alt={`The slow monthly rule year by year, ${ys[0]} to ${ys[ys.length - 1]}: ${rows.map((r) => `${r.y} ${pct(r.v, 0)}${r.b != null ? ` (holding every stock ${pct(r.b, 0)})` : ""}`).join(", ")}. About ${pct(h.yearly_return_pct)} a year against ${pct(h.every_liquid_stock_yearly_pct)}; ${h.losing_years} losing years of ${h.years}; worst fall ${pct(h.worst_fall_pct)}.${tax ? ` After tax and costs ${pct(tax.yearly)} a year against ${pct(tax.bench)}.` : ""}`}
       table={{ cols: ["Year", "The rule", "Holding every stock", "Ahead?"], rows: rows.map((r, i) => [r.y, pct(r.v), r.b != null ? pct(r.b) : "–", i < h.years_compared ? (r.b != null && r.v > r.b ? "ahead" : "behind") : "not counted"]) }} before={before}
       note={fileNote("paper_portfolio_momentum.json", asOf)} values={{ years: rows.length, ahead: h.years_ahead, compared: h.years_compared, yearly: h.yearly_return_pct, bench: h.every_liquid_stock_yearly_pct, worst: h.worst_fall_pct, losing: h.losing_years, strip: strip ? 1 : 0, started: started ?? "" }}
-      after={<p className="pc-under" data-pc="under" data-low={low ? low.pct : ""}>{low ? `${pct(low.pct)} to ${pct(h.yearly_return_pct)}` : `About ${pct(h.yearly_return_pct)}`} a year against {pct(h.every_liquid_stock_yearly_pct)}; {h.losing_years} losing years of {h.years}. {started ? `On paper since ${started}.` : "Not tried on paper yet."}</p>}>
+      after={<><p className="pc-under" data-pc="under" data-low={low ? low.pct : ""}>{low ? `${pct(low.pct)} to ${pct(h.yearly_return_pct)}` : `About ${pct(h.yearly_return_pct)}`} a year against {pct(h.every_liquid_stock_yearly_pct)}; {h.losing_years} losing years of {h.years}. {started ? `On paper since ${started}.` : "Not tried on paper yet."}</p>
+        {/* "a year" is carried by the line above; the caution and the rest of F3 sit behind the hover */}
+        {tax ? <p className="pc-under pc-tax" data-pc="after-tax" data-yearly={tax.yearly} data-bench={tax.bench} title={tax.more}>After tax and costs: <b>{pct(tax.yearly)}</b> against {pct(tax.bench)}<span className="pc-more" aria-label={tax.more}> ⓘ</span></p> : null}</>}>
       <div ref={ref}><svg width={w} height={H} viewBox={`0 0 ${w} ${H}`}>
         <line x1={4} x2={w - 4} y1={y(0)} y2={y(0)} stroke={C.ink3} />
         {rows.map((r, i) => { const top = Math.min(y(r.v), y(0)), hh = Math.max(1.5, Math.abs(y(r.v) - y(0))), lab = !phone || r.y === best.y || r.y === worst.y; return (

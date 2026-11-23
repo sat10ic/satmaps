@@ -15,7 +15,7 @@ import { MarketYear, NestedBars, FlowRibbons, MirroredBars, PastSpells } from ".
 import { MarketMap, RankRace, DotRows, BusyMap, RotationQuarters } from "./pictures/movers";
 import { CandidateMap, Funnel, Shortlist, DotPile, ProgressRings, underWords } from "./pictures/candidates";
 import { PriceRiskAim, AccountBar, PathFan, PeerRow, PlanTimeline } from "./pictures/plan";
-import { SetupSquares, Connectors, ResultsLine, CallTimeline, SlowRuleYears, type SlowHist } from "./pictures/proof";
+import { SetupSquares, Connectors, ResultsLine, CallTimeline, SlowRuleYears, taxOf, type SlowHist } from "./pictures/proof";
 import { day, price, rupees, sgn } from "./pictures/kit";
 import { DateLine, useCandCloses, useCandles, useShortlist } from "./parts";
 
@@ -221,7 +221,7 @@ export function Step5({ D }: { D: StepData }) {
   const slow = D.mom?.portfolios?.[0], hist = slow?.history as SlowHist | undefined;
   return (<>
     <Answer word={sq && sq.money > 0 ? "Some" : "Not yet"} tone={sq && sq.money > 0 ? "teal" : "amber"}>{sq ? `${sq.money} of ${sq.total} evening setups have been shown to make money; ${D.paperFinished ?? closed} paper trades have finished.${hist ? " One slow monthly rule beat holding every stock on past prices." : ""}` : "The study counts are not on file."}</Answer>
-    <div className={`st-proof${hist ? "" : " one"}`} data-el="ST-PROOF">{sq ? <SetupSquares {...sq} /> : null}{hist ? <SlowRuleYears h={hist} started={slow.first_entry_session ? day(String(slow.first_entry_session)) : null} asOf={String(D.mom._meta.session)} low={D.audit ? { pct: Number(D.audit.renamed_frozen_yearly_pct), n: Number(D.audit.renamed_or_merged_holdings) } : null} /> : null}</div>
+    <div className={`st-proof${hist ? "" : " one"}`} data-el="ST-PROOF">{sq ? <SetupSquares {...sq} /> : null}{hist ? <SlowRuleYears h={hist} started={slow.first_entry_session ? day(String(slow.first_entry_session)) : null} asOf={String(D.mom._meta.session)} low={D.audit ? { pct: Number(D.audit.renamed_frozen_yearly_pct), n: Number(D.audit.renamed_or_merged_holdings) } : null} tax={taxOf(D.tax)} /> : null}</div>
     <div className="st-whys">
       <Why q="What changed when the trap was removed?" open><Connectors pairs={M.correctionPairs(D.F)} what="rupees per ₹100 risked a trade" beforeWord="with stocks new to active trading" afterWord="without them" /></Why>
       <Why q="Which ideas came closest?" open><ResultsLine items={M.results(D.F, D.P)} /></Why>
