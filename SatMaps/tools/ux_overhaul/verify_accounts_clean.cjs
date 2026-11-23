@@ -41,11 +41,16 @@ const readMom = (root) => { const a = document.querySelector(`[data-el=${root}] 
     n_rows: Number(a.querySelector('[data-el=PM-ROWS]').dataset.n), evening: a.querySelector('[data-el=PM-ROWS]').dataset.evening, more: a.querySelector('[data-el=PM-MORE]')?.textContent ?? null, foot: a.querySelector('[data-el=PM-FOOT]').textContent,
     soft: (() => { const q = a.querySelector('[data-el=PM-SOFT]'); return q ? { started: q.dataset.started, foot: q.querySelector('[data-el=PM-SOFT-FOOT]').textContent,
       rows: [...q.querySelectorAll('[data-el=PM-SOFT-ROW]')].map((r) => ({ id: r.dataset.id, fall: Number(r.dataset.fall), year: Number(r.dataset.year), value: r.dataset.value, share: r.dataset.share, bar: parseFloat(r.querySelector('.pm-soft-bar i').style.width), text: r.textContent, now: r.querySelector('[data-el=PM-SOFT-NOW]')?.textContent ?? null })) } : null; })(),
+    tax: (() => { const t = a.querySelector('[data-el=PM-TAX]'); return t ? [Number(t.dataset.v), Number(t.dataset.bench), t.textContent, t.getAttribute('title'), t.querySelector('.pm-more')?.getAttribute('aria-label') ?? null, !!(t.compareDocumentPosition(a.querySelector('[data-el=PM-YEARS]')) & Node.DOCUMENT_POSITION_FOLLOWING), !!(a.querySelector('.pm-stats').compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)] : null; })(),
     words: k.textContent.trim().split(/\s+/).length }; };
 const sgn = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(d)}`;
 const s_ = (v) => (v === null || v === undefined ? '' : String(v));
 
 (async () => {
+  const TX = D('slow_rule_after_tax.json'), F3 = (() => { try { return JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'design', 'data', 'edge_hunt_f3_isin_tax.json'), 'utf8')); } catch { return null; } })();
+  { const src = TX?._meta?.sources || {}, ks = Object.keys(src), at = (o, p) => p.reduce((x, k) => (x == null ? x : x[k]), o);
+    check(!!F3 && ks.length >= 16 && ks.every((k) => JSON.stringify(TX[k]) === JSON.stringify(at(F3, src[k].path))) && TX.yearly_after_tax_pct === F3.rule.DELIST_HAIR_50.ITEMISED.post_tax.yearly_return_pct && TX.every_stock_yearly_after_tax_pct === F3.benchmark.DELIST_HAIR_50.ITEMISED.post_tax.yearly_return_pct,
+      `9. slow_rule_after_tax.json: its ${ks.length} values equal edge hunt F3's file at their recorded paths (primary arm, after tax)`, ks.filter((k) => JSON.stringify(TX[k]) !== JSON.stringify(at(F3, src[k].path)))); }
   const mdoc = D('paper_portfolio_momentum.json'), mom = mdoc?.portfolios?.find((x) => x.id === 'MOMENTUM_15'), sdoc = D('paper_portfolio_momentum_soft.json');
   check(!!sdoc && sdoc._meta.paper_only === true && sdoc.portfolios.length === 2, '10. softer-versions file on disk, paper only, two accounts', sdoc?._meta?.session);
   check(!!mom && mdoc._meta.paper_only === true, '9. momentum file on disk, paper only', mdoc?._meta);
@@ -65,6 +70,9 @@ const s_ = (v) => (v === null || v === undefined ? '' : String(v));
     check(compact && t.rows.length > 6 ? (g.more || '').startsWith(`and ${t.rows.length - 6} more: `) && t.rows.slice(6).every((r) => g.more.includes(r.sym)) : g.more === null, `9. ${where}: the "more" line names the rows not drawn`, g.more);
     check(g.evening === t.signal_evening && (t.month_end_tonight_likely ? /these are its trades at the next open/.test(g.foot) : /A preview, not an order/.test(g.foot)), `9. ${where}: the foot line follows the month-end hint`, g.foot);
     check(g.words <= 180, `9. ${where}: words outside the pictures within the 180-word budget of one face`, g.words);
+    /* 23 Nov: the after-tax line (slow_rule_after_tax.json, copied from edge hunt F3), between the past figures and the year bars */
+    check(!!TX && !!g.tax && g.tax[0] === TX.yearly_after_tax_pct && g.tax[1] === TX.every_stock_yearly_after_tax_pct && g.tax[2] === `${sgn(TX.yearly_after_tax_pct)}%a year after Indian tax and costs · holding every stock ${sgn(TX.every_stock_yearly_after_tax_pct)}% ⓘ`
+      && g.tax[3] === TX.more && g.tax[4] === TX.more && g.tax[5] && g.tax[6], `9. ${where}: after-tax line = slow_rule_after_tax.json (${TX ? sgn(TX.yearly_after_tax_pct) : '?'}% against ${TX ? sgn(TX.every_stock_yearly_after_tax_pct) : '?'}%), caution behind the hover, under the past figures`, g.tax);
     softChecks(g, where, mom, sdoc);
   };
   const softChecks = (g, where, m, sd) => {

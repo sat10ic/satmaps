@@ -59,6 +59,11 @@ const lanes = [
 const PICKS = { 1: ['market-year', 'year-calendar', 'nested-bars', 'flow-ribbons', 'mirrored-bars', 'past-spells'], 2: ['market-map', 'rank-race', 'dot-rows', 'busy-map', 'rotation-quarters'],
   3: ['candidate-map', 'funnel', 'mini-charts', 'dot-pile', 'progress-rings'], 4: ['price-risk-aim', 'account-bar', 'path-fan', 'peer-row', 'plan-timeline', 'dot-pile'], 5: ['setup-squares', 'slow-years', 'connectors', 'results-line', 'progress-rings', 'call-timeline'] };
 const ALLPICS = [...new Set(Object.values(PICKS).flat())];
+/* 23 Nov: the slow rule after Indian tax and costs (slow_rule_after_tax.json, copied by tools/research/f3_payload.py from edge hunt F3's own file) */
+const TAXP = J('slow_rule_after_tax.json'), F3 = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '../../design/data/edge_hunt_f3_isin_tax.json'), 'utf8')); } catch (e) { return null; } })();
+const at = (o, ks) => ks.reduce((x, k) => (x == null ? x : x[k]), o), sgp = (v2) => `${v2 < 0 ? '−' : '+'}${Math.abs(v2).toFixed(1)}%`;
+const taxLine = (t) => [t?.getAttribute('data-yearly'), t?.getAttribute('data-bench'), t?.textContent || '', t?.getAttribute('title') || '', t?.querySelector('.pc-more')?.getAttribute('aria-label') || ''];
+const TAXWANT = TAXP ? `After tax and costs: ${sgp(TAXP.yearly_after_tax_pct)} against ${sgp(TAXP.every_stock_yearly_after_tax_pct)} ⓘ` : null;
 
 /* no two text boxes inside one picture overlap (page-side) */
 const OVERLAPS = (scope) => { const out = []; for (const f of document.querySelectorAll(`${scope} [data-pic]`)) { if (f.closest('[hidden]') || f.closest('details:not([open])')) continue;
@@ -205,7 +210,24 @@ const OVERLAPS = (scope) => { const out = []; for (const f of document.querySele
       { const AU = J('slow_rule_audit.json'), sg = (v2) => `${v2 < 0 ? '−' : '+'}${Math.abs(v2).toFixed(1)}%`;   /* 21 Nov: the yearly figure is quoted as a range (execution audit) */
         check(AU.published_yearly_pct === h.yearly_return_pct && sl[1].startsWith(`${sg(AU.renamed_frozen_yearly_pct)} to ${sg(h.yearly_return_pct)} a year against ${sg(h.every_liquid_stock_yearly_pct)}`) && AU.above_random_of_100_either_way === 100, `slow rule: the yearly figure is quoted as the range ${sg(AU.renamed_frozen_yearly_pct)} to ${sg(h.yearly_return_pct)} (slow_rule_audit.json; its published figure equals the account's history block)`, sl[1]); }
       check(/past prices/.test(sl[0]) && sl[0].includes(`${h.years_ahead} of ${h.years_compared} years`) && sl[0].includes(`fell ${Math.abs(h.worst_fall_pct).toFixed(1)}%`) && /replay, not traded/.test(sl[2]) && (MH.first_entry_session ? /On paper since/.test(sl[1]) : /Not tried on paper yet\./.test(sl[1])) && !/proven|will|should|recommend/i.test(sl.join(' ')),
-        'slow rule: the title says "past prices", gives the years ahead and the worst fall together; the face says it is a replay and whether the paper test has started; no word of proof or advice', sl); }
+        'slow rule: the title says "past prices", gives the years ahead and the worst fall together; the face says it is a replay and whether the paper test has started; no word of proof or advice', sl);
+      /* 23 Nov: after Indian tax and costs (edge hunt F3) */
+      { const src = TAXP?._meta?.sources || {}, ks = Object.keys(src);
+        check(!!F3 && ks.length >= 16 && ks.every((k) => src[k].file === 'design/data/edge_hunt_f3_isin_tax.json' && JSON.stringify(TAXP[k]) === JSON.stringify(at(F3, src[k].path))),
+          `after tax: every value in slow_rule_after_tax.json (${ks.length}) equals edge hunt F3's file at its recorded path`, ks.filter((k) => JSON.stringify(TAXP[k]) !== JSON.stringify(at(F3, src[k].path))));
+        const pr = ['rule', 'DELIST_HAIR_50', 'ITEMISED', 'post_tax'];
+        check(!!F3 && TAXP.yearly_after_tax_pct === at(F3, [...pr, 'yearly_return_pct']) && TAXP.every_stock_yearly_after_tax_pct === at(F3, ['benchmark', 'DELIST_HAIR_50', 'ITEMISED', 'post_tax', 'yearly_return_pct']) && TAXP.random_middle_yearly_after_tax_pct === at(F3, ['random', 'DELIST_HAIR_50', 'post_tax', 'median_yearly_pct'])
+          && TAXP.tax_paid_rs === at(F3, [...pr, 'tax_paid_total_rs']) && TAXP.end_value_after_tax_rs === at(F3, [...pr, 'end_value_rs']) && TAXP.worst_fall_after_tax_pct === at(F3, [...pr, 'worst_drawdown_pct']) && TAXP.short_term_share_of_gains_pct === at(F3, [...pr, 'short_term_share_of_gains_pct']) && TAXP.word === F3.readings.word,
+          `after tax: the primary arm (delisted at half, itemised costs, after tax) is the one copied: ${sgp(TAXP.yearly_after_tax_pct)} a year against ${sgp(TAXP.every_stock_yearly_after_tax_pct)}, random middle ${sgp(TAXP.random_middle_yearly_after_tax_pct)}, word "${TAXP.word}"`, [TAXP.yearly_after_tax_pct, TAXP.every_stock_yearly_after_tax_pct]);
+        const off = F3?.continuity?.audit_13_check_after_the_run?.stitched_to_a_symbol_not_on_that_list || [];
+        check(TAXP.more.includes(`by name ${off.length} of the ${F3?.continuity?.audit_13_stitched} matched audit holdings went to a different company`) && off.every((o) => TAXP.more.includes(`${o[0]} to ${o[1]}`)) && /NSE's official symbol-change check is a local step/.test(TAXP.more) && TAXP.more.includes(`Tax: ${F3?._meta?.tax_law}.`)
+          && ['₹39,90,269', '₹4,57,681', '82.4%', '−56.9%', '+6.9%'].every((x) => TAXP.more.includes(x)) && !/proven|will|should|recommend/i.test(TAXP.more),
+          'after tax: the "more" text carries the continuity caution (3 of 10 joins by name to another company, NSE check a local step), the tax law as F3 states it, and F3\'s rupee figures; no word of proof or advice', TAXP.more);
+        const tl = await p.evaluate(`(${taxLine.toString()})(document.querySelector('[data-pic="slow-years"] [data-pc=after-tax]'))`);
+        check(near(+tl[0], TAXP.yearly_after_tax_pct) && near(+tl[1], TAXP.every_stock_yearly_after_tax_pct) && tl[2] === TAXWANT && tl[3] === TAXP.more && tl[4] === TAXP.more,
+          `slow rule: the after-tax line reads "${TAXWANT}" (the payload's values), with the payload's "more" text behind the hover`, tl.slice(0, 3));
+        const alt = await p.evaluate(() => document.querySelector('[data-pic="slow-years"] [data-pc=img]')?.getAttribute('aria-label') || '');
+        check(alt.includes(`After tax and costs ${sgp(TAXP.yearly_after_tax_pct)} a year against ${sgp(TAXP.every_stock_yearly_after_tax_pct)}.`), 'slow rule: the text alternative carries the after-tax figures too', alt.slice(-120)); } }
     const fc = F.findings.first_entry_contamination.numbers, im = F.findings.in_motion_20.numbers; const want = [[im.net_per_trade, im.corrected_net_per_trade], ...['study3.PI', 'study3.C3R', 'study3.OWNER_COMBO'].map((k) => [fc[`${k}.with`], fc[`${k}.without`]])];
     const cn = await p.evaluate(() => [...document.querySelectorAll('[data-pic="connectors"] [data-before]')].map((g) => [+g.dataset.before, +g.dataset.after]));
     check(cn.length === 4 && cn.every((x, i) => near(x[0], want[i][0] * 100, 1e-6) && near(x[1], want[i][1] * 100, 1e-6)), 'connectors: before / after the trap removal = findings.json figures x 100 (rupees per Rs 100 risked)', cn);
@@ -320,6 +342,8 @@ const OVERLAPS = (scope) => { const out = []; for (const f of document.querySele
           const up = G.filter((g2) => g2.mv > 0).length, big = G.filter((g2) => g2.k >= 5), top3 = [...(big.length ? big : G)].sort((a2, b2) => b2.mv - a2.mv).slice(0, 3).map((g2) => g2.nm), st3 = MV.lists.gainers_normal_days.names.slice(0, 3), dn = up * 2 < G.length;
           want = [dn ? 'Mostly down' : 'Mostly up', `${dn ? `${G.length - up} of ${G.length} groups fell; holding up best: ${top3.join(', ')}.` : `${up} of ${G.length} groups rose, led by ${top3.join(', ')}.`} Biggest moves for their usual size: ${st3.join(', ')}.`]; }
         check(say[0] === want[0] && say[1] === want[1], `step ${n} answer: "${want[0]}" ${want[1]}`, say); }
+      if (!dark && n === 5) { const tl = await p.evaluate(`(${taxLine.toString()})(document.querySelector('main[data-el=STEP] [data-pic="slow-years"] [data-pc=after-tax]'))`);
+        check(tl[2] === TAXWANT && near(+tl[0], TAXP.yearly_after_tax_pct) && near(+tl[1], TAXP.every_stock_yearly_after_tax_pct) && tl[3] === TAXP.more, `step 5: the slow rule's after-tax line "${TAXWANT}" = slow_rule_after_tax.json, caution behind the hover`, tl.slice(0, 3)); }
       if (!dark) { const wo = await p.evaluate(() => [...document.querySelectorAll('main[data-el=STEP] .st-why')].map((d) => d.open));
         check(wo.length >= 2 && wo.slice(0, 2).every(Boolean) && wo.slice(2).every((x) => !x), `step ${n}: the first two why-pictures open, the rest closed (${wo.length} in all)`, wo); }
       if (!dark) leads[n] = s.pics[0];
