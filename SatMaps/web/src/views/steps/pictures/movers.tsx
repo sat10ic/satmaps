@@ -47,6 +47,7 @@ export function MarketMap({ groups, sizeBy, level, before, asOf, prices }: { gro
      reaches 4.5:1 on the fill (measured 19 Nov 2026: 85-95% in the light theme, 55-65% in the dark), so every label stays readable */
   const step = (m: number) => { const a = Math.abs(clamp(m / MAP_FULL, -1, 1)) * 100; return a <= 50 ? Math.round(a / 10) * 10 : a < 62.5 ? 50 : a < 87.5 ? 75 : 100; };
   const tone = (m: number) => (Math.sign(m) * step(m)) / 100;
+  const placed: Box[] = [];   // callouts already set, so the second keeps clear of the first
   return (
     <Figure pic="market-map" title={title} how="Bigger box = more money traded that day. Teal rose; amber fell; grey flat." alt={`${groups.length} ${level} groups sized by ${sizeBy}: ${up} rose ${when} and ${groups.length - up} fell or were flat. Best of the bigger groups ${best.name} ${pct(best.move, 2)}, worst ${worst.name} ${pct(worst.move, 2)}.`}
       table={{ cols: ["Group", `${sizeBy} (Rs crore)`, `Move ${when}`, "Stocks that rose", "Best stock", "Worst stock"], rows: [...groups].sort((a, b) => b.size - a.size).map((g) => [g.name, Math.round(g.size), pct(g.move, 2), g.up == null ? "–" : `${g.up} of ${g.members}`, g.best ? `${g.best.sym} ${pct(g.best.move, 1)}` : "–", g.worst ? `${g.worst.sym} ${pct(g.worst.move, 1)}` : "–"]) }}
@@ -76,11 +77,16 @@ export function MarketMap({ groups, sizeBy, level, before, asOf, prices }: { gro
           const nm2 = tg === "M" ? whole2(Math.floor((g.w - 12) / 6.7), Math.max(1, Math.floor((g.h - 30) / 17))) : tg === "S" ? whole2(Math.floor((g.w - 10) / 6.7), g.h >= 48 ? 1 : 0) : [], yMove2 = nm2.length ? g.y + 16 + (nm2.length - 1) * 17 + 19 : g.y + 19;
           if (tg === "L" || (tg && g.w >= 86 && g.y + g.h - 7 >= yMove2 + 19)) return null;
           const word = k === 0 ? (best.move > 0 ? "rose most" : "held up best") : worst.move < 0 ? "fell most" : "rose least", pw = word.length * 7 + 14, ph = 20;
-          const texty = lay.filter((q) => q.name !== g.name && tierOf(q)), cands: [number, number][] = [[g.x - pw - 4, g.y + g.h / 2 - ph / 2], [g.x + g.w + 4, g.y + g.h / 2 - ph / 2], [g.x + g.w / 2 - pw / 2, g.y - ph - 4], [g.x + g.w / 2 - pw / 2, g.y + g.h + 4]];
+          /* a box "carries text" when it prints something: the big tier always; a smaller one when its name fits whole, or when it is the other
+             named group (its move is printed). A box that is coloured only is free to sit under the pointer (23 Nov: the old rule counted every
+             M or S box as text, found no free place and fell back onto a neighbour's words) */
+          const names = (q: typeof g) => { const t = tierOf(q), ww = (chars: number, lines: number) => { for (let r = 1; r <= lines; r++) { const t2 = wrapName(q.name, chars, r); if (!t2.some((x) => x.endsWith("…"))) return t2; } return [] as string[]; };
+            return t === "M" ? ww(Math.floor((q.w - 12) / 6.7), Math.max(1, Math.floor((q.h - 30) / 17))) : t === "S" ? ww(Math.floor((q.w - 10) / 6.7), q.h >= 48 ? 1 : 0) : []; };
+          const texty = [...lay.filter((q) => q.name !== g.name && tierOf(q) && (tierOf(q) === "L" || names(q).length || q.name === best.name || q.name === worst.name)), ...placed], cands: [number, number][] = [[g.x - pw - 4, g.y + g.h / 2 - ph / 2], [g.x + g.w + 4, g.y + g.h / 2 - ph / 2], [g.x + g.w / 2 - pw / 2, g.y - ph - 4], [g.x + g.w / 2 - pw / 2, g.y + g.h + 4]];
           /* each place is pulled inside the picture (the box may sit in a corner); one that would cover the box itself is not used */
           const inside = cands.map(([px, py]): [number, number] => [clamp(px, 2, w - pw - 2), clamp(py, 2, H - ph - 2)]).filter(([px, py]) => !(px < g.x + g.w - 2 && px + pw > g.x + 2 && py < g.y + g.h - 2 && py + ph > g.y + 2));
           const clear = ([px, py]: [number, number]) => !texty.some((q) => px < q.x + q.w && px + pw > q.x && py < q.y + q.h && py + ph > q.y);
-          const at = inside.find(clear) ?? inside[0]; if (!at) return null;
+          const at = inside.find(clear) ?? inside[0]; if (!at) return null; placed.push({ x: at[0], y: at[1], w: pw, h: ph });
           return <g key={bw.name} data-mm="callout" data-for={bw.name} pointerEvents="none"><rect x={g.x + 1} y={g.y + 1} width={Math.max(0, g.w - 2)} height={Math.max(0, g.h - 2)} fill="none" stroke={C.ink} strokeWidth={2} />
             <rect x={at[0]} y={at[1]} width={pw} height={ph} rx={4} fill={C.page} stroke={C.ink} strokeWidth={1} /><text x={at[0] + pw / 2} y={at[1] + 14} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer" style={{ fontSize: 12 }}>{word}</text></g>; })}
       </svg></div>
@@ -135,7 +141,7 @@ export function DotRows({ rows, before, asOf, prices }: { rows: DotRow[]; before
   const hit = useHit(); const [ref, W] = useWidth();
   if (!rows.length) return <NotBuilt pic="dot-rows" file="group_history.json" before={before} />;
   const all = rows.flatMap((r) => r.members.map((m) => m.move)); const mx = Math.max(2, ...all.map(Math.abs));
-  const w = Math.max(300, W), lab = w < 500 ? 0 : 170, rowH = w < 500 ? 46 : 34, H = rows.length * rowH + 30, x = lin(-mx, mx, lab + 10, w - 10);
+  const w = Math.max(300, W), lab = w < 500 ? 0 : 170, rowH = w < 500 ? 54 : 34, H = rows.length * rowH + 30, x = lin(-mx, mx, lab + 10, w - 10);
   const stat = rows.map((r) => { const up = r.members.filter((m) => m.move > 0).length; return { r, up, share: r.members.length ? up / r.members.length : 0 }; });
   const together = [...stat].filter((x) => x.r.members.length >= 4).sort((a, b) => b.share - a.share)[0] ?? [...stat].sort((a, b) => b.share - a.share)[0]!;
   /* "moved together" only when 60 of 100 members or more went the same way; else the title says no group did */
@@ -154,7 +160,9 @@ export function DotRows({ rows, before, asOf, prices }: { rows: DotRow[]; before
             <line x1={lab + 10} x2={w - 10} y1={cy} y2={cy} stroke={C.line} />
             {r.members.map((m) => <circle key={m.sym} cx={x(m.move)} cy={cy} r={5} fill={hi ? C.teal : C.grey} fillOpacity={0.7} stroke={C.page} strokeWidth={1} {...hit(`${m.sym} (${r.group}): ${pct(m.move, 2)} today`)} />)}
             {/* the far stock is named unless its name would sit under this row's pointer (the table and hover still name it) */}
-            {far && Math.abs(far.move) > mx * 0.6 && !(hi && x(far.move) + tw(far.sym, 11) / 2 > w - 10 - tw(ptr) - 6) ? <text x={x(far.move)} y={cy - 8} textAnchor="middle" style={{ fontSize: 11 }}>{far.sym}</text> : null}
+            {/* on a phone the group's name sits on the line above the dots, so the far stock is named under its dot; either way the name is kept
+               inside the picture (23 Nov: at 360-390 px it sat on the group name and ran off the left edge) */}
+            {far && Math.abs(far.move) > mx * 0.6 && !(hi && lab && x(far.move) + tw(far.sym, 11) / 2 > w - 10 - tw(ptr) - 6) ? <text x={clamp(x(far.move), tw(far.sym, 11) / 2 + 2, w - tw(far.sym, 11) / 2 - 2)} y={lab ? cy - 8 : cy + 17} textAnchor="middle" style={{ fontSize: 11 }}>{far.sym}</text> : null}
             {hi ? <text x={w - 10} y={lab ? cy - 9 : cy - 14} textAnchor="end" className="pc-strong pc-ptr" data-pc="pointer">{ptr}</text> : null}
             {lab ? null : <line x1={x(0)} x2={x(0)} y1={cy - 8} y2={cy + 8} stroke={C.ink3} />}</g>; })}
       </svg></div>

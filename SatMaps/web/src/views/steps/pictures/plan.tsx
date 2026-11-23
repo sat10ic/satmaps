@@ -22,15 +22,20 @@ export function PriceRiskAim({ sym, closes: closes0, dates: dates0, trade, lastD
   /* layout: price panel | boxes (the trade, to the right of today) | labels column (desktop); on a phone the labels sit over the chart. Volume sits under the price panel on the same days. */
   const labW = phone ? 0 : 220, boxW = phone ? 86 : Math.min(150, Math.max(100, w * 0.12)), bx = w - labW - boxW - 8, plotR = bx - 16;
   /* vertical scale: every high, low and close drawn and all three price levels, with padding (nothing clipped) */
-  const vals = [...closes, ...(B ? [...B.h.slice(k0), ...B.l.slice(k0)] : []), tonight.close, ...(trade ? [trade.entry, trade.stop, trade.target] : [])];
+  /* the close-up is scaled to its own days, the buy and the exit, with room above the buy for one and a half times the risk; a first target
+     beyond that is not drawn to scale: the aim box runs to the top edge and its label carries an arrow (23 Nov: with the 3-times target in the
+     scale the close-up could never draw the risk larger than the full chart did, 55 px against 57 px for SAMBHV) */
+  const cap = zoom && trade ? Math.max(trade.entry + 1.5 * (trade.entry - trade.stop), ...closes, ...(B ? B.h.slice(k0) : [])) : Infinity;
+  const vals = [...closes, ...(B ? [...B.h.slice(k0), ...B.l.slice(k0)] : []), tonight.close, ...(trade ? [trade.entry, trade.stop, Math.min(trade.target, cap)] : [])];
   const lo = Math.min(...vals), hi = Math.max(...vals), padv = (hi - lo) * 0.08 || hi * 0.02 || 1, y = lin(hi + padv, lo - padv, 14, H - 28);
+  const cut = !!trade && trade.target > cap, yT = trade ? (cut ? y(hi + padv) : y(trade.target)) : 0, up = cut ? "↑ " : "";
   const cwid = (plotR - 8) / Math.max(1, n), bw = Math.max(1.5, Math.min(14, cwid * 0.66)), x = B ? (i: number) => 8 + cwid * (i + 0.5) : lin(0, Math.max(1, n - 1), 8, plotR), ends = !!last && last !== tonight.d, hx = ends || !n ? plotR : x(n - 1);
   const stopMoves = trade && usualPct && usualPct > 0 ? ((trade.entry - trade.stop) / trade.entry) * 100 / usualPct : null, vt = B ? volumeTimes(B) : null;
   /* how stretched tonight's close is from its 20-day average, in the stock's own usual daily moves (late entries are bought far above it) */
   const m20 = B ? sma(B.c, 20)[B.c.length - 1] ?? null : null, stretch = m20 != null && usualPct && usualPct > 0 ? ((tonight.close - m20) / m20) * 100 / usualPct : null;
   const title = zoom ? (trade ? `Aim: ${(trade.aimRs / Math.max(1, trade.riskRs)).toFixed(1)} times the risk` : `${sym}: no trade to draw close up`)
     : trade ? `${trade.reference ? "For reference only: " : ""}risk ${rupees(trade.riskRs)} to aim for ${rupees(trade.aimRs)} on ${trade.shares} shares` : `${sym}: no plan tonight, so no trade is drawn`;
-  const labs = trade ? spread([{ v: trade.target, t: `first target ${price(trade.target)}`, k: "target" }, { v: trade.entry, t: `${trade.entryLabel} ${price(trade.entry)}`, k: "entry" }, { v: trade.stop, t: `exit below ${price(trade.stop)}`, k: "stop" }].map((l) => ({ ...l, y: y(l.v) })), 16) : [];
+  const labs = trade ? spread([{ v: trade.target, t: `${up}first target ${price(trade.target)}`, k: "target" }, { v: trade.entry, t: `${trade.entryLabel} ${price(trade.entry)}`, k: "entry" }, { v: trade.stop, t: `exit below ${price(trade.stop)}`, k: "stop" }].map((l) => ({ ...l, y: l.k === "target" ? yT : y(l.v) })), 16) : [];
   const cid = `pra-${zoom ? "z" : "f"}-${sym.replace(/[^A-Za-z0-9]/g, "")}`, lastHigh = B ? B.h[B.h.length - 1]! : tonight.close, vTop = H - 18;
   return (
     <Figure pic="price-risk-aim" title={title} how={zoom ? `Close up: last ${ZOOM_DAYS} days only.` : B ? "One candle a day: teal rose, amber fell. Boxes: risk and aim." : "Amber: lost if wrong. Teal: the aim."}
@@ -42,12 +47,14 @@ export function PriceRiskAim({ sym, closes: closes0, dates: dates0, trade, lastD
       <div ref={ref}><svg width={w} height={HT} viewBox={`0 0 ${w} ${HT}`}>
         <defs><clipPath id={cid}><rect x={0} y={8} width={plotR + 4} height={H - 32} /></clipPath></defs>
         {trade ? <>
-          {[trade.target, trade.entry, trade.stop].map((v, i) => <line key={i} x1={8} x2={bx + boxW} y1={y(v)} y2={y(v)} stroke={i === 1 ? C.ink : i === 0 ? C.teal : C.amber} strokeWidth={i === 1 ? 1.5 : 1} strokeDasharray={i === 1 ? undefined : "4 3"} />)}
-          <rect x={bx} y={y(trade.target)} width={boxW} height={Math.max(1, y(trade.entry) - y(trade.target) - 1)} fill={C.tealSoft} stroke={C.teal} className="pc-in" style={{ ["--i" as string]: 700 }} {...hit(`Aim: ${rupees(trade.aimRs)} if it reaches ${price(trade.target)} (${trade.shares} shares)`)} />
+          {[trade.target, trade.entry, trade.stop].map((v, i) => (i === 0 && cut ? null : <line key={i} x1={8} x2={bx + boxW} y1={y(v)} y2={y(v)} stroke={i === 1 ? C.ink : i === 0 ? C.teal : C.amber} strokeWidth={i === 1 ? 1.5 : 1} strokeDasharray={i === 1 ? undefined : "4 3"} />))}
+          <rect x={bx} y={yT} width={boxW} height={Math.max(1, y(trade.entry) - yT - 1)} data-cut={cut ? 1 : 0} fill={C.tealSoft} stroke={C.teal} className="pc-in" style={{ ["--i" as string]: 700 }} {...hit(`Aim: ${rupees(trade.aimRs)} if it reaches ${price(trade.target)} (${trade.shares} shares)`)} />
+          {/* a cut aim box carries a break mark near its top: the box is not drawn to scale above it */}
+          {cut ? <path data-pc="aim-break" d={Array.from({ length: Math.ceil(boxW / 8) + 1 }, (_, i) => `${i ? "L" : "M"}${(bx - 2 + i * 8).toFixed(1)},${(yT + 14 + (i % 2 ? -3 : 3)).toFixed(1)}`).join("")} fill="none" stroke={C.page} strokeWidth={5} pointerEvents="none" /> : null}
           <rect x={bx} y={y(trade.entry) + 1} width={boxW} height={Math.max(2, y(trade.stop) - y(trade.entry) - 1)} fill={C.amberSoft} stroke={C.amber} className="pc-in" style={{ ["--i" as string]: 500 }} data-pc="risk-box" {...hit(`Risk: ${rupees(trade.riskRs)} if it closes under ${price(trade.stop)} (${trade.shares} shares)`)} />
-          <text x={bx + boxW / 2} y={(y(trade.target) + y(trade.entry)) / 2 + 4} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer">aim {rupees(trade.aimRs)}</text>
+          <text x={bx + boxW / 2} y={(yT + y(trade.entry)) / 2 + 4} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer">aim {rupees(trade.aimRs)}</text>
           <text x={bx + boxW / 2} y={y(trade.stop) - y(trade.entry) > 18 ? (y(trade.entry) + y(trade.stop)) / 2 + 4 : y(trade.stop) + 15} textAnchor="middle" className="pc-strong pc-ptr" data-pc="pointer">risk {rupees(trade.riskRs)}</text>
-          {phone ? labs.map((l) => <text key={l.k} x={10} y={l.k === "stop" ? l.y + 14 : l.y - 5} className={l.k === "entry" ? "pc-strong" : ""} style={{ fontSize: 11, paintOrder: "stroke", stroke: "var(--dc-page)", strokeWidth: 4, strokeLinejoin: "round" }} data-pc="lvl-short">{l.k === "target" ? `target ${price(l.v)}` : l.k === "entry" ? `${/above/.test(trade.entryLabel) ? "buy above" : "buy"} ${price(l.v)}` : `exit ${price(l.v)}`}</text>)
+          {phone ? labs.map((l) => <text key={l.k} x={10} y={l.k === "stop" ? l.y + 14 : l.k === "target" && cut ? l.y + 12 : l.y - 5} className={l.k === "entry" ? "pc-strong" : ""} style={{ fontSize: 11, paintOrder: "stroke", stroke: "var(--dc-page)", strokeWidth: 4, strokeLinejoin: "round" }} data-pc="lvl-short">{l.k === "target" ? `${up}target ${price(l.v)}` : l.k === "entry" ? `${/above/.test(trade.entryLabel) ? "buy above" : "buy"} ${price(l.v)}` : `exit ${price(l.v)}`}</text>)
             : labs.map((l) => <text key={l.k} x={bx + boxW + 10} y={l.ly + 4} className={l.k === "entry" ? "pc-strong" : ""}>{l.t}</text>)}
           {!phone && stopMoves != null ? <text x={bx + boxW + 10} y={labs.find((l) => l.k === "stop")!.ly + 20} className="pc-muted" data-pc="stop-moves" style={{ fontSize: 11 }}>{stopMoves.toFixed(1)} usual daily moves away</text> : null}
         </> : null}
