@@ -72,13 +72,13 @@ Legend for the trade ladder: `|` exit price (amber) and planned buy (ink), `:` h
 +---------------------------------------------------------+------------------------------------------------------------+
 | Selling late cost the most: Rs 2,140   <TJ-HERO>        | Every trade against its plan: 9, newest first  <TJ-TRADES> |
 |                                                         | +---------------------------+ +---------------------------+|
-| Sold late        ######################  Rs 2,140       | | AAA  12 Nov, open -Rs 1,240| | BBB  4-7 Nov      -Rs 620 ||
-| Bought late      ######                  Rs   610       | |  .  |------|--:o           | |   *|------|--:-o          ||
+| Sold late        ######################  Rs 2,140       | | AAA 12 Nov, open -Rs 1,240| | BBB  4-7 Nov      -Rs 620 ||
+| Bought late      ######                  Rs   610       | |  .  |------|--:o          | |   *|------|--:-o          ||
 | Size off plan    ###                     Rs   300       | | [Past your exit: 3 sess.] | | [Bought late +0.3x]       ||
 | Too many trades  |                       Rs     0 *     | +---------------------------+ +---------------------------+|
 |                                                         | +---------------------------+ +---------------------------+|
 | Your result: -Rs 3,020, before charges.  <TJ-RESULT>    | | CCC  3-14 Nov    +Rs 2,900| | DDD  31 Oct-5 Nov -Rs 900 ||
-| * overlaps the three above.                             | |    |------|o:----------*  | |  *|------|-o:              ||
+| * overlaps the three above.                             | |    |------|o:----------* | |  *|------|-o:              ||
 | How to read: longer bar = more lost against your plan.  | | [On plan]                 | | [Sold late 0 sess.: gap]  ||
 |                                                         | +---------------------------+ +---------------------------+|
 |                                                         | (4 more cards in two rows)        [ Show all 9 ] <TJ-MORE> |
