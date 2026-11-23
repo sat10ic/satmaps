@@ -1,8 +1,8 @@
 {
  "_meta": {
   "built_by": "web/tools/paper_ledger_wave.py",
-  "session": "2026-11-20",
-  "built_utc": "2026-11-20T14:19:01Z",
+  "session": "2026-11-23",
+  "built_utc": "2026-11-23T14:23:21Z",
   "frozen_on": "2026-11-14",
   "signals_after": "2026-11-13",
   "fingerprint": "fecb515537d23480",
@@ -99,12 +99,12 @@
   "feeds": {
    "daily_files": {
     "first": "2024-12-11",
-    "last": "2026-11-20",
-    "sessions": 481
+    "last": "2026-11-23",
+    "sessions": 482
    },
    "delivery_on_last_session": {
     "universe_stocks": 951,
-    "with_delivered_qty": 943,
+    "with_delivered_qty": 944,
     "with_trade_count": 951,
     "note": "DELIV_QTY and NO_OF_TRADES come in the same NSE daily file (sec_bhavdata_full) as the prices: not a separate feed, not stale"
    },
@@ -127,8 +127,8 @@
    "recipe": "E1S1X1A0",
    "role": "reference",
    "rule": "C3R pool, the study's reference recipe: buy-stop at the 20-session high + 0.1% (10 sessions), stop at the lowest low of the 5 sessions before the fill, half at +3R, rest trailed",
-   "signals": 7,
-   "waiting": 0,
+   "signals": 8,
+   "waiting": 1,
    "order_working": 6,
    "waiting_for_confirmation": 0,
    "entry_next_open": 0,
@@ -155,21 +155,21 @@
    "recipe": "E1S3X4A0",
    "role": "candidate",
    "rule": "C3R pool: same buy-stop; no price stop for the first 3 sessions, then 2 normal days under the entry; out next open on a close 3 normal days under the highest close, or if not up 3% after 7 sessions",
-   "signals": 7,
-   "waiting": 0,
-   "order_working": 6,
+   "signals": 8,
+   "waiting": 1,
+   "order_working": 5,
    "waiting_for_confirmation": 0,
    "entry_next_open": 0,
    "expired": 0,
    "not_working": 0,
    "no_confirmation": 0,
    "not_taken": 0,
-   "open": 1,
+   "open": 2,
    "exit_pending": 0,
    "closed": 0,
    "read": {
     "read_at": 60,
-    "cohort_filled": 1,
+    "cohort_filled": 2,
     "cohort_closed": 0,
     "closed_all": 0,
     "mean_net_pct_closed": null,
@@ -183,21 +183,21 @@
    "recipe": "E1S3X3A0",
    "role": "candidate",
    "rule": "C3R_TRAIL without the time stop (the study: a third of the 20% winners were still under +3% after 10 sessions)",
-   "signals": 7,
-   "waiting": 0,
-   "order_working": 6,
+   "signals": 8,
+   "waiting": 1,
+   "order_working": 5,
    "waiting_for_confirmation": 0,
    "entry_next_open": 0,
    "expired": 0,
    "not_working": 0,
    "no_confirmation": 0,
    "not_taken": 0,
-   "open": 1,
+   "open": 2,
    "exit_pending": 0,
    "closed": 0,
    "read": {
     "read_at": 60,
-    "cohort_filled": 1,
+    "cohort_filled": 2,
     "cohort_closed": 0,
     "closed_all": 0,
     "mean_net_pct_closed": null,
@@ -211,9 +211,9 @@
    "recipe": "E1S1X1A0",
    "role": "reference",
    "rule": "owner's combination (stage 1 or early stage 2 + C3R + delivery footprint), the reference recipe",
-   "signals": 3,
+   "signals": 4,
    "waiting": 1,
-   "order_working": 1,
+   "order_working": 2,
    "waiting_for_confirmation": 0,
    "entry_next_open": 0,
    "expired": 0,
@@ -239,10 +239,10 @@
    "recipe": "E3S1X3A0",
    "role": "candidate",
    "rule": "owner's combination: enter at the next open after a 5%+ up close on 1.5x median volume within 10 sessions; stop at the 5-session low; out next open on a close 3 normal days under the highest close",
-   "signals": 3,
+   "signals": 4,
    "waiting": 1,
    "order_working": 0,
-   "waiting_for_confirmation": 2,
+   "waiting_for_confirmation": 3,
    "entry_next_open": 0,
    "expired": 0,
    "not_working": 0,
@@ -267,9 +267,9 @@
    "recipe": "E1S3X4A0",
    "role": "control",
    "rule": "control pool (normal day in the top fifth of the universe that evening) on C3R_TRAIL's recipe: tells whether the recipe or the pool does the work",
-   "signals": 27,
-   "waiting": 5,
-   "order_working": 18,
+   "signals": 30,
+   "waiting": 3,
+   "order_working": 23,
    "waiting_for_confirmation": 0,
    "entry_next_open": 0,
    "expired": 0,
@@ -296,13 +296,111 @@
    "lane": "VOL_TRAIL",
    "pool": "ALL_VOLATILE",
    "recipe": "E1S3X4A0",
+   "sym": "THOMASCOOK",
+   "signal_date": "2026-11-23",
+   "market": "choppy",
+   "signal_close": 129.39,
+   "normal_day_pct": 5.0314,
+   "band": 4,
+   "status": "waiting"
+  },
+  {
+   "lane": "VOL_TRAIL",
+   "pool": "ALL_VOLATILE",
+   "recipe": "E1S3X4A0",
+   "sym": "KALYANKJIL",
+   "signal_date": "2026-11-23",
+   "market": "choppy",
+   "signal_close": 652.9,
+   "normal_day_pct": 4.9366,
+   "band": 3,
+   "status": "waiting"
+  },
+  {
+   "lane": "VOL_TRAIL",
+   "pool": "ALL_VOLATILE",
+   "recipe": "E1S3X4A0",
+   "sym": "APTUS",
+   "signal_date": "2026-11-23",
+   "market": "choppy",
+   "signal_close": 191.33,
+   "normal_day_pct": 4.878,
+   "band": 3,
+   "status": "waiting"
+  },
+  {
+   "lane": "COMBO_REF",
+   "pool": "OWNER_COMBO",
+   "recipe": "E1S1X1A0",
+   "sym": "HINDOILEXP",
+   "signal_date": "2026-11-23",
+   "market": "choppy",
+   "signal_close": 224.03,
+   "normal_day_pct": 6.3997,
+   "band": 4,
+   "status": "waiting"
+  },
+  {
+   "lane": "COMBO_CONFIRM_TRAIL",
+   "pool": "OWNER_COMBO",
+   "recipe": "E3S1X3A0",
+   "sym": "HINDOILEXP",
+   "signal_date": "2026-11-23",
+   "market": "choppy",
+   "signal_close": 224.03,
+   "normal_day_pct": 6.3997,
+   "band": 4,
+   "status": "waiting"
+  },
+  {
+   "lane": "C3R_TRAIL_NOTIME",
+   "pool": "C3R",
+   "recipe": "E1S3X3A0",
+   "sym": "HINDOILEXP",
+   "signal_date": "2026-11-23",
+   "market": "choppy",
+   "signal_close": 224.03,
+   "normal_day_pct": 6.3997,
+   "band": 4,
+   "status": "waiting"
+  },
+  {
+   "lane": "C3R_TRAIL",
+   "pool": "C3R",
+   "recipe": "E1S3X4A0",
+   "sym": "HINDOILEXP",
+   "signal_date": "2026-11-23",
+   "market": "choppy",
+   "signal_close": 224.03,
+   "normal_day_pct": 6.3997,
+   "band": 4,
+   "status": "waiting"
+  },
+  {
+   "lane": "C3R_REF",
+   "pool": "C3R",
+   "recipe": "E1S1X1A0",
+   "sym": "HINDOILEXP",
+   "signal_date": "2026-11-23",
+   "market": "choppy",
+   "signal_close": 224.03,
+   "normal_day_pct": 6.3997,
+   "band": 4,
+   "status": "waiting"
+  },
+  {
+   "lane": "VOL_TRAIL",
+   "pool": "ALL_VOLATILE",
+   "recipe": "E1S3X4A0",
    "sym": "SUBROS",
    "signal_date": "2026-11-20",
    "market": "choppy",
    "signal_close": 641.25,
    "normal_day_pct": 5.086,
    "band": 4,
-   "status": "waiting"
+   "trigger": 715.715,
+   "order_valid_to": null,
+   "status": "order working"
   },
   {
    "lane": "VOL_TRAIL",
@@ -314,7 +412,9 @@
    "signal_close": 307.25,
    "normal_day_pct": 5.0725,
    "band": 4,
-   "status": "waiting"
+   "trigger": 315.5652,
+   "order_valid_to": null,
+   "status": "order working"
   },
   {
    "lane": "VOL_TRAIL",
@@ -326,7 +426,9 @@
    "signal_close": 1800.7,
    "normal_day_pct": 4.9277,
    "band": 3,
-   "status": "waiting"
+   "trigger": 1956.7548,
+   "order_valid_to": null,
+   "status": "order working"
   },
   {
    "lane": "VOL_TRAIL",
@@ -338,7 +440,9 @@
    "signal_close": 4215.0,
    "normal_day_pct": 4.9415,
    "band": 3,
-   "status": "waiting"
+   "trigger": 4328.7244,
+   "order_valid_to": null,
+   "status": "order working"
   },
   {
    "lane": "VOL_TRAIL",
@@ -350,7 +454,9 @@
    "signal_close": 2263.2,
    "normal_day_pct": 5.0969,
    "band": 4,
-   "status": "waiting"
+   "trigger": 2722.0193,
+   "order_valid_to": null,
+   "status": "order working"
   },
   {
    "lane": "COMBO_REF",
@@ -362,7 +468,10 @@
    "signal_close": 1191.3,
    "normal_day_pct": 3.832,
    "band": 2,
-   "status": "waiting"
+   "trigger": 1248.5473,
+   "order_valid_to": null,
+   "working_days": 1,
+   "status": "order working"
   },
   {
    "lane": "COMBO_CONFIRM_TRAIL",
@@ -374,7 +483,9 @@
    "signal_close": 1191.3,
    "normal_day_pct": 3.832,
    "band": 2,
-   "status": "waiting"
+   "confirm_window_to": null,
+   "confirm_date": null,
+   "status": "waiting for confirmation"
   },
   {
    "lane": "VOL_TRAIL",
@@ -426,17 +537,22 @@
      "2026-11-20",
      null,
      169.166
+    ],
+    [
+     "2026-11-23",
+     null,
+     169.166
     ]
    ],
-   "net_R_now": -0.032007,
-   "net_pct_now": -0.362445,
-   "gross_pct_now": 0.037555,
+   "net_R_now": -0.63199,
+   "net_pct_now": -7.156634,
+   "gross_pct_now": -6.756634,
    "cost_R_now": 0.035323,
-   "net_R_optimistic_now": -0.032007,
-   "net_pct_optimistic_now": -0.362445,
+   "net_R_optimistic_now": -0.63199,
+   "net_pct_optimistic_now": -7.156634,
    "status": "open",
    "half_sold": false,
-   "marked_at": "2026-11-20"
+   "marked_at": "2026-11-23"
   },
   {
    "lane": "VOL_TRAIL",
@@ -550,17 +666,22 @@
      "2026-11-20",
      556.4,
      null
+    ],
+    [
+     "2026-11-23",
+     556.4,
+     null
     ]
    ],
-   "net_R_now": -0.209788,
-   "net_pct_now": -2.643982,
-   "gross_pct_now": -2.243982,
+   "net_R_now": -0.339406,
+   "net_pct_now": -4.277569,
+   "gross_pct_now": -3.877569,
    "cost_R_now": 0.031738,
-   "net_R_optimistic_now": -0.209788,
-   "net_pct_optimistic_now": -2.643982,
+   "net_R_optimistic_now": -0.339406,
+   "net_pct_optimistic_now": -4.277569,
    "status": "open",
    "half_sold": false,
-   "marked_at": "2026-11-20"
+   "marked_at": "2026-11-23"
   },
   {
    "lane": "COMBO_CONFIRM_TRAIL",
@@ -720,7 +841,7 @@
    "entry": 249.5193,
    "stop": 222.9429,
    "risk_pct": 10.651032,
-   "stop_active_from": null,
+   "stop_active_from": "2026-11-23",
    "stop_path": [
     [
      "2026-11-18",
@@ -736,17 +857,22 @@
      "2026-11-20",
      null,
      225.4433
+    ],
+    [
+     "2026-11-23",
+     222.9429,
+     226.1323
     ]
    ],
-   "net_R_now": 0.669491,
-   "net_pct_now": 7.130773,
-   "gross_pct_now": 7.530773,
+   "net_R_now": 0.700346,
+   "net_pct_now": 7.459405,
+   "gross_pct_now": 7.859405,
    "cost_R_now": 0.037555,
-   "net_R_optimistic_now": 0.669491,
-   "net_pct_optimistic_now": 7.130773,
+   "net_R_optimistic_now": 0.700346,
+   "net_pct_optimistic_now": 7.459405,
    "status": "open",
    "half_sold": false,
-   "marked_at": "2026-11-20"
+   "marked_at": "2026-11-23"
   },
   {
    "lane": "C3R_TRAIL_NOTIME",
@@ -760,7 +886,27 @@
    "band": 3,
    "trigger": 280.27,
    "order_valid_to": null,
-   "status": "order working"
+   "fill_date": "2026-11-23",
+   "entry": 280.27,
+   "stop": 254.4365,
+   "risk_pct": 9.217354,
+   "stop_active_from": null,
+   "stop_path": [
+    [
+     "2026-11-23",
+     null,
+     238.0211
+    ]
+   ],
+   "net_R_now": -0.200556,
+   "net_pct_now": -1.8486,
+   "gross_pct_now": -1.4486,
+   "cost_R_now": 0.043396,
+   "net_R_optimistic_now": -0.200556,
+   "net_pct_optimistic_now": -1.8486,
+   "status": "open",
+   "half_sold": false,
+   "marked_at": "2026-11-23"
   },
   {
    "lane": "C3R_TRAIL_NOTIME",
@@ -788,7 +934,27 @@
    "band": 3,
    "trigger": 280.27,
    "order_valid_to": null,
-   "status": "order working"
+   "fill_date": "2026-11-23",
+   "entry": 280.27,
+   "stop": 254.4365,
+   "risk_pct": 9.217354,
+   "stop_active_from": null,
+   "stop_path": [
+    [
+     "2026-11-23",
+     null,
+     238.0211
+    ]
+   ],
+   "net_R_now": -0.200556,
+   "net_pct_now": -1.8486,
+   "gross_pct_now": -1.4486,
+   "cost_R_now": 0.043396,
+   "net_R_optimistic_now": -0.200556,
+   "net_pct_optimistic_now": -1.8486,
+   "status": "open",
+   "half_sold": false,
+   "marked_at": "2026-11-23"
   },
   {
    "lane": "C3R_TRAIL",
@@ -898,17 +1064,22 @@
      "2026-11-20",
      null,
      1200.475
+    ],
+    [
+     "2026-11-23",
+     null,
+     1200.475
     ]
    ],
-   "net_R_now": -0.402603,
-   "net_pct_now": -5.294901,
-   "gross_pct_now": -4.894901,
+   "net_R_now": -0.637605,
+   "net_pct_now": -8.385579,
+   "gross_pct_now": -7.985579,
    "cost_R_now": 0.030414,
-   "net_R_optimistic_now": -0.402603,
-   "net_pct_optimistic_now": -5.294901,
+   "net_R_optimistic_now": -0.637605,
+   "net_pct_optimistic_now": -8.385579,
    "status": "open",
    "half_sold": false,
-   "marked_at": "2026-11-20"
+   "marked_at": "2026-11-23"
   },
   {
    "lane": "VOL_TRAIL",
@@ -940,7 +1111,7 @@
    "entry": 1634.633,
    "stop": 1463.6868,
    "risk_pct": 10.457773,
-   "stop_active_from": null,
+   "stop_active_from": "2026-11-23",
    "stop_path": [
     [
      "2026-11-18",
@@ -956,17 +1127,22 @@
      "2026-11-20",
      null,
      1440.0718
+    ],
+    [
+     "2026-11-23",
+     1463.6868,
+     1440.0718
     ]
    ],
-   "net_R_now": 0.308451,
-   "net_pct_now": 3.225707,
-   "gross_pct_now": 3.625707,
+   "net_R_now": 0.117162,
+   "net_pct_now": 1.225258,
+   "gross_pct_now": 1.625258,
    "cost_R_now": 0.038249,
-   "net_R_optimistic_now": 0.308451,
-   "net_pct_optimistic_now": 3.225707,
+   "net_R_optimistic_now": 0.117162,
+   "net_pct_optimistic_now": 1.225258,
    "status": "open",
    "half_sold": false,
-   "marked_at": "2026-11-20"
+   "marked_at": "2026-11-23"
   },
   {
    "lane": "VOL_TRAIL",
@@ -1022,7 +1198,7 @@
    "band": 2,
    "trigger": 207.8977,
    "order_valid_to": null,
-   "working_days": 4,
+   "working_days": 5,
    "status": "order working"
   },
   {
@@ -1089,17 +1265,22 @@
      "2026-11-20",
      null,
      1200.475
+    ],
+    [
+     "2026-11-23",
+     null,
+     1200.475
     ]
    ],
-   "net_R_now": -0.402603,
-   "net_pct_now": -5.294901,
-   "gross_pct_now": -4.894901,
+   "net_R_now": -0.637605,
+   "net_pct_now": -8.385579,
+   "gross_pct_now": -7.985579,
    "cost_R_now": 0.030414,
-   "net_R_optimistic_now": -0.402603,
-   "net_pct_optimistic_now": -5.294901,
+   "net_R_optimistic_now": -0.637605,
+   "net_pct_optimistic_now": -8.385579,
    "status": "open",
    "half_sold": false,
-   "marked_at": "2026-11-20"
+   "marked_at": "2026-11-23"
   },
   {
    "lane": "C3R_TRAIL",
@@ -1151,17 +1332,22 @@
      "2026-11-20",
      null,
      1200.475
+    ],
+    [
+     "2026-11-23",
+     null,
+     1200.475
     ]
    ],
-   "net_R_now": -0.402603,
-   "net_pct_now": -5.294901,
-   "gross_pct_now": -4.894901,
+   "net_R_now": -0.637605,
+   "net_pct_now": -8.385579,
+   "gross_pct_now": -7.985579,
    "cost_R_now": 0.030414,
-   "net_R_optimistic_now": -0.402603,
-   "net_pct_optimistic_now": -5.294901,
+   "net_R_optimistic_now": -0.637605,
+   "net_pct_optimistic_now": -8.385579,
    "status": "open",
    "half_sold": false,
-   "marked_at": "2026-11-20"
+   "marked_at": "2026-11-23"
   },
   {
    "lane": "C3R_REF",
@@ -1190,7 +1376,7 @@
    "band": 3,
    "trigger": 425.3249,
    "order_valid_to": null,
-   "working_days": 4,
+   "working_days": 5,
    "status": "order working"
   },
   {
@@ -1216,17 +1402,22 @@
      "2026-11-20",
      1394.1,
      null
+    ],
+    [
+     "2026-11-23",
+     1394.1,
+     null
     ]
    ],
-   "net_R_now": -0.466785,
-   "net_pct_now": -5.294901,
-   "gross_pct_now": -4.894901,
+   "net_R_now": -0.739251,
+   "net_pct_now": -8.385579,
+   "gross_pct_now": -7.985579,
    "cost_R_now": 0.035263,
-   "net_R_optimistic_now": -0.466785,
-   "net_pct_optimistic_now": -5.294901,
+   "net_R_optimistic_now": -0.739251,
+   "net_pct_optimistic_now": -8.385579,
    "status": "open",
    "half_sold": false,
-   "marked_at": "2026-11-20"
+   "marked_at": "2026-11-23"
   }
  ]
 }
