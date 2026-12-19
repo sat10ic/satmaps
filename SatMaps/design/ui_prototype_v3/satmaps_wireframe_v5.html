@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SatMaps — Wireframe v5 (Calm Daylight Precision · Beginner-First)</title>
+<style>
+  :root {
+    /* Calm Daylight Precision — zero newsprint cream, zero dark AI-slop, zero drop shadows */
+    --bg-canvas:     #FFFFFF;
+    --bg-surface:    #F7F8FA;
+    --bg-hover:      #F0F2F5;
+    --border-subtle: #E5E7EB;
+    --border-strong: #CBD5E1;
+
+    --ink-1: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #64748B;
+
+    /* MapClean semantic palette (colour-blind safe) */
+    --teal:        #077B7D;
+    --teal-mid:    #6FB4B5;
+    --teal-soft:   #CFE9E9;
+    --amber:       #A05D00;
+    --amber-mid:   #D8A355;
+    --amber-soft:  #F6DFB8;
+    --danger:      #B91C1C;
+    --danger-soft: #FEE2E2;
+    --act:         #1D4ED8;
+    --act-soft:    #EFF6FF;
+
+    /* MoodStrip ribbon (preserved from desk-clean.css) */
+    --mood-sunny:  #9FD1C4;
+    --mood-bumpy:  #E2E0D8;
+    --mood-stormy: #E9B98A;
+
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", "IBM Plex Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, monospace;
+    --r-sm: 3px;
+    --r-md: 4px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg-canvas);
+    color: var(--ink-1);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .m { color: var(--ink-3); }
+  .s { color: var(--ink-2); }
+  .t-pos { color: var(--teal); }
+  .t-warn { color: var(--amber); }
+  .t-neg { color: var(--danger); }
+  .t-act { color: var(--act); }
+
+  /* Simple (Beginner) vs Quant visibility */
+  body.mode-simple .q-only { display: none !important; }
+  body.mode-quant  .p-only { display: none !important; }
+
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 22px 56px;
+    transition: max-width 0.18s ease;
+  }
+  .wrap.mobile {
+    max-width: 398px;
+    padding: 0 12px 44px;
+    border-left: 1px solid var(--border-strong);
+    border-right: 1px solid var(--border-strong);
+  }
+
+  /* Header */
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; padding: 14px 0 10px;
+    border-bottom: 1px solid var(--border-strong);
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand h1 {
+    margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.025em;
+  }
+  .brand .env {
+    font-family: var(--mono); font-size: 10px; color: var(--ink-3);
+    border: 1px solid var(--border-subtle); padding: 1px 6px; border-radius: var(--r-sm);
+    background: var(--bg-surface);
+  }
+  .utils { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11.5px; }
+  .seg {
+    display: inline-flex; border: 1px solid var(--border-subtle); border-radius: var(--r-sm);
+    overflow: hidden; background: var(--bg-surface);
+  }
+  .seg button {
+    border: 0; background: transparent; padding: 3px 9px; font-size: 11px;
+    color: var(--ink-2); cursor: pointer; font-family: var(--sans);
+  }
+  .seg button.on {
+    background: var(--ink-1); color: #FFF; font-weight: 600;
+  }
+  .ghost-btn {
+    border: 1px solid var(--border-subtle); background: var(--bg-canvas);
+    color: var(--ink-2); padding: 3px 8px; border-radius: var(--r-sm);
+    font-size: 11px; cursor: pointer; font-family: var(--sans);
+  }
+  .ghost-btn:hover { background: var(--bg-hover); color: var(--ink-1); }
+  .ghost-btn.on { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); font-weight: 600; }
+
+  /* Primary 5-workspace nav */
+  nav.primary {
+    display: flex; gap: 20px; border-bottom: 1px solid var(--border-subtle);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  nav.primary::-webkit-scrollbar { display: none; }
+  nav.primary button {
+    appearance: none; background: none; border: 0;
+    padding: 10px 0; font-size: 13px; font-weight: 500;
+    color: var(--ink-3); cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; font-family: var(--sans);
+  }
+  nav.primary button:hover { color: var(--ink-1); }
+  nav.primary button[aria-selected="true"] {
+    color: var(--ink-1); font-weight: 650; border-bottom-color: var(--act);
+  }
+
+  /* Preserved route strip */
+  .subroutes {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 7px 0; border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); flex-wrap: wrap;
+  }
+  .subroutes a {
+    color: var(--ink-3); cursor: pointer; margin-right: 10px; text-decoration: none;
+  }
+  .subroutes a:hover { color: var(--ink-1); }
+  .subroutes a.on { color: var(--act); font-weight: 600; }
+
+  /* 15:08 Decision Gate */
+  .gate-strip {
+    display: none; margin-top: 10px; padding: 8px 12px;
+    background: var(--bg-surface); border-left: 3px solid var(--danger);
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 12px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .gate-strip.show { display: flex; }
+
+  /* Canonical MarketWeatherStrip */
+  .weather {
+    margin: 12px 0 18px;
+    padding: 11px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+    display: grid;
+    grid-template-columns: minmax(210px, 1.4fr) minmax(130px, 0.9fr) repeat(4, minmax(105px, 1fr));
+    gap: 14px; align-items: center;
+  }
+  .wrap.mobile .weather { grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 960px) { .weather { grid-template-columns: repeat(2, 1fr); } }
+  .w-verdict { font-size: 14px; font-weight: 650; color: var(--amber); letter-spacing: -0.01em; }
+  .w-sub { font-size: 11px; color: var(--ink-3); margin-top: 1px; }
+  .w-lbl { font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; }
+  .w-val { font-family: var(--mono); font-size: 14px; font-weight: 600; margin-top: 1px; }
+  .w-note { font-size: 10.5px; color: var(--ink-3); }
+
+  /* MoodStrip Barcode (preserved from desk-clean.css) */
+  .mood-bar {
+    display: flex; gap: 1px; height: 14px; align-items: stretch; margin-top: 3px;
+  }
+  .mood-bar span { flex: 1; border-radius: 1px; }
+  .ms { background: var(--mood-sunny); }
+  .mb { background: var(--mood-bumpy); }
+  .mt { background: var(--mood-stormy); }
+  .mood-bar span.today { outline: 1.5px solid var(--ink-1); outline-offset: -1px; }
+
+  /* Bullet gauge */
+  .bullet {
+    height: 6px; background: var(--border-subtle); border-radius: 2px;
+    position: relative; margin-top: 4px;
+  }
+  .bullet i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; display: block; }
+  .bullet b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink-1); display: block; }
+
+  /* 12-col Grid */
+  .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+  .c12 { grid-column: span 12; }
+  .c8  { grid-column: span 8; }
+  .c7  { grid-column: span 7; }
+  .c6  { grid-column: span 6; }
+  .c5  { grid-column: span 5; }
+  .c4  { grid-column: span 4; }
+  .wrap.mobile .c8, .wrap.mobile .c7, .wrap.mobile .c6, .wrap.mobile .c5, .wrap.mobile .c4 { grid-column: span 12; }
+  @media (max-width: 960px) {
+    .c8, .c7, .c6, .c5, .c4 { grid-column: span 12; }
+  }
+
+  /* Calm flat zone (not floating card soup!) */
+  .panel {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+    padding: 14px;
+    min-width: 0;
+  }
+  .panel.well { background: var(--bg-surface); }
+  .ph {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+    padding-bottom: 7px; border-bottom: 1px solid var(--border-subtle);
+  }
+  .ph h2 {
+    margin: 0; font-size: 13px; font-weight: 650; letter-spacing: -0.01em;
+  }
+  .ph .hint { font-size: 11px; color: var(--ink-3); }
+
+  /* View switcher */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Candidate visual row (range ruler + 60d footprint barcode) */
+  .cand {
+    display: grid;
+    grid-template-columns: minmax(135px, 1.1fr) minmax(175px, 1.35fr) minmax(105px, 0.9fr) 92px;
+    gap: 14px; align-items: center;
+    padding: 11px 8px; border-bottom: 1px solid var(--border-subtle);
+    cursor: pointer; border-radius: var(--r-sm);
+  }
+  .cand:hover { background: var(--bg-hover); }
+  .cand:last-child { border-bottom: 0; }
+  .wrap.mobile .cand { grid-template-columns: 1fr; gap: 8px; }
+  .sym { font-family: var(--mono); font-weight: 700; font-size: 13px; letter-spacing: -0.01em; }
+  .micro { font-size: 10.5px; color: var(--ink-3); }
+  .stamp {
+    display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 600;
+    padding: 1px 6px; border-radius: var(--r-sm); border: 1px solid var(--border-subtle);
+    background: var(--bg-surface); color: var(--ink-2);
+  }
+  .stamp.ok { color: var(--teal); border-color: var(--teal-mid); background: #F0FAF9; }
+  .stamp.warn { color: var(--amber); border-color: var(--amber-mid); background: #FCF6EC; }
+  .stamp.bad { color: var(--danger); border-color: #E5A9A9; background: var(--danger-soft); }
+  .stamp.act { color: var(--act); border-color: #BFDBFE; background: var(--act-soft); }
+
+  /* Inline Range Ruler (Stop -> Close -> Trigger -> MaxFill) */
+  .ruler { position: relative; height: 22px; margin-top: 2px; }
+  .ruler .trk { position: absolute; left: 0; right: 0; top: 9px; height: 3px; background: var(--border-subtle); border-radius: 2px; }
+  .ruler .zone { position: absolute; top: 6px; height: 9px; background: var(--act-soft); border: 1px solid #93C5FD; border-radius: 2px; }
+  .ruler .stp { position: absolute; top: 3px; width: 2px; height: 15px; background: var(--danger); }
+  .ruler .trg { position: absolute; top: 3px; width: 2px; height: 15px; background: var(--act); }
+  .ruler .cls { position: absolute; top: 5.5px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--ink-1); }
+  .ruler-lbl { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); }
+
+  /* 60d Footprint Barcode */
+  .fp-strip { display: flex; gap: 2px; height: 14px; align-items: flex-end; }
+  .fp-strip i { flex: 1; background: var(--border-subtle); height: 3px; border-radius: 1px; display: block; }
+  .fp-strip i.h1 { height: 7px; background: var(--teal-mid); }
+  .fp-strip i.h2 { height: 13px; background: var(--teal); }
+  .fp-strip i.sa { height: 13px; background: var(--act); }
+
+  /* Copy TV button */
+  .copy-btn {
+    border: 1px solid var(--border-strong); background: var(--bg-canvas);
+    color: var(--act); padding: 2px 8px; border-radius: var(--r-sm);
+    font-family: var(--mono); font-size: 10.5px; font-weight: 600; cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--act-soft); }
+
+  /* Watchlist export row */
+  .wl-row {
+    display: grid; grid-template-columns: 1fr 56px 56px;
+    align-items: center; gap: 8px; padding: 6px 0;
+    border-bottom: 1px solid var(--border-subtle); font-size: 12px;
+  }
+  .wl-row:last-child { border-bottom: 0; }
+
+  /* KPI Strip inside Map (6 preserved tiles) */
+  .kpis6 {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 12px;
+  }
+  .wrap.mobile .kpis6 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 960px) { .kpis6 { grid-template-columns: repeat(3, 1fr); } }
+  .kt {
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md); padding: 9px 10px;
+  }
+  .kt .l { font-size: 10px; color: var(--ink-3); }
+  .kt .v { font-family: var(--mono); font-size: 15px; font-weight: 650; margin-top: 2px; }
+  .kt .n { font-size: 10px; color: var(--ink-2); margin-top: 1px; }
+
+  /* Preserved Map Controls Bar */
+  .map-ctrl {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; padding: 8px 10px; margin-bottom: 12px;
+    background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-md);
+    font-size: 11px;
+  }
+  .map-ctrl .grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .map-ctrl select, .map-ctrl input {
+    border: 1px solid var(--border-strong); border-radius: var(--r-sm);
+    background: var(--bg-canvas); color: var(--ink-1); padding: 3px 7px; font-size: 11px;
+    font-family: var(--sans);
+  }
+
+  /* Block 1: Preserved Squarified Nested Treemap */
+  .tmap {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px;
+  }
+  .tgroup {
+    border: 1px solid var(--border-strong); border-radius: var(--r-sm);
+    padding: 5px; background: var(--bg-canvas);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .tg-h {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 10.5px; font-weight: 650; color: var(--ink-1); flex-wrap: wrap;
+  }
+  .pc-tw { display: inline-flex; gap: 1px; width: 28px; height: 6px; }
+  .pc-tw i { flex: 1; background: var(--border-subtle); display: block; }
+  .pc-tw i.on { background: var(--teal); }
+  .tg-grid { display: grid; gap: 3px; flex: 1; }
+  .tile {
+    border-radius: var(--r-sm); padding: 5px 6px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden; min-height: 46px;
+    border: 1px solid transparent;
+  }
+  .tile:hover { border-color: var(--ink-1); }
+  .tile.is-one { border: 1px dashed var(--ink-2); }
+  .tile .tn { font-size: 10.5px; font-weight: 600; line-height: 1.15; }
+  .tile .tv { font-family: var(--mono); font-size: 10px; }
+  .tile .ul { position: absolute; left: 0; bottom: 0; height: 3px; background: rgba(15,23,42,0.28); }
+  .lv-p4 { background: #077B7D; color: #FFF; }
+  .lv-p3 { background: #489E9F; color: #FFF; }
+  .lv-p2 { background: #9FD0D0; color: #0F172A; }
+  .lv-p1 { background: #CFE9E9; color: #0F172A; }
+  .lv-0  { background: #ECEEF2; color: #334155; }
+  .lv-n1 { background: #F6DFB8; color: #0F172A; }
+  .lv-n2 { background: #E3B36C; color: #0F172A; }
+  .lv-n3 { background: #A05D00; color: #FFF; }
+  .wrap.mobile .tgroup { grid-column: span 12 !important; }
+
+  /* Diverging bar row */
+  .drow {
+    display: grid; grid-template-columns: 112px 1fr 48px; gap: 8px;
+    align-items: center; margin-bottom: 6px; font-size: 11.5px;
+  }
+  .dtrack { position: relative; height: 10px; background: var(--bg-surface); border-radius: 2px; border: 1px solid var(--border-subtle); }
+  .dtrack .mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-strong); }
+  .dtrack .df { position: absolute; top: 1px; bottom: 1px; border-radius: 1px; }
+
+  /* Phase stacked bar */
+  .pstack { display: flex; height: 16px; border-radius: 2px; overflow: hidden; margin: 4px 0 8px; }
+  .pstack div { height: 100%; }
+
+  /* R-track for Trade holdings */
+  .rtrack { position: relative; height: 16px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 2px; }
+  .rtrack .zero { position: absolute; left: 32%; top: 0; bottom: 0; width: 1px; background: var(--ink-3); }
+  .rtrack .fill { position: absolute; top: 3px; bottom: 3px; border-radius: 1px; }
+
+  /* Details tray */
+  details.fold {
+    margin-top: 12px; border: 1px solid var(--border-subtle); border-radius: var(--r-md);
+    background: var(--bg-surface);
+  }
+  details.fold summary {
+    padding: 9px 12px; cursor: pointer; list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-weight: 600;
+  }
+  details.fold summary::-webkit-details-marker { display: none; }
+  details.fold .fb { padding: 4px 12px 12px; border-top: 1px solid var(--border-subtle); background: var(--bg-canvas); }
+
+  /* Maturity progress track */
+  .prog { height: 7px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 2px; overflow: hidden; }
+  .prog i { display: block; height: 100%; background: var(--teal); }
+
+  footer {
+    margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--border-subtle);
+    font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
+    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  #toast {
+    position: fixed; bottom: 18px; right: 20px; background: var(--ink-1); color: #FFF;
+    padding: 7px 12px; border-radius: var(--r-sm); font-family: var(--mono); font-size: 11px;
+    opacity: 0; pointer-events: none; transition: opacity 0.15s; z-index: 50;
+  }
+  #toast.show { opacity: 1; }
+  svg text { font-family: var(--sans); }
+  svg .mono { font-family: var(--mono); }
+</style>
+</head>
+<body class="mode-simple">
+<div class="wrap" id="wrap">
+
+  <!-- TOP BAR -->
+  <header class="top">
+    <div class="brand">
+      <h1>SatMaps</h1>
+      <span class="env">v5 &middot; Carbon-checked &middot; Sample Data</span>
+    </div>
+    <div class="utils">
+      <div class="seg" role="group" aria-label="Reading mode">
+        <button class="on" id="bSimple" onclick="setMode('simple')">Beginner</button>
+        <button id="bQuant" onclick="setMode('quant')">Quant</button>
+      </div>
+      <button class="ghost-btn" id="bGate" onclick="toggleGate()">15:08 Gate</button>
+      <div class="seg" role="group" aria-label="Viewport preview">
+        <button class="on" id="bDesk" onclick="setVP('desk')">Desktop</button>
+        <button id="bMob" onclick="setVP('mob')">390px</button>
+      </div>
+      <span class="num m" style="font-size:10.5px">as of 19 Dec 2026</span>
+    </div>
+  </header>
+
+  <!-- 5 MASTER WORKSPACES -->
+  <nav class="primary" role="tablist" aria-label="Main workspaces">
+    <button role="tab" aria-selected="true" data-v="funnel" onclick="go('funnel')">Today &amp; Funnel</button>
+    <button role="tab" aria-selected="false" data-v="market" onclick="go('market')">Market &amp; Map</button>
+    <button role="tab" aria-selected="false" data-v="stock" onclick="go('stock')">Stock</button>
+    <button role="tab" aria-selected="false" data-v="trade" onclick="go('trade')">Trade</button>
+    <button role="tab" aria-selected="false" data-v="proof" onclick="go('proof')">Proof</button>
+  </nav>
+
+  <!-- PRESERVED SUB-ROUTES (all 12+1 classic + #journal intact) -->
+  <div class="subroutes" id="subroutes"></div>
+
+  <!-- 15:08 IST DECISION GATE (toggled) -->
+  <div class="gate-strip" id="gateStrip">
+    <span class="p-only"><strong>3:08 PM Check:</strong> <strong>RUBICON</strong> is up &#8377;618 and holding strong near today's high. Keep overnight or sell before 3:15 PM (saves &#8377;57 tax)?</span>
+    <span class="q-only"><strong>15:08 IST Gate:</strong> <code>RUBICON</code> +0.42R, CR 78%, &gt;VWAP (CAS 15:15). Keep CNC vs Exit MIS (save 0.20% STT).</span>
+    <span style="display:flex;gap:6px">
+      <button class="copy-btn" onclick="say('Saved: Keep RUBICON overnight')">Keep Overnight</button>
+      <button class="ghost-btn on" onclick="say('Saved: Exit RUBICON before 3:15 PM')">Exit Now</button>
+    </span>
+  </div>
+
+  <!-- CANONICAL MARKET WEATHER STRIP (beginner-first, zero unexplained acronyms!) -->
+  <section class="weather" aria-label="Today's market mood">
+    <div>
+      <div class="w-verdict">
+        <span class="p-only">Be Selective &middot; 25&ndash;30% max</span>
+        <span class="q-only">NARROW_ROTATION (lead only)</span>
+      </div>
+      <div class="w-sub">
+        <span class="p-only">Small/mid stocks cautious &middot; only strong sectors</span>
+        <span class="q-only">SM: SELECTIVE &middot; N500: NARROW &middot; SMA n=969</span>
+      </div>
+    </div>
+    <div>
+      <div class="w-lbl"><span class="p-only">Last 30 days mood</span><span class="q-only">MoodStrip (30d)</span></div>
+      <div class="mood-bar" aria-label="30-day market mood ribbon">
+        <span class="ms"></span><span class="ms"></span><span class="ms"></span><span class="ms"></span><span class="mb"></span>
+        <span class="mb"></span><span class="mt"></span><span class="mt"></span><span class="mb"></span><span class="mb"></span>
+        <span class="ms"></span><span class="ms"></span><span class="ms"></span><span class="ms"></span><span class="ms"></span>
+        <span class="mb"></span><span class="mb"></span><span class="mb"></span><span class="mb"></span><span class="mt"></span>
+        <span class="mb"></span><span class="mb"></span><span class="mb"></span><span class="mb"></span><span class="mb"></span>
+        <span class="mb"></span><span class="mb"></span><span class="mt"></span><span class="mb"></span><span class="mb today"></span>
+      </div>
+      <div class="w-note"><span class="p-only">Green = healthy, Grey = choppy</span><span class="q-only">today outlined</span></div>
+    </div>
+    <div>
+      <div class="w-lbl"><span class="p-only">Stocks above 20d avg</span><span class="q-only">Cash / Fut Mr20</span></div>
+      <div class="w-val"><span class="p-only">45 in 100</span><span class="q-only">45% / 54% fut</span></div>
+      <div class="bullet"><i style="width:45%;background:var(--amber-mid)"></i><b style="left:54%" title="Futures"></b></div>
+    </div>
+    <div>
+      <div class="w-lbl"><span class="p-only">5-day pace</span><span class="q-only">&Delta;Mr20 (5d)</span></div>
+      <svg viewBox="0 0 110 22" width="100%" height="22" aria-label="5-day breadth velocity bars">
+        <line x1="0" y1="11" x2="110" y2="11" stroke="#CBD5E1"/>
+        <rect x="4"  y="11" width="14" height="8" fill="#B91C1C"/>
+        <rect x="26" y="11" width="14" height="5" fill="#D8A355"/>
+        <rect x="48" y="9"  width="14" height="2" fill="#077B7D"/>
+        <rect x="70" y="11" width="14" height="5" fill="#D8A355"/>
+        <rect x="92" y="11" width="14" height="10" fill="#B91C1C"/>
+      </svg>
+      <div class="w-note t-neg"><span class="p-only">Cooling fast (2 of 3d)</span><span class="q-only">&lt;-2pt streak: 2/3d</span></div>
+    </div>
+    <div>
+      <div class="w-lbl"><span class="p-only">Breakouts holding</span><span class="q-only">FTR_10 [T-14..T-5]</span></div>
+      <div class="w-val t-warn">4 in 10</div>
+      <div class="bullet"><i style="width:42%;background:var(--amber)"></i></div>
+    </div>
+    <div>
+      <div class="w-lbl"><span class="p-only">Foreign buyers</span><span class="q-only">nsdl_fpi_cash</span></div>
+      <div class="w-val t-pos">+&#8377;2,410 Cr</div>
+      <div class="w-note"><span class="p-only">Delayed report</span><span class="q-only">reporting_date lag</span></div>
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       PAGE 1: TODAY & FUNNEL
+       =============================================================== -->
+  <main class="view active" id="v-funnel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:10px;flex-wrap:wrap">
+      <div class="seg" role="group" aria-label="Desk overlay switch">
+        <button class="on">Candidates (3)</button>
+        <button onclick="go('market')">Today's Market</button>
+        <button onclick="go('trade')">Open Positions (2)</button>
+      </div>
+      <button class="copy-btn" onclick="copy('NSE:RUBICON,NSE:ARVIND,NSE:GRANULES')">Copy 3 for TradingView</button>
+    </div>
+
+    <div class="grid12">
+      <!-- Main 8 cols: visual candidate rows -->
+      <section class="panel c8">
+        <div class="ph">
+          <h2>Stocks worth watching right now</h2>
+          <span class="hint">
+            <span class="p-only">Passed sector, real-buyer &amp; fee checks. Click a row to see the chart.</span>
+            <span class="q-only">SHADOW scores untested &middot; prop-netted &ge;0.50 &middot; deduped (sym,date,trigger)</span>
+          </span>
+        </div>
+
+        <!-- Candidate 1 -->
+        <div class="cand" onclick="go('stock')">
+          <div>
+            <div style="display:flex;align-items:center;gap:6px"><span class="sym">RUBICON</span><span class="stamp ok">READY</span></div>
+            <div class="micro">Pharma &middot; <span class="p-only">28% public shares</span><span class="q-only">float 28.4% &middot; band 20%</span></div>
+            <div class="micro"><span class="p-only">Big owner filed a buy</span><span class="q-only">SAST+ &middot; Multi-week</span></div>
+          </div>
+          <div>
+            <div class="ruler-lbl"><span class="t-neg">Stop 1,926</span><span>Now 1,999</span><span class="t-act">Buy 2,031</span></div>
+            <div class="ruler" title="Visual price zone from Stop to Buy Trigger and Max Fill">
+              <div class="trk"></div>
+              <div class="zone" style="left:68%;width:16%"></div>
+              <div class="stp" style="left:12%"></div>
+              <div class="cls" style="left:56%"></div>
+              <div class="trg" style="left:68%"></div>
+            </div>
+            <div class="micro"><span class="p-only">Safe up to &#8377;2,068 &middot; Fees &#8377;162 of &#8377;1,470 risk</span><span class="q-only">max_fill 2068 &middot; cost_r 0.11R</span></div>
+          </div>
+          <div>
+            <div class="micro" style="margin-bottom:2px"><span class="p-only">60d big-buyer days</span><span class="q-only">60d EPV+/MB+</span></div>
+            <div class="fp-strip"><i></i><i></i><i class="h1"></i><i></i><i></i><i class="h2"></i><i></i><i></i><i class="h1"></i><i></i><i></i><i class="sa"></i><i></i><i class="h2"></i></div>
+          </div>
+          <div style="text-align:right">
+            <span class="stamp ok"><span class="p-only">Fees OK</span><span class="q-only">0.11R</span></span>
+          </div>
+        </div>
+
+        <!-- Candidate 2 -->
+        <div class="cand" onclick="go('stock')">
+          <div>
+            <div style="display:flex;align-items:center;gap:6px"><span class="sym">ARVIND</span><span class="stamp ok">READY</span></div>
+            <div class="micro">Export Textiles &middot; <span class="p-only">46% public shares</span><span class="q-only">float 46.1% &middot; band 20%</span></div>
+            <div class="micro"><span class="p-only">Strong sector leader</span><span class="q-only">RVOL 2.4x &middot; 2-3 day</span></div>
+          </div>
+          <div>
+            <div class="ruler-lbl"><span class="t-neg">Stop 399</span><span>Now 414</span><span class="t-act">Buy 418</span></div>
+            <div class="ruler">
+              <div class="trk"></div>
+              <div class="zone" style="left:64%;width:14%"></div>
+              <div class="stp" style="left:14%"></div>
+              <div class="cls" style="left:54%"></div>
+              <div class="trg" style="left:64%"></div>
+            </div>
+            <div class="micro"><span class="p-only">Safe up to &#8377;424 &middot; Fees &#8377;195 of &#8377;1,500 risk</span><span class="q-only">max_fill 424 &middot; cost_r 0.13R</span></div>
+          </div>
+          <div>
+            <div class="micro" style="margin-bottom:2px"><span class="p-only">60d big-buyer days</span><span class="q-only">60d EPV+/MB+</span></div>
+            <div class="fp-strip"><i></i><i class="h1"></i><i></i><i></i><i></i><i></i><i class="h2"></i><i></i><i></i><i class="h1"></i><i></i><i></i><i class="h2"></i><i></i></div>
+          </div>
+          <div style="text-align:right">
+            <span class="stamp ok"><span class="p-only">Fees OK</span><span class="q-only">0.13R</span></span>
+          </div>
+        </div>
+
+        <!-- Candidate 3 -->
+        <div class="cand" onclick="go('stock')">
+          <div>
+            <div style="display:flex;align-items:center;gap:6px"><span class="sym">GRANULES</span><span class="stamp warn">WATCH</span></div>
+            <div class="micro">Pharma &middot; <span class="p-only">58% public shares</span><span class="q-only">float 57.8% &middot; band F&amp;O</span></div>
+            <div class="micro"><span class="p-only">8 of 10 holders in profit</span><span class="q-only">CYQ bp 0.84 &middot; deliv 61%</span></div>
+          </div>
+          <div>
+            <div class="ruler-lbl"><span class="t-neg">Stop 581</span><span>Now 601</span><span class="t-act">Buy 612</span></div>
+            <div class="ruler">
+              <div class="trk"></div>
+              <div class="zone" style="left:70%;width:12%"></div>
+              <div class="stp" style="left:10%"></div>
+              <div class="cls" style="left:50%"></div>
+              <div class="trg" style="left:70%"></div>
+            </div>
+            <div class="micro"><span class="p-only">Wait for break above &#8377;612</span><span class="q-only">cost_r 0.14R &middot; SHADOW UNTESTED</span></div>
+          </div>
+          <div>
+            <div class="micro" style="margin-bottom:2px"><span class="p-only">60d big-buyer days</span><span class="q-only">60d EPV+/MB+</span></div>
+            <div class="fp-strip"><i class="h1"></i><i></i><i></i><i class="h1"></i><i></i><i></i><i class="h2"></i><i class="h1"></i><i></i><i></i><i></i><i></i><i class="h1"></i><i></i></div>
+          </div>
+          <div style="text-align:right">
+            <span class="stamp warn"><span class="p-only">Close to limit</span><span class="q-only">0.14R</span></span>
+          </div>
+        </div>
+
+        <!-- Folded Blocked & Refused Drawer -->
+        <details class="fold">
+          <summary>
+            <span>Why 3 popular stocks were blocked today</span>
+            <span class="stamp bad">Learn rules</span>
+          </summary>
+          <div class="fb">
+            <div class="wl-row">
+              <span><strong>DATAPATTNS</strong> &mdash; <span class="p-only s">Same firm bought &amp; sold same day (noise)</span><span class="q-only s">prop ratio 0.01 (&lt;0.50), deliv 15.7%</span></span>
+              <span class="stamp bad">CHURN</span><span></span>
+            </div>
+            <div class="wl-row">
+              <span><strong>HLEGLAS</strong> &mdash; <span class="p-only s">Stuck at max daily jump (can't buy today)</span><span class="q-only s">UC lock High == Low</span></span>
+              <span class="stamp warn">LOCKED</span><span></span>
+            </div>
+            <div class="wl-row">
+              <span><strong>MICROCAPX</strong> &mdash; <span class="p-only s">Fees eat nearly 30% of your risk</span><span class="q-only s">cost_r 0.29R (&gt;0.15R)</span></span>
+              <span class="stamp bad">FEE HIGH</span><span></span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Right 4 cols: Core Monthly F3 + 5 Watchlist Copy Buckets -->
+      <aside class="c4" style="display:flex;flex-direction:column;gap:14px">
+        <div class="panel well">
+          <div class="ph">
+            <h2>Your Monthly Core Rule</h2>
+            <span class="stamp ok">Proven after tax</span>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
+            <span class="num t-pos" style="font-size:26px;font-weight:700">+23.1%<span class="m" style="font-size:12px;font-weight:400">/yr</span></span>
+            <span class="num m" style="font-size:11px">vs +9.7% avg stock</span>
+          </div>
+          <svg viewBox="0 0 280 78" width="100%" aria-label="F3 rule growth vs average stock">
+            <path d="M4,68 L42,60 L82,58 L120,42 L158,50 L198,28 L238,20 L276,8" fill="none" stroke="#077B7D" stroke-width="2"/>
+            <path d="M4,68 L42,65 L82,63 L120,57 L158,60 L198,51 L238,47 L276,43" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="6" y="16" font-size="9.5" fill="#077B7D" font-weight="600">Monthly top 15</text>
+            <text x="172" y="69" font-size="9.5" fill="#64748B">Equal-weight avg</text>
+          </svg>
+          <div class="micro" style="margin-top:6px">
+            <span class="p-only">1 sitting/month, no stop-loss. Can drop <strong>&minus;57%</strong> in bad years.</span>
+            <span class="q-only">#45 F3 &middot; DD -56.9% &middot; 3/13 joins need symbolchange.csv (L1)</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ph">
+            <h2>Quick Watchlists</h2>
+            <span class="hint">1-click TradingView</span>
+          </div>
+          <div class="wl-row"><span><span class="p-only">Fresh Big-Volume Moves</span><span class="q-only">EPV IN</span></span><span class="num m">14</span><button class="copy-btn" onclick="copy('NSE:RUBICON,NSE:GRANULES')">Copy</button></div>
+          <div class="wl-row"><span><span class="p-only">Calm Pullbacks</span><span class="q-only">DEPV</span></span><span class="num m">38</span><button class="copy-btn" onclick="copy('NSE:ARVIND,NSE:KIRLPNU')">Copy</button></div>
+          <div class="wl-row"><span><span class="p-only">Repeat Accumulation</span><span class="q-only">ANTS</span></span><span class="num m">12</span><button class="copy-btn" onclick="copy('NSE:PROTEAN')">Copy</button></div>
+          <div class="wl-row"><span><span class="p-only">Ready Liquidity Shelf</span><span class="q-only">IN LL</span></span><span class="num m">6</span><button class="copy-btn" onclick="copy('NSE:RUBICON,NSE:ARVIND')">Copy</button></div>
+          <div class="wl-row"><span><span class="p-only">Owned by Mutual Funds</span><span class="q-only">Fund Ownership</span></span><span class="num m">184</span><button class="copy-btn" onclick="copy('NSE:HDFCBANK,NSE:SUNPHARMA')">Copy</button></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===============================================================
+       PAGE 2: MARKET & MAP (PRESERVED 4-BLOCK #map ARCHITECTURE 1:1!)
+       =============================================================== -->
+  <main class="view" id="v-market">
+    <!-- Top 2 Visual Panels -->
+    <div class="grid12" style="margin-bottom:14px">
+      <section class="panel c6">
+        <div class="ph">
+          <h2><span class="p-only">Are regular stocks moving, or just big index names?</span><span class="q-only">Cash vs Futures Breadth &amp; SMA Stack</span></h2>
+          <span class="stamp">SMA &middot; lead only</span>
+        </div>
+        <div class="drow">
+          <span>Cash (878)</span>
+          <div class="dtrack"><div class="mid"></div><div class="df" style="left:35%;width:15%;background:var(--amber)"></div><div class="df" style="left:50%;width:34%;background:var(--teal)"></div></div>
+          <span class="num" style="font-size:10.5px"><span class="t-pos">34</span>/<span class="t-warn">15</span></span>
+        </div>
+        <div class="drow">
+          <span>Futures (218)</span>
+          <div class="dtrack"><div class="mid"></div><div class="df" style="left:39%;width:11%;background:var(--amber)"></div><div class="df" style="left:50%;width:16%;background:var(--teal)"></div></div>
+          <span class="num" style="font-size:10.5px"><span class="t-pos">16</span>/<span class="t-warn">11</span></span>
+        </div>
+        <div style="margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <div><div class="micro"><span class="p-only">Above 10d avg</span><span class="q-only">% &gt; 10-DMA</span></div><div class="num" style="font-weight:600">28%</div><div class="bullet"><i style="width:28%;background:var(--danger)"></i></div></div>
+          <div><div class="micro"><span class="p-only">10d above 20d</span><span class="q-only">% 10&gt;20-DMA</span></div><div class="num" style="font-weight:600">41%</div><div class="bullet"><i style="width:41%;background:var(--amber)"></i></div></div>
+          <div><div class="micro"><span class="p-only">20d above 40d</span><span class="q-only">% 20&gt;40-DMA</span></div><div class="num" style="font-weight:600">52%</div><div class="bullet"><i style="width:52%;background:var(--teal)"></i></div></div>
+        </div>
+        <div class="micro" style="margin-top:8px">
+          <span class="p-only">Warning: Nifty looks healthy, but fewer than half of stocks are rising.</span>
+          <span class="q-only">Index-Masking: N50 +6.3%&gt;50DMA vs Net 1M H/L -111 &middot; seal/repair/aKill lead-only</span>
+        </div>
+      </section>
+
+      <section class="panel c6">
+        <div class="ph">
+          <h2><span class="p-only">What are big foreign buyers doing?</span><span class="q-only">NSDL FPI &amp; participant_oi (separate provenance)</span></h2>
+          <span class="stamp act">#31 lead: 1.53&times;</span>
+        </div>
+        <svg viewBox="0 0 360 64" width="100%" aria-label="20-day foreign buying and selling bars">
+          <line x1="0" y1="34" x2="360" y2="34" stroke="#CBD5E1"/>
+          <rect x="8"   y="20" width="12" height="14" fill="#077B7D"/><rect x="26"  y="26" width="12" height="8"  fill="#077B7D"/>
+          <rect x="44"  y="34" width="12" height="12" fill="#A05D00"/><rect x="62"  y="34" width="12" height="20" fill="#A05D00"/>
+          <rect x="80"  y="34" width="12" height="9"  fill="#A05D00"/><rect x="98"  y="22" width="12" height="12" fill="#077B7D"/>
+          <rect x="116" y="16" width="12" height="18" fill="#077B7D"/><rect x="134" y="28" width="12" height="6"  fill="#077B7D"/>
+          <rect x="152" y="34" width="12" height="16" fill="#A05D00"/><rect x="170" y="34" width="12" height="10" fill="#A05D00"/>
+          <rect x="188" y="14" width="12" height="20" fill="#077B7D"/><rect x="206" y="10" width="12" height="24" fill="#077B7D"/>
+          <rect x="224" y="18" width="12" height="16" fill="#077B7D"/><rect x="242" y="24" width="12" height="10" fill="#077B7D"/>
+          <rect x="260" y="12" width="12" height="22" fill="#077B7D"/><rect x="278" y="8"  width="12" height="26" fill="#077B7D"/>
+          <rect x="296" y="20" width="12" height="14" fill="#077B7D"/><rect x="314" y="14" width="12" height="20" fill="#077B7D"/>
+          <rect x="332" y="6"  width="12" height="28" fill="#077B7D"/>
+        </svg>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px">
+          <div class="micro"><span class="p-only">Stock futures</span><span class="q-only">fii_stock_fut</span><div class="num t-pos" style="font-weight:600;font-size:12px">+42.8k net</div></div>
+          <div class="micro"><span class="p-only">Mid vs Big cap</span><span class="q-only">MIDCP-NIFTY</span><div class="num t-pos" style="font-weight:600;font-size:12px">+1.8%</div></div>
+          <div class="micro"><span class="p-only">Adjusted bet*</span><span class="q-only">NPAH 0.8/0.3</span><div class="num t-warn" style="font-weight:600;font-size:12px">+18.4k est</div></div>
+        </div>
+        <div class="micro" style="margin-top:4px"><span class="p-only">*Rough estimate (untested). Sector-level foreign data not yet available.</span><span class="q-only">fpi_rotation: N/A until nsdl_fpi.jsonl &middot; block_strip ex-HFT</span></div>
+      </section>
+    </div>
+
+    <!-- PRESERVED 4-BLOCK #map SUITE (EXACT EXISTING DESIGN, ENHANCED WITH india-deep/streak/crowd) -->
+    <div style="margin-bottom:8px">
+      <div style="font-size:14.5px;font-weight:650;letter-spacing:-0.01em">
+        Pharma (+4.8%) &amp; Export Textiles (+3.9%) led Nifty 500; <span class="t-pos">14 industries turning up</span>
+      </div>
+      <div class="micro">Preserved 4-block sector &amp; theme strength design (<code>MapClean</code> + <code>RotationMap</code> + <code>Slopes</code> + <code>Phases</code>) &middot; enhanced with 2,900-ISIN taxonomy, streak &amp; crowding</div>
+    </div>
+
+    <!-- 6 Preserved KPI Tiles -->
+    <div class="kpis6">
+      <div class="kt"><div class="l">Money traded/day</div><div class="v">&#8377;84.2k Cr</div><div class="n">liquid stocks</div></div>
+      <div class="kt"><div class="l">Gained most money</div><div class="v t-pos" style="font-size:13px">Pharma &amp; Med</div><div class="n">22 of 87 leading</div></div>
+      <div class="kt"><div class="l">Lost most money</div><div class="v t-warn" style="font-size:13px">IT / Software</div><div class="n">1 of 46 leading</div></div>
+      <div class="kt"><div class="l">Sectors still leading</div><div class="v t-pos">4 / 11</div><div class="n">strong 20d &amp; 5d</div></div>
+      <div class="kt"><div class="l">Industries up 10+</div><div class="v t-pos">9</div><div class="n">last 20 days</div></div>
+      <div class="kt"><div class="l">Above 50-day avg</div><div class="v t-warn">46%</div><div class="bullet"><i style="width:46%;background:var(--amber)"></i></div></div>
+    </div>
+
+    <!-- Preserved Controls Bar (+ Crowding 500d option) -->
+    <div class="map-ctrl">
+      <div class="grp">
+        <span class="m">Window:</span>
+        <select aria-label="Window"><option>20D</option><option>1D</option><option>5D</option><option>3M</option><option>6M</option></select>
+        <span class="m">Group:</span>
+        <select aria-label="Group by"><option>Sector</option><option>Industry</option><option>Sub-industry (india-deep)</option></select>
+        <span class="m">Colour:</span>
+        <select aria-label="Colour by">
+          <option>vs Nifty 500</option><option>Return</option><option>Phase</option>
+          <option>Rank change</option><option>Reactor</option><option>Crowding (500d)</option><option>Edge</option><option>Flow</option>
+        </select>
+      </div>
+      <div class="grp">
+        <input type="search" placeholder="Find stock or industry..." aria-label="Find stock or industry" />
+        <button class="ghost-btn" onclick="say('Opened filters: Theme, IPO 1Y, Min Rs Cr/day')">More filters</button>
+      </div>
+    </div>
+
+    <!-- BLOCK 1: Squarified Nested Treemap (area = ₹Cr/day, tailwind bar, breadth underline, dashed single-stock outline, +N more) -->
+    <section class="panel c12" style="margin-bottom:14px">
+      <div class="ph">
+        <h2>1. Where money moved (size = daily &#8377;Cr traded, colour = vs Nifty 500)</h2>
+        <span class="hint">Top bar = tailwind &middot; bottom underline = % stocks up &middot; dashed = 1 stock drove move</span>
+      </div>
+      <div class="tmap">
+        <div class="tgroup" style="grid-column:span 4">
+          <div class="tg-h"><span>Healthcare <span class="pc-tw"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span><span class="num m" style="font-weight:400;font-size:10px"><span class="p-only">up 9d in a row</span><span class="q-only">streak 9d &middot; p78</span></span></div>
+          <div class="tg-grid" style="grid-template-columns:1.4fr 1fr">
+            <div class="tile lv-p4" style="grid-row:span 2" onclick="say('Pharma drawer: Copy TV, RS line, Streak 9d, Crowd p78')"><div class="tn">&#9650; Pharma</div><div class="tv">+4.8%</div><div class="ul" style="width:76%"></div></div>
+            <div class="tile lv-p3"><div class="tn">CDMO / API</div><div class="tv">+3.6%</div><div class="ul" style="width:68%"></div></div>
+            <div class="tile lv-p1"><div class="tn">Hospitals</div><div class="tv">+1.2%</div><div class="ul" style="width:52%"></div></div>
+          </div>
+        </div>
+        <div class="tgroup" style="grid-column:span 3">
+          <div class="tg-h"><span>Consumer <span class="pc-tw"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span><span class="num m" style="font-weight:400;font-size:10px"><span class="p-only">up 6d</span><span class="q-only">6d &middot; p64</span></span></div>
+          <div class="tg-grid" style="grid-template-columns:1fr 1fr">
+            <div class="tile lv-p3"><div class="tn">&#9650; Textiles</div><div class="tv">+3.9%</div><div class="ul" style="width:72%"></div></div>
+            <div class="tile lv-0 is-one" title="Single stock drove most of 20d move"><div class="tn">Jewellery</div><div class="tv">+0.8%</div><div class="ul" style="width:40%"></div></div>
+            <div class="tile lv-n1" style="grid-column:span 2;min-height:38px"><div class="tn">FMCG Staples &middot; +3 more</div><div class="tv">&minus;0.4%</div><div class="ul" style="width:38%"></div></div>
+          </div>
+        </div>
+        <div class="tgroup" style="grid-column:span 2">
+          <div class="tg-h"><span>Auto <span class="pc-tw"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span><span class="num m" style="font-weight:400;font-size:10px">4d</span></div>
+          <div class="tg-grid">
+            <div class="tile lv-p2"><div class="tn">Ancillaries</div><div class="tv">+2.4%</div><div class="ul" style="width:62%"></div></div>
+            <div class="tile lv-p1" style="min-height:38px"><div class="tn">OEMs &middot; +2</div><div class="tv">+0.9%</div><div class="ul" style="width:49%"></div></div>
+          </div>
+        </div>
+        <div class="tgroup" style="grid-column:span 3">
+          <div class="tg-h"><span>Financials &amp; IT <span class="pc-tw"><i class="on"></i><i></i><i></i><i></i><i></i></span></span><span class="num m" style="font-weight:400;font-size:10px"><span class="p-only">0d</span><span class="q-only">0d &middot; p18</span></span></div>
+          <div class="tg-grid" style="grid-template-columns:1fr 1fr">
+            <div class="tile lv-p2"><div class="tn">Cap Mkts</div><div class="tv">+1.8%</div><div class="ul" style="width:58%"></div></div>
+            <div class="tile lv-n2"><div class="tn">&#9660; NBFC</div><div class="tv">&minus;1.7%</div><div class="ul" style="width:30%"></div></div>
+            <div class="tile lv-n3" style="grid-column:span 2;min-height:38px"><div class="tn">&#9660; IT / Software &middot; 1/46 leading</div><div class="tv">&minus;2.1%</div><div class="ul" style="width:24%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 2 (7 cols) + BLOCK 3 (5 cols) -->
+    <div class="grid12" style="margin-bottom:14px">
+      <!-- Block 2: Preserved Sector Rotation Map (20d MoodStrip + ADTV bubbles + 3d trails + hollow n<5) -->
+      <section class="panel c7">
+        <div class="ph">
+          <h2>2. Sector rotation (20-day vs 5-day strength)</h2>
+          <span class="hint">Bubble = money traded &middot; tail = last 3 days &middot; hollow = &lt;5 stocks</span>
+        </div>
+        <div class="mood-bar" style="height:8px;margin-bottom:8px" aria-label="20-session mood ribbon">
+          <span class="ms"></span><span class="ms"></span><span class="mb"></span><span class="mb"></span><span class="mt"></span>
+          <span class="mb"></span><span class="ms"></span><span class="ms"></span><span class="ms"></span><span class="mb"></span>
+          <span class="mb"></span><span class="mb"></span><span class="mt"></span><span class="mb"></span><span class="mb"></span>
+          <span class="mb"></span><span class="mb"></span><span class="mt"></span><span class="mb"></span><span class="mb today"></span>
+        </div>
+        <svg viewBox="0 0 460 225" width="100%" aria-label="Sector rotation bubble chart with 3-day trails">
+          <rect x="0" y="0" width="460" height="225" fill="#F7F8FA" rx="4"/>
+          <rect x="230" y="0" width="230" height="112" fill="#CFE9E9" opacity="0.32"/>
+          <rect x="0" y="112" width="230" height="113" fill="#F6DFB8" opacity="0.25"/>
+          <line x1="230" y1="0" x2="230" y2="225" stroke="#CBD5E1"/>
+          <line x1="0" y1="112" x2="460" y2="112" stroke="#CBD5E1"/>
+          <text x="10" y="18" font-size="9.5" fill="#64748B" class="mono">NEW: TURNING UP</text>
+          <text x="366" y="18" font-size="9.5" fill="#077B7D" font-weight="600" class="mono">STILL LEADING</text>
+          <text x="10" y="214" font-size="9.5" fill="#A05D00" class="mono">STILL LAGGING</text>
+          <text x="358" y="214" font-size="9.5" fill="#64748B" class="mono">LEADING, FADING</text>
+
+          <!-- Pharma trail + bubble -->
+          <path d="M295,82 L332,68 L372,46" fill="none" stroke="#077B7D" stroke-width="1.6"/>
+          <circle cx="295" cy="82" r="2.5" fill="#6FB4B5"/><circle cx="332" cy="68" r="3.5" fill="#489E9F"/>
+          <circle cx="372" cy="46" r="12" fill="#077B7D" fill-opacity="0.88"/>
+          <text x="388" y="50" font-size="11" fill="#0F172A" font-weight="600">Pharma</text>
+
+          <!-- Textiles -->
+          <path d="M210,96 L262,84 L306,72" fill="none" stroke="#077B7D" stroke-width="1.3"/>
+          <circle cx="210" cy="96" r="2" fill="#6FB4B5"/><circle cx="262" cy="84" r="3" fill="#489E9F"/>
+          <circle cx="306" cy="72" r="8" fill="#077B7D" fill-opacity="0.78"/>
+          <text x="318" y="76" font-size="10.5" fill="#0F172A">Textiles</text>
+
+          <!-- Auto -->
+          <circle cx="275" cy="138" r="10" fill="#6FB4B5" fill-opacity="0.7"/>
+          <text x="289" y="142" font-size="10.5" fill="#475569">Auto</text>
+
+          <!-- Hollow small-sample sector (n<5) -->
+          <circle cx="176" cy="64" r="6" fill="none" stroke="#077B7D" stroke-width="1.6"/>
+          <text x="186" y="68" font-size="10" fill="#64748B">Defence (n&lt;5)</text>
+
+          <!-- IT / Software lagging -->
+          <path d="M168,140 L128,158 L92,174" fill="none" stroke="#A05D00" stroke-width="1.4"/>
+          <circle cx="168" cy="140" r="2.5" fill="#D8A355"/><circle cx="128" cy="158" r="3.5" fill="#D8A355"/>
+          <circle cx="92" cy="174" r="11" fill="#A05D00" fill-opacity="0.85"/>
+          <text x="108" y="178" font-size="10.5" fill="#A05D00" font-weight="600">IT</text>
+
+          <!-- NBFC -->
+          <circle cx="138" cy="190" r="9" fill="#D8A355" fill-opacity="0.85"/>
+          <text x="152" y="194" font-size="10.5" fill="#475569">NBFC</text>
+        </svg>
+      </section>
+
+      <!-- Block 3: Preserved Industry Rank Slope Graph (20d -> 5d -> now) -->
+      <section class="panel c5">
+        <div class="ph">
+          <h2>3. Fastest-climbing industries</h2>
+          <span class="hint">Rank 20d ago &rarr; 5d ago &rarr; now</span>
+        </div>
+        <svg viewBox="0 0 340 238" width="100%" aria-label="Industry rank slope graph">
+          <!-- Shaded top-quartile zone -->
+          <rect x="26" y="24" width="194" height="46" fill="#CFE9E9" opacity="0.45"/>
+          <line x1="26"  y1="24" x2="26"  y2="218" stroke="#CBD5E1"/>
+          <line x1="123" y1="24" x2="123" y2="218" stroke="#CBD5E1"/>
+          <line x1="220" y1="24" x2="220" y2="218" stroke="#CBD5E1"/>
+          <text x="16"  y="16" font-size="9" fill="#64748B" class="mono">20d</text>
+          <text x="116" y="16" font-size="9" fill="#64748B" class="mono">5d</text>
+          <text x="212" y="16" font-size="9" fill="#0F172A" font-weight="600" class="mono">Now</text>
+          <text x="30"  y="36" font-size="8.5" fill="#077B7D" class="mono">TOP 25%</text>
+
+          <!-- Bold "new" climber (>=60% of climb in last 5d) -->
+          <polyline points="26,162 123,136 220,42" fill="none" stroke="#077B7D" stroke-width="3"/>
+          <circle cx="220" cy="42" r="3.5" fill="#077B7D"/>
+          <text x="228" y="45" font-size="10" fill="#0F172A" font-weight="600">&#9650;22 Textiles #3</text>
+
+          <polyline points="26,118 123,66 220,30" fill="none" stroke="#077B7D" stroke-width="2"/>
+          <circle cx="220" cy="30" r="3" fill="#077B7D"/>
+          <text x="228" y="32" font-size="10" fill="#0F172A">&#9650;16 Pharma #1</text>
+
+          <polyline points="26,184 123,124 220,68" fill="none" stroke="#489E9F" stroke-width="1.6"/>
+          <text x="228" y="71" font-size="10" fill="#475569">&#9650;14 CDMO #6</text>
+
+          <polyline points="26,196 123,148 220,96" fill="none" stroke="#6FB4B5" stroke-width="1.5"/>
+          <text x="228" y="99" font-size="10" fill="#475569">&#9650;11 Cap Mkts #9</text>
+
+          <polyline points="26,144 123,130 220,118" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+          <text x="228" y="121" font-size="10" fill="#64748B">&#9650;5 Auto Anc #12</text>
+        </svg>
+      </section>
+    </div>
+
+    <!-- BLOCK 4: Preserved Weekly Phase Shift -->
+    <section class="panel c12">
+      <div class="ph">
+        <h2>4. How the market shifted this week</h2>
+        <span class="hint">Share of industries in each phase &middot; zero-centered change</span>
+      </div>
+      <div class="grid12">
+        <div class="c6">
+          <div class="micro">A week ago</div>
+          <div class="pstack">
+            <div style="width:22%;background:#077B7D" title="Powering up"></div>
+            <div style="width:24%;background:#6FB4B5" title="Turning up"></div>
+            <div style="width:28%;background:#D8A355" title="Cooling off"></div>
+            <div style="width:26%;background:#A05D00" title="Falling back"></div>
+          </div>
+          <div class="micro">Now</div>
+          <div class="pstack">
+            <div style="width:27%;background:#077B7D"></div>
+            <div style="width:29%;background:#6FB4B5"></div>
+            <div style="width:21%;background:#D8A355"></div>
+            <div style="width:23%;background:#A05D00"></div>
+          </div>
+          <div class="drow" style="margin-top:10px"><span>Powering up</span><div class="dtrack"><div class="mid"></div><div class="df" style="left:50%;width:16%;background:var(--teal)"></div></div><span class="num t-pos">+5%</span></div>
+          <div class="drow"><span>Turning up</span><div class="dtrack"><div class="mid"></div><div class="df" style="left:50%;width:16%;background:var(--teal-mid)"></div></div><span class="num t-pos">+5%</span></div>
+          <div class="drow"><span>Cooling off</span><div class="dtrack"><div class="mid"></div><div class="df" style="left:28%;width:22%;background:var(--amber-mid)"></div></div><span class="num t-warn">&minus;7%</span></div>
+        </div>
+        <div class="c6" style="font-size:12px">
+          <div class="wl-row"><span><strong>Export Textiles</strong></span><span class="t-pos">&#9650; Turning up</span><span class="num m"><span class="p-only">popular</span><span class="q-only">p64</span></span></div>
+          <div class="wl-row"><span><strong>Pharma &amp; Med</strong></span><span class="t-pos">&#9650; Powering up</span><span class="num m"><span class="p-only">active</span><span class="q-only">p78</span></span></div>
+          <div class="wl-row"><span><strong>IT / Software</strong></span><span class="t-warn">&#9660; Falling back</span><span class="num m"><span class="p-only">quiet</span><span class="q-only">p14</span></span></div>
+          <div class="wl-row"><span><strong>NBFCs</strong></span><span class="t-warn">&#9660; Cooling off</span><span class="num m"><span class="p-only">quiet</span><span class="q-only">p18</span></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===============================================================
+       PAGE 3: STOCK CARD (2-deck chart + right-rail CYQ + visual ₹ risk)
+       =============================================================== -->
+  <main class="view" id="v-stock">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="stamp ok">READY</span>
+        <span class="sym" style="font-size:18px">RUBICON</span>
+        <span class="stamp">Pharma #7</span>
+        <span class="stamp">28% public shares</span>
+        <span class="stamp act">Band 20%</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="ghost-btn" id="scBtn" onclick="flipScale()">Growth % View</button>
+        <button class="copy-btn" onclick="copy('NSE:RUBICON')">Copy NSE:RUBICON</button>
+      </div>
+    </div>
+
+    <div class="grid12">
+      <section class="panel c8">
+        <div class="ph">
+          <h2>1-Year Price &amp; Where Holders Bought</h2>
+          <span class="hint"><span class="p-only">Right bars show where real shares changed hands</span><span class="q-only">Candles.tsx default log 1Y+ &middot; CYQ sum=1.0</span></span>
+        </div>
+        <svg viewBox="0 0 640 310" width="100%" aria-label="2-deck price and delivery footprint chart with CYQ rail">
+          <rect x="0" y="0" width="640" height="310" fill="#F7F8FA" rx="4"/>
+          <line x1="16" y1="226" x2="486" y2="226" stroke="#CBD5E1"/>
+          <line x1="498" y1="14" x2="498" y2="294" stroke="#CBD5E1" stroke-dasharray="2,3"/>
+
+          <!-- Target cap & Max-fill band -->
+          <line x1="16" y1="32" x2="486" y2="32" stroke="#077B7D" stroke-dasharray="3,3"/>
+          <text x="20" y="26" font-size="9.5" fill="#077B7D" class="mono">ROOM TO HIGH 2,290 (2.4R)</text>
+          <rect x="16" y="64" width="470" height="16" fill="#EFF6FF" opacity="0.9"/>
+          <line x1="16" y1="80" x2="486" y2="80" stroke="#1D4ED8" stroke-width="1.4"/>
+          <text x="20" y="93" font-size="9.5" fill="#1D4ED8" class="mono">BUY 2,031 &ndash; MAX FILL 2,068</text>
+          <line x1="16" y1="130" x2="486" y2="130" stroke="#B91C1C" stroke-dasharray="4,3"/>
+          <text x="20" y="143" font-size="9.5" fill="#B91C1C" class="mono">STOP 1,926</text>
+          <text x="392" y="26" font-size="9" fill="#64748B" class="mono" id="scLbl">LOG SCALE &middot; 1Y</text>
+
+          <!-- Price curve -->
+          <path id="pLine" fill="none" stroke="#0F172A" stroke-width="2"
+            d="M18,214 L64,198 L112,184 L158,166 L204,148 L248,144 L294,128 L338,134 L384,110 L428,94 L466,86 L484,82"/>
+          <circle cx="484" cy="82" r="4" fill="#1D4ED8"/>
+
+          <!-- Lower Deck: Delivery Volume + Footprint / SAST pins -->
+          <text x="20" y="242" font-size="9" fill="#64748B" class="mono">DELIVERY VOL &amp; BIG-BUYER PINS</text>
+          <rect x="44" y="274" width="7" height="16" fill="#CBD5E1"/>
+          <rect x="96" y="266" width="7" height="24" fill="#6FB4B5"/>
+          <rect x="160" y="256" width="7" height="34" fill="#077B7D"/>
+          <rect x="242" y="270" width="7" height="20" fill="#CBD5E1"/>
+          <rect x="318" y="260" width="7" height="30" fill="#6FB4B5"/>
+          <rect x="392" y="250" width="7" height="40" fill="#1D4ED8"/>
+          <rect x="462" y="254" width="7" height="36" fill="#077B7D"/>
+          <circle cx="395.5" cy="246" r="3" fill="#1D4ED8"/>
+
+          <!-- Right-rail CYQ profile -->
+          <text x="510" y="26" font-size="9.5" fill="#475569" font-weight="600" class="mono">WHO IS IN PROFIT</text>
+          <rect x="510" y="54" width="16" height="9" rx="1" fill="#A05D00" opacity="0.65"/>
+          <rect x="510" y="70" width="54" height="9" rx="1" fill="#6FB4B5"/>
+          <rect x="510" y="86" width="108" height="10" rx="1" fill="#077B7D"/>
+          <rect x="510" y="103" width="90" height="10" rx="1" fill="#077B7D" opacity="0.88"/>
+          <rect x="510" y="120" width="64" height="9" rx="1" fill="#489E9F"/>
+          <rect x="510" y="136" width="38" height="9" rx="1" fill="#6FB4B5"/>
+          <rect x="510" y="152" width="22" height="9" rx="1" fill="#9FD0D0"/>
+          <text x="510" y="190" font-size="12" fill="#077B7D" font-weight="700">8 of 10 in profit</text>
+          <text x="510" y="206" font-size="9.5" fill="#64748B" class="p-only">Light selling overhead</text>
+          <text x="510" y="206" font-size="9.5" fill="#64748B" class="q-only mono">conc_70: 11.2%</text>
+          <text x="510" y="220" font-size="9.5" fill="#64748B" class="q-only mono">sum(C): 1.000</text>
+        </svg>
+      </section>
+
+      <aside class="panel c4">
+        <div class="ph"><h2>Your Risk in Rupees</h2><span class="hint">1&times; cash only</span></div>
+        <div style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;font-size:12px"><span>Planned loss (14 shares)</span><strong class="num">&#8377;1,470</strong></div>
+          <div class="pstack" style="height:10px;margin:6px 0">
+            <div style="width:11%;background:var(--amber)" title="Fees"></div>
+            <div style="width:89%;background:var(--border-strong)" title="Price risk"></div>
+          </div>
+          <div class="micro">Fees eat <strong>&#8377;162</strong> of &#8377;1,470 risk &middot; Bad gap risk: <strong class="t-neg">&#8377;2,205</strong></div>
+        </div>
+        <div class="ph" style="margin-top:14px"><h2>5 Safety Checks</h2><span class="hint">no hidden scores</span></div>
+        <div class="wl-row"><span><span class="p-only">Fees reasonable</span><span class="q-only">cost_r &le; 0.15R</span></span><span class="num m">11%</span><span class="stamp ok">PASS</span></div>
+        <div class="wl-row"><span><span class="p-only">Real buyers, not churn</span><span class="q-only">prop ratio &ge; 0.50</span></span><span class="num m">0.88</span><span class="stamp ok">PASS</span></div>
+        <div class="wl-row"><span><span class="p-only">Holders in profit</span><span class="q-only">CYQ benefit_part</span></span><span class="num m">8/10</span><span class="stamp ok">PASS</span></div>
+        <div class="wl-row"><span><span class="p-only">Normal price band</span><span class="q-only">price_bands EQ</span></span><span class="num m">20%</span><span class="stamp ok">PASS</span></div>
+        <div class="wl-row"><span><span class="p-only">Earnings jump history</span><span class="q-only">DATA_GAP</span></span><span class="num m">&mdash;</span><span class="stamp">?</span></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===============================================================
+       PAGE 4: TRADE & JOURNAL (Heat gauge + R-tracks + Leak bar chart)
+       =============================================================== -->
+  <main class="view" id="v-trade">
+    <section class="panel well" style="margin-bottom:14px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px"><span><strong>Money at risk across open trades</strong></span><span class="num"><span class="p-only">&#8377;5,100 / &#8377;12,000</span><span class="q-only">3.4% / 8.0%</span></span></div>
+          <div class="bullet" style="height:8px"><i style="width:42%;background:var(--teal)"></i></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px"><span><strong>Trades used this week</strong> <span class="stamp warn q-only" style="margin-left:4px">OD-3: 1% vs 2%</span></span><span class="num">3 / 8</span></div>
+          <div class="bullet" style="height:8px"><i style="width:37.5%;background:var(--act)"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid12">
+      <section class="panel c6">
+        <div class="ph"><h2>Open Trades</h2><span class="hint">Stop (-1R) &rarr; Entry (0) &rarr; Now</span></div>
+        <div style="padding:10px 0;border-bottom:1px solid var(--border-subtle)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+            <span><strong class="sym">RUBICON</strong> <span class="stamp act">2-3 Day</span></span>
+            <span class="num t-pos">+&#8377;618 (+0.42R)</span>
+          </div>
+          <div class="rtrack"><div class="zero"></div><div class="fill" style="left:32%;width:22%;background:var(--teal)"></div></div>
+          <div class="micro" style="margin-top:4px">Stop: 3.1% below &middot; Aligned &middot; <span class="t-pos">Keep overnight</span></div>
+        </div>
+        <div style="padding:10px 0">
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+            <span><strong class="sym">SUNPHARMA</strong> <span class="stamp">Core Monthly</span></span>
+            <span class="num t-pos">+&#8377;2,410</span>
+          </div>
+          <div class="micro">Held by monthly ranking rule &middot; no stop-loss</div>
+        </div>
+      </section>
+
+      <section class="panel c6">
+        <div class="ph"><h2>Where you lost money on habits (<code>#journal</code>)</h2><span class="hint">Largest leak first</span></div>
+        <div class="drow" style="grid-template-columns:110px 1fr 62px"><span>Sold too late</span><div class="bullet" style="height:10px;margin:0"><i style="width:94%;background:var(--danger)"></i></div><span class="num t-neg" style="text-align:right">&#8377;4,381</span></div>
+        <div class="drow" style="grid-template-columns:110px 1fr 62px"><span>Chased late</span><div class="bullet" style="height:10px;margin:0"><i style="width:42%;background:var(--amber)"></i></div><span class="num t-warn" style="text-align:right">&#8377;1,840</span></div>
+        <div class="drow" style="grid-template-columns:110px 1fr 62px"><span>Traded too often</span><div class="bullet" style="height:10px;margin:0"><i style="width:22%;background:var(--amber-mid)"></i></div><span class="num" style="text-align:right">&#8377;910</span></div>
+        <div class="drow" style="grid-template-columns:110px 1fr 62px"><span>Sizes too small</span><div class="bullet" style="height:10px;margin:0"><i style="width:15%;background:var(--border-strong)"></i></div><span class="num" style="text-align:right">&#8377;620</span></div>
+        <div class="micro" style="margin-top:8px"><span class="p-only">Import Dhan CSV &middot; saved only in your browser</span><span class="q-only">Import Dhan CSV &middot; browser-only &middot; logs entry_slippage_atr</span></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===============================================================
+       PAGE 5: PROOF & LAB (Progress tracks + 7-gate validator)
+       =============================================================== -->
+  <main class="view" id="v-proof">
+    <div class="grid12">
+      <section class="panel c7">
+        <div class="ph"><h2>Live Paper Tests (Waiting for Enough Trades)</h2><span class="hint"><span class="p-only">Fake money first</span><span class="q-only">INT-10 wired</span></span></div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span><strong>B9 Monthly Top 15 (F3)</strong></span><span class="num m">0 / 12 mo</span></div>
+            <div class="prog"><i style="width:3%"></i></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span><strong>B11 Combo Model vs Slow Rule</strong></span><span class="num m">0 / 283 evenings</span></div>
+            <div class="prog"><i style="width:1%"></i></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span><strong>B5 Earnings Gap 6%+</strong></span><span class="num m">0 / 30 trades</span></div>
+            <div class="prog"><i style="width:1%"></i></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span><strong>B3 Insider &amp; Foreign Buying</strong> <span class="stamp warn">needs fresh feed</span></span><span class="num m">0 / 60 trades</span></div>
+            <div class="prog"><i style="width:0%"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel c5">
+        <div class="ph"><h2><span class="p-only">Strict Anti-Luck Checks</span><span class="q-only">Honesty Gates (ADD-03)</span></h2><span class="hint">Protects from fake edges</span></div>
+        <div class="wl-row"><span>Tests use 20-day blocks (not fake independence)</span><span class="stamp ok">ON</span><span></span></div>
+        <div class="wl-row"><span>Separates newly-liquid stocks (&gt;20 days)</span><span class="stamp ok">ON</span><span></span></div>
+        <div class="wl-row"><span>Zero peeking into future dates</span><span class="stamp ok">ON</span><span></span></div>
+        <div class="wl-row"><span>Still wins without top 3 lucky trades</span><span class="stamp ok">ON</span><span></span></div>
+        <div class="wl-row"><span>No black-box RL / pattern zoo in live app</span><span class="stamp bad">CUT</span><span></span></div>
+        <div class="micro" style="margin-top:8px">Deferred LAB sentiment model (<code>Laya</code>) carries mandatory Rohit Swami attribution.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>SatMaps v5 &middot; Calm Daylight Precision &middot; Beginner-first</span>
+    <span>All 12+1 classic + #journal routes kept &middot; <code>c65e7164</code></span>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const ROUTES = {
+    funnel: ['#read','#desk','#tonight','#command','#setups','#ep','#ipo'],
+    market: ['#market','#today','#map','#radar','#flow'],
+    stock:  ['#stock'],
+    trade:  ['#holdings','#journal'],
+    proof:  ['#lab','#paper']
+  };
+  let isLog = true;
+
+  function renderSub(k) {
+    document.getElementById('sub').innerHTML =
+      '<span>' + ROUTES[k].map((r,i) => `<a class="${i===0?'on':''}" onclick="say('Preserved route: ${r}')">${r}</a>`).join('') + '</span>' +
+      '<span>all existing screens reachable</span>';
+  }
+  function go(k) {
+    document.querySelectorAll('nav.primary button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === k));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + k));
+    renderSub(k);
+  }
+  function setMode(m) {
+    document.body.className = 'mode-' + m;
+    document.getElementById('bSimple').classList.toggle('on', m === 'simple');
+    document.getElementById('bQuant').classList.toggle('on', m === 'quant');
+  }
+  function toggleGate() {
+    const on = document.getElementById('gateStrip').classList.toggle('show');
+    document.getElementById('bGate').classList.toggle('on', on);
+  }
+  function setVP(vp) {
+    document.getElementById('wrap').classList.toggle('mobile', vp === 'mob');
+    document.getElementById('bDesk').classList.toggle('on', vp === 'desk');
+    document.getElementById('bMob').classList.toggle('on', vp === 'mob');
+  }
+  function flipScale() {
+    isLog = !isLog;
+    document.getElementById('pLine').setAttribute('d', isLog
+      ? 'M18,214 L64,198 L112,184 L158,166 L204,148 L248,144 L294,128 L338,134 L384,110 L428,94 L466,86 L484,82'
+      : 'M18,220 L64,216 L112,212 L158,204 L204,192 L248,188 L294,168 L338,176 L384,142 L428,112 L466,92 L484,82');
+    document.getElementById('scBtn').textContent = isLog ? 'Growth % View' : '₹ Price View';
+    document.getElementById('scLbl').textContent = isLog ? 'GROWTH % · 1Y' : '₹ PRICE · 1Y';
+  }
+  function copy(s) {
+    navigator.clipboard?.writeText(s).catch(() => {});
+    say('Copied for TradingView: ' + s);
+  }
+  let t;
+  function say(m) {
+    const el = document.getElementById('toast');
+    el.textContent = m; el.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+  renderSub('funnel');
+</script>
+</body>
+</html>
