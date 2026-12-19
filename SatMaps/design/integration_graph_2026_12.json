@@ -1,401 +1,1717 @@
 {
-  "graph": "satmaps-rev24-fii-integration",
-  "schema_version": 2,
+  "graph": "satmaps-master-consolidation-2026-12",
+  "schema_version": 3,
   "collated": "2026-12-19",
   "canonical": false,
   "additive_to": "SatMaps/design/build_graph_v2.json",
   "base_branch": "ccr-4138f02b-agagxt",
   "base_commit": "78cb788d",
   "source_documents": [
-    "SatMaps/design/SATMAPS_SPEC_2026_12_LLM_REV24.md",
+    "SatMaps/design/MASTER_CONSOLIDATION_PLAN_2026-12-19.md",
     "SatMaps/design/REV24_FII_ITEM_LEDGER_2026-12-19.md",
+    "SatMaps/design/SATMAPS_SPEC_2026_12_LLM_REV24.md",
     "SatMaps/design/DAILY_DATA_STUDIES_REPORT_2026-11-22.md",
+    "SatMaps/design/INTRADAY_GATE_SPEC_ADAPTED_2026-11-23.md",
+    "SatMaps/design/SLOW_STRENGTH_RULE_2026-11-22.md",
+    "SatMaps/design/TRADE_JOURNAL_SPEC_2026-11-23.md",
     "x:/AI/satmaps_external_repo_audit.md"
   ],
+  "loops": [
+    "L0_FREEZE_AND_CLEAN",
+    "L1_CRITICAL_BUGS_AND_TRUTH",
+    "L2_ORCHESTRATION_AND_FII",
+    "L3_REACTOR_BREADTH_MAP",
+    "L4_UI_CYQ_WATCHLISTS",
+    "L5_INTRADAY_AND_LAB",
+    "CUT"
+  ],
   "status_values": [
-    "BUILT",
-    "PARTIAL",
-    "MISSING",
-    "CONFLICT",
+    "TODO",
+    "IN_PROGRESS",
+    "DONE",
+    "BLOCKED",
+    "OWNER_GATE",
     "DEFER",
     "REJECTED"
   ],
+  "license_modes": [
+    "INTERNAL",
+    "APACHE_2",
+    "MIT",
+    "MODIFIED_MIT_ATTR",
+    "CC_BY_4",
+    "POLYFORM_NC_NONCOMM",
+    "CLEAN_ROOM_AGPL",
+    "CLEAN_ROOM_NO_LICENSE"
+  ],
+  "owner_gates": {
+    "OD-1": "#map hero ranking: ret*RsCr/day vs RsCr/day alone",
+    "OD-2": "#map 20-session climb window: rank[L-21] (20d) vs rank[0] (60d)",
+    "OD-3": "Risk config conflict: 1% vs 2% risk/trade; 8 vs 12 weekly cap",
+    "OD-4": "Retire Classic look triple-CSS (923 KB) and frozen rts_*/#record/#compare/arc/",
+    "OD-5": "Consolidate overlapping routes (#tonight/#desk/#read/#step and #market/#today/#map)",
+    "OD-6": "Remove 8 Retired* views (LAB > Retired) and unlinked #lieflat / #ipo-compare",
+    "OD-7": "gitignore positions.json/trades.jsonl, retire run_nightly.ps1/advisor_pi/advisor_gemini, delete dot-dirs"
+  },
   "nodes": [
     {
-      "id": "SPINE1_LINEAGE",
-      "title": "Dated ISIN/symbol lineage (nse-symbolchange.csv) + fail-closed DATA_GAP",
-      "track": "A",
-      "phase": "M1_TRUTH_FIRST",
-      "priority": "P0",
-      "status": "MISSING",
+      "id": "REM-01",
+      "category": "REMOVE",
+      "loop": "L0_FREEZE_AND_CLEAN",
+      "priority": 1,
+      "title": "Delete BBOX.json.tmp & rts_metrics.json (w/ stamps.py:135); redirect advisor_analysis & companion out of web/public/data",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
       "deps": [],
-      "target_files": ["SatMaps/tools/feeds/", "SatMaps/tools/research/edge_hunt_f3_isin_tax.py"],
-      "sources": ["REV24-01", "REF-01"],
-      "evidence_gate": "STUDY_45_F3 (3/13 renamed joins wrong by name)",
-      "acceptance": "Deterministically resolves all 13 F3 renamed holdings; flags unmapped symbol reuse as DATA_GAP."
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/public/data/footprint/BBOX.json.tmp",
+        "SatMaps/web/public/data/rts_metrics.json",
+        "SatMaps/web/tools/stamps.py",
+        "SatMaps/web/tools/advisor_analysis.py",
+        "SatMaps/web/tools/companion.py"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest SatMaps/web/tools/ && cd SatMaps/web && npx vitest run",
+      "acceptance": "stamps.py:135 updated; advisor_analysis/companion redirected to design/data/; edge_stats.json kept unless retiring test_w4c.py:477."
     },
     {
-      "id": "SPINE1_COST_R",
-      "title": "Ticket-size parameterized Indian statutory + DP + slippage cost_r gate",
-      "track": "A",
-      "phase": "M1_TRUTH_FIRST",
-      "priority": "P0",
-      "status": "PARTIAL",
+      "id": "REM-02",
+      "category": "REMOVE",
+      "loop": "L0_FREEZE_AND_CLEAN",
+      "priority": 1,
+      "title": "Delete 10 zero-caller frontend TSX/CSS files and dead App.tsx:2-3,127-133 imports/JSX",
+      "venue": "cloud",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [
+        "REM-01"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/src/views/FlowView.tsx",
+        "SatMaps/web/src/views/SetupsView.tsx",
+        "SatMaps/web/src/views/market/MarketLite.tsx",
+        "SatMaps/web/src/views/plans/",
+        "SatMaps/web/src/views/radar/RadarList.tsx",
+        "SatMaps/web/src/views/declutter.css",
+        "SatMaps/web/src/views/today/leaders/LeadersBoard.tsx",
+        "SatMaps/web/src/views/setups/GateChips.tsx",
+        "SatMaps/web/src/views/TodayView.tsx",
+        "SatMaps/web/src/views/MapView.tsx",
+        "SatMaps/web/src/App.tsx"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run",
+      "acceptance": "tsc 0 errors; vitest green; zero broken imports."
+    },
+    {
+      "id": "REM-03",
+      "category": "REMOVE",
+      "loop": "L0_FREEZE_AND_CLEAN",
+      "priority": 2,
+      "title": "Remove 0-byte/junk root files and stray tmp file",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
       "deps": [],
-      "target_files": ["SatMaps/tools/research/indian_tax_ledger.py", "SatMaps/web/tools/risk_limits.py"],
-      "sources": ["REV24-02", "REF-01"],
-      "evidence_gate": "STUDY_45_F3",
-      "acceptance": "Paise-rounded Decimal calculation matches F3 ledger; rejects delivery setups with cost_r > 0.15R."
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/TodayV2Face.tsx",
+        "SatMaps/{const",
+        "SatMaps/13",
+        "SatMaps/.analyst_fixed.js",
+        "SatMaps/tools/.hermes-tmp.5c9xBP"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "git status",
+      "acceptance": "Confirmed zero references and removed cleanly."
     },
     {
-      "id": "SPINE1_CAUSALITY",
-      "title": "Automated prefix-invariance CI test + 60d unadjusted split guard",
-      "track": "A",
-      "phase": "M1_TRUTH_FIRST",
-      "priority": "P0",
-      "status": "MISSING",
+      "id": "REM-04",
+      "category": "REMOVE",
+      "loop": "L0_FREEZE_AND_CLEAN",
+      "priority": 3,
+      "title": "Archive completed one-off _*.py, backups, bakeoff, and v01..v03 scripts",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
       "deps": [],
-      "target_files": ["SatMaps/web/tools/"],
-      "sources": ["REV24-03", "REF-01"],
-      "evidence_gate": "SPEC_2_1_INVARIANT",
-      "acceptance": "Truncating panel at T yields bit-identical outputs at T; flags O_t/C_{t-1} <= 0.65 or >= 1.55 without corp action."
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/archive/2026-12/",
+        "SatMaps/web/tools/bakeoff/",
+        "SatMaps/design/build_graph_spec_v1.BACKUP_20261006.json",
+        "SatMaps/design/agent_briefs/"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "grep check before move + pytest",
+      "acceptance": "No active script or test broken; root uncluttered."
     },
     {
-      "id": "SPINE1_CAS",
-      "title": "Aug 2026 NSE CAS clock split (15:15 F&O vs 15:30 cash) across intraday tools",
-      "track": "A",
-      "phase": "M1_TRUTH_FIRST",
-      "priority": "P1",
-      "status": "PARTIAL",
+      "id": "REM-05",
+      "category": "REMOVE",
+      "loop": "L0_FREEZE_AND_CLEAN",
+      "priority": 50,
+      "title": "Remove 8 Retired* views and unlinked #lieflat / #ipo-compare harnesses",
+      "venue": "cloud",
+      "owner_gate": "OD-6",
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "OWNER_GATE",
       "deps": [],
-      "target_files": ["SatMaps/web/tools/presence.py", "SatMaps/tools/intraday/"],
-      "sources": ["REV24-04"],
-      "evidence_gate": "OWNER_CAS_RULE_2026_08_03",
-      "acceptance": "All intraday bar/VWAP/ToD_RVOL engines branch explicitly on is_fno."
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/src/views/"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run",
+      "acceptance": "Only after OD-6 sign-off."
     },
     {
-      "id": "FII_NSDL_PROVENANCE",
-      "title": "Wire fpi_investment.jsonl (2.80 MB NSDL daily) with lagged reporting_date provenance",
-      "track": "B",
-      "phase": "M2_FII_AND_DEALS",
-      "priority": "P0",
-      "status": "MISSING",
-      "deps": ["SPINE1_CAUSALITY"],
-      "target_files": ["SatMaps/web/tools/flow.py", "SatMaps/web/tools/market_state.py"],
-      "sources": ["FII-01"],
-      "evidence_gate": "NEW_DATA_FEED_UNWIRED (flow.py:57)",
-      "acceptance": "Separate nsdl_fpi_cash series tagged source_kind=NSDL_FPI_EQUITY_STOCK_EXCHANGE; never spliced into fiidii_cash."
-    },
-    {
-      "id": "FII_PARTICIPANT_OI",
-      "title": "Expand participant_oi.jsonl to future_stock, NPAH hedge-adjusted FII, per-index fii_stats",
-      "track": "B",
-      "phase": "M2_FII_AND_DEALS",
-      "priority": "P0",
-      "status": "MISSING",
+      "id": "REM-06",
+      "category": "REMOVE",
+      "loop": "L0_FREEZE_AND_CLEAN",
+      "priority": 60,
+      "title": "Retire Classic look triple-CSS (923 KB) and frozen rts_*/#record/#compare/arc/",
+      "venue": "cloud",
+      "owner_gate": "OD-4",
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "OWNER_GATE",
       "deps": [],
-      "target_files": ["SatMaps/web/tools/decision_strip.py", "SatMaps/web/tools/market_state.py"],
-      "sources": ["FII-02"],
-      "evidence_gate": "NEW_DATA_FEED_UNDERUSED (13.51 MB)",
-      "acceptance": "Emits fii_stock_fut_net, fii_npah_exposure, midcp_vs_nifty_fii_spread with null-safe fallbacks."
+      "est_scope": "L",
+      "target_files": [
+        "SatMaps/web/src/components/arc/",
+        "SatMaps/web/src/views/"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run",
+      "acceptance": "Only after OD-4 sign-off; preserves all 12+1 routes in Clean look."
     },
     {
-      "id": "FII_DEALS_HYGIENE",
-      "title": "Cross-file BULK+BLOCK dedup, ratio prop-netting, ±25% off-market filter, 90d salami-slice",
-      "track": "B",
-      "phase": "M2_FII_AND_DEALS",
-      "priority": "P0",
-      "status": "PARTIAL",
-      "deps": ["SPINE1_LINEAGE"],
-      "target_files": ["SatMaps/tools/feeds/deals.py"],
-      "sources": ["FII-03", "REF-02"],
-      "evidence_gate": "STUDY_31_LEAD (1.53x lift before named institutional deal)",
-      "acceptance": "Unit tests verify dedup, |B-S|/(B+S)<0.50 prop netting, >25% off-market discard, and 90d aggregation."
+      "id": "REM-07",
+      "category": "REMOVE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 65,
+      "title": "Retire run_nightly.ps1, advisor_pi/gemini, delete dot-dirs, gitignore real positions",
+      "venue": "local",
+      "owner_gate": "OD-7",
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "OWNER_GATE",
+      "deps": [
+        "INT-01"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/run_nightly.ps1",
+        "SatMaps/web/tools/advisor_pi.py",
+        ".gitignore (workspace root C:/satmaps/.gitignore)"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "git check-ignore",
+      "acceptance": "Only after OD-7 sign-off."
     },
     {
-      "id": "FII_CLIENT_MAP",
-      "title": "Add AIF, PMS, and FAMILY_OFFICE entity classification rules to client_map.json",
-      "track": "B",
-      "phase": "M2_FII_AND_DEALS",
-      "priority": "P1",
-      "status": "PARTIAL",
-      "deps": ["FII_DEALS_HYGIENE"],
-      "target_files": ["SatMaps/tools/feeds/client_map.json"],
-      "sources": ["FII-04"],
-      "evidence_gate": "STUDY_31_LEAD",
-      "acceptance": "AIF/PMS/FAMILY_OFFICE classes added; unmatched names remain UNKNOWN."
-    },
-    {
-      "id": "FII_SAST_SHORT_WIRE",
-      "title": "Expose sast.jsonl (5.25 MB) and deals_short.jsonl (12.76 MB) chips in presence.py / in_play.py",
-      "track": "B",
-      "phase": "M2_FII_AND_DEALS",
-      "priority": "P1",
-      "status": "MISSING",
-      "deps": ["FII_DEALS_HYGIENE"],
-      "target_files": ["SatMaps/web/tools/presence.py", "SatMaps/web/tools/in_play.py"],
-      "sources": ["FII-05"],
-      "evidence_gate": "STUDY_31_LEAD",
-      "acceptance": "Additive PIT sast_net_90d and short_cover_flag fields without breaking existing keys."
-    },
-    {
-      "id": "FII_SHAREHOLDING_FLOAT",
-      "title": "Feed PIT FreeFloatShares & free_float_pct from shareholding.jsonl (5.10 MB) into CYQ/UI",
-      "track": "B",
-      "phase": "M2_FII_AND_DEALS",
-      "priority": "P0",
-      "status": "PARTIAL",
-      "deps": ["SPINE1_LINEAGE"],
-      "target_files": ["SatMaps/web/tools/funnel_graded.py", "SatMaps/web/tools/presence.py"],
-      "sources": ["FII-06"],
-      "evidence_gate": "SPEC_3_1_PIT_INVARIANT",
-      "acceptance": "Emits PIT free_float_shares + free_float_pct; flags DATA_GAP when historical XBRL missing."
-    },
-    {
-      "id": "FII_FO_OPT_CROWDING",
-      "title": "Test weekly stock-option put-heavy vs call-heavy volume ratio on F&O names in LAB",
-      "track": "B",
-      "phase": "M4_LAB_DEFERRED",
-      "priority": "P2",
-      "status": "DEFER",
-      "deps": ["SPINE4_HOSTILE_LAB"],
-      "target_files": ["SatMaps/tools/research/"],
-      "sources": ["FII-07"],
-      "evidence_gate": "PREREG_REQUIRED_IN_LAB",
-      "acceptance": "Pre-registered in LAB before touching fo_oi.jsonl."
-    },
-    {
-      "id": "SPINE3_FTR",
-      "title": "Strictly causal FTR_10 ([T-14, T-5]) and FTR_3 ([T-12, T-3]) breakout follow-through",
-      "track": "A",
-      "phase": "M2_FII_AND_DEALS",
-      "priority": "P1",
-      "status": "MISSING",
-      "deps": ["SPINE1_CAUSALITY"],
-      "target_files": ["SatMaps/web/tools/market_state.py"],
-      "sources": ["REV24-05", "REF-02"],
-      "evidence_gate": "SPEC_2_3_FENCEPOST_FIX",
-      "acceptance": "Passes prefix-invariance; right-censored cohorts T-4..T-1 excluded from num and den."
-    },
-    {
-      "id": "SPINE3_WATERFALL",
-      "title": "Exhaustive 3-state waterfall preserving two-tier JSON contract in market_state.py",
-      "track": "A",
-      "phase": "M2_FII_AND_DEALS",
-      "priority": "P1",
-      "status": "PARTIAL",
-      "deps": ["SPINE3_FTR"],
-      "target_files": ["SatMaps/web/tools/market_state.py"],
-      "sources": ["REV24-06"],
-      "evidence_gate": "STUDIES_39_40_LEAD_ONLY",
-      "acceptance": "Zero dead-zone combinations; existing market_state.json consumers stay green."
-    },
-    {
-      "id": "SPINE3_EMOTION",
-      "title": "Circuit-break emotion (rej, seal_rate_pct, brokenRepairRate, aKillCount) + Index-Masking flag",
-      "track": "A",
-      "phase": "M3_UI_AND_BOOK2",
-      "priority": "P2",
-      "status": "MISSING",
-      "deps": ["SPINE3_WATERFALL"],
-      "target_files": ["SatMaps/web/tools/market_state.py"],
-      "sources": ["REV24-07", "REF-06"],
-      "evidence_gate": "CLEAN_ROOM_MATH_AGPL",
-      "acceptance": "All 4 metrics emitted with clean-room math and null-safe fallbacks."
-    },
-    {
-      "id": "SPINE4_WEIGHT_CEDE",
-      "title": "Replace neutral 0.5 fill in funnel_graded.py:14 with active-weight ceding",
-      "track": "A",
-      "phase": "M2_FII_AND_DEALS",
-      "priority": "P1",
-      "status": "MISSING",
+      "id": "BUG-01",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 1,
+      "title": "Fix build_setups.py permanent E3/CAP=3 lock (reads regime state instead of legacyVerdict)",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "REGIME_TRANSITION_TABLE",
+      "status": "TODO",
       "deps": [],
-      "target_files": ["SatMaps/web/tools/funnel_graded.py"],
-      "sources": ["REV24-08"],
-      "evidence_gate": "ANTI_FAKE_NEUTRAL_INVARIANT",
-      "acceptance": "Missing features excluded from denominator; active weights re-normalize to 1.0."
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/build_setups.py",
+        "SatMaps/web/tools/build_monitor.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest SatMaps/web/tools/ -k setups",
+      "acceptance": "ATTACK/SELECTIVE/NORMAL states map to distinct CAP/SHIFT/STYLE/FCAP values; unit test passes."
     },
     {
-      "id": "SPINE4_HOSTILE_LAB",
-      "title": "Reusable hostile validator (t_days, 1:1 momentum swap, net_without_best3, after_pct)",
-      "track": "A",
-      "phase": "M1_TRUTH_FIRST",
-      "priority": "P1",
-      "status": "PARTIAL",
-      "deps": ["SPINE1_COST_R"],
-      "target_files": ["SatMaps/tools/testlab/"],
-      "sources": ["REV24-09", "REF-05", "REF-06"],
-      "evidence_gate": "CLEAN_ROOM_MATH_AGPL",
-      "acceptance": "Runs cleanly on any candidate lane JSON and enforces FDR q<=0.10."
+      "id": "BUG-02",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 1,
+      "title": "Fix build_theme_matrix.py:9784-9796 Reactor +21.5pt inflation (subtract 3.15, no fake 1.0)",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "UX_P1_FLOW_PANEL",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/build_theme_matrix.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "python unit check on neutral day med_reactor=3.15 -> delta=0.0",
+      "acceptance": "Empty reactors yields None; neutral day (3.15) contributes 0.0, not +21.5."
     },
     {
-      "id": "BOOK1_CYQ",
-      "title": "Delivery-weighted CYQ (benefit_part, conc_70, conc_90) using PIT FreeFloatShares",
-      "track": "A",
-      "phase": "M3_UI_AND_BOOK2",
-      "priority": "P1",
-      "status": "MISSING",
-      "deps": ["FII_SHAREHOLDING_FLOAT"],
-      "target_files": ["SatMaps/web/tools/funnel_graded.py"],
-      "sources": ["REV24-10", "REF-05"],
-      "evidence_gate": "MASS_CONSERVATION_INVARIANT",
-      "acceptance": "sum(C_t) == 1.0 +/- 1e-9 including locked-circuit (H==L) bars."
+      "id": "BUG-03",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 1,
+      "title": "Fix funnel_graded.py PIT leak in _share_map, wrong ledger path, and refresh_all ordering",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "FUNNEL_GRADED",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/funnel_graded.py",
+        "SatMaps/web/tools/refresh_all.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k funnel_graded",
+      "acceptance": "_share_map filters quarter_end/published_at <= session; runs after lane_ledger_step; outputs stamped."
     },
     {
-      "id": "BOOK2_SIP3D",
-      "title": "Extend Phase 1 intraday gate with Window 3 calibrated 15:08 rule + 3-arm ablation",
-      "track": "A",
-      "phase": "M3_UI_AND_BOOK2",
-      "priority": "P1",
-      "status": "PARTIAL",
-      "deps": ["SPINE1_CAS", "SPINE1_COST_R"],
-      "target_files": ["SatMaps/design/INTRADAY_GATE_SPEC_ADAPTED_2026-11-23.md"],
-      "sources": ["REV24-11", "REF-07"],
-      "evidence_gate": "NEW_DATA_INTRADAY_BARS",
-      "acceptance": "3-arm replay compares intraday vs blind 3D vs hybrid split by F&O vs cash."
+      "id": "BUG-04",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 2,
+      "title": "Fix flow.py promoterSellCr unused, _meta_asof feeds_dir, SAST price, pledge 70-110d gap",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "WHO_PROMOTER_LANE",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/flow.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest SatMaps/web/tools/test_flow.py",
+      "acceptance": "promoterSellCr reduces net and gates fired; feeds_dir respected; 70-110d gap enforced."
     },
     {
-      "id": "UI_FUT_BREADTH",
-      "title": "Futures-calibrated breadth U2/D2 & W8/D8 beside Cash U4-v/D4-v & W20/Dw20",
-      "track": "C",
-      "phase": "M3_UI_AND_BOOK2",
-      "priority": "P1",
-      "status": "MISSING",
-      "deps": ["FII_PARTICIPANT_OI"],
-      "target_files": ["SatMaps/web/tools/market_state.py", "SatMaps/web/src/views/market/"],
-      "sources": ["UI-01"],
-      "evidence_gate": "SCREENSHOT_2026_12_14",
-      "acceptance": "Cash vs Futures rows emitted and rendered side-by-side; tsc/vitest green."
+      "id": "BUG-05",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 2,
+      "title": "Fix decision_strip.py:160-186 to respect idx_fut_validation and rows_as_of",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "UX_P1_FLOW_PANEL",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/decision_strip.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k decision_strip",
+      "acceptance": "Returns None + reason when idx_fut_validation == NOT-COVERED or future published_at."
     },
     {
-      "id": "UI_DELTA_MR20",
+      "id": "BUG-06",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 2,
+      "title": "Fix build_setups.py IPO mask, None rvol pass, median adtv, falsy-zero pastAdr, atomic write",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "SETUP_CONTRACTION_SEQUENCE",
+      "status": "TODO",
+      "deps": [
+        "BUG-01"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/build_setups.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k build_setups",
+      "acceptance": "'d' passed; None rvol fails closed; median adtv; pastAdr==0 kept; atomic focus_log write."
+    },
+    {
+      "id": "BUG-07",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 2,
+      "title": "Fix build_ipo.py stale CSV, hardcoded Windows path, today() year, fake 0.5 fill, masks",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "YOUNG_IPO_BLINDSPOTS",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/build_ipo.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k build_ipo",
+      "acceptance": "Reads promoted CSV + session year; rng==0 yields None; price_bands.jsonl + special mask wired."
+    },
+    {
+      "id": "BUG-08",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 2,
+      "title": "Fix footprint.py ticket_z_20d (trades count vs size), deal_check_at round_trip, split guard",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "PRESENCE_DVWAP120",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/footprint.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k footprint",
+      "acceptance": "ticket_z_20d matches ln(turn/trades) or renamed trades_z_20d; round_trip/client_class respected."
+    },
+    {
+      "id": "BUG-09",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 1,
+      "title": "Fix deals.py:270 stamp_pit collision key and client_map.json:28 Indian govt->FPI bug",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "WHO_ENGINE_CALIBRATED",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/tools/feeds/deals.py",
+        "SatMaps/tools/feeds/client_map.json"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k deals",
+      "acceptance": "stamp_pit includes (quantity, price); domestic govt/corp rules precede generic FPI regex."
+    },
+    {
+      "id": "BUG-10",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 2,
+      "title": "Fix risk_limits.py & guardrails.py trade sort, heat last_close/now_eq, revenge dedup",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "RISK_DAY_LOCK_GUARD",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/risk_limits.py",
+        "SatMaps/web/tools/guardrails.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k 'risk_limits or guardrails'",
+      "acceptance": "Deterministic (date, side_rank, ts) sort; heat carries last_close & divides by now_eq; entry_check wired."
+    },
+    {
+      "id": "BUG-11",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 3,
+      "title": "Fix refresh_all.py apply_risk_lock, OUTPUT_INPUTS, build_today --force, run_refresh.ps1 path",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "PE_TESTKIT",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/refresh_all.py",
+        "SatMaps/web/tools/build_today.py",
+        "SatMaps/web/tools/run_refresh.ps1"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k refresh",
+      "acceptance": "No broad 's'-key mutation; complete OUTPUT_INPUTS; --force rebuilds; no hardcoded user path."
+    },
+    {
+      "id": "BUG-12",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 3,
+      "title": "Replace 8 hardcoded wrong '785' universe strings with payload universe count",
+      "venue": "cloud",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/src/components/StateCard.tsx",
+        "SatMaps/web/src/lib/plain.ts",
+        "SatMaps/web/src/views/market/MarketHero.tsx",
+        "SatMaps/web/src/views/tonight/TonightClean.tsx",
+        "SatMaps/web/src/views/tonight/TonightV2.tsx"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run",
+      "acceptance": "0 hardcoded '785' strings remaining in non-test web/src/."
+    },
+    {
+      "id": "BUG-13",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 2,
+      "title": "Replace neutral 0.5 fills in funnel_graded.py with active-weight ceding",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_NO_LICENSE",
+      "v2_node_ref": "FUNNEL_GRADED",
+      "status": "TODO",
+      "deps": [
+        "BUG-03"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/funnel_graded.py"
+      ],
+      "sources": [
+        "REV24-08",
+        "cbzhang86/stock-picker"
+      ],
+      "verification_cmd": "pytest -k funnel_graded",
+      "acceptance": "Uncovered features drop out of denominator; active weights sum to 1.0; DATA_GAP never renders 50."
+    },
+    {
+      "id": "BUG-14",
+      "category": "BUG",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 4,
+      "title": "Fix indian_tax_ledger.py:75 leap-year >365d check to calendar 12 months (Sec 2(42A))",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "EGE_F",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/tools/research/indian_tax_ledger.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest SatMaps/tools/research/ -k tax",
+      "acceptance": "2024 leap-year boundary test passes exact anniversary date rule."
+    },
+    {
+      "id": "ADD-01",
+      "category": "ADD",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 1,
+      "title": "Port dated ISIN/symbol lineage (nse-symbolchange.csv, 7 refusal codes) for F3",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "APACHE_2",
+      "v2_node_ref": "EDGE_F_SYMBOL_CONTINUITY",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "L",
+      "target_files": [
+        "SatMaps/tools/feeds/",
+        "SatMaps/tools/research/edge_hunt_f3_isin_tax.py"
+      ],
+      "sources": [
+        "REV24-01",
+        "nse-alpha-lab/src/nse_pipeline/identity/lineage.py"
+      ],
+      "verification_cmd": "pytest -k lineage",
+      "acceptance": "Deterministically resolves all 13 F3 renamed holdings; flags reuse/branch/merge as DATA_GAP."
+    },
+    {
+      "id": "ADD-02",
+      "category": "ADD",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 1,
+      "title": "Paise-exact Decimal cost_r gate (<=0.15R) + prefix-invariance CI + 60d split guard",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "APACHE_2",
+      "v2_node_ref": "PE_TESTKIT",
+      "status": "TODO",
+      "deps": [
+        "BUG-10",
+        "BUG-14"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/tools/research/indian_tax_ledger.py",
+        "SatMaps/web/tools/risk_limits.py"
+      ],
+      "sources": [
+        "REV24-02",
+        "REV24-03",
+        "nse-alpha-lab/backtest/fees.py",
+        "tuned-in-markets/lab/engine.py"
+      ],
+      "verification_cmd": "pytest -k 'prefix_invariance or cost_r'",
+      "acceptance": "Truncating panel at T gives bit-identical T outputs; cost_r > 0.15R blocked; 60d split jump flagged."
+    },
+    {
+      "id": "ADD-03",
+      "category": "ADD",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 2,
+      "title": "Reusable hostile validator (t_days, NW-HAC, net_without_best3, 1:1 swap, after_pct, block_bootstrap, seasoned_only)",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_AGPL",
+      "v2_node_ref": "STAT_NEFF_INSUFFICIENT_N",
+      "status": "TODO",
+      "deps": [
+        "ADD-02"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/tools/testlab/"
+      ],
+      "sources": [
+        "REV24-09",
+        "vibe-astock",
+        "xang1234/factor_attribution.py",
+        "WyckoffTradingAgent"
+      ],
+      "verification_cmd": "pytest SatMaps/tools/testlab/",
+      "acceptance": "Runs on any candidate lane JSON; FDR q<=0.10; DATA_GAP != UNKNOWN; block_bootstrap_len >= horizon_sessions; seasoned_only (>20 liquid evenings) split; clean-room AGPL math."
+    },
+    {
+      "id": "INT-13",
+      "category": "INTEGRATE",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 1,
+      "title": "Build PLAN_ROOM_AND_MAX_FILL feeding #journal Phase 2 max_fill pre-fill + entry_slippage_atr",
+      "venue": "cloud",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_NO_LICENSE",
+      "v2_node_ref": "PLAN_ROOM_AND_MAX_FILL",
+      "status": "TODO",
+      "deps": [
+        "BUG-10"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/src/views/steps/pictures/plan.tsx",
+        "SatMaps/web/src/views/journal/"
+      ],
+      "sources": [
+        "TRADE_JOURNAL_SPEC_2026-11-23.md",
+        "siddham-jain/alpha/strategies/base.py:92-167"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx vitest run && node ../tools/ux_overhaul/verify_journal_clean.cjs",
+      "acceptance": "Uses config/risk.json default while OD-3 pending & surfaces risk%/cap mismatch warning; logs entry_slippage_atr; journal verifier passes."
+    },
+    {
+      "id": "INT-01",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 1,
+      "title": "Unify refresh_all.py (local 11-08) and cloud_sync.py (cloud 11-23) into one manifest",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [
+        "BUG-01",
+        "BUG-03",
+        "BUG-11"
+      ],
+      "est_scope": "L",
+      "target_files": [
+        "SatMaps/web/tools/refresh_all.py",
+        "SatMaps/web/tools/cloud_sync.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k cloud_build && inspect data_dates.json",
+      "acceptance": "Single manifest runs both local and cloud phases; 0 date skew across payloads."
+    },
+    {
+      "id": "INT-02",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 1,
+      "title": "Add sast.py, shareholding.py, fo_ban.py, nse_cash_turnover.py, india_10y.py to W4A_FEEDS",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "AR_FLOW_BACKFILL",
+      "status": "TODO",
+      "deps": [
+        "INT-01"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/refresh_all.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "python SatMaps/tools/feeds/check_feeds.py",
+      "acceptance": "All live-read feeds refreshed nightly; freshness check passes."
+    },
+    {
+      "id": "INT-03",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 2,
+      "title": "Move shared helpers out of tools/research/ so prod web/tools/ has zero research imports",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "PE_TESTKIT",
+      "status": "TODO",
+      "deps": [
+        "INT-01"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/flow_panel_payload.py",
+        "SatMaps/web/tools/market_state.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "grep 'tools.research' SatMaps/web/tools/ && pytest",
+      "acceptance": "Zero tools.research imports inside web/tools/ runtime modules."
+    },
+    {
+      "id": "INT-04",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 1,
+      "title": "Wire fpi_investment.jsonl (2.86 MB daily) as nsdl_fpi_cash; keep fpi_rotation honest",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "UX_P1_FLOW_PANEL",
+      "status": "TODO",
+      "deps": [
+        "ADD-02"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/flow.py",
+        "SatMaps/web/tools/market_state.py"
+      ],
+      "sources": [
+        "FII-01",
+        "EXT_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest SatMaps/web/tools/test_flow.py",
+      "acceptance": "Separate nsdl_fpi_cash tagged NSDL_FPI_EQUITY_STOCK_EXCHANGE; never spliced w/ fiidii_cash; fpi_rotation stays None."
+    },
+    {
+      "id": "INT-05",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 1,
+      "title": "Expand participant_oi.jsonl to future_stock, heuristic NPAH (0.8/0.3), fii_stats per-index",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_NO_LICENSE",
+      "v2_node_ref": "EGE_W2",
+      "status": "TODO",
+      "deps": [
+        "BUG-05"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/decision_strip.py",
+        "SatMaps/web/tools/market_state.py"
+      ],
+      "sources": [
+        "FII-02",
+        "mymarketdashboard/docs/index.html:2023-2025",
+        "mymarketdashboard/scripts/update_oi.py"
+      ],
+      "verification_cmd": "pytest -k 'decision_strip or market_state'",
+      "acceptance": "Emits fii_stock_fut_net, fii_npah_exposure (tagged heuristic), midcp_vs_nifty_fii_spread (null-safe)."
+    },
+    {
+      "id": "INT-06",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 2,
+      "title": "Wire sast.jsonl & deals_short.jsonl into presence/in_play; fix block_strip filter",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "WHO_ENGINE_CALIBRATED",
+      "status": "TODO",
+      "deps": [
+        "IMP-02"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/presence.py",
+        "SatMaps/web/tools/in_play.py",
+        "SatMaps/web/tools/flow_panel_payload.py"
+      ],
+      "sources": [
+        "FII-05"
+      ],
+      "verification_cmd": "pytest -k 'presence or in_play or flow_panel'",
+      "acceptance": "Additive PIT sast_net_90d & short_cover_flag; block_strip includes FPI/BULK and drops round_trip."
+    },
+    {
+      "id": "INT-07",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 1,
+      "title": "Emit PIT free_float_shares & free_float_pct from shareholding.jsonl",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "FUNNEL_GRADED",
+      "status": "TODO",
+      "deps": [
+        "BUG-03"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/funnel_graded.py",
+        "SatMaps/web/tools/presence.py"
+      ],
+      "sources": [
+        "FII-06"
+      ],
+      "verification_cmd": "pytest -k 'funnel_graded or presence'",
+      "acceptance": "PIT shares & Float % emitted; DATA_GAP fallback when historical XBRL missing."
+    },
+    {
+      "id": "INT-08",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 2,
+      "title": "Wire price_bands.jsonl into build_setups, build_ipo, and presence seriesOk",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "DATA_NEEDS_FROM_DOCS",
+      "status": "TODO",
+      "deps": [
+        "BUG-06",
+        "BUG-07"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/build_setups.py",
+        "SatMaps/web/tools/build_ipo.py",
+        "SatMaps/web/tools/presence.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k 'setups or ipo or presence'",
+      "acceptance": "Official bands replace hardcoded tuples & b.dq proxy."
+    },
+    {
+      "id": "INT-09",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 2,
+      "title": "Ship special_sessions/is_special on presence.json & close ASK LOCAL (1)-(6)",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "PRESENCE_DVWAP120",
+      "status": "TODO",
+      "deps": [
+        "BUG-08"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/presence.py",
+        "SatMaps/web/tools/teachers/dispatcher.py",
+        "SatMaps/web/tools/mood_calendar.py"
+      ],
+      "sources": [
+        "TASKS.md:5"
+      ],
+      "verification_cmd": "pytest -k 'presence or teachers'",
+      "acceptance": "Special sessions explicitly flagged; teachers.json gates on effective_state."
+    },
+    {
+      "id": "INT-10",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 2,
+      "title": "Wire fresh Nov 23 paper_combo_lane.json and paper_ledger_results.json into #paper",
+      "venue": "cloud",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/src/views/read/PaperAccounts.tsx"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run",
+      "acceptance": "Both forward lanes rendered with registered read counts (B5, B11)."
+    },
+    {
+      "id": "INT-11",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 3,
+      "title": "Eliminate 4 silent 404 fetches (_bakeoff/dsclaude_event_guard.json, leaders_series, candles, edge_series)",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/src/lib/eventGuard.ts",
+        "SatMaps/web/src/lib/leaders.ts",
+        "SatMaps/web/src/views/command/PullbackMap.tsx",
+        "SatMaps/web/src/views/flow/CoilLadder.tsx",
+        "SatMaps/web/src/views/today/TodayScreen.tsx",
+        "SatMaps/web/src/views/today/edge/EdgeDrawer.tsx"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "Playwright console-error check across all routes",
+      "acceptance": "Zero 404 fetches on normal navigation."
+    },
+    {
+      "id": "INT-12",
+      "category": "INTEGRATE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 3,
+      "title": "Fix india_10y unit mismatch and wire corp_actions, index_events, nifty500_membership",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "PIT_NIFTY500_MEMBERSHIP",
+      "status": "TODO",
+      "deps": [
+        "INT-02"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/tools/feeds/",
+        "SatMaps/web/tools/flow_panel_payload.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k flow_panel",
+      "acceptance": "Index points no longer treated as yield; corp_actions/membership wired."
+    },
+    {
+      "id": "IMP-02",
+      "category": "IMPROVE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 1,
+      "title": "Harden deals.py (dedup, prop-ratio <0.50, \u00b125% filter, 90d salami) + client_map AIF/PMS/FO",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_NO_LICENSE",
+      "v2_node_ref": "WHO_ENGINE_CALIBRATED",
+      "status": "TODO",
+      "deps": [
+        "BUG-09"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/tools/feeds/deals.py",
+        "SatMaps/tools/feeds/client_map.json"
+      ],
+      "sources": [
+        "FII-03",
+        "FII-04",
+        "bananapatterns/holders.py",
+        "HNI-Trend/impact_analyzer.py",
+        "liquidity-radar/sales_tracker.py"
+      ],
+      "verification_cmd": "pytest -k deals",
+      "acceptance": "Synthetic tests catch cross-file dupes, Graviton HFT churn, >25% off-market, 90d salami-slice."
+    },
+    {
+      "id": "IMP-03",
+      "category": "IMPROVE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 3,
+      "title": "Lazy-load rts_pack.json (only #record/#compare) and remove full-page reload in useLook",
+      "venue": "cloud",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/src/App.tsx",
+        "SatMaps/web/src/components/nav/useLook.ts"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run",
+      "acceptance": "rts_pack.json not fetched on #desk/#read/#market/#map; look toggle updates cleanly."
+    },
+    {
+      "id": "IMP-04",
+      "category": "IMPROVE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 3,
+      "title": "Clean market_state.py None stubs, results_filings_21d published_at, PIT industry labels",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "REGIME_TRANSITION_TABLE",
+      "status": "TODO",
+      "deps": [
+        "ADD-04",
+        "INT-03"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/market_state.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k market_state",
+      "acceptance": "No silent None stubs or un-stamped filing dates."
+    },
+    {
+      "id": "IMP-05",
+      "category": "IMPROVE",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 3,
+      "title": "Cap in_play.py fno_catalysts OI z-score window and surface footprintAssumed",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "EGE_W2",
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/in_play.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k in_play",
+      "acceptance": "Rolling window w/ special-session mask; assumed footprint visibly flagged."
+    },
+    {
+      "id": "IMP-06",
+      "category": "IMPROVE",
+      "loop": "L1_CRITICAL_BUGS_AND_TRUTH",
+      "priority": 2,
+      "title": "Replace F3 price-gap heuristic with ADD-01 official ISIN lineage and re-run F3",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "EDGE_F_SYMBOL_CONTINUITY",
+      "status": "TODO",
+      "deps": [
+        "ADD-01",
+        "BUG-14"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/tools/research/edge_hunt_f3_isin_tax.py"
+      ],
+      "sources": [
+        "SLOW_STRENGTH_RULE_2026-11-22.md"
+      ],
+      "verification_cmd": "python edge_hunt_f3_isin_tax.py + check 13/13 joins",
+      "acceptance": "Zero name-mismatch joins; updated F3 after-tax CAGR recorded."
+    },
+    {
+      "id": "ADD-04",
+      "category": "ADD",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 1,
+      "title": "Integrate india-deep.csv (2,900 unique ISINs, XNSE preferred) + static NSE industry lookup table",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "APACHE_2",
+      "v2_node_ref": "GROUP_RATIO_LONG",
+      "status": "TODO",
+      "deps": [
+        "ADD-01"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/tools/feeds/",
+        "SatMaps/design/data/"
+      ],
+      "sources": [
+        "REF-03",
+        "xang1234/data/india-deep.csv",
+        "tuned-in-markets/lab/industries.py"
+      ],
+      "verification_cmd": "pytest -k taxonomy",
+      "acceptance": "ISIN dedup reduces 4,927 -> 2,900 unique ISINs; static industries.py lookup only (no dynamic 3m 11-factor macro push per Rev 2.4 \u00a75.2)."
+    },
+    {
+      "id": "ADD-05",
+      "category": "ADD",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 1,
+      "title": "Add niftyindices 15Y OHLC, PR*.zip PIT mcap, static fo_secban.csv, XBRL results parser",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_NO_LICENSE",
+      "v2_node_ref": "RESULTS_GROWTH_DOCS",
+      "status": "TODO",
+      "deps": [
+        "INT-02"
+      ],
+      "est_scope": "L",
+      "target_files": [
+        "SatMaps/tools/feeds/"
+      ],
+      "sources": [
+        "HNI-Trend/market_sr_etf_engine.py:934",
+        "mymarketdashboard",
+        "haridutt12",
+        "market-intelligence-terminal"
+      ],
+      "verification_cmd": "pytest SatMaps/tools/feeds/",
+      "acceptance": "nifty50_prev_close populated; PIT mcap stored; XBRL parser handles Integrated_Filing_Financials.xml."
+    },
+    {
+      "id": "ADD-06",
+      "category": "ADD",
+      "loop": "L2_ORCHESTRATION_AND_FII",
+      "priority": 2,
+      "title": "Causal FTR_10 ([T-14,T-5]) & FTR_3 ([T-12,T-3]) + exhaustive 3-state waterfall",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_NO_LICENSE",
+      "v2_node_ref": "REGIME_TRANSITION_TABLE",
+      "status": "TODO",
+      "deps": [
+        "ADD-02",
+        "INT-03"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/market_state.py"
+      ],
+      "sources": [
+        "REV24-05",
+        "REV24-06",
+        "bananapatterns/backend/engine/market.py:87"
+      ],
+      "verification_cmd": "pytest -k 'market_state or prefix_invariance'",
+      "acceptance": "Right-censored bars excluded; zero dead-zones; backward-compatible two-tier JSON contract. Per DAILY_DATA_STUDIES_REPORT \u00a76.4 (#28,#36,#39,#40), waterfall/FTR_10 ship as conditioning leads & display caps \u2014 NEVER gating Edge Hunt F3 (MOMENTUM_15) or mutating frozen forward paper lanes B1-B11."
+    },
+    {
+      "id": "MRG-01",
+      "category": "MERGE",
+      "loop": "L3_REACTOR_BREADTH_MAP",
+      "priority": 1,
+      "title": "Unify 5+ Reactor copies onto toolsig_core.py and single TS REACTOR_SURGE constant",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "TOOL_SIGNALS",
+      "status": "TODO",
+      "deps": [
+        "BUG-02",
+        "INT-01"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/toolsig_core.py",
+        "SatMaps/build_theme_matrix.py",
+        "SatMaps/web/src/lib/todaySlice.ts",
+        "SatMaps/web/src/views/clean/FreshCards.tsx",
+        "SatMaps/web/src/views/map/MapScreen.tsx"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19",
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k toolsig && cd SatMaps/web && npx vitest run",
+      "acceptance": "1 Python Reactor formula + 1 TS constant; MapScreen no longer hardcodes reactor=null."
+    },
+    {
+      "id": "MRG-02",
+      "category": "MERGE",
+      "loop": "L3_REACTOR_BREADTH_MAP",
+      "priority": 1,
+      "title": "Consolidate 6 backend breadth/regime definitions into explicit layered contract",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "REGIME_TRANSITION_TABLE",
+      "status": "TODO",
+      "deps": [
+        "BUG-01",
+        "ADD-06"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/build_monitor.py",
+        "SatMaps/web/tools/regime.py",
+        "SatMaps/web/tools/market_state.py",
+        "SatMaps/web/tools/decision_strip.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest -k 'monitor or regime or market_state'",
+      "acceptance": "Every payload declares universe_id, universe_n, ma_type (SMA/EMA), asof_date; no dual %50d in monitor.json."
+    },
+    {
+      "id": "MRG-03",
+      "category": "MERGE",
+      "loop": "L3_REACTOR_BREADTH_MAP",
+      "priority": 1,
+      "title": "Create canonical useMarketWeather() + <MarketWeatherStrip/> replacing 4 widgets",
+      "venue": "cloud",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [
+        "MRG-02",
+        "BUG-12"
+      ],
+      "est_scope": "L",
+      "target_files": [
+        "SatMaps/web/src/components/",
+        "SatMaps/web/src/views/market/",
+        "SatMaps/web/src/views/today/"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run",
+      "acceptance": "MoodStrip large/small scope always labelled; triple-stack removed inside MarketClean."
+    },
+    {
+      "id": "MRG-04",
+      "category": "MERGE",
+      "loop": "L3_REACTOR_BREADTH_MAP",
+      "priority": 2,
+      "title": "Resolve duplicate .py basenames and colliding stalk.json / lanes_ledger writers",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [
+        "INT-01"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/tools/positions.py",
+        "SatMaps/tools/build_track_record.py",
+        "SatMaps/web/tools/build_stalk.py",
+        "SatMaps/web/tools/build_stalk_live.py"
+      ],
+      "sources": [
+        "BE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "pytest SatMaps/web/tools/",
+      "acceptance": "One writer per output JSON; zero import-shadowing duplicates."
+    },
+    {
+      "id": "MRG-05",
+      "category": "MERGE",
+      "loop": "L3_REACTOR_BREADTH_MAP",
+      "priority": 2,
+      "title": "Extract shared rotationGeometry.ts and unify 3 #map hero implementations",
+      "venue": "cloud",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/src/views/map/MapClean.tsx",
+        "SatMaps/web/src/views/map/RotationMap.tsx",
+        "SatMaps/web/src/lib/plain.ts"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx vitest run",
+      "acceptance": "Single rotationGeometry.ts + single mapHero() keeping \u00a70 OD-1 pending default (ret*RsCr/day); do not delete plain.ts:329-340 until OD-1 ruled."
+    },
+    {
+      "id": "MRG-06",
+      "category": "MERGE",
+      "loop": "L3_REACTOR_BREADTH_MAP",
+      "priority": 2,
+      "title": "Map Rev 2.4 SatMaps-IF weights onto funnel_graded.py (no duplicate scorer)",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": "FUNNEL_GRADED",
+      "status": "TODO",
+      "deps": [
+        "BUG-13",
+        "INT-07"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/funnel_graded.py"
+      ],
+      "sources": [
+        "REV24_SPEC_9_4"
+      ],
+      "verification_cmd": "pytest -k funnel_graded",
+      "acceptance": "No parallel SatMaps-IF module created. Per funnel_graded.py:10, sub-scores stay rank/shadow-only (UNTESTED, never an entry trigger, never gating B1-B11); only structural tradability/friction checks (BE/ST, GSM, ASM, H==L, cost_r>0.15R) act as hygiene booleans."
+    },
+    {
+      "id": "MRG-07",
+      "category": "MERGE",
+      "loop": "L3_REACTOR_BREADTH_MAP",
+      "priority": 55,
+      "title": "Route overlap consolidation (#tonight/#desk/#read/#step and #market/#today/#map)",
+      "venue": "cloud",
+      "owner_gate": "OD-5",
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "OWNER_GATE",
+      "deps": [
+        "MRG-03"
+      ],
+      "est_scope": "L",
+      "target_files": [
+        "SatMaps/web/src/lib/routes.ts",
+        "SatMaps/web/src/components/nav/MastNav.tsx"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run",
+      "acceptance": "Only after explicit OD-5 owner approval."
+    },
+    {
+      "id": "IMP-01",
+      "category": "IMPROVE",
+      "loop": "L3_REACTOR_BREADTH_MAP",
+      "priority": 1,
+      "title": "Overhaul industry-wise #map (india-deep, avg_streak, 500d crowding, FII flow, RS/log)",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_AGPL",
+      "v2_node_ref": "GROUP_RATIO_LONG",
+      "status": "TODO",
+      "deps": [
+        "INT-01",
+        "MRG-01",
+        "MRG-05",
+        "ADD-04",
+        "INT-04",
+        "INT-05"
+      ],
+      "est_scope": "L",
+      "target_files": [
+        "SatMaps/web/src/views/map/MapScreen.tsx",
+        "SatMaps/web/src/views/map/MapClean.tsx",
+        "SatMaps/web/src/views/map/mapV2Data.ts",
+        "SatMaps/web/src/views/today/edge/EdgeDrawer.tsx"
+      ],
+      "sources": [
+        "FE_AUDIT_2026_12_19",
+        "OD-1",
+        "OD-2"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run + Playwright 1600/390",
+      "acceptance": "Unified date, ISIN taxonomy, avg_streak, 500d crowding, useLook(), RS/log drawer, dead code removed."
+    },
+    {
+      "id": "ADD-07",
+      "category": "ADD",
+      "loop": "L4_UI_CYQ_WATCHLISTS",
+      "priority": 1,
+      "title": "Delivery-weighted CYQ (mass-conserving math) + hover-synced Stock Card right-rail",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "APACHE_2",
+      "v2_node_ref": "FUNNEL_GRADED",
+      "status": "TODO",
+      "deps": [
+        "INT-07",
+        "MRG-06"
+      ],
+      "est_scope": "L",
+      "target_files": [
+        "SatMaps/web/tools/funnel_graded.py",
+        "SatMaps/web/src/views/"
+      ],
+      "sources": [
+        "REV24-10",
+        "vibe-astock/calc/indicators.py:159-243",
+        "myhhub/stock/cyq.js"
+      ],
+      "verification_cmd": "pytest -k cyq && cd SatMaps/web && npx vitest run",
+      "acceptance": "sum(C_t) == 1.0 +/- 1e-9 incl. H==L locked-circuit bars; PIT FreeFloatShares."
+    },
+    {
+      "id": "ADD-08",
+      "category": "ADD",
+      "loop": "L4_UI_CYQ_WATCHLISTS",
+      "priority": 2,
+      "title": "Futures-calibrated breadth U2/D2, W8/D8, F10/20/50 beside Cash U4-v/D4-v & W20/Dw20",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_NO_LICENSE",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [
+        "MRG-02",
+        "MRG-03"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/market_state.py",
+        "SatMaps/web/src/views/market/"
+      ],
+      "sources": [
+        "UI-01",
+        "mymarketdashboard/scripts/update_stockbee.py"
+      ],
+      "verification_cmd": "pytest -k market_state && cd SatMaps/web && npx vitest run",
+      "acceptance": "Cash and Futures breadth emitted and rendered side-by-side."
+    },
+    {
+      "id": "ADD-09",
+      "category": "ADD",
+      "loop": "L4_UI_CYQ_WATCHLISTS",
+      "priority": 1,
       "title": "Delta-Mr20 5-day velocity pill strip + Down >2 pts streak beside StateRibbon",
-      "track": "C",
-      "phase": "M3_UI_AND_BOOK2",
-      "priority": "P1",
-      "status": "MISSING",
-      "deps": [],
-      "target_files": ["SatMaps/web/tools/market_state.py", "SatMaps/web/src/views/desk/"],
-      "sources": ["UI-02"],
-      "evidence_gate": "SCREENSHOT_2026_12_16_T3A",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [
+        "MRG-03"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/market_state.py",
+        "SatMaps/web/src/views/desk/"
+      ],
+      "sources": [
+        "UI-02"
+      ],
+      "verification_cmd": "pytest -k mr20 && cd SatMaps/web && npx vitest run",
       "acceptance": "5d delta pills + >2pt streak match recomputed Mr20 history."
     },
     {
-      "id": "UI_MA_STACK_BREADTH",
-      "title": "Structural MA-alignment breadth: %>10-DMA, %10>20-DMA, %20>40-DMA",
-      "track": "C",
-      "phase": "M3_UI_AND_BOOK2",
-      "priority": "P2",
-      "status": "MISSING",
+      "id": "ADD-10",
+      "category": "ADD",
+      "loop": "L4_UI_CYQ_WATCHLISTS",
+      "priority": 2,
+      "title": "MA-alignment breadth (% >10-DMA, %10>20, %20>40) + circuit-break emotion (rej/seal/aKill)",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_AGPL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [
+        "MRG-02"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/market_state.py"
+      ],
+      "sources": [
+        "UI-03",
+        "REV24-07",
+        "ZhuLinsen/alphasift",
+        "mymarketdashboard",
+        "rancy777/quantdash-ai-stock",
+        "WyckoffTradingAgent"
+      ],
+      "verification_cmd": "pytest -k market_state",
+      "acceptance": "SMAs clearly distinct from MBI-EM EMAs; emotion fields null-safe; clean-room strictly from Rev 2.4 \u00a72.3 formulas (zero code copy from rancy777 POLYFORM_NC_NONCOMM or WyckoffTradingAgent AGPL-3.0); Index-Masking Divergence is a conditioning lead only \u2014 never gating F3 (MOMENTUM_15) or B1-B11."
+    },
+    {
+      "id": "ADD-11",
+      "category": "ADD",
+      "loop": "L4_UI_CYQ_WATCHLISTS",
+      "priority": 1,
+      "title": "Rolling 20-60d EPV+/MB+ density + Float % chip + per-day alert deduplication",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_NO_LICENSE",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [
+        "INT-07"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/presence.py",
+        "SatMaps/web/tools/in_play.py"
+      ],
+      "sources": [
+        "UI-04",
+        "sanjay-mech/alerts/deduplicator.py"
+      ],
+      "verification_cmd": "pytest -k 'presence or in_play'",
+      "acceptance": "Zero duplicate same-day alerts; counts bounded to 20-60d window; Float % chip populated."
+    },
+    {
+      "id": "ADD-12",
+      "category": "ADD",
+      "loop": "L4_UI_CYQ_WATCHLISTS",
+      "priority": 2,
+      "title": "1-click Copy-for-TradingView watchlist buckets (EPV IN, DEPV, ANTS, IN LL, Fund Own)",
+      "venue": "cloud",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [
+        "INT-07"
+      ],
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/src/views/setups/",
+        "SatMaps/web/src/views/map/",
+        "SatMaps/web/src/views/read/"
+      ],
+      "sources": [
+        "UI-05"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx vitest run",
+      "acceptance": "Copies comma-separated NSE:SYMBOL matching active bucket rows."
+    },
+    {
+      "id": "ADD-13",
+      "category": "ADD",
+      "loop": "L4_UI_CYQ_WATCHLISTS",
+      "priority": 1,
+      "title": "Default 1Y+ price/candle charts to log scale with linear/log toggle in cd-chips",
+      "venue": "cloud",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
       "deps": [],
-      "target_files": ["SatMaps/web/tools/market_state.py"],
-      "sources": ["UI-03"],
-      "evidence_gate": "SCREENSHOT_ASHWIN_OCT2024",
-      "acceptance": "All 3 series emitted (0-100%) and displayed in expandable panel."
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/src/components/charts/Candles.tsx"
+      ],
+      "sources": [
+        "UI-06"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run",
+      "acceptance": "Candles.tsx uses PriceScaleMode.Logarithmic by default for 1Y+; toggle works."
     },
     {
-      "id": "UI_ROLLING_BP_DEDUP",
-      "title": "Rolling 20-60d EPV+/MB+ density + Float % chip + alert deduplication",
-      "track": "C",
-      "phase": "M3_UI_AND_BOOK2",
-      "priority": "P1",
-      "status": "MISSING",
-      "deps": ["FII_SHAREHOLDING_FLOAT"],
-      "target_files": ["SatMaps/web/tools/presence.py", "SatMaps/web/tools/in_play.py"],
-      "sources": ["UI-04"],
-      "evidence_gate": "SCREENSHOT_DATAPATTNS_BBOX",
-      "acceptance": "Zero duplicate same-day alerts; counts bounded to rolling 20-60d window."
+      "id": "ADD-14",
+      "category": "ADD",
+      "loop": "L4_UI_CYQ_WATCHLISTS",
+      "priority": 2,
+      "title": "TODAY/CANDIDATES/POSITIONS DESK overlay + Simple/Quant toggle (humanize.ts)",
+      "venue": "cloud",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
+      "status": "TODO",
+      "deps": [
+        "MRG-03"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/src/views/desk/",
+        "SatMaps/web/src/lib/"
+      ],
+      "sources": [
+        "REV24-12"
+      ],
+      "verification_cmd": "cd SatMaps/web && npx tsc --noEmit && npx vitest run",
+      "acceptance": "All 12+1 + #journal routes kept intact; <=180 words/face."
     },
     {
-      "id": "UI_WATCHLIST_COPY",
-      "title": "1-click Copy-for-TradingView buckets (EPV IN, DEPV, ANTS, IN LL, Fund Ownership)",
-      "track": "C",
-      "phase": "M3_UI_AND_BOOK2",
-      "priority": "P2",
-      "status": "MISSING",
-      "deps": ["FII_SHAREHOLDING_FLOAT"],
-      "target_files": ["SatMaps/web/src/views/setups/", "SatMaps/web/src/views/desk/"],
-      "sources": ["UI-05"],
-      "evidence_gate": "SCREENSHOT_INDIA_MARKET_DEC8",
-      "acceptance": "Clipboard exports comma-separated NSE:SYMBOL list matching bucket."
-    },
-    {
-      "id": "UI_LOG_SCALE",
-      "title": "Log-scale default on 1Y+ Stock Card charts with linear/log toggle",
-      "track": "C",
-      "phase": "M3_UI_AND_BOOK2",
-      "priority": "P1",
-      "status": "MISSING",
-      "deps": [],
-      "target_files": ["SatMaps/web/src/views/"],
-      "sources": ["UI-06"],
-      "evidence_gate": "SCREENSHOT_FACE2FACE_301",
-      "acceptance": "1Y+ Stock Card chart initializes on log scale; toggle switches cleanly."
-    },
-    {
-      "id": "UX_OVERLAY_HUMANIZE",
-      "title": "TODAY/CANDIDATES/POSITIONS DESK overlay + Simple/Quant toggle preserving all 12+1 routes",
-      "track": "A",
-      "phase": "M3_UI_AND_BOOK2",
-      "priority": "P2",
-      "status": "CONFLICT",
-      "deps": [],
-      "target_files": ["SatMaps/web/src/lib/routes.ts", "SatMaps/web/src/views/desk/"],
-      "sources": ["REV24-12"],
-      "evidence_gate": "OWNER_RULE_2026_11_01_KEEP_12_ROUTES",
-      "acceptance": "Resolved: zero routes removed; <=180 words/face; tsc/vitest green."
-    },
-    {
-      "id": "CORE_F3_SLEEVE",
-      "title": "Core Monthly Sleeve (F3) + entry_slippage_atr + PLAN_ROOM_AND_MAX_FILL -> #journal",
-      "track": "A",
-      "phase": "M1_TRUTH_FIRST",
-      "priority": "P1",
-      "status": "PARTIAL",
-      "deps": ["SPINE1_LINEAGE"],
-      "target_files": ["SatMaps/web/src/views/journal/", "SatMaps/web/src/views/steps/"],
-      "sources": ["REV24-13"],
-      "evidence_gate": "STUDY_45_F3 (+23.1% after tax vs +9.7%)",
-      "acceptance": "#journal pre-fills max fill from plan step; entry_slippage_atr recorded."
-    },
-    {
-      "id": "THEME_TAXONOMY",
-      "title": "Integrate 4,927-row ISIN-keyed india-deep.csv thematic taxonomy",
-      "track": "D",
-      "phase": "M2_FII_AND_DEALS",
-      "priority": "P2",
-      "status": "MISSING",
-      "deps": ["SPINE1_LINEAGE"],
-      "target_files": ["SatMaps/tools/feeds/"],
-      "sources": ["REF-03"],
-      "evidence_gate": "EXTERNAL_AUDIT_HIGH_VALUE",
-      "acceptance": "ISIN join covers active universe cleanly without dropping unmapped symbols."
-    },
-    {
-      "id": "INTEL_LAYA_SENTIMENT",
-      "title": "129 KB NumPy Laya Hash-Ridge filing sentiment + causal 2h/6h/24h decay",
-      "track": "D",
-      "phase": "M4_LAB_DEFERRED",
-      "priority": "P2",
+      "id": "ADD-15",
+      "category": "ADD",
+      "loop": "L5_INTRADAY_AND_LAB",
+      "priority": 2,
+      "title": "Intraday Gate Phase 2 (live Dhan) + SIP_3D_BOOK 3-arm ablation + dual ToD_RVOL (CAS 15:15)",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "CLEAN_ROOM_AGPL",
+      "v2_node_ref": "INTRADAY_GATE",
       "status": "DEFER",
-      "deps": ["SPINE1_CAUSALITY"],
-      "target_files": ["SatMaps/tools/feeds/"],
-      "sources": ["REF-04"],
-      "evidence_gate": "NEW_DATA_FRESH_FILINGS",
-      "acceptance": "Zero-PyTorch inference runs on CPU against RSS/XBRL text."
+      "deps": [
+        "ADD-02",
+        "ADD-05"
+      ],
+      "est_scope": "L",
+      "target_files": [
+        "SatMaps/tools/intraday/"
+      ],
+      "sources": [
+        "INTRADAY_GATE_SPEC_ADAPTED_2026-11-23.md",
+        "rockstar-radar",
+        "WyckoffTradingAgent",
+        "sanjay-mech"
+      ],
+      "verification_cmd": "pytest SatMaps/tools/intraday/",
+      "acceptance": "Requires live Dhan 5m bars + md5 pre-reg; resolves MOMENTUM_15 VWAP-limit vs B9 divergence."
     },
     {
-      "id": "HARD_CUT_RL",
-      "title": "Exclude PPO/GRPO/LambdaMART/DTW & overlapping pattern zoo from production",
-      "track": "D",
-      "phase": "CUT",
-      "priority": "P3",
+      "id": "ADD-16",
+      "category": "ADD",
+      "loop": "L5_INTRADAY_AND_LAB",
+      "priority": 3,
+      "title": "LAB-only studies (fo_oi crowding, fno_strength, bases/vcp, Laya w/ Rohit Swami credit)",
+      "venue": "local",
+      "owner_gate": null,
+      "license_mode": "MODIFIED_MIT_ATTR",
+      "v2_node_ref": "REG30_DRIFT_STUDY",
+      "status": "DEFER",
+      "deps": [
+        "ADD-03"
+      ],
+      "est_scope": "L",
+      "target_files": [
+        "SatMaps/tools/research/"
+      ],
+      "sources": [
+        "Arnav8452",
+        "siddham-jain",
+        "bananapatterns",
+        "xang1234",
+        "myhhub",
+        "RohitSwami33/nse-alpha-rl"
+      ],
+      "verification_cmd": "md5 pre-reg committed before run",
+      "acceptance": "Clean-room math only (zero code copy) for bananapatterns & siddham-jain (NO_LICENSE_FILE); mandatory attribution to Rohit Swami if nse-alpha-rl Laya code/weights are used; pre-registered in LAB."
+    },
+    {
+      "id": "ADD-17",
+      "category": "ADD",
+      "loop": "L5_INTRADAY_AND_LAB",
+      "priority": 3,
+      "title": "Rev 2.4 Pickup #8: 8Q results gap cushion, EOD HWM Chandelier, corr>0.70 cluster heat, Shadow Book",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "MIT",
+      "v2_node_ref": "RISK_DAY_LOCK_GUARD",
+      "status": "DEFER",
+      "deps": [
+        "BUG-10",
+        "ADD-03"
+      ],
+      "est_scope": "M",
+      "target_files": [
+        "SatMaps/web/tools/risk_limits.py",
+        "SatMaps/web/tools/positions.py"
+      ],
+      "sources": [
+        "REV24_SPEC_5_1_8",
+        "kevmyung/swing-trading-agent",
+        "ling-0729/KHunter",
+        "GifariKemal/SURGE-WSI"
+      ],
+      "verification_cmd": "pytest -k 'risk_limits or positions'",
+      "acceptance": "Deferred until post-L4; exposes cushion_vs_avg, EXPOSED/ALIGNED/WIDE stop tag, corr_30d>0.70 heat, and Shadow Book."
+    },
+    {
+      "id": "HARD-CUT-RL",
+      "category": "REMOVE",
+      "loop": "CUT",
+      "priority": 99,
+      "title": "Exclude PPO/GRPO/LambdaMART/QuantGPT/DTW & overlapping pattern zoo from production",
+      "venue": "both",
+      "owner_gate": null,
+      "license_mode": "INTERNAL",
+      "v2_node_ref": null,
       "status": "REJECTED",
       "deps": [],
-      "target_files": ["SatMaps/web/tools/"],
-      "sources": ["REV24-14", "REF-08"],
-      "evidence_gate": "SPEC_5_2_HARD_CUT",
+      "est_scope": "S",
+      "target_files": [
+        "SatMaps/web/tools/"
+      ],
+      "sources": [
+        "REV24-14",
+        "HARD_CUT_RL"
+      ],
+      "verification_cmd": "dependency audit",
       "acceptance": "Zero RL/pattern-zoo dependencies added to nightly pipeline."
     }
   ]

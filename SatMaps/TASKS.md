@@ -9,6 +9,12 @@ OWNER DECISION (MAP, still open, quantified 2026-11-09 in _V2_MAP_REVIEW_2026-11
 SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = CLOUD-OPUS (claimed 2026-11-09 by cloud session on branch ccr-4138f02b-agagxt; one Opus executor per screen, cloud orchestrator gates; local session: do not edit these screens' files until released here)
 
 # SatMaps task record
+## 2026-12-19 (local) Milestone 0b: Master Consolidation Plan + Build-Loop DAG v3 (Carbon-checked: PASS_WITH_FIXES → applied)
+- [x] Full read-only audits across `web/`, `web/tools/`, `tools/`, `design/data/feeds/`, `build_graph_v2.json` (247 nodes), and 47 mirrored reference repos (`x:\AI\satmaps-reference-repos\`).
+- [x] `SatMaps/design/MASTER_CONSOLIDATION_PLAN_2026-12-19.md` — **14 critical live `BUG-*`**, `INT-*`, `MRG-*`, `IMP-*`, tiered `REM-*`, `ADD-*`, `OD-1..OD-7` owner gates, exact license hygiene (`AGPL-3.0`, `NO_LICENSE_FILE`, `POLYFORM_NC_NONCOMM`, `MODIFIED_MIT_ATTR`), and L0–L5 build-loop protocol.
+- [x] `SatMaps/design/integration_graph_2026_12.json` upgraded to **schema v3 (`65 nodes`, cycle-free, 0 bad deps, 0 loop inversions, 0 bad `v2_node_ref`)**; all **Carbon** final-check fixes applied (`REM-01` `stamps.py`/redirects, `REM-02` `App.tsx:2-3`, `REM-07` moved to L2, `INT-11` `eventGuard.ts:21`, `INT-13`/`MRG-05`/`IMP-01` deadlock fixes, `IMP-06` moved to L1, `ADD-03` `block_bootstrap`+`seasoned_only`, `ADD-04` static industry lookup only, `ADD-06`/`ADD-10`/`MRG-06` lead-only & shadow-only evidence rules, `ADD-13` `charts/Candles.tsx`, `ADD-17` Pickup #8).
+- [ ] Ready to start **L0 (`REM-01..REM-04`)** and **L1 (`BUG-01..BUG-14` + `IMP-06` + `ADD-01..03` + `INT-13`)** on owner go.
+
 ## 2026-12-19 (local) Milestone 0: Rev 2.4 + FII institutional integration tracking (branch `feat/rev24-fii-integration-plan`)
 - [x] Docs & graph only (no app code modified yet), branched from `ccr-4138f02b-agagxt` (`78cb788d`):
   - `SatMaps/design/SATMAPS_SPEC_2026_12_LLM_REV24.md` (frozen Rev 2.4 spec, 49.5 KB)
