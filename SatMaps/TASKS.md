@@ -9,6 +9,13 @@ OWNER DECISION (MAP, still open, quantified 2026-11-09 in _V2_MAP_REVIEW_2026-11
 SCREEN OWNERSHIP 2026-11-08 22:55: DESK=done(local) · STOCK CARD + THEME CARD=LOCAL-OPUS (running, V2_CARDS brief) · TONIGHT=done(local, v2 accepted 23:00) · MARKET=done(local, v2 accepted 23:10) · COMMAND=done(local, v2 accepted 23:25) · TODAY=done(local, v2 accepted 23:35) · MAP=done(local, v2 accepted 23:50) · RADAR=LOCAL-OPUS (running) · FLOW, EP, IPO, SETUPS, HOLDINGS, LAB = CLOUD-OPUS (claimed 2026-11-09 by cloud session on branch ccr-4138f02b-agagxt; one Opus executor per screen, cloud orchestrator gates; local session: do not edit these screens' files until released here)
 
 # SatMaps task record
+## 2026-12-19 (local) Milestone 0: Rev 2.4 + FII institutional integration tracking (branch `feat/rev24-fii-integration-plan`)
+- [x] Docs & graph only (no app code modified yet), branched from `ccr-4138f02b-agagxt` (`78cb788d`):
+  - `SatMaps/design/SATMAPS_SPEC_2026_12_LLM_REV24.md` (frozen Rev 2.4 spec, 49.5 KB)
+  - `SatMaps/design/REV24_FII_ITEM_LEDGER_2026-12-19.md` (35 items across Tracks A–D reconciled against 45 daily studies: `#45` F3 holds `+23.1% vs +9.7%`, `#31` named-deal lead `1.53x`)
+  - `SatMaps/design/integration_graph_2026_12.json` (29 additive nodes, `build_graph_v2.json`-compatible schema; separate file until owner approves merge)
+- [ ] Next (awaiting owner go): **M1 Truth First** (`SPINE1_LINEAGE`, `SPINE1_COST_R`, `SPINE1_CAUSALITY`) and **M2 FII & Deals** (`FII_NSDL_PROVENANCE`, `FII_PARTICIPANT_OI`, `FII_DEALS_HYGIENE`, `FII_CLIENT_MAP`, `FII_SHAREHOLDING_FLOAT`, `FII_SAST_SHORT_WIRE`).
+
 ## 2026-11-23 (cloud) Built: Trade > Your trades (#journal), your trades against your plan
 - [x] Delegated agent, commit c4ef133 (snapshot 71c05ff): `web/src/views/journal/` (screen, leak-meter model, Dhan-style CSV import with saved column mapping, localStorage store with export/import, synthetic samples at `#journal/sample`, `-late`, `-onplan`), verifier `tools/ux_overhaul/verify_journal_clean.cjs` 77/77, nav verifier updated for the new sub-tab (32/32), `.gitignore` gains `satmaps-journal-*.json` and `/SatMaps/private/`. Defaults chosen by the main session: risk 1% a trade, cap 8 trades a week, both editable.
 - Parent's checks: journal vitest 41 passed; leaking sample screenshot at 1600 px looked at (verdict, cost ranking, trade cards, four meters).
